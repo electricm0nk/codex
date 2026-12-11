@@ -247,14 +247,19 @@ pub(crate) fn race_named_classes(race_id: &str) -> Vec<&'static ClassChassis> {
 
 /// The chassis row of a Monster-typed class a character of `race_id` may hold at `level`, read
 /// from the class record. Two ways in: the class is the race's racial hit dice, held only at
-/// exactly the count the race's record states ([`class_chassis_sheet_rules::racial_hit_dice`]); or
+/// exactly the count the race's record states ([`class_chassis_sheet_rules::racial_hit_dice`]), or
+/// that count plus the levels one of the class's creature kits adds
+/// ([`class_chassis_sheet_rules::creature_kit_levels`]: a dragon's age kit); or
 /// the class's record names this race ([`prerace_admits`]) and is not its racial hit dice, so it
 /// is taken level by level like any class. Any other holder or count resolves nothing.
 pub(crate) fn resolve_monster(race_id: &str, class_id_str: &str, level: u8) -> Option<GenericChassisRow> {
     let record = monster_record(class_id_str)?;
     let racial = class_chassis_sheet_rules::racial_hit_dice(race_id);
     let admitted = match &racial {
-        Some((class_rule, hit_dice)) if *class_rule == format!("{}:class:{}", record.book, record.slug) => *hit_dice == level,
+        // The racial hit dice alone, or with the levels one of the class's creature kits adds (a dragon's age).
+        Some((class_rule, hit_dice)) if *class_rule == format!("{}:class:{}", record.book, record.slug) => {
+            *hit_dice == level || class_chassis_sheet_rules::creature_kit_levels(class_rule).iter().any(|(_, n)| u16::from(*hit_dice) + u16::from(*n) == u16::from(level))
+        }
         _ => prerace_admits(race_id, class_id_str),
     };
     if !admitted {
@@ -560,5 +565,23 @@ mod tests {
         // A bare slug is not a class id, even for a class this module carries.
         assert!(resolve("class:wizard", 1).is_some());
         assert!(resolve("wizard", 1).is_none());
+    }
+
+    /// A gold dragon holds its racial Dragon levels alone, or with the levels one age kit adds (a
+    /// great wyrm's `CLASS:Dragon LEVEL:22`, `b1_kits_race.lst:1793`); a count no kit makes resolves
+    /// nothing. Every count is read from the converted records.
+    #[test]
+    fn a_creature_kit_adds_its_levels_to_the_racial_hit_dice() {
+        let race = "race:dragon (gold)";
+        let (class_rule, racial) = class_chassis_sheet_rules::racial_hit_dice(race).expect("the gold dragon states its racial hit dice");
+        let kits = class_chassis_sheet_rules::creature_kit_levels(&class_rule);
+        assert!(!kits.is_empty(), "{class_rule} declares its age kits");
+        assert!(resolve_monster(race, "class:dragon", racial).is_some(), "the racial hit dice alone");
+        for (kit, n) in &kits {
+            assert!(resolve_monster(race, "class:dragon", racial + n).is_some(), "{kit}: {racial} + {n}");
+        }
+        let made: Vec<u8> = std::iter::once(racial).chain(kits.iter().map(|(_, n)| racial + n)).collect();
+        let other = (1..=u8::MAX).find(|level| !made.contains(level)).expect("a count no kit makes");
+        assert!(resolve_monster(race, "class:dragon", other).is_none(), "{other} levels: no kit makes it");
     }
 }

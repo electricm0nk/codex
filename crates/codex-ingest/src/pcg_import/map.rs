@@ -1789,7 +1789,7 @@ fn engine_input(chosen: &ChosenWire) -> CharacterInput {
 /// Why the app would refuse to save `input` (`resolve_unified_pilot_snapshot` in `pf1_adapter.rs`):
 /// every blocking diagnostic but the two posture ones, which the corpus pillars decide, and those
 /// pillars' unmet conditions, read against the import's own corpus.
-fn blocking_reasons(input: &CharacterInput) -> BTreeSet<String> {
+pub fn blocking_reasons(input: &CharacterInput) -> BTreeSet<String> {
     let receipt = build_pilot_headless_receipt(input);
     let mut reasons: BTreeSet<String> = receipt
         .computation

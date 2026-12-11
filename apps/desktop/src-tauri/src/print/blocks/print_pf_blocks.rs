@@ -3440,7 +3440,7 @@ fn print_pf_blocks_a_spirit_naga_tabled_caster_prints_its_spell_rows() {
     assert_monster_tabled_caster_prints_its_spell_rows("spirit_naga", "class_spell.b1.spirit_naga", "race:naga (spirit)", &[("class:spirit_naga", 10)]);
 }
 
-/// A Couatl holding only its racial hit dice: its race grants Sorcerer/Cleric (Arcane) caster level 8.
+/// A Couatl holding only its racial hit dice: its race grants Sorcerer/Cleric (Arcane) caster level 9.
 #[test]
 fn print_pf_blocks_a_couatls_sorcerer_cleric_arcane_tabled_caster_prints_its_spell_rows() {
     assert_monster_tabled_caster_prints_its_spell_rows("sorcerer_cleric_arcane", "class_spell.ce.sorcerer_cleric_arcane", "race:couatl", &[]);

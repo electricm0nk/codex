@@ -85,10 +85,10 @@ fn is_identity(head: &str) -> bool {
 }
 
 /// The `Internal` targets (upper) an `ABILITY:Internal|AUTOMATIC|...` token names, on any row
-/// outside `_pfs/`.
-fn automatic_internal_targets(tree: &PinnedTree) -> BTreeSet<String> {
+/// outside `_pfs/` whose file `of` accepts.
+fn automatic_internal_targets(tree: &PinnedTree, of: impl Fn(FileFamily) -> bool) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
-    for file in tree.files.iter().filter(|f| !f.is_pfs) {
+    for file in tree.files.iter().filter(|f| !f.is_pfs && of(f.family)) {
         for raw in &file.lines {
             if raw.trim_start().starts_with('#') {
                 continue;
@@ -112,7 +112,11 @@ fn automatic_internal_targets(tree: &PinnedTree) -> BTreeSet<String> {
 /// unit owns the row; `answered(cat, key_or_name)` whether a unit or an earlier option answers
 /// the pair.
 pub fn scan(tree: &PinnedTree, owned: &dyn Fn(RowRef) -> bool, answered: &dyn Fn(&str, &str) -> bool) -> (Vec<InternalFlagDecl>, BTreeMap<String, Vec<String>>) {
-    let named = automatic_internal_targets(tree);
+    let named = automatic_internal_targets(tree, |_| true);
+    // A creature's racial-traits row (`b1_races.lst:136`, the gold dragon's
+    // `ABILITY:Internal|AUTOMATIC|Racial Traits ~ Gold Dragon`): named by a race-file row, it converts
+    // with every token it carries (its `BONUS:PCLEVEL`, its variables), not only when bare.
+    let racial = automatic_internal_targets(tree, |family| family == FileFamily::Race);
     // Every `Internal` row name (upper): a flag `X` that another row `X (Y)` extends is not converted, since a
     // reference to the unconverted `X (Y)` would then resolve as `X` with option `Y` (`b3_abilities_race.lst:278-279`:
     // `Racial Traits ~ Vulture`, and `Racial Traits ~ Vulture (Giant)`, which carries a grant).
@@ -149,7 +153,7 @@ pub fn scan(tree: &PinnedTree, owned: &dyn Fn(RowRef) -> bool, answered: &dyn Fn
             let mods = tree.mods_for(FileFamily::Ability, INTERNAL, &ident.key);
             let bare = tokens.iter().all(|(k, _)| is_identity(k))
                 && mods.iter().all(|m| tokenize_row(tree.row_text(*m)).1.iter().all(|(k, _)| is_identity(k)));
-            if !bare {
+            if !bare && !racial.contains(&ident.key) && !racial.contains(&upper) {
                 continue;
             }
             let cite = tree.cite(row);
@@ -170,3 +174,31 @@ pub fn scan(tree: &PinnedTree, owned: &dyn Fn(RowRef) -> bool, answered: &dyn Fn
     (out, defects)
 }
 
+
+#[cfg(test)]
+mod tests {
+    use super::super::closure::tests::tree_from_lines;
+    use super::*;
+
+    /// A bare flag row converts wherever an automatic grant names it; a row that carries effects
+    /// converts only when a race-file row names it (a creature's racial traits, `b1_races.lst:136`
+    /// and `b1_abilities_race.lst:484`), never when a class names it.
+    #[test]
+    fn a_creatures_racial_traits_row_converts_with_its_tokens() {
+        let tree = tree_from_lines(vec![
+            ("x/b1_races.lst", vec!["Dragon (Gold)\tABILITY:Internal|AUTOMATIC|Racial Traits ~ Gold Dragon"]),
+            ("x/cr_classes.lst", vec!["CLASS:Monk\tABILITY:Internal|AUTOMATIC|Allow Vows|Class Rider"]),
+            (
+                "x/b1_abilities_race.lst",
+                vec![
+                    "Racial Traits ~ Gold Dragon\tCATEGORY:Internal\tBONUS:PCLEVEL|Sorcerer/Cleric (Arcane)|(DragonAgeCategory-3)*2|PREVARGTEQ:DragonAgeCategory,4",
+                    "Allow Vows\tCATEGORY:Internal",
+                    "Class Rider\tCATEGORY:Internal\tBONUS:SKILL|Climb|2",
+                ],
+            ),
+        ]);
+        let (flags, defects) = scan(&tree, &|_| false, &|_, _| false);
+        let names: Vec<&str> = flags.iter().map(|d| d.name.as_str()).collect();
+        assert_eq!(names, ["Racial Traits ~ Gold Dragon", "Allow Vows"], "{defects:?}");
+    }
+}

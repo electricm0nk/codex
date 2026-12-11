@@ -1541,6 +1541,24 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
         for (target, grant) in c.grants_out {
             grants_out.entry(target).or_default().push(grant);
         }
+        // A creature's racial-traits row (`internal_flag.rs`) declares and raises variables.
+        var_names.extend(c.var_names);
+        for (id, label) in c.var_labels {
+            var_labels.entry(id).or_insert(label);
+        }
+        for (id, name) in c.var_declares {
+            declares.entry(id).or_insert_with(|| (name, BTreeSet::new())).1.insert(d.id.clone());
+        }
+        // A variable the row raises holds for whoever holds the row, as PCGen totals a variable's
+        // bonuses with no `DEFINE` held (the gold dragon's `DragonAgeCategory`, whose `DEFINE`s sit
+        // on age templates a character of the race does not hold): the row declares it too.
+        for (id, name, contrib) in c.var_contribs {
+            declares.entry(id.clone()).or_insert_with(|| (name.clone(), BTreeSet::new())).1.insert(d.id.clone());
+            contribs.entry(id).or_insert_with(|| (name, Vec::new())).1.push(contrib);
+        }
+        for (target, grant) in c.automatic_grants {
+            automatic_grants.entry(target).or_default().push(grant);
+        }
         option_rows.extend(d.closure.own_rows.iter().copied());
         // `ABILITYCATEGORY:Internal VISIBLE:NO`: a flag is held silently, never printed.
         files.insert(rel, c.rules.into_iter().map(|rule| SheetRule { print: false, ..rule }).collect());

@@ -652,6 +652,10 @@ pub const WEAPON_TREATED_AS_MARTIAL_FACT: &str = "WeaponTreatedAsMartial";
 /// `<class rule id>:<n>` -- `n` levels of that Monster-typed class, held as class levels.
 pub const RACIAL_HIT_DICE_FACT: &str = "RacialHitDice";
 
+/// `Effect::FactDeclare` name on a Monster-typed class record: a creature kit that adds levels of
+/// the class to a creature's racial hit dice (a dragon's age kit), as `<kit name>:<n>`.
+pub const CREATURE_KIT_LEVELS_FACT: &str = "CreatureKitLevels";
+
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum CountsAs {

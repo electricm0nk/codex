@@ -248,22 +248,24 @@ pub(super) fn tabled_spells_known(class_id: &str, class_level: u8) -> Option<Vec
 /// (`oa_templates.lst:10`).
 ///
 /// A class the character has its own levels in is left to its own row (an Inner Sea Gods prestige
-/// class's levels in an existing class are not this rule), and two rules naming one class give the
-/// greater level once, so no row id is pushed twice.
-fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel> {
+/// class's levels in an existing class are not this rule), and the rules naming one class add up, as
+/// PCGen totals `PCLEVEL` (a couatl's 8 and the 1 its one named spellcasting class adds), so no row id
+/// is pushed twice.
+pub fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel> {
     use crate::rules_core::sheet_rule::BonusTarget;
-    let mut granted: std::collections::BTreeMap<String, u8> = std::collections::BTreeMap::new();
+    let mut granted: std::collections::BTreeMap<String, i64> = std::collections::BTreeMap::new();
     for (class_id, value) in held_numbers(input, |_, target| match target {
         BonusTarget::SpellcastingLevels(class) if tabled_caster(class).is_some() => Some(format!("class:{class}")),
         _ => None,
     }) {
-        let Some(level) = u8::try_from(value).ok().filter(|level| *level > 0) else { continue };
         if !input.chosen.class_levels.iter().any(|own| own.class_id == class_id) {
-            let at = granted.entry(class_id).or_insert(level);
-            *at = (*at).max(level);
+            *granted.entry(class_id).or_insert(0) += value;
         }
     }
-    granted.into_iter().map(|(class_id, level)| CharacterClassLevel { class_id, level }).collect()
+    granted
+        .into_iter()
+        .filter_map(|(class_id, level)| u8::try_from(level).ok().filter(|level| *level > 0).map(|level| CharacterClassLevel { class_id, level }))
+        .collect()
 }
 
 /// What the held records' `SpellCell` rules (PCGen's `BONUS:SPELLCAST`) add to each spell level's
@@ -283,23 +285,38 @@ pub(super) fn spell_cell_bonuses(input: &CharacterInput, class: &str) -> [i16; 1
     bonuses
 }
 
-/// Each held, unremoved rule whose id and target `pick` names, with its number, truncated. A monster
-/// race's own record (`<book>:monster:<race>`, its `BONUS:PCLEVEL` among its rules) counts as held:
+/// Each held, unremoved rule whose id and target `pick` names and whose gate admits it, with its
+/// number, truncated. A monster race's own record (`<book>:monster:<race>`) is held with what it
+/// grants (its racial traits: the gold dragon's `BONUS:PCLEVEL` by age, `b1_abilities_race.lst:484`):
 /// the held set seeds only a `race` record, as the race resolver reads a monster's size and abilities.
 fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&str, &crate::rules_core::sheet_rule::BonusTarget) -> Option<K>) -> Vec<(K, i64)> {
-    use crate::rules_core::sheet_rule::{evaluate_expr, held_set, id_slug, CharacterFacts, EvalContext, HeldSeed, SheetValue};
+    use crate::rules_core::sheet_rule::{evaluate_applies, evaluate_expr, held_set, id_slug, CharacterFacts, EvalContext, Gate, HeldSeed, SheetValue};
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
     let facts = CharacterFacts::from_record(input);
-    let held = held_set(package, &HeldSeed::from_record(input), &facts);
+    let mut seed = HeldSeed::from_record(input);
     let race = id_slug(&input.chosen.race_id);
-    let monster_race = package.find("race", &race).is_none().then(|| package.find("monster", &race)).flatten();
-    let race_rules = monster_race.into_iter().flat_map(|id| std::iter::once(id).chain(package.siblings_of(id)));
-    let ids: std::collections::BTreeSet<&String> = held.rules.keys().filter(|id| !held.removed.contains(*id)).chain(race_rules).collect();
-    ids.into_iter()
+    if package.find("race", &race).is_none() {
+        seed.rule_ids.extend(package.find("monster", &race).cloned());
+    }
+    let held = held_set(package, &seed, &facts);
+    // A record that states one bonus twice (the Warlock's `BONUS:PCLEVEL|VWarlock|var("VigilanteLVL")-1`
+    // and `...|VigilanteLVL-1`, `ui_abilities_class.lst:973`) counts it once.
+    let mut stated = std::collections::BTreeSet::new();
+    held.rules
+        .keys()
+        .filter(|id| !held.removed.contains(*id))
         .filter_map(|id| {
             let rule = package.rule(id)?;
             let (Some(target), SheetValue::Number(expr)) = (&rule.target, &rule.value) else { return None };
-            Some((pick(id, target)?, evaluate_expr(expr, &held, package, &facts, EvalContext::default()).trunc()))
+            let key = pick(id, target)?;
+            let record = id.split('#').next().unwrap_or(id);
+            if !stated.insert(format!("{record} {target:?} {expr:?} {:?}", rule.applies)) {
+                return None;
+            }
+            if evaluate_applies(&rule.applies, &held, package, &facts, EvalContext::default()) == Gate::Exclude {
+                return None;
+            }
+            Some((key, evaluate_expr(expr, &held, package, &facts, EvalContext::default()).trunc()))
         })
         .collect()
 }
@@ -1029,9 +1046,10 @@ mod granted_class_spell_rows_tests {
     }
 
     /// A Couatl, holding only its racial hit dice (Couatl Outsider 12), casts as a Sorcerer/Cleric
-    /// (Arcane) of the level its race grants (`BONUS:PCLEVEL|Sorcerer/Cleric (Arcane)|8`): the
-    /// engine's per-day and known rows are that table's row 8 (`ce_classes_race.lst:146`), and a sixth
-    /// 1st-level spell known past the row's five is refused.
+    /// (Arcane) of the level its race grants: `BONUS:PCLEVEL|Sorcerer/Cleric (Arcane)|8` and the one
+    /// level its `ADD:SPELLCASTER|Sorcerer/Cleric (Arcane)` adds (`b1_races.lst:74`), the printed
+    /// 9th-level caster. The engine's per-day and known rows are that table's row 9
+    /// (`ce_classes_race.lst:147`), and a sixth 1st-level spell known past the row's five is refused.
     #[test]
     fn a_couatl_is_a_tabled_caster_of_the_level_its_race_grants() {
         use super::diagnose_tabled_caster_known_counts;
@@ -1044,9 +1062,9 @@ mod granted_class_spell_rows_tests {
         input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:couatl_outsider".to_owned(), level: 12 }];
         let rows = build_pilot_headless_receipt(&input).computation.explanations;
         let value = |what: &str, spell_level: usize| rows.iter().find(|row| row.id == format!("{PREFIX}.{what}.spell_level_{spell_level}")).map(|row| row.value);
-        for (spell_level, (base, known)) in [6, 6, 6, 5, 3].into_iter().zip([8, 5, 3, 2, 1]).enumerate() {
-            assert_eq!(value("base_spells_per_day", spell_level), Some(base), "spell level {spell_level}: the table's per day at level 8");
-            assert_eq!(value("spells_known", spell_level), Some(known), "spell level {spell_level}: the table's known at level 8");
+        for (spell_level, (base, known)) in [6, 6, 6, 6, 4].into_iter().zip([8, 5, 4, 3, 2]).enumerate() {
+            assert_eq!(value("base_spells_per_day", spell_level), Some(base), "spell level {spell_level}: the table's per day at level 9");
+            assert_eq!(value("spells_known", spell_level), Some(known), "spell level {spell_level}: the table's known at level 9");
         }
 
         let class_id = "class:sorcerer_cleric_arcane";
@@ -1060,7 +1078,7 @@ mod granted_class_spell_rows_tests {
         let mut diagnostics = Vec::new();
         diagnose_tabled_caster_known_counts(&input, &mut diagnostics);
         assert!(
-            diagnostics.len() == 1 && diagnostics[0].message.contains("6 distinct spells known but only 5 slots") && diagnostics[0].message.contains("level 8"),
+            diagnostics.len() == 1 && diagnostics[0].message.contains("6 distinct spells known but only 5 slots") && diagnostics[0].message.contains("level 9"),
             "the race's grant holds the Couatl to the table's count: {diagnostics:?}"
         );
     }

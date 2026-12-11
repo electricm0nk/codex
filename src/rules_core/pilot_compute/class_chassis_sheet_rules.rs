@@ -46,7 +46,7 @@ use crate::support::paths::repo_root;
 
 use crate::rules_core::sheet_rule::{
     evaluate_expr_from_facts, Applies, BonusTarget, CharacterFacts, Cmp, Effect, Expr, ProseFamily,
-    ProsePiece, Rat, Save, SheetRule, SheetValue, RACIAL_HIT_DICE_FACT,
+    ProsePiece, Rat, Save, SheetRule, SheetValue, CREATURE_KIT_LEVELS_FACT, RACIAL_HIT_DICE_FACT,
 };
 
 /// The default level ceiling for a class whose converted record states none:
@@ -494,6 +494,24 @@ pub fn racial_hit_dice(race_id: &str) -> Option<(String, u8)> {
             _ => None,
         })
     })
+}
+
+/// The creature kits that add levels of the Monster-typed class `class_rule` (`<book>:class:<slug>`)
+/// to a creature's racial hit dice, as its converted record states them
+/// ([`CREATURE_KIT_LEVELS_FACT`]): `(kit name, n)`. Empty when the record states none.
+pub fn creature_kit_levels(class_rule: &str) -> Vec<(String, u8)> {
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
+    let Some(rule) = package.rule(class_rule) else { return Vec::new() };
+    rule.grants
+        .iter()
+        .filter_map(|effect| match effect {
+            Effect::FactDeclare { name, value } if name == CREATURE_KIT_LEVELS_FACT => {
+                let (kit, n) = value.rsplit_once(':')?;
+                Some((kit.to_string(), n.parse().ok()?))
+            }
+            _ => None,
+        })
+        .collect()
 }
 
 /// The class level a character of `race_id` holds for its racial hit dice --

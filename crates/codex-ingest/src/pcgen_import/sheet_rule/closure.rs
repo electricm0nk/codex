@@ -1049,7 +1049,7 @@ impl PinnedTree {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
     /// SD-37 E1.3: the Pathfinder 1e registry entries are the paths the converter has always
@@ -1160,7 +1160,7 @@ mod tests {
     /// A `PinnedTree` built directly from in-memory lines (no corpus checkout on disk), for
     /// indexer unit tests that must not pay the ~75s cold build / whole-tree-load cost the live
     /// oracle checkout carries.
-    fn tree_from_lines(files: Vec<(&str, Vec<&str>)>) -> PinnedTree {
+    pub(crate) fn tree_from_lines(files: Vec<(&str, Vec<&str>)>) -> PinnedTree {
         let mut tree = PinnedTree {
             system: GameSystem::Pathfinder1e,
             root: PathBuf::new(),

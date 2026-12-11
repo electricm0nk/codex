@@ -121,6 +121,9 @@ struct Acc {
     /// like the spell-hop lines and appended after the item's own lines, numbered there: no own
     /// line's id moves, and the order the item's rows state `EQMOD:` in does not move them.
     eqmod_armour_lines: Vec<Line>,
+    /// A creature's one named spellcasting class (`ADD:SPELLCASTER|<class>`): the level of that
+    /// class it adds, kept apart like the armour lines and appended after the record's own lines.
+    spellcaster_lines: Vec<Line>,
     /// SD-37 E6.2: a selection hop's ability-pool lines (`internal_hop_ability_pools`), siblings
     /// pushed after the principal and label rules (like E4.1's `#race_hp`), so no existing
     /// line's id, label or value moves.
@@ -1440,6 +1443,7 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         pool_picks: Vec::new(),
         sf_spell_hop_lines: Vec::new(),
         eqmod_armour_lines: Vec::new(),
+        spellcaster_lines: Vec::new(),
         sf_hop_pool_lines: Vec::new(),
         firearm_misfire: None,
         firearm_capacity: None,
@@ -1569,8 +1573,18 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     // to (its member list), never by which book's capitalization produced the label, so once
     // two grants resolve to the same member set only the first survives.
     acc.grants = dedup_weapon_set_grants(acc.grants);
+    // A Monster-typed class's creature kits (a dragon's age kits): the levels each adds to a
+    // creature's racial hit dice, declared on the class (`CREATURE_KIT_LEVELS_FACT`).
+    if ctx.tree.system == GameSystem::Pathfinder1e && record.kind == "class" && acc.tags.iter().any(|t| t == "Monster") {
+        for (kit, n) in creature_kits(ctx.tree, &record.name) {
+            if pi_hit(ctx.tree.system, &kit).is_none() {
+                acc.grants.push(Effect::FactDeclare { name: CREATURE_KIT_LEVELS_FACT.to_string(), value: format!("{kit}:{n}") });
+            }
+        }
+    }
     // SD-37 E4.4: the spell-hop lines go after every other line, so no existing line's id moves.
-    for mut line in std::mem::take(&mut acc.eqmod_armour_lines) {
+    let appended = std::mem::take(&mut acc.eqmod_armour_lines).into_iter().chain(std::mem::take(&mut acc.spellcaster_lines));
+    for mut line in appended {
         line.suffix = Some(format!("bonus{}", acc.lines.len()));
         acc.lines.push(line);
     }
@@ -1955,6 +1969,46 @@ fn sf_kit_base_scores(tree: &PinnedTree, value: &str) -> Option<String> {
         return (!words.is_empty()).then(|| words.join(", "));
     }
     None
+}
+
+/// The creature kits of the tree that add levels of the class named `class`: each kit (a
+/// `STARTPACK:` row of a kit file, outside `_pfs/`) whose every line either adds class levels
+/// (`CLASS:<name> LEVEL:<n>`) or holds an internal flag (`ABILITY:CATEGORY=Internal|...`), with the
+/// levels of `class` it adds: `(kit name, n)` (`b1_kits_race.lst:1791-1793`, `Dragon Age 12 ~ Great
+/// Wyrm` -> `CLASS:Dragon LEVEL:22`). A kit that adds anything else (gear, feats, scores) is not one.
+fn creature_kits(tree: &PinnedTree, class: &str) -> Vec<(String, u8)> {
+    let mut out = Vec::new();
+    for file in tree.files.iter().filter(|f| !f.is_pfs && f.rel_path.rsplit('/').next().is_some_and(|base| base.to_ascii_lowercase().contains("kit"))) {
+        let lines: Vec<&str> = file.lines.iter().map(|l| l.trim_end_matches('\r')).collect();
+        for (at, head) in lines.iter().enumerate() {
+            let Some(name) = head.split('\t').next().and_then(|h| h.trim().strip_prefix("STARTPACK:")) else { continue };
+            let body: Vec<&str> = lines[at + 1..]
+                .iter()
+                .take_while(|l| !l.trim().is_empty() && !l.trim_start().starts_with("STARTPACK:"))
+                .filter(|l| !l.trim_start().starts_with('#'))
+                .copied()
+                .collect();
+            let creature = body.iter().all(|l| l.trim_start().starts_with("CLASS:") || l.trim_start().starts_with("ABILITY:CATEGORY=Internal|"));
+            if !creature {
+                continue;
+            }
+            let levels: u32 = body
+                .iter()
+                .filter_map(|l| {
+                    let mut fields = l.split('\t').map(str::trim).filter(|f| !f.is_empty());
+                    let named = fields.next()?.strip_prefix("CLASS:")?.eq_ignore_ascii_case(class);
+                    let n = fields.find_map(|f| f.strip_prefix("LEVEL:"))?.parse::<u32>().ok()?;
+                    named.then_some(n)
+                })
+                .sum();
+            if let Ok(n) = u8::try_from(levels)
+                && n >= 1
+            {
+                out.push((name.trim().to_string(), n));
+            }
+        }
+    }
+    out
 }
 
 /// The misfire value a firearm's special property states: `Misfire 1-2 (5 ft.)` -> `1-2`,
@@ -3325,10 +3379,29 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             // spellcasting class", a class-level choice) prints as before.
             let named_classes = head == "SPELLCASTER" && choices.len() > 1 && choices.iter().all(|c| !c.to_ascii_uppercase().starts_with("TYPE") && !["ALL", "ANY"].contains(&c.to_ascii_uppercase().as_str()));
             match (head.as_str(), one) {
-                ("SPELLCASTER", _) if !named_classes => {
+                ("SPELLCASTER", one_class) if !named_classes => {
                     let who = fields.get(1).cloned().unwrap_or_default();
                     if pi_hit(ctx.tree.system, &who).is_none() {
                         acc.special.push(ProseSegment { family: ProseFamily::Special, pieces: vec![ProsePiece::Text(format!("Casts spells as a {who}."))], applies: None, pick_last: false, suppress_when_all_zero: false });
+                    }
+                    // A creature's one named spellcasting class is one level of it (PCGen's
+                    // `SpellCasterToken.applyChoice`: `PCLEVEL|<class>|1`): a couatl's 8 from its
+                    // `BONUS:PCLEVEL` and this 1 make the printed 9th-level caster.
+                    if ctx.tree.system == GameSystem::Pathfinder1e && matches!(ctx.record.kind.as_str(), "race" | "monster")
+                        && let Some(class) = one_class.as_deref()
+                    {
+                        let applies = gates_of(ctx, &gates, level_gate)?;
+                        acc.spellcaster_lines.push(Line {
+                            seq: ctx.current_seq,
+                            suffix: None, // numbered when appended after the record's own lines
+                            label: format!("{} (a level of spellcasting as a {})", ctx.record.name, class.to_ascii_lowercase()),
+                            value: SheetValue::Number(Expr::Const(1)),
+                            also: Vec::new(),
+                            target: Some(BonusTarget::SpellcastingLevels(ctx.class_id(class))),
+                            bonus_type: None,
+                            applies,
+                            prose: Vec::new(),
+                        });
                     }
                 }
                 ("SPELLCASTER", _) => {
@@ -3968,6 +4041,72 @@ mod token_lowering_tests {
         assert_eq!(one_row, eqmod_first);
         assert!(matches!(one_row[0].1, Some(BonusTarget::SkillSituation { .. })), "the item's own line keeps the principal: {one_row:?}");
         assert_eq!(one_row.last().map(|(id, t)| (id.as_str(), t.clone())), Some(("book:equipment:celestial_armor#bonus1", Some(BonusTarget::Ac))));
+    }
+
+    /// A dragon's age kit (`b1_kits_race.lst:1791-1793`: `STARTPACK:Dragon Age 12 ~ Great Wyrm`, an
+    /// internal flag and `CLASS:Dragon LEVEL:22`) adds levels of the Monster-typed class to the racial
+    /// hit dice: the class record declares each such kit. A kit that also sets scores or gives feats
+    /// (a default monster kit) is not one, and a kit adding another class's levels is not this one's.
+    #[test]
+    fn a_monster_class_declares_the_creature_kits_that_add_its_levels() {
+        let tree = tree_with(vec![(
+            "book/b1_kits_race.lst",
+            vec![
+                "STARTPACK:Dragon Age 01 ~ Wyrmling\tTYPE:DragonAgeSelection",
+                "ABILITY:CATEGORY=Internal|Dragon Age Selected\tFREE:YES",
+                "",
+                "STARTPACK:Dragon Age 12 ~ Great Wyrm\tTYPE:DragonAgeSelection\tPRERACE:1,RACETYPE=Dragon",
+                "ABILITY:CATEGORY=Internal|Dragon Age Selected\tFREE:YES",
+                "CLASS:Dragon\tLEVEL:22",
+                "",
+                "STARTPACK:Dragon (Black/Young) Default\tTYPE:Default Monster.Dragon",
+                "CLASS:Dragon\tLEVEL:4",
+                "STAT:STR=10|DEX=11",
+                "",
+                "STARTPACK:Other Kit\tTYPE:X",
+                "CLASS:Fey\tLEVEL:3",
+            ],
+        )]);
+        let index = index_of(vec![of_kind(record("book:class:dragon", "Dragon", "", "Monster"), "class"), of_kind(record("book:class:fighter", "Fighter", "", "Base"), "class")]);
+        let kits = |id: &str| -> Vec<String> {
+            convert(&tree, &index, id, vec![row(&[("TYPE", if id.ends_with("dragon") { "Monster" } else { "Base" })], ClosureRowKind::Base, None)]).rules[0]
+                .grants
+                .iter()
+                .filter_map(|e| match e {
+                    Effect::FactDeclare { name, value } if name == CREATURE_KIT_LEVELS_FACT => Some(value.clone()),
+                    _ => None,
+                })
+                .collect()
+        };
+        assert_eq!(kits("book:class:dragon"), ["Dragon Age 12 ~ Great Wyrm:22"]);
+        assert!(kits("book:class:fighter").is_empty(), "a class that is not Monster-typed declares no kit");
+    }
+
+    /// A creature's `ADD:SPELLCASTER|<one class>` (`b1_races.lst:74`, the Couatl's
+    /// `ADD:SPELLCASTER|Sorcerer/Cleric (Arcane)`) is one level of that class's spellcasting, as PCGen
+    /// applies it (`SpellCasterToken.applyChoice`: `PCLEVEL|<class>|1`), appended after the record's
+    /// own lines. A class feature's, or a creature's `ANY`, adds no level.
+    #[test]
+    fn a_creature_naming_one_spellcasting_class_gains_one_level_of_it() {
+        let index = index_of(vec![
+            of_kind(record("book:monster:couatl", "Couatl", "", ""), "monster"),
+            of_kind(record("book:class_feature:feature", "Feature", "Special Ability", ""), "class_feature"),
+        ]);
+        let levels = |id: &str, add: &str| -> Vec<(String, String)> {
+            let rows = vec![row(&[("BONUS", "PCLEVEL|Sorcerer/Cleric (Arcane)|8"), ("ADD", add)], ClosureRowKind::Base, None)];
+            convert(&empty_tree(), &index, id, rows)
+                .rules
+                .iter()
+                .filter(|r| matches!(r.target, Some(BonusTarget::SpellcastingLevels(_))))
+                .map(|r| (r.id.clone(), format!("{:?}", r.value)))
+                .collect()
+        };
+        assert_eq!(
+            levels("book:monster:couatl", "SPELLCASTER|Sorcerer/Cleric (Arcane)"),
+            [("book:monster:couatl".to_string(), "Number(Const(8))".to_string()), ("book:monster:couatl#bonus1".to_string(), "Number(Const(1))".to_string())]
+        );
+        assert_eq!(levels("book:monster:couatl", "SPELLCASTER|ANY").len(), 1, "a choice of any class adds no level");
+        assert_eq!(levels("book:class_feature:feature", "SPELLCASTER|Sorcerer/Cleric (Arcane)").len(), 1, "only a creature's own class adds a level");
     }
 
     /// `SPELLSTAT:WIS` on a class (`cr_classes.lst`, Cleric) is the ability its spell DCs and

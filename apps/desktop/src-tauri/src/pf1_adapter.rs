@@ -1813,7 +1813,8 @@ mod tests {
     /// carries `TEMPLATE:Psychic Detective` (the oracle gives the class no chassis of its own).
     /// Guardian Naga and Spirit Naga are classes only their own naga race may take: that naga holds
     /// its racial hit dice first, then the class levels. A Couatl, holding only its racial hit dice,
-    /// casts as a Sorcerer/Cleric (Arcane) of the level its race grants (8).
+    /// casts as a Sorcerer/Cleric (Arcane) of the level its race grants (9: its 8 and the one level
+    /// its one named spellcasting class adds).
     #[test]
     fn a_spell_past_the_known_count_of_a_tabled_caster_is_refused_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does() {
         use crate::character_custom::{load_character_custom_at_root, save_character_custom_at_root, CustomGrantDto};
