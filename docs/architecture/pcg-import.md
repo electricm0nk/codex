@@ -50,8 +50,9 @@ each carries an `added` report line:
 - On a Fighter, `choice:fighter_bonus_feat` and the Weapon Focus it picks (`feat:weapon_focus`, unless the
   file holds it); a character with no Fighter level is given no Weapon Focus.
 - On a Human, `choice:human_ability_bonus` for the floating +2, which the score is saved without.
-- Each class's default picks from `class_seeds::canonical_seeds_for`. PCGen's own school, bloodline or
-  domain is not read into them; a `DOMAIN` line is a custom feat.
+- Each class's default picks from `class_seeds::canonical_seeds_for`. PCGen's own school or bloodline is
+  not read into them. A `DOMAIN` line is its class's domain pick in place of the default one; a domain
+  the class's chooser does not offer is a custom feat.
 
 A spell the engine's class list refuses (`class_spell.*`) would refuse the character, so it is a custom spell.
 
@@ -86,7 +87,7 @@ catalog: `Starfinder` reads Starfinder records (`Catalog::for_game_mode`).
 | `EQUIPSET` | mapped | equipmentSets: a slot word to a Slot (PCGEN_SLOTS), Equipped, Carried, Not Carried, or inside the entry above it; activeState is the set's projection |
 | `CALCEQUIPSET` | mapped | which EQUIPSET is the set imported, and its name |
 | `MONEY` | mapped | money.totalCopper, gp x 100 |
-| `LANGUAGE` | mapped | the Languages custom feat (the Pathfinder sheet has no language list to fill) |
+| `LANGUAGE` | mapped | bio.languages, in file order, once each |
 | `ALIGN` | mapped | bio.alignment |
 | `DEITY` | mapped | bio.deity |
 | `CHARACTERNAME` | mapped | displayLabel |
@@ -97,32 +98,32 @@ catalog: `Starfinder` reads Starfinder records (`Catalog::for_game_mode`).
 | `WEIGHT` | mapped | bio.weight |
 | `HAIRCOLOR` | mapped | bio.hair |
 | `EYECOLOR` | mapped | bio.eyes |
-| `CHARACTERBIO` | custom | Biography |
-| `CHARACTERDESC` | custom | Biography |
-| `CHARACTERCOMP` | custom | Biography |
-| `CHARACTERASSET` | custom | Biography |
-| `CHARACTERMAGIC` | custom | Biography |
-| `CHARACTERDMNOTES` | custom | Biography |
-| `TABNAME` | custom | Biography |
-| `EXPERIENCE` | custom | Biography |
-| `HANDED` | custom | Biography |
-| `SKINCOLOR` | custom | Biography |
-| `HAIRSTYLE` | custom | Biography |
-| `LOCATION` | custom | Biography |
-| `CITY` | custom | Biography |
-| `BIRTHDAY` | custom | Biography |
-| `BIRTHPLACE` | custom | Biography |
-| `PERSONALITYTRAIT1` | custom | Biography |
-| `PERSONALITYTRAIT2` | custom | Biography |
-| `SPEECHPATTERN` | custom | Biography |
-| `PHOBIAS` | custom | Biography |
-| `INTERESTS` | custom | Biography |
-| `CATCHPHRASE` | custom | Biography |
-| `REGION` | custom | Biography |
-| `NOTE` | custom | a custom feat named by the note |
+| `CHARACTERBIO` | mapped | bio.biography, a paragraph |
+| `CHARACTERDESC` | mapped | bio.biography, a paragraph |
+| `CHARACTERCOMP` | mapped | bio.notes, under its own heading before the import block |
+| `CHARACTERASSET` | mapped | bio.notes, under its own heading before the import block |
+| `CHARACTERMAGIC` | mapped | bio.notes, under its own heading before the import block |
+| `CHARACTERDMNOTES` | mapped | bio.notes, under its own heading before the import block |
+| `TABNAME` | setting | PCGen's own setup; reported only |
+| `EXPERIENCE` | mapped | bio.biography, one Label: value line |
+| `HANDED` | mapped | bio.biography, one Label: value line |
+| `SKINCOLOR` | mapped | bio.biography, one Label: value line |
+| `HAIRSTYLE` | mapped | bio.biography, one Label: value line |
+| `LOCATION` | mapped | bio.biography, one Label: value line |
+| `CITY` | mapped | bio.biography, one Label: value line |
+| `BIRTHDAY` | mapped | bio.biography, one Label: value line |
+| `BIRTHPLACE` | mapped | bio.biography, one Label: value line |
+| `PERSONALITYTRAIT1` | mapped | bio.biography, one Label: value line |
+| `PERSONALITYTRAIT2` | mapped | bio.biography, one Label: value line |
+| `SPEECHPATTERN` | mapped | bio.biography, one Label: value line |
+| `PHOBIAS` | mapped | bio.biography, one Label: value line |
+| `INTERESTS` | mapped | bio.biography, one Label: value line |
+| `CATCHPHRASE` | mapped | bio.biography, one Label: value line |
+| `REGION` | mapped | bio.biography, one Label: value line |
+| `NOTE` | mapped | bio.notes, under Note: and its name, before the import block; an empty note is skipped |
 | `TEMPLATESAPPLIED` | custom | a custom feat per template |
 | `TEMPLATE` | custom | a custom feat per template |
-| `DOMAIN` | custom | a custom feat per domain (the cleric's engine pick stays its default) |
+| `DOMAIN` | mapped | selectedChoices: its class's domain pick, in place of the default one; a domain the class cannot pick is a custom feat |
 | `KIT` | custom | a custom feat |
 | `MASTER` | custom | a custom feat |
 | `FOLLOWER` | custom | a custom feat |
@@ -159,6 +160,7 @@ catalog: `Starfinder` reads Starfinder records (`Catalog::for_game_mode`).
 | `IGNORECOST` | setting | PCGen's own setup; reported only |
 | `ALLOWDEBT` | setting | PCGen's own setup; reported only |
 | `AUTORESIZEGEAR` | setting | PCGen's own setup; reported only |
+| `AUTOSORTGEAR` | setting | PCGen's own setup; reported only |
 | `PORTRAIT` | setting | PCGen's own setup; reported only |
 | `PORTRAITTHUMBNAILRECT` | setting | PCGen's own setup; reported only |
 | `SUPPRESSBIOFIELDS` | setting | PCGen's own setup; reported only |

@@ -22346,7 +22346,8 @@ mod tests {
         let custom = load_character_custom_at_root(&root).unwrap();
         let items: Vec<&str> = custom.equipment.iter().map(|item| item.name.as_str()).collect();
         assert_eq!(items, ["CUSTOMEQM ~ Leather Dragonhide", "CUSTOMEQM ~ Shield Spiked", "CUSTOMEQM ~ Outfit Darkleaf"]);
-        assert!(custom.feats.iter().any(|feat| feat.name == "Biography"), "{:?}", custom.feats);
+        assert!(!custom.feats.iter().any(|feat| feat.name == "Biography"), "{:?}", custom.feats);
+        assert_eq!(bio.biography, "Experience: 0", "a short fact is a Biography line");
 
         // It loads, and the Custom tab can save what the importer wrote.
         let loaded = load_saved_character_at_root(&root).unwrap();

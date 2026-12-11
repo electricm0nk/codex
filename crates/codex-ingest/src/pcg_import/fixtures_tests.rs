@@ -349,10 +349,9 @@ fn pcg_import_fixtures_paladin_reads_what_the_file_says() {
     assert_eq!(file.bio.deity, "Abadar");
     assert_eq!(file.bio.player_name, "James");
     assert_eq!(file.bio.sex, "Male");
-    let languages = file.custom.feats.iter().find(|record| record.name == "Languages").expect("languages");
-    assert_eq!(languages.description, "Varisian, Common");
-    let biography = file.custom.feats.iter().find(|record| record.name == "Biography").expect("biography");
-    assert!(biography.description.starts_with("The Syrkov family"));
+    assert_eq!(file.bio.languages, ["Varisian", "Common"]);
+    assert!(file.bio.biography.starts_with("The Syrkov family"), "{}", file.bio.biography);
+    assert!(!file.custom.feats.iter().any(|record| record.name == "Languages" || record.name == "Biography"), "{:?}", file.custom.feats);
 
     // In no line of the file, and each one says so.
     let added: Vec<&str> = file.report.lines.iter().filter(|line| line.outcome == Outcome::Added).map(|line| line.to.as_str()).collect();
@@ -379,6 +378,35 @@ fn pcg_import_fixtures_cleric_hit_points_and_favored_class_bonus() {
     assert!(!file.custom.feats.iter().any(|record| record.name.contains("Bonus Hit Point") || record.name.contains("Bonus Skill Point")), "{:?}", file.custom.feats);
     assert!(!chosen.selected_feats.iter().any(|feat| feat.contains("weapon_focus") || feat == "Weapon Focus"), "{:?}", chosen.selected_feats);
     assert_eq!(engine_verdict(&character_input(&file)), Ok(()), "a character without Weapon Focus computes");
+}
+
+/// `pf_Cleric.pcg`'s two `DOMAIN` lines (Glory, Sun; `SOURCE:[TYPE:PCClass|NAME:Cleric|…]`): Glory,
+/// whose powers the engine computes, is the cleric's domain pick in place of the default one. The
+/// engine refuses Sun's powers (`class_feature.cleric.domain_powers.unsupported`), so Sun stays a
+/// custom feat, with a Notes line and a warning, and the character still computes.
+#[test]
+fn pcg_import_fixtures_a_clerics_domain_lines_are_its_domain_picks() {
+    let file = oracle_fixture("pf_Cleric.pcg");
+    let domains: Vec<&str> = file.character_input.chosen.selected_choices.iter().filter(|c| c.choice_set_id == "choice:cleric_domain").map(|c| c.selection_id.as_str()).collect();
+    assert_eq!(domains, ["domain:glory"]);
+    let custom: Vec<&str> = file.custom.feats.iter().map(|record| record.name.as_str()).filter(|name| ["Glory", "Sun"].contains(name)).collect();
+    assert_eq!(custom, ["Sun"]);
+    assert!(file.bio.notes.contains("- Sun (DOMAIN)"), "{}", file.bio.notes);
+    assert!(file.report.warnings.iter().any(|warning| warning.starts_with("Sun: the engine does not compute")), "{:?}", file.report.warnings);
+    assert_eq!(engine_verdict(&character_input(&file)), Ok(()));
+}
+
+/// A domain the package cannot link for the class stays a custom feat with a Notes line, and the
+/// class keeps its default pick.
+#[test]
+fn pcg_import_fixtures_a_domain_with_no_record_stays_a_custom_feat() {
+    let text = "PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Cleric|LEVEL:1\n\
+DOMAIN:Zzinvented|SOURCE:[TYPE:PCClass|NAME:Cleric|LEVEL:1]\n";
+    let file = convert(text, "inline.pcg", catalog()).unwrap();
+    let domains: Vec<&str> = file.character_input.chosen.selected_choices.iter().filter(|c| c.choice_set_id == "choice:cleric_domain").map(|c| c.selection_id.as_str()).collect();
+    assert_eq!(domains, ["domain:good"]);
+    assert!(file.custom.feats.iter().any(|record| record.name == "Zzinvented"), "{:?}", file.custom.feats);
+    assert!(file.bio.notes.contains("- Zzinvented (DOMAIN)"), "{}", file.bio.notes);
 }
 
 /// A larger bonus is several grants of at most 12 (`custom.json`'s limit), and a file that does not

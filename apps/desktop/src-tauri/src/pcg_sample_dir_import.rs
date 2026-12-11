@@ -267,6 +267,6 @@ fn a_drone_file_with_no_mechanic_to_take_it_is_listed_under_import_errors() {
     let _ = std::fs::remove_dir_all(&scratch);
     assert!(saved, "the master saves");
     assert_eq!(response.report.import_errors.len(), 1, "{:?}", response.report.import_errors);
-    assert!(response.report.import_errors[0].contains("sf_mechanic_drone.pcg") && response.report.import_errors[0].contains("holds no Drone"), "{:?}", response.report.import_errors);
+    assert!(response.report.import_errors[0].starts_with("Drone: the master holds no Drone"), "{:?}", response.report.import_errors);
     assert_eq!(import_error_lines(&notes), [format!("- {}", response.report.import_errors[0])], "the notes list the same line");
 }
