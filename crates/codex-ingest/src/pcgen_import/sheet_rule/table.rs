@@ -339,6 +339,8 @@ pub fn row_for_head(head: &str, value: &str) -> Option<&'static Row> {
             }
             return match sub_head {
                 "WEAPONPROF" => row("BONUS:WEAPONPROF=<name>"),
+                // A multiplier of the same spells-per-day number `SPELLCAST` adds to.
+                "SPELLCASTMULT" => row("BONUS:SPELLCAST"),
                 other => {
                     let owned = format!("BONUS:{other}");
                     ROWS.iter().find(|r| r.token_type == owned)

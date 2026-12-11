@@ -2126,7 +2126,12 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel",
+          "Special Ability ~ +3 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "13100"
+        ],
         "identity": "Celestial Armor",
         "intelligent_item": null,
         "is_modifier": false,
@@ -2146,8 +2151,8 @@
         "stat_effect": {
           "armor_check_penalty": -2,
           "armor_class_bonus": null,
-          "max_dex": null,
-          "spell_failure": null
+          "max_dex": 8,
+          "spell_failure": 15.0
         },
         "stated_bonuses": [],
         "states_base_damage": false,
@@ -65739,12 +65744,7 @@
         "stated_bonuses": [],
         "states_base_damage": false,
         "var_bonuses": [],
-        "weapon_enhancement": {
-          "damage_bonus": 2,
-          "natural_attack_only": false,
-          "tohit_bonus": 12,
-          "weapon_prof_scope": "Shortbow"
-        },
+        "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": 1.0,
         "wield_category": null
@@ -65783,12 +65783,7 @@
         "stated_bonuses": [],
         "states_base_damage": false,
         "var_bonuses": [],
-        "weapon_enhancement": {
-          "damage_bonus": null,
-          "natural_attack_only": false,
-          "tohit_bonus": 10,
-          "weapon_prof_scope": "Shortbow"
-        },
+        "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": 1.0,
         "wield_category": null
