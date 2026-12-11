@@ -1491,6 +1491,23 @@ pub(super) fn arcanist_base_spells_per_day(level: u8) -> [Option<i16>; 10] {
     }
 }
 
+/// ACG Arcanist Spells per Day (the slots, before the Intelligence bonus spells), as PCGen's
+/// `ArcanistCastLVL_n` states it with the bonus term taken out (`acg_abilities_class.lst:77`): a
+/// spell level opens at class level 1 (1st) or twice the spell level, with 2 slots, and gains 1 at
+/// each of the next two class levels. The 0 column is the cantrips prepared, cast at will. The
+/// Spells Prepared table is [`arcanist_base_spells_per_day`].
+pub(super) fn arcanist_spells_per_day(level: u8) -> [Option<i16>; 10] {
+    let mut row = arcanist_base_spells_per_day(level);
+    if row[0].is_none() {
+        return row;
+    }
+    for spell_level in 1..=9u8 {
+        let opens = if spell_level == 1 { 1 } else { 2 * spell_level };
+        row[usize::from(spell_level)] = (level >= opens).then(|| 2 + i16::from(level > opens) + i16::from(level > opens + 1));
+    }
+    row
+}
+
 /// Return the list of unmet conditions for this grounding's bounded
 /// prepared-spellbook posture. An empty list means the posture is fully
 /// supported: an Arcanist at a supported level, with at least one spell
@@ -1642,8 +1659,8 @@ pub(super) fn ground_arcanist_prepared_spellbook(
         ),
     });
 
-    let base_spells_per_day = arcanist_base_spells_per_day(level);
-    for (spell_level, base_count) in base_spells_per_day.iter().enumerate() {
+    let prepared_table = arcanist_base_spells_per_day(level);
+    for (spell_level, base_count) in arcanist_spells_per_day(level).iter().enumerate() {
         let Some(base_count) = base_count else {
             continue;
         };
@@ -1656,14 +1673,21 @@ pub(super) fn ground_arcanist_prepared_spellbook(
             id: format!("class_spell.acg.arcanist.base_spells_per_day.spell_level_{spell_level}"),
             value: *base_count,
             detail: format!(
-                // Provenance (ingest tokens, demoted out of the rendered sheet line -- SD-35 AT-35-E6-003-SWEEP):
-                //   BONUS:VAR formulas, hand-evaluated, and legacy.aonprd.com's own printed table
-                //   -- both agree
                 "Arcanist level {level} base spells per day at spell level {spell_level}: \
-                 {base_count}, read directly from the PF1 Advanced Class Guide Arcanist class \
-                 table's spells-prepared row (verified against the raw corpus)"
+                 {base_count}, from the PF1 Advanced Class Guide Arcanist Spells per Day table \
+                 (the 0 level: the cantrips prepared, cast at will)"
             ),
         });
+        if let Some(prepared) = prepared_table[usize::from(spell_level)] {
+            explanations.push(ComputationExplanation {
+                id: format!("class_spell.acg.arcanist.spells_prepared.spell_level_{spell_level}"),
+                value: prepared,
+                detail: format!(
+                    "Arcanist level {level} spells prepared at spell level {spell_level}: \
+                     {prepared}, from the PF1 Advanced Class Guide Arcanist Spells Prepared table"
+                ),
+            });
+        }
         explanations.push(ComputationExplanation {
             id: format!(
                 "class_spell.acg.arcanist.intelligence_bonus_spells_per_day.spell_level_{spell_level}"
