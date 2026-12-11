@@ -428,7 +428,7 @@ enum Form {
 /// Every engine row id of the row-id contract this gate reads, as
 /// `(id prefix, id suffix, PCGen field, what the tail names, form)`; `{}` in the field is the tail
 /// (a [`Tail::Spell`] row's field is the part's name). One table: a row is added here, not as an arm.
-const ENGINE_READS: [(&str, &str, &str, Tail, Form); 32] = [
+const ENGINE_READS: [(&str, &str, &str, Tail, Form); 33] = [
     ("skill.ranks.", "", "skill.{}.rank", Tail::Fold, Form::Number),
     ("skill.ability_modifier.", "", "skill.{}.abmod", Tail::Fold, Form::Number),
     ("skill.misc.", "", "skill.{}.misc", Tail::Fold, Form::Number),
@@ -441,6 +441,8 @@ const ENGINE_READS: [(&str, &str, &str, Tail, Form); 32] = [
     ("initiative.misc", "", "initiative.misc", Tail::Exact, Form::Number),
     ("initiative.bonus", "", "initiative.bonus", Tail::Exact, Form::Number),
     ("class_chassis.character_level", "", "level", Tail::Exact, Form::Number),
+    // `speed.land` is PCGen's `move.walk` ([`ENGINE_ROWS`]); `move.land` is no PCGen field.
+    ("speed.", "", "move.{}", Tail::Fold, Form::Number),
     ("defense.spell_resistance", "", "sr", Tail::Exact, Form::Number),
     ("defense.armor_check_penalty", "", "armor_check", Tail::Exact, Form::Number),
     ("defense.max_dex_bonus", "", "max_dex", Tail::Exact, Form::Number),
@@ -1125,6 +1127,14 @@ fn pcg_import_parity_desktop_reads_an_innate_at_will_spell_as_pcgen_prints_it() 
     let field = |key: &str| view.get(key).map_or("absent", String::as_str);
     assert_eq!([field("spell.innate.0.bless.casterlevel"), field("spell.racial.0.bless.casterlevel")], ["30"; 2]);
     assert_eq!([field("spell.innate.0.bless.times"), field("spell.innate.0.bless.timeunit")], ["At Will", "Day"]);
+}
+
+/// A movement mode the engine holds besides the land speed (`speed.swim`, `speed.fly`) is PCGen's
+/// `move.<mode>` line.
+#[test]
+fn pcg_import_parity_desktop_reads_each_movement_mode() {
+    let view = read(&[row("speed.swim", 60, "x"), row("speed.fly", 250, "x")], &[]);
+    assert_eq!([view.get("move.swim").map(String::as_str), view.get("move.fly").map(String::as_str)], [Some("60"), Some("250")]);
 }
 
 /// A partial caster's caster level (Paladin, Ranger) is its chassis's `partial_caster.effective_caster_level`
