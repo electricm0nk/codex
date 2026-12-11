@@ -1136,12 +1136,17 @@ pub(crate) mod tests {
     use super::*;
     use crate::character_hub::{load_saved_character_at_root, seed_default_characters_at};
 
-    /// The AC row, the printed AC and the seven parts, after asserting `10 + Σ parts` is both.
+    /// The AC row, the printed AC and the parts, after asserting `10 + Σ parts` is both. The base
+    /// row is the 10 itself, not a part.
     fn armor_class_parts_custom_hold(case: &str, sheet: &LoadSavedCharacterResponse) -> (i16, Vec<(String, i16)>) {
         let row = sheet.explanations.iter().find(|row| row.id == "defense.baseline_armor_class").expect("the AC row").value;
         let printed = sheet.snapshot.as_ref().expect("a snapshot").baseline_armor_class;
-        let parts: Vec<(String, i16)> =
-            sheet.explanations.iter().filter(|row| row.id.starts_with("defense.armor_class.")).map(|row| (row.id.clone(), row.value)).collect();
+        let parts: Vec<(String, i16)> = sheet
+            .explanations
+            .iter()
+            .filter(|row| row.id.starts_with("defense.armor_class.") && row.id != codex::rules_core::pilot_compute::ARMOR_CLASS_BASE_ROW_ID)
+            .map(|row| (row.id.clone(), row.value))
+            .collect();
         let total = 10 + parts.iter().map(|(_, value)| value).sum::<i16>();
         assert_eq!((row, total), (printed, printed), "{case}: the AC row and 10 + {parts:?} are the printed AC");
         (printed, parts)
