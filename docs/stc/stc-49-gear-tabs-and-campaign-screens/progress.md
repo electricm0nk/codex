@@ -1,0 +1,31 @@
+---
+title: STC-49 — progress
+artifact_type: progress
+bundle_id: STC-49
+date: 2026-12-10
+status: authored, not launched
+---
+
+# STC-49 — progress
+
+Card state lives in YouTrack (`youtrack.md`). This file holds the log, the operator's replies and the blockers.
+
+## Operator replies
+- 2026-12-09 and 2026-12-10, Todd: the rulings on the 14 intake cards (CODEX-39 to CODEX-52); copied into
+  `decisions.md`.
+- 2026-12-10, Todd: generate the package; create the YouTrack cards and reference them; the run moves cards to
+  In Progress and Done; the cards are on a board Todd can see. (Not a go.)
+- **Go:** not given yet.
+
+## Status matrix
+Not launched. 26 work cards, all `Open`, on the board `Codex STC-49`. Check: YouTrack search
+`subtask of: CODEX-53 State: -Open` returns nothing.
+
+## Cycle log
+(empty)
+
+## DISCOVERED
+(empty; each entry carries its YouTrack ID)
+
+## Open blockers
+(none)
