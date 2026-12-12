@@ -50,7 +50,7 @@ use crate::rules_core::pilot_compute::{
     WEAPON_FOCUS_LONGSWORD_SELECTION,
     WEAPON_NONPROFICIENCY_ATTACK_PENALTY, WIZARD_CLASS_ID,
 };
-use crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::worn_item_ranged_attack_term;
+use crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{worn_item_attack_terms, worn_item_ranged_attack_term};
 use crate::rules_core::rules_catalog::crb::spell_list::Pf1SchoolId;
 use crate::rules_core::rules_catalog::RuleSetId;
 use crate::rules_core::source_content::SourcePackageContent;
@@ -826,7 +826,7 @@ pub fn corpus_weapon_attack_rows(
         .cloned()
         .collect();
     let size = character_size(input).map_or(0, |size| size.armor_class_size_modifier());
-    let (worn_ranged, worn_ranged_words) = worn_item_ranged_attack_term(input);
+    let worn_terms = worn_item_attack_terms(input);
     let mut rows: Vec<ComputationExplanation> = Vec::new();
     // One line per copy in hand, each read with its own selection's modifiers (a keen copy);
     // a kind's n-th further copy is `<slug>.<n>`.
@@ -875,8 +875,12 @@ pub fn corpus_weapon_attack_rows(
             Some(true) => (0, ""),
             None => (0, " Whether this character is proficient with it is not known, so no penalty is applied."),
         };
-        let ranged = if weapon.as_ref().is_some_and(|weapon| !weapon.is_melee) { worn_ranged } else { 0 };
-        let ranged_term = if ranged == 0 { String::new() } else { format!(" + worn items on ranged attacks ({ranged:+}: {worn_ranged_words})") };
+        // What worn items add to every ranged attack, and to attacks with this weapon by name.
+        let is_ranged = weapon.as_ref().is_some_and(|weapon| !weapon.is_melee);
+        let names = [key, weapon.as_ref().map_or("", |weapon| weapon.key), weapon.as_ref().and_then(|weapon| weapon.proficiency_name).unwrap_or_default()];
+        let (ranged, worn_words) = worn_terms.for_weapon(&names, is_ranged);
+        let on = if is_ranged { "ranged attacks" } else { "attacks with it" };
+        let ranged_term = if ranged == 0 { String::new() } else { format!(" + worn items on {on} ({ranged:+}: {worn_words})") };
         let value = base.base_attack_bonus + ability + focus + penalty + size + training + ranged;
         rows.push(ComputationExplanation {
             id,
@@ -1933,6 +1937,10 @@ mod worn_ranged_attack_tests {
     use std::path::Path;
 
     fn rows(bracers: ActiveState) -> BTreeMap<String, i16> {
+        rows_with(&["Longbow (Base)", "Dagger (Base)", "Dagger (Adamantine)", "Longsword (Base)"], &[("item:bracers_of_falcon_s_aim", bracers)])
+    }
+
+    fn rows_with(weapons: &[&str], worn: &[(&str, ActiveState)]) -> BTreeMap<String, i16> {
         let mut input = load_character_input_fixture(
             "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:11\n\
              ability=strength:12\nability=dexterity:16\nability=constitution:14\nability=intelligence:10\n\
@@ -1946,11 +1954,8 @@ mod worn_ranged_attack_tests {
             active_state: state,
             applied_modifiers: Vec::new(),
         };
-        input.chosen.equipment_selections = ["Longbow (Base)", "Dagger (Base)", "Dagger (Adamantine)", "Longsword (Base)"]
-            .into_iter()
-            .map(|item| held(item, ActiveState::EquippedActive))
-            .chain(std::iter::once(held("item:bracers_of_falcon_s_aim", bracers)))
-            .collect();
+        input.chosen.equipment_selections =
+            weapons.iter().map(|item| held(item, ActiveState::EquippedActive)).chain(worn.iter().map(|(item, state)| held(item, *state))).collect();
         let base = compute_pilot_base_chassis(&input);
         let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
         let mut rows = per_weapon_combat_rows(&base, &input);
@@ -1982,6 +1987,25 @@ mod worn_ranged_attack_tests {
             "combat.weapon_attack_bonus.longsword",
         ] {
             assert_eq!(moved(id), 0, "{id}");
+        }
+    }
+
+    /// Greater Bracers of Archery (CRB): +2 competence on attack rolls with a longbow or shortbow
+    /// the wearer is proficient with, a composite one too; no other line moves. Worn beside the
+    /// Falcon's Aim bracers, one competence bonus counts: the higher, +2.
+    #[test]
+    fn worn_greater_bracers_of_archery_add_two_to_each_bow_line_only() {
+        let weapons = ["Longbow (Base)", "Longbow (Composite)", "Shortbow (Base)", "Crossbow (Light)", "Dagger (Base)"];
+        let plain = rows_with(&weapons, &[]);
+        let archer = rows_with(&weapons, &[("Bracers of Archery (Greater)", ActiveState::EquippedActive)]);
+        let both = rows_with(&weapons, &[("Bracers of Archery (Greater)", ActiveState::EquippedActive), ("item:bracers_of_falcon_s_aim", ActiveState::EquippedActive)]);
+        let moved = |rows: &BTreeMap<String, i16>, id: &str| rows.get(id).zip(plain.get(id)).map(|(after, before)| after - before).unwrap_or_else(|| panic!("no {id} row"));
+        for id in ["combat.weapon_attack_bonus.longbow", "combat.weapon_attack_bonus.longbowcomposite", "combat.weapon_attack_bonus.shortbow", "combat.weapon_iterative_attack.longbow.2"] {
+            assert_eq!(moved(&archer, id), 2, "{id}");
+            assert_eq!(moved(&both, id), 2, "{id}: one competence bonus");
+        }
+        for id in ["combat.weapon_attack_bonus.crossbowlight", "combat.weapon_attack_bonus.dagger", "combat.weapon_attack_bonus.daggerthrown", "combat.baseline_ranged_attack_bonus"] {
+            assert_eq!(moved(&archer, id), 0, "{id}");
         }
     }
 }

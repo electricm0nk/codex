@@ -2949,7 +2949,7 @@ pub(super) fn ground_per_weapon_combat_totals(
 
     // One line per copy in hand; a kind's n-th further copy is `<slug>.<n>`.
     let mut grounded: Vec<&str> = Vec::new();
-    let (worn_ranged, worn_ranged_words) = feat_skill_bonus_sheet_rules::worn_item_ranged_attack_term(input);
+    let worn_terms = feat_skill_bonus_sheet_rules::worn_item_attack_terms(input);
 
     for selection in &input.chosen.equipment_selections {
         if selection.active_state != ActiveState::EquippedActive {
@@ -3092,9 +3092,11 @@ pub(super) fn ground_per_weapon_combat_totals(
         };
         let proficiency_detail = format!("{proficiency_detail}{}", full_verdict.printed_detail());
 
-        let ranged_bonus = if weapon.is_melee { 0 } else { worn_ranged };
+        // What worn items add to every ranged attack, and to attacks with this weapon by name.
+        let (ranged_bonus, worn_words) = worn_terms.for_weapon(&[weapon.key, weapon.proficiency_name.unwrap_or_default()], !weapon.is_melee);
         if ranged_bonus != 0 {
-            training_term.push_str(&format!(" + worn items on ranged attacks ({ranged_bonus:+}: {worn_ranged_words})"));
+            let on = if weapon.is_melee { "attacks with it" } else { "ranged attacks" };
+            training_term.push_str(&format!(" + worn items on {on} ({ranged_bonus:+}: {worn_words})"));
         }
         let attack_total = base_attack_bonus
             + attack_ability_modifier

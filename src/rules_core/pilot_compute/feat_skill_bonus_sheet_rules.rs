@@ -133,6 +133,13 @@ fn is_item_granted_ability(package: &SheetRulePackage, line: &SheetLine) -> bool
 /// attacks, folded by bonus type. Returns the total and each line as `<label> <+n>`.
 // shortcut: an `Attack` line here reaches the ranged lines only; melee totals do not read it yet. Fold it there too once a melee consumer exists.
 pub fn worn_item_ranged_attack_bonus(package: &SheetRulePackage, lines: &[SheetLine]) -> (i32, Vec<String>) {
+    let contributions = worn_item_ranged_attack_lines(package, lines);
+    let of: Vec<&FeatSkillContribution> = contributions.iter().collect();
+    (fold(&of), contributions.iter().map(|c| format!("{} {:+}", c.label, c.value)).collect())
+}
+
+/// The lines [`worn_item_ranged_attack_bonus`] folds, unfolded.
+fn worn_item_ranged_attack_lines(package: &SheetRulePackage, lines: &[SheetLine]) -> Vec<FeatSkillContribution> {
     let mut contributions = Vec::new();
     for line in lines.iter().filter(|line| line.condition.is_none() && is_item_granted_ability(package, line)) {
         let Some(rule) = package.rule(&line.id) else { continue };
@@ -148,8 +155,7 @@ pub fn worn_item_ranged_attack_bonus(package: &SheetRulePackage, lines: &[SheetL
             });
         }
     }
-    let of: Vec<&FeatSkillContribution> = contributions.iter().collect();
-    (fold(&of), contributions.iter().map(|c| format!("{} {:+}", c.label, c.value)).collect())
+    contributions
 }
 
 /// [`worn_item_ranged_attack_bonus`] for a character, over the live rule package: the rules the
@@ -157,21 +163,78 @@ pub fn worn_item_ranged_attack_bonus(package: &SheetRulePackage, lines: &[SheetL
 /// line reads it: the ranged baseline, each ranged weapon's line and each thrown line. `(0, "")`
 /// when no worn item grants a rule, or no package loads.
 pub fn worn_item_ranged_attack_term(input: &crate::rules_core::character_input::CharacterInput) -> (i16, String) {
+    worn_item_attack_terms(input).for_weapon(&[], true)
+}
+
+/// What worn items add to attack rolls, rendered once per character: the lines the abilities they
+/// grant state on every or every ranged attack ([`worn_item_ranged_attack_bonus`]), and a worn
+/// record's own lines on attacks with a weapon it names (Greater Bracers of Archery: +2 competence
+/// with a longbow or shortbow). [`WornAttackTerms::for_weapon`] folds the ones a weapon takes.
+#[derive(Debug, Clone, Default)]
+pub struct WornAttackTerms {
+    ranged: Vec<FeatSkillContribution>,
+    named: Vec<(String, FeatSkillContribution)>,
+}
+
+impl WornAttackTerms {
+    /// The term one weapon line takes: the named lines that name the weapon (`names`: its key and
+    /// the weapon its proficiency names, so a longbow's line covers the composite longbow), and the
+    /// every-ranged-attack lines when `ranged`; one bonus type counts once (the higher). Returns
+    /// the value and each line as `<label> <+n>`.
+    pub fn for_weapon(&self, names: &[&str], ranged: bool) -> (i16, String) {
+        use super::feat_pillar_and_pool_aggregation::normalize_weapon_identity;
+        let wanted: Vec<String> = names.iter().map(|name| normalize_weapon_identity(name)).collect();
+        let named = self.named.iter().filter(|(weapon, _)| wanted.contains(&normalize_weapon_identity(weapon))).map(|(_, c)| c);
+        let ranged_lines = self.ranged.iter().filter(|_| ranged);
+        let of: Vec<&FeatSkillContribution> = ranged_lines.chain(named).collect();
+        let words: Vec<String> = of.iter().map(|c| format!("{} {:+}", c.label, c.value)).collect();
+        (i16::try_from(fold(&of)).unwrap_or(0), words.join(", "))
+    }
+}
+
+/// [`WornAttackTerms`] for a character, over the live rule package. Empty when no worn item grants
+/// a rule or states a weapon line of its own (`#weapon0`), or no package loads.
+pub fn worn_item_attack_terms(input: &crate::rules_core::character_input::CharacterInput) -> WornAttackTerms {
     use crate::rules_core::character_input::ActiveState;
     use crate::rules_core::sheet_rule::{render_sheet, slug, CharacterFacts, HeldSeed};
-    let Some(package) = crate::rules_core::corpus_loader::live_sheet_rules() else { return (0, String::new()) };
+    let Some(package) = crate::rules_core::corpus_loader::live_sheet_rules() else { return WornAttackTerms::default() };
     let mut worn = input.clone();
     worn.chosen.equipment_selections.retain(|selection| selection.active_state == ActiveState::EquippedActive);
-    let grants = worn.chosen.equipment_selections.iter().any(|selection| {
-        let key = selection.item_id.strip_prefix("item:").unwrap_or(&selection.item_id);
-        package.find("equipment", &slug(key)).is_some_and(|id| !package.granted_from(id).is_empty())
-    });
-    if !grants {
-        return (0, String::new());
+    let records: Vec<&str> = worn
+        .chosen
+        .equipment_selections
+        .iter()
+        .filter_map(|selection| package.find("equipment", &slug(selection.item_id.strip_prefix("item:").unwrap_or(&selection.item_id))).map(String::as_str))
+        .collect();
+    let states_weapon_lines = |id: &str| package.rule(&format!("{id}#weapon0")).is_some();
+    if !records.iter().any(|id| !package.granted_from(id).is_empty() || states_weapon_lines(id)) {
+        return WornAttackTerms::default();
     }
-    let lines = render_sheet(package, &HeldSeed::from_record(&worn), &CharacterFacts::from_record(&worn));
-    let (value, words) = worn_item_ranged_attack_bonus(package, &lines);
-    (i16::try_from(value).unwrap_or(0), words.join(", "))
+    // A named weapon line gates on proficiency with that weapon; the character record carries none,
+    // so the facts take the engine's own verdict for each weapon a worn record names.
+    let mut facts = CharacterFacts::from_record(&worn);
+    for id in &records {
+        for rule in (0..).map_while(|n| package.rule(&format!("{id}#weapon{n}"))) {
+            let Some(BonusTarget::WeaponAttack(WeaponRef::Named(weapon)) | BonusTarget::Damage(WeaponRef::Named(weapon))) = &rule.target else { continue };
+            let proficient = super::feat_pillar_and_pool_aggregation::equipped_weapon_stat_block(weapon)
+                .and_then(|entry| super::feat_pillar_and_pool_aggregation::character_is_proficient_with(input, entry));
+            if proficient == Some(true) {
+                facts.proficiencies.insert(weapon.clone());
+            }
+        }
+    }
+    let lines = render_sheet(package, &HeldSeed::from_record(&worn), &facts);
+    let mut terms = WornAttackTerms { ranged: worn_item_ranged_attack_lines(package, &lines), named: Vec::new() };
+    for line in lines.iter().filter(|line| line.condition.is_none()) {
+        let Some(rule) = package.rule(&line.id) else { continue };
+        let SheetLineValue::Resolved(value) = line.value else { continue };
+        let Some(BonusTarget::WeaponAttack(WeaponRef::Named(weapon))) = &rule.target else { continue };
+        if records.contains(&line.id.split('#').next().unwrap_or(&line.id)) {
+            let bonus_type = rule.bonus_type.as_ref().map(|t| t.name.clone());
+            terms.named.push((weapon.clone(), FeatSkillContribution { skill: "attack".to_owned(), group: false, value, rule_id: line.id.clone(), label: line.label.clone(), bonus_type }));
+        }
+    }
+    terms
 }
 
 /// The skill-bonus fold over the `lines` the filter keeps.
