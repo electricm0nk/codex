@@ -2169,7 +2169,22 @@ pub fn equipment_price_gp(
             }
         }
     }
+    // A kit whose data states `COST:0` sells for the price its own text prints ("Price 995 gp"):
+    // the book prices the bundle as one, and its parts are not on the row.
+    if total <= 0.0 && types.iter().any(|word| word == "KIT")
+        && let Some(printed) = first("DESC").and_then(printed_price_gp)
+    {
+        return Ok(printed);
+    }
     Ok(total)
+}
+
+/// The price a record's text prints as "Price <N> gp" (`1,665`, `999.6`), if any.
+fn printed_price_gp(text: &str) -> Option<f64> {
+    let (_, after) = text.split_once("Price ")?;
+    let number: String = after.chars().take_while(|c| c.is_ascii_digit() || *c == ',' || *c == '.').collect();
+    let number = number.trim_end_matches(['.', ',']);
+    after[number.len()..].trim_start().starts_with("gp").then(|| number.replace(',', "").parse().ok()).flatten()
 }
 
 /// One cost formula over `vars` (`%NAME` and `NAME` both read `vars["NAME"]`), in `f64`.
@@ -2825,6 +2840,19 @@ mod price_tests {
         // Astral Armor (Ultimate Psionics): COST:-150 beside the masterwork eqmod's +150.
         let own = [("TYPE", "Armor.Medium.Suit"), ("COST", "-150"), ("EQMOD", "Special Quality ~ Masterwork ~ Armor")];
         assert_eq!(price(&own, None), Ok(0.0));
+    }
+
+    /// A kit stated at `COST:0` whose text prints its price takes it ("Price 1,665 gp",
+    /// "Price 999.6 gp."); a kit with no printed price, and an item that is not a kit, stay at 0.
+    #[test]
+    fn equipment_price_a_kit_at_zero_takes_the_price_its_text_prints() {
+        let kit = |desc: &str| price(&[("TYPE", "Kit"), ("COST", "0"), ("DESC", desc)], None);
+        assert_eq!(kit("Contents: a lantern. Price 1,665 gp. Weight 20 lbs."), Ok(1665.0));
+        assert_eq!(kit("A pack. Price 999.6 gp. Weight approx 67 lbs."), Ok(999.6));
+        assert_eq!(kit("Price 995 gp"), Ok(995.0));
+        assert_eq!(kit("Provides details on a region. Price varies."), Ok(0.0));
+        assert_eq!(price(&[("TYPE", "Goods.Tools.Book"), ("COST", "0"), ("DESC", "Price 5 gp.")], None), Ok(0.0));
+        assert_eq!(price(&[("TYPE", "Kit"), ("COST", "12"), ("DESC", "Price 5 gp.")], None), Ok(12.0));
     }
 
     #[test]

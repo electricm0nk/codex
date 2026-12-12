@@ -1795,10 +1795,13 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         // labels resolves exactly as before.
         let principal_label = if lines.len() > 1 { lines[0].label.clone() } else { label.clone() };
         lines.insert(0, Line { seq: None, suffix: None, label: principal_label, value: SheetValue::Text, also: Vec::new(), target: None, bonus_type: None, applies: Applies::Always, prose: Vec::new() });
-    } else if record.kind == "equipment" && lines[0].suffix.as_deref().is_some_and(|s| s.starts_with("spell")) {
-        // An item's principal is the item: a spell it casts keeps its own `#spell<n>_<spell>` line
-        // and the spell's name, which the principal (labelled with the item) would lose.
-        lines.insert(0, Line { seq: None, suffix: None, label: label.clone(), value: SheetValue::Text, also: Vec::new(), target: None, bonus_type: None, applies: Applies::Always, prose: Vec::new() });
+    } else if lines[0].suffix.as_deref().is_some_and(|s| s.starts_with("spell")) {
+        // A record's principal is the record (an item, a class feature, a racial trait): a spell
+        // it casts keeps its own `#spell<n>_<spell>` line and the spell's name, which the
+        // principal (labelled with the record) would lose. An item is held whoever wears it; any
+        // other record keeps the gate the folded line gave it, so it is held exactly as before.
+        let applies = if record.kind == "equipment" { Applies::Always } else { lines[0].applies.clone() };
+        lines.insert(0, Line { seq: None, suffix: None, label: label.clone(), value: SheetValue::Text, also: Vec::new(), target: None, bonus_type: None, applies, prose: Vec::new() });
     }
     // SD-36 Epic E CONV-02: a single-line record's one line IS the record -- the assembled
     // (OUTPUTNAME/PI-aware) `label` above is always right for it, and must never be second-
@@ -4364,6 +4367,27 @@ mod token_lowering_tests {
         let spell = c.rules.iter().find(|r| r.id == "book:equipment:ring#spell0_feather_fall").unwrap_or_else(|| panic!("{:?}", c.rules.iter().map(|r| &r.id).collect::<Vec<_>>()));
         assert_eq!(spell.label, "Feather Fall");
         assert_eq!(spell.also, vec![(ValueRole::CasterLevel, SheetValue::Number(Expr::Const(1)))]);
+    }
+
+    /// A class feature that is one spell-like ability (the paladin's `SPELLS:Class|TIMES=ATWILL|
+    /// CASTERLEVEL=...|Detect Evil,11+WIS`, `cr_abilities_class.lst`) keeps the spell on its own
+    /// `#spell0_detect_evil` line with its caster level and DC, as an item does; the principal is
+    /// the feature and carries no caster level. A gated spell keeps its gate on the principal too,
+    /// so the feature is held when it was before.
+    #[test]
+    fn a_class_feature_with_one_spell_keeps_the_spell_on_its_own_line() {
+        let index = index_of(vec![of_kind(record("book:class_feature:detect", "Detect Evil", "", "SpecialQuality"), "class_feature")]);
+        let c = convert(&empty_tree(), &index, "book:class_feature:detect", vec![row(&[("SPELLS", "Class|TIMES=ATWILL|CASTERLEVEL=2|Detect Evil,11+WIS")], ClosureRowKind::Base, None)]);
+        assert_eq!(c.rules[0].id, "book:class_feature:detect");
+        assert!(c.rules[0].also.is_empty(), "the principal is the feature: {:?}", c.rules[0].also);
+        let spell = c.rules.iter().find(|r| r.id == "book:class_feature:detect#spell0_detect_evil").unwrap_or_else(|| panic!("{:?}", c.rules.iter().map(|r| &r.id).collect::<Vec<_>>()));
+        assert_eq!(spell.label, "Detect Evil");
+        assert!(spell.also.iter().any(|(role, v)| *role == ValueRole::CasterLevel && *v == SheetValue::Number(Expr::Const(2))), "{:?}", spell.also);
+        assert!(spell.also.iter().any(|(role, _)| *role == ValueRole::SaveDc), "{:?}", spell.also);
+
+        let gated = convert(&empty_tree(), &index, "book:class_feature:detect", vec![row(&[("SPELLS", "Class|TIMES=ATWILL|CASTERLEVEL=2|Detect Evil|PREALIGN:LG")], ClosureRowKind::Base, None)]);
+        assert_ne!(gated.rules[0].applies, Applies::Always, "{:?}", gated.rules[0]);
+        assert_eq!(gated.rules[0].applies, gated.rules[1].applies);
     }
 
     /// `BONUS:SPELLCASTMULT|TYPE=Arcane;LEVEL=1|2` (Ring of Wizardry I, `cr_equip_magic_items.lst:414`):

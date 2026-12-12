@@ -653,10 +653,25 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
             at_least(n, of)
         }
         // Situational rows (C9): the words come from a per-type template, never the token body.
+        // The gate holds only for a character with armour of that type among their gear (an armour
+        // record carries `ArmorProf<Light|Medium|Heavy>`; a heavy shield carries `Heavy` too, so
+        // the bare weight word is read as the armour tag), and prints that it must be worn.
+        // shortcut: gear carried but not worn opens the gate; a worn-armour fact would close it.
         "PREARMORTYPE" => {
-            let (_, items) = count_prefix(body);
-            let kinds: Vec<String> = items.iter().map(|i| i.trim_start_matches("TYPE.").trim_start_matches("TYPE=").to_ascii_lowercase()).collect();
-            situational(&format!("while wearing {} armor", kinds.join(" or ")))
+            let (n, items) = count_prefix(body);
+            let tags: Vec<String> = items
+                .iter()
+                .map(|i| {
+                    let tag = i.trim_start_matches("TYPE.").trim_start_matches("TYPE=").trim_end_matches(']');
+                    if ["Light", "Medium", "Heavy"].iter().any(|w| w.eq_ignore_ascii_case(tag)) { format!("ArmorProf{tag}") } else { tag.to_string() }
+                })
+                .collect();
+            let words: Vec<String> = tags
+                .iter()
+                .map(|t| t.strip_prefix("ArmorProf").unwrap_or(t).replace('_', " ").to_ascii_lowercase().trim_end_matches(" armor").to_string())
+                .collect();
+            let of: Vec<Applies> = tags.into_iter().map(|tag| holds(Holdable::RuleTag { pool: String::new(), tag })).collect();
+            Applies::All(vec![at_least(n, of), situational(&format!("while wearing {} armor", words.join(" or ")))])
         }
         "PREEQUIP" | "PREEQUIPPRIMARY" | "PREEQUIPSECONDARY" | "PREEQUIPBOTH" | "PREEQUIPTWOWEAPON" => {
             let (_, items) = count_prefix(body);
@@ -1057,5 +1072,31 @@ mod tests {
         assert!(applies_as_01(&g).is_some());
         let h = Applies::Holds { what: Holdable::Rule("a:b:c".into()), count: 1 };
         assert!(applies_as_01(&h).is_none());
+    }
+
+    /// `PREARMORTYPE:1,TYPE.ArmorProfHeavy` (the default record's grant of the armour gauntlet,
+    /// `cr_abilities_class.lst`) holds only for a character with heavy armour among their gear,
+    /// and prints "while wearing heavy armor". A bare weight word reads as the armour tag, since a
+    /// heavy shield is tagged `Heavy` too.
+    #[test]
+    fn an_armour_type_gate_asks_for_armour_of_that_type() {
+        let tree = tree_with_parent(&[]);
+        let index = CorpusIndex::default();
+        let record = minimal_record("book:class_feature:default");
+        let closure = Closure::default();
+        let mut ctx = RecordCtx::new(&tree, &index, &record, &closure);
+        let heavy = |tag: &str| Applies::Holds { what: Holdable::RuleTag { pool: String::new(), tag: tag.into() }, count: 1 };
+        for token in ["PREARMORTYPE:1,TYPE.ArmorProfHeavy", "PREARMORTYPE:1,TYPE.Heavy"] {
+            let gate = convert_pre_token(&mut ctx, token).expect(token);
+            assert_eq!(gate, Applies::All(vec![heavy("ArmorProfHeavy"), Applies::Situational { text: "while wearing heavy armor".into() }]), "{token}");
+        }
+        let either = convert_pre_token(&mut ctx, "PREARMORTYPE:1,TYPE.Medium,TYPE.Heavy").unwrap();
+        assert_eq!(
+            either,
+            Applies::All(vec![
+                Applies::AtLeast { n: 1, of: vec![heavy("ArmorProfMedium"), heavy("ArmorProfHeavy")] },
+                Applies::Situational { text: "while wearing medium or heavy armor".into() },
+            ])
+        );
     }
 }
