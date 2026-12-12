@@ -2169,10 +2169,11 @@ pub fn equipment_price_gp(
             }
         }
     }
-    // A kit whose data states `COST:0` sells for the price its own text prints ("Price 995 gp"):
+    // A kit whose data states `COST:0` sells for the price its own text prints ("Price 995 gp",
+    // a special property or its description):
     // the book prices the bundle as one, and its parts are not on the row.
     if total <= 0.0 && types.iter().any(|word| word == "KIT")
-        && let Some(printed) = first("DESC").and_then(printed_price_gp)
+        && let Some(printed) = ["SPROP", "DESC"].into_iter().find_map(|key| first(key).and_then(printed_price_gp))
     {
         return Ok(printed);
     }
@@ -2850,6 +2851,8 @@ mod price_tests {
         assert_eq!(kit("Contents: a lantern. Price 1,665 gp. Weight 20 lbs."), Ok(1665.0));
         assert_eq!(kit("A pack. Price 999.6 gp. Weight approx 67 lbs."), Ok(999.6));
         assert_eq!(kit("Price 995 gp"), Ok(995.0));
+        // The data row prints it as a special property.
+        assert_eq!(price(&[("TYPE", "Kit"), ("COST", "0"), ("WT", "0"), ("SPROP", "Price 999.6 gp. Weight approx 67 lbs.")], None), Ok(999.6));
         assert_eq!(kit("Provides details on a region. Price varies."), Ok(0.0));
         assert_eq!(price(&[("TYPE", "Goods.Tools.Book"), ("COST", "0"), ("DESC", "Price 5 gp.")], None), Ok(0.0));
         assert_eq!(price(&[("TYPE", "Kit"), ("COST", "12"), ("DESC", "Price 5 gp.")], None), Ok(12.0));
