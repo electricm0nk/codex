@@ -3247,7 +3247,7 @@ mod evaluate_tests {
     /// The racial SLA rule: `10 + spell level + Charisma modifier` prints as one DC. On the real
     /// APG Ill Omen record (spell level 1, folded to `Const(1)` by the converter) at Charisma 14
     /// that is `DC 13`; on the design's own shape (`SpellLevel` as a leaf) at spell level 3 it
-    /// is `Resolved(15)`.
+    /// is `Resolved(15)`. The trait's spell is its own `#spell` line; the trait line is text.
     #[test]
     fn racial_sla_save_dc_evaluates_to_one_final_number() {
         let package = package();
@@ -3255,7 +3255,11 @@ mod evaluate_tests {
         facts.ability_mods[ability_index(Ability::Cha)] = 2; // Charisma 14
         let held = HeldSet::default();
 
-        let rule = package.rule("advanced_players_guide:race_trait:racial_sla_ill_omen").expect("the APG Ill Omen SLA converted");
+        let trait_rule = package.rule("advanced_players_guide:race_trait:racial_sla_ill_omen").expect("the APG Ill Omen trait converted");
+        assert!(matches!(trait_rule.value, SheetValue::Text), "the trait line is text: {:?}", trait_rule.value);
+        let rule = package
+            .rule("advanced_players_guide:race_trait:racial_sla_ill_omen#spell0_ill_omen")
+            .expect("the APG Ill Omen SLA converted as the trait's spell line");
         let line = evaluate(rule, &held, package, &facts, EvalContext::default());
         assert_eq!(line.kind, "race_trait");
         assert_eq!(line.label, "Ill Omen");

@@ -1248,7 +1248,9 @@ mod tests {
                 // at the end, same placement as the block above.
                 "inner_sea_races",
                 "mythic_adventures",
-                "ultimate_magic_wordsofpower"
+                "ultimate_magic_wordsofpower",
+                "adventurers_armory_2",
+                "melee_tactics_toolbox"
             ]
         );
     }
