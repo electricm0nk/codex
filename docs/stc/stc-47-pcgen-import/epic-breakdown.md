@@ -600,23 +600,22 @@ quotes an element id. E1.6 saw 8 of 38 not saved and 34 claim-blocking lines, at
 again here). If most lines quote no id, a loop that matches the message cannot meet the acceptance. The plan
 returns that before any code.
 **New test** (DoD row 2): `every_committed_character_imports_with_no_import_errors`, over the 62 builds. Its
-`STILL_REFUSED` list holds the two files refused today, `pf_goldielocks` and `sf_mechanic_drone`
+test holds no list of refused files: it fails when any committed character is refused
 (`awk -F'\t' 'FNR>1 && $4 ~ /^refused/{print $1}' tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv`
-prints those two). E4.13l1 and E4.13l2 each strike their line. The last one removes the list and the word: DoD row
-2's grep counts every line in `src` that holds `STILL_REFUSED`. The card adds the UI smoke row
-`import-errors-section`.
+prints nothing). DoD row 2's grep counts every line in `src` that holds `STILL_REFUSED` and prints 0. The card adds the
+UI smoke row `import-errors-section`.
 **Lead default (D-14).** Scout Q1, a cap is over and no element is named: (a) the last pick in the file's order
 goes, and its Import Errors line names it. Used only if the measure step finds such lines. Scout Q2 is answered by
 the ruling of 2026-12-06, "Make both work" (`decisions.md §1.6`): no exception is stated.
 **Acceptance:** the committed Skald fixture (`tests/fixtures/pcg_characters/skald/skald.pcg`) with one invented
 spell put in `/characterInput/chosen/spellsSelected` imports, saves, and the notes hold one line for that spell.
 `cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop every_committed_character_imports_with_no_import_errors -- --include-ignored`
-passes with 2 lines in `STILL_REFUSED`. With `CODEX_SAMPLE_DIR` set (local only; unset fails, never passes),
+passes: no committed character is refused. With `CODEX_SAMPLE_DIR` set (local only; unset fails, never passes),
 `cargo test --locked --bin codex-desktop pcg_sample_dir_import::every -- --nocapture` passes and no sample ends in
 "Import failed". The UI smoke row passes. `tests/fixtures/pcg_characters/difference-count.txt` does not move.
 *Changed from STC-45:* "a file PCGen itself loads never ends in Import failed across the committed set and
 `CODEX_SAMPLE_DIR`" is bounded to the named sets (D-12). For the committed set it is the new test, whose two
-refused files close at E4.13l1 and E4.13l2 by the ruling "Make both work".
+refused files closed by the ruling "Make both work"; the test now holds no list.
 **RED:** the Skald test fails today: the import ends `Blocked` and saves nothing.
 **Does not cover:** the Skald RED proves one element kind, a spell. Feats, traits, items, choice picks and cap-only
 lines rest on the 38 local samples, which are not in the repo.

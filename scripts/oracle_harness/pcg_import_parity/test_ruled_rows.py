@@ -14,8 +14,8 @@ TABLE = (
 )
 RULINGS = (
     "mechanism\tstatus\tdecision\n"
-    "domain-slot-counted-apart\truled\tQ-E1.7-2, decisions.md §2.4\n"
-    "item-outside-the-equipment-set\truled\tQ-E1.7-6, decisions.md §2.8\n"
+    "domain-slot-counted-apart\truled\truling-a, notes §1\n"
+    "item-outside-the-equipment-set\truled\truling-b, notes §2\n"
     "pcgen-lists-a-both-hands-item-twice\tfix\tPCGen is right\n"
 )
 
@@ -35,11 +35,11 @@ class RuledRows(unittest.TestCase):
         self.assertEqual(ruled_rows.main(args), 0)
         sheet = (tmp / "explained_desktop.tsv").read_text(encoding="utf-8").splitlines()
         imported = (tmp / "explained.tsv").read_text(encoding="utf-8").splitlines()
-        self.assertEqual(sheet[1:], ["pf_Cleric\tspells.cleric.1.per_day\t4\t3\truled\tQ-E1.7-2, decisions.md §2.4"])
-        self.assertEqual(imported[1:], ["pf_Paladin\tgear.gauntlet@notcarried\tabsent\t1\truled\tQ-E1.7-6, decisions.md §2.8"])
+        self.assertEqual(sheet[1:], ["pf_Cleric\tspells.cleric.1.per_day\t4\t3\truled\truling-a, notes §1"])
+        self.assertEqual(imported[1:], ["pf_Paladin\tgear.gauntlet@notcarried\tabsent\t1\truled\truling-b, notes §2"])
 
     def test_a_second_write_changes_nothing_and_another_decisions_rows_stay(self):
-        other = "pf_Rogue\thp\t1\t2\truled\tQ-5c, decisions.md §2.11"
+        other = "pf_Rogue\thp\t1\t2\truled\truling-d, notes §4"
         tmp, args = self.run_in({"explained_desktop.tsv": "build\tfield\tpcgen\tcodex\twhy\tdecision\n" + other + "\n"})
         ruled_rows.main(args)
         first = (tmp / "explained_desktop.tsv").read_text(encoding="utf-8")
@@ -49,8 +49,8 @@ class RuledRows(unittest.TestCase):
         self.assertEqual(ruled_rows.main(args + ["--check"]), 0)
 
     def test_a_ruled_row_whose_mechanism_left_the_table_stays_and_a_contradicted_one_goes(self):
-        kept = "pf_Rogue\thp\t1\t2\truled\tQ-E1.7-2, decisions.md §2.4"
-        contradicted = "pf_Cleric\tspells.cleric.1.per_day\t9\t8\truled\tQ-E1.7-2, decisions.md §2.4"
+        kept = "pf_Rogue\thp\t1\t2\truled\truling-a, notes §1"
+        contradicted = "pf_Cleric\tspells.cleric.1.per_day\t9\t8\truled\truling-a, notes §1"
         tmp, args = self.run_in({"explained_desktop.tsv": "build\tfield\tpcgen\tcodex\twhy\tdecision\n" + kept + "\n" + contradicted + "\n"})
         ruled_rows.main(args)
         first = (tmp / "explained_desktop.tsv").read_text(encoding="utf-8")
@@ -62,8 +62,8 @@ class RuledRows(unittest.TestCase):
 
     def test_an_answer_1_ruling_must_cite_the_rule_text(self):
         with self.assertRaises(SystemExit):
-            ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "answer 1, decisions.md §7.11"}])
-        ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "answer 1, decisions.md §7.11 (CRB Improved Critical: no stacking)"}])
+            ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "answer 1, notes §5"}])
+        ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "answer 1, notes §5 (CRB Improved Critical: no stacking)"}])
 
     def test_check_reports_a_ledger_a_write_would_change(self):
         tmp, args = self.run_in()
@@ -76,7 +76,45 @@ class RuledRows(unittest.TestCase):
 
     def test_a_ruled_decision_must_name_a_section(self):
         with self.assertRaises(SystemExit):
-            ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "Q-E1.7-2"}])
+            ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "ruling-a"}])
+
+    def test_a_row_whose_ruling_was_withdrawn_is_dropped(self):
+        old = "ruling-c, notes §3"
+        withdrawn = "pf_Rogue\thp\t1\t2\truled\t" + old
+        kept = "pf_Rogue\tac\t1\t2\truled\truling-a, notes §1"
+        tmp, args = self.run_in({"explained_desktop.tsv": "build\tfield\tpcgen\tcodex\twhy\tdecision\n" + withdrawn + "\n" + kept + "\n"})
+        (tmp / "rulings.tsv").write_text(RULINGS + "pcgen-omits-a-worn-item-skill-bonus\tfix\t" + old + "\n", encoding="utf-8")
+        self.assertEqual(ruled_rows.main(args + ["--check"]), 1)
+        self.assertEqual(ruled_rows.main(args), 0)
+        text = (tmp / "explained_desktop.tsv").read_text(encoding="utf-8")
+        self.assertNotIn(withdrawn, text)
+        self.assertIn(kept, text)
+
+    def test_a_row_the_gate_calls_stale_is_dropped(self):
+        stale = "pf_Rogue\thp\t1\t2\truled\truling-a, notes §1"
+        tmp, args = self.run_in({"explained_desktop.tsv": "build\tfield\tpcgen\tcodex\twhy\tdecision\n" + stale + "\n"})
+        (tmp / "gate.log").write_text('stale ruled row (covers no difference): Explained { build: "pf_Rogue", field: "hp", pcgen: "1", codex: "2" }\n', encoding="utf-8")
+        args += ["--stale", str(tmp / "gate.log")]
+        self.assertEqual(ruled_rows.main(args + ["--check"]), 1)
+        ruled_rows.main(args)
+        self.assertNotIn(stale, (tmp / "explained_desktop.tsv").read_text(encoding="utf-8"))
+
+    def test_check_prints_the_rows_each_ledger_holds(self):
+        import contextlib
+        import io
+        tmp, args = self.run_in()
+        ruled_rows.main(args)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            ruled_rows.main(args + ["--check"])
+        self.assertIn("explained_desktop.tsv: 1 ruled rows", out.getvalue())
+        self.assertIn("explained.tsv: 1 ruled rows", out.getvalue())
+        # The table no longer measures them once ledgered: the count still reads the ledger.
+        (tmp / "table.tsv").write_text(TABLE.splitlines()[0] + "\n", encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            ruled_rows.main(args + ["--check"])
+        self.assertIn("explained_desktop.tsv: 1 ruled rows", out.getvalue())
 
 
 if __name__ == "__main__":

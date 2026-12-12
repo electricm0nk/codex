@@ -1,4 +1,4 @@
-//! Pathfinder whole-character parity at the desktop (SD-42 `decisions.md §9`; STC-45 E1.2).
+//! Pathfinder whole-character parity at the desktop.
 //!
 //! The sidecar's gate (`crates/codex-ingest/tests/pcg_import_parity.rs`) cannot link this crate, so it
 //! compares what the importer reads and leaves every Pathfinder total to this gate. Here each Pathfinder
@@ -29,7 +29,7 @@
 //! **One reason lets a difference stand:** a row of `explained_desktop.tsv` (beside the sidecar's
 //! `explained.tsv`, in its shape) whose `why` is `ruled` and whose decision names the section (`§`) of
 //! the operator's ruling. A ruled row that covers no difference fails. The operator's rows stay in
-//! `$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv` (`decisions.md §10`); only
+//! `$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv`; only
 //! counts are printed, and its differences are not held to the committed number.
 //!
 //! A special ability is read from a line of the sheet whose rule's pool is `special_ability`, by its
@@ -48,7 +48,8 @@
 //! table separates the two; a spell on the class list the app offers that PCGen's does not list;
 //! PCGen prose (`DESC`); a second copy of one spell in one book; a weapon is matched by its name's
 //! words with `+N`, `Masterwork` and `Small` removed, a second weapon of the same words as `<name>#2`,
-//! a thrown line as its gear line's long name with `Thrown` (Codex's `<weapon> (Thrown)` line);
+//! a thrown line as its gear line's long name with `Thrown` (Codex's `<weapon> (Thrown)` line); a weapon
+//! PCGen prints plain and again as `<name> [<temporary bonus>]` as the bracketed line only (the plain one has no counterpart);
 //! feats, chosen spells, gear lines and money (the sidecar's gate compares them); Starfinder (the
 //! sidecar's gate); any `.pcg` but the 4 samples, the committed characters and the operator's file.
 
@@ -219,9 +220,18 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
     // A weapon, armour, shield or firearm line by its name, in the export's order.
     let mut seen = BTreeMap::new();
     let mut named: BTreeMap<(&str, &str), String> = BTreeMap::new();
+    // PCGen prints a weapon a temporary bonus applies to twice: plain, and as `<name> [<bonus>]`. The sheet
+    // holds one line, with the bonus switched on, so the bracketed line is the weapon's line and the plain one is not read.
+    let with_bonus = |name: &str| name.strip_suffix(']').and_then(|rest| rest.rsplit_once(" [")).map(|(base, _)| base.to_owned());
+    let toggled: BTreeSet<String> = kv.iter().filter(|(key, _)| key.ends_with(".NAME")).filter_map(|(_, name)| with_bonus(name.trim_start_matches('*'))).collect();
     for (key, name) in &kv {
         if let [group @ ("WEAPON" | "ARMOR" | "SHIELD" | "FIREARM"), i, "NAME"] = key.split('.').collect::<Vec<_>>().as_slice() {
             let name = name.trim_start_matches('*');
+            if toggled.contains(name) {
+                continue;
+            }
+            let base = with_bonus(name).unwrap_or_else(|| name.to_owned());
+            let name = base.as_str();
             // A thrown line (`Wooden Stake (Thrown)`, `Dagger +1 (Small/Thrown)`) is its gear line's long name, thrown.
             let thrown = name.strip_suffix(" (Thrown)").map(str::to_owned).or_else(|| name.strip_suffix("/Thrown)").map(|base| format!("{base})")));
             let key = match thrown.as_deref().and_then(|base| long_of.get(base)) {
@@ -274,8 +284,16 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
             }
             // `TOTALHIT` is the full attack; each of its attacks is its own `ATTACK.<n>` line.
             ["WEAPON", _, "TOTALHIT"] => {}
-            ["WEAPON", i, "ATTACK", n] => put(format!("{}.attack.{n}", named[&("WEAPON", *i)]), text),
-            [group @ ("WEAPON" | "ARMOR" | "SHIELD" | "FIREARM"), i, sub] => put(format!("{}.{}", named[&(*group, *i)], sub.to_ascii_lowercase()), text),
+            ["WEAPON", i, "ATTACK", n] => {
+                if let Some(line) = named.get(&("WEAPON", *i)) {
+                    put(format!("{line}.attack.{n}"), text);
+                }
+            }
+            [group @ ("WEAPON" | "ARMOR" | "SHIELD" | "FIREARM"), i, sub] => {
+                if let Some(line) = named.get(&(*group, *i)) {
+                    put(format!("{line}.{}", sub.to_ascii_lowercase()), text);
+                }
+            }
             // A spell's own numbers, in the book that holds it. Book 0 at a level with no number known
             // is a prepared caster's whole class list (read above as `classlist.*`), not the character's.
             ["SPELLMEM", sc, book, level, sp, sub] => {
@@ -407,16 +425,21 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
 /// row) is on each iterative attack of the line too, as PCGen prints the whole line with it.
 fn two_weapon_view(rows: &[ExplanationDto], weapons: &BTreeMap<&str, String>) -> BTreeMap<String, String> {
     let mut out = BTreeMap::new();
+    let mut claimed: BTreeSet<&str> = BTreeSet::new();
+    let own_attack = |slug: &str| rows.iter().find(|r| r.id == format!("combat.weapon_attack_bonus.{slug}")).map(|r| r.value);
     for hand in ["main", "off"] {
         let Some(row) = rows.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.two_weapon_{hand}_hand")) else { continue };
         let key = row.detail.split_once(" hand (").and_then(|(_, rest)| rest.split_once("): ")).map(|(key, _)| key);
-        let slug = key.map(|key| codex::rules_core::damage_total::weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", "", 1));
-        let Some((slug, weapon)) = slug.and_then(|slug| weapons.get(slug.as_str()).map(|weapon| (slug, weapon))) else { continue };
-        if out.contains_key(&format!("{weapon}.attack.0")) {
-            continue;
-        }
+        let Some(base) = key.map(|key| codex::rules_core::damage_total::weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", "", 1)) else { continue };
+        // The copies of one kind are the base slug and `<slug>.<n>`; the hand's row states the attack of the copy it is.
+        let stated = row.detail.split_once("its attack (+").and_then(|(_, rest)| rest.split_once(')')).and_then(|(n, _)| n.parse::<i16>().ok());
+        let mut copies: Vec<&str> = weapons.keys().copied().filter(|slug| *slug == base || slug.strip_prefix(&format!("{base}.")).is_some_and(|n| n.parse::<usize>().is_ok())).filter(|slug| !claimed.contains(slug)).collect();
+        copies.sort_by_key(|slug| (own_attack(slug) != stated, slug.len(), *slug));
+        let Some(slug) = copies.first().copied() else { continue };
+        claimed.insert(slug);
+        let weapon = &weapons[slug];
         out.insert(format!("{weapon}.attack.0"), row.value.to_string());
-        let own = rows.iter().find(|r| r.id == format!("combat.weapon_attack_bonus.{slug}")).map_or(row.value, |r| r.value);
+        let own = own_attack(slug).unwrap_or(row.value);
         for later in rows {
             let n = later.id.strip_prefix(&format!("combat.weapon_iterative_attack.{slug}.")).and_then(|n| n.parse::<usize>().ok());
             if let Some(n @ 2..) = n {
@@ -884,7 +907,7 @@ fn assert_no_failure(failures: &[String]) {
 fn sample(name: &str) {
     let pcg = oracle_dir().join("code/testsuite/PCGfiles").join(format!("{name}.pcg"));
     if !pcg.is_file() {
-        println!("SKIPPED: the oracle's {name}.pcg is absent at {} (decisions.md §22)", pcg.display());
+        println!("SKIPPED: the oracle's {name}.pcg is absent at {}", pcg.display());
         return;
     }
     let export = std::fs::read_to_string(repo_root().join(HARNESS).join("exports").join(format!("{name}.txt"))).expect("the committed export; run run.sh");
@@ -1030,7 +1053,7 @@ fn pcg_import_parity_desktop_a_committed_ledger_row_that_is_not_ruled_is_refused
     }
 }
 
-/// The operator's file (`decisions.md §10`): `$CODEX_OPERATOR_PCG`, else the one `.pcg` in
+/// The operator's file: `$CODEX_OPERATOR_PCG`, else the one `.pcg` in
 /// `$HOME/workspace/outbox/codex/samples/`; its export and ledger stay in `parity/` there. Counts only:
 /// its differences are printed, not held to the committed number.
 #[test]
@@ -1039,12 +1062,12 @@ fn pcg_import_parity_desktop_operator_file() {
     let input = super::operator_samples::operator_samples_dir();
     let pcg = super::operator_samples::operator_pcg();
     if !pcg.is_file() {
-        println!("SKIPPED: operator .pcg absent at {} (decisions.md §10)", pcg.display());
+        println!("SKIPPED: operator .pcg absent at {}", pcg.display());
         return;
     }
     let dir = input.join("parity");
     let Ok(export) = std::fs::read_to_string(dir.join(format!("{}.txt", pcg.file_stem().unwrap().to_string_lossy()))) else {
-        println!("SKIPPED: the operator's export is absent under {} (run.sh --operator; decisions.md §10)", dir.display());
+        println!("SKIPPED: the operator's export is absent under {} (run.sh --operator)", dir.display());
         return;
     };
     if export.lines().any(|line| line.starts_with("name=")) {
@@ -1315,6 +1338,38 @@ fn pcg_import_parity_desktop_the_two_weapon_penalty_is_on_every_attack_of_the_li
     let view = two_weapon_view(&rows, &weapons);
     let field = |key: &str| view.get(key).map_or("absent", String::as_str);
     assert_eq!([field("weapon.lance.attack.0"), field("weapon.lance.attack.1"), field("weapon.lance.attack.2")], ["12", "7", "2"]);
+}
+
+/// Two copies of one weapon kind, one in each hand: the off hand's line is the second copy's, read by the
+/// attack its row states, with the off hand's penalty on every iterative attack of that copy.
+#[test]
+fn pcg_import_parity_desktop_the_off_hand_copy_of_the_same_kind_reads_as_its_own_line() {
+    let rows = [
+        row("combat.weapon_attack_bonus.scimitar", 21, "Attack bonus with the equipped +3 frost scimitar: x"),
+        row("combat.weapon_attack_bonus.scimitar.1", 20, "Attack bonus with the equipped +2 defending scimitar: x"),
+        row("combat.weapon_iterative_attack.scimitar.1", 21, "x"),
+        row("combat.weapon_iterative_attack.scimitar.2", 16, "x"),
+        row("combat.weapon_iterative_attack.scimitar.1.1", 20, "x"),
+        row("combat.weapon_iterative_attack.scimitar.1.2", 15, "x"),
+        row("combat.weapon_attack_bonus.two_weapon_main_hand", 17, "Two-weapon fighting, main hand (Scimitar (Base)): its attack (+21) + two-weapon penalty (-4; x) = +17."),
+        row("combat.weapon_attack_bonus.two_weapon_off_hand", 16, "Two-weapon fighting, off hand (Scimitar (Base)): its attack (+20) + two-weapon penalty (-4; x) = +16."),
+    ];
+    let weapons = BTreeMap::from([("scimitar", "weapon.frost_scimitar".to_owned()), ("scimitar.1", "weapon.defending_scimitar".to_owned())]);
+    let view = two_weapon_view(&rows, &weapons);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("weapon.frost_scimitar.attack.0"), field("weapon.frost_scimitar.attack.1")], ["17", "12"], "{view:?}");
+    assert_eq!([field("weapon.defending_scimitar.attack.0"), field("weapon.defending_scimitar.attack.1")], ["16", "11"], "{view:?}");
+}
+
+/// A weapon PCGen prints plain and again with a temporary bonus (`<name> [<bonus>]`) is the sheet's one line with
+/// the bonus on: the bracketed line takes the weapon's key and the plain one is not read.
+#[test]
+fn pcg_import_parity_desktop_a_weapon_line_with_a_temporary_bonus_reads_as_the_weapons_line() {
+    let export = "WEAPON.0.NAME=*Flail +1 (Heavy)\nWEAPON.0.ATTACK.0=+12\nWEAPON.0.DAMAGE=1d10+7\nWEAPON.1.NAME=*Flail +1 (Heavy) [Power Attack (Two-Handed)]\nWEAPON.1.ATTACK.0=+10\nWEAPON.1.DAMAGE=1d10+13\nWEAPON.2.NAME=*Spiked Gauntlet\nWEAPON.2.ATTACK.0=+10\n";
+    let (view, _) = pcgen_view(export);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("weapon.flail_heavy.attack.0"), field("weapon.flail_heavy.damage"), field("weapon.gauntlet_spiked.attack.0")], ["10", "1d10+13", "10"], "{view:?}");
+    assert!(view.keys().all(|key| !key.contains("power") && !key.contains('#')), "{view:?}");
 }
 
 /// The wizard knows every 0-level spell of its list; the sheet reads each as a known spell at the

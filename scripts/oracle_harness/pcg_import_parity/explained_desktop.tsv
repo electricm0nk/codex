@@ -1,5 +1,7 @@
 build	field	pcgen	codex	why	decision
 aegis	weapon.cold_dagger_iron_thrown.damage	1d4	1d4+3	ruled	answer 1, decisions.md §7.11 (CRB Thrown weapons: Strength applies to thrown damage; PCGen drops it)
+alchemist	weapon.acid.damage	1d6+1	1d6+3	ruled	answer 1, decisions.md §7.11 (CRB Equipment, Acid (flask), Alchemist's Fire, Oil: a direct hit deals the printed die and the rule names no Strength term for a splash weapon; CRB Alchemist, Throw Anything: the alchemist adds Intelligence to splash damage; PCGen prints another modifier)
+alchemist	weapon.alchemist_fire_s.damage	1d6+1	1d6+3	ruled	answer 1, decisions.md §7.11 (CRB Equipment, Acid (flask), Alchemist's Fire, Oil: a direct hit deals the printed die and the rule names no Strength term for a splash weapon; CRB Alchemist, Throw Anything: the alchemist adds Intelligence to splash damage; PCGen prints another modifier)
 alchemist	weapon.cold_dagger_iron_thrown.damage	1d4	1d4+2	ruled	answer 1, decisions.md §7.11 (CRB Thrown weapons: Strength applies to thrown damage; PCGen drops it)
 bard	weapon.cold_dagger_iron_thrown.damage	1d4	1d4+2	ruled	answer 1, decisions.md §7.11 (CRB Thrown weapons: Strength applies to thrown damage; PCGen drops it)
 bloodrager	spells.bloodrager.casterlevel	1	0	ruled	answer 1, decisions.md §7.11 (ACG Bloodrager: caster level is bloodrager level - 3, so 0 at level 3; PCGen prints 1)
@@ -46,6 +48,7 @@ monk	weapon.buckler_darkwood.crit	20	absent	ruled	answer 1, decisions.md §7.11 
 monk	weapon.buckler_darkwood.damage	1d3+2	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 monk	weapon.buckler_darkwood.mult	2	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 monk	weapon.buckler_darkwood.range	0	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
+ninja	weapon.shuriken.damage	1d2	1d2+2	ruled	answer 1, decisions.md §7.11 (CRB Thrown weapons: Strength applies to thrown damage; PCGen drops it)
 occultist	weapon.buckler_darkwood.attack.0	3	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 occultist	weapon.buckler_darkwood.basedamage	1d3	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 occultist	weapon.buckler_darkwood.category	Non-Standard-Melee	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
@@ -62,7 +65,11 @@ pf_Cleric	classlist.cleric.heatmetal	2	absent	ruled	answer 1, decisions.md §7.1
 pf_Cleric	spells.cleric.1.per_day	4	3	ruled	Q-E1.7-2, decisions.md §2.4
 pf_Cleric	spells.cleric.2.per_day	3	2	ruled	Q-E1.7-2, decisions.md §2.4
 pf_Cleric	weapon.crossbow_light.attack.0	0	2	ruled	Q-E1.7-4, decisions.md §2.7
+pf_Paladin	weapon.1_oil_pint.damage	1d6-4	1d6	ruled	answer 1, decisions.md §7.11 (CRB Equipment, Acid (flask), Alchemist's Fire, Oil: a direct hit deals the printed die and the rule names no Strength term for a splash weapon; CRB Alchemist, Throw Anything: the alchemist adds Intelligence to splash damage; PCGen prints another modifier)
 pf_Paladin	weapon.dagger_thrown.damage	1d4	1d4+4	ruled	answer 1, decisions.md §7.11 (CRB Thrown weapons: Strength applies to thrown damage; PCGen drops it)
+pf_Paladin	weapon.holy_water.damage	1d6-4	1d6	ruled	answer 1, decisions.md §7.11 (CRB Equipment, Acid (flask), Alchemist's Fire, Oil: a direct hit deals the printed die and the rule names no Strength term for a splash weapon; CRB Alchemist, Throw Anything: the alchemist adds Intelligence to splash damage; PCGen prints another modifier)
+pf_Paladin	weapon.stake_thrown_wood.damage	1d4	1d4+4	ruled	answer 1, decisions.md §7.11 (CRB Thrown special property: Strength applies to thrown damage; PCGen drops it)
+pf_Rogue	weapon.1_oil_pint.damage	1d6-1	1d6	ruled	answer 1, decisions.md §7.11 (CRB Equipment, Acid (flask), Alchemist's Fire, Oil: a direct hit deals the printed die and the rule names no Strength term for a splash weapon; CRB Alchemist, Throw Anything: the alchemist adds Intelligence to splash damage; PCGen prints another modifier)
 pf_Rogue	weapon.dagger_thrown.damage	1d3+1	1d3+2	ruled	answer 1, decisions.md §7.11 (CRB Thrown weapons: Strength applies to thrown damage; PCGen drops it)
 psion	spells.psion.0.per_day	99	absent	ruled	answer 1, decisions.md §7.11 (Ultimate Psionics: a manifester has a pool of power points per day, not a number of powers per level; PCGen prints a per-level count)
 psion	spells.psion.1.per_day	101	absent	ruled	answer 1, decisions.md §7.11 (Ultimate Psionics: a manifester has a pool of power points per day, not a number of powers per level; PCGen prints a per-level count)
