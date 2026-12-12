@@ -695,3 +695,93 @@ fn pcg_import_fixtures_a_mechanics_chosen_tricks_are_held() {
     let missing: Vec<&&str> = tricks.iter().filter(|id| !held.held.rules.contains_key(**id) || held.held.removed.contains(**id)).collect();
     assert!(missing.is_empty(), "chosen tricks the engine does not hold: {missing:?}");
 }
+
+/// A Pack B feat that offers a skill (Skill Focus) saves the file's `APPLIEDTO` skill as the
+/// feat's own pick, keyed as the choices dialog saves it (the offer's id, the skill's slug), and the
+/// character still computes.
+#[test]
+fn pcg_import_fixtures_a_pack_b_feats_skill_target_is_the_feats_pick() {
+    let file = oracle_fixture("sf_mechanic.pcg");
+    let picks: Vec<(&str, &str)> =
+        file.character_input.chosen.selected_choices.iter().map(|choice| (choice.choice_set_id.as_str(), choice.selection_id.as_str())).collect();
+    assert!(picks.contains(&("core:feat:skill_focus", "engineering")), "{picks:?}");
+    assert!(!file.report.warnings.iter().any(|warning| warning.starts_with("core:feat:skill_focus:")), "{:?}", file.report.warnings);
+    assert_eq!(sf_verdict(&file), Ok(()));
+}
+
+/// One `EQUIPNAME` line that two `EQUIPSET` entries place is two copies, each at its own place: the
+/// paladin's wooden stakes carried and in the horse's saddlebags; the rogue's small dagger and cold
+/// iron rapier stowed on the riding dog, apart from the dagger and rapier in hand.
+#[test]
+fn pcg_import_fixtures_a_line_in_two_places_is_two_copies_at_their_places() {
+    use codex::saved_character::equipment_sets::{CopyKey, Location, location_of};
+    let places = |file: &ImportFile, item: &str| -> Vec<String> {
+        let set = file.equipment_sets.active_set();
+        let mut out: Vec<String> = file
+            .equipment_sets
+            .copies
+            .keys()
+            .filter_map(|key| {
+                let parts: Vec<&str> = key.rsplitn(3, '|').collect();
+                (parts.get(2) == Some(&item)).then(|| CopyKey { item_id: item.to_owned(), bonus: parts[1].parse().unwrap(), ordinal: parts[0].parse().unwrap() })
+            })
+            .map(|copy| match location_of(set, &copy) {
+                Location::Inside { container } => format!("inside {}", container.item_id),
+                Location::Slot { .. } | Location::Equipped => "worn".to_owned(),
+                other => format!("{other:?}"),
+            })
+            .collect();
+        out.sort();
+        out
+    };
+    let paladin = oracle_fixture("pf_Paladin.pcg");
+    assert_eq!(places(&paladin, "Stake (Wood)"), ["Carried", "inside Saddlebags"]);
+    let rogue = oracle_fixture("pf_Rogue.pcg");
+    assert_eq!(places(&rogue, "Dagger"), ["inside Dog (Riding)", "worn"]);
+    assert_eq!(places(&rogue, "Rapier"), ["inside Dog (Riding)", "worn"]);
+}
+
+/// A fighter's bonus-feat pick is tried as each Weapon Focus the file holds, in file order, before the
+/// longsword it is given: the file's own weapon, never one it does not name, when the engine takes it.
+#[test]
+fn pcg_import_fixtures_a_fighters_bonus_pick_is_tried_as_the_files_weapon_focus() {
+    use super::wire::ChoiceWire;
+    let pick = |set: &str, selection: &str| ChoiceWire { choice_set_id: set.to_owned(), selection_id: selection.to_owned() };
+    let file_choices = [pick("choice:improved_critical_target", "weapon:Glaive"), pick("choice:weapon_focus_target", "weapon:Glaive"), pick("choice:weapon_focus_target", "weapon:Waraxe (Dwarven)")];
+    assert_eq!(super::map::fighter_bonus_selections(&file_choices), ["feat:weapon_focus:weapon:Glaive", "feat:weapon_focus:weapon:Waraxe (Dwarven)"]);
+    assert!(super::map::fighter_bonus_selections(&[pick("choice:improved_critical_target", "weapon:Glaive")]).is_empty());
+    let file = converted(&repo_root().join("tests/fixtures/pcg_characters/barbarian/barbarian.pcg"));
+    let chosen = &file.character_input.chosen;
+    let bonus = chosen.selected_choices.iter().find(|choice| choice.choice_set_id == "choice:fighter_bonus_feat").expect("a fighter's bonus pick");
+    assert!(["feat:weapon_focus:weapon:Greataxe", "feat:weapon_focus:weapon:longsword"].contains(&bonus.selection_id.as_str()), "{bonus:?}");
+    // The pick the import kept computes no worse than the longsword would.
+    let mut longsword = character_input(&file);
+    for choice in longsword.chosen.selected_choices.iter_mut().filter(|choice| choice.choice_set_id == "choice:fighter_bonus_feat") {
+        choice.selection_id = "feat:weapon_focus:weapon:longsword".to_owned();
+    }
+    assert!(super::map::blocking_reasons(&character_input(&file)).is_subset(&super::map::blocking_reasons(&longsword)));
+}
+
+/// A file whose temporary bonus is Power Attack (`TEMPBONUS:FEAT=Power Attack (Two-Handed)`) imports
+/// the Power Attack toggle on whenever the engine computes the character no worse with it on; a file
+/// with no such bonus keeps it off. The line itself stays a custom feat, as every temporary bonus is.
+#[test]
+fn pcg_import_fixtures_a_power_attack_temporary_bonus_turns_the_toggle_on() {
+    let toggle = |file: &ImportFile| file.character_input.chosen.equipment_selections.iter().find(|row| row.item_id == "power_attack").expect("the toggle row").active_state.clone();
+    let paladin = oracle_fixture("pf_Paladin.pcg");
+    let mut on = character_input(&paladin);
+    let mut off = on.clone();
+    for (input, state) in [(&mut on, ActiveState::EquippedActive), (&mut off, ActiveState::SelectedInactive)] {
+        input.chosen.equipment_selections.iter_mut().filter(|row| row.item_id == "power_attack").for_each(|row| {
+            row.active_state = state;
+            row.equipped_or_active = state == ActiveState::EquippedActive;
+        });
+    }
+    let engine_takes_it_on = super::map::blocking_reasons(&on).is_subset(&super::map::blocking_reasons(&off));
+    assert_eq!(toggle(&paladin), if engine_takes_it_on { "EquippedActive" } else { "SelectedInactive" });
+    assert!(paladin.report.lines.iter().any(|line| line.key == "TEMPBONUS" && line.outcome == Outcome::Custom), "the line is still kept");
+    let rogue = oracle_fixture("pf_Rogue.pcg");
+    assert_eq!(toggle(&rogue), "SelectedInactive", "no temporary bonus, no toggle");
+    assert!(super::map::power_attack_bonus("FEAT=Power Attack (Two-Handed)") && super::map::power_attack_bonus("FEAT=Power Attack"));
+    assert!(!super::map::power_attack_bonus("FEAT=Deadly Aim") && !super::map::power_attack_bonus("SPELL=Bless"));
+}
