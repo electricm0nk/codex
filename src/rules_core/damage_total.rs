@@ -2453,16 +2453,20 @@ pub fn thrown_line_rows(
         id: format!("{prefix}{line_slug}"),
         ..row.clone()
     });
+    // A thrown attack is a ranged attack: what worn items add to ranged attacks is in it.
+    let (worn_ranged, worn_ranged_words) = crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::worn_item_ranged_attack_term(character);
     for ((suffix, label), ability_name, ability, why) in lines {
         let line = weapon_line_name(name, label);
         let line_slug = weapon_copy_line(&format!("{kind}{suffix}"), nth);
-        let value = attack - melee_ability + ability;
+        let ranged = if suffix == THROWN_LINE.0 { worn_ranged } else { 0 };
+        let ranged_term = if ranged == 0 { String::new() } else { format!(" + worn items on ranged attacks ({ranged:+}: {worn_ranged_words})") };
+        let value = attack - melee_ability + ability + ranged;
         let mut added = vec![ComputationExplanation {
             id: format!("combat.weapon_attack_bonus.{line_slug}"),
             value,
             detail: format!(
                 "Attack bonus with the equipped {line}: the {name}'s attack ({attack:+}) with {ability_name} ({ability:+}) in place of \
-                 its melee ability ({melee_ability:+}) = {value}: {why}; its damage adds Strength."
+                 its melee ability ({melee_ability:+}){ranged_term} = {value}: {why}; its damage adds Strength."
             ),
         }];
         added.extend(named(rows, "combat.weapon_threat_range_low.", &line_slug));

@@ -131,7 +131,7 @@ fn is_item_granted_ability(package: &SheetRulePackage, line: &SheetLine) -> bool
 /// What the abilities a worn item grants add to ranged attack rolls (the bracers' Aspect of the
 /// Falcon, +1 competence): their resolved, unconditional lines that target every attack or ranged
 /// attacks, folded by bonus type. Returns the total and each line as `<label> <+n>`.
-// shortcut: an `Attack` line here reaches the ranged total only; melee totals do not read it yet. Fold it there too once a melee consumer exists.
+// shortcut: an `Attack` line here reaches the ranged lines only; melee totals do not read it yet. Fold it there too once a melee consumer exists.
 pub fn worn_item_ranged_attack_bonus(package: &SheetRulePackage, lines: &[SheetLine]) -> (i32, Vec<String>) {
     let mut contributions = Vec::new();
     for line in lines.iter().filter(|line| line.condition.is_none() && is_item_granted_ability(package, line)) {
@@ -150,6 +150,28 @@ pub fn worn_item_ranged_attack_bonus(package: &SheetRulePackage, lines: &[SheetL
     }
     let of: Vec<&FeatSkillContribution> = contributions.iter().collect();
     (fold(&of), contributions.iter().map(|c| format!("{} {:+}", c.label, c.value)).collect())
+}
+
+/// [`worn_item_ranged_attack_bonus`] for a character, over the live rule package: the rules the
+/// worn (`EquippedActive`) items grant, rendered from the character record. Every ranged attack
+/// line reads it: the ranged baseline, each ranged weapon's line and each thrown line. `(0, "")`
+/// when no worn item grants a rule, or no package loads.
+pub fn worn_item_ranged_attack_term(input: &crate::rules_core::character_input::CharacterInput) -> (i16, String) {
+    use crate::rules_core::character_input::ActiveState;
+    use crate::rules_core::sheet_rule::{render_sheet, slug, CharacterFacts, HeldSeed};
+    let Some(package) = crate::rules_core::corpus_loader::live_sheet_rules() else { return (0, String::new()) };
+    let mut worn = input.clone();
+    worn.chosen.equipment_selections.retain(|selection| selection.active_state == ActiveState::EquippedActive);
+    let grants = worn.chosen.equipment_selections.iter().any(|selection| {
+        let key = selection.item_id.strip_prefix("item:").unwrap_or(&selection.item_id);
+        package.find("equipment", &slug(key)).is_some_and(|id| !package.granted_from(id).is_empty())
+    });
+    if !grants {
+        return (0, String::new());
+    }
+    let lines = render_sheet(package, &HeldSeed::from_record(&worn), &CharacterFacts::from_record(&worn));
+    let (value, words) = worn_item_ranged_attack_bonus(package, &lines);
+    (i16::try_from(value).unwrap_or(0), words.join(", "))
 }
 
 /// The skill-bonus fold over the `lines` the filter keeps.

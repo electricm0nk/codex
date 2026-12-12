@@ -26,13 +26,13 @@ use std::collections::BTreeMap;
 
 use crate::rules_core::character_input::{ActiveState, CharacterInput, EquipmentSelection};
 use crate::rules_core::damage_total::{resolve_base_damage_dice, resolve_critical_multiplier, weapon_critical_threat_range};
-use crate::rules_core::encumbrance::{compute_encumbrance, EncumbranceComputation};
+use crate::rules_core::encumbrance::{compute_encumbrance, EncumbranceComputation, EncumbranceLevel};
 use crate::rules_core::contract::encumbrance_size_for_race;
 use crate::rules_core::equipment_effects::{compute_equipment_effects, stand_in_record, EquipmentEffects};
 use crate::rules_core::equipment_resolver::{equipment_converted_resolve, equipment_id_resolve};
 use crate::rules_core::race_resolver::race_size_for_race_token;
 use crate::rules_core::pilot_compute::{
-    apply_human_ability_bonus, armor_class_bonuses_to_cmd, character_is_proficient_with, choice_selection,
+    apply_human_ability_bonus, armor_class_bonuses_to_cmd, armor_training_level, character_is_proficient_with, choice_selection, worn_defense,
     class_armor_class_bonuses, class_armor_class_bonuses_not_against_touch, class_combat_maneuver_bonus,
     combat_maneuver_bonus, combat_maneuver_defense, compute_pilot_base_chassis,
     equipped_weapon_stat_block, feat_derived_pillar_contributions, per_weapon_combat_rows, fighter_armor_training,
@@ -50,6 +50,7 @@ use crate::rules_core::pilot_compute::{
     WEAPON_FOCUS_LONGSWORD_SELECTION,
     WEAPON_NONPROFICIENCY_ATTACK_PENALTY, WIZARD_CLASS_ID,
 };
+use crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::worn_item_ranged_attack_term;
 use crate::rules_core::rules_catalog::crb::spell_list::Pf1SchoolId;
 use crate::rules_core::rules_catalog::RuleSetId;
 use crate::rules_core::source_content::SourcePackageContent;
@@ -601,12 +602,11 @@ pub fn compute_combat_baseline_from_corpus(
     };
     let size_armor_class_modifier = size.armor_class_size_modifier();
 
-    let level = supported_fighter_level(input).unwrap_or(1);
     let strength_modifier = base.ability_modifiers.strength;
     let melee_attack_bonus = base.base_attack_bonus + strength_modifier + size_armor_class_modifier;
 
-    let armor_training = fighter_armor_training(level);
-    let effective_max_dex = effects.max_dex_cap.map(|cap| cap + armor_training.max_dex_increase);
+    let load = carried_load(input, corpus);
+    let effective_max_dex = max_dex_cap_from_corpus(input, &effects, load);
     let dexterity_modifier = base.ability_modifiers.dexterity;
     let dexterity_contribution = match effective_max_dex {
         Some(cap) => dexterity_modifier.min(cap),
@@ -654,7 +654,8 @@ pub fn compute_combat_baseline_from_corpus(
         (format!("{size:?}"), size_armor_class_modifier),
         &feat_contributions,
     );
-    let class_bonuses = class_armor_class_bonuses(input, &base.ability_modifiers);
+    let worn = worn_defense(input, load != EncumbranceLevel::Light);
+    let class_bonuses = class_armor_class_bonuses(input, &base.ability_modifiers, worn);
     for bonus in &class_bonuses {
         armor_class_parts.add(bonus.part, bonus.words.clone(), bonus.value);
     }
@@ -737,7 +738,7 @@ pub fn compute_combat_baseline_from_corpus(
         strength_modifier,
         dexterity_modifier,
         size.special_size_modifier(),
-    ) + armor_class_bonuses_to_cmd(input, &base.ability_modifiers);
+    ) + armor_class_bonuses_to_cmd(input, &base.ability_modifiers, worn);
 
     Ok(CorpusAwareCombatBaseline {
         melee_attack_bonus,
@@ -825,6 +826,7 @@ pub fn corpus_weapon_attack_rows(
         .cloned()
         .collect();
     let size = race_size_for_race_token(&input.chosen.race_id).map_or(0, |size| size.armor_class_size_modifier());
+    let (worn_ranged, worn_ranged_words) = worn_item_ranged_attack_term(input);
     let mut rows: Vec<ComputationExplanation> = Vec::new();
     // One line per copy in hand, each read with its own selection's modifiers (a keen copy);
     // a kind's n-th further copy is `<slug>.<n>`.
@@ -873,14 +875,16 @@ pub fn corpus_weapon_attack_rows(
             Some(true) => (0, ""),
             None => (0, " Whether this character is proficient with it is not known, so no penalty is applied."),
         };
-        let value = base.base_attack_bonus + ability + focus + penalty + size + training;
+        let ranged = if weapon.as_ref().is_some_and(|weapon| !weapon.is_melee) { worn_ranged } else { 0 };
+        let ranged_term = if ranged == 0 { String::new() } else { format!(" + worn items on ranged attacks ({ranged:+}: {worn_ranged_words})") };
+        let value = base.base_attack_bonus + ability + focus + penalty + size + training + ranged;
         rows.push(ComputationExplanation {
             id,
             value,
             detail: format!(
                 "Attack bonus with the equipped {key}: base attack bonus ({:+}) + governing ability \
                  modifier ({ability:+}) + weapon feats ({focus:+}) + nonproficiency penalty ({penalty}) \
-                 + size modifier ({size:+}){training_term} = {value}.{rule_detail}{proficiency_detail}",
+                 + size modifier ({size:+}){training_term}{ranged_term} = {value}.{rule_detail}{proficiency_detail}",
                 base.base_attack_bonus
             ),
         });
@@ -955,16 +959,19 @@ pub fn baseline_attack_rows(base: &PilotBaseChassisComputation, input: &Characte
     let worn_term = if worn_value == 0 { String::new() } else { format!(" + worn items ({worn_value:+}: {worn_words})") };
     let bab = base.base_attack_bonus;
     let mods = &base.ability_modifiers;
+    let (ranged_value, ranged_words) = worn_item_ranged_attack_term(input);
+    let ranged_term = if ranged_value == 0 { String::new() } else { format!(" + worn items on ranged attacks ({ranged_value:+}: {ranged_words})") };
     let mut rows = Vec::new();
     for (kind, ability_name, ability) in [("melee", "Strength", mods.strength), ("ranged", "Dexterity", mods.dexterity)] {
-        let value = bab + ability + size + worn_value;
+        let (extra, extra_term) = if kind == "ranged" { (ranged_value, ranged_term.as_str()) } else { (0, "") };
+        let value = bab + ability + size + worn_value + extra;
         let count = (1 + (bab - 1).max(0) / 5).min(4);
         let printed: Vec<String> = (0..count).map(|step| format!("{:+}", value - 5 * step)).collect();
         rows.push(ComputationExplanation {
             id: format!("combat.baseline_{kind}_attack_bonus"),
             value,
             detail: format!(
-                "{}: {kind} attack, base attack bonus ({bab:+}) + {ability_name} modifier ({ability:+}) + size modifier ({size:+}){worn_term} = {value}, no weapon; each further attack 5 lower.",
+                "{}: {kind} attack, base attack bonus ({bab:+}) + {ability_name} modifier ({ability:+}) + size modifier ({size:+}){worn_term}{extra_term} = {value}, no weapon; each further attack 5 lower.",
                 printed.join("/")
             ),
         });
@@ -1124,10 +1131,31 @@ pub struct CorpusAwareSelectedSkillModifiers {
     pub swim: i16,
 }
 
+/// The load tier of everything `input` carries, weighed as the corpus receipt weighs it (its
+/// `encumbrance`): the effective Strength score and the race's size.
+// shortcut: each copy weighs one bundle and no container lightens it (no equipment-sets file reaches the engine); pass the sheet's load once one does.
+pub fn carried_load(input: &CharacterInput, corpus: &SourcePackageContent) -> EncumbranceLevel {
+    let strength = apply_human_ability_bonus(input, &mut Vec::new()).strength;
+    let (size, _) = encumbrance_size_for_race(&input.chosen.race_id);
+    compute_encumbrance(&input.chosen.equipment_selections, corpus, strength, size, &[], &[]).level
+}
+
+/// The maximum Dexterity bonus to Armor Class: the worn armor's and shield's cap raised by a
+/// Fighter's Armor Training, and the load's cap (CRB Table 7-4: medium +3, heavy +1); the lower
+/// wins. `None` when neither caps it.
+pub fn max_dex_cap_from_corpus(input: &CharacterInput, effects: &EquipmentEffects, load: EncumbranceLevel) -> Option<i16> {
+    let armor = effects.max_dex_cap.map(|cap| cap + fighter_armor_training(armor_training_level(input)).max_dex_increase);
+    match (armor, load.max_dex_cap()) {
+        (Some(armor), Some(load)) => Some(armor.min(load)),
+        (armor, load) => armor.or(load),
+    }
+}
+
 /// The armor check penalty every Strength and Dexterity skill takes (PF1 Chapter 4): what the worn
 /// armor and shield state, their masterwork and material included (`compute_equipment_effects`),
-/// less a Fighter's Armor Training, never above 0. Climb and Swim read it here; the sheet's other
-/// Strength and Dexterity skill totals read the same number (SD-42 E4.17 (a)).
+/// less a Fighter's Armor Training, never above 0; or the load's (CRB Table 7-4: medium -3, heavy
+/// -6) when that is worse, as the two do not stack. Climb and Swim read it here; the sheet's other
+/// Strength and Dexterity skill totals read the same number.
 pub fn armor_check_penalty_from_corpus(input: &CharacterInput, corpus: &SourcePackageContent) -> i16 {
     let equipped: Vec<EquipmentSelection> = input
         .chosen
@@ -1137,8 +1165,8 @@ pub fn armor_check_penalty_from_corpus(input: &CharacterInput, corpus: &SourcePa
         .cloned()
         .collect();
     let effects = compute_equipment_effects(&equipped, corpus);
-    let level = supported_fighter_level(input).unwrap_or(1);
-    (effects.armor_check_penalty_total + fighter_armor_training(level).armor_check_reduction).min(0)
+    let armor = (effects.armor_check_penalty_total + fighter_armor_training(armor_training_level(input)).armor_check_reduction).min(0);
+    armor.min(carried_load(input, corpus).armor_check_penalty())
 }
 
 pub fn compute_selected_skill_modifiers_from_corpus(
@@ -1331,6 +1359,35 @@ mod sheet_terms_tests {
         assert_eq!(acp("Chain Shirt", &["Special Ability ~ +1 ~ Armor", "Material ~ Mithril ~ Armor / Light"]), 0, "mithral: three less, not below 0");
         let effects = compute_equipment_effects(&wearing(character("human", 12), "Chain Shirt", &["Material ~ Mithril ~ Armor / Light"]).chosen.equipment_selections, &corpus);
         assert_eq!(effects.max_dex_cap, Some(6), "mithral raises the chain shirt's max Dexterity 4 by 2");
+    }
+
+    /// The load caps the Dexterity bonus and sets the check penalty when it is the worse (CRB Table
+    /// 7-4: medium +3 / -3, heavy +1 / -6), and Armor Training reads the Fighter levels in any mix.
+    #[test]
+    fn sheet_terms_the_load_and_a_multiclass_fighter_s_armor_training_reach_max_dex_and_the_check_penalty() {
+        let corpus = corpus();
+        let chain_shirt = wearing(character("human", 12), "Chain Shirt", &[]);
+        let effects = compute_equipment_effects(&chain_shirt.chosen.equipment_selections, &corpus);
+        // Fighter 3: Armor Training 1 lifts the chain shirt's 4 to 5.
+        assert_eq!(max_dex_cap_from_corpus(&chain_shirt, &effects, EncumbranceLevel::Light), Some(5));
+        assert_eq!(max_dex_cap_from_corpus(&chain_shirt, &effects, EncumbranceLevel::Medium), Some(3), "the load's cap is lower");
+        let bare = character("human", 12);
+        assert_eq!(max_dex_cap_from_corpus(&bare, &compute_equipment_effects(&[], &corpus), EncumbranceLevel::Heavy), Some(1), "a heavy load caps it alone");
+        assert_eq!(max_dex_cap_from_corpus(&bare, &compute_equipment_effects(&[], &corpus), EncumbranceLevel::Light), None);
+
+        let mut mix = wearing(character("human", 12), "Chainmail", &[]);
+        mix.chosen.class_levels = vec![
+            crate::rules_core::character_input::CharacterClassLevel { class_id: FIGHTER_CLASS_ID.to_owned(), level: 7 },
+            crate::rules_core::character_input::CharacterClassLevel { class_id: "class:rogue".to_owned(), level: 1 },
+        ];
+        let effects = compute_equipment_effects(&mix.chosen.equipment_selections, &corpus);
+        assert_eq!(max_dex_cap_from_corpus(&mix, &effects, EncumbranceLevel::Light), Some(4), "chainmail 2 + Armor Training 2");
+        assert_eq!(armor_check_penalty_from_corpus(&mix, &corpus), -3, "chainmail -5 less Armor Training 2");
+
+        let mut weak = wearing(character("human", 12), "Full Plate", &[]);
+        weak.chosen.ability_scores.strength = 3;
+        assert_eq!(carried_load(&weak, &corpus), EncumbranceLevel::OverHeavyCapacity, "50 lb on Strength 3");
+        assert_eq!(armor_check_penalty_from_corpus(&weak, &corpus), -6, "the load's -6 is worse than the plate's -5");
     }
 
     #[test]
@@ -1860,5 +1917,71 @@ mod weapon_line_per_copy_tests {
         assert_eq!(line("ranged"), vec![12, 7, 2], "base attack +11, Dexterity +1, Medium");
         let worn = baseline_attack_rows(&compute_pilot_base_chassis(&input), &input, (1, "Ring of Sample +1"));
         assert_eq!(value(&worn, "combat.baseline_melee_iterative_attack.3"), Some(4), "what a worn item states on every attack is on each");
+    }
+}
+
+/// Bracers of Falcon's Aim worn (APG Aspect of the Falcon, +1 competence on ranged attacks): every
+/// ranged attack line takes the +1 and no melee line does, on both producers of a weapon line: the
+/// ranged baseline and its misc part, a table bow and its full attack, a table dagger's and a corpus
+/// dagger's thrown line. The bracers carried, not worn, add nothing.
+#[cfg(test)]
+mod worn_ranged_attack_tests {
+    use super::*;
+    use crate::rules_core::character_input::load_character_input_fixture;
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use crate::rules_core::pilot_compute::upsert_total_part_rows;
+    use std::path::Path;
+
+    fn rows(bracers: ActiveState) -> BTreeMap<String, i16> {
+        let mut input = load_character_input_fixture(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:11\n\
+             ability=strength:12\nability=dexterity:16\nability=constitution:14\nability=intelligence:10\n\
+             ability=wisdom:10\nability=charisma:8\n",
+        )
+        .character_input
+        .expect("the fixture loads");
+        let held = |item: &str, state: ActiveState| EquipmentSelection {
+            item_id: item.to_owned(),
+            equipped_or_active: state == ActiveState::EquippedActive,
+            active_state: state,
+            applied_modifiers: Vec::new(),
+        };
+        input.chosen.equipment_selections = ["Longbow (Base)", "Dagger (Base)", "Dagger (Adamantine)", "Longsword (Base)"]
+            .into_iter()
+            .map(|item| held(item, ActiveState::EquippedActive))
+            .chain(std::iter::once(held("item:bracers_of_falcon_s_aim", bracers)))
+            .collect();
+        let base = compute_pilot_base_chassis(&input);
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        let mut rows = per_weapon_combat_rows(&base, &input);
+        rows.extend(corpus_weapon_attack_rows(&base, &input, &corpus));
+        rows.extend(baseline_attack_rows(&base, &input, (0, "")));
+        upsert_total_part_rows(&mut rows, base.base_attack_bonus, base.base_saves, base.ability_modifiers, Some(0));
+        rows.into_iter().map(|row| (row.id, row.value)).collect()
+    }
+
+    #[test]
+    fn worn_falcon_s_aim_adds_one_to_every_ranged_attack_line_and_to_no_melee_line() {
+        let (worn, carried) = (rows(ActiveState::EquippedActive), rows(ActiveState::SelectedInactive));
+        let moved = |id: &str| worn.get(id).zip(carried.get(id)).map(|(worn, carried)| worn - carried).unwrap_or_else(|| panic!("no {id} row"));
+        for id in [
+            "combat.baseline_ranged_attack_bonus",
+            "combat.baseline_ranged_attack_misc",
+            "combat.baseline_ranged_iterative_attack.2",
+            "combat.weapon_attack_bonus.longbow",
+            "combat.weapon_iterative_attack.longbow.2",
+            "combat.weapon_attack_bonus.daggerthrown",
+            "combat.weapon_attack_bonus.daggeradamantinethrown",
+        ] {
+            assert_eq!(moved(id), 1, "{id}");
+        }
+        for id in [
+            "combat.baseline_melee_attack_bonus",
+            "combat.weapon_attack_bonus.dagger",
+            "combat.weapon_attack_bonus.daggeradamantine",
+            "combat.weapon_attack_bonus.longsword",
+        ] {
+            assert_eq!(moved(id), 0, "{id}");
+        }
     }
 }
