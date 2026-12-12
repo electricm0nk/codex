@@ -85,9 +85,10 @@ a read-only planning step on `fable` before the main `opus` call.
 | E7.2 | yes-after-E7.1 | sonnet | lane `main` (8 of 11); Run D; cargo none |
 | E7.3 | yes-after-E7.2 | opus | lane `main` (9 of 11); Run D; cargo none |
 | E7.4 | yes-after-E7.3 | sonnet | lane `main` (10 of 11); Run D; cargo none |
-| E7.5 | yes-after-E7.4 | fable | lane `main` (11 of 11); Run D; cargo none; token `gate` |
+| E7.5 | yes-after-E7.4 | fable | lane `main` (11 of 12); Run D; cargo none; token `gate` |
+| E7.6 | yes-after-E7.5 | sonnet | lane `main` (12 of 12); Run D; cargo none; added 2026-12-11 (`decisions.md §7.12`) |
 
-17 lanes hold the 58 cards: `main` 11, `cmp` 6, `ingest` 6, `engine` 7, `monster` 5, `spells` 4, `hubimport` 4,
+17 lanes hold the 59 cards (58 at authoring; E7.6 added 2026-12-11): `main` 12, `cmp` 6, `ingest` 6, `engine` 7, `monster` 5, `spells` 4, `hubimport` 4,
 `sf-sheet` 3, `books` 2, `skills` 2, `builds` 2, and one card each in `inst-a`, `inst-b`, `mix`, `names`, `sf-drone`,
 `traits` (`awk -F'|' '$2 ~ /^ (C|E)[0-9]/{gsub(/ /,"",$7); n[$7]++} END{for(k in n) print n[k], k}' kanban.md`, run in
 `P`; the lane is field 7 of the board).
@@ -129,10 +130,10 @@ while len(done)<len(R):
 - **Wave 12:** E4.13f, E4.13q, E4.13l1 start together.
 - **Wave 13:** E4.13o, E4.13g start together.
 - **Wave 14:** E4.13j. **Wave 15:** E4.13n5. **Wave 16:** E4.13. **Wave 17:** E4.MC.
-- **Waves 18 – 22:** E7.1, E7.2, E7.3, E7.4, E7.5, one at a time (the closure order is binding).
+- **Waves 18 – 23:** E7.1, E7.2, E7.3, E7.4, E7.5, E7.6, one at a time (the closure order is binding).
 
-The waves hold 1 + 4 + 1 + 1 + 1 + 12 + 7 + 6 + 5 + 3 + 3 + 3 + 2 + 1 × 9 = 58 cards. The command prints the count of
-each wave as its third field; `| awk '{n+=$3} END{print n}'` after it prints 58.
+The waves hold 1 + 4 + 1 + 1 + 1 + 12 + 7 + 6 + 5 + 3 + 3 + 3 + 2 + 1 × 10 = 59 cards. The command prints the count of
+each wave as its third field; `| awk '{n+=$3} END{print n}'` after it prints 59.
 
 **Build slots, not agents, are the limit** (`decisions.md §5.2` – `§5.3`). At most 3 cargo processes on the box,
 shared with STC-46 (D-20), plus one run on each of `test-01` and `test-02`, all through `scripts/run_tests.sh`: at most
@@ -210,7 +211,7 @@ the guest fetch; every dispatched card has a RED that exits non-zero (`artifacts
 **Acceptance:**
 ```
 cd docs/stc/stc-47-pcgen-import && grep -q '^OPERATOR GO: ' progress.md && grep -q '^STC-46 SHARED LIST: ' progress.md \
- && python3 -I artifacts/cycle_0/gen_workflow.py | grep -q ': 58 cards' \
+ && python3 -I artifacts/cycle_0/gen_workflow.py | grep -q ': 59 cards' \
  && test -z "$(awk '/agent\(/ && !/model:/' artifacts/cycle_0/workflow.js)" \
  && node artifacts/cycle_0/dry_run.mjs && python3 -I artifacts/cycle_0/run_reds.py >/dev/null && echo C0_OK
 ```
@@ -2185,3 +2186,25 @@ pull request exists.
 holder at a time, the run's own token; STC-46's E7.5 holds its own). Cargo: none.
 
 **Depends on.** E7.4.
+
+### E7.6 — The merged develop goes into the tranche-48 and tranche-49 trees (sonnet)
+
+**Objective.** Operator ruling 2026-12-11 (`decisions.md §7.12`): "After we get a successful merge ... along with a
+successful build - i want to push that code to the tranche-48 and tranche-49 worktrees so that they start
+up-to-date." Runs only after E7.5 returns the merge commit and a green publish run. `git fetch origin`. Then, for
+each of `.worktrees/tranche-48` and `.worktrees/tranche-49`: check `git -C <tree> status --porcelain`. If it prints
+nothing, `git -C <tree> merge --no-edit origin/develop`. If the branch has a copy on `origin`, push it (no force).
+If the tree is not clean, do NOT merge, do not stash and do not commit another session's files: report the tree to
+the lead, who asks the operator or that package's lead session. A merge conflict is the same: `git merge --abort`,
+then report. The card runs no build and no test in those trees; their own packages do.
+
+**Acceptance (one command).**
+`m=$(gh pr view tranche-47 --json mergeCommit -q .mergeCommit.oid) && git merge-base --is-ancestor "$m" tranche-48 && git merge-base --is-ancestor "$m" tranche-49 && echo E7_6_OK`
+prints `E7_6_OK`. **RED:** before the merge of E7.5 the command fails. Like E7.5, the card commits nothing on
+`tranche-47`; the lead's last commit (`workflow-instruction.md §11` step 9) marks E7.5 and E7.6 `complete` together.
+
+**Does not cover:** whether tranche-48 or tranche-49 build or pass their tests after the merge.
+
+**Files.** The branches `tranche-48` and `tranche-49` (merge commits only). Tokens: none. Cargo: none.
+
+**Depends on.** E7.5.

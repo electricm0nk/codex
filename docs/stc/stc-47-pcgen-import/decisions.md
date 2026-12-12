@@ -132,6 +132,16 @@ operator in §7, who answered on 2026-12-06: D-2 and D-7 are now **ruled by the 
 | D-38 | **E4.13n2 gets the `sheet`, `adapter` and `print` tokens.** Lead ruling, 2026-12-09. It writes `apps/desktop/src/characterHub/CharacterSheet.tsx` (the Skills panel shows a line for each specialty), `apps/desktop/src-tauri/src/character_custom.rs` (a worn custom item aimed at one specialty adds to that row) and `apps/desktop/src-tauri/src/print/blocks/skills.rs` (Show the math prints the key ability of a specialty). Each change has its own failing test first | run B2 built the engine, hub and dialog; the 3 twins the player reads were outside its tokens | 3 new cards (the same code, three more queues) |
 | D-39 | **E4.13n4 gets the `map` and `hub` tokens and cargo `all`.** Lead ruling, 2026-12-09. It writes `crates/codex-ingest/src/pcg_import/map.rs` (a trait line of the import becomes a selected trait when the engine holds the trait; else it stays a custom feat as now), the trait pool, the reference catalog and the corpus bundle that a new book folder reaches. The record carries no description text (D-5) | the importer never writes `selected_traits`, so the row `pf_Paladin initiative 3 1` cannot close with `data` alone | give the mapping to a new card |
 | D-40 | **A fold that changes no file is a fold that ran; E6.MC is complete.** Lead ruling, 2026-12-10. The fold stage of run B5 made the census again at `1bf6d79691`, found 0 rows of the card left and made no commit, because no file changed. The close stage looked for a fold commit and stopped. The close stage's own checks passed: 0 gap rows of 285 (awk over `artifacts/epic_6/sf-choice-census.tsv`), `GAP_CARDS` has 0 entries, `git diff --name-only 3a681a5bbc..origin/tranche-47 -- src apps crates data` prints nothing, the verify shows 53 of 53 stages, the name gate prints 0 hits | the close check reads "a fold commit exists"; the true condition is "the fold ran at the merge head" | a second fold run to make an empty commit |
+| D-41 | **Operator answer 1 (§7.11) reaches every row where the printed rule shows that PCGen departs from it.** Lead ruling, 2026-12-11, open to the operator's overturn. The operator's words were general: "keep our numbers if pcgen looks to be incorrect". Each such ledger row cites the rule text (book and rule) beside "answer 1, decisions.md §7.11". Where PCGen is right, the row is engine work and is not ruled. The G1 check and E4.13n5's acceptance accept a ruled row that cites answer 1 | batch 2 ruled 137 rows under answer 1 (`triage-run-2.md` §2.2); the G1 awk allows only Q-E1.7-2/4/6/8/9/10 and Q-5c and prints 137 | keep answer 1 to its first 10 rows and build PCGen's departures into the engine |
+| D-42 | **A weapon copy takes half Strength on damage only when its hand is recorded as the off hand.** Lead ruling, 2026-12-11, open to the operator's overturn. A copy with no recorded hand (a weapon bought beside another) is a weapon swung alone: full Strength on its own line, as the two-weapon ruling gives it no attack penalty. A copy the file or the player puts in the off hand keeps half Strength | review-run-2 N-3: a bought dagger beside a longsword reads half Strength; 2 hub tests red; the 14 off-hand rows batch 2 closed come from files that record the hand | half Strength for every second copy; or full Strength for every line and 14 ruled rows |
+| D-43 | **The wizard's specialist slot follows the file.** Lead ruling, 2026-12-11. A file that names no school is a universalist and has no specialist slot. A file that names a school has the slot; if PCGen leaves it out, the row is a ruled row under D-41 | 2 rows `casting-total-unattributed` (`triage-run-2.md` §2.2) | ask the operator |
+| D-44 | **Batch 3's converter packet may write `data/corpus/**` for the Celestial Armor `.COPY=` record, through its generator only.** Lead grant, 2026-12-11 | 9 rows `armour-and-shield-lines`; the record lost its EQMOD (`triage-run-2.md` §2.1) | a hand edit of the corpus file |
+| D-45 | **The name gate allows one generated record path.** Lead ruling, 2026-12-12. The gate's 2 hits on `data/starfinder-1e/sheet_rules/armory/equipment_modifier/ (the one record the E5.1 receipt names)` are a medical abbreviation in a source record's own name, not a brand. The guard gets one allow entry for that exact path, with a unit test. A rename would change the record id | card E5.1; `triage-run-3.md` §3.2 | ask the operator; or rename the record |
+| D-46 | **A kit's price is the price its text prints.** Lead grant, 2026-12-12. Batch 4's converter packet may write `data/corpus/adventurers_armory_2/**` through its generator only. A record with price 0 whose text states "Price N gp" takes N. A record with no printed price goes on the price census's list with its reason | 18 rows of price 0; 2 failed test lines (`triage-run-3.md` §1 #8) | a hand edit of the corpus file |
+| D-47 | **Every owned weapon copy has a weapon line.** Lead ruling, 2026-12-12. A weapon stowed on a mount or in a container gets a "carried, not in hand" line, one line per place the file lists it. PCGen prints a line for every owned weapon and no printed rule says otherwise | about 30 rows (`unowned-3.md` §J option a; `triage-run-3.md` §2.2) | a comparison rule that skips such lines |
+| D-48 | **Two-weapon rows need a recorded off hand.** Lead ruling, 2026-12-12, the twin of D-42. With no recorded off hand the sheet prints no two-weapon rows for the pair | `review-run-3.md` R3-3 | half Strength on the placed copy |
+| D-49 | **The same record name in two books: the newest printing wins; the Core Rulebook stays first.** Lead ruling, 2026-12-12, from the standing supersession ruling. The packet first counts the names whose answer moves. If more than 20 names change a number, it stops and reports the list | `review-run-3.md` R3-6; 1 failed test (`triage-run-3.md` §1 #7) | fix only the one record |
+| D-50 | **Card E4.4's acceptance reads "0 refused".** Lead ruling, 2026-12-12. The `STILL_REFUSED` list no longer exists, so the clause "2 lines in `STILL_REFUSED`" becomes "no committed character is refused" | `triage-run-3.md` §3.2 | — |
 
 ## §4 Cards added, split or renamed
 
@@ -320,6 +330,41 @@ The operator's answers:
 - One integration step merges the packets, makes the difference table again once, and runs the full suite once. That run may be red on pins that moved as meant; triage names each failure as "moved pin" or "defect".
 - The board rows stay as they are. A card is complete when every mechanism it owns (`artifacts/epic_0/e0.3/mechanisms.tsv`) has 0 rows in the regenerated table, or its rows are ruled rows, and the full suite is green. `plan-class.tsv` maps each mechanism to its packet.
 - Never two Workflow runs at one time on the same files.
+
+### §7.12 Operator ruling, 2026-12-11: a last card, E7.6
+
+The operator: "I do want a final card added. After we get a successful merge to deploy along with a successful
+build - i want to push that code to the tranche-48 and tranche-49 worktrees so that they start up-to-date."
+
+- Card **E7.6** is added after E7.5 (`epic-breakdown.md`, `kanban.md`, `spine.json`). The board has 59 cards from
+  this date (58 at authoring); texts that say 58 with "at authoring" stay as history.
+- The lead reads "merge to deploy" as the merge of `tranche-47` into `develop`, and "successful build" as the green
+  `publish-tester-release.yml` run that E7.5 watches.
+- A tree with uncommitted work is not merged into (one writer per tree). On 2026-12-11 `tranche-48` held
+  uncommitted files (`git -C .worktrees/tranche-48 status --porcelain | wc -l` printed 17), and `tranche-49` had no
+  copy on `origin`.
+- Wherever the package exempts E7.5 from a scan that runs before the merge (E7.1's scan, G-13's first clause), E7.6
+  is exempt in the same way. The lead's last commit marks both `complete`.
+
+### §7.13 Operator ruling, 2026-12-12: batch 5 moves to STC-48
+
+Operator, verbatim: "Let's move batch 5 to stc-48. I want to get it started along with 49."
+
+What it changes (the lead's reading; the operator may overturn each line):
+
+- **Batch 4 is the last batch of STC-47.** STC-47 closes after batch 4, when the full suite is green.
+- **The rows that batch 4 leaves go to STC-48.** The list is the "batch 5 work list" of the batch-4 triage
+  (`artifacts/batch_4/triage-run-4.md` §4, written when batch 4 ends). It is copied into
+  `forward-scope-register.md` here and into the STC-48 package as a new epic, with the row count of each mechanism
+  and the command that gives it.
+- **A card with rows left closes as "moved".** Its done part stays in STC-47's record. Its open part becomes a card
+  of STC-48 that names the mechanism, the rows and the owner file. No row is dropped and no row is ruled only to close
+  a card. This replaces, for these cards only, §7.11's "0 rows or only ruled rows" and
+  `forward-scope-register.md` §7.
+- **What does not move:** a red test, a high review finding, and the closure cards E4.MC, E5.MC and E7.1 to E7.6.
+  STC-47 does not merge into `develop` with a red stage.
+- **Start of STC-48 and STC-49.** Both start from the merged `develop`, after card E7.6 puts it into their trees.
+  This ruling is the operator's "go" for both at that point.
 
 ## §8 The cross-bundle rule with STC-46
 

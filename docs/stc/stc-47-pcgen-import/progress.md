@@ -47,6 +47,14 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | B4 | 2026-12-09 | `artifacts/cycle_0/workflow.js` | E4.7, E4.13n2, E4.13n4, E5.1, E5.2, E5.3, E5.4, E5.MC, E4.8, E4.11 (10): the cards run B2 left that do not wait on E4.2 or E6.4a. Run B2 ended with 1 card complete (E6.4b); run B3 closed E4.13n3 and E4.1 (D-37). New rulings D-37 to D-39 | `wf_c3123e46-675` (B2 was `wf_29801b12-4a7`, ended) |
 | B5 | 2026-12-10 | `artifacts/cycle_0/workflow.js` | E4.2, E4.7, E4.4, E4.5, E4.6, E4.8, E4.11, E4.12, E6.MC (9). Run B3 ended: E6.4a, E4.13n3 and E4.1 complete; E4.2 stopped at close on a stale verify; E4.7 stopped in B4's fix on a build slot of the other run. B5 runs beside B4 (E5.1 to E5.MC, E4.13n2, E4.13n4) | `wf_3550d488-e67` (B3 was `wf_6c26604f-ea9`, ended) |
 | scan | 2026-12-10 | inline script | Runs B4 and B5 STOPPED by the lead at the operator's order (decisions.md §7.10). Board 18 of 58. A read-only scan for generic fixes runs; no card is dispatched until the operator has seen its plan | `wf_fab10cba-c12` |
+| batch 1 | 2026-12-10 | inline script (session folder `workflows/scripts/stc47-batch-1-wf_6e73df22-479.js`) | The scan returned (`artifacts/batch_1/plan.md`); the operator answered its 3 questions (decisions.md §7.11). Batch 1: base branch `stc47/batch1` (the 4 built branches merged), the row-id contract, 9 packets by file (A1, A2, A3, B1, C, D, G, E, F) proven by unit tests, ONE integration with one full run, a review and a triage. It does not push `tranche-47`; the lead merges after the triage | `wf_6e73df22-479` |
+| batch 1 result | 2026-12-11 | — | Batch 1 ended. Branch `stc47/batch1` at `0f53bbbb23` (not merged to `tranche-47`: the full run is red). Difference rows 10298 -> 2290 (`awk 'NR>1&&NF'` on the two lists; the table check prints `2290 rows, 50 mechanisms, 17 cards: OK`). One full run: 53 stages, 46 passed, 7 failed; 193 failed test lines = 130 pins that moved as meant + 63 defects (`artifacts/batch_1/triage-run-1.md` §1). Review: 13 findings, 3 high (`review-run-1.md`). Batch 2 = the triage's work list §4 | — |
+| batch 2 | 2026-12-11 | inline script (session folder `workflows/scripts/stc47-batch-2-wf_d23eefb9-6e2.js`) | On `stc47/batch1`: 8 packets by file (R1 to R8, the triage's §4), one read of the causes nobody owns, a middle merge, the monster and drone chain (E5.2, E5.3, E5.4, E4.13l1, E4.13l2) in one tree, re-pins and generated files, ONE full run, a review and a triage. It does not push `tranche-47` | `wf_d23eefb9-6e2` |
+| batch 2 result | 2026-12-11 | — | On `stc47/batch1` at `eb1d69d4d8`. Rows 2290 -> 1217 (`awk -F'\t' '!/^#/&&!/^mechanism/{b+=$2;a+=$3} END{print b,a}' artifacts/batch_2/after-run-2-mechanism-counts.tsv` on that branch). Full run 2: 39 failed test lines = 32 moved pins + 7 defect lines from 3 causes, plus the clippy stage; one full run took 25624 s on this box. All 8 packets and 2 chain steps partial; E5.2, E5.3, E5.4 complete in the chain. Board stays 18 of 58. Triage: `artifacts/batch_2/triage-run-2.md`; review: `artifacts/batch_2/review-run-2.md` (9 new findings, 0 high). Lead rulings D-41 to D-44 | `wf_d23eefb9-6e2` |
+| batch 3 | 2026-12-11 | inline script (session folder `workflows/scripts/stc47-batch-3-wf_cd49d65b-832.js`) | On `stc47/batch1`: 7 packets by file (P1 to P7, `artifacts/batch_2/triage-run-2.md` §4) with the review's findings, one read of the unread causes, a middle merge, one serial chain (creature race, E4.4, E4.5 + E4.6, E4.12 + E4.13n4, E4.11 + E5.1), re-pins and generated files, ONE full run through the test door with no guest override, a pin-only close-out that runs again only the failed stages, a review and a triage. It does not push `tranche-47` | `wf_cd49d65b-832` |
+| batch 3 result | 2026-12-12 | — | On `stc47/batch1` at `04700a151b`. Rows 1217 -> 686 (`awk -F'\t' '!/^#/&&!/^mechanism/{b+=$2;a+=$3} END{print b,a}' artifacts/batch_3/after-run-3-mechanism-counts.tsv` on that branch). Full run 3 ran on guest `test-01` in 20229 s (`artifacts/batch_3/integration-report-3.md` §2 on that branch): 48 of 53 stages passed. After the pin-only close-out: 8 failed lines, 7 tests, plus 2 not reached; 0 are moved pins (`artifacts/batch_3/closeout-run-3.md` §3, `triage-run-3.md` §1). Review: 4 high findings, R3-1, R3-5, R3-6, R3-7 (`review-run-3.md`). No card closed; not merged into `tranche-47`. Lead rulings D-45 to D-50 |
+| batch 4 | 2026-12-12 | inline script (session folder `workflows/scripts/stc47-batch-4-wf_4ecdd9e4-cf8.js`) | On `stc47/batch1`: 8 packets by file (`artifacts/batch_3/triage-run-3.md` §4, Q1 to Q6 and Q8, with Q3 split in two) with the review's findings; the middle merge (it also merges `tranche-47`); the creature-race chain (Q7); re-pins; ONE full run through the door; a pin-only close-out; review and triage |
+| operator ruling | 2026-12-12 | — | Batch 5 moves to STC-48 (`decisions.md` §7.13). Batch 4 is the last batch here. STC-47 closes on a green suite; the rows left become STC-48 cards. STC-48 and STC-49 start after card E7.6 |
 
 ## Pause (2026-12-07, operator's order)
 
@@ -100,7 +108,7 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 - **Run A** (8 cards; C0, C1, E0): C0, C1, E0.1, E0.2, E0.4, E0.3, E0.P, E0.MC
 - **Run B** (25 cards; E4.1 - E4.12, E5, E6, E4.13a, E4.13n2, E4.13n3, E4.13n4): E4.1, E4.2, E4.3, E4.4, E4.5, E4.9, E4.13n3, E4.6, E4.7, E4.8, E4.10, E4.11, E4.12, E5.1, E5.2, E5.3, E5.4, E5.MC, E6.5, E6.4b, E6.4a, E6.MC, E4.13a, E4.13n2, E4.13n4
 - **Run C** (20 cards; the rest of E4.13, E4.MC): E4.13b, E4.13c, E4.13n1, E4.13d, E4.13e, E4.13k, E4.13f, E4.13o, E4.13j, E4.13h, E4.13p, E4.13q, E4.13i, E4.13g, E4.13l1, E4.13l2, E4.13m, E4.13n5, E4.13, E4.MC
-- **Run D** (5 cards; E7): E7.1, E7.2, E7.3, E7.4, E7.5
+- **Run D** (6 cards; E7): E7.1, E7.2, E7.3, E7.4, E7.5, E7.6
 
 ## DONE
 
@@ -172,6 +180,7 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 | E7.3 | opus | main | D | not started |
 | E7.4 | sonnet | main | D | not started |
 | E7.5 | fable | main | D | not started |
+| E7.6 | sonnet | main | D | not started |
 
 ## Epic report: E0 and Run A (E0.MC, 2026-12-07)
 
