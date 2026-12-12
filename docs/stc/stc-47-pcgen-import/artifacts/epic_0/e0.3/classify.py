@@ -318,8 +318,9 @@ def import_mechanism(build, field, pcgen, codex, fields, spell_books, classes):
     # which the import names `class.unchained<class>`; PCGen's export names the core class.
     if family == "class" and build.startswith("unchained_"):
         return "unchained-class-named-apart"
-    # The item name may also start with the word (`gear.natural_primary_wing@...`).
-    if family == "gear" and ("_natural_" in field or field.startswith("gear.natural_")):
+    # A natural attack's name carries its type (`gear.bite_natural_primary@...`, `gear.natural_primary_wing@...`);
+    # an amulet of natural armour carries the word alone.
+    if family == "gear" and re.search(r"natural_(primary|secondary)", field):
         return "natural-attack-as-a-gear-line"
     if family == "gear":
         if build == "sf_mechanic" and field.startswith("gear.10_alarm_artificial") and not field.endswith(".weight"):

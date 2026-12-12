@@ -101,7 +101,7 @@ cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop every_commi
 
 Run locally with `CODEX_SAMPLE_DIR` set (it holds the 38 local samples; the package never names them, D-13).
 
-**Pass.** Both cargo parts show `1 passed`. No `STILL_REFUSED` line is left. The sample test's output holds
+**Pass.** Both cargo parts show `1 passed`. No committed character is refused, and no `STILL_REFUSED` line is left. The sample test's output holds
 `samples: 38 file results, 38 saved`, and every `Import Errors` line it prints maps, in E4.MC's receipt table, to a
 card that is `complete` or to a book that `../stc-48-intake.md` item 2 owns.
 

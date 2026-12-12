@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the `ruled` ledger rows of the mechanisms the operator ruled on (decisions.md §2, §7.11 Q1).
+"""Writes the `ruled` ledger rows of the mechanisms the operator ruled on (the operator's rulings).
 
 Joins `ruled_rows.tsv` (mechanism, status, decision) to the difference table
 (`character, value, pcgen, codex, mechanism, list`) and writes one ledger row per table row of a mechanism
