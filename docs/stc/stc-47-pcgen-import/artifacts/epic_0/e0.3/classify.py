@@ -307,8 +307,9 @@ def import_mechanism(build, field, pcgen, codex, fields, spell_books, classes):
     family = field.split(".")[0]
     # A file the import still refuses carries an `import` row whose Codex side says so.
     refused = "import" in fields
-    if build == "sf_mechanic_drone" and refused:
-        return "drone-file-refused"
+    if build == "sf_mechanic_drone":
+        # Imported onto its mechanic, the drone's own numbers are held nowhere the comparison reads.
+        return "drone-file-refused" if refused else "drone-values-not-on-the-import"
     if build == "pf_goldielocks" and refused and family in ("class", "race"):
         return "monster-character-refused"
     if (build, field) in RULE_ROWS:
@@ -317,7 +318,8 @@ def import_mechanism(build, field, pcgen, codex, fields, spell_books, classes):
     # which the import names `class.unchained<class>`; PCGen's export names the core class.
     if family == "class" and build.startswith("unchained_"):
         return "unchained-class-named-apart"
-    if family == "gear" and "_natural_" in field:
+    # The item name may also start with the word (`gear.natural_primary_wing@...`).
+    if family == "gear" and ("_natural_" in field or field.startswith("gear.natural_")):
         return "natural-attack-as-a-gear-line"
     if family == "gear":
         if build == "sf_mechanic" and field.startswith("gear.10_alarm_artificial") and not field.endswith(".weight"):

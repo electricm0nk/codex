@@ -7,10 +7,8 @@ armour-or-load-slows-speed	E4.13d	PCGen's walk speed is lower: it slows the char
 load-and-carried-weight-no-engine-row	E4.13e	the carried weight, the load band and the light, medium and heavy limits are no engine rows	sheet
 gear-weight-not-read	E4.13e	the import comparison reads no weight on the Codex side, so every gear line's weight differs (pcg_import_parity.rs `Does not cover`)	import
 weapon-row-names-the-base-weapon	E4.13f	Codex's weapon row names the base weapon (`Dagger`); PCGen's line names the item (`Cold Iron Dagger`, `Keen Rapier`, `Composite Longbow (Str +4)`), so no Codex row matches and every value of the line reads absent	sheet
-weapon-line-parts-no-engine-row	E4.13f	a matched weapon's base damage, category and critical multiplier are no engine rows	sheet
 weapon-attack-total	E4.13f	a weapon's attack differs and no two-weapon term explains it (E3.15 established the causes): Bracers of Falcon's Aim's +1 competence bonus on ranged attacks (Aspect of the Falcon; PCGen's ATTACK.RANGED.MISC +1) is on PCGen's ranged lines and on no Codex row (cryptic's light crossbow; the gunslinger's pistol, its two-weapon -6 read); Weapon Finesse's Dexterity is not on the ninja's wakizashi row (Codex Strength +2, PCGen Dexterity +4; read as its two-weapon attack, the two no longer cancel); the shifter's off-hand spiked gauntlet is 10 in PCGen and 2 in Codex (its 10 less CRB Table 8-7's light off-hand -8), cause not established	sheet
 special-ability-no-engine-row	E4.13g	PCGen lists the special ability and no engine row carries its name: racial traits (Skilled, Weapon Familiarity, Low-Light Vision), class features (Evasion, Uncanny Dodge, Bonus Feat, Sneak Attack) and features of options the builds leave unchosen; a name-form mismatch reads the same here	sheet
-class-granted-proficiency-feats	E4.13g	PCGen lists the armour, shield and weapon proficiency feats a class grants; the import holds none of them as feats	import
 class-granted-bonus-feats	E4.13g	PCGen lists a feat a class or race grants (Improved Critical, Brew Potion, Scribe Scroll, Gunsmithing, Endurance); the import does not hold it	import
 casting-no-engine-row	E4.13h	no engine row for the value: a spontaneous caster's spells per day (bard, sorcerer, oracle, skald, hunter, investigator), the save DC per level for most casters, spells known for bard, sorcerer, witch and wizard, concentration, and the class level PCGen prints beside the caster level	sheet
 per-spell-numbers-no-engine-row	E4.13h	a chosen class spell's own caster level, DC, times and unit are no engine rows	sheet
@@ -19,14 +17,9 @@ spell-only-codex-holds	E4.13h	the import holds a spell PCGen's export does not l
 worn-item-skill-bonus	E4.13j	PCGen's skill total carries a worn item's bonus Codex's does not: Perception +3 on the 19 builds that wear Bracers of Falcon's Aim, Perform +3, Stealth +3 and +5 (shadow armour), Disable Device +2 (masterwork tools)	sheet
 natural-armour-bonus	E4.13j	the natural armour part differs (PCGen 2, Codex 5 on six builds; PCGen 4, Codex 2 on one): an amulet's enhancement and a class's natural armour are stacked differently	sheet
 item-granted-skill-ranks	E4.13j	a headband's chosen skill gets ranks equal to the Hit Dice in PCGen; Codex holds no skill ranks an item grants	sheet
-armour-class-misc-part	E4.13j	the misc part of AC differs and it is not the Dodge feat: PCGen holds a bonus Codex lacks (shifter 4, skald 2) or Codex one PCGen lacks; cause not established by E1.7	sheet
 armour-class-dexterity-part	E4.13j	the Dexterity part of AC differs by 1 with equal Dexterity scores (a max-Dex cap applied on one side only)	sheet
-armour-class-total-unattributed	E4.13j	an AC total differs and its exported parts do not sum to the difference (brawler, swashbuckler, wilder); cause not established by E1.7	sheet
-combat-maneuver-totals	E4.13j	CMD or CMB differs and no ability or base attack difference explains it (dodge, deflection, class bonuses to CMD); cause not established by E1.7	sheet
 class-speed-bonus	E4.13k	PCGen's walk speed is 10 ft. higher on the two builds with a barbarian level (Fast Movement) and 5 ft. higher on pf_Rogue; Codex's speed.land lacks the bonus	sheet
-psionic-body-hit-points	E4.13k	PCGen adds the Psionic Body feat's hit points (+2 per psionic feat); Codex does not	sheet
-dragon-disciple-ability-boost	E4.13k	PCGen adds the dragon disciple's ability boost (+2 Strength at its 2nd and 4th level: 18 against 14 on the sorcerer 5 / dragon disciple 4); Codex does not; every value that follows from the score is named here	sheet
-drone-file-refused	E4.13l2	sf_mechanic_drone.pcg is a Drone file, a companion; the import refuses it, so every value PCGen exports is a difference	import
+drone-values-not-on-the-import	E4.13l2	sf_mechanic_drone.pcg imports onto its mechanic (no import row any more), but the import holds none of the drone's own numbers: class, level, scores, saves, skills, AC, attacks, hit points, feats and abilities are absent on the Codex side, so every value PCGen exports is a difference	import
 starfinder-ability-names	E4.13m	Starfinder class features, racial traits and theme benefits: PCGen prints the base name (Bypass, Scrounger, Theme Knowledge) and the import the name with its choice, or the import lacks the feature	import
 starfinder-bulk-and-credits	E4.13m	sf_mechanic's carried bulk (0 against 1) and credits spent differ	import
 baseline-attack-figure	E4.13n1	codex-rule: PCGen's ATTACK.MELEE and ATTACK.RANGED are base attack + ability + size, every iterative attack, no weapon; Codex's figure is one number, the melee one with the weapon in hand	ruling
@@ -38,7 +31,6 @@ item-spell-numbers	E4.13p	a worn item's spell (ring of feather falling, ring of 
 psionic-manifesting-numbers	E4.13q	a psionic class's powers known, per-day and DC numbers, caster level and concentration have no engine rows the comparison reads (power points are not slots)	sheet
 feat-target-not-resolved	E4.13g	both sides hold the feat; PCGen holds its chosen target (`feat.<feat>.<target>`) and the import's chooser holds none or another	import
 feat-target-only-codex-holds	E4.13g	both sides hold the feat; the import holds a chosen target PCGen's export does not list for it	import
-special-ability-row-not-read	E4.13	STC-47 batch 1: PCGen lists a race ability (ability.<race>) the comparison does not read from a held special-ability line	sheet
 casting-total-unattributed	E4.13	STC-47 batch 1: a casting total (per day, known, caster level) the new casting block emits differs from PCGen's; cause not attributed	sheet
 thrown-weapon-line	E4.13	STC-47 batch 1: a thrown line of a renamed copy (cold iron dagger) is not matched to PCGen's thrown line	sheet
 natural-attack-as-a-gear-line	E4.13	STC-47 batch 1: PCGen lists a natural attack as an equipped gear line the import does not hold	import
