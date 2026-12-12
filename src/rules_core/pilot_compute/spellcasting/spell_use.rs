@@ -145,17 +145,15 @@ fn explain_held_spell_lines(input: &CharacterInput, package: &SheetRulePackage, 
         // An item that states no DC of its own: CRB "Saving Throws Against Magic Item Powers", 10 + the
         // spell's level + the modifier of the lowest ability score that casts a spell of that level.
         let states_dc = rule.also.iter().any(|(role, _)| *role == ValueRole::SaveDc);
-        if kind == "equipment" && !states_dc && allows_save(package, label) {
-            if let Some(level) = lowest_spell_level(label) {
-                let modifier = level / 2;
-                let dc = 10 + level + modifier;
-                push(
-                    explanations,
-                    format!("{prefix}.save_dc"),
-                    dc,
-                    format!("{label}: save DC {dc} = 10 + spell level {level} + {modifier}, the modifier of {}, the lowest score that casts a level-{level} spell", 10 + level),
-                );
-            }
+        if kind == "equipment" && !states_dc && allows_save(package, label) && let Some(level) = lowest_spell_level(label) {
+            let modifier = level / 2;
+            let dc = 10 + level + modifier;
+            push(
+                explanations,
+                format!("{prefix}.save_dc"),
+                dc,
+                format!("{label}: save DC {dc} = 10 + spell level {level} + {modifier}, the modifier of {}, the lowest score that casts a level-{level} spell", 10 + level),
+            );
         }
         let unit = unit.or_else(|| {
             let constant = rule.prose.iter().any(|segment| {
