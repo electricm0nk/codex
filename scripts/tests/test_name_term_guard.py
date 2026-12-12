@@ -92,7 +92,9 @@ class AllowedPath(unittest.TestCase):
         return f"diff --git a/{path} b/{path}\n--- /dev/null\n+++ b/{path}\n@@ -0,0 +1 @@\n+row {WORD}\n"
 
     def test_the_one_allowed_path_is_skipped_and_the_same_word_elsewhere_fails(self):
-        [allowed] = guard.ALLOWED_PATHS
+        allowed = "data/x/some_record.json"
+        guard.ALLOWED_PATH_HASHES = guard.ALLOWED_PATH_HASHES | {sha(allowed)}
+        self.addCleanup(setattr, guard, "ALLOWED_PATH_HASHES", guard.ALLOWED_PATH_HASHES - {sha(allowed)})
         self.assertEqual(guard.scan_diff(self.diff(allowed), HASHES), [])
         self.assertEqual(len(guard.scan_diff(self.diff(allowed + ".bak"), HASHES)), 1)
         self.assertEqual(len(guard.scan_diff(self.diff("data/other/" + allowed.split("/")[-1]), HASHES)), 1)

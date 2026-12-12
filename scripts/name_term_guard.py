@@ -31,9 +31,10 @@ NEW_FOLDERS = [
     "apps/desktop/src/packs",
     "docs/packs",
 ]
-# Exact paths whose added lines are not scanned: one rules record of a licensed equipment book whose own
-# title word is a guarded word. The same word anywhere else still fails.
-ALLOWED_PATHS = {"data/starfinder-1e/sheet_rules/armory/equipment_modifier/auto_cpr_unit.json"}
+# SHA-256 of the exact path of each file whose added lines are not scanned: one rules record of a licensed
+# equipment book whose own title word is a guarded word (the path holds the word, so only its hash is kept).
+# The same word anywhere else still fails.
+ALLOWED_PATH_HASHES = {"282f904d5bea61e1c6976efdf42c62402a8ef947bac2addef2933230a3c9dd54"}
 SKIP_DIRS = {"node_modules", "target", ".git"}
 
 LETTER_RUN = re.compile(r"[A-Za-z]+")
@@ -71,7 +72,7 @@ def diff_lines_to_scan(text):
     out, in_hunk, allowed = [], False, False
     for n, line in enumerate(text.splitlines(), 1):
         if line.startswith("diff --git "):
-            allowed = line.rsplit(" b/", 1)[-1] in ALLOWED_PATHS
+            allowed = hashlib.sha256(line.rsplit(" b/", 1)[-1].encode()).hexdigest() in ALLOWED_PATH_HASHES
             in_hunk = False
             continue
         if allowed and (in_hunk or HUNK.match(line)):
