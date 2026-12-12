@@ -78,6 +78,44 @@ class RuledRows(unittest.TestCase):
         with self.assertRaises(SystemExit):
             ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "Q-E1.7-2"}])
 
+    def test_a_row_whose_ruling_was_withdrawn_is_dropped(self):
+        old = "Q-E1.7-9, decisions.md §2.6"
+        withdrawn = "pf_Rogue\thp\t1\t2\truled\t" + old
+        kept = "pf_Rogue\tac\t1\t2\truled\tQ-E1.7-2, decisions.md §2.4"
+        tmp, args = self.run_in({"explained_desktop.tsv": "build\tfield\tpcgen\tcodex\twhy\tdecision\n" + withdrawn + "\n" + kept + "\n"})
+        (tmp / "rulings.tsv").write_text(RULINGS + "pcgen-omits-a-worn-item-skill-bonus\tfix\t" + old + "\n", encoding="utf-8")
+        self.assertEqual(ruled_rows.main(args + ["--check"]), 1)
+        self.assertEqual(ruled_rows.main(args), 0)
+        text = (tmp / "explained_desktop.tsv").read_text(encoding="utf-8")
+        self.assertNotIn(withdrawn, text)
+        self.assertIn(kept, text)
+
+    def test_a_row_the_gate_calls_stale_is_dropped(self):
+        stale = "pf_Rogue\thp\t1\t2\truled\tQ-E1.7-2, decisions.md §2.4"
+        tmp, args = self.run_in({"explained_desktop.tsv": "build\tfield\tpcgen\tcodex\twhy\tdecision\n" + stale + "\n"})
+        (tmp / "gate.log").write_text('stale ruled row (covers no difference): Explained { build: "pf_Rogue", field: "hp", pcgen: "1", codex: "2" }\n', encoding="utf-8")
+        args += ["--stale", str(tmp / "gate.log")]
+        self.assertEqual(ruled_rows.main(args + ["--check"]), 1)
+        ruled_rows.main(args)
+        self.assertNotIn(stale, (tmp / "explained_desktop.tsv").read_text(encoding="utf-8"))
+
+    def test_check_prints_the_rows_each_ledger_holds(self):
+        import contextlib
+        import io
+        tmp, args = self.run_in()
+        ruled_rows.main(args)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            ruled_rows.main(args + ["--check"])
+        self.assertIn("explained_desktop.tsv: 1 ruled rows", out.getvalue())
+        self.assertIn("explained.tsv: 1 ruled rows", out.getvalue())
+        # The table no longer measures them once ledgered: the count still reads the ledger.
+        (tmp / "table.tsv").write_text(TABLE.splitlines()[0] + "\n", encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            ruled_rows.main(args + ["--check"])
+        self.assertIn("explained_desktop.tsv: 1 ruled rows", out.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
