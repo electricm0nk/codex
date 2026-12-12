@@ -145,7 +145,7 @@ mod tests {
             .collect();
         let fly = moves.iter().find(|(id, _)| id == "speed.fly").expect("the export flies");
         let got: Vec<(String, i16)> = rows.iter().map(|row| (row.id.clone(), row.value)).collect();
-        assert_eq!(got, [fly.clone()], "{rows:?}");
+        assert_eq!(got, std::slice::from_ref(fly), "{rows:?}");
         let mut human = gold_dragon_great_wyrm();
         human.chosen.race_id = "race:human".to_owned();
         assert!(creature_speed_rows(&human).is_empty());
