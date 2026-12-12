@@ -13999,6 +13999,26 @@ mod tests {
         assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{item}: {response:?}");
     }
 
+    /// Bracers of Falcon's Aim add +1 to ranged attacks once on the sheet: worn rather than carried,
+    /// the ranged baseline and the Longbow's line each move by exactly 1 and the melee line does not.
+    #[test]
+    fn worn_falcon_s_aim_moves_the_ranged_baseline_and_a_bow_line_by_one_once() {
+        let (dir, root) = enhancement_rows_aldric("falcon-aim-twins");
+        worn_vs_carried_hold(&root, "Longbow (Base)", ActiveState::EquippedActive);
+        worn_vs_carried_hold(&root, "Bracers of Falcon's Aim", ActiveState::SelectedInactive);
+        let carried = load_saved_character_at_root(&root).unwrap();
+        worn_vs_carried_set(&root, "Bracers of Falcon's Aim", ActiveState::EquippedActive);
+        let worn = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let moved = |id: &str| {
+            let read = |loaded: &LoadSavedCharacterResponse| part_row(loaded, id).unwrap_or_else(|| panic!("no {id} row"));
+            read(&worn) - read(&carried)
+        };
+        assert_eq!(moved("combat.baseline_ranged_attack_bonus"), 1);
+        assert_eq!(moved("combat.weapon_attack_bonus.longbow"), 1);
+        assert_eq!(moved("combat.baseline_melee_attack_bonus"), 0);
+    }
+
     fn worn_vs_carried_set(root: &Path, item: &str, state: ActiveState) {
         let response = set_equipment_active_state_at_root(root, item, state, "2026-11-03T00:01:00Z")
             .expect("the request should not error");
