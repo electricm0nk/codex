@@ -120,6 +120,12 @@ fn explain_held_spell_lines(input: &CharacterInput, package: &SheetRulePackage, 
             .and_then(|(_, spell)| package.find("spell", spell))
             .and_then(|id| package.rule(id))
             .map_or_else(|| line.label.clone(), |rule| rule.label.clone());
+        // shortcut: a converted label that repeats its name ("Fly (Fly)", "Heal (Heal)") reads as the
+        // name; drop this once the converter writes the plain name.
+        let label = match label.strip_suffix(')').and_then(|rest| rest.split_once(" (")) {
+            Some((name, again)) if name == again => name.to_owned(),
+            _ => label,
+        };
         let spell = fold(&label);
         let prefix = format!("spell_use.{source}.0.{spell}");
         let label = &label;
@@ -136,6 +142,19 @@ fn explain_held_spell_lines(input: &CharacterInput, package: &SheetRulePackage, 
                 }
             }
         }
+        // An item that states no DC of its own: CRB "Saving Throws Against Magic Item Powers", 10 + the
+        // spell's level + the modifier of the lowest ability score that casts a spell of that level.
+        let states_dc = rule.also.iter().any(|(role, _)| *role == ValueRole::SaveDc);
+        if kind == "equipment" && !states_dc && allows_save(package, label) && let Some(level) = lowest_spell_level(label) {
+            let modifier = level / 2;
+            let dc = 10 + level + modifier;
+            push(
+                explanations,
+                format!("{prefix}.save_dc"),
+                dc,
+                format!("{label}: save DC {dc} = 10 + spell level {level} + {modifier}, the modifier of {}, the lowest score that casts a level-{level} spell", 10 + level),
+            );
+        }
         let unit = unit.or_else(|| {
             let constant = rule.prose.iter().any(|segment| {
                 matches!(segment.family, ProseFamily::Special) && segment.pieces.iter().any(|piece| matches!(piece, ProsePiece::Text(text) if text == "Constant"))
@@ -148,9 +167,16 @@ fn explain_held_spell_lines(input: &CharacterInput, package: &SheetRulePackage, 
     }
 }
 
+/// The lowest level the spell has on any class's list.
+fn lowest_spell_level(spell: &str) -> Option<i16> {
+    use crate::rules_core::rules_catalog::class_spell_levels::{class_spell_level, classes_with_spell_lists};
+    classes_with_spell_lists().into_iter().filter_map(|class| class_spell_level(class, spell)).min().map(i16::from)
+}
+
 /// The class a held class-feature line is held through: its own holder class, else the first rule
 /// up its grant chain that has one or is a class record. `None`: no class holds it.
 fn holding_class(held: &HeldSet, package: &SheetRulePackage, id: &str) -> Option<String> {
+    // A record's `#spell<n>` line is held through its record when it is no held entry of its own.
     let mut at = id.to_owned();
     for _ in 0..16 {
         let (_, kind, record) = split_rule_id(&at);
@@ -236,6 +262,73 @@ mod tests {
         assert!(row(&rows, "spell_use.item.hand_of_the_mage.0.magehand.times").is_none(), "at will has no uses number");
         let unit = row(&rows, "spell_use.item.hand_of_the_mage.0.magehand.time_unit").expect("the time unit");
         assert!(unit.value == 0 && unit.detail.starts_with("At Will:"), "{unit:?}");
+    }
+
+    fn wearing(item: &str) -> crate::rules_core::character_input::CharacterInput {
+        let mut input = character("race:human", &[("fighter", 1)], ("cha", 10));
+        input.chosen.equipment_selections.push(crate::rules_core::character_input::EquipmentSelection {
+            item_id: format!("item:{item}"),
+            ..input.chosen.equipment_selections[0].clone()
+        });
+        input
+    }
+
+    /// CRB "Saving Throws Against Magic Item Powers": an item spell's DC is 10 + the spell's level + the
+    /// modifier of the lowest score that casts a spell of that level, at the spell's lowest level on
+    /// any class list. Feather Fall (1st) 11, Detect Thoughts (1st on an occult class list) 11, Fly (3rd) 14,
+    /// Freedom of Movement (4th) 16. The winged boots' line keeps its
+    /// own numbers: caster level 8, 3 uses a day. A DC the record states wins (Celestial Armor's Fly,
+    /// 14); a spell that allows no save (Mage Hand) has no DC.
+    #[test]
+    fn an_item_spell_that_states_no_dc_takes_ten_plus_its_level_plus_the_lowest_casting_scores_modifier() {
+        for (item, spell, dc) in [("ring_of_feather_falling", "featherfall", 11), ("helm_of_telepathy", "detectthoughts", 11), ("boots_winged", "fly", 14), ("ring_of_freedom_of_movement", "freedomofmovement", 16), ("celestial_armor", "fly", 14)] {
+            let rows = rows(&wearing(item));
+            let dc_row = row(&rows, &format!("spell_use.item.{item}.0.{spell}.save_dc"));
+            assert_eq!(dc_row.map(|r| r.value), Some(dc), "{item}: {dc_row:?}");
+        }
+        let boots = rows(&wearing("boots_winged"));
+        assert_eq!(row(&boots, "spell_use.item.boots_winged.0.fly.caster_level").map(|r| r.value), Some(8));
+        assert_eq!(row(&boots, "spell_use.item.boots_winged.0.fly.times").map(|r| r.value), Some(3));
+        assert!(row(&boots, "spell_use.item.boots_winged.0.fly.time_unit").is_some_and(|r| r.detail.starts_with("Day:")), "{boots:?}");
+        assert!(row(&rows(&wearing("hand_of_the_mage")), "spell_use.item.hand_of_the_mage.0.magehand.save_dc").is_none(), "Mage Hand allows no save");
+    }
+
+    /// A class feature's spell-like abilities are lines beside its record (`<record>#spell<n>_<spell>`),
+    /// held through the record the class grants: each is keyed by the class, with the numbers its
+    /// line states. At will: a caster level, a DC and the unit "At Will". Counted: uses and their unit.
+    #[test]
+    fn a_class_features_spell_lines_are_keyed_by_the_class_that_grants_the_feature() {
+        use crate::rules_core::pilot_compute::class_casting_tables::spell_cell_bonus_tests::record;
+        let mut package = crate::rules_core::sheet_rule::SheetRulePackage::new();
+        package.insert_rule(record(serde_json::json!({"id": "testbook:class:caller", "label": "Caller"})));
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:class_feature:caller_sight", "label": "Caller's Sight",
+            "granted_by": [{"by": {"Class": {"id": "caller", "at_level": 1}}, "when": "Always"}]
+        })));
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:class_feature:caller_sight#spell0_detect_evil", "label": "Detect Evil",
+            "prose": [{"family": "Special", "pieces": [{"Text": "At will"}], "pick_last": false, "suppress_when_all_zero": false}],
+            "also": [["CasterLevel", {"Number": {"Const": 5}}], ["SaveDc", {"Number": {"Const": 14}}]]
+        })));
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:class_feature:caller_sight#spell1_discern_lies", "label": "Discern Lies",
+            "value": {"Number": {"Const": 5}},
+            "also": [[{"Uses": {"period": "rounds/day"}}, {"Number": {"Const": 5}}], ["CasterLevel", {"Number": {"Const": 5}}]]
+        })));
+        package.insert_rule(record(serde_json::json!({"id": "testbook:spell:detect_evil", "label": "Detect Evil", "print": false})));
+        package.insert_rule(record(serde_json::json!({"id": "testbook:spell:discern_lies", "label": "Discern Lies", "print": false})));
+        package.finish();
+        let input = character("race:human", &[("caller", 5)], ("cha", 18));
+        let mut rows = Vec::new();
+        super::explain_held_spell_lines(&input, &package, &mut rows);
+        let evil = "spell_use.class.caller.0.detectevil";
+        assert_eq!(row(&rows, &format!("{evil}.caster_level")).map(|r| r.value), Some(5), "{rows:?}");
+        assert_eq!(row(&rows, &format!("{evil}.save_dc")).map(|r| r.value), Some(14));
+        assert!(row(&rows, &format!("{evil}.time_unit")).is_some_and(|r| r.detail.starts_with("At Will:")), "{rows:?}");
+        let lies = "spell_use.class.caller.0.discernlies";
+        assert_eq!(row(&rows, &format!("{lies}.times")).map(|r| r.value), Some(5), "{rows:?}");
+        assert!(row(&rows, &format!("{lies}.time_unit")).is_some_and(|r| r.detail.starts_with("Rounds/day:")), "{rows:?}");
+        assert!(!rows.iter().any(|r| r.id.contains("callerssight")), "the record's own line casts nothing: {rows:?}");
     }
 
     /// An item that casts one spell at will: its record and the spell line it states
