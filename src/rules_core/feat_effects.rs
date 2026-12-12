@@ -114,26 +114,34 @@ const TOUGHNESS_HP_BONUS: i16 = 3;
 /// or for any feat this engine does not yet ground. `hit_dice` is the
 /// character's total Hit Dice (Toughness gives `max(3, hit_dice)`).
 pub fn hp_bonus_from_feats(selected_feats: &[String], hit_dice: u8) -> i16 {
+    hp_bonus_from_held_feats(selected_feats, &[], hit_dice)
+}
+
+/// [`hp_bonus_from_feats`] with the feats the character's held records grant and it did not choose
+/// (`granted_feats`, each a feat id tail such as `psionic_talent`), which Psionic Body counts too.
+pub fn hp_bonus_from_held_feats(selected_feats: &[String], granted_feats: &[String], hit_dice: u8) -> i16 {
     let mut bonus = 0;
     if feat_identity::holds(selected_feats, TOUGHNESS_FEAT_KEY) {
         bonus += TOUGHNESS_HP_BONUS.max(i16::from(hit_dice));
     }
-    bonus + psionic_body_hp_bonus(selected_feats)
+    bonus + psionic_body_hp_bonus(selected_feats, granted_feats)
 }
 
 /// Ultimate Psionics, Psionic Body: "+2 hit points for each psionic feat you have", this one
-/// included. A feat is psionic when its converted record carries the `Psionic` tag. 0 when the
-/// package does not load.
-fn psionic_body_hp_bonus(selected_feats: &[String]) -> i16 {
+/// included. Every held feat counts, chosen or granted, as the record's count over the feat pool
+/// does. A feat is psionic when its converted record carries the `Psionic` tag. 0 when the package
+/// does not load.
+fn psionic_body_hp_bonus(selected_feats: &[String], granted_feats: &[String]) -> i16 {
     use crate::rules_core::sheet_rule::id_slug;
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return 0 };
+    let held = || selected_feats.iter().chain(granted_feats);
     let psionic = |feat: &String| {
         package.find("feat", &id_slug(feat)).and_then(|id| package.rule(id)).is_some_and(|rule| rule.tags.iter().any(|tag| tag == "Psionic"))
     };
-    if !selected_feats.iter().any(|feat| id_slug(feat) == "psionic_body") {
+    if !held().any(|feat| id_slug(feat) == "psionic_body") {
         return 0;
     }
-    2 * selected_feats.iter().filter(|feat| psionic(feat)).count() as i16
+    2 * held().filter(|feat| psionic(feat)).count() as i16
 }
 
 /// The real PF1 Core Rulebook catalog keys for the three save-boosting
@@ -2758,6 +2766,18 @@ mod tests {
         assert_eq!(hp_bonus_from_feats(&feats(&["feat:psionic_body", "feat:psionic_meditation"]), 5), 4);
         assert_eq!(hp_bonus_from_feats(&feats(&["feat:psionic_meditation"]), 5), 0, "no Psionic Body, no bonus");
         assert_eq!(hp_bonus_from_feats(&feats(&["feat:psionic_body", "feat:toughness"]), 5), 2 + 5, "Toughness is not psionic");
+    }
+
+    /// Psionic Body counts every psionic feat the character holds, as its record's count over the feat
+    /// pool does: a feat a class feature grants counts beside the chosen ones, and a granted Psionic
+    /// Body counts itself.
+    #[test]
+    fn psionic_body_counts_granted_psionic_feats_too() {
+        let feats = |list: &[&str]| list.iter().map(|f| (*f).to_owned()).collect::<Vec<String>>();
+        assert_eq!(hp_bonus_from_held_feats(&feats(&["feat:psionic_body"]), &feats(&["psionic_talent"]), 5), 4);
+        assert_eq!(hp_bonus_from_held_feats(&[], &feats(&["psionic_body", "psionic_talent"]), 5), 4);
+        assert_eq!(hp_bonus_from_held_feats(&[], &feats(&["psionic_talent"]), 5), 0, "no Psionic Body, no bonus");
+        assert_eq!(hp_bonus_from_held_feats(&feats(&["feat:psionic_body"]), &[], 5), hp_bonus_from_feats(&feats(&["feat:psionic_body"]), 5));
     }
 
     /// The fold must not turn a *different* feat into Toughness.
