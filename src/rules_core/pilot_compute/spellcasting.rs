@@ -1096,29 +1096,6 @@ pub(super) mod casting_block_tests {
         input
     }
 
-    /// A hand-made package: a class record of `spell_type` and a ring record carrying the
-    /// converter's `SpellCastMultiplier` fact (`Arcane|1|2`, the shape PCGen's
-    /// `BONUS:SPELLCASTMULT|TYPE=Arcane;LEVEL=1|2` lowers to).
-    fn ring_package(class: &str, spell_type: &str) -> crate::rules_core::sheet_rule::SheetRulePackage {
-        use crate::rules_core::pilot_compute::class_casting_tables::spell_cell_bonus_tests::record;
-        let mut package = crate::rules_core::sheet_rule::SheetRulePackage::new();
-        package.insert_rule(record(serde_json::json!({"id": format!("testbook:class:{class}"), "grants": [{"FactDeclare": {"name": "SpellType", "value": spell_type}}]})));
-        package.insert_rule(record(serde_json::json!({
-            "id": "testbook:equipment:ring_of_wizardry_i", "label": "Ring of Wizardry I",
-            "grants": [{"FactDeclare": {"name": "SpellCastMultiplier", "value": "Arcane|1|2"}}]
-        })));
-        package.finish();
-        package
-    }
-
-    fn with_ring_terms(input: &CharacterInput, class: &str, spell_type: &str) -> Vec<ComputationExplanation> {
-        let mut rows = rows(input);
-        let level = input.chosen.class_levels[0].level;
-        let terms = super::super::class_casting_tables::worn_item_slot_terms_in(&ring_package(class, spell_type), input, class);
-        super::apply_worn_item_slot_terms(&format!("class:{class}"), level, &terms, &mut rows);
-        rows
-    }
-
     /// CRB Ring of Wizardry: a worn ring doubles the arcane spells per day of one spell level; bonus
     /// spells from a high ability score are not doubled. Sorcerer 5, Charisma 18: 1st level 6 + 1 =
     /// 7; Ring of Wizardry I worn: 6 x 2 + 1 = 13, every row under the key agreeing, and a row naming
@@ -1128,14 +1105,42 @@ pub(super) mod casting_block_tests {
         use crate::rules_core::character_input::ActiveState;
         let plain = character("race:human", &[("sorcerer", 5)], ("cha", 18));
         assert_eq!(read(&rows(&plain), "sorcerer", "per_day", Some(1)), Some(7));
-        let worn = with_ring_terms(&wearing(plain.clone(), "item:ring_of_wizardry_i", ActiveState::EquippedActive), "sorcerer", "Arcane");
+        // The live ring record carries `SpellCastMultiplier Arcane|1|2`; the receipt applies it once.
+        let worn = rows(&wearing(plain.clone(), "item:ring_of_wizardry_i", ActiveState::EquippedActive));
         assert_eq!(read(&worn, "sorcerer", "per_day", Some(1)), Some(13));
         assert_eq!(read(&worn, "sorcerer", "per_day", Some(2)), read(&rows(&plain), "sorcerer", "per_day", Some(2)));
         let term = worn.iter().find(|row| row.id == "class_chassis.sorcerer.worn_item_spells_per_day.spell_level_1").expect("the ring's own row");
         assert_eq!(term.value, 6);
         assert!(term.detail.contains("Ring of Wizardry I"), "{term:?}");
-        let carried = with_ring_terms(&wearing(plain, "item:ring_of_wizardry_i", ActiveState::SelectedInactive), "sorcerer", "Arcane");
+        let carried = rows(&wearing(plain, "item:ring_of_wizardry_i", ActiveState::SelectedInactive));
         assert_eq!(read(&carried, "sorcerer", "per_day", Some(1)), Some(7), "a ring carried, not worn");
+    }
+
+    /// CRB Arcane School: a wizard who names no school is a universalist, with no specialist slot; a
+    /// specialist (Evocation, opposed Necromancy and Transmutation) has one more slot at each level
+    /// from 1st. Wizard 5, Intelligence 20, Light in the book and prepared: universalist 5 / 3 / 2,
+    /// specialist 6 / 4 / 3; the universalist is not refused for want of a school.
+    #[test]
+    fn a_wizard_who_names_no_school_is_a_universalist_with_no_specialist_slot() {
+        use crate::rules_core::character_input::{AcquisitionMode, SelectedChoice, SpellSelection};
+        let mut universalist = character("race:human", &[("wizard", 5)], ("int", 20));
+        universalist.chosen.selected_choices.retain(|choice| !choice.choice_set_id.starts_with("choice:wizard_"));
+        universalist.chosen.spells_selected = [AcquisitionMode::Known, AcquisitionMode::Prepared]
+            .into_iter()
+            .map(|acquisition_mode| SpellSelection { spell_id: "Light".to_owned(), source_class_id: "class:wizard".to_owned(), acquisition_mode })
+            .collect();
+        let mut specialist = universalist.clone();
+        for (set, school) in [("choice:wizard_school_specialization", "school:evocation"), ("choice:wizard_opposed_schools", "school:necromancy"), ("choice:wizard_opposed_schools", "school:transmutation")] {
+            specialist.chosen.selected_choices.push(SelectedChoice { choice_set_id: set.to_owned(), selection_id: school.to_owned() });
+        }
+        let receipt = build_pilot_headless_receipt(&universalist);
+        let blockers: Vec<&str> = receipt.computation.diagnostics.iter().filter(|d| matches!(d.id.as_str(), "class_feature.wizard.school_powers_and_opposed_school_cost.unsupported" | "class_spell.wizard.prepared_spellbook.unsupported")).map(|d| d.id.as_str()).collect();
+        assert!(blockers.is_empty(), "{blockers:?}");
+        let (universalist, specialist) = (receipt.computation.explanations, rows(&specialist));
+        for (level, total) in [(1u8, 5i16), (2, 3), (3, 2)] {
+            assert_eq!(read(&universalist, "wizard", "per_day", Some(level)), Some(total), "universalist at {level}");
+            assert_eq!(read(&specialist, "wizard", "per_day", Some(level)), Some(total + 1), "specialist at {level}");
+        }
     }
 
     /// The ring is arcane only (CRB Ring of Wizardry, "useful only to arcane spellcasters"): a cleric
@@ -1144,7 +1149,7 @@ pub(super) mod casting_block_tests {
     fn a_ring_of_wizardry_doubles_no_divine_slot() {
         use crate::rules_core::character_input::ActiveState;
         let plain = character("race:human", &[("cleric", 5)], ("wis", 16));
-        let worn = with_ring_terms(&wearing(plain.clone(), "item:ring_of_wizardry_i", ActiveState::EquippedActive), "cleric", "Divine");
+        let worn = rows(&wearing(plain.clone(), "item:ring_of_wizardry_i", ActiveState::EquippedActive));
         assert_eq!(read(&worn, "cleric", "per_day", Some(1)), read(&rows(&plain), "cleric", "per_day", Some(1)));
     }
 
