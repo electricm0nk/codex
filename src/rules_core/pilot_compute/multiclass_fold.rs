@@ -649,6 +649,10 @@ pub(crate) fn explain_multiclass_fold(
             }
             let explanation = match (LINES_READING_CHARACTER_BAB.contains(&explanation.id.as_str()), total_bab, own_bab) {
                 (true, Some(total), Some(own)) => with_other_classes_bab(explanation, total - own),
+                // The unchained flurry count steps at the character's total base attack bonus.
+                (false, Some(total), _) if explanation.id == super::class_monk::UNCHAINED_MONK_FLURRY_ATTACK_COUNT => {
+                    super::class_monk::unchained_monk_flurry_line(class_level.level, total)
+                }
                 _ => explanation,
             };
             explanations.push(ComputationExplanation {
