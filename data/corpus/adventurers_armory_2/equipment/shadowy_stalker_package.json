@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "General",
-    "cost_gp": 0.0,
+    "cost_gp": 999.0,
     "description": "Price 999 gp. Weight approx 63 lbs. (33-1/4 lbs. for a Small character).",
     "key": "Shadowy Stalker Package",
     "name": "Shadowy Stalker Package",

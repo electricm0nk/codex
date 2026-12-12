@@ -437,7 +437,7 @@
       "key": "Arcane Adept Package",
       "name": "Arcane Adept Package",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 997.0,
       "weight_lbs": 0.0,
       "description": "Price 997 gp. Weight approx 45 lbs. (28-3/4 lbs. for a Small character).",
       "name_pi_citation": null
@@ -447,7 +447,7 @@
       "key": "Daring Bravo Package",
       "name": "Daring Bravo Package",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 995.0,
       "weight_lbs": 0.0,
       "description": "Price 995 gp. Weight approx 76-1/2 lbs. (40-1/2 lbs. for a Small character).",
       "name_pi_citation": null
@@ -457,7 +457,7 @@
       "key": "Elemental Explorer's Kit (Divine)",
       "name": "Elemental Explorer's Kit (Divine)",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 2700.0,
       "weight_lbs": 0.0,
       "description": "Price 2,700 gp. Weight 8 lbs. This waterproof and flame-resistant case contains durable guides to each of the four Elemental Planes. Each grants a +2 bonus on Knowledge (planes) checks and Survival checks for its plane. This kit also contains 3 scrolls of comprehend languages, 2 scrolls of planar adaptation, and a scroll of plane shift attuned to the Material Plane so the kit's owner can return home.",
       "name_pi_citation": null
@@ -467,7 +467,7 @@
       "key": "Elemental Explorer's Kit (Arcane)",
       "name": "Elemental Explorer's Kit (Arcane)",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 2700.0,
       "weight_lbs": 0.0,
       "description": "Price 2,700 gp. Weight 8 lbs. This waterproof and flame-resistant case contains durable guides to each of the four Elemental Planes. Each grants a +2 bonus on Knowledge (planes) checks and Survival checks for its plane. This kit also contains 3 scrolls of comprehend languages, 2 scrolls of planar adaptation, and a scroll of plane shift attuned to the Material Plane so the kit's owner can return home.",
       "name_pi_citation": null
@@ -477,7 +477,7 @@
       "key": "Emergency Interrogation Kit",
       "name": "Emergency Interrogation Kit",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 1665.0,
       "weight_lbs": 0.0,
       "description": "Price 1,665 gp. Weight 3 lbs. This wooden box contains masterwork manacles with an average lock, a vial of gravelly tonic, 2 elixirs of truth, a scroll of detect thoughts, and a scroll of speak with dead.",
       "name_pi_citation": null
@@ -487,7 +487,7 @@
       "key": "Fiendslayer's Kit",
       "name": "Fiendslayer's Kit",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 1100.0,
       "weight_lbs": 0.0,
       "description": "Price 1100 gp. Weight 9 lbs. The kit contains a celestial censer, a silver holy symbol, 2 cold iron weapon blanches, 2 vials of holy water, 10 sticks of incense, an oil of align weapon (good), a vial of silversheen, and a scroll of magic circle against evil.",
       "name_pi_citation": null
@@ -497,7 +497,7 @@
       "key": "Holy Warrior Package",
       "name": "Holy Warrior Package",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 993.0,
       "weight_lbs": 0.0,
       "description": "Price 993 gp. Weight approx 102 lbs. (57-1/4 lbs. for a Small character).",
       "name_pi_citation": null
@@ -507,7 +507,7 @@
       "key": "Invisible Enemies Kit",
       "name": "Invisible Enemies Kit",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 900.0,
       "weight_lbs": 0.0,
       "description": "Price 900 gp. Weight 4 lbs. This small, waterproof satchel contains 2 scrolls of glitterdust, 6 1/2-pound packages of powder such as flour, and one packet of dust of appearance.",
       "name_pi_citation": null
@@ -517,7 +517,7 @@
       "key": "Lore Seeker Package",
       "name": "Lore Seeker Package",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 992.0,
       "weight_lbs": 0.0,
       "description": "Price 992 gp. Weight approx 44 lbs. (27-3/4 lbs. for a Small character).",
       "name_pi_citation": null
@@ -527,7 +527,7 @@
       "key": "Mystic Guide Package",
       "name": "Mystic Guide Package",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 999.6,
       "weight_lbs": 0.0,
       "description": "Price 999.6 gp. Weight approx 67 lbs. (39-1/4 lbs. for a Small character).",
       "name_pi_citation": null
@@ -537,7 +537,7 @@
       "key": "Questing Knight Package",
       "name": "Questing Knight Package",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 992.0,
       "weight_lbs": 0.0,
       "description": "Price 992 gp. Weight approx 127-1/2 lbs. (73-3/4 lbs. for a Small character).",
       "name_pi_citation": null
@@ -547,7 +547,7 @@
       "key": "Shadowy Stalker Package",
       "name": "Shadowy Stalker Package",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 999.0,
       "weight_lbs": 0.0,
       "description": "Price 999 gp. Weight approx 63 lbs. (33-1/4 lbs. for a Small character).",
       "name_pi_citation": null
@@ -557,7 +557,7 @@
       "key": "Undead Survivor's Kit",
       "name": "Undead Survivor's Kit",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 900.0,
       "weight_lbs": 0.0,
       "description": "Price 900 gp. Weight 3 lbs. This sturdy leather bandolier contains 4 potions of hide from undead, a potion of lesser restoration, 2 flasks of holy water, 2 doses of holy weapon balm, a vial of soul stimulant, and 2 vials of twitch tonic.",
       "name_pi_citation": null
@@ -567,7 +567,7 @@
       "key": "Underground Survival Kit",
       "name": "Underground Survival Kit",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 664.0,
       "weight_lbs": 0.0,
       "description": "Price 664 gp. Weight 30 lbs. This backpack contains chalk, a climber's kit, a compass UE , a grappling hook, a hammer, 5 pitons, 100 feet of silk rope, an everburning torch, a potion of darkvision, 2 alkali flasks, a dose of bladeguard, and a guidebook with helpful information about underground flora and fauna, granting a +2 circumstance bonus on Knowledge (dungeoneering) checks to identify the abilities and weaknesses of creatures encountered in that terrain.",
       "name_pi_citation": null
@@ -577,7 +577,7 @@
       "key": "Wilderness Wanderer Package (Melee Focus)",
       "name": "Wilderness Wanderer Package (Melee Focus)",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 999.8,
       "weight_lbs": 0.0,
       "description": "Price 999.8 gp. Weight approx 108-1/2 lbs. (63-1/4 lbs. for a Small character).",
       "name_pi_citation": null
@@ -587,7 +587,7 @@
       "key": "Wilderness Wanderer Package (Ranged Focus)",
       "name": "Wilderness Wanderer Package (Ranged Focus)",
       "category": "General",
-      "cost_gp": 0.0,
+      "cost_gp": 999.8,
       "weight_lbs": 0.0,
       "description": "Price 999.8 gp. Weight approx 108-1/2 lbs. (63-1/4 lbs. for a Small character).",
       "name_pi_citation": null
