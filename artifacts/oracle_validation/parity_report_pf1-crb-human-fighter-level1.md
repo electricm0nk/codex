@@ -2,15 +2,16 @@
 
 ## Summary
 
-- Matches: 14
-- Mismatches: 1
-- Result: FAIL
+- Matches: 15
+- Mismatches: 0
+- Result: PASS
 
 ## Per-Dimension Comparison
 
 | Dimension | PCGen | Codex | Match | Notes |
 |---|---|---|---|---|
 | character.identity | pf1-crb-human-fighter-level1 | pf1-crb-human-fighter-level1 | yes | — |
+| combat.baseline_melee_attack_bonus | 5 | 5 | yes | — |
 | combat.base_attack_bonus | 1 | 1 | yes | — |
 | defense.baseline_armor_class | 17 | 17 | yes | — |
 | defense.total_save.fortitude | 4 | 4 | yes | — |
@@ -24,7 +25,6 @@
 | encumbrance.carrying_capacity.heavy_max_lbs | 300 | 300 | yes | — |
 | encumbrance.total_carried_weight_lbs | 29 | 29 | yes | — |
 | durability.max_hp | 12 | 12 | yes | — |
-| combat.baseline_melee_attack_bonus | 5 | 6 | no | — |
 
 ## Normalization Rules Used
 
@@ -33,4 +33,4 @@
 
 ## Discovered Deltas
 
-- `combat.baseline_melee_attack_bonus` — PCGen: 5, Codex: 6 (value mismatch)
+(none)

@@ -1541,8 +1541,9 @@ mod inquisitor_dispatch_widening_safety_tests {
         // records no deity, so this baseline's Longsword owes the -4. The
         // Judgment bonus itself is unaffected, which is exactly what this
         // test still guards.
+        // Re-pinned 2 -> 5: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 2,
+            melee_attack_bonus.value, 5,
             "Justice judgment's attack-roll bonus must be applied: {:?}",
             melee_attack_bonus
         );
@@ -1586,8 +1587,9 @@ mod inquisitor_dispatch_widening_safety_tests {
         // No Justice judgment bonus applied for an active-but-unrecognized-
         // choice posture: 0 (BAB) + 4 (STR) + 1 (Weapon Focus)
         // - 4 (nonproficiency, see the Justice case above) = 1.
+        // Re-pinned 1 -> 4: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 1,
+            melee_attack_bonus.value, 4,
             "no Judgment bonus is applied for an active-but-unrecognized-choice posture: {:?}",
             melee_attack_bonus
         );
@@ -1636,8 +1638,9 @@ mod inquisitor_dispatch_widening_safety_tests {
         // No Justice judgment bonus applied for an over-budget posture:
         // 0 (BAB) + 4 (STR) + 1 (Weapon Focus)
         // - 4 (nonproficiency, see the Justice case above) = 1.
+        // Re-pinned 1 -> 4: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 1,
+            melee_attack_bonus.value, 4,
             "no Judgment bonus is applied for an over-budget posture: {:?}",
             melee_attack_bonus
         );
@@ -1701,8 +1704,9 @@ mod inquisitor_dispatch_widening_safety_tests {
         // 0 (BAB) + 4 (STR) + 1 (Weapon Focus) - 4 (nonproficiency, see
         // the Justice case above) = 1. Protection contributes nothing to
         // attack, which is what this test guards.
+        // Re-pinned 1 -> 4: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 1,
+            melee_attack_bonus.value, 4,
             "Protection judgment must not leak an attack-roll bonus: {:?}",
             melee_attack_bonus
         );
@@ -2183,8 +2187,9 @@ mod inquisitor_dispatch_widening_safety_tests {
             .iter()
             .find(|e| e.id == "combat.baseline_melee_attack_bonus")
             .expect("baseline melee attack bonus must be grounded");
+        // Re-pinned 6 -> 5: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 6,
+            melee_attack_bonus.value, 5,
             "a non-Inquisitor character's spoofed judgment entry must never apply a bonus: {:?}",
             melee_attack_bonus
         );

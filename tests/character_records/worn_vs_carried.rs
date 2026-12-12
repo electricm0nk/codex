@@ -189,8 +189,9 @@ fn worn_item_applies_the_higher_of_one_armor_class_type() {
 fn worn_item_applies_a_derived_record_reads_what_it_does_not_state() {
     let corpus = core_rulebook();
     let celestial = compute_equipment_effects(&worn(&["Celestial Armor"]), &corpus);
-    assert_eq!(celestial.armor_class_delta, 6, "Chainmail's");
-    assert_eq!(celestial.armor_class_not_against_touch(), 6);
+    // CRB, Celestial Armor: "+3 chainmail" -- Chainmail's 6 and the +3 enhancement.
+    assert_eq!(celestial.armor_class_delta, 9, "Chainmail's 6 and its +3");
+    assert_eq!(celestial.armor_class_not_against_touch(), 9);
 
     let carried = [selection("Mithral Shirt", ActiveState::SelectedInactive), selection("Flame Tongue", ActiveState::SelectedInactive)];
     let load = compute_encumbrance(&carried, &corpus, 10, SizeCategory::Medium, &[], &[]);

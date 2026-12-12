@@ -2185,7 +2185,9 @@ mod term_level_refusal_gate {
         // 375 -> 350 (the load-gate and feat-count lowering): 25 records (16 class features, 6 feats, an ability, a companion,
         // a race trait) whose only degraded token was a load gate (`PREVAR*:ENCUMBERANCE`) or a
         // `COUNT[FEATTYPE=...]` term convert it now; no record became degraded.
-        assert_eq!(degraded.len(), 350, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 350 -> 346: the four Ring of Wizardry records (I-IV) convert their spell-cast multiplier now.
+        // 346 -> 347: the Adventurer's Armory 2 Heavy Lifter template joins the package degraded.
+        assert_eq!(degraded.len(), 347, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

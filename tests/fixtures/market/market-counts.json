@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 8119,
+  "catalog_rows": 8468,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -15687,19 +15687,880 @@
       "list": "Magic",
       "name": "Codex-Named Unit (equipment_beginner_box_bbox_equip_magic_items_lst_16)",
       "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA2",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_arms_armor_lst_25)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_arms_armor_lst_25)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA2",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_general_lst_90)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_general_lst_90)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA2",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_general_lst_91)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_2_aa2_equip_general_lst_91)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Burnished ~ Armor",
+      "list": "(no list)",
+      "name": "Burnished",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Deflecting ~ Armor",
+      "list": "(no list)",
+      "name": "Deflecting",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Double-Plated ~ Armor / Light",
+      "list": "(no list)",
+      "name": "Double-Plated",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Double-Plated ~ Armor / Medium",
+      "list": "(no list)",
+      "name": "Double-Plated",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Double-Plated ~ Armor / Heavy",
+      "list": "(no list)",
+      "name": "Double-Plated",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Jarring ~ Armor",
+      "list": "(no list)",
+      "name": "Jarring (Non-Magical)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Nimble ~ Armor",
+      "list": "(no list)",
+      "name": "Nimble",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Razored ~ Armor",
+      "list": "(no list)",
+      "name": "Razored",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Slumbering ~ Armor",
+      "list": "(no list)",
+      "name": "Slumbering",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Vitalguard ~ Armor",
+      "list": "(no list)",
+      "name": "Vitalguard",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Ammunition",
+      "list": "(no list)",
+      "name": "Singing Steel",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Armor / Light",
+      "list": "(no list)",
+      "name": "Singing Steel",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Armor / Medium",
+      "list": "(no list)",
+      "name": "Singing Steel",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Armor / Heavy",
+      "list": "(no list)",
+      "name": "Singing Steel",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Shield",
+      "list": "(no list)",
+      "name": "Singing Steel",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Weapon",
+      "list": "(no list)",
+      "name": "Singing Steel",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Singing Steel ~ Item",
+      "list": "(no list)",
+      "name": "Singing Steel",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Sunsilver ~ Weapon",
+      "list": "(no list)",
+      "name": "Sunsilver",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Sunsilver ~ Armor",
+      "list": "(no list)",
+      "name": "Sunsilver",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Material ~ Sunsilver ~ Item",
+      "list": "(no list)",
+      "name": "Sunsilver",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Brutally Weighted ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Brutally Weighted",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Brutally Weighted ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Brutally Weighted",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Brutally Weighted ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Brutally Weighted",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Dual-Balanced ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Dual-Balanced",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Dual-Balanced ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Dual-Balanced",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Dual-Balanced ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Dual-Balanced",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Jagged Hooks ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Jagged Hooks",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Jagged Hooks ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Jagged Hooks",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Jagged Hooks ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Jagged Hooks",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Razor Sharp ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Razor Sharp",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Razor Sharp ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Razor Sharp",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Razor Sharp ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Razor Sharp",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Serrated Edge ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Serrated Edge",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Serrated Edge ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Serrated Edge",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Serrated Edge ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Serrated Edge",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Blocking ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Blocking)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Blocking ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Blocking)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Blocking ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Blocking)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Brace ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Brace)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Brace ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Brace)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Brace ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Brace)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Disarm ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Disarm)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Disarm ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Disarm)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Disarm ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Disarm)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Distracting ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Distracting)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Distracting ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Distracting)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Distracting ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Distracting)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Nonlethal ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Nonlethal)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Nonlethal ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Nonlethal)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Nonlethal ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Nonlethal)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Performance ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Performance)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Performance ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Performance)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Performance ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Performance)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Trip ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Trip)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Trip ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Trip)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Tactically Adapted / Trip ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Tactically Adapted (Trip)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Axes ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Axes)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Axes ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Axes)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Axes ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Axes)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Bows ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Bows)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Bows ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Bows)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Bows ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Bows)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Crossbows ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Crossbows)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Crossbows ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Crossbows)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Crossbows ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Crossbows)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Firearms ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Firearms)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Firearms ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Firearms)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Firearms ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Firearms)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Heavy Blades ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Heavy Blades)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Heavy Blades ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Heavy Blades)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Heavy Blades ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Heavy Blades)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Light Blades ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Light Blades)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Light Blades ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Light Blades)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Light Blades ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Light Blades)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Close ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Close)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Close ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Close)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Close ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Close)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Double ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Double)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Double ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Double)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Double ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Double)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Flails ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Flails)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Flails ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Flails)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Flails ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Flails)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Hammers ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Hammers)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Hammers ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Hammers)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Hammers ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Hammers)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Monk ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Monk)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Monk ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Monk)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Monk ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Monk)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Polearms ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Polearms)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Polearms ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Polearms)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Polearms ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Polearms)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Spears ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Spears)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Spears ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Spears)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Spears ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Spears)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Thrown ~ Weapon / Simple",
+      "list": "(no list)",
+      "name": "Versatile Design (Thrown)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Thrown ~ Weapon / Martial",
+      "list": "(no list)",
+      "name": "Versatile Design (Thrown)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA2",
+      "key": "Special Quality ~ Versatile Design / Thrown ~ Weapon / Exotic",
+      "list": "(no list)",
+      "name": "Versatile Design (Thrown)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Channeling ~ Shield",
+      "list": "(no list)",
+      "name": "Channeling",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Evolving ~ Armor",
+      "list": "(no list)",
+      "name": "Evolving",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Frosted ~ Armor",
+      "list": "(no list)",
+      "name": "Frosted",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Singing ~ Shield",
+      "list": "(no list)",
+      "name": "Singing",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Volcanic ~ Armor",
+      "list": "(no list)",
+      "name": "Volcanic",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Culling ~ Melee",
+      "list": "(no list)",
+      "name": "Culling",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Growing ~ Melee",
+      "list": "(no list)",
+      "name": "Growing",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Shrinking ~ Melee",
+      "list": "(no list)",
+      "name": "Shrinking",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Smashing ~ Melee",
+      "list": "(no list)",
+      "name": "Smashing",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Spell Siphon ~ Melee",
+      "list": "(no list)",
+      "name": "Spell Siphon",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Sticky ~ Melee",
+      "list": "(no list)",
+      "name": "Sticky",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "CHANNEL",
+      "list": "(no list)",
+      "name": "CHANNEL",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "EVOLVE",
+      "list": "(no list)",
+      "name": "EVOLVE",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "FROSTED",
+      "list": "(no list)",
+      "name": "FROSTED",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "SINGING",
+      "list": "(no list)",
+      "name": "SINGING",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "VOLCANIC",
+      "list": "(no list)",
+      "name": "VOLCANIC",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "CULLING",
+      "list": "(no list)",
+      "name": "CULLING",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "GROWING",
+      "list": "(no list)",
+      "name": "GROWING",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "SHRINK",
+      "list": "(no list)",
+      "name": "SHRINK",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "SMASH",
+      "list": "(no list)",
+      "name": "SMASH",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "SPELLSIPHON",
+      "list": "(no list)",
+      "name": "SPELLSIPHON",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MTT",
+      "key": "STICKY",
+      "list": "(no list)",
+      "name": "STICKY",
+      "reason": "equipmods"
     }
   ],
   "lists": [
     {
-      "dropped": 1894,
+      "dropped": 2014,
       "dropped_by_reason": {
         "duplicate_key": 343,
-        "equipmods": 1551
+        "equipmods": 1671
       },
       "list": "(no list)",
       "shown": 0,
       "shown_with_no_type_tags": 0,
-      "source": 1894
+      "source": 2014
     },
     {
       "dropped": 26,
@@ -15708,21 +16569,21 @@
         "template": 9
       },
       "list": "Armor",
-      "shown": 63,
+      "shown": 68,
       "shown_with_no_type_tags": 0,
-      "source": 89
+      "source": 94
     },
     {
-      "dropped": 72,
+      "dropped": 75,
       "dropped_by_reason": {
-        "codex_named_unit": 56,
+        "codex_named_unit": 59,
         "duplicate_key": 14,
         "forget_directive": 2
       },
       "list": "Gear",
-      "shown": 1624,
+      "shown": 1740,
       "shown_with_no_type_tags": 204,
-      "source": 1696
+      "source": 1815
     },
     {
       "dropped": 84,
@@ -15731,9 +16592,9 @@
         "duplicate_key": 65
       },
       "list": "Magic",
-      "shown": 3680,
+      "shown": 3733,
       "shown_with_no_type_tags": 0,
-      "source": 3764
+      "source": 3817
     },
     {
       "dropped": 4,
@@ -15742,9 +16603,9 @@
         "template": 1
       },
       "list": "Shields",
-      "shown": 31,
+      "shown": 34,
       "shown_with_no_type_tags": 0,
-      "source": 35
+      "source": 38
     },
     {
       "dropped": 161,
@@ -15753,9 +16614,9 @@
         "template": 45
       },
       "list": "Weapons",
-      "shown": 480,
+      "shown": 529,
       "shown_with_no_type_tags": 0,
-      "source": 641
+      "source": 690
     }
   ],
   "not_drop_reasons": {

@@ -434,6 +434,14 @@ class SfFormulaMode(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertEqual(last, "verdict=INPUT_ERROR")
 
+    def test_added_books_units_join_the_population(self):
+        base = {"generated_at": "x", "units": [{"id": "a:feat:one"}]}
+        merged = tc.with_added_units(base, {"units": [{"id": "b:feat:two"}, {"id": "b:feat:three"}]})
+        self.assertEqual([u["id"] for u in merged["units"]], ["a:feat:one", "b:feat:two", "b:feat:three"])
+        self.assertEqual(merged["generated_at"], "x")
+        self.assertEqual(len(base["units"]), 1, "the main inventory is not changed in place")
+        self.assertEqual(tc.with_added_units(base, {})["units"], base["units"])
+
 
 if __name__ == "__main__":
     unittest.main()

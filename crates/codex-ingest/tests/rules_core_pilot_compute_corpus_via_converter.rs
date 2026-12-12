@@ -207,7 +207,7 @@ mod corpus_aware_posture_widening_tests {
         //
         // Values with no size term applied, i.e. what this path produced for
         // every race, Small and Medium alike, before this cycle:
-        const MELEE_BEFORE_SIZE: i16 = 4; // BAB +1 + STR +3, no weapon term (ruling Q-E1.7-1)
+        const MELEE_BEFORE_SIZE: i16 = 4; // BAB +1 + STR +3, no weapon term
         const TOUCH_BEFORE_SIZE: i16 = 13; // 10 + DEX +2 + Dodge +1, armor removed
         // SD-27 `decisions.md §28`, flat-footed defect: 10 + Chain Shirt +4,
         // with the DEX +2 and Dodge's +1 both denied. React's old
@@ -215,7 +215,7 @@ mod corpus_aware_posture_widening_tests {
         // high, because it dropped the Dexterity bonus and kept the dodge one.
         const FLAT_FOOTED_BEFORE_SIZE: i16 = 14;
         const CMB_BEFORE_SIZE: i16 = 4; // BAB +1 + STR +3
-        const CMD_BEFORE_SIZE: i16 = 16; // 10 + BAB +1 + STR +3 + DEX +2
+        const CMD_BEFORE_SIZE: i16 = 17; // 10 + BAB +1 + STR +3 + DEX +2 + Dodge +1 (CRB: CMD adds the bonuses to AC; Dodge is a dodge bonus)
 
         let corpus = corpus_with_fixture();
         for (race, size) in races {

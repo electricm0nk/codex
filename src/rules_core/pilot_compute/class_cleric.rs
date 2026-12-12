@@ -1977,8 +1977,9 @@ mod cleric_dispatch_widening_safety_tests {
         // Cleric here is genuinely non-proficient and owes
         // PF1's -4 (`WEAPONNONPROFPENALTY` in
         // `system/gameModes/Pathfinder/miscinfo.lst:193`).
+        // Re-pinned 2 -> 5: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 2,
+            melee_attack_bonus.value, 5,
             "Touch of Good's sacred bonus must be applied to the attack roll: {melee_attack_bonus:?}"
         );
     }
@@ -2003,7 +2004,8 @@ mod cleric_dispatch_widening_safety_tests {
         // Weapon Focus (+1) + no Touch of Good bonus (not active)
         // - 4 nonproficiency = 1. Corrected 5 -> 1 for the same reason as
         // the Touch-of-Good case above (risks item #89).
-        assert_eq!(melee_attack_bonus.value, 1);
+        // Re-pinned 1 -> 4: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
+        assert_eq!(melee_attack_bonus.value, 4);
     }
 
     /// A Cleric with BOTH Good and Healing domains (the pre-existing
@@ -2348,8 +2350,9 @@ mod cleric_dispatch_widening_safety_tests {
             .iter()
             .find(|e| e.id == "combat.baseline_melee_attack_bonus")
             .expect("baseline melee attack bonus must be grounded");
+        // Re-pinned 6 -> 5: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 6,
+            melee_attack_bonus.value, 5,
             "a non-Cleric character's spoofed Touch of Good entry must never apply a bonus: \
              {melee_attack_bonus:?}"
         );

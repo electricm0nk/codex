@@ -38,7 +38,7 @@ fn the_two_new_books_items_resolve() {
         .collect();
     for (name, state) in [("Spider-silk Bodysuit", "EquippedActive"), ("Estoc", "SelectedInactive")] {
         let key = codex::rules_core::equipment_resolver::equipment_catalog_rows()
-            .into_iter()
+            .iter()
             .find(|row| row.name == name)
             .unwrap_or_else(|| panic!("{name}: no catalog row"))
             .key;

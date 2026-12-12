@@ -352,7 +352,7 @@ fn admitted_sets(tags: &[String]) -> Vec<Vec<String>> {
 }
 
 /// Whether `rule` says again what `earlier`, a line of the same record, already said. The converter
-/// writes a source `.MOD` row twice, so `hunter_teamwork_feats#bonus6..11` repeat `#bonus0..5`, and a
+/// writes a source `.MOD` row twice for some records, and a
 /// `-1` line of `fighter_bonus_feats` repeats too. The offer's own id names the line, not the grant.
 pub(crate) fn repeats_the_line(rule: &SheetRule, earlier: &SheetRule) -> bool {
     let offered = |r: &SheetRule| r.offers.as_ref().map(|offer| (offer.count.clone(), offer.from.clone()));
@@ -849,14 +849,19 @@ mod tests {
     #[test]
     fn feat_budget_a_line_repeats_only_with_the_same_target_value_gate_and_offer() {
         let line = |n: u8| package().rule(&format!("advanced_class_guide:class_feature:hunter_teamwork_feats#bonus{n}")).unwrap();
-        assert!(repeats_the_line(line(6), line(0)));
-        assert!(repeats_the_line(line(11), line(5)));
+        // The record holds each line once (bonus0..5), so a repeat is made here: line 0 said again.
+        let mut again = line(0).clone();
+        again.id = "advanced_class_guide:class_feature:hunter_teamwork_feats#bonus6".to_owned();
+        assert!(repeats_the_line(&again, line(0)));
         assert!(!repeats_the_line(line(1), line(0)), "another level's gate");
+        assert!(!repeats_the_line(line(5), line(0)), "another level's gate");
         let principal = package().rule("advanced_class_guide:class_feature:hunter_teamwork_feats").unwrap();
         assert!(!repeats_the_line(line(0), principal));
         let other_record = package().rule("core_rulebook:class_feature:fighter_bonus_feats#bonus1").unwrap();
         assert!(!repeats_the_line(other_record, line(0)));
-        assert!(repeats_the_line(package().rule("core_rulebook:class_feature:fighter_bonus_feats#bonus12").unwrap(), other_record));
+        // A line of another record, with another gate, is not a repeat either.
+        let fighter = |n: u8| package().rule(&format!("core_rulebook:class_feature:fighter_bonus_feats#bonus{n}")).unwrap();
+        assert!(!repeats_the_line(fighter(11), other_record), "another level's gate");
     }
 
     #[test]

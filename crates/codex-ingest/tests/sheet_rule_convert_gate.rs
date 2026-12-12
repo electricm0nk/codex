@@ -330,8 +330,8 @@ fn no_rule_carries_two_weapon_set_grants_with_the_same_resolved_member_set() {
 /// fourth multi-label family cannot appear silently -- a future selector spelling divergence
 /// fails this test by name instead of quietly printing two different lines for the one
 /// proficiency (`src/rules_core/level_up_option_filter.rs`'s `pretty_weapon_set_label` doc
-/// comment cites this test and this test's own denominator). Measured today: 63 `WeaponSet`
-/// grants / 27 distinct member sets, exactly 3 multi-label (the one/two-handed firearm families
+/// comment cites this test and this test's own denominator). Measured today: 64 `WeaponSet`
+/// grants / 28 distinct member sets, exactly 3 multi-label (the one/two-handed firearm families
 /// and the siege family) -- every one of the 3 must fold to a single printed phrase via
 /// `describe_prof`, the same public entry point the sheet renderer calls.
 #[test]
@@ -363,9 +363,11 @@ fn no_fifth_multi_label_weapon_set_family_appears_silently() {
         }
     }
     let multi: Vec<(&Vec<String>, &BTreeSet<String>)> = sets.iter().filter(|(_, labels)| labels.len() > 1).collect();
-    // 63 -> 64: the two Player Companion books' records add one WeaponSet grant.
+    // 63 -> 64: the Pale Stranger racial-traits record (Bestiary 3) grants a Pistol-family set. The two
+    // newest books add none: `git grep -l '"WeaponSet"' <rev> -- data/sheet_rules | awk 'END{print NR}'` is 56 at the
+    // commit before them and at their head.
     assert_eq!(total_ws_grants, 64, "WeaponSet grant count moved -- re-derive this test's denominator");
-    // 27 -> 28: that grant names a member set no earlier record names (one label, so no new
+    // 27 -> 28: the Pale Stranger grant names a member set no earlier record names (one label, so no new
     // multi-label family; the multi-label count below is unchanged).
     assert_eq!(sets.len(), 28, "distinct WeaponSet member-set count moved -- re-derive this test's denominator");
     assert_eq!(

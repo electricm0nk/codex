@@ -134,13 +134,15 @@ fn market_counts() {
     println!("sum of sources {total} = built_catalog().entries.len() {}", catalog.entries.len());
     assert_eq!(total, catalog.entries.len());
 
-    // The operator's screen figures (Q-11.1), and the exact values the screen did not give.
-    assert_eq!(shown["Magic"], 3680);
-    assert_eq!(shown["Gear"], 1624);
-    assert_eq!(shown["Weapons"], 480);
-    assert_eq!(shown["Armor"], 63);
-    assert_eq!(shown["Shields"], 31);
+    // The operator's screen figures (Q-11.1), and the exact values the screen did not give. Moved with the two
+    // newest books' equipment (172 + 92 equipment sheet rules): shown + 226, dropped 38 (the 226 is Magic +53, Gear +116,
+    // Weapons +49, Armor +5, Shields +3; the old values were 3680, 1624, 480, 63, 31).
     println!("Magic {} Gear {} Weapons {} Armor {} Shields {}", shown["Magic"], shown["Gear"], shown["Weapons"], shown["Armor"], shown["Shields"]);
+    assert_eq!(shown["Magic"], 3733);
+    assert_eq!(shown["Gear"], 1740);
+    assert_eq!(shown["Weapons"], 529);
+    assert_eq!(shown["Armor"], 68);
+    assert_eq!(shown["Shields"], 34);
 
     let out = repo_root().join("tests/fixtures/market/market-counts.json");
     std::fs::create_dir_all(out.parent().unwrap()).unwrap();

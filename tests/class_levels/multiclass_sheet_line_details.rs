@@ -167,8 +167,8 @@ fn p5_a_feat_recorded_with_its_option_holds_exactly_that_option_s_records() {
 /// - [`READS_CHARACTER_BAB`]: its value is the character's BAB with its class's own levels
 ///   substituted, plus a constant -- the fold adds the other classes' BAB
 ///   (`multiclass_fold::LINES_READING_CHARACTER_BAB`, which must equal this list);
-/// - [`READS_CHARACTER_BAB_CLASS_CANNOT_JOIN_A_MIX`]: reads the character's BAB, but its class has
-///   no chassis a mix can fold (asserted below), so the fold never copies it;
+/// - [`READS_CHARACTER_TOTAL_BAB`]: reads the character's total BAB; its class joins a mix and the line
+///   reads the sum of each class's own (asserted below);
 /// - [`READS_OWN_CLASS_ONLY`]: reads only its own class's levels (a per-class BAB line, a
 ///   companion's own HD, a delta on top of the class's own BAB, or the words only mention a BAB).
 #[test]
@@ -235,35 +235,50 @@ fn p1_scan_every_class_line_that_speaks_of_a_base_attack_bonus_is_classified() {
     }
     let classified: BTreeSet<&str> = READS_CHARACTER_BAB
         .iter()
-        .chain(READS_CHARACTER_BAB_CLASS_CANNOT_JOIN_A_MIX)
+        .chain(READS_CHARACTER_TOTAL_BAB)
         .chain(READS_OWN_CLASS_ONLY)
         .copied()
         .collect();
     let found: BTreeSet<&str> = bab_lines.keys().map(String::as_str).collect();
     assert_eq!(found, classified, "a class line speaking of a base attack bonus is unclassified (or a pinned one vanished)");
 
-    // The class of a READS_CHARACTER_BAB_CLASS_CANNOT_JOIN_A_MIX line is refused by the mix gate,
-    // by name, so the fold never copies the line.
+    // An unchained monk joins a mix: the mix gate no longer refuses it (the flurry line's value is
+    // `unchained_monk_flurry_in_a_mix_reads_the_total_base_attack_bonus`'s).
     let receipt = build_pilot_headless_receipt(&mix(&[("unchained_monk", 6), ("fighter", 2)]));
     assert!(
-        receipt.computation.diagnostics.iter().any(|d| d.claim_blocking
-            && d.id.starts_with("multiclass.")
-            && d.message.contains("class:unchained_monk")),
-        "{:#?}",
+        !receipt.computation.diagnostics.iter().any(|d| d.claim_blocking && d.message.contains("class:unchained_monk")),
+        "an unchained monk joins a mix: {:#?}",
         receipt.computation.diagnostics
     );
-    assert!(
-        !receipt.computation.explanations.iter().any(|e| e.id.starts_with("multiclass.unchained_monk.")),
-        "the fold must not copy an unchained monk line"
-    );
+}
+
+/// The unchained monk's flurry count steps at the character's total base attack bonus (6, 11, 16),
+/// the sum of each class's own, not the monk's alone: unchained monk 4 + fighter 2 is 6 (3 attacks).
+#[test]
+fn unchained_monk_flurry_in_a_mix_reads_the_total_base_attack_bonus() {
+    for (monk_level, fighter_level, total_bab, attacks) in [(4, 2, 6, 3), (6, 2, 8, 3), (4, 1, 5, 2)] {
+        let receipt = build_pilot_headless_receipt(&mix(&[("unchained_monk", monk_level), ("fighter", fighter_level)]));
+        let flurry = receipt
+            .computation
+            .explanations
+            .iter()
+            .find(|e| e.id.ends_with("class_feature.pu.unchained_monk.flurry_attack_count"))
+            .unwrap_or_else(|| panic!("the unchained monk {monk_level} + fighter {fighter_level} mix carries its flurry line"));
+        assert_eq!(flurry.value, attacks, "{}", flurry.detail);
+        assert!(
+            flurry.detail.contains(&format!("total base attack bonus of {total_bab}")),
+            "the flurry line reads each class's base attack bonus ({total_bab}): {}",
+            flurry.detail
+        );
+    }
 }
 
 /// Reads the character's BAB with its class's levels substituted (the fold adds the other
 /// classes' BAB). CRB p.57.
 const READS_CHARACTER_BAB: &[&str] = &["class_chassis.monk.flurry_of_blows_attack_bonus"];
-/// Reads the character's BAB (the line's own count steps at total BAB 6/11/16), but Unchained
-/// Monk has no converted chassis a mix can fold.
-const READS_CHARACTER_BAB_CLASS_CANNOT_JOIN_A_MIX: &[&str] = &["class_feature.pu.unchained_monk.flurry_attack_count"];
+/// Reads the character's BAB (the line's own count steps at total BAB 6/11/16); an unchained monk
+/// joins a mix, and the line reads the mix's total.
+const READS_CHARACTER_TOTAL_BAB: &[&str] = &["class_feature.pu.unchained_monk.flurry_attack_count"];
 /// Reads only its own class's levels: unchanged by another class in a mix.
 const READS_OWN_CLASS_ONLY: &[&str] = &[
     // Each class's own BAB term (the fold sums these).

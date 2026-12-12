@@ -112,7 +112,7 @@
 //! guess. `combat.baseline_melee_attack_bonus` remains the one real,
 //! previously-diagnosed, still-unfixed mismatch.
 
-use codex_ingest::oracle_validation::comparator::{compare, MismatchReason};
+use codex_ingest::oracle_validation::comparator::compare;
 use codex_ingest::oracle_validation::golden_fixture::{load_golden_case_fixture, ClaimTier};
 use codex_ingest::oracle_validation::normalization::default_normalization_rules;
 use codex_ingest::oracle_validation::parity_report::{
@@ -376,14 +376,13 @@ fn sparse_cone_gradlew_plus_template_is_not_a_runnable_engine() {
 /// case's real Codex-computed dimensions and a real PCGen engine invocation
 /// against the completed, genuinely same-character pilot `.pcg`. Confirms the
 /// pipeline is genuinely wired and, per this file's module doc comment,
-/// confirms 13 of 14 dimensions now agree (the CG-03 Climb/Swim fixes, plus
-/// wave-2's five new durability/encumbrance dimensions once genuinely
-/// compared via `from_pilot_receipt` instead of left as `MissingFromCodex`)
-/// while one real, unfixed mismatch (`combat.baseline_melee_attack_bonus`)
-/// remains — so the golden fixture's `current_claim_status` correctly stays
-/// at `not_yet_grounded` rather than being force-upgraded.
+/// confirms all 15 dimensions agree (the CG-03 Climb/Swim fixes, wave-2's five
+/// durability/encumbrance dimensions, and the baseline melee attack bonus now
+/// that the headless line carries no weapon term) with no mismatch. The golden
+/// fixture's `current_claim_status` is left at `not_yet_grounded`: this test
+/// does not move it.
 #[test]
-fn full_pipeline_runs_end_to_end_and_finds_one_genuine_attack_bonus_mismatch() {
+fn full_pipeline_runs_end_to_end_and_every_selected_dimension_matches_pcgen() {
     let pcgen_repo_dir = default_pcgen_repo_dir();
     if let Err(reason) = common::pcgen_engine_runnable(&pcgen_repo_dir) {
         eprintln!("[skip] fighter_pilot_pcgen_parity: real PCGen engine not runnable: {reason}");
@@ -511,45 +510,38 @@ fn full_pipeline_runs_end_to_end_and_finds_one_genuine_attack_bonus_mismatch() {
     }
     assert_eq!(
         comparison.matches.len(),
-        14,
-        "expected exactly 14 genuinely matching dimensions (8 original + 5 wave-2 \
-         durability/encumbrance dimensions + combat.base_attack_bonus): {:?}",
+        15,
+        "expected exactly 15 genuinely matching dimensions (8 original + 5 wave-2 \
+         durability/encumbrance dimensions + combat.base_attack_bonus + \
+         combat.baseline_melee_attack_bonus): {:?}",
         comparison
     );
 
-    // The one remaining genuine mismatch: combat.baseline_melee_attack_bonus. This is NOT
-    // the Strength-modifier bug this cycle fixed (Climb/Swim now confirm that fix is
-    // correct) -- it is a second, previously-masked, structurally distinct discrepancy
-    // (see this file's module doc comment) that this cycle deliberately does not attempt
-    // to fix, since it is undiagnosed and out of the narrowly-authorized CG-03 scope.
+    // combat.baseline_melee_attack_bonus now matches: the headless line is BAB + Strength + size with
+    // no weapon term, which is what PCGen's own baseline is (4 = 1 + 3 here; Weapon Focus is on the
+    // weapon's line). Both sides read the same number.
     {
-        let (dimension_id, pcgen_value, codex_value) = ("combat.baseline_melee_attack_bonus", 5i16, 6i16);
-        let mismatch = comparison
-            .mismatches
+        let dimension_id = "combat.baseline_melee_attack_bonus";
+        let matched = comparison
+            .matches
             .iter()
             .find(|m| m.dimension_id == dimension_id)
-            .unwrap_or_else(|| {
-                panic!("expected a real mismatch for dimension '{dimension_id}': {comparison:?}")
-            });
-        assert_eq!(mismatch.reason, MismatchReason::ValueMismatch);
-        assert_eq!(mismatch.pcgen_value_i16, Some(pcgen_value));
-        assert_eq!(mismatch.codex_value_i16, Some(codex_value));
+            .unwrap_or_else(|| panic!("expected a real match for dimension '{dimension_id}': {comparison:?}"));
+        assert_eq!(matched.pcgen_value_i16, matched.codex_value_i16, "{dimension_id}: {matched:?}");
     }
-    assert_eq!(
-        comparison.mismatches.len(),
-        1,
-        "expected exactly the one genuine baseline-attack-bonus mismatch and no others: {:?}",
+    assert!(
+        comparison.mismatches.is_empty(),
+        "expected no mismatch against the real PCGen run: {:?}",
         comparison
     );
-    assert!(!comparison.all_matched());
+    assert!(comparison.all_matched());
 
-    // --- Because a real mismatch remains, do not force the upgrade. ---
+    // --- The claim tier is not moved by this test: raising it is a separate decision. ---
     let fixture_after = load_golden_fixture_or_panic();
     assert_eq!(
         fixture_after.current_claim_status,
         ClaimTier::NotYetGrounded,
-        "pilot fixture must not be force-upgraded to oracle_checked while a real \
-         combat.baseline_melee_attack_bonus mismatch remains"
+        "this test does not upgrade the pilot fixture's claim tier"
     );
 
     // And the fixture file on disk (not just the in-memory constant) must still say so --
