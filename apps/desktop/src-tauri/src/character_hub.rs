@@ -14780,7 +14780,7 @@ mod tests {
                 assert!(!ledger_stamp_rows(&root).is_empty(), "{root:?}");
             }
         }
-        assert_eq!((pathfinder, other), (3, 3), "the three PF starters and the three CPR starters");
+        assert_eq!((pathfinder, other), (4, 3), "the four PF starters (the imported ranger is the fourth) and the other system's three starters");
         std::fs::remove_dir_all(&dir).ok();
     }
 
@@ -15031,7 +15031,7 @@ mod tests {
         assert_eq!(mithral.armor_class, bare.armor_class + 4, "Mithral Shirt reads Chain Shirt's +4");
         assert_eq!(mithral.touch, bare.touch, "and it is armor");
         assert_eq!(mithral_weight, bare_weight + 20.0, "its own stated weight stands");
-        assert_eq!(celestial.armor_class, bare.armor_class + 6, "Celestial Armor reads Chainmail's +6; its own +3 is DEF-1");
+        assert_eq!(celestial.armor_class, bare.armor_class + 9, "Celestial Armor reads Chainmail's +6 and adds its own +3 enhancement");
         assert_eq!(celestial_weight, mithral_weight + 40.0, "and Chainmail's 40 lb");
         assert_eq!(tongue_weight, celestial_weight + 4.0, "Flame Tongue reads Longsword's 4 lb");
         for item in ["Mithral Shirt", "Celestial Armor", "Flame Tongue"] {
@@ -15753,7 +15753,8 @@ mod tests {
         assert_eq!(no_required_gear_row(&loaded, "defense.touch_armor_class"), Some(12));
         assert_eq!(no_required_gear_row(&loaded, "defense.flat_footed_armor_class"), Some(10));
         assert_eq!(no_required_gear_row(&loaded, "combat.combat_maneuver_bonus"), Some(7));
-        assert_eq!(no_required_gear_row(&loaded, "defense.combat_maneuver_defense"), Some(18), "10, base attack, Str, Dex");
+        // CMD takes the dodge bonuses to AC too (Core Rulebook, Combat Maneuver Defense).
+        assert_eq!(no_required_gear_row(&loaded, "defense.combat_maneuver_defense"), Some(19), "10, base attack, Str, Dex, Dodge");
         assert_eq!(
             (snapshot.total_saves.fortitude, snapshot.total_saves.reflex, snapshot.total_saves.will),
             (5, 2, 2)
@@ -15996,7 +15997,8 @@ mod tests {
             key.chars().filter(char::is_ascii_alphanumeric).map(|c| c.to_ascii_lowercase()).collect()
         };
         let (weapons, others): (Vec<_>, Vec<_>) = rows.iter().partition(|row| row.entry.types.iter().any(|t| t == "Weapon"));
-        assert_eq!((rows.len(), weapons.len(), others.len()), (480, 416, 64));
+        // 480 -> 529 market weapons: the two newest player companion books' weapons (1766d2d0c5).
+        assert_eq!((rows.len(), weapons.len(), others.len()), (529, 464, 65));
         let (dir, root) = enhancement_rows_aldric("nrg-shelf");
         let keys: Vec<&str> = rows.iter().map(|row| row.entry.key.as_str()).collect();
         let loaded = no_required_gear_hold_alone(&root, &keys);
@@ -17811,7 +17813,8 @@ mod tests {
         // assertion this test exists for is the `refused` check below, not
         // this count -- it still runs against the fresh 1894 and still
         // passes empty.
-        assert_eq!(offered.len(), 1894, "the picker's real offered-row count");
+        // 1894 -> 2014: the two newest player companion books' 98 + 22 Equipmods rows (1766d2d0c5).
+        assert_eq!(offered.len(), 2014, "the picker's real offered-row count");
 
         let refused: Vec<&str> = offered
             .iter()
@@ -17903,8 +17906,10 @@ mod tests {
             divergent.iter().all(|(book, _)| *book == "CRB" || *book == "UE"),
             "the widening must not add a display-vs-charge divergence outside the two named books"
         );
+        // 258 -> 356: the two newest player companion books' Equipmods rows with a cost above 0
+        // (94 + 4, `cost_gp` in data/corpus/<book>/equipment/equipmods/*.json; 1766d2d0c5).
         assert_eq!(
-            priced_non_crb, 258,
+            priced_non_crb, 356,
             "RAISED 181 -> 258, 2026-08-17: 5 further already-compiled books \
              extended into the corpus gap lane, re-derived fresh from the built picker, not \
              adjusted by delta. The divergence-set assertion above is unchanged (still exactly \

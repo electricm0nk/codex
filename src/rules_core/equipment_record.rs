@@ -518,7 +518,7 @@ mod container_tests {
     }
 
     #[test]
-    fn container_tag_population_is_232_files_265_rows() {
+    fn container_tag_population_is_pinned() {
         let mut files = Vec::new();
         for book in std::fs::read_dir(repo().join("data/sheet_rules")).unwrap().flatten() {
             json_files(&book.path().join("equipment"), &mut files);
@@ -537,11 +537,11 @@ mod container_tests {
             tagged_rows += container_rows.len();
             weapon_rows += container_rows.iter().filter(|row| has(row, "Weapon")).count();
         }
-        assert_eq!((tagged_files, tagged_rows, weapon_rows), (232, 265, 123), "sheet-rule Container tag population");
+        assert_eq!((tagged_files, tagged_rows, weapon_rows), (243, 284, 126), "sheet-rule Container tag population");
     }
 
     #[test]
-    fn container_capacity_population_is_210_132_78() {
+    fn container_capacity_population_is_pinned() {
         // The source population: every corpus record with a CONTAINS token, by its first field.
         let maps = corpus_token_maps();
         // The weight flag (`*`, `N%`) is stripped first: the capacity stands behind it (SD-42 E4.7).
@@ -560,7 +560,7 @@ mod container_tests {
         let count = |rows: &[&str], kind: &str| rows.iter().filter(|k| **k == kind).count();
         assert_eq!(
             (contains.len(), count(&contains, "lb"), count(&contains, "unlim"), count(&contains, "unstated"), count(&contains, "other")),
-            (210, 132, 78, 0, 0),
+            (221, 132, 89, 0, 0),
             "CONTAINS records by first field, behind the weight flag (the 49 `*` records were unstated)"
         );
 
@@ -590,7 +590,9 @@ mod container_tests {
             .collect();
         let tally = |rows: &[&str]| (rows.len(), count(rows, "lb"), count(rows, "unlim"), count(rows, "unstated"));
         assert_eq!(tally(&a), tally(&b), "settled containers agree with the source predicate");
-        assert_eq!(tally(&a), (130, 76, 54, 0), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb, §32)");
+        // 130 -> 139 unlimited +9: the newest equipment book's sash, three hollow canes, four treasure
+        // chests and spring-loaded scroll case (1766d2d0c5).
+        assert_eq!(tally(&a), (139, 76, 63, 0), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
         // SD-42 E4.7: the weightless containers, settled (A) and by the source's flag (B).
         let flagged_a = settled.iter().filter(|(_, r)| r.is_container() && r.contents_weight_pct < 100).count();
         let flagged_b = maps
@@ -611,7 +613,7 @@ mod container_tests {
     /// SD-41 E1.6 (`decisions.md §23, §31`): the settled ammunition fields agree with the source
     /// tokens: `Projectile` users, users naming a `CONTAINS` family, `Ammunition` items, `BASEQTY`.
     #[test]
-    fn ammunition_population_is_87_77_228_34() {
+    fn ammunition_population_is_pinned() {
         let settled = settled();
         let a = (
             settled.iter().filter(|(_, r)| r.uses_ammunition()).count(),
@@ -633,7 +635,7 @@ mod container_tests {
             maps.iter().filter(|m| m.get("BASEQTY").and_then(|q| q.parse::<u32>().ok()).is_some_and(|q| q > 0)).count(),
         );
         assert_eq!(a, b, "settled ammunition fields agree with the source tokens");
-        assert_eq!(a, (87, 77, 228, 34), "uses ammunition, names a family, is ammunition, states BASEQTY (30 + the 4 CRB inherited bundles, E1.13)");
+        assert_eq!(a, (89, 78, 243, 38), "uses ammunition, names a family, is ammunition, states BASEQTY");
     }
 
     #[test]

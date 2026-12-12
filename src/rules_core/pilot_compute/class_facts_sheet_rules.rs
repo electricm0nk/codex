@@ -328,10 +328,11 @@ mod tests {
         }
     }
 
-    /// SD-36 F7a (F7-2) measurement: every roster class at levels 1 and 7 (118 rows), the names
-    /// printed under "Also proficient with" (named weapons, conjunctions, set members). Before
-    /// the weapon-record rule (the F6a wire at tranche/16 7b240e8fb5): 466 names, 69 distinct,
-    /// 164 of them one of 7 non-weapons on 21 classes. After: 302 names, 62 distinct.
+    /// Measurement: every roster class at levels 1 and 7 (118 rows), the names printed under
+    /// "Also proficient with" (named weapons, conjunctions, set members). Before the weapon-record
+    /// rule (7b240e8fb5): 466 names, 69 distinct, 164 of them one of 7 non-weapons on 21 classes.
+    /// After: 302 names, 62 distinct; then 306 and 64 when the two newest player companion books
+    /// (1766d2d0c5) added Cat-O'-Nine-Tails and Machete to the exotic one-weapon pool of 2 classes.
     #[test]
     #[ignore = "slow"]
     fn every_roster_class_prints_only_weapon_records() {
@@ -350,8 +351,8 @@ mod tests {
                 }
             }
         }
-        eprintln!("F7a roster weapons: {printed} names printed over 118 rows, {} distinct: {distinct:?}", distinct.len());
-        assert_eq!((printed, distinct.len()), (302, 62));
+        eprintln!("roster weapons: {printed} names printed over 118 rows, {} distinct: {distinct:?}", distinct.len());
+        assert_eq!((printed, distinct.len()), (306, 64));
         assert!(!distinct.contains("Mind Blade"));
     }
 

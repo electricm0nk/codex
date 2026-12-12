@@ -1505,7 +1505,11 @@ mod tests {
             ("ARG", 205),
             ("PU", 42),
             ("UI", 48),
-            ("UE", 586),
+            // 586 -> 565 (and `ISG` 139 -> 136): the regeneration that gives each item spell its
+            // own line (5ad16d6c2b) moved 24 records' only `Special` words (a use frequency
+            // such as "At will") from the item record to its `#spellN` line, so the item record
+            // states no description of its own.
+            ("UE", 565),
             // 24 of UM's 26 (both Scrollmaster Gear ArmsArmor rows carry no
             // description; all 24 General spellbooks do).
             ("UM", 24),
@@ -1550,7 +1554,7 @@ mod tests {
             // contributes 1 more (3 -> 4). `MYTHIC`'s and `ISC`'s newly-
             // included rows state no descriptive or special-property text of their own, so
             // their description counts are unchanged.
-            ("ISG", 139),
+            ("ISG", 136),
             ("MYTHIC", 116),
             ("ISC", 7),
             ("ISI", 12),
@@ -1582,6 +1586,9 @@ mod tests {
             // None`), re-derived directly against the regenerated
             // `equipment_gap_tables.rs`.
             ("BB", 15),
+            // The two newest player companion books (1766d2d0c5), gap-lane rows.
+            ("AA2", 193),
+            ("MTT", 63),
         ];
         // Re-derived fresh this cycle (`sd32-desktop-count-resweep`) as the
         // real, measured total -- not the old 4719 plus a hand-adjusted
@@ -1623,7 +1630,9 @@ mod tests {
         // `left`).
         assert_eq!(
             response.entries.iter().filter(|e| e.description.is_some()).count(),
-            5414
+            // 5414 -> 5646: `UE` -21 and `ISG` -3 (the item spell lines), plus the two newest
+            // books' rows pinned above (193 + 63): 5414 - 24 + 256.
+            5646
         );
     }
 

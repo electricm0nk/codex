@@ -1112,6 +1112,14 @@ mod tests {
         // `equipment_cost_gp_headless_resolve`'s free-form, CRB-precedence
         // matching resolves to a different real `Rod` row. Both records are
         // real; not this cycle's file grant to fix.
+        //
+        // GREW 20 -> 31: the two newest player companion books' equipment
+        // (`1766d2d0c5`, `adventurers_armory_2`) adds four alchemical
+        // `Bolt (...)` rows, four treasure `Chest (...)` sizes,
+        // `Greatclub (Brutally Weighted)` and two `Scroll (Planar
+        // Adaptation/...)` rows -- the same shape: a variant `KEY:` the
+        // free-form matcher resolves to its base row. A caller holding a
+        // catalog key resolves by that key (the remedy in this test's doc).
         assert_eq!(
             disagreements,
             vec![
@@ -1122,10 +1130,19 @@ mod tests {
                 "Backpack (Carrier)",
                 "Backpack (Hydration)",
                 "Backpack (Weaponrack)",
+                "Bolt (Acid)",
+                "Bolt (Alchemical Fire)",
+                "Bolt (Liquid Ice)",
+                "Bolt (Poison)",
                 "Bullet (Sling/Alchemical)",
+                "Chest (Huge Treasure)",
+                "Chest (Large Treasure)",
+                "Chest (Medium Treasure)",
+                "Chest (Small Treasure)",
                 "Feather Token (Catapult)",
                 "Feather Token (Ram)",
                 "Feather Token (Siege Tower)",
+                "Greatclub (Brutally Weighted)",
                 "Incense (10 sticks)",
                 "Mithral (Heavy Armor)",
                 "Mithral (Item)",
@@ -1134,6 +1151,8 @@ mod tests {
                 "REACH",
                 "ROPE",
                 "Rod (Storm Kindler's)",
+                "Scroll (Planar Adaptation/Arcane)",
+                "Scroll (Planar Adaptation/Divine)",
                 "Wooden",
             ],
             "a cross-book identity collision outside this pinned set means a newly ambiguous id \
