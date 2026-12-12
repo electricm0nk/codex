@@ -102,3 +102,6 @@ STC-48 checks the testers' version before it runs items 1 and 3 (F-2).
 
 A card that cannot close is `blocked-escalated` in `kanban.md`, with an `## Open blockers` entry in `progress.md`.
 That entry pauses the work. The package does not close over it, and E7.1 does not file it here.
+
+**Exception, operator ruling 2026-12-12 (`decisions.md` §7.13):** the difference rows that batch 4 leaves move to
+STC-48 as cards. The list is added below when batch 4 ends. A red test or a high review finding does not move.

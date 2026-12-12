@@ -346,6 +346,26 @@ build - i want to push that code to the tranche-48 and tranche-49 worktrees so t
 - Wherever the package exempts E7.5 from a scan that runs before the merge (E7.1's scan, G-13's first clause), E7.6
   is exempt in the same way. The lead's last commit marks both `complete`.
 
+### §7.13 Operator ruling, 2026-12-12: batch 5 moves to STC-48
+
+Operator, verbatim: "Let's move batch 5 to stc-48. I want to get it started along with 49."
+
+What it changes (the lead's reading; the operator may overturn each line):
+
+- **Batch 4 is the last batch of STC-47.** STC-47 closes after batch 4, when the full suite is green.
+- **The rows that batch 4 leaves go to STC-48.** The list is the "batch 5 work list" of the batch-4 triage
+  (`artifacts/batch_4/triage-run-4.md` §4, written when batch 4 ends). It is copied into
+  `forward-scope-register.md` here and into the STC-48 package as a new epic, with the row count of each mechanism
+  and the command that gives it.
+- **A card with rows left closes as "moved".** Its done part stays in STC-47's record. Its open part becomes a card
+  of STC-48 that names the mechanism, the rows and the owner file. No row is dropped and no row is ruled only to close
+  a card. This replaces, for these cards only, §7.11's "0 rows or only ruled rows" and
+  `forward-scope-register.md` §7.
+- **What does not move:** a red test, a high review finding, and the closure cards E4.MC, E5.MC and E7.1 to E7.6.
+  STC-47 does not merge into `develop` with a red stage.
+- **Start of STC-48 and STC-49.** Both start from the merged `develop`, after card E7.6 puts it into their trees.
+  This ruling is the operator's "go" for both at that point.
+
 ## §8 The cross-bundle rule with STC-46
 
 1. **Who rebases.** The second package to merge into `develop` rebases on `origin/develop`. Each merge check
