@@ -400,8 +400,12 @@ mod tests {
                     }
                     continue;
                 }
+                // A chain typed other than Enhancement (the archery bracers' "as if proficient"
+                // Proficiency chain and their Competence chain) is the item's own typed bonus.
+                let other_type = q.iter().filter_map(|x| x.strip_prefix("TYPE=")).any(|t| !t.eq_ignore_ascii_case("Enhancement"));
                 if let Some(name) = subject.and_then(|s| s.strip_prefix("WEAPONPROF="))
                     && !name.starts_with("TYPE.")
+                    && !other_type
                     && is_roll_shape
                     && q.len() >= 3
                     && let Ok(value) = q[2].parse::<i16>()
