@@ -619,7 +619,7 @@ fn spell_fields(rest: &str, part: &str) -> Vec<String> {
     let books = match kind {
         "race" => vec!["racial".to_owned(), "innate".to_owned()],
         "item" => vec!["magicitem".to_owned(), fold(source)],
-        "class" => vec!["knownspells".to_owned(), "preparedspells".to_owned(), fold(source)],
+        "class" => vec!["knownspells".to_owned(), "preparedspells".to_owned(), "class".to_owned(), fold(source)],
         _ => Vec::new(),
     };
     books.into_iter().map(|book| format!("spell.{book}.{level}.{}.{part}", fold(spell))).collect()
@@ -759,7 +759,18 @@ fn class_list_view(classes: &BTreeSet<String>, held: &BTreeSet<String>) -> BTree
 /// `(field, pcgen, codex)` over every field of PCGen's view. A value the sheet lacks reads `absent`,
 /// and differs.
 fn compare(pcgen: &BTreeMap<String, String>, codex: &BTreeMap<String, String>) -> Vec<(String, String, String)> {
-    pcgen.iter().map(|(field, value)| (field.clone(), value.clone(), codex.get(field).cloned().unwrap_or_else(|| "absent".into()))).collect()
+    pcgen
+        .iter()
+        .map(|(field, value)| {
+            let codex = match codex.get(field) {
+                // A time unit is one word in any case (`rounds/day`, `Rounds/day`).
+                Some(unit) if field.ends_with(".timeunit") && unit.eq_ignore_ascii_case(value) => value.clone(),
+                Some(other) => other.clone(),
+                None => "absent".into(),
+            };
+            (field.clone(), value.clone(), codex)
+        })
+        .collect()
 }
 
 #[derive(Debug)]
@@ -1219,6 +1230,17 @@ fn pcg_import_parity_desktop_reads_a_per_spell_row_under_the_book_pcgen_prints()
     assert_eq!(field("spell.ringoffeatherfalling.0.featherfall.times"), "0");
     assert_eq!(field("spell.ringoffeatherfalling.0.featherfall.timeunit"), "Day");
     assert_eq!([field("spell.knownspells.1.bless.dc"), field("spell.preparedspells.1.bless.dc"), field("spell.cleric.1.bless.dc")], ["12"; 3]);
+}
+
+/// A class's spell-like ability is also filed under PCGen's `class` book, and PCGen's time unit is
+/// the same word in any case (`rounds/day` against the engine's `Rounds/day`).
+#[test]
+fn pcg_import_parity_desktop_a_class_spell_like_ability_reads_under_the_class_book_and_its_unit_in_any_case() {
+    let rows = [row("spell_use.class.paladin.0.detectevil.time_unit", 0, "Rounds/day: Detect Evil")];
+    let view = read(&rows, &[]);
+    assert_eq!(view.get("spell.class.0.detectevil.timeunit").map(String::as_str), Some("Rounds/day"));
+    let pcgen = BTreeMap::from([("spell.class.0.detectevil.timeunit".to_owned(), "rounds/day".to_owned())]);
+    assert_eq!(compare(&pcgen, &view), [("spell.class.0.detectevil.timeunit".to_owned(), "rounds/day".to_owned(), "rounds/day".to_owned())]);
 }
 
 /// A creature's spell-like ability sits in PCGen's `Innate` book as well as `racial`; an at-will use
