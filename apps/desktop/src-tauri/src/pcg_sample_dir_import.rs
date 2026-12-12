@@ -25,7 +25,8 @@ fn repo_root() -> PathBuf {
 
 /// The lines under the notes' `Import Errors` heading, up to the next heading.
 fn import_error_lines(notes: &str) -> Vec<String> {
-    notes
+    // The player's own notes come before the import's block; only the import's errors count.
+    notes[notes.rfind("## Imported from PCGen (").unwrap_or(0)..]
         .lines()
         .skip_while(|line| !(line.starts_with('#') && line.trim_start_matches('#').trim() == "Import Errors"))
         .skip(1)
@@ -59,6 +60,8 @@ fn import_error_lines_reads_only_its_own_section() {
     let notes = "Story.\n\n## Import Errors\n\n- Wand: not in our books\n- Fireball: not on the class list\n\n### Custom parts not applied\n\n- x";
     assert_eq!(import_error_lines(notes), ["- Wand: not in our books", "- Fireball: not on the class list"]);
     assert!(import_error_lines("no section").is_empty());
+    let player_heading = "## Import Errors\n\n- the player's own line\n\n## Imported from PCGen (Hero.pcg)\n\n## Import Errors\n\n- Wand: not in our books\n";
+    assert_eq!(import_error_lines(player_heading), ["- Wand: not in our books"], "only the import's own block is read");
 }
 
 #[test]
