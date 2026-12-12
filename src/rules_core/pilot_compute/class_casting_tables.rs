@@ -389,7 +389,7 @@ pub(super) fn worn_item_slot_terms_in(package: &crate::rules_core::sheet_rule::S
 /// Each held, unremoved rule whose id and target `pick` names and whose gate admits it, with its
 /// number, truncated. A monster race's own record is held with what it grants ([`held_set`]: its
 /// racial traits, the gold dragon's `BONUS:PCLEVEL` by age, `b1_abilities_race.lst:484`).
-fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&str, &crate::rules_core::sheet_rule::BonusTarget) -> Option<K>) -> Vec<(K, i64)> {
+pub(super) fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&str, &crate::rules_core::sheet_rule::BonusTarget) -> Option<K>) -> Vec<(K, i64)> {
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
     held_numbers_in(package, input, pick)
 }

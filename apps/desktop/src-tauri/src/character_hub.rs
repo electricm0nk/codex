@@ -4042,9 +4042,14 @@ fn land_speed_row(race_id: &str, worn_feet: Option<i16>, increases: &[(String, i
 fn push_swim_and_fly_rows(input: &CharacterInput, explanations: &mut Vec<ExplanationDto>) -> Option<String> {
     let corpus = crate::race_catalog::race_corpus().as_ref().ok()?;
     let Some(race_key) = corpus.resolve_key(&input.chosen.race_id) else {
-        // A monster race's other movement modes are its table row's, as stated.
+        // A monster race's other movement modes are its table row's, as stated, unless its held
+        // records state the mode (a true dragon's fly speed by size): then the engine's row.
         let row = codex::rules_core::race_resolver::monster_race_row(&input.chosen.race_id)?;
-        for mode in ["swim", "fly", "climb"] {
+        let held = codex::rules_core::pilot_compute::creature_speed_rows(input);
+        for speed in &held {
+            explanations.push(ExplanationDto { id: speed.id.clone(), value: speed.value, detail: speed.detail.clone() });
+        }
+        for mode in ["swim", "fly", "climb"].into_iter().filter(|mode| !held.iter().any(|speed| speed.id == format!("speed.{mode}"))) {
             let Some(speed) = row.monster.speeds.iter().find(|speed| speed.mode.eq_ignore_ascii_case(mode)) else { continue };
             let Ok(value) = i16::try_from(speed.feet) else { continue };
             explanations.push(ExplanationDto {
@@ -6737,7 +6742,7 @@ fn carried_load(
     weight_factors: &[(CopyKey, f64)],
 ) -> codex::rules_core::encumbrance::EncumbranceComputation {
     let strength = apply_human_ability_bonus(input, &mut Vec::new()).strength;
-    let (size, _) = codex::rules_core::contract::encumbrance_size_for_race(&input.chosen.race_id);
+    let (size, _) = codex::rules_core::contract::encumbrance_size(input);
     codex::rules_core::encumbrance::compute_encumbrance_sized(&input.chosen.equipment_selections, corpus_fixture_bundle(), strength, size, extra, quantities, item_sizes, weight_overrides, weight_factors)
 }
 
@@ -10494,6 +10499,30 @@ mod tests {
                 "race:wayang",
             ]
         );
+    }
+
+    /// A grown creature's sheet speeds: the fly speed is the engine's creature speed row (its held
+    /// rows' base and size steps, PCGen's export's 250 ft. for the gold dragon great wyrm), and the
+    /// modes its own row states (swim) keep the row's.
+    #[test]
+    fn a_grown_creatures_sheet_fly_speed_is_the_engines_row() {
+        let export = include_str!("../../../../scripts/oracle_harness/pcg_import_parity/exports/pf_goldielocks.txt");
+        let exported = |key: &str| export.lines().find_map(|line| line.strip_prefix(&format!("{key}="))).unwrap_or_else(|| panic!("the export holds {key}")).to_owned();
+        let mut input = codex::rules_core::character_input::load_character_input_fixture(include_str!("../../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.race_id = "race:dragon (gold)".to_owned();
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:dragon".to_owned(), level: exported("CLASS.1.LEVEL").parse().unwrap() }];
+        let mut rows = Vec::new();
+        push_swim_and_fly_rows(&input, &mut rows);
+        let sheet = |id: &str| rows.iter().find(|row| row.id == id).map(|row| row.value);
+        let engine = codex::rules_core::pilot_compute::creature_speed_rows(&input);
+        let fly = engine.iter().find(|row| row.id == "speed.fly").map(|row| row.value);
+        assert!(fly.is_some(), "the engine states a fly speed: {engine:?}");
+        assert_eq!(sheet("speed.fly"), fly, "{rows:?}");
+        assert_eq!(rows.iter().filter(|row| row.id == "speed.fly").count(), 1, "one fly row");
+        let swim = (0..3).find(|n| exported(&format!("MOVE.{n}.NAME")) == "Swim").map(|n| exported(&format!("MOVE.{n}.RATE")).trim_end_matches(" ft.").parse::<i16>().unwrap());
+        assert_eq!(sheet("speed.swim"), swim, "the row's swim speed");
     }
 
     /// Every id the roster emits must be one the compute engine's own race

@@ -1120,10 +1120,9 @@ const PREHENSILE_HAIR_PICK: &str = "ultimate_magic:class_feature:witch_hex_prehe
 ///   Strength (`DAMAGE|-STR`, `HairDamageBonus = WitchHexStat/2`).
 pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> Vec<ClassFeatureAttack> {
     use crate::rules_core::pilot_compute::{ability_modifier, apply_human_ability_bonus};
-    use crate::rules_core::race_resolver::race_size_for_race_token;
     use crate::rules_core::size::SizeCategory;
     let scores = apply_human_ability_bonus(character, &mut Vec::new());
-    let small = race_size_for_race_token(&character.chosen.race_id) == Some(SizeCategory::Small);
+    let small = crate::rules_core::pilot_compute::character_size(character) == Some(SizeCategory::Small);
     let entry = |book: RuleSetId, source: &str, words: String, value: i16| DamageRollFeatEffect {
         feat_key: words,
         damage_bonus: value,
@@ -1238,10 +1237,9 @@ fn unarmed_strike_row(
     str_modifier: i16,
 ) -> Option<WeaponDamageBreakdown> {
     use crate::rules_core::pilot_compute::{holds_improved_unarmed_strike, monk_unarmed_strike_damage_die_for_size, unarmed_strike_monk_level};
-    use crate::rules_core::race_resolver::race_size_for_race_token;
     use crate::rules_core::size::SizeCategory;
     let mut base_dice = resolve_base_damage_dice(UNARMED_STRIKE_ITEM_ID, corpus)?;
-    let size = race_size_for_race_token(&character.chosen.race_id);
+    let size = crate::rules_core::pilot_compute::character_size(character);
     let monk_level = unarmed_strike_monk_level(character);
     // shortcut: only the Small and Medium columns are modelled (every playable race); another size has no die.
     let die = match (monk_level, size) {

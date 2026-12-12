@@ -27,10 +27,10 @@ use std::collections::BTreeMap;
 use crate::rules_core::character_input::{ActiveState, CharacterInput, EquipmentSelection};
 use crate::rules_core::damage_total::{resolve_base_damage_dice, resolve_critical_multiplier, weapon_critical_threat_range};
 use crate::rules_core::encumbrance::{compute_encumbrance, EncumbranceComputation, EncumbranceLevel};
-use crate::rules_core::contract::encumbrance_size_for_race;
+use crate::rules_core::contract::encumbrance_size;
 use crate::rules_core::equipment_effects::{compute_equipment_effects, stand_in_record, EquipmentEffects};
 use crate::rules_core::equipment_resolver::{equipment_converted_resolve, equipment_id_resolve};
-use crate::rules_core::race_resolver::race_size_for_race_token;
+use crate::rules_core::pilot_compute::character_size;
 use crate::rules_core::pilot_compute::{
     apply_human_ability_bonus, armor_class_bonuses_to_cmd, armor_training_level, character_is_proficient_with, choice_selection, worn_defense,
     class_armor_class_bonuses, class_armor_class_bonuses_not_against_touch, class_combat_maneuver_bonus,
@@ -297,11 +297,11 @@ pub fn compute_pilot_with_corpus(
     let effective_ability_scores = apply_human_ability_bonus(input, &mut discarded_explanations);
     // Creature size scales carrying capacity, matching
     // `contract::to_pilot_receipt`'s own encumbrance wiring exactly -- the
-    // same shared `encumbrance_size_for_race` seam, so the two receipts
+    // same shared `encumbrance_size` seam, so the two receipts
     // cannot drift apart on size again. An unresolvable race pushes that
     // seam's claim-blocking diagnostic onto `base` rather than silently
     // computing at Medium.
-    let (size, size_diagnostic) = encumbrance_size_for_race(&input.chosen.race_id);
+    let (size, size_diagnostic) = encumbrance_size(input);
     base.diagnostics.extend(size_diagnostic);
     let encumbrance = compute_encumbrance(
         &input.chosen.equipment_selections,
@@ -593,7 +593,7 @@ pub fn compute_combat_baseline_from_corpus(
     // one. The unresolvable-race case refuses rather than assuming Medium --
     // this function's existing contract for an unknown fact, matching the
     // unknown-proficiency case above.
-    let Some(size) = race_size_for_race_token(&chosen.race_id) else {
+    let Some(size) = character_size(input) else {
         return Err(vec![format!(
             "race {:?} resolves to no ingested race, so its creature size -- and its size \
              modifiers to Armor Class, touch AC, attack rolls, CMB and CMD -- are unknown",
@@ -825,7 +825,7 @@ pub fn corpus_weapon_attack_rows(
         .filter(|selection| selection.active_state == ActiveState::EquippedActive)
         .cloned()
         .collect();
-    let size = race_size_for_race_token(&input.chosen.race_id).map_or(0, |size| size.armor_class_size_modifier());
+    let size = character_size(input).map_or(0, |size| size.armor_class_size_modifier());
     let (worn_ranged, worn_ranged_words) = worn_item_ranged_attack_term(input);
     let mut rows: Vec<ComputationExplanation> = Vec::new();
     // One line per copy in hand, each read with its own selection's modifiers (a keen copy);
@@ -934,7 +934,7 @@ pub fn corpus_weapon_attack_rows(
 /// weapon. A weapon's own ranged row (its Focus, its `+N`) is `combat.weapon_attack_bonus.<weapon>`.
 /// `None` for a race whose size is unknown, the melee baseline's refusal.
 pub fn ranged_attack_baseline_row(base: &PilotBaseChassisComputation, input: &CharacterInput) -> Option<ComputationExplanation> {
-    let size = race_size_for_race_token(&input.chosen.race_id)?.armor_class_size_modifier();
+    let size = character_size(input)?.armor_class_size_modifier();
     let dexterity = base.ability_modifiers.dexterity;
     let value = base.base_attack_bonus + dexterity + size;
     Some(ComputationExplanation {
@@ -954,7 +954,7 @@ pub fn ranged_attack_baseline_row(base: &PilotBaseChassisComputation, input: &Ch
 /// attack, `combat.baseline_<kind>_iterative_attack.<n>` (n from 2), 5 lower each (CRB Chapter 8, "Full
 /// Attack"). Empty for a race whose size is unknown.
 pub fn baseline_attack_rows(base: &PilotBaseChassisComputation, input: &CharacterInput, worn: (i16, &str)) -> Vec<ComputationExplanation> {
-    let Some(size) = race_size_for_race_token(&input.chosen.race_id).map(|size| size.armor_class_size_modifier()) else { return Vec::new() };
+    let Some(size) = character_size(input).map(|size| size.armor_class_size_modifier()) else { return Vec::new() };
     let (worn_value, worn_words) = worn;
     let worn_term = if worn_value == 0 { String::new() } else { format!(" + worn items ({worn_value:+}: {worn_words})") };
     let bab = base.base_attack_bonus;
@@ -987,7 +987,7 @@ pub fn baseline_attack_rows(base: &PilotBaseChassisComputation, input: &Characte
 /// SD-42 E4.17 (b): the size modifier a skill takes (PF1 Table 8-1): Stealth's (Small +4, Large -4)
 /// and Fly's, half of it (Small +2, Large -2). 0 for any other skill or an unknown race.
 pub fn size_skill_modifier(input: &CharacterInput, skill: &str) -> i16 {
-    let Some(size) = race_size_for_race_token(&input.chosen.race_id) else { return 0 };
+    let Some(size) = character_size(input) else { return 0 };
     match skill {
         "stealth" => size.stealth_size_modifier(),
         "fly" => size.stealth_size_modifier() / 2,
@@ -999,7 +999,7 @@ pub fn size_skill_modifier(input: &CharacterInput, skill: &str) -> i16 {
 /// -2 per size category between the weapon and its wielder. A copy with no size of its own is
 /// Medium, as its damage die is (`CopyFacts.size`). 0 when the wielder's size is unknown.
 pub fn weapon_size_attack_penalty(input: &CharacterInput, weapon_size: Option<crate::rules_core::size::SizeCategory>) -> i16 {
-    let Some(wielder) = race_size_for_race_token(&input.chosen.race_id) else { return 0 };
+    let Some(wielder) = character_size(input) else { return 0 };
     let weapon = weapon_size.unwrap_or(crate::rules_core::size::SizeCategory::Medium);
     -2 * ((wielder as i16) - (weapon as i16)).abs()
 }
@@ -1014,7 +1014,7 @@ pub fn weapon_is_light_for_its_wielder(input: &CharacterInput, wield_category: O
         Some("OneHanded") => 1,
         _ => return false,
     };
-    let Some(wielder) = race_size_for_race_token(&input.chosen.race_id) else { return step == 0 };
+    let Some(wielder) = character_size(input) else { return step == 0 };
     let weapon = weapon_size.unwrap_or(crate::rules_core::size::SizeCategory::Medium);
     step + (weapon as i16) - (wielder as i16) <= 0
 }
@@ -1093,7 +1093,7 @@ pub fn granted_attack_combat_rows(
         rows.extend(per_weapon_combat_rows(base, &granted));
         rows.extend(corpus_weapon_attack_rows(base, &granted, corpus));
     }
-    let size = race_size_for_race_token(&input.chosen.race_id).map_or(0, |size| size.armor_class_size_modifier());
+    let size = character_size(input).map_or(0, |size| size.armor_class_size_modifier());
     let mods = &base.ability_modifiers;
     for attack in crate::rules_core::damage_total::class_feature_attacks(input, mods.strength) {
         let ability = match attack.attack_ability {
@@ -1136,7 +1136,7 @@ pub struct CorpusAwareSelectedSkillModifiers {
 // shortcut: each copy weighs one bundle and no container lightens it (no equipment-sets file reaches the engine); pass the sheet's load once one does.
 pub fn carried_load(input: &CharacterInput, corpus: &SourcePackageContent) -> EncumbranceLevel {
     let strength = apply_human_ability_bonus(input, &mut Vec::new()).strength;
-    let (size, _) = encumbrance_size_for_race(&input.chosen.race_id);
+    let (size, _) = encumbrance_size(input);
     compute_encumbrance(&input.chosen.equipment_selections, corpus, strength, size, &[], &[]).level
 }
 

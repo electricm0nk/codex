@@ -1647,7 +1647,7 @@ pub(crate) struct CombatSizeModifiers {
 ///
 /// # Why the size comes from `race_resolver` and not `rules_catalog::crb`
 ///
-/// `race_resolver::race_size_for_race_token` is the authority per
+/// `character_size` (a held template's size, else `race_resolver::race_size_for_race_token`) is the authority per
 /// `decisions.md §25.5`: it covers all 18 in-scope races and reads each one's
 /// `~ Size` racial-default trait `TEMPLATE:SIZE_<code>`, which is *not* always
 /// the chassis' `FACT:BaseSize` (Aasimar and Tiefling carry `FACT:BaseSize|S`
@@ -1659,7 +1659,7 @@ pub(super) fn combat_size_modifiers(
     input: &CharacterInput,
     diagnostics: &mut Vec<ComputationDiagnostic>,
 ) -> CombatSizeModifiers {
-    match race_size_for_race_token(&input.chosen.race_id) {
+    match character_size(input) {
         Some(size) => CombatSizeModifiers {
             armor_class_and_attack: size.armor_class_size_modifier(),
             special: size.special_size_modifier(),
@@ -2620,7 +2620,7 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
     // Brief 2 E1: last, so every initiative record above is already in `explanations`.
     ground_initiative_total(ability_modifiers.dexterity, &mut explanations);
     // The misc parts beside the totals above.
-    let size_modifier = race_size_for_race_token(&input.chosen.race_id).map(SizeCategory::armor_class_size_modifier);
+    let size_modifier = character_size(input).map(SizeCategory::armor_class_size_modifier);
     upsert_total_part_rows(&mut explanations, base_attack_bonus, base_saves, ability_modifiers, size_modifier);
 
     let mut computation = PilotBaseChassisComputation {
@@ -4666,8 +4666,8 @@ mod class_armor_and_maneuver_tests {
             let input = class_at(class, level);
             let base = compute_pilot_base_chassis(&input);
             let modifiers = base.ability_modifiers;
-            let special = race_size_for_race_token(&input.chosen.race_id).map_or(0, SizeCategory::special_size_modifier);
-            let cmb = combat_maneuver_bonus(base.base_attack_bonus, modifiers.strength, modifiers.dexterity, race_size_for_race_token(&input.chosen.race_id), special);
+            let special = character_size(&input).map_or(0, SizeCategory::special_size_modifier);
+            let cmb = combat_maneuver_bonus(base.base_attack_bonus, modifiers.strength, modifiers.dexterity, character_size(&input), special);
             assert_eq!(row(&base, "combat.combat_maneuver_bonus"), cmb + class_combat_maneuver_bonus(&input), "{class} CMB");
             let cmd = combat_maneuver_defense(base.base_attack_bonus, modifiers.strength, modifiers.dexterity, special);
             assert_eq!(row(&base, "defense.combat_maneuver_defense"), cmd + armor_class_bonuses_to_cmd(&input, &modifiers, worn_defense(&input, false)), "{class} CMD");

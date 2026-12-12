@@ -658,6 +658,9 @@ pub const CREATURE_KIT_LEVELS_FACT: &str = "CreatureKitLevels";
 /// A worn item that multiplies a casting class's base spells per day of one level (Ring of Wizardry):
 /// value `<casting type or class>|<spell level>|<multiplier>`, e.g. `Arcane|1|2`.
 pub const SPELL_CAST_MULTIPLIER_FACT: &str = "SpellCastMultiplier";
+/// The `Other` target of a template's `SIZE:` line: the size category the template sets, as an
+/// ordinal (Fine 0 .. Colossal 8), not a step added to it.
+pub const SIZE_CATEGORY_TARGET: &str = "size category";
 
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -1540,7 +1543,11 @@ impl CharacterFacts {
         let s = &chosen.ability_scores;
         let m = &computation.ability_modifiers;
         let race = Some(id_slug(&chosen.race_id));
-        let size = race_id_from_token(&chosen.race_id).map(|r| size_ordinal(race_size(r))).unwrap_or(4);
+        // A creature a held template resizes (a true dragon by age) takes that size.
+        let size = crate::rules_core::pilot_compute::creature_size(input)
+            .map(size_ordinal)
+            .or_else(|| race_id_from_token(&chosen.race_id).map(|r| size_ordinal(race_size(r))))
+            .unwrap_or(4);
         let mut skill_ranks = BTreeMap::new();
         for a in &chosen.skill_allocations {
             *skill_ranks.entry(id_slug(&a.skill_id)).or_insert(0) += i64::from(a.ranks);

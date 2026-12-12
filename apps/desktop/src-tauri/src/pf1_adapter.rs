@@ -933,7 +933,7 @@ pub(crate) fn resolve_unified_pilot_snapshot(
                 corpus_receipt.base.base_attack_bonus,
                 corpus_receipt.base.base_saves,
                 corpus_receipt.base.ability_modifiers,
-                codex::rules_core::race_resolver::race_size_for_race_token(&character_input.chosen.race_id).map(|s| s.armor_class_size_modifier()),
+                codex::rules_core::pilot_compute::character_size(character_input).map(|s| s.armor_class_size_modifier()),
             );
             corpus_receipt.base.total_saves = snapshot.defense.total_save;
             Ok((snapshot, corpus_receipt))

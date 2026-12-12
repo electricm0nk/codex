@@ -282,6 +282,8 @@ mod class_barbarian;
 mod class_bard_skald;
 mod class_casting_tables;
 pub use class_casting_tables::{creature_ability_adjustments, creature_natural_armor, granted_casting_levels};
+mod creature_race;
+pub use creature_race::{character_size, creature_size, creature_speed_rows};
 mod class_cleric;
 mod class_dispatch;
 mod class_druid_shaman;

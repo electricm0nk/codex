@@ -384,7 +384,7 @@ pub fn to_pilot_receipt(
     // PF1 scales carrying capacity by creature size. All 18 ingested races
     // resolve their real size; anything else reports itself rather than
     // quietly computing at Medium -- see `encumbrance_size_for_race`.
-    let (size, size_diagnostic) = encumbrance_size_for_race(&input.chosen.race_id);
+    let (size, size_diagnostic) = encumbrance_size(input);
     let encumbrance = compute_encumbrance(
         &input.chosen.equipment_selections,
         corpus,
@@ -471,6 +471,15 @@ pub const UNKNOWN_RACE_SIZE_DIAGNOSTIC_ID: &str = "encumbrance.race_size.unknown
 /// of fallback but that taking it was invisible. It now comes back with a
 /// claim-blocking [`UNKNOWN_RACE_SIZE_DIAGNOSTIC_ID`] naming the unresolvable
 /// token, so a receipt built on an assumed size says so.
+/// [`encumbrance_size_for_race`] for a character: the size a held template sets (a true dragon's
+/// by age, `pilot_compute::character_size`) wins over its race row's.
+pub fn encumbrance_size(input: &CharacterInput) -> (SizeCategory, Option<ComputationDiagnostic>) {
+    match crate::rules_core::pilot_compute::character_size(input) {
+        Some(size) => (size, None),
+        None => encumbrance_size_for_race(&input.chosen.race_id),
+    }
+}
+
 pub fn encumbrance_size_for_race(race_id: &str) -> (SizeCategory, Option<ComputationDiagnostic>) {
     match race_size_for_race_token(race_id) {
         Some(size) => (size, None),

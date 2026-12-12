@@ -3506,7 +3506,7 @@ pub(super) fn ground_shifter_class_features(
 ) {
     use crate::rules_core::rules_catalog::ultimate_wilderness::shifter_features as sf;
     let wis = ability_modifiers.wisdom;
-    let size = race_size_for_race_token(&input.chosen.race_id);
+    let size = character_size(input);
 
     if let Some(v) = sf::shifter_aspect_minutes(level) {
         explanations.push(ComputationExplanation {

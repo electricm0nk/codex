@@ -2317,6 +2317,26 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
         "SPELLLIST" if ctx.record.kind == "class" => {
             acc.spell_lists.extend(v.split('|').skip(1).map(|c| c.trim().to_string()).filter(|c| !c.is_empty()));
         }
+        // A template's `SIZE:` sets the creature's size category (a letter, or a formula such as the
+        // dragon's `SIZE:DragonSizeTracker`). A formula the reader cannot take stays metadata.
+        "SIZE" if ctx.record.kind == "template" => {
+            const LETTERS: &str = "FDTSMLHGC";
+            let size = v.trim();
+            let expr = if size.len() == 1 { LETTERS.find(size).map(|ordinal| Expr::Const(ordinal as i32)) } else { convert_formula(ctx, size).ok() };
+            if let Some(expr) = expr {
+                acc.lines.push(Line {
+                    seq: ctx.current_seq,
+                    suffix: Some("size".into()),
+                    label: format!("{} (size)", ctx.record.name),
+                    value: SheetValue::Number(expr),
+                    also: Vec::new(),
+                    target: Some(BonusTarget::Other(SIZE_CATEGORY_TARGET.into())),
+                    bonus_type: None,
+                    applies: Applies::Always,
+                    prose: Vec::new(),
+                });
+            }
+        }
         // ---- identity / metadata rows ------------------------------------------------------
         "KEY" | "SORTKEY" | "SOURCEPAGE" | "SOURCELONG" | "SOURCESHORT" | "SOURCEWEB" | "SOURCEDATE" | "SOURCELINK" | "KIT" | "STARTFEATS" | "LEVELSPERFEAT" | "RACETYPE"
         | "RACESUBTYPE" | "SUBRACE" | "DEITYWEAP" | "ALIGN" | "USEUNTRAINED" | "ROLE" | "NAMEOPT" | "ITYPE" | "REPLACES" | "FORMATCAT" | "ASSIGNTOALL" | "REGION" | "REMOVABLE" | "VARIANTS"
@@ -4303,6 +4323,24 @@ mod token_lowering_tests {
         // An integer table is unchanged by the formula reader: a constant column stays one constant.
         let c = convert(&empty_tree(), &index, "book:class:inquisitor", vec![row(&[("KNOWN", "4,2")], ClosureRowKind::LevelLine, Some(1)), row(&[("KNOWN", "5,2")], ClosureRowKind::LevelLine, Some(2))]);
         assert_eq!(c.rules.iter().find(|r| r.target == Some(BonusTarget::SpellsKnown { class: "inquisitor".into(), level: 1 })).map(|r| r.value.clone()), Some(SheetValue::Number(Expr::Const(2))));
+    }
+
+    /// A template's `SIZE:` sets the creature's size category: a letter is its ordinal (Fine 0 ..
+    /// Colossal 8), a formula its expression (`ce_templates.lst:920`, Dragon Size Tracker:
+    /// `SIZE:DragonSizeTracker`, the dragon's size by age). An item's `SIZE:` is the item's own size,
+    /// never the wearer's.
+    #[test]
+    fn a_templates_size_sets_the_creatures_size_category() {
+        let tree = super::super::closure::tests::tree_from_lines(vec![("x/ce_abilities_race.lst", vec!["True Dragon Defaults\tCATEGORY:Internal\tDEFINE:DragonSizeTracker|0"])]);
+        let size_rows = |id: &str, kind: &str, size: &str| -> Vec<SheetValue> {
+            let index = index_of(vec![of_kind(record(id, "A Record", "", ""), kind)]);
+            let c = convert(&tree, &index, id, vec![row(&[("SIZE", size)], ClosureRowKind::Base, None)]);
+            c.rules.iter().filter(|r| r.target == Some(BonusTarget::Other(codex::rules_core::sheet_rule::SIZE_CATEGORY_TARGET.into()))).map(|r| r.value.clone()).collect()
+        };
+        assert_eq!(size_rows("book:template:colossal", "template", "C"), [SheetValue::Number(Expr::Const(8))]);
+        assert_eq!(size_rows("book:template:tiny", "template", "T"), [SheetValue::Number(Expr::Const(2))]);
+        assert_eq!(size_rows("book:template:tracker", "template", "DragonSizeTracker"), [SheetValue::Number(Expr::Var(var_id("DragonSizeTracker")))]);
+        assert!(size_rows("book:equipment:a_sword", "equipment", "M").is_empty(), "an item's size is not the wearer's");
     }
 
     /// Fast Movement's `BONUS:MOVEADD|TYPE=Walk|10|PREVARLT:ENCUMBERANCE,2,var("COUNT[EQTYPE.ARMOR.EQUIPPED.IS.HEAVY]"),1`
