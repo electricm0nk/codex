@@ -3173,8 +3173,16 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     // In hand, then carried, then a class feature's attacks (a Bomb), then the Unarmed row
     // (`decisions.md §9, §22`); their attack rows beside.
     // A carried weapon's rows as if wielded in the main hand (`decisions.md §9`); a row in hand wins.
+    // A weapon stowed in a container left behind (on a mount) has its line too, as carried.
+    let mut weapon_input = sheet_input.clone();
+    let line_states = equipment_sets::weapon_line_states(sets.active_set(), &copy_keys);
+    for (selection, state) in weapon_input.chosen.equipment_selections.iter_mut().zip(line_states) {
+        if selection.active_state == ActiveState::Absent && state == ActiveState::SelectedInactive {
+            selection.active_state = state;
+        }
+    }
     for rows in [
-        codex::rules_core::pilot_compute_corpus::carried_weapon_combat_rows(&corpus_receipt.base, &sheet_input, corpus_fixture_bundle()),
+        codex::rules_core::pilot_compute_corpus::carried_weapon_combat_rows(&corpus_receipt.base, &weapon_input, corpus_fixture_bundle()),
         codex::rules_core::pilot_compute_corpus::granted_attack_combat_rows(&corpus_receipt.base, &sheet_input, corpus_fixture_bundle()),
         codex::rules_core::pilot_compute::unarmed_strike_combat_rows(&corpus_receipt.base, &sheet_input),
     ] {
@@ -3186,7 +3194,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     // damage (CRB p.187); one the slot assigner put beside another is swung alone.
     let off_hand = codex::rules_core::damage_total::recorded_off_hand_copies(sets.active_set(), &copy_keys);
     let breakdowns = resolve_weapon_damage_breakdown_with_hands(
-        &sheet_input,
+        &weapon_input,
         corpus_fixture_bundle(),
         &corpus_receipt.corpus_derived.equipment_effects,
         corpus_receipt.base.ability_modifiers.strength,
@@ -24698,6 +24706,28 @@ mod tests {
         let dagger = stacks_of(&root, "item:dagger");
         assert_eq!(dagger[0].location, Location::Inside { container: backpack });
         std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Every owned weapon has a line: a Dagger stowed in a Backpack left behind (as on a mount) has its
+    /// attack and damage lines, carried, not in hand, and adds nothing to the load. A Dagger left
+    /// behind on its own has none.
+    #[test]
+    fn a_weapon_stowed_in_a_container_left_behind_has_a_carried_line() {
+        let root = sets_root("stowed-weapon-line", &[("Backpack", ActiveState::Absent), ("Dagger (Base)", ActiveState::Absent)]);
+        let alone = load_saved_character_at_root(&root).unwrap();
+        assert!(!alone.explanations.iter().any(|row| row.id == "combat.weapon_attack_bonus.dagger"), "left behind alone: no line");
+        let mut sets = equipment_sets::load(&root).unwrap().unwrap();
+        let dagger = sets_key("Dagger (Base)", 0);
+        sets.sets[0].locations.retain(|entry| entry.copy != dagger);
+        sets.sets[0].locations.push(equipment_sets::SetEntry { copy: dagger, location: Location::Inside { container: sets_key("Backpack", 0) } });
+        equipment_sets::save(&root, &sets).unwrap();
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&root).ok();
+        let attack = loaded.explanations.iter().find(|row| row.id == "combat.weapon_attack_bonus.dagger").expect("the stowed dagger's attack line");
+        assert!(attack.detail.ends_with(codex::rules_core::pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE), "{}", attack.detail);
+        let damage: Vec<bool> = loaded.weapon_damage.iter().filter(|row| row.weapon_item_id == "Dagger (Base)").map(|row| row.in_hand).collect();
+        assert_eq!(damage, vec![false], "its damage line, not in hand");
+        assert_eq!(loaded.corpus_derived.encumbrance.total_carried_weight_lbs, alone.corpus_derived.encumbrance.total_carried_weight_lbs, "the load is unchanged");
     }
 
     /// Two plain Daggers, both Carried, are one row of 2 (`decisions.md §28`).
