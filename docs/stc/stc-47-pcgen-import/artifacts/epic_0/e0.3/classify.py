@@ -293,6 +293,9 @@ def sheet_mechanism(b, field, pcgen, codex):
             return b.from_abilities(pcgen, codex, ["DEX"]) or "armour-class-dexterity-part"
         # A total: named by its largest differing part when its parts' differences sum to its own.
         reach = {"ac": ["ac.naturalarmor", "ac.armor", "ac.shield", "ac.misc", "ac.ability"], "ac.touch": ["ac.misc", "ac.ability"], "ac.flatfooted": ["ac.naturalarmor", "ac.armor", "ac.shield", "ac.misc"]}[field]
+        # Uncanny Dodge keeps the Dexterity part in flat-footed AC, so that part can explain the total too.
+        if field == "ac.flatfooted" and b.abilities & {"uncannydodge", "improveduncannydodge"}:
+            reach = reach + ["ac.ability"]
         named = {name: sheet_mechanism(b, name, *b.diff[name]) for name in reach if name in b.diff and b.diff[name][1] != "absent"}
         moved = {name: int(b.diff[name][0]) - int(b.diff[name][1]) for name, mechanism in named.items() if mechanism != "dodge-bonus-counted-in-the-misc-part"}
         if moved and sum(moved.values()) == int(pcgen) - int(codex):
