@@ -38,7 +38,7 @@ use codex::rules_core::pilot_compute::sf_chassis::{self, SfChassisBuild};
 use codex::rules_core::pilot_compute::sf_defense::{self, SfBuild};
 use codex::rules_core::pilot_compute::sf_loadout::{self, SfLoadout};
 use codex::rules_core::pilot_compute::{sf_attack, sf_skills, sf_spells};
-use codex::rules_core::sheet_rule::{Ability, Effect, Fact, SheetRulePackage, offer_selects, split_rule_id};
+use codex::rules_core::sheet_rule::{Ability, Choice, Effect, Fact, OptionSet, SheetRulePackage, offer_selects, split_rule_id};
 use codex::rules_core::sheet_rule_package::linked_picks;
 use codex::saved_character::equipment_sets::{
     CopyFacts, CopyKey, DEFAULT_SET_NAME, EquipmentSet, EquipmentSets, Location, SetEntry, copy_keys, eqmod_option_key, project,
@@ -482,6 +482,8 @@ struct Importer<'a> {
     /// The rows the file does not hold, added for the engine, and the default spells still to add.
     defaults: Vec<DefaultRow>,
     default_spells: Vec<SpellWire>,
+    /// The file holds Power Attack as a temporary bonus ([`power_attack_bonus`]).
+    power_attack_on: bool,
 }
 
 impl<'a> Importer<'a> {
@@ -520,6 +522,7 @@ impl<'a> Importer<'a> {
             traits: Vec::new(),
             defaults: Vec::new(),
             default_spells: Vec::new(),
+            power_attack_on: false,
         }
     }
 
@@ -702,6 +705,10 @@ impl<'a> Importer<'a> {
             "HAIRCOLOR" => self.bio_field(line, "bio.hair", |bio| &mut bio.hair),
             "EYECOLOR" => self.bio_field(line, "bio.eyes", |bio| &mut bio.eyes),
             "EQUIPSET" | "CALCEQUIPSET" => self.mapped(line, "activeState"),
+            "TEMPBONUS" => {
+                self.power_attack_on |= power_attack_bonus(line.value());
+                self.read_by_rule(line, &key);
+            }
             "CLASSABILITIESLEVEL" => self.read_level_hit_points(line),
             _ => self.read_by_rule(line, &key),
         }
@@ -1012,6 +1019,12 @@ impl<'a> Importer<'a> {
         };
         let Some(contract) = chooser_contract_for_feat(&key) else {
             self.feats.push(key.clone());
+            if let Some(picks) = self.offered_skill_picks(&key, targets) {
+                let to = picks.iter().map(|pick| format!("{} {}", pick.choice_set_id, pick.selection_id)).collect::<Vec<_>>().join(", ");
+                self.choices.extend(picks);
+                self.mapped(line, &format!("selectedFeats {key}, selectedChoices {to}"));
+                return;
+            }
             if !targets.is_empty() {
                 self.report.warnings.push(format!("{key}: its target {} has no place to go on this feat", targets.join(", ")));
             }
@@ -1029,6 +1042,23 @@ impl<'a> Importer<'a> {
             });
         }
         self.mapped(line, &format!("selectedFeats {key} {}", targets.join(", ")));
+    }
+
+    /// A Pack B feat that offers a skill (`Skill Focus`): each target the file names is the feat's
+    /// own pick, keyed as the choices dialog saves it (the offer's id, the skill's slug). `None` when
+    /// the feat offers no skill or a target is no skill it offers.
+    fn offered_skill_picks(&self, key: &str, targets: &[String]) -> Option<Vec<ChoiceWire>> {
+        let package = self.catalog.starfinder_package()?;
+        let Some(Choice { id, from: OptionSet::Skills(listed), .. }) = package.rule(key)?.offers.as_ref() else { return None };
+        let offered = |skill: &str| listed.is_empty() || listed.iter().any(|named| named == "all" || named == skill);
+        let picks: Option<Vec<ChoiceWire>> = targets
+            .iter()
+            .map(|target| {
+                let skill = slug(target);
+                (package.find("skill", &skill).is_some() && offered(&skill)).then(|| ChoiceWire { choice_set_id: id.clone(), selection_id: skill })
+            })
+            .collect();
+        picks.filter(|picks| !picks.is_empty())
     }
 
     fn read_skill(&mut self, line: &Line) {
@@ -1460,6 +1490,8 @@ impl<'a> Importer<'a> {
                 self.keep_the_domains_the_engine_takes(&race_id, &class_levels, &ability_scores);
                 self.add_engine_rows(&class_levels, &race_id);
                 self.keep_the_spells_the_engine_takes(&race_id, &class_levels, &ability_scores);
+                self.fit_the_fighter_bonus_pick(&race_id, &class_levels, &ability_scores);
+                self.fit_the_power_attack_toggle(&race_id, &class_levels, &ability_scores);
                 self.keep_the_defaults_the_engine_needs(&race_id, &class_levels, &ability_scores);
                 (SOURCE_PACKAGE_ID, PF_GAME_SYSTEM)
             }
@@ -1694,6 +1726,38 @@ impl<'a> Importer<'a> {
         }
         self.equipment.push(EquipmentWire { item_id: POWER_ATTACK_ROW.to_owned(), active_state: CARRIED.to_owned(), applied_modifiers: Vec::new(), eqmods: Vec::new() });
         self.added(&format!("equipmentSelections {POWER_ATTACK_ROW}"), ENGINE_ROW_WHY);
+    }
+
+    /// The fighter's bonus-feat pick names the weapon of a Weapon Focus the file holds
+    /// ([`fighter_bonus_selections`]) when the engine computes the character no worse with it than
+    /// with the longsword it is given; else the longsword stays.
+    fn fit_the_fighter_bonus_pick(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
+        let Some(at) = self.choices.iter().position(|choice| choice.choice_set_id == FIGHTER_BONUS_CHOICE) else { return };
+        let reasons = |this: &Self| blocking_reasons(&engine_input(&this.chosen_so_far(race_id, class_levels, scores)));
+        let given = reasons(self);
+        for selection in fighter_bonus_selections(&self.choices) {
+            let before = std::mem::replace(&mut self.choices[at].selection_id, selection.clone());
+            if reasons(self).is_subset(&given) {
+                for row in self.defaults.iter_mut().filter(|row| row.choice.as_ref().is_some_and(|choice| choice.choice_set_id == FIGHTER_BONUS_CHOICE)) {
+                    row.choice = Some(self.choices[at].clone());
+                    row.report[0] = format!("{FIGHTER_BONUS_CHOICE} {selection}");
+                }
+                return;
+            }
+            self.choices[at].selection_id = before;
+        }
+    }
+
+    /// The Power Attack toggle is on when the file holds Power Attack as a temporary bonus and the
+    /// engine computes the character no worse with it on; else it stays off.
+    fn fit_the_power_attack_toggle(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
+        let Some(at) = self.equipment.iter().position(|row| row.item_id == POWER_ATTACK_ROW).filter(|_| self.power_attack_on) else { return };
+        let reasons = |this: &Self| blocking_reasons(&engine_input(&this.chosen_so_far(race_id, class_levels, scores)));
+        let off = reasons(self);
+        self.equipment[at].active_state = WORN.to_owned();
+        if !reasons(self).is_subset(&off) {
+            self.equipment[at].active_state = CARRIED.to_owned();
+        }
     }
 
     /// The default spells go in after the file's own, then every default row is tried away, last
@@ -1985,6 +2049,19 @@ fn engine_input(chosen: &ChosenWire) -> CharacterInput {
         },
         selection_provenance: Vec::new(),
     }
+}
+
+/// Whether a `TEMPBONUS` line's value is Power Attack taken as a temporary bonus
+/// (`FEAT=Power Attack (Two-Handed)`).
+pub fn power_attack_bonus(value: &str) -> bool {
+    value.strip_prefix("FEAT=").is_some_and(|feat| feat == "Power Attack" || feat.starts_with("Power Attack ("))
+}
+
+/// The fighter bonus-feat selections that name a Weapon Focus the file holds, in file order
+/// (`feat:weapon_focus:` and the target as the Weapon Focus pick saves it).
+pub fn fighter_bonus_selections(choices: &[ChoiceWire]) -> Vec<String> {
+    let Some(contract) = chooser_contract_for_feat(WEAPON_FOCUS_FEAT) else { return Vec::new() };
+    choices.iter().filter(|choice| choice.choice_set_id == contract.choice_set_id).map(|choice| format!("{WEAPON_FOCUS_FEAT}:{}", choice.selection_id)).collect()
 }
 
 /// Why the app would refuse to save `input` (`resolve_unified_pilot_snapshot` in `pf1_adapter.rs`):
