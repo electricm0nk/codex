@@ -95,6 +95,7 @@ use std::process::Command;
 use serde::{Deserialize, Serialize};
 
 use codex::rules_core::rules_catalog::acg::{self, AcgClassId};
+use codex::rules_core::rules_catalog::adventurers_armory_2 as aa2;
 use codex::rules_core::rules_catalog::adventurers_guide as ag;
 use codex::rules_core::rules_catalog::advanced_race_guide as arg;
 use codex::rules_core::rules_catalog::apg::{self, ApgClassId};
@@ -103,6 +104,7 @@ use codex::rules_core::rules_catalog::inner_sea_faiths as isf;
 use codex::rules_core::rules_catalog::inner_sea_magic as ism;
 use codex::rules_core::rules_catalog::inner_sea_races as isr;
 use codex::rules_core::rules_catalog::inner_sea_temples as istem;
+use codex::rules_core::rules_catalog::melee_tactics_toolbox as mtt;
 use codex::rules_core::rules_catalog::mythic_adventures as ma;
 use codex::rules_core::rules_catalog::ultimate_magic_wordsofpower as umwop;
 use codex::rules_core::rules_catalog::crb::{
@@ -594,6 +596,12 @@ fn inner_sea_temples_counts() -> BTreeMap<String, u32> {
     counts
 }
 
+/// A book whose only compiled `rules_tables` family is its spell list: the
+/// row reports that list's length, as `inner_sea_temples_counts` does.
+fn spell_list_only_counts(spells: usize) -> BTreeMap<String, u32> {
+    BTreeMap::from([("spells".to_string(), spells as u32)])
+}
+
 /// Inner Sea Races: this book's FIRST compiled record family of any kind --
 /// 34 base spell records (`inner_sea_races::spell_list::SPELL_LIST`).
 /// Registered here per SD-32's stale-assertion fix
@@ -1052,6 +1060,18 @@ pub fn build_corpus_ingest_diagnostic() -> Vec<BookIngestStatus> {
             "ultimate_magic_wordsofpower",
             "data/rules_tables/ultimate_magic_wordsofpower",
             ultimate_magic_wordsofpower_counts(),
+            &races,
+        ),
+        book_status(
+            "adventurers_armory_2",
+            "data/rules_tables/adventurers_armory_2",
+            spell_list_only_counts(aa2::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "melee_tactics_toolbox",
+            "data/rules_tables/melee_tactics_toolbox",
+            spell_list_only_counts(mtt::spell_list::SPELL_LIST.len()),
             &races,
         ),
     ]
