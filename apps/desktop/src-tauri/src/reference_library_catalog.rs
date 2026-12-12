@@ -482,20 +482,19 @@ mod tests {
     /// A record whose converted rule states nothing beyond its identity is
     /// served bare, never dropped from the response.
     ///
-    /// The fixture is a real size-bookkeeping template row: the source states
-    /// its size and hides it from every screen, and the converter reads both
-    /// as metadata, so the package holds the row's identity and nothing else.
-    /// That is the honest answer, and it is where the remaining
-    /// reference-library gap lives — see the cycle receipt's named remainder.
+    /// The fixture is a real hidden kit template row: the source hides it
+    /// from every screen and only hands out a kit, and the converter reads
+    /// both as metadata, so the package holds the row's identity and nothing
+    /// else. (A size template is no fixture: its size now converts to a line.)
     #[test]
     fn a_record_with_nothing_at_all_is_served_bare_not_dropped() {
         let repo = repo_root();
-        let path = repo.join("data/corpus/occult_adventures/template/medium.json");
+        let path = repo.join("data/corpus/advanced_class_guide/template/skald_s_instrument_choose.json");
         assert!(path.exists(), "fixture record moved or was renamed: {}", path.display());
-        let entries = load_reference_library_entries(&repo, "occult_adventures", "template");
+        let entries = load_reference_library_entries(&repo, "advanced_class_guide", "template");
         let found = entries
             .iter()
-            .find(|e| e.key == "MEDIUM")
+            .find(|e| e.key == "Skald's Instrument (Choose)")
             .expect("a truly bare record must still appear in the response, by identity only");
         assert!(found.description.is_none(), "got: {:?}", found.description);
     }
