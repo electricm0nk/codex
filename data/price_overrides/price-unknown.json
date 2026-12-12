@@ -3489,5 +3489,23 @@
       "d20pfsrd:https://www.d20pfsrd.com/wp-sitemap.xml",
       "d20pfsrd:https://www.d20pfsrd.com/magic-items/wondrous-items/"
     ]
+  },
+  {
+    "key": "Guidebook (Regional)",
+    "reason": "its book prints \"Price varies\"; no fixed price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/goods-and-services/",
+      "d20pfsrd:https://www.d20pfsrd.com/wp-sitemap.xml"
+    ]
+  },
+  {
+    "key": "War-Shield (Dwarven/as Weapon)",
+    "reason": "the weapon-mode twin of the dwarven war-shield; its price is on the shield row",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/wp-sitemap.xml",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/weapons/"
+    ]
   }
 ]
