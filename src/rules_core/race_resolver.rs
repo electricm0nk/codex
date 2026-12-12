@@ -588,6 +588,9 @@ pub const RACE_CORPUS_BOOKS: &[&str] = &[
     // below, the same way ARG/APG/MC/ISR/HA are loaded here without
     // contributing catalog rows.
     "bestiary_3",
+    // Adventurer's Armory 2: the Poppet's race file. It holds no in-scope race today, so the
+    // book contributes no record; listing it keeps a later race from being skipped silently.
+    "adventurers_armory_2",
 ];
 
 /// The race corpus of the running install's Pathfinder books, loaded once per process.

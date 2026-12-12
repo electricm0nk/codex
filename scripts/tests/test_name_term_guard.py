@@ -87,6 +87,19 @@ class Diff(unittest.TestCase):
         self.assertEqual([n for n, _ in guard.scan_diff(diff2, HASHES)], [13, 17])
 
 
+class AllowedPath(unittest.TestCase):
+    def diff(self, path):
+        return f"diff --git a/{path} b/{path}\n--- /dev/null\n+++ b/{path}\n@@ -0,0 +1 @@\n+row {WORD}\n"
+
+    def test_the_one_allowed_path_is_skipped_and_the_same_word_elsewhere_fails(self):
+        [allowed] = guard.ALLOWED_PATHS
+        self.assertEqual(guard.scan_diff(self.diff(allowed), HASHES), [])
+        self.assertEqual(len(guard.scan_diff(self.diff(allowed + ".bak"), HASHES)), 1)
+        self.assertEqual(len(guard.scan_diff(self.diff("data/other/" + allowed.split("/")[-1]), HASHES)), 1)
+        # an allowed file does not hide the next file in the same diff
+        self.assertEqual(len(guard.scan_diff(self.diff(allowed) + self.diff("src/x.rs"), HASHES)), 1)
+
+
 class TokenShapes(unittest.TestCase):
     def test_token_shapes_hit_without_echoing_the_token(self):
         for prefix in ("ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_"):

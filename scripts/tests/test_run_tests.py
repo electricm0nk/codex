@@ -240,6 +240,17 @@ class Door(unittest.TestCase):
         self.assertEqual(self.results()[0]["guests"]["g1"], "held")
         self.assertTrue((self.state / "locks" / "g1.lock").exists())
 
+    def test_a_long_run_keeps_its_lock_fresh_and_a_beating_lock_is_not_called_stale(self):
+        lock = self.state / "locks" / "g1.lock" / "beat"
+        script = f'a=$(cat {lock}); sleep 3; b=$(cat {lock}); [ "$b" -gt "$a" ]'
+        r = self.door("--tree", str(self.tree), "--", "bash", "-c", script, RUN_TESTS_BEAT_EVERY="1")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.hold("g1")
+        (self.state / "locks" / "g1.lock" / "start").write_text("1\n")
+        (self.state / "locks" / "g1.lock" / "beat").write_text(f"{int(__import__('time').time())}\n")
+        r = self.door("--tree", str(self.tree), "--", "true", FAKE_DOWN="2223")
+        self.assertNotIn("older than its limit", r.stderr)
+
     def test_usage_counts_guest_local_and_local_by_reason(self):
         self.door("--tree", str(self.tree), "--", "true")
         self.hold("g1")

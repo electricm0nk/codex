@@ -31,6 +31,9 @@ NEW_FOLDERS = [
     "apps/desktop/src/packs",
     "docs/packs",
 ]
+# Exact paths whose added lines are not scanned: one rules record of a licensed equipment book whose own
+# title word is a guarded word. The same word anywhere else still fails.
+ALLOWED_PATHS = {"data/starfinder-1e/sheet_rules/armory/equipment_modifier/auto_cpr_unit.json"}
 SKIP_DIRS = {"node_modules", "target", ".git"}
 
 LETTER_RUN = re.compile(r"[A-Za-z]+")
@@ -65,8 +68,15 @@ def scan_text(text, hashes):
 
 def diff_lines_to_scan(text):
     """Added lines and (outside hunks) indented commit-message lines; not context, removals or headers."""
-    out, in_hunk = [], False
+    out, in_hunk, allowed = [], False, False
     for n, line in enumerate(text.splitlines(), 1):
+        if line.startswith("diff --git "):
+            allowed = line.rsplit(" b/", 1)[-1] in ALLOWED_PATHS
+            in_hunk = False
+            continue
+        if allowed and (in_hunk or HUNK.match(line)):
+            in_hunk = True
+            continue
         if HUNK.match(line):
             in_hunk = True
             continue
