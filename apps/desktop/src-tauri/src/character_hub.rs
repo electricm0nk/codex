@@ -4160,7 +4160,7 @@ fn push_level_and_spell_resistance_rows(input: &CharacterInput, sheet: &mut Load
 /// naming "the worn <copy name>:" (`defense.armor_total_ac.<copy>` / `defense.shield_total_ac.<copy>`),
 /// its own check penalty, max Dexterity (armor that caps it) and spell failure; then the character's
 /// `defense.armor_check_penalty` (the one the skills take, Armor Training in it; load apart),
-/// `defense.max_dex_bonus` (only when worn armor caps it) and `defense.arcane_spell_failure`.
+/// `defense.max_dex_bonus` (only when worn armor or the load caps it) and `defense.arcane_spell_failure`.
 fn push_armor_and_shield_rows(
     input: &CharacterInput,
     effects: &codex::rules_core::equipment_effects::EquipmentEffects,
@@ -4213,10 +4213,15 @@ fn push_armor_and_shield_rows(
     explanations.push(ExplanationDto {
         id: "defense.armor_check_penalty".to_owned(),
         value: penalty,
-        detail: format!("Armor check penalty of the worn armor and shield, Armor Training in it, the load's apart: {penalty}"),
+        detail: format!("Armor check penalty of the worn armor and shield, Armor Training in it, or the load's when worse: {penalty}"),
     });
-    if let Some(max_dex) = effects.max_dex_cap {
-        explanations.push(ExplanationDto { id: "defense.max_dex_bonus".to_owned(), value: max_dex, detail: format!("Maximum Dexterity bonus the worn armor and shield allow: {max_dex}") });
+    let load = codex::rules_core::pilot_compute_corpus::carried_load(input, corpus_fixture_bundle());
+    if let Some(max_dex) = codex::rules_core::pilot_compute_corpus::max_dex_cap_from_corpus(input, effects, load) {
+        explanations.push(ExplanationDto {
+            id: "defense.max_dex_bonus".to_owned(),
+            value: max_dex,
+            detail: format!("Maximum Dexterity bonus the worn armor and shield allow, raised by Armor Training, or the load's when lower: {max_dex}"),
+        });
     }
     let failure = effects.spell_failure_chance.map_or(0, |percent| percent.round() as i16);
     explanations.push(ExplanationDto {
@@ -13785,7 +13790,7 @@ mod tests {
         assert_eq!(part_row(&loaded, &format!("defense.shield_check_penalty.{shield}")), Some(-2));
         assert_eq!(part_row(&loaded, &format!("defense.shield_spell_failure.{shield}")), Some(15));
         assert_eq!(part_row(&loaded, "defense.armor_check_penalty"), Some(-3), "-2 and -2, Armor Training 1 lessens it by 1");
-        assert_eq!(part_row(&loaded, "defense.max_dex_bonus"), Some(4));
+        assert_eq!(part_row(&loaded, "defense.max_dex_bonus"), Some(5), "the Chain Shirt's 4, Armor Training 1 raises it by 1");
         assert_eq!(part_row(&loaded, "defense.arcane_spell_failure"), Some(35));
     }
 
