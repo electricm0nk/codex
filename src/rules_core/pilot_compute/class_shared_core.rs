@@ -1778,23 +1778,86 @@ pub struct ClassArmorClassBonus {
     pub kept_when_flat_footed: bool,
 }
 
-/// The class features' bonuses to Armor Class, each at its own class's level: Brawler AC Bonus (ACG),
-/// Swashbuckler Nimble (ACG) and Gunslinger Nimble (UC), Wilder Elude Attack (UP), all dodge; Shifter
-/// Defensive Instinct (UW), misc, kept when flat-footed. A Gunslinger whose archetype replaces Nimble
-/// has none.
-// shortcut: the light-armor / no-shield conditions are not read (no armor-weight consumer exists); read them once one does.
-pub fn class_armor_class_bonuses(input: &CharacterInput, ability_modifiers: &AbilityModifiers) -> Vec<ClassArmorClassBonus> {
+/// The fighter level Armor Training reads (CRB Fighter): the character's Fighter levels in any
+/// class mix, 0 when it has none.
+pub(crate) fn armor_training_level(input: &CharacterInput) -> u8 {
+    input.chosen.class_levels.iter().filter(|held| held.class_id == FIGHTER_CLASS_ID).map(|held| held.level).sum()
+}
+
+/// A suit of armor's weight class (CRB Table 6-6), after mithral makes it one lighter.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ArmorWeight {
+    Light,
+    Medium,
+    Heavy,
+}
+
+/// What a character wears and carries that a class feature's armor condition reads: the heaviest
+/// worn armor, whether a shield is worn, and whether the load is medium or heavier.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct WornDefense {
+    pub armor: Option<ArmorWeight>,
+    pub shield: bool,
+    pub encumbered: bool,
+}
+
+impl WornDefense {
+    /// Light or no armor.
+    fn light_or_none(self) -> bool {
+        self.armor.is_none_or(|weight| weight == ArmorWeight::Light)
+    }
+}
+
+/// The worn armor and shield of `input`, read from each worn item's type tags (its equipment record
+/// in the live rule package, else `data/equipment_types.json`); `encumbered` is the caller's load.
+/// Mithral armor is one category lighter (CRB "Special Materials", Mithral: "one category lighter
+/// than normal for purposes of movement and other limitations").
+pub fn worn_defense(input: &CharacterInput, encumbered: bool) -> WornDefense {
+    let mut worn = WornDefense { encumbered, ..WornDefense::default() };
+    let package = crate::rules_core::corpus_loader::live_sheet_rules();
+    let types = crate::rules_core::equipment_types::equipment_types().as_ref().ok();
+    for selection in input.chosen.equipment_selections.iter().filter(|s| s.active_state == ActiveState::EquippedActive) {
+        let key = selection.item_id.strip_prefix("item:").unwrap_or(&selection.item_id);
+        let record_tags = package.and_then(|package| package.rule(package.find("equipment", &crate::rules_core::sheet_rule::slug(key))?)).map(|rule| &rule.tags);
+        let Some(tags) = record_tags.or_else(|| types?.get(key).or_else(|| types?.get(&format!("{key} (Base)")))) else { continue };
+        let has = |tag: &str| tags.iter().any(|held| held == tag);
+        if has("Shield") {
+            worn.shield = true;
+        } else if has("Armor") {
+            let mithral = selection.applied_modifiers.iter().any(|modifier| modifier.starts_with("Material ~ Mithril ~ Armor"));
+            let weight = match (has("Heavy"), has("Medium"), mithral) {
+                (true, _, false) => ArmorWeight::Heavy,
+                (true, _, true) | (false, true, false) => ArmorWeight::Medium,
+                _ => ArmorWeight::Light,
+            };
+            worn.armor = worn.armor.max(Some(weight));
+        }
+    }
+    worn
+}
+
+/// The class features' bonuses to Armor Class, each at its own class's level and under its record's
+/// own condition on what is worn: Brawler AC Bonus (ACG, "when wearing light or no armor"),
+/// Swashbuckler Nimble (ACG) and Gunslinger Nimble (UC) ("while wearing light or no armor"), all
+/// dodge; Wilder Elude Attack (UP), dodge, whose record states no condition; Shifter Defensive
+/// Instinct (UW), misc, kept when flat-footed. An archetype that replaces the feature (Brawler AC Bonus,
+/// either Nimble) takes it away.
+pub fn class_armor_class_bonuses(input: &CharacterInput, ability_modifiers: &AbilityModifiers, worn: WornDefense) -> Vec<ClassArmorClassBonus> {
     use crate::rules_core::rules_catalog::{ultimate_psionics::wilder_features, ultimate_wilderness::shifter_features};
     let level_of = |class: &str| input.chosen.class_levels.iter().find(|c| c.class_id == class).map(|c| c.level);
     let dodge = |words: String, value: i16| ClassArmorClassBonus { part: ArmorClassPart::Dodge, words, value, kept_when_flat_footed: false };
     let mut bonuses = Vec::new();
-    if let Some(level) = level_of("class:brawler") {
+    if let Some(level) = level_of("class:brawler").filter(|_| worn.light_or_none())
+        && archetype_resolver::archetype_claiming_slot_entry(input, "Brawler", "BrawlerACBonus").is_none()
+    {
         bonuses.push(dodge("Brawler AC Bonus (dodge)".to_owned(), brawler_ac_bonus(level)));
     }
-    if let Some(level) = level_of("class:swashbuckler") {
+    if let Some(level) = level_of("class:swashbuckler").filter(|_| worn.light_or_none())
+        && archetype_resolver::archetype_claiming_slot_entry(input, "Swashbuckler", "SwashbucklerNimble").is_none()
+    {
         bonuses.push(dodge("Swashbuckler Nimble (dodge)".to_owned(), swashbuckler_nimble_dodge_bonus(level)));
     }
-    if let Some(level) = level_of("class:gunslinger")
+    if let Some(level) = level_of("class:gunslinger").filter(|_| worn.light_or_none())
         && archetype_resolver::archetype_claiming_slot_entry(input, "Gunslinger", "GunslingerNimble").is_none()
     {
         bonuses.push(dodge("Gunslinger Nimble (dodge)".to_owned(), (i16::from(level) + 2) / 4));
@@ -1802,8 +1865,13 @@ pub fn class_armor_class_bonuses(input: &CharacterInput, ability_modifiers: &Abi
     if let Some(bonus) = level_of("class:wilder").and_then(wilder_features::elude_attack_ac_bonus) {
         bonuses.push(dodge("Wilder Elude Attack (dodge)".to_owned(), bonus));
     }
+    // The record: the level term and half the Wisdom bonus always, the other half "when unarmored,
+    // not using a shield, unencumbered" (`ShifterACWisBonus/2` twice, once gated).
     if let Some(bonus) = level_of("class:shifter").and_then(|level| shifter_features::defensive_instinct_ac_bonus(level, ability_modifiers.wisdom)) {
-        bonuses.push(ClassArmorClassBonus { part: ArmorClassPart::Misc, words: "Shifter Defensive Instinct".to_owned(), value: bonus, kept_when_flat_footed: true });
+        let unarmored = worn.armor.is_none() && !worn.shield && !worn.encumbered;
+        let wisdom = ability_modifiers.wisdom.max(0);
+        let value = bonus + if unarmored { wisdom - wisdom / 2 } else { 0 };
+        bonuses.push(ClassArmorClassBonus { part: ArmorClassPart::Misc, words: "Shifter Defensive Instinct".to_owned(), value, kept_when_flat_footed: true });
     }
     // A creature race's natural armour: kept when flat-footed, ignored by a touch attack and by CMD.
     bonuses.push(ClassArmorClassBonus {
@@ -1824,9 +1892,9 @@ pub fn class_armor_class_bonuses_not_against_touch(bonuses: &[ClassArmorClassBon
 /// The bonuses to Armor Class that Combat Maneuver Defense also takes and no worn item states (CRB
 /// "Combat Maneuver Defense": dodge, and the other types a class feature gives): the feat dodge bonus
 /// and every [`class_armor_class_bonuses`] term but natural armour. A worn item's are left out: the sheet adds those itself.
-pub fn armor_class_bonuses_to_cmd(input: &CharacterInput, ability_modifiers: &AbilityModifiers) -> i16 {
+pub fn armor_class_bonuses_to_cmd(input: &CharacterInput, ability_modifiers: &AbilityModifiers, worn: WornDefense) -> i16 {
     feat_derived_pillar_contributions(input, ability_modifiers.strength).dodge_armor_class_bonus
-        + class_armor_class_bonuses(input, ability_modifiers).iter().filter(|bonus| bonus.part != ArmorClassPart::Natural).map(|bonus| bonus.value).sum::<i16>()
+        + class_armor_class_bonuses(input, ability_modifiers, worn).iter().filter(|bonus| bonus.part != ArmorClassPart::Natural).map(|bonus| bonus.value).sum::<i16>()
 }
 
 /// What a class adds to Combat Maneuver Bonus over base attack, ability and size: Monk Maneuver
@@ -4553,7 +4621,7 @@ mod class_armor_and_maneuver_tests {
 
     fn bonuses(input: &CharacterInput) -> Vec<(ArmorClassPart, i16, bool)> {
         let base = compute_pilot_base_chassis(input);
-        class_armor_class_bonuses(input, &base.ability_modifiers).into_iter().map(|b| (b.part, b.value, b.kept_when_flat_footed)).collect()
+        class_armor_class_bonuses(input, &base.ability_modifiers, WornDefense::default()).into_iter().map(|b| (b.part, b.value, b.kept_when_flat_footed)).collect()
     }
 
     #[test]
@@ -4574,12 +4642,12 @@ mod class_armor_and_maneuver_tests {
         brawler.chosen.selected_feats.retain(|feat| feat != "feat:dodge");
         brawler.chosen.selected_choices.retain(|choice| choice.selection_id != "feat:dodge");
         let base = compute_pilot_base_chassis(&brawler);
-        assert_eq!(armor_class_bonuses_to_cmd(&brawler, &base.ability_modifiers), 4);
+        assert_eq!(armor_class_bonuses_to_cmd(&brawler, &base.ability_modifiers, WornDefense::default()), 4);
         brawler.chosen.selected_feats.push("feat:dodge".to_owned());
         let base = compute_pilot_base_chassis(&brawler);
-        assert_eq!(armor_class_bonuses_to_cmd(&brawler, &base.ability_modifiers), 5, "Dodge 1 + AC Bonus 4");
+        assert_eq!(armor_class_bonuses_to_cmd(&brawler, &base.ability_modifiers, WornDefense::default()), 5, "Dodge 1 + AC Bonus 4");
         let fighter = class_at("fighter", 1);
-        assert_eq!(armor_class_bonuses_to_cmd(&fighter, &compute_pilot_base_chassis(&fighter).ability_modifiers), 1, "Dodge alone");
+        assert_eq!(armor_class_bonuses_to_cmd(&fighter, &compute_pilot_base_chassis(&fighter).ability_modifiers, WornDefense::default()), 1, "Dodge alone");
     }
 
     #[test]
@@ -4602,8 +4670,8 @@ mod class_armor_and_maneuver_tests {
             let cmb = combat_maneuver_bonus(base.base_attack_bonus, modifiers.strength, modifiers.dexterity, race_size_for_race_token(&input.chosen.race_id), special);
             assert_eq!(row(&base, "combat.combat_maneuver_bonus"), cmb + class_combat_maneuver_bonus(&input), "{class} CMB");
             let cmd = combat_maneuver_defense(base.base_attack_bonus, modifiers.strength, modifiers.dexterity, special);
-            assert_eq!(row(&base, "defense.combat_maneuver_defense"), cmd + armor_class_bonuses_to_cmd(&input, &modifiers), "{class} CMD");
-            let class_bonuses = class_armor_class_bonuses(&input, &modifiers);
+            assert_eq!(row(&base, "defense.combat_maneuver_defense"), cmd + armor_class_bonuses_to_cmd(&input, &modifiers, worn_defense(&input, false)), "{class} CMD");
+            let class_bonuses = class_armor_class_bonuses(&input, &modifiers, worn_defense(&input, false));
             for part in [ArmorClassPart::Dodge, ArmorClassPart::Misc] {
                 let class_part: i16 = class_bonuses.iter().filter(|b| b.part == part).map(|b| b.value).sum();
                 assert!(row(&base, part.id()) >= class_part, "{class} {part:?} part holds the class bonus");
@@ -4658,6 +4726,87 @@ mod class_armor_and_maneuver_tests {
             assert_eq!(row(&base, "defense.flat_footed_armor_class"), corpus_path.flat_footed_armor_class, "{at} flat-footed AC");
             assert_eq!(row(&base, "combat.combat_maneuver_bonus"), corpus_path.combat_maneuver_bonus, "{at} CMB");
             assert_eq!(row(&base, "defense.combat_maneuver_defense"), corpus_path.combat_maneuver_defense, "{at} CMD");
+        }
+    }
+
+    fn wearing(mut input: CharacterInput, items: &[(&str, &[&str])]) -> CharacterInput {
+        input.chosen.equipment_selections.extend(items.iter().map(|(item, modifiers)| EquipmentSelection {
+            item_id: (*item).to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: modifiers.iter().map(|m| (*m).to_owned()).collect(),
+        }));
+        input
+    }
+
+    const MITHRAL_MEDIUM: &[&str] = &["Material ~ Mithril ~ Armor / Medium"];
+
+    #[test]
+    fn worn_defense_reads_the_armor_weight_the_shield_and_mithral() {
+        let worn = |items: &[(&str, &[&str])]| worn_defense(&wearing(class_at("fighter", 1), items), false);
+        assert_eq!(worn(&[]), WornDefense::default());
+        assert_eq!(worn(&[("Chain Shirt", &[])]).armor, Some(ArmorWeight::Light));
+        assert_eq!(worn(&[("Breastplate", &[])]).armor, Some(ArmorWeight::Medium));
+        assert_eq!(worn(&[("Breastplate", MITHRAL_MEDIUM)]).armor, Some(ArmorWeight::Light), "mithral: one category lighter");
+        assert_eq!(worn(&[("Full Plate", &[])]).armor, Some(ArmorWeight::Heavy));
+        assert_eq!(worn(&[("Full Plate", &["Material ~ Mithril ~ Armor / Heavy"])]).armor, Some(ArmorWeight::Medium));
+        let buckler = worn(&[("Buckler", &[])]);
+        assert_eq!((buckler.armor, buckler.shield), (None, true), "a shield is not armor");
+        assert!(worn_defense(&class_at("fighter", 1), true).encumbered);
+    }
+
+    /// Each class bonus under its record's own condition: Brawler AC Bonus and both Nimbles only in
+    /// light or no armor (mithral medium armor counts as light), Elude Attack whatever is worn, and
+    /// Defensive Instinct's second half of the Wisdom bonus only unarmored, with no shield and unencumbered.
+    #[test]
+    fn class_armor_class_bonuses_follow_the_armor_the_character_wears() {
+        let value = |class: &str, level: u8, items: &[(&str, &[&str])], encumbered: bool| {
+            let mut input = wearing(class_at(class, level), items);
+            // Wisdom 17 (+3): an odd bonus, so its two halves differ.
+            input.chosen.ability_scores.wisdom = 17;
+            let base = compute_pilot_base_chassis(&input);
+            class_armor_class_bonuses(&input, &base.ability_modifiers, worn_defense(&input, encumbered)).iter().filter(|b| b.part != ArmorClassPart::Natural).map(|b| b.value).sum::<i16>()
+        };
+        for (class, level, bonus) in [("brawler", 18, 4), ("swashbuckler", 14, 3), ("gunslinger", 5, 1)] {
+            assert_eq!(value(class, level, &[], false), bonus, "{class} unarmored");
+            assert_eq!(value(class, level, &[("Chain Shirt", &[])], false), bonus, "{class} in light armor");
+            assert_eq!(value(class, level, &[("Breastplate", MITHRAL_MEDIUM)], false), bonus, "{class} in mithral medium armor");
+            assert_eq!(value(class, level, &[("Breastplate", &[])], false), 0, "{class} in medium armor");
+            assert_eq!(value(class, level, &[("Full Plate", &[])], false), 0, "{class} in heavy armor");
+        }
+        assert_eq!(value("wilder", 11, &[("Breastplate", &[])], false), 3, "Elude Attack states no armor condition");
+        let (level_term, wisdom) = (10 / 4, 3);
+        assert_eq!(value("shifter", 10, &[], false), level_term + wisdom, "unarmored: the whole Wisdom bonus");
+        for (items, encumbered, words) in [
+            (&[("Breastplate", &[][..])][..], false, "in armor"),
+            (&[("Buckler", &[][..])][..], false, "with a shield"),
+            (&[][..], true, "encumbered"),
+        ] {
+            assert_eq!(value("shifter", 10, items, encumbered), level_term + wisdom / 2, "{words}: half the Wisdom bonus");
+        }
+    }
+
+    /// Both twins read the gate: a shifter in a chain shirt reads the same smaller AC and CMD on the
+    /// headless receipt and the corpus path, and a brawler keeps its AC Bonus in it on both.
+    #[test]
+    fn the_twins_agree_on_the_class_armor_class_bonus_of_a_character_in_armor() {
+        let corpus = corpus();
+        for (class, level) in [("shifter", 10), ("brawler", 18), ("swashbuckler", 14)] {
+            let bare = class_at(class, level);
+            let armored = wearing(class_at(class, level), &[(CHAIN_SHIRT_ITEM_ID, &[])]);
+            let totals = |input: &CharacterInput| {
+                let base = compute_pilot_base_chassis(input);
+                let sheet = compute_combat_baseline_from_corpus(&base, input, &corpus).unwrap_or_else(|unmet| panic!("{class}: {unmet:?}"));
+                assert_eq!(row(&base, "defense.baseline_armor_class"), sheet.armor_class, "{class} AC");
+                assert_eq!(row(&base, "defense.combat_maneuver_defense"), sheet.combat_maneuver_defense, "{class} CMD");
+                (sheet.armor_class, sheet.combat_maneuver_defense)
+            };
+            let ((bare_ac, bare_cmd), (armored_ac, armored_cmd)) = (totals(&bare), totals(&armored));
+            let modifiers = compute_pilot_base_chassis(&bare).ability_modifiers;
+            let lost = if class == "shifter" { modifiers.wisdom.max(0) - modifiers.wisdom.max(0) / 2 } else { 0 };
+            assert_eq!(bare_cmd - armored_cmd, lost, "{class} CMD");
+            let chain_shirt = armored_ac - bare_ac + lost;
+            assert!(chain_shirt > 0, "{class}: the chain shirt's own bonus is the rest of the change ({chain_shirt})");
         }
     }
 }

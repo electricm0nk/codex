@@ -518,7 +518,7 @@ fn full_pipeline_runs_end_to_end_and_every_selected_dimension_matches_pcgen() {
     );
 
     // combat.baseline_melee_attack_bonus now matches: the headless line is BAB + Strength + size with
-    // no weapon term, which is what PCGen's own baseline is (4 = 1 + 3 here; Weapon Focus is on the
+    // no weapon term, which is what PCGen's own baseline is (5 = base attack 1 + Strength 18's 4 here; Weapon Focus is on the
     // weapon's line). Both sides read the same number.
     {
         let dimension_id = "combat.baseline_melee_attack_bonus";

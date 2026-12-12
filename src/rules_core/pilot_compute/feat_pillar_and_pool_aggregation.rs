@@ -1342,8 +1342,7 @@ pub(super) fn compute_selected_skill_modifiers(
 
     // The Chain Shirt armor-check penalty applied to Climb/Swim is reduced by Fighter
     // armor training from level 3, so the armor-check skills rise at that milestone.
-    // The posture check above guarantees a supported Fighter level here.
-    let level = supported_fighter_level(input).unwrap_or(1);
+    let level = armor_training_level(input);
     let chain_shirt_worn = is_worn(input, CHAIN_SHIRT_ITEM_ID);
     let armor_check_penalty = if chain_shirt_worn { effective_chain_shirt_armor_check_penalty(level) } else { 0 };
     let armor_check_detail = if !chain_shirt_worn {
@@ -2950,6 +2949,7 @@ pub(super) fn ground_per_weapon_combat_totals(
 
     // One line per copy in hand; a kind's n-th further copy is `<slug>.<n>`.
     let mut grounded: Vec<&str> = Vec::new();
+    let (worn_ranged, worn_ranged_words) = feat_skill_bonus_sheet_rules::worn_item_ranged_attack_term(input);
 
     for selection in &input.chosen.equipment_selections {
         if selection.active_state != ActiveState::EquippedActive {
@@ -3092,13 +3092,18 @@ pub(super) fn ground_per_weapon_combat_totals(
         };
         let proficiency_detail = format!("{proficiency_detail}{}", full_verdict.printed_detail());
 
+        let ranged_bonus = if weapon.is_melee { 0 } else { worn_ranged };
+        if ranged_bonus != 0 {
+            training_term.push_str(&format!(" + worn items on ranged attacks ({ranged_bonus:+}: {worn_ranged_words})"));
+        }
         let attack_total = base_attack_bonus
             + attack_ability_modifier
             + focus_bonus
             + nonproficiency_penalty
             + size_attack_modifier
             + swashbuckler_training
-            + fighter_training;
+            + fighter_training
+            + ranged_bonus;
         let focus_detail = if focus_bonus == 0 {
             " No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to \
              the attack roll."

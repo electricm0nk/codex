@@ -1077,7 +1077,6 @@ pub(super) fn compute_combat_baseline(
 
     // Baseline melee attack bonus: BAB + Strength + size, no weapon term (ruling Q-E1.7-1). Power
     // Attack is selected but inactive, contributing 0.
-    let level = supported_fighter_level(input).unwrap_or(1);
     let strength_modifier = ability_modifiers.strength;
     let in_hand = melee_weapon_in_hand(input);
     let attack_ability_modifier = strength_modifier;
@@ -1125,8 +1124,10 @@ pub(super) fn compute_combat_baseline(
     // and Inquisitor (`apg_abilities_globalvar.lst:340`,
     // `CATEGORY=Class|Inquisitor.MOD`) carry `AUTO:WEAPONPROF|DEITYWEAPONS` on top of
     // their listed grants: the verdict reads the character's recorded deity.
-    // Ruling Q-E1.7-1: the penalty is the weapon line's; an unknown verdict still claim-blocks the
-    // receipt, as the weapon line in hand depends on it.
+    // The penalty is the weapon line's, not the melee line's. What the refusal guards: the in-hand
+    // weapon's own line, `combat.weapon_attack_bonus.<weapon>` (`ground_per_weapon_combat_totals`),
+    // which applies no -4 when the verdict is unknown, so its total would be 4 too high for a
+    // character who is in fact not proficient.
     let full_verdict = in_hand.map(|(_, weapon)| character_weapon_proficiency(input, weapon));
     let proficiency_verdict = full_verdict.as_ref().and_then(WeaponProficiencyVerdict::proficient);
     if let (Some((item_id, _)), None) = (in_hand, proficiency_verdict) {
@@ -1209,7 +1210,7 @@ pub(super) fn compute_combat_baseline(
     let chain_shirt_worn = is_worn(input, CHAIN_SHIRT_ITEM_ID);
     let armor_bonus = if chain_shirt_worn { CHAIN_SHIRT_ARMOR_BONUS } else { 0 };
     let dexterity_modifier = ability_modifiers.dexterity;
-    let effective_max_dex = chain_shirt_worn.then(|| CHAIN_SHIRT_MAX_DEX + fighter_armor_training(level).max_dex_increase);
+    let effective_max_dex = chain_shirt_worn.then(|| CHAIN_SHIRT_MAX_DEX + fighter_armor_training(armor_training_level(input)).max_dex_increase);
     let dexterity_contribution = effective_max_dex.map_or(dexterity_modifier, |cap| dexterity_modifier.min(cap));
     let armor_words = if chain_shirt_worn { "Chain Shirt armor bonus" } else { "no armor worn" };
     let max_dex_detail = effective_max_dex.map_or_else(String::new, |cap| format!(" within MAXDEX:{cap}"));
@@ -1255,7 +1256,9 @@ pub(super) fn compute_combat_baseline(
     // `apply_brawler_ac_bonus_to_combat_baseline`'s own doc comment).
     // The class features' bonuses to Armor Class (Brawler AC Bonus among them), one shared list both
     // combat paths read (`class_armor_class_bonuses`).
-    let class_armor_class_bonuses = class_armor_class_bonuses(input, ability_modifiers);
+    // shortcut: this path weighs no carried gear, so it reads a light load; the corpus path reads the load.
+    let worn = worn_defense(input, false);
+    let class_armor_class_bonuses = class_armor_class_bonuses(input, ability_modifiers, worn);
     let brawler_ac_bonus_value = apply_brawler_ac_bonus_to_combat_baseline(input);
     // v0.6 alpha swarm, risks item 8 (Alchemist Mutagen closure): Mutagen's
     // natural armor bonus applies here too -- class-ownership-gated by
@@ -1561,7 +1564,7 @@ pub(super) fn compute_combat_baseline(
         ),
     });
 
-    let armor_class_bonuses_on_cmd = armor_class_bonuses_to_cmd(input, ability_modifiers);
+    let armor_class_bonuses_on_cmd = armor_class_bonuses_to_cmd(input, ability_modifiers, worn);
     let combat_maneuver_defense_total = combat_maneuver_defense(
         base_attack_bonus,
         strength_modifier,
