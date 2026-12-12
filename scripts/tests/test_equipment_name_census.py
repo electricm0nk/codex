@@ -204,10 +204,10 @@ class MainTest(unittest.TestCase):
     def test_the_real_catalog_reads_every_table_the_resolver_chains(self):
         tables = ENC.catalog_table_ids(REPO_ROOT)
         self.assertEqual(tables[0], "crb/equipment_data/arms_armor/ARMS_ARMOR_TABLE")
-        self.assertEqual(tables[-1], "equipment_gap_tables/BEGINNER_BOX_GAP_ROWS")
+        self.assertEqual(tables[-1], "equipment_gap_tables/MELEE_TACTICS_TOOLBOX_GAP_ROWS")
         for table in tables:
             self.assertTrue(os.path.isfile(os.path.join(REPO_ROOT, "data/rules_tables", table + ".json")), table)
-        self.assertEqual(sum(table.startswith("equipment_gap_tables/") for table in tables), 28)
+        self.assertEqual(sum(table.startswith("equipment_gap_tables/") for table in tables), 30)
         self.assertEqual(len(set(tables)), len(tables))
 
 

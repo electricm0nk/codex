@@ -535,6 +535,19 @@ const BOOK_SOURCES: &[BookSource] = &[
         direct_heritage_relatives: &[],
         extra_in_scope_races: &[],
     },
+    // Adventurer's Armory 2: its one race file states the Poppet's racial traits. Poppet is not
+    // an in-scope race, so the filter keeps every row out and the book writes no record; the book is
+    // listed so a race added to the in-scope list later is read from here.
+    BookSource {
+        corpus_book: "adventurers_armory_2",
+        lst_relatives: &["pathfinder/paizo/player_companion/adventurers_armory_2/aa2_abilities_race.lst"],
+        subrace_globalvar_relatives: &[],
+        pcgen_book_relative: "pathfinder/paizo/player_companion/adventurers_armory_2",
+        selector_only: false,
+        extra_clear_races: &[],
+        direct_heritage_relatives: &[],
+        extra_in_scope_races: &[],
+    },
 ];
 
 /// The 34 in-scope races (`decisions.md §25.3` plus subsequent SD-31 widenings), spelled exactly as the corpus
@@ -2834,6 +2847,8 @@ mod tests {
                 // new (7 Adopted-Race selectors, one per CRB race, + 2
                 // `Human Ethnicity ~ None`/`~ Unknown` placeholders) = 76.
                 ("core_rulebook", 76),
+                // Registered, no in-scope race in its file: nothing is written.
+                ("adventurers_armory_2", 0),
             ]
                 .into_iter()
                 .collect();
@@ -2873,6 +2888,10 @@ mod tests {
         for book in BOOK_SOURCES {
             let trait_root =
                 codex_ingest::repo_root().join("data/corpus").join(book.corpus_book).join("race_trait");
+            if expected[book.corpus_book] == 0 {
+                assert!(!trait_root.exists(), "{}: a book pinned at 0 records has no race_trait folder", book.corpus_book);
+                continue;
+            }
             let mut race_dirs: Vec<PathBuf> = fs::read_dir(&trait_root)
                 .unwrap_or_else(|e| panic!("{trait_root:?} must exist for {}: {e}", book.corpus_book))
                 .filter_map(Result::ok)
@@ -2994,7 +3013,7 @@ mod tests {
             BOOK_SOURCES.iter().filter(|b| !b.selector_only).map(|b| b.corpus_book).collect();
         assert_eq!(
             non_selector_only_books,
-            vec!["advanced_race_guide", "monster_codex", "inner_sea_races", "horror_adventures"]
+            vec!["advanced_race_guide", "monster_codex", "inner_sea_races", "horror_adventures", "adventurers_armory_2"]
         );
     }
 

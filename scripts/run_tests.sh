@@ -42,6 +42,7 @@ CONFIG=${RUN_TESTS_CONFIG:-$HOME/.config/codex/test-guests.env}
 GUESTS=${RUN_TESTS_GUESTS:-}
 STATE=${RUN_TESTS_STATE:-$HOME/.local/state/codex-run-tests}
 LOCK_LIMIT=${RUN_TESTS_LOCK_LIMIT:-14400}
+BEAT_EVERY=${RUN_TESTS_BEAT_EVERY:-60}   # the holder rewrites <lock>/beat this often while its run is alive
 MAX_CARGO=${RUN_TESTS_MAX_CARGO:-3}
 LOCAL_WAIT=${RUN_TESTS_LOCAL_WAIT:-2400}
 RESET_WAIT=${RUN_TESTS_RESET_WAIT:-600}
@@ -115,7 +116,9 @@ ORDER=()
 CHOSEN=""
 TMP_REF=""
 
+HB=""
 cleanup() {
+    [[ -n "$HB" ]] && kill "$HB" 2>/dev/null
     [[ -n "$CHOSEN" ]] && rm -rf -- "$STATE/locks/$CHOSEN.lock"
     [[ -n "$TMP_REF" ]] && git -C "$TREE" update-ref -d "$TMP_REF" 2>/dev/null
 }
@@ -151,7 +154,7 @@ for spec in $GUESTS; do
     lock="$STATE/locks/$g.lock"
     if ! mkdir "$lock" 2>/dev/null; then
         STATES[$g]=held
-        started=$(cat "$lock/start" 2>/dev/null || echo 0)
+        started=$(cat "$lock/beat" 2>/dev/null || cat "$lock/start" 2>/dev/null || echo 0)   # a live holder's beat wins over its start
         if (( $(date +%s) - ${started:-0} > LOCK_LIMIT )); then
             say "guest $g: its lock is older than its limit (${LOCK_LIMIT} s); held by: $(tr '\n' ' ' <"$lock/holder" 2>/dev/null); not taken — remove $lock by hand once that run is gone"
         fi
@@ -166,6 +169,14 @@ for spec in $GUESTS; do
     say "guest $g does not answer: $(printf '%s' "$probe" | tail -n 1)"
     rm -rf -- "$lock"
 done
+
+# A held lock only reads as stale when its holder stopped beating, so a run longer than the limit stays held.
+start_heartbeat() {
+    local lock="$STATE/locks/$CHOSEN.lock"
+    ( while [[ -d "$lock" ]]; do date +%s >"$lock/beat"; sleep "$BEAT_EVERY"; done ) &
+    HB=$!
+}
+[[ -n "$CHOSEN" ]] && start_heartbeat
 
 # --- the wipe (--clean): webhook reset, then the new host key ---
 reset_guest() {
@@ -280,6 +291,7 @@ fi
 if [[ -n "$SYNC_FAILED" ]]; then
     say "could not send the tree to guest $CHOSEN; running here"
     STATES[$CHOSEN]="$SYNC_FAILED"
+    kill "$HB" 2>/dev/null; HB=""
     rm -rf -- "$STATE/locks/$CHOSEN.lock"; CHOSEN=""
 fi
 
