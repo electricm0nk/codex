@@ -1,0 +1,1 @@
+{"var":"v507cd4f7049bc64a","label":"Inquisitor Known Hack","declared_by":["advanced_players_guide:class:inquisitor"],"contributions":[{"rule_id":"horror_adventures:class_feature:living_grimoire_spells","expr":{"Const":1000},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,82 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 500.0,
+    "description": "Treat the wearer's armor bonus as +2 higher than normal for the confirmation roll against critical threats.",
+    "key": "Special Quality ~ Vitalguard ~ Armor",
+    "name": "Vitalguard",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "MOVEADD",
+          "TYPE.Walk",
+          "-5",
+          "PREMULT:1,[PREVAREQ:VitalguardArmorDrawback,0],[!PREABILITY:1,CATEGORY=Internal,Steady]"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "15"
+        ]
+      },
+      {
+        "qualifiers": [
+          "ITEMCOST",
+          "TYPE.Enhancement.ARMOR",
+          "250"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Vitalguard ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Treat the wearer's armor bonus as +2 higher than normal for the confirmation roll against critical threats."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 20,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equipmods.lst",
+    "record_key": "Special Quality ~ Vitalguard ~ Armor",
+    "sha256": "994aac3d25e9c3cd0c0e351237f31a16226d25cd035fa734da4f77925d1a0f47"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

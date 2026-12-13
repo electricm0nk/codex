@@ -1,5 +1,5 @@
 //! The `PRE`-family prerequisite tokens the corpus **feat gap rows** carry,
-//! relocated off the live side — SD-35 `AT-35-E6-003-SWEEP` cycle 3,
+//! relocated off the live side — the ingest-vocabulary sweep (cycle 3),
 //! enforcing `decisions.md` §11. See
 //! [`crate::pcgen_import::feat_prereq_tokens`] for why these moved, how a row
 //! is addressed, and every lookup and gate over them.
@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 601 row(s) across 18 book(s).
+         /// 642 row(s) across 20 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -635,4 +635,47 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::Isg, 83, "Trailblazing Channel", &["PREDEITY:[redacted PI]", "PREMULT:1,[PREVARGTEQ:ClericChannelPositiveEnergyDice,3],[PREVARGTEQ:ClericChannelNegativeEnergyDice,3],[PREVARGTEQ:OracleChannelDice,3]", "PRETEXT:[redacted PI]"]),
     (RuleSetId::Isg, 84, "Undermining Exploit", &["PRESKILL:1,Knowledge (dungeoneering)=4", "PRETEXT:Prerequisite: Knowledge (dungeoneering) 4 ranks."]),
     (RuleSetId::Isg, 85, "Wave Master", &["PREDEITY:[redacted PI]", "PRETEXT:[redacted PI]"]),
+    // adventurers_armory_2 — 13 of 15 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::AdventurersArmory2, 1, "Craft Poppet", &["PREMULT:1,[PRECLASS:1,SPELLCASTER=1],[PREVARGTEQ:CasterLevel_Highest,1]", "PRETEXT:Caster level 1st."]),
+    (RuleSetId::AdventurersArmory2, 2, "Creative Armorsmith", &["PRESKILL:2,Craft (armor)=3,Knowledge (engineering)=3", "PRETEXT:Craft (armor) 3 ranks, Knowledge (engineering) 3 ranks."]),
+    (RuleSetId::AdventurersArmory2, 3, "Creative Weaponsmith", &["PRESKILL:2,Craft (weapons)=3,Knowledge (engineering)=3", "PRETEXT:Craft (weapons) 3 ranks, Knowledge (engineering) 3 ranks."]),
+    (RuleSetId::AdventurersArmory2, 4, "Darting Viper", &["PRETEXT:Base attack bonus +4, proficiency with the dwarven dorn-dergar.", "PRETOTALAB:4", "PREWEAPONPROF:1,Dorn-Dergar (Dwarven)"]),
+    (RuleSetId::AdventurersArmory2, 5, "Dorn-Dergar Master", &["PREABILITY:1,CATEGORY=FEAT,Two-Weapon Fighting", "PRETEXT:Two-Weapon Fighting, base attack bonus +4, proficiency with the dwarven dorn-dergar.", "PRETOTALAB:4", "PREWEAPONPROF:1,Dorn-Dergar (Dwarven)"]),
+    (RuleSetId::AdventurersArmory2, 6, "Equipment Trick", &["PRETEXT:Base attack bonus +1.", "PRETOTALAB:1"]),
+    (RuleSetId::AdventurersArmory2, 7, "Hook Fighter", &["PRETEXT:Base attack bonus +1.", "PRETOTALAB:1"]),
+    (RuleSetId::AdventurersArmory2, 8, "Improvisational Healer", &["PRESKILL:1,Heal=1", "PRETEXT:Heal 1 rank."]),
+    (RuleSetId::AdventurersArmory2, 9, "Modification Mastery", &["PREMULT:1,[PREMULT:2,[PREABILITY:2,CATEGORY=FEAT,Creative Armorsmith,Armor Adept],[PRESKILL:1,Craft (armor)=7]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Creative Weaponsmith,Weapon Adept],[PRESKILL:1,Craft (weapons)=7]]", "PRESKILL:1,Knowledge (engineering)=3", "PRETEXT:Creative Armorsmith, Armor Adept, and Craft (armor) 7 ranks, or Creative Weaponsmith, Weapon Adept, and Craft (weapons) 7 ranks; Knowledge (engineering) 7 ranks."]),
+    (RuleSetId::AdventurersArmory2, 10, "Modification Trainer", &["PREABILITY:1,CATEGORY=FEAT,Armor Adept,Weapon Adept", "PRECLASS:1,Fighter=4", "PRETEXT:Cha 13, Armor Adept or Weapon Adept, fighter level 4th.", "PREVARGTEQ:PreStatScore_CHA,13"]),
+    (RuleSetId::AdventurersArmory2, 11, "Modified Weapon Proficiency", &["PRETEXT:Proficiency with the selected weapon."]),
+    (RuleSetId::AdventurersArmory2, 12, "Poppet Familiar", &["PREMULT:1,[PRECLASS:1,SPELLCASTER.Arcane=3],[PREVARGTEQ:Caster_Level_Highest__Arcane,3]", "PRETEXT:Ability to acquire a new familiar, caster level 3rd."]),
+    (RuleSetId::AdventurersArmory2, 13, "Tool Optimizer", &["PRESKILL:1,TYPE.Craft=1,Disable Device=1,TYPE.Profession=1", "PRETEXT:Craft (any) 1 rank, Disable Device 1 rank, or Profession (any) 1 rank."]),
+    // melee_tactics_toolbox — 28 of 31 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::MeleeTacticsToolbox, 0, "Aquatic Combatant", &["PRESKILL:1,Swim=1", "PRETEXT:Swim 1 rank."]),
+    (RuleSetId::MeleeTacticsToolbox, 2, "Armored Athlete", &["PREMULT:1,[PREPROFWITHARMOR:1,TYPE.Medium],[PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium)]", "PRESKILL:1,TYPE.Dexterity=3,TYPE.Strength=3", "PRETEXT:Light armor proficiency, medium armor proficiency, 3 ranks in any Dexterity- or Strength-based skill."]),
+    (RuleSetId::MeleeTacticsToolbox, 3, "Artful Dodge", &["PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]", "PRETEXT:Int 13."]),
+    (RuleSetId::MeleeTacticsToolbox, 4, "Circling Mongoose", &["PREABILITY:3,CATEGORY=FEAT,Dodge,Mobility,Spring Attack", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]", "PRETEXT:Dex 13, Dodge, Mobility, Spring Attack, base attack bonus +6.", "PRETOTALAB:6"]),
+    (RuleSetId::MeleeTacticsToolbox, 5, "Deadly Grappler", &["PREABILITY:2,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]", "PRETEXT:Dex 13, Improved Grapple, Improved Unarmed Strike."]),
+    (RuleSetId::MeleeTacticsToolbox, 6, "Explosive Escape", &["PREABILITY:2,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]", "PRESTAT:1,STR=13", "PRETEXT:Dex 13, Str 13, Improved Grapple, Improved Unarmed Strike."]),
+    (RuleSetId::MeleeTacticsToolbox, 7, "Got Your Back", &["PREABILITY:1,CATEGORY=FEAT,Combat Expertise", "PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]", "PRETEXT:Int 13, Combat Expertise."]),
+    (RuleSetId::MeleeTacticsToolbox, 8, "Grappled Caster", &["PREABILITY:1,CATEGORY=FEAT,Combat Casting", "PRETEXT:Combat Casting."]),
+    (RuleSetId::MeleeTacticsToolbox, 9, "Harrying Partners", &["PREABILITY:1,CATEGORY=FEAT,TYPE.Teamwork", "PRETEXT:Any teamwork feat, base attack bonus +6.", "PRETOTALAB:6"]),
+    (RuleSetId::MeleeTacticsToolbox, 10, "Heroic Leader", &["PRESTAT:1,CHA=13", "PRETEXT:Cha 13; any combat feat; ability to gain an animal companion, cohort, eidolon, familiar, or mount."]),
+    (RuleSetId::MeleeTacticsToolbox, 11, "Juke", &["PREABILITY:3,CATEGORY=FEAT,Dodge,Mobility,Sidestep", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]", "PRETEXT:Dex 13, Dodge, Mobility, Sidestep."]),
+    (RuleSetId::MeleeTacticsToolbox, 12, "Just out of Reach", &["PREABILITY:2,CATEGORY=FEAT,Dodge,Mobility", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]", "PRETEXT:Dex 13, Dodge, Mobility."]),
+    (RuleSetId::MeleeTacticsToolbox, 13, "Leaping Evasion", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.Evasion,Improved Evasion", "PREABILITY:3,CATEGORY=FEAT,Lightning Reflexes", "PRETEXT:Lightning Reflexes, evasion class feature."]),
+    (RuleSetId::MeleeTacticsToolbox, 14, "Mirror Move", &["PREABILITY:1,CATEGORY=FEAT,Combat Expertise", "PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]", "PRETEXT:Int 13, Combat Expertise, base attack bonus +4.", "PRETOTALAB:4"]),
+    (RuleSetId::MeleeTacticsToolbox, 15, "One Eye Open", &["PREABILITY:1,CATEGORY=FEAT,Alertness", "PRESTAT:1,WIS=13", "PRETEXT:Wis 13, Alertness."]),
+    (RuleSetId::MeleeTacticsToolbox, 16, "Open Up", &["PREABILITY:1,CATEGORY=FEAT,Combat Expertise", "PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]", "PRETEXT:Int 13, Combat Expertise."]),
+    (RuleSetId::MeleeTacticsToolbox, 17, "Phalanx Formation", &["PRETEXT:Base attack bonus +1.", "PRETOTALAB:1"]),
+    (RuleSetId::MeleeTacticsToolbox, 18, "Press to the Wall", &["PREABILITY:1,CATEGORY=FEAT,Step Up", "PRETEXT:Step Up, base attack bonus +3.", "PRETOTALAB:3"]),
+    (RuleSetId::MeleeTacticsToolbox, 19, "Reactive Arcane Shield", &["PREABILITY:1,CATEGORY=FEAT,Arcane Shield", "PRECLASS:1,SPELLCASTER.Arcane=1", "PREMULT:1,[PRECLASS:1,SPELLCASTER=12],[PREVARGTEQ:CasterLevel_Highest,12]", "PRETEXT:Arcane Shield, arcane spellcaster, caster level 12th."]),
+    (RuleSetId::MeleeTacticsToolbox, 20, "Redirect Attack", &["PREABILITY:1,CATEGORY=FEAT,Dodge", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,15],[PREVARGTEQ:FeatDexRequirement,15]", "PRESTAT:1,INT=15", "PRETEXT:Dex 15, Int 15, Dodge."]),
+    (RuleSetId::MeleeTacticsToolbox, 21, "Shrug On", &["PREPROFWITHARMOR:1,TYPE.Medium", "PRETEXT:Base attack bonus +1, medium armor proficiency.", "PRETOTALAB:1"]),
+    (RuleSetId::MeleeTacticsToolbox, 24, "Cudgeler Style", &["PREABILITY:1,CATEGORY=FEAT,Bludgeoner", "PRETEXT:Bludgeoner."]),
+    (RuleSetId::MeleeTacticsToolbox, 25, "Cudgeler Sweep", &["PREABILITY:2,CATEGORY=FEAT,Bludgeoner,Cudgeler Style", "PREMULT:1,[PRETOTALAB:5],[PREVARGTEQ:MonkFeatQualify,5]", "PRETEXT:Bludgeoner, Cudgeler Style, base attack bonus +5 or monk level 5th."]),
+    (RuleSetId::MeleeTacticsToolbox, 26, "Cudgeler Takedown", &["PREABILITY:3,CATEGORY=FEAT,Bludgeoner,Cudgeler Style,Cudgeler Sweep", "PREMULT:1,[PRETOTALAB:9],[PREVARGTEQ:MonkFeatQualify,9]", "PRETEXT:Bludgeoner, Cudgeler Style, Cudgeler Sweep, base attack bonus +9 or monk level 9th."]),
+    (RuleSetId::MeleeTacticsToolbox, 27, "Kraken Style", &["PREABILITY:2,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike", "PREMULT:1,[PRETOTALAB:3],[PREVARGTEQ:MonkFeatQualify,3]", "PRESTAT:1,WIS=13", "PRETEXT:Wis 13, Improved Grapple, Improved Unarmed Strike, base attack bonus +3 or monk level 3rd."]),
+    (RuleSetId::MeleeTacticsToolbox, 28, "Kraken Throttle", &["PREABILITY:3,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike,Kraken Style", "PREMULT:1,[PRETOTALAB:5],[PREVARGTEQ:MonkFeatQualify,5]", "PRESTAT:1,WIS=13", "PRETEXT:Wis 13, Improved Grapple, Improved Unarmed Strike, Kraken Style, base attack bonus +5 or monk level 5th."]),
+    (RuleSetId::MeleeTacticsToolbox, 29, "Kraken Wrack", &["PREABILITY:3,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike,Kraken Throttle", "PREMULT:1,[PRETOTALAB:7],[PREVARGTEQ:MonkFeatQualify,7]", "PRESTAT:1,WIS=13", "PRETEXT:Wis 13, Improved Grapple, Improved Unarmed Strike, Kraken Style, Kraken Throttle, base attack bonus +7 or monk level 7th."]),
+    (RuleSetId::MeleeTacticsToolbox, 30, "Masterpiece (Battle Song of the People's Revolt)", &["PRESKILL:1,Perform (Percussion Instruments)=4,Perform (Wind Instruments)=4", "PREVARGTEQ:MasterpieceLVL,3"]),
 ];

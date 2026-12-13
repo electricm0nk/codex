@@ -150,6 +150,7 @@ impl<'a, T: Send + Sync + 'static> IntoIterator for &'a Derived<T> {
 
 pub mod acg;
 pub mod advanced_race_guide;
+pub mod adventurers_armory_2;
 pub mod adventurers_guide;
 pub mod apg;
 pub mod archetype_swap;
@@ -179,6 +180,7 @@ pub mod inner_sea_magic;
 pub mod inner_sea_races;
 pub mod inner_sea_temples;
 pub mod inner_sea_world_guide;
+pub mod melee_tactics_toolbox;
 pub mod monster_chassis;
 pub mod monster_codex;
 pub mod mythic_adventures;
@@ -500,4 +502,12 @@ pub enum RuleSetId {
     /// SPELL_LIST`, transcribed from `istem_spells`). See
     /// `src/bin/ingest_inner_sea_setting_spells.rs` for the ingest path.
     InnerSeaTemples,
+    /// Adventurer's Armory 2, a Player Companion book added through the one book table
+    /// (`system_books::BOOK_DIRS`). Its feats come through `feat_gap_tables`, its spells through
+    /// `rules_catalog::adventurers_armory_2::spell_list`.
+    AdventurersArmory2,
+    /// Melee Tactics Toolbox, a Player Companion book added through the one book table. Its feats
+    /// come through `feat_gap_tables`, its spells through
+    /// `rules_catalog::melee_tactics_toolbox::spell_list`.
+    MeleeTacticsToolbox,
 }

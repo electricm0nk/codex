@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "Upon casting this spell, you target a living creature that has -1 or fewer hit points.",
     "key": "Wand of Stabilize",
-    "name": "Wand",
+    "name": "Wand of Stabilize",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

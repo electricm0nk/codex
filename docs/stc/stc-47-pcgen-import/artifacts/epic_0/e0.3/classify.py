@@ -135,8 +135,11 @@ def sheet_mechanism(b, field, pcgen, codex):
     parts = field.split(".")
     family = parts[0]
     absent = codex == "absent"
+    # The monster file is refused only while the import yields no engine rows for it. Once it imports, the sheet
+    # holds the dragon's class levels but not its creature race's scores, size, natural armour and attacks: every
+    # other number follows from those, so the file's rows share one name until those reach the sheet.
     if b.name == "pf_goldielocks":
-        return "monster-character-refused"
+        return "creature-race-not-on-the-sheet" if b.rows else "monster-character-refused"
     if (b.name, field) in RULE_ROWS:
         return RULE_ROWS[(b.name, field)]
 
@@ -290,6 +293,9 @@ def sheet_mechanism(b, field, pcgen, codex):
             return b.from_abilities(pcgen, codex, ["DEX"]) or "armour-class-dexterity-part"
         # A total: named by its largest differing part when its parts' differences sum to its own.
         reach = {"ac": ["ac.naturalarmor", "ac.armor", "ac.shield", "ac.misc", "ac.ability"], "ac.touch": ["ac.misc", "ac.ability"], "ac.flatfooted": ["ac.naturalarmor", "ac.armor", "ac.shield", "ac.misc"]}[field]
+        # Uncanny Dodge keeps the Dexterity part in flat-footed AC, so that part can explain the total too.
+        if field == "ac.flatfooted" and b.abilities & {"uncannydodge", "improveduncannydodge"}:
+            reach = reach + ["ac.ability"]
         named = {name: sheet_mechanism(b, name, *b.diff[name]) for name in reach if name in b.diff and b.diff[name][1] != "absent"}
         moved = {name: int(b.diff[name][0]) - int(b.diff[name][1]) for name, mechanism in named.items() if mechanism != "dodge-bonus-counted-in-the-misc-part"}
         if moved and sum(moved.values()) == int(pcgen) - int(codex):
@@ -302,12 +308,23 @@ def sheet_mechanism(b, field, pcgen, codex):
 
 def import_mechanism(build, field, pcgen, codex, fields, spell_books, classes):
     family = field.split(".")[0]
+    # A file the import still refuses carries an `import` row whose Codex side says so.
+    refused = "import" in fields
     if build == "sf_mechanic_drone":
-        return "drone-file-refused"
-    if build == "pf_goldielocks" and family in ("class", "race"):
+        # Imported onto its mechanic, the drone's own numbers are held nowhere the comparison reads.
+        return "drone-file-refused" if refused else "drone-values-not-on-the-import"
+    if build == "pf_goldielocks" and refused and family in ("class", "race"):
         return "monster-character-refused"
     if (build, field) in RULE_ROWS:
         return RULE_ROWS[(build, field)]
+    # The import maps a `<Class> ~ Unchained Class` line to the unchained class record,
+    # which the import names `class.unchained<class>`; PCGen's export names the core class.
+    if family == "class" and build.startswith("unchained_"):
+        return "unchained-class-named-apart"
+    # A natural attack's name carries its type (`gear.bite_natural_primary@...`, `gear.natural_primary_wing@...`);
+    # an amulet of natural armour carries the word alone.
+    if family == "gear" and re.search(r"natural_(primary|secondary)", field):
+        return "natural-attack-as-a-gear-line"
     if family == "gear":
         if build == "sf_mechanic" and field.startswith("gear.10_alarm_artificial") and not field.endswith(".weight"):
             return "custom-name-cut-at-120-characters"
@@ -330,7 +347,7 @@ def import_mechanism(build, field, pcgen, codex, fields, spell_books, classes):
     if family == "spell":
         if pcgen == "absent":
             return "spell-only-codex-holds"
-        if build == "pf_goldielocks":
+        if build == "pf_goldielocks" and "import" in fields:
             return "monster-character-refused"
         # The sheet list names the book PCGen holds the spell in.
         books = spell_books.get((build, field.split(".", 1)[1]), set())

@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Frees target from temporary paralysis or related magical effects",
     "key": "Potion of Remove Paralysis",
-    "name": "Potion",
+    "name": "Potion of Remove Paralysis",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

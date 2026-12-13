@@ -474,22 +474,25 @@ mod tests {
         }
         eprintln!("gatherable rules by list: {by_target:?}");
         let expected: std::collections::BTreeMap<&str, usize> = [
-            ("Hp", 15),
+            ("Hp", 10),
             ("Initiative", 10),
-            ("Fortitude", 52),
-            ("Reflex", 58),
-            // 77, not 78: one Will line's gate was a redacted prerequisite ("requirement withheld");
-            // it is the record's own prerequisite now, so the line is a bonus and not a note.
-            ("Will", 77),
-            ("Ac", 178),
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6),
+            ("Fortitude", 40),
+            ("Reflex", 45),
+            // Hp, Fortitude, Reflex, Will and Ac fell (15, 52, 58, 77, 178 before) when the converter
+            // stopped reading a `.MOD` row twice that the record already holds: 196 duplicate
+            // situational rules (spell and mutagen bonuses) left the package.
+            ("Will", 63),
+            ("Ac", 162),
+            // 9 more aspect entries, all on `print: false` rules (the racial-traits rows of creature
+            // races now convert, without a printed line).
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
             ("combat maneuver entries", 22),
             // SD-40 E2.28: the entries only `render_held_unprinted` reaches (the five ACG Vermin
             // Focus CombatBonus records; eight SaveBonus records), E2.19's receipt "Figures".
             ("combat maneuver entries on print: false rules", 5),
-            ("aspect entries on print: false rules", 8),
+            ("aspect entries on print: false rules", 17),
         ]
         .into_iter()
         .collect();

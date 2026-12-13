@@ -2147,7 +2147,7 @@
           "description": "`None` for the 29 records with no proficiency facet."
         },
         "proficiency_name": {
-          "description": "The weapon's `PROFICIENCY:WEAPON|` token — **a separate namespace from `key`, and the only correct thing to match a class's `AUTO:WEAPONPROF|` list against.**\n\n58 of the 106 differ from the display key, so matching on `key` would be wrong for more than half the table: the corpus writes `Heavy Crossbow` as a display name but `Crossbow (Heavy)` as a proficiency, `Short Sword` as `Sword (Short)`, `Bastard Sword` as `Sword (Bastard)`. Wizard's own list names `Crossbow (Heavy)`, so a key-based join would have reported a Wizard as NOT proficient with the crossbow it is explicitly granted — the exact inverse of the bug this field exists to fix.\n\nIt also collapses variants that share one proficiency: both Composite Longbow and Longbow are `Longbow`, and every Improvised Weapon size is `Improvised Weapon`.\n\n`None` for the four shields, which carry no `PROFICIENCY:WEAPON` token at all — shield bash proficiency comes from shield proficiency, which is a different mechanic this does not model.",
+          "description": "The weapon's `PROFICIENCY:WEAPON|` token — **a separate namespace from `key`, and the only correct thing to match a class's `AUTO:WEAPONPROF|` list against.**\n\n58 of the 106 differ from the display key, so matching on `key` would be wrong for more than half the table: the corpus writes `Heavy Crossbow` as a display name but `Crossbow (Heavy)` as a proficiency, `Short Sword` as `Sword (Short)`, `Bastard Sword` as `Sword (Bastard)`. Wizard's own list names `Crossbow (Heavy)`, so a key-based join would have reported a Wizard as NOT proficient with the crossbow it is explicitly granted — the exact inverse of the bug this field exists to fix.\n\nIt also collapses variants that share one proficiency: both Composite Longbow and Longbow are `Longbow`, and every Improvised Weapon size is `Improvised Weapon`.\n\n`None` for the four shields, which carry no `PROFICIENCY:WEAPON` token at all. A shield bash is read as a Martial weapon (CRB Table 6-4), not from the shield's own proficiency.",
           "type": [
             "string",
             "null"
@@ -2485,6 +2485,65 @@
         "key",
         "level",
         "school"
+      ],
+      "type": "object"
+    },
+    "adventurers_armory_2__spell_list__Pf1SchoolId": {
+      "description": "The full 9-school PF1 spell-school enum, mirroring every other book's own copy exactly.",
+      "enum": [
+        "Abjuration",
+        "Conjuration",
+        "Divination",
+        "Enchantment",
+        "Evocation",
+        "Illusion",
+        "Necromancy",
+        "Transmutation",
+        "Universal"
+      ],
+      "type": "string"
+    },
+    "adventurers_armory_2__spell_list__SpellListEntry": {
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "level": {
+          "format": "uint8",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name_pi_line": {
+          "description": "`decisions.md §24`: `Some(line)` ONLY when `key` above is a Codex-generated neutral identity (the row's real name is Product Identity) -- carries the real citation line so `cache_gen::spell_lane_dump` can resolve it without a name-based lookup. `None` for an ordinary entry.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "school": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/adventurers_armory_2__spell_list__Pf1SchoolId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "key"
       ],
       "type": "object"
     },
@@ -3843,6 +3902,65 @@
           "anyOf": [
             {
               "$ref": "#/definitions/inner_sea_world_guide__spell_list__Pf1SchoolId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "type": "object"
+    },
+    "melee_tactics_toolbox__spell_list__Pf1SchoolId": {
+      "description": "The full 9-school PF1 spell-school enum, mirroring every other book's own copy exactly.",
+      "enum": [
+        "Abjuration",
+        "Conjuration",
+        "Divination",
+        "Enchantment",
+        "Evocation",
+        "Illusion",
+        "Necromancy",
+        "Transmutation",
+        "Universal"
+      ],
+      "type": "string"
+    },
+    "melee_tactics_toolbox__spell_list__SpellListEntry": {
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "level": {
+          "format": "uint8",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name_pi_line": {
+          "description": "`decisions.md §24`: `Some(line)` ONLY when `key` above is a Codex-generated neutral identity (the row's real name is Product Identity) -- carries the real citation line so `cache_gen::spell_lane_dump` can resolve it without a name-based lookup. `None` for an ordinary entry.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "school": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/melee_tactics_toolbox__spell_list__Pf1SchoolId"
             },
             {
               "type": "null"
@@ -5602,6 +5720,42 @@
       "properties": {
         "rows": {
           "items": {
+            "$ref": "#/definitions/EquipmentGapRow"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "equipment_gap_tables/ADVENTURERS_ARMORY_2_GAP_ROWS"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/EquipmentGapRow"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "equipment_gap_tables/MELEE_TACTICS_TOOLBOX_GAP_ROWS"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
             "$ref": "#/definitions/FeatCatalogRecord"
           },
           "type": "array"
@@ -5913,6 +6067,42 @@
           "type": "array"
         },
         "table": {
+          "const": "feat_gap_tables/ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/FeatCatalogRecord"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "feat_gap_tables/MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/FeatCatalogRecord"
+          },
+          "type": "array"
+        },
+        "table": {
           "const": "feat_gap_tables/INNER_SEA_COMBAT_FEAT_GAP_ROWS"
         }
       },
@@ -6176,6 +6366,42 @@
         },
         "table": {
           "const": "inner_sea_faiths/spell_list/SPELL_LIST"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/adventurers_armory_2__spell_list__SpellListEntry"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "adventurers_armory_2/spell_list/SPELL_LIST"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/melee_tactics_toolbox__spell_list__SpellListEntry"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "melee_tactics_toolbox/spell_list/SPELL_LIST"
         }
       },
       "required": [
@@ -10747,6 +10973,8 @@
         "equipment_gap_tables/ADVENTURERS_GUIDE_GAP_ROWS",
         "equipment_gap_tables/ULTIMATE_MAGIC_GAP_ROWS",
         "equipment_gap_tables/BEGINNER_BOX_GAP_ROWS",
+        "equipment_gap_tables/ADVENTURERS_ARMORY_2_GAP_ROWS",
+        "equipment_gap_tables/MELEE_TACTICS_TOOLBOX_GAP_ROWS",
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS",
         "feat_gap_tables/CORE_ESSENTIALS_FEAT_GAP_ROWS",
         "feat_gap_tables/ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS",
@@ -10764,6 +10992,8 @@
         "feat_gap_tables/INNER_SEA_INTRIGUE_FEAT_GAP_ROWS",
         "feat_gap_tables/BOOK_OF_THE_DAMNED_VOLUME_2_FEAT_GAP_ROWS",
         "feat_gap_tables/INNER_SEA_TAVERNS_FEAT_GAP_ROWS",
+        "feat_gap_tables/ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS",
+        "feat_gap_tables/MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS",
         "feat_gap_tables/INNER_SEA_COMBAT_FEAT_GAP_ROWS",
         "feat_gap_tables/INNER_SEA_GODS_FEAT_GAP_ROWS",
         "simple_kind_tables/SEVEN_KIND_DIRS",
@@ -10779,6 +11009,8 @@
         "inner_sea_world_guide/monster_data/MONSTER_ABILITIES",
         "inner_sea_world_guide/spell_list/SPELL_LIST",
         "inner_sea_faiths/spell_list/SPELL_LIST",
+        "adventurers_armory_2/spell_list/SPELL_LIST",
+        "melee_tactics_toolbox/spell_list/SPELL_LIST",
         "acg/bloodrager_spell_list/BLOODRAGER_SPELL_LIST",
         "acg/shaman_spell_list/SHAMAN_SPELL_LIST",
         "acg/shaman_spell_list/SHAMAN_SPELLS_NOT_INGESTED",

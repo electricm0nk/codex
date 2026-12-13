@@ -938,12 +938,15 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     };
     // Only a book the inventory converts gets a flag rule: a flag of another book no converted record names.
     let books: BTreeSet<&str> = records.iter().map(|r| r.book.as_str()).collect();
-    let flags: Vec<_> = flags.into_iter().filter(|d| books.contains(d.book.as_str())).collect();
+    // A row a creature's racial traits reach converts in its own file's book (`core_essentials`'s
+    // shared dragon rows, reached from a gold dragon in `bestiary`).
+    let flags: Vec<_> = flags.into_iter().filter(|d| d.racial || books.contains(d.book.as_str())).collect();
     for (k, v) in flag_defects {
         index.index_defects.entry(k).or_default().extend(v);
     }
     for d in &flags {
-        for pair in [("INTERNAL".to_string(), d.key.clone()), ("INTERNAL".to_string(), d.name.to_ascii_uppercase())] {
+        let category = d.category.to_ascii_uppercase();
+        for pair in [(category.clone(), d.key.clone()), (category, d.name.to_ascii_uppercase())] {
             match index.by_cat_key.get(&pair) {
                 None => {
                     index.by_cat_key.insert(pair, d.id.clone());
@@ -1540,6 +1543,24 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
         }
         for (target, grant) in c.grants_out {
             grants_out.entry(target).or_default().push(grant);
+        }
+        // A creature's racial-traits row (`internal_flag.rs`) declares and raises variables.
+        var_names.extend(c.var_names);
+        for (id, label) in c.var_labels {
+            var_labels.entry(id).or_insert(label);
+        }
+        for (id, name) in c.var_declares {
+            declares.entry(id).or_insert_with(|| (name, BTreeSet::new())).1.insert(d.id.clone());
+        }
+        // A variable the row raises holds for whoever holds the row, as PCGen totals a variable's
+        // bonuses with no `DEFINE` held (the gold dragon's `DragonAgeCategory`, whose `DEFINE`s sit
+        // on age templates a character of the race does not hold): the row declares it too.
+        for (id, name, contrib) in c.var_contribs {
+            declares.entry(id.clone()).or_insert_with(|| (name.clone(), BTreeSet::new())).1.insert(d.id.clone());
+            contribs.entry(id).or_insert_with(|| (name, Vec::new())).1.push(contrib);
+        }
+        for (target, grant) in c.automatic_grants {
+            automatic_grants.entry(target).or_default().push(grant);
         }
         option_rows.extend(d.closure.own_rows.iter().copied());
         // `ABILITYCATEGORY:Internal VISIBLE:NO`: a flag is held silently, never printed.
@@ -2161,7 +2182,12 @@ mod term_level_refusal_gate {
         // 424 -> 422 (SD-43 E3.29): Blood God Disciple ~ Rage Power and Plant Master ~ Plant Focus read their repaired pool lines.
         // 422 -> 375: 47 records whose only degraded token was an identifier redacted whole (a counter, a
         // pool category name, a type tag, a record name) convert it now that it keeps a neutral name.
-        assert_eq!(degraded.len(), 375, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 375 -> 350 (the load-gate and feat-count lowering): 25 records (16 class features, 6 feats, an ability, a companion,
+        // a race trait) whose only degraded token was a load gate (`PREVAR*:ENCUMBERANCE`) or a
+        // `COUNT[FEATTYPE=...]` term convert it now; no record became degraded.
+        // 350 -> 346: the four Ring of Wizardry records (I-IV) convert their spell-cast multiplier now.
+        // 346 -> 347: the Adventurer's Armory 2 Heavy Lifter template joins the package degraded.
+        assert_eq!(degraded.len(), 347, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);
@@ -2177,7 +2203,12 @@ mod term_level_refusal_gate {
         // `-1PRECLASS` is split), so its `plant_master_plant_focus` pool line leaves this count.
         // 635 -> 558: the 47 records that left the degraded count above (their redacted identifier keeps a
         // neutral name and converts) take their 77 numbered lines with them.
-        assert_eq!(numbered_count, 558, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 558 -> 575 (the Pathfinder spell-table lowering): degraded class records keep their newly lowered `CAST:` / `KNOWN:`
+        // spell-table rows (+18); the 25 records that left the degraded count take their 1 numbered line with them.
+        // 575 -> 489 (a `.MOD` row the shipped list already holds is read once): 86 lines that were a
+        // second copy of a line of the same record (78 in class features, 8 in spells) go; the set of
+        // distinct numbered lines of every degraded record is unchanged.
+        assert_eq!(numbered_count, 489, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape

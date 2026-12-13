@@ -5,7 +5,7 @@
     "cost_gp": 10080.0,
     "description": "1/day invigorate self for 10 minutes",
     "key": "Setting Stone (Invigoration)",
-    "name": "Setting Stone of [NAME]",
+    "name": "Setting Stone (Invigoration)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Just out of Reach",
+    "category": "Combat",
+    "name": "Just out of Reach",
+    "description": "The farther an attacker is from you, the more easily you avoid its melee attacks. When a foe more than 5 feet away from you makes a melee attack against you using reach, you gain a +4 dodge bonus to your AC against the attack.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Dodge,Mobility",
+      "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]",
+      "PRETEXT:Dex 13, Dodge, Mobility."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 24,
+    "record_key": "Just out of Reach"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

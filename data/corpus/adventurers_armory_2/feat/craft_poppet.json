@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Craft Poppet",
+    "category": "ItemCreation",
+    "name": "Craft Poppet",
+    "description": "Some construct builders learn their art by creating poppets. You can craft poppets and add augmentations to existing poppets that you control. You are treated as having both Craft Arms and Armor and Craft Wondrous Item for the purpose of fulfilling the prerequisites for Craft Construct.",
+    "prerequisites": [
+      "PREMULT:1,[PRECLASS:1,SPELLCASTER=1],[PREVARGTEQ:CasterLevel_Highest,1]",
+      "PRETEXT:Caster level 1st."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_feats.lst",
+    "sha256": "9ca5df50911cbfc5853b93dc18c3721f91320880dd8b63dcf9f8972e713ea527",
+    "line": 12,
+    "record_key": "Craft Poppet"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

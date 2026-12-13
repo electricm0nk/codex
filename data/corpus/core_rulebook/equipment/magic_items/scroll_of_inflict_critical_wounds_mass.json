@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "Deals 4d8 damage + 1/level, affects 1 subject/level.",
     "key": "Scroll of Inflict Critical Wounds (Mass)",
-    "name": "Scroll",
+    "name": "Scroll of Mass Inflict Critical Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

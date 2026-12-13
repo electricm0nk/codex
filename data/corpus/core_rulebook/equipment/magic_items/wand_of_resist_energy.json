@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "This abjuration grants a creature limited protection from damage of whichever one of five energy types you select.",
     "key": "Wand of Resist Energy",
-    "name": "Wand",
+    "name": "Wand of Resist Energy",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

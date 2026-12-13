@@ -1,0 +1,95 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 45300.0,
+    "description": "Disruption, invigorating, three fold aspect 1/day, identify age category of viewed creatures",
+    "key": "Hourglass Quarterstaff",
+    "name": "Hourglass Quarterstaff",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Quarterstaff"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Resizable.Melee.OneHanded.Simple.Specific.Bludgeoning.Double.Quarterstaff"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "ALTCRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "ALTCRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "ALTDAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Disruption ~ Weapon.Special Ability ~ Enhancement Cost|27000.Special Ability ~ +1 ~ Weapon.Material ~ Wood"
+      },
+      {
+        "key": "ALTEQMOD",
+        "value": "Special Ability ~ Invigorating ~ Melee.Special Ability ~ +1 ~ Weapon.Material ~ Wood"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "SPROP",
+        "value": "Disruption, invigorating, three fold aspect 1/day, identify age category of viewed creatures"
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 65,
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equip_arms_armor.lst",
+    "record_key": "Hourglass Quarterstaff",
+    "sha256": "804aef2132f97a7508faff5db24c68d54690672aeed60ecba5d61eb3d6967263"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

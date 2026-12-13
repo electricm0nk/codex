@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "As shadow evocation, but up to 7th level and 60%% real.",
     "key": "Scroll of Shadow Evocation (Greater) (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Greater Shadow Evocation (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -75,10 +75,10 @@ use codex::rules_core::derived_evaluator_fixture_check::{
     spell_book_corpus_dir_for_short_code, CasterLevelLinearFormula, SpellRangeFormula,
 };
 use codex::rules_core::rules_catalog::{
-    acg, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
+    acg, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
     book_of_the_damned_volume_1, book_of_the_damned_volume_2, crb, horror_adventures,
     inner_sea_faiths, inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races,
-    inner_sea_temples, inner_sea_world_guide, monster_codex, mythic_adventures,
+    inner_sea_temples, inner_sea_world_guide, melee_tactics_toolbox, monster_codex, mythic_adventures,
     occult_adventures, ultimate_combat, ultimate_equipment, ultimate_intrigue, ultimate_magic,
     ultimate_magic_wordsofpower, ultimate_wilderness,
 };
@@ -107,6 +107,9 @@ const BOOK_AG: &str = "AG";
 /// precondition`, AT-32-G0-003): Inner Sea Faiths, the thirteenth book --
 /// this book's first record family of any kind.
 const BOOK_ISF: &str = "ISF";
+/// The two Player Companion books added through the one book table.
+const BOOK_AA2: &str = "AA2";
+const BOOK_MTT: &str = "MTT";
 /// SD-32 Gate 0 book-onboarding precondition (`gate-0-book-onboarding-
 /// precondition`, AT-32-G0-003): Inner Sea Magic, the fourteenth book --
 /// this book's first record family of any kind.
@@ -304,6 +307,8 @@ fn corpus_book_dir(short_code: &str) -> &'static str {
         "ISG" => "inner_sea_gods",
         "UW" => "ultimate_wilderness",
         "AG" => "adventurers_guide",
+        "AA2" => "adventurers_armory_2",
+        "MTT" => "melee_tactics_toolbox",
         "ISF" => "inner_sea_faiths",
         "ISM" => "inner_sea_magic",
         "ISTEM" => "inner_sea_temples",
@@ -566,6 +571,36 @@ fn map_isf_entry(entry: &inner_sea_faiths::spell_list::SpellListEntry) -> SpellC
         duration: duration_for(BOOK_ISF, entry.key),
         range: range_for(BOOK_ISF, entry.key),
         components: components_for(BOOK_ISF, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// adventurers_armory_2's table types `school`, `level` and `description` optionally, like ISF's above.
+fn map_aa2_entry(entry: &adventurers_armory_2::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_AA2.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_AA2, entry.key),
+        duration: duration_for(BOOK_AA2, entry.key),
+        range: range_for(BOOK_AA2, entry.key),
+        components: components_for(BOOK_AA2, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// melee_tactics_toolbox's table types `school`, `level` and `description` optionally, like ISF's above.
+fn map_mtt_entry(entry: &melee_tactics_toolbox::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_MTT.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_MTT, entry.key),
+        duration: duration_for(BOOK_MTT, entry.key),
+        range: range_for(BOOK_MTT, entry.key),
+        components: components_for(BOOK_MTT, entry.key),
         domains: Vec::new(),
     }
 }
@@ -977,7 +1012,8 @@ mod tests {
         let without = entries.iter().filter(|entry| entry.components.is_none()).count();
         // Plus Ultimate Psionics' 403 served powers (`power_entries`), 13 of them with no `Components`
         // line in their converted rule.
-        assert_eq!((entries.len(), without), (2481 + 403, 36 + 13));
+        // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key); one of them (the MTT masterpiece) states no `Components`.
+        assert_eq!((entries.len(), without), (2481 + 403 + 16, 36 + 13 + 1));
     }
 
     #[test]
@@ -1132,6 +1168,9 @@ mod tests {
             .chain(
                 ultimate_magic_wordsofpower::spell_list::SPELL_LIST.iter().map(map_umwp_entry),
             )
+            .chain(adventurers_armory_2::spell_list::SPELL_LIST.iter().map(map_aa2_entry))
+            // `Vine Strike` is also an earlier book's spell: the first key wins.
+            .chain(melee_tactics_toolbox::spell_list::SPELL_LIST.iter().filter(|e| e.key != "Vine Strike").map(map_mtt_entry))
             // `inner_sea_races`'s own table restates "Elemental Mastery" 5
             // times and `bestiary_4`'s own table restates two keys twice
             // each (confirmed real: `grep -oP 'key: "\K[^"]+'` on each
@@ -1202,7 +1241,10 @@ mod tests {
         // 10 MYTHIC + 1 UE + 3 UMWP (no collisions for these four).
         // Then Ultimate Psionics' powers: 421 converted `power` records, less the 18 whose name a
         // spell already serves, 2481 -> 2884.
-        assert_eq!(response.entries.len(), 2481 + 403);
+        // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key): 2884 -> 2900.
+        assert_eq!(response.entries.len(), 2481 + 403 + 16);
+        assert_eq!(book_entries(BOOK_AA2).len(), 6);
+        assert_eq!(book_entries(BOOK_MTT).len(), 10);
         assert_eq!(book_entries(BOOK_UP).len(), 403);
         assert_eq!(book_entries(BOOK_CRB).len(), 664);
         assert_eq!(book_entries(BOOK_APG).len(), 297);
@@ -1263,7 +1305,7 @@ mod tests {
                     BOOK_CRB, BOOK_APG, BOOK_ACG, BOOK_ARG, BOOK_UI, BOOK_UM, BOOK_OA, BOOK_UC,
                     BOOK_ISG, BOOK_UW, BOOK_AG, BOOK_ISF, BOOK_ISM, BOOK_ISTEM, BOOK_HA, BOOK_B1,
                     BOOK_B4, BOOK_BOTD1, BOOK_BOTD2, BOOK_ISI, BOOK_ISR, BOOK_ISWG, BOOK_MC,
-                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP,
+                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP, BOOK_AA2, BOOK_MTT,
                 ]
                 .contains(&entry.book.as_str())
             );
@@ -1302,7 +1344,8 @@ mod tests {
         let entries = build_spell_catalog().entries;
         let described = entries.iter().filter(|e| e.description.as_deref().is_some_and(|d| !d.is_empty())).count();
         println!("spell catalog rows served={} with a description={}", entries.len(), described);
-        assert_eq!(entries.len(), 2481 + 403, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
+        // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key).
+        assert_eq!(entries.len(), 2481 + 403 + 16, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
         assert!(
             described >= 2410,
             "the converted package served {described} of {} descriptions; the floor \

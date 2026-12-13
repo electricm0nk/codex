@@ -35,7 +35,7 @@ dependency is not complete; re-dispatched after the lead's correction).
 | E0.P | The run plan: a measured projection, the E4.13 cards priced by rows, the 7-day rule | opus | complete | E0.1, E0.2, E0.3 | main | none | — | A | — | artifacts/epic_0/E0.P_cycle_receipt.md, decde40d03 |
 | E0.MC | Merge check for Run A: re-verify, the full-verify baseline, the STC-46 fence, the name scan, the next run's projection | fable | complete | C1, E0.1, E0.2, E0.3, E0.4, E0.P | main | all | — | A | — | `artifacts/epic_0/E0.MC_cycle_receipt.md` dc730155bf (gate: D-32, 9d32fe0605) |
 | E4.1 | Class spell lists from every book we hold | opus | complete | E0.MC | spells | all | data,diff (fold) | B | — | `artifacts/epic_4/E4.1_cycle_receipt.md` 182b546811 (D-37) |
-| E4.2 | Every class mix | opus | todo | E0.MC | mix | all | hub,gate,classcore | B | — | — |
+| E4.2 | Every class mix | opus | complete | E0.MC | mix | all | hub,gate,classcore | B | — | artifacts/epic_4/E4.2_cycle_receipt.md, d361b5ba7e |
 | E4.3 | The worn-items refusal | opus | complete | E0.MC | hubimport | desktop | adapter | B | — | `artifacts/epic_4/E4.3_cycle_receipt.md` 62b0ea7133 |
 | E4.4 | The import leaves out what the engine refuses, and lists it under Import Errors | opus | todo | E4.3, E4.2 | hubimport | desktop | hub | B | fable | — |
 | E4.5 | The report prompt | opus | todo | E4.4 | hubimport | desktop | — | B | — | — |

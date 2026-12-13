@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "If you have the attention of a group of creatures, you can use this spell to hold them enthralled.",
     "key": "Wand of Enthrall",
-    "name": "Wand",
+    "name": "Wand of Enthrall",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

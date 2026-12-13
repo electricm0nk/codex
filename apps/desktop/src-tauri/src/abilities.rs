@@ -66,6 +66,10 @@ fn racial_options(input: &CharacterInput) -> Result<(Vec<AbilityOptionDto>, Vec<
     let held = read_alternate_trait_keys(input);
     let resolution =
         build_race_selection(&RaceSelectionRequest { race_key: input.chosen.race_id.clone(), selected_alternate_keys: held.clone() });
+    // A monster race is no race-corpus record: it has no alternate racial traits to list.
+    if !resolution.errors.is_empty() && codex::rules_core::race_resolver::monster_race_row(&input.chosen.race_id).is_some() {
+        return Ok((Vec::new(), held));
+    }
     if !resolution.errors.is_empty() {
         return Err(resolution.errors.join("; "));
     }

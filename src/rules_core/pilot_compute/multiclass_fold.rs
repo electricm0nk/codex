@@ -9,9 +9,12 @@
 //!   only this class level) passes [`has_supported_class_chassis`](super::has_supported_class_chassis),
 //!   or a prestige class whose converted record has a chassis row at that level; AND
 //! - each of its three save progressions has a source the fold can sum: the CRB class
-//!   table (`good_saves_for`, the pre-F3b reading for the 11 tabled classes), or else the
-//!   converted chassis record's [`ClassChassis::save_shape`] is `Good` or `Poor`.
-//!   `Degraded`, `Unrecognized` or no record at all is a NAMED claim-blocking diagnostic
+//!   table (`good_saves_for`, the pre-F3b reading for the 11 tabled classes); a Pathfinder
+//!   Unchained class's own chassis rows; or else the converted chassis record's
+//!   [`ClassChassis::save_shape`] is `Good` or `Poor`; for a prestige save that is
+//!   `Unrecognized`, the oracle's own good/poor declaration
+//!   (`data/class_saves/declared-prestige-save-shapes.json`) when the class's formulas
+//!   agree with it. Otherwise `Degraded`, `Unrecognized` or no record at all is a NAMED claim-blocking diagnostic
 //!   ([`SAVE_SHAPE_DEGRADED`], [`SAVE_SHAPE_UNRECOGNIZED`], [`SAVE_SHAPE_UNKNOWN`]) --
 //!   never folded in as a poor save.
 //!
@@ -100,6 +103,19 @@ fn all_book_records() -> &'static BTreeMap<String, ClassChassis> {
 /// Every conventional chassis-bearing class record in every book, grouped by slug (each group in
 /// book-directory order).
 pub(crate) fn printings_by_slug() -> BTreeMap<String, Vec<ClassChassis>> {
+    let mut out: BTreeMap<String, Vec<ClassChassis>> = BTreeMap::new();
+    for book in &class_books() {
+        for ((_, slug), chassis) in class_chassis_sheet_rules::records(&[book.as_str()]) {
+            if chassis.is_conventional() {
+                out.entry(slug).or_default().push(chassis);
+            }
+        }
+    }
+    out
+}
+
+/// Every book of the Pathfinder package with a `class/` folder, in directory-name order.
+pub(crate) fn class_books() -> Vec<String> {
     let root = crate::support::paths::repo_root().join("data/sheet_rules");
     let mut books: Vec<String> = std::fs::read_dir(&root)
         .map(|entries| {
@@ -111,15 +127,7 @@ pub(crate) fn printings_by_slug() -> BTreeMap<String, Vec<ClassChassis>> {
         })
         .unwrap_or_default();
     books.sort();
-    let mut out: BTreeMap<String, Vec<ClassChassis>> = BTreeMap::new();
-    for book in &books {
-        for ((_, slug), chassis) in class_chassis_sheet_rules::records(&[book.as_str()]) {
-            if chassis.is_conventional() {
-                out.entry(slug).or_default().push(chassis);
-            }
-        }
-    }
-    out
+    books
 }
 
 /// One slug's chassis from its printings, by the supersession ruling (`decisions.md` §12: the
@@ -160,6 +168,7 @@ pub(crate) fn resolve_printings(printings: Vec<ClassChassis>) -> Option<ClassCha
 pub(crate) fn chassis_record(class_id: &str) -> Option<&'static ClassChassis> {
     generic_class_chassis::record(class_id)
         .or_else(|| all_book_records().get(class_id.strip_prefix("class:")?))
+        .or_else(|| generic_class_chassis::monster_record(class_id))
 }
 
 fn blocking(id: &str, message: String) -> ComputationDiagnostic {
@@ -173,6 +182,77 @@ fn table_save_value(level: u8, good: bool) -> Rat {
     if good { Rat { num: level + 4, den: 2 } } else { Rat { num: level, den: 3 } }
 }
 
+/// PF1's prestige-class fractional save value at `level` (`(level+1)/2` good, `(level+1)/3`
+/// poor), exact -- the forms `class_chassis_sheet_rules`'s classifier reads as prestige good/poor.
+fn prestige_save_value(level: u8, good: bool) -> Rat {
+    Rat::int(i64::from(level) + 1) / Rat::int(if good { 2 } else { 3 })
+}
+
+/// A Pathfinder Unchained class's three exact saves at `level`, read off its own chassis rows
+/// (no CRB table answers it: `table_class_id` would read the core class's rows, and Unchained
+/// Monk's Will is poor where the core Monk's is good). A save is good when every row
+/// `1..=max_level` is `level/2 + 2`, poor when every row is `level/3`; any other shape answers
+/// nothing, so the class falls through to the named refusal. `None` for any other class.
+fn unchained_save_values(class_id: &str, level: u8) -> Option<[Rat; 3]> {
+    let pu = pu_class_chassis::PuClassId::from_class_id_str(class_id)?;
+    let rows: Vec<_> = (1..=pu.max_supported_level())
+        .map(|l| pu_class_chassis::class_chassis_resolve(pu, l, RuleSetId::Pu))
+        .collect::<Option<_>>()?;
+    let mut saves = [Rat::ZERO; 3];
+    for (index, save) in saves.iter_mut().enumerate() {
+        let at = |row: &pu_class_chassis::ClassTableRow| [row.fort_save, row.ref_save, row.will_save][index];
+        let every = |form: fn(i16) -> i16| rows.iter().all(|row| at(row) == form(i16::from(row.level)));
+        *save = if every(|l| l / 2 + 2) {
+            table_save_value(level, true)
+        } else if every(|l| l / 3) {
+            table_save_value(level, false)
+        } else {
+            return None;
+        };
+    }
+    Some(saves)
+}
+
+/// The good/poor word the pinned oracle declares for a prestige class's save whose converted
+/// formula is no PF1 form, from the committed table `scripts/declared_prestige_save_shapes.py`
+/// writes (it holds words, never oracle text).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub(crate) enum DeclaredSave {
+    Good,
+    Poor,
+    /// The oracle's declaration and its own formula disagree: only the printed table settles it.
+    Conflict,
+}
+
+#[derive(serde::Deserialize)]
+struct DeclaredEntry {
+    class_id: String,
+    fortitude: DeclaredSave,
+    reflex: DeclaredSave,
+    will: DeclaredSave,
+}
+
+/// The oracle's good/poor save declarations, written by `scripts/declared_prestige_save_shapes.py`.
+const DECLARED_PRESTIGE_SAVE_SHAPES: &str = include_str!("../../../data/class_saves/declared-prestige-save-shapes.json");
+
+fn declared_prestige_saves() -> &'static BTreeMap<String, [DeclaredSave; 3]> {
+    static TABLE: OnceLock<BTreeMap<String, [DeclaredSave; 3]>> = OnceLock::new();
+    TABLE.get_or_init(|| {
+        #[derive(serde::Deserialize)]
+        struct File {
+            entries: Vec<DeclaredEntry>,
+        }
+        let file: File = serde_json::from_str(DECLARED_PRESTIGE_SAVE_SHAPES).expect("the declared prestige save table must parse");
+        file.entries.into_iter().map(|e| (e.class_id, [e.fortitude, e.reflex, e.will])).collect()
+    })
+}
+
+/// Save `index`'s declared shape for `class_id`, or `None` when the table has no entry.
+pub(crate) fn declared_prestige_save_shape(class_id: &str, index: usize) -> Option<DeclaredSave> {
+    declared_prestige_saves().get(class_id)?.get(index).copied()
+}
+
 /// One class level's place in a mix: whether it is a prestige class, and its three
 /// exact save values -- or the named reason it cannot join.
 pub(crate) struct MulticlassMember {
@@ -184,9 +264,27 @@ pub(crate) fn multiclass_member(
     input: &CharacterInput,
     class_level: &CharacterClassLevel,
 ) -> Result<MulticlassMember, ComputationDiagnostic> {
+    // Base-save ruling Q-5b ("PCGen's way"): each class's base save
+    // is rounded down on its own, then the classes add.
+    multiclass_member_with(input, class_level, declared_prestige_save_shape).map(|mut member| {
+        member.saves = member.saves.map(Rat::floor);
+        member
+    })
+}
+
+/// [`multiclass_member`] with the declared-shape lookup passed in, so a test can drive the
+/// conflict refusal the committed table no longer reaches.
+fn multiclass_member_with(
+    input: &CharacterInput,
+    class_level: &CharacterClassLevel,
+    declared_save: impl Fn(&str, usize) -> Option<DeclaredSave>,
+) -> Result<MulticlassMember, ComputationDiagnostic> {
     let class_id = class_level.class_id.as_str();
     let level = class_level.level;
     let prestige = generic_class_chassis::is_prestige(class_id);
+    if monster_class_not_granted(input, class_id, level) {
+        return Err(blocking(MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID, monster_class_not_granted_message(input, class_id, level)));
+    }
     let has_chassis = if prestige {
         generic_class_chassis::resolve(class_id, level).is_some()
     } else {
@@ -211,6 +309,9 @@ pub(crate) fn multiclass_member(
                 table_save_value(level, will),
             ],
         });
+    }
+    if let Some(saves) = unchained_save_values(class_id, level) {
+        return Ok(MulticlassMember { prestige, saves });
     }
     let Some(record) = chassis_record(class_id) else {
         return Err(blocking(
@@ -245,15 +346,31 @@ pub(crate) fn multiclass_member(
                 ));
             }
             Some(SaveProgression::Unrecognized) | None => {
-                return Err(blocking(
-                    SAVE_SHAPE_UNRECOGNIZED,
-                    format!(
-                        "{class_id} {level}: the converted {name} save progression \
-                         ({}:class:{}) is neither PF1's good nor poor class-level save, so it \
-                         cannot be folded into a mix (never assumed poor)",
-                        record.book, record.slug
-                    ),
-                ));
+                // A prestige class's formula that is no PF1 form: the oracle's own good/poor
+                // declaration answers, when the class's formulas agree with it.
+                let declared = if prestige { declared_save(class_id, index) } else { None };
+                *save = match declared {
+                    Some(DeclaredSave::Good) => prestige_save_value(level, true),
+                    Some(DeclaredSave::Poor) => prestige_save_value(level, false),
+                    Some(DeclaredSave::Conflict) | None => {
+                        return Err(blocking(
+                            SAVE_SHAPE_UNRECOGNIZED,
+                            format!(
+                                "{class_id} {level}: the converted {name} save progression \
+                                 ({}:class:{}) is neither PF1's good nor poor class-level save{}, so \
+                                 it cannot be folded into a mix (never assumed poor)",
+                                record.book,
+                                record.slug,
+                                if declared.is_some() {
+                                    ", and the oracle's good/poor declaration for it disagrees with \
+                                     its own formula"
+                                } else {
+                                    ""
+                                }
+                            ),
+                        ));
+                    }
+                };
             }
         }
     }
@@ -278,6 +395,7 @@ pub fn mix_blocker_summary(id: &str) -> String {
         SAVE_SHAPE_UNKNOWN => "no source states this class's save progressions".to_owned(),
         MULTICLASS_CLASS_UNSUPPORTED => "no class chassis at this class level".to_owned(),
         PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID => PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_MESSAGE.to_owned(),
+        MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID => "a monster class only the race it names may hold: its racial hit dice, or its own class".to_owned(),
         other => other.to_owned(),
     }
 }
@@ -531,6 +649,10 @@ pub(crate) fn explain_multiclass_fold(
             }
             let explanation = match (LINES_READING_CHARACTER_BAB.contains(&explanation.id.as_str()), total_bab, own_bab) {
                 (true, Some(total), Some(own)) => with_other_classes_bab(explanation, total - own),
+                // The unchained flurry count steps at the character's total base attack bonus.
+                (false, Some(total), _) if explanation.id == super::class_monk::UNCHAINED_MONK_FLURRY_ATTACK_COUNT => {
+                    super::class_monk::unchained_monk_flurry_line(class_level.level, total)
+                }
                 _ => explanation,
             };
             explanations.push(ComputationExplanation {
@@ -591,6 +713,31 @@ pub(crate) fn explain_multiclass_fold(
 mod tests {
     use super::*;
 
+    /// The declared save table is shipping data: the engine reads it from `data/`, not from a test
+    /// fixture, and the file there is the table the fold reads.
+    #[test]
+    fn the_declared_prestige_save_table_ships_under_data() {
+        let shipped = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/data/class_saves/declared-prestige-save-shapes.json"))
+            .expect("the declared save table is under data/class_saves");
+        assert_eq!(DECLARED_PRESTIGE_SAVE_SHAPES, shipped);
+        assert!(!declared_prestige_saves().is_empty());
+    }
+
+    /// Base-save ruling Q-5b ("PCGen's way"): a mix rounds each
+    /// class's base save down, then adds. Fighter 1 and Barbarian 1 each have good Fortitude
+    /// `1/2 + 2`: +2 each, so +4 (not the 5 of `floor(2.5 + 2.5)`).
+    #[test]
+    fn a_mix_rounds_each_class_base_save_then_adds() {
+        let mut input = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
+        input.chosen.class_levels = vec![
+            CharacterClassLevel { class_id: "class:fighter".to_owned(), level: 1 },
+            CharacterClassLevel { class_id: "class:barbarian".to_owned(), level: 1 },
+        ];
+        let computation = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
+        assert_eq!(computation.base_saves.fortitude, 4, "{:?}", computation.diagnostics);
+        assert_eq!(computation.base_saves.reflex, 0, "1/3 + 1/3: 0 + 0");
+    }
+
     #[test]
     fn a_prestige_save_folds_its_own_table_form_exactly() {
         // Arcane Archer good Fortitude `(level+1)/2`: exactly 2 at 3rd (the prestige
@@ -641,13 +788,99 @@ mod tests {
                     assert_eq!(shape, Some(SaveProgression::Poor), "{class_id} {}", SAVE_NAMES[index]);
                 }
             }
-            let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
-            let level = CharacterClassLevel { class_id: class_id.to_owned(), level: 3 };
-            match multiclass_member(&fixture, &level) {
-                Err(d) => assert_eq!(d.id, SAVE_SHAPE_UNRECOGNIZED, "{d:?}"),
-                Ok(_) => panic!("{class_id} must not fold an unrecognized save"),
+            assert_declared_saves_fold(class_id);
+        }
+    }
+
+    /// E4.2: an unrecognized prestige save folds the oracle's own good/poor declaration
+    /// (`declared-prestige-save-shapes.json`), in the exact prestige form; a recognized save keeps
+    /// its converted value; a save whose declaration disagrees with the class's own formula and
+    /// has no ruling is still refused by name.
+    fn assert_declared_saves_fold(class_id: &str) {
+        let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
+        let level = CharacterClassLevel { class_id: class_id.to_owned(), level: 3 };
+        let record = chassis_record(class_id).expect("record");
+        let declared: Vec<DeclaredSave> =
+            (0..3).map(|i| declared_prestige_save_shape(class_id, i).expect("fixture entry")).collect();
+        match multiclass_member(&fixture, &level) {
+            Ok(member) => {
+                for (index, save) in member.saves.into_iter().enumerate() {
+                    let expected = match (record.save_shape(index), declared[index]) {
+                        (Some(SaveProgression::Good | SaveProgression::Poor), _) => record.save_value_exact(index, 3).expect("value"),
+                        (_, DeclaredSave::Good) => prestige_save_value(3, true),
+                        (_, DeclaredSave::Poor) => prestige_save_value(3, false),
+                        (_, DeclaredSave::Conflict) => panic!("{class_id} {}: a conflict must not fold", SAVE_NAMES[index]),
+                    };
+                    // Each class's save rounds down on its own (ruling Q-5b).
+                    assert_eq!(save, expected.floor(), "{class_id} {}", SAVE_NAMES[index]);
+                }
+                assert!(member.prestige, "{class_id}");
+            }
+            Err(d) => {
+                assert!(declared.contains(&DeclaredSave::Conflict), "{class_id} must fold its declared saves: {d:?}");
+                assert_eq!(d.id, SAVE_SHAPE_UNRECOGNIZED, "{d:?}");
+                assert!(d.message.contains("disagrees with its own formula"), "{}", d.message);
             }
         }
+    }
+
+    /// Negative control for the refusal the committed table no longer reaches: Sentinel's three
+    /// converted saves are unrecognized, so a declaration that conflicts with the formula, or no
+    /// declaration, refuses the member by name -- never folds it as a poor save.
+    #[test]
+    fn a_conflicting_or_missing_save_declaration_refuses_the_member_by_name() {
+        let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
+        let level = CharacterClassLevel { class_id: "class:sentinel".to_owned(), level: 1 };
+        let conflict = multiclass_member_with(&fixture, &level, |_, i| {
+            Some(if i == 0 { DeclaredSave::Conflict } else { DeclaredSave::Poor })
+        })
+        .err()
+        .expect("a conflicting declaration must refuse the member");
+        assert_eq!(conflict.id, SAVE_SHAPE_UNRECOGNIZED, "{conflict:?}");
+        assert!(conflict.claim_blocking);
+        for word in ["class:sentinel", "Fortitude", "disagrees with its own formula"] {
+            assert!(conflict.message.contains(word), "{word}: {}", conflict.message);
+        }
+        let missing = multiclass_member_with(&fixture, &level, |_, _| None)
+            .err()
+            .expect("a missing declaration must refuse the member");
+        assert_eq!(missing.id, SAVE_SHAPE_UNRECOGNIZED, "{missing:?}");
+        assert!(missing.claim_blocking && !missing.message.contains("disagrees"), "{}", missing.message);
+    }
+
+    /// The prestige-good (`(level+1)/2`) and prestige-poor (`(level+1)/3`) exact forms: +1 and
+    /// +2/3 at 1st, +5 and +3 2/3 at 10th.
+    #[test]
+    fn a_declared_prestige_save_folds_the_prestige_table_form() {
+        assert_eq!(prestige_save_value(1, true), Rat::int(1));
+        assert_eq!(prestige_save_value(1, false), Rat { num: 2, den: 3 });
+        assert_eq!(prestige_save_value(10, true), Rat { num: 11, den: 2 });
+        assert_eq!(prestige_save_value(10, false), Rat { num: 11, den: 3 });
+    }
+
+    /// The declared-shape fixture names exactly the prestige classes whose converted record has
+    /// an unrecognized save (over every chassis-bearing record), so a class that joins or leaves
+    /// that population fails here by name. No conflict is left: Sentinel's Fortitude (its formula
+    /// the good save's, its declaration poor) is good by the operator's ruling of 2026-12-09
+    /// (Q-6), which `scripts/declared_prestige_save_shapes.py` applies.
+    #[test]
+    fn every_unrecognized_prestige_save_has_a_declared_shape_entry() {
+        let unrecognized: Vec<String> = all_book_records()
+            .iter()
+            .filter(|(slug, record)| {
+                generic_class_chassis::is_prestige(&format!("class:{slug}"))
+                    && (0..3).any(|i| record.save_shape(i) == Some(SaveProgression::Unrecognized))
+            })
+            .map(|(slug, _)| format!("class:{slug}"))
+            .collect();
+        let fixture: Vec<String> = declared_prestige_saves().keys().cloned().collect();
+        assert_eq!(fixture, unrecognized, "the fixture's classes are the unrecognized population");
+        let conflicts: Vec<(&String, usize)> = declared_prestige_saves()
+            .iter()
+            .flat_map(|(c, s)| (0..3).filter(|i| s[*i] == DeclaredSave::Conflict).map(move |i| (c, i)))
+            .collect();
+        assert_eq!(conflicts, Vec::<(&String, usize)>::new());
+        assert_eq!(declared_prestige_save_shape("class:sentinel", 0), Some(DeclaredSave::Good), "Q-6: good");
     }
 
     #[test]
@@ -679,12 +912,7 @@ mod tests {
                     assert_eq!(shape, Some(SaveProgression::Poor), "{class_id} {}", SAVE_NAMES[index]);
                 }
             }
-            let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
-            let level = CharacterClassLevel { class_id: class_id.to_owned(), level: 3 };
-            match multiclass_member(&fixture, &level) {
-                Err(d) => assert_eq!(d.id, SAVE_SHAPE_UNRECOGNIZED, "{d:?}"),
-                Ok(_) => panic!("{class_id} must not fold an unrecognized save"),
-            }
+            assert_declared_saves_fold(class_id);
         }
     }
 
@@ -792,16 +1020,55 @@ mod tests {
         assert_eq!(class_skill_points("class:fighter", 4, -3).map(|(t, ..)| t).ok(), Some(4));
     }
 
+    /// The ten classes the member census refused at a level they have: the four Pathfinder
+    /// Unchained classes (no CRB table, no converted record) and the six prestige classes whose
+    /// converted save formula is no PF1 form. Each joins a mix beside a Fighter 1 at 3rd level.
     #[test]
-    fn a_class_with_no_table_and_no_record_is_named_unknown() {
-        // Every Pathfinder Unchained class carries no converted chassis rows (F3a) and no
-        // CRB table: its saves cannot be folded, and it says so.
+    fn every_class_at_a_level_it_has_joins_a_mix_beside_a_fighter() {
         let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
-        let level = CharacterClassLevel { class_id: "class:unchained_rogue".to_owned(), level: 3 };
-        assert!(chassis_record(&level.class_id).is_none());
-        match multiclass_member(&fixture, &level) {
-            Err(d) => assert_eq!(d.id, SAVE_SHAPE_UNKNOWN, "{d:?}"),
-            Ok(_) => panic!("unchained_rogue must not fold without a save source"),
+        let mut refused = Vec::new();
+        for class_id in [
+            "class:unchained_barbarian",
+            "class:unchained_monk",
+            "class:unchained_rogue",
+            "class:unchained_summoner",
+            "class:exalted",
+            "class:evangelist",
+            "class:ulfen_guard",
+            "class:mammoth_rider",
+            "class:pure_legion_enforcer",
+            "class:sentinel",
+        ] {
+            let mut input = fixture.clone();
+            input.chosen.class_levels = vec![
+                CharacterClassLevel { class_id: "class:fighter".to_owned(), level: 1 },
+                CharacterClassLevel { class_id: class_id.to_owned(), level: 3 },
+            ];
+            for d in multiclass_mix_rejections(&input) {
+                refused.push(format!("{class_id}: {}: {}", d.id, d.message));
+            }
+        }
+        assert!(refused.is_empty(), "{refused:#?}");
+    }
+
+    /// The Unchained saves read the class's own chassis rows: good where every row is
+    /// `level/2 + 2`, poor where every row is `level/3`, folded in the exact base-class form.
+    #[test]
+    fn an_unchained_class_folds_the_save_shape_its_own_rows_state() {
+        let fixture = crate::rules_core::class_census::load_sweep_fixture().expect("fixture");
+        // (class, [Fort, Ref, Will] good?): Pathfinder Unchained's tables, pinned against the
+        // CRB/APG rows in `rules_catalog::pathfinder_unchained::class_chassis` tests.
+        for (class_id, good) in [
+            ("class:unchained_barbarian", [true, false, false]),
+            ("class:unchained_monk", [true, true, false]),
+            ("class:unchained_rogue", [false, true, false]),
+            ("class:unchained_summoner", [false, false, true]),
+        ] {
+            assert!(chassis_record(class_id).is_none(), "{class_id} has no converted record");
+            let level = CharacterClassLevel { class_id: class_id.to_owned(), level: 3 };
+            let member = multiclass_member(&fixture, &level).unwrap_or_else(|d| panic!("{class_id}: {d:?}"));
+            assert_eq!(member.saves, good.map(|g| table_save_value(3, g).floor()), "{class_id}");
+            assert!(!member.prestige, "{class_id}");
         }
     }
 
@@ -875,5 +1142,10 @@ mod tests {
             rows.extend(summary);
             std::fs::write(&out, rows.join("\n") + "\n").unwrap_or_else(|e| panic!("{out}: {e}"));
         }
+        // "There is no such thing as an unsupported mix": no class is refused at a level it has.
+        // A level above the class's own `max_level` stays refused (no such level exists).
+        let within: Vec<&String> =
+            rows.iter().filter(|r| r.contains("\twithin\t") && r.contains("\trejected\t")).collect();
+        assert_eq!(within.len(), 0, "rejected at a level the class has: {within:#?}");
     }
 }

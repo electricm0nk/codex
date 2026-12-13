@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "Touch deals 1d6 damage per two levels; caster gains damage as temporary hp.",
     "key": "Scroll of Vampiric Touch",
-    "name": "Scroll",
+    "name": "Scroll of Vampiric Touch",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

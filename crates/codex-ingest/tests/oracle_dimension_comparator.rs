@@ -43,12 +43,13 @@ fn codex_selected_dimensions() -> SelectedParityDimensions {
 /// `skill.selected_modifier.{climb,swim}` (Climb/Swim are STR-keyed skills,
 /// per `pilot_compute.rs`'s selected-skill-modifier computation) and
 /// `combat.baseline_melee_attack_bonus` (which folds in the Strength modifier
-/// directly) from 5 to 6.
+/// directly) from 5 to 6. The headless melee line then dropped its weapon term (Weapon Focus), so
+/// the same Human Fighter's line reads 5.
 fn agreeing_pcgen_output() -> NormalizedOutput {
     NormalizedOutput {
         dim_values: vec![
             numeric("combat.base_attack_bonus", 1),
-            numeric("combat.baseline_melee_attack_bonus", 6),
+            numeric("combat.baseline_melee_attack_bonus", 5),
             numeric("defense.baseline_armor_class", 17),
             numeric("defense.total_save.fortitude", 4),
             numeric("defense.total_save.reflex", 2),

@@ -5,10 +5,16 @@
   "data": {
     "key": "Ranseur",
     "category": "arms_armor",
-    "name": "Ranseur (Base)",
+    "name": "Ranseur",
     "cost_gp": 10.0,
     "weight_lbs": null,
-    "description": "Similar in appearance to a trident, a ranseur has a single spear at its tip, flanked by a pair of short, curving blades."
+    "description": "Similar in appearance to a trident, a ranseur has a single spear at its tip, flanked by a pair of short, curving blades.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Ranseur (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

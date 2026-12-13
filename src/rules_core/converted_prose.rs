@@ -102,7 +102,24 @@ pub fn converted_id(book_dir: &str, kind: &str, key: &str) -> String {
 /// when that book holds no such record, or holds it with no descriptive prose.
 pub fn description_in_book(book_dir: &str, kind: &str, key: &str) -> Option<String> {
     let id = id_in_book(book_dir, kind, key)?;
-    catalog_description(package()?, package()?.rule(&id)?)
+    record_description(package()?, &id)
+}
+
+/// A record's own words; for a record that states none, the words of its `#spell` lines, each
+/// named by its spell (`"Blur: At will; Ghost Sound: At will"`). The converter moves a record's
+/// leading spell-like ability onto such a line, so the principal alone can hold no prose.
+fn record_description(package: &SheetRulePackage, id: &str) -> Option<String> {
+    if let Some(text) = catalog_description(package, package.rule(id)?) {
+        return Some(text);
+    }
+    let prefix = format!("{id}#spell");
+    let lines: Vec<String> = package
+        .rules
+        .range(prefix.clone()..)
+        .take_while(|(sibling, _)| sibling.starts_with(&prefix))
+        .filter_map(|(_, rule)| Some(format!("{}: {}", rule.label, catalog_description(package, rule)?)))
+        .collect();
+    (!lines.is_empty()).then(|| lines.join("; "))
 }
 
 /// [`description_in_book`]'s own answer, as the rule id it resolved rather than the words.
@@ -115,8 +132,7 @@ pub fn description_in_book(book_dir: &str, kind: &str, key: &str) -> Option<Stri
 fn id_in_book(book_dir: &str, kind: &str, key: &str) -> Option<String> {
     let package = package()?;
     let id = converted_id(book_dir, kind, key);
-    let rule = package.rule(&id)?;
-    catalog_description(package, rule)?;
+    record_description(package, &id)?;
     Some(id)
 }
 
@@ -256,7 +272,7 @@ pub fn rule_id_by_source_row(book_dir: &str, kind: &str, key: &str) -> Option<St
 pub fn description_for(book_dir: &str, kind: &str, key: &str) -> Option<String> {
     let package = package()?;
     let id = rule_id_for(book_dir, kind, key)?;
-    catalog_description(package, package.rule(&id)?)
+    record_description(package, &id)
 }
 
 /// The whole join, as the rule id it resolves — the five steps of the module doc, in order.
@@ -389,6 +405,18 @@ mod tests {
         let id = converted_id("core_rulebook", "spell", "Wall of Thorns");
         assert_eq!(id, "core_rulebook:spell:wall_of_thorns");
         assert!(package.rule(&id).is_some(), "{id} is not in the package");
+    }
+
+    /// A record whose spell-like abilities sit on `#spell` lines states no prose of its own; it is
+    /// served its spells' words, each named, rather than nothing.
+    #[test]
+    fn a_record_whose_words_sit_on_its_spell_lines_is_served_those_lines() {
+        let text = description_for("horror_adventures", "monster_ability", "unknown_spell_like_abilities")
+            .expect("the spell-like abilities record is served a description");
+        assert!(text.starts_with("Blur: At will"), "{text}");
+        assert!(text.contains("Vocal Alteration (self only): At will"), "{text}");
+        let one = description_for("bestiary_6", "monster_ability", "mockingfey_sla");
+        assert_eq!(one.as_deref(), Some("Daze: At will"));
     }
 
     /// `beastiary` is folded; nothing else is rewritten.

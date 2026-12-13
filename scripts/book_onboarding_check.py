@@ -70,7 +70,7 @@ PLACES = (
     Place("spell_lane_books", "registration", "block", "crates/codex-ingest/src/pcgen_import/cache_gen/spell_lane_dump.rs",
           "fn book_specs() -> Vec<BookSpec> {", r"^\}", "spell", "the spell lane dump reads these books"),
     Place("class_family_books", "registration", "block", "src/rules_core/pilot_compute/generic_class_chassis.rs",
-          "const CLASS_FAMILY_BOOKS: [&str; 16] = [", r"^\];", "class",
+          "const CLASS_FAMILY_BOOKS: [&str; 17] = [", r"^\];", "class",
           "the generic class chassis reads class records only from these books"),
     Place("equipment_gap_routing", "registration", "line", "crates/codex-ingest/src/pcgen_import/cache_gen/equipment_gap.rs",
           r'=> Some\(\("{book}",', None, "equipment", "an equipment gap row's book code routes to the book's folder"),
@@ -199,6 +199,8 @@ def check(repo: str, corpus: str | None, books: list[str]):
         if not corpus or not os.path.isdir(corpus):
             raise Unusable("NO ORACLE: set PCGEN_CORPUS_ROOT (scripts/fetch-pcgen-oracle.sh)")
         kinds = book_kinds(corpus, oracle_folder(repo, corpus, book), book)
+        if not os.path.isdir(os.path.join(repo, "data/corpus", book, "race")):
+            kinds.discard("race")  # a book whose data holds no race record is not a race book
         for place in PLACES:
             if place.applies != "always" and place.applies not in kinds:
                 continue

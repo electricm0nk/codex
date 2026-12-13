@@ -65,7 +65,7 @@ use crate::rules_core::game_system::{BookRegistry, GameSystem};
 /// Their base classes also have their own, earlier dispatch arms in
 /// `compute_class_chassis`, so what the append newly reaches is their 18
 /// prestige classes' converted chassis rows.
-const CLASS_FAMILY_BOOKS: [&str; 16] = [
+const CLASS_FAMILY_BOOKS: [&str; 17] = [
     "adventurers_guide",
     "book_of_the_damned_volume_1",
     "book_of_the_damned_volume_2",
@@ -80,6 +80,8 @@ const CLASS_FAMILY_BOOKS: [&str; 16] = [
     "ultimate_magic",
     "ultimate_wilderness",
     "ultimate_psionics",
+    // Its class lines only modify other books' classes (no class record of its own today).
+    "melee_tactics_toolbox",
     "core_rulebook",
     "advanced_players_guide",
 ];
@@ -179,6 +181,100 @@ pub(crate) fn is_prestige(class_id_str: &str) -> bool {
 /// save shapes, exact save values and hit die off this record.
 pub(crate) fn record(class_id_str: &str) -> Option<&'static ClassChassis> {
     generic_class_records().get(class_id_str.strip_prefix("class:")?)
+}
+
+/// Every Monster-typed class record in every book with a `class/` folder, keyed by slug
+/// (supersession as above). A separate population: [`covered_classes`] and the conventional map do
+/// not see it, so a monster class is never a free pick.
+fn monster_class_records() -> &'static BTreeMap<String, ClassChassis> {
+    static TABLE: OnceLock<BTreeMap<String, ClassChassis>> = OnceLock::new();
+    TABLE.get_or_init(|| {
+        let mut printings: BTreeMap<String, Vec<ClassChassis>> = BTreeMap::new();
+        for book in super::multiclass_fold::class_books() {
+            for ((_, slug), chassis) in class_chassis_sheet_rules::records(&[book.as_str()]) {
+                if !chassis.is_conventional() {
+                    printings.entry(slug).or_default().push(chassis);
+                }
+            }
+        }
+        printings
+            .into_iter()
+            .filter_map(|(slug, group)| super::multiclass_fold::resolve_printings(group).map(|chassis| (slug, chassis)))
+            .collect()
+    })
+}
+
+/// The Monster-typed class record behind `class_id_str` (`"class:<slug>"`), or `None`.
+pub(crate) fn monster_record(class_id_str: &str) -> Option<&'static ClassChassis> {
+    monster_class_records().get(class_id_str.strip_prefix("class:")?)
+}
+
+/// The rule id of the one race a Monster-typed class's record admits (its `applies` holds that
+/// `Race`, the record's race prerequisite), or `None` when the record names no race.
+pub(crate) fn prerace(class_id_str: &str) -> Option<String> {
+    use crate::rules_core::sheet_rule::{Applies, Holdable};
+    fn race_of(applies: &Applies) -> Option<&str> {
+        match applies {
+            Applies::Holds { what: Holdable::Race(id), .. } => Some(id),
+            Applies::All(all) => all.iter().find_map(race_of),
+            _ => None,
+        }
+    }
+    let record = monster_record(class_id_str)?;
+    let package = crate::rules_core::sheet_rule_package::package().as_ref().ok()?;
+    race_of(&package.rule(&format!("{}:class:{}", record.book, record.slug))?.applies).map(str::to_owned)
+}
+
+/// Whether `race_id` (`race:<key>`) is the race [`prerace`] names for `class_id_str`, matched by
+/// slug as [`class_chassis_sheet_rules::racial_hit_dice`] matches a race to its record.
+pub(crate) fn prerace_admits(race_id: &str, class_id_str: &str) -> bool {
+    use crate::rules_core::sheet_rule::{slug, split_rule_id};
+    let key = race_id.trim();
+    prerace(class_id_str).is_some_and(|race| split_rule_id(&race).2 == slug(key.strip_prefix("race:").unwrap_or(key)))
+}
+
+/// The Monster-typed class records a character of `race_id` may take level by level: each whose
+/// record names this race ([`prerace_admits`]) and is not the race's racial hit dice.
+pub(crate) fn race_named_classes(race_id: &str) -> Vec<&'static ClassChassis> {
+    let racial = class_chassis_sheet_rules::racial_hit_dice(race_id).map(|(class_rule, _)| class_rule);
+    monster_class_records()
+        .iter()
+        .filter(|(slug, record)| {
+            racial.as_deref() != Some(format!("{}:class:{}", record.book, record.slug).as_str())
+                && prerace_admits(race_id, &format!("class:{slug}"))
+        })
+        .map(|(_, record)| record)
+        .collect()
+}
+
+/// The chassis row of a Monster-typed class a character of `race_id` may hold at `level`, read
+/// from the class record. Two ways in: the class is the race's racial hit dice, held only at
+/// exactly the count the race's record states ([`class_chassis_sheet_rules::racial_hit_dice`]), or
+/// that count plus the levels one of the class's creature kits adds
+/// ([`class_chassis_sheet_rules::creature_kit_levels`]: a dragon's age kit); or
+/// the class's record names this race ([`prerace_admits`]) and is not its racial hit dice, so it
+/// is taken level by level like any class. Any other holder or count resolves nothing.
+pub(crate) fn resolve_monster(race_id: &str, class_id_str: &str, level: u8) -> Option<GenericChassisRow> {
+    let record = monster_record(class_id_str)?;
+    let racial = class_chassis_sheet_rules::racial_hit_dice(race_id);
+    let admitted = match &racial {
+        // The racial hit dice alone, or with the levels one of the class's creature kits adds (a dragon's age).
+        Some((class_rule, hit_dice)) if *class_rule == format!("{}:class:{}", record.book, record.slug) => {
+            *hit_dice == level || class_chassis_sheet_rules::creature_kit_levels(class_rule).iter().any(|(_, n)| u16::from(*hit_dice) + u16::from(*n) == u16::from(level))
+        }
+        _ => prerace_admits(race_id, class_id_str),
+    };
+    if !admitted {
+        return None;
+    }
+    let row = record.row_at(level)?;
+    Some(GenericChassisRow {
+        display_name: record.display_name.clone(),
+        base_attack_bonus: row.base_attack_bonus,
+        fort_save: row.fort_save,
+        ref_save: row.ref_save,
+        will_save: row.will_save,
+    })
 }
 
 /// Resolves `class_id_str` (a `"class:<slug>"` string) at `level` into a
@@ -471,5 +567,23 @@ mod tests {
         // A bare slug is not a class id, even for a class this module carries.
         assert!(resolve("class:wizard", 1).is_some());
         assert!(resolve("wizard", 1).is_none());
+    }
+
+    /// A gold dragon holds its racial Dragon levels alone, or with the levels one age kit adds (a
+    /// great wyrm's `CLASS:Dragon LEVEL:22`, `b1_kits_race.lst:1793`); a count no kit makes resolves
+    /// nothing. Every count is read from the converted records.
+    #[test]
+    fn a_creature_kit_adds_its_levels_to_the_racial_hit_dice() {
+        let race = "race:dragon (gold)";
+        let (class_rule, racial) = class_chassis_sheet_rules::racial_hit_dice(race).expect("the gold dragon states its racial hit dice");
+        let kits = class_chassis_sheet_rules::creature_kit_levels(&class_rule);
+        assert!(!kits.is_empty(), "{class_rule} declares its age kits");
+        assert!(resolve_monster(race, "class:dragon", racial).is_some(), "the racial hit dice alone");
+        for (kit, n) in &kits {
+            assert!(resolve_monster(race, "class:dragon", racial + n).is_some(), "{kit}: {racial} + {n}");
+        }
+        let made: Vec<u8> = std::iter::once(racial).chain(kits.iter().map(|(_, n)| racial + n)).collect();
+        let other = (1..=u8::MAX).find(|level| !made.contains(level)).expect("a count no kit makes");
+        assert!(resolve_monster(race, "class:dragon", other).is_none(), "{other} levels: no kit makes it");
     }
 }

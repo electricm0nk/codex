@@ -5,7 +5,7 @@
     "cost_gp": 1650.0,
     "description": "Deals 2d8 damage + 1/level, affects 1 subject/level.",
     "key": "Scroll of Inflict Moderate Wounds (Mass)",
-    "name": "Scroll",
+    "name": "Scroll of Mass Inflict Moderate Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

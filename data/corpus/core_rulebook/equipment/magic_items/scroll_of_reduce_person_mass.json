@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "As reduce person, but affects 1 humanoid creature/level.",
     "key": "Scroll of Reduce Person (Mass)",
-    "name": "Scroll",
+    "name": "Scroll of Mass Reduce Person",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

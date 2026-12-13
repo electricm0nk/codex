@@ -82,7 +82,8 @@ fn supported_deterministic_pilot_yields_selected_dimensions() {
     assert_eq!(base_attack_bonus.value_i16, Some(1));
 
     let melee_bonus = find_dimension("combat.baseline_melee_attack_bonus");
-    assert_eq!(melee_bonus.value_i16, Some(6));
+    // BAB 1 + Strength 4: the line carries no weapon term (Weapon Focus is on the weapon's own line).
+    assert_eq!(melee_bonus.value_i16, Some(5));
 
     let armor_class = find_dimension("defense.baseline_armor_class");
     assert_eq!(armor_class.value_i16, Some(17));

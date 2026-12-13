@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "You direct a ray of positive energy dealing 1d6 points of damage to Undead.",
     "key": "Wand of Disrupt Undead",
-    "name": "Wand",
+    "name": "Wand of Disrupt Undead",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

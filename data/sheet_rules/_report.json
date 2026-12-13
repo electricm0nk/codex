@@ -1,13 +1,13 @@
 {
-  "records": 49450,
-  "converted": 49450,
+  "records": 49963,
+  "converted": 49963,
   "refused": 0,
-  "rules_written": 75540,
-  "var_tables": 6350,
+  "rules_written": 79210,
+  "var_tables": 6377,
   "by_kind": {
     "ability": {
-      "records": 4337,
-      "converted": 4337,
+      "records": 4387,
+      "converted": 4387,
       "refused": 0
     },
     "class": {
@@ -16,8 +16,8 @@
       "refused": 0
     },
     "class_feature": {
-      "records": 18043,
-      "converted": 18043,
+      "records": 18069,
+      "converted": 18069,
       "refused": 0
     },
     "companion": {
@@ -36,18 +36,18 @@
       "refused": 0
     },
     "equipment": {
-      "records": 6223,
-      "converted": 6223,
+      "records": 6452,
+      "converted": 6452,
       "refused": 0
     },
     "equipment_modifier": {
-      "records": 1532,
-      "converted": 1532,
+      "records": 1652,
+      "converted": 1652,
       "refused": 0
     },
     "feat": {
-      "records": 2774,
-      "converted": 2774,
+      "records": 2820,
+      "converted": 2820,
       "refused": 0
     },
     "language": {
@@ -56,8 +56,8 @@
       "refused": 0
     },
     "monster": {
-      "records": 1270,
-      "converted": 1270,
+      "records": 1274,
+      "converted": 1274,
       "refused": 0
     },
     "monster_ability": {
@@ -86,31 +86,30 @@
       "refused": 0
     },
     "spell": {
-      "records": 2845,
-      "converted": 2845,
+      "records": 2862,
+      "converted": 2862,
       "refused": 0
     },
     "template": {
-      "records": 2248,
-      "converted": 2248,
+      "records": 2263,
+      "converted": 2263,
       "refused": 0
     },
     "trait": {
-      "records": 487,
-      "converted": 487,
+      "records": 493,
+      "converted": 493,
       "refused": 0
     }
   },
   "refused_by_token_type": {},
-  "degraded_records": 375,
+  "degraded_records": 347,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
     "BONUS (shape)": 3,
-    "BONUS\u003aLOADMULT": 4,
+    "BONUS\u003aLOADMULT": 5,
     "BONUS\u003aSITUATION (target shape)": 15,
     "BONUS\u003aSPELLCAST (target shape)": 2,
-    "BONUS\u003aSPELLCASTMULT": 4,
     "BONUS\u003aSTAT (target )": 1,
     "BONUS\u003aSTAT (target BASESPELLKNOWNSTAT;Class)": 7,
     "BONUS\u003aSTAT (target BASESPELLSTAT)": 2,
@@ -118,6 +117,8 @@
     "BONUS\u003aSTAT (target BASESPELLSTAT;Class)": 7,
     "BONUS\u003a[redacted PI]": 4,
     "FORMULA\u003aCL-no-owner": 16,
+    "FORMULA\u003aCOUNT[FEATNAME]": 2,
+    "FORMULA\u003aMOVE[WALK]": 2,
     "FORMULA\u003aidentifier DEFINEd nowhere (ARMORACCHECK inside a function or under * /)": 2,
     "FORMULA\u003aidentifier DEFINEd nowhere (BeastmophLVL inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlinePowers inside a function or under * /)": 12,
@@ -138,10 +139,10 @@
     "FORMULA\u003aidentifier DEFINEd nowhere (SightedSeekeerPLStatScore inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (SneakAttack inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (Sorcerer inside a function or under * /)": 1,
-    "FORMULA\u003amalformed (parser refusals)": 97,
+    "FORMULA\u003amalformed (parser refusals)": 91,
     "FORMULA\u003amalformed (parser refusals) (empty)": 2,
     "FORMULA\u003avar(<export token>) (ACCHECK\u003a equipment/encumbrance state)": 8,
-    "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 25,
+    "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 2,
     "FORMULA\u003avar(<export token>) (ENCUMBRANCE\u003a equipment/encumbrance state)": 3,
     "FORMULA\u003avar(<export token>) (MOVEBASE\u003a equipment/encumbrance state)": 6,
     "FORMULA\u003avar(<export token>) (SPELLFAILURE\u003a equipment/encumbrance state)": 1,
@@ -162,5 +163,5 @@
     "SPELLS (PI-redacted token)": 78
   },
   "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6",
-  "converter_version": "sheet_rule_convert/0.15.0"
+  "converter_version": "sheet_rule_convert/0.16.0"
 }

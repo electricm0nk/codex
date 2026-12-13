@@ -5,7 +5,7 @@
     "cost_gp": 12.5,
     "description": "A single humanoid creature with 4 HD or less loses its next action.",
     "key": "Scroll of Daze",
-    "name": "Scroll",
+    "name": "Scroll of Daze",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

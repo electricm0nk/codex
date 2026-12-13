@@ -180,6 +180,7 @@ class Index:
         self.books = {}
         self.by_kind = {k: {} for k in ("CLASS", "RACE", "FEAT", "EQUIPMENT", "EQUIPMOD")}
         self.equip_by_key = {}
+        self.default_subrace = {}  # norm(race name) -> the key of its `<Race> ~ Default` subrace ability
         root = os.path.join(data_root, "pathfinder")
         for folder in BOOK_ORDER:
             book_dir = os.path.join(root, folder)
@@ -209,6 +210,8 @@ class Index:
                     if kind == "ABILITY":
                         if tok.get("CATEGORY") == "FEAT":
                             self._add("FEAT", name, key, book.key, tok)
+                        elif key.endswith(" ~ Default") and "Subrace" in tok.get("TYPE", ""):
+                            self.default_subrace[norm(name)] = key
                         continue
                     if kind == "EQUIPMENT":
                         if "_copy" in tok and tok["_copy"] in self.equip_by_key:
@@ -293,15 +296,34 @@ class Resolver:
     def race(self, name):
         return self._find("RACE", name)[1]
 
+    def subrace(self, name):
+        """the `ABILITY:` line selecting the race's default subrace (PCGen's planetouched races hold their ability
+        scores and traits on it; a .pcg that omits it applies none), or None for a race with no subrace choice"""
+        key = self.ix.default_subrace.get(norm(self._find("RACE", name)[1]))
+        return key and f"ABILITY:Special Ability|TYPE:NORMAL|CATEGORY:Special Ability|KEY:{key}"
+
+    def small(self, name):
+        return self._find("RACE", name)[2].get("FACT", "").startswith("BaseSize|S")
+
     def feat(self, text):
         m = re.match(r"^(.*?) \((.*)\)$", text)
         whole = self.ix.find("FEAT", self.names.get(("FEAT", norm(text)), text))
         if whole or not m:
-            key = self._find("FEAT", text)[1]
-            return f"ABILITY:FEAT|TYPE:NORMAL|CATEGORY:FEAT|KEY:{key}"
-        key = self._find("FEAT", m.group(1))[1]
-        choice = self.names.get(("CHOICE", norm(m.group(2))), m.group(2))
-        return f"ABILITY:FEAT|TYPE:NORMAL|CATEGORY:FEAT|KEY:{key}|APPLIEDTO:{choice}"
+            hit = self._find("FEAT", text)
+            choice = None
+        else:
+            hit = self._find("FEAT", m.group(1))
+            choice = self.names.get(("CHOICE", norm(m.group(2))), m.group(2))
+        line = f"ABILITY:FEAT|TYPE:NORMAL|CATEGORY:FEAT|KEY:{hit[1]}"
+        if hit[2].get("MULT", "NO").startswith("Y"):  # PCGen writes APPLIEDTO for every multiple feat and drops one without it
+            if choice is None and hit[2].get("CHOOSE", "").startswith("NOCHOICE"):
+                choice = ""
+            if choice is None:
+                choice = self.names.get(("DEFAULTCHOICE", norm(hit[1])))
+            if choice is None:
+                raise Missing(f"a choice for feat {text!r} (name one in builds.tsv, or a DEFAULTCHOICE row in pcgen-names.tsv)")
+            return f"{line}|APPLIEDTO:{choice}"
+        return line
 
     def _eqmod(self, name, item_tok):
         """the modifier `name` (Keen, Mithral, +2 ...) that fits this item's TYPE"""
@@ -323,8 +345,9 @@ class Resolver:
                 return key
         raise Missing(f"EQUIPMOD {name!r} for an item of TYPE {item_tok.get('TYPE')}")
 
-    def item(self, text):
-        """-> (the item's name in PCGen, the EQUIPNAME line body, tokens, quantity)"""
+    def item(self, text, size=None):
+        """-> (the item's name in PCGen, the EQUIPNAME line body, tokens, quantity); `size` (PCGen's size key, `S`)
+        makes a customized item that size"""
         qty = 1
         m = _QTY.match(text)
         if m:
@@ -333,6 +356,8 @@ class Resolver:
         whole = self.ix.find("EQUIPMENT", alias or text)
         if whole:
             self.books.add(whole[0])
+            if size:
+                raise Missing(f"EQUIPMENT {text!r}: a standard item cannot be sized {size}")
             # the .pcg names a standard item by KEY; PCGen then holds it under its name, which VALUE: matches
             return whole[2]["_name"], whole[1], whole[2], qty
         rest, mods = text, []
@@ -385,7 +410,7 @@ class Resolver:
                 raise Missing(f"EQUIPMOD {k!r} (in {text!r})")
             self.books.add(hit_mod[0][0])
         # a .pcg field is PCGen-entity-encoded (pcgen.io.EntityEncoder): `|` inside a field is `&pipe;`
-        data = f"NAME={text}$EQMOD={'.'.join(mods)}".replace("&", "&amp;").replace("|", "&pipe;")
+        data = f"NAME={text}{'$SIZE=' + size if size else ''}$EQMOD={'.'.join(mods)}".replace("&", "&amp;").replace("|", "&pipe;")
         line = f"{text}|CUSTOMIZATION:[BASEITEM:{hit[1]}|DATA:{data}]"
         return text, line, tok, qty
 
@@ -428,6 +453,8 @@ def build_pcg(row, resolver):
             hp_lines.append(f"CLASSABILITIESLEVEL:{key}={lv}|HITPOINTS:{roll}")
         extra += more
     race = resolver.race(row["race"])
+    subrace = resolver.subrace(row["race"])
+    small = resolver.small(row["race"])
     feats = [resolver.feat(f) for f in row["feats"].split(";") if f]
     equip, sets, n = [], [], 0
 
@@ -441,7 +468,11 @@ def build_pcg(row, resolver):
     both_hands = False
     for slot in check_builds.SLOTS:
         for text in [t for t in row[slot].split(";") if t]:
-            name, line, tok, qty = resolver.item(text)
+            tok = resolver.item(text)[2]
+            # a Medium one-handed weapon is two-handed in a Small wielder's hand: beside a shield PCGen prints no attack
+            fit = small and slot == "WieldMain" and row["Shield"] and tok.get("WIELD") == "OneHanded" \
+                and "Resizable" in tok.get("TYPE", "").split(".")
+            name, line, tok, qty = resolver.item(text, "S" if fit else None)
             add_equipment(name, line, qty)
             loc = SLOT_LOCATION[slot]
             weapon = "Weapon" in tok.get("TYPE", "").split(".")
@@ -475,7 +506,7 @@ def build_pcg(row, resolver):
     scores = dict(p.split("=") for p in row.get("scores", "").split(";") if p)
     lines += [f"STAT:{s}|SCORE:{scores.get(s, ABILITY_SCORE)}" for s in ("STR", "DEX", "CON", "INT", "WIS", "CHA")]
     lines += [f"ALIGN:{row.get('align') or 'TN'}", f"RACE:{race}", ""] + class_lines + hp_lines
-    lines += ["EXPERIENCE:0", "EXPERIENCETABLE:Medium", ""] + extra + feats + [""]
+    lines += ["EXPERIENCE:0", "EXPERIENCETABLE:Medium", ""] + extra + ([subrace] if subrace else []) + feats + [""]
     lines += [f"EQUIPNAME:{ln}|OUTPUTORDER:{i}|QUANTITY:{q:.1f}" for i, (_, ln, q) in enumerate(equip)]
     lines += ["EQUIPSET:Default Set|ID:0.1|USETEMPMODS:Y"] + sets + ["CALCEQUIPSET:0.1", ""]
     return "\n".join(lines), books

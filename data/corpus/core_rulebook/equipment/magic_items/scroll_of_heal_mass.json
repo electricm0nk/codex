@@ -5,7 +5,7 @@
     "cost_gp": 3825.0,
     "description": "As heal, but affects 1 subject/level.",
     "key": "Scroll of Heal (Mass)",
-    "name": "Scroll",
+    "name": "Scroll of Mass Heal",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

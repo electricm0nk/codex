@@ -5,7 +5,7 @@
     "cost_gp": 11000.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day that bounce, as though using the Bouncing Spell feat.",
     "key": "Rod (Bouncing/Normal)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Bouncing/Normal)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

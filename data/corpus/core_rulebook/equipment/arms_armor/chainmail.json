@@ -5,10 +5,16 @@
   "data": {
     "key": "Chainmail",
     "category": "arms_armor",
-    "name": "Chainmail (Base)",
+    "name": "Chainmail",
     "cost_gp": 150.0,
     "weight_lbs": null,
-    "description": "Unlike a chain shirt, chainmail covers the legs and arms of the wearer. The suit includes gauntlets."
+    "description": "Unlike a chain shirt, chainmail covers the legs and arms of the wearer. The suit includes gauntlets.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Chainmail (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

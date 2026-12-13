@@ -5,7 +5,7 @@
     "cost_gp": 12.5,
     "description": "Read scrolls and spellbooks.",
     "key": "Scroll of Read Magic (Divine)",
-    "name": "Scroll",
+    "name": "Scroll of Read Magic (Divine)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

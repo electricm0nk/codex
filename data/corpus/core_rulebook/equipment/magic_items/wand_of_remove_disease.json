@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Cures all diseases affecting subject.",
     "key": "Wand of Remove Disease",
-    "name": "Wand",
+    "name": "Wand of Remove Disease",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

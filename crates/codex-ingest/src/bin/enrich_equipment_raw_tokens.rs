@@ -560,6 +560,10 @@ fn main() {
         "inner_sea_combat",
         "inner_sea_intrigue",
         "book_of_the_damned_volume_2",
+        // The two Player Companion books added through the one book table: their records come from
+        // the gap lane, so they need the same pass.
+        "adventurers_armory_2",
+        "melee_tactics_toolbox",
     ];
 
     let mut total_enriched = 0u32;

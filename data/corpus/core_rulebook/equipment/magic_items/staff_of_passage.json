@@ -5,7 +5,7 @@
     "cost_gp": 206900.0,
     "description": "This potent item allows use of the following spells:\n* Dimension door (1 charge)\n* Passwall (1 charge)\n* Greater teleport (2 charges)\n* Phase door (2 charges)\n* Astral projection (2 charges)",
     "key": "Staff of Passage",
-    "name": "Staff",
+    "name": "Staff of Passage",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 2400.0,
     "description": "Gives a weapon or 50 projectiles a +4 enhancement bonus on attack and damage rolls for 16 hours.",
     "key": "Oil of Greater Magic Weapon +4",
-    "name": "Potion",
+    "name": "Oil of Greater Magic Weapon (CL 16th)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

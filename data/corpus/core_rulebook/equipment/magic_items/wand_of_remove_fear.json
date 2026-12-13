@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "You instill courage in the subject, granting it a +4 morale bonus against fear effects for 10 minutes.",
     "key": "Wand of Remove Fear",
-    "name": "Wand",
+    "name": "Wand of Remove Fear",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

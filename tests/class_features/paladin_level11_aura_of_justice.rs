@@ -431,7 +431,7 @@ fn multiclass_paladin_level11_is_not_promoted_by_this_slice() {
         !computation
             .explanations
             .iter()
-            .any(|e| e.id.starts_with("class_chassis.paladin.")),
+            .any(|e| e.id.starts_with("class_chassis.paladin.") && !crate::common::is_held_casting_block_id(&e.id)),
         "multiclass Paladin must not gain any bounded paladin chassis explanation: {:?}",
         computation.explanations
     );

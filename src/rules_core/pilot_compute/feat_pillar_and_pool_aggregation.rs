@@ -812,6 +812,16 @@ pub(super) fn compute_total_saves(
     };
     // Named in each save's derivation only when it applies, so no other character's text moves.
     let divine_grace_words = if divine_grace_save_bonus > 0 { format!(" + Paladin Divine Grace (+{divine_grace_save_bonus})") } else { String::new() };
+    // APG Antipaladin, Unholy Resilience (2nd level): his Charisma bonus, if any, on all saves --
+    // the magnitude `class_feature.untabled.antipaladin.unholy_resilience.save_bonus` explains.
+    let antipaladin_level: u8 = input.chosen.class_levels.iter().filter(|c| c.class_id == "class:antipaladin").map(|c| c.level).sum();
+    let unholy_resilience_save_bonus =
+        crate::rules_core::rules_catalog::apg::antipaladin_features::unholy_resilience_save_bonus(antipaladin_level, ability_modifiers.charisma).unwrap_or(0);
+    let divine_grace_words = if unholy_resilience_save_bonus > 0 {
+        format!("{divine_grace_words} + Antipaladin Unholy Resilience (+{unholy_resilience_save_bonus})")
+    } else {
+        divine_grace_words
+    };
     // SD-42 E4.17 (b): Halfling Luck (CRB): +1 on all saves, unless an alternate racial trait
     // replaced it -- the magnitude `race.halfling.trait_bundle.halfling_luck` explains.
     let halfling_luck = if input.chosen.race_id == "race:halfling" && !replaced_by_alternate_trait(input, "Halfling_ReplaceHalflingLuck") {
@@ -821,7 +831,7 @@ pub(super) fn compute_total_saves(
     };
     // Named in each save's derivation only when they apply, as Divine Grace is.
     let divine_grace_words = if halfling_luck > 0 { format!("{divine_grace_words} + Halfling Luck (+{halfling_luck})") } else { divine_grace_words };
-    let all_saves_bonus = divine_grace_save_bonus + halfling_luck;
+    let all_saves_bonus = divine_grace_save_bonus + unholy_resilience_save_bonus + halfling_luck;
     let total_saves = BaseSaves {
         fortitude: base_saves.fortitude
             + ability_modifiers.constitution
@@ -1332,8 +1342,7 @@ pub(super) fn compute_selected_skill_modifiers(
 
     // The Chain Shirt armor-check penalty applied to Climb/Swim is reduced by Fighter
     // armor training from level 3, so the armor-check skills rise at that milestone.
-    // The posture check above guarantees a supported Fighter level here.
-    let level = supported_fighter_level(input).unwrap_or(1);
+    let level = armor_training_level(input);
     let chain_shirt_worn = is_worn(input, CHAIN_SHIRT_ITEM_ID);
     let armor_check_penalty = if chain_shirt_worn { effective_chain_shirt_armor_check_penalty(level) } else { 0 };
     let armor_check_detail = if !chain_shirt_worn {
@@ -1923,7 +1932,7 @@ pub(super) fn ground_orphan_trait_facts(input: &CharacterInput, explanations: &m
             id: "trait.standalone.initiative_bonus".to_owned(),
             value: initiative,
             detail: format!(
-                "A selected trait (Tactician and/or Arcane Temper) grants a +{initiative} bonus \
+                "A selected trait grants a +{initiative} bonus \
                  on initiative checks. This engine computes no initiative total anywhere, so \
                  this grounds as a standalone flat record -- the same shape as Improved \
                  Initiative's own already-grounded standalone record"
@@ -2521,6 +2530,10 @@ pub(super) fn unmet_selected_skill_posture_conditions(input: &CharacterInput) ->
 /// identities for the engine. Different languages, different processes,
 /// no seam between them to share across. If a third instance ever appears
 /// *within* Rust, that one should be shared with this rather than added.
+fn names_the_same_weapon(a: &str, b: &str) -> bool {
+    normalize_weapon_identity(a) == normalize_weapon_identity(b)
+}
+
 pub(crate) fn normalize_weapon_identity(raw: &str) -> String {
     let without_prefix = raw.strip_prefix("item:").unwrap_or(raw);
     without_prefix
@@ -2642,14 +2655,17 @@ pub(crate) fn character_weapon_proficiency(
     input: &CharacterInput,
     weapon: &weapon_tables::WeaponTableEntry,
 ) -> WeaponProficiencyVerdict {
-    use crate::rules_core::pilot_compute::class_proficiency_sheet_rules::{held_shield_proficiency, held_weapon_grant};
-    // The table's four shields name no weapon proficiency: a bash is read by the shield's own.
-    if weapon.proficiency_name.is_none() {
-        return match held_shield_proficiency(input, weapon) {
-            Some(proficient) => WeaponProficiencyVerdict::Known { proficient, printed: Vec::new(), granted_by: None },
-            None => WeaponProficiencyVerdict::Unknown { reason: format!("nothing states who is proficient with a {}", weapon.key) },
-        };
-    }
+    use crate::rules_core::pilot_compute::class_proficiency_sheet_rules::held_weapon_grant;
+    // The table's four shields name no weapon proficiency. Their bash is a martial weapon (CRB
+    // Table 6-4, "Shield, light" and "Shield, heavy"); Shield Proficiency is only the right to wear one.
+    let bash;
+    let weapon = if weapon.proficiency_name.is_none() {
+        let name = if weapon.key.starts_with("Light") { "Shield, Light" } else { "Shield, Heavy" };
+        bash = weapon_tables::WeaponTableEntry { proficiency: Some(weapon_tables::WeaponProficiency::Martial), proficiency_name: Some(name), ..*weapon };
+        &bash
+    } else {
+        weapon
+    };
     let grants = crate::rules_core::feat_effects::weapon_proficiency_grants_from_feats(
         &effective_character_feats(input),
         &input.chosen.selected_choices,
@@ -2931,7 +2947,9 @@ pub(super) fn ground_per_weapon_combat_totals(
         &input.chosen.selected_choices,
     );
 
+    // One line per copy in hand; a kind's n-th further copy is `<slug>.<n>`.
     let mut grounded: Vec<&str> = Vec::new();
+    let worn_terms = feat_skill_bonus_sheet_rules::worn_item_attack_terms(input);
 
     for selection in &input.chosen.equipment_selections {
         if selection.active_state != ActiveState::EquippedActive {
@@ -2940,12 +2958,10 @@ pub(super) fn ground_per_weapon_combat_totals(
         let Some(weapon) = equipped_weapon_stat_block(&selection.item_id) else {
             continue;
         };
-        if grounded.contains(&weapon.key) {
-            continue;
-        }
+        let nth = grounded.iter().filter(|key| **key == weapon.key).count();
         grounded.push(weapon.key);
 
-        let slug = normalize_weapon_identity(weapon.key);
+        let slug = crate::rules_core::damage_total::weapon_copy_line(&normalize_weapon_identity(weapon.key), nth);
         let names_this_weapon =
             |name: &str| normalize_weapon_identity(name) == normalize_weapon_identity(weapon.key);
 
@@ -2953,9 +2969,10 @@ pub(super) fn ground_per_weapon_combat_totals(
         // feats, each counted exactly once. The producer has already summed
         // Greater onto base, so this reads one resolved bonus per weapon
         // rather than adding two facts together here.
+        // Weapon Focus names a weapon as a proficiency does: the longbow's covers the composite longbow.
         let focus_bonus = focus_facts
             .iter()
-            .find(|fact| names_this_weapon(&fact.weapon_name))
+            .find(|fact| names_this_weapon(&fact.weapon_name) || weapon.proficiency_name.is_some_and(|named| names_the_same_weapon(named, &fact.weapon_name)))
             .map_or(0, |fact| fact.attack_bonus);
 
         // Weapon Finesse (combat feat-effects slice, 2026-07-29). Corpus
@@ -2997,11 +3014,18 @@ pub(super) fn ground_per_weapon_combat_totals(
             Some(weapon.key),
             &selection.applied_modifiers,
         );
-        let training_term = if swashbuckler_training == 0 {
+        let mut training_term = if swashbuckler_training == 0 {
             String::new()
         } else {
             format!(" + Swashbuckler Weapon Training ({swashbuckler_training:+})")
         };
+        // Fighter Weapon Training on its group, the corpus line's term: the training less the
+        // swashbuckler half it also holds, which `swashbuckler_training` reads with this copy's modifiers.
+        let fighter_training = weapon_training_bonus_for(input, weapon, supported_fighter_level(input).unwrap_or(1))
+            - crate::rules_core::damage_total::swashbuckler_weapon_training_attack(input, weapon.key, Some(weapon.key), &[]);
+        if fighter_training != 0 {
+            training_term.push_str(&format!(" + Fighter Weapon Training ({fighter_training:+})"));
+        }
         let finesse_detail = if !weapon.is_melee {
             format!(" Dexterity ({dexterity_modifier:+}) governs a weapon used at range.")
         } else if !has_weapon_finesse {
@@ -3068,12 +3092,20 @@ pub(super) fn ground_per_weapon_combat_totals(
         };
         let proficiency_detail = format!("{proficiency_detail}{}", full_verdict.printed_detail());
 
+        // What worn items add to every ranged attack, and to attacks with this weapon by name.
+        let (ranged_bonus, worn_words) = worn_terms.for_weapon(&[weapon.key, weapon.proficiency_name.unwrap_or_default()], !weapon.is_melee);
+        if ranged_bonus != 0 {
+            let on = if weapon.is_melee { "attacks with it" } else { "ranged attacks" };
+            training_term.push_str(&format!(" + worn items on {on} ({ranged_bonus:+}: {worn_words})"));
+        }
         let attack_total = base_attack_bonus
             + attack_ability_modifier
             + focus_bonus
             + nonproficiency_penalty
             + size_attack_modifier
-            + swashbuckler_training;
+            + swashbuckler_training
+            + fighter_training
+            + ranged_bonus;
         let focus_detail = if focus_bonus == 0 {
             " No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to \
              the attack roll."
@@ -3104,6 +3136,7 @@ pub(super) fn ground_per_weapon_combat_totals(
         let attacks: Vec<i16> = iterative.iter().map(|row| row.value).collect();
         explanations.extend(iterative);
         explanations.extend(crate::rules_core::damage_total::weapon_range_and_firearm_rows(None, &selection.item_id, &slug, &attacks));
+        explanations.extend(crate::rules_core::damage_total::weapon_line_part_rows(&slug, weapon.key, None, false, Some(weapon.critical_multiplier)));
 
         // Damage: the flat feat bonus only. Grounded even at zero, so a
         // weapon with no Specialization reads as an explicit "correctly
@@ -3181,6 +3214,7 @@ pub(super) fn ground_per_weapon_combat_totals(
             None,
             &selection.item_id,
             weapon.key,
+            nth,
             (base_attack_bonus, attack_ability_modifier),
             ability_modifiers,
             explanations,
@@ -3358,7 +3392,11 @@ pub(crate) fn weapon_focus_bonus_for(input: &CharacterInput, weapon_name: &str) 
         &input.chosen.selected_choices,
     );
     let wanted = normalize_weapon_identity(weapon_name);
-    match facts.iter().find(|fact| normalize_weapon_identity(&fact.weapon_name) == wanted) {
+    // The weapon a proficiency names covers its variants: Weapon Focus (Longbow) is on the composite longbow.
+    let proficiency = equipped_weapon_stat_block(weapon_name).and_then(|weapon| weapon.proficiency_name);
+    match facts.iter().find(|fact| {
+        normalize_weapon_identity(&fact.weapon_name) == wanted || proficiency.is_some_and(|named| names_the_same_weapon(named, &fact.weapon_name))
+    }) {
         Some(fact) => fact.attack_bonus,
         None if facts.is_empty()
             && feat_identity::holds(&effective_character_feats(input), WEAPON_FOCUS_FEAT_ID)
@@ -3385,17 +3423,6 @@ pub(crate) fn weapon_training_bonus_for(
     }
 }
 
-/// Strength, or Dexterity through Weapon Finesse, then a census attack rule's higher ability
-/// (`damage_total::ATTACK_ABILITY_RULES`: Swashbuckler Finesse, Dervish Dance ...).
-pub(crate) fn melee_attack_ability_modifier(
-    input: &CharacterInput,
-    weapon: &weapon_tables::WeaponTableEntry,
-    ability_modifiers: &AbilityModifiers,
-) -> i16 {
-    let governing = finesse_attack_ability_modifier(input, weapon, ability_modifiers);
-    with_attack_ability_rule(input, weapon.key, Some(weapon.key), ability_modifiers, governing)
-}
-
 /// A melee weapon's attack ability before the census rules: Strength, or Dexterity through Weapon
 /// Finesse on a finesseable weapon when it is the higher.
 pub(crate) fn finesse_attack_ability_modifier(
@@ -3410,10 +3437,6 @@ pub(crate) fn finesse_attack_ability_modifier(
     } else {
         ability_modifiers.strength
     }
-}
-
-fn with_attack_ability_rule(input: &CharacterInput, item_id: &str, table_key: Option<&str>, modifiers: &AbilityModifiers, governing: i16) -> i16 {
-    crate::rules_core::damage_total::attack_ability_rule(input, item_id, table_key, modifiers, governing).map_or(governing, |(value, _)| value)
 }
 
 /// Record an unmet condition unless the named item has exactly `expected` state.
@@ -4087,11 +4110,53 @@ mod race_weapon_proficiency_tests {
         assert!(row.contains("-4 nonproficiency penalty: nothing this character holds grants"), "{row}");
     }
 
-    /// The same weapon, in hand: Melee moves by exactly the 4.
+    /// A shield bash is a martial weapon (CRB Table 6-4): a Fighter is proficient, a Cleric (simple
+    /// weapons and its deity's) and a Druid (its own list) are not, though both wear shields.
+    #[test]
+    fn a_shield_bash_is_a_martial_weapon() {
+        for shield in ["Light Steel Shield", "Heavy Steel Shield", "Light Wooden Shield", "Heavy Wooden Shield"] {
+            assert_eq!(proficient(&character("race:human", "class:fighter"), shield), Some(true), "fighter {shield}");
+            assert_eq!(proficient(&character("race:human", "class:cleric"), shield), Some(false), "cleric {shield}");
+            assert_eq!(proficient(&character("race:human", "class:druid"), shield), Some(false), "druid {shield}");
+        }
+    }
+
+    /// The same weapon, in hand: its own attack row moves by exactly the 4 (ruling Q-E1.7-1: the
+    /// proficiency term is on the weapon's line, not on the headless melee line).
     #[test]
     fn race_weapon_proficiency_reaches_the_melee_total() {
-        let melee = |input: &CharacterInput| build_pilot_headless_receipt(input).computation.baseline_melee_attack_bonus;
+        let longsword = |input: &CharacterInput| {
+            let id = "combat.weapon_attack_bonus.longsword";
+            let receipt = build_pilot_headless_receipt(input);
+            receipt.computation.explanations.iter().find(|e| e.id == id).map(|e| e.value).unwrap_or_else(|| panic!("no {id} row"))
+        };
         // A Dwarf has no familiarity with a Longsword, and neither race moves Strength or size.
-        assert_eq!(melee(&character("race:elf", "class:wizard")), melee(&character("race:dwarf", "class:wizard")) + 4);
+        assert_eq!(longsword(&character("race:elf", "class:wizard")), longsword(&character("race:dwarf", "class:wizard")) + 4);
+    }
+}
+
+#[cfg(test)]
+mod unholy_resilience_save_tests {
+    use crate::rules_core::character_input::load_character_input_fixture;
+    use crate::rules_core::pilot_compute::compute_pilot_base_chassis;
+
+    fn save(level: u8, charisma: u8, id: &str) -> i16 {
+        let input = load_character_input_fixture(&format!(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:antipaladin:{level}\n\
+             ability=strength:14\nability=dexterity:12\nability=constitution:14\nability=intelligence:10\n\
+             ability=wisdom:10\nability=charisma:{charisma}\n"
+        ))
+        .character_input
+        .expect("the fixture loads");
+        compute_pilot_base_chassis(&input).explanations.iter().find(|row| row.id == id).map(|row| row.value).expect("the save row")
+    }
+
+    /// APG Antipaladin, Unholy Resilience (2nd level): his Charisma bonus on all saving throws.
+    #[test]
+    fn unholy_resilience_adds_the_charisma_bonus_to_every_save() {
+        for id in ["defense.total_save.fortitude", "defense.total_save.reflex", "defense.total_save.will"] {
+            assert_eq!(save(6, 16, id) - save(6, 10, id), 3, "{id}: an Antipaladin 6 with Charisma 16");
+            assert_eq!(save(1, 16, id) - save(1, 10, id), 0, "{id}: not before 2nd level");
+        }
     }
 }

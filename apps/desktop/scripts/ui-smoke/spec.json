@@ -294,6 +294,20 @@
       "notes": "This is the item-8-class check that historically catches the race-select-empty defect (see the harness spec's own precedent): the race select must carry more than zero <option>s, not merely render. Brief 1 F1: the operator saw a stray 'H2' before the title; `headingExact` requires a heading reading exactly 'Create a character' and `forbid: H2` fails on any 'H2' text. Neither sees CSS ::before content (innerText/textContent exclude it), which is where the Ayu Mirage community theme's `h2:before { content: \"H2 \" }` put it; `noHeadingMarkers` reads the computed ::before content (uiProbe headingMarkers) and the theme bridge stylesheet now switches the markers off. The class select now lives in the Levels panel (LevelsPanel.tsx) with aria-label 'Class to add', and the probe names a select by its aria-label before its id, so the row requires 'Class to add' (id character-class) non-empty."
     },
     {
+      "id": "create-character-race-picker-monster-group",
+      "screen": "create",
+      "setup": ["create-character-render"],
+      "steps": [
+        { "op": "click", "target": "Filter races", "by": "label" },
+        { "op": "type", "text": "Couatl" },
+        { "op": "select", "target": "Couatl (", "text": "Couatl (" }
+      ],
+      "marker": "Create a character",
+      "expect": ["Couatl ("],
+      "forbid": ["Character not created"],
+      "notes": "The race picker's Monster group (CreateCharacterForm.tsx: an <optgroup label=\"Monster\"> beside \"Races\", fed by list_race_creation_roster's monster: true rows): typing 'Couatl' into the 'Filter races' search box narrows the select, and the creature race the engine offers (character_hub.rs a_monster_race_holds_its_racial_hit_dice_as_class_levels creates race:couatl) can be picked from it. The select target is an option-text substring, as the select op's own $comment entry describes."
+    },
+    {
       "id": "create-character-fill-and-submit",
       "screen": "create",
       "setup": ["create-character-render"],
@@ -598,8 +612,8 @@
         { "op": "click", "target": "Load\nCharacter" }
       ],
       "marker": "Brother Tomas Vane",
-      "expect": ["Aldric Ironhand", "Fighter 3", "Elowen Ashgrave", "Wizard 5", "Brother Tomas Vane", "Cleric 3"],
-      "notes": "A fresh install's Load screen lists ALL THREE starter seeds -- Aldric Ironhand (Human Fighter 3), Elowen Ashgrave (Human Wizard 5) and Brother Tomas Vane (Cleric 3 / Fighter 2). (The row id keeps its historical name.) run.mjs gives every run a fresh isolated app-data root (F6d), so the app seeds all three on its first launch; no setup row is needed and nothing is created, so the row's cleanup deletes nothing. The seeds come from character_hub.rs seed_default_characters_at, built through compose_character_input (the create path)."
+      "expect": ["Aldric Ironhand", "Fighter 3", "Elowen Ashgrave", "Wizard 5", "Brother Tomas Vane", "Cleric 3", "Drizzt Do'Urden", "Fighter 10 / Barbarian 1 / Ranger 5"],
+      "notes": "A fresh install's Load screen lists EVERY Pathfinder starter seed -- Aldric Ironhand (Human Fighter 3), Elowen Ashgrave (Human Wizard 5), Brother Tomas Vane (Cleric 3 / Fighter 2) and Drizzt Do'Urden (Drow Fighter 10 / Barbarian 1 / Ranger 5, the imported starter). (The row id keeps its historical name.) run.mjs gives every run a fresh isolated app-data root (F6d), so the app seeds all four on its first launch; no setup row is needed and nothing is created, so the row's cleanup deletes nothing. The seeds come from character_hub.rs seed_default_characters_at, built through compose_character_input (the create path); the imported one through import_pcg_json (the PCGen import's path)."
     },
     {
       "id": "load-restore-starter-characters",
@@ -611,7 +625,7 @@
       ],
       "marker": "All starter characters are already here.",
       "expect": ["Restore starter characters", "All starter characters are already here."],
-      "notes": "The Load screen's 'Restore starter characters' button. On a fresh isolated app-data root all three seeds are present (see load-seed-list-both), so clicking it restores nothing and the status line reads 'All starter characters are already here.' The restore-after-delete path is pinned by the Rust starter_seed_tests, not by this row; this row proves the button is on the real screen and wired to the restore_starter_characters command."
+      "notes": "The Load screen's 'Restore starter characters' button. On a fresh isolated app-data root every seed is present (see load-seed-list-both), so clicking it restores nothing and the status line reads 'All starter characters are already here.' The restore-after-delete path is pinned by the Rust starter_seed_tests, not by this row; this row proves the button is on the real screen and wired to the restore_starter_characters command."
     },
     {
       "id": "load-character-delete-clone",
@@ -975,17 +989,20 @@
       ],
       "marker": "Level up",
       "expect": [
-        "Cannot be taken (10)",
-        "Ulfen Guard — save progression in the source data matches no PF1 form",
-        "Evangelist — save progression in the source data matches no PF1 form",
-        "Unchained Rogue — no source states this class's save progressions",
         "requires Longbow chosen for Weapon Focus",
         "Arcane Archer 1 (new class) — character level 7"
+      ],
+      "forbid": [
+        "Cannot be taken (",
+        "Sentinel — save progression in the source data matches no PF1 form",
+        "Ulfen Guard — save progression in the source data matches no PF1 form",
+        "Evangelist — save progression in the source data matches no PF1 form",
+        "Unchained Rogue — no source states this class's save progressions"
       ],
       "allowGlobalForbid": [
         "failure"
       ],
-      "notes": "Same Human Fighter 6 build as level-up-fighter6-into-arcane-archer under its own name ('F6 Smoke Hotel'). Opens Level Up, whose 'Cannot be taken (10)' block lists the options the engine refuses (list_level_up_class_options' blocker: the six FS-15 prestige classes, multiclass.save_shape.unrecognized, and the four Unchained base classes, multiclass.save_shape.unknown), then picks Arcane Archer. The first live run (2026-09-27) had the list in a collapsed <details> whose <summary> the probe could not click; the list now always prints. Asserts two of the refused lines with their plain reasons and that Arcane Archer's entry requirement prints the Weapon Focus choice by its labels ('requires Longbow chosen for Weapon Focus'), never the raw id ('core rulebook:feat:weapon focus') it printed before F6c. Expected strings are the ones f4c-level-up-fighter6-wire.json serves for Human Fighter 6. The Create form's Level select (target '12345678910') is gone; levels are added one at a time with the Levels panel's 'Add level' button for the selected class, so the row clicks it six times for Fighter 6. The row waits 3s after picking Arcane Archer so the dialog's engine plan settles before the snapshot (the row passed or failed by timing), and allows the global forbid 'failure' because that settled list prints the feat Deny the Reaper's prerequisite rule text '... such as from bleeding, failure to stabilize, or ongoing poison damage ...' (2026-11-07: the sole source of that string on this screen)."
+      "notes": "Same Human Fighter 6 build as level-up-fighter6-into-arcane-archer under its own name ('F6 Smoke Hotel'). Opens Level Up, whose 'Cannot be taken (N)' block would list any option the engine refuses (list_level_up_class_options' blocker). Since the every-class-mix change (2026-12-07, Sentinel's Fortitude by the operator's ruling Q-6 of 2026-12-09) no option is refused: the six FS-15 prestige classes fold their declared saves and the four Unchained base classes their own rows' saves, so the 'Cannot be taken (' block and their refusal lines are forbidden. Then picks Arcane Archer. The first live run (2026-09-27) had the list in a collapsed <details> whose <summary> the probe could not click; the list now always prints. Asserts that Arcane Archer's entry requirement prints the Weapon Focus choice by its labels ('requires Longbow chosen for Weapon Focus'), never the raw id ('core rulebook:feat:weapon focus') it printed before F6c. Expected strings are the ones f4c-level-up-fighter6-wire.json serves for Human Fighter 6. The Create form's Level select (target '12345678910') is gone; levels are added one at a time with the Levels panel's 'Add level' button for the selected class, so the row clicks it six times for Fighter 6. The row waits 3s after picking Arcane Archer so the dialog's engine plan settles before the snapshot (the row passed or failed by timing), and allows the global forbid 'failure' because that settled list prints the feat Deny the Reaper's prerequisite rule text '... such as from bleeding, failure to stabilize, or ongoing poison damage ...' (2026-11-07: the sole source of that string on this screen)."
     },
     {
       "id": "sheet-action-skill-allocation-dialog",
@@ -997,7 +1014,7 @@
       ],
       "marker": "Manage skill allocation",
       "expect": ["Manage skill allocation"],
-      "notes": "SkillAllocationDialog (role=dialog, aria-label + h2 both 'Manage skill allocation'; portals to document.body) opened via SkillsBox's own button of the same name."
+      "notes": "SkillAllocationDialog (role=dialog, aria-label + h2 both 'Manage skill allocation'; portals to document.body) opened via SkillsBox's own button of the same name. Craft, Perform and Profession are one skill per specialty: their family rows take no rank (the + is disabled) and carry a select 'Add a <family> specialty' listing the Core Rulebook specialties (list_reference_library_catalog); a picked specialty is a row of its own under its family."
     },
     {
       "id": "sheet-action-money-adjust",
@@ -6332,6 +6349,37 @@
     {"id": "sf-skill-ranks-creation", "screen": "create", "steps": [{"op": "click", "target": "Starfinder 1e"}, {"op": "click", "target": "New\nCharacter"}, {"op": "click", "target": "sf-character-name"}, {"op": "type", "text": "SF Ranks Soldier"}, {"op": "select", "target": "— choose a race —", "text": "core:race:human"}, {"op": "select", "target": "— choose a theme —", "text": "core:ability:mercenary"}, {"op": "select", "target": "— choose a class —", "text": "core:class:soldier"}, {"op": "wait", "ms": 1000}, {"op": "select", "target": "— choose the key ability —", "text": "STR"}, {"op": "wait", "ms": 1000}, {"op": "select", "target": "— choose: +2 Racial Stat Bonus —", "text": "STR"}, {"op": "click", "target": "+1 Str"}, {"op": "click", "target": "+1 Str"}, {"op": "click", "target": "+1 Str"}, {"op": "click", "target": "+1 Dex"}, {"op": "click", "target": "+1 Dex"}, {"op": "click", "target": "+1 Dex"}, {"op": "click", "target": "+1 Dex"}, {"op": "click", "target": "+1 Con"}, {"op": "click", "target": "+1 Con"}, {"op": "click", "target": "+1 Int"}, {"op": "wait", "ms": 1500}, {"op": "click", "target": "Acrobatics ranks", "by": "label"}, {"op": "type", "text": "1"}, {"op": "wait", "ms": 1500}, {"op": "click", "target": "Create character"}, {"op": "wait", "ms": 3000}, {"op": "scroll", "ticks": 40, "direction": "up"}, {"op": "key", "key": "Shift"}], "marker": "SF Ranks Soldier is ready", "expect": ["Your character was computed and saved.", "Skill ranks (1st level)", "Ranks in one skill: at most the character level, 1"], "forbid": ["Character not created", "ranks at character level"], "notes": "Starfinder skill ranks asked at creation (operator ruling 2026-12-06, 'Creation + sheet'): create-starfinder-soldier's steps under the name 'SF Ranks Soldier', with one rank typed into Acrobatics in the form's 'Skill ranks (1st level)' step (StarfinderSkillRanksTable: the engine's rows, the class's printed 'Skill ranks per level' line and the per-skill maximum beside them). create_starfinder_character saves the rank through the creation request's choices.skillRanks; a rank over the maximum would be refused by name ('ranks at character level ...'), so that text is forbidden."},
     {"id": "sf-skill-ranks-sheet", "screen": "sheet", "setup": ["sf-skill-ranks-creation"], "steps": [{"op": "click", "target": "Back"}, {"op": "click", "target": "Load\nCharacter"}, {"op": "click", "target": "SF Ranks Soldier"}, {"op": "click", "target": "Load"}, {"op": "wait", "ms": 2500}, {"op": "click", "target": "Skill ranks"}, {"op": "wait", "ms": 2500}, {"op": "click", "target": "Athletics ranks", "by": "label"}, {"op": "type", "text": "1"}, {"op": "wait", "ms": 2000}, {"op": "click", "target": "Save skill ranks"}, {"op": "wait", "ms": 3000}], "marker": "Saved skill ranks.", "expect": ["Saved skill ranks.", "Kinetic Armor Class (KAC)"], "forbid": ["ranks at character level", "not a Starfinder skill"], "notes": "The sheet edits ranks at any time: the setup creates 'SF Ranks Soldier' with one Acrobatics rank (sf-skill-ranks-creation), this row loads it, opens the sheet's 'Skill ranks' dialog (StarfinderSkillRanksDialog.tsx, preview_starfinder_choices' skills rows), types one rank into Athletics and saves through save_starfinder_choices (the choices path's skillRanks; the backend refuses ranks in one skill above the character level with the level-up's REFUSED_SKILL_RANKS). The sheet re-reads the character and prints 'Saved skill ranks.'. landing-select-pathfinder restores the Pathfinder selection."},
     {"id": "sheet-print-cyberpunk-save-pdf", "screen": "sheet", "steps": [{"op": "click", "target": "Cyberpunk Red"}, {"op": "click", "target": "Load\nCharacter"}, {"op": "wait", "ms": 1500}, {"op": "click", "target": "Jax Moreno"}, {"op": "click", "target": "Load"}, {"op": "wait", "ms": 7000}, {"op": "click", "target": "Print"}, {"op": "wait", "ms": 500}, {"op": "click", "target": "Save PDF"}, {"op": "nativeFile", "text": "/tmp/codex-ui-smoke-print-jax.pdf"}, {"op": "wait", "ms": 6000}], "marker": "Saved /tmp/codex-ui-smoke-print-jax.pdf (", "expect": ["Print Jax Moreno", "Saved /tmp/codex-ui-smoke-print-jax.pdf (", "bytes) and opened it."], "forbid": ["could not be opened"], "notes": "The Cyberpunk RED sheet's Print button opens the dialog and Save PDF writes the sheet through the real save dialog and save_sheet_pdf."},
+    {
+      "id": "import-errors-section",
+      "screen": "load",
+      "sidecar": true,
+      "steps": [
+        { "op": "click", "target": "Load\nCharacter" },
+        { "op": "click", "target": "Import" },
+        { "op": "click", "target": "PCGen file" },
+        { "op": "nativeFile", "text": "apps/desktop/scripts/ui-smoke/fixtures/import_one_error.pcg" },
+        { "op": "wait", "ms": 30000 }
+      ],
+      "marker": "with 1 error (see Import Errors in its notes)",
+      "expect": ["Imported \"Smoke One Error\" with 1 error (see Import Errors in its notes).", "Import report: import_one_error.pcg", "Import Errors", "spell Wish:", "Send a report of what the import left out?"],
+      "allowGlobalForbid": ["failure"],
+      "notes": "A PCGen file whose one spell (Wish on a Skald) the engine refuses imports and saves, and the screen says so: the status line counts the one error, the report lists it under Import Errors, and the report prompt shows the text a report would send. The fixture is committed beside the spec, outside tests/fixtures/pcg_characters (that folder is the comparison's set)."
+    },
+    {
+      "id": "import-report-decline",
+      "screen": "load",
+      "sidecar": true,
+      "setup": ["import-errors-section"],
+      "steps": [
+        { "op": "click", "target": "No" },
+        { "op": "wait", "ms": 1000 }
+      ],
+      "marker": "with 1 error (see Import Errors in its notes)",
+      "expect": ["Imported \"Smoke One Error\" with 1 error (see Import Errors in its notes)."],
+      "forbid": ["Send a report of what the import left out?", "Yes, send it"],
+      "allowGlobalForbid": ["failure"],
+      "notes": "Declining the report prompt closes it and sends nothing: the No step fails the row when no prompt is shown, and neither the question nor the send outcome is on the screen afterwards."
+    },
     {"id": "sheet-print-restore-pathfinder", "screen": "landing", "steps": [{"op": "click", "target": "Pathfinder 1e"}], "marker": "Pathfinder 1e", "expect": ["Pathfinder 1e", "Starfinder 1e"], "notes": "The Starfinder and Cyberpunk print rows leave their rule set selected; this restores Pathfinder for any row after them."},
     {"id": "sheet-print-sections-spellbook-only", "screen": "sheet", "steps": [{"op": "click", "target": "Load\nCharacter"}, {"op": "click", "target": "Elowen Ashgrave"}, {"op": "click", "target": "Load"}, {"op": "wait", "ms": 7000}, {"op": "wait", "ms": 15000}, {"op": "click", "target": "☰ Menu"}, {"op": "click", "target": "Print"}, {"op": "wait", "ms": 3000}, {"op": "click", "target": "Print Primary (page 1)"}, {"op": "click", "target": "Print Abilities and Feats"}, {"op": "click", "target": "Print Inventory"}, {"op": "click", "target": "Print Spellbook"}, {"op": "click", "target": "Save PDF"}, {"op": "nativeFile", "text": "/tmp/codex-ui-smoke-print-elowen-spellbook.pdf"}, {"op": "wait", "ms": 20000}], "marker": "Saved /tmp/codex-ui-smoke-print-elowen-spellbook.pdf (", "expect": ["Prints: Spellbook.", "Saved /tmp/codex-ui-smoke-print-elowen-spellbook.pdf (", "bytes) and opened it."], "forbid": ["could not be opened", "Tauri runtime not available", "print.no_sections"], "notes": "Elowen unticks the three first-time boxes and ticks Spellbook alone; Save PDF writes the spellbook-only sheet through the real save dialog and save_sheet_pdf. The wait is 20 s, not 6: every spell's full text renders slower than the basic sheet in the debug build (the first run's PDF landed just after a 6 s wait). Waits 15 s before opening Print so the app has finished the previous row's PDF render; a busy app closes the save dialog after the harness's 3 s window."},
     {"id": "sheet-weapons-rifle-attacks-and-range-bands", "screen": "sheet", "setup": ["create-character-render"], "steps": [{"op": "click", "target": "character-name"}, {"op": "type", "text": "Rifle Smoke Kilo"}, {"op": "click", "target": "player-name"}, {"op": "type", "text": "UI Smoke Harness"}, {"op": "select", "target": "Human (CRB)", "text": "Human (CRB)"}, {"op": "select", "target": "Fighter", "text": "class:fighter"}, {"op": "click", "target": "Add level"}, {"op": "click", "target": "Add level"}, {"op": "click", "target": "Add level"}, {"op": "click", "target": "Add level"}, {"op": "click", "target": "Add level"}, {"op": "click", "target": "Add level"}, {"op": "click", "target": "Add level"}, {"op": "click", "target": "Add level"}, {"op": "click", "target": "Add level"}, {"op": "click", "target": "Add level"}, {"op": "click", "target": "Add level"}, {"op": "click", "target": "Create character"}, {"op": "wait", "ms": 3000}, {"op": "scroll", "ticks": 40, "direction": "up"}, {"op": "key", "key": "Shift"}, {"op": "click", "target": "Back"}, {"op": "click", "target": "Load\nCharacter"}, {"op": "click", "target": "Rifle Smoke Kilo"}, {"op": "click", "target": "Load"}, {"op": "wait", "ms": 7000}, {"op": "click", "target": "Weapons"}, {"op": "click", "target": "Market"}, {"op": "click", "target": "Cashless"}, {"op": "click", "target": "Search the market"}, {"op": "type", "text": "Rifle (Pepperbox)"}, {"op": "click", "target": "Rifle (Pepperbox)"}, {"op": "click", "target": "Buy"}, {"op": "wait", "ms": 6000}, {"op": "key", "key": "Escape"}, {"op": "wait", "ms": 1500}], "marker": "Misfire 1-2 · Capacity 4", "expect": ["Rifle (Pepperbox)", "Full attack: +9/+4/-1", "Band 2 (81-160 ft.): +7/+2/-3", "Band 1 (up to 80 ft.): +9/+4/-1 vs touch AC", "80 ft.", "Misfire 1-2 · Capacity 4"], "allowGlobalForbid": ["failure"], "notes": "The Weapons tab reads each weapon's engine rows: a Human Fighter 11 (base attack +11, three attacks) buys a Rifle (Pepperbox) Cashless; it lands Carried, and its row prints the full attack from combat.weapon_iterative_attack.<weapon>.<n>, the band table from combat.weapon_range_band.<weapon>.<n> (band 2 is 81-160 ft.), and the firearm line from combat.weapon_misfire / combat.weapon_capacity. No number is computed in TypeScript. Its first run (2026-12-05) read the rifle at +9 (ranged +13, -4 an exotic weapon the fighter is not proficient with): +9/+4/-1, band 2 +7/+2/-3."}

@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This spell increases your base land speed by 30 feet.",
     "key": "Wand of Expeditious Retreat",
-    "name": "Wand",
+    "name": "Wand of Expeditious Retreat",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

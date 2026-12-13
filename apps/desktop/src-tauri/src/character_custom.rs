@@ -623,7 +623,11 @@ impl WornItemBonuses {
         targets.dedup();
         for target in targets {
             let sources = self.sources(target);
-            if let Some(skill) = target.strip_prefix("skill:").filter(|skill| !skill_has_a_sheet_row(skill)) {
+            // Untrained Perform (Craft, Profession) is the family's one row.
+            let skill = target.strip_prefix("skill:").map(|skill| {
+                skill.strip_suffix("_untrained").filter(|family| SHEET_FAMILY_SKILLS.contains(family)).unwrap_or(skill)
+            });
+            if let Some(skill) = skill.filter(|skill| !skill_has_a_sheet_row(skill)) {
                 // `Perform` is one row, and a bonus on one Perform is on no other: the number prints
                 // under the panel with its subtype, where the panel prints what no row adds.
                 for bonus in self.0.iter().filter(|bonus| bonus.target == target) {
@@ -634,7 +638,7 @@ impl WornItemBonuses {
                         reason: "no row of its own on the sheet".to_owned(),
                     });
                 }
-            } else if let Some(skill) = target.strip_prefix("skill:") {
+            } else if let Some(skill) = skill {
                 let id = format!("skill.trait_modifier.{skill}");
                 match sheet.explanations.iter_mut().find(|row| row.id == id) {
                     Some(row) => {
@@ -1136,12 +1140,17 @@ pub(crate) mod tests {
     use super::*;
     use crate::character_hub::{load_saved_character_at_root, seed_default_characters_at};
 
-    /// The AC row, the printed AC and the seven parts, after asserting `10 + Σ parts` is both.
+    /// The AC row, the printed AC and the parts, after asserting `10 + Σ parts` is both. The base
+    /// row is the 10 itself, not a part.
     fn armor_class_parts_custom_hold(case: &str, sheet: &LoadSavedCharacterResponse) -> (i16, Vec<(String, i16)>) {
         let row = sheet.explanations.iter().find(|row| row.id == "defense.baseline_armor_class").expect("the AC row").value;
         let printed = sheet.snapshot.as_ref().expect("a snapshot").baseline_armor_class;
-        let parts: Vec<(String, i16)> =
-            sheet.explanations.iter().filter(|row| row.id.starts_with("defense.armor_class.")).map(|row| (row.id.clone(), row.value)).collect();
+        let parts: Vec<(String, i16)> = sheet
+            .explanations
+            .iter()
+            .filter(|row| row.id.starts_with("defense.armor_class.") && row.id != codex::rules_core::pilot_compute::ARMOR_CLASS_BASE_ROW_ID)
+            .map(|row| (row.id.clone(), row.value))
+            .collect();
         let total = 10 + parts.iter().map(|(_, value)| value).sum::<i16>();
         assert_eq!((row, total), (printed, printed), "{case}: the AC row and 10 + {parts:?} are the printed AC");
         (printed, parts)

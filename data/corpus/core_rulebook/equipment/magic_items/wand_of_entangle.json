@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This spell causes tall grass, weeds, and other plants to wrap around foes in the area of effect or those that enter the area.",
     "key": "Wand of Entangle",
-    "name": "Wand",
+    "name": "Wand of Entangle",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

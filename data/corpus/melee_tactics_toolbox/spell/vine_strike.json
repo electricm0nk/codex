@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:20:42Z",
+  "data": {
+    "key": "Vine Strike",
+    "school": "Conjuration",
+    "level": 2,
+    "description": "Bristles burst from your body, lodging in your opponent and blossoming into entangling vines as you pummel your target. While this spell is in effect, your natural attacks and unarmed attacks deal an additional 1d6 points of damage, and any creature hit by your natural or unarmed strike must succeed at a Reflex save or be entangled for the duration of the spell. A creature entangled by this spell can spend a standard action to remove the vines but can be entangled again by further unarmed strikes."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_spells.lst",
+    "sha256": "6b7a70b715e3baa2291b02d8403a731b0c8b8ee4413b56e04fb0f5b98a23e9de",
+    "line": 21,
+    "record_key": "Vine Strike"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

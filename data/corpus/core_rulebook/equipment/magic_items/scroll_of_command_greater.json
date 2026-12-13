@@ -5,7 +5,7 @@
     "cost_gp": 1125.0,
     "description": "As command, but affects one subject/level.",
     "key": "Scroll of Command (Greater)",
-    "name": "Scroll",
+    "name": "Scroll of Greater Command",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

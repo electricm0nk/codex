@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to electricity, as though using the Elemental Spell (electricity) feat.",
     "key": "Rod (Elemental Electricity/Lesser)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Elemental Electricity/Lesser)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

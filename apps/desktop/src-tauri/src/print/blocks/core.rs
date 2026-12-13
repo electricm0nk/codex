@@ -67,17 +67,36 @@ pub fn character_details(sources: &SheetSources) -> SheetBlock {
 
 /// The Details panel's Size and Vision: the race roster's (`list_race_creation_roster`, what
 /// `deriveRaceTraits` reads), `Unknown` for a race it does not hold, and an alternate racial trait's
-/// senses row where the engine computed one (Minesight), as the screen shows them.
+/// senses row where the engine computed one (Minesight), else every sense the engine states
+/// (`senses.<sense>`: the race's, a worn item's, a class's), as the screen shows them.
 fn size_and_vision(sources: &SheetSources) -> (String, String) {
     const UNKNOWN: &str = "Unknown";
     let roster = crate::character_hub::list_race_creation_roster();
     let race = roster.races.iter().find(|race| race.race_id == sources.loaded.summary.race_id);
     let size = race.map_or_else(|| UNKNOWN.to_owned(), |race| race.size.clone());
+    let senses: Vec<String> = sources
+        .loaded
+        .explanations
+        .iter()
+        .filter_map(|row| row.id.strip_prefix("senses.").map(|sense| sense_text(sense, row.value)))
+        .collect();
     let vision = match sources.explanation("race.dwarf.alternate_trait.minesight.senses") {
         Some(row) => format!("Darkvision {} ft.", row.value),
+        None if !senses.is_empty() => senses.join(", "),
         None => race.map_or_else(|| UNKNOWN.to_owned(), |race| race.vision.clone()),
     };
     (size, vision)
+}
+
+/// `darkvision` 60 reads `Darkvision 60 ft.`; a sense with no range (value 1) reads its name
+/// (`grantedLinesModel.ts`'s `senseText`, the screen's words).
+fn sense_text(sense: &str, range: i16) -> String {
+    let name = match sense {
+        "low_light_vision" => "Low-Light Vision".to_owned(),
+        "see_in_darkness" => "See in Darkness".to_owned(),
+        other => other.split('_').filter(|word| !word.is_empty()).map(|word| word[..1].to_uppercase() + &word[1..]).collect::<Vec<_>>().join(" "),
+    };
+    if range > 1 { format!("{name} {range} ft.") } else { name }
 }
 
 /// A cell the player fills in at the table: printed as an empty ruled box.
@@ -88,6 +107,13 @@ fn write_in() -> String {
 /// `value` with its sign, or the dash for a value the engine does not hold.
 fn with_sign(value: Option<i16>) -> String {
     value.map_or_else(|| NO_VALUE.to_owned(), signed)
+}
+
+/// The whole attack line (`+13/+8/+3`): `first`, then each further attack the engine states
+/// (`combat.baseline_<kind>_iterative_attack.<n>`, n from 2), each signed, joined by `/`.
+fn attack_line(sources: &SheetSources, kind: &str, first: Option<i16>) -> String {
+    let further = (2..).map_while(|n| row_value(sources, &format!("combat.baseline_{kind}_iterative_attack.{n}")));
+    std::iter::once(with_sign(first)).chain(further.map(signed)).collect::<Vec<_>>().join("/")
 }
 
 /// `value` as it is, or the dash.
@@ -158,8 +184,8 @@ fn load_name(level: &str) -> String {
     }
 }
 
-/// The screen's Armor Class box (`armorClass`): AC, Touch and Flat-Footed, then the AC's seven
-/// parts (SD-40 E2.12, `decisions.md §23.1` item 4), each the engine's `defense.armor_class.<part>`
+/// The screen's Armor Class box (`armorClass`): AC, Touch and Flat-Footed, then the AC's eight
+/// parts (Dodge last) (SD-40 E2.12, `decisions.md §23.1` item 4), each the engine's `defense.armor_class.<part>`
 /// row (E2.7) with that row behind it: signed, `0` where the engine states 0, blank where it states
 /// no part (never worked out here, NR-2).
 pub fn armor_class(sources: &SheetSources) -> SheetBlock {
@@ -169,7 +195,7 @@ pub fn armor_class(sources: &SheetSources) -> SheetBlock {
         line(sources, "Touch", vec![plain(row_value(sources, "defense.touch_armor_class"))], "defense.touch_armor_class"),
         line(sources, "Flat-Footed", vec![plain(row_value(sources, "defense.flat_footed_armor_class"))], "defense.flat_footed_armor_class"),
     ];
-    let labels = ["Armor", "Shield", "Dex", "Size", "Natural", "Deflection", "Misc"];
+    let labels = ["Armor", "Shield", "Dex", "Size", "Natural", "Deflection", "Misc", "Dodge"];
     rows.extend(labels.into_iter().zip(ArmorClassPart::ALL).map(|(label, part)| {
         let value = row_value(sources, part.id()).map_or_else(write_in, |v| if v == 0 { v.to_string() } else { signed(v) });
         line(sources, label, vec![value], part.id())
@@ -311,8 +337,8 @@ pub fn attack(sources: &SheetSources) -> SheetBlock {
         "Attack",
         vec![
             line(sources, "Base Attack Bonus", vec![with_sign(snapshot.map(|s| s.base_attack_bonus))], "class_chassis.base_attack_bonus"),
-            line(sources, "Melee", vec![with_sign(snapshot.map(|s| s.baseline_melee_attack_bonus))], "combat.baseline_melee_attack_bonus"),
-            line(sources, "Ranged", vec![with_sign(row_value(sources, "combat.baseline_ranged_attack_bonus"))], "combat.baseline_ranged_attack_bonus"),
+            line(sources, "Melee", vec![attack_line(sources, "melee", snapshot.map(|s| s.baseline_melee_attack_bonus))], "combat.baseline_melee_attack_bonus"),
+            line(sources, "Ranged", vec![attack_line(sources, "ranged", row_value(sources, "combat.baseline_ranged_attack_bonus"))], "combat.baseline_ranged_attack_bonus"),
             line(sources, "CMB", vec![with_sign(row_value(sources, "combat.combat_maneuver_bonus"))], "combat.combat_maneuver_bonus"),
             line(sources, "CMD", vec![plain(row_value(sources, "defense.combat_maneuver_defense"))], "defense.combat_maneuver_defense"),
         ],

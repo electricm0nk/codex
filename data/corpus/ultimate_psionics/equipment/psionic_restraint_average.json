@@ -5,7 +5,7 @@
     "cost_gp": 6000.0,
     "description": "Wearer can use at most 3PP/round",
     "key": "Psionic Restraint (Average)",
-    "name": "Psionic Restraint, [NAME]",
+    "name": "Psionic Restraint (Average)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

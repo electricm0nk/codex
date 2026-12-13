@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Castellan ~ Castle Lore",
+    "name": "Castle Lore",
+    "class": "Cavalier",
+    "description": "The castellan gains a +%1 bonus on initiative checks and Knowledge (engineering), Knowledge (local), Knowledge (nobility), Perception, and Stealth checks when he is in urban terrain, including fortifications. A castellan in an urban environment can always act in a surprise round, though he remains flat-footed until he acts.|floor((CavalierLVL+2)/5)*2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Castellan ~ Castle Lore"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.ArchetypeAbility.SpecialQuality.CavalierCavaliersCharge"
+      },
+      {
+        "key": "DESC",
+        "value": "The castellan gains a +%1 bonus on initiative checks and Knowledge (engineering), Knowledge (local), Knowledge (nobility), Perception, and Stealth checks when he is in urban terrain, including fortifications. A castellan in an urban environment can always act in a surprise round, though he remains flat-footed until he acts.|floor((CavalierLVL+2)/5)*2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 29,
+    "record_key": "Castellan ~ Castle Lore"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

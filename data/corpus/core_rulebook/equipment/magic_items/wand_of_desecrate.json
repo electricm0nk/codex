@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "Fills area with negative energy, making undead stronger.",
     "key": "Wand of Desecrate",
-    "name": "Wand",
+    "name": "Wand of Desecrate",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

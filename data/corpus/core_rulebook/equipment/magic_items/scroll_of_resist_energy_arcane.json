@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Ignores first 10 (or more) points of damage per attack from specified energy type.",
     "key": "Scroll of Resist Energy (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Resist Energy (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

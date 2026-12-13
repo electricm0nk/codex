@@ -349,10 +349,9 @@ fn pcg_import_fixtures_paladin_reads_what_the_file_says() {
     assert_eq!(file.bio.deity, "Abadar");
     assert_eq!(file.bio.player_name, "James");
     assert_eq!(file.bio.sex, "Male");
-    let languages = file.custom.feats.iter().find(|record| record.name == "Languages").expect("languages");
-    assert_eq!(languages.description, "Varisian, Common");
-    let biography = file.custom.feats.iter().find(|record| record.name == "Biography").expect("biography");
-    assert!(biography.description.starts_with("The Syrkov family"));
+    assert_eq!(file.bio.languages, ["Varisian", "Common"]);
+    assert!(file.bio.biography.starts_with("The Syrkov family"), "{}", file.bio.biography);
+    assert!(!file.custom.feats.iter().any(|record| record.name == "Languages" || record.name == "Biography"), "{:?}", file.custom.feats);
 
     // In no line of the file, and each one says so.
     let added: Vec<&str> = file.report.lines.iter().filter(|line| line.outcome == Outcome::Added).map(|line| line.to.as_str()).collect();
@@ -379,6 +378,35 @@ fn pcg_import_fixtures_cleric_hit_points_and_favored_class_bonus() {
     assert!(!file.custom.feats.iter().any(|record| record.name.contains("Bonus Hit Point") || record.name.contains("Bonus Skill Point")), "{:?}", file.custom.feats);
     assert!(!chosen.selected_feats.iter().any(|feat| feat.contains("weapon_focus") || feat == "Weapon Focus"), "{:?}", chosen.selected_feats);
     assert_eq!(engine_verdict(&character_input(&file)), Ok(()), "a character without Weapon Focus computes");
+}
+
+/// `pf_Cleric.pcg`'s two `DOMAIN` lines (Glory, Sun; `SOURCE:[TYPE:PCClass|NAME:Cleric|…]`): Glory,
+/// whose powers the engine computes, is the cleric's domain pick in place of the default one. The
+/// engine refuses Sun's powers (`class_feature.cleric.domain_powers.unsupported`), so Sun stays a
+/// custom feat, with a Notes line and a warning, and the character still computes.
+#[test]
+fn pcg_import_fixtures_a_clerics_domain_lines_are_its_domain_picks() {
+    let file = oracle_fixture("pf_Cleric.pcg");
+    let domains: Vec<&str> = file.character_input.chosen.selected_choices.iter().filter(|c| c.choice_set_id == "choice:cleric_domain").map(|c| c.selection_id.as_str()).collect();
+    assert_eq!(domains, ["domain:glory"]);
+    let custom: Vec<&str> = file.custom.feats.iter().map(|record| record.name.as_str()).filter(|name| ["Glory", "Sun"].contains(name)).collect();
+    assert_eq!(custom, ["Sun"]);
+    assert!(file.bio.notes.contains("- Sun (DOMAIN)"), "{}", file.bio.notes);
+    assert!(file.report.warnings.iter().any(|warning| warning.starts_with("Sun: the engine does not compute")), "{:?}", file.report.warnings);
+    assert_eq!(engine_verdict(&character_input(&file)), Ok(()));
+}
+
+/// A domain the package cannot link for the class stays a custom feat with a Notes line, and the
+/// class keeps its default pick.
+#[test]
+fn pcg_import_fixtures_a_domain_with_no_record_stays_a_custom_feat() {
+    let text = "PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Cleric|LEVEL:1\n\
+DOMAIN:Zzinvented|SOURCE:[TYPE:PCClass|NAME:Cleric|LEVEL:1]\n";
+    let file = convert(text, "inline.pcg", catalog()).unwrap();
+    let domains: Vec<&str> = file.character_input.chosen.selected_choices.iter().filter(|c| c.choice_set_id == "choice:cleric_domain").map(|c| c.selection_id.as_str()).collect();
+    assert_eq!(domains, ["domain:good"]);
+    assert!(file.custom.feats.iter().any(|record| record.name == "Zzinvented"), "{:?}", file.custom.feats);
+    assert!(file.bio.notes.contains("- Zzinvented (DOMAIN)"), "{}", file.bio.notes);
 }
 
 /// A larger bonus is several grants of at most 12 (`custom.json`'s limit), and a file that does not
@@ -502,4 +530,258 @@ fn pcg_import_fixtures_a_files_rank_in_climb_intimidate_swim_is_the_row_the_engi
     let mut no_rank = input.clone();
     no_rank.chosen.skill_allocations.retain(|row| row.skill_id != "skill:climb");
     engine_verdict(&no_rank).expect("no rank reads untrained, it does not refuse");
+}
+
+/// The test set's own builds (`tests/fixtures/pcg_characters/<build>/<build>.pcg`).
+fn test_set_build(name: &str) -> ImportFile {
+    converted(&repo_root().join("tests/fixtures/pcg_characters").join(name).join(format!("{name}.pcg")))
+}
+
+fn test_set_builds() -> Vec<String> {
+    let dir = repo_root().join("tests/fixtures/pcg_characters");
+    let mut names: Vec<String> = std::fs::read_dir(&dir)
+        .expect("the test set")
+        .flatten()
+        .filter(|entry| entry.path().is_dir())
+        .filter_map(|entry| entry.file_name().into_string().ok())
+        .filter(|name| dir.join(name).join(format!("{name}.pcg")).is_file())
+        .collect();
+    names.sort();
+    names
+}
+
+const ONE_FIGHTER: &str = "PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Fighter|LEVEL:1\n";
+
+/// PCGen's `EQUIPSET` names a piece by the item's output name (`Headband of Mental Prowess +6 (Wis,
+/// Cha)`), its `EQUIPNAME` line by the key (`... (WIS/CHA) +6`). Both are names of one record, so the
+/// entry places the line, and the piece is worn, not Not Carried.
+#[test]
+fn pcg_import_fixtures_an_equipset_entry_naming_the_items_output_name_places_it() {
+    let text = format!(
+        "{ONE_FIGHTER}CALCEQUIPSET:0.1\nEQUIPSET:Default Set|ID:0.1\nEQUIPSET:Headband|ID:0.1.10|VALUE:Headband of Mental Prowess +6 (Wis, Cha)|QUANTITY:1.0\nEQUIPNAME:Headband of Mental Prowess (WIS/CHA) +6|OUTPUTORDER:1|QUANTITY:1.0\n"
+    );
+    let file = convert(&text, "inline.pcg", catalog()).unwrap();
+    assert!(!file.report.warnings.iter().any(|warning| warning.contains("names no line")), "{:?}", file.report.warnings);
+    let rows: Vec<_> = file.character_input.chosen.equipment_selections.iter().filter(|row| row.item_id.contains("Headband")).collect();
+    assert_eq!(rows.len(), 1, "{rows:?}");
+    assert_eq!(rows[0].active_state, "EquippedActive", "EQUIPSET:Headband");
+}
+
+/// Every entry of every test-set build's worn set places a line: none is read as Not Carried
+/// because its name is the item's other name.
+#[test]
+fn pcg_import_fixtures_every_test_set_equipset_entry_places_a_line() {
+    let unplaced: Vec<String> = test_set_builds()
+        .iter()
+        .flat_map(|name| {
+            test_set_build(name).report.warnings.into_iter().filter(|warning| warning.contains("names no line")).map(move |warning| format!("{name}: {warning}"))
+        })
+        .collect();
+    assert!(unplaced.is_empty(), "{unplaced:#?}");
+}
+
+/// PCGen saves an unchained class as its core class plus a `<Class> ~ Unchained Class` ability
+/// line; Codex holds the unchained class as its own record, so the class, its hit points and the
+/// line all name it, and no custom feat is left for the line.
+#[test]
+fn pcg_import_fixtures_an_unchained_class_line_maps_the_class_to_its_unchained_record() {
+    let text = "PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Monk|LEVEL:2\nCLASSABILITIESLEVEL:Monk=1|HITPOINTS:10\nCLASSABILITIESLEVEL:Monk=2|HITPOINTS:6\nABILITY:Class|TYPE:NORMAL|CATEGORY:Class|KEY:Monk ~ Unchained Class\n";
+    let file = convert(text, "inline.pcg", catalog()).unwrap();
+    let chosen = &file.character_input.chosen;
+    assert_eq!(chosen.class_levels.iter().map(|class| (class.class_id.as_str(), class.level)).collect::<Vec<_>>(), [("class:unchained_monk", 2)]);
+    assert!(!file.custom.feats.iter().any(|record| record.name.contains("Unchained")), "{:?}", file.custom.feats);
+    let hit_points = file.hit_points.as_ref().expect("the file's hit points cover every level");
+    assert!(hit_points.levels.iter().all(|level| level.class_id == "class:unchained_monk"), "{hit_points:?}");
+    assert!(file.report.lines.iter().any(|line| line.key == "ABILITY" && line.to.contains("class:unchained_monk")), "the line is reported as mapped");
+}
+
+/// The four unchained builds of the test set import as their unchained class and compute.
+#[test]
+fn pcg_import_fixtures_the_unchained_builds_compute_as_their_unchained_class() {
+    for name in ["unchained_barbarian", "unchained_monk", "unchained_rogue", "unchained_summoner"] {
+        let file = test_set_build(name);
+        assert_eq!(file.character_input.chosen.class_levels[0].class_id, format!("class:{name}"), "{name}");
+        engine_verdict(&character_input(&file)).unwrap_or_else(|unmet| panic!("{name}: {unmet:?}"));
+    }
+}
+
+/// A trait line is a selected trait when the engine holds the trait (D-39): `pf_Paladin`'s campaign
+/// trait gives +2 initiative; a trait it does not hold stays a custom feat, as before.
+#[test]
+fn pcg_import_fixtures_a_trait_the_engine_holds_is_a_selected_trait() {
+    let file = oracle_fixture("pf_Paladin.pcg");
+    assert_eq!(file.character_input.chosen.selected_traits, ["trait:trait_chance_savior"]);
+    assert!(!file.custom.feats.iter().any(|record| record.name == "Chance Savior"), "{:?}", file.custom.feats);
+    assert!(file.custom.feats.iter().any(|record| record.name == "Rich Parents ~ Trait"), "a trait the engine does not hold stays a custom feat");
+    let input = character_input(&file);
+    let initiative = |input: &CharacterInput| {
+        build_pilot_headless_receipt(input).computation.explanations.into_iter().find(|row| row.id == "initiative.total").map(|row| row.value)
+    };
+    let mut without = input.clone();
+    without.chosen.selected_traits.clear();
+    assert_eq!(initiative(&input).zip(initiative(&without)).map(|(with, without)| with - without), Some(2));
+}
+
+
+/// A row the file does not hold is added only while the engine refuses the character without it:
+/// an Alchemist whose file records its own extracts is given no default extract.
+#[test]
+fn pcg_import_fixtures_a_default_row_is_added_only_while_the_engine_needs_it() {
+    let text = "PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Alchemist|LEVEL:1\n\
+        SPELLNAME:Shield|TIMES:1|CLASS:Alchemist|BOOK:Known Spells|SPELLLEVEL:1|SOURCE:[TYPE:CLASS|NAME:Alchemist]\n\
+        SPELLNAME:Shield|TIMES:1|CLASS:Alchemist|BOOK:Prepared Spells|SPELLLEVEL:1|SOURCE:[TYPE:CLASS|NAME:Alchemist]\n";
+    let file = convert(text, "inline.pcg", catalog()).unwrap();
+    let spells: Vec<(&str, &str)> =
+        file.character_input.chosen.spells_selected.iter().map(|spell| (spell.spell_id.as_str(), spell.acquisition_mode.as_str())).collect();
+    assert_eq!(spells, [("Shield", "Known"), ("Shield", "Prepared")], "the file's own extracts, and no default one");
+    assert!(!file.report.lines.iter().any(|line| line.outcome == Outcome::Added && line.to.contains("Cure Light Wounds")), "no report line for a row not added");
+    engine_verdict(&character_input(&file)).expect("the file's own extracts compute");
+
+    // The same class with no extract in its file still computes: the default is added, and reported.
+    let bare = convert("PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Alchemist|LEVEL:1\n", "inline.pcg", catalog()).unwrap();
+    engine_verdict(&character_input(&bare)).expect("computes with the default");
+    assert!(bare.report.lines.iter().any(|line| line.outcome == Outcome::Added && line.to.contains("Cure Light Wounds")), "{:?}", bare.report.lines);
+}
+
+/// PCGen writes a special material as an eqmod and no `WT` (`Material ~ Mithril ~ Armor / Light`):
+/// the material that divides the item's weight is a modifier the engine reads, so mithral and
+/// darkwood weigh half, as PCGen weighs them.
+#[test]
+fn pcg_import_fixtures_a_material_that_lightens_an_item_is_a_modifier_the_engine_weighs() {
+    use codex::rules_core::encumbrance::modifier_weight_divisor;
+    let text = format!(
+        "{ONE_FIGHTER}EQUIPNAME:+1 mithral chain shirt|CUSTOMIZATION:[BASEITEM:Chain Shirt|DATA:NAME=+1 mithral chain shirt$EQMOD=Material ~ Mithril ~ Armor / Light.Special Ability ~ +1 ~ Armor]|OUTPUTORDER:0|QUANTITY:1.0\n\
+         EQUIPNAME:+1 darkwood heavy wooden shield|CUSTOMIZATION:[BASEITEM:Shield (Heavy/Wooden)|DATA:NAME=+1 darkwood heavy wooden shield$EQMOD=Material ~ Darkwood.Special Ability ~ +1 ~ Shield]|OUTPUTORDER:1|QUANTITY:1.0\n\
+         EQUIPNAME:Cold iron dagger|CUSTOMIZATION:[BASEITEM:Dagger|DATA:NAME=Cold iron dagger$EQMOD=Material ~ Cold Iron]|OUTPUTORDER:2|QUANTITY:1.0\n"
+    );
+    let file = convert(&text, "inline.pcg", catalog()).unwrap();
+    let row = |item: &str| file.character_input.chosen.equipment_selections.iter().find(|row| row.item_id == item).unwrap_or_else(|| panic!("{item}"));
+    let divisor = |item: &str| modifier_weight_divisor(&row(item).applied_modifiers, super::map::equipment_corpus());
+    assert_eq!([divisor("Chain Shirt"), divisor("Shield (Heavy/Wooden)"), divisor("Dagger")], [2.0, 2.0, 1.0]);
+    assert_eq!(row("Chain Shirt").applied_modifiers, ["Special Ability ~ +1 ~ Armor", "Material ~ Mithril ~ Armor / Light"], "the +N stays first");
+    assert!(row("Dagger").applied_modifiers.is_empty(), "a material that does not lighten stays a Buy Custom part only");
+    assert_eq!(row("Chain Shirt").eqmods, ["Material ~ Mithril ~ Armor / Light"], "the Buy Custom part is kept");
+}
+
+/// A Starfinder pick goes under the class's own core slot when a core rule offers it: a mechanic
+/// trick is the Mechanic Trick class feature's pick, not the pick of another book's trick that also
+/// offers tricks (Technological Innovator), which the character does not hold.
+#[test]
+fn pcg_import_fixtures_a_starfinder_pick_goes_under_the_core_rule_that_offers_it() {
+    let package = catalog().for_game_mode("Starfinder").expect("the Starfinder catalog").starfinder_package().expect("its package");
+    let pick = super::map::starfinder_pick(package, &["mechanic_trick_overclocking".to_owned()]).expect("a rule offers the trick");
+    assert_eq!(pick.selection_id, "core:ability:mechanic_trick_overclocking");
+    assert_eq!(pick.choice_set_id, "core:ability:mechanic_class_feature_mechanic_trick");
+}
+
+/// The oracle's level-20 mechanic chose ten mechanic tricks; the import holds every one of them,
+/// so the Starfinder engine prints each as a class feature.
+#[test]
+fn pcg_import_fixtures_a_mechanics_chosen_tricks_are_held() {
+    use codex::rules_core::pilot_compute::sf_defense;
+    let file = oracle_fixture("sf_mechanic.pcg");
+    let package = catalog().for_game_mode("Starfinder").expect("the Starfinder catalog").starfinder_package().expect("its package");
+    let (build, _) = super::map::starfinder_build(package, &character_input_of(&file));
+    let held = sf_defense::held(package, &build).expect("held");
+    let tricks: Vec<&str> = file
+        .character_input
+        .chosen
+        .selected_choices
+        .iter()
+        .map(|choice| choice.selection_id.as_str())
+        .filter(|id| id.contains(":mechanic_trick_"))
+        .collect();
+    assert_eq!(tricks.len(), 10, "{tricks:?}");
+    let missing: Vec<&&str> = tricks.iter().filter(|id| !held.held.rules.contains_key(**id) || held.held.removed.contains(**id)).collect();
+    assert!(missing.is_empty(), "chosen tricks the engine does not hold: {missing:?}");
+}
+
+/// A Pack B feat that offers a skill (Skill Focus) saves the file's `APPLIEDTO` skill as the
+/// feat's own pick, keyed as the choices dialog saves it (the offer's id, the skill's slug), and the
+/// character still computes.
+#[test]
+fn pcg_import_fixtures_a_pack_b_feats_skill_target_is_the_feats_pick() {
+    let file = oracle_fixture("sf_mechanic.pcg");
+    let picks: Vec<(&str, &str)> =
+        file.character_input.chosen.selected_choices.iter().map(|choice| (choice.choice_set_id.as_str(), choice.selection_id.as_str())).collect();
+    assert!(picks.contains(&("core:feat:skill_focus", "engineering")), "{picks:?}");
+    assert!(!file.report.warnings.iter().any(|warning| warning.starts_with("core:feat:skill_focus:")), "{:?}", file.report.warnings);
+    assert_eq!(sf_verdict(&file), Ok(()));
+}
+
+/// One `EQUIPNAME` line that two `EQUIPSET` entries place is two copies, each at its own place: the
+/// paladin's wooden stakes carried and in the horse's saddlebags; the rogue's small dagger and cold
+/// iron rapier stowed on the riding dog, apart from the dagger and rapier in hand.
+#[test]
+fn pcg_import_fixtures_a_line_in_two_places_is_two_copies_at_their_places() {
+    use codex::saved_character::equipment_sets::{CopyKey, Location, location_of};
+    let places = |file: &ImportFile, item: &str| -> Vec<String> {
+        let set = file.equipment_sets.active_set();
+        let mut out: Vec<String> = file
+            .equipment_sets
+            .copies
+            .keys()
+            .filter_map(|key| {
+                let parts: Vec<&str> = key.rsplitn(3, '|').collect();
+                (parts.get(2) == Some(&item)).then(|| CopyKey { item_id: item.to_owned(), bonus: parts[1].parse().unwrap(), ordinal: parts[0].parse().unwrap() })
+            })
+            .map(|copy| match location_of(set, &copy) {
+                Location::Inside { container } => format!("inside {}", container.item_id),
+                Location::Slot { .. } | Location::Equipped => "worn".to_owned(),
+                other => format!("{other:?}"),
+            })
+            .collect();
+        out.sort();
+        out
+    };
+    let paladin = oracle_fixture("pf_Paladin.pcg");
+    assert_eq!(places(&paladin, "Stake (Wood)"), ["Carried", "inside Saddlebags"]);
+    let rogue = oracle_fixture("pf_Rogue.pcg");
+    assert_eq!(places(&rogue, "Dagger"), ["inside Dog (Riding)", "worn"]);
+    assert_eq!(places(&rogue, "Rapier"), ["inside Dog (Riding)", "worn"]);
+}
+
+/// A fighter's bonus-feat pick is tried as each Weapon Focus the file holds, in file order, before the
+/// longsword it is given: the file's own weapon, never one it does not name, when the engine takes it.
+#[test]
+fn pcg_import_fixtures_a_fighters_bonus_pick_is_tried_as_the_files_weapon_focus() {
+    use super::wire::ChoiceWire;
+    let pick = |set: &str, selection: &str| ChoiceWire { choice_set_id: set.to_owned(), selection_id: selection.to_owned() };
+    let file_choices = [pick("choice:improved_critical_target", "weapon:Glaive"), pick("choice:weapon_focus_target", "weapon:Glaive"), pick("choice:weapon_focus_target", "weapon:Waraxe (Dwarven)")];
+    assert_eq!(super::map::fighter_bonus_selections(&file_choices), ["feat:weapon_focus:weapon:Glaive", "feat:weapon_focus:weapon:Waraxe (Dwarven)"]);
+    assert!(super::map::fighter_bonus_selections(&[pick("choice:improved_critical_target", "weapon:Glaive")]).is_empty());
+    let file = converted(&repo_root().join("tests/fixtures/pcg_characters/barbarian/barbarian.pcg"));
+    let chosen = &file.character_input.chosen;
+    let bonus = chosen.selected_choices.iter().find(|choice| choice.choice_set_id == "choice:fighter_bonus_feat").expect("a fighter's bonus pick");
+    assert!(["feat:weapon_focus:weapon:Greataxe", "feat:weapon_focus:weapon:longsword"].contains(&bonus.selection_id.as_str()), "{bonus:?}");
+    // The pick the import kept computes no worse than the longsword would.
+    let mut longsword = character_input(&file);
+    for choice in longsword.chosen.selected_choices.iter_mut().filter(|choice| choice.choice_set_id == "choice:fighter_bonus_feat") {
+        choice.selection_id = "feat:weapon_focus:weapon:longsword".to_owned();
+    }
+    assert!(super::map::blocking_reasons(&character_input(&file)).is_subset(&super::map::blocking_reasons(&longsword)));
+}
+
+/// A file whose temporary bonus is Power Attack (`TEMPBONUS:FEAT=Power Attack (Two-Handed)`) imports
+/// the Power Attack toggle on whenever the engine computes the character no worse with it on; a file
+/// with no such bonus keeps it off. The line itself stays a custom feat, as every temporary bonus is.
+#[test]
+fn pcg_import_fixtures_a_power_attack_temporary_bonus_turns_the_toggle_on() {
+    let toggle = |file: &ImportFile| file.character_input.chosen.equipment_selections.iter().find(|row| row.item_id == "power_attack").expect("the toggle row").active_state.clone();
+    let paladin = oracle_fixture("pf_Paladin.pcg");
+    let mut on = character_input(&paladin);
+    let mut off = on.clone();
+    for (input, state) in [(&mut on, ActiveState::EquippedActive), (&mut off, ActiveState::SelectedInactive)] {
+        input.chosen.equipment_selections.iter_mut().filter(|row| row.item_id == "power_attack").for_each(|row| {
+            row.active_state = state;
+            row.equipped_or_active = state == ActiveState::EquippedActive;
+        });
+    }
+    let engine_takes_it_on = super::map::blocking_reasons(&on).is_subset(&super::map::blocking_reasons(&off));
+    assert_eq!(toggle(&paladin), if engine_takes_it_on { "EquippedActive" } else { "SelectedInactive" });
+    assert!(paladin.report.lines.iter().any(|line| line.key == "TEMPBONUS" && line.outcome == Outcome::Custom), "the line is still kept");
+    let rogue = oracle_fixture("pf_Rogue.pcg");
+    assert_eq!(toggle(&rogue), "SelectedInactive", "no temporary bonus, no toggle");
+    assert!(super::map::power_attack_bonus("FEAT=Power Attack (Two-Handed)") && super::map::power_attack_bonus("FEAT=Power Attack"));
+    assert!(!super::map::power_attack_bonus("FEAT=Deadly Aim") && !super::map::power_attack_bonus("SPELL=Bless"));
 }

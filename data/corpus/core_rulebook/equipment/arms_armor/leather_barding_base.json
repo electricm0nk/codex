@@ -5,10 +5,16 @@
   "data": {
     "key": "Leather Barding (Base)",
     "category": "arms_armor",
-    "name": "Leather Armor (Base)",
+    "name": "Leather Barding",
     "cost_gp": null,
     "weight_lbs": null,
-    "description": "Barding is a type of armor that covers the head, neck, chest, body, and possibly legs of a horse or other mount. Barding made of medium or heavy armor provides better protection than light barding, but at the expense of speed. Barding can be made of any of the armor types.\n Armor for a horse (a Large nonhumanoid creature) costs four times as much as human armor (a Medium humanoid creature) and also weighs twice as much. If the barding is for a pony or other Medium mount, the cost is only double, and the weight is the same as for Medium armor worn by a humanoid. Medium or heavy barding slows a mount that wears it.\n Flying mounts can't fly in medium or heavy barding.\n Removing and fitting barding takes five times as long normal. A barded animal cannot be used to carry any load other than a rider and normal saddlebags."
+    "description": "Barding is a type of armor that covers the head, neck, chest, body, and possibly legs of a horse or other mount. Barding made of medium or heavy armor provides better protection than light barding, but at the expense of speed. Barding can be made of any of the armor types.\n Armor for a horse (a Large nonhumanoid creature) costs four times as much as human armor (a Medium humanoid creature) and also weighs twice as much. If the barding is for a pony or other Medium mount, the cost is only double, and the weight is the same as for Medium armor worn by a humanoid. Medium or heavy barding slows a mount that wears it.\n Flying mounts can't fly in medium or heavy barding.\n Removing and fitting barding takes five times as long normal. A barded animal cannot be used to carry any load other than a rider and normal saddlebags.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Leather Armor (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

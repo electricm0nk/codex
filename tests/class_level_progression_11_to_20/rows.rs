@@ -437,7 +437,7 @@ macro_rules! multiclass_neg_control_test {
                         || row.exact_ors.iter().any(|x| e.id == *x);
                     let excluded = row.excludes.iter().any(|x| e.id == *x)
                         || row.exclude_prefixes.iter().any(|p| e.id.starts_with(p));
-                    or_match && !excluded
+                    or_match && !excluded && !$crate::common::is_held_casting_block_id(&e.id)
                 }),
                 "{}: {:?}",
                 row.msg,

@@ -4865,8 +4865,9 @@ mod bard_dispatch_widening_safety_tests {
         // modifier (+4, fixture's chosen Human +2 Strength applied to
         // base 16) + Weapon Focus (+1) + Inspire Courage (+1, first tier)
         // = 6.
+        // Re-pinned 6 -> 5: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 6,
+            melee_attack_bonus.value, 5,
             "Inspire Courage's attack-roll bonus must be applied: {melee_attack_bonus:?}"
         );
     }
@@ -4899,8 +4900,9 @@ mod bard_dispatch_widening_safety_tests {
             .iter()
             .find(|e| e.id == "combat.baseline_melee_attack_bonus")
             .expect("baseline melee attack bonus must be grounded");
+        // Re-pinned 5 -> 4: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 5,
+            melee_attack_bonus.value, 4,
             "no Inspire Courage bonus is applied for an over-budget, invalid posture: \
              {melee_attack_bonus:?}"
         );
@@ -4937,8 +4939,9 @@ mod bard_dispatch_widening_safety_tests {
             .iter()
             .find(|e| e.id == "combat.baseline_melee_attack_bonus")
             .expect("baseline melee attack bonus must be grounded");
+        // Re-pinned 6 -> 5: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 6,
+            melee_attack_bonus.value, 5,
             "a non-Bard character's spoofed performance entry must never apply a bonus: \
              {melee_attack_bonus:?}"
         );

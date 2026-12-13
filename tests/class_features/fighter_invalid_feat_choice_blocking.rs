@@ -84,7 +84,7 @@ fn canonical_path_preserves_selected_skill_and_derived_outputs() {
     assert_eq!(level_1.selected_skill_modifiers.climb, 6);
     assert_eq!(level_1.selected_skill_modifiers.intimidate, 3);
     assert_eq!(level_1.selected_skill_modifiers.swim, 6);
-    assert_eq!(level_1.baseline_melee_attack_bonus, 6);
+    assert_eq!(level_1.baseline_melee_attack_bonus, 5);
     assert_eq!(level_1.baseline_armor_class, 17);
 
     // Level 3: armor training reduces the penalty to -1, so Climb/Swim rise to 7.
@@ -92,7 +92,7 @@ fn canonical_path_preserves_selected_skill_and_derived_outputs() {
     assert_eq!(level_3.selected_skill_modifiers.climb, 7);
     assert_eq!(level_3.selected_skill_modifiers.swim, 7);
     assert_eq!(level_3.selected_skill_modifiers.intimidate, 3);
-    assert_eq!(level_3.baseline_melee_attack_bonus, 8);
+    assert_eq!(level_3.baseline_melee_attack_bonus, 7);
 }
 
 // ----- Invalid-choice blocking: level-1 character feat -----

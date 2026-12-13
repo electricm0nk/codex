@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Monitors condition, position of allies.",
     "key": "Scroll of Status",
-    "name": "Scroll",
+    "name": "Scroll of Status",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

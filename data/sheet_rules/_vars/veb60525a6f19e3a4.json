@@ -1,0 +1,1 @@
+{"var":"veb60525a6f19e3a4","label":"Tactically Adapted Drawback","declared_by":["adventurers_armory_2:feat:weapon_adept"],"contributions":[{"rule_id":"adventurers_armory_2:ability:tactically_adapted_weapon_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

@@ -1,4 +1,4 @@
-//! Pathfinder whole-character parity at the desktop (SD-42 `decisions.md §9`; STC-45 E1.2).
+//! Pathfinder whole-character parity at the desktop.
 //!
 //! The sidecar's gate (`crates/codex-ingest/tests/pcg_import_parity.rs`) cannot link this crate, so it
 //! compares what the importer reads and leaves every Pathfinder total to this gate. Here each Pathfinder
@@ -29,13 +29,18 @@
 //! **One reason lets a difference stand:** a row of `explained_desktop.tsv` (beside the sidecar's
 //! `explained.tsv`, in its shape) whose `why` is `ruled` and whose decision names the section (`§`) of
 //! the operator's ruling. A ruled row that covers no difference fails. The operator's rows stay in
-//! `$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv` (`decisions.md §10`); only
+//! `$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv`; only
 //! counts are printed, and its differences are not held to the committed number.
 //!
-//! A special ability is read from a class feature's, race's or multiclass row whose id holds its name
-//! in one segment; that a name matches says the sheet holds a row so named, not that the row is that
-//! ability. A race's senses come from its senses row only, so a sense an item, a feat or a class gives
-//! reads as the race's (`none` for a race that grants none).
+//! A special ability is read from a line of the sheet whose rule's pool is `special_ability`, by its
+//! folded label, and from a class feature's, race's or multiclass row whose id holds its name in one
+//! segment; that a name matches says the sheet holds a line so named, not that the line is that
+//! ability. The sheet's vision is its `senses.<sense>` rows; with none, the race's senses row answers
+//! (`none` for a race that grants none), so a sense an item, a feat or a class gives reads as the race's.
+//! The engine rows of the row-id contract (a skill's parts, a total's parts, an armour or shield line,
+//! a weapon's die, category and multiplier, a casting class's level and concentration, a spell's own
+//! numbers) are read through [`ENGINE_READS`], one table. The load is read from the load response
+//! (`corpus_derived.encumbrance`), not from a row.
 //!
 //! **Does not cover:** a value the sheet shows that PCGen's export does not hold (a skill PCGen leaves
 //! out; a weapon row only Codex lists); `absent` says this gate found no engine row for the value,
@@ -43,7 +48,8 @@
 //! table separates the two; a spell on the class list the app offers that PCGen's does not list;
 //! PCGen prose (`DESC`); a second copy of one spell in one book; a weapon is matched by its name's
 //! words with `+N`, `Masterwork` and `Small` removed, a second weapon of the same words as `<name>#2`,
-//! a thrown line as its gear line's long name with `Thrown` (Codex's `<weapon> (Thrown)` line);
+//! a thrown line as its gear line's long name with `Thrown` (Codex's `<weapon> (Thrown)` line); a weapon
+//! PCGen prints plain and again as `<name> [<temporary bonus>]` as the bracketed line only (the plain one has no counterpart);
 //! feats, chosen spells, gear lines and money (the sidecar's gate compares them); Starfinder (the
 //! sidecar's gate); any `.pcg` but the 4 samples, the committed characters and the operator's file.
 
@@ -175,14 +181,15 @@ fn unique(seen: &mut BTreeMap<String, usize>, name: String) -> String {
     if *n == 1 { name } else { format!("{name}#{n}") }
 }
 
-/// A weapon as both sides name it: its words, lower case and sorted, without `+N`, `Masterwork` or
-/// `Small` (the character's size, not the weapon's kind).
+/// A weapon as both sides name it: its words, lower case and sorted, without `+N`, `Masterwork`,
+/// `Small` (the character's size, not the weapon's kind) or `Flask` (Codex's splash weapon record
+/// names its container); Codex's `Wooden` is PCGen's `Wood`.
 fn weapon_key(name: &str) -> String {
     let name = name.trim_start_matches('*');
     let mut words: Vec<String> = name
         .split(|c: char| !c.is_ascii_alphanumeric() && c != '+')
-        .filter(|w| !w.is_empty() && !w.starts_with('+') && !["masterwork", "small"].iter().any(|skip| w.eq_ignore_ascii_case(skip)))
-        .map(str::to_ascii_lowercase)
+        .filter(|w| !w.is_empty() && !w.starts_with('+') && !["masterwork", "small", "flask"].iter().any(|skip| w.eq_ignore_ascii_case(skip)))
+        .map(|w| if w.eq_ignore_ascii_case("wooden") { "wood".to_owned() } else { w.to_ascii_lowercase() })
         .collect();
     words.sort();
     words.join("_")
@@ -213,9 +220,18 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
     // A weapon, armour, shield or firearm line by its name, in the export's order.
     let mut seen = BTreeMap::new();
     let mut named: BTreeMap<(&str, &str), String> = BTreeMap::new();
+    // PCGen prints a weapon a temporary bonus applies to twice: plain, and as `<name> [<bonus>]`. The sheet
+    // holds one line, with the bonus switched on, so the bracketed line is the weapon's line and the plain one is not read.
+    let with_bonus = |name: &str| name.strip_suffix(']').and_then(|rest| rest.rsplit_once(" [")).map(|(base, _)| base.to_owned());
+    let toggled: BTreeSet<String> = kv.iter().filter(|(key, _)| key.ends_with(".NAME")).filter_map(|(_, name)| with_bonus(name.trim_start_matches('*'))).collect();
     for (key, name) in &kv {
         if let [group @ ("WEAPON" | "ARMOR" | "SHIELD" | "FIREARM"), i, "NAME"] = key.split('.').collect::<Vec<_>>().as_slice() {
             let name = name.trim_start_matches('*');
+            if toggled.contains(name) {
+                continue;
+            }
+            let base = with_bonus(name).unwrap_or_else(|| name.to_owned());
+            let name = base.as_str();
             // A thrown line (`Wooden Stake (Thrown)`, `Dagger +1 (Small/Thrown)`) is its gear line's long name, thrown.
             let thrown = name.strip_suffix(" (Thrown)").map(str::to_owned).or_else(|| name.strip_suffix("/Thrown)").map(|base| format!("{base})")));
             let key = match thrown.as_deref().and_then(|base| long_of.get(base)) {
@@ -268,8 +284,16 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
             }
             // `TOTALHIT` is the full attack; each of its attacks is its own `ATTACK.<n>` line.
             ["WEAPON", _, "TOTALHIT"] => {}
-            ["WEAPON", i, "ATTACK", n] => put(format!("{}.attack.{n}", named[&("WEAPON", *i)]), text),
-            [group @ ("WEAPON" | "ARMOR" | "SHIELD" | "FIREARM"), i, sub] => put(format!("{}.{}", named[&(*group, *i)], sub.to_ascii_lowercase()), text),
+            ["WEAPON", i, "ATTACK", n] => {
+                if let Some(line) = named.get(&("WEAPON", *i)) {
+                    put(format!("{line}.attack.{n}"), text);
+                }
+            }
+            [group @ ("WEAPON" | "ARMOR" | "SHIELD" | "FIREARM"), i, sub] => {
+                if let Some(line) = named.get(&(*group, *i)) {
+                    put(format!("{line}.{}", sub.to_ascii_lowercase()), text);
+                }
+            }
             // A spell's own numbers, in the book that holds it. Book 0 at a level with no number known
             // is a prepared caster's whole class list (read above as `classlist.*`), not the character's.
             ["SPELLMEM", sc, book, level, sp, sub] => {
@@ -278,7 +302,16 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
                     put(format!("spell.{book}.{level}.{name}.{}", sub.to_ascii_lowercase()), text);
                 }
             }
-            ["SA", _, "NAME"] => put(format!("ability.{}", fold(text)), "held"),
+            // The race's own name, a class's bonus-feat bookkeeping (`Monk Bonus Feat`) and a feat the
+            // export lists as a feat too are no ability the sheet holds.
+            ["SA", _, "NAME"] => {
+                let name = fold(text);
+                let a_feat = kv.iter().any(|(key, feat)| key.starts_with("FEAT.") && key.ends_with(".NAME") && fold(feat) == name);
+                let bookkeeping = name.strip_suffix("bonusfeat").is_some_and(|class| !class.is_empty());
+                if name != fold(get("RACE")) && !a_feat && !bookkeeping {
+                    put(format!("ability.{name}"), "held");
+                }
+            }
             _ => match SCALARS.iter().find(|(scalar, _)| scalar == key) {
                 Some((_, field)) => put((*field).to_owned(), text),
                 None => unread.push((*key).to_owned()),
@@ -305,16 +338,21 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
             weapons.entry(slug).or_insert_with(|| unique(&mut seen, format!("weapon.{}", weapon_key(name.0))));
         }
     }
-    // With a weapon in each hand PCGen's line for it is its two-weapon attack: the hand's row
-    // ("Two-weapon fighting, main hand (<record key>): ...") is that weapon's attack, the main hand's
-    // first when both hands hold one kind.
-    for hand in ["main", "off"] {
-        let Some(row) = sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.two_weapon_{hand}_hand")) else { continue };
-        let key = row.detail.split_once(" hand (").and_then(|(_, rest)| rest.split_once("): ")).map(|(key, _)| key);
-        let slug = key.map(|key| codex::rules_core::damage_total::weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", "", 1));
-        if let Some(weapon) = slug.and_then(|slug| weapons.get(slug.as_str())) {
-            out.entry(format!("{weapon}.attack.0")).or_insert(row.value.to_string());
-        }
+    out.extend(two_weapon_view(&sheet.explanations, &weapons));
+    // The parts the row-id contract names, read through one table; a full attack, the senses, the load
+    // and the special abilities of the sheet's lines. They go first: a row read here answers before the
+    // arms below, which read the single attack and the race's senses.
+    let mut fields = read_engine_rows(&sheet.explanations, &weapons, &mut seen);
+    fields.extend(["melee", "ranged"].into_iter().filter_map(|kind| Some((format!("attack.{kind}"), full_attack(&sheet.explanations, kind)?))));
+    fields.extend(sense_words(&sheet.explanations).map(|senses| ("vision".to_owned(), senses)));
+    fields.extend(encumbrance_view(&sheet.corpus_derived.encumbrance));
+    fields.extend(wizard_cantrip_view(&sheet.explanations, &held_classes(&sheet.summary.class_summary)));
+    fields.extend(read_item_spells(&sheet.explanations));
+    let sheet_rules = sheet_rule_package_for(codex::rules_core::game_system::GameSystem::Pathfinder1e).as_ref().ok();
+    fields.extend(special_ability_view(&sheet.sheet_lines, |id| sheet_rules?.rule(id).map(|rule| rule.pool.clone())));
+    fields.extend(trait_ability_view(&sheet.selected_traits));
+    for (field, value) in fields {
+        out.entry(field).or_insert(value);
     }
     for row in &sheet.explanations {
         let id = row.id.as_str();
@@ -349,7 +387,7 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
         // the engine words as "correctly absent" at the character's level is a feature not held.
         if ["class_feature.", "race.", "multiclass."].iter().any(|prefix| id.starts_with(prefix)) && !row.detail.contains("correctly absent") {
             for segment in id.split('.').skip(1) {
-                put(format!("ability.{}", fold(segment)), "held".to_owned());
+                put(format!("ability.{}", ability_name(segment)), "held".to_owned());
             }
         }
         // A race's senses: the row's value is the darkvision range and its words name low-light vision;
@@ -381,19 +419,298 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
     out
 }
 
+/// With a weapon in each hand PCGen's line for it is its two-weapon attack: the hand's row
+/// ("Two-weapon fighting, main hand (<record key>): ...") is that weapon's attack, the main hand's
+/// first when both hands hold one kind. The hand's penalty (the hand row less the weapon's own attack
+/// row) is on each iterative attack of the line too, as PCGen prints the whole line with it.
+fn two_weapon_view(rows: &[ExplanationDto], weapons: &BTreeMap<&str, String>) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    let mut claimed: BTreeSet<&str> = BTreeSet::new();
+    let own_attack = |slug: &str| rows.iter().find(|r| r.id == format!("combat.weapon_attack_bonus.{slug}")).map(|r| r.value);
+    for hand in ["main", "off"] {
+        let Some(row) = rows.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.two_weapon_{hand}_hand")) else { continue };
+        let key = row.detail.split_once(" hand (").and_then(|(_, rest)| rest.split_once("): ")).map(|(key, _)| key);
+        let Some(base) = key.map(|key| codex::rules_core::damage_total::weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", "", 1)) else { continue };
+        // The copies of one kind are the base slug and `<slug>.<n>`; the hand's row states the attack of the copy it is.
+        let stated = row.detail.split_once("its attack (+").and_then(|(_, rest)| rest.split_once(')')).and_then(|(n, _)| n.parse::<i16>().ok());
+        let mut copies: Vec<&str> = weapons.keys().copied().filter(|slug| *slug == base || slug.strip_prefix(&format!("{base}.")).is_some_and(|n| n.parse::<usize>().is_ok())).filter(|slug| !claimed.contains(slug)).collect();
+        copies.sort_by_key(|slug| (own_attack(slug) != stated, slug.len(), *slug));
+        let Some(slug) = copies.first().copied() else { continue };
+        claimed.insert(slug);
+        let weapon = &weapons[slug];
+        out.insert(format!("{weapon}.attack.0"), row.value.to_string());
+        let own = own_attack(slug).unwrap_or(row.value);
+        for later in rows {
+            let n = later.id.strip_prefix(&format!("combat.weapon_iterative_attack.{slug}.")).and_then(|n| n.parse::<usize>().ok());
+            if let Some(n @ 2..) = n {
+                out.insert(format!("{weapon}.attack.{}", n - 1), (later.value + row.value - own).to_string());
+            }
+        }
+    }
+    out
+}
+
+/// A wizard knows every 0-level spell of its list (the spellbook holds them all): each is a known
+/// spell at the wizard's caster level, used 1 time, with the save DC of a 0-level spell (the 1st-level DC
+/// less 1). `held` is the sheet's `class:<id>`s; no wizard, no rows.
+fn wizard_cantrip_view(rows: &[ExplanationDto], held: &BTreeSet<String>) -> BTreeMap<String, String> {
+    let value_of = |id: &str| rows.iter().find(|row| row.id == id).map(|row| row.value);
+    let Some(entries) = held.contains("class:wizard").then(|| codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries("class:wizard")).flatten() else { return BTreeMap::new() };
+    let (level, dc) = (value_of("class_chassis.wizard.caster_level"), value_of("class_chassis.wizard.spell_save_dc.spell_level_1").map(|dc| dc - 1));
+    let mut out = BTreeMap::new();
+    for (key, _) in entries.into_iter().filter(|(_, level)| *level == 0) {
+        let name = fold(key);
+        out.insert(format!("spell.knownspells.0.{name}.times"), "1".to_owned());
+        out.extend(level.map(|level| (format!("spell.knownspells.0.{name}.casterlevel"), level.to_string())));
+        out.extend(dc.map(|dc| (format!("spell.knownspells.0.{name}.dc"), dc.to_string())));
+    }
+    out
+}
+
+/// A special ability's name as PCGen's field keys it: a row family (`bomb_damage`, `bomb_dc`) is its
+/// one ability, any other name its folded words.
+fn ability_name(segment: &str) -> String {
+    if segment.starts_with("bomb_") { "bomb".to_owned() } else { fold(segment) }
+}
+
+/// An item's spell the sheet holds as an `item_spell.<item>.<spell>` row, as PCGen's per-spell numbers:
+/// under the `magicitem` book and the item's own, level 0; the uses are the row's value (0 is at will).
+fn read_item_spells(rows: &[ExplanationDto]) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    for row in rows {
+        let Some((item, spell)) = row.id.strip_prefix("item_spell.").and_then(|rest| rest.split_once('.')) else { continue };
+        let level = row.detail.split_once("caster level ").and_then(|(_, rest)| rest.split(|c: char| !c.is_ascii_digit()).next()).filter(|n| !n.is_empty());
+        for book in ["magicitem", item] {
+            let key = |part: &str| format!("spell.{book}.0.{spell}.{part}");
+            out.extend(level.map(|level| (key("casterlevel"), level.to_owned())));
+            out.insert(key("times"), if row.value == 0 { "At Will".to_owned() } else { row.value.to_string() });
+            out.insert(key("timeunit"), "Day".to_owned());
+        }
+    }
+    out
+}
+
+/// What the tail of an engine row's id names.
+#[derive(Clone, Copy)]
+enum Tail {
+    /// Nothing: the id is the row.
+    Exact,
+    /// One folded word (a skill, a save, a class).
+    Fold,
+    /// A weapon copy, keyed by the name its attack row gives it.
+    Weapon,
+    /// A worn armour or shield copy, keyed by the name its total row gives it.
+    Armour,
+    Shield,
+    /// `<kind>.<source>.<n>.<spell>`: a spell use, keyed by the book PCGen files it under.
+    Spell,
+}
+
+/// How a row prints.
+#[derive(Clone, Copy)]
+enum Form {
+    /// The row's value (`+3` is `3`).
+    Number,
+    /// `YES` for 1, `NONE` for 0.
+    Flag,
+    /// The words the row's detail opens with, up to the first `:`.
+    Words,
+}
+
+/// Every engine row id of the row-id contract this gate reads, as
+/// `(id prefix, id suffix, PCGen field, what the tail names, form)`; `{}` in the field is the tail
+/// (a [`Tail::Spell`] row's field is the part's name). One table: a row is added here, not as an arm.
+const ENGINE_READS: [(&str, &str, &str, Tail, Form); 33] = [
+    ("skill.ranks.", "", "skill.{}.rank", Tail::Fold, Form::Number),
+    ("skill.ability_modifier.", "", "skill.{}.abmod", Tail::Fold, Form::Number),
+    ("skill.misc.", "", "skill.{}.misc", Tail::Fold, Form::Number),
+    ("skill.armor_check.", "", "skill.{}.acheck", Tail::Fold, Form::Flag),
+    ("defense.armor_class.base", "", "ac.base", Tail::Exact, Form::Number),
+    ("defense.armor_class.dodge", "", "ac.dodge", Tail::Exact, Form::Number),
+    ("defense.save_misc.", "", "save.{}.misc", Tail::Fold, Form::Number),
+    ("combat.baseline_melee_attack_misc", "", "attack.melee.misc", Tail::Exact, Form::Number),
+    ("combat.baseline_ranged_attack_misc", "", "attack.ranged.misc", Tail::Exact, Form::Number),
+    ("initiative.misc", "", "initiative.misc", Tail::Exact, Form::Number),
+    ("initiative.bonus", "", "initiative.bonus", Tail::Exact, Form::Number),
+    ("class_chassis.character_level", "", "level", Tail::Exact, Form::Number),
+    // `speed.land` is PCGen's `move.walk` ([`ENGINE_ROWS`]); `move.land` is no PCGen field.
+    ("speed.", "", "move.{}", Tail::Fold, Form::Number),
+    ("defense.spell_resistance", "", "sr", Tail::Exact, Form::Number),
+    ("defense.armor_check_penalty", "", "armor_check", Tail::Exact, Form::Number),
+    ("defense.max_dex_bonus", "", "max_dex", Tail::Exact, Form::Number),
+    ("defense.arcane_spell_failure", "", "spell_failure", Tail::Exact, Form::Number),
+    ("defense.armor_total_ac.", "", "{}.totalac", Tail::Armour, Form::Number),
+    ("defense.armor_check_penalty.", "", "{}.accheck", Tail::Armour, Form::Number),
+    ("defense.armor_max_dex.", "", "{}.maxdex", Tail::Armour, Form::Number),
+    ("defense.armor_spell_failure.", "", "{}.spellfail", Tail::Armour, Form::Number),
+    ("defense.shield_total_ac.", "", "{}.totalac", Tail::Shield, Form::Number),
+    ("defense.shield_check_penalty.", "", "{}.accheck", Tail::Shield, Form::Number),
+    ("defense.shield_spell_failure.", "", "{}.spellfail", Tail::Shield, Form::Number),
+    ("combat.weapon_base_damage.", "", "{}.basedamage", Tail::Weapon, Form::Words),
+    ("combat.weapon_category.", "", "{}.category", Tail::Weapon, Form::Words),
+    ("combat.weapon_crit_multiplier.", "", "{}.mult", Tail::Weapon, Form::Number),
+    ("class_chassis.", ".class_level", "spells.{}.level", Tail::Fold, Form::Number),
+    ("class_chassis.", ".concentration", "spells.{}.concentration", Tail::Fold, Form::Number),
+    ("spell_use.", ".caster_level", "casterlevel", Tail::Spell, Form::Number),
+    ("spell_use.", ".save_dc", "dc", Tail::Spell, Form::Number),
+    ("spell_use.", ".times", "times", Tail::Spell, Form::Number),
+    ("spell_use.", ".time_unit", "timeunit", Tail::Spell, Form::Words),
+];
+
+/// The name a worn armour or shield copy's total row gives it (`+5: AC of the worn <name>: ...`), keyed like
+/// PCGen's line: `<group>.<words>`, its `#k` the k-th time one list holds it.
+fn worn_names<'a>(rows: &'a [ExplanationDto], prefix: &str, group: &str, seen: &mut BTreeMap<String, usize>) -> BTreeMap<&'a str, String> {
+    let mut names = BTreeMap::new();
+    for row in rows {
+        if let Some((slug, name)) = row.id.strip_prefix(prefix).zip(row.detail.split_once("AC of the worn ").and_then(|(_, rest)| rest.split_once(':'))) {
+            names.entry(slug).or_insert_with(|| unique(seen, format!("{group}.{}", weapon_key(name.0))));
+        }
+    }
+    names
+}
+
+/// The fields of the rows [`ENGINE_READS`] names, keyed as PCGen's export keys them. A row whose
+/// copy no attack or total row names reads nothing (its line is not one the sheet prints).
+fn read_engine_rows(rows: &[ExplanationDto], weapons: &BTreeMap<&str, String>, seen: &mut BTreeMap<String, usize>) -> BTreeMap<String, String> {
+    let armour = worn_names(rows, "defense.armor_total_ac.", "armor", seen);
+    let shields = worn_names(rows, "defense.shield_total_ac.", "shield", seen);
+    let mut out = BTreeMap::new();
+    for row in rows {
+        for (prefix, suffix, field, tail, form) in ENGINE_READS {
+            let Some(rest) = row.id.strip_prefix(prefix).and_then(|rest| rest.strip_suffix(suffix)) else { continue };
+            let fields: Vec<String> = match tail {
+                Tail::Exact if rest.is_empty() => vec![field.to_owned()],
+                // An unchained class's rows are its core class's (`casting_field`).
+                Tail::Fold if !rest.is_empty() && !rest.contains('.') => vec![field.replace("{}", &fold(rest.strip_prefix("unchained_").filter(|_| prefix == "class_chassis.").unwrap_or(rest)))],
+                Tail::Weapon => weapons.get(rest).map(|line| field.replace("{}", line)).into_iter().collect(),
+                Tail::Armour => armour.get(rest).map(|line| field.replace("{}", line)).into_iter().collect(),
+                Tail::Shield => shields.get(rest).map(|line| field.replace("{}", line)).into_iter().collect(),
+                Tail::Spell => spell_fields(rest, field),
+                _ => continue,
+            };
+            let text = match form {
+                Form::Number => row.value.to_string(),
+                Form::Flag => if row.value == 0 { "NONE" } else { "YES" }.to_owned(),
+                Form::Words => match row.detail.split_once(':') {
+                    Some((words, _)) => words.trim().to_owned(),
+                    None => continue,
+                },
+            };
+            for field in fields {
+                // At will: PCGen prints the uses as `At Will` and the unit as `Day`.
+                if matches!(tail, Tail::Spell) && text == "At Will" && field.ends_with(".timeunit") {
+                    out.entry(field.replace(".timeunit", ".times")).or_insert_with(|| text.clone());
+                    out.entry(field).or_insert_with(|| "Day".to_owned());
+                    continue;
+                }
+                out.entry(field).or_insert_with(|| text.clone());
+            }
+        }
+    }
+    out
+}
+
+/// A spell use's fields (`<kind>.<source>.<n>.<spell>`): PCGen keys a spell by its book, and the engine
+/// by its source. A race's is the `racial` or `Innate` book (a creature's); an item's the `magicitem` book or a book named for the
+/// item; a class's its known or prepared book, or one named for the class.
+fn spell_fields(rest: &str, part: &str) -> Vec<String> {
+    let mut words = rest.splitn(4, '.');
+    let (Some(kind), Some(source), Some(level), Some(spell)) = (words.next(), words.next(), words.next(), words.next()) else { return Vec::new() };
+    let books = match kind {
+        "race" => vec!["racial".to_owned(), "innate".to_owned()],
+        "item" => vec!["magicitem".to_owned(), fold(source)],
+        "class" => vec!["knownspells".to_owned(), "preparedspells".to_owned(), "class".to_owned(), fold(source)],
+        _ => Vec::new(),
+    };
+    books.into_iter().map(|book| format!("spell.{book}.{level}.{}.{part}", fold(spell))).collect()
+}
+
+/// PCGen's vision line from the `senses.<sense>` rows: each sense by name, with its feet when it has a
+/// range (value 1 is a sense with none), sorted by name. `None` when the sheet holds no sense row.
+fn sense_words(rows: &[ExplanationDto]) -> Option<String> {
+    let mut senses: Vec<String> = rows
+        .iter()
+        .filter_map(|row| {
+            let sense = row.id.strip_prefix("senses.").filter(|sense| !sense.contains('.'))?;
+            let name = match sense {
+                "low_light_vision" => "Low-Light Vision".to_owned(),
+                "see_in_darkness" => "See in Darkness".to_owned(),
+                other => other.split('_').map(|word| word[..1].to_ascii_uppercase() + &word[1..]).collect::<Vec<_>>().join(" "),
+            };
+            Some(if row.value > 1 { format!("{name} ({} ft.)", row.value) } else { name })
+        })
+        .collect();
+    senses.sort();
+    (!senses.is_empty()).then(|| senses.join(", "))
+}
+
+/// A full attack as PCGen prints it, `first/second/...`: the baseline attack row, then each iterative
+/// row from the second. `None` when the sheet holds no iterative row (the single-attack arm answers).
+fn full_attack(rows: &[ExplanationDto], kind: &str) -> Option<String> {
+    let first = rows.iter().find(|row| row.id == format!("combat.baseline_{kind}_attack_bonus"))?;
+    let prefix = format!("combat.baseline_{kind}_iterative_attack.");
+    let mut later: Vec<(usize, i16)> = rows.iter().filter_map(|row| Some((row.id.strip_prefix(&prefix)?.parse::<usize>().ok().filter(|n| *n >= 2)?, row.value))).collect();
+    later.sort();
+    (!later.is_empty()).then(|| std::iter::once(first.value).chain(later.into_iter().map(|(_, value)| value)).map(|value| value.to_string()).collect::<Vec<_>>().join("/"))
+}
+
+/// A weight as PCGen prints it: two places at most, no trailing zero (`19.5`, `58`).
+fn pounds(lbs: f64) -> String {
+    number(&((lbs * 100.0).round() / 100.0).to_string()).unwrap_or_default()
+}
+
+/// The load the sheet holds: the carried weight, PCGen's word for the band and the three limits.
+fn encumbrance_view(load: &EncumbranceDto) -> BTreeMap<String, String> {
+    let band = match load.level.as_str() {
+        // PCGen's word for the band past Heavy.
+        "OverHeavyCapacity" => "Overload",
+        other => other,
+    };
+    BTreeMap::from([
+        ("carried.weight".to_owned(), pounds(load.total_carried_weight_lbs)),
+        ("carried.load".to_owned(), band.to_owned()),
+        ("load.light".to_owned(), pounds(load.light_max_lbs)),
+        ("load.medium".to_owned(), pounds(load.medium_max_lbs)),
+        ("load.heavy".to_owned(), pounds(load.heavy_max_lbs)),
+    ])
+}
+
+/// The special abilities of the sheet: each line whose rule's pool is `special_ability`, by its
+/// folded label (PCGen's `SA` name, folded). `pool_of` answers a line's pool from its rule's id.
+fn special_ability_view(lines: &[SheetLineDto], pool_of: impl Fn(&str) -> Option<String>) -> BTreeMap<String, String> {
+    lines
+        .iter()
+        .filter(|line| pool_of(&line.id).is_some_and(|pool| pool == "special_ability"))
+        .map(|line| (format!("ability.{}", fold(&line.label)), "held".to_owned()))
+        .collect()
+}
+
+/// The character's selected traits, which PCGen lists among its special abilities (`SA`), by folded
+/// name: `trait:trait_chance_savior` -> `ability.chancesavior`.
+fn trait_ability_view(selected_traits: &[String]) -> BTreeMap<String, String> {
+    selected_traits
+        .iter()
+        .filter_map(|id| id.strip_prefix("trait:"))
+        .map(|slug| (format!("ability.{}", fold(slug.strip_prefix("trait_").unwrap_or(slug))), "held".to_owned()))
+        .collect()
+}
+
 /// A casting row as PCGen keys it, under `class_chassis.` or `class_spell.` (also as a
 /// `multiclass.<class>.` row; a book's segment, `spontaneous` or `partial_caster` may stand before the
 /// class's kind): `total_(spells|extracts)_per_day.(spell|extract)_level_<n>` -> `spells.<class>.<n>.per_day`,
 /// `(spell|extract)_save_dc.…` -> `.dc`, `spells_known.…` -> `.known`, and `class_chassis.<class>.caster_level`
-/// -> `spells.<class>.casterlevel`. The class is folded as PCGen's is (`psychic_warrior` -> `psychicwarrior`).
+/// -> `spells.<class>.casterlevel`, as is a partial caster's `class_chassis.<class>.partial_caster.effective_caster_level`.
+/// The class is folded as PCGen's is (`psychic_warrior` -> `psychicwarrior`); an unchained class is its
+/// core class, which is the name PCGen prints (`unchained_summoner` -> `summoner`).
 fn casting_field(id: &str) -> Option<String> {
+    let class_key = |class: &str| fold(class.strip_prefix("unchained_").unwrap_or(class));
     let id = match id.strip_prefix("multiclass.") {
         Some(rest) => rest.split_once('.')?.1,
         None => id,
     };
     let segments: Vec<&str> = id.split('.').collect();
-    if let ["class_chassis", class, "caster_level"] = segments.as_slice() {
-        return Some(format!("spells.{}.casterlevel", fold(class)));
+    if let ["class_chassis", class, "caster_level"] | ["class_chassis", class, "partial_caster", "effective_caster_level"] = segments.as_slice() {
+        return Some(format!("spells.{}.casterlevel", class_key(class)));
     }
     let ["class_chassis" | "class_spell", between @ .., kind, level] = segments.as_slice() else { return None };
     let level = level.strip_prefix("spell_level_").or_else(|| level.strip_prefix("extract_level_")).filter(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))?;
@@ -404,7 +721,7 @@ fn casting_field(id: &str) -> Option<String> {
         _ => return None,
     };
     let class = between.iter().rev().find(|segment| !matches!(**segment, "spontaneous" | "partial_caster"))?;
-    Some(format!("spells.{}.{level}.{kind}", fold(class)))
+    Some(format!("spells.{}.{level}.{kind}", class_key(class)))
 }
 
 /// The classes PCGen prints a spell list for (`SPELLLISTCLASS.<n>`).
@@ -442,7 +759,18 @@ fn class_list_view(classes: &BTreeSet<String>, held: &BTreeSet<String>) -> BTree
 /// `(field, pcgen, codex)` over every field of PCGen's view. A value the sheet lacks reads `absent`,
 /// and differs.
 fn compare(pcgen: &BTreeMap<String, String>, codex: &BTreeMap<String, String>) -> Vec<(String, String, String)> {
-    pcgen.iter().map(|(field, value)| (field.clone(), value.clone(), codex.get(field).cloned().unwrap_or_else(|| "absent".into()))).collect()
+    pcgen
+        .iter()
+        .map(|(field, value)| {
+            let codex = match codex.get(field) {
+                // A time unit is one word in any case (`rounds/day`, `Rounds/day`).
+                Some(unit) if field.ends_with(".timeunit") && unit.eq_ignore_ascii_case(value) => value.clone(),
+                Some(other) => other.clone(),
+                None => "absent".into(),
+            };
+            (field.clone(), value.clone(), codex)
+        })
+        .collect()
 }
 
 #[derive(Debug)]
@@ -590,7 +918,7 @@ fn assert_no_failure(failures: &[String]) {
 fn sample(name: &str) {
     let pcg = oracle_dir().join("code/testsuite/PCGfiles").join(format!("{name}.pcg"));
     if !pcg.is_file() {
-        println!("SKIPPED: the oracle's {name}.pcg is absent at {} (decisions.md §22)", pcg.display());
+        println!("SKIPPED: the oracle's {name}.pcg is absent at {}", pcg.display());
         return;
     }
     let export = std::fs::read_to_string(repo_root().join(HARNESS).join("exports").join(format!("{name}.txt"))).expect("the committed export; run run.sh");
@@ -736,7 +1064,7 @@ fn pcg_import_parity_desktop_a_committed_ledger_row_that_is_not_ruled_is_refused
     }
 }
 
-/// The operator's file (`decisions.md §10`): `$CODEX_OPERATOR_PCG`, else the one `.pcg` in
+/// The operator's file: `$CODEX_OPERATOR_PCG`, else the one `.pcg` in
 /// `$HOME/workspace/outbox/codex/samples/`; its export and ledger stay in `parity/` there. Counts only:
 /// its differences are printed, not held to the committed number.
 #[test]
@@ -745,12 +1073,12 @@ fn pcg_import_parity_desktop_operator_file() {
     let input = super::operator_samples::operator_samples_dir();
     let pcg = super::operator_samples::operator_pcg();
     if !pcg.is_file() {
-        println!("SKIPPED: operator .pcg absent at {} (decisions.md §10)", pcg.display());
+        println!("SKIPPED: operator .pcg absent at {}", pcg.display());
         return;
     }
     let dir = input.join("parity");
     let Ok(export) = std::fs::read_to_string(dir.join(format!("{}.txt", pcg.file_stem().unwrap().to_string_lossy()))) else {
-        println!("SKIPPED: the operator's export is absent under {} (run.sh --operator; decisions.md §10)", dir.display());
+        println!("SKIPPED: the operator's export is absent under {} (run.sh --operator)", dir.display());
         return;
     };
     if export.lines().any(|line| line.starts_with("name=")) {
@@ -799,4 +1127,334 @@ fn pcg_import_parity_desktop_reads_abilities_casting_senses_iterative_attacks_an
     let antipaladin = view("antipaladin");
     assert_eq!([field(&antipaladin, "weapon.gauntlet_spiked.attack.0"), field(&antipaladin, "weapon.gauntlet_spiked.attack.1")], ["9", "4"]);
     assert_eq!(field(&view("bard"), "skill.knowledge"), "7", "Knowledge (Untrained) is the total of a Knowledge skill with 0 ranks");
+}
+
+fn row(id: &str, value: i16, detail: &str) -> ExplanationDto {
+    ExplanationDto { id: id.to_owned(), value, detail: detail.to_owned() }
+}
+
+fn read(rows: &[ExplanationDto], weapons: &[(&str, &str)]) -> BTreeMap<String, String> {
+    let weapons: BTreeMap<&str, String> = weapons.iter().map(|(copy, key)| (*copy, (*key).to_owned())).collect();
+    read_engine_rows(rows, &weapons, &mut BTreeMap::new())
+}
+
+/// Every row id of the row-id contract the one table
+/// `ENGINE_READS` reads is keyed as PCGen's export keys it, in the form PCGen prints.
+#[test]
+fn pcg_import_parity_desktop_the_one_table_reads_every_part_row_of_the_contract() {
+    let rows = [
+        row("skill.ranks.stealth", 12, "x"),
+        row("skill.ability_modifier.stealth", 6, "x"),
+        row("skill.misc.stealth", -2, "x"),
+        row("skill.armor_check.stealth", 1, "x"),
+        row("skill.armor_check.bluff", 0, "x"),
+        row("defense.armor_class.base", 10, "x"),
+        row("defense.armor_class.dodge", 1, "x"),
+        row("defense.save_misc.will", 2, "x"),
+        row("combat.baseline_melee_attack_misc", 1, "x"),
+        row("combat.baseline_ranged_attack_misc", 0, "x"),
+        row("initiative.misc", 0, "x"),
+        row("initiative.bonus", 2, "x"),
+        row("class_chassis.character_level", 7, "x"),
+        row("defense.spell_resistance", 0, "x"),
+        row("defense.armor_check_penalty", -3, "x"),
+        row("defense.max_dex_bonus", 4, "x"),
+        row("defense.arcane_spell_failure", 15, "x"),
+        row("defense.armor_total_ac.chainshirt", 4, "+4: AC of the worn Chain Shirt: its armor bonus +4 and enhancement +0"),
+        row("defense.armor_check_penalty.chainshirt", -2, "x"),
+        row("defense.armor_max_dex.chainshirt", 4, "x"),
+        row("defense.armor_spell_failure.chainshirt", 20, "x"),
+        row("defense.shield_total_ac.buckler", 1, "+1: AC of the worn Buckler: its shield bonus +1 and enhancement +0"),
+        row("defense.shield_check_penalty.buckler", -1, "x"),
+        row("defense.shield_spell_failure.buckler", 5, "x"),
+        row("combat.weapon_base_damage.longsword", 0, "1d8: base die"),
+        row("combat.weapon_category.longsword", 0, "Martial-Melee: proficiency and use"),
+        row("combat.weapon_crit_multiplier.longsword", 2, "x"),
+        row("class_chassis.psychic_warrior.class_level", 5, "x"),
+        row("class_chassis.cleric.concentration", 8, "x"),
+    ];
+    let view = read(&rows, &[("longsword", "weapon.longsword")]);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    let expected = [
+        ("skill.stealth.rank", "12"),
+        ("skill.stealth.abmod", "6"),
+        ("skill.stealth.misc", "-2"),
+        ("skill.stealth.acheck", "YES"),
+        ("skill.bluff.acheck", "NONE"),
+        ("ac.base", "10"),
+        ("ac.dodge", "1"),
+        ("save.will.misc", "2"),
+        ("attack.melee.misc", "1"),
+        ("attack.ranged.misc", "0"),
+        ("initiative.misc", "0"),
+        ("initiative.bonus", "2"),
+        ("level", "7"),
+        ("sr", "0"),
+        ("armor_check", "-3"),
+        ("max_dex", "4"),
+        ("spell_failure", "15"),
+        ("armor.chain_shirt.totalac", "4"),
+        ("armor.chain_shirt.accheck", "-2"),
+        ("armor.chain_shirt.maxdex", "4"),
+        ("armor.chain_shirt.spellfail", "20"),
+        ("shield.buckler.totalac", "1"),
+        ("shield.buckler.accheck", "-1"),
+        ("shield.buckler.spellfail", "5"),
+        ("weapon.longsword.basedamage", "1d8"),
+        ("weapon.longsword.category", "Martial-Melee"),
+        ("weapon.longsword.mult", "2"),
+        ("spells.psychicwarrior.level", "5"),
+        ("spells.cleric.concentration", "8"),
+    ];
+    for (key, value) in expected {
+        assert_eq!(field(key), value, "{key}");
+    }
+    // A part the table does not know is no field: the id of an unrelated row reads nothing.
+    assert!(read(&[row("class_chassis.cleric.sneak_attack", 1, "x"), row("skill.ranks.", 1, "x")], &[]).is_empty());
+}
+
+/// A spell's own numbers are keyed by the book PCGen files it under: a race's spell-like ability in
+/// `racial`, an item's in `magicitem` or the item's own name, a class's in its known or prepared book.
+#[test]
+fn pcg_import_parity_desktop_reads_a_per_spell_row_under_the_book_pcgen_prints() {
+    let rows = [
+        row("spell_use.race.drow.0.faeriefire.caster_level", 5, "x"),
+        row("spell_use.item.ring_of_feather_falling.0.featherfall.times", 0, "x"),
+        row("spell_use.item.ring_of_feather_falling.0.featherfall.time_unit", 0, "Day: at will"),
+        row("spell_use.class.cleric.1.bless.save_dc", 12, "x"),
+    ];
+    let view = read(&rows, &[]);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!(field("spell.racial.0.faeriefire.casterlevel"), "5");
+    assert_eq!(field("spell.magicitem.0.featherfall.times"), "0");
+    assert_eq!(field("spell.ringoffeatherfalling.0.featherfall.times"), "0");
+    assert_eq!(field("spell.ringoffeatherfalling.0.featherfall.timeunit"), "Day");
+    assert_eq!([field("spell.knownspells.1.bless.dc"), field("spell.preparedspells.1.bless.dc"), field("spell.cleric.1.bless.dc")], ["12"; 3]);
+}
+
+/// A class's spell-like ability is also filed under PCGen's `class` book, and PCGen's time unit is
+/// the same word in any case (`rounds/day` against the engine's `Rounds/day`).
+#[test]
+fn pcg_import_parity_desktop_a_class_spell_like_ability_reads_under_the_class_book_and_its_unit_in_any_case() {
+    let rows = [row("spell_use.class.paladin.0.detectevil.time_unit", 0, "Rounds/day: Detect Evil")];
+    let view = read(&rows, &[]);
+    assert_eq!(view.get("spell.class.0.detectevil.timeunit").map(String::as_str), Some("Rounds/day"));
+    let pcgen = BTreeMap::from([("spell.class.0.detectevil.timeunit".to_owned(), "rounds/day".to_owned())]);
+    assert_eq!(compare(&pcgen, &view), [("spell.class.0.detectevil.timeunit".to_owned(), "rounds/day".to_owned(), "rounds/day".to_owned())]);
+}
+
+/// A creature's spell-like ability sits in PCGen's `Innate` book as well as `racial`; an at-will use
+/// (the engine's time unit "At Will", no uses row) is printed by PCGen as uses "At Will" per "Day".
+#[test]
+fn pcg_import_parity_desktop_reads_an_innate_at_will_spell_as_pcgen_prints_it() {
+    let rows = [row("spell_use.race.dragon_gold.0.bless.caster_level", 30, "x"), row("spell_use.race.dragon_gold.0.bless.time_unit", 0, "At Will: Bless")];
+    let view = read(&rows, &[]);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("spell.innate.0.bless.casterlevel"), field("spell.racial.0.bless.casterlevel")], ["30"; 2]);
+    assert_eq!([field("spell.innate.0.bless.times"), field("spell.innate.0.bless.timeunit")], ["At Will", "Day"]);
+}
+
+/// A movement mode the engine holds besides the land speed (`speed.swim`, `speed.fly`) is PCGen's
+/// `move.<mode>` line.
+#[test]
+fn pcg_import_parity_desktop_reads_each_movement_mode() {
+    let view = read(&[row("speed.swim", 60, "x"), row("speed.fly", 250, "x")], &[]);
+    assert_eq!([view.get("move.swim").map(String::as_str), view.get("move.fly").map(String::as_str)], [Some("60"), Some("250")]);
+}
+
+/// A partial caster's caster level (Paladin, Ranger) is its chassis's `partial_caster.effective_caster_level`
+/// row; an unchained class's casting rows are keyed by its core class's name, as PCGen prints them.
+#[test]
+fn pcg_import_parity_desktop_reads_a_partial_casters_level_and_an_unchained_casters_rows() {
+    assert_eq!(casting_field("class_chassis.paladin.partial_caster.effective_caster_level").as_deref(), Some("spells.paladin.casterlevel"));
+    assert_eq!(casting_field("class_spell.pu.unchained_summoner.total_spells_per_day.spell_level_1").as_deref(), Some("spells.summoner.1.per_day"));
+    assert_eq!(casting_field("class_chassis.wizard.caster_level").as_deref(), Some("spells.wizard.casterlevel"));
+}
+
+/// A sense is one row per sense held from any source; the sheet prints them by name, ranged ones with
+/// their feet. No sense row is no field, so the race row's read (`none`) still answers.
+#[test]
+fn pcg_import_parity_desktop_reads_the_senses_rows_as_pcgens_vision_line() {
+    let rows = [row("senses.low_light_vision", 1, "x"), row("senses.darkvision", 60, "x"), row("senses.blindsense", 30, "x")];
+    assert_eq!(sense_words(&rows).as_deref(), Some("Blindsense (30 ft.), Darkvision (60 ft.), Low-Light Vision"));
+    assert_eq!(sense_words(&[row("race.human.senses", 0, "x")]), None);
+}
+
+/// The first attack of a full attack is the baseline row, each further one its iterative row, joined
+/// by `/` as PCGen prints them (`+10/+5` is `10/5` once read).
+#[test]
+fn pcg_import_parity_desktop_joins_the_baseline_iterative_attacks() {
+    let rows = [
+        row("combat.baseline_melee_iterative_attack.3", 1, "x"),
+        row("combat.baseline_melee_attack_bonus", 11, "x"),
+        row("combat.baseline_melee_iterative_attack.2", 6, "x"),
+        row("combat.baseline_ranged_attack_bonus", 8, "x"),
+    ];
+    assert_eq!(full_attack(&rows, "melee").as_deref(), Some("11/6/1"));
+    assert_eq!(full_attack(&rows, "ranged"), None, "no iterative row: the single-attack arm reads the first");
+}
+
+/// The sheet's load: the carried weight, the band PCGen words and the three limits, in pounds.
+#[test]
+fn pcg_import_parity_desktop_reads_the_encumbrance_weight_band_and_limits() {
+    let load = |level: &str, carried: f64| EncumbranceDto {
+        total_carried_weight_lbs: carried,
+        total_carried_cost_gp: 0.0,
+        light_max_lbs: 58.0,
+        medium_max_lbs: 116.0,
+        heavy_max_lbs: 175.0,
+        remaining_lbs: 0.0,
+        level: level.to_owned(),
+        load_max_dex_cap: None,
+        load_armor_check_penalty: 0,
+        per_item: Vec::new(),
+        unresolved_item_ids: Vec::new(),
+    };
+    let view = encumbrance_view(&load("Medium", 64.0600000001));
+    let expected = [("carried.weight", "64.06"), ("carried.load", "Medium"), ("load.light", "58"), ("load.medium", "116"), ("load.heavy", "175")];
+    for (key, value) in expected {
+        assert_eq!(view.get(key).map(String::as_str), Some(value), "{key}");
+    }
+    assert_eq!(encumbrance_view(&load("Light", 19.5)).get("carried.weight").map(String::as_str), Some("19.5"));
+    assert_eq!(encumbrance_view(&load("OverHeavyCapacity", 400.0)).get("carried.load").map(String::as_str), Some("Overload"));
+}
+
+/// A special ability is a line of the sheet whose rule's pool is `special_ability`, keyed by its
+/// folded label; a line of another pool (a feat) is no ability.
+#[test]
+fn pcg_import_parity_desktop_reads_the_special_ability_lines_of_the_sheet() {
+    let line = |id: &str, label: &str| SheetLineDto { id: id.to_owned(), kind: "class_feature".to_owned(), label: label.to_owned(), form: "words".to_owned(), value: String::new(), also: Vec::new(), prose: String::new(), condition: None };
+    let lines = [line("core_rulebook:class_feature:evasion", "Evasion"), line("core_rulebook:feat:dodge", "Dodge"), line("core_rulebook:class_feature:trap_sense", "Trap Sense")];
+    let pool_of = |id: &str| match id {
+        "core_rulebook:feat:dodge" => Some("feat".to_owned()),
+        "core_rulebook:class_feature:evasion" | "core_rulebook:class_feature:trap_sense" => Some("special_ability".to_owned()),
+        _ => None,
+    };
+    let view = special_ability_view(&lines, pool_of);
+    assert_eq!(view.keys().map(String::as_str).collect::<Vec<_>>(), ["ability.evasion", "ability.trapsense"]);
+    assert!(view.values().all(|v| v == "held"));
+}
+
+/// PCGen lists a trait among the special abilities; the sheet holds it as a selected trait, keyed
+/// by its folded name (the id's `trait_` part is no part of the name). An id of another kind is none.
+#[test]
+fn pcg_import_parity_desktop_a_selected_trait_is_a_special_ability_pcgen_lists() {
+    let selected = ["trait:trait_chance_savior".to_owned(), "trait:reactionary".to_owned(), "trait_choice:x".to_owned()];
+    let view = trait_ability_view(&selected);
+    assert_eq!(view.keys().map(String::as_str).collect::<Vec<_>>(), ["ability.chancesavior", "ability.reactionary"]);
+    assert!(view.values().all(|v| v == "held"));
+}
+
+/// A weapon in each hand: PCGen's line for it is its two-weapon attack, and the hand's penalty (the
+/// hand row less the weapon's own attack row) is on each of the iterative attacks of that line too.
+#[test]
+fn pcg_import_parity_desktop_the_two_weapon_penalty_is_on_every_attack_of_the_line() {
+    let rows = [
+        row("combat.weapon_attack_bonus.lance", 18, "Attack bonus with the equipped Lance: x"),
+        row("combat.weapon_attack_bonus.two_weapon_main_hand", 12, "Two-weapon fighting, main hand (Lance (Base)): x"),
+        row("combat.weapon_iterative_attack.lance.1", 18, "x"),
+        row("combat.weapon_iterative_attack.lance.2", 13, "x"),
+        row("combat.weapon_iterative_attack.lance.3", 8, "x"),
+    ];
+    let weapons = BTreeMap::from([("lance", "weapon.lance".to_owned())]);
+    let view = two_weapon_view(&rows, &weapons);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("weapon.lance.attack.0"), field("weapon.lance.attack.1"), field("weapon.lance.attack.2")], ["12", "7", "2"]);
+}
+
+/// Two copies of one weapon kind, one in each hand: the off hand's line is the second copy's, read by the
+/// attack its row states, with the off hand's penalty on every iterative attack of that copy.
+#[test]
+fn pcg_import_parity_desktop_the_off_hand_copy_of_the_same_kind_reads_as_its_own_line() {
+    let rows = [
+        row("combat.weapon_attack_bonus.scimitar", 21, "Attack bonus with the equipped +3 frost scimitar: x"),
+        row("combat.weapon_attack_bonus.scimitar.1", 20, "Attack bonus with the equipped +2 defending scimitar: x"),
+        row("combat.weapon_iterative_attack.scimitar.1", 21, "x"),
+        row("combat.weapon_iterative_attack.scimitar.2", 16, "x"),
+        row("combat.weapon_iterative_attack.scimitar.1.1", 20, "x"),
+        row("combat.weapon_iterative_attack.scimitar.1.2", 15, "x"),
+        row("combat.weapon_attack_bonus.two_weapon_main_hand", 17, "Two-weapon fighting, main hand (Scimitar (Base)): its attack (+21) + two-weapon penalty (-4; x) = +17."),
+        row("combat.weapon_attack_bonus.two_weapon_off_hand", 16, "Two-weapon fighting, off hand (Scimitar (Base)): its attack (+20) + two-weapon penalty (-4; x) = +16."),
+    ];
+    let weapons = BTreeMap::from([("scimitar", "weapon.frost_scimitar".to_owned()), ("scimitar.1", "weapon.defending_scimitar".to_owned())]);
+    let view = two_weapon_view(&rows, &weapons);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("weapon.frost_scimitar.attack.0"), field("weapon.frost_scimitar.attack.1")], ["17", "12"], "{view:?}");
+    assert_eq!([field("weapon.defending_scimitar.attack.0"), field("weapon.defending_scimitar.attack.1")], ["16", "11"], "{view:?}");
+}
+
+/// A weapon PCGen prints plain and again with a temporary bonus (`<name> [<bonus>]`) is the sheet's one line with
+/// the bonus on: the bracketed line takes the weapon's key and the plain one is not read.
+#[test]
+fn pcg_import_parity_desktop_a_weapon_line_with_a_temporary_bonus_reads_as_the_weapons_line() {
+    let export = "WEAPON.0.NAME=*Flail +1 (Heavy)\nWEAPON.0.ATTACK.0=+12\nWEAPON.0.DAMAGE=1d10+7\nWEAPON.1.NAME=*Flail +1 (Heavy) [Power Attack (Two-Handed)]\nWEAPON.1.ATTACK.0=+10\nWEAPON.1.DAMAGE=1d10+13\nWEAPON.2.NAME=*Spiked Gauntlet\nWEAPON.2.ATTACK.0=+10\n";
+    let (view, _) = pcgen_view(export);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("weapon.flail_heavy.attack.0"), field("weapon.flail_heavy.damage"), field("weapon.gauntlet_spiked.attack.0")], ["10", "1d10+13", "10"], "{view:?}");
+    assert!(view.keys().all(|key| !key.contains("power") && !key.contains('#')), "{view:?}");
+}
+
+/// The wizard knows every 0-level spell of its list; the sheet reads each as a known spell at the
+/// wizard's level, with the save DC of a 0-level spell (the 1st-level DC less 1).
+#[test]
+fn pcg_import_parity_desktop_a_wizard_knows_every_cantrip_of_its_list() {
+    let rows = [row("class_chassis.wizard.caster_level", 5, "x"), row("class_chassis.wizard.spell_save_dc.spell_level_1", 16, "x")];
+    let view = wizard_cantrip_view(&rows, &BTreeSet::from(["class:wizard".to_owned()]));
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    assert_eq!([field("spell.knownspells.0.acidsplash.casterlevel"), field("spell.knownspells.0.acidsplash.times"), field("spell.knownspells.0.acidsplash.dc")], ["5", "1", "15"]);
+    assert!(wizard_cantrip_view(&rows, &BTreeSet::from(["class:fighter".to_owned()])).is_empty(), "another class has no cantrip book");
+}
+
+/// An alchemist's bomb rows (`bomb_damage`, `bomb_dc`, `bomb_uses_per_day`) are the one `Bomb` ability.
+#[test]
+fn pcg_import_parity_desktop_a_row_family_reads_as_its_one_ability() {
+    assert_eq!(ability_name("bomb_damage"), "bomb");
+    assert_eq!(ability_name("bomb_uses_per_day"), "bomb");
+    assert_eq!(ability_name("astral_repair"), "astralrepair");
+}
+
+/// PCGen lists the race, a class's bonus-feat bookkeeping and a feat it also lists as special
+/// abilities; none is an ability the sheet holds.
+#[test]
+fn pcg_import_parity_desktop_the_races_name_and_bonus_feat_bookkeeping_are_no_abilities() {
+    let export = "RACE=Tiefling\nSA.0.NAME=Tiefling\nSA.1.NAME=Bonus Feat\nSA.2.NAME=Monk Bonus Feat\nSA.3.NAME=Scribe Scroll\nSA.4.NAME=Evasion\nFEAT.0.NAME=Scribe Scroll\n";
+    let (view, _) = pcgen_view(export);
+    let abilities: Vec<&str> = view.keys().filter(|key| key.starts_with("ability.")).map(String::as_str).collect();
+    assert_eq!(abilities, ["ability.bonusfeat", "ability.evasion"]);
+}
+
+/// An item's spell the sheet holds as an `item_spell` row (the item's folded name, the spell) is
+/// PCGen's per-spell numbers under the `magicitem` book and the item's own book.
+#[test]
+fn pcg_import_parity_desktop_an_item_spell_row_reads_under_the_magic_item_book_and_the_items_name() {
+    let rows = [row("item_spell.ringoffeatherfalling.featherfall", 0, "Ring of Feather Falling: Feather Fall, at will, caster level 1")];
+    let view = read_item_spells(&rows);
+    let field = |key: &str| view.get(key).map_or("absent", String::as_str);
+    for book in ["magicitem", "ringoffeatherfalling"] {
+        assert_eq!([field(&format!("spell.{book}.0.featherfall.casterlevel")), field(&format!("spell.{book}.0.featherfall.times")), field(&format!("spell.{book}.0.featherfall.timeunit"))], ["1", "At Will", "Day"], "{book}");
+    }
+}
+
+/// A splash weapon's flask and a wooden stake name one weapon on both sides: Codex's record names
+/// (`Acid (Flask)`, `Wooden Stake`) key as PCGen's (`Acid`, `Stake (Wood)`).
+#[test]
+fn pcg_import_parity_desktop_a_flask_and_a_wooden_stake_key_as_pcgen_names_them() {
+    for (codex, pcgen) in [
+        ("Acid (Flask)", "Acid"),
+        ("Alchemist's Fire (Flask)", "Alchemist's Fire"),
+        ("Holy Water (Flask)", "Holy Water"),
+        ("Wooden Stake", "Stake (Wood)"),
+        ("Wooden Stake (Thrown)", "Stake (Thrown/Wood)"),
+    ] {
+        assert_eq!(weapon_key(codex), weapon_key(pcgen), "{codex}");
+    }
+    assert_eq!(weapon_key("Stake (Wood)"), "stake_wood");
+}
+
+/// An unchained caster's level and concentration rows are keyed by its core class, as PCGen prints them.
+#[test]
+fn pcg_import_parity_desktop_an_unchained_casters_level_and_concentration_read_under_its_core_class() {
+    let fields = read(&[row("class_chassis.unchained_summoner.concentration", 8, "x"), row("class_chassis.unchained_summoner.class_level", 4, "x")], &[]);
+    assert_eq!(fields.get("spells.summoner.concentration").map(String::as_str), Some("8"), "{fields:?}");
+    assert_eq!(fields.get("spells.summoner.level").map(String::as_str), Some("4"), "{fields:?}");
 }

@@ -36,27 +36,33 @@
 //! **Does not cover:** the Pathfinder totals above (the desktop's gate); the class list above (the
 //! desktop's gate); a `.pcg` outside the samples and
 //! the committed characters; a value PCGen does not export (a trained-only skill with no ranks, which
-//! Codex prints untrained); a gear line's weight on the Codex side (no weight is read from the import, so
-//! every line's weight is a difference); the operator's file's differences are counted and printed, not
+//! Codex prints untrained); a gear line's weight where the corpus holds no record for the item (the line reads `absent`),
+//! a copy a created item makes (its weight is the hub's), a bag's effect on the carried total, a Starfinder line's weight (bulk); the operator's file's differences are counted and printed, not
 //! held to the committed number (its export never enters the repo); PCGen prose.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
-use codex::rules_core::character_input::CharacterInput;
+use codex::rules_core::character_input::{ActiveState, CharacterInput, EquipmentSelection};
+use codex::rules_core::corpus_loader::{BookCorpusRoot, load_equipment_corpus};
+use codex::rules_core::encumbrance::compute_encumbrance_sized;
+use codex::rules_core::equipment_resolver::equipment_converted_resolve;
+use codex::rules_core::game_system::GameSystem;
+use codex::rules_core::source_content::SourcePackageContent;
 use codex::rules_core::feat_effects::chosen_feat_targets;
 use codex::rules_core::pilot_compute::sf_attack::SfAttackKind;
+use codex::rules_core::pilot_compute::{GrantedFeat, granted_feats};
 use codex::rules_core::pilot_compute::{sf_abilities, sf_attack, sf_chassis, sf_defense, sf_loadout, sf_skills, sf_spells};
 use codex::rules_core::sheet_rule::SheetRulePackage;
-use codex::saved_character::equipment_sets::{CopyKey, Location, location_of};
+use codex::saved_character::equipment_sets::{CopyKey, EquipmentSets, Location, copy_keys, location_of};
 use codex_ingest::pcg_import::catalog::{Catalog, fold};
-use codex_ingest::pcg_import::map::{character_input_of, convert, record_base_quantity, starfinder_build};
+use codex_ingest::pcg_import::map::{character_input_of, companion_master_file, convert, convert_onto_master, record_base_quantity, starfinder_build};
 use codex_ingest::pcg_import::parse::parse;
 
 #[path = "common/operator_samples.rs"]
 mod operator_samples;
-use codex_ingest::pcg_import::wire::ImportFile;
+use codex_ingest::pcg_import::wire::{CustomRecord, ImportFile};
 
 const SAMPLES: [&str; 7] = ["pf_Cleric", "pf_Paladin", "pf_Rogue", "pf_goldielocks", "sf_mechanic", "sf_mechanic_drone", "sf_soldier"];
 const HARNESS: &str = "scripts/oracle_harness/pcg_import_parity";
@@ -127,6 +133,12 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
         }
     };
     let race = get(if starfinder { "race" } else { "RACE" }).unwrap_or("");
+    // `Dragon (Gold) (Great Wyrm)`: a race record's name holds one parenthesised part at most; a
+    // second is the SUBRACE of a template the character holds, which PCGen prints after the name.
+    let race = match (race.find(" ("), race.rfind(" (")) {
+        (Some(first), Some(last)) if last > first => &race[..last],
+        _ => race,
+    };
     // `Human (Varisian)`: the race by its stem when the full name is no record.
     let race_entry = catalog.race(race).or_else(|| catalog.race(race.split(" (").next().unwrap_or(race)));
     out.insert("race".into(), race_entry.map_or_else(|| fold(race), |entry| id_tail(&entry.id)));
@@ -141,10 +153,19 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
         })
         .collect();
     let long = |name: &str| long_of.get(name).copied().unwrap_or(name).to_owned();
+    // A gear line's output and long names: a book named for an item is that item's granted spells;
+    // a book named for a held class (`Inquisitor`) is that class's spell-like abilities.
+    let gear_names: BTreeSet<&str> = long_of
+        .keys()
+        .chain(long_of.values())
+        .copied()
+        .chain(kv.iter().filter(|(key, _)| key.starts_with("CLASS.") && key.ends_with(".NAME")).map(|(_, value)| *value))
+        .collect();
     let mut gear: BTreeMap<String, i64> = BTreeMap::new();
     let mut weight: BTreeMap<String, f64> = BTreeMap::new();
     for (key, value) in &kv {
-        if let Some(class) = key.strip_prefix("pcg.class.") {
+        // A class held at level 0 (a creature's casting class, its level printed empty) holds no level.
+        if let Some(class) = key.strip_prefix("pcg.class.").filter(|_| !value.trim().is_empty()) {
             out.insert(format!("class.{}", catalog.class_id(class).map_or_else(|| fold(class), id_tail)), value.to_string());
         } else if *key == "pcg.gold" {
             put(&mut out, "money".into(), value.trim().replace(',', "").parse::<f64>().ok().map(|gp| ((gp * 100.0).round() as i64).to_string()));
@@ -157,6 +178,10 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
                 word @ ("Equipped" | "Carried" | "Not Carried") => fold(word),
                 container => gear_key(catalog, &long(container)),
             };
+            // A natural attack (`Claws (Natural/Primary)`) is a line PCGen prints in its gear list; the sheet's is not gear.
+            if is_natural_attack(&long(parts[0])) {
+                continue;
+            }
             let line = format!("gear.{}@{place}", gear_key(catalog, &long(parts[0])));
             *gear.entry(line.clone()).or_insert(0) += part("qty=").and_then(number).unwrap_or(0);
             // The line's total weight, the printed inventory's Weight column.
@@ -247,12 +272,8 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
             // has a number known (a prepared caster's book 0 is its whole class list), or in a book
             // of its own (`Prepared Spells`, a spellbook) -- not the Innate or Class books.
             ["SPELLMEM", sc, book, level, _, "NAME"] => {
-                let chosen = match (*book, get(&format!("SPELLBOOK.{book}.NAME")).unwrap_or("")) {
-                    ("0", _) => get(&format!("SPELLLISTKNOWN.{sc}.{level}")).and_then(number).unwrap_or(0) > 0,
-                    (_, "Innate" | "Class") => false,
-                    _ => true,
-                };
-                if chosen {
+                let known = get(&format!("SPELLLISTKNOWN.{sc}.{level}")).and_then(number).unwrap_or(0) > 0;
+                if spell_is_chosen(book, get(&format!("SPELLBOOK.{book}.NAME")).unwrap_or(""), known, &gear_names) {
                     out.insert(format!("spell.{}", fold(value)), "held".into());
                 }
             }
@@ -260,6 +281,20 @@ fn pcgen_view(text: &str, starfinder: bool) -> (BTreeMap<String, String>, Vec<St
         }
     }
     (out, Vec::new())
+}
+
+/// Whether a spell PCGen lists is one the character chose. In the Known Spells book (0) it is chosen at
+/// a level where its class has a number known (a prepared caster's book 0 is its whole class list). A
+/// book that is a grant is not a choice: Innate, Class (in any case), Racial (the race's), Magic Item,
+/// and a book named for a gear line (an item's own) or a held class (its spell-like abilities). Any
+/// other book (`Prepared Spells`, a spellbook) is chosen.
+fn spell_is_chosen(book: &str, book_name: &str, known_at_level: bool, granting_books: &BTreeSet<&str>) -> bool {
+    match (book, book_name) {
+        ("0", _) => known_at_level,
+        (_, "Innate" | "Racial" | "Magic Item") => false,
+        (_, name) if name.eq_ignore_ascii_case("class") => false,
+        (_, name) => !granting_books.contains(name),
+    }
 }
 
 /// A feat's fields as both sides key them: `feat.<record>` for the record the catalog resolves it
@@ -275,6 +310,28 @@ fn feat_fields(catalog: &Catalog, name: &str) -> Vec<String> {
         Some((key, parameter)) => std::iter::once(format!("feat.{}", id_tail(key))).chain(parameter.split(", ").map(|target| format!("feat.{}.{}", id_tail(key), gear_name(target)))).collect(),
         None => vec![format!("feat.{}", fold(name))],
     }
+}
+
+/// A held class's field, as PCGen keys it: an unchained class under its core class's name.
+fn class_field(class_id: &str) -> String {
+    let tail = id_tail(class_id);
+    format!("class.{}", tail.strip_prefix("unchained").unwrap_or(&tail))
+}
+
+/// A printed ability's key: its name without a chosen sub-option, as PCGen keys the parent
+/// (`Bypass (Computers)` is `bypass`, `Theme Knowledge (Int)` is `themeknowledge`).
+fn parent_name(label: &str) -> String {
+    fold(label.split_once(" (").map_or(label, |(parent, _)| parent))
+}
+
+/// The fields of the feats the held records grant (a worn item's Improved Critical, a class's
+/// bonus feat): `feat.<record>` and `feat.<record>.<target>` per target, as [`feat_fields`] keys PCGen's.
+/// The sheet shows them as granted lines, apart from the chosen feats; PCGen lists them with those.
+fn granted_feat_fields(granted: &[GrantedFeat]) -> Vec<String> {
+    granted
+        .iter()
+        .flat_map(|g| std::iter::once(format!("feat.{}", id_tail(&g.feat))).chain(g.targets.iter().map(|t| format!("feat.{}.{}", id_tail(&g.feat), gear_name(t)))))
+        .collect()
 }
 
 /// A Starfinder weapon record's proficiency group (`Prof Group Longarms` -> `longarms`).
@@ -295,6 +352,67 @@ fn gear_name(name: &str) -> String {
     words.join("_")
 }
 
+/// Every book's equipment records, the Core Rulebook's first (the answer to a name two books print).
+fn equipment_corpus() -> &'static SourcePackageContent<'static> {
+    static CORPUS: OnceLock<SourcePackageContent<'static>> = OnceLock::new();
+    CORPUS.get_or_init(|| {
+        let root = GameSystem::Pathfinder1e.package_roots(&repo_root()).corpus;
+        let mut books: Vec<(String, PathBuf)> = std::fs::read_dir(&root)
+            .expect("the corpus folder")
+            .filter_map(|entry| Some(entry.ok()?.path()))
+            .filter(|path| path.join("_settled/equipment.json").is_file())
+            .filter_map(|path| Some((path.file_name()?.to_str()?.to_owned(), path)))
+            .collect();
+        books.sort_by_key(|(name, _)| (name != "core_rulebook", name.clone()));
+        let roots: Vec<BookCorpusRoot> = books.iter().map(|(book_id, dir)| BookCorpusRoot { book_id, dir }).collect();
+        load_equipment_corpus(&roots)
+    })
+}
+
+/// A copy's `+N`, as the equipment-sets file keys it (the rule of the root crate's private
+/// `encumbrance::copy_bonus`).
+// shortcut: copied from the root crate's private rule, as the desktop's `engine_copy_bonus` is; call it once it is exported.
+fn copy_bonus(selection: &EquipmentSelection) -> u8 {
+    use codex::rules_core::body_slots::Enhanceable;
+    (1..=10u8).filter(|n| [Enhanceable::Armor, Enhanceable::Shield, Enhanceable::Weapon].iter().any(|kind| selection.applied_modifiers.contains(&kind.modifier_key(*n)))).max().unwrap_or(0)
+}
+
+/// What each copy weighs, keyed by its sets-file key (`CopyKey::map_key`): the record's weight times the
+/// pieces the file states, as the sheet's load weighs it (`compute_encumbrance_sized` with the copy's
+/// own size and weight). A copy is weighed wherever it is: a line's weight is its own, and what a bag
+/// lets it count toward the carried total is not part of it. A record the corpus holds with no weight
+/// weighs 0; a record the corpus does not hold has no entry, so its line's weight reads `absent`.
+fn copy_weights(selections: &[EquipmentSelection], sets: &EquipmentSets, corpus: &SourcePackageContent<'_>) -> BTreeMap<String, f64> {
+    let keys = copy_keys(selections.iter().map(|selection| (selection.item_id.as_str(), copy_bonus(selection))));
+    let facts = |key: &CopyKey| sets.copies.get(&key.map_key());
+    let quantities: Vec<_> = keys.iter().filter_map(|key| Some((key.clone(), facts(key)?.quantity?))).collect();
+    let sizes: Vec<_> = keys.iter().filter_map(|key| Some((key.clone(), facts(key)?.size?))).collect();
+    let overrides: Vec<_> = keys.iter().filter_map(|key| Some((key.clone(), facts(key)?.weight_override_lbs?))).collect();
+    // An absent copy is weighed too: its line holds a weight whether or not it is carried.
+    let weighed: Vec<EquipmentSelection> = selections.iter().cloned().map(|selection| EquipmentSelection { active_state: ActiveState::SelectedInactive, ..selection }).collect();
+    let load = compute_encumbrance_sized(&weighed, corpus, 10, codex::rules_core::size::SizeCategory::Medium, &[], &quantities, &sizes, &overrides, &[]);
+    // `per_item` holds one row for each copy the corpus resolves and weighs, in order.
+    let mut rows = load.per_item.iter();
+    let mut out = BTreeMap::new();
+    for (selection, key) in selections.iter().zip(&keys) {
+        if load.unresolved_item_ids.contains(&selection.item_id) {
+            if equipment_converted_resolve(&selection.item_id, corpus).is_some() {
+                out.insert(key.map_key(), 0.0);
+            }
+        } else if let Some(row) = rows.next() {
+            out.insert(key.map_key(), row.weight_lbs);
+        }
+    }
+    out
+}
+
+/// What a copy of a Create item weighs: its record's weight per piece times its pieces; `None` for
+/// a copy of no Create item or of one with no weight.
+fn custom_copy_weight(records: &[CustomRecord], item_id: &str, pieces: u32) -> Option<f64> {
+    let id = item_id.strip_prefix("custom:")?;
+    Some(records.iter().find(|record| record.id == id)?.weight_lbs? * f64::from(pieces))
+}
+
 /// Codex's view of one imported file, keyed like [`pcgen_view`].
 fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
     let starfinder = file.report.game_mode == "Starfinder";
@@ -304,7 +422,7 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
     let mut out = BTreeMap::new();
     out.insert("race".into(), id_tail(&chosen.race_id));
     for class in &chosen.class_levels {
-        out.insert(format!("class.{}", id_tail(&class.class_id)), class.level.to_string());
+        out.insert(class_field(&class.class_id), class.level.to_string());
     }
     out.insert("money".into(), file.money.total_copper.to_string());
     for feat in &chosen.selected_feats {
@@ -318,8 +436,15 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
         }
     }
     if !starfinder {
+        let package = codex::rules_core::sheet_rule_package::package().as_ref().expect("the converted package loads");
+        for field in granted_feat_fields(&granted_feats(&input, package, &[])) {
+            out.entry(field).or_insert_with(|| "held".into());
+        }
         for spell in &chosen.spells_selected {
             out.insert(format!("spell.{}", id_tail(&spell.spell_id)), "held".into());
+        }
+        for field in wizard_cantrip_fields(chosen.class_levels.iter().map(|class| class.class_id.as_str())) {
+            out.entry(field).or_insert_with(|| "held".into());
         }
     }
     // Every stack, at its place: its custom name keyed as PCGen's name is ([`gear_name`]), else the
@@ -331,6 +456,8 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
         facts.and_then(|f| f.name.as_deref().map(|name| gear_key(catalog, name))).or_else(|| custom_name(&key.item_id)).unwrap_or_else(|| gear_name(key.item_id.rsplit(':').next().unwrap_or(&key.item_id)))
     };
     let mut gear: BTreeMap<String, u64> = BTreeMap::new();
+    let mut weight: BTreeMap<String, f64> = BTreeMap::new();
+    let weights = if starfinder { BTreeMap::new() } else { copy_weights(&chosen.equipment_selections, &file.equipment_sets, equipment_corpus()) };
     for (map_key, facts) in &file.equipment_sets.copies {
         let mut parts = map_key.rsplitn(3, '|');
         let (ordinal, bonus, item_id) = (parts.next().unwrap_or("0"), parts.next().unwrap_or("0"), parts.next().unwrap_or(""));
@@ -342,9 +469,15 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
             Location::Inside { container } => name_of(&container),
         };
         // PCGen's QTY counts bundles; a stack counts pieces (E1.8), so compare in bundles.
-        *gear.entry(format!("gear.{}@{place}", name_of(&key))).or_insert(0) += u64::from(facts.quantity.unwrap_or(1) / record_base_quantity(&key.item_id));
+        let line = format!("gear.{}@{place}", name_of(&key));
+        if let Some(lbs) = weights.get(map_key).copied().or_else(|| custom_copy_weight(&file.custom.equipment, &key.item_id, facts.quantity.unwrap_or(1))) {
+            *weight.entry(format!("{line}.weight")).or_insert(0.0) += lbs;
+        }
+        *gear.entry(line).or_insert(0) += u64::from(facts.quantity.unwrap_or(1) / record_base_quantity(&key.item_id));
     }
     out.extend(gear.into_iter().map(|(k, v)| (k, v.to_string())));
+    // Rounded to two places, as PCGen's line weight is read.
+    out.extend(weight.into_iter().map(|(k, v)| (k, ((v * 100.0).round() / 100.0).to_string())));
     if starfinder {
         // A weapon is named as its gear line is: a copy's custom name (`Cavitation pistol,
         // thermodynamic (Small)`), else its record.
@@ -380,7 +513,7 @@ fn starfinder_totals(input: &CharacterInput, named: &BTreeMap<String, String>, o
         // printed is a selector or a helper of one that is).
         match package.rule(id) {
             Some(rule) if rule.pool == "feat" => out.insert(format!("feat.{}", id_tail(id)), "held".into()),
-            Some(rule) if rule.print && HELD_POOLS.contains(&rule.pool.as_str()) => out.insert(format!("{}.{}", rule.pool, fold(&rule.label)), "held".into()),
+            Some(rule) if rule.print && HELD_POOLS.contains(&rule.pool.as_str()) => out.insert(format!("{}.{}", rule.pool, parent_name(&rule.label)), "held".into()),
             _ => None,
         };
     }
@@ -438,6 +571,38 @@ fn starfinder_totals(input: &CharacterInput, named: &BTreeMap<String, String>, o
             out.insert(format!("weapon.{name}.proficiency"), proficiency);
         }
     }
+}
+
+/// A creature's natural attack, as PCGen names its gear line: `Claws (Natural/Primary)`.
+fn is_natural_attack(long_name: &str) -> bool {
+    long_name.contains("(Natural/")
+}
+
+/// The wizard's spellbook holds every 0-level spell of its list; the import reads them as known spells,
+/// keyed as [`codex_view`] keys a chosen spell. `class_ids` are the classes the file holds.
+fn wizard_cantrip_fields<'a>(class_ids: impl IntoIterator<Item = &'a str>) -> Vec<String> {
+    if !class_ids.into_iter().any(|id| id == "class:wizard") {
+        return Vec::new();
+    }
+    let entries = codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries("class:wizard").unwrap_or_default();
+    entries.into_iter().filter(|(_, level)| *level == 0).map(|(key, _)| format!("spell.{}", id_tail(key))).collect()
+}
+
+/// A companion file (a mechanic's drone) is read through its master: the master's own import, with the
+/// companion's picks on it. `folder` holds the master file the companion's `MASTER` line names.
+fn import_file(pcg: &str, file_name: &str, folder: &Path) -> Result<ImportFile, String> {
+    let master = companion_master_file(pcg).and_then(|name| Some((std::fs::read_to_string(folder.join(&name)).ok()?, name)));
+    match master {
+        Some((master, name)) => convert_onto_master(&master, &name, pcg, file_name, catalog()),
+        None => convert(pcg, file_name, catalog()),
+    }
+}
+
+/// What a companion file's own sheet holds that the master's import carries: its race, the follower's
+/// role (`Drone`). The companion's totals are no field of the master's import, so they read `absent`.
+fn companion_view(pcg: &str) -> Option<BTreeMap<String, String>> {
+    let kind = parse(pcg).iter().find(|line| line.key() == "MASTER")?.get("TYPE")?.to_owned();
+    Some(BTreeMap::from([("race".to_owned(), fold(&kind))]))
 }
 
 /// One `explained.tsv` row.
@@ -520,14 +685,14 @@ struct Compared {
 
 /// Compares one build and applies its rulings. Writes both views to `PCG_PARITY_OUT/<build>.json`
 /// when it is set (`compare.py`).
-fn gate(build: &str, pcg: &str, export: &str, rows: &[Explained]) -> Compared {
+fn gate(build: &str, pcg: &str, folder: &Path, export: &str, rows: &[Explained]) -> Compared {
     let starfinder = pcg.lines().any(|line| line == "GAMEMODE:Starfinder");
     let name_key = if starfinder { "name=" } else { "NAME=" };
     let exported = export.lines().find_map(|line| line.strip_prefix(name_key)).unwrap_or("");
     assert_eq!(exported.trim(), character_name(pcg), "{build}: the export is of another character; re-run run.sh");
     let (mut pcgen, unread) = pcgen_view(export, starfinder);
-    let codex = match convert(pcg, &format!("{build}.pcg"), catalog()) {
-        Ok(file) => codex_view(&file),
+    let codex = match import_file(pcg, &format!("{build}.pcg"), folder) {
+        Ok(file) => companion_view(pcg).unwrap_or_else(|| codex_view(&file)),
         // A refused file has none of PCGen's values: every one is a difference, and so is the refusal.
         Err(reason) => {
             pcgen.insert("import".into(), "computes".into());
@@ -618,7 +783,7 @@ fn pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down() {
             continue;
         };
         let export = std::fs::read_to_string(&export_path).unwrap_or_else(|e| panic!("{}: {e}; run run.sh", export_path.display()));
-        let result = gate(&build, &String::from_utf8_lossy(&bytes), &export, &rows);
+        let result = gate(&build, &String::from_utf8_lossy(&bytes), pcg.parent().unwrap_or(Path::new(".")), &export, &rows);
         println!("{build}: fields compared {}, equal {}, ruled {}, differences {}", result.fields, result.equal, result.ruled, result.differences.len());
         measured.extend(result.differences);
         failures.extend(result.failures);
@@ -655,7 +820,7 @@ fn operator_file(failures: &mut Vec<String>) {
         return;
     };
     let rows: Vec<Explained> = ledger(&dir.join("explained.tsv"), false).into_iter().filter(|row| row.build == "operator").collect();
-    let result = gate("operator", &String::from_utf8_lossy(&bytes), &export, &rows);
+    let result = gate("operator", &String::from_utf8_lossy(&bytes), pcg.parent().unwrap_or(Path::new(".")), &export, &rows);
     println!("operator: fields compared {}, equal {}, ruled {}, differences {} (counted, not held to the committed number)", result.fields, result.equal, result.ruled, result.differences.len());
     failures.extend(result.failures);
 }
@@ -689,6 +854,24 @@ fn pcg_import_parity_a_feat_parameter_that_differs_is_a_difference() {
 }
 
 /// PCGen prints a feat line with no name (`FEAT.5.NAME=`); it holds no feat, so it is no field.
+/// A Starfinder ability that names a chosen sub-option is read by its parent, as PCGen keys it.
+#[test]
+fn pcg_import_parity_a_sub_option_ability_is_read_by_its_parent_name() {
+    assert_eq!(parent_name("Bypass (Computers)"), "bypass");
+    assert_eq!(parent_name("Theme Knowledge (Int)"), "themeknowledge");
+    assert_eq!(parent_name("Quick Patch"), "quickpatch");
+}
+
+/// A feat a worn item grants is read as held, with each target its record names, keyed like PCGen's.
+#[test]
+fn pcg_import_parity_a_granted_feat_is_read_with_its_targets() {
+    let granted = [
+        GrantedFeat { feat: "improved_critical".into(), targets: vec!["Longbow".into(), "Crossbow (Hand)".into()], source: "the worn Bracers".into() },
+        GrantedFeat { feat: "uncanny_dodge".into(), targets: vec![], source: "the rogue class".into() },
+    ];
+    assert_eq!(granted_feat_fields(&granted), ["feat.improvedcritical", "feat.improvedcritical.longbow", "feat.improvedcritical.crossbow_hand", "feat.uncannydodge"]);
+}
+
 #[test]
 fn pcg_import_parity_a_feat_line_with_no_name_is_no_feat() {
     let (pcgen, _) = pcgen_view("FEAT.0.NAME=\nFEAT.1.NAME=Dodge\n", false);
@@ -748,4 +931,117 @@ fn pcg_import_parity_a_committed_ledger_row_that_is_not_ruled_is_refused() {
     if let Err(panic) = rows {
         std::panic::resume_unwind(panic);
     }
+}
+
+/// A spell in a book that is a grant is not one the character chose: the race's (`Racial`), an item's
+/// (`Magic Item`, or a book named for a gear line), `Innate` and `Class`. A spell in a book of the
+/// character's own is chosen, and one in Known Spells only at a level its class has a number known.
+#[test]
+fn pcg_import_parity_a_spell_in_a_granted_book_is_not_chosen() {
+    let gear: BTreeSet<&str> = ["Ring of Feather Falling"].into();
+    let chosen = |book: &str, name: &str, known: bool| spell_is_chosen(book, name, known, &gear);
+    for granted in ["Racial", "Magic Item", "Innate", "Class", "Ring of Feather Falling"] {
+        assert!(!chosen("2", granted, true), "{granted}");
+    }
+    assert!(chosen("1", "Prepared Spells", false), "a book of the character's own");
+    assert!(chosen("0", "Known Spells", true) && !chosen("0", "Known Spells", false));
+    // A whole export: the racial spell and the item's spell read no field, the known spell does.
+    let export = "SPELLBOOK.0.NAME=Known Spells\nSPELLBOOK.1.NAME=Racial\nSPELLBOOK.2.NAME=Ring of Feather Falling\nSPELLLISTKNOWN.0.1=3\n\
+        pcg.gear.0=Ring of Feather Falling|qty=1|location=Equipped|long=Ring of Feather Falling\n\
+        SPELLMEM.0.0.1.0.NAME=Bless\nSPELLMEM.0.1.0.0.NAME=Dancing Lights\nSPELLMEM.0.2.1.0.NAME=Feather Fall\n";
+    let (pcgen, _) = pcgen_view(export, false);
+    let spells: Vec<&str> = pcgen.keys().filter(|key| key.starts_with("spell.")).map(String::as_str).collect();
+    assert_eq!(spells, ["spell.bless"]);
+}
+
+/// A class's own spell-like abilities sit in a book named for the class (`Inquisitor`), or `Class`
+/// in any case (`CLASS`): PCGen grants them, the character did not choose them.
+#[test]
+fn pcg_import_parity_a_spell_in_a_book_named_for_a_held_class_is_not_chosen() {
+    let export = "CLASS.0.NAME=Inquisitor\nSPELLBOOK.0.NAME=Known Spells\nSPELLBOOK.2.NAME=Inquisitor\nSPELLBOOK.3.NAME=CLASS\n\
+        SPELLLISTKNOWN.1.1=3\nSPELLMEM.1.0.1.0.NAME=Bless\nSPELLMEM.0.2.0.0.NAME=Detect Chaos\nSPELLMEM.0.3.2.0.NAME=Summon Monster II\n";
+    let (pcgen, _) = pcgen_view(export, false);
+    let spells: Vec<&str> = pcgen.keys().filter(|key| key.starts_with("spell.")).map(String::as_str).collect();
+    assert_eq!(spells, ["spell.bless"]);
+}
+
+/// PCGen's export lists an unchained class under its core class's name (`Monk`), so Codex keys it so.
+#[test]
+fn pcg_import_parity_an_unchained_class_is_keyed_by_its_core_name() {
+    assert_eq!(class_field("class:unchained_monk"), "class.monk");
+    assert_eq!(class_field("class:unchained_summoner"), "class.summoner");
+    assert_eq!(class_field("class:fighter"), "class.fighter");
+}
+
+/// A copy's weight is the record's weight times the pieces the sets file states, as the sheet's load
+/// weighs it: a chain shirt is 25 lb, two longswords 8 lb; a record the corpus does not hold has no
+/// weight (its line reads `absent`), not 0.
+#[test]
+fn pcg_import_parity_a_gear_line_weighs_what_the_sheets_load_weighs() {
+    let selection = |item_id: &str| EquipmentSelection { item_id: item_id.to_owned(), equipped_or_active: true, active_state: ActiveState::EquippedActive, applied_modifiers: Vec::new() };
+    let selections = [selection("Chain Shirt (Base)"), selection("Longsword (Base)"), selection("No Such Item (Base)")];
+    let keys = copy_keys(selections.iter().map(|s| (s.item_id.as_str(), 0)));
+    let mut sets = EquipmentSets { schema: 1, active: "Default".to_owned(), sets: Vec::new(), copies: BTreeMap::new() };
+    sets.copies.entry(keys[1].map_key()).or_default().quantity = Some(2);
+    let core = GameSystem::Pathfinder1e.package_roots(&repo_root()).corpus.join("core_rulebook");
+    let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: &core }]);
+    let weights = copy_weights(&selections, &sets, &corpus);
+    assert_eq!([weights.get(&keys[0].map_key()).copied(), weights.get(&keys[1].map_key()).copied(), weights.get(&keys[2].map_key()).copied()], [Some(25.0), Some(8.0), None], "{weights:?}");
+}
+
+/// PCGen prints a race with the SUBRACE of a template it holds after the race's own name
+/// (`Dragon (Gold) (Great Wyrm)`: the age template `Great Wyrm`, `ce_templates.lst:948`). A race
+/// record's name holds one parenthesised part at most, so a second one is the template's, not the race.
+#[test]
+fn pcg_import_parity_a_templates_subrace_is_not_part_of_the_race() {
+    let (pcgen, _) = pcgen_view("RACE=Dragon (Gold) (Great Wyrm)\n", false);
+    assert_eq!(pcgen.get("race").map(String::as_str), Some("dragongold"), "{pcgen:?}");
+}
+
+/// A class the file holds at level 0 (a creature's casting class, `CLASS:Sorcerer/Cleric
+/// (Arcane)|LEVEL:0`, printed with an empty level) holds no level, so it is no class field.
+#[test]
+fn pcg_import_parity_a_class_held_at_level_0_is_no_class_field() {
+    let (pcgen, _) = pcgen_view("pcg.class.Sorcerer/Cleric (Arcane)=\npcg.class.Dragon=30\n", false);
+    let classes: Vec<&str> = pcgen.keys().filter(|key| key.starts_with("class.")).map(String::as_str).collect();
+    assert_eq!(classes, ["class.dragon"], "{pcgen:?}");
+}
+
+/// A Create item weighs its record's weight per piece times its pieces (`Bite (Natural/Primary)`:
+/// `WT:0.0`, so 0), as PCGen's line does; a copy of no Create item has no such weight.
+#[test]
+fn pcg_import_parity_a_create_items_line_weighs_its_records_weight() {
+    let record = |id: &str, weight_lbs: Option<f64>| CustomRecord { id: id.to_owned(), name: id.to_owned(), description: String::new(), stats: Vec::new(), weight_lbs, price_gp: None, container_capacity_lbs: None, bonuses: Vec::new() };
+    let records = [record("pcg-equipment-1", Some(0.0)), record("pcg-equipment-2", Some(1.5))];
+    assert_eq!(custom_copy_weight(&records, "custom:pcg-equipment-1", 1), Some(0.0));
+    assert_eq!(custom_copy_weight(&records, "custom:pcg-equipment-2", 3), Some(4.5));
+    assert_eq!(custom_copy_weight(&records, "Longsword (Base)", 1), None);
+}
+
+/// A natural attack is a line in PCGen's gear list and no gear of the sheet's.
+#[test]
+fn pcg_import_parity_a_natural_attack_is_no_gear_line() {
+    let export = "pcg.gear.0=Claws|long=Claws (Natural/Primary)|qty=1|location=Equipped|wt=0\npcg.gear.1=Dagger|long=Dagger|qty=1|location=Equipped|wt=1\n";
+    let (pcgen, _) = pcgen_view(export, false);
+    let gear: Vec<&str> = pcgen.keys().filter(|key| key.starts_with("gear.")).map(String::as_str).collect();
+    assert_eq!(gear, ["gear.dagger@equipped", "gear.dagger@equipped.weight"]);
+}
+
+/// The wizard's spellbook holds each 0-level spell of its list; another class holds no such book.
+#[test]
+fn pcg_import_parity_a_wizard_holds_every_cantrip_of_its_list() {
+    let fields = wizard_cantrip_fields(["class:fighter", "class:wizard"]);
+    assert!(fields.contains(&"spell.acidsplash".to_owned()) && fields.contains(&"spell.magehand".to_owned()), "{fields:?}");
+    assert!(!fields.contains(&"spell.magicmissile".to_owned()), "a 1st-level spell is no cantrip");
+    assert!(wizard_cantrip_fields(["class:fighter"]).is_empty());
+}
+
+/// A companion file is read through its master: the master's file beside it is the base, and the
+/// companion's own view is its race, not the master's totals.
+#[test]
+fn pcg_import_parity_a_companion_file_is_read_through_its_master() {
+    let drone = "CHARACTERNAME:R2\nMASTER:Mechanic|TYPE:Drone|FILE:mechanic.pcg\n";
+    assert_eq!(companion_master_file(drone).as_deref(), Some("mechanic.pcg"));
+    assert_eq!(companion_view(drone), Some(view(&[("race", "drone")])));
+    assert_eq!(companion_view("CHARACTERNAME:Anyone\n"), None);
 }

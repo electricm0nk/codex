@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Changes 5 minutes of subject's memories.",
     "key": "Wand of Modify Memory",
-    "name": "Wand",
+    "name": "Wand of Modify Memory",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

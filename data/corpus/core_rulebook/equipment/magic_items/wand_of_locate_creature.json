@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Indicates direction to known creature.",
     "key": "Wand of Locate Creature",
-    "name": "Wand",
+    "name": "Wand of Locate Creature",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {
