@@ -199,6 +199,8 @@ def check(repo: str, corpus: str | None, books: list[str]):
         if not corpus or not os.path.isdir(corpus):
             raise Unusable("NO ORACLE: set PCGEN_CORPUS_ROOT (scripts/fetch-pcgen-oracle.sh)")
         kinds = book_kinds(corpus, oracle_folder(repo, corpus, book), book)
+        if not os.path.isdir(os.path.join(repo, "data/corpus", book, "race")):
+            kinds.discard("race")  # a book whose data holds no race record is not a race book
         for place in PLACES:
             if place.applies != "always" and place.applies not in kinds:
                 continue

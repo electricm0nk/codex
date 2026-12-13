@@ -172,6 +172,19 @@ class MatchListTest(unittest.TestCase):
         self.assertEqual(by_item[(ENC.NOT_IN_PCGEN, ENC.OWN_ITEM)]["sample_lines"], 1)
         self.assertNotIn(ENC.MATCHED, {row["status"] for row in rows})
 
+    def test_another_game_modes_decorated_item_is_not_our_row_by_its_undecorated_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pcgen = os.path.join(tmp, "pcgen")
+            _touch(os.path.join(pcgen, "35e/b/b.pcc"), "CAMPAIGN:Old Book\nEQUIPMENT:b_equip.lst\n")
+            _touch(os.path.join(pcgen, "35e/b/b_equip.lst"), "Shield (Heavy/Metal)\tTYPE:Shield\n")
+            oracle = os.path.join(tmp, "oracle")
+            _touch(os.path.join(oracle, "c.pcg"), "PCGVERSION:2.0\nGAMEMODE:35e\nCHARACTERNAME:A\n"
+                   "EQUIPNAME:+3 heavy steel shield|QUANTITY:1|CUSTOMIZATION:[BASEITEM:Shield (Heavy/Metal)|DATA:NAME=+3 heavy steel shield]\n")
+            catalog = [ENC.CatalogRow("CRB", "Heavy Steel Shield (Base)", "Heavy Steel Shield", None, "crb/t")]
+            rows, tally = ENC.match_list(catalog, ENC.PcgenIndex(pcgen), oracle, None)
+        self.assertEqual(tally[ENC.IN_OUR_DATA], 0)
+        self.assertEqual([r["status"] for r in rows], [ENC.IN_PCGEN])
+
     def test_no_sample_text_reaches_the_rows(self):
         rows, _ = self._run()
         self.assertNotIn(SECRET, repr(rows))

@@ -76,8 +76,10 @@ def diff_lines_to_scan(text):
             in_hunk = False
             continue
         if allowed and (in_hunk or HUNK.match(line)):
-            in_hunk = True
-            continue
+            if HUNK.match(line) or line[:1] in (" ", "+", "-", "\\"):
+                in_hunk = True
+                continue
+            allowed = in_hunk = False  # a commit header of a log stream ends the allowed file's own hunk
         if HUNK.match(line):
             in_hunk = True
             continue

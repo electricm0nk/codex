@@ -10,6 +10,7 @@ import os
 import threading
 import subprocess
 import tempfile
+import time
 import textwrap
 import unittest
 from pathlib import Path
@@ -250,6 +251,19 @@ class Door(unittest.TestCase):
         (self.state / "locks" / "g1.lock" / "beat").write_text(f"{int(__import__('time').time())}\n")
         r = self.door("--tree", str(self.tree), "--", "true", FAKE_DOWN="2223")
         self.assertNotIn("older than its limit", r.stderr)
+
+    def test_a_killed_door_leaves_no_beating_lock_behind(self):
+        lock = self.state / "locks" / "g1.lock"
+        killer = self.tmp / "killer.sh"  # a file, so the guest hop's argument re-joining cannot mangle it
+        killer.write_text(f"kill -9 $(awk '/^pid /{{print $2}}' {lock}/holder)\n")
+        with open(self.tmp / "door.out", "w") as out:  # no pipe: an orphan holding a pipe would hold the wait
+            proc = subprocess.Popen(["bash", str(DOOR), "--tree", str(self.tree), "--", "bash", str(killer)],
+                                    stdout=out, stderr=out, env={**self.env, "RUN_TESTS_BEAT_EVERY": "1"})
+            proc.wait(timeout=60)
+        time.sleep(1.5)  # the orphan beat loop gets a turn to see its parent gone
+        first = (lock / "beat").read_text()
+        time.sleep(2.5)
+        self.assertEqual((lock / "beat").read_text(), first, "the beat went on after the door died")
 
     def test_usage_counts_guest_local_and_local_by_reason(self):
         self.door("--tree", str(self.tree), "--", "true")
