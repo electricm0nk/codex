@@ -384,6 +384,23 @@ What it changes (the lead's reading; the operator may overturn each line):
 - **The closing documents are prepared while the full run goes** (retrospective, release notes, architecture
   pages), as drafts on their own branches. The order of §11 of `workflow-instruction.md` still holds for the gates.
 
+### §7.15 Lead ruling, 2026-12-13: how a moved card is written
+
+The lead's ruling under §7.13 and §7.14; the operator may overturn each line.
+
+- **A moved card is written `complete` on the board.** `moved` is not a board status word, and the dispatch script
+  reads `complete` on dependencies. Its receipt cell in `kanban.md`, or its line in `receipts.md`, says
+  "moved to STC-48 <packet>" with the rows left and the command that counts them (`LEFT <id>`,
+  `artifacts/tail/triage-run-5.md` §3.2).
+- **The difference count stays 436 in the committed file** (`cat tests/fixtures/pcg_characters/difference-count.txt`
+  -> 436). Each acceptance clause that says "count 0" is read as "0 rows not moved": every one of the 436 rows belongs
+  to exactly one STC-48 packet (`awk -f part.awk` over the table prints no `UNASSIGNED`; `triage-run-5.md` §4).
+- **The tail review's findings move to STC-48 under §7.14**: T-1 (high: a mutation's response computes the Armor
+  Class from the second load), T-2, T-3, T-4, T-5 and T-6 (`artifacts/tail/review-run-5.md` §2). They are packet R11
+  of the STC-48 epic, with T-1 first in its list (`forward-scope-register.md` §8; `../stc-48-intake.md` item 4).
+- **The five run gaps** of `triage-run-5.md` §3.3 (E4.4, E4.5, E4.6, E4.7, E4.12: UI smoke rows not run for want of
+  Xvfb, local sample reads not done for want of a sample folder) move as packet R10. Their cards close as moved.
+
 ## §8 The cross-bundle rule with STC-46
 
 1. **Who rebases.** The second package to merge into `develop` rebases on `origin/develop`. Each merge check
