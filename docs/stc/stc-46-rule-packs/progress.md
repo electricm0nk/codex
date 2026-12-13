@@ -122,6 +122,15 @@ Run D is `complete`: 5 of 5 cards, run `rD` (`wf_b7e33d55-be7`), one attempt eac
   before and after, 0 nodes for this package's code; a true refresh is a paid semantic run or `graphify update`,
   which the standing rule forbids. (2) The Pack A branch `pack-rules-1` is 2 commits ahead of that repo's default
   branch; it was not removed. (3) STC-47 and older packages' docs still describe `CARGO_SLOT_HELD`.
+- **Open item (1) closed, 2026-12-10 (operator: "Do the graph run now"):** the lead rebuilt the graph over the tree of
+  `develop` at `0edbb211cc`. 58767 -> 62801 nodes; nodes whose `source_file` holds `codex-pack` or `rule-packs`: 0 -> 708
+  (both: a `python3` count over `nodes` of `graphify-out/graph.json` in the main checkout). 857 new or changed documents
+  were read by 42 sonnet agents (Workflow run `wf_8a7d6221-51f`, 3,262,487 tokens: the run's `subagent_tokens`); 4,799
+  documents came from the cache (`graphify.cache.check_semantic_cache` over 5,656 documents: 857 uncached); the code scan
+  read 4,110 code files. `data/` and images are not in the graph, as on 2026-12-03. No `--force` and no
+  `graphify update` ran. The old set is in `graphify-out/2026-12-10-pre-refresh/`. The graph folder is ignored by git,
+  so nothing of it is in this commit. Does not cover: the 4,799 cached documents were extracted under an older
+  extraction prompt; the group names are automatic and were not read.
 - **Does not cover:** the lead ran no test and started no installer; test counts are the cards' own. E7.3's claims
   critic ran inside the same agent, not as a second agent. The full verify and the release check ran before the
   last 23 docs-only files changed. macOS and Windows: the publish built them; nothing clicked a pack screen there.

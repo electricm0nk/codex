@@ -14,6 +14,13 @@ on:
       - develop
       - test
       - main
+  # Manual "Run workflow": on develop, tick include_windows to add the Windows build to an alpha release.
+  workflow_dispatch:
+    inputs:
+      include_windows:
+        description: 'Also build Windows (develop only; test and main always build it)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -661,6 +668,8 @@ jobs:
     name: Publish tester release (${{ github.ref_name }}, windows)
     runs-on: windows-latest
     needs: [test, stamp]
+    # Alpha (develop) skips Windows unless a manual run ticks include_windows; beta and stable always build it.
+    if: github.ref_name == 'test' || github.ref_name == 'main' || (github.event_name == 'workflow_dispatch' && inputs.include_windows)
 
     steps:
       - uses: actions/checkout@v7
@@ -766,9 +775,10 @@ jobs:
   # push. Depends on all three platform publish jobs (`publish-tester-release`,
   # `publish-tester-release-macos`, `publish-tester-release-windows`) so
   # it sees the union of artifacts regardless of which subset of platforms
-  # produced them on a given run. If one platform job fails, finalize still
-  # runs with the survivors — the schema already admits windows_msi and
-  # macos_dmg as OPTIONAL, so a linux-only run remains conformant.
+  # produced them on a given run. If any platform job fails, finalize does
+  # not run. The Windows job may be SKIPPED (a develop run without
+  # include_windows); finalize then ships without a Windows block, which the
+  # schema admits (windows_nsis, windows_msi and macos_dmg are OPTIONAL).
   #
   # Discipline: `finalize` is the ONLY writer of:
   #   - the GitHub release tag
@@ -780,6 +790,8 @@ jobs:
     name: Finalize release (${{ github.ref_name }})
     runs-on: ubuntu-latest
     needs: [test, stamp, publish-tester-release, publish-tester-release-macos, publish-tester-release-windows]
+    # Every platform job must succeed, except Windows may be skipped (a develop run without include_windows).
+    if: ${{ !cancelled() && needs.test.result == 'success' && needs.stamp.result == 'success' && needs.publish-tester-release.result == 'success' && needs.publish-tester-release-macos.result == 'success' && (needs.publish-tester-release-windows.result == 'success' || needs.publish-tester-release-windows.result == 'skipped') }}
 
     steps:
       - uses: actions/checkout@v7
@@ -913,6 +925,8 @@ jobs:
             EXTRA_ARGS+=(--windows-nsis-name "${NSIS}")
             EXTRA_ARGS+=(--windows-nsis-path "release-staging/${NSIS}")
             EXTRA_ARGS+=(--windows-nsis-url "${BASE}/${NSIS}")
+          elif [ "${GITHUB_REF_NAME}" = "develop" ]; then
+            echo "::notice::no Windows NSIS installer staged: expected on develop unless include_windows is ticked; Windows alpha installs get no update from this release"
           else
             echo "::warning::no Windows NSIS installer staged: Windows installs cannot self-update from this release"
           fi
@@ -1028,7 +1042,7 @@ jobs:
       # skipping the channel-index steps (the update-index branch would never move).
       - name: Resolve the channel manifest from the release pointer
         id: channel_manifest
-        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main')
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main')
         run: |
           set -euo pipefail
           echo "path=$(python3 tools/release/resolve_release_notes.py --repo-root . --channel-manifest)" >> "$GITHUB_OUTPUT"
@@ -1051,7 +1065,7 @@ jobs:
             --published-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
       - name: Prepare channel index payload
-        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && steps.channel_manifest.outputs.path != ''
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && steps.channel_manifest.outputs.path != ''
         id: channel_index_prep
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -1140,7 +1154,7 @@ jobs:
           echo "channel-index: prepared channels/${CHANNEL}.json (channel=${CHANNEL}, tag=${TAG}, tranche=${TRANCHE_ID}, published_at=${PUBLISHED_AT}, mirror_url=${MIRROR_URL})"
 
       - name: Update channel index on update-index branch
-        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && steps.channel_manifest.outputs.path != ''
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && steps.channel_manifest.outputs.path != ''
         run: |
           set -euo pipefail
 
