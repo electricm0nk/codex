@@ -1633,8 +1633,9 @@ mod tests {
         assert_eq!(
             response.entries.iter().filter(|e| e.description.is_some()).count(),
             // 5414 -> 5646: `UE` -21 and `ISG` -3 (the item spell lines), plus the two newest
-            // books' rows pinned above (193 + 63): 5414 - 24 + 256.
-            5646
+            // books' rows pinned above (193 + 63): 5414 - 24 + 256. 5646 -> 5670: `UE` +22 and
+            // `ISG` +2, the records served their `#spell` lines' words (pinned above).
+            5670
         );
     }
 
