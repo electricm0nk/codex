@@ -1,7 +1,7 @@
 # PCGen import retrospective — STC-47 (tranche-47)
 
-**DRAFT.** Written 2026-12-13 while the tail's full run was still going. The lead fills every figure marked
-`FINAL-FIGURE` from its command after that run and its close-out (`git grep -n FINAL-FIGURE docs/retro/pcgen-import-retrospective.md`).
+**DRAFT** (for E7.1). Written 2026-12-13 while the tail's full run was still going. The figures of that run, its close-out,
+its review and the closed board were filled on 2026-12-13, after the board close, each from its command (section 1).
 
 **Package:** `docs/stc/stc-47-pcgen-import/`. **Branches:** `tranche-47` (the package and its record) and
 `stc47/batch1` (the code of batches 1 to 4 and the tail). First package commit `b7de7a56a5` (2026-12-06,
@@ -47,17 +47,17 @@ The selector of the repo events is the file name, not a date: STC-45, STC-46 and
 | Repo event files of this package | 32 files, 100 events | section 0, first Python |
 | Repo events by type | incident 46, correction 30, rework 11, verification 8, resolution 4, deferral 1 | the same |
 | Repo events by day | 2026-12-06 1, 12-07 59, 12-09 23, 12-10 17 | the same, third line; **no repo event after 2026-12-10** |
-| Batch events outside the repo | 31 files, 56 events: incident 21, correction 20, deferral 13, verification 2 | section 0, second Python. FINAL-FIGURE: the tail may add files (same command) |
-| Batch events by folder | batch1 6, batch2 18, batch3 22, batch4 7, tail 3 | the same. FINAL-FIGURE |
-| Difference rows | 10298 at the start; 2290, 1217, 686, 504 after full runs 1 to 4; 436 after the tail's lists | `awk -F'\t' '!/^#/&&!/^mechanism/{b+=$2;a+=$3} END{print b,a}' $P/artifacts/<batch>/after-run-<n>-mechanism-counts.tsv` for batch_1/1 to batch_4/4 and tail/5; `cat tests/fixtures/pcg_characters/difference-count.txt`. FINAL-FIGURE: 436 until the tail's close-out |
-| Mechanisms with rows | 50 after run 1; 31 after the tail's lists | `awk -F'\t' '!/^#/&&!/^mechanism/&&$3>0{n++} END{print n}' $P/artifacts/batch_1/after-run-1-mechanism-counts.tsv` (and `tail/after-run-5-...`). FINAL-FIGURE |
-| Full runs (`verify.sh --full`), seconds | run 1 17871 (box), run 2 25624 (box), run 3 20229 (guest test-01), run 4 18675 (guest test-01) | `grep -n 'Duration\|seconds' $P/artifacts/batch_*/integration-report*.md`. The tail's run: FINAL-FIGURE (its result file's `seconds`) |
-| Stages green per full run | run 1 46 of 53, run 2 47, run 3 48, run 4 51 (52 after the close-out) | `grep -E '^    (PASS\|FAIL)'` as cited in each integration report; `$P/artifacts/batch_4/triage-run-4.md` §0. The tail's run: FINAL-FIGURE |
-| Review findings (all, high) | run 1 13, 3; run 2 9, 0; run 3 11, 4; run 4 12, 3 | `awk '/^### [A-Z][0-9-]*[0-9] \(/{n++} /^### [A-Z][0-9-]*[0-9] \(high/{h++} END{print n+0,h+0}' $P/artifacts/batch_<n>/review-run-<n>.md`. The tail's review: FINAL-FIGURE |
-| Board | 19 of 59 complete, 40 todo | `awk -F'\|' '$2~/[A-Z]/&&$2!~/ID/{gsub(/ /,"",$5);s[$5]++} END{for(k in s)print k,s[k]}' $P/kanban.md` on `stc47/batch1`. FINAL-FIGURE: the lead's closing commits move it |
+| Batch events outside the repo | 31 files, 59 events: incident 24, correction 20, deferral 13, verification 2 | section 0, second Python, run 2026-12-13 after the tail |
+| Batch events by folder | batch1 6, batch2 18, batch3 22, batch4 7, tail 6 | the same |
+| Difference rows | 10298 at the start; 2290, 1217, 686, 504 after full runs 1 to 4; 436 after the tail's lists | `awk -F'\t' '!/^#/&&!/^mechanism/{b+=$2;a+=$3} END{print b,a}' $P/artifacts/<batch>/after-run-<n>-mechanism-counts.tsv` for batch_1/1 to batch_4/4 and tail/5; `cat tests/fixtures/pcg_characters/difference-count.txt` -> 436 at the close (`3dc9117b4c`) |
+| Mechanisms with rows | 50 after run 1; 31 after the tail's lists | `awk -F'\t' '!/^#/&&!/^mechanism/&&$3>0{n++} END{print n}' $P/artifacts/batch_1/after-run-1-mechanism-counts.tsv` (and `tail/after-run-5-mechanism-counts.tsv` -> 31); at the close `awk -F'\t' 'NR>1{print $5}' $P/artifacts/epic_0/difference-table.tsv \| sort -u \| awk 'END{print NR}'` -> 31 |
+| Full runs (`verify.sh --full`), seconds | run 1 17871 (box), run 2 25624 (box), run 3 20229 (guest test-01), run 4 18675 (guest test-01), run 5 20521 (guest test-01, the tail) | `grep -n 'Duration\|seconds' $P/artifacts/batch_*/integration-report*.md $P/artifacts/tail/integration-report-5.md` |
+| Stages green per full run | run 1 46 of 53, run 2 47, run 3 48, run 4 51 (52 after the close-out), run 5 52 (`preflight-disk` red on the guest's disk); 53 of 53 at `3dc9117b4c` by carry-forward: 45 from run 5 at `136a666f8e`, 8 rerun at `3dc9117b4c` | `grep -E '^    (PASS\|FAIL)'` as cited in each integration report; `$P/artifacts/batch_4/triage-run-4.md` §0; `$P/artifacts/tail/triage-run-5.md` §0, §1 |
+| Review findings (all, high) | run 1 13, 3; run 2 9, 0; run 3 11, 4; run 4 12, 3; the tail 6, 1 (T-1 to T-6, all moved to STC-48 R11) | `awk '/^### [A-Z][0-9-]*[0-9] \(/{n++} /^### [A-Z][0-9-]*[0-9] \(high/{h++} END{print n+0,h+0}' $P/artifacts/batch_<n>/review-run-<n>.md` (the tail: `$P/artifacts/tail/review-run-5.md`) |
+| Board | 19 of 59 complete, 40 todo on `stc47/batch1`; after the board close (2026-12-13, `decisions.md` §7.15) complete 53, todo 6 (E7.1 to E7.6), 19 of the 53 moved to STC-48 | `awk -F'\|' '$2~/[A-Z]/&&$2!~/ID/{gsub(/ /,"",$5);s[$5]++} END{for(k in s)print k,s[k]}' $P/kanban.md` on `tranche-47` |
 | Board before the batches | 13 of 58 at the pause (2026-12-07); 18 of 58 on 2026-12-10 | `progress.md` `## Pause`; `decisions.md` §7.10 |
-| Commits in the package since launch | 604 at `983a4e832f` | `git rev-list --count b7de7a56a5..origin/stc47/batch1`. FINAL-FIGURE |
-| Days | 8 (2026-12-06 to 2026-12-13) | first package commit date; this page's date. FINAL-FIGURE if the closure runs past 2026-12-13 |
+| Commits in the package since launch | 604 at `983a4e832f`; 426 on `tranche-47` past `origin/develop` at `b7b8e5cb2c` (the board close; the closing doc commits after it add to it) | `git rev-list --count b7de7a56a5..origin/stc47/batch1`; `git rev-list --count origin/develop..b7b8e5cb2c` |
+| Days | 8 (2026-12-06 to 2026-12-13, the board close) | first package commit date; the board close's commit date (`git log -1 --format=%ad --date=short b7b8e5cb2c`) |
 
 Incidents by family, the two logs together (keys joined by their first words; section 0):
 
@@ -144,8 +144,7 @@ The family split is by key name (section 0, the `most_common()` lines); the grou
   mid-run. It fired twice (`guest-lock-shorter-than-full-run`, `door-lock-limit-shorter-than-full-run`, section 0). The
   tail added a door heartbeat (`$H/tail/merge-tail.md` §1, t-C); review 4 found that a heartbeat can hold a lock
   forever (R4-9, low, moved to STC-48).
-- **The difference count did not reach 0.** 436 rows in 31 mechanisms after the tail's lists (section 1;
-  FINAL-FIGURE). The rows go to STC-48 by `decisions.md` §7.13 and §7.14, with the review findings the tail did not fix
+- **The difference count did not reach 0.** 436 rows in 31 mechanisms after the tail's lists (section 1). The rows go to STC-48 by `decisions.md` §7.13 and §7.14, with the review findings the tail did not fix
   and every check outside the suite that exits non-zero.
 - **The two-load cause landed in a batch and was found by the review, not the triage.** The triage of run 4 named the
   84 new rows by shape; the review traced them to a shortcut line (`review-run-4.md` R4-1, "the cause
@@ -172,7 +171,8 @@ The family split is by key name (section 0, the `most_common()` lines); the grou
 ## 6. Not covered
 
 - **The tail's full run, its close-out and its review.** They were running when this page was written. Their
-  figures are marked FINAL-FIGURE; a defect they find is not in section 4.
+  figures in section 1 were filled after they ended; the defects the tail review found (T-1 to T-6) are not in
+  section 4: they are STC-48 packet R11 (`$P/forward-scope-register.md` §8).
 - **The UI smoke rows, `verify.sh --release`, and the local sample reads.** Not run at the time of writing
   (`triage-run-4.md` §5).
 - **E7.1's scan and sweep, and E7.2 to E7.6.** The docs pass, the graph, the release notes, the PR, the merge, the

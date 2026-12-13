@@ -256,8 +256,8 @@ for):
   `bash scripts/verify.sh` (pinned as `BASELINE_CENSUS_PRESTIGE_MIX_COMPUTED=74`:
   `awk -F= '/^BASELINE_CENSUS_PRESTIGE_MIX_COMPUTED=/{print $2}' scripts/verify-baselines.env`),
   STC-47 batch 2 (was 68 from SD-36 F3c5, `artifacts/epic-f/census-f3c5.json`,
-  to 2026-12-07; 72 and 73 in between). FINAL-FIGURE: the tail's full run
-  re-measures it; the lead reads its class-census line.
+  to 2026-12-07; 72 and 73 in between). The tail's full run (run 5, class-census stage PASS,
+  `docs/stc/stc-47-pcgen-import/artifacts/tail/integration-report-5.md`) printed `prestige_mix_computed=74`.
   - **How the carrier is chosen.** The carrier chooser walks an `AtLeast`
     clause's branches in oracle order and takes the first branch that
     translates to a carrier and a level. It reads `HighestSpellLevel(Any)` as

@@ -2,7 +2,7 @@
 
 > Last verified: **2026-12-13 against `stc47/batch1` (`983a4e832f`, STC-47 E7.3, DRAFT)** for §"Import Errors and
 > the report", §"A companion file", §"A creature race", the copies-per-place note and the two changed bullets of
-> §"What it does not import". FINAL-FIGURE: the lead re-reads the SHA at merge (`git rev-parse --short=10 HEAD`).
+> §"What it does not import". The code is unchanged from there to `3dc9117b4c`, the head merged into `tranche-47` (`git diff --name-only 983a4e832f 3dc9117b4c -- src crates apps` prints 0 lines).
 > The rest is as before.
 
 `pcg_import <file.pcg> --out <character.json> [--data-root <dir>]` (`crates/codex-ingest/src/bin/pcg_import.rs`)

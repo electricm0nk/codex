@@ -1,19 +1,19 @@
 ---
 bundle_id: STC-47
 slug: pcgen-import
-status: final notes; each figure marked FINAL-FIGURE is re-derived by the lead after the last full run
+status: final notes; the figures were re-derived after the last full run (run 5) and the board close of 2026-12-13
 ---
 
 # STC-47 Release Notes
 
-Version 0.47.0. Every figure below carries the command that gives it. A figure that the last full run of the package
-can still change is written as its value now, then `FINAL-FIGURE` and its command; `git grep FINAL-FIGURE` finds them.
+Version 0.47.0. Every figure below carries the command that gives it. The figures were re-derived after the last full run of
+the package (run 5) and the board close of 2026-12-13.
 
 ## Summary
 
 STC-47 makes the PCGen import read a character the way PCGen prints it. It does not reach PCGen's numbers everywhere.
 The comparison of the committed test characters with PCGen's own export listed 10298 differing values at the start of
-batch 1 and lists 436 now (FINAL-FIGURE: `cat tests/fixtures/pcg_characters/difference-count.txt`). By the operator's
+batch 1 and lists 436 at the close (`cat tests/fixtures/pcg_characters/difference-count.txt` at `3dc9117b4c`). By the operator's
 ruling of 2026-12-12 and 2026-12-13 (`decisions.md` section 7.13 and 7.14) batch 4 and a fix-only tail are the last
 work of this package; every difference row, review finding and check left open moves to STC-48. Known Issues lists them.
 
@@ -105,27 +105,31 @@ Each line names the test that holds it (`git grep -n "fn <name>"` or the file na
 
 Figures are from the tail's merge record and the batch records. Run again at closure.
 
-- Difference rows 436: `cat tests/fixtures/pcg_characters/difference-count.txt` (FINAL-FIGURE: the same command after the last full run).
+- Difference rows 436: `cat tests/fixtures/pcg_characters/difference-count.txt` (after run 5 and the close).
   Split: `awk 'NR>1&&NF' tests/fixtures/pcg_characters/differences-import.tsv | wc -l` gives 152 and the sheet list gives 284.
-- Table check: `python3 scripts/oracle_harness/check_difference_table.py docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv --lists tests/fixtures/pcg_characters --mechanisms docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv --board docs/stc/stc-47-pcgen-import/kanban.md --counts` (FINAL-FIGURE: result at the closing commit).
+- Table check: `python3 scripts/oracle_harness/check_difference_table.py docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv --lists tests/fixtures/pcg_characters --mechanisms docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv --board docs/stc/stc-47-pcgen-import/kanban.md --counts` prints `436 rows, 31 mechanisms, 14 cards: OK`, exit 0, on `tranche-47` after the board close.
 - Full run 4 at `2373ca0e61`: 52 of 53 stages green, `slow` red on one test (`artifacts/batch_4/triage-run-4.md` section 0). The tail
   fixed that test and re-pinned two lists. Tail pre-checks at `0f600e26d2`: root lib 3416 passed, 0 failed; `codex-ingest`
   1140 passed over 61 result lines; desktop 1702 passed over 7 result lines; slow stage root 100 of 100, desktop 278 of 280
-  (the 2 were the parity lists, re-pinned at `136a666f8e`; rerun 33 and 19 passed). The whole slow stage was not rerun after the re-pin.
-  (FINAL-FIGURE: the tail's full-run line, `scripts/verify.sh --local` stage list, replaces this paragraph.)
+  (the 2 were the parity lists, re-pinned at `136a666f8e`; rerun 33 and 19 passed).
+- Full run 5 (the tail), `bash scripts/verify.sh --local --full` through the door at `136a666f8e`: 53 stages on guest test-01,
+  20521 s, 52 passed and `preflight-disk` red on the guest's disk; 0 `FAILED` test lines (`artifacts/tail/integration-report-5.md`).
+  The close-out freed the guest's disk and reran 8 stages at `3dc9117b4c`, all PASS; between the two heads only docs and
+  the floors file changed. Every stage of the full set is green at `3dc9117b4c`, 45 by run 5 and 8 by the rerun
+  (`artifacts/tail/triage-run-5.md` §0, §1).
 - Test inventory: `python3 scripts/test_inventory.py check` ok at `136a666f8e` (1419 rows equal 1419 files; no test file added in the tail).
 - Name guard: `git diff <base>...HEAD | python3 scripts/name_term_guard.py --scan-stdin --token-shapes` prints 0 hits at `136a666f8e`.
 - Board: `awk -F'|' '$2~/[A-Z]/&&$2!~/ID/{gsub(/ /,"",$5);s[$5]++} END{for(k in s)print k,s[k]}' docs/stc/stc-47-pcgen-import/kanban.md` gives
-  complete 19, todo 40 at this draft (FINAL-FIGURE: the board is behind the code; the lead sets cards after the last run).
+  complete 53, todo 6 (E7.1 to E7.6) after the board close of 2026-12-13; 19 of the 53 closed as moved to STC-48 (decisions §7.15).
 
 ## Known Issues
 
 **The import does not print PCGen's numbers everywhere.** 436 of the 10298 differing values at the start remain
-(FINAL-FIGURE: `cat tests/fixtures/pcg_characters/difference-count.txt`): 152 on the import side and 284 on the sheet side
+(`cat tests/fixtures/pcg_characters/difference-count.txt`): 152 on the import side and 284 on the sheet side
 (`awk -F'\t' 'NR>1&&$6!=""{l[$6]++} END{for(k in l)print k,l[k]}' docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv`).
 By the operator's ruling (`decisions.md` section 7.13 and 7.14) all of them move to STC-48 as cards named by mechanism.
 A card with rows left closes as moved; no row is dropped, and no row is ruled only to close a card. Rows by mechanism
-(FINAL-FIGURE: `awk -F'\t' 'NR>1{n[$5]++} END{for(k in n) print n[k], k}' docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv | sort -rn`; the same list is `artifacts/tail/after-run-5-mechanism-counts.tsv`, column 3):
+(`awk -F'\t' 'NR>1{n[$5]++} END{for(k in n) print n[k], k}' docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv | sort -rn`; the same list is `artifacts/tail/after-run-5-mechanism-counts.tsv`, column 3):
 
 | Mechanism | Rows |
 |---|---|
