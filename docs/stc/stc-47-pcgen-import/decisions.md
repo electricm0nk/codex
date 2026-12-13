@@ -401,6 +401,21 @@ The lead's ruling under §7.13 and §7.14; the operator may overturn each line.
 - **The five run gaps** of `triage-run-5.md` §3.3 (E4.4, E4.5, E4.6, E4.7, E4.12: UI smoke rows not run for want of
   Xvfb, local sample reads not done for want of a sample folder) move as packet R10. Their cards close as moved.
 
+### §7.16 Operator ruling, 2026-12-13: the release check is stopped
+
+The operator, verbatim: "1. Wrap it up. I wanted to start the next two runs last night." Option 1 was: stop the
+release check now and go on; it is written down as not finished and moved to STC-48.
+
+- **The release check passed 40 stages with 0 failed and was stopped in its slow stage**
+  (`grep -cE '^    PASS' $HOME/cargo-target/stc47-handoff/closure/release.log` -> 40). It is not finished.
+- **It moves to STC-48 packet R10 with the defect it found:** every release check leaves its own tree dirty (verify.sh
+  emits its retro event into the release tree, so the next release check refuses). The fix text is in
+  `forward-scope-register.md` §8 R10 and `../stc-48-intake.md` R10.
+- **The three UI smoke rows** (`import-errors-section`, `import-report-decline`, `load-restore-starter-characters`)
+  were tried on this box and did not run: the app launched but no UI probe report arrived in 180 s. They stay in R10.
+- **Card E7.4 (the graph)** runs after the merge and is recorded by a docs pull request, as STC-46 did.
+- **Card E7.1 closes** with the release part moved.
+
 ## §8 The cross-bundle rule with STC-46
 
 1. **Who rebases.** The second package to merge into `develop` rebases on `origin/develop`. Each merge check
