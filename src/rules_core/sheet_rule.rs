@@ -1117,6 +1117,57 @@ pub struct SheetRulePackage {
     system: GameSystem,
 }
 
+/// Each converted book's `.pcc` `SOURCEDATE:` (`YYYY-MM`), read as the converter's
+/// `book_source_dates` reads it; the order [`SheetRulePackage::find`] uses for a feat two books
+/// print. Generated: for each book directory in `codex-ingest`'s `system_books.rs`, the one
+/// `SOURCEDATE:` its `.pcc` files state under `$PCGEN_CORPUS_ROOT`. Left out, so undated: a book
+/// whose `.pcc` files state no single date, and the variant lines (mythic, unchained), whose
+/// same-named record is another object (a mythic version), not a reprint.
+const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
+    ("advanced_class_guide", "2014-08"),
+    ("advanced_players_guide", "2010-08"),
+    ("advanced_race_guide", "2012-06"),
+    ("adventurers_armory_2", "2017-06"),
+    ("adventurers_guide", "2017-06"),
+    ("beginner_box", "2011-10"),
+    ("bestiary", "2009-10"),
+    ("bestiary_2", "2010-12"),
+    ("bestiary_3", "2012-01"),
+    ("bestiary_4", "2013-10"),
+    ("bestiary_5", "2015-12"),
+    ("bestiary_6", "2017-05"),
+    ("bonus_bestiary", "2009-06"),
+    ("book_of_the_damned_volume_1", "2009-10"),
+    ("book_of_the_damned_volume_2", "2010-10"),
+    ("core_rulebook", "2009-08"),
+    ("horror_adventures", "2016-08"),
+    ("inner_sea_bestiary", "2013-06"),
+    ("inner_sea_combat", "2014-08"),
+    ("inner_sea_faiths", "2016-03"),
+    ("inner_sea_gods", "2014-04"),
+    ("inner_sea_intrigue", "2016-06"),
+    ("inner_sea_magic", "2011-07"),
+    ("inner_sea_races", "2015-09"),
+    ("inner_sea_taverns", "2018-03"),
+    ("inner_sea_temples", "2015-11"),
+    ("inner_sea_world_guide", "2011-03"),
+    ("melee_tactics_toolbox", "2015-03"),
+    ("monster_codex", "2014-11"),
+    ("occult_adventures", "2015-07"),
+    ("ultimate_campaign", "2013-05"),
+    ("ultimate_combat", "2011-01"),
+    ("ultimate_equipment", "2012-08"),
+    ("ultimate_intrigue", "2016-04"),
+    ("ultimate_magic", "2011-05"),
+    ("ultimate_psionics", "2013-12"),
+    ("ultimate_wilderness", "2017-11"),
+];
+
+/// `book`'s printing date from [`BOOK_SOURCE_DATES`]; `None` for an undated or unknown book.
+fn book_source_date(book: &str) -> Option<&'static str> {
+    BOOK_SOURCE_DATES.iter().find(|(b, _)| *b == book).map(|(_, d)| *d)
+}
+
 /// `"Trait ~ Magical Knack"` -> `"trait_magical_knack"`; the slug the converter names a
 /// record file by. Lower-case, every non-alphanumeric run is one `_`, ends trimmed.
 pub fn slug(name: &str) -> String {
@@ -1335,13 +1386,21 @@ impl SheetRulePackage {
     }
 
     /// The rule of `kind` with this slug. When several books carry the slug, `core_rulebook`
-    /// wins, then the lexicographically first book id -- one line per record, never one per
+    /// wins; else, for a feat, the newest printing ([`book_source_date`], ties to the first book
+    /// id); else the lexicographically first book id -- one line per record, never one per
     /// printing.
     pub fn find(&self, kind: &str, slug: &str) -> Option<&RuleId> {
         let ids = self.by_kind_slug.get(kind)?.get(slug)?;
-        ids.iter()
-            .find(|id| id.starts_with("core_rulebook:"))
-            .or_else(|| ids.iter().min())
+        if let Some(core) = ids.iter().find(|id| id.starts_with("core_rulebook:")) {
+            return Some(core);
+        }
+        let first = ids.iter().min()?;
+        let date = |id: &RuleId| book_source_date(split_rule_id(id).0);
+        // shortcut: only feats take the newest printing, and an undated first book (a variant line) keeps the first book; every other kind keeps the first book id.
+        if kind != "feat" || date(first).is_none() {
+            return Some(first);
+        }
+        ids.iter().filter(|id| date(id).is_some()).max_by(|a, b| date(a).cmp(&date(b)).then_with(|| b.cmp(a)))
     }
 
     /// Every rule of `kind` with this slug, one per book that carries it (empty when none).
@@ -4226,6 +4285,47 @@ mod evaluate_tests {
         let base = compute_pilot_base_chassis(&input);
         let held = held_set(package(), &HeldSeed::from_character(&input, &base), &CharacterFacts::from_character(&input, &base));
         assert!(held.rules.contains_key(corruption), "the sheet holds the saved corruption optional rule");
+    }
+
+    /// Aquatic Combatant is printed in two books, neither the Core Rulebook; the newer printing
+    /// states the +2 Swim as a number, the older one as words only. A character holding the feat
+    /// with a rank in Swim gets the +2.
+    #[test]
+    fn a_feat_two_books_print_resolves_to_the_newer_printing_and_its_swim_bonus() {
+        let package = package();
+        assert_eq!(package.find("feat", "aquatic_combatant").map(String::as_str), Some("ultimate_wilderness:feat:aquatic_combatant"));
+        let (mut input, _) = fighter();
+        input.chosen.selected_feats.push("feat:aquatic_combatant".into());
+        input.chosen.skill_allocations.push(crate::rules_core::character_input::SkillAllocation { skill_id: "skill:swim".into(), ranks: 1 });
+        let lines = compute_pilot_base_chassis(&input).with_sheet_rules(&input, package, &[]).sheet_lines;
+        let bonuses = crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::feat_skill_bonuses(package, &lines);
+        assert_eq!(bonuses.skills.get("swim"), Some(&2), "{bonuses:#?}");
+    }
+
+    /// Any kind but a feat keeps the first book's printing when two books other than the Core
+    /// Rulebook print the same name: the Aklys resolves to the older book though a newer one
+    /// prints it too.
+    #[test]
+    fn a_non_feat_two_books_print_keeps_the_first_book() {
+        let package = package();
+        assert_eq!(package.find_all("equipment", "aklys").len(), 2);
+        assert_eq!(package.find("equipment", "aklys").map(String::as_str), Some("bestiary:equipment:aklys"));
+        assert_eq!(package.find("feat", "power_attack").map(String::as_str), Some("core_rulebook:feat:power_attack"), "the Core Rulebook stays first");
+    }
+
+    /// Every book the live package holds either has a printing date or is named undated, so a
+    /// newly converted book cannot fall out of the newest-printing order unnoticed.
+    #[test]
+    fn every_book_in_the_package_has_a_printing_date_or_is_named_undated() {
+        const UNDATED_BOOKS: &[&str] = &["core_essentials", "mythic_adventures", "pathfinder_unchained"];
+        let missing: Vec<String> = std::fs::read_dir(repo().join("data/sheet_rules"))
+            .expect("the package folder")
+            .flatten()
+            .filter(|e| e.path().is_dir())
+            .map(|e| e.file_name().to_string_lossy().into_owned())
+            .filter(|b| !b.starts_with('_') && book_source_date(b).is_none() && !UNDATED_BOOKS.contains(&b.as_str()))
+            .collect();
+        assert!(missing.is_empty(), "books with no printing date: {missing:?}");
     }
 }
 
