@@ -11,6 +11,7 @@
 | `../stc-45-abilities-feedback/` | predecessor; the moved cards and the 26 scout plans |
 | `../stc-46-rule-packs/` | the sibling package running in parallel; the shape this package copies |
 | `../stc-47-intake.md`, `../stc-48-intake.md` | this package's intake; the successor intake |
+| `../../../retro/pcgen-import-retrospective.md` | the package retrospective (E7.1 step 3; a draft until the lead fills its `FINAL-FIGURE` marks) |
 | The PCGen oracle | pinned by `scripts/pcgen-oracle-pin.env`; reached through `$PCGEN_CORPUS_ROOT` and `$PCGEN_REPO_DIR`, never by a local path |
 
 The retrospective (`docs/retro/pcgen-import-retrospective.md`) is cited here at closure, in the same commit (E7.1).
