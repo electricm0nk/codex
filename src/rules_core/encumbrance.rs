@@ -296,6 +296,34 @@ impl EncumbranceLevel {
     }
 }
 
+std::thread_local! {
+    static SHEET_LOAD: std::cell::Cell<Option<EncumbranceLevel>> = const { std::cell::Cell::new(None) };
+}
+
+/// The load a sheet prints, held while that sheet computes: every engine reader of the carried load
+/// ([`sheet_load`]) reads it, so the skills, max Dexterity, Armor Class and the class armor gate read
+/// the one load the sheet shows (weighed with the copies' sizes, pieces, weights, containers and
+/// created items, which only the sheet's caller knows). Dropping it restores the load held before.
+#[must_use = "the load is held only while this value lives"]
+pub struct SheetLoad(Option<EncumbranceLevel>);
+
+impl SheetLoad {
+    pub fn hold(level: EncumbranceLevel) -> SheetLoad {
+        SheetLoad(SHEET_LOAD.with(|held| held.replace(Some(level))))
+    }
+}
+
+impl Drop for SheetLoad {
+    fn drop(&mut self) {
+        SHEET_LOAD.with(|held| held.set(self.0));
+    }
+}
+
+/// The load a [`SheetLoad`] holds on this thread, `None` when none is held.
+pub fn sheet_load() -> Option<EncumbranceLevel> {
+    SHEET_LOAD.with(std::cell::Cell::get)
+}
+
 /// The heavy load before any truncation: the `load.lst` value (extrapolated past Strength 29 as
 /// [`carrying_capacity_thresholds`] does) times the size's multiplier with `added` on it.
 fn exact_heavy_load_lbs(strength_score: i16, size: SizeCategory, added: i16) -> f64 {
@@ -793,6 +821,21 @@ mod tests {
         use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
         use std::path::Path;
         load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }])
+    }
+
+    /// A held sheet load is read while it lives, the one held before it after, and none outside.
+    #[test]
+    fn a_held_sheet_load_is_read_while_it_lives() {
+        assert_eq!(sheet_load(), None);
+        {
+            let _outer = SheetLoad::hold(EncumbranceLevel::Medium);
+            {
+                let _inner = SheetLoad::hold(EncumbranceLevel::Light);
+                assert_eq!(sheet_load(), Some(EncumbranceLevel::Light));
+            }
+            assert_eq!(sheet_load(), Some(EncumbranceLevel::Medium));
+        }
+        assert_eq!(sheet_load(), None);
     }
 
     /// SD-40 E2.8: what the sheet prints as "Remaining" is the heavy maximum less what is carried,

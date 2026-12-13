@@ -3116,17 +3116,8 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     let sheet_input = worn_item_stated_bonuses(&envelope.character_input.chosen.equipment_selections, corpus_fixture_bundle())
         .raised(&envelope.character_input);
 
-    let (mut snapshot, diagnostics, mut corpus_receipt) =
-        match resolve_unified_pilot_snapshot(&envelope.character_input, corpus_fixture_bundle()) {
-            Ok((snapshot, corpus_receipt)) => (Some(snapshot), Vec::new(), corpus_receipt),
-            Err(diagnostics) => (
-                None,
-                diagnostics,
-                compute_pilot_with_corpus(&sheet_input, corpus_fixture_bundle()),
-            ),
-        };
-    // Both branches computed the load from `sheet_input` with no pieces and no created items'
-    // weights (`decisions.md §25`); weigh it again with them, each created item where the active set puts it.
+    // The load the sheet prints: weighed with each copy's pieces, size, stated weight and container,
+    // and the created items' weights, each where the active set puts it (`decisions.md §25`).
     let custom = custom_or_empty(root);
     let created_copies: Vec<(CopyKey, &crate::character_custom::CustomRecordDto)> =
         custom.equipment.iter().map(|record| (crate::character_custom::custom_copy(record), record)).collect();
@@ -3151,7 +3142,19 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         })
         .collect();
     let weight_overrides = copy_facts(&sets, &copy_keys, |facts| facts.weight_override_lbs);
-    corpus_receipt.corpus_derived.encumbrance = carried_load(&sheet_input, &quantities, &extra, &item_sizes, &weight_overrides, &weight_factors);
+    let encumbrance = carried_load(&sheet_input, &quantities, &extra, &item_sizes, &weight_overrides, &weight_factors);
+    // Held for the rest of the sheet: every engine reader of the load reads this one.
+    let _sheet_load = codex::rules_core::encumbrance::SheetLoad::hold(encumbrance.level);
+    let (mut snapshot, diagnostics, mut corpus_receipt) =
+        match resolve_unified_pilot_snapshot(&envelope.character_input, corpus_fixture_bundle()) {
+            Ok((snapshot, corpus_receipt)) => (Some(snapshot), Vec::new(), corpus_receipt),
+            Err(diagnostics) => (
+                None,
+                diagnostics,
+                compute_pilot_with_corpus(&sheet_input, corpus_fixture_bundle()),
+            ),
+        };
+    corpus_receipt.corpus_derived.encumbrance = encumbrance;
     let containers: Vec<(CopyKey, f64)> =
         created_copies.iter().filter_map(|(copy, record)| record.container_capacity_lbs.map(|lbs| (copy.clone(), lbs))).collect();
     let container_loads = codex::rules_core::containers::container_loads(sets.active_set(), &held_by_key, corpus_fixture_bundle(), &containers, &weighed, &quantities, &item_sizes, &weight_overrides)
@@ -3290,7 +3293,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     let copy_sizes: Vec<_> = weapon_copies.iter().map(|copy| copy.as_ref().and_then(|copy| sets.copies.get(&copy.map_key()).and_then(|facts| facts.size))).collect();
     push_two_weapon_attack_rows(&mut sheet, &weapon_copies, &copy_sizes, &held_rows, &off_hand, &envelope.character_input, custom.overrides.ambidextrous);
     name_weapon_copies(&mut sheet);
-    let armor = worn_armor_weight(&sheet_input, &corpus_receipt.corpus_derived.equipment_effects);
+    let armor = worn_armor_weight(&sheet_input);
     let load = sheet.corpus_derived.encumbrance.level.clone();
     let slowed_by = speed_slowed_by(&sheet_input, armor, &load);
     let increases = speed_increases(&sheet.explanations, &sheet_input, armor, &load);
@@ -3857,7 +3860,15 @@ fn max_hit_points_row(root: &Path, input: &CharacterInput, constitution_modifier
         .sum();
     let worn = worn_items.unwrap_or(0);
     let hit_dice: u8 = input.chosen.class_levels.iter().fold(0, |sum, held| sum.saturating_add(held.level));
-    let feats = feat_effects::hp_bonus_from_feats(&input.chosen.selected_feats, hit_dice);
+    // Psionic Body counts the psionic feats a held record grants too.
+    let granted: Vec<String> = match sheet_rule_package() {
+        Ok(package) => {
+            let race_traits: Vec<String> = resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
+            codex::rules_core::pilot_compute::granted_feats(input, package, &race_traits).into_iter().map(|granted| granted.feat).collect()
+        }
+        Err(_) => Vec::new(),
+    };
+    let feats = feat_effects::hp_bonus_from_held_feats(&input.chosen.selected_feats, &granted, hit_dice);
     let familiar = codex::rules_core::pilot_compute::character_familiar_hp_bonus(input);
     let favored = i16::try_from(codex::rules_core::ability_budget::favored_class_bonus_taken(input).0).unwrap_or(0);
     let mut detail = format!(
@@ -3924,37 +3935,16 @@ fn equipment_type_tags(record_key: &str) -> Option<&'static Vec<String>> {
 }
 
 /// The movement weight of the heaviest armor worn (`"Heavy"`, `"Medium"` or `"Light"`), `None` with
-/// none worn. Armor a modifier makes mithral (the modifier gives it the Mithral type, on the copy or
-/// in the record) counts one category lighter: CRB p.154, mithral medium armor "is considered light
-/// armor for purposes of movement", heavy medium.
-fn worn_armor_weight(input: &CharacterInput, effects: &codex::rules_core::equipment_effects::EquipmentEffects) -> Option<&'static str> {
-    use codex::rules_core::equipment_resolver::equipment_converted_resolve;
-    const WEIGHTS: [&str; 3] = ["Light", "Medium", "Heavy"];
-    let corpus = corpus_fixture_bundle();
-    let is_mithral = |id: &String| {
-        equipment_converted_resolve(id, corpus).and_then(|record| record.modifier_price.as_ref()).is_some_and(|price| price.grants.iter().any(|kind| kind == "Mithral"))
-    };
-    effects
-        .per_item
-        .iter()
-        .filter_map(|item| {
-            let tags = equipment_type_tags(&item.equipment_record_key)?;
-            if !tags.iter().any(|tag| tag == "Armor") {
-                return None;
-            }
-            let weight = WEIGHTS.iter().rposition(|weight| tags.iter().any(|tag| tag == weight))?;
-            let on_the_copy = input
-                .chosen
-                .equipment_selections
-                .iter()
-                .find(|held| held.item_id == item.item_id && held.active_state == ActiveState::EquippedActive)
-                .map_or(&[][..], |held| held.applied_modifiers.as_slice());
-            let in_the_record = equipment_converted_resolve(&item.equipment_record_key, corpus).map_or(&[][..], |record| record.eqmod_references.as_slice());
-            let mithral = on_the_copy.iter().chain(in_the_record).any(&is_mithral);
-            Some(weight.saturating_sub(usize::from(mithral)))
-        })
-        .max()
-        .map(|weight| WEIGHTS[weight])
+/// none worn: the class armor gate's own reading ([`codex::rules_core::pilot_compute::worn_defense`]),
+/// so mithral armor is one category lighter (CRB p.154, mithral medium armor "is considered light
+/// armor for purposes of movement", heavy medium) on the speed row as on the gate.
+fn worn_armor_weight(input: &CharacterInput) -> Option<&'static str> {
+    use codex::rules_core::pilot_compute::ArmorWeight;
+    codex::rules_core::pilot_compute::worn_defense(input, Some(corpus_fixture_bundle()), false).armor.map(|weight| match weight {
+        ArmorWeight::Light => "Light",
+        ArmorWeight::Medium => "Medium",
+        ArmorWeight::Heavy => "Heavy",
+    })
 }
 
 /// What slows the land speed (CRB Chapter 6), in words: worn medium or heavy armor (`armor`, by
@@ -13511,6 +13501,31 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// Psionic Body counts the psionic feats a class grants beside the chosen ones: a Metamind 2's
+    /// granted Psionic Talent adds its +2 to the sheet's maximum hit points.
+    #[test]
+    fn hit_points_max_counts_a_granted_psionic_feat_for_psionic_body() {
+        let root = tempdir("hit-points-max-psionic-body");
+        let max = |input: &CharacterInput| max_hit_points_row(&root, input, 0, None).expect("a known class has a row").value;
+        let mut fighter = compose_character_input(&request_for("race:human", 3));
+        fighter.chosen.selected_feats.push("feat:psionic_body".to_owned());
+        let mut metamind = fighter.clone();
+        metamind.chosen.class_levels.push(CharacterClassLevel { class_id: "class:metamind".to_owned(), level: 2 });
+        let package = sheet_rule_package().as_ref().expect("the package loads");
+        let granted = codex::rules_core::pilot_compute::granted_feats(&metamind, package, &[]);
+        assert!(granted.iter().any(|g| g.feat == "psionic_talent"), "Metamind 2 grants Psionic Talent: {granted:?}");
+        let mut metamind_alone = metamind.clone();
+        metamind_alone.chosen.selected_feats.retain(|feat| feat != "feat:psionic_body");
+        let class_hit_points = max(&metamind_alone) - max(&{
+            let mut fighter = fighter.clone();
+            fighter.chosen.selected_feats.retain(|feat| feat != "feat:psionic_body");
+            fighter
+        });
+        let with_body = max(&metamind) - max(&fighter);
+        std::fs::remove_dir_all(&root).ok();
+        assert_eq!(with_body, class_hit_points + 2, "Psionic Talent is a second psionic feat: +2 more");
+    }
+
     /// The sheet's `skill.total.<skill>` sum (E8.7), ported from the Skills panel's retired
     /// `skillModifier` and `featSkillBonusFor` tests.
     #[test]
@@ -14054,6 +14069,105 @@ mod tests {
         assert_eq!(moved("combat.baseline_ranged_attack_bonus"), 1);
         assert_eq!(moved("combat.weapon_attack_bonus.longbow"), 1);
         assert_eq!(moved("combat.baseline_melee_attack_bonus"), 0);
+    }
+
+    /// The numbers the load moves, as the sheet prints them: the load row, the armor check penalty
+    /// row, the Acrobatics misc part, the max Dexterity row and the Armor Class.
+    #[derive(Debug, PartialEq)]
+    struct LoadRead {
+        load: String,
+        check_penalty: i16,
+        acrobatics_misc: i16,
+        max_dex: Option<i16>,
+        armor_class: i16,
+    }
+
+    fn load_read(root: &Path) -> LoadRead {
+        let loaded = load_saved_character_at_root(root).expect("load should succeed");
+        let snapshot = loaded.snapshot.as_ref().unwrap_or_else(|| panic!("a blocked sheet: {:?}", loaded.diagnostics));
+        LoadRead {
+            load: loaded.corpus_derived.encumbrance.level.clone(),
+            check_penalty: part_row(&loaded, "defense.armor_check_penalty").expect("the penalty row"),
+            acrobatics_misc: part_row(&loaded, "skill.misc.acrobatics").expect("the misc row"),
+            max_dex: part_row(&loaded, "defense.max_dex_bonus"),
+            armor_class: snapshot.baseline_armor_class,
+        }
+    }
+
+    /// One load for the whole sheet: a Small fighter's Small gear weighs what the load row weighs it
+    /// at. Just under her light limit (the engine alone would weigh the gear at Medium size and read a
+    /// medium load) the skills, max Dexterity and Armor Class take no load penalty; one more suit puts
+    /// the printed load at medium, and every one of them takes the medium load's terms.
+    #[test]
+    fn small_gear_under_the_light_limit_reads_a_light_load_on_every_number_the_load_moves() {
+        use codex::rules_core::size::SizeCategory;
+        let root = tempdir("one-load-small-gear");
+        let mut envelope = level_up_test_envelope("race:halfling", 1);
+        envelope.character_input.chosen.ability_scores.strength = 20;
+        envelope.character_input.chosen.ability_scores.dexterity = 20;
+        SavedCharacterStore::save(&envelope, &root).expect("seed save should succeed");
+        adjust_character_money_at_root(&root, 100_000_000).expect("funding should succeed");
+        let light = load_read(&root);
+        assert_eq!(light.load, "Light");
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        let room = loaded.corpus_derived.encumbrance.light_max_lbs - loaded.corpus_derived.encumbrance.total_carried_weight_lbs;
+        assert!(room >= 25.0, "room for one Small full plate: {room}");
+        let plate = CustomEquipmentBuild { base_item_id: "Full Plate (Base)".to_owned(), size: Some(SizeCategory::Small), ..CustomEquipmentBuild::default() };
+        // Each Small suit weighs 25 lb; the engine alone weighs it at 50.
+        for _ in 0..(room / 25.0).floor() as usize {
+            assert!(matches!(bought_custom(&root, &plate, Deal::default()), PurchaseEquipmentResponse::Purchased { .. }));
+        }
+        let saved = SavedCharacterStore::load(&root).unwrap().character_input;
+        assert_ne!(codex::rules_core::pilot_compute_corpus::carried_load(&saved, corpus_fixture_bundle()), codex::rules_core::encumbrance::EncumbranceLevel::Light, "weighed at Medium size the gear is over the limit");
+        assert_eq!(load_read(&root), light, "under the light limit nothing moves");
+
+        assert!(matches!(bought_custom(&root, &plate, Deal::default()), PurchaseEquipmentResponse::Purchased { .. }));
+        let medium = load_read(&root);
+        std::fs::remove_dir_all(&root).ok();
+        assert_eq!(medium.load, "Medium");
+        assert_eq!(medium.check_penalty, light.check_penalty.min(-3), "the medium load's -3");
+        assert_eq!(medium.acrobatics_misc - light.acrobatics_misc, medium.check_penalty - light.check_penalty, "the skill takes the same penalty");
+        assert_eq!(medium.max_dex, Some(light.max_dex.map_or(3, |cap| cap.min(3))), "the medium load's +3");
+        let dexterity = (22 - 10) / 2; // Dexterity 20 and the halfling's +2
+        let capped = |cap: Option<i16>| cap.map_or(dexterity, |cap| dexterity.min(cap));
+        assert_eq!(light.armor_class - medium.armor_class, capped(light.max_dex) - capped(medium.max_dex), "AC loses what the cap takes");
+    }
+
+    /// The armor check penalty row and the skills read one load, the one the sheet prints: a worn
+    /// belt raising Strength over the load reads a light load on both.
+    #[test]
+    fn the_armor_check_penalty_row_and_the_skills_read_one_load_with_a_strength_belt() {
+        let root = tempdir("one-load-belt");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 1), &root).expect("seed save should succeed");
+        worn_vs_carried_hold(&root, "Belt of Giant Strength +2", ActiveState::EquippedActive);
+        let found = (3..=25).find_map(|strength| {
+            let mut envelope = SavedCharacterStore::load(&root).unwrap();
+            envelope.character_input.chosen.ability_scores.strength = strength;
+            SavedCharacterStore::save(&envelope, &root).unwrap();
+            let read = load_read(&root);
+            let unraised = codex::rules_core::pilot_compute_corpus::carried_load(&envelope.character_input, corpus_fixture_bundle());
+            (read.load == "Light" && unraised != codex::rules_core::encumbrance::EncumbranceLevel::Light).then_some(read)
+        });
+        std::fs::remove_dir_all(&root).ok();
+        let read = found.expect("a Strength whose belt lifts the load to light");
+        assert_eq!(read.acrobatics_misc, read.check_penalty, "Acrobatics (no rank, no other part) takes the row's penalty");
+        assert!(read.check_penalty > -3, "no medium load's -3: {read:?}");
+    }
+
+    /// The speed reader and the class armor gate read one armor weight: named armor by its base item,
+    /// its proficiency weight, and a mithral record one lighter.
+    #[test]
+    fn worn_armor_weight_reads_named_armor_as_the_class_gate_does() {
+        let weight = |item: &str| {
+            let mut input = compose_character_input(&request_for("race:human", 1));
+            input.chosen.equipment_selections.retain(|selection| selection.active_state != ActiveState::EquippedActive);
+            input.chosen.equipment_selections.push(EquipmentSelection { item_id: item.to_owned(), equipped_or_active: true, active_state: ActiveState::EquippedActive, applied_modifiers: Vec::new() });
+            worn_armor_weight(&input)
+        };
+        assert_eq!(weight("Dwarven Plate"), Some("Heavy"));
+        assert_eq!(weight("Elven Chain"), Some("Light"));
+        assert_eq!(weight("Breastplate of Vanishing"), Some("Light"));
+        assert_eq!(weight("Breastplate (Base)"), Some("Medium"));
     }
 
     fn worn_vs_carried_set(root: &Path, item: &str, state: ActiveState) {

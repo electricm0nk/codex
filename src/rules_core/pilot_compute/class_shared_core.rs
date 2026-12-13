@@ -1809,25 +1809,43 @@ impl WornDefense {
 }
 
 /// The worn armor and shield of `input`, read from each worn item's type tags (its equipment record
-/// in the live rule package, else `data/equipment_types.json`); `encumbered` is the caller's load.
-/// Mithral armor is one category lighter (CRB "Special Materials", Mithral: "one category lighter
-/// than normal for purposes of movement and other limitations").
-pub fn worn_defense(input: &CharacterInput, encumbered: bool) -> WornDefense {
+/// in the live rule package, else `data/equipment_types.json`); a record that states neither `Armor`
+/// nor `Shield` reads its resolved record's, then its base item's (`corpus`). The weight is the
+/// proficiency weight (`ArmorProf<weight>`: Elven Chain is light "in all ways"), else the weight
+/// tag. `encumbered` is the caller's load. Mithral armor, by a modifier on the copy or in the record,
+/// is one category lighter (CRB "Special Materials", Mithral: "one category lighter than normal for
+/// purposes of movement and other limitations").
+pub fn worn_defense(input: &CharacterInput, corpus: Option<&crate::rules_core::source_content::SourcePackageContent>, encumbered: bool) -> WornDefense {
+    use crate::rules_core::equipment_resolver::equipment_converted_resolve;
     let mut worn = WornDefense { encumbered, ..WornDefense::default() };
     let package = crate::rules_core::corpus_loader::live_sheet_rules();
     let types = crate::rules_core::equipment_types::equipment_types().as_ref().ok();
-    for selection in input.chosen.equipment_selections.iter().filter(|s| s.active_state == ActiveState::EquippedActive) {
-        let key = selection.item_id.strip_prefix("item:").unwrap_or(&selection.item_id);
+    let type_tags = |name: &str| -> Option<&'static Vec<String>> {
+        let key = name.strip_prefix("item:").unwrap_or(name);
         let record_tags = package.and_then(|package| package.rule(package.find("equipment", &crate::rules_core::sheet_rule::slug(key))?)).map(|rule| &rule.tags);
-        let Some(tags) = record_tags.or_else(|| types?.get(key).or_else(|| types?.get(&format!("{key} (Base)")))) else { continue };
+        record_tags.or_else(|| types?.get(key).or_else(|| types?.get(&format!("{key} (Base)"))))
+    };
+    let defends = |tags: &&Vec<String>| tags.iter().any(|tag| tag == "Armor" || tag == "Shield");
+    for selection in input.chosen.equipment_selections.iter().filter(|s| s.active_state == ActiveState::EquippedActive) {
+        let record = corpus.and_then(|corpus| equipment_converted_resolve(&selection.item_id, corpus));
+        let tags = type_tags(&selection.item_id)
+            .filter(defends)
+            .or_else(|| type_tags(&record?.identity).filter(defends))
+            .or_else(|| type_tags(record?.base_item.as_deref()?).filter(defends));
+        let Some(tags) = tags else { continue };
         let has = |tag: &str| tags.iter().any(|held| held == tag);
         if has("Shield") {
             worn.shield = true;
         } else if has("Armor") {
-            let mithral = selection.applied_modifiers.iter().any(|modifier| modifier.starts_with("Material ~ Mithril ~ Armor"));
-            let weight = match (has("Heavy"), has("Medium"), mithral) {
-                (true, _, false) => ArmorWeight::Heavy,
-                (true, _, true) | (false, true, false) => ArmorWeight::Medium,
+            let in_the_record = record.map_or(&[][..], |record| record.eqmod_references.as_slice());
+            let mithral = selection.applied_modifiers.iter().chain(in_the_record).any(|modifier| modifier.starts_with("Material ~ Mithril ~ Armor"));
+            let stated = ["Heavy", "Medium", "Light"]
+                .into_iter()
+                .find(|weight| has(&format!("ArmorProf{weight}")))
+                .or_else(|| ["Heavy", "Medium"].into_iter().find(|weight| has(weight)));
+            let weight = match (stated, mithral) {
+                (Some("Heavy"), false) => ArmorWeight::Heavy,
+                (Some("Heavy"), true) | (Some("Medium"), false) => ArmorWeight::Medium,
                 _ => ArmorWeight::Light,
             };
             worn.armor = worn.armor.max(Some(weight));
@@ -4670,8 +4688,8 @@ mod class_armor_and_maneuver_tests {
             let cmb = combat_maneuver_bonus(base.base_attack_bonus, modifiers.strength, modifiers.dexterity, character_size(&input), special);
             assert_eq!(row(&base, "combat.combat_maneuver_bonus"), cmb + class_combat_maneuver_bonus(&input), "{class} CMB");
             let cmd = combat_maneuver_defense(base.base_attack_bonus, modifiers.strength, modifiers.dexterity, special);
-            assert_eq!(row(&base, "defense.combat_maneuver_defense"), cmd + armor_class_bonuses_to_cmd(&input, &modifiers, worn_defense(&input, false)), "{class} CMD");
-            let class_bonuses = class_armor_class_bonuses(&input, &modifiers, worn_defense(&input, false));
+            assert_eq!(row(&base, "defense.combat_maneuver_defense"), cmd + armor_class_bonuses_to_cmd(&input, &modifiers, worn_defense(&input, None, false)), "{class} CMD");
+            let class_bonuses = class_armor_class_bonuses(&input, &modifiers, worn_defense(&input, None, false));
             for part in [ArmorClassPart::Dodge, ArmorClassPart::Misc] {
                 let class_part: i16 = class_bonuses.iter().filter(|b| b.part == part).map(|b| b.value).sum();
                 assert!(row(&base, part.id()) >= class_part, "{class} {part:?} part holds the class bonus");
@@ -4743,7 +4761,7 @@ mod class_armor_and_maneuver_tests {
 
     #[test]
     fn worn_defense_reads_the_armor_weight_the_shield_and_mithral() {
-        let worn = |items: &[(&str, &[&str])]| worn_defense(&wearing(class_at("fighter", 1), items), false);
+        let worn = |items: &[(&str, &[&str])]| worn_defense(&wearing(class_at("fighter", 1), items), None, false);
         assert_eq!(worn(&[]), WornDefense::default());
         assert_eq!(worn(&[("Chain Shirt", &[])]).armor, Some(ArmorWeight::Light));
         assert_eq!(worn(&[("Breastplate", &[])]).armor, Some(ArmorWeight::Medium));
@@ -4752,7 +4770,7 @@ mod class_armor_and_maneuver_tests {
         assert_eq!(worn(&[("Full Plate", &["Material ~ Mithril ~ Armor / Heavy"])]).armor, Some(ArmorWeight::Medium));
         let buckler = worn(&[("Buckler", &[])]);
         assert_eq!((buckler.armor, buckler.shield), (None, true), "a shield is not armor");
-        assert!(worn_defense(&class_at("fighter", 1), true).encumbered);
+        assert!(worn_defense(&class_at("fighter", 1), None, true).encumbered);
     }
 
     /// Each class bonus under its record's own condition: Brawler AC Bonus and both Nimbles only in
@@ -4765,7 +4783,7 @@ mod class_armor_and_maneuver_tests {
             // Wisdom 17 (+3): an odd bonus, so its two halves differ.
             input.chosen.ability_scores.wisdom = 17;
             let base = compute_pilot_base_chassis(&input);
-            class_armor_class_bonuses(&input, &base.ability_modifiers, worn_defense(&input, encumbered)).iter().filter(|b| b.part != ArmorClassPart::Natural).map(|b| b.value).sum::<i16>()
+            class_armor_class_bonuses(&input, &base.ability_modifiers, worn_defense(&input, None, encumbered)).iter().filter(|b| b.part != ArmorClassPart::Natural).map(|b| b.value).sum::<i16>()
         };
         for (class, level, bonus) in [("brawler", 18, 4), ("swashbuckler", 14, 3), ("gunslinger", 5, 1)] {
             assert_eq!(value(class, level, &[], false), bonus, "{class} unarmored");
@@ -4784,6 +4802,55 @@ mod class_armor_and_maneuver_tests {
         ] {
             assert_eq!(value("shifter", 10, items, encumbered), level_term + wisdom / 2, "{words}: half the Wisdom bonus");
         }
+    }
+
+    /// A named suit or shield whose own record states no `Armor` or `Shield` type reads its base
+    /// item's; a record's proficiency weight (`ArmorProf<weight>`) is its weight; a record whose own
+    /// modifiers make it mithral is one category lighter.
+    #[test]
+    fn worn_defense_reads_named_armor_by_its_base_item_and_its_proficiency_weight() {
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "ultimate_equipment", dir: Path::new("data/corpus/ultimate_equipment") },
+        ]);
+        let value = |class: &str, level: u8, item: &str| {
+            let mut input = wearing(class_at(class, level), &[(item, &[])]);
+            input.chosen.ability_scores.wisdom = 17;
+            let base = compute_pilot_base_chassis(&input);
+            class_armor_class_bonuses(&input, &base.ability_modifiers, worn_defense(&input, Some(&corpus), false)).iter().filter(|b| b.part != ArmorClassPart::Natural).map(|b| b.value).sum::<i16>()
+        };
+        assert_eq!(value("brawler", 18, "Dwarven Plate"), 0, "full plate by its base item: no AC Bonus");
+        assert_eq!(value("shifter", 10, "Lion's Shield"), 10 / 4 + 3 / 2, "a shield by its base item: half the Wisdom bonus");
+        assert_eq!(value("swashbuckler", 14, "Elven Chain"), 3, "light by its proficiency weight: Nimble stays");
+        assert_eq!(value("swashbuckler", 14, "Breastplate of Vanishing"), 3, "a mithral breastplate record is light");
+        let worn = |item: &str| worn_defense(&wearing(class_at("fighter", 1), &[(item, &[])]), Some(&corpus), false).armor;
+        assert_eq!(worn("Dwarven Plate"), Some(ArmorWeight::Heavy));
+        assert_eq!(worn("Elven Chain"), Some(ArmorWeight::Light));
+        assert_eq!(worn("Breastplate of Vanishing"), Some(ArmorWeight::Light));
+    }
+
+    /// The headless receipt reads the load the corpus path reads: a shifter carrying a medium load
+    /// loses the unarmoured half of Defensive Instinct on both.
+    #[test]
+    fn the_twins_agree_on_the_class_armor_class_bonus_of_an_encumbered_character() {
+        let corpus = corpus();
+        let mut input = class_at("shifter", 10);
+        input.chosen.ability_scores.strength = 8;
+        input.chosen.equipment_selections.push(EquipmentSelection {
+            item_id: "Full Plate".to_owned(),
+            equipped_or_active: false,
+            active_state: ActiveState::SelectedInactive,
+            applied_modifiers: Vec::new(),
+        });
+        let receipt = crate::rules_core::pilot_compute_corpus::compute_pilot_with_corpus(&input, &corpus);
+        assert_ne!(receipt.corpus_derived.encumbrance.level, crate::rules_core::encumbrance::EncumbranceLevel::Light, "50 lb on Strength 8");
+        let sheet = compute_combat_baseline_from_corpus(&receipt.base, &input, &corpus).unwrap_or_else(|unmet| panic!("{unmet:?}"));
+        assert_eq!(row(&receipt.base, "defense.baseline_armor_class"), sheet.armor_class, "AC");
+        assert_eq!(row(&receipt.base, "defense.combat_maneuver_defense"), sheet.combat_maneuver_defense, "CMD");
+        let mut bare = class_at("shifter", 10);
+        bare.chosen.ability_scores.strength = 8;
+        let unencumbered = compute_combat_baseline_from_corpus(&compute_pilot_base_chassis(&bare), &bare, &corpus).unwrap_or_else(|unmet| panic!("{unmet:?}"));
+        assert!(sheet.combat_maneuver_defense < unencumbered.combat_maneuver_defense, "the load takes the unarmoured half");
     }
 
     /// Both twins read the gate: a shifter in a chain shirt reads the same smaller AC and CMD on the

@@ -189,7 +189,11 @@ pub fn compute_pilot_with_corpus(
     input: &CharacterInput,
     corpus: &SourcePackageContent,
 ) -> CorpusPilotReceipt {
-    let mut base = compute_pilot_base_chassis(input);
+    // The headless rows read the load this path reads (the class armor gate).
+    let mut base = {
+        let _load = crate::rules_core::encumbrance::SheetLoad::hold(carried_load(input, corpus));
+        compute_pilot_base_chassis(input)
+    };
 
     let mut school_coverage: BTreeMap<Pf1SchoolId, SchoolCoverage> = BTreeMap::new();
     let mut unresolved_spell_ids = Vec::new();
@@ -654,7 +658,7 @@ pub fn compute_combat_baseline_from_corpus(
         (format!("{size:?}"), size_armor_class_modifier),
         &feat_contributions,
     );
-    let worn = worn_defense(input, load != EncumbranceLevel::Light);
+    let worn = worn_defense(input, Some(corpus), load != EncumbranceLevel::Light);
     let class_bonuses = class_armor_class_bonuses(input, &base.ability_modifiers, worn);
     for bonus in &class_bonuses {
         armor_class_parts.add(bonus.part, bonus.words.clone(), bonus.value);
@@ -1066,10 +1070,12 @@ pub fn carried_weapon_combat_rows(
     in_hand.chosen.equipment_selections = selections.iter().filter(|selection| selection.active_state == ActiveState::EquippedActive).cloned().collect();
     // The copies in hand, then the carried ones taken as in hand: the in-hand lines come first.
     let mut held = in_hand.clone();
+    // Only the weapons are taken in hand: a carried or stowed item is never worn on these lines.
     held.chosen.equipment_selections.extend(
         selections
             .iter()
             .filter(|selection| selection.active_state == ActiveState::SelectedInactive)
+            .filter(|selection| is_weapon_in_hand(&selection.item_id, corpus) || is_bash_line(&selection.item_id, corpus))
             .map(|selection| EquipmentSelection { equipped_or_active: true, active_state: ActiveState::EquippedActive, ..selection.clone() }),
     );
     let in_hand_ids: Vec<String> = lines(&in_hand).into_iter().map(|row| row.id).collect();
@@ -1135,10 +1141,14 @@ pub struct CorpusAwareSelectedSkillModifiers {
     pub swim: i16,
 }
 
-/// The load tier of everything `input` carries, weighed as the corpus receipt weighs it (its
-/// `encumbrance`): the effective Strength score and the race's size.
-// shortcut: each copy weighs one bundle and no container lightens it (no equipment-sets file reaches the engine); pass the sheet's load once one does.
+/// The load tier of everything `input` carries: the sheet's load while one is held
+/// ([`crate::rules_core::encumbrance::SheetLoad`]), else weighed as the corpus receipt weighs it (its
+/// `encumbrance`): the effective Strength score and the race's size, each copy one bundle at Medium
+/// size, as no equipment-sets file reaches the engine.
 pub fn carried_load(input: &CharacterInput, corpus: &SourcePackageContent) -> EncumbranceLevel {
+    if let Some(held) = crate::rules_core::encumbrance::sheet_load() {
+        return held;
+    }
     let strength = apply_human_ability_bonus(input, &mut Vec::new()).strength;
     let (size, _) = encumbrance_size(input);
     compute_encumbrance(&input.chosen.equipment_selections, corpus, strength, size, &[], &[]).level
@@ -1963,6 +1973,39 @@ mod worn_ranged_attack_tests {
         rows.extend(baseline_attack_rows(&base, &input, (0, "")));
         upsert_total_part_rows(&mut rows, base.base_attack_bonus, base.base_saves, base.ability_modifiers, Some(0));
         rows.into_iter().map(|row| (row.id, row.value)).collect()
+    }
+
+    /// A carried bow's line is the bow taken in hand and nothing else: bracers in the backpack stay
+    /// unworn on it, and worn bracers add their +1 once.
+    #[test]
+    fn a_carried_bow_s_line_takes_only_the_bow_in_hand() {
+        let longbow = |bracers: Option<ActiveState>| {
+            let mut input = load_character_input_fixture(
+                "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:11\n\
+                 ability=strength:12\nability=dexterity:16\nability=constitution:14\nability=intelligence:10\n\
+                 ability=wisdom:10\nability=charisma:8\n",
+            )
+            .character_input
+            .expect("the fixture loads");
+            let held = |item: &str, state: ActiveState| EquipmentSelection {
+                item_id: item.to_owned(),
+                equipped_or_active: state == ActiveState::EquippedActive,
+                active_state: state,
+                applied_modifiers: Vec::new(),
+            };
+            input.chosen.equipment_selections = std::iter::once(held("Longbow (Base)", ActiveState::SelectedInactive))
+                .chain(bracers.map(|state| held("item:bracers_of_falcon_s_aim", state)))
+                .collect();
+            let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+            carried_weapon_combat_rows(&compute_pilot_base_chassis(&input), &input, &corpus)
+                .into_iter()
+                .find(|row| row.id == "combat.weapon_attack_bonus.longbow")
+                .map(|row| row.value)
+                .expect("the carried bow has a line")
+        };
+        let bare = longbow(None);
+        assert_eq!(longbow(Some(ActiveState::SelectedInactive)), bare, "bracers in the backpack add nothing");
+        assert_eq!(longbow(Some(ActiveState::EquippedActive)), bare + 1, "worn bracers add +1 once");
     }
 
     #[test]
