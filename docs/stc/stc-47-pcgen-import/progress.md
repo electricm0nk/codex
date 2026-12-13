@@ -19,8 +19,8 @@ status: launched
 | E4 the import | 36 | 36 | complete; 19 of them moved to STC-48 (14 with rows, 5 run gaps R10) and E4.MC with its moved clauses (decisions §7.15) |
 | E5 monster classes | 5 | 5 | complete |
 | E6 Starfinder picks | 4 | 4 | complete |
-| E7 closure | 6 | 0 | not started (E7.1 to E7.6) |
-| Total | 59 | 53 | Runs A to C closed 2026-12-13 (decisions §7.13 to §7.15); Run D next |
+| E7 closure | 6 | 2 | E7.2, E7.3 complete; E7.1 in progress; E7.4 to E7.6 not started |
+| Total | 59 | 55 | Runs A to C closed 2026-12-13 (decisions §7.13 to §7.15); Run D: E7.2 and E7.3 complete 2026-12-13 |
 
 Card counts come from `kanban.md`. Run this in the package folder: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++; if ($12 ~ /moved to STC-48/) m[g]++} END {for (e in n) print e, n[e], c[e]+0, m[e]+0}' kanban.md | sort`. On 2026-12-13 it prints C 2 2 0, E0 6 6 0, E4 36 36 20, E5 5 5 0, E6 4 4 0, E7 6 0 0 (59 cards, 53 complete, 20 receipt cells that say moved: the 19 moved cards and E4.MC). The board check `python3 -I artifacts/cycle_0/gen_workflow.py --rows < kanban.md` prints rowCount 59.
 
@@ -178,9 +178,9 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 | E4.13n5 | sonnet | cmp | C | complete |
 | E4.13 | fable | main | C | complete (moved to STC-48 R7, R5, R1; decisions §7.15) |
 | E4.MC | fable | main | C | complete |
-| E7.1 | fable | main | D | not started |
-| E7.2 | sonnet | main | D | not started |
-| E7.3 | opus | main | D | not started |
+| E7.1 | fable | main | D | in-progress (forward scope, retrospective, UI smoke run: a4352c3e21; `--release` and the sweep to come) |
+| E7.2 | sonnet | main | D | complete (a3107f4863) |
+| E7.3 | opus | main | D | complete (b45cc2f224) |
 | E7.4 | sonnet | main | D | not started |
 | E7.5 | fable | main | D | not started |
 | E7.6 | sonnet | main | D | not started |
