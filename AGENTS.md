@@ -87,6 +87,19 @@ If those fields are missing, stop. Planning-ready is not execution-ready.
      (`scripts/verify.sh --local --only <stage> ...`).
    - A package instruction that asks for a duplicate long run on unchanged code yields to this rule. Say in the
      receipt which run stands as the evidence, with its head and its command.
+   - **Do not run on your machine what the pull request check runs.** The PR check (`.github/workflows/pr-tests.yml`)
+     runs the workspace tests, the desktop tests, the slow tier (`scripts/slow_tier.py run root` and `run desktop`),
+     the typecheck and the frontend tests. The build after the merge (`.github/workflows/publish-tester-release.yml`)
+     runs the tests again. Before a pull request, a local long run does only what no workflow runs, once per code
+     state; today that is the screen tests (`apps/desktop/scripts/ui-smoke`). An agent still runs the unit tests of
+     the files it changes, and one full local run is right while a package still changes code in batches. Derive the
+     list before you trust this sentence:
+     `grep -n -E 'cargo test|slow_tier|npm test|npm run typecheck|verify\.sh' .github/workflows/*.yml`.
+   - **No release check (`scripts/verify.sh --release`) before the pull request into `develop`.** It is a rehearsal of
+     the merge. The PR check and the build pipeline are the gate. A closure card that asks for it yields to this rule.
+   - **Closure is short by design.** The last steps of a package are: the board, the docs, the sweep, the pull
+     request, the build watch. A closure step that adds a run over 30 minutes needs a named reason in the package's
+     `decisions.md`: which failure it finds that no earlier run and no workflow finds.
    - This does not weaken "Verify at the widest build scope the repo has". The widest run still happens, once, on
      the code. What is forbidden is repeating it where nothing it tests has changed.
    - Earned (operator, 2026-12-13): at the close of the PCGen import package a release check was started on a tree
