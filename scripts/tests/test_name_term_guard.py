@@ -101,6 +101,15 @@ class AllowedPath(unittest.TestCase):
         # an allowed file does not hide the next file in the same diff
         self.assertEqual(len(guard.scan_diff(self.diff(allowed) + self.diff("src/x.rs"), HASHES)), 1)
 
+    def test_the_allowed_hunk_ends_at_the_next_commit_header_of_a_log_stream(self):
+        allowed = "data/x/some_record.json"
+        guard.ALLOWED_PATH_HASHES = guard.ALLOWED_PATH_HASHES | {sha(allowed)}
+        self.addCleanup(setattr, guard, "ALLOWED_PATH_HASHES", guard.ALLOWED_PATH_HASHES - {sha(allowed)})
+        stream = ("commit aaaa\nAuthor: A <a@b.c>\nDate: now\n\n    first\n\n" + self.diff(allowed)
+                  + f"commit bbbb\nAuthor: A <a@b.c>\nDate: now\n\n    message {WORD}\n\n")
+        self.assertEqual(len(guard.scan_diff(stream, HASHES)), 1)
+        self.assertEqual(guard.scan_diff(stream.split("commit bbbb")[0], HASHES), [])
+
 
 class TokenShapes(unittest.TestCase):
     def test_token_shapes_hit_without_echoing_the_token(self):

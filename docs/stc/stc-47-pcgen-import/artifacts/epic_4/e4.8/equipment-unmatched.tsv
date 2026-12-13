@@ -1,6 +1,5 @@
-# count: 55 lines not matched of 234 EQUIPNAME lines (oracle 234, sample not read; files read 46, refused 2) in 47 rows: in our data, not matched=1 in PCGen, not in our data=28 natural attack=18 not in PCGen=8; matched=153 in our data, matched to its base=0 matched to a base record=0 0 copies: not looked up=0 Starfinder: another catalog=26
+# count: 55 lines not matched of 234 EQUIPNAME lines (oracle 234, sample not read; files read 46, refused 2) in 47 rows: in our data, not matched=0 in PCGen, not in our data=29 natural attack=18 not in PCGen=8; matched=153 in our data, matched to its base=0 matched to a base record=0 0 copies: not looked up=0 Starfinder: another catalog=26
 status	item	catalog_key	pcgen_book	pcgen_lst	oracle_lines	sample_lines
-in our data, not matched	Heavy Steel Shield (Base)	Heavy Steel Shield (Base)			1	not read
 in PCGen, not in our data	Aluminum Travel Case (75 lb)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst:9	1	not read
 in PCGen, not in our data	Beretta 92F (9mm autoloader)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ranged_firearms.lst:7	1	not read
 in PCGen, not in our data	Binoculars (Standard)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst:105	1	not read
@@ -24,6 +23,7 @@ in PCGen, not in our data	Potion (Protection from Energy/Electricity)		3.5 RSRD 
 in PCGen, not in our data	Scroll (Bless)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst:845	1	not read
 in PCGen, not in our data	Scroll (Neutralize Poison/Arcane)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst:598	1	not read
 in PCGen, not in our data	Scroll (Remove Curse/Arcane)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst:605	1	not read
+in PCGen, not in our data	Shield (Heavy/Metal)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_arms_and_armor.lst:33	1	not read
 in PCGen, not in our data	Shield (Light/Metal)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_arms_and_armor.lst:31	1	not read
 in PCGen, not in our data	Shield (Small/Wood)		RPGObjects - Darwin's World - World Rules	3e/rpg_objects/darwins_world/world_rules/wr_equip_srd.lst:21	1	not read
 in PCGen, not in our data	Suns Weapon Of Choice		PCGen Advanced Testing Set - Dragon Test Case	zen_test/pcgen_test_advanced/pcgen_test_advanced_equip.lst:29	1	not read

@@ -61,6 +61,10 @@ def fake_repo(root, book=None):
             json.dump({"units": units if rel == C.INVENTORIES[0] else []}, fh)
 
 
+def fake_race_record(repo, book):
+    _touch(os.path.join(repo, "data/corpus", book, "race/elf.json"), "{}")
+
+
 def fake_oracle(root, book, kinds):
     d = os.path.join(root, "pathfinder", "pub", book)
     _touch(os.path.join(d, f"{book}.pcc"), "")
@@ -96,16 +100,18 @@ class CheckerTest(unittest.TestCase):
 
     def test_a_book_in_no_place_is_faulted_on_every_place_that_applies(self):
         fake_repo(self.repo)
+        fake_race_record(self.repo, "newbook")  # the one thing that makes the race places apply; it also fills corpus_folder
         fake_oracle(self.corpus, "newbook", KIND_FILES)
         code, out, _ = run(self.args("newbook"))
         self.assertEqual(code, 1)
         lines = [ln.split("\t") for ln in out.splitlines()]
         self.assertEqual([f[1] for f in lines if f[0] == "newbook"],
-                         [p.id for p in C.PLACES if p.cls == "registration"])
+                         [p.id for p in C.PLACES if p.cls == "registration" and p.id != "corpus_folder"])
         self.assertEqual([f[1] for f in lines if f[0] == "count"], [p.id for p in C.PLACES if p.cls == "count"])
 
     def test_a_book_in_every_place_exits_0_and_prints_nothing(self):
         fake_repo(self.repo, "newbook")
+        fake_race_record(self.repo, "newbook")
         fake_oracle(self.corpus, "newbook", KIND_FILES)
         self.assertEqual(run(self.args("newbook"))[:2], (0, ""))
 
@@ -117,6 +123,9 @@ class CheckerTest(unittest.TestCase):
         self.assertNotIn("race_corpus_books", faulted)
         self.assertEqual(faulted, {p.id for p in C.PLACES if p.applies == "always"})
         _touch(os.path.join(self.corpus, "pathfinder/pub/newbook/nb_races.lst"), "Elf\tSIZE:M\n")
+        _, out, _ = run(self.args("newbook"))
+        self.assertNotIn("race_corpus_books", {ln.split("\t")[1] for ln in out.splitlines()})  # data holds no race record
+        fake_race_record(self.repo, "newbook")
         _, out, _ = run(self.args("newbook"))
         self.assertIn("race_corpus_books", {ln.split("\t")[1] for ln in out.splitlines()})
 

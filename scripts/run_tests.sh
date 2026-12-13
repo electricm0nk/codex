@@ -171,9 +171,10 @@ for spec in $GUESTS; do
 done
 
 # A held lock only reads as stale when its holder stopped beating, so a run longer than the limit stays held.
+# The loop also ends when the door is gone (SIGKILL), so an orphan cannot keep a dead run's lock fresh.
 start_heartbeat() {
     local lock="$STATE/locks/$CHOSEN.lock"
-    ( while [[ -d "$lock" ]]; do date +%s >"$lock/beat"; sleep "$BEAT_EVERY"; done ) &
+    ( while [[ -d "$lock" ]] && kill -0 "$$" 2>/dev/null; do date +%s >"$lock/beat"; sleep "$BEAT_EVERY"; done ) &
     HB=$!
 }
 [[ -n "$CHOSEN" ]] && start_heartbeat

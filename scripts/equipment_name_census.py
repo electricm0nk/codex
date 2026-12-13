@@ -412,7 +412,8 @@ def _classify(tags, mode, folds, index):
         for form in (record.key, record.name):
             if fold(form) in folds:
                 return IN_OUR_DATA, record, folds[fold(form)]
-    for form in forms:
+    # The catalog is Pathfinder's: another game mode's decorated item does not become our row by a name form.
+    for form in forms if mode_dir == "pathfinder" else ():
         if form and fold(form) in folds:
             return IN_OUR_DATA, None, folds[fold(form)]
     if records:
