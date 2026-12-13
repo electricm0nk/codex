@@ -1,40 +1,201 @@
 ---
 bundle_id: STC-47
 slug: pcgen-import
-status: interim — C1 wrote these; E7.2 writes the final notes
+status: final notes; each figure marked FINAL-FIGURE is re-derived by the lead after the last full run
 ---
 
 # STC-47 Release Notes
 
-STC-47 INTERIM NOTES
-
-Version 0.47.0. The package is in progress; these notes are replaced by the final notes at E7.2.
+Version 0.47.0. Every figure below carries the command that gives it. A figure that the last full run of the package
+can still change is written as its value now, then `FINAL-FIGURE` and its command; `git grep FINAL-FIGURE` finds them.
 
 ## Summary
 
-Interim notes for version 0.47.0. The branch so far moves every version surface to 0.47.0 and moves the retirement notes of the legacy wire values to 0.48. E7.2 writes the final notes.
+STC-47 makes the PCGen import read a character the way PCGen prints it. It does not reach PCGen's numbers everywhere.
+The comparison of the committed test characters with PCGen's own export listed 10298 differing values at the start of
+batch 1 and lists 436 now (FINAL-FIGURE: `cat tests/fixtures/pcg_characters/difference-count.txt`). By the operator's
+ruling of 2026-12-12 and 2026-12-13 (`decisions.md` section 7.13 and 7.14) batch 4 and a fix-only tail are the last
+work of this package; every difference row, review finding and check left open moves to STC-48. Known Issues lists them.
+
+The count after each full run of the committed comparison, from the count file's history
+(`git log --format=%h -- tests/fixtures/pcg_characters/difference-count.txt`, then `git show <sha>:tests/fixtures/pcg_characters/difference-count.txt`):
+
+| Point | Rows |
+|---|---|
+| start of batch 1 (`182b546811`) | 10298 |
+| after full run 1 (`0c8b54cf4b`) | 2290 |
+| after full run 2 (`86a0b159d4`) | 1217 |
+| after full run 3 (`c7cb0a0068`) | 686 |
+| after full run 4 (`e99c1a948a`) | 504 |
+| after the tail's lists (`136a666f8e`) | 436 |
+
+The version moves from 0.46.0 to 0.47.0 on every surface (`artifacts/cycle_0/C1_cycle_receipt.md`).
 
 ## User-Visible Changes
 
-None yet. No screen, print or save file has changed on this branch; the build label and the version the update check compares move from 0.46.0 to 0.47.0.
+Each line names the test that holds it (`git grep -n "fn <name>"` or the file named).
+
+- **Import Errors.** What the engine refuses is left out of an import, the character saves, and the refusals are
+  listed under Import Errors in the character's notes. Tests: `an_import_with_a_spell_no_book_holds_saves_and_lists_the_spell_under_import_errors`,
+  `import_errors_join_the_section_the_converter_wrote`, `import_errors_skip_a_players_note_of_the_same_heading`,
+  `every_committed_character_imports_with_no_import_errors` (`apps/desktop/src-tauri/src/pcg_sample_dir_import.rs`,
+  `character_hub.rs`).
+- **The report prompt.** After an import with errors, one prompt shows the report text and asks whether to send it. The
+  report holds no name, biography, notes or file name. Tests: `import_report_holds_no_name_biography_notes_or_file_name`,
+  `import_report_of_500_errors_fits_the_limit_with_diagnostics_and_ends_with_and_n_more` (`report_api.rs`); the prompt's
+  screen test is in `apps/desktop/src/characterHub/LoadCharacterScreen.test.ts` (`ImportReportPrompt`).
+- **Languages, biography, notes and domains** go to their own fields on import. Tests:
+  `stored_languages_round_trip_and_feed_the_load_response`, `biography_and_notes_round_trip_clone_and_old_file`
+  (`character_hub.rs`), `print_pf_blocks_notes_and_biography_print_their_markdown` (`print/blocks/print_pf_blocks.rs`).
+- **A new starter character**, the imported drow two-weapon ranger, is the seventh starter (marker
+  `.default_character_seeded_7`; test `a_fresh_install_seeds_every_pathfinder_starter_and_its_marker`). It carries its
+  own name by the operator's ruling (`decisions.md` section 7.1). Check at closure: the test's name says every starter;
+  that it asserts seven was not re-read for this draft.
+- **Monster races.** A monster race is a race and its racial hit dice are class levels (`a_monster_race_holds_its_racial_hit_dice_as_class_levels`,
+  `every_offered_monster_race_agrees_with_its_converted_record`); a naga takes its own naga class; a couatl casts as
+  Sorcerer/Cleric (Arcane) from its race; a gold dragon's age kit adds its Dragon levels (import test
+  `a_great_wyrm_gold_dragon_imports_with_its_race_kit_and_caster_level` in `crates/codex-ingest/tests/pcg_import_monster_race.rs`;
+  this test prints SKIPPED and returns when the PCGen oracle sample is absent). Monster casters print their spell rows
+  (`print_pf_blocks_a_guardian_naga_tabled_caster_prints_its_spell_rows`, `print_pf_blocks_a_spirit_naga_tabled_caster_prints_its_spell_rows`,
+  `print_pf_blocks_a_couatls_sorcerer_cleric_arcane_tabled_caster_prints_its_spell_rows`). A creature race's natural armour
+  is the Armor Class natural part on both rule twins (`a_creatures_natural_armor_is_its_armor_class_natural_part_on_both_twins`).
+  Not claimed: that a player can pick every monster class in a fresh Create flow; the cards E5.2 to E5.4 are open on the
+  board (`kanban.md`) until the lead's closing pass.
+- **Starfinder picks.** The drone's picks are offered, saved and checked beside the mechanic's (`a_mechanic_with_the_drone_is_offered_the_chassis_slot`,
+  `a_drone_mod_the_chassis_does_not_allow_blocks_the_save`, `sf_creation.rs`); a drone companion file imports onto its
+  mechanic, or is listed under Import Errors when there is none (`a_drone_file_saves_onto_its_mechanic_with_no_import_error`,
+  `a_drone_file_with_no_mechanic_to_take_it_is_listed_under_import_errors`); an ability increase is recorded at the
+  level-up and can be changed after (`an_ability_increase_changed_at_five_moves_both_scores_by_the_engine_step`,
+  `sf_choices.rs`); skill ranks above the level are refused (`starfinder_skill_ranks_above_the_level_are_refused_and_nothing_is_saved`).
+- **The two newest equipment books** join the book table and their equipment resolves (`the_two_new_books_items_resolve`,
+  `apps/desktop/src-tauri/src/import_the_two_new_books.rs`).
+- **A line for every owned weapon.** Each held copy of a weapon is its own attack line on the sheet and the print
+  (`every_weapon_copy_is_its_own_line`, `character_hub.rs`); a weapon stowed in a container left behind has a carried line.
+- **One load on the sheet.** The armour check penalty, the maximum Dexterity bonus, Armor Class and the skills read the
+  load the sheet prints, and Recompute reads the same load (`small_gear_under_the_light_limit_reads_a_light_load_on_every_number_the_load_moves`,
+  `the_armor_check_penalty_row_and_the_skills_read_one_load_with_a_strength_belt`, `character_hub.rs`).
+- **Smaller changes**: a class's spell list from every book we hold; every class joins a mix at a level it has;
+  Craft, Perform and Profession are one skill per specialty; a player-made item keeps its whole name and the sheet wraps
+  it; Starfinder player-made items reach the sheet and print; legacy item names resolve by identity; a feat two books
+  print resolves to the newest printing.
 
 ## Defects Fixed
 
-None yet.
+- One load for the whole sheet: a halfling rogue under her light limit read medium-load armour check, maximum Dexterity,
+  Armor Class and skills (batch-4 review R4-1, high). The close removed 70 listed rows (`awk 'NR>1&&NF' tests/fixtures/pcg_characters/differences-sheet.tsv | wc -l` gives 284, from 352).
+- A carried or stowed item no longer counts as worn on a carried weapon line (R4-2, high).
+- Named armour and shields read their base item and proficiency weight for the class armour gate (R4-3, high).
+- Psionic Body counts the feats a held record grants (R4-4); the headless receipt reads the load for the class armour
+  gate (R4-6).
+- A feat that two books print resolves to the newest printing, and the feat prerequisite index keeps the record that
+  lookup resolves (`the_prerequisite_index_keeps_the_printing_find_resolves`); a Fighter 1's eligible catalog drops 2
+  rows (547 to 545).
+- Smaller fixes of the tail: the onboarding race check needs a race record; the name guard's allow entry ends at its hunk;
+  the test door's heartbeat ends with its door.
 
 ## Operational Notes
 
 - Every version surface reads 0.47.0, and the publish stamp writes `0.47.<run>`.
-- The legacy wire values stay in the update file and the name guard; their retirement notes now say 0.48.
+- The retirement notes of the legacy wire values now say 0.48. No wire value is removed. Installed apps still upgrade.
+- The pointer `docs/stc/current-release.json` names this package's notes; 0.47 never goes back to 0.46 (decisions D-19).
+  Re-check after any rebase on `develop`: `python3 tools/release/resolve_release_notes.py --repo-root .`.
+- The test door `scripts/run_tests.sh` holds a lock heartbeat; a lock is taken only by `mkdir` and a stale lock is reported, not taken.
 
 ## Verification Evidence
 
-Interim. The run is recorded in the C1 cycle receipt (`artifacts/cycle_0/C1_cycle_receipt.md`). E7.2 lists the final figures, each with its command.
+Figures are from the tail's merge record and the batch records. Run again at closure.
+
+- Difference rows 436: `cat tests/fixtures/pcg_characters/difference-count.txt` (FINAL-FIGURE: the same command after the last full run).
+  Split: `awk 'NR>1&&NF' tests/fixtures/pcg_characters/differences-import.tsv | wc -l` gives 152 and the sheet list gives 284.
+- Table check: `python3 scripts/oracle_harness/check_difference_table.py docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv --lists tests/fixtures/pcg_characters --mechanisms docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv --board docs/stc/stc-47-pcgen-import/kanban.md --counts` (FINAL-FIGURE: result at the closing commit).
+- Full run 4 at `2373ca0e61`: 52 of 53 stages green, `slow` red on one test (`artifacts/batch_4/triage-run-4.md` section 0). The tail
+  fixed that test and re-pinned two lists. Tail pre-checks at `0f600e26d2`: root lib 3416 passed, 0 failed; `codex-ingest`
+  1140 passed over 61 result lines; desktop 1702 passed over 7 result lines; slow stage root 100 of 100, desktop 278 of 280
+  (the 2 were the parity lists, re-pinned at `136a666f8e`; rerun 33 and 19 passed). The whole slow stage was not rerun after the re-pin.
+  (FINAL-FIGURE: the tail's full-run line, `scripts/verify.sh --local` stage list, replaces this paragraph.)
+- Test inventory: `python3 scripts/test_inventory.py check` ok at `136a666f8e` (1419 rows equal 1419 files; no test file added in the tail).
+- Name guard: `git diff <base>...HEAD | python3 scripts/name_term_guard.py --scan-stdin --token-shapes` prints 0 hits at `136a666f8e`.
+- Board: `awk -F'|' '$2~/[A-Z]/&&$2!~/ID/{gsub(/ /,"",$5);s[$5]++} END{for(k in s)print k,s[k]}' docs/stc/stc-47-pcgen-import/kanban.md` gives
+  complete 19, todo 40 at this draft (FINAL-FIGURE: the board is behind the code; the lead sets cards after the last run).
 
 ## Known Issues
 
-These notes are interim and incomplete. The package is not closed.
+**The import does not print PCGen's numbers everywhere.** 436 of the 10298 differing values at the start remain
+(FINAL-FIGURE: `cat tests/fixtures/pcg_characters/difference-count.txt`): 152 on the import side and 284 on the sheet side
+(`awk -F'\t' 'NR>1&&$6!=""{l[$6]++} END{for(k in l)print k,l[k]}' docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv`).
+By the operator's ruling (`decisions.md` section 7.13 and 7.14) all of them move to STC-48 as cards named by mechanism.
+A card with rows left closes as moved; no row is dropped, and no row is ruled only to close a card. Rows by mechanism
+(FINAL-FIGURE: `awk -F'\t' 'NR>1{n[$5]++} END{for(k in n) print n[k], k}' docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv | sort -rn`; the same list is `artifacts/tail/after-run-5-mechanism-counts.tsv`, column 3):
+
+| Mechanism | Rows |
+|---|---|
+| creature-race-not-on-the-sheet | 100 |
+| drone-values-not-on-the-import | 59 |
+| gear-weight-not-read | 57 |
+| special-ability-no-engine-row | 53 |
+| load-and-carried-weight-no-engine-row | 32 |
+| weapon-attack-total | 21 |
+| skill-parts-no-engine-row | 19 |
+| weapon-with-no-codex-row | 10 |
+| natural-attack-as-a-gear-line | 8 |
+| armour-check-penalty | 7 |
+| per-spell-numbers-no-engine-row | 7 |
+| casting-total-unattributed | 6 |
+| spell-only-codex-holds | 6 |
+| weapon-damage-ability | 6 |
+| feat-only-codex-holds | 5 |
+| starfinder-ability-names | 5 |
+| feat-target-not-resolved | 4 |
+| armour-or-shield-bonus-of-an-item | 3 |
+| class-granted-bonus-feats | 3 |
+| class-speed-bonus | 3 |
+| feat-target-only-codex-holds | 3 |
+| natural-armour-bonus | 3 |
+| worn-item-skill-bonus | 3 |
+| armour-and-shield-lines-no-engine-row | 2 |
+| casting-no-engine-row | 2 |
+| class-spell-not-imported | 2 |
+| starfinder-bulk-and-credits | 2 |
+| thrown-weapon-line | 2 |
+| armour-or-load-slows-speed | 1 |
+| item-granted-skill-ranks | 1 |
+| psionic-manifesting-numbers | 1 |
+
+The 31 mechanisms sum to 436 (`awk -F'\t' 'NR>1' docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv | wc -l`).
+The population behind each row is in its card's receipt under "Does not cover" and in
+`artifacts/batch_4/triage-run-4.md` section 4.
+
+**Review findings still open (move to STC-48)**, from `artifacts/batch_4/review-run-4.md`:
+
+- R4-5 (medium): an item's spell DC takes the lowest spell level on any class list of any later book, so a core item can
+  read a DC from a later book's list. Needs a ruling.
+- R4-7 (medium): a size template's line reads "Adds to size category" in the reference library; 37 template files carry it
+  (`grep -l '"size category"' data/sheet_rules/*/template/*.json | wc -l`). Whether a held template line reaches the sheet was not traced.
+- R4-8 (low): the name guard's allow entry skips a whole log stream after its hunk; the pre-push hook is not affected.
+- R4-9 (low): the test door's heartbeat can hold a lock if the door dies untrapped (SIGKILL).
+- R4-10 (low): a creature Created before the fix keeps unadjusted ability scores; there is no load-time migration.
+- R4-11 (low): an item's every-attack line reaches ranged lines only, so ranged and melee lines can differ by its value.
+- R4-12 (low): a converter test's filter skips every non-Enhancement weapon proficiency chain without a count.
+- R4-1 to R4-4 and R4-6 were fixed in the tail (decisions D-53).
+
+**Defects the tail found and did not fix** (`merge-tail.md` section 4, kept at `/home/ubuntu/cargo-target/stc47-handoff/tail/merge-tail.md`; the lead copies it into the package record):
+
+- For 6 Mythic Adventures feat names the label of a Mythic output record takes the index slot before the real feat's slug,
+  so the real feat's gate is never checked. Fixing it would move the Fighter count.
+- For 21 names the Mythic version wins over the original feat. Needs a ruling.
+- The 61 names other than feats that change a number when the book lookup order changes (decisions D-51) go to STC-48 as one card.
+- Two pf_Rogue Disable Device rows keep a -2 from another cause.
+- The difference table under `artifacts/epic_0` is regenerated by the next triage; the lists are the truth.
+
+**Checks not run.** `verify.sh --full` and any comparison run beyond the full runs of batches 1 to 4; the whole slow stage after the
+tail's re-pin; the description-total test was proven in 1 of its 3 binaries. Operator-file and pilot parity tests
+print SKIPPED when the PCGen oracle is absent: whether they compared or skipped on the guests was not checked (review N-9).
+
+**What this proof does not cover.** The committed comparison holds the committed test characters only. A character
+shape that none of them has is not compared, and a matching row proves one number, not the build.
 
 ## Update Eligibility
 
-Not eligible. This is an in-progress interim note, not a release.
+Update eligibility is set at publish time by the release manifest (`tools/release/check_release_manifest.py`). This
+document does not decide it. The first tester publish of 0.47.x comes after the merge of `tranche-47` into `develop`;
+the repo keeps `0.47.0` until the workflow stamps `0.47.<run>`.
