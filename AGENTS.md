@@ -92,9 +92,9 @@ If those fields are missing, stop. Planning-ready is not execution-ready.
    - Earned (operator, 2026-12-13): at the close of the PCGen import package a release check was started on a tree
      that differed from a fully green head only by docs and test floors. The operator stopped it after 3.5 hours, at
      40 stages passed and 0 failed. In the same package the slow tier (about 2.4 hours) ran again for one re-pinned
-     number. Both figures are from that package's close-out records
-     (`docs/stc/stc-47-pcgen-import/artifacts/tail/closeout-run-5.md`); the durations are measured wall time, not a
-     derived count.
+     number. Records: `docs/stc/stc-47-pcgen-import/decisions.md` §7.16 (the stopped release check) and
+     `docs/stc/stc-47-pcgen-import/artifacts/batch_4/closeout-run-4.md` §3 (the slow tier rerun). The durations are
+     measured wall time, not a derived count.
 
 ## Read Discipline
 
