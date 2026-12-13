@@ -1,5 +1,10 @@
 # `.pcg` character import
 
+> Last verified: **2026-12-13 against `stc47/batch1` (`983a4e832f`, STC-47 E7.3, DRAFT)** for §"Import Errors and
+> the report", §"A companion file", §"A creature race", the copies-per-place note and the two changed bullets of
+> §"What it does not import". FINAL-FIGURE: the lead re-reads the SHA at merge (`git rev-parse --short=10 HEAD`).
+> The rest is as before.
+
 `pcg_import <file.pcg> --out <character.json> [--data-root <dir>]` (`crates/codex-ingest/src/bin/pcg_import.rs`)
 converts a PCGen 6 character to the JSON the app's `import_character` reads. The app never parses a
 `.pcg` (`decisions.md` §20 of SD-39); it runs this binary as a sidecar. `--data-root` is the directory
@@ -31,6 +36,57 @@ under `## Imported from PCGen (<file>, <date>)`, one `###` heading per kind: an 
 Codex lacks, an item with no Codex record (held as a Create item), a `QUANTITY:0` line (not held:
 `<item>: 0 copies in the file`), an eqmod or `DATA` property kept as text, a line kept as a custom feat.
 
+**Copies per place.** `EQUIPSET` lines are read first (`read_equipment_sets`, `map.rs`): each entry of the set
+`CALCEQUIPSET` names is matched to the `EQUIPNAME` line it names and takes up to that line's pieces; what no entry
+places is Not Carried (Carried in a file with no set). One line in two places is two stacks.
+
+## Import Errors and the report (STC-47)
+
+An import saves even when the engine refuses part of it. `import_pcg_json` calls `import_character_from_json`
+in a loop: while the answer is `Blocked`, `leave_out_what_the_engine_refuses` takes out every spell, feat,
+trait, item or choice pick a claim-blocking diagnostic names, and writes one `<kind> <id>: <the engine's words>`
+line each. A diagnostic names an id when it quotes it, or, for an id with a `:`, when the id stands alone
+(`refusal_names`). A class level is never taken out. Every copy of a named item goes, from the equipment sets
+too. The loop stops when the character computes or when no refusal names anything; a character that still does
+not compute is removed, as before.
+
+- **Where the lines go.** `add_import_errors` puts them under the notes' `## Import Errors` heading after the
+  import's last `## Imported from PCGen (` heading (`import_block_start`); it joins the section the converter
+  wrote (a companion its master cannot take, below), else it adds one. A heading of the same name in the
+  player's own notes, before that point, is never read. The report's `importErrors` field is the same lines
+  (`import_error_lines`).
+- **The load screen.** A saved import with errors reads `Imported "<name>" with N errors (see Import Errors in
+  its notes).` (`pcgImportedStatus`, `LoadCharacterScreen.tsx`), and the report panel lists them under Import
+  Errors.
+- **The report prompt.** After a saved import with errors, the screen asks `import_report_preview`
+  (`report_api.rs`) for the exact text it would send and shows it in a prompt. The text has a fixed title
+  (`PCGen import errors`), the PCGen version only when it reads as one (at most 32 characters, a digit first,
+  only letters, digits and dots), and one line per error. It is cut with `- and N more` so that the body plus
+  the diagnostics `send_report_to` appends stays within `MAX_BODY_BYTES` (8 KiB), counted in bytes. A line
+  about a player-made item reads only `item: your own item, left out`. Yes sends it once as an anonymous bug
+  report (`sendImportReport`, `reportRoute.ts`); No sends nothing.
+
+## A companion file (STC-47)
+
+`pcg_import::run` (`mod.rs`) reads the file a companion's `MASTER` line names (`FILE:`), from the companion's
+own folder (`companion_master_file`). When that file is there, `convert_onto_master` imports the master, and
+saves each of the companion's non-feat `ABILITY` picks as the master's choice for the companion's chooser
+(`companion_pick`: an option a companion mod also offers goes under that mod). One `mapped` report line is
+written per pick, and a `### <kind> <name> (<file>)` note lists what was taken. A master that holds no rule
+granting a follower of that kind (`holds_a_follower`, `Fact::CompanionSlots`) takes nothing, and the companion
+is listed under `## Import Errors`. With the master's file absent, the companion is converted alone. There it is
+a character only when the SF engine computes it as one, and otherwise it is refused by name.
+
+## A creature race (STC-47)
+
+A race with no Create record is kept as `race:<the file's race name, lower case>`. For a PF file, the importer adds the ability adjustments
+of the race's creature record and of the racial-traits rows it grants (`add_creature_adjustments`, which reads
+`creature_ability_adjustments`), and the race's note says they were applied. A class name with no Codex record
+counts as a held class when the character holds it under `class:<name>`: a creature's racial class
+(`held_class_of`). So each level's saved hit points are kept for that class too (`hit_points`). What the engine
+does with the race (racial hit dice as class levels, the casting it grants, its size) is in
+[rules-engine.md](./rules-engine.md) §3g.
+
 ## How it ships
 
 `apps/desktop/src-tauri/tauri.sidecar.json` names `binaries/pcg_import` as `bundle.externalBin`, and is passed
@@ -60,11 +116,14 @@ A spell the engine's class list refuses (`class_spell.*`) would refuse the chara
 
 - A file with no `PCGVERSION` or `CHARACTERNAME` line (PCGen 5 and older) is refused by name, exit 1.
 - A class or race Codex has no record of is a custom feat and is named in `report.unmappedClasses` or
-  `report.unmappedRace`. The file still converts; `import_character` then returns the engine's refusal.
-  PCGen's test characters, its Modern files and monster classes are this case.
+  `report.unmappedRace`. The file still converts; `import_character` then returns the engine's refusal,
+  and `import_pcg_json` leaves out what that refusal names (§"Import Errors and the report"). PCGen's test
+  characters and its Modern files are this case. A creature race is not: see §"A creature race".
 - An eqmod Buy Custom has no option for is a `properties` line on the copy, a report warning and a
   Notes line; the item still imports with its other properties.
-- A companion file (a `MASTER` line, such as `sf_mechanic_drone.pcg`) is refused by name: import its master.
+- A companion file (a `MASTER` line, such as a mechanic's drone) read without its master's file beside it
+  is refused by name, unless the SF engine computes it alone; with the master's file there, it imports onto
+  the master (§"A companion file").
 - An alternate racial trait or character trait is a custom feat.
 
 ## Key mapping
