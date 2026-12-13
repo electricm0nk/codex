@@ -1,0 +1,36 @@
+# rows per mechanism after run 4 (stc47/batch1 at 136a666f8e: the run-4 table; the lists were re-pinned 504 -> 436 by the one sheet load, the table was not) and after run 5 (this commit); made by:
+# awk -F'\t' 'FNR==1{f++;next} f==1{b[$5]++;m[$5]} f==2{a[$5]++;m[$5]} END{for(k in m)print k"\t"b[k]+0"\t"a[k]+0}' <(git show 136a666f8e:docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv) docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv | sort -t$'\t' -k2,2nr -k1,1
+# totals: awk -F'\t' '!/^#/&&!/^mechanism/{b+=$2;a+=$3} END{print b,a}' after-run-5-mechanism-counts.tsv -> 504 436 (no ledger row added or removed this run)
+mechanism	rows_run_4	rows_run_5
+creature-race-not-on-the-sheet	100	100
+drone-values-not-on-the-import	59	59
+gear-weight-not-read	57	57
+special-ability-no-engine-row	53	53
+skill-parts-no-engine-row	49	19
+load-and-carried-weight-no-engine-row	32	32
+armour-check-penalty	21	7
+weapon-attack-total	21	21
+worn-item-skill-bonus	19	3
+weapon-with-no-codex-row	10	10
+natural-attack-as-a-gear-line	8	8
+per-spell-numbers-no-engine-row	7	7
+armour-and-shield-lines-no-engine-row	6	2
+casting-total-unattributed	6	6
+spell-only-codex-holds	6	6
+weapon-damage-ability	6	6
+feat-only-codex-holds	5	5
+starfinder-ability-names	5	5
+armour-class-dexterity-part	4	0
+feat-target-not-resolved	4	4
+armour-or-shield-bonus-of-an-item	3	3
+class-granted-bonus-feats	3	3
+class-speed-bonus	3	3
+feat-target-only-codex-holds	3	3
+natural-armour-bonus	3	3
+casting-no-engine-row	2	2
+class-spell-not-imported	2	2
+starfinder-bulk-and-credits	2	2
+thrown-weapon-line	2	2
+armour-or-load-slows-speed	1	1
+item-granted-skill-ranks	1	1
+psionic-manifesting-numbers	1	1
