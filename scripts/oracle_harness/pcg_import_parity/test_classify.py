@@ -4,7 +4,8 @@ import pathlib
 import unittest
 
 SPEC = importlib.util.spec_from_file_location(
-    "classify", pathlib.Path(__file__).resolve().parents[3] / "docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/classify.py")
+    "classify", next(iter(sorted((pathlib.Path(__file__).resolve().parents[3] / "docs" / "stc").glob(
+        "stc-*-pcgen-import/artifacts/epic_0/e0.3/classify.py")))))
 classify = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(classify)
 

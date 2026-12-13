@@ -243,9 +243,10 @@ fn print_pf_blocks_every_ranked_skill_prints_the_load_responses_total() {
         (ALDRIC_ID, "survival", 3 + 1 + 3),
         (ALDRIC_ID, "knowledge_dungeoneering", 3 + 2 + 3),
         // Elowen, Human Wizard 5: Int +4, Dex +2; Spellcraft, Fly and Knowledge (Arcana) are Wizard
-        // class skills. Fly is a Dexterity skill: her worn Chain Shirt's -2 (SD-42 E4.17 (a)).
+        // class skills. Fly is a Dexterity skill: her worn Chain Shirt's -2 and her Medium load's -3
+        // do not stack; the worse applies (CRB Table 7-4), so -3.
         (ELOWEN_ID, "spellcraft", 5 + 4 + 3),
-        (ELOWEN_ID, "fly", 5 + 2 + 3 - 2),
+        (ELOWEN_ID, "fly", 5 + 2 + 3 - 3),
         (ELOWEN_ID, "knowledge_arcana", 5 + 4 + 3),
     ];
     for (tag, id) in [("skills-aldric", ALDRIC_ID), ("skills-elowen", ELOWEN_ID)] {

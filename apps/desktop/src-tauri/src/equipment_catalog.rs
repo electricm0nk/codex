@@ -1508,8 +1508,10 @@ mod tests {
             // 586 -> 565 (and `ISG` 139 -> 136): the regeneration that gives each item spell its
             // own line (5ad16d6c2b) moved 24 records' only `Special` words (a use frequency
             // such as "At will") from the item record to its `#spellN` line, so the item record
-            // states no description of its own.
-            ("UE", 565),
+            // states no description of its own. 565 -> 587 (and `ISG` 136 -> 138): a record that
+            // states no words of its own is now served its `#spell` lines' words, each named by its
+            // spell (`converted_prose::record_description`, ba0a533aed).
+            ("UE", 587),
             // 24 of UM's 26 (both Scrollmaster Gear ArmsArmor rows carry no
             // description; all 24 General spellbooks do).
             ("UM", 24),
@@ -1554,7 +1556,7 @@ mod tests {
             // contributes 1 more (3 -> 4). `MYTHIC`'s and `ISC`'s newly-
             // included rows state no descriptive or special-property text of their own, so
             // their description counts are unchanged.
-            ("ISG", 136),
+            ("ISG", 138),
             ("MYTHIC", 116),
             ("ISC", 7),
             ("ISI", 12),
