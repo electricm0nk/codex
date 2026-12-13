@@ -88,11 +88,13 @@ If those fields are missing, stop. Planning-ready is not execution-ready.
    - A package instruction that asks for a duplicate long run on unchanged code yields to this rule. Say in the
      receipt which run stands as the evidence, with its head and its command.
    - **Do not run on your machine what the pull request check runs.** The PR check (`.github/workflows/pr-tests.yml`)
-     and the build after the merge (`.github/workflows/publish-tester-release.yml`) run the workspace tests, the
-     desktop tests, the typecheck and the frontend tests. Before a pull request, a local long run does only what no
-     workflow runs: the slow tier (`scripts/slow_tier.py`) and the sample-character difference count, once per code
-     state. An agent still runs the unit tests of the files it changes. Find what the workflows run with
-     `grep -n -E 'cargo test|npm test|npm run typecheck|verify\.sh' .github/workflows/*.yml`.
+     runs the workspace tests, the desktop tests, the slow tier (`scripts/slow_tier.py run root` and `run desktop`),
+     the typecheck and the frontend tests. The build after the merge (`.github/workflows/publish-tester-release.yml`)
+     runs the tests again. Before a pull request, a local long run does only what no workflow runs, once per code
+     state; today that is the screen tests (`apps/desktop/scripts/ui-smoke`). An agent still runs the unit tests of
+     the files it changes, and one full local run is right while a package still changes code in batches. Derive the
+     list before you trust this sentence:
+     `grep -n -E 'cargo test|slow_tier|npm test|npm run typecheck|verify\.sh' .github/workflows/*.yml`.
    - **No release check (`scripts/verify.sh --release`) before the pull request into `develop`.** It is a rehearsal of
      the merge. The PR check and the build pipeline are the gate. A closure card that asks for it yields to this rule.
    - **Closure is short by design.** The last steps of a package are: the board, the docs, the sweep, the pull
