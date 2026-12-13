@@ -1,6 +1,7 @@
 # Persistence
 
 > Scope: how saved characters (the built-in systems' and rule-pack characters) and campaigns are typed, stored on disk, and reached from the desktop shell.
+> Last verified: **2026-12-13 against `stc47/batch1` (`983a4e832f`, STC-47 E7.3, DRAFT)** for §"STC-47: save shapes the PCGen import package added"; FINAL-FIGURE: the lead re-reads the SHA at merge (`git rev-parse --short=10 HEAD`).
 > Last verified: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)** for §"`pack-characters/`: rule-pack characters" and its versioning bullet.
 > Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for the `custom.json` row (grant targets; the two count switches removed, an older file still loads). Earlier: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the campaign folder (`src/campaign/`: `folder.rs`, `characters.rs`, `migrate.rs`, `adventure_log.rs`, `maps.rs`, `wiki.rs`, `frontmatter.rs`; `campaign_folder.rs`), the `Characters/` backup with `master.json` and the stand-in, `campaigns.json`'s fields, the known-folders file and the `.pcg` import's sets file. Earlier pass: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for `equipment_sets.json`, `campaigns.json`, the campaign write-through and `custom.json`'s Create-item fields. Earlier pass: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the sidecar table (no `hp.json` writer; `bio.json`'s Languages, Biography and Notes). Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)** for the `ledger.json` sidecar. Earlier pass: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the Cyberpunk RED routing note, the
 > store-ownership rule and the six-seed list below (seven seeds since 2026-12-11). Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`)** for the `game_system` routing note below. The rest was last verified
@@ -183,6 +184,28 @@ listing. A `NotFound` root returns an empty `SavedCharacterListing`
 subdirectory is collected into `SavedCharacterListing::unreadable_entries`
 (as a `SavedCharacterListingError { entry_name, message }`) without failing
 the rest of the listing.
+
+### STC-47: save shapes the PCGen import package added
+
+- **One skill per specialty.** Craft, Perform and Profession are one skill per specialty
+  (`skill:perform_dance`; `skill_allocation::SPECIALTY_FAMILIES`). A save written before this change holds
+  ranks on the family id (`skill:perform`). `SavedCharacterStore::load` (`local_store.rs`) calls
+  `skill_allocation::family_ranks_to_one_specialty` on every PF load, so every reader that loads through the store sees the new
+  shape. That call moves the family's ranks to the book's untrained record of the
+  family (`skill:perform_untrained`). When the save also holds that record, the two become one allocation with
+  the ranks summed. The file on disk is rewritten only by the next save.
+- **SF ability increases are recorded.** Each increase is a `selected_choices` row: `choice_set_id`
+  `sf.ability_increase.<character level>` (`INCREASE_RECORD`, `increase_set_id`, `sf_level_up.rs`), one row per
+  ability raised, with the selection `<lower-case ability code>+<step>` (`increase_selection`). The sheet's "Ability
+  increases" dialog sends `SfChoicesDto.ability_increases`, and the save replaces the recorded rows
+  (`sf_choices.rs`). The creation form and the level-up send `None`, which keeps the rows already saved.
+- **SF skill ranks.** `SfChoicesDto.skill_ranks` (`sf_choices.rs`) replaces `skill_allocations` when present:
+  it comes from the creation form's ranks step and the sheet's Skill ranks dialog. `None` (the level-up, which
+  adds its own) keeps the saved ranks.
+- **An imported companion's picks.** A drone imported with its master (`pcg-import.md` §"A companion file") is
+  saved as the master's `selected_choices`, one row per pick. The import writes no companion file.
+- **Import Errors in `bio.json`.** What an import left out is the `## Import Errors` section of `bio.notes`
+  (`pcg-import.md` §"Import Errors and the report"). No other file holds it.
 
 ## `campaign/`: the campaign folder
 

@@ -251,10 +251,13 @@ for):
   operator ruling (SD-36 Epic F §9); 0 of 63 carry `not_computed` or
   `hit_die_absent`. Pinned by
   `class_census::tests::no_computed_class_is_unoffered_without_a_named_reason`.
-- **Prestige in a carrier mix (73 of 74 `Computed`)**: census
-  `prestige_mix_computed=73` by the class-census stage of
-  `bash scripts/verify.sh --quick`, 2026-12-09, STC-47 E4.2 (was 68 from SD-36
-  F3c5, `artifacts/epic-f/census-f3c5.json`, to 2026-12-07).
+- **Prestige in a carrier mix (74 of 74 `Computed`)**: census
+  `prestige_mix_computed=74` by the class-census stage of
+  `bash scripts/verify.sh` (pinned as `BASELINE_CENSUS_PRESTIGE_MIX_COMPUTED=74`:
+  `awk -F= '/^BASELINE_CENSUS_PRESTIGE_MIX_COMPUTED=/{print $2}' scripts/verify-baselines.env`),
+  STC-47 batch 2 (was 68 from SD-36 F3c5, `artifacts/epic-f/census-f3c5.json`,
+  to 2026-12-07; 72 and 73 in between). FINAL-FIGURE: the tail's full run
+  re-measures it; the lead reads its class-census line.
   - **How the carrier is chosen.** The carrier chooser walks an `AtLeast`
     clause's branches in oracle order and takes the first branch that
     translates to a carrier and a level. It reads `HighestSpellLevel(Any)` as
@@ -272,11 +275,10 @@ for):
     E4.2.** Evangelist, Exalted, Mammoth Rider, Pure Legion Enforcer, Sentinel
     and Ulfen Guard carry an oracle `BONUS:SAVE` formula defect; the fold reads
     the oracle's own good/poor declaration instead
-    (`tests/fixtures/rules_core/declared-prestige-save-shapes.json`, written by
+    (`data/class_saves/declared-prestige-save-shapes.json`, written by
     `scripts/declared_prestige_save_shapes.py`; Sentinel's Fortitude, where the
-    two statements disagree, is good by the operator's ruling Q-6). 5 compute;
-    Exalted's cleric-carrier mix is Blocked on
-    `combat.baseline_weapon_proficiency_unknown`.
+    two statements disagree, is good by the operator's ruling Q-6). All 6
+    compute in their carrier mix (the 74 of 74 above).
   A prestige class alone is never `Computed` (74 of 74 Blocked, the game rule).
 - **Multiclass scope**: every family can mix since SD-36 F3b, and every class
   joins a two-class mix at every level it has since STC-47 E4.2: the 4

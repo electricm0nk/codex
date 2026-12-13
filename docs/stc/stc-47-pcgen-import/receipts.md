@@ -69,4 +69,33 @@ A receipt that lacks any of `closure check`, `RED`, `Does not cover`, `Refuters`
 
 ## 3. Appended blocks
 
-(none)
+### STC-47 E7.3 architecture truth-up (DRAFT, 2026-12-13, branch `stc47/e7p-arch` from `stc47/batch1` `983a4e832f`)
+
+Command: `BUNDLE=STC-47 RECEIPTS_MD=docs/stc/stc-47-pcgen-import/receipts.md INTEGRATION_TARGET=origin/develop BUNDLE_DIR=docs/stc/stc-47-pcgen-import bash scripts/architecture-truth-up.sh --force`. Exit 0; the tool appended the block below.
+
+- `origin/develop`, not `develop`: the local `develop` stood at `dbf1b52b66`, behind `origin/develop` `30ede50949` (`git rev-parse develop origin/develop`). The first run, a dry run against the local `develop`, reported `diff path count: 68045` and one finding, `MISSING: tests/fixtures/rules_core/declared-prestige-save-shapes.json` (cited by `status.md`; the file moved to `data/class_saves/` in `dbc51ae956`). That citation is fixed in this branch.
+- `--force`: the tree held this card's own page edits, uncommitted, when the tool ran.
+- `docs_touched: []` is the tool's known defect, not a finding: its index parser expects `||` row delimiters, and `docs/architecture/README.md` uses `|`, so it maps no path to a page (STC-46 E7.3 recorded the same). By hand, this card touched four pages: `pcg-import.md`, `rules-engine.md` (§3g), `persistence.md` and `status.md` (`git diff --name-only origin/stc47/batch1...HEAD -- docs/architecture`).
+- FINAL-FIGURE: the lead runs the tool again at the merged head and appends its block. Command as above, with the merged head's SHA.
+
+### STC-47 E7.3 claims self-check (DRAFT; the read-only `opus` refuter has not yet read it)
+
+Every line added to the four pages was read as a claim and checked by `git grep -n` or by reading the function. Checked claims with file:line: `/home/ubuntu/cargo-target/stc47-handoff/tail/arch-claims.md` (outside the repo). Own lines removed or corrected before commit: 7; older `status.md` claims found stale and corrected: 2 (each listed there). Open claims: 0. FINAL-FIGURE: the lead dispatches the card's second `opus` agent (read-only) and records its verdict here as the critic's receipt (the line E7.3's acceptance awk reads).
+
+- cycle_id: 2026-12-13T09:10:03Z
+  row_or_kind: architecture:truth_up
+  bundle: STC-47
+  branch: 983a4e832fb99d7b6d201d33640c8d84a13f03cd
+  integration_target: origin/develop
+  branch_tip_before: 983a4e83
+  branch_tip_after: 983a4e83
+  diff_path_count: 64694
+  docs_touched: []
+  stub_graduations: []
+  stub_regressions: []
+  obsolete_removals: 0
+  cited_path_check: pass
+  relative_link_check: pass
+  evidence_tier_before: (recorded by operator at receipt read time)
+  evidence_tier_after: (recorded by operator at receipt read time)
+  receipt_note: no architecture impact — diff is outside architecture scope
