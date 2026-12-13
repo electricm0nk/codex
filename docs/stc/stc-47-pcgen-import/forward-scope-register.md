@@ -86,7 +86,9 @@ creates and each checker is a named card or a named session.
 
 ## §6 What STC-48 receives
 
-STC-48's intake holds three items today: `awk '/^[0-9]+\. /{n++}END{print n}' docs/stc/stc-48-intake.md` prints 3.
+STC-48's intake held three items when this package was written. On 2026-12-13 §8 below added item 4 (the epic of
+what STC-47 left): `awk '/^[0-9]+\. /{n++}END{print n}' docs/stc/stc-48-intake.md` prints 4. E7.1 files the table's
+later rows after it.
 
 | STC-48 item | What | Package action in STC-47 |
 |---|---|---|
@@ -105,3 +107,226 @@ That entry pauses the work. The package does not close over it, and E7.1 does no
 
 **Exception, operator ruling 2026-12-12 (`decisions.md` §7.13):** the difference rows that batch 4 leaves move to
 STC-48 as cards. The list is added below when batch 4 ends. A red test or a high review finding does not move.
+
+## §8 The STC-48 epic: what STC-47 left (§7.13, §7.14, §7.15)
+
+Copied from `artifacts/tail/triage-run-5.md` §4 (from "### Epic:" to the end of R10), with packet R11 added from
+`artifacts/tail/review-run-5.md` §2. The same text is item 4 of `../stc-48-intake.md`. Paths outside the repo are
+replaced by the repo copies in `artifacts/tail/`.
+
+### Epic: the import rows STC-47 left (436 rows), the 61 names, the open review findings
+
+STC-47 closed with 436 difference rows in its committed lists (`cat tests/fixtures/pcg_characters/difference-count.txt`
+-> 436 at `stc47/batch1` `3dc9117b4c`). STC-47 decisions §7.13 moves them here. Every row belongs to exactly one
+packet. A packet owns its files: one writer per file. Run order: R1 to R6 and R8 to R10 may start together, except
+where a card names an order. R7 starts after R1 and R2.
+
+**Shared commands.** Run them from the repo root. Commit `part.awk` (below) to this package as `$E/part.awk`, where
+`$E` is this epic's artifacts folder. `$D0` is the frozen STC-47 table, so each packet's population stays fixed:
+
+```
+D=$(git ls-files 'docs/stc/stc-47-*/artifacts/epic_0/difference-table.tsv')
+git show 3dc9117b4c:$D > $E/stc47-table.tsv; D0=$E/stc47-table.tsv
+ROWS()  { awk -v P=$1 -f $E/part.awk $D0 | awk 'END{print NR}'; }                 # population at the start
+MECH()  { awk -v P=$1 -f $E/part.awk $D0 | cut -f5 | sort | uniq -c; }            # rows per mechanism
+LEFT48(){ awk -F'\t' 'NR==FNR{k[$1"\t"$2]=1;next} FNR>1&&(($1"\t"$2) in k)' <(awk -v P=$1 -f $E/part.awk $D0) tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}'; }
+```
+
+`part.awk`:
+
+```
+# Rows of packet P:  awk -v P=R1 -f part.awk <table>     Counts:  awk -f part.awk <table>
+BEGIN{FS="\t"}
+FNR==1{next}
+{m=$5; b=$1; f=$2; p=""
+ if(m~/^(creature-race-not-on-the-sheet|natural-attack-as-a-gear-line)$/) p="R7"
+ else if(b=="oracle" && m~/^(armour-check-penalty|armour-and-shield-lines-no-engine-row|skill-parts-no-engine-row)$/) p="R2"
+ else if(m=="gear-weight-not-read") p=(b~/^sf_/)?"R4":"R2"
+ else if(m=="weapon-with-no-codex-row") p=(b=="skald")?"R4":"R1"
+ else if(b~/^(cryptic|gunslinger)$/ && f~/^skill\.perception/) p="R4"
+ else if(m=="skill-parts-no-engine-row" && f~/^skill\.knowledge/) p="R6"
+ else if(b=="pf_Rogue" && f~/^skill\.disabledevice/) p="R1"
+ else if(m~/^(weapon-attack-total|weapon-damage-ability|armour-or-shield-bonus-of-an-item|natural-armour-bonus|thrown-weapon-line)$/) p="R1"
+ else if(m~/^(special-ability-no-engine-row|class-granted-bonus-feats|load-and-carried-weight-no-engine-row|class-spell-not-imported)$/) p="R2"
+ else if(m~/^(drone-values-not-on-the-import|feat-target-not-resolved|feat-target-only-codex-holds|feat-only-codex-holds|spell-only-codex-holds)$/ || m~/-(ability-names|bulk-and-credits)$/) p="R3"
+ else if(m~/^(casting-total-unattributed|casting-no-engine-row|psionic-manifesting-numbers|per-spell-numbers-no-engine-row)$/) p="R5"
+ else if(m~/^(class-speed-bonus|armour-or-load-slows-speed|item-granted-skill-ranks)$/) p="R6"
+ else p="UNASSIGNED"
+ if(P!=""){ if(p==P) print; next }
+ n[p]++; t++}
+END{if(P=="") {for(k in n) print k"\t"n[k]; print "total\t"t}}
+```
+
+`awk -f $E/part.awk $D0` -> R1 39, R2 140, R3 84, R4 35, R5 16, R6 14, R7 108, total 436, and no `UNASSIGNED`.
+At the start, `LEFT48 R<n>` prints the same number as `ROWS R<n>` for each packet.
+
+**What a ruled row needs (every packet).** A row may be ruled only where the printed rule shows that the oracle departs
+from it (STC-47 D-41; §7.11 answer 1). It is a line in `scripts/oracle_harness/pcg_import_parity/explained.tsv` (import)
+or `explained_desktop.tsv` (sheet). Its decision column cites `Q-E1.7-<n>`, `Q-5c`, or `answer 1, decisions.md §7.11
+(<book> <rule>)`, with the rule text quoted. Then `python3 -I scripts/oracle_harness/pcg_import_parity/ruled_rows.py --check`
+exits 0, and the citation awk
+`awk -F'\t' 'FNR>1 && ($6=="" || $6 !~ /(Q-[A-Z0-9.-]+|answer [0-9]+)/)' scripts/oracle_harness/pcg_import_parity/explained*.tsv | awk 'END{print NR}'`
+prints 0. No row is ruled only to close a card (§7.13). Where the oracle is right, the row is engine work.
+
+**Acceptance form (every row packet).** `test "$(LEFT48 R<n>)" = 0 && echo R<n>_OK`, after the run that re-pins the
+lists. Ruled rows leave the lists, so they count as closed. The two comparison tests pass with the oracle present. The
+full suite is green at one head.
+**Does not cover:** a new row that a packet's change adds in another packet's mechanism, because `$D0` is frozen.
+The integration run's fate join (new rows against `$D0`) catches it.
+
+#### R1: weapon and armour numbers in the engine (39 rows)
+
+- **Mechanisms (`MECH R1`):** weapon-attack-total 21 (marksman 8, kineticist 6, ninja 4, pf_Paladin 2, shifter 1),
+  weapon-damage-ability 6, armour-or-shield-bonus-of-an-item 3, natural-armour-bonus 3, thrown-weapon-line 2,
+  weapon-with-no-codex-row 2 (alchemist splash: Throw Anything), the pf_Rogue Disable Device pair 2 (Codex 2 lower:
+  masterwork tools). It also holds the Power Attack on the pf_Paladin heavy flail line and Weapon Finesse on the ninja's
+  two-weapon line.
+- **Owner files:** `src/rules_core/pilot_compute_corpus.rs`, `src/rules_core/pilot_compute/damage_total.rs`,
+  `src/rules_core/equipment_effects.rs`, `src/rules_core/pilot_compute/combat.rs`,
+  `src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs`.
+- **Size, tier:** M, opus.
+- **Ruled rows:** candidates are the splash Throw Anything rows and the composite bow Strength rating, if the rule text
+  shows the oracle departs.
+- **Acceptance:** `test "$(LEFT48 R1)" = 0 && echo R1_OK`.
+
+#### R2: converter grants, gear weights and the load that follows them (140 rows)
+
+- **Mechanisms (`MECH R2`):** special-ability-no-engine-row 53 (resistances, Skilled, trapfinding, rage, bonus feats;
+  21 builds), gear-weight-not-read 34 (the non-SF builds; `.COPY=` EQMOD loss), load-and-carried-weight-no-engine-row 32
+  (follows gear weights), oracle's load rows 16 (armour-check-penalty 7, skill-parts 7, armour-and-shield-lines 2: its
+  sheet load is Light against Medium because of gear weight), class-granted-bonus-feats 3, class-spell-not-imported 2.
+- **Owner files:** `crates/codex-ingest/src/pcgen_import/{convert.rs,ir_converter.rs,sheet_rule/**}` and one
+  regeneration of `data/sheet_rules/**`; `crates/codex-ingest/src/lst_parser/**` and `data/corpus/**` (needs a lead
+  grant for the corpus write, through its generator only).
+- **Size, tier:** M-L, opus.
+- **Ruled rows:** none expected. These are import or data gaps.
+- **Acceptance:** `test "$(LEFT48 R2)" = 0 && echo R2_OK`. Also `gen_settled_corpus --check` and
+  `rules_tables_package --check` exit 0.
+
+#### R3: the importer: drone, feat and spell choices, SF names (84 rows)
+
+- **Mechanisms (`MECH R3`):** drone-values-not-on-the-import 59 (sf_mechanic_drone: every drone value is absent on the
+  Codex side), spell-only-codex-holds 6, feat-only-codex-holds 5, feat-target-not-resolved 4,
+  feat-target-only-codex-holds 3, SF ability names 5, SF bulk and credits 2.
+- **Owner files:** `crates/codex-ingest/src/pcg_import/**`, and the print path for the drone if it needs one.
+- **Size, tier:** L, opus. Long pole two.
+- **Ruled rows:** the drone's 59 need an engine feature (STC-47 §7.11 Q3) or an operator ruling. A lead may not rule them.
+- **Acceptance:** `test "$(LEFT48 R3)" = 0 && echo R3_OK`.
+
+#### R4: the comparison's readers (35 rows)
+
+- **Mechanisms (`MECH R4`):** gear-weight-not-read 23 (sf_mechanic 19, sf_soldier 4: no bulk read on the Codex side),
+  weapon-with-no-codex-row 8 (skald's shifter claw line is absent on the Codex side), the Perception pair 4 (cryptic
+  and gunslinger, Codex 3 higher: Falcon's Aim, which the oracle omits; check it against Q-E1.7-9).
+- **Owner files:** `crates/codex-ingest/tests/pcg_import_parity.rs`,
+  `apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs`, `scripts/oracle_harness/pcg_import_parity/**`.
+- **Size, tier:** S-M, sonnet.
+- **Ruled rows:** the Perception pair, if Q-E1.7-9's rule covers it (cite `Q-E1.7-9`).
+- **Acceptance:** `test "$(LEFT48 R4)" = 0 && echo R4_OK`.
+
+#### R5: casting numbers (16 rows)
+
+- **Mechanisms (`MECH R5`):** per-spell-numbers-no-engine-row 7 (pf_Paladin prepared times 2, psion Detect Psionics 2,
+  unchained_summoner SLA 3), casting-total-unattributed 6 (hunter known 5, vitalist level 0 known 1),
+  casting-no-engine-row 2, psionic-manifesting-numbers 1.
+- **Owner files:** `src/rules_core/pilot_compute/class_casting_tables.rs`,
+  `src/rules_core/pilot_compute/class_hunter_cavalier_swashbuckler.rs`,
+  `src/rules_core/pilot_compute/spellcasting/spell_use.rs`, `apps/desktop/src/characterHub/spellDialogModel.ts`.
+- **Size, tier:** S-M, opus. R9's R4-5 also writes `spell_use.rs`, so it runs after R5 in the same lane.
+- **Ruled rows:** vitalist level 0 is a D-41 candidate once the rule text is read.
+- **Acceptance:** `test "$(LEFT48 R5)" = 0 && echo R5_OK`.
+
+#### R6: the hub's speed and skill rows (14 rows)
+
+- **Mechanisms (`MECH R6`):** skill-parts-no-engine-row 9 (bard and skald Knowledge parts 8, pf_Rogue Knowledge
+  Geography rank 12/1, from the headband), class-speed-bonus 3, armour-or-load-slows-speed 1,
+  item-granted-skill-ranks 1.
+- **Owner files:** `apps/desktop/src-tauri/src/character_hub.rs` (`land_speed_row`, the Knowledge reader),
+  `apps/desktop/src-tauri/src/character_custom.rs`.
+- **Size, tier:** S, opus. R9's R4-10 also writes `character_hub.rs`, so it runs after R6 in the same lane.
+- **Ruled rows:** none expected.
+- **Acceptance:** `test "$(LEFT48 R6)" = 0 && echo R6_OK`.
+
+#### R7: the creature race on the sheet (108 rows; starts after R1 and R2)
+
+- **Mechanisms (`MECH R7`):** creature-race-not-on-the-sheet 100 (all on pf_goldielocks: abilities, natural attack
+  lines, senses, DR, fly speed, the Colossal load, and the scores, saves and skills that follow from them),
+  natural-attack-as-a-gear-line 8.
+- **Owner files:** the creature-race path under `src/rules_core/pilot_compute/`, and the HD band in
+  `crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs`. That file is R2's, so R7 takes it after R2 merges.
+- **Size, tier:** L, opus. Long pole one.
+- **Ruled rows:** none. This is an engine feature (STC-47 §7.11 Q3), unless the operator rules otherwise.
+- **Acceptance:** `test "$(LEFT48 R7)" = 0 && echo R7_OK`.
+
+#### R8: the 61 names of ruling D-51 (same record name in two books)
+
+STC-47 D-51 narrowed D-49 to feats: newest printing wins, which moves 1 number (Aquatic Combatant, +2 Swim). The other
+61 names keep today's order, the core book first and then the first book by folder name. Each of them changes a number
+when the newest printing wins. The list is `docs/stc/stc-47-pcgen-import/artifacts/tail/d51-names.tsv` (the repo copy of the batch-4 list)
+(4 header lines and 62 rows of kind, name, book today, newest book; the variant-book lines are left out). The card
+first copies it into `$E/d51-names.tsv`.
+
+- **Count by kind** (`awk -F'\t' 'NF==4 && $1!="feat"{n[$1]++} END{for(k in n)print k, n[k]}' <list>`): equipment 22,
+  ability 15, monster 9, companion 6, class_feature 3, race_trait 3, internal_flag 1, skill 1, trait 1. **Total 61**
+  (`awk -F'\t' 'NF==4 && $1!="feat"' <list> | awk 'END{print NR}'`).
+- **Owner files:** `src/rules_core/sheet_rule.rs` (`SheetRulePackage::find`), its twin
+  `src/rules_core/pilot_compute/feat_prereqs.rs` (`feat_rule_index`), `src/rules_core/sheet_rule_book_collision_census.rs`
+  (the drift test).
+- **Size, tier:** M, opus, after a lead ruling per kind: newest printing wins, or today's order kept with a reason.
+- **Ruled names:** a name that keeps today's order needs a line in `$E/d51-names.tsv` with the ruling and the rule
+  or printing it rests on.
+- **Acceptance:** every one of the 61 lines has a ruling
+  (`awk -F'\t' 'NR>1 && $5==""' $E/d51-names.tsv | awk 'END{print NR}'` -> 0). `every_skill_bonus_feat_is_counted` and
+  the collision census test pass, and every count the ruling moves is re-pinned with its command.
+
+#### R9: review-4 findings still open (R4-5, R4-10, R4-11, R4-12)
+
+The findings are in STC-47's `artifacts/batch_4/review-run-4.md` §2. R4-1 to R4-4 and R4-6 to R4-9 are fixed on
+`stc47/batch1`.
+
+| Finding | Severity | What | Owner file | Needs |
+|---|---|---|---|---|
+| R4-5 | medium, plausible | an item spell's DC takes the lowest level on any class list, occult and psionic lists included (`lowest_spell_level`, `spell_use.rs:171`). 4 ruled rows rest on it: `spell.helmoftelepathy.0.detectthoughts.dc` for druid, mesmerist, paladin and psion | `src/rules_core/pilot_compute/spellcasting/spell_use.rs` (after R5) | a lead ruling on which list gives "the spell's level", then a test |
+| R4-10 | low, confirmed | creatures created before `dfb17bea87` keep unadjusted scores. The adjustment is made only at Create (`character_hub.rs:2018`), and nothing migrates it at load time | `apps/desktop/src-tauri/src/character_hub.rs` (after R6) | a load-time migration and an old-save test |
+| R4-11 | low, declared shortcut | an item's `Attack` line reaches ranged lines only (`feat_skill_bonus_sheet_rules.rs:134` `shortcut:`) | `src/rules_core/pilot_compute/feat_skill_bonus_sheet_rules.rs` | fold it into the melee lines, with a test |
+| R4-12 | low | a converter test skips every typed `WEAPONPROF=` chain other than Enhancement without a count (`:403-405`) | `crates/codex-ingest/tests/rules_core_equipment_record_via_converter.rs` | a pinned count of the chains it skips |
+
+- **Size, tier:** S-M, opus. R4-5 needs a lead ruling first.
+- **Acceptance:** `git grep -n "shortcut: an \`Attack\` line here reaches the ranged lines only" src/` prints 0 lines.
+  The R4-5 ruling is in this package's decisions, and the 4 helm rows are re-ruled or closed. R4-10's old-save test and
+  R4-12's pinned count exist and pass.
+
+#### R10: what the STC-47 tail and its close-out left
+
+| Item | What is missing | Owner | Acceptance |
+|---|---|---|---|
+| UI smoke rows `import-errors-section`, `import-report-decline`, `load-restore-starter-characters` (STC-47 E4.4, E4.5, E4.12) | not run: the test guests have no Xvfb (`which Xvfb xvfb-run` printed nothing on test-01), and the door sends every run to a guest | guest set-up (operator), or `scripts/run_tests.sh` routing ui-smoke to a box with Xvfb | `RUN_DESKTOP_AGENT=<agent> node scripts/ui-smoke/run.mjs --only import-errors-section,import-report-decline,load-restore-starter-characters` from `apps/desktop` passes |
+| Local sample reads (STC-47 E4.4 `pcg_sample_dir_import::every`, E4.6's 38 samples, E4.7's potion names) | not run: no sample folder on the box (`CODEX_SAMPLE_DIR` unset) | operator supplies the folder | `CODEX_SAMPLE_DIR=<dir> python3 -I scripts/pcg_line_census.py --check` exits 0 with `sample_files=38`; the cargo sample test passes |
+| `scripts/reclaim.sh` does not scan `~/cargo-target` | a dry run on test-01 would free 1.3KB while 53G sat in build folders of merged trees (retro `disk-full`, 2 events) | `scripts/reclaim.sh` + its selftest | a reclaim selftest case lists a build folder of a merged tree |
+| The door's lock limit (14400 s) is shorter than a full run (20521 s, run 5) | retro `door-lock-limit-shorter-than-full-run` | `scripts/run_tests.sh` | the limit covers a full run, or a full run renews its lock; a test in `scripts/tests/test_run_tests.py` |
+| A slow stage run through the door writes its per-test log to the guest's `/tmp` | the failing tests could be read only on that guest (retro incident, STC-47 `artifacts/tail/merge-run-5.md`) | `scripts/verify.sh` (slow stage) | the stage log names each failed test |
+| A label shadows a slug in the feat prerequisite index | 6 variant-book feat names: the gate of the real feat is never checked. A `shortcut:` line skips them in the new test (STC-47 `artifacts/tail/merge-run-5.md` §4) | `src/rules_core/pilot_compute/feat_prereqs.rs` (R8's file: run after R8 or inside it) | the `shortcut:` line is gone; the Fighter catalog count is re-pinned with its command |
+| 21 names where the variant feat wins over the original (packet B notDone, STC-47 `artifacts/tail/merge-run-5.md` §4) | a lead ruling | `src/rules_core/sheet_rule.rs` (R8's file) | ruled in `$E/d51-names.tsv` or a sibling list |
+| Not checked in STC-47 | whether the operator-file test and the oracle pilot parity tests compared or skipped on the guest; `verify.sh --release` | none (runs) | the test log shows a compare line; `--release` passes |
+
+- **Size, tier:** S, sonnet for the scripts. The rulings go to the lead and the operator.
+
+#### R11: the tail review's findings (T-1 to T-6)
+
+The findings are in STC-47's `artifacts/tail/review-run-5.md` §2 (read-only review of `stc47/batch1` at `3dc9117b4c`).
+STC-47 decisions §7.14 and §7.15 move all six here; T-1 is high and goes first. R11 may start with R1 to R6.
+
+| Finding | Severity | What | file:line (at `3dc9117b4c`) | Scenario | Owner file |
+|---|---|---|---|---|---|
+| T-1 | high, confirmed by code reading | a mutation's response still computes the Armor Class from the second load, and the sheet shows it: the load is held only in `load_saved_character_and_weapon_copies_at_root` and `recompute_character_at_root`; every mutation command computes its snapshot with nothing held, so `carried_load` weighs with no sizes, pieces, weight overrides, containers or created items | `pf1_adapter.rs:1156` (`mutate_saved_character_gated_at_root`), `pilot_compute_corpus.rs:612`, `:1149-1155`; the AC tile `CharacterSheet.tsx:3963` | pf_Rogue (Halfling, 36.91 lb against a light limit of 37): open the sheet, AC 27, touch 20. Add a skill rank: the AC tile shows 24 while touch, flat-footed and the skills stay at the light load. Same shape, not traced to a screen: the create, clone and import responses (`character_hub.rs:2357, 2454, 9182`) and the draft preview's load (`:2284`) | `apps/desktop/src-tauri/src/pf1_adapter.rs` (hold `sheet_load_at_root` inside the mutation, or return the reloaded snapshot), `apps/desktop/src-tauri/src/character_hub.rs`; a test of a mutation's AC under a near-limit load |
+| T-2 | medium, confirmed by code reading | the CMD row's own words state a class bonus its number does not hold, for the named armour R4-3 fixed: the headless path calls `worn_defense(input, None, encumbered)` and never gets the corpus fallback, the record's own mithral EQMOD or the base item; the corpus value replaces the headless value but the headless detail is kept | `src/rules_core/pilot_compute/combat.rs:1261`, `:1568-1585`; `pf1_adapter.rs:1005-1030` | Brawler 18 in Dwarven Plate: the words say +4 beside a value without it. Swashbuckler 14 in a mithral-by-EQMOD breastplate: the words leave out Nimble +3 and state a total 3 lower than the value. The twin tests (`class_shared_core.rs:4692`, `:4786`) pass `None` on both sides | `src/rules_core/pilot_compute/combat.rs` (pass the corpus, or read the corpus path's `WornDefense`) |
+| T-3 | medium, plausible, needs a ruling | Feral Combat Training now resolves to a later publisher's different feat: `find("feat", "feral_combat_training")` moved from `ultimate_combat` (2011-01) to `ultimate_psionics` (2013-12); the benefit text differs and the newer record has none of the older one's `granted_by` entries | `src/rules_core/sheet_rule.rs:969-1007` (`BOOK_SOURCE_DATES`), `:1392-1404` (`find`) | a first-party character holding the feat prints the other publisher's benefit line; no test pins the text. Whether a bonus-feat pick reads the resolved record's `granted_by` was not traced | `src/rules_core/sheet_rule.rs` (R8's file: inside R8 or after it) |
+| T-4 | low, confirmed | the onboarding checker's race places now key off our own output: it drops `race` from the oracle's kinds when `data/corpus/<book>/race` is absent (ruling D-52), so a book whose conversion wrote no race records is not faulted | `scripts/book_onboarding_check.py:202-203`; `scripts/tests/test_book_onboarding_check.py:127` | a book whose race records the oracle lists but whose conversion wrote none passes `race_corpus_books` | `scripts/book_onboarding_check.py` and its test |
+| T-5 | low, confirmed | Recompute can now write the sets file: `sheet_load_at_root` calls `equipment_sets_at_root`, which saves a Default set for a save that has none; `recompute_character_at_root`'s doc says it never mutates | `apps/desktop/src-tauri/src/character_hub.rs:3146-3156`, `:6751-6753` | an old save opened by Recompute before any load gets a sets file written; no number changes | `apps/desktop/src-tauri/src/character_hub.rs` (after R6 and R9's R4-10 in the same lane) |
+| T-6 | low, plausible | barding worn by the character now reads as armour: the new fallback reads a record's base item for any record lacking `Armor`/`Shield`, and barding records carry `['Barding', 'Mount']` | `src/rules_core/pilot_compute/class_shared_core.rs:1807-1850`; `src/saved_character/equipment_sets.rs:423-431` | a character who marks barding worn loses Brawler AC Bonus and the speed row slows; not checked whether the slot rules or the import allow it | `src/rules_core/pilot_compute/class_shared_core.rs` |
+
+- **Size, tier:** M, opus. T-1 first; T-3 needs a lead ruling (with R8's).
+- **Acceptance:** T-1 has a test of a mutation response's Armor Class under a near-limit load that fails before the
+  fix and passes after; T-2 has a twin test that passes the corpus on the corpus side; T-3 is ruled in
+  `$E/d51-names.tsv` or a sibling list; T-4, T-5 and T-6 each have a test or a recorded ruling. The full suite is green
+  at one head.
