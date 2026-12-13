@@ -3095,6 +3095,67 @@ pub(crate) fn load_saved_character_at_root(
     load_saved_character_and_weapon_copies_at_root(root).map(|(sheet, _)| sheet)
 }
 
+/// The load the sheet prints, and what it weighed for it: each copy's pieces, size, stated weight
+/// and container, and the created items' weights, each where the active set puts it.
+struct SheetWeighing {
+    encumbrance: codex::rules_core::encumbrance::EncumbranceComputation,
+    /// Each created item's weight, all its pieces.
+    weighed: Vec<(CopyKey, f64)>,
+    weight_overrides: Vec<(CopyKey, f64)>,
+}
+
+fn sheet_weighing(
+    sets: &EquipmentSets,
+    copy_keys: &[CopyKey],
+    held_by_key: &[(CopyKey, &str, &[String])],
+    sheet_input: &CharacterInput,
+    custom: &CharacterCustomDto,
+) -> SheetWeighing {
+    let quantities = copy_quantities(sets, copy_keys);
+    let item_sizes = copy_sizes(sets, copy_keys);
+    // A created item's `weight_lbs` is one piece's; the sets file states the stack's pieces (an import's `QUANTITY`).
+    let pieces = |copy: &CopyKey| sets.copies.get(&copy.map_key()).and_then(|facts| facts.quantity).unwrap_or(1);
+    let weighed: Vec<(CopyKey, f64)> = custom
+        .equipment
+        .iter()
+        .filter_map(|record| record.weight_lbs.map(|lbs| (crate::character_custom::custom_copy(record), lbs)))
+        .map(|(copy, lbs)| {
+            let lbs = lbs * f64::from(pieces(&copy));
+            (copy, lbs)
+        })
+        .collect();
+    // What sits in a Bag of Holding adds nothing to the carried total; a created item there too.
+    let weight_factors = codex::rules_core::containers::contents_weight_factors(sets.active_set(), held_by_key, corpus_fixture_bundle());
+    let factor_of = |copy: &CopyKey| weight_factors.iter().find(|(key, _)| key == copy).map_or(1.0, |(_, factor)| *factor);
+    let extra: Vec<codex::rules_core::encumbrance::WeighedCopy> = weighed
+        .iter()
+        .map(|(copy, lbs)| codex::rules_core::encumbrance::WeighedCopy {
+            id: copy.item_id.clone(),
+            weight_lbs: lbs * factor_of(copy),
+            active_state: equipment_sets::project(sets.active_set(), std::slice::from_ref(copy))[0],
+        })
+        .collect();
+    let weight_overrides = copy_facts(sets, copy_keys, |facts| facts.weight_override_lbs);
+    let encumbrance = carried_load(sheet_input, &quantities, &extra, &item_sizes, &weight_overrides, &weight_factors);
+    SheetWeighing { encumbrance, weighed, weight_overrides }
+}
+
+/// The load the sheet at `root` prints for `input` (the saved input raised by its worn created
+/// items), for a caller that computes the sheet's numbers without the sheet: Recompute holds it
+/// as [`codex::rules_core::encumbrance::SheetLoad`] so its Armor Class is the sheet's.
+pub(crate) fn sheet_load_at_root(root: &Path, input: &CharacterInput) -> Result<codex::rules_core::encumbrance::EncumbranceLevel, String> {
+    let held_rows = held_copy_rows(root, input)?;
+    let sets = equipment_sets_at_root(root, input, &held_rows)?;
+    let copy_keys = selection_copy_keys(&input.chosen.equipment_selections);
+    let held_by_key: Vec<(CopyKey, &str, &[String])> = copy_keys
+        .iter()
+        .zip(&input.chosen.equipment_selections)
+        .map(|(copy, selection)| (copy.clone(), selection.item_id.as_str(), selection.applied_modifiers.as_slice()))
+        .collect();
+    let sheet_input = worn_item_stated_bonuses(&input.chosen.equipment_selections, corpus_fixture_bundle()).raised(input);
+    Ok(sheet_weighing(&sets, &copy_keys, &held_by_key, &sheet_input, &custom_or_empty(root)).encumbrance.level)
+}
+
 /// [`load_saved_character_at_root`], and beside it the copy each `weapon_damage` row is (`None` for
 /// the Unarmed row), for the gear detail panel (SD-42 E4.10).
 fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
@@ -3116,33 +3177,15 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     let sheet_input = worn_item_stated_bonuses(&envelope.character_input.chosen.equipment_selections, corpus_fixture_bundle())
         .raised(&envelope.character_input);
 
-    // The load the sheet prints: weighed with each copy's pieces, size, stated weight and container,
-    // and the created items' weights, each where the active set puts it (`decisions.md §25`).
     let custom = custom_or_empty(root);
     let created_copies: Vec<(CopyKey, &crate::character_custom::CustomRecordDto)> =
         custom.equipment.iter().map(|record| (crate::character_custom::custom_copy(record), record)).collect();
-    // A created item's `weight_lbs` is one piece's; the sets file states the stack's pieces (an import's `QUANTITY`).
-    let pieces = |copy: &CopyKey| sets.copies.get(&copy.map_key()).and_then(|facts| facts.quantity).unwrap_or(1);
-    let weighed: Vec<(CopyKey, f64)> =
-        created_copies.iter().filter_map(|(copy, record)| record.weight_lbs.map(|lbs| (copy.clone(), lbs * f64::from(pieces(copy))))).collect();
     let held_by_key: Vec<(CopyKey, &str, &[String])> = copy_keys
         .iter()
         .zip(&envelope.character_input.chosen.equipment_selections)
         .map(|(copy, selection)| (copy.clone(), selection.item_id.as_str(), selection.applied_modifiers.as_slice()))
         .collect();
-    // What sits in a Bag of Holding adds nothing to the carried total (SD-42 E4.7); a created item there too.
-    let weight_factors = codex::rules_core::containers::contents_weight_factors(sets.active_set(), &held_by_key, corpus_fixture_bundle());
-    let factor_of = |copy: &CopyKey| weight_factors.iter().find(|(key, _)| key == copy).map_or(1.0, |(_, factor)| *factor);
-    let extra: Vec<codex::rules_core::encumbrance::WeighedCopy> = weighed
-        .iter()
-        .map(|(copy, lbs)| codex::rules_core::encumbrance::WeighedCopy {
-            id: copy.item_id.clone(),
-            weight_lbs: lbs * factor_of(copy),
-            active_state: equipment_sets::project(sets.active_set(), std::slice::from_ref(copy))[0],
-        })
-        .collect();
-    let weight_overrides = copy_facts(&sets, &copy_keys, |facts| facts.weight_override_lbs);
-    let encumbrance = carried_load(&sheet_input, &quantities, &extra, &item_sizes, &weight_overrides, &weight_factors);
+    let SheetWeighing { encumbrance, weighed, weight_overrides } = sheet_weighing(&sets, &copy_keys, &held_by_key, &sheet_input, &custom);
     // Held for the rest of the sheet: every engine reader of the load reads this one.
     let _sheet_load = codex::rules_core::encumbrance::SheetLoad::hold(encumbrance.level);
     let (mut snapshot, diagnostics, mut corpus_receipt) =
@@ -14120,9 +14163,12 @@ mod tests {
         let saved = SavedCharacterStore::load(&root).unwrap().character_input;
         assert_ne!(codex::rules_core::pilot_compute_corpus::carried_load(&saved, corpus_fixture_bundle()), codex::rules_core::encumbrance::EncumbranceLevel::Light, "weighed at Medium size the gear is over the limit");
         assert_eq!(load_read(&root), light, "under the light limit nothing moves");
+        let recomputed_ac = |root: &Path| crate::characterHub::recomputeCharacter::recompute_character_at_root(root, "g").character.expect("recompute").baseline_armor_class;
+        assert_eq!(recomputed_ac(&root), light.armor_class, "Recompute reads the load the sheet prints");
 
         assert!(matches!(bought_custom(&root, &plate, Deal::default()), PurchaseEquipmentResponse::Purchased { .. }));
         let medium = load_read(&root);
+        assert_eq!(recomputed_ac(&root), medium.armor_class, "and at a medium load too");
         std::fs::remove_dir_all(&root).ok();
         assert_eq!(medium.load, "Medium");
         assert_eq!(medium.check_penalty, light.check_penalty.min(-3), "the medium load's -3");
