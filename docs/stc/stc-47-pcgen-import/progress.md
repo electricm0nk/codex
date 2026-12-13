@@ -16,13 +16,13 @@ status: launched
 |---|---|---|---|
 | C package and chores | 2 | 2 | complete |
 | E0 instruments | 6 | 6 | complete |
-| E4 the import | 36 | 0 | not started |
-| E5 monster classes | 5 | 0 | not started |
-| E6 Starfinder picks | 4 | 0 | not started |
-| E7 closure | 5 | 0 | not started |
-| Total | 58 | 8 | Run A complete; Run B next |
+| E4 the import | 36 | 36 | complete; 19 of them moved to STC-48 (14 with rows, 5 run gaps R10) and E4.MC with its moved clauses (decisions §7.15) |
+| E5 monster classes | 5 | 5 | complete |
+| E6 Starfinder picks | 4 | 4 | complete |
+| E7 closure | 6 | 0 | not started (E7.1 to E7.6) |
+| Total | 59 | 53 | Runs A to C closed 2026-12-13 (decisions §7.13 to §7.15); Run D next |
 
-Card counts come from `kanban.md`. Run this in the package folder: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++} END {for (e in n) print e, n[e], c[e]+0}' kanban.md | sort`. It prints C 2, E0 6, E4 36, E5 5, E6 4, E7 5 (58 cards; 8 complete on 2026-12-07). `spine.json` in this folder holds the same 58 (`python3 -c "import json;print(json.load(open('spine.json'))['conventions']['card_count'])"`, run in the package folder).
+Card counts come from `kanban.md`. Run this in the package folder: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++; if ($12 ~ /moved to STC-48/) m[g]++} END {for (e in n) print e, n[e], c[e]+0, m[e]+0}' kanban.md | sort`. On 2026-12-13 it prints C 2 2 0, E0 6 6 0, E4 36 36 20, E5 5 5 0, E6 4 4 0, E7 6 0 0 (59 cards, 53 complete, 20 receipt cells that say moved: the 19 moved cards and E4.MC). The board check `python3 -I artifacts/cycle_0/gen_workflow.py --rows < kanban.md` prints rowCount 59.
 
 ## Run handle
 
@@ -133,51 +133,51 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 | E0.3 | opus | cmp | A | complete |
 | E0.P | opus | main | A | complete |
 | E0.MC | fable | main | A | complete |
-| E4.1 | opus | spells | B | not started |
-| E4.2 | opus | mix | B | not started |
-| E4.3 | opus | hubimport | B | not started |
-| E4.4 | opus | hubimport | B | not started |
-| E4.5 | opus | hubimport | B | not started |
+| E4.1 | opus | spells | B | complete |
+| E4.2 | opus | mix | B | complete |
+| E4.3 | opus | hubimport | B | complete |
+| E4.4 | opus | hubimport | B | complete (moved to STC-48 R10; decisions §7.15) |
+| E4.5 | opus | hubimport | B | complete (moved to STC-48 R10; decisions §7.15) |
 | E4.9 | opus | ingest | B | complete |
-| E4.13n3 | opus | ingest | B | not started |
-| E4.6 | opus | ingest | B | not started |
-| E4.7 | opus | names | B | not started |
-| E4.8 | opus | ingest | B | not started |
-| E4.10 | opus | books | B | not started |
-| E4.11 | opus | books | B | not started |
-| E4.12 | opus | hubimport | B | not started |
-| E5.1 | opus | monster | B | not started |
-| E5.2 | opus | monster | B | not started |
-| E5.3 | opus | monster | B | not started |
-| E5.4 | opus | monster | B | not started |
-| E5.MC | fable | monster | B | not started |
-| E6.5 | opus | sf-sheet | B | not started |
-| E6.4b | sonnet | sf-sheet | B | not started |
-| E6.4a | opus | sf-drone | B | not started |
-| E6.MC | fable | sf-sheet | B | not started |
+| E4.13n3 | opus | ingest | B | complete |
+| E4.6 | opus | ingest | B | complete (moved to STC-48 R10; decisions §7.15) |
+| E4.7 | opus | names | B | complete (moved to STC-48 R10; decisions §7.15) |
+| E4.8 | opus | ingest | B | complete |
+| E4.10 | opus | books | B | complete |
+| E4.11 | opus | books | B | complete |
+| E4.12 | opus | hubimport | B | complete (moved to STC-48 R10; decisions §7.15) |
+| E5.1 | opus | monster | B | complete |
+| E5.2 | opus | monster | B | complete |
+| E5.3 | opus | monster | B | complete |
+| E5.4 | opus | monster | B | complete |
+| E5.MC | fable | monster | B | complete |
+| E6.5 | opus | sf-sheet | B | complete |
+| E6.4b | sonnet | sf-sheet | B | complete |
+| E6.4a | opus | sf-drone | B | complete |
+| E6.MC | fable | sf-sheet | B | complete |
 | E4.13a | opus | cmp | B | complete |
-| E4.13n2 | opus | skills | B | not started |
-| E4.13n4 | opus | traits | B | not started |
-| E4.13b | opus | skills | C | not started |
-| E4.13c | opus | engine | C | not started |
-| E4.13n1 | opus | engine | C | not started |
-| E4.13d | opus | engine | C | not started |
-| E4.13e | opus | cmp | C | not started |
-| E4.13k | opus | engine | C | not started |
-| E4.13f | opus | engine | C | not started |
-| E4.13o | opus | engine | C | not started |
-| E4.13j | opus | engine | C | not started |
-| E4.13h | opus | spells | C | not started |
-| E4.13p | opus | spells | C | not started |
-| E4.13q | opus | spells | C | not started |
-| E4.13i | opus | builds | C | not started |
-| E4.13g | opus | builds | C | not started |
-| E4.13l1 | opus | cmp | C | not started |
-| E4.13l2 | opus | ingest | C | not started |
-| E4.13m | opus | ingest | C | not started |
-| E4.13n5 | sonnet | cmp | C | not started |
-| E4.13 | fable | main | C | not started |
-| E4.MC | fable | main | C | not started |
+| E4.13n2 | opus | skills | B | complete |
+| E4.13n4 | opus | traits | B | complete |
+| E4.13b | opus | skills | C | complete (moved to STC-48 R1, R2, R4, R6; decisions §7.15) |
+| E4.13c | opus | engine | C | complete |
+| E4.13n1 | opus | engine | C | complete |
+| E4.13d | opus | engine | C | complete (moved to STC-48 R2, R1, R6; decisions §7.15) |
+| E4.13e | opus | cmp | C | complete (moved to STC-48 R2, R4; decisions §7.15) |
+| E4.13k | opus | engine | C | complete (moved to STC-48 R6; decisions §7.15) |
+| E4.13f | opus | engine | C | complete (moved to STC-48 R1; decisions §7.15) |
+| E4.13o | opus | engine | C | complete (moved to STC-48 R1, R4; decisions §7.15) |
+| E4.13j | opus | engine | C | complete (moved to STC-48 R4, R1, R6; decisions §7.15) |
+| E4.13h | opus | spells | C | complete (moved to STC-48 R5, R3, R2; decisions §7.15) |
+| E4.13p | opus | spells | C | complete |
+| E4.13q | opus | spells | C | complete (moved to STC-48 R5; decisions §7.15) |
+| E4.13i | opus | builds | C | complete |
+| E4.13g | opus | builds | C | complete (moved to STC-48 R2, R3; decisions §7.15) |
+| E4.13l1 | opus | cmp | C | complete (moved to STC-48 R7; decisions §7.15) |
+| E4.13l2 | opus | ingest | C | complete (moved to STC-48 R3; decisions §7.15) |
+| E4.13m | opus | ingest | C | complete (moved to STC-48 R3; decisions §7.15) |
+| E4.13n5 | sonnet | cmp | C | complete |
+| E4.13 | fable | main | C | complete (moved to STC-48 R7, R5, R1; decisions §7.15) |
+| E4.MC | fable | main | C | complete |
 | E7.1 | fable | main | D | not started |
 | E7.2 | sonnet | main | D | not started |
 | E7.3 | opus | main | D | not started |
