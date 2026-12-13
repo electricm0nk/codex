@@ -369,6 +369,21 @@ What it changes (the lead's reading; the operator may overturn each line):
 - **Start of STC-48 and STC-49.** Both start from the merged `develop`, after card E7.6 puts it into their trees.
   This ruling is the operator's "go" for both at that point.
 
+### §7.14 Operator ruling, 2026-12-13: all remaining issues may move to STC-48
+
+Operator, verbatim: "Anything you can do to reduce time? I am good with moving all remaining issues to 48."
+
+What it changes (the lead's reading; the operator may overturn each line):
+
+- **No more fix pass in STC-47.** What the tail's full run and its review leave goes to STC-48: difference rows,
+  review findings of every severity, a check outside the suite that exits non-zero, and a UI smoke row that was not
+  run. Each becomes a line of the STC-48 epic with its command. This widens §7.13 and replaces D-53 for anything the
+  tail did not fix.
+- **One thing cannot move:** a failure that stops the merge into `develop` or the build on three systems. The lead
+  fixes that, and only that.
+- **The closing documents are prepared while the full run goes** (retrospective, release notes, architecture
+  pages), as drafts on their own branches. The order of §11 of `workflow-instruction.md` still holds for the gates.
+
 ## §8 The cross-bundle rule with STC-46
 
 1. **Who rebases.** The second package to merge into `develop` rebases on `origin/develop`. Each merge check

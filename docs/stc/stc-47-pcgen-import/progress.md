@@ -57,6 +57,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | operator ruling | 2026-12-12 | — | Batch 5 moves to STC-48 (`decisions.md` §7.13). Batch 4 is the last batch here. STC-47 closes on a green suite; the rows left become STC-48 cards. STC-48 and STC-49 start after card E7.6 |
 | batch 4 result | 2026-12-13 | — | On `stc47/batch1` at `2373ca0e61`. Rows 686 -> 504 (`awk -F'\t' '!/^#/&&!/^mechanism/{b+=$2;a+=$3} END{print b,a}' artifacts/batch_4/after-run-4-mechanism-counts.tsv` on that branch). Full run 4: 51 of 53 stages passed; after the close-out 52 of 53; 1 test red (`artifacts/batch_4/closeout-run-4.md` §3 and §4). 84 of the 504 rows are new from one cause, a second load figure (`triage-run-4.md` §2.2). Review: 3 high findings, R4-1 to R4-3 (`review-run-4.md`). No card closed. Lead rulings D-51 to D-53 |
 | tail | 2026-12-13 | inline script (session folder `workflows/scripts/stc47-tail-wf_4e2ab859-e4e.js`) | The fix-only tail of STC-47 (`triage-run-4.md` §4.1): the red test (D-51), the three high findings (D-53), the two checks that exit 1 (D-52), then ONE full run, a close-out, the UI smoke rows, and the list for STC-48 |
+| operator ruling | 2026-12-13 | — | All remaining issues may move to STC-48 (`decisions.md` §7.14). No more fix pass here; only a failure that stops the merge or the build is fixed. The closing documents are drafted while the tail's full run goes |
 
 ## Pause (2026-12-07, operator's order)
 
