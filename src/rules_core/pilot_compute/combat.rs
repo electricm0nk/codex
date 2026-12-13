@@ -1256,8 +1256,9 @@ pub(super) fn compute_combat_baseline(
     // `apply_brawler_ac_bonus_to_combat_baseline`'s own doc comment).
     // The class features' bonuses to Armor Class (Brawler AC Bonus among them), one shared list both
     // combat paths read (`class_armor_class_bonuses`).
-    // shortcut: this path weighs no carried gear, so it reads a light load; the corpus path reads the load.
-    let worn = worn_defense(input, false);
+    // This path weighs no gear: it reads the load the caller holds (the sheet's, or the corpus path's), light when none is.
+    let encumbered = crate::rules_core::encumbrance::sheet_load().is_some_and(|load| load != crate::rules_core::encumbrance::EncumbranceLevel::Light);
+    let worn = worn_defense(input, None, encumbered);
     let class_armor_class_bonuses = class_armor_class_bonuses(input, ability_modifiers, worn);
     let brawler_ac_bonus_value = apply_brawler_ac_bonus_to_combat_baseline(input);
     // v0.6 alpha swarm, risks item 8 (Alchemist Mutagen closure): Mutagen's
