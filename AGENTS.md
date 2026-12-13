@@ -77,6 +77,25 @@ If those fields are missing, stop. Planning-ready is not execution-ready.
    - Earned: of 608 recorded corrections, the most frequently wrong artifacts are our own briefs, dispatch prompts, issue rows and package docs — not code and not people. Prose drifts silently because nothing tests it, and a wrong figure propagates into every downstream reader.
    - Corollary: never state a derived figure as settled before the work that derives it has returned.
 
+10. **The size of the proof matches the size of the change.**
+   - A long run (more than about 30 minutes: the full suite, the slow tier, a release check) runs **once per code
+     state**. It does not run again for a change it cannot see: a docs commit, a re-pinned number, a raised baseline
+     floor, a merge that adds only docs, or a second copy of a run that is already green on the same code.
+   - Before any long run, write down two things: what changed since the last green run of that scope
+     (`git diff --name-only <green head> HEAD`), and why a smaller run cannot prove it. If the list holds no file that
+     a stage compiles or runs, do not start the run. Run only the stages that read the changed files
+     (`scripts/verify.sh --local --only <stage> ...`).
+   - A package instruction that asks for a duplicate long run on unchanged code yields to this rule. Say in the
+     receipt which run stands as the evidence, with its head and its command.
+   - This does not weaken "Verify at the widest build scope the repo has". The widest run still happens, once, on
+     the code. What is forbidden is repeating it where nothing it tests has changed.
+   - Earned (operator, 2026-12-13): at the close of the PCGen import package a release check was started on a tree
+     that differed from a fully green head only by docs and test floors. The operator stopped it after 3.5 hours, at
+     40 stages passed and 0 failed. In the same package the slow tier (about 2.4 hours) ran again for one re-pinned
+     number. Records: `docs/stc/stc-47-pcgen-import/decisions.md` §7.16 (the stopped release check) and
+     `docs/stc/stc-47-pcgen-import/artifacts/batch_4/closeout-run-4.md` §3 (the slow tier rerun). The durations are
+     measured wall time, not a derived count.
+
 ## Read Discipline
 
 Keep context lean. Read additional material only when the task or handoff requires it.
