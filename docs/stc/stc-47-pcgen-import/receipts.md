@@ -179,3 +179,65 @@ The STC-46 merge test (`git merge-base --is-ancestor origin/tranche-46 origin/de
 local-sample clauses moved (decisions §7.15).
 
 **Does not cover:** a `.pcg` outside the 62 builds of the committed set; the 38 local samples; the UI smoke rows.
+
+### STC-47 E7.3 architecture truth-up at the head of `tranche-47` (`d1284d48a1`, 2026-12-13)
+
+Command: `BUNDLE=STC-47 RECEIPTS_MD=docs/stc/stc-47-pcgen-import/receipts.md INTEGRATION_TARGET=origin/develop BUNDLE_DIR=docs/stc/stc-47-pcgen-import bash scripts/architecture-truth-up.sh --force`, exit 0 (a `--dry-run --force` first printed `diff path count: 64702 (in arch scope: 321, out of scope: 64381)`, `cited-path check + relative-link check both pass`). `origin/develop` because the local `develop` is behind it (`git rev-parse develop origin/develop`: `dbf1b52b66`, `30ede50949`). `--force` because the tree held this step's uncommitted E7.1 docs (none under `docs/architecture`). `docs_touched: []` is the tool's known index-parser defect (the draft block above); the pages this package changed are 5: `git diff --name-only origin/develop...HEAD -- docs/architecture` (pcg-import, persistence, release-pipeline, rules-engine, status). The tool appended the block below. Supersedes the DRAFT truth-up block above.
+
+- cycle_id: 2026-12-13T15:02:51Z
+  row_or_kind: architecture:truth_up
+  bundle: STC-47
+  branch: d1284d48a169b7c2e1c7ba47658d7b80c0ae7e50
+  integration_target: origin/develop
+  branch_tip_before: d1284d48
+  branch_tip_after: d1284d48
+  diff_path_count: 64702
+  docs_touched: []
+  stub_graduations: []
+  stub_regressions: []
+  obsolete_removals: 0
+  cited_path_check: pass
+  relative_link_check: pass
+  evidence_tier_before: (recorded by operator at receipt read time)
+  evidence_tier_after: (recorded by operator at receipt read time)
+  receipt_note: no architecture impact — diff is outside architecture scope
+
+### STC-47 E7.3 claims critic (2026-12-13, read-only pass over every added line, at `tranche-47` `d1284d48a1`)
+
+The critic read every line the package added to `docs/architecture` (`git diff origin/develop...HEAD -- docs/architecture | grep '^+' | grep -v '^+++' | awk 'END{print NR}'` -> 231 at `d1284d48a1`) as a claim and checked it in the code at this head. The code at this head equals `origin/stc47/batch1` `3dc9117b4c` (`git diff --name-only origin/stc47/batch1 HEAD -- src crates apps scripts | awk 'END{print NR}'` -> 0) and the draft's base `983a4e832f` (the same with `983a4e832f` -> 0).
+
+- **Names.** Every backticked token in the added lines (265 distinct) was looked up: paths by `git ls-files`, identifiers by `git grep -F` over `src crates apps scripts data/class_saves tools schemas .github`. Not found: 0 code names. The 23 tokens not found are commit ids, branch names, version strings and the two seed ids (not code), plus `SfChoicesDto.ability_increases` / `.skill_ranks`, `reportRoute.ts` and `spellcasting.rs`, each found under its field or full path (`sf_choices.rs:116,121`; `apps/desktop/src/feedback/reportRoute.ts`; `src/rules_core/pilot_compute/spellcasting.rs`).
+- **Statements checked by reading the code at this head** (with the draft's 60-row list, `/home/ubuntu/cargo-target/stc47-handoff/tail/arch-claims.md`, whose line numbers hold because no code changed): the three load holders (`git grep -n 'SheetLoad::hold' -- src apps crates`: `character_hub.rs:3190`, `recomputeCharacter.rs:118`, `pilot_compute_corpus.rs:194`, the rest tests); `carried_load`'s fallback (`pilot_compute_corpus.rs:1144-1155`); at most four attacks (`:976` `.min(4)`); no casting block above level 20 (`spellcasting.rs:708`); `find`'s order and its tie rule (`sheet_rule.rs:1388-1404`); `resolve_monster` (`generic_class_chassis.rs:257`); the PF load migration (`local_store.rs:175`); the SF increase id and selection (`sf_level_up.rs:184-193`); `skill_ranks` replacing allocations (`sf_choices.rs:348`); `MAX_BODY_BYTES` 8 KiB and the 32-character version (`report_api.rs:12,162`); the seventh seed and its rewrite switch (`character_hub.rs:2524,2529,2782`, `27869`); the `LANGUAGE`, `TABNAME`, `NOTE`, `AUTOSORTGEAR` key rules (`map.rs:77,94,110,150`); the prestige census 74 (`awk -F= '/^BASELINE_CENSUS_PRESTIGE_MIX_COMPUTED=/{print $2}' scripts/verify-baselines.env` -> 74; run 5's `class-census.log` line 2 `prestige_mix_computed=74`); the version stamp `VERSION="0.47.${GITHUB_RUN_NUMBER}"` (`publish-tester-release.yml:129`) and the three version files at `0.47.0`; 16 `retire in 0.48` lines and 0 `retire in 0.47`.
+- **Corrected (1).** `rules-engine.md` §3g said the skills, max Dexterity, Armor Class and the class armour gate read the one held load. At this head the mutation commands (`mutate_saved_character_gated_at_root`, `pf1_adapter.rs:1144`) and the create, clone and import responses hold no load (the grep above: no hold on those paths), so their snapshot weighs by `carried_load`'s fallback. The sentence now says "while it is held" and names that limit as open in STC-48 R11 (tail review T-1).
+- **Corrected (3).** The three `Last verified` lines said `stc47/batch1` ... DRAFT; they now name `tranche-47` `d1284d48a1`.
+- **Removed:** 0. **Open claims: 0.**
+- **Does not cover:** each row of the `pcg-import.md` key table other than the four named was not re-read against `map.rs`; the draft's line numbers were trusted where the name was found; the `release-pipeline.md` history line (version advances before 0.46) was not re-derived; no claim was checked by running the app.
+
+### STC-47 E7.2 release notes, final (2026-12-13, at `tranche-47` `d1284d48a1` plus this step's edits)
+
+- **Acceptance (verbatim):** `test "$(grep -c 'STC-47 INTERIM NOTES' docs/stc/stc-47-pcgen-import/release-notes.md)" = 0 && test "$(python3 tools/release/resolve_release_notes.py --repo-root .)" = docs/stc/stc-47-pcgen-import/release-notes.md && python3 scripts/tranche/validate-tranche-notes.py --release-notes-path docs/stc/stc-47-pcgen-import/release-notes.md && echo E7_2_OK`
+- **Output (after the edits below; the same output before them):**
+  ```
+  {"status": "ok", "errors": [], "tranche_id": null, "channel": null, "release_notes_path": "docs/stc/stc-47-pcgen-import/release-notes.md", "spec_domain": null, "required_sections_found": ["Summary", "User-Visible Changes", "Defects Fixed", "Operational Notes", "Verification Evidence", "Known Issues", "Update Eligibility"]}
+  E7_2_OK
+  ```
+  `grep -c -i 'placeholder' docs/stc/stc-47-pcgen-import/release-notes.md` -> 0. The pointer: `python3 tools/release/resolve_release_notes.py --repo-root .` -> `docs/stc/stc-47-pcgen-import/release-notes.md` (D-19 holds; no rebase in this step).
+- **What the acceptance did not name and this step fixed:** the Summary now says plainly that 436 difference rows moved to STC-48 (packets R1 to R7). Known Issues listed R4-7, R4-8 and R4-9 as open; the tail fixed them (`artifacts/tail/review-run-5.md` §1), so they left the list. The tail review's T-1 to T-6 (R11) were missing and were added. A path outside the repo was replaced by the repo copy (`artifacts/tail/merge-run-5.md`). "Checks not run" said `verify.sh --full` had not run past batch 4; run 5 was a full run, so the line now names what did not run: the local sample reads, `--release`, and the three UI smoke rows with E7.1's result (below).
+- **Status:** complete.
+
+### STC-47 E7.1 forward scope and retrospective (partial: the scan's `--release` run and the sweep come later; 2026-12-13)
+
+**Not complete.** This block covers step 2 (forward scope), step 3 (the retrospective) and the three UI smoke rows of the scan. The `--release` run and the sweep (step 4) and the card's one-command acceptance are not in it.
+
+- **Forward scope (a) to (f)**, each where the card says:
+  - (a) `../stc-48-intake.md` item 5: the monster, kit and racial-hit-dice classes past the first three, with E0.1's count and its command (`python3 -I scripts/oracle_harness/monster_class_census.py --check --tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/monster-kit-classes.tsv`, exit 0: `all-pathfinder: monster-typed=54 kit-granted=20 racial-hit-dice=1869 either=1939 ... first-three-in-either=2`; first-party folder `either=1868`). `grep -n -i 'monster classes, kit classes' docs/stc/stc-48-intake.md | awk 'END{print NR}'` -> 1.
+  - (b) not this card (the lead, §11 step 9).
+  - (c) `../stc-48-intake.md` items 1 and 3: C1's 0.48 target recorded (`git grep -n -i 'retire in 0\.48' -- scripts src apps crates tools | awk 'END{print NR}'` -> 16; `0\.47` -> 0), and that the decision recurs at 0.48 if the testers have not upgraded.
+  - (d) `../stc-48-intake.md` item 2: the 121 books open (`awk -F'\t' 'NR>1 && $1=="paizo"{p++; if($4=="none")u++} END{print p,u}' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv` -> `158 121`); STC-48 not opened (`test -d docs/stc/stc-48-*/ && echo opened || echo not-opened` -> `not-opened`).
+  - (e) F-5 stays open: `grep -c 'Pack B receipt confirmed' docs/stc/stc-47-intake.md` -> 0. The operator was not asked in this step.
+  - (f) `../stc-47-intake.md` item 9: corrections 1 and 2 of `decisions.md §10` filed (correction 1's line was already fixed at authoring, `c820d640df`; the filing records it).
+  - `forward-scope-register.md` §6 corrected (item 4 is the epic, item 5 the monster classes) and §9 added: every §3 and §4 condition checked by its command. The 436-row list was filed by the board step (§8).
+- **Retrospective.** `docs/retro/pcgen-import-retrospective.md` read against the tail's triage, close-out and review (`artifacts/tail/triage-run-5.md`, `closeout-run-5.md`, `review-run-5.md`): section 4a added (the tail, rows 504 -> 436 all real closure, the move to STC-48, the guest disk incident, the UI smoke rows and this step's run); "70" corrected to 68 (`triage-run-5.md` §0); the draft mark and the stale "not covered" lines updated. Cited from `references/README.md` (`grep -q pcgen-import-retrospective docs/stc/stc-47-pcgen-import/references/README.md` exit 0), in the same commit. `retro.py summary` was not re-run: the section 1 figures are the board close's.
+- **UI smoke rows, run once on this box by the lead's order** (`/usr/bin/Xvfb` present; `pgrep -c cargo` -> 0 before the start): `cd apps/desktop && RUN_DESKTOP_AGENT=closure node scripts/ui-smoke/run.mjs --only import-errors-section,import-report-decline,load-restore-starter-characters --out /home/ubuntu/cargo-target/stc47-handoff/closure/ui-smoke`. Result per row (`results.json`): `import-errors-section` not-run, `import-report-decline` not-run, `load-restore-starter-characters` not-run, reason `not executed`. The runner: `run.mjs: app launched but no UI probe report arrived within 180000ms`. The app's launch log also reads `Failed to seed default character: starter character '<the imported starter>' did not compute (warnings: [three gear modifier lines "not applied: ... is not a ... offered on ..."]; left out: []); not seeding`, and the isolated root held 6 characters at the end, not 7. Logs: `/home/ubuntu/cargo-target/stc47-handoff/closure/ui-smoke.log`, `ui-smoke-tauri-dev.log` (outside the repo). **Recorded as moved, not fixed:** STC-48 packet R10, two lines (the rows; the starter that does not seed), in `../stc-48-intake.md` item 4 and `forward-scope-register.md` §8. Neither stops the merge or the three-system build (`decisions.md` §7.14), so neither is fixed here.
+- **Status:** not set (E7.1 stays open for its `--release` run, its sweep and its acceptance).
+

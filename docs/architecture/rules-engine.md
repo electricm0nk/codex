@@ -1,7 +1,7 @@
 # Rules engine
 
 > Scope: The headless rules-computation spine for Pathfinder 1e, Starfinder 1e and Cyberpunk RED — from chosen character input through the deterministic chassis engine to the boundary contract the GUI consumes.
-> Last verified: **2026-12-13 against `stc47/batch1` (`983a4e832f`, STC-47 E7.3, DRAFT)** for §3g (weapon lines, the one sheet load, the class armour gate, casting blocks and spell-use rows, the feat lookup order, converter spell lines, monster races); The code is unchanged from there to `3dc9117b4c`, the head merged into `tranche-47` (`git diff --name-only 983a4e832f 3dc9117b4c -- src crates apps` prints 0 lines).
+> Last verified: **2026-12-13 against `tranche-47` (`d1284d48a1`, STC-47 E7.3; every added line checked in the code by the claims critic)** for §3g (weapon lines, the one sheet load, the class armour gate, casting blocks and spell-use rows, the feat lookup order, converter spell lines, monster races); The code is unchanged from there to `3dc9117b4c`, the head merged into `tranche-47` (`git diff --name-only 983a4e832f 3dc9117b4c -- src crates apps` prints 0 lines).
 > Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for the casting-rows stage (`class_casting_tables.rs`) and the feat budget's Custom tab pool (`feat_budget::CUSTOM_POOL`). Earlier: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for weightless containers (`contents_weight_factors`), `slot_kinds_allowed`, the armor-quality fold in `equipment_effects.rs` and the skill helpers `skill_focus_bonus` / `size_skill_modifier`. Earlier pass: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for `damage_total.rs`'s carried entry point and Unarmed row, `containers.rs`, the encumbrance arguments (pieces, created items, sizes, modifier divisors), the settled equipment fields and `climb_ft`. Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)** for `body_slots.rs` and `feat_budget.rs`. Earlier pass: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for §3f (the Cyberpunk RED `cpr`
 > engine), the `GameSystem` description and the module-map note. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`, SD-37 closure truth-up)** for §3e (the Starfinder 1e
 > generic chassis: the `sf_*` readers, `game_system.rs`, the engine master link) and for every reference to the
@@ -859,7 +859,11 @@ the engine. Three callers hold a load:
 - `compute_pilot_with_corpus` holds `carried_load` around the headless chassis, so both twins read one load.
 - Recompute (`recomputeCharacter.rs`) holds `sheet_load_at_root`, so its Armor Class is the sheet's.
 
-The skills, max Dexterity, Armor Class and the class armour gate read that one load.
+The skills, max Dexterity, Armor Class and the class armour gate read that one load while it is held. Known
+limit: the mutation commands (`mutate_saved_character_gated_at_root`, `pf1_adapter.rs`: level-up, a feat, skill
+ranks) and the create, clone and import responses hold nothing, so the snapshot they return weighs by
+`carried_load`'s own fallback; a character near a load limit can show an Armor Class from the other load until
+the sheet is reloaded. Open, STC-48 packet R11 (STC-47 tail review T-1).
 
 **The class armour gate.** The headless combat rows (`combat.rs`) count as encumbered when the held load is
 not Light, and none held reads as Light. They pass this to `worn_defense` (`class_shared_core.rs`), which feeds
