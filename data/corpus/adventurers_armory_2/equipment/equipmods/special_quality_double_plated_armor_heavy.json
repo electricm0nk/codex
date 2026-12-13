@@ -1,0 +1,94 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 1000.0,
+    "description": "Heavy armor that has the double-plated modification added to it is too restrictive to use without the Armor Adept (double-plated) feat.",
+    "key": "Special Quality ~ Double-Plated ~ Armor / Heavy",
+    "name": "Double-Plated",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "1",
+          "TYPE=Armor.STACK",
+          "PREVAREQ:DisableArmorBonus,0"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "20"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQMARMOR",
+          "MAXDEX",
+          "-2"
+        ]
+      },
+      {
+        "qualifiers": [
+          "ITEMCOST",
+          "TYPE.Enhancement.ARMOR",
+          "500"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Double-Plated ~ Armor / Heavy"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Armor"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Heavy"
+      },
+      {
+        "key": "SPROP",
+        "value": "Heavy armor that has the double-plated modification added to it is too restrictive to use without the Armor Adept (double-plated) feat.|PREVAREQ:DoublePlatedArmorDrawback,0"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equipmods.lst",
+    "record_key": "Special Quality ~ Double-Plated ~ Armor / Heavy",
+    "sha256": "994aac3d25e9c3cd0c0e351237f31a16226d25cd035fa734da4f77925d1a0f47"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

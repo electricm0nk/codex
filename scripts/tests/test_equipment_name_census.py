@@ -41,7 +41,8 @@ def _pcgen(tmp):
         "Longsword.MOD\tCOST:20\n"
         "Sword (Base)\tOUTPUTNAME:Sword\n"
         "Sword (Base).COPY=Fancy Sword\tKEY:Fancy Sword\n"
-        "Sword (Base).COPY=Plain Sword\tKEY:Plain Sword\n",
+        "Sword (Base).COPY=Plain Sword\tKEY:Plain Sword\n"
+        "|Shield Spikes\tKEY:Spikes ~ Shield\n",
     )
     comp = os.path.join(root, "pathfinder/paizo/companion")
     _touch(os.path.join(comp, "comp.pcc"), "CAMPAIGN:Companion Book\nEQUIPMENT:x_equip_arms_armor.lst\n")
@@ -131,6 +132,15 @@ class NameListTest(unittest.TestCase):
         self.assertEqual(tally["served"], len(CATALOG))
 
 
+    def test_an_equipmod_name_pcgen_leads_with_a_bar_matches_without_it(self):
+        catalog = [ENC.CatalogRow("CRB", "Spikes ~ Shield", "Shield Spikes", None, "crb/m"),
+                   ENC.CatalogRow("CRB", "Spikes ~ Shield", "Spikes ~ Shield", None, "crb/m")]
+        with tempfile.TemporaryDirectory() as tmp:
+            rows, tally = ENC.name_list(catalog, ENC.PcgenIndex(_pcgen(tmp)))
+        self.assertEqual([(r["catalog_name"], r["kind"]) for r in rows], [("Spikes ~ Shield", "key-as-name")])
+        self.assertEqual(tally["right"], 1)
+
+
 class MatchListTest(unittest.TestCase):
     def _run(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -161,6 +171,19 @@ class MatchListTest(unittest.TestCase):
         self.assertIn((ENC.NATURAL_ATTACK, "Bite (Natural/Primary)"), by_item)
         self.assertEqual(by_item[(ENC.NOT_IN_PCGEN, ENC.OWN_ITEM)]["sample_lines"], 1)
         self.assertNotIn(ENC.MATCHED, {row["status"] for row in rows})
+
+    def test_another_game_modes_decorated_item_is_not_our_row_by_its_undecorated_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pcgen = os.path.join(tmp, "pcgen")
+            _touch(os.path.join(pcgen, "35e/b/b.pcc"), "CAMPAIGN:Old Book\nEQUIPMENT:b_equip.lst\n")
+            _touch(os.path.join(pcgen, "35e/b/b_equip.lst"), "Shield (Heavy/Metal)\tTYPE:Shield\n")
+            oracle = os.path.join(tmp, "oracle")
+            _touch(os.path.join(oracle, "c.pcg"), "PCGVERSION:2.0\nGAMEMODE:35e\nCHARACTERNAME:A\n"
+                   "EQUIPNAME:+3 heavy steel shield|QUANTITY:1|CUSTOMIZATION:[BASEITEM:Shield (Heavy/Metal)|DATA:NAME=+3 heavy steel shield]\n")
+            catalog = [ENC.CatalogRow("CRB", "Heavy Steel Shield (Base)", "Heavy Steel Shield", None, "crb/t")]
+            rows, tally = ENC.match_list(catalog, ENC.PcgenIndex(pcgen), oracle, None)
+        self.assertEqual(tally[ENC.IN_OUR_DATA], 0)
+        self.assertEqual([r["status"] for r in rows], [ENC.IN_PCGEN])
 
     def test_no_sample_text_reaches_the_rows(self):
         rows, _ = self._run()
@@ -194,10 +217,10 @@ class MainTest(unittest.TestCase):
     def test_the_real_catalog_reads_every_table_the_resolver_chains(self):
         tables = ENC.catalog_table_ids(REPO_ROOT)
         self.assertEqual(tables[0], "crb/equipment_data/arms_armor/ARMS_ARMOR_TABLE")
-        self.assertEqual(tables[-1], "equipment_gap_tables/BEGINNER_BOX_GAP_ROWS")
+        self.assertEqual(tables[-1], "equipment_gap_tables/MELEE_TACTICS_TOOLBOX_GAP_ROWS")
         for table in tables:
             self.assertTrue(os.path.isfile(os.path.join(REPO_ROOT, "data/rules_tables", table + ".json")), table)
-        self.assertEqual(sum(table.startswith("equipment_gap_tables/") for table in tables), 28)
+        self.assertEqual(sum(table.startswith("equipment_gap_tables/") for table in tables), 30)
         self.assertEqual(len(set(tables)), len(tables))
 
 

@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "+5 enhancement bonus on attack and damage rolls with one single natural weapon",
     "key": "Potion of Greater Magic Fang +5",
-    "name": "Potion",
+    "name": "Potion of Greater Magic Fang (CL 20th)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

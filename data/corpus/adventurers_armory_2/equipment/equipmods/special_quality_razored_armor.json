@@ -1,0 +1,82 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 1350.0,
+    "description": "Counts as having masterwork armor spikes; if it already has spikes, decrease the cost by the cost of the existing spikes. Whenever an opponent hits with a melee touch attack or succeeds at a grapple, they must succeed at a Reflex save (DC %) or take piercing damage equal to 1d6 plus the armor's enhancement bonus. In addition, razored armor takes twice as long to don or remove without the Armor Adept (razored) feat.|10+BAB",
+    "key": "Special Quality ~ Razored ~ Armor",
+    "name": "Razored",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "MOVEADD",
+          "TYPE.Walk",
+          "-5",
+          "PREMULT:1,[PREVAREQ:RazoredArmorDrawback,0],[!PREABILITY:1,CATEGORY=Internal,Steady]"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "10"
+        ]
+      },
+      {
+        "qualifiers": [
+          "ITEMCOST",
+          "TYPE.Enhancement.ARMOR",
+          "675"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Razored ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "1350"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Counts as having masterwork armor spikes; if it already has spikes, decrease the cost by the cost of the existing spikes. Whenever an opponent hits with a melee touch attack or succeeds at a grapple, they must succeed at a Reflex save (DC %) or take piercing damage equal to 1d6 plus the armor's enhancement bonus. In addition, razored armor takes twice as long to don or remove without the Armor Adept (razored) feat.|10+BAB"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 18,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equipmods.lst",
+    "record_key": "Special Quality ~ Razored ~ Armor",
+    "sha256": "994aac3d25e9c3cd0c0e351237f31a16226d25cd035fa734da4f77925d1a0f47"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

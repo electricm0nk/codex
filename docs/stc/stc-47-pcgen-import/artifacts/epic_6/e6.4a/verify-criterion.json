@@ -1,0 +1,27 @@
+{
+  "lens": "criterion",
+  "card": "E6.4a",
+  "run": "B3",
+  "stage_refuted": "fix (claim: this card is complete up to the fold)",
+  "read_sha": {"origin/stc47/e6.4a": "ef630d691a5c5413ae8554fd0cbe6904a8bfce8a", "origin/tranche-47": "7d9fcf84f50e8dd92f5a7449d81238b3606bc7f8"},
+  "refuted": false,
+  "points": [],
+  "checked": [
+    {"claim": "Starfinder census at the merge head: 0 cannot-pick rows, 0 E6.4 rows, 286 census lines", "result": "holds", "command": "awk -F'\\t' '$1==\"census\" && $10==\"cannot pick\"' $HAND/logs/fix-census-merge.log | awk 'END{print NR}' -> 0; same with $11==\"E6.4\" -> 0; $1==\"census\" -> 286; log ran on test-01 at d9df080380; ef630d691a differs only in the receipt (git diff --name-only d9df080380 ef630d691a)"},
+    {"claim": "planted copy (fix removed) shows 1 cannot-pick E6.4 row: the census save check can fail", "result": "holds", "command": "same awk on $HAND/logs/fix-census-planted.log -> 1"},
+    {"claim": "engine RED then GREEN", "result": "holds", "command": "awk '/test result:/' $HAND/logs/fix-red-root.log (FAILED 0/1 at 1550e0d75e), fix-red-desktop.log (FAILED at 1550e0d75e), fix-green-root.log (2 passed at f019b8c61e), fix-green-desktop.log (1 passed at e6ded34e08)"},
+    {"claim": "root 17 result lines 6971 passed 0 failed; crates 180/1881/0; desktop 6/1592/0", "result": "holds", "command": "awk '/^test result:/{n++;p+=$4;f+=$6} /test result: FAILED/{F++} END{print n,p,f,F+0}' on fix-root.log, fix-crates.log, fix-desktop2.log; all exit 0 in results-fix.tsv"},
+    {"claim": "the three acceptance tests and the new drone test pass", "result": "holds", "command": "awk on fix-desktop2.log: 4 lines '... ok' (b7dae62adb); each fn exists once on origin/stc47/e6.4a (git grep -c)"},
+    {"claim": "Pathfinder held-set movement: 6 rows gained (3 records x 2 seeds), 0 lost, the AUTOMATIC grants of the oracle", "result": "holds", "command": "cat $HAND/logs/probe-diff.txt; oracle (pin scripts/pcgen-oracle-pin.env) uw_abilities_class.lst lines 370 and 410: ABILITY ... AUTOMATIC fields name the three selection records"},
+    {"claim": "D-36 engine change damages no other offer", "result": "holds by reading", "command": "git diff origin/tranche-47...origin/stc47/e6.4a -- src/rules_core/sheet_rule.rs: the var-loop skip fires only for a contribution of a rule that is not held itself and passed rule_counts_as_held, i.e. only the evaluating_self candidate; held rules, always-held base contributions and self-declared vars unchanged. The held-option branch of offer_option_includes is unreachable from held_set (it skips held options); its callers are sf_creation.rs:606, :1898 and a sf_choices.rs test (git grep -n offer_option_includes)"},
+    {"claim": "name gate", "result": "holds", "command": "git diff origin/develop...origin/stc47/e6.4a | python3 -I scripts/name_term_guard.py --scan-stdin --token-shapes -> 0 hits; card-only commits since 8814ddf8bb -> 0 hits"}
+  ],
+  "open_by_design": [
+    "Acceptance clause 2 reads the committed STC-47 census TSV: 16 rows at origin/stc47/e6.4a (git show ...:sf-choice-census.tsv | awk ... -> 16) and GAP_CARDS still holds (\"cannot pick\", \"E6.4\") (sf_creation.rs:1600). The fold writes both; the card is complete only after it.",
+    "The root, crates and desktop sweeps ran at 7f4ff5f0be / b7dae62adb, not at the merge head d9df080380, which brings 30+ .rs files of other cards; the receipt says so and leaves it to the fold and close."
+  ],
+  "not_covered_by_this_refutation": [
+    "A held repeatable option (copies > 1) is re-checked with every copy removed, so a gate 'taken < N' on a var another rule declares reads 0 and can let a pick exceed its cap; no record of this shape was found or searched for in the data.",
+    "No cargo was run (read-only stage); every pass figure is read from the build's logs."
+  ]
+}

@@ -635,8 +635,32 @@ pub enum Fact {
 /// `Effect::FactDeclare` name on a deity's record: one weapon it favors.
 pub const DEITY_FAVORED_WEAPON_FACT: &str = "DeityFavoredWeapon";
 
+/// `Effect::FactDeclare` name on a rule that grants a feat with a target (`ABILITY:FEAT|AUTOMATIC|
+/// Improved Critical(Longbow)`): `<granted rule id>|<target as the source writes it>`. The grant
+/// edge itself names only the feat; this is where the target lives (the row-id
+/// contract `feat.granted.<f>.<t>`).
+pub const GRANTED_RULE_OPTION_FACT: &str = "GrantedRuleOption";
+
+/// `Effect::FactDeclare` name on a class: the ability its spells read (`SPELLSTAT:WIS` -> `Wis`,
+/// the `Ability` name).
+pub const SPELL_STAT_FACT: &str = "SpellStat";
+
 /// `Effect::FactDeclare` name on a rule: a weapon that is Martial for whoever holds the rule.
 pub const WEAPON_TREATED_AS_MARTIAL_FACT: &str = "WeaponTreatedAsMartial";
+
+/// `Effect::FactDeclare` name on a creature's record: its racial hit dice, as
+/// `<class rule id>:<n>` -- `n` levels of that Monster-typed class, held as class levels.
+pub const RACIAL_HIT_DICE_FACT: &str = "RacialHitDice";
+
+/// `Effect::FactDeclare` name on a Monster-typed class record: a creature kit that adds levels of
+/// the class to a creature's racial hit dice (a dragon's age kit), as `<kit name>:<n>`.
+pub const CREATURE_KIT_LEVELS_FACT: &str = "CreatureKitLevels";
+/// A worn item that multiplies a casting class's base spells per day of one level (Ring of Wizardry):
+/// value `<casting type or class>|<spell level>|<multiplier>`, e.g. `Arcane|1|2`.
+pub const SPELL_CAST_MULTIPLIER_FACT: &str = "SpellCastMultiplier";
+/// The `Other` target of a template's `SIZE:` line: the size category the template sets, as an
+/// ordinal (Fine 0 .. Colossal 8), not a step added to it.
+pub const SIZE_CATEGORY_TARGET: &str = "size category";
 
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -1093,6 +1117,57 @@ pub struct SheetRulePackage {
     system: GameSystem,
 }
 
+/// Each converted book's `.pcc` `SOURCEDATE:` (`YYYY-MM`), read as the converter's
+/// `book_source_dates` reads it; the order [`SheetRulePackage::find`] uses for a feat two books
+/// print. Generated: for each book directory in `codex-ingest`'s `system_books.rs`, the one
+/// `SOURCEDATE:` its `.pcc` files state under `$PCGEN_CORPUS_ROOT`. Left out, so undated: a book
+/// whose `.pcc` files state no single date, and the variant lines (mythic, unchained), whose
+/// same-named record is another object (a mythic version), not a reprint.
+const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
+    ("advanced_class_guide", "2014-08"),
+    ("advanced_players_guide", "2010-08"),
+    ("advanced_race_guide", "2012-06"),
+    ("adventurers_armory_2", "2017-06"),
+    ("adventurers_guide", "2017-06"),
+    ("beginner_box", "2011-10"),
+    ("bestiary", "2009-10"),
+    ("bestiary_2", "2010-12"),
+    ("bestiary_3", "2012-01"),
+    ("bestiary_4", "2013-10"),
+    ("bestiary_5", "2015-12"),
+    ("bestiary_6", "2017-05"),
+    ("bonus_bestiary", "2009-06"),
+    ("book_of_the_damned_volume_1", "2009-10"),
+    ("book_of_the_damned_volume_2", "2010-10"),
+    ("core_rulebook", "2009-08"),
+    ("horror_adventures", "2016-08"),
+    ("inner_sea_bestiary", "2013-06"),
+    ("inner_sea_combat", "2014-08"),
+    ("inner_sea_faiths", "2016-03"),
+    ("inner_sea_gods", "2014-04"),
+    ("inner_sea_intrigue", "2016-06"),
+    ("inner_sea_magic", "2011-07"),
+    ("inner_sea_races", "2015-09"),
+    ("inner_sea_taverns", "2018-03"),
+    ("inner_sea_temples", "2015-11"),
+    ("inner_sea_world_guide", "2011-03"),
+    ("melee_tactics_toolbox", "2015-03"),
+    ("monster_codex", "2014-11"),
+    ("occult_adventures", "2015-07"),
+    ("ultimate_campaign", "2013-05"),
+    ("ultimate_combat", "2011-01"),
+    ("ultimate_equipment", "2012-08"),
+    ("ultimate_intrigue", "2016-04"),
+    ("ultimate_magic", "2011-05"),
+    ("ultimate_psionics", "2013-12"),
+    ("ultimate_wilderness", "2017-11"),
+];
+
+/// `book`'s printing date from [`BOOK_SOURCE_DATES`]; `None` for an undated or unknown book.
+fn book_source_date(book: &str) -> Option<&'static str> {
+    BOOK_SOURCE_DATES.iter().find(|(b, _)| *b == book).map(|(_, d)| *d)
+}
+
 /// `"Trait ~ Magical Knack"` -> `"trait_magical_knack"`; the slug the converter names a
 /// record file by. Lower-case, every non-alphanumeric run is one `_`, ends trimmed.
 pub fn slug(name: &str) -> String {
@@ -1311,13 +1386,21 @@ impl SheetRulePackage {
     }
 
     /// The rule of `kind` with this slug. When several books carry the slug, `core_rulebook`
-    /// wins, then the lexicographically first book id -- one line per record, never one per
+    /// wins; else, for a feat, the newest printing ([`book_source_date`], ties to the first book
+    /// id); else the lexicographically first book id -- one line per record, never one per
     /// printing.
     pub fn find(&self, kind: &str, slug: &str) -> Option<&RuleId> {
         let ids = self.by_kind_slug.get(kind)?.get(slug)?;
-        ids.iter()
-            .find(|id| id.starts_with("core_rulebook:"))
-            .or_else(|| ids.iter().min())
+        if let Some(core) = ids.iter().find(|id| id.starts_with("core_rulebook:")) {
+            return Some(core);
+        }
+        let first = ids.iter().min()?;
+        let date = |id: &RuleId| book_source_date(split_rule_id(id).0);
+        // shortcut: only feats take the newest printing, and an undated first book (a variant line) keeps the first book; every other kind keeps the first book id.
+        if kind != "feat" || date(first).is_none() {
+            return Some(first);
+        }
+        ids.iter().filter(|id| date(id).is_some()).max_by(|a, b| date(a).cmp(&date(b)).then_with(|| b.cmp(a)))
     }
 
     /// Every rule of `kind` with this slug, one per book that carries it (empty when none).
@@ -1346,7 +1429,7 @@ impl SheetRulePackage {
     }
 
     /// The siblings a record file carries alongside its principal rule (`id#suffix`).
-    fn siblings_of<'a>(&'a self, id: &str) -> Vec<&'a RuleId> {
+    pub(crate) fn siblings_of<'a>(&'a self, id: &str) -> Vec<&'a RuleId> {
         let prefix = format!("{id}#");
         self.rules.range(prefix.clone()..).take_while(|(k, _)| k.starts_with(&prefix)).map(|(k, _)| k).collect()
     }
@@ -1519,7 +1602,11 @@ impl CharacterFacts {
         let s = &chosen.ability_scores;
         let m = &computation.ability_modifiers;
         let race = Some(id_slug(&chosen.race_id));
-        let size = race_id_from_token(&chosen.race_id).map(|r| size_ordinal(race_size(r))).unwrap_or(4);
+        // A creature a held template resizes (a true dragon by age) takes that size.
+        let size = crate::rules_core::pilot_compute::creature_size(input)
+            .map(size_ordinal)
+            .or_else(|| race_id_from_token(&chosen.race_id).map(|r| size_ordinal(race_size(r))))
+            .unwrap_or(4);
         let mut skill_ranks = BTreeMap::new();
         for a in &chosen.skill_allocations {
             *skill_ranks.entry(id_slug(&a.skill_id)).or_insert(0) += i64::from(a.ranks);
@@ -2037,6 +2124,11 @@ impl<'a> Evaluator<'a> {
             if !base_state && !self.rule_counts_as_held(&c.rule_id) {
                 continue;
             }
+            // A not-yet-held candidate's own contribution counts only to a var it declares itself:
+            // its gate reads the character before the pick ("taken < 1" reads 0, not its own 1).
+            if !base_state && !self.held.holds_itself(&c.rule_id) && !table.declared_by.contains(&c.rule_id) {
+                continue;
+            }
             let holder = self.held.rules.get(&c.rule_id).cloned().unwrap_or_default();
             let mut inner = Evaluator::new(
                 self.package,
@@ -2520,9 +2612,10 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
         }
     };
 
-    // 1. The seed.
+    // 1. The seed. A creature race with no race record is held through its creature record
+    // (`<book>:monster:<race>`), as the race resolver reads a monster's size and abilities.
     if let Some(race) = &seed.race
-        && let Some(id) = package.find("race", race)
+        && let Some(id) = package.find("race", race).or_else(|| package.find("monster", race))
     {
         add(&mut held, id, HeldRule::default());
     }
@@ -2579,7 +2672,10 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
     for _round in 0..64 {
         let before = held.rules.len() + held.declared.len() + held.counts_as.len() + held.removed.len();
         let mut candidates: BTreeSet<RuleId> = BTreeSet::new();
-        for id in held.rules.keys() {
+        // A record every character holds (`always_held`: `Default`) grants as a held one does, though it
+        // is not itself in the set (it prints no line): the shared Uncanny Dodge once a class's tracker
+        // raises its level.
+        for id in held.rules.keys().chain(package.always_held_ids()) {
             if let Some(granted) = package.grants_from_rule.get(id) {
                 candidates.extend(granted.iter().cloned());
             }
@@ -2594,7 +2690,7 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
             let mut entry: Option<HeldRule> = None;
             for grant in &rule.granted_by {
                 let (satisfied, via) = match &grant.by {
-                    Granter::Rule(g) => (held.holds(g), held.rules.get(g).cloned()),
+                    Granter::Rule(g) => (held.holds(g) || package.is_always_held(g), held.rules.get(g).cloned()),
                     Granter::Class { id: class, at_level } => {
                         let lvl = seed_classes.iter().filter(|(c, _)| c == class).map(|(_, l)| *l).sum::<i64>();
                         (lvl >= i64::from(*at_level), Some(HeldRule { holder_class: Some(class.clone()), ..Default::default() }))
@@ -2621,7 +2717,11 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
                 // id "counting as held" for this one pre-check -- see `Evaluator::evaluating_self`
                 // doc comment.
                 let self_ev = Evaluator::new(package, &held, facts, ctx).evaluating(&id);
-                if ev.applies(&grant.when).includes() && self_ev.applies(&rule.applies).includes() {
+                // A feat a held record or a class level grants (`ABILITY:FEAT|AUTOMATIC|...`, `VIRTUAL`) is
+                // held whether or not its own prerequisites are met (the Monk's Stunning Fist, a worn item's
+                // Improved Critical): its `applies` is the prerequisite a pick must meet, not the grant's.
+                let automatic_feat = split_rule_id(&id).1 == "feat" && matches!(grant.by, Granter::Rule(_) | Granter::Class { .. });
+                if ev.applies(&grant.when).includes() && (automatic_feat || self_ev.applies(&rule.applies).includes()) {
                     let mut e = via.unwrap_or_default();
                     e.via = match &grant.by {
                         Granter::Rule(g) => Some(g.clone()),
@@ -2721,10 +2821,21 @@ pub fn offer_open(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterF
 /// Whether the held `chooser`'s offer may take `option`: the option set selects it, and the set's
 /// own condition (`requires`) and the option's own gate (`applies`) include this character,
 /// evaluated as the option (the test the held set's choice step applies before it holds a pick).
+/// An option already held is tested the same way, as the candidate it was before its pick, so a
+/// saved pick stays offered (its own +1 to a "taken < 1" var another rule declares does not count).
 pub fn offer_option_includes(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterFacts, chooser: &SheetRule, option: &SheetRule) -> bool {
     let Some(offer) = chooser.offers.as_ref() else { return false };
     let via = held.rules.get(&chooser.id).cloned().unwrap_or_default();
     let ctx = EvalContext { holder_class: via.holder_class, spell_level: via.spell_level.unwrap_or(0), item_tags: Vec::new() };
+    let before_pick;
+    let held = if held.rules.contains_key(&option.id) {
+        let mut h = held.clone();
+        h.rules.remove(&option.id);
+        before_pick = h;
+        &before_pick
+    } else {
+        held
+    };
     let self_ev = Evaluator::new(package, held, facts, ctx).evaluating(&option.id);
     offer_selects(offer, option) && self_ev.applies(&offer_requires(offer)).includes() && self_ev.applies(&option.applies).includes()
 }
@@ -3195,7 +3306,7 @@ mod evaluate_tests {
     /// The racial SLA rule: `10 + spell level + Charisma modifier` prints as one DC. On the real
     /// APG Ill Omen record (spell level 1, folded to `Const(1)` by the converter) at Charisma 14
     /// that is `DC 13`; on the design's own shape (`SpellLevel` as a leaf) at spell level 3 it
-    /// is `Resolved(15)`.
+    /// is `Resolved(15)`. The trait's spell is its own `#spell` line; the trait line is text.
     #[test]
     fn racial_sla_save_dc_evaluates_to_one_final_number() {
         let package = package();
@@ -3203,7 +3314,11 @@ mod evaluate_tests {
         facts.ability_mods[ability_index(Ability::Cha)] = 2; // Charisma 14
         let held = HeldSet::default();
 
-        let rule = package.rule("advanced_players_guide:race_trait:racial_sla_ill_omen").expect("the APG Ill Omen SLA converted");
+        let trait_rule = package.rule("advanced_players_guide:race_trait:racial_sla_ill_omen").expect("the APG Ill Omen trait converted");
+        assert!(matches!(trait_rule.value, SheetValue::Text), "the trait line is text: {:?}", trait_rule.value);
+        let rule = package
+            .rule("advanced_players_guide:race_trait:racial_sla_ill_omen#spell0_ill_omen")
+            .expect("the APG Ill Omen SLA converted as the trait's spell line");
         let line = evaluate(rule, &held, package, &facts, EvalContext::default());
         assert_eq!(line.kind, "race_trait");
         assert_eq!(line.label, "Ill Omen");
@@ -3491,6 +3606,73 @@ mod evaluate_tests {
         let facts0 = CharacterFacts { level: 1, class_levels: vec![], ..Default::default() };
         let held0 = held_set(&package, &seed0, &facts0);
         assert!(!held0.holds("core_rulebook:class_feature:self_gated"));
+    }
+
+    /// An option gated "taken < 1" on a var ANOTHER rule declares, to which the option only
+    /// contributes +1 (real shape: a drone mod whose gate reads a "greater taken" var the default
+    /// ability declares). While the option is tested before it is held, its own +1 must not count:
+    /// the gate reads the character before the pick (0 < 1), so the option is offered and held.
+    #[test]
+    fn a_candidate_option_does_not_count_its_own_contribution_to_a_var_it_does_not_declare() {
+        let mut package = SheetRulePackage::new();
+        let mut declarer = rule_with_value(SheetValue::Text);
+        declarer.id = "core_rulebook:class_feature:declarer".into();
+        declarer.granted_by = vec![Grant { by: Granter::Class { id: "fighter".into(), at_level: 1 }, when: Applies::Always }];
+        declarer.offers = Some(Choice { id: "core_rulebook:class_feature:declarer".into(), count: Expr::Const(1), from: OptionSet::Rules { pool: "special_ability".into(), tags: vec![], requires: Applies::Always } });
+        package.insert_rule(declarer);
+        let mut option = rule_with_value(SheetValue::Text);
+        option.id = "core_rulebook:class_feature:taken_once".into();
+        option.applies = Applies::Compare { lhs: Expr::Var("vtaken".into()), op: Cmp::Lt, rhs: Expr::Const(1) };
+        package.insert_rule(option);
+        package.insert_var(VarTable {
+            var: "vtaken".into(),
+            label: String::new(),
+            declared_by: vec!["core_rulebook:class_feature:declarer".into()],
+            contributions: vec![VarContribution { rule_id: "core_rulebook:class_feature:taken_once".into(), expr: Expr::Const(1), bonus_type: None, when: Applies::Always }],
+            provenance: VarProvenance::default(),
+        });
+        package.finish();
+        let seed = HeldSeed { classes: vec![("fighter".into(), 1)], ..Default::default() };
+        let mut facts = CharacterFacts { level: 1, class_levels: vec![("fighter".into(), 1)], ..Default::default() };
+        let held = held_set(&package, &seed, &facts);
+        let chooser = package.rule("core_rulebook:class_feature:declarer").unwrap();
+        let option = package.rule("core_rulebook:class_feature:taken_once").unwrap();
+        assert!(offer_option_includes(&package, &held, &facts, chooser, option), "the option's own +1 to a var it does not declare counted toward its own gate (1 < 1)");
+        facts.choices.insert("core_rulebook:class_feature:declarer".into(), vec![("core_rulebook:class_feature:taken_once".into(), "Taken once".into())]);
+        let held = held_set(&package, &seed, &facts);
+        assert!(held.holds("core_rulebook:class_feature:taken_once"), "the picked option is held");
+    }
+
+    /// The same shape once the option is held: re-checked for its slot (the save, a change of the
+    /// pick), the option reads the character before its pick, so it stays offered (0 < 1, not 1 < 1).
+    #[test]
+    fn a_held_option_stays_offered_by_its_gate_read_before_its_pick() {
+        let mut package = SheetRulePackage::new();
+        let mut declarer = rule_with_value(SheetValue::Text);
+        declarer.id = "core_rulebook:class_feature:declarer".into();
+        declarer.granted_by = vec![Grant { by: Granter::Class { id: "fighter".into(), at_level: 1 }, when: Applies::Always }];
+        declarer.offers = Some(Choice { id: "core_rulebook:class_feature:declarer".into(), count: Expr::Const(1), from: OptionSet::Rules { pool: "special_ability".into(), tags: vec![], requires: Applies::Always } });
+        package.insert_rule(declarer);
+        let mut option = rule_with_value(SheetValue::Text);
+        option.id = "core_rulebook:class_feature:taken_once".into();
+        option.applies = Applies::Compare { lhs: Expr::Var("vtaken".into()), op: Cmp::Lt, rhs: Expr::Const(1) };
+        package.insert_rule(option);
+        package.insert_var(VarTable {
+            var: "vtaken".into(),
+            label: String::new(),
+            declared_by: vec!["core_rulebook:class_feature:declarer".into()],
+            contributions: vec![VarContribution { rule_id: "core_rulebook:class_feature:taken_once".into(), expr: Expr::Const(1), bonus_type: None, when: Applies::Always }],
+            provenance: VarProvenance::default(),
+        });
+        package.finish();
+        let seed = HeldSeed { classes: vec![("fighter".into(), 1)], ..Default::default() };
+        let mut facts = CharacterFacts { level: 1, class_levels: vec![("fighter".into(), 1)], ..Default::default() };
+        facts.choices.insert("core_rulebook:class_feature:declarer".into(), vec![("core_rulebook:class_feature:taken_once".into(), "Taken once".into())]);
+        let held = held_set(&package, &seed, &facts);
+        assert!(held.holds("core_rulebook:class_feature:taken_once"), "the picked option is held");
+        let chooser = package.rule("core_rulebook:class_feature:declarer").unwrap();
+        let option = package.rule("core_rulebook:class_feature:taken_once").unwrap();
+        assert!(offer_option_includes(&package, &held, &facts, chooser, option), "the held option's own +1 closed its own slot (1 < 1)");
     }
 
     /// SD-36 Epic F1 merge-readiness blocker 3: two DIFFERENT rule ids that are both held and
@@ -4104,6 +4286,47 @@ mod evaluate_tests {
         let held = held_set(package(), &HeldSeed::from_character(&input, &base), &CharacterFacts::from_character(&input, &base));
         assert!(held.rules.contains_key(corruption), "the sheet holds the saved corruption optional rule");
     }
+
+    /// Aquatic Combatant is printed in two books, neither the Core Rulebook; the newer printing
+    /// states the +2 Swim as a number, the older one as words only. A character holding the feat
+    /// with a rank in Swim gets the +2.
+    #[test]
+    fn a_feat_two_books_print_resolves_to_the_newer_printing_and_its_swim_bonus() {
+        let package = package();
+        assert_eq!(package.find("feat", "aquatic_combatant").map(String::as_str), Some("ultimate_wilderness:feat:aquatic_combatant"));
+        let (mut input, _) = fighter();
+        input.chosen.selected_feats.push("feat:aquatic_combatant".into());
+        input.chosen.skill_allocations.push(crate::rules_core::character_input::SkillAllocation { skill_id: "skill:swim".into(), ranks: 1 });
+        let lines = compute_pilot_base_chassis(&input).with_sheet_rules(&input, package, &[]).sheet_lines;
+        let bonuses = crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::feat_skill_bonuses(package, &lines);
+        assert_eq!(bonuses.skills.get("swim"), Some(&2), "{bonuses:#?}");
+    }
+
+    /// Any kind but a feat keeps the first book's printing when two books other than the Core
+    /// Rulebook print the same name: the Aklys resolves to the older book though a newer one
+    /// prints it too.
+    #[test]
+    fn a_non_feat_two_books_print_keeps_the_first_book() {
+        let package = package();
+        assert_eq!(package.find_all("equipment", "aklys").len(), 2);
+        assert_eq!(package.find("equipment", "aklys").map(String::as_str), Some("bestiary:equipment:aklys"));
+        assert_eq!(package.find("feat", "power_attack").map(String::as_str), Some("core_rulebook:feat:power_attack"), "the Core Rulebook stays first");
+    }
+
+    /// Every book the live package holds either has a printing date or is named undated, so a
+    /// newly converted book cannot fall out of the newest-printing order unnoticed.
+    #[test]
+    fn every_book_in_the_package_has_a_printing_date_or_is_named_undated() {
+        const UNDATED_BOOKS: &[&str] = &["core_essentials", "mythic_adventures", "pathfinder_unchained"];
+        let missing: Vec<String> = std::fs::read_dir(repo().join("data/sheet_rules"))
+            .expect("the package folder")
+            .flatten()
+            .filter(|e| e.path().is_dir())
+            .map(|e| e.file_name().to_string_lossy().into_owned())
+            .filter(|b| !b.starts_with('_') && book_source_date(b).is_none() && !UNDATED_BOOKS.contains(&b.as_str()))
+            .collect();
+        assert!(missing.is_empty(), "books with no printing date: {missing:?}");
+    }
 }
 
 #[cfg(test)]
@@ -4282,6 +4505,26 @@ mod tests {
         let lines = render_sheet(package, &HeldSeed::from_record(&input), &CharacterFacts::from_character(&input, &computation));
         let prose = lines.iter().find(|l| l.kind == "spell" && l.label == "Entangle").map(|l| l.prose.clone()).expect("Entangle is held");
         assert!(prose.lines().any(|l| l == "Range: 440 ft."), "Entangle at ranger caster level 1: {prose}");
+    }
+
+    /// A creature race with no race record is held through its creature record, with what that
+    /// grants: a gold dragon great wyrm (Dragon 30: age category 12, `floor((DragonLVL-6)/2)`,
+    /// `b1_abilities_race.lst:484`) holds Luck, which its racial traits grant from age category 6,
+    /// and a wyrmling (Dragon 8: age category 1) does not.
+    #[test]
+    fn a_creature_race_is_held_through_its_creature_record() {
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the converted package loads");
+        let held_luck = |dragon_levels: u8| {
+            let fixture = format!(
+                "case_id=gold-dragon\nsource_package_id=pf1.core_rulebook\nrace_id=race:dragon_gold\nclass_level=class:dragon:{dragon_levels}\n\
+                ability=strength:10\nability=dexterity:10\nability=constitution:10\nability=intelligence:10\nability=wisdom:10\nability=charisma:10\n"
+            );
+            let input = crate::rules_core::character_input::load_character_input_fixture(&fixture).character_input.expect("the fixture loads");
+            let held = held_set(package, &HeldSeed::from_record(&input), &CharacterFacts::from_record(&input));
+            assert!(held.holds("bestiary:monster:dragon_gold"), "the creature record is held at Dragon {dragon_levels}");
+            held.holds("bestiary:monster_ability:gold_dragon_luck")
+        };
+        assert_eq!((held_luck(30), held_luck(8)), (true, false));
     }
 }
 

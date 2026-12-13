@@ -249,6 +249,8 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         // carve-out `§27b` overturns). See `gen_equipment_gap_tables.rs`'s
         // `EQUIPMENT_BOOK_BB` `BookInput` doc comment.
         "BB" => Some(("beginner_box", "pathfinder/paizo/roleplaying_game/beginner_box")),
+        "AA2" => Some(("adventurers_armory_2", "pathfinder/paizo/player_companion/adventurers_armory_2")),
+        "MTT" => Some(("melee_tactics_toolbox", "pathfinder/paizo/player_companion/melee_tactics_toolbox")),
         _ => None,
     }
 }

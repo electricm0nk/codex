@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "You sense the direction of a well-known or clearly visualized object.",
     "key": "Wand of Locate Object",
-    "name": "Wand",
+    "name": "Wand of Locate Object",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

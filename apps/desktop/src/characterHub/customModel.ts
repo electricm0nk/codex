@@ -145,7 +145,7 @@ export const ABILITY_NAMES = ['strength', 'dexterity', 'constitution', 'intellig
 export type AbilityName = (typeof ABILITY_NAMES)[number];
 
 const MAX_GRANT_VALUE = 12;
-const MAX_NAME = 120;
+const MAX_NAME = 400; // character_custom.rs MAX_NAME: a player-made item keeps its whole name.
 const MAX_DESCRIPTION = 10_000;
 
 const titleCase = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);

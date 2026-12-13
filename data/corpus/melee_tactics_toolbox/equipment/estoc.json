@@ -1,0 +1,88 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 50.0,
+    "description": "Wieldable one-handed with Exotic Weapon Proficiency (Estoc), can be used with Weapon Finesse if also have Exotic Weapon Proficiency (Estoc)",
+    "key": "Estoc",
+    "name": "Estoc",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "WEAPON",
+          "WIELDCATEGORY",
+          "-1",
+          "PREVARGTEQ:EstocExoticUse,1"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Estoc"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Martial.Exotic.Finesseable.OneHanded.TwoHanded.Standard.Piercing"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "3"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wieldable one-handed with Exotic Weapon Proficiency (Estoc), can be used with Weapon Finesse if also have Exotic Weapon Proficiency (Estoc)"
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 17,
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equip_arms_armor.lst",
+    "record_key": "Estoc",
+    "sha256": "804aef2132f97a7508faff5db24c68d54690672aeed60ecba5d61eb3d6967263"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

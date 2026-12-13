@@ -1,5 +1,5 @@
 {
-  "tranche": 46,
-  "notes_path": "docs/stc/stc-46-rule-packs/release-notes.md",
+  "tranche": 47,
+  "notes_path": "docs/stc/stc-47-pcgen-import/release-notes.md",
   "channel_manifest": "docs/stc/stc-16/tranche-2.5/manifest.yaml"
 }

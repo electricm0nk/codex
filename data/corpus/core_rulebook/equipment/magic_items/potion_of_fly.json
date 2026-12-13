@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Gain fly speed 60 ft. with good maneuverability and +2 bonus to Fly checks for 3 minutes",
     "key": "Potion of Fly",
-    "name": "Potion",
+    "name": "Potion of Fly",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

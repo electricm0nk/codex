@@ -149,7 +149,33 @@ fn resolve_equipment_pair<'a>(
         }
     }
 
-    None
+    // A legacy `item:<slug>` minted from a name the record no longer carries (PCGen's name replaced
+    // it): the identity it normalizes from, and only when that is one item.
+    let identity = the_one_identity(
+        records
+            .iter()
+            .filter(|converted| normalize_equipment_name(&converted.identity) == normalized_needle)
+            .map(|converted| converted.identity.as_str())
+            .collect(),
+    )?;
+    records
+        .iter()
+        .find(|converted| converted.identity == identity)
+        .map(|converted| (*converted, table_cell_for(rule_set, &converted.identity)))
+}
+
+/// The one item a legacy slug's identities name, or none when they name several: `item:shield` is
+/// five shields, and picking one would list a shield nobody holds. `X` and `X (Base)` are one item
+/// (the base it is cut from), and `X` answers.
+fn the_one_identity(mut identities: Vec<&str>) -> Option<&str> {
+    identities.sort_unstable();
+    identities.dedup();
+    let all = identities.clone();
+    identities.retain(|identity| !identity.strip_suffix(" (Base)").is_some_and(|item| all.contains(&item)));
+    match identities[..] {
+        [one] => Some(one),
+        _ => None,
+    }
 }
 
 /// Which ingested book a [`EquipmentCatalogRow`] came from. These codes are
@@ -560,7 +586,10 @@ pub fn equipment_cost_gp_headless_resolve(item_id: &str) -> Option<f64> {
     if let Some(row) = resolve_catalog_row(hand_authored_equipment_rows(), item_id) {
         return row.cost_gp;
     }
-    resolve_catalog_row(equipment_catalog_rows(), item_id).and_then(|row| row.cost_gp)
+    // The legacy slug stage runs last, so it never answers before another book's exact key.
+    resolve_catalog_row(equipment_catalog_rows(), item_id)
+        .or_else(|| legacy_catalog_row(hand_authored_equipment_rows(), item_id))
+        .and_then(|row| row.cost_gp)
 }
 
 /// The five-stage identity match this resolver has always used, over one row
@@ -591,6 +620,15 @@ fn resolve_catalog_row<'a>(
         })
 }
 
+/// A legacy `item:<slug>` minted from a name the CRB record no longer carries: its identity, when
+/// that is one item ([`the_one_identity`]).
+fn legacy_catalog_row<'a>(rows: &'a [EquipmentCatalogRow], item_id: &str) -> Option<&'a EquipmentCatalogRow> {
+    let normalized_needle = normalize_equipment_name(item_id.strip_prefix("item:").unwrap_or(item_id));
+    let crb = || rows.iter().filter(|row| row.book == EQUIPMENT_BOOK_CRB);
+    let key = the_one_identity(crb().filter(|row| normalize_equipment_name(row.key) == normalized_needle).map(|row| row.key).collect())?;
+    crb().find(|row| row.key == key)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -601,6 +639,63 @@ mod tests {
 
 
 
+
+    /// A record cut from a base carries its own name, in the catalog and in the settled corpus the
+    /// printed sheet reads; the base it was cut from stays its `base_item`.
+    #[test]
+    fn a_potion_and_the_darkwood_buckler_carry_their_own_names() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let roots = [BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") }];
+        let corpus = load_equipment_corpus(&roots);
+        for key in ["Potion of Cure Light Wounds", "Potion of Cure Moderate Wounds", "Darkwood Buckler"] {
+            assert_eq!(equipment_catalog_row_by_key(key).map(|row| row.name), Some(key), "catalog name of {key}");
+            let (record, _) = equipment_id_resolve(key, RuleSetId::Crb, &corpus).unwrap_or_else(|| panic!("{key} resolves"));
+            assert_eq!(record.name, key, "settled name of {key}");
+        }
+        let (buckler, _) = equipment_id_resolve("Darkwood Buckler", RuleSetId::Crb, &corpus).unwrap();
+        assert_eq!(buckler.base_item.as_deref(), Some("Light Wooden Shield (Base)"));
+    }
+
+    /// A legacy `item:<slug>` minted from a record's old name still answers after the record took
+    /// PCGen's name (`Mug (Clay)` now reads `Mug, Clay`): the slug falls back to the identity it
+    /// normalizes from, at the price it resolved to before the rename.
+    #[test]
+    fn a_legacy_item_slug_still_resolves_after_its_record_is_renamed() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let roots = [BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") }];
+        let corpus = load_equipment_corpus(&roots);
+        for (slug, identity, cost) in [
+            ("item:mug", "Mug (Clay)", Some(0.02)),
+            ("item:scroll_case", "Scroll Case", Some(1.0)),
+            ("item:sling_bullet", "Sling Bullet (Base)", Some(0.01)),
+            ("item:studded_leather", "Studded Leather", None),
+        ] {
+            assert_eq!(equipment_cost_gp_headless_resolve(slug), cost, "price of {slug}");
+            let record = equipment_converted_resolve(slug, &corpus).unwrap_or_else(|| panic!("{slug} resolves"));
+            assert_eq!(record.identity, identity, "record of {slug}");
+        }
+    }
+
+    /// A legacy slug that several items normalize from names none of them: the seeds' Absent
+    /// `item:shield` is five shields, and answering one would list a shield nobody holds.
+    #[test]
+    fn a_legacy_item_slug_naming_several_items_answers_nothing() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let roots = [BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") }];
+        let corpus = load_equipment_corpus(&roots);
+        assert_eq!(equipment_converted_resolve("item:shield", &corpus).map(|record| record.identity.as_str()), None);
+        assert_eq!(equipment_cost_gp_headless_resolve("item:shield"), None);
+    }
+
+    /// The legacy stage answers after every book's exact key: a gap row keyed `Saddle (Gorthek)`
+    /// prices as itself, not as the one hand-authored `Saddle (...)` its slug also names.
+    #[test]
+    fn a_legacy_item_slug_never_answers_before_an_exact_key() {
+        for key in ["Saddle (Gorthek)", "Bolts (Bolas/10)"] {
+            let by_key = equipment_catalog_row_by_key(key).unwrap_or_else(|| panic!("{key} is a catalog key"));
+            assert_eq!(equipment_cost_gp_headless_resolve(key), by_key.cost_gp, "{key}");
+        }
+    }
 
     #[test]
     fn equipment_cost_gp_headless_resolve_finds_a_real_item_by_the_legacy_item_prefix() {
@@ -820,7 +915,9 @@ mod tests {
         // unchanged (still 6,146, asserted above, still passing) --
         // 6,146 + 1,973 = 8,119, matching `rows.len()` live. Retargeted to
         // the proven total.
-        assert_eq!(rows.len(), 8_119);
+        // + 349 gap rows of the two Player Companion books (adventurers_armory_2 258 +
+        // melee_tactics_toolbox 91, `tests/corpus_catalogs/equipment_gap_tables.rs`): 8,468.
+        assert_eq!(rows.len(), 8_468);
 
         // CRB first, then the documented chain order -- the property the
         // "CRB behaviour unchanged" guarantee rests on.
@@ -1015,6 +1112,14 @@ mod tests {
         // `equipment_cost_gp_headless_resolve`'s free-form, CRB-precedence
         // matching resolves to a different real `Rod` row. Both records are
         // real; not this cycle's file grant to fix.
+        //
+        // GREW 20 -> 31: the two newest player companion books' equipment
+        // (`1766d2d0c5`, `adventurers_armory_2`) adds four alchemical
+        // `Bolt (...)` rows, four treasure `Chest (...)` sizes,
+        // `Greatclub (Brutally Weighted)` and two `Scroll (Planar
+        // Adaptation/...)` rows -- the same shape: a variant `KEY:` the
+        // free-form matcher resolves to its base row. A caller holding a
+        // catalog key resolves by that key (the remedy in this test's doc).
         assert_eq!(
             disagreements,
             vec![
@@ -1025,10 +1130,19 @@ mod tests {
                 "Backpack (Carrier)",
                 "Backpack (Hydration)",
                 "Backpack (Weaponrack)",
+                "Bolt (Acid)",
+                "Bolt (Alchemical Fire)",
+                "Bolt (Liquid Ice)",
+                "Bolt (Poison)",
                 "Bullet (Sling/Alchemical)",
+                "Chest (Huge Treasure)",
+                "Chest (Large Treasure)",
+                "Chest (Medium Treasure)",
+                "Chest (Small Treasure)",
                 "Feather Token (Catapult)",
                 "Feather Token (Ram)",
                 "Feather Token (Siege Tower)",
+                "Greatclub (Brutally Weighted)",
                 "Incense (10 sticks)",
                 "Mithral (Heavy Armor)",
                 "Mithral (Item)",
@@ -1037,6 +1151,8 @@ mod tests {
                 "REACH",
                 "ROPE",
                 "Rod (Storm Kindler's)",
+                "Scroll (Planar Adaptation/Arcane)",
+                "Scroll (Planar Adaptation/Divine)",
                 "Wooden",
             ],
             "a cross-book identity collision outside this pinned set means a newly ambiguous id \

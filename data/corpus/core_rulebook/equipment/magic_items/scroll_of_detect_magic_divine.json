@@ -5,7 +5,7 @@
     "cost_gp": 12.5,
     "description": "Detects spells and magic items within 60 ft.",
     "key": "Scroll of Detect Magic (Divine)",
-    "name": "Scroll",
+    "name": "Scroll of Detect Magic (Divine)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

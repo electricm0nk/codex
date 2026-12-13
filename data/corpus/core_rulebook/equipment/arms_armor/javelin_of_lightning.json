@@ -5,10 +5,16 @@
   "data": {
     "key": "Javelin of Lightning",
     "category": "arms_armor",
-    "name": "Javelin (Base)",
+    "name": "Javelin of Lightning",
     "cost_gp": 1500.0,
     "weight_lbs": null,
-    "description": "This javelin becomes a 5d6 lightning bolt when thrown (Reflex DC 14 half ). It is consumed in the attack."
+    "description": "This javelin becomes a 5d6 lightning bolt when thrown (Reflex DC 14 half ). It is consumed in the attack.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Javelin (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

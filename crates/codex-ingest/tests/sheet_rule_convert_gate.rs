@@ -175,12 +175,17 @@ fn package_files() -> BTreeMap<String, Vec<u8>> {
     out
 }
 
+/// The frozen inventory's units and the added books' (the converter reads both).
 fn inventory_ids_by_kind() -> BTreeMap<String, BTreeSet<String>> {
-    let text = std::fs::read_to_string(repo().join("docs/work-inventory.json")).unwrap();
-    let json: serde_json::Value = serde_json::from_str(&text).unwrap();
+    let added = codex_ingest::pcgen_import::sheet_rule::ADDED_WORK_INVENTORY
+        .books(codex::rules_core::game_system::GameSystem::Pathfinder1e);
     let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-    for u in json["units"].as_array().unwrap() {
-        out.entry(u["kind"].as_str().unwrap().to_string()).or_default().insert(u["id"].as_str().unwrap().to_string());
+    for rel in std::iter::once(&"docs/work-inventory.json").chain(added) {
+        let text = std::fs::read_to_string(repo().join(rel)).unwrap();
+        let json: serde_json::Value = serde_json::from_str(&text).unwrap();
+        for u in json["units"].as_array().unwrap() {
+            out.entry(u["kind"].as_str().unwrap().to_string()).or_default().insert(u["id"].as_str().unwrap().to_string());
+        }
     }
     out
 }
@@ -325,8 +330,8 @@ fn no_rule_carries_two_weapon_set_grants_with_the_same_resolved_member_set() {
 /// fourth multi-label family cannot appear silently -- a future selector spelling divergence
 /// fails this test by name instead of quietly printing two different lines for the one
 /// proficiency (`src/rules_core/level_up_option_filter.rs`'s `pretty_weapon_set_label` doc
-/// comment cites this test and this test's own denominator). Measured today: 63 `WeaponSet`
-/// grants / 27 distinct member sets, exactly 3 multi-label (the one/two-handed firearm families
+/// comment cites this test and this test's own denominator). Measured today: 64 `WeaponSet`
+/// grants / 28 distinct member sets, exactly 3 multi-label (the one/two-handed firearm families
 /// and the siege family) -- every one of the 3 must fold to a single printed phrase via
 /// `describe_prof`, the same public entry point the sheet renderer calls.
 #[test]
@@ -358,8 +363,13 @@ fn no_fifth_multi_label_weapon_set_family_appears_silently() {
         }
     }
     let multi: Vec<(&Vec<String>, &BTreeSet<String>)> = sets.iter().filter(|(_, labels)| labels.len() > 1).collect();
-    assert_eq!(total_ws_grants, 63, "WeaponSet grant count moved -- re-derive this test's denominator");
-    assert_eq!(sets.len(), 27, "distinct WeaponSet member-set count moved -- re-derive this test's denominator");
+    // 63 -> 64: the Pale Stranger racial-traits record (Bestiary 3) grants a Pistol-family set. The two
+    // newest books add none: `git grep -l '"WeaponSet"' <rev> -- data/sheet_rules | awk 'END{print NR}'` is 56 at the
+    // commit before them and at their head.
+    assert_eq!(total_ws_grants, 64, "WeaponSet grant count moved -- re-derive this test's denominator");
+    // 27 -> 28: the Pale Stranger grant names a member set no earlier record names (one label, so no new
+    // multi-label family; the multi-label count below is unchanged).
+    assert_eq!(sets.len(), 28, "distinct WeaponSet member-set count moved -- re-derive this test's denominator");
     assert_eq!(
         multi.len(),
         3,
@@ -412,7 +422,10 @@ fn package_on_disk_is_fresh_and_clean() {
     // classifying token their kind used to demand. This figure is the inventory's own unit count,
     // so it moves whenever the inventory's population legitimately does; re-derive it with
     // `python3 -c "import json;print(json.load(open('docs/work-inventory.json'))['totals']['units'])"`.
-    assert_eq!(r.report.records, 49_450, "records = every docs/work-inventory.json unit");
+    // **49,450 -> 49,963**: + the 513 units of the two books in
+    // `docs/work-inventory.pathfinder-1e-added.json`
+    // (`python3 -c "import json;print(len(json.load(open('docs/work-inventory.pathfinder-1e-added.json'))['units']))"`).
+    assert_eq!(r.report.records, 49_963, "records = every docs/work-inventory.json unit + the added books' units");
     assert_eq!(r.report.converted + r.report.refused, r.report.records);
     if let Err(problems) = check(&repo().join("data/sheet_rules"), &r) {
         panic!("{} problem(s), e.g. {:?}", problems.len(), problems.iter().take(8).collect::<Vec<_>>());

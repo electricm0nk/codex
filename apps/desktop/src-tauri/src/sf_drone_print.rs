@@ -29,8 +29,8 @@ use std::collections::BTreeMap;
 use codex::rules_core::pilot_compute::sf_chassis::SfChassisRefusal;
 use codex::rules_core::pilot_compute::sf_defense::{SfBuild, SfHeld};
 use codex::rules_core::sheet_rule::{
-    evaluate_expr, render_sheet, CharacterFacts, Choice, EvalContext, Effect, Expr, Fact, HeldSeed, OptionSet,
-    RuleId, SheetLine, SheetRulePackage, VarId,
+    evaluate_expr, held_set, render_sheet, BonusTarget, CharacterFacts, Choice, EvalContext, Effect, Expr, Fact, HeldSeed, OptionSet,
+    Applies, RuleId, SheetLine, SheetRulePackage, VarId, Granter,
 };
 
 /// The `SheetLine.kind` of every companion line.
@@ -47,8 +47,11 @@ const HIT_DIE_ROW: &str = "Hit die: ";
 /// The kind of a converted companion modifier (`companion_mod.rs` in the converter).
 const COMPANION_MOD_KIND: &str = "companion_mod";
 
+/// The master's picks as the engine's facts read them (`choice -> [(option, option)]`).
+type Choices = BTreeMap<RuleId, Vec<(RuleId, String)>>;
+
 /// Every follower the master's held rules hand out: `(the offering rule, its follower race)`.
-fn followers(package: &SheetRulePackage, master: &SfHeld, build: &SfBuild) -> Result<Vec<(RuleId, RuleId)>, SfChassisRefusal> {
+fn followers(package: &SheetRulePackage, master: &SfHeld, choices: &Choices) -> Result<Vec<(RuleId, RuleId)>, SfChassisRefusal> {
     let mut out = Vec::new();
     for id in master.held.rules.keys().filter(|id| !master.held.removed.contains(*id)) {
         let Some(rule) = package.rule(id) else { continue };
@@ -58,8 +61,8 @@ fn followers(package: &SheetRulePackage, master: &SfHeld, build: &SfBuild) -> Re
         }
         let race = match races.as_slice() {
             [one] => one.clone(),
-            _ => match build.choices.get(id).and_then(|c| c.first()) {
-                Some(chosen) if races.contains(chosen) => chosen.clone(),
+            _ => match choices.get(id).and_then(|c| c.first()) {
+                Some((chosen, _)) if races.contains(chosen) => chosen.clone(),
                 _ => {
                     return Err(SfChassisRefusal {
                         id: REFUSED_COMPANION_RACE,
@@ -71,6 +74,66 @@ fn followers(package: &SheetRulePackage, master: &SfHeld, build: &SfBuild) -> Re
         out.push((id.clone(), race));
     }
     Ok(out)
+}
+
+/// Each follower's held seed and facts: its race, the master's picks and the master link; and,
+/// held through the seed, each option saved for one of the follower's held pool lines whose pool
+/// lists its members (the combat chassis's initial mods), iterated until the held set settles.
+fn follower_seeds(package: &SheetRulePackage, master: &SfHeld, choices: &Choices) -> Result<Vec<(HeldSeed, CharacterFacts)>, SfChassisRefusal> {
+    let followers = followers(package, master, choices)?;
+    if followers.is_empty() {
+        return Ok(Vec::new());
+    }
+    let master_vars = master_vars(package, master);
+    let mut out = Vec::new();
+    for (_, race) in followers {
+        let facts = CharacterFacts {
+            race: Some(race.rsplit(':').next().unwrap_or(&race).to_string()),
+            level: companion_level(package, &race, &master_vars),
+            choices: choices.clone(),
+            master_vars: master_vars.clone(),
+            ..CharacterFacts::default()
+        };
+        let mut seed = HeldSeed { rule_ids: vec![race.clone()], ..HeldSeed::default() };
+        for _ in 0..4 {
+            let held = held_set(package, &seed, &facts);
+            let mut ids = vec![race.clone()];
+            for (chooser, picks) in choices.iter().filter(|(c, _)| held.rules.contains_key(*c) && !held.removed.contains(*c)) {
+                let Some(BonusTarget::Pool(pool)) = package.rule(chooser).filter(|r| r.offers.is_none()).and_then(|r| r.target.as_ref()) else { continue };
+                let members = crate::sf_creation::pool_member_ids(package, pool);
+                ids.extend(picks.iter().map(|(o, _)| o).filter(|o| members.contains(*o) && !ids.contains(*o)).cloned().collect::<Vec<_>>());
+            }
+            if ids == seed.rule_ids {
+                break;
+            }
+            seed.rule_ids = ids;
+        }
+        out.push((seed, facts));
+    }
+    Ok(out)
+}
+
+/// The follower's own level (its `Level`, the drone mods' `PRELEVEL`): the master's value of the
+/// variable its companion modifier's gate reads (`Drone Companion LVL`, the mechanic's drone level).
+fn companion_level(package: &SheetRulePackage, race: &str, master_vars: &BTreeMap<VarId, i64>) -> i64 {
+    package
+        .rules_of_kind(COMPANION_MOD_KIND)
+        .filter(|r| r.granted_by.iter().any(|g| matches!(&g.by, Granter::Rule(by) if by == race)))
+        .filter_map(|r| match &r.applies {
+            Applies::Compare { lhs: Expr::MasterVar(id), .. } => master_vars.get(id).copied(),
+            _ => None,
+        })
+        .max()
+        .unwrap_or(0)
+}
+
+/// The held set of every follower the master holds (module doc), for the choices `discover`
+/// offers: the drone's own picks, gated and counted by the drone's own held set.
+pub(crate) fn follower_held(package: &SheetRulePackage, master: &SfHeld) -> Result<Vec<SfHeld>, SfChassisRefusal> {
+    Ok(follower_seeds(package, master, &master.facts.choices)?
+        .into_iter()
+        .map(|(seed, facts)| SfHeld { held: held_set(package, &seed, &facts), facts, class_skills: Default::default(), class_skill_groups: Default::default() })
+        .collect())
 }
 
 /// Every master variable a companion modifier reads (`Expr::MasterVar`), with the master's value.
@@ -102,23 +165,9 @@ fn rule_reads_master_var(rule: &codex::rules_core::sheet_rule::SheetRule, id: &V
 /// [`COMPANION_KIND`].
 pub fn companion_lines(package: &SheetRulePackage, build: &SfBuild, master: &SfHeld) -> Result<Vec<SheetLine>, SfChassisRefusal> {
     let mut lines = Vec::new();
-    let followers = followers(package, master, build)?;
-    if followers.is_empty() {
-        return Ok(lines);
-    }
-    let master_vars = master_vars(package, master);
-    for (_, race) in followers {
-        let seed = HeldSeed { rule_ids: vec![race.clone()], ..HeldSeed::default() };
-        let facts = CharacterFacts {
-            race: Some(race.rsplit(':').next().unwrap_or(&race).to_string()),
-            choices: build
-                .choices
-                .iter()
-                .map(|(c, options)| (c.clone(), options.iter().map(|o| (o.clone(), o.clone())).collect()))
-                .collect(),
-            master_vars: master_vars.clone(),
-            ..CharacterFacts::default()
-        };
+    let choices: Choices =
+        build.choices.iter().map(|(c, options)| (c.clone(), options.iter().map(|o| (o.clone(), o.clone())).collect())).collect();
+    for (seed, facts) in follower_seeds(package, master, &choices)? {
         // A per-weapon attack row (package `pool` `weapon`) prints on a carried weapon, never
         // as a line of its own (the master's rule, `sf_sheet_print`).
         let printed = render_sheet(package, &seed, &facts).into_iter().filter(|l| package.rule(&l.id).is_none_or(|r| r.pool != WEAPON_POOL));
@@ -262,6 +311,32 @@ pub(crate) mod tests {
         }
         // The master's own feature list is unchanged by the drone: no drone record is a master line.
         assert!(chassis.sheet_lines.iter().filter(|l| l.kind != COMPANION_KIND).all(|l| !l.id.starts_with("core:companion_mod:")));
+    }
+
+    /// The chassis picked from the offered slot is the chassis the drone block prints; the combat
+    /// chassis's own pool (its initial mods) is offered in turn, and its pick prints too.
+    #[test]
+    fn the_drone_block_prints_the_chosen_chassis() {
+        use codex::rules_core::pilot_compute::sf_defense;
+        let package = crate::sf_adapter::package().expect("the Starfinder package loads");
+        let offered = |input: &CharacterInput, slot: &str, option: &str| -> String {
+            let (build, _) = crate::sf_adapter::build_from_input(package, input).expect("builds");
+            let sf = sf_defense::held(package, &build).expect("held");
+            let found = crate::sf_creation::discover(package, &sf, &crate::sf_creation::pool_counts(package, &sf));
+            let slot = found.slots.iter().find(|s| s.slot_id == slot).unwrap_or_else(|| panic!("{slot}: not offered"));
+            slot.options.iter().find(|o| o.id.ends_with(option)).unwrap_or_else(|| panic!("{option}: not an option of {:?}", slot.options)).id.clone()
+        };
+        let mut input = mechanic_1_input();
+        input.chosen.selected_choices.retain(|c| c.choice_set_id != "core:companion_mod:drone");
+        let combat = offered(&input, "core:companion_mod:drone", "_combat");
+        input.chosen.selected_choices.push(choice("core:companion_mod:drone", &combat));
+        let arm = offered(&input, "core:pool_option:drone_chassis_selection_combat#bonus1", "drone_mod_melee_weapon_arm");
+        input.chosen.selected_choices.push(choice("core:pool_option:drone_chassis_selection_combat#bonus1", &arm));
+        let chassis = StarfinderAdapter.chassis_resolve(&input);
+        let ids: Vec<&str> = chassis.sheet_lines.iter().filter(|l| l.kind == COMPANION_KIND).map(|l| l.id.as_str()).collect();
+        assert!(ids.contains(&combat.as_str()), "{combat} printed: {ids:?}");
+        assert!(!ids.contains(&"core:pool_option:drone_chassis_selection_hover"), "the hover chassis is gone: {ids:?}");
+        assert!(ids.contains(&arm.as_str()), "{arm} printed: {ids:?}");
     }
 
     /// A mechanic whose AI is an exocortex has no drone, so no companion block prints.

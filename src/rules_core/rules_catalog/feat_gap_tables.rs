@@ -31,6 +31,8 @@ pub fn feat_gap_rows_for(rule_set: RuleSetId) -> &'static [FeatCatalogRecord] {
         RuleSetId::InnerSeaTaverns => &*INNER_SEA_TAVERNS_FEAT_GAP_ROWS,
         RuleSetId::Isc => &*INNER_SEA_COMBAT_FEAT_GAP_ROWS,
         RuleSetId::Isg => &*INNER_SEA_GODS_FEAT_GAP_ROWS,
+        RuleSetId::AdventurersArmory2 => &*ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS,
+        RuleSetId::MeleeTacticsToolbox => &*MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS,
         _ => &[],
     }
 }
@@ -99,3 +101,7 @@ pub static INNER_SEA_COMBAT_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Tab
 pub static INNER_SEA_GODS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<
     FeatCatalogRecord,
 > = crate::rules_core::rules_catalog::Table::new("feat_gap_tables/INNER_SEA_GODS_FEAT_GAP_ROWS");
+pub static ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS");
+pub static MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS");

@@ -189,8 +189,9 @@ fn worn_item_applies_the_higher_of_one_armor_class_type() {
 fn worn_item_applies_a_derived_record_reads_what_it_does_not_state() {
     let corpus = core_rulebook();
     let celestial = compute_equipment_effects(&worn(&["Celestial Armor"]), &corpus);
-    assert_eq!(celestial.armor_class_delta, 6, "Chainmail's");
-    assert_eq!(celestial.armor_class_not_against_touch(), 6);
+    // CRB, Celestial Armor: "+3 chainmail" -- Chainmail's 6 and the +3 enhancement.
+    assert_eq!(celestial.armor_class_delta, 9, "Chainmail's 6 and its +3");
+    assert_eq!(celestial.armor_class_not_against_touch(), 9);
 
     let carried = [selection("Mithral Shirt", ActiveState::SelectedInactive), selection("Flame Tongue", ActiveState::SelectedInactive)];
     let load = compute_encumbrance(&carried, &corpus, 10, SizeCategory::Medium, &[], &[]);
@@ -221,6 +222,17 @@ fn worn_item_applies_only_what_is_worn_and_stacks_each_target() {
     let stowed = holding(fighter(), "Cloak of Resistance +1", ActiveState::SelectedInactive);
     let none = worn_item_stated_bonuses(&stowed.chosen.equipment_selections, &corpus);
     assert_eq!(none.save("will"), 0, "carried adds 0");
+}
+
+/// A worn copy's special ability states its own bonus: a chain shirt with the Shadow ability gives
+/// +5 competence on Stealth (CRB Shadow armor); stowed, none.
+#[test]
+fn worn_armor_with_a_special_ability_states_the_abilitys_bonus() {
+    let corpus = core_rulebook();
+    let shadow = |state| EquipmentSelection { applied_modifiers: vec!["Special Ability ~ Shadow ~ Armor".to_owned()], ..selection("Chain Shirt (Base)", state) };
+    let worn = worn_item_stated_bonuses(&[shadow(ActiveState::EquippedActive)], &corpus);
+    assert_eq!(worn.counted("skill:stealth", "Competence"), Some(5), "{:?}", worn.rows());
+    assert_eq!(worn_item_stated_bonuses(&[shadow(ActiveState::SelectedInactive)], &corpus).counted("skill:stealth", "Competence"), None);
 }
 
 /// Attack, initiative and speed, each by its settled type; carried, none.

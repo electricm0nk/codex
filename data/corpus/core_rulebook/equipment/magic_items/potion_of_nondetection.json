@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Become difficult to detect by divination spells for 5 hours",
     "key": "Potion of Nondetection",
-    "name": "Potion",
+    "name": "Potion of Nondetection",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1491,6 +1491,18 @@ pub(super) fn wizard_opposed_school_slot_cost(school: Pf1SchoolId) -> i16 {
     }
 }
 
+/// A wizard who names no school (no school specialization choice) is a universalist (CRB Arcane
+/// School): no specialist slot and no opposed school.
+fn wizard_is_universalist(input: &CharacterInput) -> bool {
+    !input.chosen.selected_choices.iter().any(|choice| choice.choice_set_id == WIZARD_SCHOOL_SPECIALIZATION_CHOICE_ID)
+}
+
+/// The specialist's one extra slot at each spell level from 1st (CRB Arcane School); none for a
+/// universalist or at level 0.
+fn specialist_bonus_slots(specialist: bool, spell_level: u8) -> i16 {
+    i16::from(specialist && spell_level >= 1)
+}
+
 /// Return the list of unmet conditions for this grounding's bounded prepared-
 /// spellbook posture. An empty list means the posture is fully supported: a
 /// canonical-specialization wizard at a supported level, with at least one
@@ -1522,14 +1534,15 @@ pub(super) fn unmet_wizard_spellbook_conditions(
         ));
         return unmet;
     }
-    if !wizard_has_canonical_specialization_selections(input) {
+    if !wizard_has_canonical_specialization_selections(input) && !wizard_is_universalist(input) {
         unmet.push(
             "prepared spellbook grounding requires the canonical Evocation specialization \
-             (opposed Necromancy/Transmutation)"
+             (opposed Necromancy/Transmutation) or no school at all (a universalist)"
                 .to_owned(),
         );
         return unmet;
     }
+    let specialist = wizard_has_canonical_specialization_selections(input);
 
     let wizard_spells = |mode: AcquisitionMode| {
         input
@@ -1596,15 +1609,17 @@ pub(super) fn unmet_wizard_spellbook_conditions(
             }
             continue;
         };
-        let specialist_bonus = if spell_level >= 1 { 1 } else { 0 };
+        let specialist_bonus = specialist_bonus_slots(specialist, spell_level);
         let int_bonus =
             ability_bonus_spells(ability_modifiers.intelligence, i16::from(spell_level));
         let total_slots = base_count + specialist_bonus + int_bonus;
+        // A universalist has no opposed school: every spell costs one slot.
         let consumed: i16 = prepared_levels
             .iter()
             .filter(|(_, l)| *l == spell_level)
             .map(|(spell_id, _)| {
                 resolve_prepared_spell_school(spell_id)
+                    .filter(|_| specialist)
                     .map(wizard_opposed_school_slot_cost)
                     .unwrap_or(1)
             })
@@ -1682,7 +1697,8 @@ pub(super) fn ground_wizard_prepared_spellbook(
             continue;
         };
         let spell_level = spell_level as u8;
-        let specialist_bonus = if spell_level >= 1 { 1 } else { 0 };
+        let specialist_bonus =
+            specialist_bonus_slots(wizard_has_canonical_specialization_selections(input), spell_level);
         let int_bonus =
             ability_bonus_spells(ability_modifiers.intelligence, i16::from(spell_level));
         let total = base_count + specialist_bonus + int_bonus;
@@ -1716,8 +1732,8 @@ pub(super) fn ground_wizard_prepared_spellbook(
                 "Wizard level {level} total spells per day at spell level {spell_level}: base \
                  {base_count} + specialist bonus slot {specialist_bonus} (Evocation-only, \
                  already grounded above as `class_chassis.wizard.specialist_bonus_slot`'s own \
-                 flat count, decomposed here per spell level) + Intelligence bonus {int_bonus} \
-                 = {total}"
+                 flat count, decomposed here per spell level; none for a universalist) + \
+                 Intelligence bonus {int_bonus} = {total}"
             ),
         });
     }

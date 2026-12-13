@@ -5,7 +5,7 @@
     "cost_gp": 1125.0,
     "description": "Kills 3 HD or less; 4-6 HD save or die, 6+ HD take Con damage.",
     "key": "Scroll of Cloudkill",
-    "name": "Scroll",
+    "name": "Scroll of Cloudkill",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

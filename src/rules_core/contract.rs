@@ -384,7 +384,7 @@ pub fn to_pilot_receipt(
     // PF1 scales carrying capacity by creature size. All 18 ingested races
     // resolve their real size; anything else reports itself rather than
     // quietly computing at Medium -- see `encumbrance_size_for_race`.
-    let (size, size_diagnostic) = encumbrance_size_for_race(&input.chosen.race_id);
+    let (size, size_diagnostic) = encumbrance_size(input);
     let encumbrance = compute_encumbrance(
         &input.chosen.equipment_selections,
         corpus,
@@ -471,6 +471,15 @@ pub const UNKNOWN_RACE_SIZE_DIAGNOSTIC_ID: &str = "encumbrance.race_size.unknown
 /// of fallback but that taking it was invisible. It now comes back with a
 /// claim-blocking [`UNKNOWN_RACE_SIZE_DIAGNOSTIC_ID`] naming the unresolvable
 /// token, so a receipt built on an assumed size says so.
+/// [`encumbrance_size_for_race`] for a character: the size a held template sets (a true dragon's
+/// by age, `pilot_compute::character_size`) wins over its race row's.
+pub fn encumbrance_size(input: &CharacterInput) -> (SizeCategory, Option<ComputationDiagnostic>) {
+    match crate::rules_core::pilot_compute::character_size(input) {
+        Some(size) => (size, None),
+        None => encumbrance_size_for_race(&input.chosen.race_id),
+    }
+}
+
 pub fn encumbrance_size_for_race(race_id: &str) -> (SizeCategory, Option<ComputationDiagnostic>) {
     match race_size_for_race_token(race_id) {
         Some(size) => (size, None),
@@ -547,6 +556,11 @@ const COMBAT_BASELINE_UNSUPPORTED_DIAGNOSTIC_ID: &str = "combat.baseline_unsuppo
 /// `CLASS_CHASSIS_UNSUPPORTED_DIAGNOSTIC_ID`: no half sheet.
 const PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID: &str =
     "prestige_class.requires_base_class_levels";
+
+/// STC-47 E5.1: a monster class the race does not grant (`compute_class_chassis`). Like the
+/// prestige id it replaces `class_chassis.unsupported` and leaves the chassis at an unreal `0`,
+/// so every chassis-dependent cell is gated on it the same way.
+const MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID: &str = "class_chassis.monster_class_not_granted";
 
 /// A single row of the printed PF1 character sheet
 /// (`technical-design.md` §1.1 "Cells"): a stable cell id and the value
@@ -665,7 +679,8 @@ fn diagnostic_blocking(receipt: &PilotReceipt, diagnostic_id: &str) -> bool {
 /// only via `receipt.equipment_effects.spell_failure_chance` directly.
 pub fn printed_sheet_cell_map(receipt: &PilotReceipt) -> Vec<PrintedSheetCell> {
     let chassis_unsupported = diagnostic_blocking(receipt, CLASS_CHASSIS_UNSUPPORTED_DIAGNOSTIC_ID)
-        || diagnostic_blocking(receipt, PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID);
+        || diagnostic_blocking(receipt, PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID)
+        || diagnostic_blocking(receipt, MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID);
     let total_save_unsupported = diagnostic_blocking(receipt, TOTAL_SAVE_UNSUPPORTED_DIAGNOSTIC_ID);
     let combat_baseline_unsupported =
         diagnostic_blocking(receipt, COMBAT_BASELINE_UNSUPPORTED_DIAGNOSTIC_ID);

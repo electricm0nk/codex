@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "Gives +2 to Str and Con, +1 on Will saves, -2 to AC.",
     "key": "Scroll of Rage",
-    "name": "Scroll",
+    "name": "Scroll of Rage",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

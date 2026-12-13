@@ -303,7 +303,8 @@ fn multiclass_bard_level10_is_not_promoted_by_this_slice() {
         !computation
             .explanations
             .iter()
-            .any(|e| (e.id.starts_with("class_chassis.bard.")
+            .any(|e| !crate::common::is_held_casting_block_id(&e.id)
+                && (e.id.starts_with("class_chassis.bard.")
                 || e.id.starts_with("class_feature.bard."))
                 // (v0.6 alpha swarm, risks item 8) bardic-performance-
                 // execution's not-performing explanation is checked

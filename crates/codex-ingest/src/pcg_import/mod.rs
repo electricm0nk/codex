@@ -14,14 +14,20 @@ mod fixtures_tests;
 
 use std::path::Path;
 
-/// Reads `input`, converts it, and writes the import file to `out`.
+/// Reads `input`, converts it (a companion file onto its master), and writes the import file to `out`.
 pub fn run(input: &Path, out: &Path, data_root: &Path) -> Result<wire::ImportFile, String> {
     let bytes = std::fs::read(input).map_err(|err| format!("{}: {err}", input.display()))?;
     // PCGen on Windows writes the platform's encoding, so a stray byte is not a reason to refuse.
     let text = String::from_utf8_lossy(&bytes);
     let catalog = catalog::Catalog::load(data_root)?;
     let source_file = input.file_name().map_or_else(|| input.display().to_string(), |name| name.to_string_lossy().into_owned());
-    let file = map::convert(&text, &source_file, &catalog)?;
+    // A companion file imports onto the master its MASTER line names, read beside it; with that file
+    // absent it is converted alone, which refuses it by name.
+    let master = map::companion_master_file(&text).and_then(|name| Some((std::fs::read(input.with_file_name(&name)).ok()?, name)));
+    let file = match master {
+        Some((master, name)) => map::convert_onto_master(&String::from_utf8_lossy(&master), &name, &text, &source_file, &catalog)?,
+        None => map::convert(&text, &source_file, &catalog)?,
+    };
     let json = serde_json::to_string_pretty(&file).map_err(|err| err.to_string())?;
     std::fs::write(out, json).map_err(|err| format!("{}: {err}", out.display()))?;
     Ok(file)

@@ -166,7 +166,7 @@ desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::progression_
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::pcg_sidecar_a_failed_file_write_leaves_no_half_imported_character	168.776
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::pcg_sidecar_a_character_with_no_money_writes_no_money_file	181.794
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::pcg_sidecar_a_built_binary_saves_a_character_that_loads_with_its_bio_money_and_custom_records	190.583
-desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::weapon_copy_name_market_alias_reads_its_base_records_name	97.967
+desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::weapon_copy_name_market_record_prints_its_own_name_or_the_copys	97.967
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_attack_a_pale_green_prism_moves_melee_everywhere_it_is_read	72.708
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_attack_boots_of_striding_move_speed	73.428
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_item_applies_a_belt_to_the_score_and_what_it_drives_and_not_the_save_file	97.177
@@ -197,7 +197,7 @@ desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_e
 desktop	unittests src/main.rs [codex_desktop]	equipment_catalog::tests::filter_equipment_catalog_with_no_filter_fields_returns_the_full_catalog	117.946
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_an_override_tag_prints_on_what_it_let_in	78.304
 desktop	unittests src/main.rs [codex_desktop]	pf1_adapter::tests::armor_class_parts_sum_to_the_armor_class_for_every_seed_and_probe	138.086
-desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::per_copy_weapon_rows_one_per_kind_unchanged	119.319
+desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::per_copy_weapon_rows_every_copy_is_a_line	119.319
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_abilities_print_six_boxes_with_write_in_cells	115.853
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_bio_prints_the_bio_and_the_campaigns_description	110.706
 desktop	unittests src/main.rs [codex_desktop]	character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet	343.012
@@ -372,6 +372,10 @@ desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::pr
 desktop	unittests src/main.rs [codex_desktop]	abilities::tests::abilities_class_features_a_repeatable_talent_taken_twice_is_served_repeatable_and_prints_x2	65.632
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines	74.0
 desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack	20.6
+desktop	unittests src/main.rs [codex_desktop]	character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_reads_abilities_casting_senses_iterative_attacks_and_damage_reduction	74.73
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells	142.02
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point	38.6
 desktop	unittests src/main.rs [codex_desktop]	print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class	25.0
+desktop	unittests src/main.rs [codex_desktop]	character_custom::tests::custom_item_long_name_prints_whole_and_wrapped	66.91
+root	unittests src/lib.rs [codex]	rules_core::pilot_compute::feat_skill_bonus_sheet_rules::tests::worn_bracers_add_perception_three_once_for_every_census_class	653.67
+desktop	unittests src/main.rs [codex_desktop]	pcg_sample_dir_import::every_committed_character_imports_with_no_import_errors	2207.30

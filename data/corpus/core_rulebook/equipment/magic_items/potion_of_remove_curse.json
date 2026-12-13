@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Removes curses with a caster level check at +5",
     "key": "Potion of Remove Curse",
-    "name": "Potion",
+    "name": "Potion of Remove Curse",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

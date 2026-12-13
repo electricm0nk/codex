@@ -5,10 +5,16 @@
   "data": {
     "key": "Lance",
     "category": "arms_armor",
-    "name": "Lance (Base)",
+    "name": "Lance",
     "cost_gp": 10.0,
     "weight_lbs": null,
-    "description": "A lance deals double damage when used from the back of a charging mount. While mounted, you can wield a lance with one hand."
+    "description": "A lance deals double damage when used from the back of a charging mount. While mounted, you can wield a lance with one hand.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Lance (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

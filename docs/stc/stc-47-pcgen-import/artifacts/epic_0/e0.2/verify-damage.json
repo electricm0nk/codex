@@ -1,0 +1,22 @@
+{
+  "lens": "refute-damage",
+  "card": "E0.2",
+  "run": "A2",
+  "sha_read": {"origin/tranche-47": "b90d931ccca8757ef2c996784e54ed655d523e51", "origin/stc47/e0.2": "db021817fc18dbe5e79c8835249c8d708e6c283d", "merge_base": "3bdb823931fd204b0c7d9a82555ac66969533dd6"},
+  "refuted": false,
+  "points": [],
+  "checks_run": [
+    {"claim": "acceptance (D-27/D-28 form) passes", "cmd": "cd .worktrees/stc47-inst-b (HEAD db021817fc, clean) && eval \"$(scripts/fetch-pcgen-oracle.sh --check --quiet)\" && CODEX_SAMPLE_DIR=$HOME/workspace/outbox/codex/samples <lead acceptance>", "result": "exit 0, E0_2_OK; 'traits named: 25 (distinct), held: 20, missing: 5, files read: 93 of 93 (...; operator file not given)'; 'Ran 14 tests ... OK'; 'ok: 1373 units = 1373 inventory rows'; census glob expands to 1 file", "log": "logs/acceptance.log"},
+    {"claim": "only the card's 18 files move when merged into tranche-47", "cmd": "git merge-tree --write-tree origin/tranche-47 origin/stc47/e0.2; git diff --stat origin/tranche-47 <tree>", "result": "clean merge, 18 files, +1124 -1; outside package/retro/inventory only scripts/oracle_harness/trait_census.py and scripts/tests/test_trait_census.py; merged inventory 1373 rows = '1373 units.'"},
+    {"claim": "no twin surface, saved shape, data record, app/engine file, token file or NEVER-WRITE file touched; no existing test modified", "cmd": "git diff --name-only origin/tranche-47...origin/stc47/e0.2", "result": "none touched; inventory change is one appended row + count line"},
+    {"claim": "package-name guard", "cmd": "python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json", "result": "exit 0, PASS: no class rose above the baseline", "log": "logs/pkgguard.log"},
+    {"claim": "name scan on the card diff", "cmd": "git diff origin/tranche-47...origin/stc47/e0.2 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes", "result": "0 hits, rc 0"},
+    {"claim": "no sample trait name or sample file name in the card diff", "cmd": "python3 inline: named_traits over the 93 files, each spelling (except the public one) and each sample basename searched in the lowercased diff", "result": "0 trait-name leaks, 0 basename leaks"},
+    {"claim": "D-27: script holds no package name, no epic-breakdown read, no glob for the census/TSV", "cmd": "regex stc|tranche|epic-breakdown|docs/ over git show origin/stc47/e0.2:scripts/oracle_harness/trait_census.py", "result": "0 lines; --tsv and --book-census are argparse required=True"}
+  ],
+  "notes_not_points": [
+    "Receipt E0.2_cycle_receipt.md is stale against d4cc9b6a9c: says 13 tests (now 14) and that the census and package folder are found by sorted glob (removed by D-27). Neither makes the acceptance false nor damages another surface; the close/fold stage should refresh it.",
+    "ResourceWarning (unclosed files) in the script and test: cosmetic, no failure."
+  ],
+  "not_covered": "No cargo build run (read-only stage; card touches no Rust/TS). The census was run on the one local sample folder only; CODEX_OPERATOR_PCG unset (ruled optional by D-28). Full verify.sh not run."
+}

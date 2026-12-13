@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This spell causes instant diminution of a humanoid creature, halving its height, length, and width and dividing its weight by 8.",
     "key": "Wand of Reduce Person",
-    "name": "Wand",
+    "name": "Wand of Reduce Person",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "This spell causes an object to radiate darkness out to a 20-foot radius.",
     "key": "Wand of Darkness",
-    "name": "Wand",
+    "name": "Wand of Darkness",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,10 +5,16 @@
   "data": {
     "key": "Chain Shirt",
     "category": "arms_armor",
-    "name": "Chain Shirt (Base)",
+    "name": "Chain Shirt",
     "cost_gp": 100.0,
     "weight_lbs": null,
-    "description": "Covering the torso, this shirt is made up of thousands of interlocking metal rings."
+    "description": "Covering the torso, this shirt is made up of thousands of interlocking metal rings.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Chain Shirt (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

@@ -1,0 +1,1 @@
+{"var":"v351c573a3b3a374c","label":"Operative Quick Movement Bonus","declared_by":["core:ability:operative_class_feature_quick_movement"],"contributions":[{"rule_id":"core:ability:operative_exploit_improved_quick_movement","expr":{"Min":[{"Var":"v0f22332108c4a56a"},{"Const":20}]},"when":"Always"}],"provenance":{}}

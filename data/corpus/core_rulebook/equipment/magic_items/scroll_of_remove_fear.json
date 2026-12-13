@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Suppresses fear or gives +4 on saves against fear for one subject + one per four levels.",
     "key": "Scroll of Remove Fear",
-    "name": "Scroll",
+    "name": "Scroll of Remove Fear",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

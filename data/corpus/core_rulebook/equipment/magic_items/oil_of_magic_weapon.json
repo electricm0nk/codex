@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "Gives a weapon a +1 enhancement bonus on attack and damage rolls for 1 minute.",
     "key": "Oil of Magic Weapon",
-    "name": "Potion",
+    "name": "Oil of Magic Weapon",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

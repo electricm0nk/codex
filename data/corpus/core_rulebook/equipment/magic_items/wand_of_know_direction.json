@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "When you cast this spell, you instantly know the direction of north from your current position.",
     "key": "Wand of Know Direction",
-    "name": "Wand",
+    "name": "Wand of Know Direction",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

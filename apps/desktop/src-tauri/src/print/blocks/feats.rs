@@ -9,6 +9,10 @@ use crate::character_ledger::AdmittedKind;
 use crate::print::model::{Look, SheetBlock, SheetRow};
 
 const BUDGET_PREFIX: &str = "feats.budget.";
+/// A feat a held record grants (a worn item, a class level, the race): `<name>: granted by <source>;
+/// not a chosen feat`. It prints as a line of its own naming the source, never as a chosen feat.
+const GRANTED_PREFIX: &str = "feat.granted.";
+const NOT_CHOSEN: &str = "; not a chosen feat";
 
 /// `feat:power_attack` reads `Power Attack` (the converted record's label); a name saved bare
 /// (`Improved Two-Weapon Fighting`) reads as itself.
@@ -68,6 +72,10 @@ pub fn feats(sources: &SheetSources) -> SheetBlock {
                 .with_notes(words)
         })
         .collect();
+    rows.extend(loaded.explanations.iter().filter(|row| row.id.starts_with(GRANTED_PREFIX)).map(|row| {
+        let (name, source) = row.detail.split_once(": ").unwrap_or((&row.id[GRANTED_PREFIX.len()..], row.detail.as_str()));
+        SheetRow::new(name, Vec::<String>::new()).with_notes([source.strip_suffix(NOT_CHOSEN).unwrap_or(source).to_owned()]).derived(vec![derivation(row)])
+    }));
     if rows.is_empty() {
         rows.push(SheetRow::new("No feat is held.", Vec::<String>::new()));
     }

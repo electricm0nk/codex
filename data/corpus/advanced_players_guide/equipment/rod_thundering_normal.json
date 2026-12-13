@@ -5,7 +5,7 @@
     "cost_gp": 32500.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day that deafen affected creatures, as though using the Thundering Spell feat.",
     "key": "Rod (Thundering/Normal)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Thundering/Normal)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

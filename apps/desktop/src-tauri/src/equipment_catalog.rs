@@ -205,6 +205,7 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         BOOK_UPSI => "ultimate_psionics",
         BOOK_UC => "ultimate_combat",
         // The corpus-gap lane's rows carry books the compiled tables never did.
+        "AA2" => "adventurers_armory_2",
         "AG" => "adventurers_guide",
         "B2" => "bestiary_2",
         "B3" => "bestiary_3",
@@ -220,6 +221,7 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         "ISTEM" => "inner_sea_temples",
         "ISWG" => "inner_sea_world_guide",
         "MC" => "monster_codex",
+        "MTT" => "melee_tactics_toolbox",
         "MYTHIC" => "mythic_adventures",
         "OA" => "occult_adventures",
         "UW" => "ultimate_wilderness",
@@ -557,7 +559,7 @@ pub fn build_equipment_catalog() -> EquipmentCatalogResponse {
         .collect::<Vec<_>>();
 
     // The approved name for a record whose own name is an unfilled template; a `(Base)` row keeps its
-    // name, which `market_name` and `hidden_from_market` read.
+    // name, which `market_name` reads.
     for entry in &mut entries {
         if !entry.name.ends_with(" (Base)") {
             entry.name = codex::rules_core::display_name::display_name(&entry.key, &entry.name);
@@ -737,17 +739,24 @@ pub(crate) fn market_category_of(entry: &EquipmentCatalogEntryDto) -> Option<Mar
     })
 }
 
-/// A row the Market does not offer. A template (key `Longsword`, named `Longsword (Base)`, no
-/// price) has a priced twin on the shelf, keyed by that name; a `Codex-Named Unit` has no name a
-/// buyer could recognize. The name alone does not make a template: `Holy Avenger` is also named
-/// `Longsword (Base)`, and it is an item of its own.
+/// A row the Market does not offer. A template (key `Longsword`, no price) has a priced twin on
+/// the shelf, keyed `Longsword (Base)`; a `Codex-Named Unit` has no name a buyer could recognize.
+/// The name does not make a template: every row carries its own name, and `Holy Avenger`, cut
+/// from `Longsword (Base)`, is an item of its own.
 fn hidden_from_market(entry: &EquipmentCatalogEntryDto) -> bool {
     // A removal directive, not an item: no price any source can give.
     if entry.key.ends_with(".FORGET") {
         return true;
     }
-    let is_template = entry.cost_gp.is_none() && entry.name == format!("{} (Base)", entry.key);
-    is_template || entry.name.starts_with("Codex-Named Unit")
+    is_template(entry) || entry.name.starts_with("Codex-Named Unit")
+}
+
+/// A row with no price whose priced twin `<key> (Base)` the catalog holds.
+pub(crate) fn is_template(entry: &EquipmentCatalogEntryDto) -> bool {
+    // The catalog's keys, once: the Market asks this of every unpriced row on every listing.
+    static KEYS: std::sync::OnceLock<std::collections::HashSet<&'static str>> = std::sync::OnceLock::new();
+    let keys = KEYS.get_or_init(|| codex::rules_core::equipment_resolver::equipment_catalog_rows().iter().map(|row| row.key).collect());
+    entry.cost_gp.is_none() && keys.contains(format!("{} (Base)", entry.key).as_str())
 }
 
 /// The name a Market row shows. On a derived row the catalog's `name` is its base (`Arrows (20)`
@@ -1132,7 +1141,8 @@ mod tests {
         println!("described by book: {by_book:?}");
         assert_eq!(
             entries.len(),
-            8119,
+            // 8119 + 349 gap rows of the two Player Companion books (258 + 91).
+            8468,
             "the equipment catalog's served-row count moved; re-derive the floor below before \
              changing it"
         );
@@ -1495,7 +1505,13 @@ mod tests {
             ("ARG", 205),
             ("PU", 42),
             ("UI", 48),
-            ("UE", 586),
+            // 586 -> 565 (and `ISG` 139 -> 136): the regeneration that gives each item spell its
+            // own line (5ad16d6c2b) moved 24 records' only `Special` words (a use frequency
+            // such as "At will") from the item record to its `#spellN` line, so the item record
+            // states no description of its own. 565 -> 587 (and `ISG` 136 -> 138): a record that
+            // states no words of its own is now served its `#spell` lines' words, each named by its
+            // spell (`converted_prose::record_description`, ba0a533aed).
+            ("UE", 587),
             // 24 of UM's 26 (both Scrollmaster Gear ArmsArmor rows carry no
             // description; all 24 General spellbooks do).
             ("UM", 24),
@@ -1540,7 +1556,7 @@ mod tests {
             // contributes 1 more (3 -> 4). `MYTHIC`'s and `ISC`'s newly-
             // included rows state no descriptive or special-property text of their own, so
             // their description counts are unchanged.
-            ("ISG", 139),
+            ("ISG", 138),
             ("MYTHIC", 116),
             ("ISC", 7),
             ("ISI", 12),
@@ -1572,6 +1588,9 @@ mod tests {
             // None`), re-derived directly against the regenerated
             // `equipment_gap_tables.rs`.
             ("BB", 15),
+            // The two newest player companion books (1766d2d0c5), gap-lane rows.
+            ("AA2", 193),
+            ("MTT", 63),
         ];
         // Re-derived fresh this cycle (`sd32-desktop-count-resweep`) as the
         // real, measured total -- not the old 4719 plus a hand-adjusted
@@ -1613,7 +1632,10 @@ mod tests {
         // `left`).
         assert_eq!(
             response.entries.iter().filter(|e| e.description.is_some()).count(),
-            5414
+            // 5414 -> 5646: `UE` -21 and `ISG` -3 (the item spell lines), plus the two newest
+            // books' rows pinned above (193 + 63): 5414 - 24 + 256. 5646 -> 5670: `UE` +22 and
+            // `ISG` +2, the records served their `#spell` lines' words (pinned above).
+            5670
         );
     }
 
@@ -1778,6 +1800,11 @@ mod tests {
         // directly against the regenerated `equipment_gap_tables.rs`
         // (`grep -c 'book: "BB"'`).
         assert_eq!(count_by_book(&response, "BB"), 19);
+        // The two Player Companion books added through the one book table, one row per row of
+        // their generated gap tables (`tests/corpus_catalogs/equipment_gap_tables.rs`
+        // `EXPECTED_PER_BOOK`).
+        assert_eq!(count_by_book(&response, "AA2"), 258);
+        assert_eq!(count_by_book(&response, "MTT"), 91);
 
         // Pinned as a total as well as per book so that a book silently
         // dropping out of the chain cannot be masked by another book
@@ -1799,8 +1826,9 @@ mod tests {
         // ingestion, `decisions.md §27b` -- a pinned-count staleness
         // regression, not a logic regression: this workspace is a
         // SEPARATE cargo build from the root-level sweep that ingested
-        // `beginner_box`, so nothing here re-ran until now).
-        assert_eq!(response.entries.len(), 8119);
+        // `beginner_box`, so nothing here re-ran until now) -> 8468 (+349,
+        // `AA2` 258 + `MTT` 91 above).
+        assert_eq!(response.entries.len(), 8468);
     }
 
     #[test]
@@ -2314,7 +2342,9 @@ mod tests {
         // SD-32 desktop count re-sweep: 1095 -> 1097 (+2, `BB`'s 2
         // `ArmsArmor` rows -- `beginner_box` ingestion, `decisions.md
         // §27b`).
-        assert_eq!(response.entries.len(), 1097);
+        // 1097 -> 1180 (+83): the two Player Companion books' `ArmsArmor` gap rows
+        // (adventurers_armory_2 42 + melee_tactics_toolbox 41, their `_GAP_ROWS.json` categories).
+        assert_eq!(response.entries.len(), 1180);
         for entry in &response.entries {
             assert_eq!(entry.category, "ArmsArmor");
         }

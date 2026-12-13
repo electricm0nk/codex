@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "Weapon gains +1 bonus/four levels (max +5).",
     "key": "Scroll of Magic Weapon (Greater) (Divine)",
-    "name": "Scroll",
+    "name": "Scroll of Greater Magic Weapon (Divine)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

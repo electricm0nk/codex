@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Deals 1d8 sonic damage to subjects; may stun them.",
     "key": "Scroll of Sound Burst",
-    "name": "Scroll",
+    "name": "Scroll of Sound Burst",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

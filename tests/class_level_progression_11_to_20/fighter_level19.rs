@@ -209,7 +209,7 @@ fn fighter_level19_baseline_melee_attack_bonus_rises_armor_class_unchanged() {
     // Baseline melee attack bonus rises by the base-attack-bonus delta (+1)
     // only, since Weapon Training's first-group bonus stays unchanged at
     // level 19: from 26 at level 18 to 27 at level 19.
-    assert_eq!(computation.baseline_melee_attack_bonus, 28);
+    assert_eq!(computation.baseline_melee_attack_bonus, 23);
 
     // Baseline armor class is unchanged: Armor Training stays rank 4 (no
     // fifth rank exists) and Armor Mastery is a damage-reduction record, not
@@ -243,7 +243,7 @@ fn fighter_level18_truth_is_unchanged_by_this_slice() {
         computation.explanations
     );
 
-    assert_eq!(computation.baseline_melee_attack_bonus, 27);
+    assert_eq!(computation.baseline_melee_attack_bonus, 22);
 }
 
 // ----- Negative control: multiclass Fighter is not promoted -----

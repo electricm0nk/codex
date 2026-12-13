@@ -7019,7 +7019,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Oil [NAME]",
+        "name": "Oil (Of Silence)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {

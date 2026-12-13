@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-11T22:20:42Z",
+  "data": {
+    "key": "Masterpiece (Battle Song of the People's Revolt)",
+    "school": null,
+    "level": 2,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_spells.lst",
+    "sha256": "6b7a70b715e3baa2291b02d8403a731b0c8b8ee4413b56e04fb0f5b98a23e9de",
+    "line": 28,
+    "record_key": "Masterpiece (Battle Song of the People's Revolt)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

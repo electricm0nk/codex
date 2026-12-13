@@ -5,7 +5,7 @@
     "cost_gp": 5000.0,
     "description": "As restoration, plus restores all levels and ability scores.",
     "key": "Scroll of Restoration (Greater)",
-    "name": "Scroll",
+    "name": "Scroll of Greater Restoration",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

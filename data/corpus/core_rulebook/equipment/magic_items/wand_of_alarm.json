@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Alarm creates a subtle ward on an area you select.",
     "key": "Wand of Alarm",
-    "name": "Wand",
+    "name": "Wand of Alarm",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

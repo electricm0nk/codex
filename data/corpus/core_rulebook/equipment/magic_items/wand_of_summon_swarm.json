@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "You summon a swarm of bats, rats, or spiders (your choice), which attacks all other creatures within its area.",
     "key": "Wand of Summon Swarm",
-    "name": "Wand",
+    "name": "Wand of Summon Swarm",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

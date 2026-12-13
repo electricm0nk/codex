@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Makes subject blinded or deafened.",
     "key": "Scroll of Blindness/Deafness (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Blindness/Deafness (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

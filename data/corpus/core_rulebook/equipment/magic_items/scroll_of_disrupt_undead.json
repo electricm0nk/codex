@@ -5,7 +5,7 @@
     "cost_gp": 12.5,
     "description": "Deals 1d6 damage to one undead.",
     "key": "Scroll of Disrupt Undead",
-    "name": "Scroll",
+    "name": "Scroll of Disrupt Undead",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

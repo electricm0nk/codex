@@ -5,7 +5,7 @@
     "cost_gp": 2275.0,
     "description": "Reflect 1d4+6 spell levels back at caster.",
     "key": "Scroll of Spell Turning",
-    "name": "Scroll",
+    "name": "Scroll of Spell Turning",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

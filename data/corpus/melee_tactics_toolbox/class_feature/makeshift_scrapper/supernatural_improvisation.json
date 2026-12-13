@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Makeshift Scrapper ~ Supernatural Improvisation",
+    "name": "Supernatural Improvisation",
+    "class": "Rogue",
+    "description": "As a swift action, a makeshift scrapper can alter a single improvised weapon to either grant it a +%1 enhancement bonus on attack rolls and damage rolls or use it to gain a +%1 shield bonus to her AC. The makeshift scrapper can use this ability for %2 rounds per day. These rounds need not be consecutive, and the makeshift scrapper can change the enhancement each time she activates the ability.|min(5,floor((RogueLVL+1)/4))|RogueLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Makeshift Scrapper ~ Supernatural Improvisation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Feature.ArchetypeAbility.SpecialQuality.Supernatural.RogueTrapSense"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, a makeshift scrapper can alter a single improvised weapon to either grant it a +%1 enhancement bonus on attack rolls and damage rolls or use it to gain a +%1 shield bonus to her AC. The makeshift scrapper can use this ability for %2 rounds per day. These rounds need not be consecutive, and the makeshift scrapper can change the enhancement each time she activates the ability.|min(5,floor((RogueLVL+1)/4))|RogueLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 55,
+    "record_key": "Makeshift Scrapper ~ Supernatural Improvisation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

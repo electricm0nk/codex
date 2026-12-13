@@ -255,16 +255,16 @@ WEAPON.0.ATTACK.COUNT=2
 WEAPON.0.ATTACK.0=+6
 WEAPON.0.ATTACK.1=+1
 WEAPON.1.NAME=*+3 scimitar
-WEAPON.1.TOTALHIT=N/A
-WEAPON.1.DAMAGE=N/A
+WEAPON.1.TOTALHIT=+15/+10
+WEAPON.1.DAMAGE=1d4+4
 WEAPON.1.CRIT=18-20
 WEAPON.1.MULT=2
 WEAPON.1.CATEGORY=Martial-Melee
 WEAPON.1.RANGE=0 ft.
-WEAPON.1.BASEDAMAGE=N/A
+WEAPON.1.BASEDAMAGE=1d4
 WEAPON.1.ATTACK.COUNT=2
-WEAPON.1.ATTACK.0=N
-WEAPON.1.ATTACK.1=A
+WEAPON.1.ATTACK.0=+15
+WEAPON.1.ATTACK.1=+10
 FIREARM.COUNT=0
 MAXDEX=+3
 SPELLFAILURE=40
@@ -279,7 +279,7 @@ SHIELD.0.NAME=*+2 darkwood heavy wooden shield
 SHIELD.0.TOTALAC=+4
 SHIELD.0.ACCHECK=+0
 SHIELD.0.SPELLFAIL=15
-TOTAL.WEIGHT=59.06 lbs.
+TOTAL.WEIGHT=57.06 lbs.
 TOTAL.LOAD=Medium
 WEIGHT.LIGHT=32
 WEIGHT.MEDIUM=65
@@ -1579,34 +1579,34 @@ SPELLMEM.0.2.0.3.TIMES=1
 SPELLMEM.0.2.0.3.TIMEUNIT=Day
 SPELLMEM.0.2.0.3.CASTERLEVEL=14
 SPELLMEM.0.2.0.3.DC=
-SPELLBOOK.3.NAME=Helm of Telepathy
-SPELLMEM.0.3.0.0.NAME=Detect Thoughts
-SPELLMEM.0.3.0.0.TIMES=At Will
+SPELLBOOK.3.NAME=Magic Item
+SPELLMEM.0.3.0.0.NAME=Bless
+SPELLMEM.0.3.0.0.TIMES=1
 SPELLMEM.0.3.0.0.TIMEUNIT=Day
-SPELLMEM.0.3.0.0.CASTERLEVEL=5
-SPELLMEM.0.3.0.0.DC=10
-SPELLBOOK.4.NAME=Ring of Freedom of Movement
-SPELLMEM.0.4.0.0.NAME=Freedom of Movement
+SPELLMEM.0.3.0.0.CASTERLEVEL=1
+SPELLMEM.0.3.0.0.DC=
+SPELLMEM.0.3.0.1.NAME=Fly
+SPELLMEM.0.3.0.1.TIMES=3
+SPELLMEM.0.3.0.1.TIMEUNIT=Day
+SPELLMEM.0.3.0.1.CASTERLEVEL=8
+SPELLMEM.0.3.0.1.DC=10
+SPELLMEM.0.3.0.2.NAME=Sanctuary
+SPELLMEM.0.3.0.2.TIMES=1
+SPELLMEM.0.3.0.2.TIMEUNIT=Day
+SPELLMEM.0.3.0.2.CASTERLEVEL=1
+SPELLMEM.0.3.0.2.DC=11
+SPELLBOOK.4.NAME=Helm of Telepathy
+SPELLMEM.0.4.0.0.NAME=Detect Thoughts
 SPELLMEM.0.4.0.0.TIMES=At Will
 SPELLMEM.0.4.0.0.TIMEUNIT=Day
-SPELLMEM.0.4.0.0.CASTERLEVEL=7
+SPELLMEM.0.4.0.0.CASTERLEVEL=5
 SPELLMEM.0.4.0.0.DC=10
-SPELLBOOK.5.NAME=Magic Item
-SPELLMEM.0.5.0.0.NAME=Bless
-SPELLMEM.0.5.0.0.TIMES=1
+SPELLBOOK.5.NAME=Ring of Freedom of Movement
+SPELLMEM.0.5.0.0.NAME=Freedom of Movement
+SPELLMEM.0.5.0.0.TIMES=At Will
 SPELLMEM.0.5.0.0.TIMEUNIT=Day
-SPELLMEM.0.5.0.0.CASTERLEVEL=1
-SPELLMEM.0.5.0.0.DC=
-SPELLMEM.0.5.0.1.NAME=Fly
-SPELLMEM.0.5.0.1.TIMES=3
-SPELLMEM.0.5.0.1.TIMEUNIT=Day
-SPELLMEM.0.5.0.1.CASTERLEVEL=8
-SPELLMEM.0.5.0.1.DC=10
-SPELLMEM.0.5.0.2.NAME=Sanctuary
-SPELLMEM.0.5.0.2.TIMES=1
-SPELLMEM.0.5.0.2.TIMEUNIT=Day
-SPELLMEM.0.5.0.2.CASTERLEVEL=1
-SPELLMEM.0.5.0.2.DC=11
+SPELLMEM.0.5.0.0.CASTERLEVEL=7
+SPELLMEM.0.5.0.0.DC=10
 SA.COUNT=21
 SA.0.NAME=A Thousand Faces
 SA.1.NAME=Defensive Training
@@ -1656,7 +1656,7 @@ pcg.gear.10=Ring of Protection +3|long=Ring of Protection +3|qty=1|location=Equi
 pcg.gear.11=Ring of Freedom of Movement|long=Ring of Freedom of Movement|qty=1|location=Equipped|wt=0
 pcg.gear.12=Cloak of Resistance +5|long=Cloak of Resistance +5|qty=1|location=Equipped|wt=1
 pcg.gear.13=Bracers of Falcon's Aim|long=Bracers of Falcon's Aim|qty=1|location=Equipped|wt=1
-pcg.gear.14=+3 scimitar|long=+3 scimitar|qty=1|location=Equipped|wt=4
+pcg.gear.14=+3 scimitar|long=+3 scimitar|qty=1|location=Equipped|wt=2
 pcg.gear.15=Wand of Cure Moderate Wounds|long=Wand of Cure Moderate Wounds|qty=1|location=Carried|wt=0.06
 pcg.gear.16=Handy Haversack|long=Handy Haversack|qty=1|location=Equipped|wt=5
 pcg.gear.17=Holly and Mistletoe|long=Holly and Mistletoe|qty=1|location=Handy Haversack|wt=0

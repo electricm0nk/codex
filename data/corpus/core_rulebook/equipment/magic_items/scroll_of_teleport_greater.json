@@ -5,7 +5,7 @@
     "cost_gp": 2275.0,
     "description": "As teleport, but no range limit and no off-target arrival.",
     "key": "Scroll of Teleport (Greater)",
-    "name": "Scroll",
+    "name": "Scroll of Greater Teleport",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

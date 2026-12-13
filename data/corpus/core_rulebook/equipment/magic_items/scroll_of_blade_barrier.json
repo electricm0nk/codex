@@ -5,7 +5,7 @@
     "cost_gp": 1650.0,
     "description": "Wall of blades deals 1d6/level damage.",
     "key": "Scroll of Blade Barrier",
-    "name": "Scroll",
+    "name": "Scroll of Blade Barrier",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

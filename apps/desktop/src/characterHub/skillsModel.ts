@@ -67,6 +67,40 @@ export function skillIdFor(skillName: string): string {
   return `skill:${normalized}`;
 }
 
+/** The three skills that are one skill per specialty (`Perform (Dance)`), each its own ranks. */
+export const SPECIALTY_FAMILIES: ReadonlyArray<string> = ['Craft', 'Perform', 'Profession'];
+
+/**
+ * A specialty's name from its wire id (`skill:perform_keyboard_instruments` -> `Perform (Keyboard
+ * Instruments)`), the inverse of {@link skillIdFor}; `null` for an id that is no specialty.
+ */
+export function specialtySkillName(skillId: string): string | null {
+  const match = /^skill:(craft|perform|profession)_([a-z0-9_]+)$/.exec(skillId);
+  if (!match) {
+    return null;
+  }
+  const title = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+  return `${title(match[1])} (${match[2].split('_').filter(Boolean).map(title).join(' ')})`;
+}
+
+/**
+ * The Skills rows for an allocation: every `SKILLS` row, and after each family row (`Perform`) a row
+ * for each of its specialties the allocation holds, in name order, keyed by the family's ability.
+ */
+export function skillRows(allocation: Record<string, number>): Array<{ name: string; ability: keyof AbilityScoresDto; specialtyOf?: string }> {
+  const rows: Array<{ name: string; ability: keyof AbilityScoresDto; specialtyOf?: string }> = [];
+  for (const skill of SKILLS) {
+    rows.push(skill);
+    if (SPECIALTY_FAMILIES.includes(skill.name)) {
+      const held = Object.keys(allocation)
+        .filter((name) => name.startsWith(`${skill.name} (`))
+        .sort();
+      rows.push(...held.map((name) => ({ name, ability: skill.ability, specialtyOf: skill.name })));
+    }
+  }
+  return rows;
+}
+
 /**
  * Whether the served class-skill answer grants `skillName` (a `SKILLS` display name): named
  * directly by its package id (`skillIdFor` without the `skill:` prefix), or a member of a granted
@@ -204,14 +238,15 @@ export function skillPointsSpent(allocation: Record<string, number>): number {
 
 /**
  * The persisted `chosen.skill_allocations` (`LoadSavedCharacterResponse.skillAllocations`) keyed
- * by panel row name (`skill:knowledge_arcana` -> `Knowledge (Arcana)`). An id with no panel row
+ * by panel row name (`skill:knowledge_arcana` -> `Knowledge (Arcana)`, a specialty
+ * `skill:perform_dance` -> `Perform (Dance)`). Any other id with no panel row
  * keeps its wire id as the key, so it is still counted and written back unchanged.
  */
 export function allocationFromPersisted(entries: ReadonlyArray<{ skillId: string; ranks: number }>): Record<string, number> {
   const nameById = new Map(SKILLS.map((skill) => [skillIdFor(skill.name), skill.name]));
   const allocation: Record<string, number> = {};
   for (const entry of entries) {
-    const key = nameById.get(entry.skillId) ?? entry.skillId;
+    const key = nameById.get(entry.skillId) ?? specialtySkillName(entry.skillId) ?? entry.skillId;
     allocation[key] = (allocation[key] ?? 0) + entry.ranks;
   }
   return allocation;

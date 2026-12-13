@@ -5,7 +5,7 @@
     "cost_gp": 1100.0,
     "description": "Grants electricity resistance 30 for 110 minutes.",
     "key": "Potion of Resist Energy 30 (Electricity)",
-    "name": "Potion",
+    "name": "Potion of Resist Electricity (CL 11th)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

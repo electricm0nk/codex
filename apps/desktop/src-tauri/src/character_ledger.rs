@@ -305,11 +305,6 @@ fn ranks_each_level(bases: &[PilotBaseChassisComputation]) -> Vec<i64> {
         .collect()
 }
 
-/// The spell level a selection is learned at. An Oracle draws on the Cleric's list.
-fn spell_level_for_class(class_id: &str, spell_id: &str) -> Option<u8> {
-    class_spell_level(class_id, spell_id).or_else(|| if class_id == "class:oracle" { class_spell_level("class:cleric", spell_id) } else { None })
-}
-
 /// `<head>.spell_level_<n>[_and_higher]` or the alchemist's `extract_level_<n>`.
 fn row_spell_level(id: &str) -> Option<(&str, u8)> {
     let (head, tail) = id.rsplit_once('.')?;
@@ -382,7 +377,7 @@ impl SpellSlots {
     /// The earliest level with a slot for this spell. A spell its class has no list level for, and
     /// one its class never reaches, has no level.
     fn place(&mut self, class_id: &str, spell_id: &str) -> Option<u8> {
-        let spell_level = spell_level_for_class(class_id, spell_id)?;
+        let spell_level = class_spell_level(class_id, spell_id)?;
         let key = (class_id.to_owned(), spell_level);
         let at = (0..self.levels.len()).find(|level| self.levels[*level].can_cast.contains(&key) && self.fits(class_id, spell_level, *level))?;
         self.placed.push((class_id.to_owned(), spell_level, at));
@@ -589,7 +584,7 @@ pub(crate) fn spellbook_add_refusal_at_root(root: &Path, input: &CharacterInput,
     let known_of_class = |spell: &&codex::rules_core::character_input::SpellSelection| {
         spell.source_class_id == class_id && spell.acquisition_mode == codex::rules_core::character_input::AcquisitionMode::Known
     };
-    let Some(spell_level) = spell_level_for_class(class_id, spell_id) else { return Ok(None) };
+    let Some(spell_level) = class_spell_level(class_id, spell_id) else { return Ok(None) };
     if input.chosen.spells_selected.iter().filter(known_of_class).any(|spell| spell.spell_id.eq_ignore_ascii_case(spell_id)) {
         return Ok(None);
     }
@@ -615,7 +610,7 @@ pub(crate) fn spellbook_add_refusal_at_root(root: &Path, input: &CharacterInput,
     let mut seen = BTreeSet::new();
     for spell in input.chosen.spells_selected.iter().filter(known_of_class) {
         if seen.insert(spell.spell_id.to_ascii_lowercase()) && !copied.iter().any(|id| id.eq_ignore_ascii_case(&spell.spell_id)) {
-            added.extend(spell_level_for_class(class_id, &spell.spell_id));
+            added.extend(class_spell_level(class_id, &spell.spell_id));
         }
     }
     let bounds: Vec<u8> = if spell_level == 0 { vec![0] } else { (1..=spell_level).collect() };
@@ -888,7 +883,7 @@ pub(crate) fn list_progression_ledger_at_root(root: &Path) -> Result<Progression
         match (row.kind, row.target.as_deref()) {
             (LedgerKind::SkillRank, _) => ranks_placed += 1,
             (LedgerKind::Spell, Some(class)) => {
-                if let Some(spell_level) = spell_level_for_class(class, &row.id) {
+                if let Some(spell_level) = class_spell_level(class, &row.id) {
                     *spells_placed.entry((class.to_owned(), spell_level)).or_default() += 1;
                 }
             }
@@ -976,16 +971,27 @@ mod tests {
     #[test]
     fn ledger_migration_every_class_with_a_spell_list_can_place_a_spell() {
         let fixture = load_sweep_fixture().expect("census fixture");
-        let classes: Vec<&str> = classes_with_spell_lists().into_iter().chain(["class:oracle"]).collect();
-        assert_eq!(classes.len(), 28, "the 27 lists and the Oracle, on the Cleric's: {classes:?}");
+        let classes: Vec<&str> = classes_with_spell_lists();
+        assert!(classes.contains(&"class:oracle"), "the Oracle has a list of its own: {classes:?}");
+        assert_eq!(classes.len(), 36, "the classes with a list: {classes:?}");
+        let mut silent = Vec::new();
         for class_id in classes {
             let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
             let at_levels = [input_for(&fixture, slug, 10), input_for(&fixture, slug, 20)];
             let bases: Vec<_> = at_levels.iter().map(compute_pilot_base_chassis).collect();
             let slots = SpellSlots::of(&at_levels, &bases);
-            let can_cast = |spell_level: u8| slots.levels[1].can_cast.contains(&(class_id.to_owned(), spell_level));
-            assert!(can_cast(1), "{class_id} states no 1st-level casting at 20: {:?}", slots.levels[1].can_cast);
+            if !slots.levels[1].can_cast.contains(&(class_id.to_owned(), 1)) {
+                silent.push(class_id);
+            }
         }
+        // Three classes got a list in STC-47 E4.1 (decisions D-14 Q3: the lists are that card's, the
+        // casting chassis is not): a monster class and two prestige classes whose spells-per-day rows
+        // are not built yet, so the slots read nothing for them. A discovered card builds them.
+        assert_eq!(
+            silent,
+            vec!["class:couatl_outsider", "class:daughter_of_urgathoa", "class:red_mantis_assassin"],
+            "classes that state no 1st-level casting at 20"
+        );
     }
 
     /// The Spells tab reads each spellbook spell's way in from the level history it already serves.

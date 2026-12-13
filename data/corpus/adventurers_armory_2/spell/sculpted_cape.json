@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:20:42Z",
+  "data": {
+    "key": "Sculpted Cape",
+    "school": "Transmutation",
+    "level": 1,
+    "description": "Your cape, cloak, or shawl stiffens and maintains its shape even if removed. A sculpted cape has hardness 2 and %1 hit points, and it can support %1 pounds of weight. An unworn sculpted cape can provide cover."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_spells.lst",
+    "sha256": "a90f2f64bba10117737ae4f00d61729519ea295761ac4fd24b30174cd74a1965",
+    "line": 15,
+    "record_key": "Sculpted Cape"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

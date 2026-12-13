@@ -1,0 +1,39 @@
+traits named: 25 (distinct), held: 20, missing: 5, files read: 93 of 93 (93 listed before the real-path dedupe; operator file not given)
+shapes: {'key': 37, 'positional': 0, 'unnamed': 0, 'placeholder': 4}; held by folded match only: 0; held by the name inside a record KEY only: 1; held records under a redacted name (never matched): 131
+/home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-b/scripts/oracle_harness/trait_census.py:155: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpdwgf72qu/data/corpus/bk/trait_generic/r.json' mode='r' encoding='utf-8'>
+  data = json.load(open(f, encoding="utf-8")).get("data", {})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-b/scripts/oracle_harness/trait_census.py:164: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpdwgf72qu/data/sheet_rules/bk/trait/t.json' mode='r' encoding='utf-8'>
+  for rec in json.load(open(f, encoding="utf-8")):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-b/scripts/oracle_harness/trait_census.py:179: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpdwgf72qu/pcgen/pathfinder/paizo/adventure_path/ap/g/t.lst' mode='r' encoding='utf-8'>
+  for line in open(f, encoding="utf-8", errors="replace"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-b/scripts/oracle_harness/trait_census.py:179: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpdwgf72qu/pcgen/pathfinder/paizo/roleplaying_game/bk/t.lst' mode='r' encoding='utf-8'>
+  for line in open(f, encoding="utf-8", errors="replace"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-b/scripts/oracle_harness/trait_census.py:140: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpdwgf72qu/samples/deep/two.pcg' mode='r' encoding='utf-8'>
+  text = open(f, encoding="utf-8", errors="replace").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-b/scripts/tests/test_trait_census.py:78: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpr8dkenwp/out.tsv' mode='r' encoding='UTF-8'>
+  rows = [r.split("\t") for r in open(os.path.join(tmp, "out.tsv")).read().splitlines()[1:]]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-b/scripts/tests/test_trait_census.py:65: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpfd45cyuo/out.tsv' mode='r' encoding='UTF-8'>
+  rows = open(os.path.join(tmp, "out.tsv")).read().splitlines()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-b/scripts/tests/test_trait_census.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp8fjxipbo/out.tsv' mode='r' encoding='UTF-8'>
+  rows = [r.split("\t") for r in open(os.path.join(tmp, "out.tsv")).read().splitlines()[1:]]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-b/scripts/tests/test_trait_census.py:131: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmptnyejvba/out.tsv' mode='r' encoding='UTF-8'>
+  rows = [r.split("\t") for r in open(os.path.join(tmp, "out.tsv")).read().splitlines()[1:]]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/workspace/repos/codex/.worktrees/stc47-inst-b/scripts/tests/test_trait_census.py:137: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmptnyejvba/out.tsv' mode='r' encoding='UTF-8'>
+  rows = [r.split("\t") for r in open(os.path.join(tmp, "out.tsv")).read().splitlines()[1:]]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....
+----------------------------------------------------------------------
+Ran 14 tests in 0.184s
+
+OK
+ok: 1373 units = 1373 inventory rows
+E0_2_OK

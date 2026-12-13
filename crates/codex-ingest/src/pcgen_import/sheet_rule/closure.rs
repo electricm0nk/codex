@@ -26,26 +26,9 @@ use crate::pcgen_import::system_books;
 /// `PCGEN_CORPUS_ROOT`, per game system (SD-37 E1.3). Pathfinder 1e: every core PF1 book lives
 /// under `pathfinder/paizo/roleplaying_game`. A system registers exactly one subtree; one with
 /// none registered is refused by [`PinnedTree::load_for`] (Starfinder's include structure is
-/// registered by the card that converts it).
+/// registered by the card that converts it). Which books are read is the one table,
+/// [`system_books::BOOK_DIRS`]; a child of this subtree that is not a row is not read.
 pub const BOOKS_RELATIVE: BookRegistry<&str> = BookRegistry::pathfinder_only(&["pathfinder/paizo/roleplaying_game"]);
-
-/// Books outside a system's [`BOOKS_RELATIVE`] subtree that the corpus ships, per game system.
-/// Pathfinder 1e: the books outside `roleplaying_game/` (mirrors `v06_work_inventory`).
-pub const EXTRA_BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
-    "pathfinder/dreamscarred_press/ultimate_psionics",
-    "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1",
-    "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2",
-    "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
-    "pathfinder/paizo/campaign_setting/inner_sea_combat",
-    "pathfinder/paizo/campaign_setting/inner_sea_faiths",
-    "pathfinder/paizo/campaign_setting/inner_sea_gods",
-    "pathfinder/paizo/campaign_setting/inner_sea_magic",
-    "pathfinder/paizo/campaign_setting/inner_sea_races",
-    "pathfinder/paizo/campaign_setting/inner_sea_temples",
-    "pathfinder/paizo/campaign_setting/inner_sea_taverns",
-    "pathfinder/paizo/campaign_setting/inner_sea_bestiary",
-    "pathfinder/paizo/campaign_setting/inner_sea_intrigue",
-]);
 
 /// Resolve the pinned corpus root: `$PCGEN_CORPUS_ROOT`, else `$HOME/workspace/repos/pcgen/data`.
 pub fn corpus_root() -> PathBuf {
@@ -451,16 +434,11 @@ impl PinnedTree {
                 books_dir.display()
             ));
         }
-        let mut book_paths: BTreeMap<String, PathBuf> = std::fs::read_dir(&books_dir)
-            .map_err(|e| e.to_string())?
-            .flatten()
-            .filter(|e| e.path().is_dir())
-            .map(|e| (e.file_name().to_string_lossy().into_owned(), e.path()))
-            .collect();
-        for extra in EXTRA_BOOK_DIRS.books(system) {
-            let path = root.join(extra);
+        let mut book_paths: BTreeMap<String, PathBuf> = BTreeMap::new();
+        for dir in system_books::BOOK_DIRS.books(system) {
+            let path = root.join(dir);
             if !path.is_dir() {
-                return Err(format!("extra book directory not found at {}", path.display()));
+                return Err(format!("book directory not found at {} (system_books::BOOK_DIRS)", path.display()));
             }
             let id = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
             book_paths.insert(id, path);
@@ -540,7 +518,7 @@ impl PinnedTree {
         tree
     }
 
-    fn build_indexes(&mut self) {
+    pub(super) fn build_indexes(&mut self) {
         let mut mod_index: BTreeMap<(FileFamily, String, String), Vec<RowRef>> = BTreeMap::new();
         let mut base_index: BTreeMap<(FileFamily, String), RowRef> = BTreeMap::new();
         let mut keyed_index: BTreeMap<(FileFamily, String, String), RowRef> = BTreeMap::new();
@@ -727,7 +705,7 @@ impl PinnedTree {
                                 // Inner Sea Gods' `Winter Witch` row's `BONUS:VAR|WinterWitchLVL|
                                 // EvangelistLVL-1` declares a name no OTHER row in the pinned tree
                                 // ever claims (the Reign of Winter book that would is an Adventure
-                                // Path, outside `BOOKS_RELATIVE`/`EXTRA_BOOK_DIRS`), so excluding it
+                                // Path, outside `system_books::BOOK_DIRS`), so excluding it
                                 // left `WinterWitchLVL` DEFINEd nowhere -- `resolve_variable`
                                 // (`ctx.rs`) reads that as C1(c), undefined, and flattened
                                 // `winter_witch#bonus1`'s caster level to a constant. The correct,
@@ -981,9 +959,19 @@ impl PinnedTree {
         // record with no list, so its bonuses, grants and prose stay.
         let base_tokens = tokenize_row(&base_row_text).1;
         let omits_a_base_key = |t: &[(String, String)]| base_tokens.iter().any(|(key, _)| !t.iter().any(|(k, _)| k == key));
-        let own_tokens = match shipped_tokens {
-            Some(t) if !t.is_empty() && !omits_a_base_key(t) => copy_own_tokens_last(t, &base_row_text, &base_identity),
-            _ => base_tokens.clone(),
+        let shipped_list = shipped_tokens.filter(|t| !t.is_empty() && !omits_a_base_key(t));
+        let own_tokens = match shipped_list {
+            Some(t) => copy_own_tokens_last(t, &base_row_text, &base_identity),
+            None => base_tokens.clone(),
+        };
+        // The ingest folds a record's own-book `.MOD` row into its shipped list: that row is
+        // already read once, as the record's own tokens, when the list holds each of its tokens
+        // as many times over as the base row and the `.MOD` row state it together.
+        let count = |list: &[(String, String)], tok: &(String, String)| list.iter().filter(|t| *t == tok).count();
+        let already_folded = |mod_tokens: &[(String, String)]| {
+            shipped_list.is_some_and(|shipped| {
+                !mod_tokens.is_empty() && mod_tokens.iter().all(|tok| count(shipped, tok) >= count(&base_tokens, tok) + count(mod_tokens, tok))
+            })
         };
         if let Some(r) = base_ref {
             out.own_rows.insert(r);
@@ -1050,7 +1038,10 @@ impl PinnedTree {
             other => other,
         };
         for r in self.mods_for(mod_family, &cat_u, &key_u) {
-            let (_, tokens) = tokenize_row(self.row_text(*r));
+            let (_, mut tokens) = tokenize_row(self.row_text(*r));
+            if already_folded(&tokens) {
+                tokens.clear(); // still cited; its tokens are the record's own
+            }
             out.rows.push(ClosureRow { cite: self.cite(*r), row: Some(*r), tokens, kind: ClosureRowKind::Mod, level_gate: None });
         }
         out
@@ -1058,24 +1049,55 @@ impl PinnedTree {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
     /// SD-37 E1.3: the Pathfinder 1e registry entries are the paths the converter has always
-    /// read (one book subtree, thirteen extra book dirs). E3.4: Starfinder registers no subtree;
-    /// it is read through its converted books' `.pcc` (`system_books::CONVERTED_BOOKS`), so a
-    /// missing checkout is refused naming the `.pcc` -- never converted from Pathfinder's books.
+    /// read: the one book table holds 40 books, 15 of them outside the one book subtree. E3.4:
+    /// Starfinder registers no subtree; it is read through its converted books' `.pcc`
+    /// (`system_books::CONVERTED_BOOKS`), so a missing checkout is refused naming the `.pcc` --
+    /// never converted from Pathfinder's books.
     #[test]
     fn the_book_subtree_is_keyed_by_game_system() {
         assert_eq!(BOOKS_RELATIVE.books(GameSystem::Pathfinder1e), &["pathfinder/paizo/roleplaying_game"]);
-        assert_eq!(EXTRA_BOOK_DIRS.books(GameSystem::Pathfinder1e).len(), 13);
-        assert!(EXTRA_BOOK_DIRS.books(GameSystem::Pathfinder1e).iter().all(|d| d.starts_with("pathfinder/")));
+        let table = system_books::BOOK_DIRS.books(GameSystem::Pathfinder1e);
+        assert_eq!(table.len(), 40);
+        assert!(table.iter().all(|d| d.starts_with("pathfinder/")));
+        let ids: Vec<&str> = table.iter().map(|d| d.rsplit('/').next().unwrap_or_default()).collect();
+        assert!(ids.windows(2).all(|w| w[0] < w[1]), "rows sorted by book id, no id twice: {ids:?}");
+        let outside = table.iter().filter(|d| !d.starts_with("pathfinder/paizo/roleplaying_game/")).count();
+        assert_eq!(outside, 15);
+        for other in GameSystem::ALL.into_iter().filter(|s| *s != GameSystem::Pathfinder1e) {
+            assert!(system_books::BOOK_DIRS.books(other).is_empty(), "{other}");
+        }
         assert!(BOOKS_RELATIVE.books(GameSystem::Starfinder1e).is_empty());
         let err = match PinnedTree::load_for(GameSystem::Starfinder1e, Path::new("/nonexistent")) {
             Ok(_) => panic!("a missing Starfinder checkout must not load"),
             Err(e) => e,
         };
         assert!(err.contains("starfinder/paizo/core/_starfinder_core_rulebook.pcc"), "{err}");
+    }
+
+    /// Before the one table, every child of the book subtree was read, so a folder added under
+    /// it at a pin move was converted silently. Now only table rows are read, so a pin move that
+    /// adds one fails here, loudly, until the folder is a row (or ruled out). Skips, never
+    /// false-passes, when the pinned checkout is absent.
+    #[test]
+    fn every_folder_of_the_book_subtree_is_a_row_of_the_book_table() {
+        let root = corpus_root();
+        let subtree = root.join(BOOKS_RELATIVE.books(GameSystem::Pathfinder1e)[0]);
+        let Ok(entries) = std::fs::read_dir(&subtree) else {
+            eprintln!("skipping: no pinned PCGen corpus checkout at {root:?}");
+            return;
+        };
+        let table = system_books::BOOK_DIRS.books(GameSystem::Pathfinder1e);
+        let missing: Vec<String> = entries
+            .flatten()
+            .filter(|e| e.path().is_dir())
+            .map(|e| format!("{}/{}", BOOKS_RELATIVE.books(GameSystem::Pathfinder1e)[0], e.file_name().to_string_lossy()))
+            .filter(|dir| !table.contains(&dir.as_str()))
+            .collect();
+        assert!(missing.is_empty(), "book folders that are not rows of system_books::BOOK_DIRS: {missing:?}");
     }
 
     /// SD-37 E3.4: the Starfinder game mode's `ACTYPE:EAC` / `ACTYPE:KAC` rows are read as the
@@ -1138,7 +1160,7 @@ mod tests {
     /// A `PinnedTree` built directly from in-memory lines (no corpus checkout on disk), for
     /// indexer unit tests that must not pay the ~75s cold build / whole-tree-load cost the live
     /// oracle checkout carries.
-    fn tree_from_lines(files: Vec<(&str, Vec<&str>)>) -> PinnedTree {
+    pub(crate) fn tree_from_lines(files: Vec<(&str, Vec<&str>)>) -> PinnedTree {
         let mut tree = PinnedTree {
             system: GameSystem::Pathfinder1e,
             root: PathBuf::new(),
@@ -1312,7 +1334,7 @@ mod tests {
     /// row (real corpus shape, `abilities_rowpg.lst:24`) is the record that OWNS
     /// `WinterWitchLVL` -- no `CLASS:Winter Witch` row exists ANYWHERE in the pinned tree (the
     /// Reign of Winter Player's Guide that carries one is an Adventure Path book, outside both
-    /// `BOOKS_RELATIVE` and `EXTRA_BOOK_DIRS`) -- so this row must stay indexed: excluding it
+    /// `system_books::BOOK_DIRS`) -- so this row must stay indexed: excluding it
     /// turns `WinterWitchLVL` into a name DEFINEd nowhere in the tree, which `resolve_variable`
     /// (`ctx.rs`) reads as C1(c) (undefined -> `Const(0)` + an `undefined-variables` defect),
     /// flattening `inner_sea_gods:ability:winter_witch#bonus1`'s caster-level bonus from
@@ -1351,5 +1373,32 @@ mod tests {
         assert_eq!(own(&[("SPELLS", "Magic Item|TIMES=1|Dispel Magic")]), tokenize_row(row).1);
         let full = [("TYPE", "Weapon"), ("BONUS", "VAR|SR|5"), ("SPELLS", "Magic Item|TIMES=1|Dispel Magic"), ("DESC", "[redacted PI]")];
         assert_eq!(own(&full), full.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect::<Vec<_>>());
+    }
+
+    /// A shipped token list that already holds a `.MOD` row's tokens (the ingest folded its own
+    /// book's `.MOD` row into the record) does not get that row a second time: the item's
+    /// bonus and description are read once. A `.MOD` row the shipped list does not hold (another
+    /// book's printing of the same item) still applies.
+    #[test]
+    fn a_mod_row_the_shipped_list_already_holds_is_read_once() {
+        let base = "Leather Armor (Base)\tTYPE:Armor\tACCHECK:-1";
+        let copy = "Leather Armor (Base).COPY=Red Armor\tEQMOD:Special Ability ~ +1 ~ Armor\tVISIBLE:YES";
+        let modr = "Red Armor.MOD\tTYPE:Magic\tBONUS:SITUATION|Bluff=Feint|5|TYPE=Competence\tDESC:Red.";
+        let tree = tree_from_lines(vec![("isg_equip.lst", vec![base, copy, modr])]);
+        let bonus_rows = |shipped: Option<&[(String, String)]>| -> usize {
+            tree.closure("isg_equip.lst", 2, shipped, "", "Red Armor", None)
+                .rows
+                .iter()
+                .filter(|r| r.tokens.iter().any(|(k, v)| k == "BONUS" && v.starts_with("SITUATION")))
+                .count()
+        };
+        let folded: Vec<(String, String)> = [("TYPE", "Magic"), ("DESC", "Red."), ("BONUS", "SITUATION|Bluff=Feint|5|TYPE=Competence"), ("EQMOD", "Special Ability ~ +1 ~ Armor"), ("VISIBLE", "YES")]
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+        assert_eq!(bonus_rows(Some(&folded)), 1, "the folded .MOD row is read once");
+        let own_only: Vec<(String, String)> = [("EQMOD", "Special Ability ~ +1 ~ Armor"), ("VISIBLE", "YES")].iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+        assert_eq!(bonus_rows(Some(&own_only)), 1, "a .MOD row the list does not hold still applies");
+        assert_eq!(bonus_rows(None), 1);
     }
 }

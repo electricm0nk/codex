@@ -5,10 +5,16 @@
   "data": {
     "key": "Musical Instrument (Recorder)",
     "category": "general",
-    "name": "Recorder (Base)",
+    "name": "Musical Instrument, Recorder",
     "cost_gp": 5.0,
     "weight_lbs": null,
-    "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
+    "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Recorder (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

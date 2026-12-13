@@ -1658,9 +1658,9 @@ pub fn feat_gap_prereq_tokens(
 /// cycle receipt.
 pub const HAND_ROW_COUNT: usize = 1429;
 /// The relocated gap-row count.
-pub const GAP_ROW_COUNT: usize = 601;
+pub const GAP_ROW_COUNT: usize = 642;
 /// Both together — the joined catalog's prerequisite-bearing record count.
-pub const JOINED_ROW_COUNT: usize = 2030;
+pub const JOINED_ROW_COUNT: usize = 2071;
 
 #[cfg(test)]
 mod tests {

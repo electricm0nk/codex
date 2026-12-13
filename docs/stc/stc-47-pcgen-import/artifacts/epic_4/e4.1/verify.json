@@ -1,0 +1,242 @@
+{
+  "card": "E4.1",
+  "sha": "44c995d413c1a140ac2de50603498f954e6b5364",
+  "runs": [
+    {
+      "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast",
+      "sha": "53ea1ef600",
+      "exit": 0,
+      "passed_line": "6972 passed; 0 failed; 84 ignored (17 result lines)",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/v-root-2.log"
+    },
+    {
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "sha": "2f45dc7923",
+      "exit": 0,
+      "passed_line": "1579 passed; 0 failed (6 result lines)",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/v-desktop.log"
+    },
+    {
+      "command": "scripts/verify.sh --quick",
+      "sha": "2f45dc7923",
+      "exit": 1,
+      "passed_line": "every stage PASS except preflight-disk (guest 96% used, 3G free); root-lib 3287 passed",
+      "host": "guest test-01",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/v-quick.log"
+    },
+    {
+      "command": "RUN_TESTS_GUESTS= scripts/run_tests.sh -- python3 scripts/slow_tier.py run root",
+      "sha": "53ea1ef600",
+      "exit": 0,
+      "passed_line": "slow tier root: 99 of 99 listed tests passed; cargo exit 0",
+      "host": "local: test-01 out of disk, test-02 sync failed",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/v-slow-root.log"
+    },
+    {
+      "command": "RUN_TESTS_GUESTS= scripts/run_tests.sh -- python3 scripts/slow_tier.py run desktop",
+      "sha": "53ea1ef600",
+      "exit": 1,
+      "passed_line": "slow tier desktop: 275 of 277 listed tests passed; cargo exit 101 (94 closed classlist differences for the fold)",
+      "host": "local: test-01 out of disk, test-02 sync failed",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/v-slow-desktop.log"
+    },
+    {
+      "command": "python3 scripts/class_spell_census.py --out docs/stc/stc-47-pcgen-import/artifacts/epic_4/e4.1/class-spell-lists.tsv --check",
+      "sha": "2f45dc7923",
+      "exit": 0,
+      "passed_line": "rows=61339; population 0",
+      "host": "local: script",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/census-check.log"
+    },
+    {
+      "command": "python3 scripts/tests/test_class_spell_census.py",
+      "sha": "2f45dc7923",
+      "exit": 0,
+      "passed_line": "OK (18 tests)",
+      "host": "local: script",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/census-selftest.log"
+    },
+    {
+      "stage": "fix",
+      "command": "scripts/run_tests.sh -- cargo test --locked --lib a_class_with_prohibited_schools",
+      "sha": "39a308e075",
+      "exit": 101,
+      "passed_line": "RED: test result: FAILED. 0 passed; 1 failed (left: Some(3) right: None)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/fix-red.log"
+    },
+    {
+      "stage": "fix",
+      "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest",
+      "sha": "5b4e9bf450",
+      "exit": 0,
+      "passed_line": "1858 passed; 0 failed (177 result lines)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/fix-v-ingest.log"
+    },
+    {
+      "stage": "fix",
+      "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast",
+      "sha": "5b4e9bf450",
+      "exit": 0,
+      "passed_line": "6973 passed; 0 failed (17 result lines)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/fix-v-root.log"
+    },
+    {
+      "stage": "fix",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "sha": "5b4e9bf450",
+      "exit": 0,
+      "passed_line": "1579 passed; 0 failed (6 result lines)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/fix-v-desktop.log"
+    },
+    {
+      "stage": "fix",
+      "command": "scripts/verify.sh --quick",
+      "sha": "5b4e9bf450",
+      "exit": 0,
+      "passed_line": "RESULT: PASS, 44 stages passed; root-lib 3288 passed",
+      "host": "local (test-01 and test-02 held)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/fix-v-quick.log"
+    },
+    {
+      "stage": "fix",
+      "command": "cargo clippy --locked --tests",
+      "sha": "5b4e9bf450 (tree before commit)",
+      "exit": 0,
+      "passed_line": "0 warnings, 0 errors",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/fix-clippy.log"
+    },
+    {
+      "stage": "fix",
+      "command": "python3 scripts/class_spell_census.py --out docs/stc/stc-47-pcgen-import/artifacts/epic_4/e4.1/class-spell-lists.tsv --check",
+      "sha": "5b4e9bf450",
+      "exit": 0,
+      "passed_line": "current; rows=58461; population 0",
+      "host": "local: script",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e4.1/logs/fix-census.log"
+    },
+    {
+      "stage": "fix",
+      "command": "python3 -I scripts/tests/test_class_spell_census.py",
+      "sha": "5b4e9bf450",
+      "exit": 0,
+      "passed_line": "Ran 19 tests OK",
+      "host": "local: script",
+      "log": "(stdout, not kept)"
+    },
+    {
+      "stage": "build B2",
+      "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast",
+      "sha": "1d1dd20eee (local check branch: the 6 card commits rebased on origin/tranche-47 94396f2d42; not pushed)",
+      "exit": 0,
+      "passed_line": "6973 passed; 0 failed (17 result lines)",
+      "host": "local (test-01 and test-02 held)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.1/logs/b2-root.log"
+    },
+    {
+      "stage": "build B2",
+      "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest",
+      "sha": "1d1dd20eee (local check branch: the 6 card commits rebased on origin/tranche-47 94396f2d42; not pushed)",
+      "exit": 0,
+      "passed_line": "1867 passed; 0 failed (177 result lines)",
+      "host": "local (test-01 and test-02 held)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.1/logs/b2-ingest.log"
+    },
+    {
+      "stage": "build B2",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "sha": "1d1dd20eee (local check branch: the 6 card commits rebased on origin/tranche-47 94396f2d42; not pushed)",
+      "exit": 0,
+      "passed_line": "1588 passed; 0 failed (6 result lines)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.1/logs/b2-desktop.log"
+    },
+    {
+      "stage": "build B2",
+      "command": "scripts/run_tests.sh -- python3 scripts/slow_tier.py run desktop",
+      "sha": "1d1dd20eee (local check branch: the 6 card commits rebased on origin/tranche-47 94396f2d42; not pushed)",
+      "exit": 1,
+      "passed_line": "slow tier desktop: 277 of 279 listed tests passed; cargo exit 101 (the same 94 closed classlist rows, for the fold)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.1/logs/b2-slow-desktop.log"
+    },
+    {
+      "stage": "build B2",
+      "command": "python3 scripts/class_spell_census.py --out docs/stc/stc-47-pcgen-import/artifacts/epic_4/e4.1/class-spell-lists.tsv --check",
+      "sha": "1d1dd20eee (local check branch: the 6 card commits rebased on origin/tranche-47 94396f2d42; not pushed)",
+      "exit": 0,
+      "passed_line": "current; rows=58461; population 0",
+      "host": "local: script",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.1/logs/census-check-b2.log"
+    },
+    {
+      "stage": "build B2",
+      "command": "python3 -I scripts/tests/test_class_spell_census.py",
+      "sha": "1d1dd20eee (local check branch: the 6 card commits rebased on origin/tranche-47 94396f2d42; not pushed)",
+      "exit": 0,
+      "passed_line": "Ran 19 tests OK",
+      "host": "local: script",
+      "log": "(stdout, not kept)"
+    },
+    {
+      "command": "scripts/run_tests.sh -- python3 scripts/slow_tier.py run root",
+      "sha": "c1e47c6e2a",
+      "exit": 0,
+      "passed_line": "slow tier root: 99 of 99 listed tests passed; cargo exit 0 (197 result lines, 99 passed, 0 failed)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.1/logs/fix-slow-root.log",
+      "note": "B2 fix round: c1e47c6e2a is a local merge of 33cedf029b with origin/tranche-47 f875878fd8, not pushed, deleted after"
+    },
+    {
+      "run": "B3",
+      "command": "scripts/run_tests.sh -- cargo test --locked --lib -- class_bard_skald",
+      "sha": "44c995d413",
+      "exit": 0,
+      "passed_line": "test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 3305 filtered out",
+      "host": "local (test-01 held, test-02 held)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.1/logs/six-spell.log"
+    },
+    {
+      "run": "B3",
+      "command": "scripts/verify.sh --quick",
+      "sha": "44c995d413",
+      "exit": 0,
+      "passed_line": "RESULT: PASS; passed: 44; root-lib 3288 passed",
+      "host": "local (test-01 held, test-02 held)",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.1/logs/v-verify-quick.log"
+    },
+    {
+      "run": "B3",
+      "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+      "sha": "44c995d413",
+      "exit": 0,
+      "passed_line": "1588 passed; 0 failed (6 result lines)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.1/logs/v-desktop.log"
+    },
+    {
+      "run": "B3",
+      "command": "scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest",
+      "sha": "44c995d413",
+      "exit": 0,
+      "passed_line": "1867 passed; 0 failed (177 result lines)",
+      "host": "guest test-02",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.1/logs/v-ingest.log"
+    },
+    {
+      "run": "B3",
+      "command": "python3 scripts/class_spell_census.py --out docs/stc/stc-47-pcgen-import/artifacts/epic_4/e4.1/class-spell-lists.tsv --check",
+      "sha": "44c995d413",
+      "exit": 0,
+      "passed_line": "current; rows=58461; population 0 of 58461",
+      "host": "local",
+      "log": "/home/ubuntu/cargo-target/stc47-handoff/B3/e4.1/logs/census-check.log"
+    }
+  ]
+}

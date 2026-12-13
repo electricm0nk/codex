@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "The subject or subjects of this spell do not leave footprints or a scent trail while moving.",
     "key": "Wand of Pass without Trace",
-    "name": "Wand",
+    "name": "Wand of Pass without Trace",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 2000.0,
+    "description": "This weapon is beyond your ability to use.",
+    "key": "Special Quality ~ Tactically Adapted / Performance ~ Weapon / Exotic",
+    "name": "Tactically Adapted (Performance)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Tactically Adapted / Performance ~ Weapon / Exotic"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Performance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,Weapon,Melee,Exotic"
+      },
+      {
+        "key": "SPROP",
+        "value": "This weapon is beyond your ability to use.|PREVAREQ:TacticallyAdaptedDrawback,0"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 73,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equipmods.lst",
+    "record_key": "Special Quality ~ Tactically Adapted / Performance ~ Weapon / Exotic",
+    "sha256": "994aac3d25e9c3cd0c0e351237f31a16226d25cd035fa734da4f77925d1a0f47"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

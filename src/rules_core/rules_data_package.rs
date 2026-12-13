@@ -613,7 +613,9 @@ pub struct UnchainedSummonerFeatureRow {
     pub min_level: u8,
 }
 
-/// One `STATIC_CLASS_SPELL_LISTS` dispatch row, naming its list by table id.
+/// One `STATIC_CLASS_SPELL_LISTS` dispatch row, naming its list by table id. A class that casts
+/// from two lists (the Oracle reads the Cleric's and its own) has one row for each; a spell on both
+/// is the lower of its two levels.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 pub struct ClassSpellListIndexRow {
@@ -800,6 +802,8 @@ rules_tables_registry! {
         "equipment_gap_tables/ADVENTURERS_GUIDE_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ADVENTURERS_GUIDE_GAP_ROWS);
         "equipment_gap_tables/ULTIMATE_MAGIC_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ULTIMATE_MAGIC_GAP_ROWS);
         "equipment_gap_tables/BEGINNER_BOX_GAP_ROWS" => of_table(&cat::equipment_gap_tables::BEGINNER_BOX_GAP_ROWS);
+        "equipment_gap_tables/ADVENTURERS_ARMORY_2_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ADVENTURERS_ARMORY_2_GAP_ROWS);
+        "equipment_gap_tables/MELEE_TACTICS_TOOLBOX_GAP_ROWS" => of_table(&cat::equipment_gap_tables::MELEE_TACTICS_TOOLBOX_GAP_ROWS);
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_RULEBOOK_FEAT_GAP_ROWS);
         "feat_gap_tables/CORE_ESSENTIALS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_ESSENTIALS_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS);
@@ -817,6 +821,8 @@ rules_tables_registry! {
         "feat_gap_tables/INNER_SEA_INTRIGUE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_INTRIGUE_FEAT_GAP_ROWS);
         "feat_gap_tables/BOOK_OF_THE_DAMNED_VOLUME_2_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::BOOK_OF_THE_DAMNED_VOLUME_2_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_TAVERNS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_TAVERNS_FEAT_GAP_ROWS);
+        "feat_gap_tables/ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS);
+        "feat_gap_tables/MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_COMBAT_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_COMBAT_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_GODS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_GODS_FEAT_GAP_ROWS);
         "simple_kind_tables/SEVEN_KIND_DIRS" => of_table(&cat::simple_kind_tables::SEVEN_KIND_DIRS);
@@ -832,6 +838,8 @@ rules_tables_registry! {
         "inner_sea_world_guide/monster_data/MONSTER_ABILITIES" => of_table(&cat::inner_sea_world_guide::monster_data::MONSTER_ABILITIES);
         "inner_sea_world_guide/spell_list/SPELL_LIST" => of_table(&cat::inner_sea_world_guide::spell_list::SPELL_LIST);
         "inner_sea_faiths/spell_list/SPELL_LIST" => of_table(&cat::inner_sea_faiths::spell_list::SPELL_LIST);
+        "adventurers_armory_2/spell_list/SPELL_LIST" => of_table(&cat::adventurers_armory_2::spell_list::SPELL_LIST);
+        "melee_tactics_toolbox/spell_list/SPELL_LIST" => of_table(&cat::melee_tactics_toolbox::spell_list::SPELL_LIST);
         "acg/bloodrager_spell_list/BLOODRAGER_SPELL_LIST" => of_table(&cat::acg::bloodrager_spell_list::BLOODRAGER_SPELL_LIST);
         "acg/shaman_spell_list/SHAMAN_SPELL_LIST" => of_table(&cat::acg::shaman_spell_list::SHAMAN_SPELL_LIST);
         "acg/shaman_spell_list/SHAMAN_SPELLS_NOT_INGESTED" => of_table(&cat::acg::shaman_spell_list::SHAMAN_SPELLS_NOT_INGESTED);
@@ -1059,6 +1067,11 @@ rules_tables_registry! {
         "occult_adventures/psychic_spell_list/PSYCHIC_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
         "occult_adventures/psychic_detective_spell_list/PSYCHIC_DETECTIVE_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
         "occult_adventures/spiritualist_spell_list/SPIRITUALIST_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "apg/antipaladin_spell_list/ANTIPALADIN_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "apg/oracle_spell_list/ORACLE_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "crb/adept_spell_list/ADEPT_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "ultimate_magic/magus_spell_list/MAGUS_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
+        "adventurers_guide/red_mantis_assassin_spell_list/RED_MANTIS_ASSASSIN_SPELL_LIST" => PhantomData::<(&'static str, u8)>;
         "monster_chassis/MONSTER_BOOKS" => PhantomData::<MonsterBookIndexRow>;
         "companion_chassis/COMPANION_BOOKS" => PhantomData::<CompanionBookIndexRow>;
     }

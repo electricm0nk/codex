@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "Creatures attacking you take fire damage; you're protected from heat or cold.",
     "key": "Scroll of Fire Shield",
-    "name": "Scroll",
+    "name": "Scroll of Fire Shield",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

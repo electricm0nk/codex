@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Bloody-Knuckled Rowdy ~ Bloody Knuckles",
+    "name": "Bloody Knuckles",
+    "class": "Bloodrager",
+    "description": "The bloody-knuckled rowdy does not gain damage reduction.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloody-Knuckled Rowdy ~ Bloody Knuckles"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.ArchetypeAbility.SpecialQuality.BloodragerDamageReduction"
+      },
+      {
+        "key": "DESC",
+        "value": "The bloody-knuckled rowdy does not gain damage reduction."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 14,
+    "record_key": "Bloody-Knuckled Rowdy ~ Bloody Knuckles"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

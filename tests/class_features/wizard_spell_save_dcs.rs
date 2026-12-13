@@ -95,8 +95,8 @@ fn wizard_level1_first_level_dc_is_fifteen() {
     );
     assert_eq!(
         dc_values(WIZARD_LEVEL1_FIXTURE).len(),
-        1,
-        "only the 1st spell level is accessible at level 1"
+        2,
+        "only the cantrip (spell level 0) and the 1st spell level are accessible at level 1"
     );
 }
 
@@ -106,15 +106,15 @@ fn wizard_level1_first_level_dc_is_fifteen() {
 fn wizard_spell_save_dcs_track_the_access_ladder() {
     assert_eq!(
         dc_values(WIZARD_LEVEL3_FIXTURE),
-        vec![(id(1), 15), (id(2), 16)],
+        vec![(id(1), 15), (id(2), 16), (id(0), 14)],
         "level 3 (WIZARD_SECOND_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL): spell levels 1-2 \
-         accessible, DCs 15/16"
+         accessible, DCs 15/16, plus the cantrip DC 14 (10 + 0 + Intelligence modifier 4)"
     );
     assert_eq!(
         dc_values(WIZARD_LEVEL5_FIXTURE),
-        vec![(id(1), 15), (id(2), 16), (id(3), 17)],
+        vec![(id(1), 15), (id(2), 16), (id(3), 17), (id(0), 14)],
         "level 5 (WIZARD_THIRD_LEVEL_SPELLS_BEGIN_AT_CLASS_LEVEL): spell levels 1-3 \
-         accessible, DCs 15/16/17"
+         accessible, DCs 15/16/17, plus the cantrip DC 14"
     );
 }
 
@@ -243,7 +243,7 @@ fn multiclass_wizard_still_gains_dc_records_mirroring_the_existing_mix_precedent
 
     assert_eq!(
         dc_values(&multiclass),
-        vec![(id(1), 15), (id(2), 16), (id(3), 17)],
+        vec![(id(1), 15), (id(2), 16), (id(3), 17), (id(0), 14)],
         "multiclass Wizard 5 / Fighter 1 still grounds the same DC ladder as single-class \
          Wizard 5: {:?}",
         computation.explanations

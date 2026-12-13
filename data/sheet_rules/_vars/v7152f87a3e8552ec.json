@@ -1,0 +1,1 @@
+{"var":"v7152f87a3e8552ec","label":"Dual Balanced Drawback","declared_by":["adventurers_armory_2:feat:weapon_adept"],"contributions":[{"rule_id":"adventurers_armory_2:ability:dual_balanced_weapon_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

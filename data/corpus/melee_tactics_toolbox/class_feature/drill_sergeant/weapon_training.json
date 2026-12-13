@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Drill Sergeant ~ Weapon Training",
+    "name": "Weapon Training",
+    "class": "Fighter",
+    "description": "A drill sergeant gains weapon training with one group of weapons. He doesn't gain weapon training with other groups at later levels, though his weapon training does improve with his chosen weapon group.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drill Sergeant ~ Weapon Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Feature.ArchetypeAbility.SpecialQuality.Extraordinary.WeaponTraining1"
+      },
+      {
+        "key": "DESC",
+        "value": "A drill sergeant gains weapon training with one group of weapons. He doesn't gain weapon training with other groups at later levels, though his weapon training does improve with his chosen weapon group."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fighter ~ Weapon Training"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Weapon Training I|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 42,
+    "record_key": "Drill Sergeant ~ Weapon Training"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

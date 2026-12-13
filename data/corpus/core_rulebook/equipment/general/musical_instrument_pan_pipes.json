@@ -5,10 +5,16 @@
   "data": {
     "key": "Musical Instrument (Pan Pipes)",
     "category": "general",
-    "name": "Pan Pipes (Base)",
+    "name": "Musical Instrument, Pan Pipes",
     "cost_gp": 5.0,
     "weight_lbs": null,
-    "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
+    "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Pan Pipes (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

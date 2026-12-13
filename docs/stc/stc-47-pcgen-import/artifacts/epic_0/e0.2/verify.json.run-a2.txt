@@ -1,0 +1,1 @@
+run A2 at d4cc9b6a9c: acceptance E0_2_OK local (samples at the operator outbox); traits named 25, held 20, missing 5, files read 93 of 93, operator file not given; unittest Ran 14 OK; test_inventory ok 1373 = 1373; package_name_guard exit 0.
