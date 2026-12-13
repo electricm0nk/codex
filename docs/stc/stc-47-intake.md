@@ -133,6 +133,16 @@ operator's earlier wording; the work is STC-47's.
      initiative. STC-47 also counts the traits the test set names that our data lacks.
    Of the 10 rulings, 3 are fixes (Q-1, Q-3, Q-7), 1 adds data (Q-11) and 6 are `ruled` rows (Q-2, Q-4, Q-6, Q-8,
    Q-9, Q-10). Row counts are E1.7's (`progress.md` lines 182-192); E3.15 moved the card's total from 112 to 107.
+   **Corrections filed by STC-47 card E7.1, 2026-12-13** (`stc-47-pcgen-import/decisions.md §10`, rows 1 and 2):
+   1. The first text of this item named `stc-45-abilities-feedback/artifacts/epic_1/difference-count.txt` as the live
+      count. No such file exists; the committed count is `tests/fixtures/pcg_characters/difference-count.txt`
+      (`git ls-files | awk '/difference-count/'`). The line above was corrected when the package was authored
+      (`c820d640df`, `git log --oneline -S'epic_1/difference-count' -- docs/stc/stc-47-intake.md`). That file read
+      10,735 at STC-45 card E3.16 and reads 436 at STC-47's close
+      (`cat tests/fixtures/pcg_characters/difference-count.txt`); the 436 rows moved to STC-48
+      (`stc-48-intake.md` item 4).
+   2. "the 112 rule rows" above is 107 rows: 112 at STC-45 card E1.7, 5 removed by STC-45 card E3.15
+      (`stc-47-pcgen-import/decisions.md §2`).
 
 10. **The rest of the Starfinder picks.** The same ruling. STC-45 stopped Starfinder at `6896a61271`: the choice census
    (`stc-45-abilities-feedback/artifacts/epic_6/sf-choice-census.tsv`) holds 192 `ok` rows and 27 open: 15 `cannot pick / never offered`,

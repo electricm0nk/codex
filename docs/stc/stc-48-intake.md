@@ -14,6 +14,12 @@ Items for the requirements intake of the STC-48 package. The operator opens the 
    scripts/package_name_guard.py scripts/release/write_release_manifest.py` (2 lines, 2026-12-06). STC-47 retargets
    every "retire in 0.47" string to 0.48 (items 1 and 3 of this file), the way STC-45 card C2 retargeted 0.46 to 0.47.
 
+   **At STC-47's close (2026-12-13, card E7.1):** STC-47 card C1 retargeted the strings. 16 lines now say "retire in
+   0.48" and none says "retire in 0.47" (`git grep -n -i 'retire in 0\.48' -- scripts src apps crates tools | awk 'END{print NR}'`
+   -> 16; the same with `0\.47` -> 0). No wire value was removed. **The same decision recurs at 0.48:** if the testers
+   are still not on 0.45 when this item's card runs, the operator rules again whether to retire or to retarget the
+   strings to the next version, as for 0.46 and 0.47.
+
 2. **Every Paizo Pathfinder 1e book the pinned PCGen data holds is in our data.** Moved here from `stc-47-intake.md`
    item 1 on 2026-12-06 (operator chose "Import now, books to 48": STC-47 does the PCGen import, STC-48 the books).
    Operator ruling of 2026-12-03 (`stc-45-abilities-feedback/intake.md` item 7, Q-7.1: *"We should already have all
@@ -27,6 +33,10 @@ Items for the requirements intake of the STC-48 package. The operator opens the 
    "Retro events emitted"). The census does not cover: kinds other than its six, `.pcc` includes, or monsters in
    bestiary books (E0.5 receipt, "Does not cover").
 
+   **Open at STC-47's close (2026-12-13, card E7.1).** The count is unchanged: the census command above prints
+   `158 121`. STC-48 is not opened: `test -d docs/stc/stc-48-*/ && echo opened || echo not-opened` prints
+   `not-opened` (only this intake file exists). The item stays open here (STC-47 `forward-scope-register.md` F-1).
+
 3. **Retire the other legacy wire values kept for installed apps.** Moved here from `stc-47-intake.md` item 4 on
    2026-12-06 (operator: *"My testers are not upgraded yet. I don't want to break the upgrade thing yet. That is what
    I wanted to bump"*). Lead defaults D-16 and D-20 (`stc-44-test-and-package-hygiene/decisions.md §21`, DEF-5b): the
@@ -34,6 +44,8 @@ Items for the requirements intake of the STC-48 package. The operator opens the 
    and the GitHub labels `tranche-2.5` and `sd-16-e8` (new labels by function; the old ones stay on closed issues).
    Same precondition as item 1: the testers are on 0.45 or newer. **Not met on 2026-12-06** (operator: *"My testers
    are not upgraded yet."*). The package checks it again before this item's card runs.
+   At STC-47's close the six legacy values are still listed (`git grep -n -i 'STC-CODEX-SD-16' -- scripts | awk 'END{print NR}'`
+   -> 6) and their notes say 0.48 (item 1). The 0.48 decision of item 1 applies here too.
 
 4. **The import rows, names and review findings STC-47 left.** Moved here on 2026-12-13 by STC-47 decisions §7.13,
    §7.14 and §7.15 (`stc-47-pcgen-import/decisions.md`). 436 difference rows in packets R1 to R7, the 61 names of
@@ -226,7 +238,8 @@ Items for the requirements intake of the STC-48 package. The operator opens the 
 
    | Item | What is missing | Owner | Acceptance |
    |---|---|---|---|
-   | UI smoke rows `import-errors-section`, `import-report-decline`, `load-restore-starter-characters` (STC-47 E4.4, E4.5, E4.12) | not run: the test guests have no Xvfb (`which Xvfb xvfb-run` printed nothing on test-01), and the door sends every run to a guest | guest set-up (operator), or `scripts/run_tests.sh` routing ui-smoke to a box with Xvfb | `RUN_DESKTOP_AGENT=<agent> node scripts/ui-smoke/run.mjs --only import-errors-section,import-report-decline,load-restore-starter-characters` from `apps/desktop` passes |
+   | UI smoke rows `import-errors-section`, `import-report-decline`, `load-restore-starter-characters` (STC-47 E4.4, E4.5, E4.12) | not run: the test guests have no Xvfb (`which Xvfb xvfb-run` printed nothing on test-01), and the door sends every run to a guest. STC-47 E7.1 ran them once on the build box (2026-12-13): the app launched under Xvfb but no UI probe report arrived within 180000 ms, all three `not-run` | guest set-up (operator), or `scripts/run_tests.sh` routing ui-smoke to a box with Xvfb | `RUN_DESKTOP_AGENT=<agent> node scripts/ui-smoke/run.mjs --only import-errors-section,import-report-decline,load-restore-starter-characters` from `apps/desktop` passes |
+   | The imported seventh starter does not seed in a fresh data root (found by STC-47 E7.1's smoke run, 2026-12-13) | the launch log reads `Failed to seed default character: ... did not compute` with three gear modifier warnings (a material and two weapon special abilities "not offered" on their base items); the fresh root held 6 characters, not 7. The cargo `starter_seed` tests passed in STC-47 run 5; why the launched app differs was not traced | `apps/desktop/src-tauri/src/character_hub.rs` (the imported starter) and the modifier offer lists | a fresh data root holds 7 characters at launch; the row `load-restore-starter-characters` passes |
    | Local sample reads (STC-47 E4.4 `pcg_sample_dir_import::every`, E4.6's 38 samples, E4.7's potion names) | not run: no sample folder on the box (`CODEX_SAMPLE_DIR` unset) | operator supplies the folder | `CODEX_SAMPLE_DIR=<dir> python3 -I scripts/pcg_line_census.py --check` exits 0 with `sample_files=38`; the cargo sample test passes |
    | `scripts/reclaim.sh` does not scan `~/cargo-target` | a dry run on test-01 would free 1.3KB while 53G sat in build folders of merged trees (retro `disk-full`, 2 events) | `scripts/reclaim.sh` + its selftest | a reclaim selftest case lists a build folder of a merged tree |
    | The door's lock limit (14400 s) is shorter than a full run (20521 s, run 5) | retro `door-lock-limit-shorter-than-full-run` | `scripts/run_tests.sh` | the limit covers a full run, or a full run renews its lock; a test in `scripts/tests/test_run_tests.py` |
@@ -256,3 +269,21 @@ Items for the requirements intake of the STC-48 package. The operator opens the 
      fix and passes after; T-2 has a twin test that passes the corpus on the corpus side; T-3 is ruled in
      `$E/d51-names.tsv` or a sibling list; T-4, T-5 and T-6 each have a test or a recorded ruling. The full suite is green
      at one head.
+
+5. **Monster classes, kit classes and racial-hit-dice races past the first three.** Filed on 2026-12-13 by STC-47
+   card E7.1 (STC-47 `forward-scope-register.md` F-3; `scope-draft.md §5`). Operator scope of 2026-12-06: "Keep the
+   first 3 in 47"; the rest go to a later package, sized by STC-47 card E0.1's count. STC-47 made Guardian Naga,
+   Spirit Naga and Sorcerer/Cleric (Arcane) playable (its Epic E5). The count, from the pinned PCGen data
+   (`eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet | grep ^export)"; python3 -I scripts/oracle_harness/monster_class_census.py --check --tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/monster-kit-classes.tsv`,
+   exit 0 on 2026-12-13), one row per (kind, name):
+
+   | Denominator | monster-typed classes | kit-granted classes | races with racial hit dice | either | of them the first three |
+   |---|---|---|---|---|---|
+   | all of `pathfinder/` | 54 | 20 | 1869 | 1939 rows (1928 names) | 2 (the third, Sorcerer/Cleric (Arcane), is hidden and in none of the three flags) |
+   | first-party folder only | 43 | 20 | 1809 | 1868 rows (1859 names) | 2 |
+
+   So 1937 rows past the first three in all of `pathfinder/`, 1866 in the first-party folder (either minus the 2).
+   Most are races that carry `MONSTERCLASS` (racial hit dice); the classes a player picks are the 54 monster-typed
+   and 20 kit-granted ones. The census does not cover: classes outside `pathfinder/`, a class granted by a `.pcc` or
+   a race `ADD:` token, a `TYPE:` set only through `.MOD`, names that differ only by case or spacing (STC-47 E0.1,
+   "Does not cover"). Operator ruling of 2026-12-05 stands: characters can play monster classes, not a priority.

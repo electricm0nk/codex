@@ -1,7 +1,9 @@
 # PCGen import retrospective — STC-47 (tranche-47)
 
-**DRAFT** (for E7.1). Written 2026-12-13 while the tail's full run was still going. The figures of that run, its close-out,
-its review and the closed board were filled on 2026-12-13, after the board close, each from its command (section 1).
+Written 2026-12-13 as a draft while the tail's full run was still going; its figures, the close-out, the review and
+the closed board were filled after the board close, each from its command (section 1). **Final for E7.1** on
+2026-12-13: section 4a adds the tail and the closure, read against the tail's triage, close-out and review
+(`$P/artifacts/tail/triage-run-5.md`, `closeout-run-5.md`, `review-run-5.md`).
 
 **Package:** `docs/stc/stc-47-pcgen-import/`. **Branches:** `tranche-47` (the package and its record) and
 `stc47/batch1` (the code of batches 1 to 4 and the tail). First package commit `b7de7a56a5` (2026-12-06,
@@ -88,7 +90,8 @@ The family split is by key name (section 0, the `most_common()` lines); the grou
    (section 1) were confirmed on committed characters, after each packet's own tests passed. Section 4 names them.
 5. **A row count is the wrong unit for a cause.** Run 4 added 89 rows, 84 of them from one cause, a second load
    figure (`$P/artifacts/batch_4/triage-run-4.md` §2.2). The classifier filed them under three other mechanisms
-   (`review-run-4.md` R4-1). The tail's one fix closed 70 (`$H/tail/merge-tail.md` §3).
+   (`review-run-4.md` R4-1). The tail's one fix closed 68 rows and changed 2 (`$P/artifacts/tail/triage-run-5.md`
+   §0: the merge record's "70" counted the 2 changed pf_Rogue Disable Device rows as closed; 504 - 436 = 68).
 6. **A full run is about 5 to 7 hours and nothing shortened it.** 17871 to 25624 s per run (section 1). One run per
    batch was the right count; four batches meant four of them plus a close-out each.
 
@@ -151,6 +154,43 @@ The family split is by key name (section 0, the `most_common()` lines); the grou
   integration-report-4 §1 left untraced").
 - **Events written outside the repo log** (section 2, item 2). A recurrence the summary cannot see is not acted on.
 
+## 4a. The tail and the closure (2026-12-12 to 2026-12-13)
+
+- **The tail.** Three packets (t-A, t-B, t-C) merged clean into `stc47/batch1` (`$P/artifacts/tail/merge-run-5.md`
+  §1), plus one fix outside the packets: Recompute reads the load the sheet prints (R4-1). Full run 5 ran 20521 s on
+  guest test-01 at `136a666f8e`: 0 failed tests of 439 result lines
+  (`cat $H/tail/verify-logs/*.log | awk '/test result: FAILED/{f++} /test result:/{t++} END{print f+0, t}'` -> `0 439`),
+  52 of 53 stages green. The close-out raised five floors to the measured counts (none lowered) at `3dc9117b4c`.
+- **The rows: 504 -> 436, all 68 real closure.** No row went into a ruled ledger, none was renamed, none is new
+  (`$P/artifacts/tail/triage-run-5.md` §2.1, the fate join). One cause closed them: one carried load for the whole
+  sheet. `cat tests/fixtures/pcg_characters/difference-count.txt` -> 436 at the close.
+- **The move to STC-48.** Operator rulings §7.13 (2026-12-12, batch 5 moves) and §7.14 (2026-12-13, every remaining
+  issue may move; only a failure that stops the merge or the three-system build is fixed here), with the lead's §7.15
+  on how a moved card is written. The 436 rows went as packets R1 to R7 (`awk -f part.awk` over the table: R1 39, R2
+  140, R3 84, R4 35, R5 16, R6 14, R7 108, no `UNASSIGNED`); the 61 names of D-51 as R8; the open review-4 findings
+  as R9; the tail's run gaps as R10; the tail review's 6 findings (T-1 high) as R11 (`$P/forward-scope-register.md`
+  §8; `docs/stc/stc-48-intake.md` item 4). The board closed 53 of 59: 13 cards complete on their own acceptance, 19
+  complete as moved, E7.1 to E7.6 open (`progress.md`, the board close).
+- **The guest disk incident.** Run 5's one red stage was `preflight-disk`: test-01 had 14G free against a 20G floor.
+  `scripts/reclaim.sh` (dry run) would have freed 1.3KB; it does not scan `~/cargo-target`, where 53G sat in the build
+  folders of trees already merged. One door call removed three of them (`/` 15G -> 44G free), the stage passed on
+  rerun, and the 8 text stages were rerun at `3dc9117b4c` (`$P/artifacts/tail/closeout-run-5.md` §1, §3). It is the
+  disk family again (section 1): a check existed (`preflight-disk`) and caught it, but nothing freed the space by itself.
+  The reclaim gap is an R10 line.
+- **The UI smoke rows.** `import-errors-section`, `import-report-decline` and `load-restore-starter-characters` were not
+  run in the tail: the door sent them to test-01, the app built, and `Xvfb did not come up` (`which Xvfb xvfb-run` on
+  the guest printed nothing; retro incident `ui-smoke-guest-no-xvfb`). E7.1 ran them once on this box, which has
+  `/usr/bin/Xvfb`, by the lead's order: all three rows `not-run` again. The app built (13 min, from a cold dev build) and launched under Xvfb, but no UI
+  probe report arrived within 180000 ms (`run.mjs: app launched but no UI probe report arrived`), so no row ran.
+  The launch log shows a second fault: the seventh starter, the imported one, did not seed in the fresh data root
+  (`Failed to seed default character: ... did not compute`, three gear modifier warnings: a material and two weapon
+  special abilities "not offered" on their base items); the root held 6 characters at the end. The rows and that
+  seeding fault are STC-48 packet R10. Log: `/home/ubuntu/cargo-target/stc47-handoff/closure/ui-smoke.log` and
+  `ui-smoke-tauri-dev.log` there (outside the repo).
+- **Green at one head by carry-forward, not by one run.** 53 of 53 stages at `3dc9117b4c`: 45 from run 5 at
+  `136a666f8e`, 8 rerun there; only docs and floors changed between (`git diff --name-only 136a666f8e 3dc9117b4c`).
+  The floors pass by arithmetic at the new head, not by a run (`triage-run-5.md` §1).
+
 ## 5. Changes for the next package
 
 1. **Plan by file from day one.** Start with the read-only scan of mechanisms and class each by how it closes; open
@@ -170,13 +210,12 @@ The family split is by key name (section 0, the `most_common()` lines); the grou
 
 ## 6. Not covered
 
-- **The tail's full run, its close-out and its review.** They were running when this page was written. Their
-  figures in section 1 were filled after they ended; the defects the tail review found (T-1 to T-6) are not in
-  section 4: they are STC-48 packet R11 (`$P/forward-scope-register.md` §8).
-- **The UI smoke rows, `verify.sh --release`, and the local sample reads.** Not run at the time of writing
-  (`triage-run-4.md` §5).
-- **E7.1's scan and sweep, and E7.2 to E7.6.** The docs pass, the graph, the release notes, the PR, the merge, the
-  publish and the push into the next trees come after this page.
+- **The defects the tail review found (T-1 to T-6)** are named in section 4a only as packet R11; they were not
+  fixed here and are not analysed here (`$P/artifacts/tail/review-run-5.md` §2).
+- **`verify.sh --release` and the local sample reads.** Not run when this page was written (`triage-run-5.md` §5);
+  the sample reads need a folder the box does not have (R10).
+- **E7.1's sweep, and E7.4 to E7.6.** The sweep, the graph, the PR, the merge, the publish and the push into the next
+  trees come after this page.
 - **Cost in tokens and money.** Nothing in either log records it.
 - **Events under another actor name.** Only files named `stc47*` in the repo log, and the handoff folder's
   `*/retro/*.jsonl`, were read. Folders of runs A and B in the handoff folder were not searched for events.

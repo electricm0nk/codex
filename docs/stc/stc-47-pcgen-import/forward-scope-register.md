@@ -87,16 +87,16 @@ creates and each checker is a named card or a named session.
 ## §6 What STC-48 receives
 
 STC-48's intake held three items when this package was written. On 2026-12-13 §8 below added item 4 (the epic of
-what STC-47 left): `awk '/^[0-9]+\. /{n++}END{print n}' docs/stc/stc-48-intake.md` prints 4. E7.1 files the table's
-later rows after it.
+what STC-47 left) and E7.1 added item 5: `awk '/^[0-9]+\. /{n++}END{print n}' docs/stc/stc-48-intake.md` prints 5.
+Anything else E7.1's scan finds that is not a card and not a blocker is a line of §8's packet R10.
 
 | STC-48 item | What | Package action in STC-47 |
 |---|---|---|
 | 1 | Retire the `release_notes_path` label | C1 retargets every "retire in 0.47" string to 0.48 (DoD row 9). No removal here (F-2) |
 | 2 | The 121 missing first-party PF1e books | E7.1 carries the count as an open item (F-1) |
 | 3 | The other legacy wire values | the same as item 1 (F-2) |
-| 4 (new) | Monster, kit and racial-hit-dice classes past the first three | E7.1 files it, with E0.1's count and command (F-3) |
-| 5 (new) | Anything E7.1's scan finds that is not a card of this package and not a blocker | E7.1 files each as an item with its evidence. It never moves a blocker here (`../../governance/blocker-closure-doctrine.md`) |
+| 4 (new, 2026-12-13) | The epic of what STC-47 left: 436 rows (R1 – R7), the 61 names (R8), review findings (R9, R11), the tail's run gaps (R10) | §8 below (`decisions.md` §7.13 – §7.15) |
+| 5 (new, 2026-12-13) | Monster, kit and racial-hit-dice classes past the first three | E7.1 filed it, with E0.1's count and command (F-3; §9) |
 
 STC-48 checks the testers' version before it runs items 1 and 3 (F-2).
 
@@ -300,7 +300,8 @@ The findings are in STC-47's `artifacts/batch_4/review-run-4.md` §2. R4-1 to R4
 
 | Item | What is missing | Owner | Acceptance |
 |---|---|---|---|
-| UI smoke rows `import-errors-section`, `import-report-decline`, `load-restore-starter-characters` (STC-47 E4.4, E4.5, E4.12) | not run: the test guests have no Xvfb (`which Xvfb xvfb-run` printed nothing on test-01), and the door sends every run to a guest | guest set-up (operator), or `scripts/run_tests.sh` routing ui-smoke to a box with Xvfb | `RUN_DESKTOP_AGENT=<agent> node scripts/ui-smoke/run.mjs --only import-errors-section,import-report-decline,load-restore-starter-characters` from `apps/desktop` passes |
+| UI smoke rows `import-errors-section`, `import-report-decline`, `load-restore-starter-characters` (STC-47 E4.4, E4.5, E4.12) | not run: the test guests have no Xvfb (`which Xvfb xvfb-run` printed nothing on test-01), and the door sends every run to a guest. STC-47 E7.1 ran them once on the build box (2026-12-13): the app launched under Xvfb but no UI probe report arrived within 180000 ms, all three `not-run` | guest set-up (operator), or `scripts/run_tests.sh` routing ui-smoke to a box with Xvfb | `RUN_DESKTOP_AGENT=<agent> node scripts/ui-smoke/run.mjs --only import-errors-section,import-report-decline,load-restore-starter-characters` from `apps/desktop` passes |
+| The imported seventh starter does not seed in a fresh data root (found by STC-47 E7.1's smoke run, 2026-12-13) | the launch log reads `Failed to seed default character: ... did not compute` with three gear modifier warnings (a material and two weapon special abilities "not offered" on their base items); the fresh root held 6 characters, not 7. The cargo `starter_seed` tests passed in STC-47 run 5; why the launched app differs was not traced | `apps/desktop/src-tauri/src/character_hub.rs` (the imported starter) and the modifier offer lists | a fresh data root holds 7 characters at launch; the row `load-restore-starter-characters` passes |
 | Local sample reads (STC-47 E4.4 `pcg_sample_dir_import::every`, E4.6's 38 samples, E4.7's potion names) | not run: no sample folder on the box (`CODEX_SAMPLE_DIR` unset) | operator supplies the folder | `CODEX_SAMPLE_DIR=<dir> python3 -I scripts/pcg_line_census.py --check` exits 0 with `sample_files=38`; the cargo sample test passes |
 | `scripts/reclaim.sh` does not scan `~/cargo-target` | a dry run on test-01 would free 1.3KB while 53G sat in build folders of merged trees (retro `disk-full`, 2 events) | `scripts/reclaim.sh` + its selftest | a reclaim selftest case lists a build folder of a merged tree |
 | The door's lock limit (14400 s) is shorter than a full run (20521 s, run 5) | retro `door-lock-limit-shorter-than-full-run` | `scripts/run_tests.sh` | the limit covers a full run, or a full run renews its lock; a test in `scripts/tests/test_run_tests.py` |
@@ -330,3 +331,18 @@ STC-47 decisions §7.14 and §7.15 move all six here; T-1 is high and goes first
   fix and passes after; T-2 has a twin test that passes the corpus on the corpus side; T-3 is ruled in
   `$E/d51-names.tsv` or a sibling list; T-4, T-5 and T-6 each have a test or a recorded ruling. The full suite is green
   at one head.
+
+## §9 E7.1's check of each deferral (2026-12-13, at `tranche-47` `d1284d48a1`)
+
+Each condition of §3 and §4 checked once by its stated command (`../../governance/deferral-revisit-doctrine.md`).
+
+| ID | Command | Prints | Result |
+|---|---|---|---|
+| §3 row 2, F-3 | `python3 -I scripts/oracle_harness/monster_class_census.py --check --tsv docs/stc/stc-47-pcgen-import/artifacts/epic_0/monster-kit-classes.tsv` (oracle env from `scripts/fetch-pcgen-oracle.sh --check --quiet`) | `all-pathfinder: monster-typed=54 kit-granted=20 racial-hit-dice=1869 either=1939 ... first-three-in-either=2`, exit 0 | count above 0: filed as `../stc-48-intake.md` item 5 (`grep -n -i 'monster classes, kit classes' docs/stc/stc-48-intake.md` -> 1 line) |
+| F-1 | `test -d docs/stc/stc-48-*/ && echo opened \|\| echo not-opened`; the census awk of F-1 | `not-opened`; `158 121` | not met: STC-48 is not opened; the 121 books stay an open item (`../stc-48-intake.md` item 2) |
+| F-2 | `git grep -n -i 'STC-CODEX-SD-16' -- scripts \| awk 'END{print NR}'`; `git grep -n -i 'retire in 0\.48' -- scripts src apps crates tools \| awk 'END{print NR}'` | `6`; `16` (and `0` for `0\.47`) | the six values are still listed and their notes say 0.48; the 0.48 decision recurs if the testers have not upgraded (`../stc-48-intake.md` items 1 and 3) |
+| F-4 | not E7.1's | — | the lead records it at `workflow-instruction.md §11` step 9 |
+| F-5 | `grep -c 'Pack B receipt confirmed' docs/stc/stc-47-intake.md` | `0` | not confirmed: the item stays open here |
+| F-6 | — | — | not ours (the operator's) |
+| §3 row 1 (iterative lines) | `awk 'tolower($0)~/haste\|natural attack/{n++}END{print n+0}' docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv` | `0` | not met by that predicate; the 8 rows of mechanism `natural-attack-as-a-gear-line` (`awk -F'\t' 'NR>1 && $5=="natural-attack-as-a-gear-line"' <same table> \| awk 'END{print NR}'`) are in §8 packet R7 |
+| `decisions.md §10` rows 1, 2 | — | — | filed into `../stc-47-intake.md` item 9 |
