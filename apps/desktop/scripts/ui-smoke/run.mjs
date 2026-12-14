@@ -790,6 +790,20 @@ function resetToLanding(maxAttempts = 6) {
       ({ snapshot } = latestSnapshot({ requireFresh: false, timeoutMs: 2000 }));
       continue;
     }
+    // Back and Close can go round in a ring (a sheet opened from the sheet's own Open: Close goes to Load, whose
+    // Back goes to the sheet again), so from the fourth attempt the ☰ menu's Main menu is used, as a player would.
+    if (attempt >= 3 && findTarget(snapshot, '☰ Menu')) {
+      try {
+        clickByName('☰ Menu');
+        sleepMs(300);
+        clickByName('Main menu', 0);
+      } catch {
+        // fall through to the next attempt regardless
+      }
+      sleepMs(300);
+      ({ snapshot } = latestSnapshot({ requireFresh: true, timeoutMs: 2000 }));
+      continue;
+    }
     const clickName = RESET_CLICK_NAMES.find((name) => findTarget(snapshot, name));
     if (!clickName) {
       // Nothing we recognize to click and no dialog reported — try Escape
