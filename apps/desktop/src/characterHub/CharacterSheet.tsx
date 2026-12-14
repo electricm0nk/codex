@@ -4638,7 +4638,8 @@ export function CharacterSheet(props: {
           ) : null}
           {/* Under the name, one row: the 2x2 beside the 1x4, which wraps under it when narrow. Placed by SHEET_LAYOUT. */}
           {/* The triangle collapses the block to one line the size of the name box. */}
-          {statBlockOpen ? (
+          {/* On the Gear tab the line stands in for the block, so the figure has the column (D-3, CODEX-116). */}
+          {statBlockOpen && tab !== 'Gear' ? (
             <>
               <div style={{ display: 'flex' }}>
                 <StatBlockToggle open onToggle={toggleStatBlock} />
@@ -4646,7 +4647,7 @@ export function CharacterSheet(props: {
               <div style={SHEET_REGION_STYLES.combatRow}>{renderSheetRegion('combatRow')}</div>
             </>
           ) : (
-            <StatLine stats={stats} open={false} onToggle={toggleStatBlock} />
+            <StatLine stats={stats} open={false} onToggle={tab === 'Gear' ? undefined : toggleStatBlock} />
           )}
 
           {/* Weapons / Defense / Gear — bottom, spanning the middle. The Gear tab takes the rest of the column (D-3). */}

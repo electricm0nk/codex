@@ -66,10 +66,11 @@ export function StatBlockToggle(props: { open: boolean; onToggle: () => void }) 
   );
 }
 
-export function StatLine(props: { stats: StatSources; open: boolean; onToggle: () => void }) {
+/** No `onToggle` = no triangle (the Gear tab, where the block does not open). */
+export function StatLine(props: { stats: StatSources; open: boolean; onToggle?: () => void }) {
   return (
     <div className="no-print" data-testid="sheet-stat-line" style={{ ...NAME_BOX_STYLE, justifyContent: 'flex-start' }}>
-      <StatBlockToggle open={props.open} onToggle={props.onToggle} />
+      {props.onToggle ? <StatBlockToggle open={props.open} onToggle={props.onToggle} /> : null}
       <p style={{ display: 'flex', flexWrap: 'nowrap', gap: '1.25rem', margin: 0, overflow: 'hidden', whiteSpace: 'nowrap' }}>
         {statLineEntries(props.stats).map((entry) => (
           <span key={entry.label}>
