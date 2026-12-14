@@ -108,6 +108,26 @@ Invented, and checked by the test:
 }
 ```
 
+**How the form prints.** Print fills a copy of the form and saves it as the sheet PDF; the pack's form is not changed.
+Each mapped field gets its value (the field's `V`) and an appearance drawn in the standard Helvetica font, so every
+viewer and printer shows the same text: a `row` is the row's value (`not computed` when the engine gave none), a
+`track` is `current / max`, a `kinds` entry is the names of the records the character picked, one line each in a
+multi-line field and joined by `, ` in a one-line field. The print computes nothing. Only text fields are filled: a
+map entry naming a check box, a choice or a signature field stops the print with that field's name. The form's own
+page size is kept; the Paper choice does not apply to a form. A character outside the font's Western set prints as
+`?` in the appearance; the field's value keeps it.
+
+**A value longer than its field** is never cut silently. The rule: the field keeps its size (the form's own, or, for
+a field whose size is 0, "fit", the largest that fits its height, at most 12 points; 9 for a multi-line field); it
+shows the start of the value that fits, ending in `…`; the whole value prints on a page added after the form's own
+pages, under "Values longer than their field on the sheet", with the field's name; and the print returns a warning
+naming the field and that page. A form whose values all fit gets no added page.
+
+**The foot line on a form.** Every page of a filled form, and every added page, carries the foot line (below) at the
+foot of the page, at most 6 points and smaller when the line is wider than the page. It is drawn as a locked note
+that prints, with its own appearance, so the form's pages and their resources are not changed. It may print over
+the form's own art near the page's lower edge.
+
 The form's limits are the pack's: the whole pack file, the form included, is at most 50 MB ([safety.md](safety.md)).
 
 ## A pack with no layout
