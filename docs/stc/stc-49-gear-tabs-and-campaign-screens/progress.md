@@ -44,6 +44,7 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
 - 2026-12-13, E4.4 (CODEX-81): CODEX-102 — Main menu off the pack build screen leaves without the Close question (Lane N).
 - 2026-12-13, E4.4 (CODEX-81): CODEX-103 — name-term guard hits in the CODEX-65 and CODEX-66 receipts (tranche diff against develop, 2 hits).
 - 2026-12-13, E2.1 (CODEX-58): CODEX-106 — the Gear tab page still scrolls; D-3 "no page scroll" needs a `CharacterSheet.tsx` layout change outside lane G. `needs-todd`, decided and continued: pick B, a card that holds `CharacterSheet.tsx` (lane N) does it, E6.2 adds the smoke row.
+- 2026-12-14, E3.4 (CODEX-64), `needs-todd`, decided and continued: a carried item that takes a slot (a sword) was kept loose by E1.1's place rule, against D-10 and this card's acceptance. Pick A: it is `toMove` and the one-time move puts it away (fixed in `gearPlaces.ts`). Options on CODEX-64.
 (empty; each entry carries its YouTrack ID)
 
 ## Open blockers
