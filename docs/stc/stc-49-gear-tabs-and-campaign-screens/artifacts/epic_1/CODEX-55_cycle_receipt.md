@@ -4,7 +4,7 @@
 - **Status:** complete
 - **Base:** `origin/tranche-49` at `0896d585fd`; branch `stc49/E1.1`, worktree `.worktrees/stc49-E1.1`
   (`git merge-base --is-ancestor origin/tranche-49 HEAD` exit 0). Rebased on `06ba20718e` before the push.
-- **Code commit:** `5bcdfc8bc1` (after rebase). This receipt lands in the commit after it.
+- **Code commit:** `f1b99265aa` on `tranche-49` (first rebased as `5bcdfc8bc1`, rebased again on E4.3 `50e239b010` at push; `git diff --name-only 5bcdfc8bc1 f1b99265aa` names only E4.3's files and the two inventory files). Receipt `6dfbe1a61c`; the inventory render fix after it.
 - **Build scope:** the card's gate only (`epic-breakdown.md §3`, AGENTS.md rule 10): the three touched test files
   plus `npm run typecheck`, through `scripts/run_tests.sh`, at `5bcdfc8bc1`. Not the full `npm test` and not the
   full check: the pull request check runs those.
