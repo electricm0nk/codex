@@ -94,6 +94,8 @@ function CharacterHubScreens({
   const [packs, setPacks] = useState<StoredPack[]>([]);
   // The pack whose build screens are open (mode 'pack-build').
   const [buildPack, setBuildPack] = useState<StoredPack | null>(null);
+  // A saved pack character opened from the Load screen: shown on its pack's screen, whose Close returns to Load.
+  const [openPackCharacter, setOpenPackCharacter] = useState<string | null>(null);
   // Re-listed each time the landing screen shows and each time Settings closes over it, so a pack
   // added or removed in Settings shows at once.
   useEffect(() => {
@@ -157,6 +159,7 @@ function CharacterHubScreens({
         packs={packs}
         onOpenPack={(pack) => {
           setBuildPack(pack);
+          setOpenPackCharacter(null);
           setMode('pack-build');
         }}
       />
@@ -164,7 +167,14 @@ function CharacterHubScreens({
   }
 
   if (mode === 'pack-build' && buildPack) {
-    return <PackBuildScreen packId={buildPack.packId} packName={buildPack.name ?? buildPack.packId} onClose={() => setMode('landing')} />;
+    return (
+      <PackBuildScreen
+        packId={buildPack.packId}
+        packName={buildPack.name ?? buildPack.packId}
+        openCharacterId={openPackCharacter}
+        onClose={() => setMode(openPackCharacter ? 'load' : 'landing')}
+      />
+    );
   }
 
   if (mode === 'equipmentCatalog') {
@@ -358,6 +368,11 @@ function CharacterHubScreens({
           setMode('sheet');
         }}
         onRefresh={reload}
+        onOpenPackCharacter={(row) => {
+          setBuildPack(row.pack);
+          setOpenPackCharacter(row.character.character_id);
+          setMode('pack-build');
+        }}
       />
     );
   }

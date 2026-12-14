@@ -2,7 +2,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { assert } from '../testSupport/asserts';
 import type { PcgImportReport } from '../boundary/importPcg';
-import { ImportFileChoices, ImportReportPrompt, PcgImportReportPanel, pcgImportedStatus, pcgenVersionOf } from './LoadCharacterScreen';
+import type { PackCharacterRow } from '../packs/build/packCharacterList';
+import { ImportFileChoices, ImportReportPrompt, PackCharacterRows, PcgImportReportPanel, pcgImportedStatus, pcgenVersionOf } from './LoadCharacterScreen';
 
 const report = (over: Partial<PcgImportReport> = {}): PcgImportReport => ({
   sourceFile: 'pf_Rogue.pcg',
@@ -91,6 +92,35 @@ function verifiesThePcgenVersionIsTheVersionLine() {
   assert(pcgenVersionOf(report()) === null, 'none in the file');
 }
 
+function verifiesAPackCharacterRowShowsItsPackAndOpensItThere() {
+  const pack = { packId: 'lantern-road', name: 'Lantern Road', version: '1.0.0', maker: null, license: null, source: null, errors: [] };
+  const row: PackCharacterRow = { pack, packName: 'Lantern Road', character: { character_id: 'pc-7', label: 'Wren', pack_version: '1.0.0', saved_at_ms: 1765280000000 } };
+  const opened: PackCharacterRow[] = [];
+  const props = { rows: [row], errors: ['Grey Moor: not JSON'], onOpen: (r: PackCharacterRow) => opened.push(r) };
+  const html = renderToStaticMarkup(createElement(PackCharacterRows, props));
+  assert(html.includes('Rule-pack characters'), `the pack rows are headed: ${html}`);
+  assert(html.includes('Wren') && html.includes('Lantern Road'), `the row names the character and its pack: ${html}`);
+  assert(html.includes('aria-label="Open Wren (Lantern Road)"'), `the row has its Open: ${html}`);
+  assert(html.includes('Grey Moor: not JSON'), `a failing pack's error line shows: ${html}`);
+  // The Open target: the row itself (its pack and character id), handed to the hub.
+  const tree = PackCharacterRows(props) as { props: { children: unknown } };
+  const buttons: { props: { onClick: () => void } }[] = [];
+  const walk = (node: unknown): void => {
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (node && typeof node === 'object' && 'props' in node) {
+      const p = (node as { type: unknown; props: Record<string, unknown> }).props;
+      if ((node as { type: unknown }).type === 'button') buttons.push(node as { props: { onClick: () => void } });
+      walk(p.children);
+    }
+  };
+  walk(tree);
+  assert(buttons.length === 1, `one Open button: ${buttons.length}`);
+  buttons[0].props.onClick();
+  assert(opened.length === 1 && opened[0].pack.packId === 'lantern-road' && opened[0].character.character_id === 'pc-7', 'Open hands the pack and the character to open');
+  assert(renderToStaticMarkup(createElement(PackCharacterRows, { rows: [], errors: [], onOpen: () => {} })) === '', 'no pack character: nothing');
+}
+
+verifiesAPackCharacterRowShowsItsPackAndOpensItThere();
 verifiesTheImportButtonOffersBothKindsOfFile();
 verifiesTheReportPromptShowsTheExactTextAndAsks();
 verifiesTheReportPromptShowsTheOutcomeInItsOwnWords();

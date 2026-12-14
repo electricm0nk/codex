@@ -25,6 +25,7 @@ import {
   type SheetInputs,
   type StepAnswer,
 } from './buildSteps';
+import { mustAskBeforeClose } from './packCharacterList';
 
 /**
  * Making a pack character (technical-design §7.8): one screen per build step, in `order`. Next
@@ -32,9 +33,11 @@ import {
  * refusals show on the step); after the last step the character is saved (`pack_save_character`)
  * and its sheet tab shows the engine's rows by the pack's layout (`pack_sheet_inputs`). The pack's
  * saved characters are listed (`pack_list_characters`); Open shows one on the same saved screen
- * (`pack_load_character`), computed against the newest stored copy of its pack.
+ * (`pack_load_character`), computed against the newest stored copy of its pack. `openCharacterId`
+ * (from the Load screen) opens that saved character at once. Close asks first while an answer stands
+ * and the build is not saved; after a save the saved list is loaded again.
  */
-export function PackBuildScreen(props: { packId: string; packName: string; onClose: () => void }) {
+export function PackBuildScreen(props: { packId: string; packName: string; openCharacterId?: string | null; onClose: () => void }) {
   const [steps, setSteps] = useState<BuildStep[] | null>(null);
   const [view, setView] = useState<PackView | null>(null);
   const [at, setAt] = useState(0);
@@ -44,6 +47,12 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
   const [saved, setSaved] = useState<PackView | null>(null);
   const [sheet, setSheet] = useState<SheetInputs | null>(null);
   const [list, setList] = useState<SavedPackCharacter[]>([]);
+  // True once this build was saved by Finish and save (opening another saved character does not save it).
+  const [buildSaved, setBuildSaved] = useState(false);
+
+  function loadList() {
+    packListCharacters(props.packId).then(setList, (cause: unknown) => setErrors(errorLines(cause)));
+  }
 
   useEffect(() => {
     Promise.all([packBuildSteps(props.packId), packNewCharacter(props.packId)]).then(
@@ -53,8 +62,9 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
       },
       (cause: unknown) => setErrors(errorLines(cause)),
     );
-    packListCharacters(props.packId).then(setList, (cause: unknown) => setErrors(errorLines(cause)));
-  }, [props.packId]);
+    loadList();
+    if (props.openCharacterId) void open(props.openCharacterId);
+  }, [props.packId, props.openCharacterId]);
 
   async function open(characterId: string) {
     setBusy(true);
@@ -85,6 +95,8 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
         const [done, inputs] = await Promise.all([packSaveCharacter(applied.character), packSheetInputs(props.packId)]);
         setSaved(done);
         setSheet(inputs);
+        setBuildSaved(true);
+        loadList();
       }
     } catch (cause) {
       setErrors(errorLines(cause));
@@ -99,7 +111,13 @@ export function PackBuildScreen(props: { packId: string; packName: string; onClo
         <h2 style={{ margin: 0 }}>
           {saved ? `${props.packName} character saved` : step ? `${step.name} (step ${at + 1} of ${steps?.length})` : `New ${props.packName} character`}
         </h2>
-        <button type="button" onClick={props.onClose}>
+        <button
+          type="button"
+          onClick={() => {
+            if (mustAskBeforeClose(answers, buildSaved) && !window.confirm('Close and lose this character?')) return;
+            props.onClose();
+          }}
+        >
           Close
         </button>
       </div>
