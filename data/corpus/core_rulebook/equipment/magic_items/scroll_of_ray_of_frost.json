@@ -5,7 +5,7 @@
     "cost_gp": 12.5,
     "description": "Ray deals 1d3 cold damage.",
     "key": "Scroll of Ray of Frost",
-    "name": "Scroll",
+    "name": "Scroll of Ray of Frost",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

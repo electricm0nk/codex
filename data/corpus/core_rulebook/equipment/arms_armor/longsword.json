@@ -5,10 +5,16 @@
   "data": {
     "key": "Longsword",
     "category": "arms_armor",
-    "name": "Longsword (Base)",
+    "name": "Longsword",
     "cost_gp": 15.0,
     "weight_lbs": null,
-    "description": "This sword is about 3-1/2 feet in length."
+    "description": "This sword is about 3-1/2 feet in length.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Longsword (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

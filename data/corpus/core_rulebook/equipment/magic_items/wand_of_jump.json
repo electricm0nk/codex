@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "The subject gets a +10 enhancement bonus on Acrobatics checks made to attempt high jumps or long jumps.",
     "key": "Wand of Jump",
-    "name": "Wand",
+    "name": "Wand of Jump",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

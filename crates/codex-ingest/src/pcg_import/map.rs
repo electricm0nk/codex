@@ -6,11 +6,12 @@
 //!
 //! **Rows the file does not hold.** The app saves a character only when the rules engine computes
 //! it, and today the engine reads its combat baseline off a held Weapon Focus and each class's
-//! default picks, the rows Create gives every new character. Those rows are added here,
-//! each with an `Added` report line, rather than the import being refused for lacking them. A spell
+//! default picks, the rows Create gives every new character. Those rows are added here, each with
+//! an `Added` report line, rather than the import being refused for lacking them; a row the engine
+//! computes the character without is not added, since the file does not hold it. A spell
 //! the engine's class list refuses would refuse the whole character, so it becomes a custom spell.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
 use codex::rules_core::body_slots::{BodySlot, Enhanceable};
@@ -29,13 +30,16 @@ use codex::rules_core::character_input::{
 };
 use codex::rules_core::feat_effects::chooser_contract_for_feat;
 use codex::rules_core::feat_identity;
-use codex::rules_core::pilot_compute::build_pilot_headless_receipt;
+use codex::rules_core::pilot_compute::{build_pilot_headless_receipt, creature_ability_adjustments};
+use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+use codex::rules_core::pilot_compute_corpus::{compute_combat_baseline_from_corpus, compute_selected_skill_modifiers_from_corpus};
 use codex::rules_core::pilot_compute::sf_abilities::{self, SfAbilityBuild};
 use codex::rules_core::pilot_compute::sf_chassis::{self, SfChassisBuild};
 use codex::rules_core::pilot_compute::sf_defense::{self, SfBuild};
 use codex::rules_core::pilot_compute::sf_loadout::{self, SfLoadout};
 use codex::rules_core::pilot_compute::{sf_attack, sf_skills, sf_spells};
-use codex::rules_core::sheet_rule::{Ability, SheetRulePackage, offer_selects, split_rule_id};
+use codex::rules_core::sheet_rule::{Ability, Choice, Effect, Fact, OptionSet, SheetRulePackage, offer_selects, split_rule_id};
+use codex::rules_core::sheet_rule_package::linked_picks;
 use codex::saved_character::equipment_sets::{
     CopyFacts, CopyKey, DEFAULT_SET_NAME, EquipmentSet, EquipmentSets, Location, SetEntry, copy_keys, eqmod_option_key, project,
 };
@@ -70,7 +74,7 @@ pub const MAPPING: &[(&str, KeyRule)] = &[
     ("EQUIPSET", KeyRule::Field("equipmentSets: a slot word to a Slot (PCGEN_SLOTS), Equipped, Carried, Not Carried, or inside the entry above it; activeState is the set's projection")),
     ("CALCEQUIPSET", KeyRule::Field("which EQUIPSET is the set imported, and its name")),
     ("MONEY", KeyRule::Field("money.totalCopper, gp x 100")),
-    ("LANGUAGE", KeyRule::Field("the Languages custom feat (the Pathfinder sheet has no language list to fill)")),
+    ("LANGUAGE", KeyRule::Field("bio.languages, in file order, once each")),
     ("ALIGN", KeyRule::Field("bio.alignment")),
     ("DEITY", KeyRule::Field("bio.deity")),
     ("CHARACTERNAME", KeyRule::Field("displayLabel")),
@@ -81,32 +85,32 @@ pub const MAPPING: &[(&str, KeyRule)] = &[
     ("WEIGHT", KeyRule::Field("bio.weight")),
     ("HAIRCOLOR", KeyRule::Field("bio.hair")),
     ("EYECOLOR", KeyRule::Field("bio.eyes")),
-    ("CHARACTERBIO", KeyRule::Record("Biography")),
-    ("CHARACTERDESC", KeyRule::Record("Biography")),
-    ("CHARACTERCOMP", KeyRule::Record("Biography")),
-    ("CHARACTERASSET", KeyRule::Record("Biography")),
-    ("CHARACTERMAGIC", KeyRule::Record("Biography")),
-    ("CHARACTERDMNOTES", KeyRule::Record("Biography")),
-    ("TABNAME", KeyRule::Record("Biography")),
-    ("EXPERIENCE", KeyRule::Record("Biography")),
-    ("HANDED", KeyRule::Record("Biography")),
-    ("SKINCOLOR", KeyRule::Record("Biography")),
-    ("HAIRSTYLE", KeyRule::Record("Biography")),
-    ("LOCATION", KeyRule::Record("Biography")),
-    ("CITY", KeyRule::Record("Biography")),
-    ("BIRTHDAY", KeyRule::Record("Biography")),
-    ("BIRTHPLACE", KeyRule::Record("Biography")),
-    ("PERSONALITYTRAIT1", KeyRule::Record("Biography")),
-    ("PERSONALITYTRAIT2", KeyRule::Record("Biography")),
-    ("SPEECHPATTERN", KeyRule::Record("Biography")),
-    ("PHOBIAS", KeyRule::Record("Biography")),
-    ("INTERESTS", KeyRule::Record("Biography")),
-    ("CATCHPHRASE", KeyRule::Record("Biography")),
-    ("REGION", KeyRule::Record("Biography")),
-    ("NOTE", KeyRule::Record("a custom feat named by the note")),
+    ("CHARACTERBIO", KeyRule::Field("bio.biography, a paragraph")),
+    ("CHARACTERDESC", KeyRule::Field("bio.biography, a paragraph")),
+    ("CHARACTERCOMP", KeyRule::Field("bio.notes, under its own heading before the import block")),
+    ("CHARACTERASSET", KeyRule::Field("bio.notes, under its own heading before the import block")),
+    ("CHARACTERMAGIC", KeyRule::Field("bio.notes, under its own heading before the import block")),
+    ("CHARACTERDMNOTES", KeyRule::Field("bio.notes, under its own heading before the import block")),
+    ("TABNAME", KeyRule::Setting),
+    ("EXPERIENCE", KeyRule::Field("bio.biography, one Label: value line")),
+    ("HANDED", KeyRule::Field("bio.biography, one Label: value line")),
+    ("SKINCOLOR", KeyRule::Field("bio.biography, one Label: value line")),
+    ("HAIRSTYLE", KeyRule::Field("bio.biography, one Label: value line")),
+    ("LOCATION", KeyRule::Field("bio.biography, one Label: value line")),
+    ("CITY", KeyRule::Field("bio.biography, one Label: value line")),
+    ("BIRTHDAY", KeyRule::Field("bio.biography, one Label: value line")),
+    ("BIRTHPLACE", KeyRule::Field("bio.biography, one Label: value line")),
+    ("PERSONALITYTRAIT1", KeyRule::Field("bio.biography, one Label: value line")),
+    ("PERSONALITYTRAIT2", KeyRule::Field("bio.biography, one Label: value line")),
+    ("SPEECHPATTERN", KeyRule::Field("bio.biography, one Label: value line")),
+    ("PHOBIAS", KeyRule::Field("bio.biography, one Label: value line")),
+    ("INTERESTS", KeyRule::Field("bio.biography, one Label: value line")),
+    ("CATCHPHRASE", KeyRule::Field("bio.biography, one Label: value line")),
+    ("REGION", KeyRule::Field("bio.biography, one Label: value line")),
+    ("NOTE", KeyRule::Field("bio.notes, under Note: and its name, before the import block; an empty note is skipped")),
     ("TEMPLATESAPPLIED", KeyRule::Record("a custom feat per template")),
     ("TEMPLATE", KeyRule::Record("a custom feat per template")),
-    ("DOMAIN", KeyRule::Record("a custom feat per domain (the cleric's engine pick stays its default)")),
+    ("DOMAIN", KeyRule::Field("selectedChoices: its class's domain pick, in place of the default one; a domain the class cannot pick is a custom feat")),
     ("KIT", KeyRule::Record("a custom feat")),
     ("MASTER", KeyRule::Record("a custom feat")),
     ("FOLLOWER", KeyRule::Record("a custom feat")),
@@ -143,6 +147,7 @@ pub const MAPPING: &[(&str, KeyRule)] = &[
     ("IGNORECOST", KeyRule::Setting),
     ("ALLOWDEBT", KeyRule::Setting),
     ("AUTORESIZEGEAR", KeyRule::Setting),
+    ("AUTOSORTGEAR", KeyRule::Setting),
     ("PORTRAIT", KeyRule::Setting),
     ("PORTRAITTHUMBNAILRECT", KeyRule::Setting),
     ("SUPPRESSBIOFIELDS", KeyRule::Setting),
@@ -163,6 +168,8 @@ const POWER_ATTACK_ROW: &str = "power_attack";
 const WEAPON_FOCUS_FEAT: &str = "feat:weapon_focus";
 const FIGHTER_BONUS_CHOICE: &str = "choice:fighter_bonus_feat";
 const FIGHTER_BONUS_SELECTION: &str = "feat:weapon_focus:weapon:longsword";
+/// Why a row the file does not hold is added (module doc).
+const ENGINE_ROW_WHY: &str = "the rules engine computes a character only with this row, as Create gives every character";
 const ABILITY_NAMES: [(&str, &str); 6] = [
     ("STR", "strength"),
     ("DEX", "dexterity"),
@@ -176,7 +183,7 @@ const ABILITY_NAMES: [(&str, &str); 6] = [
 const MAX_GRANT_VALUE: i32 = 12;
 /// `custom.json`'s limits (`character_custom.rs`): a record past them refuses the whole file.
 const MAX_RECORDS: usize = 200;
-const MAX_NAME: usize = 120;
+const MAX_NAME: usize = 400;
 const MAX_DESCRIPTION: usize = 10_000;
 const MAX_STATS: usize = 40;
 const MAX_STAT_TEXT: usize = 400;
@@ -253,9 +260,9 @@ pub fn convert(text: &str, source_file: &str, catalog: &Catalog) -> Result<Impor
         importer.read(line);
     }
     let file = importer.finish(&lines);
-    // `decisions.md §21` Q-A: a companion file (a `MASTER` line: `sf_mechanic_drone`'s drone) imports
-    // as its own character only when the Starfinder engine computes it as one; Codex computes a drone
-    // on its master's sheet (`sf_drone_print`), so otherwise the file is refused by name.
+    // A companion file (a `MASTER` line: a mechanic's drone) imports onto its master
+    // ([`convert_onto_master`]); read alone, it is a character only when the Starfinder engine
+    // computes it as one, and is otherwise refused by name.
     if let (Some(package), Some(master)) = (catalog.starfinder_package(), lines.iter().find(|line| line.key() == "MASTER"))
         && let Err(reason) = starfinder_verdict(package, &character_input_of(&file))
     {
@@ -267,6 +274,84 @@ pub fn convert(text: &str, source_file: &str, catalog: &Catalog) -> Result<Impor
         ));
     }
     Ok(file)
+}
+
+/// The master's file a companion file names (`MASTER:<name>|...|FILE:<file>`), when it is one.
+pub fn companion_master_file(text: &str) -> Option<String> {
+    parse(text).iter().find(|line| line.key() == "MASTER").and_then(|line| line.get("FILE")).map(str::to_owned)
+}
+
+/// A companion file (a mechanic's drone) imported onto its master: the master's own import, with
+/// each pick of the companion saved as the master's choice for the companion's chooser (the key the
+/// master's companion block reads). A master that holds no follower of the companion's kind takes
+/// nothing: the companion is listed under the notes' "Import Errors".
+pub fn convert_onto_master(master_text: &str, master_file: &str, text: &str, source_file: &str, catalog: &Catalog) -> Result<ImportFile, String> {
+    let mut file = convert(master_text, master_file, catalog)?;
+    let lines = parse(text);
+    let master = lines.iter().find(|line| line.key() == "MASTER").ok_or_else(|| format!("{source_file} is not a companion file: it has no MASTER line"))?;
+    let kind = master.get("TYPE").unwrap_or("companion").to_owned();
+    let name = lines.iter().find(|line| line.key() == "CHARACTERNAME").map_or("", |line| line.value().trim()).to_owned();
+    let package = catalog.for_game_mode(&file.report.game_mode)?.starfinder_package().filter(|package| holds_a_follower(package, &character_input_of(&file), &kind));
+    let Some(package) = package else {
+        // A line names no character and no file: either may carry a name, and the line may be reported.
+        file.bio.notes.push_str(&format!("\n## Import Errors\n\n- {kind}: the master holds no {kind}, so nothing of it was taken\n"));
+        return Ok(file);
+    };
+    let mut taken = Vec::new();
+    for line in lines.iter().filter(|line| line.key() == "ABILITY" && line.get("CATEGORY") != Some("FEAT")) {
+        let key = line.get("KEY").unwrap_or(line.value());
+        let Some(pick) = companion_pick(package, line, key) else { continue };
+        file.report.lines.push(ReportLine {
+            key: line.key().to_owned(),
+            from: format!("{source_file}: {key}"),
+            outcome: Outcome::Mapped,
+            to: format!("selectedChoices {} {} ({kind} {name})", pick.choice_set_id, pick.selection_id),
+        });
+        taken.push(key.to_owned());
+        file.character_input.chosen.selected_choices.push(pick);
+    }
+    file.bio.notes.push_str(&format!("\n### {kind} {name} ({source_file})\n- taken onto {master_file}: {}\n", taken.join(", ")));
+    Ok(file)
+}
+
+/// Whether a rule the master holds hands out a follower of role `kind` (`Fact::CompanionSlots`).
+fn holds_a_follower(package: &SheetRulePackage, input: &CharacterInput, kind: &str) -> bool {
+    let (build, _) = starfinder_build(package, input);
+    let Ok(held) = sf_defense::held(package, &build) else { return false };
+    held.held.rules.keys().filter(|id| !held.held.removed.contains(*id)).filter_map(|id| package.rule(id)).any(|rule| {
+        rule.grants.iter().any(|effect| matches!(effect, Effect::FactGrant(Fact::CompanionSlots { role, .. }) if role.eq_ignore_ascii_case(kind)))
+    })
+}
+
+/// A companion's pick line (`Drone Chassis Selection` keyed `Drone Chassis ~ Stealth`, `Drone Feat ~
+/// Far Shot`): the option its key names, alone or as the line's name with the key's choice.
+fn companion_pick(package: &SheetRulePackage, line: &Line, key: &str) -> Option<ChoiceWire> {
+    let choice = key.split_once(" ~ ").map_or(key, |(_, right)| right);
+    let mut pick = starfinder_pick(package, &[slug(key), slug(&format!("{} {choice}", line.value()))])?;
+    // An option a drone mod offers too (Skill Subroutines' skill units) is the companion modifier's pick.
+    let option = package.rule(&pick.selection_id)?;
+    if let Some(slot) = package
+        .rules
+        .values()
+        .find(|rule| split_rule_id(&rule.id).1 == "companion_mod" && rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option)))
+    {
+        pick.choice_set_id = slot.id.clone();
+    }
+    Some(pick)
+}
+
+/// The option record one of `wanted` names (a core record first), under the first rule that offers it
+/// (a core rule first).
+pub(super) fn starfinder_pick(package: &SheetRulePackage, wanted: &[String]) -> Option<ChoiceWire> {
+    let option = package
+        .rules
+        .values()
+        .filter(|rule| !rule.id.contains('#') && wanted.iter().any(|w| split_rule_id(&rule.id).2 == w))
+        .min_by_key(|rule| !rule.id.starts_with("core:"))?;
+    // A core slot first, as for the option: another book's rule that also offers it (a trick that
+    // grants tricks) is one the character may not hold.
+    let slot = package.rules.values().filter(|rule| rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option))).min_by_key(|rule| !rule.id.starts_with("core:"))?;
+    Some(ChoiceWire { choice_set_id: slot.id.clone(), selection_id: option.id.clone() })
 }
 
 /// Some of an `EQUIPNAME` line's pieces in one place of the imported set: one stack.
@@ -331,6 +416,16 @@ impl NoteKind {
     }
 }
 
+/// A row the file does not hold, added for the engine (module doc), until the engine has had its
+/// say: a choice (with the feat it adds), a spell, and the report lines it writes when kept.
+#[derive(Clone)]
+struct DefaultRow {
+    choice: Option<ChoiceWire>,
+    feat: Option<String>,
+    spell: Option<SpellWire>,
+    report: Vec<String>,
+}
+
 /// A spell the file names and Codex holds, until the engine has had its say.
 struct FileSpell {
     wire: SpellWire,
@@ -358,6 +453,10 @@ struct Importer<'a> {
     bio: BioWire,
     money: MoneyWire,
     biography: Vec<(String, String)>,
+    /// The player's notes: each box's or `NOTE`'s heading and text, in file order.
+    player_notes: Vec<(String, String)>,
+    /// The file's domain picks, until the engine has had its say: the pick, its line and report line.
+    domains: Vec<(ChoiceWire, Line, usize)>,
     custom: CustomWire,
     /// Each `EQUIPNAME` line's places, in file order, and the next line's index.
     placements: Vec<Vec<Placement>>,
@@ -376,6 +475,15 @@ struct Importer<'a> {
     favored_hit_points: i32,
     /// The favored class bonus taken as skill ranks: one skill name per rank.
     favored_skill_ranks: Vec<String>,
+    /// A core class the file holds as its unchained class: (core id, unchained id).
+    unchained: Vec<(String, String)>,
+    /// The traits the engine holds, as `selected_traits` names them.
+    traits: Vec<String>,
+    /// The rows the file does not hold, added for the engine, and the default spells still to add.
+    defaults: Vec<DefaultRow>,
+    default_spells: Vec<SpellWire>,
+    /// The file holds Power Attack as a temporary bonus ([`power_attack_bonus`]).
+    power_attack_on: bool,
 }
 
 impl<'a> Importer<'a> {
@@ -398,6 +506,8 @@ impl<'a> Importer<'a> {
             bio: BioWire::default(),
             money: MoneyWire::default(),
             biography: Vec::new(),
+            player_notes: Vec::new(),
+            domains: Vec::new(),
             custom: CustomWire::default(),
             placements: Vec::new(),
             next_item: 0,
@@ -408,7 +518,50 @@ impl<'a> Importer<'a> {
             level_hit_points: Vec::new(),
             favored_hit_points: 0,
             favored_skill_ranks: Vec::new(),
+            unchained: Vec::new(),
+            traits: Vec::new(),
+            defaults: Vec::new(),
+            default_spells: Vec::new(),
+            power_attack_on: false,
         }
+    }
+
+    /// The class id Codex holds for `class_id`: its unchained class when the file says so.
+    /// The held class a file's class name is: its record's, or the id a class Codex has no record of
+    /// is held by (a creature's racial class, [`Self::class_levels`]) when the character holds it.
+    fn held_class_of(&self, name: &str, class_levels: &[ClassLevelWire]) -> Option<String> {
+        match self.catalog.class_id(name) {
+            Some(id) => Some(self.held_class_id(id)),
+            None => Some(format!("class:{}", slug(name))).filter(|id| class_levels.iter().any(|held| held.class_id == *id)),
+        }
+    }
+
+    /// A creature race with no Create record: its record's ability adjustments, and those of the
+    /// racial-traits rows it grants ([`creature_ability_adjustments`]), added to the file's scores,
+    /// as a Create race's adjustments are ([`Self::final_scores`]).
+    fn add_creature_adjustments(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &mut AbilitiesWire) {
+        let adjustments = creature_ability_adjustments(&engine_input(&self.chosen_so_far(race_id, class_levels, scores)));
+        let fields = [&mut scores.strength, &mut scores.dexterity, &mut scores.constitution, &mut scores.intelligence, &mut scores.wisdom, &mut scores.charisma];
+        for (score, adjustment) in fields.into_iter().zip(adjustments) {
+            *score += adjustment;
+        }
+        if adjustments == [0; 6] {
+            return;
+        }
+        // The race's note and Create feat said no adjustment was applied; its record's were.
+        const APPLIED: &str = "its creature record's ability adjustments are applied";
+        for (kind, _, text) in &mut self.notes {
+            if *kind == NoteKind::Race {
+                *text = text.replace("no racial ability adjustment applied", APPLIED);
+            }
+        }
+        for feat in &mut self.custom.feats {
+            feat.description = feat.description.replace("no racial ability adjustment was applied", APPLIED);
+        }
+    }
+
+    fn held_class_id(&self, class_id: &str) -> String {
+        self.unchained.iter().find(|(core, _)| core == class_id).map_or(class_id, |(_, unchained)| unchained).to_owned()
     }
 
     /// EQUIPSET lines may sit before or after what they name, so they are read first. Each entry of
@@ -438,13 +591,14 @@ impl<'a> Importer<'a> {
         {
             self.set_name = name.chars().take(codex::saved_character::equipment_sets::SET_NAME_MAX_CHARS).collect();
         }
-        let items: Vec<(String, Vec<String>)> = lines
+        let items: Vec<(String, Vec<String>, Option<&str>)> = lines
             .iter()
             .filter(|line| line.key() == "EQUIPNAME")
             .map(|line| {
                 let (base_item, data) = customization(line);
+                let record = self.item_key(line.value(), base_item.as_deref(), &data);
                 let others = [data.get("KEY").cloned(), base_item].into_iter().flatten().map(|name| fold(&name)).collect();
-                (fold(line.value()), others)
+                (fold(line.value()), others, record)
             })
             .collect();
         let mut left: Vec<u32> = lines.iter().filter(|line| line.key() == "EQUIPNAME").map(|line| quantity(line.get("QUANTITY"))).collect();
@@ -456,10 +610,14 @@ impl<'a> Importer<'a> {
             if !id.starts_with(&format!("{worn_set}.")) {
                 continue;
             }
+            // PCGen writes the item's output name here (`Winged Boots` for `Boots (Winged)`): the
+            // record that name resolves to is the line's record.
+            let record = self.catalog.equipment_key(value);
             let value = fold(value);
-            let by_name = items.iter().enumerate().position(|(at, (name, _))| *name == value && left[at] > 0);
-            let by_key = || items.iter().enumerate().position(|(at, (_, others))| others.contains(&value) && left[at] > 0);
-            let Some(at) = by_name.or_else(by_key) else {
+            let by_name = items.iter().enumerate().position(|(at, (name, _, _))| *name == value && left[at] > 0);
+            let by_key = || items.iter().enumerate().position(|(at, (_, others, _))| others.contains(&value) && left[at] > 0);
+            let by_record = || record.and_then(|record| items.iter().enumerate().position(|(at, (_, _, held))| *held == Some(record) && left[at] > 0));
+            let Some(at) = by_name.or_else(by_key).or_else(by_record) else {
                 self.report.warnings.push(format!("EQUIPSET {id} ({}) names no line with pieces left; not read", line.get("VALUE").unwrap_or_default()));
                 continue;
             };
@@ -487,6 +645,12 @@ impl<'a> Importer<'a> {
         }
     }
 
+    /// The record an `EQUIPNAME` line names: its base item, its `KEY`, then its own name.
+    fn item_key(&self, name: &str, base_item: Option<&str>, data: &BTreeMap<String, String>) -> Option<&'a str> {
+        let catalog: &'a Catalog = self.catalog;
+        [base_item, data.get("KEY").map(String::as_str), Some(name)].into_iter().flatten().find_map(|candidate| catalog.equipment_key(candidate))
+    }
+
     fn read(&mut self, line: &Line) {
         let key = line.key().to_owned();
         match key.as_str() {
@@ -504,9 +668,22 @@ impl<'a> Importer<'a> {
             "EQUIPNAME" => self.read_item(line),
             "MONEY" => self.read_money(line),
             "LANGUAGE" => {
-                self.languages.extend(line.tags.iter().filter(|tag| tag.key == "LANGUAGE").map(|tag| tag.value.clone()));
-                self.mapped(line, "the Languages custom feat");
+                self.languages.extend(line.tags.iter().filter(|tag| tag.key == "LANGUAGE").map(|tag| tag.value.trim().to_owned()));
+                self.mapped(line, "bio.languages");
             }
+            "CHARACTERBIO" | "CHARACTERDESC" => self.player_text(line, "bio.biography", None),
+            key if BIOGRAPHY_FACTS.contains(&key) => self.player_text(line, "bio.biography", None),
+            "CHARACTERCOMP" | "CHARACTERASSET" | "CHARACTERMAGIC" | "CHARACTERDMNOTES" => self.player_text(line, "bio.notes", Some(bio_label(&key).to_owned())),
+            "NOTE" => {
+                let text = line.get("VALUE").unwrap_or_default().trim().to_owned();
+                if text.is_empty() {
+                    self.note(line, Outcome::Derived, "an empty note; nothing to keep");
+                } else {
+                    self.player_notes.push((format!("Note: {}", line.value().trim()), text));
+                    self.mapped(line, "bio.notes");
+                }
+            }
+            "DOMAIN" => self.read_domain(line),
             "ALIGN" => {
                 self.bio.alignment = alignment_name(line.value());
                 self.mapped(line, "bio.alignment");
@@ -528,21 +705,92 @@ impl<'a> Importer<'a> {
             "HAIRCOLOR" => self.bio_field(line, "bio.hair", |bio| &mut bio.hair),
             "EYECOLOR" => self.bio_field(line, "bio.eyes", |bio| &mut bio.eyes),
             "EQUIPSET" | "CALCEQUIPSET" => self.mapped(line, "activeState"),
+            "TEMPBONUS" => {
+                self.power_attack_on |= power_attack_bonus(line.value());
+                self.read_by_rule(line, &key);
+            }
             "CLASSABILITIESLEVEL" => self.read_level_hit_points(line),
             _ => self.read_by_rule(line, &key),
         }
+    }
+
+    /// The player's own text: a biography line (`heading` none) or a notes box under `heading`.
+    fn player_text(&mut self, line: &Line, to: &str, heading: Option<String>) {
+        let text = line.value().trim().to_owned();
+        if !text.is_empty() {
+            match heading {
+                Some(heading) => self.player_notes.push((heading, text)),
+                None => self.biography.push((line.key().to_owned(), text)),
+            }
+        }
+        self.mapped(line, to);
+    }
+
+    /// `DOMAIN:Glory|…|SOURCE:[TYPE:PCClass|NAME:Cleric|…]`: the class's domain pick, which takes the
+    /// place of the class's default one ([`Self::keep_the_domains_the_engine_takes`]). A domain the
+    /// package links to no option of the class's chooser stays a custom feat.
+    fn read_domain(&mut self, line: &Line) {
+        let class = line.tags.iter().filter(|tag| tag.key == "SOURCE").flat_map(Tag::nested).find(|tag| tag.key == "NAME").and_then(|tag| self.catalog.class_id(&tag.value));
+        let pick = class.map(|id| ChoiceWire {
+            choice_set_id: format!("choice:{}_domain", id.strip_prefix("class:").unwrap_or(id)),
+            selection_id: format!("domain:{}", slug(line.value())),
+        });
+        match pick.filter(|pick| self.links(pick)) {
+            Some(pick) => {
+                let to = format!("{} {}", pick.choice_set_id, pick.selection_id);
+                self.domains.push((pick, line.clone(), self.report.lines.len()));
+                self.mapped(line, &to);
+            }
+            None => self.custom_feat(line, DOMAIN_NOT_PICKED),
+        }
+    }
+
+    /// Each file domain the engine computes in its class's default's place is a pick, and the default
+    /// goes ([`Self::add_engine_rows`]). One the engine refuses where the default computes (a domain
+    /// whose granted powers it does not compute) stays a custom feat, with a Notes line and a warning.
+    fn keep_the_domains_the_engine_takes(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
+        for (pick, line, report_line) in std::mem::take(&mut self.domains) {
+            let class = pick.choice_set_id.trim_start_matches("choice:").trim_end_matches("_domain").to_owned();
+            let level = class_levels.iter().find(|held| held.class_id == format!("class:{class}")).map_or(1, |held| held.level);
+            let default = canonical_seeds_for(&class, level).0.into_iter().find(|seed| seed.choice_set_id == pick.choice_set_id);
+            let reasons = |this: &Self, choice: Option<ChoiceWire>| {
+                let mut chosen = this.chosen_so_far(race_id, class_levels, scores);
+                chosen.selected_choices.extend(choice);
+                blocking_reasons(&engine_input(&chosen))
+            };
+            let with_default = reasons(self, default.map(|seed| ChoiceWire { choice_set_id: seed.choice_set_id, selection_id: seed.selection_id }));
+            if reasons(self, Some(pick.clone())).is_subset(&with_default) {
+                self.choices.push(pick);
+                continue;
+            }
+            self.custom_feat(&line, DOMAIN_NOT_PICKED);
+            // The custom feat wrote a new report line; it replaces the pick's own.
+            let written = self.report.lines.pop().expect("the custom feat's report line");
+            self.report.lines[report_line] = written;
+            self.report.warnings.push(format!("{}: the engine does not compute this domain's powers, so it is a custom feat", line.value().trim()));
+        }
+    }
+
+    /// Whether the package links `pick` to an option a chooser of the file's race and classes offers.
+    fn links(&self, pick: &ChoiceWire) -> bool {
+        let chosen = ChosenWire {
+            race_id: self.catalog.race(&self.race_name).map(|race| race.id.clone()).unwrap_or_default(),
+            class_levels: self.classes.iter().map(|(class_id, level)| ClassLevelWire { class_id: class_id.clone(), level: *level }).collect(),
+            ability_scores: AbilitiesWire { strength: 10, dexterity: 10, constitution: 10, intelligence: 10, wisdom: 10, charisma: 10 },
+            selected_feats: Vec::new(),
+            skill_allocations: Vec::new(),
+            equipment_selections: Vec::new(),
+            selected_choices: vec![pick.clone()],
+            selected_traits: Vec::new(),
+            spells_selected: Vec::new(),
+        };
+        linked_picks(&engine_input(&chosen)).iter().any(|link| link.choice_set_id == pick.choice_set_id)
     }
 
     fn read_by_rule(&mut self, line: &Line, key: &str) {
         match MAPPING.iter().find(|(name, _)| *name == key).map(|(_, rule)| *rule) {
             Some(KeyRule::Setting) => self.note(line, Outcome::Setting, ""),
             Some(KeyRule::Derived(what)) => self.note(line, Outcome::Derived, what),
-            Some(KeyRule::Record("Biography")) => {
-                if !line.value().trim().is_empty() {
-                    self.biography.push((key.to_owned(), line.value().trim().to_owned()));
-                }
-                self.note(line, Outcome::Custom, "the Biography custom feat");
-            }
             Some(KeyRule::Record(_)) => self.custom_feat(line, "Imported from PCGen."),
             Some(KeyRule::Field(_)) | None => {
                 if !self.report.unknown_keys.iter().any(|known| known == key) {
@@ -648,6 +896,16 @@ impl<'a> Importer<'a> {
         if self.catalog.starfinder_package().is_none() && self.read_favored_class_bonus(line, &name) {
             return;
         }
+        // `Monk ~ Unchained Class`: PCGen holds the unchained class as the core class plus this line.
+        if category == "Class"
+            && let Some(core) = name.strip_suffix(" ~ Unchained Class")
+            && let (Some(core_id), Some(unchained_id)) = (self.catalog.class_id(core), self.catalog.class_id(&format!("Unchained {core}")))
+        {
+            let (core_id, unchained_id) = (core_id.to_owned(), unchained_id.to_owned());
+            self.mapped(line, &format!("{unchained_id} (PCGen's {core} with this line)"));
+            self.unchained.push((core_id, unchained_id));
+            return;
+        }
         if category == "FEAT" {
             let targets = applied_to(line);
             self.read_feat(line, &name, &targets);
@@ -659,6 +917,13 @@ impl<'a> Importer<'a> {
         if let Some(ability) = floating_bonus_ability(&name) {
             self.floating.push(ability);
             self.mapped(line, &format!("abilityScores.{ability} +2"));
+            return;
+        }
+        // D-39: a trait line is a selected trait when the engine holds the trait; else a custom feat.
+        let is_trait = line.tags.iter().any(|tag| tag.key == "TYPE" && tag.value.split('.').next() == Some("Trait"));
+        if let Some(trait_id) = is_trait.then(|| held_trait_id(name.strip_suffix(" ~ Trait").unwrap_or(&name))).flatten() {
+            self.mapped(line, &format!("selectedTraits {trait_id}"));
+            self.traits.push(trait_id);
             return;
         }
         if line.get("TYPE") == Some("VIRTUAL") || line.get("TYPE") == Some("AUTOMATIC") {
@@ -704,19 +969,7 @@ impl<'a> Importer<'a> {
     /// no record or no offer matches.
     fn read_starfinder_pick(&mut self, line: &Line, key: &str) -> bool {
         let Some(package) = self.catalog.starfinder_package() else { return false };
-        let wanted = [slug(key), slug(&format!("{} {key}", line.value()))];
-        let Some(option) = package
-            .rules
-            .values()
-            .filter(|rule| !rule.id.contains('#') && wanted.iter().any(|w| split_rule_id(&rule.id).2 == w))
-            .min_by_key(|rule| !rule.id.starts_with("core:"))
-        else {
-            return false;
-        };
-        let Some(slot) = package.rules.values().find(|rule| rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option))) else {
-            return false;
-        };
-        let pick = ChoiceWire { choice_set_id: slot.id.clone(), selection_id: option.id.clone() };
+        let Some(pick) = starfinder_pick(package, &[slug(key), slug(&format!("{} {key}", line.value()))]) else { return false };
         self.mapped(line, &format!("selectedChoices {} {}", pick.choice_set_id, pick.selection_id));
         self.picks.push((pick.clone(), line.clone(), self.report.lines.len() - 1));
         self.choices.push(pick);
@@ -766,6 +1019,12 @@ impl<'a> Importer<'a> {
         };
         let Some(contract) = chooser_contract_for_feat(&key) else {
             self.feats.push(key.clone());
+            if let Some(picks) = self.offered_skill_picks(&key, targets) {
+                let to = picks.iter().map(|pick| format!("{} {}", pick.choice_set_id, pick.selection_id)).collect::<Vec<_>>().join(", ");
+                self.choices.extend(picks);
+                self.mapped(line, &format!("selectedFeats {key}, selectedChoices {to}"));
+                return;
+            }
             if !targets.is_empty() {
                 self.report.warnings.push(format!("{key}: its target {} has no place to go on this feat", targets.join(", ")));
             }
@@ -783,6 +1042,23 @@ impl<'a> Importer<'a> {
             });
         }
         self.mapped(line, &format!("selectedFeats {key} {}", targets.join(", ")));
+    }
+
+    /// A Pack B feat that offers a skill (`Skill Focus`): each target the file names is the feat's
+    /// own pick, keyed as the choices dialog saves it (the offer's id, the skill's slug). `None` when
+    /// the feat offers no skill or a target is no skill it offers.
+    fn offered_skill_picks(&self, key: &str, targets: &[String]) -> Option<Vec<ChoiceWire>> {
+        let package = self.catalog.starfinder_package()?;
+        let Some(Choice { id, from: OptionSet::Skills(listed), .. }) = package.rule(key)?.offers.as_ref() else { return None };
+        let offered = |skill: &str| listed.is_empty() || listed.iter().any(|named| named == "all" || named == skill);
+        let picks: Option<Vec<ChoiceWire>> = targets
+            .iter()
+            .map(|target| {
+                let skill = slug(target);
+                (package.find("skill", &skill).is_some() && offered(&skill)).then(|| ChoiceWire { choice_set_id: id.clone(), selection_id: skill })
+            })
+            .collect();
+        picks.filter(|picks| !picks.is_empty())
     }
 
     fn read_skill(&mut self, line: &Line) {
@@ -818,7 +1094,12 @@ impl<'a> Importer<'a> {
     fn read_spell(&mut self, line: &Line) {
         let name = line.value().to_owned();
         let class = line.get("CLASS").unwrap_or_default();
-        let class_id = self.catalog.class_id(class).map(str::to_owned);
+        // A class Codex holds no record of but casts from a list of its own (a creature's casting
+        // class, which its race grants levels in: `Sorcerer/Cleric (Arcane)`).
+        let class_id = self.catalog.class_id(class).map(str::to_owned).or_else(|| {
+            let id = format!("class:{}", slug(class));
+            class_spell_list_entries(&id).is_some().then_some(id)
+        });
         let (true, Some(source_class_id)) = (self.catalog.holds_spell(&name), class_id) else {
             let why = if self.catalog.holds_spell(&name) { "no Codex class to cast it" } else { "no Codex record" };
             self.unmapped(NoteKind::Spell, format!("{name} ({class}): {why}; kept as a custom spell"));
@@ -865,12 +1146,7 @@ impl<'a> Importer<'a> {
         let places = self.placements.get(index).map_or(&[][..], Vec::as_slice);
         let worn: u32 = places.iter().filter(|place| !matches!(place.word.as_str(), "" | "Carried" | "Not Carried")).map(|place| place.pieces).sum();
         let carried = places.iter().map(|place| place.pieces).sum::<u32>() - worn;
-        let item_key = [base_item.as_deref(), data.get("KEY").map(String::as_str), Some(name.as_str())]
-            .into_iter()
-            .flatten()
-            .find_map(|candidate| self.catalog.equipment_key(candidate))
-            .map(str::to_owned);
-        let Some(item_key) = item_key else {
+        let Some(item_key) = self.item_key(&name, base_item.as_deref(), &data).map(str::to_owned) else {
             let before = self.custom.equipment.len();
             self.custom_item(line, &name, base_item.as_deref().unwrap_or(&name), &data);
             if self.custom.equipment.len() > before {
@@ -909,6 +1185,7 @@ impl<'a> Importer<'a> {
         }
         let eqmods = ["EQMOD", "ALTEQMOD"].into_iter().filter_map(|field| data.get(field)).flat_map(|mods| mods.split('.'));
         let held = held_qualities(item_key);
+        let mut lightening: Vec<String> = Vec::new();
         for eqmod in eqmods.map(|eqmod| eqmod.trim().replace("&pipe;", "|")).filter(|eqmod| !eqmod.is_empty()) {
             if let Some(die) = eqmod.strip_prefix("_DAMAGE|") {
                 out.facts.damage_override.get_or_insert_with(|| die.trim().to_owned());
@@ -917,6 +1194,11 @@ impl<'a> Importer<'a> {
                     out.modifiers.push(modifier);
                 }
             } else if let Some(option) = eqmod_option_key(&eqmod) {
+                // A material that divides the weight (mithral, darkwood) is also a modifier the
+                // engine weighs by: PCGen writes no `WT` for it, and weighs the copy at its share.
+                if lightens(&option) && !lightening.contains(&option) {
+                    lightening.push(option.clone());
+                }
                 if !out.eqmods.contains(&option) {
                     out.eqmods.push(option);
                 }
@@ -929,6 +1211,7 @@ impl<'a> Importer<'a> {
                 kept_as_text.push(format!("EQMOD {eqmod}"));
             }
         }
+        out.modifiers.extend(lightening);
         out.facts.properties.extend(kept_as_text.iter().cloned());
         if let Some(sprop) = data.get("SPROP") {
             out.facts.properties.extend(sprop.split("; ").map(str::trim).filter(|part| !part.is_empty()).map(str::to_owned));
@@ -1130,9 +1413,20 @@ impl<'a> Importer<'a> {
             .map(|value| CustomStat { label: "Note".to_owned(), value: value.to_owned() })
             .into_iter()
             .collect();
+        // E4.9: an armour's or shield's `+N` is a bonus the engine reads; a weapon's stays text, since a
+        // custom `attack` or `damage` bonus reaches every weapon.
+        let mut bonuses: Vec<CustomBonus> = Vec::new();
+        for bonus in ["EQMOD", "ALTEQMOD"].into_iter().filter_map(|field| data.get(field)).flat_map(|mods| mods.split('.')).filter_map(own_item_bonus) {
+            if !bonuses.contains(&bonus) {
+                bonuses.push(bonus);
+            }
+        }
         // Q2, Q5: the line's customization stays on the Create item as text, and each field is a Notes line.
         for (key, value) in data.iter().filter(|(key, _)| !matches!(key.as_str(), "KEY" | "NAME")).take(MAX_STATS - stats.len()) {
             stats.push(CustomStat { label: key.clone(), value: value.clone() });
+            if key.ends_with("EQMOD") && value.split('.').all(|eqmod| own_item_bonus(eqmod).is_some()) {
+                continue; // Read as bonuses: the item's own line names them.
+            }
             let kind = if key.ends_with("EQMOD") { NoteKind::Eqmod } else { NoteKind::Property };
             self.unmapped(kind, format!("{name}: {key} {value} kept as text"));
         }
@@ -1140,8 +1434,15 @@ impl<'a> Importer<'a> {
         let mut record = custom_record("equipment", self.custom.equipment.len(), name, &format!("Imported from PCGen: {reason}."), stats);
         record.weight_lbs = amount(line.get("WT"));
         record.price_gp = amount(line.get("COST"));
-        self.report.warnings.push(format!("{name}: {reason}"));
-        self.unmapped(NoteKind::Item, format!("{name}: {reason}"));
+        let item_line = if bonuses.is_empty() {
+            format!("{name}: {reason}")
+        } else {
+            let read: Vec<String> = bonuses.iter().map(|bonus| format!("{:+} {} to AC", bonus.value, bonus.bonus_type)).collect();
+            format!("{name}: not in our books: kept as your own item ({reason}; {})", read.join(", "))
+        };
+        record.bonuses = bonuses;
+        self.report.warnings.push(item_line.clone());
+        self.unmapped(NoteKind::Item, item_line);
         self.push_custom(line, record, |custom| &mut custom.equipment);
     }
 
@@ -1175,6 +1476,9 @@ impl<'a> Importer<'a> {
         let mut ability_scores = self.final_scores(race.as_ref());
         let race_id = race.as_ref().map_or_else(|| format!("race:{}", self.race_name.to_lowercase()), |race| race.id.clone());
         let class_levels = self.class_levels();
+        if race.is_none() && starfinder.is_none() {
+            self.add_creature_adjustments(&race_id, &class_levels, &mut ability_scores);
+        }
         let (source_package_id, game_system) = match starfinder {
             Some(package) => {
                 ability_scores = self.starfinder_scores(package, &race_id, &class_levels, ability_scores);
@@ -1183,14 +1487,20 @@ impl<'a> Importer<'a> {
             }
             None => {
                 self.add_favored_class_bonus();
+                self.keep_the_domains_the_engine_takes(&race_id, &class_levels, &ability_scores);
                 self.add_engine_rows(&class_levels, &race_id);
                 self.keep_the_spells_the_engine_takes(&race_id, &class_levels, &ability_scores);
+                self.fit_the_fighter_bonus_pick(&race_id, &class_levels, &ability_scores);
+                self.fit_the_power_attack_toggle(&race_id, &class_levels, &ability_scores);
+                self.keep_the_defaults_the_engine_needs(&race_id, &class_levels, &ability_scores);
                 (SOURCE_PACKAGE_ID, PF_GAME_SYSTEM)
             }
         };
         let hit_points = if starfinder.is_none() { self.hit_points(&class_levels) } else { None };
         self.close_biography();
-        self.bio.notes = self.notes_block();
+        // The player's notes first, so what the app adds after the import block stays under it.
+        let player: String = self.player_notes.iter().map(|(heading, text)| format!("## {heading}\n\n{text}\n\n")).collect();
+        self.bio.notes = player + &self.notes_block();
 
         let display_label = if self.label.trim().is_empty() { "Imported character".to_owned() } else { self.label.trim().to_owned() };
         let mut file = ImportFile {
@@ -1206,7 +1516,7 @@ impl<'a> Importer<'a> {
                     skill_allocations: self.skills,
                     equipment_selections: self.equipment,
                     selected_choices: self.choices,
-                    selected_traits: Vec::new(),
+                    selected_traits: self.traits,
                     spells_selected: self.spells,
                 },
             },
@@ -1229,7 +1539,7 @@ impl<'a> Importer<'a> {
         let levels: Vec<HitPointLevelWire> = self
             .level_hit_points
             .iter()
-            .filter_map(|(class, _, rolled)| Some(HitPointLevelWire { class_id: self.catalog.class_id(class)?.to_owned(), value: (*rolled)? }))
+            .filter_map(|(class, _, rolled)| Some(HitPointLevelWire { class_id: self.held_class_of(class, class_levels)?, value: (*rolled)? }))
             .collect();
         let whole = class_levels
             .iter()
@@ -1355,6 +1665,7 @@ impl<'a> Importer<'a> {
     fn class_levels(&mut self) -> Vec<ClassLevelWire> {
         let mut levels: Vec<ClassLevelWire> = Vec::new();
         for (class_id, level) in &self.classes {
+            let class_id = &self.held_class_id(class_id);
             match levels.iter_mut().find(|held| held.class_id == *class_id) {
                 Some(held) => held.level = held.level.saturating_add(*level),
                 None => levels.push(ClassLevelWire { class_id: class_id.clone(), level: *level }),
@@ -1371,45 +1682,125 @@ impl<'a> Importer<'a> {
         levels
     }
 
+    /// Adds each class's default picks and the Fighter's bonus-feat row; the default spells wait
+    /// until the file's own spells are in ([`Self::keep_the_defaults_the_engine_needs`]).
     fn add_engine_rows(&mut self, class_levels: &[ClassLevelWire], race_id: &str) {
-        const WHY: &str = "the rules engine computes a character only with this row, as Create gives every character";
         for class in class_levels {
             let slug = class.class_id.strip_prefix("class:").unwrap_or(&class.class_id);
             let (choices, spells) = canonical_seeds_for(slug, class.level);
             for choice in choices {
+                // The file's own domain picks (`DOMAIN` lines) take the default's place.
+                if choice.choice_set_id.ends_with("_domain") && self.choices.iter().any(|held| held.choice_set_id == choice.choice_set_id) {
+                    continue;
+                }
                 let to = format!("{} {} (default pick)", choice.choice_set_id, choice.selection_id);
                 // A seed naming a plain feat (the Monk's Dodge) is checked against the feat list.
                 let grants_a_feat = choice.selection_id.starts_with("feat:") && !choice.selection_id.contains(":weapon:");
-                if grants_a_feat && !feat_identity::holds(&self.feats, &choice.selection_id) {
-                    self.feats.push(choice.selection_id.clone());
-                }
-                self.choices.push(ChoiceWire { choice_set_id: choice.choice_set_id, selection_id: choice.selection_id });
-                self.added(&to, WHY);
+                let feat = (grants_a_feat && !feat_identity::holds(&self.feats, &choice.selection_id)).then(|| choice.selection_id.clone());
+                self.feats.extend(feat.clone());
+                let choice = ChoiceWire { choice_set_id: choice.choice_set_id, selection_id: choice.selection_id };
+                self.choices.push(choice.clone());
+                self.defaults.push(DefaultRow { choice: Some(choice), feat, spell: None, report: vec![to] });
             }
-            for spell in spells {
-                let wire = SpellWire { spell_id: spell.spell_id, source_class_id: spell.source_class_id, acquisition_mode: mode_name(spell.acquisition_mode) };
-                if !self.spells.contains(&wire) {
-                    let to = format!("spellsSelected {} ({})", wire.spell_id, wire.acquisition_mode);
-                    self.spells.push(wire);
-                    self.added(&to, WHY);
-                }
-            }
+            self.default_spells.extend(spells.into_iter().map(|spell| SpellWire {
+                spell_id: spell.spell_id,
+                source_class_id: spell.source_class_id,
+                acquisition_mode: mode_name(spell.acquisition_mode),
+            }));
         }
         if class_levels.iter().any(|class| class.class_id == "class:fighter") {
             self.choices.retain(|choice| choice.choice_set_id != FIGHTER_BONUS_CHOICE);
-            self.choices.push(ChoiceWire { choice_set_id: FIGHTER_BONUS_CHOICE.to_owned(), selection_id: FIGHTER_BONUS_SELECTION.to_owned() });
-            self.added(&format!("{FIGHTER_BONUS_CHOICE} {FIGHTER_BONUS_SELECTION}"), WHY);
-            // The bonus feat that slot picks is Weapon Focus; a non-Fighter is given none (E4.17 (h)).
-            if !feat_identity::holds(&self.feats, WEAPON_FOCUS_FEAT) {
-                self.feats.push(WEAPON_FOCUS_FEAT.to_owned());
-                self.added(&format!("selectedFeats {WEAPON_FOCUS_FEAT}"), WHY);
+            let choice = ChoiceWire { choice_set_id: FIGHTER_BONUS_CHOICE.to_owned(), selection_id: FIGHTER_BONUS_SELECTION.to_owned() };
+            self.choices.push(choice.clone());
+            let mut report = vec![format!("{FIGHTER_BONUS_CHOICE} {FIGHTER_BONUS_SELECTION}")];
+            // The bonus feat that slot picks is Weapon Focus; a non-Fighter is given none.
+            let feat = (!feat_identity::holds(&self.feats, WEAPON_FOCUS_FEAT)).then(|| WEAPON_FOCUS_FEAT.to_owned());
+            if let Some(feat) = &feat {
+                self.feats.push(feat.clone());
+                report.push(format!("selectedFeats {feat}"));
             }
+            self.defaults.push(DefaultRow { choice: Some(choice), feat, spell: None, report });
         }
         if let (true, Some(ability)) = (race_id == "race:human", self.floating.first().copied()) {
             self.choices.push(ChoiceWire { choice_set_id: "choice:human_ability_bonus".to_owned(), selection_id: format!("ability:{ability}") });
         }
         self.equipment.push(EquipmentWire { item_id: POWER_ATTACK_ROW.to_owned(), active_state: CARRIED.to_owned(), applied_modifiers: Vec::new(), eqmods: Vec::new() });
-        self.added(&format!("equipmentSelections {POWER_ATTACK_ROW}"), WHY);
+        self.added(&format!("equipmentSelections {POWER_ATTACK_ROW}"), ENGINE_ROW_WHY);
+    }
+
+    /// The fighter's bonus-feat pick names the weapon of a Weapon Focus the file holds
+    /// ([`fighter_bonus_selections`]) when the engine computes the character no worse with it than
+    /// with the longsword it is given; else the longsword stays.
+    fn fit_the_fighter_bonus_pick(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
+        let Some(at) = self.choices.iter().position(|choice| choice.choice_set_id == FIGHTER_BONUS_CHOICE) else { return };
+        let reasons = |this: &Self| blocking_reasons(&engine_input(&this.chosen_so_far(race_id, class_levels, scores)));
+        let given = reasons(self);
+        for selection in fighter_bonus_selections(&self.choices) {
+            let before = std::mem::replace(&mut self.choices[at].selection_id, selection.clone());
+            if reasons(self).is_subset(&given) {
+                for row in self.defaults.iter_mut().filter(|row| row.choice.as_ref().is_some_and(|choice| choice.choice_set_id == FIGHTER_BONUS_CHOICE)) {
+                    row.choice = Some(self.choices[at].clone());
+                    row.report[0] = format!("{FIGHTER_BONUS_CHOICE} {selection}");
+                }
+                return;
+            }
+            self.choices[at].selection_id = before;
+        }
+    }
+
+    /// The Power Attack toggle is on when the file holds Power Attack as a temporary bonus and the
+    /// engine computes the character no worse with it on; else it stays off.
+    fn fit_the_power_attack_toggle(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
+        let Some(at) = self.equipment.iter().position(|row| row.item_id == POWER_ATTACK_ROW).filter(|_| self.power_attack_on) else { return };
+        let reasons = |this: &Self| blocking_reasons(&engine_input(&this.chosen_so_far(race_id, class_levels, scores)));
+        let off = reasons(self);
+        self.equipment[at].active_state = WORN.to_owned();
+        if !reasons(self).is_subset(&off) {
+            self.equipment[at].active_state = CARRIED.to_owned();
+        }
+    }
+
+    /// The default spells go in after the file's own, then every default row is tried away, last
+    /// first: a row the character computes as well without (no blocking reason it does not
+    /// already have) is not added, so the import holds no pick the file does not hold unless the
+    /// engine refuses the character without it. Each kept row writes its `Added` report lines.
+    fn keep_the_defaults_the_engine_needs(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
+        for spell in std::mem::take(&mut self.default_spells) {
+            if !self.spells.contains(&spell) {
+                let report = vec![format!("spellsSelected {} ({})", spell.spell_id, spell.acquisition_mode)];
+                self.spells.push(spell.clone());
+                self.defaults.push(DefaultRow { choice: None, feat: None, spell: Some(spell), report });
+            }
+        }
+        if self.defaults.is_empty() {
+            return;
+        }
+        let reasons = |this: &Self| blocking_reasons(&engine_input(&this.chosen_so_far(race_id, class_levels, scores)));
+        let mut kept = Vec::new();
+        let mut with = reasons(self);
+        for row in std::mem::take(&mut self.defaults).into_iter().rev() {
+            let held = (self.choices.clone(), self.feats.clone(), self.spells.clone());
+            // The row's own entries were pushed after the file's, so the last equal one is the row's.
+            if let Some(at) = row.choice.as_ref().and_then(|choice| self.choices.iter().rposition(|held| held == choice)) {
+                self.choices.remove(at);
+            }
+            if let Some(at) = row.feat.as_ref().and_then(|feat| self.feats.iter().rposition(|held| held == feat)) {
+                self.feats.remove(at);
+            }
+            if let Some(at) = row.spell.as_ref().and_then(|spell| self.spells.iter().rposition(|held| held == spell)) {
+                self.spells.remove(at);
+            }
+            let without = reasons(self);
+            if without.is_subset(&with) {
+                with = without;
+                continue;
+            }
+            (self.choices, self.feats, self.spells) = held;
+            kept.push(row);
+        }
+        for to in kept.into_iter().rev().flat_map(|row| row.report) {
+            self.added(&to, ENGINE_ROW_WHY);
+        }
     }
 
     /// Adds the file's spells one at a time, known before prepared. The engine's class lists are
@@ -1417,6 +1808,9 @@ impl<'a> Importer<'a> {
     /// refuses the whole character, so a spell that brings a new refusal becomes a custom spell.
     fn keep_the_spells_the_engine_takes(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
         let mut file_spells = std::mem::take(&mut self.file_spells);
+        for spell in &mut file_spells {
+            spell.wire.source_class_id = self.held_class_id(&spell.wire.source_class_id);
+        }
         file_spells.sort_by_key(|spell| spell.wire.acquisition_mode != "Known");
         let refusals = |this: &Self| -> usize {
             let input = engine_input(&this.chosen_so_far(race_id, class_levels, scores));
@@ -1461,25 +1855,23 @@ impl<'a> Importer<'a> {
             skill_allocations: self.skills.clone(),
             equipment_selections: self.equipment.clone(),
             selected_choices: self.choices.clone(),
-            selected_traits: Vec::new(),
+            selected_traits: self.traits.clone(),
             spells_selected: self.spells.clone(),
         }
     }
 
-    /// The Languages and Biography custom feats, written last because many lines feed each.
+    /// The bio's languages and biography, written last because many lines feed each: the
+    /// biography's paragraphs, then its short facts, one `Label: value` line each.
     fn close_biography(&mut self) {
-        if !self.languages.is_empty() && self.custom.feats.len() < MAX_RECORDS {
-            let description = self.languages.join(", ");
-            let record = custom_record("feat", self.custom.feats.len(), "Languages", &description, Vec::new());
-            self.custom.feats.push(record);
+        for language in &self.languages {
+            if !language.is_empty() && !self.bio.languages.contains(language) {
+                self.bio.languages.push(language.clone());
+            }
         }
-        if !self.biography.is_empty() && self.custom.feats.len() < MAX_RECORDS {
-            let (text, stats): (Vec<_>, Vec<_>) = self.biography.iter().partition(|(key, _)| key == "CHARACTERBIO" || key == "CHARACTERDESC");
-            let description = text.iter().map(|(_, value)| value.as_str()).collect::<Vec<_>>().join("\n\n");
-            let stats = stats.iter().take(MAX_STATS).map(|(key, value)| CustomStat { label: bio_label(key).to_owned(), value: value.clone() }).collect();
-            let record = custom_record("feat", self.custom.feats.len(), "Biography", &description, stats);
-            self.custom.feats.push(record);
-        }
+        let (text, facts): (Vec<_>, Vec<_>) = self.biography.iter().partition(|(key, _)| key == "CHARACTERBIO" || key == "CHARACTERDESC");
+        let facts = facts.iter().map(|(key, value)| format!("{}: {value}", bio_label(key))).collect::<Vec<_>>().join("\n");
+        let paragraphs = text.iter().map(|(_, value)| value.clone()).chain((!facts.is_empty()).then_some(facts));
+        self.bio.biography = paragraphs.collect::<Vec<_>>().join("\n\n");
     }
 }
 
@@ -1638,7 +2030,7 @@ fn engine_input(chosen: &ChosenWire) -> CharacterInput {
                 .iter()
                 .map(|choice| SelectedChoice { choice_set_id: choice.choice_set_id.clone(), selection_id: choice.selection_id.clone() })
                 .collect(),
-            selected_traits: Vec::new(),
+            selected_traits: chosen.selected_traits.clone(),
             spells_selected: chosen
                 .spells_selected
                 .iter()
@@ -1659,6 +2051,56 @@ fn engine_input(chosen: &ChosenWire) -> CharacterInput {
     }
 }
 
+/// Whether a `TEMPBONUS` line's value is Power Attack taken as a temporary bonus
+/// (`FEAT=Power Attack (Two-Handed)`).
+pub fn power_attack_bonus(value: &str) -> bool {
+    value.strip_prefix("FEAT=").is_some_and(|feat| feat == "Power Attack" || feat.starts_with("Power Attack ("))
+}
+
+/// The fighter bonus-feat selections that name a Weapon Focus the file holds, in file order
+/// (`feat:weapon_focus:` and the target as the Weapon Focus pick saves it).
+pub fn fighter_bonus_selections(choices: &[ChoiceWire]) -> Vec<String> {
+    let Some(contract) = chooser_contract_for_feat(WEAPON_FOCUS_FEAT) else { return Vec::new() };
+    choices.iter().filter(|choice| choice.choice_set_id == contract.choice_set_id).map(|choice| format!("{WEAPON_FOCUS_FEAT}:{}", choice.selection_id)).collect()
+}
+
+/// Why the app would refuse to save `input` (`resolve_unified_pilot_snapshot` in `pf1_adapter.rs`):
+/// every blocking diagnostic but the two posture ones, which the corpus pillars decide, and those
+/// pillars' unmet conditions, read against the import's own corpus.
+pub fn blocking_reasons(input: &CharacterInput) -> BTreeSet<String> {
+    let receipt = build_pilot_headless_receipt(input);
+    let mut reasons: BTreeSet<String> = receipt
+        .computation
+        .diagnostics
+        .iter()
+        .filter(|diagnostic| {
+            diagnostic.claim_blocking && diagnostic.id != "combat.baseline_unsupported" && diagnostic.id != "skill.selected_modifier.unsupported"
+        })
+        .map(|diagnostic| diagnostic.id.clone())
+        .collect();
+    reasons.extend(compute_combat_baseline_from_corpus(&receipt.computation, input, equipment_corpus()).err().into_iter().flatten());
+    reasons.extend(compute_selected_skill_modifiers_from_corpus(&receipt.computation, input, equipment_corpus()).err().into_iter().flatten());
+    reasons
+}
+
+/// The `selected_traits` id of the trait `name` when the engine computes it with no pick: a row of
+/// one of `trait_effects`'s tables. A trait whose bonus needs the player's pick (a skill of a
+/// choice) is not one: the file does not carry the pick.
+fn held_trait_id(name: &str) -> Option<String> {
+    use codex::rules_core::trait_effects as t;
+    let id = format!("trait:trait_{}", slug(name));
+    let held = [
+        t::FLAT_SKILL_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect::<Vec<_>>(),
+        t::SAVE_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+        t::INITIATIVE_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+        t::CONCENTRATION_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+        t::ABILITY_DIFF_SKILL_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+        t::SITUATIONAL_SKILL_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+        t::CASTER_LEVEL_SKILL_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
+    ];
+    held.iter().flatten().any(|held| *held == id).then_some(id)
+}
+
 fn custom_record(kind: &str, index: usize, name: &str, description: &str, stats: Vec<CustomStat>) -> CustomRecord {
     CustomRecord {
         id: format!("pcg-{kind}-{}", index + 1),
@@ -1671,6 +2113,7 @@ fn custom_record(kind: &str, index: usize, name: &str, description: &str, stats:
         weight_lbs: None,
         price_gp: None,
         container_capacity_lbs: None,
+        bonuses: Vec::new(),
     }
 }
 
@@ -1756,6 +2199,12 @@ fn held_qualities(item_key: &str) -> Vec<String> {
         .collect()
 }
 
+/// Whether `material` (a Buy Custom material key) divides an item's weight (`BONUS:EQM|WEIGHTDIV`).
+fn lightens(material: &str) -> bool {
+    material.starts_with("Material ~ ")
+        && equipment_converted_resolve(material, equipment_corpus()).and_then(|record| record.weight_divisor).is_some_and(|divisor| divisor > 1.0)
+}
+
 /// A line's `CUSTOMIZATION`: its `BASEITEM` and its `DATA` fields.
 fn customization(line: &Line) -> (Option<String>, BTreeMap<String, String>) {
     let customization = line.tags.iter().find(|tag| tag.key == "CUSTOMIZATION").map(Tag::nested).unwrap_or_default();
@@ -1819,6 +2268,15 @@ fn data_fields(data: &str) -> BTreeMap<String, String> {
 
 /// A `+N` eqmod as the key `attach_equipment_modifier` takes: PCGen's `PLUS1W`, or the key itself
 /// as newer files write it (`Special Ability ~ +1 ~ Weapon`).
+/// An own item's `+N` armour or shield eqmod as the `ac` bonus of that type (E4.9); `None` for any
+/// other eqmod, a weapon's `+N` included.
+fn own_item_bonus(eqmod: &str) -> Option<CustomBonus> {
+    let key = enhancement_key(eqmod.trim())?;
+    let (value, kind) = key.strip_prefix("Special Ability ~ +")?.split_once(" ~ ")?;
+    let value = value.parse().ok().filter(|_| matches!(kind, "Armor" | "Shield"))?;
+    Some(CustomBonus { target: "ac".to_owned(), bonus_type: kind.to_owned(), value })
+}
+
 fn enhancement_key(eqmod: &str) -> Option<String> {
     let is_key = (1..=5u8).any(|n| [Enhanceable::Armor, Enhanceable::Shield, Enhanceable::Weapon].iter().any(|kind| kind.modifier_key(n) == eqmod));
     if is_key {
@@ -1861,13 +2319,20 @@ fn alignment_name(code: &str) -> String {
     .to_owned()
 }
 
+const DOMAIN_NOT_PICKED: &str = "A domain Codex cannot pick for this class.";
+
+/// The short personal facts PCGen keeps; each is a `Label: value` line of the biography.
+const BIOGRAPHY_FACTS: [&str; 15] = [
+    "EXPERIENCE", "HANDED", "SKINCOLOR", "HAIRSTYLE", "LOCATION", "CITY", "BIRTHDAY", "BIRTHPLACE", "PERSONALITYTRAIT1", "PERSONALITYTRAIT2",
+    "SPEECHPATTERN", "PHOBIAS", "INTERESTS", "CATCHPHRASE", "REGION",
+];
+
 fn bio_label(key: &str) -> &'static str {
     match key {
         "CHARACTERCOMP" => "Companions",
         "CHARACTERASSET" => "Assets",
         "CHARACTERMAGIC" => "Magic items",
         "CHARACTERDMNOTES" => "GM notes",
-        "TABNAME" => "Tab name",
         "EXPERIENCE" => "Experience",
         "HANDED" => "Handed",
         "SKINCOLOR" => "Skin",
@@ -1883,6 +2348,18 @@ fn bio_label(key: &str) -> &'static str {
         "CATCHPHRASE" => "Catch phrase",
         "REGION" => "Region",
         _ => "Note",
+    }
+}
+
+#[cfg(test)]
+mod custom_record_name_tests {
+    /// Q-E1.7-7 (`decisions.md §2.5`): a player-made item's name is not cut at 120 characters.
+    #[test]
+    fn custom_record_keeps_a_150_character_name_whole() {
+        let name: String = "Long custom item name ".repeat(7).chars().take(150).collect();
+        assert_eq!(name.chars().count(), 150);
+        let record = super::custom_record("equipment", 0, &name, "", Vec::new());
+        assert_eq!(record.name, name, "the whole name, {} of 150 characters", record.name.chars().count());
     }
 }
 

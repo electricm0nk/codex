@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:20:42Z",
+  "data": {
+    "key": "Dimensional Blade",
+    "school": "Transmutation",
+    "level": 4,
+    "description": "This spell turns one melee weapon into a two-dimensional object with length and height but no width. Attacks made with the weapon are melee touch attacks that ignore all armor. Force effects, such as mage armor and shield, still apply their AC against attacks made with a dimensional blade. Bludgeoning weapons used to make attacks with this spell deal half damage and are treated as slashing weapons. If the weapon leaves your hand before the end of the spell, the effect ends."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_spells.lst",
+    "sha256": "6b7a70b715e3baa2291b02d8403a731b0c8b8ee4413b56e04fb0f5b98a23e9de",
+    "line": 15,
+    "record_key": "Dimensional Blade"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

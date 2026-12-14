@@ -10,7 +10,7 @@ async function main() {
   verifiesUnreadableNotice();
   verifiesReplaceRowInSurfaceUpdatesTheMatchingRowOnly();
   verifiesReplaceRowInSurfaceLeavesAnUnknownCharacterIdUnchanged();
-  verifiesAFreshInstallListsAllThreeStarterSeeds();
+  verifiesAFreshInstallListsEveryPathfinderStarterSeed();
 }
 
 function verifiesEmptyState() {
@@ -93,11 +93,12 @@ main().catch((error: unknown) => {
 });
 
 /**
- * SD-36 F6e + Brief 3: a fresh install's Load list, as the backend serves it, shows all three
- * starter seeds -- Aldric Ironhand (Human Fighter 3), Elowen Ashgrave (Human Wizard 5) and
- * Brother Tomas Vane (Human Cleric 3 / Fighter 2).
+ * SD-36 F6e + Brief 3: a fresh install's Load list, as the backend serves it, shows every
+ * Pathfinder starter seed -- Aldric Ironhand (Human Fighter 3), Elowen Ashgrave (Human Wizard 5),
+ * Brother Tomas Vane (Human Cleric 3 / Fighter 2) and Drizzt Do'Urden (Drow Fighter 10 /
+ * Barbarian 1 / Ranger 5, the imported starter).
  */
-function verifiesAFreshInstallListsAllThreeStarterSeeds() {
+function verifiesAFreshInstallListsEveryPathfinderStarterSeed() {
   const surface = buildCharacterHubListSurface(starterSeedListWire());
 
   assertEqual(surface.unreadableNotice, null, 'no unreadable entries');
@@ -107,12 +108,13 @@ function verifiesAFreshInstallListsAllThreeStarterSeeds() {
     JSON.stringify([
       'Aldric Ironhand | Human | class:fighter:3',
       'Brother Tomas Vane | Human | class:cleric:3,class:fighter:2',
+      "Drizzt Do'Urden | Drow | class:fighter:10,class:barbarian:1,class:ranger:5",
       'Elowen Ashgrave | Human | class:wizard:5',
     ]),
-    'the Load list shows all three starter seeds'
+    'the Load list shows every Pathfinder starter seed'
   );
   const printed = surface.rows.map((row) => formatHeldClasses(row.classSummary)).sort();
-  assertEqual(JSON.stringify(printed), JSON.stringify(['Cleric 3 / Fighter 2', 'Fighter 3', 'Wizard 5']), 'the rows print each seed\'s classes');
+  assertEqual(JSON.stringify(printed), JSON.stringify(['Cleric 3 / Fighter 2', 'Fighter 10 / Barbarian 1 / Ranger 5', 'Fighter 3', 'Wizard 5']), 'the rows print each seed\'s classes');
   const ids = surface.rows.map((row) => row.characterId).sort();
   assertEqual(
     JSON.stringify(ids),
@@ -120,6 +122,7 @@ function verifiesAFreshInstallListsAllThreeStarterSeeds() {
       '00000000-0000-0000-0000-000000000001',
       '00000000-0000-0000-0000-000000000002',
       '00000000-0000-0000-0000-000000000003',
+      '00000000-0000-0000-0000-000000000007',
     ]),
     'the seeds keep their fixed ids'
   );

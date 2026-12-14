@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Weapon gains +1 bonus/four levels (max +5).",
     "key": "Wand of Magic Weapon (Greater)",
-    "name": "Wand",
+    "name": "Wand of Greater Magic Weapon",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "1 humanoid creature/level doubles in size.",
     "key": "Scroll of Enlarge Person (Mass)",
-    "name": "Scroll",
+    "name": "Scroll of Mass Enlarge Person",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

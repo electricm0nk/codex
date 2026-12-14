@@ -5,7 +5,7 @@
     "cost_gp": 2275.0,
     "description": "Cures 3d8 damage + 1/level, affects 1 subject/level.",
     "key": "Scroll of Cure Serious Wounds (Mass)",
-    "name": "Scroll",
+    "name": "Scroll of Mass Cure Serious Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

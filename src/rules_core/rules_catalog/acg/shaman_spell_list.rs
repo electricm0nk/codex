@@ -30,8 +30,9 @@ mod tests {
 
     #[test]
     fn the_list_matches_the_verified_corpus_extraction() {
-        assert_eq!(SHAMAN_SPELL_LIST.len(), 304, "304 real Shaman spell records");
-        let expected = [17, 48, 46, 46, 41, 30, 22, 22, 18, 14];
+        // STC-47 E4.1: the list carries every held book's rows (class/spell census), not only CRB/APG/ACG.
+        assert_eq!(SHAMAN_SPELL_LIST.len(), 442, "442 real Shaman spell records");
+        let expected = [17, 62, 71, 68, 67, 50, 38, 29, 23, 17];
         for (level, want) in expected.iter().enumerate() {
             let count = SHAMAN_SPELL_LIST
                 .iter()
@@ -97,10 +98,9 @@ mod tests {
     /// records this repo does not carry.
     #[test]
     fn every_shaman_spell_key_is_real_or_explicitly_listed_as_engine_does_not_hold() {
+        // Any held book's record (STC-47 E4.1 added later books' rows to the list).
         for (key, _) in &*SHAMAN_SPELL_LIST {
-            let known = SPELL_LIST.iter().any(|entry| entry.key == *key)
-                || apg_spell_list::SPELL_LIST.iter().any(|entry| entry.key == *key)
-                || acg_spell_list::SPELL_LIST.iter().any(|entry| entry.key == *key);
+            let known = crate::rules_core::spell_resolver::spell_catalog_rows().iter().any(|row| row.key == *key);
             if !known {
                 assert!(
                     SHAMAN_SPELLS_NOT_INGESTED.contains(key),

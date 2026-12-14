@@ -1,0 +1,270 @@
+{
+  "displayLabel": "Drizzt Do'Urden",
+  "gameSystem": "pf1",
+  "characterInput": {
+    "sourcePackageId": "pf1.core_rulebook",
+    "chosen": {
+      "raceId": "race:drow",
+      "classLevels": [
+        {
+          "classId": "class:fighter",
+          "level": 10
+        },
+        {
+          "classId": "class:barbarian",
+          "level": 1
+        },
+        {
+          "classId": "class:ranger",
+          "level": 5
+        }
+      ],
+      "abilityScores": {
+        "strength": 13,
+        "dexterity": 20,
+        "constitution": 15,
+        "intelligence": 17,
+        "wisdom": 17,
+        "charisma": 14
+      },
+      "selectedFeats": [
+        "Blind-Fight",
+        "Combat Reflexes",
+        "Dodge",
+        "Improved Initiative",
+        "Improved Two-Weapon Fighting",
+        "Mobility",
+        "Quick Draw",
+        "Two-Weapon Fighting",
+        "Weapon Focus",
+        "Weapon Specialization"
+      ],
+      "skillAllocations": [],
+      "equipmentSelections": [
+        {
+          "itemId": "Chainmail",
+          "activeState": "EquippedActive",
+          "appliedModifiers": [
+            "Special Ability ~ +4 ~ Armor",
+            "Material ~ Mithril ~ Armor / Medium"
+          ],
+          "eqmods": [
+            "Material ~ Mithril ~ Armor / Medium"
+          ]
+        },
+        {
+          "itemId": "Scimitar",
+          "activeState": "EquippedActive",
+          "appliedModifiers": [
+            "Special Ability ~ +3 ~ Weapon"
+          ],
+          "eqmods": [
+            "Material ~ Steel",
+            "Special Ability ~ Frost ~ Weapon"
+          ]
+        },
+        {
+          "itemId": "Scimitar",
+          "activeState": "EquippedActive",
+          "appliedModifiers": [
+            "Special Ability ~ +2 ~ Weapon"
+          ],
+          "eqmods": [
+            "Material ~ Steel",
+            "Special Ability ~ Defending ~ Melee"
+          ]
+        },
+        {
+          "itemId": "power_attack",
+          "activeState": "SelectedInactive"
+        }
+      ],
+      "selectedChoices": [
+        {
+          "choiceSetId": "choice:weapon_focus_target",
+          "selectionId": "weapon:Scimitar"
+        },
+        {
+          "choiceSetId": "choice:weapon_specialization_target",
+          "selectionId": "weapon:Scimitar"
+        },
+        {
+          "choiceSetId": "choice:fighter_bonus_feat",
+          "selectionId": "feat:weapon_focus:weapon:longsword"
+        }
+      ],
+      "selectedTraits": [],
+      "spellsSelected": []
+    }
+  },
+  "bio": {
+    "playerName": "",
+    "alignment": "Chaotic Good",
+    "deity": "",
+    "sex": "",
+    "age": "",
+    "height": "",
+    "weight": "",
+    "hair": "",
+    "eyes": "",
+    "languages": [],
+    "biography": "Experience: 0",
+    "notes": ""
+  },
+  "money": {
+    "totalCopper": 0
+  },
+  "custom": {
+    "feats": [
+      {
+        "id": "starter_twin_sword_style",
+        "name": "Twin Sword Style",
+        "description": "The printed build's fighting style with a blade in each hand. The rules hold no feat of this name, so it is kept as text and adds no number."
+      }
+    ],
+    "equipment": [
+      {
+        "id": "starter_figurine_onyx_panther",
+        "name": "Figurine of wondrous power (onyx panther)",
+        "description": "The printed build's figurine. The rules hold no onyx panther figurine, so it is kept as text, with no weight, price or power; it is in no equipment set, so it is Not Carried.",
+        "leftBehind": true
+      }
+    ],
+    "spells": []
+  },
+  "equipmentSets": {
+    "schema": 1,
+    "active": "Default Set",
+    "sets": [
+      {
+        "name": "Default Set",
+        "locations": [
+          {
+            "copy": {
+              "itemId": "Chainmail",
+              "bonus": 4,
+              "ordinal": 0
+            },
+            "location": {
+              "kind": "slot",
+              "slot": "armor"
+            }
+          },
+          {
+            "copy": {
+              "itemId": "Scimitar",
+              "bonus": 3,
+              "ordinal": 0
+            },
+            "location": {
+              "kind": "slot",
+              "slot": "wield_main"
+            }
+          },
+          {
+            "copy": {
+              "itemId": "Scimitar",
+              "bonus": 2,
+              "ordinal": 0
+            },
+            "location": {
+              "kind": "slot",
+              "slot": "wield_off"
+            }
+          }
+        ]
+      }
+    ],
+    "copies": {
+      "Chainmail|4|0": {
+        "name": "+4 mithral chainmail",
+        "quantity": 1
+      },
+      "Scimitar|2|0": {
+        "name": "+2 defending scimitar",
+        "quantity": 1
+      },
+      "Scimitar|3|0": {
+        "name": "+3 frost scimitar",
+        "quantity": 1
+      }
+    }
+  },
+  "hitPoints": {
+    "levels": [
+      {
+        "classId": "class:fighter",
+        "value": 10
+      },
+      {
+        "classId": "class:fighter",
+        "value": 6
+      },
+      {
+        "classId": "class:fighter",
+        "value": 6
+      },
+      {
+        "classId": "class:fighter",
+        "value": 6
+      },
+      {
+        "classId": "class:fighter",
+        "value": 6
+      },
+      {
+        "classId": "class:fighter",
+        "value": 6
+      },
+      {
+        "classId": "class:fighter",
+        "value": 6
+      },
+      {
+        "classId": "class:fighter",
+        "value": 6
+      },
+      {
+        "classId": "class:fighter",
+        "value": 6
+      },
+      {
+        "classId": "class:fighter",
+        "value": 6
+      },
+      {
+        "classId": "class:barbarian",
+        "value": 7
+      },
+      {
+        "classId": "class:ranger",
+        "value": 6
+      },
+      {
+        "classId": "class:ranger",
+        "value": 6
+      },
+      {
+        "classId": "class:ranger",
+        "value": 6
+      },
+      {
+        "classId": "class:ranger",
+        "value": 6
+      },
+      {
+        "classId": "class:ranger",
+        "value": 6
+      }
+    ]
+  },
+  "report": {
+    "sourceFile": "",
+    "gameMode": "Pathfinder_RPG",
+    "unknownKeys": [],
+    "unmappedClasses": [],
+    "unmappedRace": null,
+    "warnings": [],
+    "lines": []
+  }
+}

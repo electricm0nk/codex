@@ -5,7 +5,7 @@
     "cost_gp": 12250.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day that deal nonlethal damage, as though using the Merciful Spell feat.",
     "key": "Rod (Merciful/Greater)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Merciful/Greater)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

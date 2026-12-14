@@ -286,5 +286,38 @@ class NoOracleStructuralOnlyTest(unittest.TestCase):
         self.assertTrue(any("VARIANT" in v for v in violations))
 
 
+class BookDirsAreTheRustBookTableTest(unittest.TestCase):
+    """`FileFinder.BOOK_DIRS` is read from the one book table (`BOOK_DIRS` in
+    `crates/codex-ingest/src/pcgen_import/system_books.rs`), not held as a
+    second hand list: same rows, same order. A table the reader cannot read
+    whole is refused, never read in part."""
+
+    REPO = pathlib.Path(__file__).resolve().parents[2]
+
+    def test_book_dirs_equal_the_rust_table_rows_in_order(self):
+        rows = gate_mod.read_book_table(self.REPO / gate_mod.BOOK_TABLE_SOURCE)
+        self.assertEqual(list(gate_mod.FileFinder.BOOK_DIRS.items()), rows)
+        self.assertTrue(rows)
+
+    def test_a_table_it_cannot_read_whole_is_refused(self):
+        good = "pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[\n" \
+               '    "pathfinder/x/a",\n]);\n'
+        bad = {
+            "no const": "pub const OTHER: u8 = 1;\n",
+            "no terminator": good.replace("]);", ""),
+            "no rows": good.replace('    "pathfinder/x/a",\n', ""),
+            "an unreadable row": good.replace('"pathfinder/x/a",', "concat!(\"x\"),"),
+            "a duplicate id": good.replace('"pathfinder/x/a",', '"pathfinder/x/a",\n    "pathfinder/y/a",'),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "system_books.rs"
+            path.write_text(good)
+            self.assertEqual(gate_mod.read_book_table(path), [("a", "pathfinder/x/a")])
+            for label, text in bad.items():
+                path.write_text(text)
+                with self.assertRaises(ValueError, msg=label):
+                    gate_mod.read_book_table(path)
+
+
 if __name__ == "__main__":
     unittest.main()

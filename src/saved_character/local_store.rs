@@ -171,6 +171,8 @@ impl SavedCharacterStore {
         let mut character_input = parse_character_input(&character_input_text)?;
         if metadata.game_system == PATHFINDER_GAME_SYSTEM {
             keep_deity_row_equal_to_the_bio(root, &mut character_input);
+            // An old save's family ranks (`skill:perform`) read on one specialty, on every load path.
+            crate::rules_core::skill_allocation::family_ranks_to_one_specialty(&mut character_input);
         }
 
         Ok(SavedCharacterEnvelope {
@@ -805,6 +807,22 @@ mod tests {
             ]
         );
 
+        fs::remove_dir_all(&root).ok();
+    }
+
+    /// A save written before each specialty was a skill of its own holds ranks on the family
+    /// (`skill:perform`). Every load reads them on the family's untrained specialty, so no reader
+    /// past the store sees the old shape.
+    #[test]
+    fn load_moves_family_ranks_to_one_specialty() {
+        let root = tempdir("family-ranks-on-load");
+        let mut envelope = envelope_with(Vec::new());
+        envelope.character_input.chosen.skill_allocations =
+            vec![crate::rules_core::character_input::SkillAllocation { skill_id: "skill:perform".to_owned(), ranks: 1 }];
+        SavedCharacterStore::save(&envelope, &root).expect("save should succeed");
+        let reloaded = SavedCharacterStore::load(&root).expect("load should succeed");
+        let skills: Vec<&str> = reloaded.character_input.chosen.skill_allocations.iter().map(|a| a.skill_id.as_str()).collect();
+        assert_eq!(skills, ["skill:perform_untrained"]);
         fs::remove_dir_all(&root).ok();
     }
 

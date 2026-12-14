@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Cures blindness or deafness",
     "key": "Potion of Remove Blindness/Deafness",
-    "name": "Potion",
+    "name": "Potion of Remove Blindness/Deafness",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

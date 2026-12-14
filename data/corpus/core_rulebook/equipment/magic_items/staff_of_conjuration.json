@@ -5,7 +5,7 @@
     "cost_gp": 82000.0,
     "description": "This staff is usually made of ash or walnut and bears ornate carvings of many different kinds of creatures. It allows use of the following spells:\n* Stinking cloud (1 charge)\n* Summon swarm (1 charge)\n* Unseen servant (1 charge)\n* Cloudkill (2 charges)\n* Minor creation (2 charges)\n* Summon monster VI (3 charges)",
     "key": "Staff of Conjuration",
-    "name": "Staff",
+    "name": "Staff of Conjuration",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

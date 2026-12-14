@@ -22,12 +22,13 @@ fn computes_baseline_melee_attack_bonus_with_contributors() {
 
     // Fighter BAB (+1) + STR (+4, CG-03 fix: the Human ability-bonus choice's +2
     // racial adjustment is now applied to the base 16 before the modifier is
-    // derived, matching the real PCGen oracle output) + Weapon Focus Longsword
-    // (+1); Power Attack inactive (+0).
-    assert_eq!(computation.baseline_melee_attack_bonus, 6);
+    // derived, matching the real PCGen oracle output); Power Attack inactive
+    // (+0). The line carries no weapon term: Weapon Focus (Longsword) belongs
+    // on the Longsword's own line, not here.
+    assert_eq!(computation.baseline_melee_attack_bonus, 5);
 
     let attack = explanation(&computation, "combat.baseline_melee_attack_bonus");
-    assert_eq!(attack.value, 6);
+    assert_eq!(attack.value, 5);
     let detail = attack.detail.as_str();
     assert!(
         detail.contains("Fighter"),
@@ -38,12 +39,12 @@ fn computes_baseline_melee_attack_bonus_with_contributors() {
         "attack detail must cite Strength modifier: {detail}"
     );
     assert!(
-        detail.contains("Weapon Focus"),
-        "attack detail must cite Weapon Focus: {detail}"
+        detail.contains("no weapon"),
+        "attack detail must say the line holds no weapon: {detail}"
     );
     assert!(
-        detail.contains("Longsword"),
-        "attack detail must cite the Longsword: {detail}"
+        !detail.contains("Weapon Focus") && !detail.contains("Longsword"),
+        "a weapon's own terms are on its line, not the baseline: {detail}"
     );
     assert!(
         detail.contains("Power Attack"),

@@ -5,10 +5,16 @@
   "data": {
     "key": "Greatsword",
     "category": "arms_armor",
-    "name": "Greatsword (Base)",
+    "name": "Greatsword",
     "cost_gp": 50.0,
     "weight_lbs": null,
-    "description": "This immense two-handed sword is about 5 feet in length."
+    "description": "This immense two-handed sword is about 5 feet in length.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Greatsword (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

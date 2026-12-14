@@ -5,7 +5,7 @@
     "cost_gp": 1.0,
     "description": "An arrow used as a melee weapon is treated as a light improvised weapon (-4 penalty on attack rolls) and deals damage as a dagger of its size (critical multiplier x2). Arrows come in a leather quiver that holds 20 arrows.",
     "key": "Arrows (20)",
-    "name": "Arrow (Base)",
+    "name": "Arrows (20)",
     "raw_tokens": [
       {
         "key": "KEY",

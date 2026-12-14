@@ -5,10 +5,16 @@
   "data": {
     "key": "Flail",
     "category": "arms_armor",
-    "name": "Light Flail (Base)",
+    "name": "Flail, Light",
     "cost_gp": 8.0,
     "weight_lbs": null,
-    "description": "A flail consists of a spiked metal ball, connected to a handle by a sturdy chain."
+    "description": "A flail consists of a spiked metal ball, connected to a handle by a sturdy chain.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Light Flail (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

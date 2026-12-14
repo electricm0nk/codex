@@ -5,10 +5,16 @@
   "data": {
     "key": "Glaive",
     "category": "arms_armor",
-    "name": "Glaive (Base)",
+    "name": "Glaive",
     "cost_gp": 8.0,
     "weight_lbs": null,
-    "description": "A glaive is a simple blade, mounted to the end of a pole about 7 feet in length."
+    "description": "A glaive is a simple blade, mounted to the end of a pole about 7 feet in length.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Glaive (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

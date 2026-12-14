@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Undead cannot see, hear, or smell creatures warded by this spell.",
     "key": "Wand of Hide from Undead",
-    "name": "Wand",
+    "name": "Wand of Hide from Undead",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

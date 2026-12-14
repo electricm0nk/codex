@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Drill Sergeant ~ Greater Tactician",
+    "name": "Greater Tactician",
+    "class": "Fighter",
+    "description": "The drill sergeant gains the cavalier's greater tactician class feature. The drill sergeant receives an additional teamwork feat as a bonus feat. He must meet the prerequisites for this feat. The drill sergeant can grant this feat to his allies using the tactician ability. Using the tactician ability is a swift action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drill Sergeant ~ Greater Tactician"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Feature.ArchetypeAbility.SpecialQuality.Extraordinary.WeaponTraining2"
+      },
+      {
+        "key": "DESC",
+        "value": "The drill sergeant gains the cavalier's greater tactician class feature. The drill sergeant receives an additional teamwork feat as a bonus feat. He must meet the prerequisites for this feat. The drill sergeant can grant this feat to his allies using the tactician ability. Using the tactician ability is a swift action."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Teamwork Feat|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 43,
+    "record_key": "Drill Sergeant ~ Greater Tactician"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -5,10 +5,16 @@
   "data": {
     "key": "Bolt (Crossbow)",
     "category": "arms_armor",
-    "name": "Bolt (Base)",
+    "name": "Bolt, Crossbow",
     "cost_gp": 0.1,
     "weight_lbs": null,
-    "description": "A crossbow bolt used as a melee weapon is treated as a light improvised weapon (-4 penalty on attack rolls) and deals damage as a dagger of its size (crit x2). Bolts come in a case or quiver that holds 10 bolts (or 5, for a repeating crossbow)."
+    "description": "A crossbow bolt used as a melee weapon is treated as a light improvised weapon (-4 penalty on attack rolls) and deals damage as a dagger of its size (crit x2). Bolts come in a case or quiver that holds 10 bolts (or 5, for a repeating crossbow).",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Bolt (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

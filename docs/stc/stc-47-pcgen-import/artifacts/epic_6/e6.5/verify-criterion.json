@@ -1,0 +1,23 @@
+{
+ "card": "E6.5",
+ "lens": "criterion",
+ "read_sha": {"origin/tranche-47": "cadb95e2e152277945eacd6349cf35546397ee97", "origin/stc47/e6.5": "2871998114c868652376dfe9bc99a28de9f01d69"},
+ "refuted": false,
+ "points": [],
+ "checked": [
+  {"claim": "census: 10 skill-ranks rows cannot pick -> ok, 0 rows $10==E6.5 && $9!=ok of 285", "evidence": "awk on $HAND/sf-choice-census.tsv: 10 skill ranks rows read yes yes n/a yes ok -; awk count 0; python: 285 rows, 0 E6.5 rows, 0 not ok; old STC-45 TSV at origin/tranche-47 has the same 10 rows as no no n/a yes cannot pick E6.5", "command": "awk -F'\\t' '$2==\"skill ranks\"' $HAND/sf-choice-census.tsv; awk -F'\\t' 'NR>1 && $10==\"E6.5\" && $9!=\"ok\"' $HAND/sf-choice-census.tsv | awk 'END{print NR}'"},
+  {"claim": "refusal test: 2 ranks at creation (level 1) and 3 at level 2 via the sheet edit are refused by REFUSED_SKILL_RANKS, nothing saved", "evidence": "test body asserts Blocked with REFUSED_SKILL_RANKS and load().is_err() at creation, and unchanged revision_id and input after the sheet edit", "command": "git diff origin/tranche-47...origin/stc47/e6.5 -- apps/desktop/src-tauri/src/sf_choices.rs"},
+  {"claim": "RED: 0 passed; 2 failed, creation saved 2 ranks at level 1", "evidence": "red-unit.log: 'test result: FAILED. 0 passed; 2 failed' and '2 ranks at level 1: Saved {...'", "command": "awk '/test result:|2 ranks at level 1/' $HAND/logs/red-unit.log"},
+  {"claim": "GREEN at the final code SHA fad2c8d76c", "evidence": "targeted run was at 2cfc88c9e3 (= c731276d9e); fad2c8d76c changed sf_choices.rs again, but desktop-suite.log at fad2c8d76c shows both tests '... ok'", "command": "awk '/starfinder_skill_ranks_above|battleflower_archetype_is_taken/' $HAND/logs/desktop-suite.log"},
+  {"claim": "1581 passed, 0 FAILED in the desktop suite", "evidence": "awk: 6 results, 1581 passed, 0 FAILED; python regex sum 1581", "command": "awk '/test result:/{for(i=1;i<=NF;i++) if($i==\"passed;\") n+=$(i-1)} /test result: FAILED/{f++} END{print n, f+0}' $HAND/logs/desktop-suite.log"},
+  {"claim": "smoke 2/2 green; real store untouched", "evidence": "smoke.log and smoke/results.json", "command": "cat $HAND/logs/smoke.log"},
+  {"claim": "no point total computed in Rust or TypeScript", "evidence": "skill_rows and setSkillRanks/skillRanksShown hold per-skill ranks and the maximum only; no sum against a budget", "command": "git diff origin/tranche-47...origin/stc47/e6.5 -- apps/desktop/src"},
+  {"claim": "frontend run at 2cfc88c9e3 covers the final frontend", "evidence": "git diff --name-only c731276d9e fad2c8d76c lists only sf_choices.rs", "command": "git diff --name-only c731276d9e fad2c8d76c"}
+ ],
+ "observations_not_refuting": [
+  "The acceptance's census path docs/stc/stc-47-pcgen-import/artifacts/epic_6/sf-choice-census.tsv does not exist at either SHA (only the STC-45 path does). With the file missing, the awk count prints 0 and passes without checking anything. The fold must write that file before the acceptance means anything. The card says 'after the fold', so the build is not at fault.",
+  "The battleflower test gives 1 rank at creation and the 2nd on the sheet at level 2, not 2 at creation as the card text says. The card's own refusal clause rules out 2 at level 1, the build logged a retro correction, and the acceptance names the test, which passes.",
+  "The smoke ran with RUN_DESKTOP_AGENT=stc47-e6.5-B1, not e65 (scout default Q5, logged). Neither smoke row reads back the saved rank; the unit tests cover that persistence.",
+  "Not checked: I did not re-run any cargo or smoke command (read-only stage); the figures above were re-derived from the logs in $HAND/logs."
+ ]
+}

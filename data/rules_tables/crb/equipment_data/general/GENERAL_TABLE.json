@@ -700,7 +700,7 @@
     {
       "key": "Map Case",
       "category": "General",
-      "name": "Scroll Case",
+      "name": "Case, Map",
       "cost_gp": 1.0,
       "weight_lbs": null,
       "description": null
@@ -980,7 +980,7 @@
     {
       "key": "Tankard",
       "category": "General",
-      "name": "Mug (Clay)",
+      "name": "Tankard",
       "cost_gp": 0.02,
       "weight_lbs": null,
       "description": null
@@ -1124,7 +1124,7 @@
     {
       "key": "Spade",
       "category": "General",
-      "name": "Shovel",
+      "name": "Spade",
       "cost_gp": 2.0,
       "weight_lbs": null,
       "description": "If a shovel is used in combat, treat it as a onehanded improvised weapon that deals bludgeoning damage equal to that of a club of its size."
@@ -1364,7 +1364,7 @@
     {
       "key": "Holy Symbol (Wooden)",
       "category": "General",
-      "name": "Holy Symbol",
+      "name": "Holy Symbol, Wooden",
       "cost_gp": 1.0,
       "weight_lbs": null,
       "description": "A holy symbol focuses positive energy and is used by good clerics and paladins (or by neutral clerics who want to cast good spells or channel positive energy). Each religion has its own holy symbol."
@@ -1372,7 +1372,7 @@
     {
       "key": "Holy Symbol (Silver)",
       "category": "General",
-      "name": "Holy Symbol",
+      "name": "Holy Symbol, Silver",
       "cost_gp": 25.0,
       "weight_lbs": null,
       "description": "A holy symbol focuses positive energy and is used by good clerics and paladins (or by neutral clerics who want to cast good spells or channel positive energy). Each religion has its own holy symbol."
@@ -1388,7 +1388,7 @@
     {
       "key": "Musical Instrument (Harpsichord)",
       "category": "General",
-      "name": "Harpsichord (Base)",
+      "name": "Musical Instrument, Harpsichord",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1396,7 +1396,7 @@
     {
       "key": "Musical Instrument (Piano)",
       "category": "General",
-      "name": "Piano (Base)",
+      "name": "Musical Instrument, Piano",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1404,7 +1404,7 @@
     {
       "key": "Musical Instrument (Pipe Organ)",
       "category": "General",
-      "name": "Pipe Organ (Base)",
+      "name": "Musical Instrument, Pipe Organ",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1412,7 +1412,7 @@
     {
       "key": "Musical Instrument (Bells)",
       "category": "General",
-      "name": "Bells (Base)",
+      "name": "Musical Instrument, Bells",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1420,7 +1420,7 @@
     {
       "key": "Musical Instrument (Chimes)",
       "category": "General",
-      "name": "Chimes (Base)",
+      "name": "Musical Instrument, Chimes",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1428,7 +1428,7 @@
     {
       "key": "Musical Instrument (Drums)",
       "category": "General",
-      "name": "Drums (Base)",
+      "name": "Musical Instrument, Drums",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1436,7 +1436,7 @@
     {
       "key": "Musical Instrument (Gong)",
       "category": "General",
-      "name": "Gong (Base)",
+      "name": "Musical Instrument, Gong",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1444,7 +1444,7 @@
     {
       "key": "Musical Instrument (Fiddle)",
       "category": "General",
-      "name": "Fiddle (Base)",
+      "name": "Musical Instrument, Fiddle",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1452,7 +1452,7 @@
     {
       "key": "Musical Instrument (Harp)",
       "category": "General",
-      "name": "Harp (Base)",
+      "name": "Musical Instrument, Harp",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1460,7 +1460,7 @@
     {
       "key": "Musical Instrument (Lute)",
       "category": "General",
-      "name": "Lute (Base)",
+      "name": "Musical Instrument, Lute",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1468,7 +1468,7 @@
     {
       "key": "Musical Instrument (Mandolin)",
       "category": "General",
-      "name": "Mandolin (Base)",
+      "name": "Musical Instrument, Mandolin",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1476,7 +1476,7 @@
     {
       "key": "Musical Instrument (Flute)",
       "category": "General",
-      "name": "Flute (Base)",
+      "name": "Musical Instrument, Flute",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1484,7 +1484,7 @@
     {
       "key": "Musical Instrument (Pan Pipes)",
       "category": "General",
-      "name": "Pan Pipes (Base)",
+      "name": "Musical Instrument, Pan Pipes",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1492,7 +1492,7 @@
     {
       "key": "Musical Instrument (Recorder)",
       "category": "General",
-      "name": "Recorder (Base)",
+      "name": "Musical Instrument, Recorder",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1500,7 +1500,7 @@
     {
       "key": "Musical Instrument (Trumpet)",
       "category": "General",
-      "name": "Trumpet (Base)",
+      "name": "Musical Instrument, Trumpet",
       "cost_gp": 5.0,
       "weight_lbs": null,
       "description": "A masterwork instrument grants a +2 circumstance bonus on Perform checks involving its use."
@@ -1908,7 +1908,7 @@
     {
       "key": "Mule",
       "category": "General",
-      "name": "Donkey",
+      "name": "Mule",
       "cost_gp": 8.0,
       "weight_lbs": null,
       "description": "Donkeys and mules are stolid in the face of danger, hardy, surefooted, and capable of carrying heavy loads over vast distances. Unlike a horse, a donkey or a mule is willing (though not eager) to enter dungeons and other strange or threatening places."

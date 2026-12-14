@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "-6 to an ability score; -4 on attack rolls, saves, and checks; or 50%% chance of losing each action.",
     "key": "Scroll of Bestow Curse (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Bestow Curse (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

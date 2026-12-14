@@ -124,6 +124,9 @@ sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
 import completion_atlas as _atlas  # noqa: E402  (the partition is the atlas's, not a copy)
 
 INVENTORY_PATH = os.path.join(REPO_ROOT, "docs", "work-inventory.json")
+# The units of the books added through the book table: the converter's population is this file's units
+# beside the main inventory's.
+ADDED_INVENTORY_PATH = os.path.join(REPO_ROOT, "docs", "work-inventory.pathfinder-1e-added.json")
 PACKAGE_DIR = os.path.join(REPO_ROOT, "data", "sheet_rules")
 TOKEN_MAPPING_DIR = os.path.join(REPO_ROOT, "data", "token_mapping")
 TABLE_PATH = os.path.join(TOKEN_MAPPING_DIR, "mapping-table.v1.json")
@@ -508,6 +511,11 @@ def _sf_verdict(check):
     return f"FAIL_{check.failures[0][0]}"
 
 
+def with_added_units(inventory, added):
+    """The inventory with the added books' units appended (the converter's population is both)."""
+    return dict(inventory, units=(inventory.get("units") or []) + (added.get("units") or []))
+
+
 def _render(ledger):
     return (json.dumps(ledger, indent=1, ensure_ascii=False, sort_keys=False) + "\n").encode("utf-8")
 
@@ -516,6 +524,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--check", action="store_true", help="also fail when the committed ledger is stale")
     parser.add_argument("--inventory", default=INVENTORY_PATH)
+    parser.add_argument("--added-inventory", default=None, help="units of the added books (default: the added inventory beside --inventory's default)")
     parser.add_argument("--package", default=PACKAGE_DIR)
     parser.add_argument("--table", default=TABLE_PATH)
     parser.add_argument("--out", default=OUT_PATH)
@@ -529,6 +538,9 @@ def main(argv=None):
 
     try:
         inventory = _load_json(args.inventory, "inventory")
+        added_path = args.added_inventory or (ADDED_INVENTORY_PATH if args.inventory == INVENTORY_PATH else None)
+        if added_path and os.path.exists(added_path):
+            inventory = with_added_units(inventory, _load_json(added_path, "added inventory"))
         census = _load_json(os.path.join(args.package, "_tokens.json"), "token census")
         refused = _load_json(os.path.join(args.package, "_refused.json"), "refusal report")
         report = _load_json(os.path.join(args.package, "_report.json"), "converter report")

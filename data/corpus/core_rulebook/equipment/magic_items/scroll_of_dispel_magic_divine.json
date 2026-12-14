@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "Cancels one magical spell or effect.",
     "key": "Scroll of Dispel Magic (Divine)",
-    "name": "Scroll",
+    "name": "Scroll of Dispel Magic (Divine)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

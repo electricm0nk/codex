@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Tread on any liquid for 50 minutes",
     "key": "Potion of Water Walk",
-    "name": "Potion",
+    "name": "Potion of Water Walk",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

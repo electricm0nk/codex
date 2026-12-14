@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "One subject/level takes only one action/round, -1 to AC, Reflex saves, and attack rolls.",
     "key": "Scroll of Slow",
-    "name": "Scroll",
+    "name": "Scroll of Slow",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

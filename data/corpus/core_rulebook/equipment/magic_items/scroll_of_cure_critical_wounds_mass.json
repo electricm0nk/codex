@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "Cures 4d8 damage + 1/level for many creatures.",
     "key": "Scroll of Cure Critical Wounds (Mass)",
-    "name": "Scroll",
+    "name": "Scroll of Mass Cure Critical Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

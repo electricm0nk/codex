@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This charm makes a humanoid creature regard you as its trusted friend and ally.",
     "key": "Wand of Charm Person",
-    "name": "Wand",
+    "name": "Wand of Charm Person",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

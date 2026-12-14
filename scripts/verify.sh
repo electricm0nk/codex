@@ -2018,9 +2018,9 @@ run_packs_full() {
 # ---------------------------------------------------------------------------
 
 run_desktop() {
-    stage_start "desktop — cargo test --locked -j $JOBS  (apps/desktop/src-tauri)"
+    stage_start "desktop — cargo test --locked --no-fail-fast -j $JOBS  (apps/desktop/src-tauri)"
     local log="$LOG_DIR/desktop.log"
-    cargo_suite "$log" "$TAURI_DIR" desktop --locked -j "$JOBS"
+    cargo_suite "$log" "$TAURI_DIR" desktop --locked --no-fail-fast -j "$JOBS"
     local status=$?
 
     if (( status != 0 )); then

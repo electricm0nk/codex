@@ -1,0 +1,1 @@
+{"var":"v80dd8638310d16be","label":"Double Plated Armor Drawback","declared_by":["adventurers_armory_2:feat:armor_adept"],"contributions":[{"rule_id":"adventurers_armory_2:ability:double_plated_armor_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

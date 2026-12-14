@@ -4754,7 +4754,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Crossbow, [NAME]",
+        "name": "Crossbow (Double)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -7466,7 +7466,7 @@
             "uses": "1/day"
           }
         ],
-        "name": "[NAME] Giant-hide",
+        "name": "Giant Hide (Cloud)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -7515,7 +7515,7 @@
             "uses": "1/day"
           }
         ],
-        "name": "[NAME] Giant-hide",
+        "name": "Giant Hide (Fire)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -7564,7 +7564,7 @@
             "uses": "1/day"
           }
         ],
-        "name": "[NAME] Giant-hide",
+        "name": "Giant Hide (Frost)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -7613,7 +7613,7 @@
             "uses": "1/day"
           }
         ],
-        "name": "[NAME] Giant-hide",
+        "name": "Giant Hide (Hill)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -7662,7 +7662,7 @@
             "uses": "1/day"
           }
         ],
-        "name": "[NAME]-hide",
+        "name": "Giant Hide (Ogre)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -7711,7 +7711,7 @@
             "uses": "1/day"
           }
         ],
-        "name": "[NAME] Giant-hide",
+        "name": "Giant Hide (Stone)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -7760,7 +7760,7 @@
             "uses": "1/day"
           }
         ],
-        "name": "[NAME] Giant-hide",
+        "name": "Giant Hide (Storm)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -7809,7 +7809,7 @@
             "uses": "1/day"
           }
         ],
-        "name": "[NAME]-hide",
+        "name": "Giant Hide (Troll)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -10978,7 +10978,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Bouncing/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11020,7 +11020,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Bouncing/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11062,7 +11062,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Bouncing/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11104,7 +11104,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Dazing/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11146,7 +11146,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Dazing/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11188,7 +11188,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Dazing/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11230,7 +11230,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Disruptive/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11272,7 +11272,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Disruptive/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11314,7 +11314,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Disruptive/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11356,7 +11356,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Ectoplasmic/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11398,7 +11398,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Ectoplasmic/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11440,7 +11440,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Ectoplasmic/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11482,7 +11482,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Acid/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11524,7 +11524,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Acid/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11566,7 +11566,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Acid/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11608,7 +11608,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Cold/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11650,7 +11650,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Cold/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11692,7 +11692,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Cold/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11734,7 +11734,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Electricity/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11776,7 +11776,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Electricity/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11818,7 +11818,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Electricity/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11860,7 +11860,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Fire/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11902,7 +11902,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Fire/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11944,7 +11944,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Elemental Fire/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -11986,7 +11986,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Focused/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12028,7 +12028,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Focused/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12070,7 +12070,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Focused/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12112,7 +12112,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Intensified/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12154,7 +12154,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Intensified/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12196,7 +12196,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Intensified/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12238,7 +12238,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Lingering/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12280,7 +12280,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Lingering/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12322,7 +12322,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Lingering/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12364,7 +12364,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Merciful/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12406,7 +12406,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Merciful/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12448,7 +12448,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Merciful/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12532,7 +12532,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Persistent/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12574,7 +12574,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Persistent/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12616,7 +12616,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Persistent/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12658,7 +12658,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Reach/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12700,7 +12700,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Reach/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12742,7 +12742,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Reach/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12784,7 +12784,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Selective/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12826,7 +12826,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Selective/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12868,7 +12868,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Selective/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12910,7 +12910,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Sickening/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12952,7 +12952,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Sickening/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -12994,7 +12994,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Sickening/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -13036,7 +13036,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Thundering/Greater)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -13078,7 +13078,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Thundering/Lesser)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
@@ -13120,7 +13120,7 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
-        "name": "Metamagic Rod of [NAME]",
+        "name": "Rod (Thundering/Normal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {

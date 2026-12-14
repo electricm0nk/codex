@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Negates sound in 20-ft. radius.",
     "key": "Scroll of Silence",
-    "name": "Scroll",
+    "name": "Scroll of Silence",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

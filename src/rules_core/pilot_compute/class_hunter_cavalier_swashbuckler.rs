@@ -1770,7 +1770,7 @@ pub(super) fn unmet_hunter_known_spell_conditions(input: &CharacterInput, hunter
 
     let mut known_per_level: [i16; 7] = [0; 7];
     for spell_id in &known {
-        let Some(spell_level) = hunter_spell_list::hunter_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:hunter", spell_id) else {
             unmet.push(format!(
                 "known spell '{spell_id}' is not on the real PF1 Hunter spell list (the union of \
                  the Druid and Ranger general lists, bounded to Hunter's own 6th-level ceiling)"

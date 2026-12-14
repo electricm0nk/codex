@@ -7,7 +7,7 @@
     "screen": "pi_screening::classify_field",
     "pi_hits": [
       {
-        "row": 93,
+        "row": 136,
         "field": "0",
         "term": "Nex"
       }
@@ -20,20 +20,44 @@
       4
     ],
     [
+      "Aerial Tracks",
+      4
+    ],
+    [
       "Aid",
       2
+    ],
+    [
+      "Air Breathing",
+      3
     ],
     [
       "Air Geyser",
       4
     ],
     [
+      "Alleviate Corruption",
+      6
+    ],
+    [
+      "Alpha Instinct",
+      2
+    ],
+    [
       "Alter Self",
+      2
+    ],
+    [
+      "Amplify Stench",
       2
     ],
     [
       "Anchored Step",
       3
+    ],
+    [
+      "Animal Ambassador",
+      4
     ],
     [
       "Animal Growth",
@@ -72,8 +96,20 @@
       6
     ],
     [
+      "Aquatic Cavalry",
+      2
+    ],
+    [
       "Arcane Mark",
       0
+    ],
+    [
+      "Assume Appearance",
+      3
+    ],
+    [
+      "Assume Appearance (Greater)",
+      4
     ],
     [
       "Augury",
@@ -88,6 +124,10 @@
       6
     ],
     [
+      "Awaken Construct",
+      6
+    ],
+    [
       "Baleful Polymorph",
       5
     ],
@@ -96,12 +136,20 @@
       4
     ],
     [
+      "Ban Corruption",
+      5
+    ],
+    [
       "Bane",
       1
     ],
     [
       "Banishment",
       6
+    ],
+    [
+      "Barbed Chains",
+      1
     ],
     [
       "Barkskin",
@@ -122,6 +170,10 @@
     [
       "Bestow Curse",
       3
+    ],
+    [
+      "Betraying Sting",
+      6
     ],
     [
       "Bleed",
@@ -148,12 +200,28 @@
       8
     ],
     [
+      "Blood Ties",
+      5
+    ],
+    [
+      "Borrow Corruption",
+      4
+    ],
+    [
+      "Bountiful Banquet",
+      4
+    ],
+    [
       "Break Enchantment",
       5
     ],
     [
       "Breath of Life",
       5
+    ],
+    [
+      "Brightest Light",
+      4
     ],
     [
       "Bull's Strength",
@@ -176,11 +244,27 @@
       1
     ],
     [
+      "Burning Sands",
+      1
+    ],
+    [
       "Call Lightning",
       3
     ],
     [
       "Call Lightning Storm",
+      5
+    ],
+    [
+      "Call Spirit",
+      5
+    ],
+    [
+      "Callback",
+      2
+    ],
+    [
+      "Callback (Greater)",
       5
     ],
     [
@@ -192,8 +276,16 @@
       2
     ],
     [
+      "Calm Spirit",
+      2
+    ],
+    [
       "Cause Fear",
       1
+    ],
+    [
+      "Cave Fangs",
+      5
     ],
     [
       "Charm Animal",
@@ -202,6 +294,10 @@
     [
       "Charm Person",
       1
+    ],
+    [
+      "Charm Person (Mass)",
+      5
     ],
     [
       "Chill Touch",
@@ -232,12 +328,40 @@
       5
     ],
     [
+      "Companion Transposition",
+      5
+    ],
+    [
       "Comprehend Languages",
       1
     ],
     [
+      "Conditional Curse",
+      4
+    ],
+    [
       "Cone of Cold",
       6
+    ],
+    [
+      "Contact Entity I",
+      2
+    ],
+    [
+      "Contact Entity II",
+      3
+    ],
+    [
+      "Contact Entity III",
+      5
+    ],
+    [
+      "Contact Entity IV",
+      7
+    ],
+    [
+      "Contingent Venom",
+      4
     ],
     [
       "Control Water",
@@ -270,6 +394,10 @@
     [
       "Creeping Doom",
       7
+    ],
+    [
+      "Cruel Jaunt",
+      6
     ],
     [
       "Cure Critical Wounds",
@@ -308,8 +436,32 @@
       5
     ],
     [
+      "Curse Terrain",
+      4
+    ],
+    [
+      "Curse Terrain (Greater)",
+      6
+    ],
+    [
+      "Curse Terrain (Lesser)",
+      2
+    ],
+    [
+      "Curse Terrain (Supreme)",
+      8
+    ],
+    [
       "Curse of Burning Sleep",
       4
+    ],
+    [
+      "Curse of Fell Seasons",
+      9
+    ],
+    [
+      "Curse of the Outcast",
+      6
     ],
     [
       "Dancing Lantern",
@@ -344,6 +496,10 @@
       2
     ],
     [
+      "Delectable Flesh",
+      7
+    ],
+    [
       "Destruction",
       8
     ],
@@ -353,6 +509,10 @@
     ],
     [
       "Detect Chaos",
+      1
+    ],
+    [
+      "Detect Charm",
       1
     ],
     [
@@ -372,6 +532,10 @@
       0
     ],
     [
+      "Detect Magic (Greater)",
+      2
+    ],
+    [
       "Detect Poison",
       0
     ],
@@ -382,6 +546,14 @@
     [
       "Detect Undead",
       1
+    ],
+    [
+      "Detect the Faithful",
+      1
+    ],
+    [
+      "Detoxify",
+      3
     ],
     [
       "Discern Location",
@@ -456,12 +628,24 @@
       4
     ],
     [
+      "Earth Tremor",
+      3
+    ],
+    [
       "Earthquake",
       8
     ],
     [
+      "Ectoplasmic Snare",
+      3
+    ],
+    [
       "Elemental Swarm",
       9
+    ],
+    [
+      "Endothermic Touch",
+      1
     ],
     [
       "Endure Elements",
@@ -472,12 +656,28 @@
       9
     ],
     [
+      "Enshroud Thoughts",
+      2
+    ],
+    [
       "Entangle",
       1
     ],
     [
       "Enthrall",
       2
+    ],
+    [
+      "Entice Fey",
+      7
+    ],
+    [
+      "Entice Fey (Greater)",
+      9
+    ],
+    [
+      "Entice Fey (Lesser)",
+      5
     ],
     [
       "Etherealness",
@@ -488,12 +688,20 @@
       7
     ],
     [
+      "False Future",
+      4
+    ],
+    [
       "False Life",
       2
     ],
     [
       "False Life (Greater)",
       4
+    ],
+    [
+      "False Resurrection",
+      8
     ],
     [
       "Familiar Melding",
@@ -506,6 +714,22 @@
     [
       "Feast on Fear",
       5
+    ],
+    [
+      "Fey Form I",
+      3
+    ],
+    [
+      "Fey Form II",
+      5
+    ],
+    [
+      "Fey Form III",
+      6
+    ],
+    [
+      "Fey Form IV",
+      8
     ],
     [
       "Find the Path",
@@ -532,8 +756,28 @@
       5
     ],
     [
+      "Flashfire",
+      3
+    ],
+    [
+      "Flesh Puppet",
+      3
+    ],
+    [
+      "Flesh Puppet Horde",
+      4
+    ],
+    [
+      "Flesh Wall",
+      6
+    ],
+    [
       "Flesh to Stone",
       6
+    ],
+    [
+      "Flickering Lights",
+      2
     ],
     [
       "Fly",
@@ -554,6 +798,18 @@
     [
       "Foresight",
       9
+    ],
+    [
+      "Forest's Sense",
+      4
+    ],
+    [
+      "Free Spirit",
+      3
+    ],
+    [
+      "Frost Mammoth",
+      7
     ],
     [
       "Frostbite",
@@ -584,8 +840,28 @@
       2
     ],
     [
+      "Glimpse of Truth",
+      4
+    ],
+    [
       "Goodberry",
       1
+    ],
+    [
+      "Grasping Corpse",
+      1
+    ],
+    [
+      "Grasping Vine",
+      2
+    ],
+    [
+      "Green Caress",
+      6
+    ],
+    [
+      "Greensight",
+      2
     ],
     [
       "Grove of Respite",
@@ -632,6 +908,10 @@
       1
     ],
     [
+      "Hidden Spring",
+      1
+    ],
+    [
       "Hide from Animals",
       1
     ],
@@ -642,6 +922,14 @@
     [
       "Horrid Wilting",
       8
+    ],
+    [
+      "Hunger for Flesh",
+      4
+    ],
+    [
+      "Hunger for Flesh (Mass)",
+      7
     ],
     [
       "Hydraulic Push",
@@ -662,6 +950,10 @@
     [
       "Imbue with Spell Ability",
       4
+    ],
+    [
+      "Incessant Buzzing",
+      1
     ],
     [
       "Inflict Critical Wounds",
@@ -708,8 +1000,16 @@
       0
     ],
     [
+      "Languid Venom",
+      2
+    ],
+    [
       "Levitate",
       2
+    ],
+    [
+      "Life Blast",
+      4
     ],
     [
       "Life Pact",
@@ -760,8 +1060,28 @@
       3
     ],
     [
+      "Mantle of the Magic Warriors",
+      5
+    ],
+    [
+      "Mask from Divination",
+      5
+    ],
+    [
+      "Massacre",
+      9
+    ],
+    [
       "Mending",
       0
+    ],
+    [
+      "Merge with Familiar",
+      2
+    ],
+    [
+      "Mindlink",
+      1
     ],
     [
       "Mindlocked Messenger",
@@ -776,8 +1096,16 @@
       3
     ],
     [
+      "Necrostasis",
+      2
+    ],
+    [
       "Neutralize Poison",
       4
+    ],
+    [
+      "Obscure Poison",
+      1
     ],
     [
       "Obscuring Mist",
@@ -786,6 +1114,14 @@
     [
       "Overland Flight",
       5
+    ],
+    [
+      "Overstimulate",
+      2
+    ],
+    [
+      "Overwhelming Poison",
+      6
     ],
     [
       "Owl's Wisdom",
@@ -820,11 +1156,27 @@
       4
     ],
     [
+      "Planar Inquiry",
+      3
+    ],
+    [
       "Plane Shift",
       7
     ],
     [
+      "Plundered Power",
+      7
+    ],
+    [
+      "Pocketful of Vipers",
+      3
+    ],
+    [
       "Poison",
+      4
+    ],
+    [
+      "Poisonous Balm",
       4
     ],
     [
@@ -836,8 +1188,20 @@
       3
     ],
     [
+      "Preserve",
+      1
+    ],
+    [
+      "Primal Regression",
+      6
+    ],
+    [
       "Produce Flame",
       1
+    ],
+    [
+      "Prognostication",
+      6
     ],
     [
       "Protection from Chaos",
@@ -864,6 +1228,10 @@
       0
     ],
     [
+      "Quick Change",
+      2
+    ],
+    [
       "Rain of Frogs",
       4
     ],
@@ -882,6 +1250,10 @@
     [
       "Reincarnate",
       4
+    ],
+    [
+      "Reincarnate Spy",
+      6
     ],
     [
       "Remove Blindness/Deafness",
@@ -940,12 +1312,28 @@
       4
     ],
     [
+      "Rigor Mortis",
+      4
+    ],
+    [
       "Sands of Time",
       4
     ],
     [
+      "Scale Spikes",
+      2
+    ],
+    [
+      "Scale Spikes (Greater)",
+      3
+    ],
+    [
       "Scare",
       2
+    ],
+    [
+      "Scarify",
+      1
     ],
     [
       "Scrying",
@@ -956,12 +1344,24 @@
       7
     ],
     [
+      "Seed Spies",
+      3
+    ],
+    [
       "Sending",
       4
     ],
     [
+      "Sense Fear",
+      2
+    ],
+    [
       "Sense Spirit Magic",
       1
+    ],
+    [
+      "Sessile Spirit",
+      4
     ],
     [
       "Shambler",
@@ -976,8 +1376,20 @@
       2
     ],
     [
+      "Shroud of Darkness",
+      5
+    ],
+    [
       "Sickening Entanglement",
       2
+    ],
+    [
+      "Siege Scatter",
+      5
+    ],
+    [
+      "Signs of the Land",
+      3
     ],
     [
       "Slay Living",
@@ -1004,8 +1416,16 @@
       4
     ],
     [
+      "Soothing Mud",
+      3
+    ],
+    [
       "Soul Bind",
       9
+    ],
+    [
+      "Soul Vault",
+      3
     ],
     [
       "Speak with Dead",
@@ -1017,6 +1437,14 @@
     ],
     [
       "Spike Stones",
+      4
+    ],
+    [
+      "Spirit Share",
+      1
+    ],
+    [
+      "Spirit-Bound Blade",
       4
     ],
     [
@@ -1060,6 +1488,10 @@
       5
     ],
     [
+      "Storm Sight",
+      2
+    ],
+    [
       "Storm of Vengeance",
       9
     ],
@@ -1070,6 +1502,14 @@
     [
       "Stricken Heart",
       3
+    ],
+    [
+      "Summon Flight of Eagles",
+      6
+    ],
+    [
+      "Summon Kami",
+      5
     ],
     [
       "Summon Nature's Ally I",
@@ -1112,12 +1552,40 @@
       2
     ],
     [
+      "Sun's Disdain",
+      2
+    ],
+    [
+      "Sun's Disdain (Mass)",
+      5
+    ],
+    [
       "Sunbeam",
       7
     ],
     [
       "Sunburst",
       8
+    ],
+    [
+      "Suppress Charms and Compulsions",
+      2
+    ],
+    [
+      "Swallow Poison",
+      5
+    ],
+    [
+      "Tail Current",
+      3
+    ],
+    [
+      "Tailwind",
+      3
+    ],
+    [
+      "They Know",
+      4
     ],
     [
       "Thorn Body",
@@ -1132,12 +1600,24 @@
       3
     ],
     [
+      "Tidal Surge",
+      5
+    ],
+    [
       "Tongues",
+      4
+    ],
+    [
+      "Torpid Reanimation",
       4
     ],
     [
       "Touch of Fatigue",
       0
+    ],
+    [
+      "Transfer Regeneration",
+      3
     ],
     [
       "Transport via Plants",
@@ -1148,12 +1628,44 @@
       2
     ],
     [
+      "Trial of Fire and Acid",
+      3
+    ],
+    [
+      "True Prognostication",
+      8
+    ],
+    [
       "True Seeing",
       5
     ],
     [
       "Tsunami",
       9
+    ],
+    [
+      "Underbrush Decoy",
+      1
+    ],
+    [
+      "Verminous Transformation",
+      7
+    ],
+    [
+      "Vicarious View",
+      4
+    ],
+    [
+      "Vigilant Rest",
+      4
+    ],
+    [
+      "Vile Dog Transformation",
+      5
+    ],
+    [
+      "Vine Strike",
+      2
     ],
     [
       "Virtue",
@@ -1164,12 +1676,24 @@
       7
     ],
     [
+      "Voluminous Vocabulary",
+      4
+    ],
+    [
       "Vortex",
       7
     ],
     [
+      "Waft",
+      5
+    ],
+    [
       "Wail of the Banshee",
       9
+    ],
+    [
+      "Wall of Brine",
+      4
     ],
     [
       "Wall of Fire",
@@ -1186,6 +1710,10 @@
     [
       "Wandering Star Motes",
       4
+    ],
+    [
+      "Wandering Weather",
+      8
     ],
     [
       "Ward of the Season",
@@ -1228,8 +1756,32 @@
       9
     ],
     [
+      "Wing Bounty",
+      2
+    ],
+    [
+      "Wing Thorns",
+      3
+    ],
+    [
+      "Winter Grasp",
+      2
+    ],
+    [
+      "Withdraw Affliction",
+      6
+    ],
+    [
+      "Wither Limb",
+      6
+    ],
+    [
       "Wood Shape",
       2
+    ],
+    [
+      "Wooden Wing Shield",
+      4
     ]
   ]
 }

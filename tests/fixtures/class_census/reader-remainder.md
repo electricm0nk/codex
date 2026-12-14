@@ -14,7 +14,8 @@ Command: `cargo test --locked -j 8 --lib every_census_class_has_a_known_proficie
 2026-09-25 on sd36/epic-f2-f3 after the F3c5 converter step (Internal natural-attack helper rows
 convert as `Fact::NaturalAttack` on the granting rule; package `--check` exit 0, records 49,450).
 Result: 1 passed; `census classes: 137; with a static row: 42; walked by the reader: 95; Known at
-every level: 92; Unknown: 3`.
+every level: 92; Unknown: 3`. Re-measured 2026-12-11 by the same command: `Known at every level: 93;
+Unknown: 2`.
 
 Per-class evidence is re-derived from the committed package, read-only, with
 `python3 docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/closure_defects.py <slug>...`
@@ -29,9 +30,11 @@ the F1c-3 table it listed 45 rows; F3b2 closed 33 of them.
 
 - Census classes: **137** (63 non-prestige + 74 prestige; F2a added the two APG Ex-* ids). With a
   static row: **42** (all non-prestige). Walked by the reader: **95** (21 non-prestige + 74 prestige).
-- Known at every level: **92 of 95** (21 of the 21 non-prestige; 71 of the 74 prestige).
-- Unknown: **3 of 95** -- **0 non-prestige** and **3 prestige** (a prestige class alone is Blocked
+- Known at every level: **93 of 95** (21 of the 21 non-prestige; 72 of the 74 prestige).
+- Unknown: **2 of 95** -- **0 non-prestige** and **2 prestige** (a prestige class alone is Blocked
   regardless -- census `prestige_alone_blocked` = 74 of 74).
+- **2026-12-11 moved it 3 -> 2.** exalted answers Known at every level once the converter regenerated
+  the package; its G-O row left the table.
 - **F3c5 (2026-09-25) moved it 4 -> 3.** Mechanism G-N closed without a new record: a
   `CATEGORY:Internal` natural-attack helper row no inventory unit stands for (`Bite`,
   `ce_abilities_race.lst:249`; `ABILITYCATEGORY:Internal VISIBLE:NO EDITABLE:NO`,
@@ -196,5 +199,4 @@ None of the remainder is closed by a per-class special case in live code or a ne
 | class | family | mechanism | evidence |
 |---|---|---|---|
 | class:diabolist | prestige | G-U: target declared nowhere in the pinned tree | `unresolved-references`: `diabolist_imp_companion` names `Special Ability\|Hunter's Bond ~ Companion` |
-| class:exalted | prestige | G-O: option-carrying reference needs an option-carrying `Holdable` | `unresolved-references` `FEAT\|skill focus (knowledge (religion))` on the class record (`isg_classes.lst:27`, its `PREABILITY`); F3b2 measured the naive split as a wrong number (FS-14) |
 | class:rivethun_emissary | prestige | G-K: a key no record declares | `unresolved-references`: `FEAT\|Spirit Beacon` on the class record (`ag_classes.lst:362`) |

@@ -216,7 +216,7 @@ SPELLLISTDC.0.8=22
 SPELLLISTCAST.0.9=0
 SPELLLISTKNOWN.0.9=0
 SPELLLISTDC.0.9=23
-WEAPON.COUNT=2
+WEAPON.COUNT=3
 WEAPON.0.NAME=*+2 cold iron greataxe
 WEAPON.0.TOTALHIT=+14/+9
 WEAPON.0.DAMAGE=1d12+8
@@ -239,6 +239,17 @@ WEAPON.1.BASEDAMAGE=1d4
 WEAPON.1.ATTACK.COUNT=2
 WEAPON.1.ATTACK.0=+12
 WEAPON.1.ATTACK.1=+7
+WEAPON.2.NAME=*Shifter Claw
+WEAPON.2.TOTALHIT=+12/+12
+WEAPON.2.DAMAGE=1d4+4
+WEAPON.2.CRIT=20
+WEAPON.2.MULT=2
+WEAPON.2.CATEGORY=Natural-Natural,Melee
+WEAPON.2.RANGE=0 ft.
+WEAPON.2.BASEDAMAGE=1d4
+WEAPON.2.ATTACK.COUNT=2
+WEAPON.2.ATTACK.0=+12
+WEAPON.2.ATTACK.1=+12
 FIREARM.COUNT=0
 MAXDEX=+5
 SPELLFAILURE=20
@@ -288,18 +299,19 @@ SA.21.NAME=Well-Versed
 SA.22.NAME=Wild Empathy
 SA.23.NAME=Wild Shape
 SA.24.NAME=Woodland Stride
-FEAT.COUNT=6
-FEAT.0.NAME=Furious Focus
-FEAT.1.NAME=Improved Critical (Hand Crossbow, Heavy Crossbow, Light Crossbow, Longbow, Repeating Heavy Crossbow, Repeating Light Crossbow, Shortbow)
-FEAT.2.NAME=Improved Initiative
-FEAT.3.NAME=Lingering Performance
-FEAT.4.NAME=Power Attack
-FEAT.5.NAME=Scribe Scroll
+FEAT.COUNT=7
+FEAT.0.NAME=Extra Rage Power
+FEAT.1.NAME=Furious Focus
+FEAT.2.NAME=Improved Critical (Hand Crossbow, Heavy Crossbow, Light Crossbow, Longbow, Repeating Heavy Crossbow, Repeating Light Crossbow, Shortbow)
+FEAT.3.NAME=Improved Initiative
+FEAT.4.NAME=Lingering Performance
+FEAT.5.NAME=Power Attack
+FEAT.6.NAME=Scribe Scroll
 pcg.classes=2
 pcg.class.Skald=6
 pcg.class.Shifter=4
 pcg.gold=0
-pcg.gear=22
+pcg.gear=23
 pcg.gear.0=+1 darkwood buckler|long=+1 darkwood buckler|qty=1|location=Equipped|wt=2.5
 pcg.gear.1=Belt of Giant Strength +4|long=Belt of Giant Strength +4|qty=1|location=Equipped|wt=1
 pcg.gear.2=Corset of the Vishkanya|long=Corset of the Vishkanya|qty=1|location=Equipped|wt=1
@@ -322,3 +334,4 @@ pcg.gear.18=Explorer's Outfit|long=Explorer's Outfit|qty=1|location=Backpack, Co
 pcg.gear.19=Belt Pouch|long=Pouch, Belt|qty=1|location=Equipped|wt=0.5
 pcg.gear.20=Flint and Steel|long=Flint and Steel|qty=1|location=Belt Pouch|wt=0
 pcg.gear.21=+2 mithral breastplate|long=+2 mithral breastplate|qty=1|location=Equipped|wt=15
+pcg.gear.22=Shifter Claw|long=Shifter Claw (Natural/Primary)|qty=1|location=Equipped|wt=0

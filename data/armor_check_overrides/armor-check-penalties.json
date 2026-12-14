@@ -1,0 +1,83 @@
+[
+  {
+    "key": "Darkwood Buckler",
+    "armor_check_penalty": 0,
+    "source": {
+      "kind": "book",
+      "ref": "Core Rulebook, the item's own description; printed: \"It has no armor check penalty.\"",
+      "date": "2026-12-10"
+    }
+  },
+  {
+    "key": "Darkwood Shield",
+    "armor_check_penalty": 0,
+    "source": {
+      "kind": "book",
+      "ref": "Core Rulebook, the item's own description; printed: \"It has no armor check penalty.\"",
+      "date": "2026-12-10"
+    }
+  },
+  {
+    "key": "Mithral Heavy Shield",
+    "armor_check_penalty": 0,
+    "source": {
+      "kind": "book",
+      "ref": "Core Rulebook, the item's own description; printed: \"no armor check penalty\"",
+      "date": "2026-12-10"
+    }
+  },
+  {
+    "key": "Mithral Shirt",
+    "armor_check_penalty": 0,
+    "source": {
+      "kind": "book",
+      "ref": "Core Rulebook, the item's own description; printed: \"no armor check penalty\"",
+      "date": "2026-12-10"
+    }
+  },
+  {
+    "key": "Elven Chain",
+    "armor_check_penalty": -2,
+    "source": {
+      "kind": "book",
+      "ref": "Core Rulebook, the item's own description; printed: \"an armor check penalty of -2\"",
+      "date": "2026-12-10"
+    }
+  },
+  {
+    "key": "Celestial Armor",
+    "armor_check_penalty": -2,
+    "source": {
+      "kind": "book",
+      "ref": "Core Rulebook, the item's own description; printed: \"an armor check penalty of -2\"",
+      "date": "2026-12-10"
+    }
+  },
+  {
+    "key": "Mithral Full Plate of Speed",
+    "armor_check_penalty": -3,
+    "source": {
+      "kind": "book",
+      "ref": "Core Rulebook, the item's own description; printed: \"an armor check penalty of -3\"",
+      "date": "2026-12-10"
+    }
+  },
+  {
+    "key": "Rhino Hide",
+    "armor_check_penalty": -1,
+    "source": {
+      "kind": "book",
+      "ref": "Core Rulebook, the item's own description; printed: \"it has a -1 armor check penalty\"",
+      "date": "2026-12-10"
+    }
+  },
+  {
+    "key": "Dragonhide Plate",
+    "armor_check_penalty": -5,
+    "source": {
+      "kind": "book",
+      "ref": "Core Rulebook, the item's own description; printed: \"otherwise identical to masterwork full plate\": full plate -6, masterwork lessens by 1",
+      "date": "2026-12-10"
+    }
+  }
+]

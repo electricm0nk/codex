@@ -28,10 +28,10 @@ use crate::rules_core::pilot_compute_corpus::TableCellRef;
 use crate::rules_core::rules_catalog::crb::spell_list::SPELL_LIST;
 use crate::rules_core::rules_catalog::RuleSetId;
 use crate::rules_core::rules_catalog::{
-    acg, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4, bestiary_6,
-    book_of_the_damned_volume_1, book_of_the_damned_volume_2, crb, horror_adventures,
+    acg, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
+    bestiary_6, book_of_the_damned_volume_1, book_of_the_damned_volume_2, crb, horror_adventures,
     inner_sea_faiths, inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races,
-    inner_sea_temples, inner_sea_world_guide, monster_codex, mythic_adventures,
+    inner_sea_temples, inner_sea_world_guide, melee_tactics_toolbox, monster_codex, mythic_adventures,
     occult_adventures, ultimate_combat, ultimate_equipment, ultimate_intrigue, ultimate_magic,
     ultimate_magic_wordsofpower, ultimate_wilderness,
 };
@@ -128,6 +128,9 @@ pub const SPELL_BOOK_MC: &str = "MC";
 pub const SPELL_BOOK_MYTHIC: &str = "MYTHIC";
 pub const SPELL_BOOK_UE: &str = "UE";
 pub const SPELL_BOOK_UMWP: &str = "UMWP";
+/// The two Player Companion books added through the one book table.
+pub const SPELL_BOOK_AA2: &str = "AA2";
+pub const SPELL_BOOK_MTT: &str = "MTT";
 
 /// One ingested spell record, normalized across every book's own
 /// `spell_list` table.
@@ -433,6 +436,22 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
                 description: entry.description,
                 domains: &[],
             });
+        let aa2_rows = adventurers_armory_2::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+            book: SPELL_BOOK_AA2,
+            key: entry.key,
+            school: entry.school.map(|school| format!("{school:?}")),
+            level: entry.level,
+            description: entry.description,
+            domains: &[],
+        });
+        let mtt_rows = melee_tactics_toolbox::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+            book: SPELL_BOOK_MTT,
+            key: entry.key,
+            school: entry.school.map(|school| format!("{school:?}")),
+            level: entry.level,
+            description: entry.description,
+            domains: &[],
+        });
         let chained: Vec<SpellCatalogRow> = crb_rows
             .chain(apg_rows)
             .chain(acg_rows)
@@ -460,6 +479,8 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             .chain(mythic_rows)
             .chain(ue_rows)
             .chain(umwp_rows)
+            .chain(aa2_rows)
+            .chain(mtt_rows)
             .collect();
         // SD-31 wave-24 (integration cycle, W24-INTEGRATE): a later-chained
         // book can genuinely reprint an earlier book's spell verbatim (e.g.

@@ -1,9 +1,10 @@
 # Persistence
 
 > Scope: how saved characters (the built-in systems' and rule-pack characters) and campaigns are typed, stored on disk, and reached from the desktop shell.
+> Last verified: **2026-12-13 against `tranche-47` (`d1284d48a1`, STC-47 E7.3; every added line checked in the code by the claims critic)** for §"STC-47: save shapes the PCGen import package added"; The code is unchanged from there to `3dc9117b4c`, the head merged into `tranche-47` (`git diff --name-only 983a4e832f 3dc9117b4c -- src crates apps` prints 0 lines).
 > Last verified: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)** for §"`pack-characters/`: rule-pack characters" and its versioning bullet.
 > Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for the `custom.json` row (grant targets; the two count switches removed, an older file still loads). Earlier: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the campaign folder (`src/campaign/`: `folder.rs`, `characters.rs`, `migrate.rs`, `adventure_log.rs`, `maps.rs`, `wiki.rs`, `frontmatter.rs`; `campaign_folder.rs`), the `Characters/` backup with `master.json` and the stand-in, `campaigns.json`'s fields, the known-folders file and the `.pcg` import's sets file. Earlier pass: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for `equipment_sets.json`, `campaigns.json`, the campaign write-through and `custom.json`'s Create-item fields. Earlier pass: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the sidecar table (no `hp.json` writer; `bio.json`'s Languages, Biography and Notes). Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)** for the `ledger.json` sidecar. Earlier pass: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the Cyberpunk RED routing note, the
-> store-ownership rule and the six-seed list below. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`)** for the `game_system` routing note below. The rest was last verified
+> store-ownership rule and the six-seed list below (seven seeds since 2026-12-11). Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`)** for the `game_system` routing note below. The rest was last verified
 > 2026-09-29 against `tranche/16`. Earlier: **2026-09-29 against `tranche/16` (`165cc205e7`)** — added the SD-36 F6e starter-seeds
 > section (`starter_seeds()` is a list, each entry with its own marker; `character_hub.rs`,
 > `stage-f6/f6e-receipt.md`). Prior pass **2026-09-20 against `tranche/16`, HEAD `424e93e93c`** — SD-36
@@ -184,6 +185,28 @@ subdirectory is collected into `SavedCharacterListing::unreadable_entries`
 (as a `SavedCharacterListingError { entry_name, message }`) without failing
 the rest of the listing.
 
+### STC-47: save shapes the PCGen import package added
+
+- **One skill per specialty.** Craft, Perform and Profession are one skill per specialty
+  (`skill:perform_dance`; `skill_allocation::SPECIALTY_FAMILIES`). A save written before this change holds
+  ranks on the family id (`skill:perform`). `SavedCharacterStore::load` (`local_store.rs`) calls
+  `skill_allocation::family_ranks_to_one_specialty` on every PF load, so every reader that loads through the store sees the new
+  shape. That call moves the family's ranks to the book's untrained record of the
+  family (`skill:perform_untrained`). When the save also holds that record, the two become one allocation with
+  the ranks summed. The file on disk is rewritten only by the next save.
+- **SF ability increases are recorded.** Each increase is a `selected_choices` row: `choice_set_id`
+  `sf.ability_increase.<character level>` (`INCREASE_RECORD`, `increase_set_id`, `sf_level_up.rs`), one row per
+  ability raised, with the selection `<lower-case ability code>+<step>` (`increase_selection`). The sheet's "Ability
+  increases" dialog sends `SfChoicesDto.ability_increases`, and the save replaces the recorded rows
+  (`sf_choices.rs`). The creation form and the level-up send `None`, which keeps the rows already saved.
+- **SF skill ranks.** `SfChoicesDto.skill_ranks` (`sf_choices.rs`) replaces `skill_allocations` when present:
+  it comes from the creation form's ranks step and the sheet's Skill ranks dialog. `None` (the level-up, which
+  adds its own) keeps the saved ranks.
+- **An imported companion's picks.** A drone imported with its master (`pcg-import.md` §"A companion file") is
+  saved as the master's `selected_choices`, one row per pick. The import writes no companion file.
+- **Import Errors in `bio.json`.** What an import left out is the `## Import Errors` section of `bio.notes`
+  (`pcg-import.md` §"Import Errors and the report"). No other file holds it.
+
 ## `campaign/`: the campaign folder
 
 A campaign is a folder the player chooses and syncs however they like (`src/campaign/folder.rs`'s module
@@ -277,11 +300,13 @@ on-disk revision); every other write path that persists a
 
 **Starter seeds are a list, not a single hardcoded character.** `seed_default_character_if_needed`
 resolves the app-data directory and calls `character_hub.rs`'s `seed_default_characters_at`, which
-walks `starter_seeds()` — six `StarterSeed` entries: three Pathfinder ones (tranche-17-ui brief 3) — Aldric Ironhand (Human Fighter 3),
+walks `starter_seeds()` — seven `StarterSeed` entries: three Pathfinder ones (tranche-17-ui brief 3) — Aldric Ironhand (Human Fighter 3),
 Elowen Ashgrave (Human Wizard 5, with Fireball recorded and prepared) and Brother Tomas Vane (Cleric 3 / Fighter 2,
 id `00000000-0000-0000-0000-000000000003`) — and three Cyberpunk RED ones chained on from `cpr_adapter::starter_requests` (SD-38 E7.1):
 Jax Moreno (Solo, Streetrat, id `…0004`, marker `.default_character_seeded_4`), Nyx Calder (Netrunner, Complete Package, `…0005`,
-`.default_character_seeded_5`) and Imani Okafor (Medtech, Edgerunner, `…0006`, `.default_character_seeded_6`). A seed is a
+`.default_character_seeded_5`) and Imani Okafor (Medtech, Edgerunner, `…0006`, `.default_character_seeded_6`) — and last an
+imported Pathfinder starter, a drow Fighter 10 / Barbarian 1 / Ranger 5 (`…0007`, `.default_character_seeded_7`; his name is the one
+third-party name `docs/governance/ogl-pi-blacklist.md`'s named exception allows). A seed is a
 `StarterBuild::Pathfinder` or `StarterBuild::CyberpunkRed`; the Cyberpunk builds run the Create screen's own path
 (`cpr_creation::create_at_root`) with every die fixed by the request, so a restore rebuilds the same character. Each seed carries its own marker file
 (`DEFAULT_CHARACTER_SEED_MARKER` = `.default_character_seeded` for Aldric, `SECOND_SEED_MARKER` =
@@ -294,6 +319,10 @@ touches a seed whose directory exists. A seed whose character directory already 
 overwritten at launch either (its marker is written instead, so a player's edits survive even a lost marker). A seed
 that fails to build is reported, not dropped: the pass collects its error, `list_starter_seed_errors` returns the
 latest pass's errors, and the Load screen shows "A starter character could not be created: <errors>".
+The last seed is a `StarterBuild::Imported`: it runs the PCGen import's path (`import_pcg_json`) over a committed JSON
+beside `character_hub.rs` (`starter_drow_ranger.import.json`, the converter's output for his test build with no line of
+the file in it, plus his two Custom-tab text entries); a warning, an element left out or a refused custom entry refuses
+the seed, and a test rewrites the JSON when the converter's output moves (`CODEX_WRITE_IMPORTED_STARTER=1`).
 Each Pathfinder seed
 is built through `compose_character_input`, the same composer `create_character` uses, plus
 `pf1_adapter::apply_record_and_prepare_spell_selection` for any extra spells — never a hand-written

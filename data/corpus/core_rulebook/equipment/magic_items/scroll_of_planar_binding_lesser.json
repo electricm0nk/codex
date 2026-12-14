@@ -5,7 +5,7 @@
     "cost_gp": 1125.0,
     "description": "Traps extraplanar creature of 6 HD or less until it performs a task.",
     "key": "Scroll of Planar Binding (Lesser)",
-    "name": "Scroll",
+    "name": "Scroll of Lesser Planar Binding",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

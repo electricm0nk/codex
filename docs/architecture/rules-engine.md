@@ -1,6 +1,7 @@
 # Rules engine
 
 > Scope: The headless rules-computation spine for Pathfinder 1e, Starfinder 1e and Cyberpunk RED — from chosen character input through the deterministic chassis engine to the boundary contract the GUI consumes.
+> Last verified: **2026-12-13 against `tranche-47` (`d1284d48a1`, STC-47 E7.3; every added line checked in the code by the claims critic)** for §3g (weapon lines, the one sheet load, the class armour gate, casting blocks and spell-use rows, the feat lookup order, converter spell lines, monster races); The code is unchanged from there to `3dc9117b4c`, the head merged into `tranche-47` (`git diff --name-only 983a4e832f 3dc9117b4c -- src crates apps` prints 0 lines).
 > Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for the casting-rows stage (`class_casting_tables.rs`) and the feat budget's Custom tab pool (`feat_budget::CUSTOM_POOL`). Earlier: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for weightless containers (`contents_weight_factors`), `slot_kinds_allowed`, the armor-quality fold in `equipment_effects.rs` and the skill helpers `skill_focus_bonus` / `size_skill_modifier`. Earlier pass: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for `damage_total.rs`'s carried entry point and Unarmed row, `containers.rs`, the encumbrance arguments (pieces, created items, sizes, modifier divisors), the settled equipment fields and `climb_ft`. Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)** for `body_slots.rs` and `feat_budget.rs`. Earlier pass: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for §3f (the Cyberpunk RED `cpr`
 > engine), the `GameSystem` description and the module-map note. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`, SD-37 closure truth-up)** for §3e (the Starfinder 1e
 > generic chassis: the `sf_*` readers, `game_system.rs`, the engine master link) and for every reference to the
@@ -827,6 +828,89 @@ their rules.
 
 What the Cyberpunk side does not cover is in [status.md](./status.md) §"Cyberpunk RED". The Pathfinder census, the multiclass fold and the
 class dispatch of §3d are Pathfinder-only.
+
+### 3g. STC-47 — what the PCGen import package changed in the PF engine
+
+STC-47 compared imported characters with PCGen's own sheet, row by row, and fixed the engine where the two
+differed. The import side is in [pcg-import.md](./pcg-import.md). These are the engine mechanisms it left.
+
+**Weapon lines: one line per held copy.** `weapon_copy_line` (`damage_total.rs`) names a line `<slug>` for a
+kind's first held copy and `<slug>.<n>` for the n-th further copy. `weapon_copy_lines` and the attack rows
+count copies in the same order: in hand, then carried, then granted, then Unarmed, each in saved order. So a
+Weapons row and its attack rows share one line id. Each line has the
+parts `combat.weapon_category.<line>`, `combat.weapon_crit_multiplier.<line>` and
+`combat.weapon_base_damage.<line>` (`weapon_base_damage_row`: the die as printed, value 0).
+`baseline_attack_rows` (`pilot_compute_corpus.rs`) writes the sheet's melee and ranged lines. Each is base
+attack + Strength (melee) or Dexterity (ranged) + size + what worn items state on every attack, with no weapon
+term. Each further attack of the full attack, at most four in all, is a
+`combat.baseline_<kind>_iterative_attack.<n>` row (n from 2), 5 lower each time. `carried_weapon_combat_rows`
+writes a carried weapon's lines as if it were wielded in the main hand. It takes only the weapons in hand, so a
+carried or stowed item is never worn on these lines. A carried copy's line comes after its kind's copies in
+hand.
+
+**One load for the whole sheet.** `encumbrance::SheetLoad` is a thread-local hold. `SheetLoad::hold(level)`
+sets the load, and dropping it restores the load held before. `encumbrance::sheet_load()` reads it.
+`carried_load` (`pilot_compute_corpus.rs`) returns the held load when there is one. Otherwise it weighs the
+load as the corpus receipt does: each copy one bundle at Medium size, because no equipment-sets file reaches
+the engine. Three callers hold a load:
+
+- The sheet (`load_saved_character_and_weapon_copies_at_root`, `character_hub.rs`) holds the load `sheet_weighing` gives: sizes,
+  pieces, stated weights, containers and created items.
+- `compute_pilot_with_corpus` holds `carried_load` around the headless chassis, so both twins read one load.
+- Recompute (`recomputeCharacter.rs`) holds `sheet_load_at_root`, so its Armor Class is the sheet's.
+
+The skills, max Dexterity, Armor Class and the class armour gate read that one load while it is held. Known
+limit: the mutation commands (`mutate_saved_character_gated_at_root`, `pf1_adapter.rs`: level-up, a feat, skill
+ranks) and the create, clone and import responses hold nothing, so the snapshot they return weighs by
+`carried_load`'s own fallback; a character near a load limit can show an Armor Class from the other load until
+the sheet is reloaded. Open, STC-48 packet R11 (STC-47 tail review T-1).
+
+**The class armour gate.** The headless combat rows (`combat.rs`) count as encumbered when the held load is
+not Light, and none held reads as Light. They pass this to `worn_defense` (`class_shared_core.rs`), which feeds
+`class_armor_class_bonuses`. `worn_defense` reads a worn armour's weight from its proficiency tag
+(`ArmorProf<weight>`) first, and from its weight tag only when there is none. A record that states neither
+`Armor` nor `Shield` is read through its resolved record, then its base item. Mithral armour (a modifier on the
+copy, or in the record's own modifiers) is one category lighter.
+
+**Casting blocks and spell-use rows.** `explain_casting_blocks` (`spellcasting.rs`) writes one casting block per
+held casting class. A block holds the class level, the caster level, concentration (caster level + casting
+modifier), a save DC per spell level it casts (10 + spell level + modifier), and the per-day and known rows a
+class table holds that the class's own code did not write. A row the class code already wrote under the same
+`casting_key` is kept as it is. No block is written for a class level above 20. A class that a held record
+grants casting levels in (`granted_casting_levels`, `class_casting_tables.rs`: a creature's race, an archetype's
+template) gets a block too, at the granted level. After the blocks, `spell_use::explain_spell_uses` writes one
+set of rows per held spell use under `spell_use.<kind>.<source>.<spell level>.<spell>.<field>`, where `<kind>`
+is `class`, `race` or `item`. The rows hold its caster level, its DC when the spell allows a save, and its uses
+with their time unit. A row already written is not written twice.
+
+**Same-name lookup order for feats.** `SheetRulePackage::find` (`sheet_rule.rs`) picks among the books that
+carry a slug in this order:
+
+1. `core_rulebook` first.
+2. For a feat, the newest printing by `book_source_date` (the `BOOK_SOURCE_DATES` table); equal dates go to the
+   first book id. A first book with no date (a variant line) keeps the first book.
+3. Every other kind takes the lexicographically first book id.
+
+`feat_prereqs::feat_rule_index` stores, under both a feat's slug and its label, the printing `find` resolves.
+So the prerequisite gate reads the same printing as the sheet and the catalog. Known limit: the index takes
+the first entry under a folded key (`or_insert_with`), so a label can claim a key before another record's slug
+does. That case is open and goes to STC-48 (`decisions.md §7.14`).
+
+**Converter spell lines.** When a record's first line is a spell line, the converter (`convert.rs`, the
+principal/sibling split) keeps the record (an item, a class feature, a racial trait) as the principal. The spell
+stays on its own `#spell<n>_<spell>` line under the spell's name. An item's principal is held for anyone who
+wears it. Any other record keeps the gate the folded line gave it.
+
+**Monster races.** The held set holds a race with no race record through its creature record
+(`<book>:monster:<race>`, `held_set_skipping` in `sheet_rule.rs`), so what that record grants is held for every reader.
+A Monster-tagged class is held only where `generic_class_chassis::resolve_monster` gives the race a row for it.
+Otherwise `monster_class_not_granted` refuses it with the claim-blocking
+`class_chassis.monster_class_not_granted`, whether it is the only class (`class_occult_and_psionic.rs`) or part
+of a mix (`multiclass_fold.rs`). A creature's size is the size a held template sets, else its race row's
+(`creature_race::character_size`). Its other movement modes are `creature_speed_rows`. A creature's record
+declares its racial hit dice as levels of a Monster-typed class (`RACIAL_HIT_DICE_FACT`, `RacialHitDice`), and
+such a class can declare a creature kit that adds levels to them, such as a dragon's age kit
+(`CREATURE_KIT_LEVELS_FACT`, `CreatureKitLevels`).
 
 ### 4. `src/rules_core/pilot_compute_corpus.rs` — the corpus-aware wrapping seam
 

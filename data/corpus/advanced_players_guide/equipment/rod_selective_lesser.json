@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day while excluding up to four chosen creatures in the area, as though using the Selective Spell feat.",
     "key": "Rod (Selective/Lesser)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Selective/Lesser)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

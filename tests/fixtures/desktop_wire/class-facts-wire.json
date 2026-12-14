@@ -2962,7 +2962,9 @@
             ]
           }
         ],
-        "printed": [],
+        "printed": [
+          "the weapon chosen for core rulebook:feat:exotic weapon proficiency -- chosen by the player"
+        ],
         "reason": null
       },
       "casterLevel": {
@@ -3014,7 +3016,9 @@
             ]
           }
         ],
-        "printed": [],
+        "printed": [
+          "the weapon chosen for core rulebook:feat:exotic weapon proficiency -- chosen by the player"
+        ],
         "reason": null
       },
       "casterLevel": {
@@ -3613,6 +3617,7 @@
             "members": [
               "Axe (Throwing)",
               "Butterfly Sword",
+              "Cat-O'-Nine-Tails",
               "Dogslicer",
               "Gladius",
               "Hammer (Light)",
@@ -3622,6 +3627,7 @@
               "Kerambit",
               "Kukri",
               "Lungchuan Tamo",
+              "Machete",
               "Pick (Light)",
               "Sap",
               "Sea-Knife",
@@ -3708,6 +3714,7 @@
             "members": [
               "Axe (Throwing)",
               "Butterfly Sword",
+              "Cat-O'-Nine-Tails",
               "Dogslicer",
               "Gladius",
               "Hammer (Light)",
@@ -3717,6 +3724,7 @@
               "Kerambit",
               "Kukri",
               "Lungchuan Tamo",
+              "Machete",
               "Pick (Light)",
               "Sap",
               "Sea-Knife",
@@ -5255,7 +5263,7 @@
         "groups": [],
         "sets": [],
         "printed": [
-          "Weapon and Armor Proficiency: one weapon of the player's choice (39 options)"
+          "Weapon and Armor Proficiency: one weapon of the player's choice (41 options)"
         ],
         "reason": null
       },
@@ -5294,7 +5302,7 @@
         "groups": [],
         "sets": [],
         "printed": [
-          "Weapon and Armor Proficiency: one weapon of the player's choice (39 options)"
+          "Weapon and Armor Proficiency: one weapon of the player's choice (41 options)"
         ],
         "reason": null
       },

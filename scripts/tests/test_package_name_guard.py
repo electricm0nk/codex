@@ -326,10 +326,10 @@ class WholeRepo(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
     def test_a_legacy_wire_value_is_listed_with_its_retirement_not_counted(self):
-        # decisions.md section 20: the update file keeps one old-form notes label until 0.47.
+        # decisions.md section 20: the update file keeps one old-form notes label until 0.48.
         legacy = next(v for v in guard.LEGACY_WIRE_VALUES if v.startswith("docs/"))
         retire = guard.LEGACY_WIRE_VALUES[legacy]
-        self.assertEqual(retire, "retire in 0.47")
+        self.assertEqual(retire, "retire in 0.48")
         before = guard.summarize(guard.scan_repo(self.root))
         p = self.root / "scripts" / "label.py"
         p.write_text(f"LABEL = '{legacy}'\nOTHER = '{fill('@p@x/release-notes.md')}'\n")
@@ -341,7 +341,7 @@ class WholeRepo(unittest.TestCase):
                          [{"value": legacy, "retire": retire, "hits": ["scripts/label.py:1"]}])
         proc = subprocess.run([sys.executable, str(HERE.parent / "package_name_guard.py"),
                                "--root", str(self.root)], capture_output=True, text=True)
-        self.assertIn(f"{legacy}  retire in 0.47  (1: scripts/label.py:1)", proc.stdout)
+        self.assertIn(f"{legacy}  retire in 0.48  (1: scripts/label.py:1)", proc.stdout)
 
     def test_legacy_wire_names_are_listed_not_counted(self):
         # decisions.md section 21 (D-16, D-20): ids and labels installed apps and published evidence carry.

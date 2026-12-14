@@ -54,7 +54,7 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 use crate::pcgen_import::{ingest_record, system_books};
-use codex::rules_core::game_system::{GameSystem, PerSystem};
+use codex::rules_core::game_system::{BookRegistry, GameSystem, PerSystem};
 use codex::rules_core::sheet_rule::*;
 use closure::{Closure, PinnedTree, RowRef};
 use ctx::{slug, CorpusIndex, OwnContribution, RecordRef};
@@ -93,6 +93,13 @@ pub const WORK_INVENTORY: PerSystem<Option<&str>> = PerSystem {
     cyberpunk_red: None,
 };
 
+/// The inventory of the books added after the frozen one, per system (repo-relative), made by
+/// `scripts/book_inventory_producer.py`. Its units are read after the frozen file's, so every
+/// frozen unit keeps its place. The file is required where one is named: a missing file is an
+/// error, so a bad merge cannot drop the added books silently. At most one file per system.
+pub const ADDED_WORK_INVENTORY: BookRegistry<&str> =
+    BookRegistry::pathfinder_only(&["docs/work-inventory.pathfinder-1e-added.json"]);
+
 /// Where `--write` puts the source-name -> `VarId` map (repo-relative directory). Pathfinder's
 /// is the oracle harness's; Starfinder's sits beside its package so a Starfinder run can never
 /// overwrite Pathfinder's map (E1.3 "Does not cover"). Cyberpunk RED converts nothing, so none.
@@ -107,6 +114,21 @@ fn read_inventory(repo: &Path, system: GameSystem) -> Result<InventoryFile, Stri
     let rel = WORK_INVENTORY.get(system).ok_or_else(|| system_books::no_pcgen_data(system))?;
     let text = std::fs::read_to_string(repo.join(rel)).map_err(|e| format!("{rel}: {e}"))?;
     let mut inv: InventoryFile = serde_json::from_str(&text).map_err(|e| format!("{rel}: {e}"))?;
+    if let Some(added_rel) = ADDED_WORK_INVENTORY.books(system).first() {
+        let text = std::fs::read_to_string(repo.join(added_rel)).map_err(|e| format!("{added_rel}: {e}"))?;
+        let added: InventoryFile = serde_json::from_str(&text).map_err(|e| format!("{added_rel}: {e}"))?;
+        let frozen_books: BTreeSet<&str> = inv.units.iter().map(|u| u.book.as_str()).collect();
+        let mut ids: BTreeSet<String> = inv.units.iter().map(|u| u.id.clone()).collect();
+        for u in &added.units {
+            if frozen_books.contains(u.book.as_str()) {
+                return Err(format!("{added_rel}: unit {} is of book {}, which {rel} already holds", u.id, u.book));
+            }
+            if !ids.insert(u.id.clone()) {
+                return Err(format!("{added_rel}: unit id {} is already present", u.id));
+            }
+        }
+        inv.units.extend(added.units);
+    }
     let converted = system_books::CONVERTED_BOOKS.books(system);
     if !converted.is_empty() {
         let book_of = |dir: &str| -> Option<&'static str> {
@@ -916,12 +938,15 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     };
     // Only a book the inventory converts gets a flag rule: a flag of another book no converted record names.
     let books: BTreeSet<&str> = records.iter().map(|r| r.book.as_str()).collect();
-    let flags: Vec<_> = flags.into_iter().filter(|d| books.contains(d.book.as_str())).collect();
+    // A row a creature's racial traits reach converts in its own file's book (`core_essentials`'s
+    // shared dragon rows, reached from a gold dragon in `bestiary`).
+    let flags: Vec<_> = flags.into_iter().filter(|d| d.racial || books.contains(d.book.as_str())).collect();
     for (k, v) in flag_defects {
         index.index_defects.entry(k).or_default().extend(v);
     }
     for d in &flags {
-        for pair in [("INTERNAL".to_string(), d.key.clone()), ("INTERNAL".to_string(), d.name.to_ascii_uppercase())] {
+        let category = d.category.to_ascii_uppercase();
+        for pair in [(category.clone(), d.key.clone()), (category, d.name.to_ascii_uppercase())] {
             match index.by_cat_key.get(&pair) {
                 None => {
                     index.by_cat_key.insert(pair, d.id.clone());
@@ -1519,6 +1544,24 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
         for (target, grant) in c.grants_out {
             grants_out.entry(target).or_default().push(grant);
         }
+        // A creature's racial-traits row (`internal_flag.rs`) declares and raises variables.
+        var_names.extend(c.var_names);
+        for (id, label) in c.var_labels {
+            var_labels.entry(id).or_insert(label);
+        }
+        for (id, name) in c.var_declares {
+            declares.entry(id).or_insert_with(|| (name, BTreeSet::new())).1.insert(d.id.clone());
+        }
+        // A variable the row raises holds for whoever holds the row, as PCGen totals a variable's
+        // bonuses with no `DEFINE` held (the gold dragon's `DragonAgeCategory`, whose `DEFINE`s sit
+        // on age templates a character of the race does not hold): the row declares it too.
+        for (id, name, contrib) in c.var_contribs {
+            declares.entry(id.clone()).or_insert_with(|| (name.clone(), BTreeSet::new())).1.insert(d.id.clone());
+            contribs.entry(id).or_insert_with(|| (name, Vec::new())).1.push(contrib);
+        }
+        for (target, grant) in c.automatic_grants {
+            automatic_grants.entry(target).or_default().push(grant);
+        }
         option_rows.extend(d.closure.own_rows.iter().copied());
         // `ABILITYCATEGORY:Internal VISIBLE:NO`: a flag is held silently, never printed.
         files.insert(rel, c.rules.into_iter().map(|rule| SheetRule { print: false, ..rule }).collect());
@@ -1909,6 +1952,64 @@ fn waive_automatic_grant_prerequisites(applies: &Applies, grants: &[Grant]) -> A
 }
 
 #[cfg(test)]
+mod added_inventory_tests {
+    use super::*;
+
+    fn unit(id: &str, book: &str) -> serde_json::Value {
+        serde_json::json!({"id": id, "book": book, "kind": "skill", "name": id, "corpus_key": null,
+                           "source_file": null, "source_line": null, "type_facet": null})
+    }
+
+    /// A scratch repo holding the frozen file and (when `added` is `Some`) the added file.
+    fn repo(tag: &str, added: Option<Vec<serde_json::Value>>) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("added-inventory-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("docs")).unwrap();
+        let frozen = serde_json::json!({"units": [unit("held:skill:a", "held"), unit("held:skill:b", "held")]});
+        std::fs::write(dir.join(WORK_INVENTORY.pathfinder_1e.unwrap()), frozen.to_string()).unwrap();
+        if let Some(units) = added {
+            let file = serde_json::json!({"books": [], "units": units});
+            std::fs::write(dir.join(ADDED_WORK_INVENTORY.books(GameSystem::Pathfinder1e)[0]), file.to_string()).unwrap();
+        }
+        dir
+    }
+
+    fn ids(inv: &InventoryFile) -> Vec<&str> {
+        inv.units.iter().map(|u| u.id.as_str()).collect()
+    }
+
+    #[test]
+    fn an_empty_added_inventory_leaves_the_frozen_units_as_they_are() {
+        let inv = read_inventory(&repo("empty", Some(vec![])), GameSystem::Pathfinder1e).unwrap();
+        assert_eq!(ids(&inv), ["held:skill:a", "held:skill:b"]);
+    }
+
+    #[test]
+    fn an_added_books_units_come_after_every_frozen_unit() {
+        let dir = repo("one", Some(vec![unit("new:skill:c", "new")]));
+        let inv = read_inventory(&dir, GameSystem::Pathfinder1e).unwrap();
+        assert_eq!(ids(&inv), ["held:skill:a", "held:skill:b", "new:skill:c"]);
+    }
+
+    #[test]
+    fn an_added_unit_of_a_frozen_book_or_a_present_id_is_refused() {
+        let err = read_inventory(&repo("frozen-book", Some(vec![unit("held:skill:z", "held")])), GameSystem::Pathfinder1e)
+            .err()
+            .unwrap();
+        assert!(err.contains("held:skill:z") && err.contains("already holds"), "{err}");
+        let twice = vec![unit("new:skill:c", "new"), unit("new:skill:c", "new")];
+        let err = read_inventory(&repo("twice", Some(twice)), GameSystem::Pathfinder1e).err().unwrap();
+        assert!(err.contains("already present"), "{err}");
+    }
+
+    #[test]
+    fn a_missing_added_inventory_is_an_error_naming_it() {
+        let err = read_inventory(&repo("missing", None), GameSystem::Pathfinder1e).err().unwrap();
+        assert!(err.contains(ADDED_WORK_INVENTORY.books(GameSystem::Pathfinder1e)[0]), "{err}");
+    }
+}
+
+#[cfg(test)]
 mod check_tests {
     use super::*;
 
@@ -2081,7 +2182,12 @@ mod term_level_refusal_gate {
         // 424 -> 422 (SD-43 E3.29): Blood God Disciple ~ Rage Power and Plant Master ~ Plant Focus read their repaired pool lines.
         // 422 -> 375: 47 records whose only degraded token was an identifier redacted whole (a counter, a
         // pool category name, a type tag, a record name) convert it now that it keeps a neutral name.
-        assert_eq!(degraded.len(), 375, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 375 -> 350 (the load-gate and feat-count lowering): 25 records (16 class features, 6 feats, an ability, a companion,
+        // a race trait) whose only degraded token was a load gate (`PREVAR*:ENCUMBERANCE`) or a
+        // `COUNT[FEATTYPE=...]` term convert it now; no record became degraded.
+        // 350 -> 346: the four Ring of Wizardry records (I-IV) convert their spell-cast multiplier now.
+        // 346 -> 347: the Adventurer's Armory 2 Heavy Lifter template joins the package degraded.
+        assert_eq!(degraded.len(), 347, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);
@@ -2097,7 +2203,12 @@ mod term_level_refusal_gate {
         // `-1PRECLASS` is split), so its `plant_master_plant_focus` pool line leaves this count.
         // 635 -> 558: the 47 records that left the degraded count above (their redacted identifier keeps a
         // neutral name and converts) take their 77 numbered lines with them.
-        assert_eq!(numbered_count, 558, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 558 -> 575 (the Pathfinder spell-table lowering): degraded class records keep their newly lowered `CAST:` / `KNOWN:`
+        // spell-table rows (+18); the 25 records that left the degraded count take their 1 numbered line with them.
+        // 575 -> 489 (a `.MOD` row the shipped list already holds is read once): 86 lines that were a
+        // second copy of a line of the same record (78 in class features, 8 in spells) go; the set of
+        // distinct numbered lines of every degraded record is unchanged.
+        assert_eq!(numbered_count, 489, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape

@@ -2724,7 +2724,7 @@
     {
       "key": "Material ~ Cloth",
       "category": "Equipmods",
-      "name": "Material ~ Cloth",
+      "name": "Cloth",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2732,7 +2732,7 @@
     {
       "key": "Material ~ Leather",
       "category": "Equipmods",
-      "name": "Material ~ Leather",
+      "name": "Leather",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2740,7 +2740,7 @@
     {
       "key": "Material ~ Rope",
       "category": "Equipmods",
-      "name": "Material ~ Rope",
+      "name": "Rope",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2748,7 +2748,7 @@
     {
       "key": "Material ~ Steel",
       "category": "Equipmods",
-      "name": "Material ~ Steel",
+      "name": "Steel",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2756,7 +2756,7 @@
     {
       "key": "Material ~ Wood",
       "category": "Equipmods",
-      "name": "Material ~ Wood",
+      "name": "Wood",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2764,7 +2764,7 @@
     {
       "key": "Special Quality ~ Masterwork ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Quality ~ Masterwork ~ Weapon",
+      "name": "Masterwork (Weapon)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2772,7 +2772,7 @@
     {
       "key": "Special Quality ~ Masterwork ~ Ammunition",
       "category": "Equipmods",
-      "name": "Special Quality ~ Masterwork ~ Ammunition",
+      "name": "Masterwork",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2780,7 +2780,7 @@
     {
       "key": "Special Quality ~ Masterwork ~ Armor",
       "category": "Equipmods",
-      "name": "Special Quality ~ Masterwork ~ Armor",
+      "name": "Masterwork (Armor or Shield)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2788,7 +2788,7 @@
     {
       "key": "Special Quality ~ Masterwork ~ Item",
       "category": "Equipmods",
-      "name": "Special Quality ~ Masterwork ~ Item",
+      "name": "Masterwork",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2796,7 +2796,7 @@
     {
       "key": "Special Quality ~ Masterwork ~ Bonded Object",
       "category": "Equipmods",
-      "name": "Special Quality ~ Masterwork ~ Bonded Object",
+      "name": "Masterwork",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2804,7 +2804,7 @@
     {
       "key": "Special Quality ~ Bonded Object",
       "category": "Equipmods",
-      "name": "Special Quality ~ Bonded Object",
+      "name": "Bonded Object",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2812,7 +2812,7 @@
     {
       "key": "Special Quality ~ Thrown Ammunition",
       "category": "Equipmods",
-      "name": "Special Quality ~ Thrown Ammunition",
+      "name": "Thrown Ammunition",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2820,7 +2820,7 @@
     {
       "key": "Special Quality ~ Composite Bow Strength Rating",
       "category": "Equipmods",
-      "name": "Special Quality ~ Composite Bow Strength Rating",
+      "name": "Composite Bow Strength Rating",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2828,7 +2828,7 @@
     {
       "key": "Special Quality ~ Brace",
       "category": "Equipmods",
-      "name": "Special Quality ~ Brace",
+      "name": "Brace",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2836,7 +2836,7 @@
     {
       "key": "Special Quality ~ Disarm",
       "category": "Equipmods",
-      "name": "Special Quality ~ Disarm",
+      "name": "Disarm",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2844,7 +2844,7 @@
     {
       "key": "Special Quality ~ Monk",
       "category": "Equipmods",
-      "name": "Special Quality ~ Monk",
+      "name": "Monk",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2852,7 +2852,7 @@
     {
       "key": "Special Quality ~ Nonlethal",
       "category": "Equipmods",
-      "name": "Special Quality ~ Nonlethal",
+      "name": "Nonlethal",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2860,7 +2860,7 @@
     {
       "key": "Special Quality ~ Trip",
       "category": "Equipmods",
-      "name": "Special Quality ~ Trip",
+      "name": "Trip",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2868,7 +2868,7 @@
     {
       "key": "Special Quality ~ Spikes ~ Armor",
       "category": "Equipmods",
-      "name": "Special Quality ~ Spikes ~ Armor",
+      "name": "Armor Spikes",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2876,7 +2876,7 @@
     {
       "key": "Special Quality ~ Spikes ~ Shield",
       "category": "Equipmods",
-      "name": "Special Quality ~ Spikes ~ Shield",
+      "name": "Shield Spikes",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2884,7 +2884,7 @@
     {
       "key": "Special Quality ~ Spikes ~ Shieldbash",
       "category": "Equipmods",
-      "name": "Special Quality ~ Spikes ~ Shieldbash",
+      "name": "Shield Spikes",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2892,7 +2892,7 @@
     {
       "key": "Special Quality ~ Locked Gauntlet",
       "category": "Equipmods",
-      "name": "Special Quality ~ Locked Gauntlet",
+      "name": "Locked Gauntlets",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2900,7 +2900,7 @@
     {
       "key": "Special Quality ~ Nonhumanoid ~ Armor",
       "category": "Equipmods",
-      "name": "Special Quality ~ Nonhumanoid ~ Armor",
+      "name": "Nonhumanoid",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2908,7 +2908,7 @@
     {
       "key": "Special Quality ~ Broken ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Quality ~ Broken ~ Weapon",
+      "name": "Broken",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2916,7 +2916,7 @@
     {
       "key": "Special Quality ~ Broken ~ Armor",
       "category": "Equipmods",
-      "name": "Special Quality ~ Broken ~ Armor",
+      "name": "Broken",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2924,7 +2924,7 @@
     {
       "key": "Special Quality ~ Broken ~ Shield",
       "category": "Equipmods",
-      "name": "Special Quality ~ Broken ~ Shield",
+      "name": "Broken",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2932,7 +2932,7 @@
     {
       "key": "Special Quality ~ Broken ~ Item",
       "category": "Equipmods",
-      "name": "Special Quality ~ Broken ~ Item",
+      "name": "Broken",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2940,7 +2940,7 @@
     {
       "key": "Special Quality ~ Broken ~ Magic Item",
       "category": "Equipmods",
-      "name": "Special Quality ~ Broken ~ Magic Item",
+      "name": "Broken",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2948,7 +2948,7 @@
     {
       "key": "Material ~ Adamantine ~ Ammunition",
       "category": "Equipmods",
-      "name": "Material ~ Adamantine ~ Ammunition",
+      "name": "Adamantine",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2956,7 +2956,7 @@
     {
       "key": "Material ~ Adamantine ~ Armor / Light",
       "category": "Equipmods",
-      "name": "Material ~ Adamantine ~ Armor / Light",
+      "name": "Adamantine",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2964,7 +2964,7 @@
     {
       "key": "Material ~ Adamantine ~ Armor / Medium",
       "category": "Equipmods",
-      "name": "Material ~ Adamantine ~ Armor / Medium",
+      "name": "Adamantine",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2972,7 +2972,7 @@
     {
       "key": "Material ~ Adamantine ~ Armor / Heavy",
       "category": "Equipmods",
-      "name": "Material ~ Adamantine ~ Armor / Heavy",
+      "name": "Adamantine",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2980,7 +2980,7 @@
     {
       "key": "Material ~ Adamantine ~ Weapon",
       "category": "Equipmods",
-      "name": "Material ~ Adamantine ~ Weapon",
+      "name": "Adamantine",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2988,7 +2988,7 @@
     {
       "key": "Material ~ Mithril ~ Armor / Light",
       "category": "Equipmods",
-      "name": "Material ~ Mithril ~ Armor / Light",
+      "name": "Mithral",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -2996,7 +2996,7 @@
     {
       "key": "Material ~ Mithril ~ Armor / Medium",
       "category": "Equipmods",
-      "name": "Material ~ Mithril ~ Armor / Medium",
+      "name": "Mithral",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3004,7 +3004,7 @@
     {
       "key": "Material ~ Mithril ~ Armor / Heavy",
       "category": "Equipmods",
-      "name": "Material ~ Mithril ~ Armor / Heavy",
+      "name": "Mithral",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3012,7 +3012,7 @@
     {
       "key": "Material ~ Mithril ~ Shield",
       "category": "Equipmods",
-      "name": "Material ~ Mithril ~ Shield",
+      "name": "Mithral",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3020,7 +3020,7 @@
     {
       "key": "Material ~ Mithril ~ Weapon / Item",
       "category": "Equipmods",
-      "name": "Material ~ Mithril ~ Weapon / Item",
+      "name": "Mithral",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3028,7 +3028,7 @@
     {
       "key": "Material ~ Darkwood",
       "category": "Equipmods",
-      "name": "Material ~ Darkwood",
+      "name": "Darkwood",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3036,7 +3036,7 @@
     {
       "key": "Material ~ Dragonhide",
       "category": "Equipmods",
-      "name": "Material ~ Dragonhide",
+      "name": "Dragonhide",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3044,7 +3044,7 @@
     {
       "key": "Material ~ Cold Iron",
       "category": "Equipmods",
-      "name": "Material ~ Cold Iron",
+      "name": "Cold Iron",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3052,7 +3052,7 @@
     {
       "key": "Material ~ Alchemical Silver",
       "category": "Equipmods",
-      "name": "Material ~ Alchemical Silver",
+      "name": "Alchemical Silver",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3060,7 +3060,7 @@
     {
       "key": "Special Ability ~ Charged Item / 3 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 3 Maximum",
+      "name": "Charges (3)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3068,7 +3068,7 @@
     {
       "key": "Special Ability ~ Charged Item / 4 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 4 Maximum",
+      "name": "Charges (4)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3076,7 +3076,7 @@
     {
       "key": "Special Ability ~ Charged Item / 5 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 5 Maximum",
+      "name": "Charges (5)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3084,7 +3084,7 @@
     {
       "key": "Special Ability ~ Charged Item / 6 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 6 Maximum",
+      "name": "Charges (6)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3092,7 +3092,7 @@
     {
       "key": "Special Ability ~ Charged Item / 7 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 7 Maximum",
+      "name": "Charges (7)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3100,7 +3100,7 @@
     {
       "key": "Special Ability ~ Charged Item / 8 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 8 Maximum",
+      "name": "Charges (8)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3108,7 +3108,7 @@
     {
       "key": "Special Ability ~ Charged Item / 9 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 9 Maximum",
+      "name": "Charges (9)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3116,7 +3116,7 @@
     {
       "key": "Special Ability ~ Charged Item / 10 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 10 Maximum",
+      "name": "Charges (10)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3124,7 +3124,7 @@
     {
       "key": "Special Ability ~ Charged Item / 12 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 12 Maximum",
+      "name": "Charges (12)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3132,7 +3132,7 @@
     {
       "key": "Special Ability ~ Charged Item / 20 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 20 Maximum",
+      "name": "Charges (20)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3140,7 +3140,7 @@
     {
       "key": "Special Ability ~ Charged Item / 34 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 34 Maximum",
+      "name": "Charges (34)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3148,7 +3148,7 @@
     {
       "key": "Special Ability ~ Charged Item / 36 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 36 Maximum",
+      "name": "Charges (36)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3156,7 +3156,7 @@
     {
       "key": "Special Ability ~ Charged Item / 50 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 50 Maximum",
+      "name": "Charges (50)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3164,7 +3164,7 @@
     {
       "key": "Special Ability ~ Charged Item / 101 Maximum",
       "category": "Equipmods",
-      "name": "Special Ability ~ Charged Item / 101 Maximum",
+      "name": "Charges (101)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3172,7 +3172,7 @@
     {
       "key": "Special Ability ~ Staff Charges",
       "category": "Equipmods",
-      "name": "Special Ability ~ Staff Charges",
+      "name": "Staff Charges",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3180,7 +3180,7 @@
     {
       "key": "Special Ability ~ Uses per Day / 1",
       "category": "Equipmods",
-      "name": "Special Ability ~ Uses per Day / 1",
+      "name": "Uses per Day (1)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3188,7 +3188,7 @@
     {
       "key": "Special Ability ~ Uses per Day / 2",
       "category": "Equipmods",
-      "name": "Special Ability ~ Uses per Day / 2",
+      "name": "Uses per Day (2)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3196,7 +3196,7 @@
     {
       "key": "Special Ability ~ Uses per Day / 3",
       "category": "Equipmods",
-      "name": "Special Ability ~ Uses per Day / 3",
+      "name": "Uses per Day (3)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3204,7 +3204,7 @@
     {
       "key": "Special Ability ~ Uses per Day / 10",
       "category": "Equipmods",
-      "name": "Special Ability ~ Uses per Day / 10",
+      "name": "Uses per Day (10)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3212,7 +3212,7 @@
     {
       "key": "Special Ability ~ +1 ~ Enhancement Cost",
       "category": "Equipmods",
-      "name": "Special Ability ~ +1 ~ Enhancement Cost",
+      "name": "Magical Enhancments (+1)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3220,7 +3220,7 @@
     {
       "key": "Special Ability ~ +2 ~ Enhancement Cost",
       "category": "Equipmods",
-      "name": "Special Ability ~ +2 ~ Enhancement Cost",
+      "name": "Magical Enhancments (+2)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3228,7 +3228,7 @@
     {
       "key": "Special Ability ~ +3 ~ Enhancement Cost",
       "category": "Equipmods",
-      "name": "Special Ability ~ +3 ~ Enhancement Cost",
+      "name": "Magical Enhancments (+3)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3236,7 +3236,7 @@
     {
       "key": "Special Ability ~ +4 ~ Enhancement Cost",
       "category": "Equipmods",
-      "name": "Special Ability ~ +4 ~ Enhancement Cost",
+      "name": "Magical Enhancments (+4)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3244,7 +3244,7 @@
     {
       "key": "Special Ability ~ +5 ~ Enhancement Cost",
       "category": "Equipmods",
-      "name": "Special Ability ~ +5 ~ Enhancement Cost",
+      "name": "Magical Enhancments (+5)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3252,7 +3252,7 @@
     {
       "key": "Special Ability ~ +6 ~ Enhancement Cost",
       "category": "Equipmods",
-      "name": "Special Ability ~ +6 ~ Enhancement Cost",
+      "name": "Magical Enhancments (+6)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3260,7 +3260,7 @@
     {
       "key": "Special Ability ~ +7 ~ Enhancement Cost",
       "category": "Equipmods",
-      "name": "Special Ability ~ +7 ~ Enhancement Cost",
+      "name": "Magical Enhancments (+7)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3268,7 +3268,7 @@
     {
       "key": "Special Ability ~ +8 ~ Enhancement Cost",
       "category": "Equipmods",
-      "name": "Special Ability ~ +8 ~ Enhancement Cost",
+      "name": "Magical Enhancments (+8)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3276,7 +3276,7 @@
     {
       "key": "Special Ability ~ +9 ~ Enhancement Cost",
       "category": "Equipmods",
-      "name": "Special Ability ~ +9 ~ Enhancement Cost",
+      "name": "Magical Enhancments (+9)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3284,7 +3284,7 @@
     {
       "key": "Special Ability ~ +10 ~ Enhancement Cost",
       "category": "Equipmods",
-      "name": "Special Ability ~ +10 ~ Enhancement Cost",
+      "name": "Magical Enhancments (+10)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3292,7 +3292,7 @@
     {
       "key": "Special Ability ~ Enhancement Cost",
       "category": "Equipmods",
-      "name": "Special Ability ~ Enhancement Cost",
+      "name": "Magical Enhancment Cost",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3300,7 +3300,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Single Use",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Single Use",
+      "name": "Spell Effect (Single Use/Use Activated)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3308,7 +3308,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Spell Trigger",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Spell Trigger",
+      "name": "Spell Effect (50 Charges/Spell Trigger)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3316,7 +3316,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Command Word",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Command Word",
+      "name": "Spell Effect (Command Word)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3324,7 +3324,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Use Activated",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Use Activated",
+      "name": "Spell Effect (Use Activated)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3332,7 +3332,7 @@
     {
       "key": "Special Ability ~ Bonus Ability / Enhancement",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Ability / Enhancement",
+      "name": "Ability Bonus (Enhancement)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3340,7 +3340,7 @@
     {
       "key": "Special Ability ~ Bonus AC / Enhancement",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus AC / Enhancement",
+      "name": "Armor Bonus (Enhancement)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3348,7 +3348,7 @@
     {
       "key": "Special Ability ~ Bonus Spell",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Spell",
+      "name": "Bonus Spell",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3356,7 +3356,7 @@
     {
       "key": "Special Ability ~ Bonus AC / Deflection",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus AC / Deflection",
+      "name": "AC Bonus (Deflection)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3364,7 +3364,7 @@
     {
       "key": "Special Ability ~ Bonus AC / Luck",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus AC / Luck",
+      "name": "AC Bonus (Luck)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3372,7 +3372,7 @@
     {
       "key": "Special Ability ~ Bonus AC / Insight",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus AC / Insight",
+      "name": "AC Bonus (Insight)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3380,7 +3380,7 @@
     {
       "key": "Special Ability ~ Bonus AC / Sacred",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus AC / Sacred",
+      "name": "AC Bonus (Sacred)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3388,7 +3388,7 @@
     {
       "key": "Special Ability ~ Bonus AC / Profane",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus AC / Profane",
+      "name": "AC Bonus (Profane)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3396,7 +3396,7 @@
     {
       "key": "Special Ability ~ Bonus AC / Other",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus AC / Other",
+      "name": "AC Bonus (Other)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3404,7 +3404,7 @@
     {
       "key": "Special Ability ~ Bonus AC / Natural Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus AC / Natural Armor",
+      "name": "Natural Armor Bonus (Enhancement)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3412,7 +3412,7 @@
     {
       "key": "Special Ability ~ Bonus Save / Resistance",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Save / Resistance",
+      "name": "Save Bonus (Resistance)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3420,7 +3420,7 @@
     {
       "key": "Special Ability ~ Bonus Save / Luck",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Save / Luck",
+      "name": "Save Bonus (Luck)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3428,7 +3428,7 @@
     {
       "key": "Special Ability ~ Bonus Save / Insight",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Save / Insight",
+      "name": "Save Bonus (Insight)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3436,7 +3436,7 @@
     {
       "key": "Special Ability ~ Bonus Save / Sacred",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Save / Sacred",
+      "name": "Save Bonus (Sacred)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3444,7 +3444,7 @@
     {
       "key": "Special Ability ~ Bonus Save / Profane",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Save / Profane",
+      "name": "Save Bonus (Profane)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3452,7 +3452,7 @@
     {
       "key": "Special Ability ~ Bonus Save / Other",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Save / Other",
+      "name": "Save Bonus (Other)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3460,7 +3460,7 @@
     {
       "key": "Special Ability ~ Bonus Skill / Competence",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Skill / Competence",
+      "name": "Skill Bonus (Competence)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3468,7 +3468,7 @@
     {
       "key": "Special Ability ~ Bonus Spell Resistance",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Spell Resistance",
+      "name": "Spell Resistance",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3476,7 +3476,7 @@
     {
       "key": "Special Ability ~ Bonus Skill / Maximize Knowledge",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Skill / Maximize Knowledge",
+      "name": "Maximize Knowledge Skill",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3484,7 +3484,7 @@
     {
       "key": "Special Ability ~ Bonus Skill / Maximize Any Skill",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bonus Skill / Maximize Any Skill",
+      "name": "Maximize Any Skill",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3492,7 +3492,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Continuous / Hour per Level",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Continuous / Hour per Level",
+      "name": "Spell Effect (Continuous/Standard spell duration)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3500,7 +3500,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Continuous / Round per Level",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Continuous / Round per Level",
+      "name": "Spell Effect (Continuous/Spell duration measured in rounds)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3508,7 +3508,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Continuous / Minute per Level",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Continuous / Minute per Level",
+      "name": "Spell Effect (Continuous/Spell duration 1 minute/level)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3516,7 +3516,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Continuous / 10 Minutes per Level",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Continuous / 10 Minutes per Level",
+      "name": "Spell Effect (Continuous/Spell duration 10 minutes/level)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3524,7 +3524,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Continuous / Day per Level",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Continuous / Day per Level",
+      "name": "Spell Effect (Continuous/Spell duration 24-hours or more)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3532,7 +3532,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Staff / Primary Power",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Staff / Primary Power",
+      "name": "Spell Effect (Staff/Primary Power)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3540,7 +3540,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Staff / Secondary Power",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Staff / Secondary Power",
+      "name": "Spell Effect (Staff/Secondary Power)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3548,7 +3548,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Staff / Lesser Power",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Staff / Lesser Power",
+      "name": "Spell Effect (Staff/Lesser Powers)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3596,7 +3596,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Completion / Scroll / Arcane",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Completion / Scroll / Arcane",
+      "name": "Spell Effect (Single Use/Completion/Arcane)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3604,7 +3604,7 @@
     {
       "key": "Special Ability ~ Spell Effect / Completion / Scroll / Divine",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Effect / Completion / Scroll / Divine",
+      "name": "Spell Effect (Single Use/Completion/Divine)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3612,7 +3612,7 @@
     {
       "key": "Special Quality ~ Wield Size / 1 Step Greater",
       "category": "Equipmods",
-      "name": "Special Quality ~ Wield Size / 1 Step Greater",
+      "name": "Wield One Step Greater",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3620,7 +3620,7 @@
     {
       "key": "Special Quality ~ Wield Size / 2 Steps Greater",
       "category": "Equipmods",
-      "name": "Special Quality ~ Wield Size / 2 Steps Greater",
+      "name": "Wield Two Step Greater",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3628,7 +3628,7 @@
     {
       "key": "Special Quality ~ Wield Size / 3 Steps Greater",
       "category": "Equipmods",
-      "name": "Special Quality ~ Wield Size / 3 Steps Greater",
+      "name": "Wield Three Step Greater",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3636,7 +3636,7 @@
     {
       "key": "Special Quality ~ Wield Size / 1 Step Greater / No Penalty",
       "category": "Equipmods",
-      "name": "Special Quality ~ Wield Size / 1 Step Greater / No Penalty",
+      "name": "Wield One Step Greater No Penalty",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3644,7 +3644,7 @@
     {
       "key": "Special Quality ~ Wield Size / 2 Steps Greater / No Penalty",
       "category": "Equipmods",
-      "name": "Special Quality ~ Wield Size / 2 Steps Greater / No Penalty",
+      "name": "Wield Two Step Greater No Penalty",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3652,7 +3652,7 @@
     {
       "key": "Special Quality ~ Wield Size / 3 Steps Greater / No Penalty",
       "category": "Equipmods",
-      "name": "Special Quality ~ Wield Size / 3 Steps Greater / No Penalty",
+      "name": "Wield Three Step Greater No Penalty",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3660,7 +3660,7 @@
     {
       "key": "Special Ability ~ +1 ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ +1 ~ Weapon",
+      "name": "+1 (Enhancement to Weapon)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3668,7 +3668,7 @@
     {
       "key": "Special Ability ~ +2 ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ +2 ~ Weapon",
+      "name": "+2 (Enhancement to Weapon)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3676,7 +3676,7 @@
     {
       "key": "Special Ability ~ +3 ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ +3 ~ Weapon",
+      "name": "+3 (Enhancement to Weapon)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3684,7 +3684,7 @@
     {
       "key": "Special Ability ~ +4 ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ +4 ~ Weapon",
+      "name": "+4 (Enhancement to Weapon)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3692,7 +3692,7 @@
     {
       "key": "Special Ability ~ +5 ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ +5 ~ Weapon",
+      "name": "+5 (Enhancement to Weapon)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3700,7 +3700,7 @@
     {
       "key": "Special Ability ~ +1 ~ Ammunition",
       "category": "Equipmods",
-      "name": "Special Ability ~ +1 ~ Ammunition",
+      "name": "+1 (Enhancement to Ammunition)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3708,7 +3708,7 @@
     {
       "key": "Special Ability ~ +2 ~ Ammunition",
       "category": "Equipmods",
-      "name": "Special Ability ~ +2 ~ Ammunition",
+      "name": "+2 (Enhancement to Ammunition)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3716,7 +3716,7 @@
     {
       "key": "Special Ability ~ +3 ~ Ammunition",
       "category": "Equipmods",
-      "name": "Special Ability ~ +3 ~ Ammunition",
+      "name": "+3 (Enhancement to Ammunition)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3724,7 +3724,7 @@
     {
       "key": "Special Ability ~ +4 ~ Ammunition",
       "category": "Equipmods",
-      "name": "Special Ability ~ +4 ~ Ammunition",
+      "name": "+4 (Enhancement to Ammunition)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3732,7 +3732,7 @@
     {
       "key": "Special Ability ~ +5 ~ Ammunition",
       "category": "Equipmods",
-      "name": "Special Ability ~ +5 ~ Ammunition",
+      "name": "+5 (Enhancement to Ammunition)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3740,7 +3740,7 @@
     {
       "key": "Special Ability ~ Anarchic ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Anarchic ~ Weapon",
+      "name": "Anarchic",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3748,7 +3748,7 @@
     {
       "key": "Special Ability ~ Axiomatic ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Axiomatic ~ Weapon",
+      "name": "Axiomatic",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3756,7 +3756,7 @@
     {
       "key": "Special Ability ~ Bane ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bane ~ Weapon",
+      "name": "Bane",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3764,7 +3764,7 @@
     {
       "key": "Special Ability ~ Brilliant Energy ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Brilliant Energy ~ Weapon",
+      "name": "Brilliant Energy",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3772,7 +3772,7 @@
     {
       "key": "Special Ability ~ Dancing ~ Melee",
       "category": "Equipmods",
-      "name": "Special Ability ~ Dancing ~ Melee",
+      "name": "Dancing",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3780,7 +3780,7 @@
     {
       "key": "Special Ability ~ Defending ~ Melee",
       "category": "Equipmods",
-      "name": "Special Ability ~ Defending ~ Melee",
+      "name": "Defending",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3788,7 +3788,7 @@
     {
       "key": "Special Ability ~ Disruption ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Disruption ~ Weapon",
+      "name": "Disruption",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3796,7 +3796,7 @@
     {
       "key": "Special Ability ~ Distance ~ Ranged",
       "category": "Equipmods",
-      "name": "Special Ability ~ Distance ~ Ranged",
+      "name": "Distance",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3804,7 +3804,7 @@
     {
       "key": "Special Ability ~ Flaming ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Flaming ~ Weapon",
+      "name": "Flaming",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3812,7 +3812,7 @@
     {
       "key": "Special Ability ~ Flaming Burst ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Flaming Burst ~ Weapon",
+      "name": "Flaming Burst",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3820,7 +3820,7 @@
     {
       "key": "Special Ability ~ Frost ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Frost ~ Weapon",
+      "name": "Frost",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3828,7 +3828,7 @@
     {
       "key": "Special Ability ~ Ghost Touch ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Ghost Touch ~ Weapon",
+      "name": "Ghost Touch",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3836,7 +3836,7 @@
     {
       "key": "Special Ability ~ Holy ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Holy ~ Weapon",
+      "name": "Holy",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3844,7 +3844,7 @@
     {
       "key": "Special Ability ~ Icy Burst ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Icy Burst ~ Weapon",
+      "name": "Icy Burst",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3852,7 +3852,7 @@
     {
       "key": "Special Ability ~ Keen ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Keen ~ Weapon",
+      "name": "Keen",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3860,7 +3860,7 @@
     {
       "key": "Special Ability ~ Ki Focus ~ Melee",
       "category": "Equipmods",
-      "name": "Special Ability ~ Ki Focus ~ Melee",
+      "name": "Ki Focus",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3868,7 +3868,7 @@
     {
       "key": "Special Ability ~ Merciful ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Merciful ~ Weapon",
+      "name": "Merciful",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3876,7 +3876,7 @@
     {
       "key": "Special Ability ~ Mighty Cleaving ~ Melee",
       "category": "Equipmods",
-      "name": "Special Ability ~ Mighty Cleaving ~ Melee",
+      "name": "Mighty Cleaving",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3884,7 +3884,7 @@
     {
       "key": "Special Ability ~ Returning ~ Thrown",
       "category": "Equipmods",
-      "name": "Special Ability ~ Returning ~ Thrown",
+      "name": "Returning",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3892,7 +3892,7 @@
     {
       "key": "Special Ability ~ Seeking ~ Ranged",
       "category": "Equipmods",
-      "name": "Special Ability ~ Seeking ~ Ranged",
+      "name": "Seeking",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3900,7 +3900,7 @@
     {
       "key": "Special Ability ~ Shock ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Shock ~ Weapon",
+      "name": "Shock",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3908,7 +3908,7 @@
     {
       "key": "Special Ability ~ Shocking Burst ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Shocking Burst ~ Weapon",
+      "name": "Shocking Burst",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3916,7 +3916,7 @@
     {
       "key": "Special Ability ~ Speed ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Speed ~ Weapon",
+      "name": "Speed",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3924,7 +3924,7 @@
     {
       "key": "Special Ability ~ Spell Storing ~ Melee",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Storing ~ Melee",
+      "name": "Spell Storing",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3932,7 +3932,7 @@
     {
       "key": "Special Ability ~ Thundering ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Thundering ~ Weapon",
+      "name": "Thundering",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3940,7 +3940,7 @@
     {
       "key": "Special Ability ~ Throwing ~ Melee",
       "category": "Equipmods",
-      "name": "Special Ability ~ Throwing ~ Melee",
+      "name": "Throwing",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3948,7 +3948,7 @@
     {
       "key": "Special Ability ~ Unholy ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Unholy ~ Weapon",
+      "name": "Unholy",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3956,7 +3956,7 @@
     {
       "key": "Special Ability ~ Vicious ~ Melee",
       "category": "Equipmods",
-      "name": "Special Ability ~ Vicious ~ Melee",
+      "name": "Vicious",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3964,7 +3964,7 @@
     {
       "key": "Special Ability ~ Vorpal ~ Melee",
       "category": "Equipmods",
-      "name": "Special Ability ~ Vorpal ~ Melee",
+      "name": "Vorpal",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3972,7 +3972,7 @@
     {
       "key": "Special Ability ~ Wounding ~ Weapon",
       "category": "Equipmods",
-      "name": "Special Ability ~ Wounding ~ Weapon",
+      "name": "Wounding",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3980,7 +3980,7 @@
     {
       "key": "Special Ability ~ Amulet of Mighty Fists Base",
       "category": "Equipmods",
-      "name": "Special Ability ~ Amulet of Mighty Fists Base",
+      "name": "Amulet of Mighty Fists",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3988,7 +3988,7 @@
     {
       "key": "Special Ability ~ +1 ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ +1 ~ Amulet of Mighty Fists",
+      "name": "+1 to Hit and Damage",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -3996,7 +3996,7 @@
     {
       "key": "Special Ability ~ +2 ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ +2 ~ Amulet of Mighty Fists",
+      "name": "+2 to Hit and Damage",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4004,7 +4004,7 @@
     {
       "key": "Special Ability ~ +3 ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ +3 ~ Amulet of Mighty Fists",
+      "name": "+3 to Hit and Damage",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4012,7 +4012,7 @@
     {
       "key": "Special Ability ~ +4 ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ +4 ~ Amulet of Mighty Fists",
+      "name": "+4 to Hit and Damage",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4020,7 +4020,7 @@
     {
       "key": "Special Ability ~ +5 ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ +5 ~ Amulet of Mighty Fists",
+      "name": "+5 to Hit and Damage",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4028,7 +4028,7 @@
     {
       "key": "Special Ability ~ Anarchic ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Anarchic ~ Amulet of Mighty Fists",
+      "name": "Anarchic",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4036,7 +4036,7 @@
     {
       "key": "Special Ability ~ Axiomatic ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Axiomatic ~ Amulet of Mighty Fists",
+      "name": "Axiomatic",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4044,7 +4044,7 @@
     {
       "key": "Special Ability ~ Bane ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bane ~ Amulet of Mighty Fists",
+      "name": "Bane",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4052,7 +4052,7 @@
     {
       "key": "Special Ability ~ Brilliant Energy ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Brilliant Energy ~ Amulet of Mighty Fists",
+      "name": "Brilliant Energy",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4060,7 +4060,7 @@
     {
       "key": "Special Ability ~ Defending ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Defending ~ Amulet of Mighty Fists",
+      "name": "Defending",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4068,7 +4068,7 @@
     {
       "key": "Special Ability ~ Disruption ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Disruption ~ Amulet of Mighty Fists",
+      "name": "Disruption",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4076,7 +4076,7 @@
     {
       "key": "Special Ability ~ Flaming ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Flaming ~ Amulet of Mighty Fists",
+      "name": "Flaming",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4084,7 +4084,7 @@
     {
       "key": "Special Ability ~ Flaming Burst ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Flaming Burst ~ Amulet of Mighty Fists",
+      "name": "Flaming Burst",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4092,7 +4092,7 @@
     {
       "key": "Special Ability ~ Frost ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Frost ~ Amulet of Mighty Fists",
+      "name": "Frost",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4100,7 +4100,7 @@
     {
       "key": "Special Ability ~ Ghost Touch ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Ghost Touch ~ Amulet of Mighty Fists",
+      "name": "Ghost Touch",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4108,7 +4108,7 @@
     {
       "key": "Special Ability ~ Holy ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Holy ~ Amulet of Mighty Fists",
+      "name": "Holy",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4116,7 +4116,7 @@
     {
       "key": "Special Ability ~ Icy Burst ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Icy Burst ~ Amulet of Mighty Fists",
+      "name": "Icy Burst",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4124,7 +4124,7 @@
     {
       "key": "Special Ability ~ Ki Focus ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Ki Focus ~ Amulet of Mighty Fists",
+      "name": "Ki Focus",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4132,7 +4132,7 @@
     {
       "key": "Special Ability ~ Merciful ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Merciful ~ Amulet of Mighty Fists",
+      "name": "Merciful",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4140,7 +4140,7 @@
     {
       "key": "Special Ability ~ Mighty Cleaving ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Mighty Cleaving ~ Amulet of Mighty Fists",
+      "name": "Mighty Cleaving",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4148,7 +4148,7 @@
     {
       "key": "Special Ability ~ Shock ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Shock ~ Amulet of Mighty Fists",
+      "name": "Shock",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4156,7 +4156,7 @@
     {
       "key": "Special Ability ~ Shocking Burst ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Shocking Burst ~ Amulet of Mighty Fists",
+      "name": "Shocking Burst",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4164,7 +4164,7 @@
     {
       "key": "Special Ability ~ Speed ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Speed ~ Amulet of Mighty Fists",
+      "name": "Speed",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4172,7 +4172,7 @@
     {
       "key": "Special Ability ~ Spell Storing ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Storing ~ Amulet of Mighty Fists",
+      "name": "Spell Storing",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4180,7 +4180,7 @@
     {
       "key": "Special Ability ~ Thundering ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Thundering ~ Amulet of Mighty Fists",
+      "name": "Thundering",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4188,7 +4188,7 @@
     {
       "key": "Special Ability ~ Unholy ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Unholy ~ Amulet of Mighty Fists",
+      "name": "Unholy",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4196,7 +4196,7 @@
     {
       "key": "Special Ability ~ Vicious ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Vicious ~ Amulet of Mighty Fists",
+      "name": "Vicious",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4204,7 +4204,7 @@
     {
       "key": "Special Ability ~ Wounding ~ Amulet of Mighty Fists",
       "category": "Equipmods",
-      "name": "Special Ability ~ Wounding ~ Amulet of Mighty Fists",
+      "name": "Wounding",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4212,7 +4212,7 @@
     {
       "key": "Special Ability ~ +1 ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ +1 ~ Armor",
+      "name": "+1 (Enhancement to Armor)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4220,7 +4220,7 @@
     {
       "key": "Special Ability ~ +2 ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ +2 ~ Armor",
+      "name": "+2 (Enhancement to Armor)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4228,7 +4228,7 @@
     {
       "key": "Special Ability ~ +3 ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ +3 ~ Armor",
+      "name": "+3 (Enhancement to Armor)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4236,7 +4236,7 @@
     {
       "key": "Special Ability ~ +4 ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ +4 ~ Armor",
+      "name": "+4 (Enhancement to Armor)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4244,7 +4244,7 @@
     {
       "key": "Special Ability ~ +5 ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ +5 ~ Armor",
+      "name": "+5 (Enhancement to Armor)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4252,7 +4252,7 @@
     {
       "key": "Special Ability ~ +1 ~ Shield",
       "category": "Equipmods",
-      "name": "Special Ability ~ +1 ~ Shield",
+      "name": "+1 (Enhancement to Shield)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4260,7 +4260,7 @@
     {
       "key": "Special Ability ~ +2 ~ Shield",
       "category": "Equipmods",
-      "name": "Special Ability ~ +2 ~ Shield",
+      "name": "+2 (Enhancement to Shield)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4268,7 +4268,7 @@
     {
       "key": "Special Ability ~ +3 ~ Shield",
       "category": "Equipmods",
-      "name": "Special Ability ~ +3 ~ Shield",
+      "name": "+3 (Enhancement to Shield)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4276,7 +4276,7 @@
     {
       "key": "Special Ability ~ +4 ~ Shield",
       "category": "Equipmods",
-      "name": "Special Ability ~ +4 ~ Shield",
+      "name": "+4 (Enhancement to Shield)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4284,7 +4284,7 @@
     {
       "key": "Special Ability ~ +5 ~ Shield",
       "category": "Equipmods",
-      "name": "Special Ability ~ +5 ~ Shield",
+      "name": "+5 (Enhancement to Shield)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4292,7 +4292,7 @@
     {
       "key": "Special Ability ~ Animated ~ Shield",
       "category": "Equipmods",
-      "name": "Special Ability ~ Animated ~ Shield",
+      "name": "Animated",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4300,7 +4300,7 @@
     {
       "key": "Special Ability ~ Arrow Catching ~ Shield",
       "category": "Equipmods",
-      "name": "Special Ability ~ Arrow Catching ~ Shield",
+      "name": "Arrow Catching",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4308,7 +4308,7 @@
     {
       "key": "Special Ability ~ Arrow Deflection ~ Shield",
       "category": "Equipmods",
-      "name": "Special Ability ~ Arrow Deflection ~ Shield",
+      "name": "Arrow Deflection",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4316,7 +4316,7 @@
     {
       "key": "Special Ability ~ Bashing ~ Shield / Heavy",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bashing ~ Shield / Heavy",
+      "name": "Bashing",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4324,7 +4324,7 @@
     {
       "key": "Special Ability ~ Bashing ~ Shield / Light",
       "category": "Equipmods",
-      "name": "Special Ability ~ Bashing ~ Shield / Light",
+      "name": "Bashing",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4332,7 +4332,7 @@
     {
       "key": "Special Ability ~ Blinding ~ Shield",
       "category": "Equipmods",
-      "name": "Special Ability ~ Blinding ~ Shield",
+      "name": "Blinding",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4340,7 +4340,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Acid ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Acid ~ Armor",
+      "name": "Energy Resistance (Acid)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4348,7 +4348,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Acid / Improved ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Acid / Improved ~ Armor",
+      "name": "Energy Resistance (Acid/Improved)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4356,7 +4356,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Acid / Greater ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Acid / Greater ~ Armor",
+      "name": "Energy Resistance (Acid/Greater)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4364,7 +4364,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Cold ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Cold ~ Armor",
+      "name": "Energy Resistance (Cold)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4372,7 +4372,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Cold / Improved ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Cold / Improved ~ Armor",
+      "name": "Energy Resistance (Cold/Improved)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4380,7 +4380,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Cold / Greater ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Cold / Greater ~ Armor",
+      "name": "Energy Resistance (Cold/Greater)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4388,7 +4388,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Electricity ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Electricity ~ Armor",
+      "name": "Energy Resistance (Electricity)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4396,7 +4396,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Electricity / Improved ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Electricity / Improved ~ Armor",
+      "name": "Energy Resistance (Electricity/Improved)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4404,7 +4404,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Electricity / Greater ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Electricity / Greater ~ Armor",
+      "name": "Energy Resistance (Electricity/Greater)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4412,7 +4412,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Fire ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Fire ~ Armor",
+      "name": "Energy Resistance (Fire)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4420,7 +4420,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Fire / Improved ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Fire / Improved ~ Armor",
+      "name": "Energy Resistance (Fire/Improved)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4428,7 +4428,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Fire / Greater ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Fire / Greater ~ Armor",
+      "name": "Energy Resistance (Fire/Greater)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4436,7 +4436,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Sonic ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Sonic ~ Armor",
+      "name": "Energy Resistance (Sonic)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4444,7 +4444,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Sonic / Improved ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Sonic / Improved ~ Armor",
+      "name": "Energy Resistance (Sonic/Improved)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4452,7 +4452,7 @@
     {
       "key": "Special Ability ~ Energy Resistance / Sonic / Greater ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Energy Resistance / Sonic / Greater ~ Armor",
+      "name": "Energy Resistance (Sonic/Greater)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4460,7 +4460,7 @@
     {
       "key": "Special Ability ~ Etherealness ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Etherealness ~ Armor",
+      "name": "Etherealness",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4468,7 +4468,7 @@
     {
       "key": "Special Ability ~ Fortification / Light ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Fortification / Light ~ Armor",
+      "name": "Light Fortification",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4476,7 +4476,7 @@
     {
       "key": "Special Ability ~ Fortification / Moderate ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Fortification / Moderate ~ Armor",
+      "name": "Moderate Fortification",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4484,7 +4484,7 @@
     {
       "key": "Special Ability ~ Fortification / Heavy ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Fortification / Heavy ~ Armor",
+      "name": "Heavy Fortification",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4492,7 +4492,7 @@
     {
       "key": "Special Ability ~ Ghost Touch ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Ghost Touch ~ Armor",
+      "name": "Ghost Touch",
       "cost_gp": null,
       "weight_lbs": null,
       "description": "This armor or shield seems almost translucent. Both its enhancement bonus and its armor bonus count against the attacks of corporeal and incorporeal creatures. It can be picked up, moved, and worn by corporeal and incorporeal creatures alike. Incorporeal creatures gain the armor's or shield's enhancement bonus against both corporeal and incorporeal attacks, and they can still pass freely through solid objects."
@@ -4500,7 +4500,7 @@
     {
       "key": "Special Ability ~ Glamered ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Glamered ~ Armor",
+      "name": "Glamered",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4508,7 +4508,7 @@
     {
       "key": "Special Ability ~ Invulnerability ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Invulnerability ~ Armor",
+      "name": "Invulnerability",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4516,7 +4516,7 @@
     {
       "key": "Special Ability ~ Reflecting ~ Shield",
       "category": "Equipmods",
-      "name": "Special Ability ~ Reflecting ~ Shield",
+      "name": "Reflecting",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4524,7 +4524,7 @@
     {
       "key": "Special Ability ~ Shadow ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Shadow ~ Armor",
+      "name": "Shadow",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4532,7 +4532,7 @@
     {
       "key": "Special Ability ~ Shadow / Improved ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Shadow / Improved ~ Armor",
+      "name": "Shadow (Improved)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4540,7 +4540,7 @@
     {
       "key": "Special Ability ~ Shadow / Greater ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Shadow / Greater ~ Armor",
+      "name": "Shadow (Greater)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4548,7 +4548,7 @@
     {
       "key": "Special Ability ~ Slick ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Slick ~ Armor",
+      "name": "Slick",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4556,7 +4556,7 @@
     {
       "key": "Special Ability ~ Slick / Improved ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Slick / Improved ~ Armor",
+      "name": "Slick (Improved)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4564,7 +4564,7 @@
     {
       "key": "Special Ability ~ Slick / Greater ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Slick / Greater ~ Armor",
+      "name": "Slick (Greater)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4572,7 +4572,7 @@
     {
       "key": "Special Ability ~ Spell Resistance / 13 ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Resistance / 13 ~ Armor",
+      "name": "Spell Resistance 13",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4580,7 +4580,7 @@
     {
       "key": "Special Ability ~ Spell Resistance / 15 ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Resistance / 15 ~ Armor",
+      "name": "Spell Resistance 15",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4588,7 +4588,7 @@
     {
       "key": "Special Ability ~ Spell Resistance / 17 ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Resistance / 17 ~ Armor",
+      "name": "Spell Resistance 17",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4596,7 +4596,7 @@
     {
       "key": "Special Ability ~ Spell Resistance / 19 ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Spell Resistance / 19 ~ Armor",
+      "name": "Spell Resistance 19",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4604,7 +4604,7 @@
     {
       "key": "Special Ability ~ Undead Controlling ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Undead Controlling ~ Armor",
+      "name": "Undead Controlling",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4612,7 +4612,7 @@
     {
       "key": "Special Ability ~ Wild ~ Armor",
       "category": "Equipmods",
-      "name": "Special Ability ~ Wild ~ Armor",
+      "name": "Wild",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4620,7 +4620,7 @@
     {
       "key": "Special Ability ~ Wild ~ Shield",
       "category": "Equipmods",
-      "name": "Special Ability ~ Wild ~ Shield",
+      "name": "Wild",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4628,7 +4628,7 @@
     {
       "key": "Intelligent Item ~ Base",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Base",
+      "name": "Intelligent Magic Item Base",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4636,7 +4636,7 @@
     {
       "key": "Intelligent Item ~ Purpose",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose",
+      "name": "Int Item / Dedicated Purpose",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4644,7 +4644,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Intelligence 11",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Intelligence 11",
+      "name": "Int Item / Stat Intelligence 11",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4652,7 +4652,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Intelligence 12",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Intelligence 12",
+      "name": "Int Item / Stat Intelligence 12",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4660,7 +4660,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Intelligence 13",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Intelligence 13",
+      "name": "Int Item / Stat Intelligence 13",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4668,7 +4668,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Intelligence 14",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Intelligence 14",
+      "name": "Int Item / Stat Intelligence 14",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4676,7 +4676,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Intelligence 15",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Intelligence 15",
+      "name": "Int Item / Stat Intelligence 15",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4684,7 +4684,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Intelligence 16",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Intelligence 16",
+      "name": "Int Item / Stat Intelligence 16",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4692,7 +4692,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Intelligence 17",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Intelligence 17",
+      "name": "Int Item / Stat Intelligence 17",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4700,7 +4700,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Intelligence 18",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Intelligence 18",
+      "name": "Int Item / Stat Intelligence 18",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4708,7 +4708,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Intelligence 19",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Intelligence 19",
+      "name": "Int Item / Stat Intelligence 19",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4716,7 +4716,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Intelligence 20",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Intelligence 20",
+      "name": "Int Item / Stat Intelligence 20",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4724,7 +4724,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Wisdom 11",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Wisdom 11",
+      "name": "Int Item / Stat Wisdom 11",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4732,7 +4732,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Wisdom 12",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Wisdom 12",
+      "name": "Int Item / Stat Wisdom 12",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4740,7 +4740,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Wisdom 13",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Wisdom 13",
+      "name": "Int Item / Stat Wisdom 13",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4748,7 +4748,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Wisdom 14",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Wisdom 14",
+      "name": "Int Item / Stat Wisdom 14",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4756,7 +4756,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Wisdom 15",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Wisdom 15",
+      "name": "Int Item / Stat Wisdom 15",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4764,7 +4764,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Wisdom 16",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Wisdom 16",
+      "name": "Int Item / Stat Wisdom 16",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4772,7 +4772,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Wisdom 17",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Wisdom 17",
+      "name": "Int Item / Stat Wisdom 17",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4780,7 +4780,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Wisdom 18",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Wisdom 18",
+      "name": "Int Item / Stat Wisdom 18",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4788,7 +4788,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Wisdom 19",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Wisdom 19",
+      "name": "Int Item / Stat Wisdom 19",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4796,7 +4796,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Wisdom 20",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Wisdom 20",
+      "name": "Int Item / Stat Wisdom 20",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4804,7 +4804,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Charisma 11",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Charisma 11",
+      "name": "Int Item / Stat Charisma 11",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4812,7 +4812,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Charisma 12",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Charisma 12",
+      "name": "Int Item / Stat Charisma 12",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4820,7 +4820,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Charisma 13",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Charisma 13",
+      "name": "Int Item / Stat Charisma 13",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4828,7 +4828,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Charisma 14",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Charisma 14",
+      "name": "Int Item / Stat Charisma 14",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4836,7 +4836,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Charisma 15",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Charisma 15",
+      "name": "Int Item / Stat Charisma 15",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4844,7 +4844,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Charisma 16",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Charisma 16",
+      "name": "Int Item / Stat Charisma 16",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4852,7 +4852,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Charisma 17",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Charisma 17",
+      "name": "Int Item / Stat Charisma 17",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4860,7 +4860,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Charisma 18",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Charisma 18",
+      "name": "Int Item / Stat Charisma 18",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4868,7 +4868,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Charisma 19",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Charisma 19",
+      "name": "Int Item / Stat Charisma 19",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4876,7 +4876,7 @@
     {
       "key": "Intelligent Item ~ Ability Score / Charisma 20",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Ability Score / Charisma 20",
+      "name": "Int Item / Stat Charisma 20",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4884,7 +4884,7 @@
     {
       "key": "Intelligent Item ~ Communication / Speech",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Communication / Speech",
+      "name": "Int Item / Communication Speech",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4892,7 +4892,7 @@
     {
       "key": "Intelligent Item ~ Communication / Telepathy",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Communication / Telepathy",
+      "name": "Int Item / Communication Telepathy",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4900,7 +4900,7 @@
     {
       "key": "Intelligent Item ~ Sense / Range 60",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Sense / Range 60",
+      "name": "Int Item / Senses (60')",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4908,7 +4908,7 @@
     {
       "key": "Intelligent Item ~ Sense / Range 120",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Sense / Range 120",
+      "name": "Int Item / Senses (120')",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4916,7 +4916,7 @@
     {
       "key": "Intelligent Item ~ Sense / Darkvision",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Sense / Darkvision",
+      "name": "Int Item / Senses Darkvision",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4924,7 +4924,7 @@
     {
       "key": "Intelligent Item ~ Sense / Blindsense",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Sense / Blindsense",
+      "name": "Int Item / Senses Blindsense",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4932,7 +4932,7 @@
     {
       "key": "Intelligent Item ~ Communication / Read Language",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Communication / Read Language",
+      "name": "Int Item / Communication Read Languages",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4940,7 +4940,7 @@
     {
       "key": "Intelligent Item ~ Communication / Read Magic",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Communication / Read Magic",
+      "name": "Int Item / Communication Read Magic",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4948,7 +4948,7 @@
     {
       "key": "Intelligent Item ~ Alignment / Chaotic Good",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Alignment / Chaotic Good",
+      "name": "Int Item / Align (CG)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4956,7 +4956,7 @@
     {
       "key": "Intelligent Item ~ Alignment / Chaotic Neutral",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Alignment / Chaotic Neutral",
+      "name": "Int Item / Align (CN)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4964,7 +4964,7 @@
     {
       "key": "Intelligent Item ~ Alignment / Chaotic Evil",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Alignment / Chaotic Evil",
+      "name": "Int Item / Align (CE)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4972,7 +4972,7 @@
     {
       "key": "Intelligent Item ~ Alignment / Neutral Evil",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Alignment / Neutral Evil",
+      "name": "Int Item / Align (NE)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4980,7 +4980,7 @@
     {
       "key": "Intelligent Item ~ Alignment / Lawful Evil",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Alignment / Lawful Evil",
+      "name": "Int Item / Align (LE)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4988,7 +4988,7 @@
     {
       "key": "Intelligent Item ~ Alignment / Lawful Good",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Alignment / Lawful Good",
+      "name": "Int Item / Align (LG)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -4996,7 +4996,7 @@
     {
       "key": "Intelligent Item ~ Alignment / Lawful Neutral",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Alignment / Lawful Neutral",
+      "name": "Int Item / Align (LN)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5004,7 +5004,7 @@
     {
       "key": "Intelligent Item ~ Alignment / Neutral Good",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Alignment / Neutral Good",
+      "name": "Int Item / Align (NG)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5012,7 +5012,7 @@
     {
       "key": "Intelligent Item ~ Alignment / True Neutral",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Alignment / True Neutral",
+      "name": "Int Item / Align (TN)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5020,7 +5020,7 @@
     {
       "key": "Intelligent Item ~ Power / 0 Level Spell / At-Will",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / 0 Level Spell / At-Will",
+      "name": "Int Item / Power 0-level spell at will",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5028,7 +5028,7 @@
     {
       "key": "Intelligent Item ~ Power / 1st Level Spell / 3 per Day",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / 1st Level Spell / 3 per Day",
+      "name": "Int Item / Power 1st-level spell 3/day",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5036,7 +5036,7 @@
     {
       "key": "Intelligent Item ~ Power / 2nd Level Spell / 1 per Day",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / 2nd Level Spell / 1 per Day",
+      "name": "Int Item / Power 2nd-level spell 1/day",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5044,7 +5044,7 @@
     {
       "key": "Intelligent Item ~ Power / 3rd Level Spell / 1 per Day",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / 3rd Level Spell / 1 per Day",
+      "name": "Int Item / Power 3rd-level spell 1/day",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5052,7 +5052,7 @@
     {
       "key": "Intelligent Item ~ Power / 3rd Level Spell / 3 per Day",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / 3rd Level Spell / 3 per Day",
+      "name": "Int Item / Power 3rd-level spell 3/day",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5060,7 +5060,7 @@
     {
       "key": "Intelligent Item ~ Power / 4th Level Spell / 3 per Day",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / 4th Level Spell / 3 per Day",
+      "name": "Int Item / Power 4th-level spell 3/day",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5068,7 +5068,7 @@
     {
       "key": "Intelligent Item ~ Power / 2nd Level Spell / 3 per Day",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / 2nd Level Spell / 3 per Day",
+      "name": "Int Item / Power 2nd-level spell 3/day",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5076,7 +5076,7 @@
     {
       "key": "Intelligent Item ~ Power / 4th Level Spell / 1 per Day",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / 4th Level Spell / 1 per Day",
+      "name": "Int Item / Power 4th-level spell 1/day",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5084,7 +5084,7 @@
     {
       "key": "Intelligent Item ~ Power / Magic Aura / At-Will",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / Magic Aura / At-Will",
+      "name": "Int Item / Power Magic aura on itself at will",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5092,7 +5092,7 @@
     {
       "key": "Intelligent Item ~ Power / Skill Ranks / 5",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / Skill Ranks / 5",
+      "name": "Int Item / Power 5 ranks in a skill",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5100,7 +5100,7 @@
     {
       "key": "Intelligent Item ~ Power / Movement / Walk 10 Feet",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / Movement / Walk 10 Feet",
+      "name": "Int Item / Power Move 10 feet",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5108,7 +5108,7 @@
     {
       "key": "Intelligent Item ~ Power / Skill Ranks / 10",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / Skill Ranks / 10",
+      "name": "Int Item / Power 10 ranks in a skill",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5116,7 +5116,7 @@
     {
       "key": "Intelligent Item ~ Power / Change Shape",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / Change Shape",
+      "name": "Int Item / Power Change shape",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5124,7 +5124,7 @@
     {
       "key": "Intelligent Item ~ Power / Movement / Fly 30 Feet",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / Movement / Fly 30 Feet",
+      "name": "Int Item / Power Fly 30 feet",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5132,7 +5132,7 @@
     {
       "key": "Intelligent Item ~ Power / Movement / Teleport / 1 per Day",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Power / Movement / Teleport / 1 per Day",
+      "name": "Int Item / Power Teleport itself 1/day",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5140,7 +5140,7 @@
     {
       "key": "Intelligent Item ~ Purpose / Slay Alignment",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose / Slay Alignment",
+      "name": "Int Item / Defeat/slay diametrically opposed alignment",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5148,7 +5148,7 @@
     {
       "key": "Intelligent Item ~ Purpose / Slay Arcane Spellcaster",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose / Slay Arcane Spellcaster",
+      "name": "Int Item / Defeat/slay arcane spellcasters (including spellcasting monsters and those that use spell-like abilities)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5156,7 +5156,7 @@
     {
       "key": "Intelligent Item ~ Purpose / Slay Divine Spellcaster",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose / Slay Divine Spellcaster",
+      "name": "Int Item / Defeat/slay divine spellcasters (including divine entities and servitors)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5164,7 +5164,7 @@
     {
       "key": "Intelligent Item ~ Purpose / Slay Non-spellcaster",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose / Slay Non-spellcaster",
+      "name": "Int Item / Defeat/slay non-spellcasters",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5172,7 +5172,7 @@
     {
       "key": "Intelligent Item ~ Purpose / Slay Creature Type",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose / Slay Creature Type",
+      "name": "Int Item / Defeat/slay a particular creature type (see the bane special ability for choices)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5180,7 +5180,7 @@
     {
       "key": "Intelligent Item ~ Purpose / Slay Creature Race",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose / Slay Creature Race",
+      "name": "Int Item / Defeat/slay a particular race or kind of creature",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5188,7 +5188,7 @@
     {
       "key": "Intelligent Item ~ Purpose / Defend Creature Race",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose / Defend Creature Race",
+      "name": "Int Item / Defend a particular race or kind of creature",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5196,7 +5196,7 @@
     {
       "key": "Intelligent Item ~ Purpose / Slay Servants of Deity",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose / Slay Servants of Deity",
+      "name": "Int Item / Defeat/slay the servants of a specific deity",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5204,7 +5204,7 @@
     {
       "key": "Intelligent Item ~ Purpose / Defend Servants of Deity",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose / Defend Servants of Deity",
+      "name": "Int Item / Defend the servants and interests of a specific deity",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5212,7 +5212,7 @@
     {
       "key": "Intelligent Item ~ Purpose / Slay All",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose / Slay All",
+      "name": "Int Item / Defeat/slay all (other than the item and the wielder)",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5220,7 +5220,7 @@
     {
       "key": "Intelligent Item ~ Purpose Power / Detect Foe",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose Power / Detect Foe",
+      "name": "Int Item / Dedicated Detect special purpose foes",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5228,7 +5228,7 @@
     {
       "key": "Intelligent Item ~ Purpose Power / 4th Level Spell / At-Will",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose Power / 4th Level Spell / At-Will",
+      "name": "Int Item / Dedicated 4th-level spell at will",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5236,7 +5236,7 @@
     {
       "key": "Intelligent Item ~ Purpose Power / Luck Bonus",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose Power / Luck Bonus",
+      "name": "Int Item / Dedicated +2 luck attacks & saves",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5244,7 +5244,7 @@
     {
       "key": "Intelligent Item ~ Purpose Power / 5th Level Spell / At-Will",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose Power / 5th Level Spell / At-Will",
+      "name": "Int Item / Dedicated 5th-level spell at will",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5252,7 +5252,7 @@
     {
       "key": "Intelligent Item ~ Purpose Power / 6th Level Spell / At-Will",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose Power / 6th Level Spell / At-Will",
+      "name": "Int Item / Dedicated 6th-level spell at will",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5260,7 +5260,7 @@
     {
       "key": "Intelligent Item ~ Purpose Power / 7th Level Spell / At-Will",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose Power / 7th Level Spell / At-Will",
+      "name": "Int Item / Dedicated 7th-level spell at will",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null
@@ -5268,7 +5268,7 @@
     {
       "key": "Intelligent Item ~ Purpose Power / True Resurrection",
       "category": "Equipmods",
-      "name": "Intelligent Item ~ Purpose Power / True Resurrection",
+      "name": "Int Item / Dedicated True resurrection on wielder",
       "cost_gp": null,
       "weight_lbs": null,
       "description": null

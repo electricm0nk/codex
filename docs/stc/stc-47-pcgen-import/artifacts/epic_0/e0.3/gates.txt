@@ -1,0 +1,44 @@
+# E0.3 gates, at 87acc7e0a1f6438ce71f980e8d5f291d57375173 (origin/tranche-47; the table's base). Oracle pin (scripts/pcgen-oracle-pin.env): PCGEN_ORACLE_SHA=7f818006e371188e5717fd18d74d18a420747fc6.
+# Env: CODEX_SAMPLE_DIR unset; CODEX_OPERATOR_PCG=/nonexistent/operator.pcg; CARGO_TARGET_DIR=$HOME/cargo-target/stc47-cmp; local door (RUN_TESTS_GUESTS=).
+
+## Step 1: both comparison tests with PCG_PARITY_OUT
+$ RUN_TESTS_GUESTS= PCG_PARITY_OUT=$HAND/parity scripts/run_tests.sh -- cargo test --locked --no-fail-fast -p codex-ingest --test pcg_import_parity
+     Running tests/pcg_import_parity.rs (/home/ubuntu/cargo-target/stc47-cmp/debug/deps/pcg_import_parity-3df71496b12713e1)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.91s
+EXIT=0
+$ RUN_TESTS_GUESTS= PCG_PARITY_OUT=$HAND/parity-desktop scripts/run_tests.sh -- cargo test --locked --no-fail-fast --manifest-path apps/desktop/src-tauri/Cargo.toml --bin codex-desktop -- --include-ignored pcg_import_parity_desktop_
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc47-cmp/debug/deps/codex_desktop-db3fa8ca935fbb4f)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 1554 filtered out; finished in 1636.02s
+EXIT=0
+
+## Step 2: measured lists = committed lists (LC_ALL=C sort, diff)
+$ cat $HAND/parity-desktop/*.differences.tsv (operator excluded) | awk NF | sort  vs  awk 'NR>1&&NF' tests/fixtures/pcg_characters/differences-sheet.tsv | sort
+sheet: measured 9448, committed 9448, diff lines 0
+import: measured 1545, committed 1545, diff lines 0
+python set check sheet: measured-only 0, committed-only 0
+python set check import: measured-only 0, committed-only 0
+difference-count.txt: 10993
+
+## Step 3: classify every row
+$ python3 -I docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/classify.py --characters tests/fixtures/pcg_characters --exports scripts/oracle_harness/pcg_import_parity/exports --rows $HAND/parity-desktop --mechanisms docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv --out docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv --prior docs/stc/stc-45-abilities-feedback/artifacts/epic_1/difference-table.tsv --disagree e0.3/prior-kept-and-moved.tsv
+10993	rows, 76 mechanisms
+rule vs prior (awk -F'\t' 'NR>1{print $6" -> "$7}' e0.3/prior-kept-and-moved.tsv | sort | uniq -c):
+    164 weapon-row-names-the-base-weapon -> thrown-weapon-line
+     16 second-copy-of-a-weapon -> thrown-weapon-line
+      2 special-ability-no-engine-row -> special-ability-row-not-read
+      1 weapon-attack-total -> firearm-attack
+
+## Step 4/5: the check, the owners, the populations
+$ python3 -I scripts/oracle_harness/check_difference_table.py docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv --lists tests/fixtures/pcg_characters --mechanisms docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/mechanisms.tsv --board docs/stc/stc-47-pcgen-import/kanban.md | tail -1
+10993 rows, 76 mechanisms, 23 cards: OK
+owners outside E4.8/E4.13*: 0
+owner cards with no population row: 0
+population rows sum (awk -F'\t' 'NR>1{s+=$2} END{print s}' populations.tsv): 10993
+
+## Acceptance (verbatim)
+E0_3_OK (exit 0)
+
+## Planted errors (on a scratch copy, then deleted)
+one table row deleted -> check prints: the table holds 10992 rows; difference-count.txt says 10993 / 10992 rows, 76 mechanisms, 23 cards: FAIL
+every E4.13d owner set to E4.9 -> owners outside the set: 4
+E4.13q's population row deleted (with the E4.9 plant) -> owner cards with no population row: 2

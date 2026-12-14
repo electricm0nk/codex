@@ -434,9 +434,9 @@ impl PrereqFacts {
 /// The fold is [`feat_identity::fold`](crate::rules_core::feat_identity::fold) -- the one place
 /// in this codebase that decides whether two feat identifiers name the same feat. A record's
 /// slug and its display label are both indexed, because a catalog `key` is genuinely either
-/// shape. A `#`-suffixed sibling is never a principal record and is skipped, and an entry
-/// already present is never overwritten: `core_rulebook` sorts first, so the CRB printing of a
-/// re-listed feat wins, the same preference [`SheetRulePackage::find`] applies.
+/// shape. A `#`-suffixed sibling is never a principal record and is skipped. Each entry keeps the
+/// printing [`SheetRulePackage::find`] resolves for the record's slug, so a feat several books
+/// print is gated by the printing the sheet and the catalog read.
 fn feat_rule_index(
     package: &SheetRulePackage,
 ) -> std::collections::BTreeMap<String, crate::rules_core::sheet_rule::RuleId> {
@@ -447,9 +447,10 @@ fn feat_rule_index(
             continue;
         }
         let (_, _, slug) = split_rule_id(&rule.id);
-        out.entry(feat_identity::fold(slug)).or_insert_with(|| rule.id.clone());
+        let printing = || package.find("feat", slug).cloned().unwrap_or_else(|| rule.id.clone());
+        out.entry(feat_identity::fold(slug)).or_insert_with(printing);
         if !rule.label.is_empty() {
-            out.entry(feat_identity::fold(&rule.label)).or_insert_with(|| rule.id.clone());
+            out.entry(feat_identity::fold(&rule.label)).or_insert_with(printing);
         }
     }
     out
@@ -615,6 +616,26 @@ mod prerequisite_tests {
         }
     }
 
+    /// The prerequisite gate reads the printing the sheet and the catalog read: for every feat slug
+    /// the index keeps a record of that slug for, the record is the one `find` resolves.
+    #[test]
+    fn the_prerequisite_index_keeps_the_printing_find_resolves() {
+        let facts = character_prereq_facts(&character(1, 13, &[])).expect("data/sheet_rules/ must be loadable in a repo checkout");
+        let package = facts.package();
+        let wrong: Vec<(String, String, String)> = package
+            .rules_of_kind("feat")
+            .filter(|rule| !rule.id.contains('#'))
+            .filter_map(|rule| {
+                let (_, _, slug) = split_rule_id(&rule.id);
+                let found = package.find("feat", slug)?;
+                let kept = facts.feat_index.get(&crate::rules_core::feat_identity::fold(slug))?;
+                // shortcut: a slug key another record's label took first is a different question (which record a name means), not which printing; skipped here.
+                (split_rule_id(kept).2 == slug && kept != found).then(|| (slug.to_owned(), kept.clone(), found.clone()))
+            })
+            .collect();
+        assert!(wrong.is_empty(), "index keeps another printing than find: {wrong:?}");
+    }
+
     /// The defect, stated as the operator stated it.
     #[test]
     fn a_fighter_1_cannot_take_improved_two_weapon_fighting_and_is_told_why() {
@@ -682,8 +703,9 @@ mod prerequisite_tests {
         // 86). Every gap row's own `PRE`-family tokens are carried verbatim
         // into `FeatCatalogRecord::prerequisites`, so the new rows are
         // evaluated by this gate exactly like every other record — they are
-        // not offered unconditionally.
-        assert_eq!(reports.len(), 2227);
+        // not offered unconditionally. + 46 gap rows of the two Player Companion books
+        // (adventurers_armory_2 15, melee_tactics_toolbox 31): 2227 -> 2273.
+        assert_eq!(reports.len(), 2273);
         let eligible = reports.iter().filter(|report| report.is_eligible).count();
         // 211 (of the original 690) + all 23 UCA Story Feats: every one of
         // UCA's records carries only a `PRETEXT:` prose prerequisite, which
@@ -844,7 +866,14 @@ mod prerequisite_tests {
         // its gate was reported, not checked; it now names `bestiary_3:monster_ability:leshy_change_shape`
         // and this Fighter holds neither alternative. Attributed by diffing the eligible set on
         // the pre- and post-E3.25 packages (only that one record leaves), not adjusted to fit.
-        assert_eq!(eligible, 533, "a starting Fighter's real eligible-feat count");
+        // **533 -> 547** when the two Player Companion books' 46 feat gap rows joined the catalog
+        // (2227 -> 2273 records). Attributed by count only (547 - 533 = 14 of those 46 rows); the
+        // eligible set was not diffed per record.
+        // **547 -> 545** when the gate reads the printing `find` resolves (the newest of two books
+        // that are not the Core Rulebook). Diffing the eligible set before and after: only the two
+        // catalog rows of `Extended Animal Focus` leave. The newer printing requires the Hunter's
+        // Animal Focus, which this Fighter does not hold; the older one's typed-ability gate let it in.
+        assert_eq!(eligible, 545, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

@@ -45,6 +45,7 @@ CLASSABILITIESLEVEL:Sorcerer=15|HITPOINTS:4
 EXPERIENCE:0
 EXPERIENCETABLE:Medium
 
+ABILITY:Special Ability|TYPE:NORMAL|CATEGORY:Special Ability|KEY:Aasimar ~ Default
 ABILITY:FEAT|TYPE:NORMAL|CATEGORY:FEAT|KEY:Eschew Materials
 ABILITY:FEAT|TYPE:NORMAL|CATEGORY:FEAT|KEY:Improved Initiative
 ABILITY:FEAT|TYPE:NORMAL|CATEGORY:FEAT|KEY:Spell Focus|APPLIEDTO:Evocation
@@ -70,7 +71,7 @@ EQUIPNAME:Ring of Protection +3|OUTPUTORDER:11|QUANTITY:1.0
 EQUIPNAME:Ring of Wizardry II|OUTPUTORDER:12|QUANTITY:1.0
 EQUIPNAME:Cloak of Resistance +4|OUTPUTORDER:13|QUANTITY:1.0
 EQUIPNAME:Bracers of Falcon's Aim|OUTPUTORDER:14|QUANTITY:1.0
-EQUIPNAME:+3 holy longsword|CUSTOMIZATION:[BASEITEM:Longsword|DATA:NAME=+3 holy longsword$EQMOD=Material ~ Steel.Special Ability ~ +3 ~ Weapon.Special Ability ~ Holy ~ Weapon]|OUTPUTORDER:15|QUANTITY:1.0
+EQUIPNAME:+3 holy longsword|CUSTOMIZATION:[BASEITEM:Longsword|DATA:NAME=+3 holy longsword$SIZE=S$EQMOD=Material ~ Steel.Special Ability ~ +3 ~ Weapon.Special Ability ~ Holy ~ Weapon]|OUTPUTORDER:15|QUANTITY:1.0
 EQUIPNAME:+1 cold iron dagger|CUSTOMIZATION:[BASEITEM:Dagger|DATA:NAME=+1 cold iron dagger$EQMOD=Material ~ Cold Iron.Special Ability ~ +1 ~ Weapon]|OUTPUTORDER:16|QUANTITY:1.0
 EQUIPSET:Default Set|ID:0.1|USETEMPMODS:Y
 EQUIPSET:Armor|ID:0.1.01|VALUE:+4 mithral breastplate|QUANTITY:1.0|USETEMPMODS:Y

@@ -7,7 +7,7 @@
     "screen": "pi_screening::classify_field",
     "pi_hits": [
       {
-        "row": 225,
+        "row": 229,
         "field": "0",
         "term": "Nex"
       }
@@ -510,6 +510,22 @@
     [
       "Codespeak",
       2
+    ],
+    [
+      "Codex-Named Unit (spell_adventurers_guide_ag_spells_lst_34)",
+      6
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_intrigue_isi_spells_lst_11)",
+      3
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_intrigue_isi_spells_lst_13)",
+      3
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_intrigue_isi_spells_lst_20)",
+      5
     ],
     [
       "Cognitive Block",

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Reactive Arcane Shield",
+    "category": "General",
+    "name": "Reactive Arcane Shield",
+    "description": "Your arcane shield responds to threats even if you're caught off guard. If you are aware of an attack against you that has already been declared and you choose to use the Arcane Shield feat, the immediate action to activate the feat occurs before the attack roll against you is resolved. In addition, all adjacent allies also gain the feat's deflection bonus to AC for 1 round.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Arcane Shield",
+      "PRECLASS:1,SPELLCASTER.Arcane=1",
+      "PREMULT:1,[PRECLASS:1,SPELLCASTER=12],[PREVARGTEQ:CasterLevel_Highest,12]",
+      "PRETEXT:Arcane Shield, arcane spellcaster, caster level 12th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 31,
+    "record_key": "Reactive Arcane Shield"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

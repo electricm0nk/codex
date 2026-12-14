@@ -878,6 +878,8 @@ fn main() {
             RuleSetId::InnerSeaMagic => "inner_sea_magic",
             RuleSetId::InnerSeaTaverns => "inner_sea_taverns",
             RuleSetId::InnerSeaTemples => "inner_sea_temples",
+            RuleSetId::AdventurersArmory2 => "adventurers_armory_2",
+            RuleSetId::MeleeTacticsToolbox => "melee_tactics_toolbox",
         };
         let records = table.entries.len();
         let wired_here = table

@@ -1,0 +1,35 @@
+{
+  "lens": "refute-damage",
+  "card": "C1",
+  "run": "A2",
+  "sha_read": {"origin/tranche-47": "b90d931ccca8757ef2c996784e54ed655d523e51", "origin/stc47/c1": "be24af13ef1c9353633a04c9f3bea5116e370015"},
+  "refuted": false,
+  "points": [],
+  "checks_rerun": {
+    "log": "/home/ubuntu/cargo-target/stc47-handoff/A2/c1/logs/refute-damage.log",
+    "version_0.47.0": "ok (node -p package.json version)",
+    "resolver": "docs/stc/stc-47-pcgen-import/release-notes.md",
+    "retirement_grep_card_pattern": "0 lines (git grep ... | awk 'END{print NR}')",
+    "legacy_wire_values_diff_vs_354fa5e310": "empty (6 keys kept)",
+    "unittest_test_package_name_guard": "Ran 29 tests OK",
+    "unittest_tools_release_writer_and_dev_schema": "Ran 18 tests OK (python3 -m unittest tools/release/test_write_release_manifest.py tools/release/test_check_release_manifest_against_dev_schema.py)",
+    "validate_tranche_notes": "status ok, 7 sections",
+    "package_name_guard": "PASS exit 0",
+    "npm_suite": "not re-run (needs npm ci); builder log acc.log last lines '231/231 test files passed.' then 'C1_OK'",
+    "cargo_metadata": "not re-run (no cargo in this stage)"
+  },
+  "damage_scan": {
+    "files_changed_outside_docs_stc_since_b7de7a56a5": "24 (git diff --stat b7de7a56a5 HEAD -- . ':!docs/stc'); all named by the card's Parts 1-2 except docs/retro/events/tranche-47.jsonl (retro log, append-only)",
+    "rust_source_changed": "0 files under src, crates, apps/desktop/src-tauri/src (git diff --name-only 354fa5e310 HEAD -- ... | awk 'END{print NR}')",
+    "test_diffs": "string literal updates only; no assertion removed or loosened; STALE_LABEL moved 0.11.0 -> 0.46.0 (stricter)",
+    "schema_diffs": "description text only in update-manifest and channel-index schemas; no shape change; schemas-guard checks shape not description",
+    "saved_shapes": "none touched",
+    "remaining_0.46_literals_outside_docs_stc_retro_locks": "1, the intended STALE_LABEL"
+  },
+  "observations_not_points": [
+    {"claim": "Same stale-version class as the A1 refuter point survives in two test files outside the card's file list", "evidence": "tools/release/test_check_release_manifest_against_dev_schema.py:33 '# The fixed old-form label 0.44 and 0.45 write'; tools/release/test_write_release_manifest.py:98 docstring '0.44 and 0.45 write the old-form label', :124 comment '0.44 and 0.45 still write the legacy id'", "command": "git grep -n -E '0\\.4[4-6] (and|to) 0\\.4' origin/stc47/c1 -- . ':!docs/stc' ':!docs/retro'", "why_not_a_point": "comments only; acceptance stays true; no runtime or wire surface moves"},
+    {"claim": "Receipt says the widened grep '0\\.46 stops|0\\.4[0-9] stops' should print 0; it prints 3", "evidence": "all 3 lines say '0.48 stops' (correct): release-pipeline.md:175, update-manifest.schema.json:68, write_release_manifest.py:38", "command": "git grep -n -i -E '0\\.46 stops|0\\.4[0-9] stops' -- . ':!docs/stc' ':!docs/retro'", "why_not_a_point": "receipt prose; the tree is right"},
+    {"claim": "Receipt figure '12' is counted with git grep -h -o, against the awk rule", "evidence": "C1_cycle_receipt.md GREEN line", "command": "git show origin/stc47/c1:docs/stc/stc-47-pcgen-import/artifacts/cycle_0/C1_cycle_receipt.md", "why_not_a_point": "historical count of replaced literals; no surface affected"}
+  ],
+  "does_not_cover": "npm suite and cargo metadata not re-run here (read-only, no cargo); publish-time stamp not exercised"
+}

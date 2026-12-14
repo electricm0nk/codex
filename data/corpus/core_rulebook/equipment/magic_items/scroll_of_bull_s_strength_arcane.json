@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Subject gains +4 to Str for 1 min./level.",
     "key": "Scroll of Bull's Strength (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Bull's Strength (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

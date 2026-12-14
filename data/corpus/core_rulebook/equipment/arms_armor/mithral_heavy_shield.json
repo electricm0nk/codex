@@ -5,10 +5,16 @@
   "data": {
     "key": "Mithral Heavy Shield",
     "category": "arms_armor",
-    "name": "Heavy Wooden Shield (Base)",
+    "name": "Mithral Heavy Shield",
     "cost_gp": 20.0,
     "weight_lbs": null,
-    "description": "This heavy shield is made of mithral and thus is much lighter than a standard steel shield. It has a 5%% arcane spell failure chance and no armor check penalty."
+    "description": "This heavy shield is made of mithral and thus is much lighter than a standard steel shield. It has a 5%% arcane spell failure chance and no armor check penalty.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Heavy Wooden Shield (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

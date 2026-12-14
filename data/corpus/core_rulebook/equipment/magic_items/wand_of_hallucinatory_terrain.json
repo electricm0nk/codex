@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Makes one type of terrain appear like another (field as forest, or the like).",
     "key": "Wand of Hallucinatory Terrain",
-    "name": "Wand",
+    "name": "Wand of Hallucinatory Terrain",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

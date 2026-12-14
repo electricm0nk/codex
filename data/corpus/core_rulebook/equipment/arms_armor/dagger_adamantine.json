@@ -5,10 +5,16 @@
   "data": {
     "key": "Dagger (Adamantine)",
     "category": "arms_armor",
-    "name": "Dagger (Base)",
+    "name": "Adamantine Dagger",
     "cost_gp": 3002.0,
     "weight_lbs": null,
-    "description": "This nonmagical dagger is made out of adamantine. As a masterwork weapon, it has a +1 enhancement bonus on attack rolls."
+    "description": "This nonmagical dagger is made out of adamantine. As a masterwork weapon, it has a +1 enhancement bonus on attack rolls.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Dagger (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

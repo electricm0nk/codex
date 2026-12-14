@@ -5,10 +5,16 @@
   "data": {
     "key": "Javelin",
     "category": "arms_armor",
-    "name": "Javelin (Base)",
+    "name": "Javelin",
     "cost_gp": 1.0,
     "weight_lbs": null,
-    "description": "A javelin is a thin throwing spear. Since it is not designed for melee, you are treated as nonproficient with it and take a -4 penalty on attack rolls if you use a javelin as a melee weapon."
+    "description": "A javelin is a thin throwing spear. Since it is not designed for melee, you are treated as nonproficient with it and take a -4 penalty on attack rolls if you use a javelin as a melee weapon.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Javelin (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

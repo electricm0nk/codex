@@ -254,6 +254,11 @@ mod tests {
                 ("Returning Throw", RuleSetId::Upsi, RuleSetId::Isr),
                 ("Desert Dweller", RuleSetId::Uw, RuleSetId::Iswg),
                 ("Strangler", RuleSetId::Uc, RuleSetId::MonsterCodex),
+                // Reprints: melee_tactics_toolbox printed these three first; ultimate_wilderness reprints
+                // them with the same prerequisites and the same BENEFIT (mtt_feats.lst vs uw_feats.lst rows).
+                ("Aquatic Combatant", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
+                ("Aquatic Spell", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
+                ("One Eye Open", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
             ]
         );
 

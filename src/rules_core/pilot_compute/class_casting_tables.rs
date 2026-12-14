@@ -20,11 +20,119 @@ type Row = (u8, u32, &'static [i16], &'static [i16]);
 /// A per-day table by class level, the shape [`ground_spellbook_size`] reads.
 type PerDayTable = fn(u8) -> [Option<i16>; 10];
 
-#[derive(Clone, Copy)]
-enum Stat {
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Stat {
+    Constitution,
     Intelligence,
     Wisdom,
     Charisma,
+}
+
+impl Stat {
+    fn from_abbreviation(stat: &str) -> Option<Stat> {
+        Some(match stat {
+            "CON" => Stat::Constitution,
+            "INT" => Stat::Intelligence,
+            "WIS" => Stat::Wisdom,
+            "CHA" => Stat::Charisma,
+            _ => return None,
+        })
+    }
+
+    /// The ability's name and the character's modifier in it.
+    pub(super) fn modifier(self, ability_modifiers: &AbilityModifiers) -> (&'static str, i16) {
+        match self {
+            Stat::Constitution => ("Constitution", ability_modifiers.constitution),
+            Stat::Intelligence => ("Intelligence", ability_modifiers.intelligence),
+            Stat::Wisdom => ("Wisdom", ability_modifiers.wisdom),
+            Stat::Charisma => ("Charisma", ability_modifiers.charisma),
+        }
+    }
+}
+
+/// The casting ability (PCGen's `SPELLSTAT:`) of every casting class whose ability no other table
+/// here states: the two partial casters (their own code grounds their numbers under
+/// `partial_caster`) and the Kineticist, whose wild talents are spell-like abilities at its class
+/// level and whose concentration reads Constitution (`oa_classes.lst`, `SPELLSTAT:CON`).
+const OTHER_CASTING_STATS: &[(&str, Stat)] = &[("paladin", Stat::Charisma), ("ranger", Stat::Wisdom), ("kineticist", Stat::Constitution)];
+
+/// The casting ability of `slug`, from the engine's own class tables: the tabled casters here, the
+/// casters' caster-level rows (`CASTER_LEVEL_RULES`), the psionic manifesters' key ability, and
+/// [`OTHER_CASTING_STATS`]. `None`: the class does not cast.
+///
+/// shortcut: a hand roster; the converter now keeps `SPELLSTAT:` on the class record as a
+/// `SpellStat` fact: read it from the record and keep this as the fallback.
+pub(super) fn casting_stat(slug: &str) -> Option<Stat> {
+    let class_id = format!("class:{slug}");
+    tabled_caster(slug)
+        .map(|caster| caster.stat)
+        .or_else(|| super::class_occult_and_psionic::caster_level_rule_spell_stat(&class_id).and_then(Stat::from_abbreviation))
+        .or_else(|| super::class_occult_and_psionic::psionic_key_ability(slug).and_then(Stat::from_abbreviation))
+        .or_else(|| OTHER_CASTING_STATS.iter().find(|(name, _)| *name == slug).map(|(_, stat)| *stat))
+}
+
+/// The class's BASE spells per day at `class_level`, indexed by spell level 0-9, from the engine's
+/// hand tables; `None` for a class with no table here. A `Some(0)` is a column the table opens with
+/// no base spell (castable through a high ability score only); `None` in a column is a level the
+/// class does not cast.
+pub(super) fn base_spells_per_day_table(class_id: &str, class_level: u8) -> Option<[Option<i16>; 10]> {
+    /// A table that starts at spell level 1.
+    fn from_first<const N: usize>(row: [Option<i16>; N]) -> [Option<i16>; 10] {
+        let mut out = [None; 10];
+        for (index, count) in row.into_iter().enumerate().take(9) {
+            out[index + 1] = count;
+        }
+        out
+    }
+    let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
+    Some(match slug {
+        "cleric" => super::class_cleric::cleric_base_spells_per_day_table(class_level),
+        "druid" => super::class_druid_shaman::druid_base_spells_per_day_table(class_level),
+        "shaman" => super::class_druid_shaman::shaman_base_spells_per_day_table(class_level),
+        "wizard" => super::class_wizard_prepared_spellbook::wizard_base_spells_per_day(class_level),
+        "witch" => super::class_summoner_witch::witch_base_spells_per_day_table(class_level),
+        "arcanist" => super::class_summoner_witch::arcanist_spells_per_day(class_level),
+        "warpriest" => super::class_summoner_witch::warpriest_base_spells_per_day(class_level),
+        "bard" | "skald" => from_first(super::class_bard_skald::bard_base_spells_per_day_table(class_level)),
+        "sorcerer" => from_first(super::class_sorcerer_wizard::sorcerer_base_spells_per_day_table(class_level)),
+        "hunter" => from_first(super::class_hunter_cavalier_swashbuckler::hunter_base_spells_per_day_table(class_level)),
+        "paladin" => from_first(super::class_paladin_ranger::paladin_base_spells_per_day_table(class_level)),
+        "ranger" => from_first(super::class_paladin_ranger::ranger_base_spells_per_day_table(class_level)),
+        _ => per_day_array(tabled_caster(slug)?.rows, class_level),
+    })
+}
+
+/// A class's spells per day and spells known as its converted class record states them for this
+/// character: the held `SpellCell` and `SpellsKnown` rules ON the class record
+/// (`<book>:class:<slug>`), which the converter lowers from the class's `CAST:` and `KNOWN:` level
+/// lines, each indexed by spell level. A rule counts only where its own gate passes (each level
+/// line applies from the class level it is written at). A rule another record holds (a bonus
+/// spell, a template's `-10`) is not the table and is not read. Both arrays all `None`: the record
+/// states no table.
+pub(super) fn converted_class_table(input: &CharacterInput, class_id: &str) -> ([Option<i16>; 10], [Option<i16>; 10]) {
+    use crate::rules_core::sheet_rule::{evaluate_applies, evaluate_expr, held_set, split_rule_id, BonusTarget, CharacterFacts, EvalContext, HeldSeed, SheetValue};
+    let (mut per_day, mut known) = ([None; 10], [None; 10]);
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return (per_day, known) };
+    let slug = class_id.strip_prefix("class:").unwrap_or(class_id);
+    let facts = CharacterFacts::from_record(input);
+    let held = held_set(package, &HeldSeed::from_record(input), &facts);
+    for id in held.rules.keys().filter(|id| !held.removed.contains(*id)) {
+        let (_, kind, record) = split_rule_id(id);
+        let Some(rule) = package.rule(id).filter(|_| kind == "class" && record == slug) else { continue };
+        let (Some(target), SheetValue::Number(expr)) = (&rule.target, &rule.value) else { continue };
+        let (column, level) = match target {
+            BonusTarget::SpellCell { class, level } if class == slug => (&mut per_day, *level),
+            BonusTarget::SpellsKnown { class, level } if class == slug => (&mut known, *level),
+            _ => continue,
+        };
+        if !evaluate_applies(&rule.applies, &held, package, &facts, EvalContext::default()).includes() {
+            continue;
+        }
+        let value = i16::try_from(evaluate_expr(expr, &held, package, &facts, EvalContext::default()).trunc()).unwrap_or(i16::MAX);
+        let cell = &mut column[usize::from(level).min(9)];
+        *cell = Some(cell.unwrap_or(0) + value);
+    }
+    (per_day, known)
 }
 
 #[derive(Clone, Copy)]
@@ -57,6 +165,9 @@ const CASTERS: &[TabledCaster] = &[
     caster("inquisitor", "apg", "Inquisitor", "Advanced Player's Guide", Stat::Wisdom, Known::Table, None, INQUISITOR_ROWS),
     caster("oracle", "apg", "Oracle", "Advanced Player's Guide", Stat::Charisma, Known::Table, None, ORACLE_ROWS),
     caster("summoner", "apg", "Summoner", "Advanced Player's Guide", Stat::Charisma, Known::Table, None, SUMMONER_ROWS),
+    // The Unchained Summoner keeps the Summoner's spells per day and known; PCGen holds it as the
+    // Summoner class with a flag, so it has no CAST: lines of its own.
+    caster("unchained_summoner", "pu", "Unchained Summoner", "Pathfinder Unchained", Stat::Charisma, Known::Table, None, SUMMONER_ROWS),
     caster("guardian_naga", "b1", "Guardian Naga", "Bestiary", Stat::Charisma, Known::Table, None, GUARDIAN_NAGA_ROWS),
     caster("sorcerer_cleric_arcane", "ce", "Sorcerer/Cleric (Arcane)", "Core Essentials", Stat::Charisma, Known::Table, None, SORCERER_CLERIC_ARCANE_ROWS),
     caster("spirit_naga", "b1", "Spirit Naga", "Bestiary", Stat::Charisma, Known::Table, None, SPIRIT_NAGA_ROWS),
@@ -137,22 +248,62 @@ pub(super) fn tabled_spells_known(class_id: &str, class_level: u8) -> Option<Vec
 /// (`oa_templates.lst:10`).
 ///
 /// A class the character has its own levels in is left to its own row (an Inner Sea Gods prestige
-/// class's levels in an existing class are not this rule), and two rules naming one class give the
-/// greater level once, so no row id is pushed twice.
-fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel> {
+/// class's levels in an existing class are not this rule), and the rules naming one class add up, as
+/// PCGen totals `PCLEVEL` (a couatl's 8 and the 1 its one named spellcasting class adds), so no row id
+/// is pushed twice.
+pub fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel> {
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
+    granted_casting_levels_in(package, input)
+}
+
+fn granted_casting_levels_in(package: &crate::rules_core::sheet_rule::SheetRulePackage, input: &CharacterInput) -> Vec<CharacterClassLevel> {
     use crate::rules_core::sheet_rule::BonusTarget;
-    let mut granted: std::collections::BTreeMap<String, u8> = std::collections::BTreeMap::new();
-    for (class_id, value) in held_numbers(input, |target| match target {
+    let mut granted: std::collections::BTreeMap<String, i64> = std::collections::BTreeMap::new();
+    for (class_id, value) in held_numbers_in(package, input, |_, target| match target {
         BonusTarget::SpellcastingLevels(class) if tabled_caster(class).is_some() => Some(format!("class:{class}")),
         _ => None,
     }) {
-        let Some(level) = u8::try_from(value).ok().filter(|level| *level > 0) else { continue };
         if !input.chosen.class_levels.iter().any(|own| own.class_id == class_id) {
-            let at = granted.entry(class_id).or_insert(level);
-            *at = (*at).max(level);
+            *granted.entry(class_id).or_insert(0) += value;
         }
     }
-    granted.into_iter().map(|(class_id, level)| CharacterClassLevel { class_id, level }).collect()
+    granted
+        .into_iter()
+        .filter_map(|(class_id, level)| u8::try_from(level).ok().filter(|level| *level > 0).map(|level| CharacterClassLevel { class_id, level }))
+        .collect()
+}
+
+/// The ability adjustments a creature race with no Create record carries (PCGen's `BONUS:STAT` on
+/// its race row and on the racial-traits rows it grants, `b1_races.lst:136`), in the order
+/// Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma: the held `Ability` rules of
+/// a `monster` record and of the `internal_flag` rows a race row grants (the only flag rows that
+/// convert with their bonuses), each gate checked. A Create race's adjustments are its chassis's.
+pub fn creature_ability_adjustments(input: &CharacterInput) -> [i16; 6] {
+    use crate::rules_core::sheet_rule::{split_rule_id, Ability, BonusTarget};
+    let mut out = [0i16; 6];
+    for (index, value) in held_numbers(input, |id, target| match target {
+        BonusTarget::Ability(ability) if matches!(split_rule_id(id).1, "monster" | "internal_flag") => {
+            Some([Ability::Str, Ability::Dex, Ability::Con, Ability::Int, Ability::Wis, Ability::Cha].iter().position(|a| a == ability)?)
+        }
+        _ => None,
+    }) {
+        out[index] += i16::try_from(value).unwrap_or(0);
+    }
+    out
+}
+
+/// The natural armour a creature race with no Create record carries: the held `NaturalArmor`-typed
+/// Armor Class rules of a `monster` record and of the `internal_flag` rows its racial traits reach
+/// (`ce_abilities_race.lst:1221`, True Dragon Defaults: `BONUS:COMBAT|AC|DragonNaturalArmor|TYPE=NaturalArmor`),
+/// each gate checked, summed.
+pub fn creature_natural_armor(input: &CharacterInput) -> i16 {
+    use crate::rules_core::sheet_rule::{split_rule_id, BonusTarget};
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return 0 };
+    let natural = |id: &str| package.rule(id).and_then(|rule| rule.bonus_type.as_ref()).is_some_and(|t| t.name == "NaturalArmor");
+    held_numbers_in(package, input, |id, target| (matches!(target, BonusTarget::Ac) && matches!(split_rule_id(id).1, "monster" | "internal_flag") && natural(id)).then_some(()))
+        .into_iter()
+        .map(|(_, value)| i16::try_from(value).unwrap_or(0))
+        .sum()
 }
 
 /// What the held records' `SpellCell` rules (PCGen's `BONUS:SPELLCAST`) add to each spell level's
@@ -161,8 +312,10 @@ fn granted_casting_levels(input: &CharacterInput) -> Vec<CharacterClassLevel> {
 pub(super) fn spell_cell_bonuses(input: &CharacterInput, class: &str) -> [i16; 10] {
     use crate::rules_core::sheet_rule::BonusTarget;
     let mut bonuses = [0i16; 10];
-    for (level, value) in held_numbers(input, |target| match target {
-        BonusTarget::SpellCell { class: of, level } if of == class => Some(usize::from(*level).min(9)),
+    // The class record's own `SpellCell` rules are its table (read by `converted_class_table`), not a bonus.
+    let own_table = |id: &str| matches!(crate::rules_core::sheet_rule::split_rule_id(id), (_, "class", record) if record == class);
+    for (level, value) in held_numbers(input, |id, target| match target {
+        BonusTarget::SpellCell { class: of, level } if of == class && !own_table(id) => Some(usize::from(*level).min(9)),
         _ => None,
     }) {
         bonuses[level] += i16::try_from(value).unwrap_or(0);
@@ -170,19 +323,116 @@ pub(super) fn spell_cell_bonuses(input: &CharacterInput, class: &str) -> [i16; 1
     bonuses
 }
 
-/// Each held, unremoved rule whose target `pick` names, with its number, truncated.
-fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&crate::rules_core::sheet_rule::BonusTarget) -> Option<K>) -> Vec<(K, i64)> {
-    use crate::rules_core::sheet_rule::{evaluate_expr, held_set, CharacterFacts, EvalContext, HeldSeed, SheetValue};
+/// What worn items do to the spells per day of `class` (a slug), by spell level: the slots their
+/// `SpellCell` rules for the class's spell type add (PCGen's `BONUS:SPELLCAST|TYPE=Divine;LEVEL=0|1`,
+/// the Cassock of the Clergy), and the multiplier their `SpellCastMultiplier` fact sets on the
+/// class table's base slots (`Arcane|1|2`, Ring of Wizardry I; PCGen's `BONUS:SPELLCASTMULT`). Each
+/// term names its item. An item counts only while worn (`EquippedActive`).
+pub(super) struct WornSlotTerms {
+    pub(super) added: [(i16, Vec<String>); 10],
+    pub(super) multiplied: [(i16, Vec<String>); 10],
+}
+
+pub(super) fn worn_item_slot_terms(input: &CharacterInput, class: &str) -> WornSlotTerms {
+    let empty = WornSlotTerms { added: Default::default(), multiplied: Default::default() };
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return empty };
+    worn_item_slot_terms_in(package, input, class)
+}
+
+pub(super) fn worn_item_slot_terms_in(package: &crate::rules_core::sheet_rule::SheetRulePackage, input: &CharacterInput, class: &str) -> WornSlotTerms {
+    use crate::rules_core::character_input::ActiveState;
+    use crate::rules_core::sheet_rule::{id_slug, split_rule_id, BonusTarget, Effect};
+    let mut terms = WornSlotTerms { added: Default::default(), multiplied: Default::default() };
+    // The class's casting type, from its record's `SpellType` fact (a class-selection class: its base class's).
+    let spell_type = [Some(class), package.base_class_of(class)]
+        .into_iter()
+        .flatten()
+        .filter_map(|slug| package.find("class", slug).and_then(|id| package.rule(id)))
+        .flat_map(|rule| rule.grants.iter())
+        .find_map(|effect| match effect {
+            Effect::FactDeclare { name, value } if name == "SpellType" => Some(value.to_ascii_lowercase()),
+            _ => None,
+        });
+    let Some(spell_type) = spell_type else { return terms };
+    let worn: Vec<String> = input.chosen.equipment_selections.iter().filter(|e| e.active_state == ActiveState::EquippedActive).map(|e| id_slug(&e.item_id)).collect();
+    let label = |id: &str| package.rule(id.split('#').next().unwrap_or(id)).map_or_else(|| split_rule_id(id).2.to_owned(), |rule| rule.label.clone());
+    for ((level, item), value) in held_numbers_in(package, input, |id, target| match target {
+        BonusTarget::SpellCell { class: of, level }
+            if of.eq_ignore_ascii_case(&spell_type) && split_rule_id(id).1 == "equipment" && worn.iter().any(|slug| slug == split_rule_id(id).2) =>
+        {
+            Some((usize::from(*level).min(9), label(id)))
+        }
+        _ => None,
+    }) {
+        terms.added[level].0 += i16::try_from(value).unwrap_or(0);
+        terms.added[level].1.push(item);
+    }
+    for slug in &worn {
+        let Some(rule) = package.find("equipment", slug).and_then(|id| package.rule(id)) else { continue };
+        for effect in &rule.grants {
+            let Effect::FactDeclare { name, value } = effect else { continue };
+            if name != crate::rules_core::sheet_rule::SPELL_CAST_MULTIPLIER_FACT {
+                continue;
+            }
+            let mut fields = value.split('|');
+            let (Some(of), Some(Ok(level)), Some(Ok(factor))) = (fields.next(), fields.next().map(str::parse::<usize>), fields.next().map(str::parse::<i16>)) else { continue };
+            if (of.eq_ignore_ascii_case(&spell_type) || of.eq_ignore_ascii_case(class)) && level <= 9 {
+                let cell = &mut terms.multiplied[level];
+                cell.0 = cell.0.max(1) * factor;
+                cell.1.push(rule.label.clone());
+            }
+        }
+    }
+    terms
+}
+
+/// Each held, unremoved rule whose id and target `pick` names and whose gate admits it, with its
+/// number, truncated. A monster race's own record is held with what it grants ([`held_set`]: its
+/// racial traits, the gold dragon's `BONUS:PCLEVEL` by age, `b1_abilities_race.lst:484`).
+pub(super) fn held_numbers<K>(input: &CharacterInput, pick: impl Fn(&str, &crate::rules_core::sheet_rule::BonusTarget) -> Option<K>) -> Vec<(K, i64)> {
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
+    held_numbers_in(package, input, pick)
+}
+
+fn held_numbers_in<K>(
+    package: &crate::rules_core::sheet_rule::SheetRulePackage,
+    input: &CharacterInput,
+    pick: impl Fn(&str, &crate::rules_core::sheet_rule::BonusTarget) -> Option<K>,
+) -> Vec<(K, i64)> {
+    use crate::rules_core::sheet_rule::{evaluate_applies, evaluate_expr, held_set, CharacterFacts, EvalContext, Gate, HeldSeed, SheetValue};
     let facts = CharacterFacts::from_record(input);
     let held = held_set(package, &HeldSeed::from_record(input), &facts);
+    // A record that states one bonus twice (the Warlock's `BONUS:PCLEVEL|VWarlock|var("VigilanteLVL")-1`
+    // and `...|VigilanteLVL-1`, `ui_abilities_class.lst:973`) counts it once; so does one bonus a
+    // record and a record up its grant chain both state (a race and the racial-traits row it grants).
+    let record_of = |id: &str| id.split('#').next().unwrap_or(id).to_owned();
+    let chain = |id: &str| {
+        let mut records = vec![record_of(id)];
+        let mut at = id.to_owned();
+        while let Some(via) = held.rules.get(&at).and_then(|entry| entry.via.clone()).filter(|via| records.len() < 16 && !records.contains(&record_of(via))) {
+            records.push(record_of(&via));
+            at = via;
+        }
+        records
+    };
+    let mut stated: Vec<(String, Vec<String>)> = Vec::new();
     held.rules
         .keys()
         .filter(|id| !held.removed.contains(*id))
         .filter_map(|id| {
             let rule = package.rule(id)?;
             let (Some(target), SheetValue::Number(expr)) = (&rule.target, &rule.value) else { return None };
-            Some((pick(target)?, evaluate_expr(expr, &held, package, &facts, EvalContext::default()).trunc()))
+            let key = pick(id, target)?;
+            let statement = format!("{target:?} {expr:?} {:?}", rule.applies);
+            let records = chain(id);
+            if stated.iter().any(|(said, by)| *said == statement && (records.contains(&by[0]) || by.contains(&records[0]))) {
+                return None;
+            }
+            stated.push((statement, records));
+            if evaluate_applies(&rule.applies, &held, package, &facts, EvalContext::default()) == Gate::Exclude {
+                return None;
+            }
+            Some((key, evaluate_expr(expr, &held, package, &facts, EvalContext::default()).trunc()))
         })
         .collect()
 }
@@ -344,11 +594,7 @@ pub(super) fn explain_tabled_caster_spell_rows(
             continue;
         };
         let TabledCaster { slug, book, name, source, .. } = caster;
-        let (stat_name, modifier) = match caster.stat {
-            Stat::Intelligence => ("Intelligence", ability_modifiers.intelligence),
-            Stat::Wisdom => ("Wisdom", ability_modifiers.wisdom),
-            Stat::Charisma => ("Charisma", ability_modifiers.charisma),
-        };
+        let (stat_name, modifier) = caster.stat.modifier(ability_modifiers);
         let prefix = format!("class_spell.{book}.{slug}");
         let table = format!("the {source} {name} class table");
         for (spell_level, base) in cast.iter().enumerate() {
@@ -398,6 +644,9 @@ pub(super) fn explain_tabled_caster_spell_rows(
             );
         }
     }
+    // Every held casting class's block, after the rows the class code and the tables above emit, so
+    // it adds only what they leave out.
+    super::spellcasting::explain_casting_blocks(input, ability_modifiers, explanations);
 }
 
 /// `apg_classes.lst:226-242`.
@@ -911,5 +1160,248 @@ mod granted_class_spell_rows_tests {
             }
         }
     }
+
+    /// A Couatl, holding only its racial hit dice (Couatl Outsider 12), casts as a Sorcerer/Cleric
+    /// (Arcane) of the level its race grants: `BONUS:PCLEVEL|Sorcerer/Cleric (Arcane)|8` and the one
+    /// level its `ADD:SPELLCASTER|Sorcerer/Cleric (Arcane)` adds (`b1_races.lst:74`), the printed
+    /// 9th-level caster. The engine's per-day and known rows are that table's row 9
+    /// (`ce_classes_race.lst:147`), and a sixth 1st-level spell known past the row's five is refused.
+    #[test]
+    fn a_couatl_is_a_tabled_caster_of_the_level_its_race_grants() {
+        use super::diagnose_tabled_caster_known_counts;
+        use crate::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+        const PREFIX: &str = "class_spell.ce.sorcerer_cleric_arcane";
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.race_id = "race:couatl".to_owned();
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:couatl_outsider".to_owned(), level: 12 }];
+        let rows = build_pilot_headless_receipt(&input).computation.explanations;
+        let value = |what: &str, spell_level: usize| rows.iter().find(|row| row.id == format!("{PREFIX}.{what}.spell_level_{spell_level}")).map(|row| row.value);
+        for (spell_level, (base, known)) in [6, 6, 6, 6, 4].into_iter().zip([8, 5, 4, 3, 2]).enumerate() {
+            assert_eq!(value("base_spells_per_day", spell_level), Some(base), "spell level {spell_level}: the table's per day at level 9");
+            assert_eq!(value("spells_known", spell_level), Some(known), "spell level {spell_level}: the table's known at level 9");
+        }
+
+        let class_id = "class:sorcerer_cleric_arcane";
+        input.chosen.spells_selected = class_spell_list_entries(class_id)
+            .expect("a spell list")
+            .iter()
+            .filter(|(_, spell_level)| *spell_level == 1)
+            .take(6)
+            .map(|(spell, _)| SpellSelection { spell_id: (*spell).to_owned(), source_class_id: class_id.to_owned(), acquisition_mode: AcquisitionMode::Known })
+            .collect();
+        let mut diagnostics = Vec::new();
+        diagnose_tabled_caster_known_counts(&input, &mut diagnostics);
+        assert!(
+            diagnostics.len() == 1 && diagnostics[0].message.contains("6 distinct spells known but only 5 slots") && diagnostics[0].message.contains("level 9"),
+            "the race's grant holds the Couatl to the table's count: {diagnostics:?}"
+        );
+    }
+
+    /// A class the race grants casting levels in has the casting block a held class has: its class
+    /// level and caster level are the granted level (PCGen's `PCLEVEL`, the couatl's 9), its
+    /// concentration that plus Charisma's modifier, and a save DC at each spell level it casts.
+    #[test]
+    fn a_granted_casting_class_has_its_level_caster_level_concentration_and_save_dcs() {
+        const PREFIX: &str = "class_chassis.sorcerer_cleric_arcane";
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.race_id = "race:couatl".to_owned();
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:couatl_outsider".to_owned(), level: 12 }];
+        input.chosen.ability_scores.charisma = 16;
+        let rows = build_pilot_headless_receipt(&input).computation.explanations;
+        let value = |id: String| rows.iter().find(|row| row.id == id).map(|row| row.value);
+        assert_eq!(value(format!("{PREFIX}.class_level")), Some(9));
+        assert_eq!(value(format!("{PREFIX}.caster_level")), Some(9));
+        assert_eq!(value(format!("{PREFIX}.concentration")), Some(9 + 3));
+        assert_eq!((0..=4).map(|level| value(format!("{PREFIX}.spell_save_dc.spell_level_{level}"))).collect::<Vec<_>>(), [13, 14, 15, 16, 17].map(Some));
+        assert_eq!(value(format!("{PREFIX}.spell_save_dc.spell_level_5")), None, "no DC at a spell level the 9th-level table does not cast");
+    }
+
+    /// A creature race with no Create record carries its record's own ability adjustments
+    /// (`b1_races.lst:74`, the couatl: `BONUS:STAT|STR|...`), read from the converted record.
+    #[test]
+    fn a_creature_races_record_gives_its_ability_adjustments() {
+        use super::creature_ability_adjustments;
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the package");
+        let id = package.find("monster", "couatl").expect("the couatl's record");
+        let mut stated = [0i16; 6];
+        for (rule_id, rule) in package.rules.iter().filter(|(rule_id, _)| rule_id.split('#').next() == Some(id.as_str())) {
+            use crate::rules_core::sheet_rule::{Ability, BonusTarget, Expr, SheetValue};
+            if let (Some(BonusTarget::Ability(ability)), SheetValue::Number(Expr::Const(n))) = (&rule.target, &rule.value) {
+                let at = [Ability::Str, Ability::Dex, Ability::Con, Ability::Int, Ability::Wis, Ability::Cha].iter().position(|a| a == ability).unwrap();
+                stated[at] += i16::try_from(*n).unwrap_or_else(|_| panic!("{rule_id}"));
+            }
+        }
+        assert_ne!(stated, [0; 6], "the couatl's record states adjustments");
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.race_id = "race:couatl".to_owned();
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:couatl_outsider".to_owned(), level: 12 }];
+        assert_eq!(creature_ability_adjustments(&input), stated);
+        input.chosen.race_id = "race:human".to_owned();
+        assert_eq!(creature_ability_adjustments(&input), [0; 6], "a Create race's adjustments are its chassis's");
+    }
 }
 
+
+/// Where a converted class table departs from the hand table at one class level: one line per spell
+/// level whose numbers differ. A column one side leaves out and the other states as 0 is not a
+/// departure (no spell either way).
+#[cfg(test)]
+fn table_departures(slug: &str, level: u8, what: &str, hand: &[Option<i16>], converted: &[Option<i16>]) -> Vec<String> {
+    (0..hand.len().max(converted.len()))
+        .filter_map(|index| {
+            let read = |table: &[Option<i16>]| table.get(index).copied().flatten().unwrap_or(0);
+            (read(hand) != read(converted)).then(|| format!("{slug} {level}, spell level {index}, {what}: hand {} converted {}", read(hand), read(converted)))
+        })
+        .collect()
+}
+
+/// A proof and not a swap: where the converter lowers a class's `CAST:` and `KNOWN:` level lines
+/// onto its class record, the converted table equals the engine's hand table
+/// at every class level 1-20, for every class that has both. The hand tables stay the source.
+#[cfg(test)]
+mod converted_table_proof_tests {
+    use super::{base_spells_per_day_table, converted_class_table, table_departures};
+    use crate::rules_core::character_input::{load_character_input_fixture, CharacterClassLevel};
+    use crate::rules_core::pilot_compute::spells_known_table;
+    use crate::rules_core::sheet_rule::{split_rule_id, BonusTarget};
+
+    #[test]
+    fn a_departure_is_named_and_a_column_left_out_is_no_spell() {
+        assert!(table_departures("x", 1, "known", &[Some(3), Some(1)], &[Some(3), Some(1), None]).is_empty());
+        assert!(table_departures("x", 1, "per day", &[Some(0), Some(1)], &[None, Some(1)]).is_empty());
+        assert_eq!(table_departures("x", 4, "per day", &[Some(4), Some(2)], &[Some(4), Some(3)]), vec!["x 4, spell level 1, per day: hand 2 converted 3"]);
+    }
+
+    #[test]
+    fn every_class_with_a_converted_cast_or_known_table_equals_its_hand_table() {
+        let Ok(package) = crate::rules_core::sheet_rule_package::package() else { panic!("the rule package loads") };
+        let classes: std::collections::BTreeSet<String> = package
+            .rules
+            .iter()
+            .filter_map(|(id, rule)| {
+                let (_, kind, record) = split_rule_id(id);
+                let on_itself = matches!(&rule.target, Some(BonusTarget::SpellCell { class, .. } | BonusTarget::SpellsKnown { class, .. }) if class == record);
+                (kind == "class" && on_itself).then(|| record.to_owned())
+            })
+            .collect();
+        let mut compared = 0;
+        let mut departures = Vec::new();
+        for slug in &classes {
+            let class_id = format!("class:{slug}");
+            for level in 1..=20u8 {
+                let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+                    .character_input
+                    .expect("the fixture loads");
+                input.chosen.class_levels = vec![CharacterClassLevel { class_id: class_id.clone(), level }];
+                let (per_day, known) = converted_class_table(&input, &class_id);
+                if let Some(hand) = base_spells_per_day_table(&class_id, level).filter(|_| per_day.iter().any(Option::is_some)) {
+                    compared += 1;
+                    departures.extend(table_departures(slug, level, "per day", &hand, &per_day));
+                }
+                if let Some(hand) = spells_known_table(&class_id, level).filter(|_| known.iter().any(Option::is_some)) {
+                    compared += 1;
+                    departures.extend(table_departures(slug, level, "known", &hand, &known));
+                }
+            }
+        }
+        // Before the converter lowers the Pack A tables, no class record states one: 0 compared.
+        eprintln!("{} class records state a table; {compared} class-level tables compared with the hand tables", classes.len());
+        assert!(departures.is_empty(), "{} departures:\n{}", departures.len(), departures.join("\n"));
+    }
+}
+
+#[cfg(test)]
+pub(in crate::rules_core::pilot_compute) mod spell_cell_bonus_tests {
+    use super::{converted_class_table, spell_cell_bonuses};
+    use crate::rules_core::character_input::{load_character_input_fixture, CharacterClassLevel};
+
+    /// A plain Investigator 4: the converted class record holds its own per-day table as
+    /// `SpellCell` rules (`<class record>#spells_per_day_<n>`). That table is read by
+    /// `converted_class_table`, so it is not a bonus: with no other record moving a column every
+    /// bonus is 0, and the extracts per day are not doubled.
+    #[test]
+    fn the_class_records_own_table_is_not_a_spell_cell_bonus() {
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:investigator".to_owned(), level: 4 }];
+        let (per_day, _) = converted_class_table(&input, "class:investigator");
+        assert!(per_day.iter().any(Option::is_some), "the converted record states the Investigator table: {per_day:?}");
+        assert_eq!(spell_cell_bonuses(&input, "investigator"), [0; 10]);
+    }
+
+    /// A converted class row holds only where its own gate passes: `bard#spells_per_day_2` and
+    /// `bard#spells_known_2` apply from Bard 4, so a Bard 1 has no 2nd-level column and a Bard 4 has one.
+    #[test]
+    fn a_converted_class_row_counts_only_where_its_gate_passes() {
+        let bard = |level: u8| {
+            let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+                .character_input
+                .expect("the fixture loads");
+            input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:bard".to_owned(), level }];
+            converted_class_table(&input, "class:bard")
+        };
+        let (per_day, known) = bard(1);
+        assert_eq!((per_day[1], per_day[2]), (Some(1), None), "Bard 1 per day: {per_day:?}");
+        assert_eq!((known[1], known[2]), (Some(2), None), "Bard 1 known: {known:?}");
+        let (per_day, known) = bard(4);
+        assert_eq!((per_day[2], known[2]), (Some(1), Some(2)), "Bard 4: per day {per_day:?}, known {known:?}");
+    }
+
+    /// One rule record as a converted package holds it, for a hand-made package.
+    pub(in crate::rules_core::pilot_compute) fn record(json: serde_json::Value) -> crate::rules_core::sheet_rule::SheetRule {
+        let mut rule = serde_json::json!({
+            "label": "", "value": "Text", "applies": "Always", "print": true, "pool": "", "subject": "Character", "repeatable": false,
+            "provenance": {"book": "testbook", "kind": "", "closure_rows": [], "oracle_pin": "", "converter_version": ""}
+        });
+        rule.as_object_mut().expect("an object").extend(json.as_object().expect("an object").clone());
+        serde_json::from_value(rule).expect("a sheet rule")
+    }
+
+    /// A race record states 4 Oracle casting levels, and so does the racial-traits row it grants:
+    /// one grant said twice, so 4 levels, not 8. A second row the race grants with its own 1 level
+    /// (PCGen's `ADD:SPELLCASTER`, the couatl's shape) still adds: 5.
+    #[test]
+    fn a_casting_grant_restated_by_the_row_a_race_grants_counts_once() {
+        use crate::rules_core::sheet_rule::SheetRulePackage;
+        let levels = serde_json::json!({"Number": {"Const": 4}});
+        let mut package = SheetRulePackage::new();
+        package.insert_rule(record(serde_json::json!({"id": "testbook:race:testling", "value": levels, "target": {"SpellcastingLevels": "oracle"}})));
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:internal_flag:racial_traits_testling", "value": levels, "target": {"SpellcastingLevels": "oracle"},
+            "granted_by": [{"by": {"Rule": "testbook:race:testling"}, "when": "Always"}]
+        })));
+        package.finish();
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.race_id = "race:testling".to_owned();
+        let granted = super::granted_casting_levels_in(&package, &input);
+        assert_eq!(granted, vec![CharacterClassLevel { class_id: "class:oracle".to_owned(), level: 4 }]);
+
+        package.insert_rule(record(serde_json::json!({
+            "id": "testbook:internal_flag:racial_traits_testling#bonus2", "value": {"Number": {"Const": 1}}, "target": {"SpellcastingLevels": "oracle"},
+            "granted_by": [{"by": {"Rule": "testbook:race:testling"}, "when": "Always"}]
+        })));
+        package.finish();
+        assert_eq!(super::granted_casting_levels_in(&package, &input)[0].level, 5, "a row with its own number adds");
+    }
+
+    /// The Sorcerer's base per-day table is reachable here (it was inline in the Sorcerer's own
+    /// code), so a sorcerer the Sorcerer's hand emitter does not take (a non-Human, a multiclass)
+    /// gets its per-day rows from the one casting block. Sorcerer 4: three 1st, no 2nd; 18: 9th opens.
+    #[test]
+    fn the_sorcerer_base_per_day_table_is_reachable() {
+        let table = super::base_spells_per_day_table("class:sorcerer", 4).expect("the Sorcerer has a table");
+        assert_eq!(table[..3], [None, Some(6), Some(3)]);
+        assert_eq!(table[3], None);
+        let table = super::base_spells_per_day_table("class:sorcerer", 18).expect("the Sorcerer has a table");
+        assert_eq!(table[9], Some(3));
+    }
+}

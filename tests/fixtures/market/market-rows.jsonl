@@ -478,6 +478,55 @@
 {"category":"ArmsArmor","key":"Elven Leafblade","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Exotic","Standard","Piercing","Slashing","Elven","Finesseable"]}
 {"category":"ArmsArmor","key":"Elven Thornblade","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Exotic","Standard","Piercing","Slashing","Elven","Finesseable"]}
 {"category":"ArmsArmor","key":"Mantis Blade","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Exotic","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Bolt (Acid)","list":"Weapons","types":["Ammunition","Resizable","Standard","Bolt","Individual"]}
+{"category":"ArmsArmor","key":"Lantern Staff","list":"Weapons","types":["Weapon","Resizable","Melee","TwoHanded","Simple","Standard","Bludgeoning","Quarterstaff"]}
+{"category":"ArmsArmor","key":"Boarding Axe","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Martial","Standard","Piercing","Slashing","Axe"]}
+{"category":"ArmsArmor","key":"Cat-O'-Nine-Tails","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Martial","Standard","Slashing","Flail"]}
+{"category":"ArmsArmor","key":"Dueling Dagger","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Ranged","Thrown","Martial","Standard","Piercing","Slashing","Dagger"]}
+{"category":"ArmsArmor","key":"Katar (Tri-Bladed)","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Martial","Standard","Piercing","Dagger"]}
+{"category":"ArmsArmor","key":"Cutlass","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Martial","Standard","Slashing","Sword"]}
+{"category":"ArmsArmor","key":"Flying Talon","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Reach","Exotic","Standard","Piercing","Slashing"]}
+{"category":"ArmsArmor","key":"Razor (Drow)","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Exotic","Standard","Slashing","Dagger","Drow"]}
+{"category":"ArmsArmor","key":"Sanpkhang","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Exotic","Standard","Slashing","Piercing","Dagger"]}
+{"category":"ArmsArmor","key":"War-Shield (Dwarven/as Weapon)","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Exotic","Standard","Slashing","Piercing","Dwarven"]}
+{"category":"ArmsArmor","key":"Waveblade","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Exotic","Standard","Slashing","Piercing","Dagger","Monk"]}
+{"category":"ArmsArmor","key":"Sickle-Sword","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Exotic","Standard","Slashing","Sword"]}
+{"category":"ArmsArmor","key":"Spiral Rapier","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Finesseable","Exotic","Standard","Piercing","Sword"]}
+{"category":"ArmsArmor","key":"Battle Ladder (Gnome)","list":"Weapons","types":["Weapon","Resizable","Melee","TwoHanded","Exotic","Standard","Double","Bludgeoning","Gnome"]}
+{"category":"ArmsArmor","key":"Boarding Gaff","list":"Weapons","types":["Weapon","Resizable","Melee","TwoHanded","Reach","Exotic","Standard","Double","Slashing","Piercing"]}
+{"category":"ArmsArmor","key":"Butchering Axe","list":"Weapons","types":["Weapon","Resizable","Melee","TwoHanded","Exotic","Standard","Slashing","Axe"]}
+{"category":"ArmsArmor","key":"Chain-Hammer","list":"Weapons","types":["Weapon","Resizable","Melee","TwoHanded","Ranged","Thrown","Exotic","Standard","Double","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Dorn-Dergar (Dwarven)","list":"Weapons","types":["Weapon","Resizable","Melee","TwoHanded","Reach","Exotic","Standard","Bludgeoning","Dwarven"]}
+{"category":"ArmsArmor","key":"Fauchard","list":"Weapons","types":["Weapon","Resizable","Melee","TwoHanded","Reach","Exotic","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Piston Maul (Gnome)","list":"Weapons","types":["Weapon","Resizable","Melee","TwoHanded","Exotic","Standard","Bludgeoning","Gnome"]}
+{"category":"ArmsArmor","key":"Ripsaw Glaive (Gnome)","list":"Weapons","types":["Weapon","Resizable","Melee","TwoHanded","Exotic","Reach","Standard","Slashing","Gnome"]}
+{"category":"ArmsArmor","key":"Switchscythe","list":"Weapons","types":["Weapon","Resizable","Melee","TwoHanded","Exotic","Standard","Piercing","Slashing","Scythe"]}
+{"category":"ArmsArmor","key":"Flask Thrower","list":"Weapons","types":["Weapon","Resizable","Ranged","Exotic","Standard","Container","Projectile"]}
+{"category":"ArmsArmor","key":"Hornbow (Orc)","list":"Weapons","types":["Weapon","Resizable","Ranged","Exotic","Standard","Piercing","Container","Projectile","Bow","Composite","Orc"]}
+{"category":"ArmsArmor","key":"Stormshaft Javelin","list":"Weapons","types":["Weapon","Resizable","Ranged","Exotic","Standard","Piercing","Thrown","Javelin"]}
+{"category":"ArmsArmor","key":"Greatclub (Brutally Weighted)","list":"Weapons","types":["Weapon","Resizable","Melee","TwoHanded","Martial","Standard","Bludgeoning","Club","Hammer"]}
+{"category":"ArmsArmor","key":"Tetsubo (Brutally Weighted)","list":"Weapons","types":["Weapon","Resizable","EasternWeapon","Eastern","Melee","TwoHanded","Exotic","Bludgeoning","Hammer"]}
+{"category":"ArmsArmor","key":"Rhoka Sword (Serrated Edge)","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Exotic","Slashing","Sword"]}
+{"category":"ArmsArmor","key":"Sawtooth Sabre (Serrated Edge)","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Exotic","Slashing","Sword"]}
+{"category":"General","key":"Tress Tincture","list":"Weapons","types":["Alchemical","Consumable","Weapon","Ranged","Thrown","Splash"]}
+{"category":"ArmsArmor","key":"Ankus","list":"Weapons","types":["Weapon","Resizable","Melee","Martial","OneHanded","Standard","Piercing"]}
+{"category":"ArmsArmor","key":"Crook","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","Reach","TwoHanded","Standard","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Deer Horn Knife","list":"Weapons","types":["Weapon","Resizable","Melee","Ranged","Exotic","Light","Standard","Piercing","Thrown"]}
+{"category":"ArmsArmor","key":"Elven Branched Spear","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","Finesseable","Reach","TwoHanded","Standard","Piercing"]}
+{"category":"ArmsArmor","key":"Estoc","list":"Weapons","types":["Weapon","Resizable","Melee","Martial","Exotic","Finesseable","OneHanded","TwoHanded","Standard","Piercing"]}
+{"category":"ArmsArmor","key":"Gandasa","list":"Weapons","types":["Weapon","Resizable","Melee","Martial","OneHanded","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Gnome Pincher","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","Light","Standard","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Halfling Rope-Shot","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","Light","Standard","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Kumade","list":"Weapons","types":["Weapon","Resizable","Melee","Simple","TwoHanded","Standard","Piercing"]}
+{"category":"ArmsArmor","key":"Kumade (Collapsible)","list":"Weapons","types":["Weapon","Resizable","Melee","Simple","TwoHanded","Standard","Piercing"]}
+{"category":"ArmsArmor","key":"Machete","list":"Weapons","types":["Weapon","Resizable","Melee","Martial","Light","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Manople","list":"Weapons","types":["Weapon","Resizable","Melee","Martial","OneHanded","Standard","Piercing","Slashing"]}
+{"category":"ArmsArmor","key":"Orc Skull Ram","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","Reach","TwoHanded","Standard","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Planson","list":"Weapons","types":["Weapon","Resizable","Melee","Martial","TwoHanded","Standard","Piercing","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Tongi","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","OneHanded","Standard","Piercing"]}
+{"category":"ArmsArmor","key":"Weighted Spear","list":"Weapons","types":["Weapon","Resizable","Melee","Simple","TwoHanded","Standard","Piercing","Bludgeoning","Double"]}
+{"category":"ArmsArmor","key":"Morningstar (Cold Iron)","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Simple","Standard","Bludgeoning","Piercing","Mace","Flail"]}
+{"category":"ArmsArmor","key":"Sickle (Silver)","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Simple","Standard","Slashing","Sickle","BladeLight"]}
 {"category":"ArmsArmor","key":"Padded Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Leather Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Studded Leather (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit"]}
@@ -541,6 +590,11 @@
 {"category":"ArmsArmor","key":"Gelugon Plate","list":"Armor","types":["Armor","Heavy","ArmorProfHeavy","Suit","Standard","HellknightArmor","HellknightPlate"]}
 {"category":"ArmsArmor","key":"Maiden's Panoply","list":"Armor","types":["Armor","Heavy","ArmorProfHeavy","Suit","Standard","GrayMaidenPlate"]}
 {"category":"ArmsArmor","key":"Elven Vengeance","list":"Armor","types":["Armor","Medium","ArmorProfLight","Suit"]}
+{"category":"ArmsArmor","key":"Alkenstar Fortress Plate","list":"Armor","types":["Armor","Heavy","ArmorProfHeavy","Suit","Standard"]}
+{"category":"ArmsArmor","key":"Chain Coat","list":"Armor","types":["Armor","Medium","ArmorProfMedium","Suit","Standard"]}
+{"category":"ArmsArmor","key":"Erutaki Coat","list":"Armor","types":["Armor","Medium","ArmorProfMedium","Suit","Standard"]}
+{"category":"ArmsArmor","key":"Reinforced Tunic","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Standard","Nonmetal"]}
+{"category":"ArmsArmor","key":"Spider-silk Bodysuit","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Standard","Nonmetal"]}
 {"category":"ArmsArmor","key":"Buckler (Base)","list":"Shields","types":["Shield","Buckler"]}
 {"category":"ArmsArmor","key":"Light Wooden Shield (Base)","list":"Shields","types":["Shield","Light","Weapon","Resizable","Melee","ShieldBash","Close","Weapon Group Close","Nonmetal"]}
 {"category":"ArmsArmor","key":"Light Steel Shield (Base)","list":"Shields","types":["Shield","Light","Weapon","Resizable","Melee","ShieldBash","Close","Weapon Group Close"]}
@@ -572,6 +626,9 @@
 {"category":"ArmsArmor","key":"Mind Shield (Heavy)","list":"Shields","types":["Shield","Heavy","Standard","Close"]}
 {"category":"ArmsArmor","key":"Mind Shield (Tower)","list":"Shields","types":["Shield","Tower","Standard","Close"]}
 {"category":"ArmsArmor","key":"Klar (as Shield)","list":"Shields","types":["Shield","Light","Standard"]}
+{"category":"ArmsArmor","key":"Snarlshield (Steel)","list":"Shields","types":["Shield","Heavy","Standard","Close","Weapon","Resizable","Melee","ShieldBash"]}
+{"category":"ArmsArmor","key":"Snarlshield (Wooden)","list":"Shields","types":["Shield","Heavy","Standard","Close","Weapon","Resizable","Melee","ShieldBash"]}
+{"category":"ArmsArmor","key":"War-Shield (Dwarven/as Shield)","list":"Shields","types":["Shield","Light","Standard","Close","Weapon","Resizable","Melee","ShieldBash","Dwarven"]}
 {"category":"ArmsArmor","key":"Padded Barding (Base)","list":"Gear","types":["Barding","Mount"]}
 {"category":"ArmsArmor","key":"Leather Barding (Base)","list":"Gear","types":["Barding","Mount"]}
 {"category":"ArmsArmor","key":"Studded Leather Barding (Base)","list":"Gear","types":["Barding","Mount"]}
@@ -2196,6 +2253,122 @@
 {"category":"General","key":"Signifer Mask","list":"Gear","types":["Goods","Clothing","Resizable","Headgear"]}
 {"category":"ArmsArmor","key":"Poison-Resistant Scale Mail","list":"Gear","types":[]}
 {"category":"ArmsArmor","key":"Feathered Shield","list":"Gear","types":[]}
+{"category":"General","key":"Arcane Adept Package","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Daring Bravo Package","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Elemental Explorer's Kit (Divine)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Elemental Explorer's Kit (Arcane)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Emergency Interrogation Kit","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Fiendslayer's Kit","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Holy Warrior Package","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Invisible Enemies Kit","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Lore Seeker Package","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Mystic Guide Package","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Questing Knight Package","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Shadowy Stalker Package","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Undead Survivor's Kit","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Underground Survival Kit","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Wilderness Wanderer Package (Melee Focus)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Wilderness Wanderer Package (Ranged Focus)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Adventurer's Sash","list":"Gear","types":["Goods","General","Container","Resizable"]}
+{"category":"General","key":"Bear Trap (Offset)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Bear Trap (Sawtooth)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Boline","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Cane (Simple)","list":"Gear","types":["Goods","General","Resizable"]}
+{"category":"General","key":"Cane (Common)","list":"Gear","types":["Goods","General","Resizable"]}
+{"category":"General","key":"Cane (Elegant)","list":"Gear","types":["Goods","General","Resizable"]}
+{"category":"General","key":"Cane (Simple/Hollow)","list":"Gear","types":["Goods","General","Container","Resizable"]}
+{"category":"General","key":"Cane (Common/Hollow)","list":"Gear","types":["Goods","General","Container","Resizable"]}
+{"category":"General","key":"Cane (Elegant/Hollow)","list":"Gear","types":["Goods","General","Container","Resizable"]}
+{"category":"General","key":"Charcoal (1 stick)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Chest (Small Treasure)","list":"Gear","types":["Goods","Container","General"]}
+{"category":"General","key":"Chest (Medium Treasure)","list":"Gear","types":["Goods","Container","General"]}
+{"category":"General","key":"Chest (Large Treasure)","list":"Gear","types":["Goods","Container","General"]}
+{"category":"General","key":"Chest (Huge Treasure)","list":"Gear","types":["Goods","Container","General"]}
+{"category":"General","key":"Climber's Planks","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Conversation Tube","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Crutch","list":"Gear","types":["Goods","General","Resizable"]}
+{"category":"General","key":"Dissipating Fan","list":"Gear","types":["Goods","Training"]}
+{"category":"General","key":"Drowner's Helm","list":"Gear","types":["Goods","Training"]}
+{"category":"General","key":"Dusk Lantern","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"False Teeth (Clockwork)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"False Teeth (Common)","list":"Gear","types":["Goods","General","Resizable"]}
+{"category":"General","key":"False Teeth (Masterwork)","list":"Gear","types":["Goods","General","Resizable"]}
+{"category":"General","key":"Gauntlet Magnet","list":"Gear","types":["Goods","General","Resizable"]}
+{"category":"General","key":"Guidebook (Regional)","list":"Gear","types":["Goods","Tools","Book"]}
+{"category":"General","key":"Hanging Board","list":"Gear","types":["Goods","Training"]}
+{"category":"General","key":"Imperial Conquest","list":"Gear","types":["Goods","Training"]}
+{"category":"General","key":"Linguist's Codex (Standard)","list":"Gear","types":["Goods","Tools","Book"]}
+{"category":"General","key":"Linguist's Codex (Expanded)","list":"Gear","types":["Goods","Tools","Book"]}
+{"category":"General","key":"Mirror Ball","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Nautical Chart","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Pantograph","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Portable Terrarium","list":"Gear","types":["Goods","Pets"]}
+{"category":"General","key":"Practice Straitjacket","list":"Gear","types":["Goods","Training"]}
+{"category":"General","key":"Rope Recaller","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Scroll Case (Spring Loaded)","list":"Gear","types":["Goods","Container","General"]}
+{"category":"General","key":"Shears (Small)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Shears (Lopping)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Shears (Adamantine)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Thief Trainer","list":"Gear","types":["Goods","Training"]}
+{"category":"General","key":"Wheelchair","list":"Gear","types":["Goods","General","Resizable"]}
+{"category":"General","key":"Wing Sheaths","list":"Gear","types":["Goods","General","Resizable"]}
+{"category":"General","key":"Anesthetic Wine","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Beast-Scent","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Crystal-Sweet Concoction","list":"Gear","types":["Goods","Alchemical","Consumable","Concoction"]}
+{"category":"General","key":"Curative Myrrh","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Darkflare","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Darting-Eye Concoction","list":"Gear","types":["Goods","Alchemical","Consumable","Concoction"]}
+{"category":"General","key":"Fear-Killer Concoction","list":"Gear","types":["Goods","Alchemical","Consumable","Concoction"]}
+{"category":"General","key":"Ghost Ink","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Gloomstick","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Liquid Breeze","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Quick-Step Concoction","list":"Gear","types":["Goods","Alchemical","Consumable","Concoction"]}
+{"category":"General","key":"Slow-Heart Concoction","list":"Gear","types":["Goods","Alchemical","Consumable","Concoction"]}
+{"category":"General","key":"Snake-Tongue Concoction","list":"Gear","types":["Goods","Alchemical","Consumable","Concoction"]}
+{"category":"General","key":"Sphere-Song Concoction","list":"Gear","types":["Goods","Alchemical","Consumable","Concoction"]}
+{"category":"General","key":"Spirit-Vision Ink","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Surgical Jelly","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Troll Styptic","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Wild-Blood Concoction","list":"Gear","types":["Goods","Alchemical","Consumable","Concoction"]}
+{"category":"General","key":"Chausses","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Corset (Common)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Dancer's Garb","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Dancer's Garb (Silver)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Dancer's Garb (Sunsilver)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Gambeson","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Headscarf (Common)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Outfit (Burglar's)","list":"Gear","types":["Goods","Clothing","Resizable","Starting"]}
+{"category":"General","key":"Outfit (Courtesan's)","list":"Gear","types":["Goods","Clothing","Resizable","Starting"]}
+{"category":"General","key":"Outfit (Executioner's)","list":"Gear","types":["Goods","Clothing","Resizable","Starting"]}
+{"category":"General","key":"Outfit (Squire's)","list":"Gear","types":["Goods","Clothing","Resizable","Starting"]}
+{"category":"General","key":"Shinobi Shozoku","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Silk Kimono","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Sparring Gear","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Stiletto Boots","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Poison (Grinding Joint Paste)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Halo Mushroom Toxin)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Leng's Tears)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Night's-Eye Dust)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Rainbow Scarab Shell)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Skinsap Extract)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Sweetdream)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Acrobat's Pillar","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Armor Truss","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Exemplar Weapon Salve","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Handle Harness","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Manacles (Quickcatch)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Rockshard Canister","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Reinforcing Boss","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Reinforcing Boss (Masterwork)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Breakaway Boss","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Breakaway Boss (Masterwork)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Hooked Boss","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Hooked Boss (Masterwork)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Illuminating Boss","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Illuminating Boss (Masterwork)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Sunderblock","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Surefoot Training Blocks","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Waster","list":"Gear","types":["Goods","Tools"]}
 {"category":"ArmsArmor","key":"Mattock of the Titans","list":"Magic","types":["Magic","Wondrous","Tool","Weapon","Melee","Martial","OneHanded","Bludgeoning","Hammer","Metal","Adamantine","Masterwork"]}
 {"category":"ArmsArmor","key":"Axe of the Dwarvish Lords","list":"Magic","types":["Artifact","Major"]}
 {"category":"General","key":"Potion","list":"Magic","types":["Potion","Consumable","Combat Gear"]}
@@ -5876,3 +6049,56 @@
 {"category":"MagicItems","key":"Staff of Guarding","list":"Magic","types":["Magic","Staff"]}
 {"category":"MagicItems","key":"Staff of Scorching","list":"Magic","types":["Magic","Staff"]}
 {"category":"MagicItems","key":"Staff of Swampy Dread","list":"Magic","types":["Magic","Staff"]}
+{"category":"ArmsArmor","key":"Bolt (Alchemical Fire)","list":"Magic","types":["Ammunition","Resizable","Specific","Bolt","Individual","Alchemical"]}
+{"category":"ArmsArmor","key":"Bolt (Liquid Ice)","list":"Magic","types":["Ammunition","Resizable","Specific","Bolt","Individual","Alchemical"]}
+{"category":"ArmsArmor","key":"Bolt (Poison)","list":"Magic","types":["Ammunition","Resizable","Specific","Bolt","Individual","Alchemical"]}
+{"category":"MagicItems","key":"Gloves of Improvised Might +1","list":"Magic","types":["Magic","Wondrous","Glove","Enhancement","Weapon","Melee","Thrown"]}
+{"category":"MagicItems","key":"Gloves of Improvised Might +2","list":"Magic","types":["Magic","Wondrous","Glove","Enhancement","Weapon","Melee","Thrown"]}
+{"category":"MagicItems","key":"Gloves of Improvised Might +3","list":"Magic","types":["Magic","Wondrous","Glove","Enhancement","Weapon","Melee","Thrown"]}
+{"category":"MagicItems","key":"Gloves of Improvised Might +4","list":"Magic","types":["Magic","Wondrous","Glove","Enhancement","Weapon","Melee","Thrown"]}
+{"category":"MagicItems","key":"Gloves of Improvised Might +5","list":"Magic","types":["Magic","Wondrous","Glove","Enhancement","Weapon","Melee","Thrown"]}
+{"category":"MagicItems","key":"Quickmetal Bracers (Adamantine)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Quickmetal Bracers (Cold Iron)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Quickmetal Bracers (Silver)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Ring of Balanced Grip","list":"Magic","types":["Magic","Ring"]}
+{"category":"MagicItems","key":"Scrap Collector's Strap","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Bead of Blessing","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Oil of Align Weapon (Good)","list":"Magic","types":["Magic","Potion","Consumable"]}
+{"category":"MagicItems","key":"Oil of Erase","list":"Magic","types":["Magic","Potion","Consumable"]}
+{"category":"MagicItems","key":"Potion of Keen Senses","list":"Magic","types":["Magic","Potion","Consumable"]}
+{"category":"MagicItems","key":"Scroll (Planar Adaptation/Arcane)","list":"Magic","types":["Magic","Scroll","Arcane","Consumable"]}
+{"category":"MagicItems","key":"Scroll (Planar Adaptation/Divine)","list":"Magic","types":["Magic","Scroll","Divine","Consumable"]}
+{"category":"ArmsArmor","key":"Advocate's Armor","list":"Magic","types":["Magic","Armor","Light","ArmorProfLight","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Alchemist's Suit","list":"Magic","types":["Magic","Armor","Light","ArmorProfLight","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Armiger's Armor","list":"Magic","types":["Magic","Armor","Heavy","ArmorProfHeavy","Suit","Specific"]}
+{"category":"ArmsArmor","key":"Armor of the Sands","list":"Magic","types":["Magic","Armor","Light","ArmorProfLight","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Gelugon Armor","list":"Magic","types":["Magic","Armor","Heavy","ArmorProfHeavy","Suit","Specific"]}
+{"category":"ArmsArmor","key":"Mammoth's Hide","list":"Magic","types":["Magic","Armor","Medium","ArmorProfMedium","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Wizard's Mail","list":"Magic","types":["Magic","Armor","Light","ArmorProfLight","Suit","Specific"]}
+{"category":"ArmsArmor","key":"Writhing Armor","list":"Magic","types":["Magic","Armor","Light","ArmorProfLight","Suit","Specific"]}
+{"category":"ArmsArmor","key":"Elephant Shield","list":"Magic","types":["Magic","Shield","Light","Specific","Close"]}
+{"category":"ArmsArmor","key":"Shield of the Mazeborn","list":"Magic","types":["Magic","Shield","Heavy","Specific","Close","Weapon","Resizable","Melee","ShieldBash"]}
+{"category":"ArmsArmor","key":"Spellbane Shield","list":"Magic","types":["Magic","Shield","Tower","Specific","Close","Nonmetal"]}
+{"category":"ArmsArmor","key":"Akitonian Blade","list":"Magic","types":["Magic","Weapon","Resizable","Melee","TwoHanded","Martial","Specific","Slashing","Reach","Polearm"]}
+{"category":"ArmsArmor","key":"Dakak's Tusks","list":"Magic","types":["Magic","Weapon","Resizable","Melee","OneHanded","Martial","Specific","Piercing","Pick","Axe"]}
+{"category":"ArmsArmor","key":"Dinosaur-Killer","list":"Magic","types":["Magic","Weapon","Resizable","Melee","Ranged","Thrown","TwoHanded","Simple","Specific","Piercing","Spear"]}
+{"category":"ArmsArmor","key":"Diplomat's Traveling Stick","list":"Magic","types":["Magic","Weapon","Resizable","Melee","OneHanded","Finesseable","Martial","Specific","Piercing","Sword"]}
+{"category":"ArmsArmor","key":"Goad of Obedience","list":"Magic","types":["Magic","Weapon","Resizable","Melee","OneHanded","Martial","Specific","Piercing"]}
+{"category":"ArmsArmor","key":"Hourglass Quarterstaff","list":"Magic","types":["Magic","Weapon","Resizable","Melee","OneHanded","Simple","Specific","Bludgeoning","Double","Quarterstaff"]}
+{"category":"ArmsArmor","key":"Husk Dart","list":"Magic","types":["Magic","Weapon","Resizable","Melee","Ranged","Thrown","Light","Martial","Specific","Piercing"]}
+{"category":"ArmsArmor","key":"Infecting Spike","list":"Magic","types":["Magic","Weapon","Resizable","Melee","Unarmed","Martial","Specific","Piercing","Accessories"]}
+{"category":"ArmsArmor","key":"Leng Flail (Lesser)","list":"Magic","types":["Magic","Weapon","Resizable","Melee","TwoHanded","Martial","Specific","Bludgeoning","Flail"]}
+{"category":"ArmsArmor","key":"Leng Flail (Greater)","list":"Magic","types":["Magic","Weapon","Resizable","Melee","TwoHanded","Martial","Specific","Bludgeoning","Flail"]}
+{"category":"ArmsArmor","key":"Pirate's Arm","list":"Magic","types":["Magic","Weapon","Resizable","Melee","TwoHanded","Martial","Specific","Bludgeoning","Club","Hammer"]}
+{"category":"ArmsArmor","key":"Riddling Khopesh","list":"Magic","types":["Magic","Weapon","Resizable","Melee","OneHanded","Exotic","Specific","Slashing","HeavyBlade","Tengu"]}
+{"category":"General","key":"Amulet of Quaking Strikes","list":"Magic","types":["Magic","Wondrous","Amulet"]}
+{"category":"General","key":"Anchoring Bracers","list":"Magic","types":["Magic","Wondrous","Bracer"]}
+{"category":"General","key":"Arms of the Marilith","list":"Magic","types":["Magic","Wondrous","Cloak"]}
+{"category":"General","key":"Corset of Delicate Moves","list":"Magic","types":["Magic","Wondrous","Shirt"]}
+{"category":"General","key":"Crown of Challenge","list":"Magic","types":["Magic","Wondrous","Headgear"]}
+{"category":"General","key":"Eyes of the Liar","list":"Magic","types":["Magic","Wondrous","Eyes"]}
+{"category":"General","key":"Gladiator's Sandals","list":"Magic","types":["Magic","Wondrous","Boot"]}
+{"category":"General","key":"Ratcheting Gauntlets","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"General","key":"Serpentform Belt","list":"Magic","types":["Magic","Wondrous","Belt"]}
+{"category":"General","key":"Swordmaster's Shirt","list":"Magic","types":["Magic","Wondrous","Shirt"]}
+{"category":"General","key":"Vestments of War","list":"Magic","types":["Magic","Wondrous","Robe"]}

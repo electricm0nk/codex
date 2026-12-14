@@ -1,0 +1,1 @@
+{"var":"v94487ba900df6614","label":"Vitalguard Armor Drawback","declared_by":["adventurers_armory_2:feat:armor_adept"],"contributions":[{"rule_id":"adventurers_armory_2:ability:vitalguard_armor_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

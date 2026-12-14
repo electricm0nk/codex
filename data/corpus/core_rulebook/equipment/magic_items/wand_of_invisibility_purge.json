@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Dispels invisibility within 5 ft./level.",
     "key": "Wand of Invisibility Purge",
-    "name": "Wand",
+    "name": "Wand of Invisibility Purge",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

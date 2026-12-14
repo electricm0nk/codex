@@ -1,0 +1,14 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/tranche-47
+logs:  /tmp/codex-verify-j5ui4u
+---------------------------------------------------------------
+==> preflight-disk — disk budget check before any build starts
+    repo filesystem (/home/ubuntu/workspace/repos/codex/.worktrees/tranche-47, mounted at /): 24% used, 1111G available
+    scratch-log filesystem (/tmp/codex-verify-j5ui4u, mounted at /): 24% used, 1111G available
+    PASS  preflight-disk  (disk budget OK)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  preflight-disk
+
+RESULT: PASS
+logs in /tmp/codex-verify-j5ui4u
