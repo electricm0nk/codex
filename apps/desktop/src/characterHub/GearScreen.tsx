@@ -36,6 +36,8 @@ import {
   type GearTreeSection,
 } from './gearScreenModel';
 import { GEAR_TABS, gearPlaces, tabKeyStep, tabOfPlace, type GearTab } from './gearPlaces';
+import { gearCatalog, isSlotlessWearable, type GearCatalog } from './gearKind';
+import { loadEquipmentCatalogWithNotice } from '../equipmentCatalog/equipmentCatalogRuntime';
 
 const DROP_SELL_DISCARD_CAPTION =
   'Drop keeps the item and marks it Not Carried; Sell opens the sell window (Market Rate, Build or Negotiate); Discard removes it for nothing.';
@@ -106,6 +108,26 @@ export interface GearPanelsProps {
   /** The open tab: Loadout, Pack or Stash; each held row shows on the one tab its place names. */
   tab: GearTab;
   onTab: (tab: GearTab) => void;
+  /** The data rule for a slotless wearable (`isSlotlessWearable`); without it no slotless row counts as worn. */
+  slotlessWearable?: (row: GearRow) => boolean;
+}
+
+// The catalog is the same for every character: one load per app run, shared by every gear screen. A failed load is
+// not kept, so the next gear screen tries again.
+let catalogOnce: Promise<GearCatalog> | null = null;
+function loadGearCatalog(): Promise<GearCatalog> {
+  catalogOnce ??= loadEquipmentCatalogWithNotice().then(
+    (loaded) => {
+      if (loaded.typesError) {
+        throw new Error(`Item types unavailable: ${loaded.typesError}`);
+      }
+      return gearCatalog(loaded.entries);
+    },
+  );
+  catalogOnce.catch(() => {
+    catalogOnce = null;
+  });
+  return catalogOnce;
 }
 
 /** The tab a location section belongs to when it holds nothing: slots on Loadout, Carried on Pack, Not Carried on Stash. */
@@ -501,7 +523,7 @@ export function GearPanels(props: GearPanelsProps) {
     );
   };
   // The tab keeps the top-level rows its place names; the filter narrows them; a container shows all it holds.
-  const places = gearPlaces(model.rows);
+  const places = gearPlaces(model.rows, props.slotlessWearable);
   const shown = new Set(filterGearRows(model.rows, filter).filter((row) => tabOfPlace(places.get(row.id)!) === props.tab));
   const sections = model.tree
     .map((section) => ({ ...section, items: section.items.filter((item) => shown.has(item.row)) }))
@@ -642,6 +664,8 @@ export function GearScreen(props: GearScreenProps) {
   const [busy, setBusy] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [tab, setTab] = useState<GearTab>('loadout');
+  const [catalog, setCatalog] = useState<GearCatalog | null>(null);
+  const [catalogError, setCatalogError] = useState<string | null>(null);
   const [detail, setDetail] = useState<{ id: string; dto: HeldEquipmentDetailDto } | { id: string; error: string } | null>(null);
   const model = copies === null ? null : gearScreenModel(copies, props.context);
   // A sold, discarded or regrouped row is no longer there to describe.
@@ -664,6 +688,16 @@ export function GearScreen(props: GearScreenProps) {
     // `describe` is a new closure each render; the row and the held list are what change it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected?.id, copies]);
+
+  useEffect(() => {
+    let current = true;
+    loadGearCatalog()
+      .then((loaded) => current && setCatalog(loaded))
+      .catch((cause: unknown) => current && setCatalogError(cause instanceof Error ? cause.message : String(cause)));
+    return () => {
+      current = false;
+    };
+  }, []);
 
   useEffect(() => {
     let current = true;
@@ -708,56 +742,64 @@ export function GearScreen(props: GearScreenProps) {
   }
   const shown = selected && detail?.id === selected.id ? detail : null;
   return (
-    <GearPanels
-      model={model}
-      tab={tab}
-      onTab={setTab}
-      selectedId={selected?.id ?? null}
-      onSelect={(row) => setSelectedId(row.id)}
-      detail={
-        shown === null ? null : 'dto' in shown ? (
-          <GearDetail detail={shown.dto} locationLabel={selected!.locationLabel} />
-        ) : (
-          <p role="alert" style={danger}>
-            {shown.error}
-          </p>
-        )
-      }
-      armorClass={props.armorClass}
-      carriedLbs={props.carriedLbs}
-      sets={props.sets}
-      busy={busy}
-      refusal={refusal}
-      onMove={(row, location, quantity, swapOut) =>
-        write(async (savedAt) => {
-          if (swapOut) {
-            const out = await moveEquipmentCopy({ characterId, copy: swapOut.row.held.copies[0], location: { kind: 'carried' }, quantity: swapOut.quantity, savedAt });
-            if (out.kind === 'Blocked') {
-              return out;
-            }
-          }
-          return moveEquipmentCopy({ characterId, copy: row.held.copies[0], location, quantity, savedAt });
-        })
-      }
-      onDrop={(row, quantity) => write((savedAt) => moveEquipmentCopy({ characterId, copy: row.held.copies[0], location: { kind: 'notCarried' }, quantity, savedAt }))}
-      onSell={(row, quantity, negotiatedGp) => act(props.onSell(row.held, quantity, negotiatedGp))}
-      loadSellPrice={async ({ held }) => {
-        // A `+N` copy is priced at the Market's offer, as `copy_price_gp` prices it; a plain one at its record.
-        if (held.bonus > 0 && held.costOverrideCopper === undefined) {
-          const lists = await Promise.all(MARKET_CATEGORIES.map(({ value }) => listMarket({ category: value, nameContains: held.baseName })));
-          return sellBundleGp(held, null, rowOfHeldCopy(lists.flatMap((list) => mapMarketTableRows(list.entries)), held));
+    <>
+      {catalogError ? (
+        <p role="alert" style={danger}>
+          {catalogError}
+        </p>
+      ) : null}
+      <GearPanels
+        model={model}
+        tab={tab}
+        slotlessWearable={catalog ? (row) => isSlotlessWearable(row, catalog) : undefined}
+        onTab={setTab}
+        selectedId={selected?.id ?? null}
+        onSelect={(row) => setSelectedId(row.id)}
+        detail={
+          shown === null ? null : 'dto' in shown ? (
+            <GearDetail detail={shown.dto} locationLabel={selected!.locationLabel} />
+          ) : (
+            <p role="alert" style={danger}>
+              {shown.error}
+            </p>
+          )
         }
-        return sellBundleGp(held, (await props.describe(held.copies[0])).entry.costGp, null);
-      }}
-      onDiscard={(row, quantity, emptyFirst) => write((savedAt) => discardEquipmentCopy({ characterId, copy: row.held.copies[0], quantity, emptyFirst, savedAt }))}
-      onCustomizeName={(copy, text) => write(() => renameEquipmentCopy(renameRequest(characterId, copy, text)))}
-      onCustomizeModifier={props.onPickModifier}
-      onSets={{
-        activate: (name) => write((savedAt) => activateEquipmentSet({ characterId, name, savedAt })),
-        create: (name, copyActive) => write(() => createEquipmentSet({ characterId, name, copyActive })),
-        rename: (to) => write(() => renameEquipmentSet({ characterId, from: active, to })),
-        remove: () => write((savedAt) => deleteEquipmentSet({ characterId, name: active, savedAt })),
-      }}
-    />
+        armorClass={props.armorClass}
+        carriedLbs={props.carriedLbs}
+        sets={props.sets}
+        busy={busy}
+        refusal={refusal}
+        onMove={(row, location, quantity, swapOut) =>
+          write(async (savedAt) => {
+            if (swapOut) {
+              const out = await moveEquipmentCopy({ characterId, copy: swapOut.row.held.copies[0], location: { kind: 'carried' }, quantity: swapOut.quantity, savedAt });
+              if (out.kind === 'Blocked') {
+                return out;
+              }
+            }
+            return moveEquipmentCopy({ characterId, copy: row.held.copies[0], location, quantity, savedAt });
+          })
+        }
+        onDrop={(row, quantity) => write((savedAt) => moveEquipmentCopy({ characterId, copy: row.held.copies[0], location: { kind: 'notCarried' }, quantity, savedAt }))}
+        onSell={(row, quantity, negotiatedGp) => act(props.onSell(row.held, quantity, negotiatedGp))}
+        loadSellPrice={async ({ held }) => {
+          // A `+N` copy is priced at the Market's offer, as `copy_price_gp` prices it; a plain one at its record.
+          if (held.bonus > 0 && held.costOverrideCopper === undefined) {
+            const lists = await Promise.all(MARKET_CATEGORIES.map(({ value }) => listMarket({ category: value, nameContains: held.baseName })));
+            return sellBundleGp(held, null, rowOfHeldCopy(lists.flatMap((list) => mapMarketTableRows(list.entries)), held));
+          }
+          return sellBundleGp(held, (await props.describe(held.copies[0])).entry.costGp, null);
+        }}
+        onDiscard={(row, quantity, emptyFirst) => write((savedAt) => discardEquipmentCopy({ characterId, copy: row.held.copies[0], quantity, emptyFirst, savedAt }))}
+        onCustomizeName={(copy, text) => write(() => renameEquipmentCopy(renameRequest(characterId, copy, text)))}
+        onCustomizeModifier={props.onPickModifier}
+        onSets={{
+          activate: (name) => write((savedAt) => activateEquipmentSet({ characterId, name, savedAt })),
+          create: (name, copyActive) => write(() => createEquipmentSet({ characterId, name, copyActive })),
+          rename: (to) => write(() => renameEquipmentSet({ characterId, from: active, to })),
+          remove: () => write((savedAt) => deleteEquipmentSet({ characterId, name: active, savedAt })),
+        }}
+      />
+    </>
   );
 }
