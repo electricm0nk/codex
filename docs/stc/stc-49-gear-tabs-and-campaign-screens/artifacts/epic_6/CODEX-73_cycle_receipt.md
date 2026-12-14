@@ -264,3 +264,10 @@ When those land: run only these 3 rows (with `create-character-render` first) on
 - **Not fixed here:** each of the three is a product defect with its own card on the board; fixing it inside this card would put a second lane on one diagnosis.
 - **Clean-up:** no `~/smoke-e62-*` folder exists (`ls ~ | grep -c smoke-e62` = 0).
 - **Remainder:** unchanged from attempt 4: 3 rows, on CODEX-138, 140 and 141.
+
+## Attempt 6 (2026-12-14): partial, no new run
+
+- **State at start:** origin/tranche-49 = `5330f33e7c` (attempt 5's note). `git diff --name-only 0344d7e6b3 origin/tranche-49 | grep -v -E '^docs/|apps/desktop/scripts/ui-smoke'` lists only `apps/desktop/src/testSupport/uiSmokeSpecSchema.test.ts`: no product file changed, so no smoke and no verify stage ran (AGENTS rule 10).
+- **YouTrack read back:** CODEX-138, 139, 140, 141 all Open; CODEX-73 In Progress. The dispatch again named only CODEX-116/122/126/128/129, cleared in attempt 4.
+- **Clean-up:** no `~/smoke-e62-*` folder; no stale stc49/E6.2 worktree or branch was found.
+- **Remainder:** unchanged: 3 rows on CODEX-138, 140, 141. Do not dispatch E6.2 again until those three are Done.
