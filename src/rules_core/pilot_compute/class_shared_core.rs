@@ -4790,13 +4790,15 @@ mod class_armor_and_maneuver_tests {
             BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
             BookCorpusRoot { book_id: "ultimate_equipment", dir: Path::new("data/corpus/ultimate_equipment") },
         ]);
-        for (class, level, item, on_cmd) in [("brawler", 18, "Dwarven Plate", 0), ("swashbuckler", 14, "Breastplate of Vanishing", 3)] {
+        for (class, level, item, weight) in [("brawler", 18, "Dwarven Plate", ArmorWeight::Heavy), ("swashbuckler", 14, "Breastplate of Vanishing", ArmorWeight::Light)] {
             let input = wearing(class_at(class, level), &[(item, &[])]);
             let modifiers = compute_pilot_base_chassis(&input).ability_modifiers;
             let corpus_reading = worn_defense(&input, Some(&corpus), false);
             let at = format!("{class} {level} in {item}");
-            assert_eq!(armor_class_bonuses_to_cmd(&input, &modifiers, corpus_reading), on_cmd, "{at}: the corpus reading");
+            assert_eq!(corpus_reading, WornDefense { armor: Some(weight), ..WornDefense::default() }, "{at}: the corpus reading");
+            let on_cmd = armor_class_bonuses_to_cmd(&input, &modifiers, corpus_reading);
             assert_ne!(headless_worn_defense(&input, false), corpus_reading, "{at}: alone, the headless path reads other armour");
+            assert_ne!(armor_class_bonuses_to_cmd(&input, &modifiers, headless_worn_defense(&input, false)), on_cmd, "{at}: alone, the CMD words state another bonus");
             let _worn = HeldWornDefense::hold(corpus_reading);
             assert_eq!(headless_worn_defense(&input, true), WornDefense { encumbered: true, ..corpus_reading }, "{at}: held, at its own load");
             assert_eq!(armor_class_bonuses_to_cmd(&input, &modifiers, headless_worn_defense(&input, false)), on_cmd, "{at}: held");
@@ -4804,9 +4806,10 @@ mod class_armor_and_maneuver_tests {
         assert_eq!(headless_worn_defense(&wearing(class_at("brawler", 18), &[("Dwarven Plate", &[])]), false).armor, None, "dropped: the hold ends");
     }
 
-    /// Barding marked worn by the character is not her armor: every barding record of the books that
-    /// hold one (37: `grep -rl '"Barding"' data/sheet_rules/*/equipment/ | awk 'END{print NR}'`) reads as
-    /// nothing worn with the corpus, so Brawler AC Bonus stays; the suit a barding is made from reads heavy.
+    /// Barding marked worn by the character is not her armor: every barding rule of the books that hold
+    /// one (43 rules in 37 files: `grep -rl '"Barding"' data/sheet_rules/*/equipment/ | awk 'END{print NR}'`
+    /// -> 37) reads as nothing worn with the corpus, so Brawler AC Bonus stays; the suit a barding is
+    /// made from reads heavy.
     #[test]
     fn barding_marked_worn_by_the_character_is_not_her_armor() {
         let books = ["adventurers_guide", "core_rulebook", "ultimate_equipment"];
@@ -4831,7 +4834,7 @@ mod class_armor_and_maneuver_tests {
                 }
             }
         }
-        assert_eq!(barding.len(), 37, "the barding records");
+        assert_eq!(barding.len(), 43, "the barding rules");
         for item in &barding {
             assert_eq!(brawler(item), (None, false, 4), "{item}: nothing worn, AC Bonus +4");
         }
