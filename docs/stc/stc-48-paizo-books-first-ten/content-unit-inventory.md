@@ -43,3 +43,29 @@ The order of the cards is `decisions.md` D-7, not the size order above. The "Don
 Done means 8 of 8 rules have a test that went red for the intended reason and is green. A second unit, the form fields of the
 real Pack A form, has **no figure yet**: E6.1 counts them (denominator: all fields of the form, 4 pages) and writes the count
 here with its command. That count is a fact about the pack, not a Done figure of this package.
+
+## E7 units (the import rows moved from STC-47)
+
+**Unit:** one row of the frozen STC-47 difference table (`build`, `value`, `pcgen`, `codex`, `mechanism`, `list`).
+**Denominator:** the 436 rows of `$D0` (`awk 'FNR>1' $D0 | awk 'END{print NR}'` -> 436), with
+`E=docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_7` and `D0=$E/stc47-table.tsv`
+(= `git show 3dc9117b4c:docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv`). **Measured** by E0.3 on
+2026-12-14 at `tranche-48` `21076091a8`: `awk -f $E/part.awk $D0`.
+
+| Packet | Card | Rows at the start (`ROWS R<n>`) | Still listed at the start (`LEFT48 R<n>`) | Done means |
+|---|---|---|---|---|
+| R1 | E7.1 | 39 | 39 | `LEFT48 R1` = 0 |
+| R2 | E7.2 | 140 | 140 | `LEFT48 R2` = 0 |
+| R3 | E7.3 | 84 | 84 | `LEFT48 R3` = 0 |
+| R4 | E7.4 | 35 | 35 | `LEFT48 R4` = 0 |
+| R5 | E7.5 | 16 | 16 | `LEFT48 R5` = 0 |
+| R6 | E7.6 | 14 | 14 | `LEFT48 R6` = 0 |
+| R7 | E7.7 | 108 | 108 | `LEFT48 R7` = 0 |
+| total | | 436 | 436 | no `UNASSIGNED` row |
+
+The difference lists hold the same 436 rows (`awk 'FNR>1' tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}'`
+-> 436; `cat tests/fixtures/pcg_characters/difference-count.txt` -> 436). The other E7 units are not rows: R8 has **61
+names** (`awk -F'\t' 'NF==4 && $1!="feat"' docs/stc/stc-47-pcgen-import/artifacts/tail/d51-names.tsv | awk 'END{print NR}'`),
+plus T-3, the 6 label-shadowed feat names and the 21 variant-feat names it takes in (`decisions.md` D-23; counts as stated
+by STC-47 `artifacts/tail/merge-run-5.md` §4, not re-derived here); R9 has 4 findings, R10 8 items, R11 5 findings
+(`epic-breakdown.md §5`).

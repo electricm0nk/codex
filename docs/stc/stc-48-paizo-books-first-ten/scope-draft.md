@@ -22,13 +22,14 @@ side is Epic E6. The pack side is not in this package (§3).
 
 | Epic | What | Cards |
 |---|---|---|
-| E0 | Launch gate: preflight; count the ten books again | 2 |
+| E0 | Launch gate: preflight; count the ten books again; the intake step for the work STC-47 left (E0.3) | 3 |
 | E1 | One card per book, in a fixed order, one after the other | 10 |
 | E2 | Proof: an independent check; the full gate and the count floors | 2 |
 | E3 | Research: the license sort of every other publisher and system (read-only; runs beside E1) | 1 |
 | E4 | Retire two legacy wire values (waits on the testers' version) | 2 |
 | E5 | Closure | 6 |
 | E6 | Late requirement: a rule pack prints on its own sheet form (PDF). Runs beside E1 and ends before E2.2 (`decisions.md` D-19) | 5 |
+| E7 | The import rows moved from STC-47: 436 difference rows (R1–R7), the 61 names of D-51 (R8), review findings (R9, R11), the tail's gaps (R10). After E6.5, before E2.2 (`decisions.md` D-23) | 11 |
 
 Cards are listed with their YouTrack numbers in `youtrack.md §3`; the criteria are in `epic-breakdown.md`.
 
@@ -74,6 +75,11 @@ Cards are listed with their YouTrack numbers in `youtrack.md §3`; the criteria 
     of the 8 unsafe or wrong shapes of `epic-breakdown.md` E6.3, one test each. The example pack carries a small form and
     prints through it. `bash scripts/verify.sh --only packs-full` and `--only desktop` pass. No `.pdf` file is in the diff
     except the forms a repo script builds (`workflow-instruction.md §6` audit 6).
+14. **The import rows moved from STC-47 (E7).** With `E`, `D0` and `LEFT48` of `epic-breakdown.md §5`, each of
+    `for n in 1 2 3 4 5 6 7; do test "$(LEFT48 R$n)" = 0 && echo R${n}_OK; done` prints `R1_OK` to `R7_OK` (the 436 rows of
+    `$D0` are gone from the two difference lists or ruled under STC-47 D-41); `ruled_rows.py --check` exits 0 and the citation
+    awk prints 0. R8: `awk -F'\t' 'NR>1 && $5==""' $E/d51-names.tsv | awk 'END{print NR}'` prints 0. R9 to R11: the acceptance
+    lines of E7.9, E7.10 and E7.11 hold, each with its output in that card's receipt.
 
 ## 5. Cycle dispatch model
 

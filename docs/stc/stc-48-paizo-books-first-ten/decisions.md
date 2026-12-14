@@ -123,3 +123,29 @@ autonomously, and then start the run. I'm on the road and can't answer questions
 would be - go figure it out."* Step 1 of the go is a pull of `develop` into the worktree (operator, same day). The rule is in
 `workflow-instruction.md §0`. It does not change `needs-todd` for the rulings only the operator can give (licence, the
 testers' version): those cards wait, and every card that does not depend on them runs.
+
+## The work STC-47 left (E7, 2026-12-14)
+
+**D-23. The import rows, names and review findings STC-47 left are in STC-48, as Epic E7 (lead, 2026-12-14; carded by
+E0.3).** The lead's line in `progress.md ## Operator replies`: *"the work STC-47 moved here (`docs/stc/stc-48-intake.md`:
+the 436 difference rows as packets R1 to R11) gets its cards from a first intake step of the run; the packets run after the
+E6 chain, before E2.2."* STC-47 moved the work by its decisions §7.13 to §7.15. Intake card CODEX-89; work cards
+CODEX-90…100 (`youtrack.md §3`). How E0.3 placed it (decided without the operator, may be overturned; comment with
+`needs-todd` on CODEX-88):
+- **Run order.** E7.11 (R11) first and alone, T-1 first inside it. Then two at a time (beside one book card: the three cargo
+  lanes of `workflow-instruction.md §2.1`). E7.9 after E7.5 and E7.6, E7.10 after E7.9 (shared files). E7.2 after E1.10:
+  it regenerates `data/sheet_rules/**` and `data/corpus/**`, which every E1 card writes, so a regeneration after the last
+  book also covers the ten new books. E7.7 after E7.1 and E7.2. All of E7 before E2.2.
+- **T-3 and the two feat-index rows of R10 go to E7.8 (R8).** They are the same question (which record a shared name
+  means) in the same files (`sheet_rule.rs`, `feat_prereqs.rs`); the intake allows "inside R8". This keeps one writer per file.
+- **No release check in E7.10.** The R10 row asks for a full `verify.sh --release` run; `AGENTS.md` rule 10 forbids one
+  before the pull request. The selftest of the release branch is the proof.
+- **The sample folder (R10 item 3) needs the operator's files.** The away rule cannot make them; E7.10 asks with
+  `needs-todd`, and only that item waits.
+- **Four owner paths in the intake text were wrong** and are corrected in `epic-breakdown.md §5` (E0.3 receipt).
+- **Item 5 of the intake file is not here.** It says the monster, kit and racial-hit-dice classes past the first three go
+  to "a later package": CODEX-101, `Feature`, tag `STC-49-intake`, no parent, not on the board.
+- **Branch `stc47/mix` gets no card.** Its fix (the unchained flurry attack count in a multiclass mix, `565f2ce125` test,
+  `a68293e830` fix) is already in `develop` as `1b8f3a57d1` with its own test
+  (`unchained_monk_flurry_in_a_mix_reads_the_total_base_attack_bonus`); its third commit (`15566a6ee8`) raises a floor,
+  which is E2.2's job. The branch is not merged or deleted here.

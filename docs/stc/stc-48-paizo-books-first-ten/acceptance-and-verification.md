@@ -23,6 +23,7 @@ date: 2026-12-09
 | 10 | YouTrack: `subtask of: CODEX-1 State: -Done`; `tag: STC-48-intake State: -Done`; `project: CODEX tag: needs-todd #Unresolved` | all three empty |
 | 11 | E5 receipts; `gh pr view`; the `develop` pipeline run | merged; green |
 | 13 | `bash scripts/verify.sh --only packs-full`; `--only desktop`; the fill test and the 8 refusal tests named in the E6.3 and E6.4 receipts, via `scripts/run_tests.sh`; `git diff --name-only --diff-filter=A origin/develop... \| grep -i '\.pdf$'` | pass; pass; pass; only the forms a repo script builds |
+| 14 | E7, with `E`, `D0`, `LEFT48` of `epic-breakdown.md §5`: `for n in 1 2 3 4 5 6 7; do test "$(LEFT48 R$n)" = 0 && echo R${n}_OK; done`; `python3 -I scripts/oracle_harness/pcg_import_parity/ruled_rows.py --check`; the citation awk of `epic-breakdown.md §5`; `awk -F'\t' 'NR>1 && $5==""' $E/d51-names.tsv \| awk 'END{print NR}'`; the acceptance lines of E7.9–E7.11 in their receipts | `R1_OK` … `R7_OK`; exit 0; `0`; `0`; each holds |
 
 ## 2. Rules for every figure
 Each figure carries its command and its denominator. A figure not yet derived is marked "estimated". Two implementations for any figure that moves a baseline (`awk` and one other).
@@ -35,6 +36,8 @@ Each figure carries its command and its denominator. A figure not yet derived is
 - `corpus-sweep` checks shipped data against the oracle; it does not check a book's printed text.
 - The checker is a floor.
 - A passing gate says nothing about a record that is in the oracle but in no inventory unit. E2.1 samples for this.
+- **E7:** `$D0` is frozen at STC-47's `3dc9117b4c`, so `LEFT48` does not see a new row a packet adds in another packet's
+  mechanism; E2.2's full run and its fate join against `$D0` catch it. The comparison covers the committed characters only.
 - **E6:** the fill is proved on a small form the test builds and on the example pack. It is **not** proved on the real
   Pack A form: that file may not enter this repo, and its field map and field sources are pack-repo work. The 8 checker
   rules do not prove the form is harmless in every PDF reader; E6.3's receipt lists what it did not look at.

@@ -41,7 +41,7 @@ Each line prints its expected output. Paste the output in the receipt.
 | 6 | `df -h --output=avail $HOME \| tail -1` | at least 60 GB |
 | 7 | `git status --porcelain \| wc -l` and `git worktree list` | `0`; no worktree of this package yet, or only known ones |
 | 8 | `git push -u origin tranche-48` (first launch only) | branch exists on origin |
-| 9 | YouTrack: search `tag: STC-48-intake` and `subtask of: CODEX-1`; compare with `youtrack.md §2–3` | 14 and 28 cards (plus mid-run cards), or the difference is written down |
+| 9 | YouTrack: search `tag: STC-48-intake` and `subtask of: CODEX-1`; compare with `youtrack.md §2–3` | 15 and 40 cards since E0.3 (plus mid-run cards), or the difference is written down |
 | 10 | YouTrack: sprint add of `youtrack.md §6` on a throwaway read (`GET` only) | `200` |
 | 11 | `project: CODEX tag: needs-todd #Unresolved` | read every answered question; none unanswered that blocks the next card |
 
