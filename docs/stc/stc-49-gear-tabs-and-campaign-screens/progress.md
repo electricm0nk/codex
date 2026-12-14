@@ -47,6 +47,15 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
   receipt`). No card on the board is missing. Decided without the operator (tag `needs-todd`): CODEX-56, 58, 64, 69.
   Next: the 3 found cards, then E6.1, the cards it raises, E6.2, E7.1 to E7.4; the lead reads the result before
   E7.5 (pull request and merge).
+- 2026-12-14: the second run ended (run `wf_25b2edc1-8ef`, 10 agents, the run journal has one result line per
+  agent): CODEX-102, 103, 106 `complete`; E6.1 `complete` (72 rulings: 64 hold, 3 do not hold, 5 cannot tell;
+  `artifacts/epic_6/independent-check.md` has the count commands) and it raised CODEX-107, 108, 109, all `complete`;
+  CODEX-109 raised CODEX-116. E6.2 (CODEX-73) is `partial` after 3 tries: the smoke list is 289 rows, 28 rows are
+  red, each one behind a product card: CODEX-122 (22 rows), CODEX-116 (3), CODEX-126 (1), CODEX-128 (1),
+  CODEX-129 (1); the full smoke has not run. Reconcile: `subtask of: CODEX-53` returns 38 cards, 26 `Done`; the
+  board holds every one (54 cards on the sprint); tags sorted by D-32 (`tag: needs-todd` = 0 cards). Third run
+  started (`wf_b49e9ea5-8a8`): CODEX-122 then 129, CODEX-116 then 128, CODEX-126; then E6.2 with the one full
+  smoke; then E7.1 to E7.4. The lead reads the result before E7.5.
 
 ## DISCOVERED
 - 2026-12-14, CODEX-109 (in-app checks for E6.1): CODEX-116 — in the running app the Loadout figure is not wholly visible except at 1920x1200 with the stat block collapsed; the Gear tab's box scrolls (D-3.4, D-3.5; lane G).

@@ -127,3 +127,17 @@ made, must be shared with user `todd`, or the operator cannot see it.
 | CODEX-102 | E4.4 | Main menu off the pack build screen leaves without the Close question | `Open`; runs before E6.1 |
 | CODEX-103 | E4.4 | name-term guard hits in the E4.2 and E4.3 receipts | `Open`; runs before E6.1 |
 | CODEX-106 | E2.1 | the Gear tab page still scrolls; needs a `CharacterSheet.tsx` layout change | `Open`; runs before E6.1 |
+
+State at the end of the second run (2026-12-14, run `wf_25b2edc1-8ef`); search `subtask of: CODEX-53` = 38 cards:
+
+| Card | Found by | What | State |
+|---|---|---|---|
+| CODEX-102, 103, 106 | (above) | (above) | `Done` |
+| CODEX-107 | E6.1 | Enter / double-click on a worn item, and Move to "Carried", leave an item carried in no container | `Done` |
+| CODEX-108 | E6.1 | the figure's dot numbers are too small on a short board | `Done` |
+| CODEX-109 | E6.1 | the in-app checks that E6.1 could not run | `Done` |
+| CODEX-116 | CODEX-109 | in the running app the Loadout figure is cut off; the Gear tab box scrolls (3 smoke rows) | third run |
+| CODEX-122 | E6.2 | items bought from the Market show as "outside demo corpus", no weight, not containers; red on `develop` too (22 smoke rows) | third run |
+| CODEX-126 | E6.2 | Close, then Cancel on the Load list, opens the closed sheet again (1 smoke row) | third run |
+| CODEX-128 | E6.2 | "(over capacity)" shows with the capacity override on (1 smoke row) | third run |
+| CODEX-129 | E6.2 | an item made with the Market's Create does not show on the Gear tab (1 smoke row) | third run |
