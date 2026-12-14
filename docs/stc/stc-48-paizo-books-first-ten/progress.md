@@ -48,6 +48,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E6.5 (CODEX-87) | complete | see `git log --grep E6.5` on tranche-48 | `artifacts/epic_6/E6.5_cycle_receipt.md` (example pack form built by scripts/build_example_form.py, rules 1.1; example character fills it; packs:: 36 passed, packs-full PASS)
 - E7.3 (CODEX-92) | partial | `95c3f5ee03` | `artifacts/epic_7/E7.3_cycle_receipt.md` (0 of 84 rows closed, `LEFT48 R3` -> 84; second AI saved under Control Net's slot; remainder: drone 59, engine-required default rows 14, PF feat targets 3, SF exocortex 6, SF bulk/credits 2; scope decision `needs-todd` on CODEX-92: re-dispatch with the unowned engine files after E7.2 lands CODEX-111)
 - E7.3 (CODEX-92) attempt 2 | partial | `ab34aa4a63` (rebased SHA in git log --grep 'E7.3: sf_mechanic bulk') | `artifacts/epic_7/E7.3_cycle_receipt.md` (1 row ruled: sf_mechanic bulk, Armory diffraction cloak bulk 1; `LEFT48 R3` -> 83, count 435; wizard 2 traced -> CODEX-117 (E7.4), witch 1 traced -> CODEX-118 (E7.8); E7.2 still Open so CODEX-111 not landed; remainder 59 + 14 + 3 + 6 + 1)
+- E7.1 (CODEX-90) | partial (32 of 39; LEFT48 R1 39 -> 7) | `0e1bc68c51` | `artifacts/epic_7/E7.1_cycle_receipt.md` (Throw Anything, GBoA damage, alchemical silver, ACP on attacks in non-proficient armour, finesse on tagged weapons, Shield Focus, Dragon Disciple natural armour; 2 thrown #N rows ruled; count 435 -> 403; remainder CODEX-113, CODEX-114, CODEX-115)
 
 ## DISCOVERED
 - CODEX-101 (from E0.3): monster, kit and racial-hit-dice classes past the first three (`docs/stc/stc-48-intake.md` item 5); `Feature`, tag `STC-49-intake`, no parent, not on the board.
@@ -55,6 +56,9 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-112 (from E7.3): the drone needs an engine total, its print, and the import gate's `companion_view` (E7.4's file); 59 R3 rows.
 - CODEX-117 (from E7.3): the import gate's wizard cantrip list reads every book, the file loads three; 2 R3 rows; E7.4's file.
 - CODEX-118 (from E7.3): "Accursed Hex" resolves to the mythic printing (`find`, newest feat printing) and grants its mythic output; 1 R3 row; E7.8's file.
+- CODEX-113 (from E7.1): masterwork tools from an import give no skill bonus (pf_Rogue Disable Device, 2 rows); importer + engine.
+- CODEX-114 (from E7.1): shifter off-hand spiked gauntlet line, PCGen 10 / 1d4+4 vs Codex 2 / 1d4+2 (2 rows); undiagnosed.
+- CODEX-115 (from E7.1): Power Attack toggle from an import (pf_Paladin heavy flail, 3 rows); `needs-todd`, decided without the operator: engine support.
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
