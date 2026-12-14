@@ -153,11 +153,28 @@ Invented, and checked by the test:
 Each mapped field gets its value (the field's `V`) and an appearance drawn in the standard Helvetica font, so every
 viewer and printer shows the same text: a `row` is the row's value (`not computed` when the engine gave none), a
 `track` is `current / max`, a `kinds` entry is the names of the records the character picked, one line each in a
-multi-line field and joined by `, ` in a one-line field. The print computes nothing. It fills the `fields` entries;
-it does not yet fill `widgets` and `groups`, which the checker already holds to the rules above. Only text fields are
-filled by name: a `fields` entry naming a check box, a choice or a signature field stops the print with that field's
-name. The form's own
-page size is kept; the Paper choice does not apply to a form. A character outside the font's Western set prints as
+multi-line field and joined by `, ` in a one-line field. The print computes nothing. Only text fields are filled by
+name: a `fields` entry naming a check box, a choice or a signature field stops the print with that field's name.
+
+- **One widget.** A `widgets` entry draws its value as the appearance of that one widget only, by the same rule as a
+  field (its size, `…`, the added page, a warning naming `<field> (widget <n>)`). The field's value (`V`) is not
+  written, so the field's other widgets stay as they are.
+- **Check boxes and groups.** A group's number is its engine row's value, or its track's current (`<name>.current`).
+  Box *i*, counted from 1 left to right, is on when *i* is at most the number: its widget's appearance state (`/AS`)
+  is the widget's on state; every other box is `/Off`. A box ref without `widget` sets the field's value and every
+  widget of the field; a box ref with `widget` sets that widget only. A single box is a group of one: on at 1, and
+  a larger number marks it and warns as below. The marks follow the character: change the track's current and the
+  marked boxes move.
+- **A number the group cannot show** is never dropped silently. Not a whole number (`not computed`, `2.5`) or below 0:
+  no box is marked. More than the group's boxes: every box is marked. In each case the value prints whole on the added
+  page, under the group's first field name, and the print returns a warning naming the group (`groups/<n>`) and the
+  page.
+- **`NeedAppearances`.** The filled copy sets `/NeedAppearances false` in the form's `/AcroForm`, so a viewer draws the
+  appearances the print wrote and does not rebuild them from the field values (a rebuild would draw a field's value
+  into a widget the map left alone).
+
+The widget index the print uses is the checker's own (`codex_pack::form_fields`), so the two never count widgets
+differently. The form's own page size is kept; the Paper choice does not apply to a form. A character outside the font's Western set prints as
 `?` in the appearance; the field's value keeps it.
 
 **A value longer than its field** is never cut silently. The rule: the field keeps its size (the form's own, or, for

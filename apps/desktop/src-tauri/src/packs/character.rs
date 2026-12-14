@@ -988,6 +988,51 @@ mod tests {
         fs::remove_dir_all(&app).unwrap();
     }
 
+    /// A pack whose map fills a group of check boxes from a track and one widget of a text field:
+    /// the marked boxes are the track's current, and move when the character's current moves.
+    #[test]
+    fn pack_print_marks_a_check_box_group_to_the_track_current_and_the_marks_move_with_it() {
+        use crate::packs::form::tests::{marks, test_form, widgets_of, with_fields};
+        let app = scratch("character-form-group");
+        let dir = app.join("pack-source");
+        copy_tree(&example_dir(), &dir);
+        fs::create_dir_all(dir.join("form")).unwrap();
+        let ticks = ["Tick 1", "Tick 2", "Tick 3", "Tick 4", "Tick 5", "Tick 6", "Tick 7"];
+        let boxes: Vec<(&str, bool, usize)> = ticks.iter().map(|t| (*t, true, 1)).chain([("Wits", false, 3)]).collect();
+        fs::write(dir.join(codex_pack::FORM), with_fields(&test_form(&[("Grit", [40, 760, 120, 780], 0)]), &boxes)).unwrap();
+        let map = serde_json::json!({
+            "fields": {"Grit": {"row": "Grit"}},
+            "widgets": [{"field": "Wits", "widget": 1, "fill": {"row": "Wits"}}],
+            "groups": [{"boxes": ticks.iter().map(|t| serde_json::json!({"field": t})).collect::<Vec<_>>(), "fill": {"track": {"kind": "track", "name": "Oil"}}}]
+        });
+        fs::write(dir.join(codex_pack::FORM_MAP), serde_json::to_vec_pretty(&map).unwrap()).unwrap();
+        store_pack(&app, &codex_pack::build(&dir).unwrap(), SourceKind::File, None).expect("a pack with widgets and groups passes the checker");
+        let id = save_character(&app, sample(&app).character).unwrap().character.character_id;
+
+        let printed = |app: &Path| {
+            let rendered = render_pdf(app, &id, &PrintRequest::default()).expect("the form fills");
+            assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+            let rows = load_character(app, &id).unwrap().rows;
+            let current: usize = rows.iter().find(|r| r.id == "Oil.current").unwrap().value.parse().unwrap();
+            (rendered.pdf, current, rows)
+        };
+        let (pdf, current, rows) = printed(&app);
+        assert_eq!(current, 7, "the sample character's Oil (example_expected_rows.json)");
+        assert_eq!(marks(&pdf, &ticks).iter().filter(|m| **m).count(), current, "every box up to the track's current is marked");
+        let wits = rows.iter().find(|r| r.id == "Wits").unwrap().value.clone();
+        let drawn: Vec<String> = widgets_of(&pdf, "Wits").1.into_iter().map(|(_, d)| d).collect();
+        assert_eq!(drawn, ["", wits.as_str(), ""], "the widget entry fills widget 1 only, with the engine row");
+
+        // The character's track moves: the marks follow it.
+        let mut character = load_character(&app, &id).unwrap().character;
+        character.choices.track_current.insert("Oil".into(), 3);
+        save_character(&app, character).unwrap();
+        let (pdf, current, _) = printed(&app);
+        assert_eq!(current, 3, "the engine row moved");
+        assert_eq!(marks(&pdf, &ticks), [true, true, true, false, false, false, false], "the marked boxes moved with the track");
+        fs::remove_dir_all(&app).unwrap();
+    }
+
     /// R-9: a save of each existing system, written by its own unchanged writer (the starter
     /// seeding pass, a Starfinder seed, and the checked-in `tests/fixtures/old-save`), still loads
     /// through the envelope router beside a saved pack character; every system of

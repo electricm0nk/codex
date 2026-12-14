@@ -9,9 +9,10 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use codex_pack::{FieldKind, FormWidget};
 use formula_sheet::Row;
 use lopdf::content::{Content, Operation};
-use lopdf::{dictionary, Dictionary, Document, Object, ObjectId, Stream};
+use lopdf::{dictionary, Document, Object, ObjectId, Stream};
 use serde_json::Value;
 
 /// The resource name of the standard Helvetica font every appearance the fill writes uses.
@@ -58,14 +59,12 @@ pub fn field_text(target: &Value, rows: &[Row], records: &[Value], picks: &BTree
         .join("\n")
 }
 
-/// One field of the form by its full name: the field's object, its widgets, and what it inherits.
+/// One field of the form by its full name: the field's object, its kind and its widgets, as
+/// `codex_pack::form_fields` lists them (the checker's own definition of a widget's index).
 struct Field {
     id: ObjectId,
-    widgets: Vec<ObjectId>,
-    kind: Vec<u8>,
-    flags: i64,
-    da: Vec<u8>,
-    quadding: i64,
+    kind: FieldKind,
+    widgets: Vec<FormWidget>,
 }
 
 fn deref<'a>(doc: &'a Document, o: &'a Object) -> Option<&'a Object> {
@@ -86,47 +85,67 @@ fn rect(doc: &Document, o: Option<&Object>) -> Option<[f32; 4]> {
     (n.len() == 4).then(|| [n[0].min(n[2]), n[1].min(n[3]), n[0].max(n[2]), n[1].max(n[3])])
 }
 
-/// The form's fields that hold a value, by full name (`parent.child`), the same names the checker
-/// gives a field map (`codex_pack::form_field_names`).
-fn fields(doc: &Document) -> BTreeMap<String, Field> {
-    let mut out = BTreeMap::new();
-    let Some(acro) = doc.catalog().ok().and_then(|c| c.get(b"AcroForm").ok()).and_then(|a| deref(doc, a)).and_then(|a| a.as_dict().ok()) else {
-        return out;
-    };
-    let bytes = |d: &Dictionary, key: &[u8]| d.get(key).ok().and_then(|o| deref(doc, o)).and_then(|o| o.as_str().or_else(|_| o.as_name()).ok()).map(<[u8]>::to_vec);
-    let int = |d: &Dictionary, key: &[u8]| d.get(key).ok().and_then(|o| deref(doc, o)).and_then(|o| o.as_i64().ok());
-    let roots = acro.get(b"Fields").ok().and_then(|f| deref(doc, f)).and_then(|f| f.as_array().ok()).cloned().unwrap_or_default();
-    let (da, q) = (bytes(acro, b"DA").unwrap_or_default(), int(acro, b"Q").unwrap_or(0));
-    // (field, its parent's full name, inherited FT, Ff, DA, Q); `seen` stops a field tree that loops.
-    let mut stack: Vec<(Object, String, Vec<u8>, i64, Vec<u8>, i64)> = roots.into_iter().map(|f| (f, String::new(), vec![], 0, da.clone(), q)).collect();
-    let mut seen = BTreeSet::new();
-    while let Some((field, parent, kind, flags, da, q)) = stack.pop() {
-        let Ok(id) = field.as_reference() else { continue };
-        if !seen.insert(id) {
-            continue;
-        }
-        let Ok(dict) = doc.get_dictionary(id) else { continue };
-        let full = match (dict.get(b"T").ok().and_then(|t| lopdf::decode_text_string(t).ok()), parent.is_empty()) {
-            (Some(p), true) => p,
-            (Some(p), false) => format!("{parent}.{p}"),
-            (None, _) => parent,
-        };
-        let kind = bytes(dict, b"FT").unwrap_or(kind);
-        let flags = int(dict, b"Ff").unwrap_or(flags);
-        let da = bytes(dict, b"DA").unwrap_or(da);
-        let q = int(dict, b"Q").unwrap_or(q);
-        let kids: Vec<ObjectId> = dict.get(b"Kids").ok().and_then(|k| deref(doc, k)).and_then(|k| k.as_array().ok()).into_iter().flatten().filter_map(|k| k.as_reference().ok()).collect();
-        let (named, widgets): (Vec<ObjectId>, Vec<ObjectId>) = kids.into_iter().partition(|k| doc.get_dictionary(*k).is_ok_and(|d| d.has(b"T")));
-        if named.is_empty() {
-            let widgets = if widgets.is_empty() { vec![id] } else { widgets };
-            if !full.is_empty() {
-                out.insert(full, Field { id, widgets, kind, flags, da, quadding: q });
-            }
-        } else {
-            stack.extend(named.into_iter().map(|k| (Object::Reference(k), full.clone(), kind.clone(), flags, da.clone(), q)));
-        }
+/// The field a widget shows: the widget itself when it carries the field's name, else its parent.
+fn field_of(doc: &Document, widget: ObjectId) -> ObjectId {
+    let dict = doc.get_dictionary(widget).ok();
+    match dict.filter(|d| !d.has(b"T")).and_then(|d| d.get(b"Parent").ok()).and_then(|p| p.as_reference().ok()) {
+        Some(parent) => parent,
+        None => widget,
     }
-    out
+}
+
+/// The form's fields that hold a value, by full name (`parent.child`), the same names and widget
+/// indexes the checker gives a field map (`codex_pack::form_fields`). shortcut: a field none of
+/// whose widgets is an indirect object is left out (nothing can address it to write); read such a
+/// widget in place when a form needs it.
+fn fields_in(doc: &Document, form: &[u8]) -> BTreeMap<String, Field> {
+    codex_pack::form_fields(form)
+        .into_iter()
+        .filter_map(|(name, f)| {
+            let id = field_of(doc, f.widgets.iter().find_map(|w| w.id)?);
+            Some((name, Field { id, kind: f.kind, widgets: f.widgets }))
+        })
+        .collect()
+}
+
+/// `fields_in` of a document already loaded.
+#[cfg(test)]
+fn fields(doc: &Document) -> BTreeMap<String, Field> {
+    let mut form = vec![];
+    doc.clone().save_to(&mut form).expect("the form saves");
+    fields_in(doc, &form)
+}
+
+/// A field attribute (`DA`, `Q`, `Ff`) from the object or the first field above it that sets it,
+/// else the form's own default (`/AcroForm`).
+fn inherited(doc: &Document, from: ObjectId, key: &[u8]) -> Option<Object> {
+    let mut at = Some(from);
+    let mut seen = BTreeSet::new();
+    while let Some(id) = at.filter(|id| seen.insert(*id)) {
+        let dict = doc.get_dictionary(id).ok()?;
+        if let Ok(v) = dict.get(key) {
+            return deref(doc, v).cloned();
+        }
+        at = dict.get(b"Parent").ok().and_then(|p| p.as_reference().ok());
+    }
+    let acro = doc.catalog().ok()?.get(b"AcroForm").ok().and_then(|a| deref(doc, a))?.as_dict().ok()?;
+    acro.get(key).ok().and_then(|v| deref(doc, v)).cloned()
+}
+
+fn is_multiline(doc: &Document, field: ObjectId) -> bool {
+    inherited(doc, field, b"Ff").and_then(|f| f.as_i64().ok()).unwrap_or(0) & MULTILINE != 0
+}
+
+fn widget_id(w: &FormWidget, name: &str) -> Result<ObjectId, String> {
+    w.id.ok_or_else(|| format!("form/sheet.pdf: field {name} has a widget that is not an indirect object; the print cannot write it."))
+}
+
+fn kind_name(kind: FieldKind) -> &'static str {
+    match kind {
+        FieldKind::Text => "a text field",
+        FieldKind::CheckBox => "a check box",
+        FieldKind::Other => "a button, choice or signature field",
+    }
 }
 
 /// Helvetica's advance widths (thousandths of the size) of the printable ASCII characters; any
@@ -332,20 +351,43 @@ fn added_pages(doc: &mut Document, font: ObjectId, cut: &[(String, String)], foo
     Ok(first_number)
 }
 
-/// The sheet form filled from the field map (`form/fields.json`, or none) and saved: each mapped
-/// field's value and appearance is its engine value; every page carries the foot line.
+/// Draws `value` as the appearance of one text widget, by the field's size rule (`fit`); true when
+/// the value was cut.
+fn draw(doc: &mut Document, font: ObjectId, widget: ObjectId, name: &str, value: &str, multiline: bool) -> Result<bool, String> {
+    let dict = doc.get_dictionary(widget).map_err(|e| e.to_string())?;
+    let [x0, y0, x1, y1] = rect(doc, dict.get(b"Rect").ok()).ok_or_else(|| format!("form/sheet.pdf: field {name} has a widget with no /Rect."))?;
+    let da = inherited(doc, widget, b"DA").and_then(|o| o.as_str().ok().map(<[u8]>::to_vec)).unwrap_or_default();
+    let q = inherited(doc, widget, b"Q").and_then(|o| o.as_i64().ok()).unwrap_or(0);
+    let (lines, size, cut) = fit(value, x1 - x0, y1 - y0, da_size(&da), multiline);
+    let ap = appearance(doc, font, &lines, size, x1 - x0, y1 - y0, q, multiline)?;
+    doc.get_dictionary_mut(widget).map_err(|e| e.to_string())?.set("AP", dictionary! { "N" => ap });
+    Ok(cut)
+}
+
+/// A `widgets` or `groups` list of the map, or none.
+fn entries<'a>(map: Option<&'a Value>, key: &str) -> impl Iterator<Item = (usize, &'a Value)> {
+    map.and_then(|m| m.get(key)).and_then(Value::as_array).into_iter().flatten().enumerate()
+}
+
+/// The sheet form filled from the field map (`form/fields.json`, or none) and saved: each `fields`
+/// entry's value and appearance is its engine value; a `widgets` entry draws one widget only and
+/// leaves the field's value alone; a `groups` entry marks its check boxes up to its number. Every
+/// page carries the foot line, and the copy sets `NeedAppearances` false so a viewer draws the
+/// appearances written here rather than rebuilding them from the field values.
 pub fn fill(form: &[u8], map: Option<&Value>, values: impl Fn(&Value) -> String, foot_line: &str) -> Result<FilledForm, String> {
     let mut doc = Document::load_mem(form).map_err(|e| format!("form/sheet.pdf: {e}"))?;
     let font = doc.add_object(dictionary! { "Type" => "Font", "Subtype" => "Type1", "BaseFont" => "Helvetica", "Encoding" => "WinAnsiEncoding" });
-    let fields = fields(&doc);
-    let mut cut: Vec<(String, String)> = vec![];
+    let fields = fields_in(&doc, form);
+    // What prints whole on the added page: (name, value, the warning up to its page number).
+    let mut cut: Vec<(String, String, String)> = vec![];
+    let long = |name: &str| format!("{name}: the value is longer than its field; the field ends in … and the whole value prints on page");
     let empty = serde_json::Map::new();
     for (name, target) in map.and_then(|m| m.get("fields")).and_then(Value::as_object).unwrap_or(&empty) {
         let field = fields.get(name).ok_or_else(|| format!("form/fields.json::fields/{name}: the sheet form has no field of this name."))?;
-        if field.kind != b"Tx" {
-            return Err(format!("form/fields.json::fields/{name}: the form field is a /{} field; the map fills text fields only.", String::from_utf8_lossy(&field.kind)));
+        if field.kind != FieldKind::Text {
+            return Err(format!("form/fields.json::fields/{name}: the form field is {}; the map fills text fields only.", kind_name(field.kind)));
         }
-        let multiline = field.flags & MULTILINE != 0;
+        let multiline = is_multiline(&doc, field.id);
         let value = values(target);
         let value = if multiline { value } else { value.replace('\n', ", ") };
         // UTF-16 with its mark: some readers' PDFDocEncoding tables drop a line break.
@@ -354,19 +396,82 @@ pub fn fill(form: &[u8], map: Option<&Value>, values: impl Fn(&Value) -> String,
         let v = Object::String(v, lopdf::StringFormat::Hexadecimal);
         doc.get_dictionary_mut(field.id).map_err(|e| e.to_string())?.set("V", v);
         let mut was_cut = false;
-        for &widget in &field.widgets {
-            let dict = doc.get_dictionary(widget).map_err(|e| e.to_string())?;
-            let [x0, y0, x1, y1] = rect(&doc, dict.get(b"Rect").ok()).ok_or_else(|| format!("form/sheet.pdf: field {name} has a widget with no /Rect."))?;
-            let da = dict.get(b"DA").ok().and_then(|o| o.as_str().ok()).map(<[u8]>::to_vec).unwrap_or_else(|| field.da.clone());
-            let q = dict.get(b"Q").ok().and_then(|o| o.as_i64().ok()).unwrap_or(field.quadding);
-            let (lines, size, cut_here) = fit(&value, x1 - x0, y1 - y0, da_size(&da), multiline);
-            was_cut |= cut_here;
-            let ap = appearance(&mut doc, font, &lines, size, x1 - x0, y1 - y0, q, multiline)?;
-            doc.get_dictionary_mut(widget).map_err(|e| e.to_string())?.set("AP", dictionary! { "N" => ap });
+        for w in &field.widgets {
+            was_cut |= draw(&mut doc, font, widget_id(w, name)?, name, &value, multiline)?;
         }
         if was_cut {
-            cut.push((name.clone(), value));
+            cut.push((name.clone(), value, long(name)));
         }
+    }
+    for (i, entry) in entries(map, "widgets") {
+        let name = entry.get("field").and_then(Value::as_str).unwrap_or_default();
+        let field = fields.get(name).ok_or_else(|| format!("form/fields.json::widgets/{i}: the sheet form has no field {name}."))?;
+        if field.kind != FieldKind::Text {
+            return Err(format!("form/fields.json::widgets/{i}: the form field {name} is {}; a widget entry fills one widget of a text field.", kind_name(field.kind)));
+        }
+        let index = entry.get("widget").and_then(Value::as_u64).unwrap_or(0) as usize;
+        let w = field.widgets.get(index).ok_or_else(|| format!("form/fields.json::widgets/{i}: the field {name} has no widget {index}."))?;
+        let multiline = is_multiline(&doc, field.id);
+        let value = values(entry.get("fill").unwrap_or(&Value::Null));
+        let value = if multiline { value } else { value.replace('\n', ", ") };
+        let label = format!("{name} (widget {index})");
+        if draw(&mut doc, font, widget_id(w, name)?, &label, &value, multiline)? {
+            let warning = long(&label);
+            cut.push((label, value, warning));
+        }
+    }
+    for (i, group) in entries(map, "groups") {
+        let at = format!("form/fields.json::groups/{i}");
+        let fill = group.get("fill").unwrap_or(&Value::Null);
+        // A track fills to its current, the row the screen shows (`<name>.current`).
+        let target = match fill.pointer("/track/name").and_then(Value::as_str) {
+            Some(track) => serde_json::json!({ "row": format!("{track}.current") }),
+            None => fill.clone(),
+        };
+        let value = values(&target);
+        let boxes: Vec<&Value> = group.get("boxes").and_then(Value::as_array).into_iter().flatten().collect();
+        // The display rule: box i (from 1) is on when i is at most the number. A number the boxes
+        // cannot show marks what it can (no box, or every box) and is never dropped silently.
+        let (marked, shown) = match value.trim().parse::<i64>() {
+            Ok(n) if n < 0 => (0, false),
+            Ok(n) if n as u64 > boxes.len() as u64 => (boxes.len(), false),
+            Ok(n) => (n as usize, true),
+            Err(_) => (0, false),
+        };
+        for (place, b) in boxes.iter().enumerate() {
+            let name = b.get("field").and_then(Value::as_str).unwrap_or_default();
+            let field = fields.get(name).ok_or_else(|| format!("{at}/boxes/{place}: the sheet form has no field {name}."))?;
+            if field.kind != FieldKind::CheckBox {
+                return Err(format!("{at}/boxes/{place}: the form field {name} is {}; a group fills check boxes.", kind_name(field.kind)));
+            }
+            let one = b.get("widget").and_then(Value::as_u64);
+            let picked: Vec<&FormWidget> = match one {
+                Some(w) => vec![field.widgets.get(w as usize).ok_or_else(|| format!("{at}/boxes/{place}: the field {name} has no widget {w}."))?],
+                None => field.widgets.iter().collect(),
+            };
+            let mut state = None;
+            for w in picked {
+                let s = if place < marked { w.on_states.first().cloned().ok_or_else(|| format!("{at}/boxes/{place}: the check box {name} has no on state."))? } else { "Off".to_owned() };
+                doc.get_dictionary_mut(widget_id(w, name)?).map_err(|e| e.to_string())?.set("AS", Object::Name(s.clone().into_bytes()));
+                state.get_or_insert(s);
+            }
+            // A whole-field ref sets the field's value too; a widget ref leaves it alone.
+            if let (None, Some(s)) = (one, state) {
+                doc.get_dictionary_mut(field.id).map_err(|e| e.to_string())?.set("V", Object::Name(s.into_bytes()));
+            }
+        }
+        if !shown {
+            let first = boxes.first().and_then(|b| b.get("field")).and_then(Value::as_str).unwrap_or_default().to_owned();
+            let which = if marked == 0 { "no box is marked" } else { "every box is marked" };
+            let warning = format!("{at} ({first}): the number {value} is not one its {} boxes can show; {which} and the whole value prints on page", boxes.len());
+            cut.push((first, value, warning));
+        }
+    }
+    let root = doc.trailer.get(b"Root").and_then(Object::as_reference).map_err(|e| e.to_string())?;
+    match doc.get_dictionary(root).map_err(|e| e.to_string())?.get(b"AcroForm").ok().cloned() {
+        Some(Object::Reference(acro)) => doc.get_dictionary_mut(acro).map_err(|e| e.to_string())?.set("NeedAppearances", false),
+        Some(Object::Dictionary(_)) => doc.get_dictionary_mut(root).and_then(|c| c.get_mut(b"AcroForm")).and_then(Object::as_dict_mut).map_err(|e| e.to_string())?.set("NeedAppearances", false),
+        _ => {}
     }
     let pages: Vec<ObjectId> = doc.get_pages().into_values().collect();
     for page in pages {
@@ -374,8 +479,9 @@ pub fn fill(form: &[u8], map: Option<&Value>, values: impl Fn(&Value) -> String,
     }
     let mut warnings = vec![];
     if !cut.is_empty() {
-        let first = added_pages(&mut doc, font, &cut, foot_line)?;
-        warnings = cut.iter().map(|(name, _)| format!("{name}: the value is longer than its field; the field ends in … and the whole value prints on page {first}.")).collect();
+        let whole: Vec<(String, String)> = cut.iter().map(|(name, value, _)| (name.clone(), value.clone())).collect();
+        let first = added_pages(&mut doc, font, &whole, foot_line)?;
+        warnings = cut.iter().map(|(_, _, warning)| format!("{warning} {first}.")).collect();
     }
     let mut pdf = vec![];
     doc.save_to(&mut pdf).map_err(|e| e.to_string())?;
@@ -433,7 +539,7 @@ pub(crate) mod tests {
             .into_iter()
             .map(|(name, f)| {
                 let value = doc.get_dictionary(f.id).ok().and_then(|d| d.get(b"V").ok()).and_then(|v| lopdf::decode_text_string(v).ok()).unwrap_or_default();
-                let drawn = f.widgets.first().and_then(|w| drawn_text(&doc, *w)).unwrap_or_default();
+                let drawn = f.widgets.first().and_then(|w| w.id).and_then(|w| drawn_text(&doc, w)).unwrap_or_default();
                 (name, (value, drawn))
             })
             .collect()
@@ -536,5 +642,177 @@ pub(crate) mod tests {
         let map = serde_json::json!({"fields": {"Tick": {"row": "Grit"}}});
         let err = fill(&form, Some(&map), |_| "4".into(), "f").err().expect("refused");
         assert!(err.contains("fields/Tick") && err.contains("text fields only"), "{err}");
+    }
+
+    /// `form` with more fields on its first page, each `(name, check box?, widgets)`: one widget
+    /// is the field itself; more are its `/Kids`. A check box's widgets draw `Yes` and `Off` and
+    /// start off. Invented names; no file of any publisher.
+    pub(crate) fn with_fields(form: &[u8], extra: &[(&str, bool, usize)]) -> Vec<u8> {
+        let mut doc = Document::load_mem(form).unwrap();
+        let first = doc.get_pages()[&1];
+        let acro = doc.catalog().unwrap().get(b"AcroForm").unwrap().as_reference().unwrap();
+        let mut y = 400;
+        for (name, check, count) in extra {
+            let mut widget = |doc: &mut Document| {
+                y -= 14;
+                let mut d = dictionary! { "Type" => "Annot", "Subtype" => "Widget", "Rect" => vec![300.into(), y.into(), 380.into(), (y + 12).into()], "P" => first };
+                if *check {
+                    let on = doc.add_object(Stream::new(dictionary! { "Subtype" => "Form", "BBox" => vec![0.into(), 0.into(), 80.into(), 12.into()] }, b"0 0 m 8 8 l S".to_vec()));
+                    let off = doc.add_object(Stream::new(dictionary! { "Subtype" => "Form", "BBox" => vec![0.into(), 0.into(), 80.into(), 12.into()] }, vec![]));
+                    d.set("AP", dictionary! { "N" => dictionary! { "Yes" => on, "Off" => off } });
+                    d.set("AS", "Off");
+                }
+                d
+            };
+            let mut field = dictionary! { "T" => Object::string_literal(*name), "FT" => if *check { "Btn" } else { "Tx" }, "DA" => "/Helv 0 Tf 0 g" };
+            let mut annots = vec![];
+            let id = if *count == 1 {
+                let w = widget(&mut doc);
+                field.extend(&w);
+                let id = doc.add_object(field);
+                annots.push(id);
+                id
+            } else {
+                let id = doc.new_object_id();
+                let kids: Vec<ObjectId> = (0..*count)
+                    .map(|_| {
+                        let mut w = widget(&mut doc);
+                        w.set("Parent", id);
+                        doc.add_object(w)
+                    })
+                    .collect();
+                field.set("Kids", kids.iter().map(|k| Object::from(*k)).collect::<Vec<_>>());
+                doc.objects.insert(id, Object::Dictionary(field));
+                annots.extend(kids);
+                id
+            };
+            if *check {
+                doc.get_dictionary_mut(id).unwrap().set("V", "Off");
+            }
+            for a in annots {
+                doc.get_dictionary_mut(first).unwrap().get_mut(b"Annots").unwrap().as_array_mut().unwrap().push(a.into());
+            }
+            doc.get_dictionary_mut(acro).unwrap().get_mut(b"Fields").unwrap().as_array_mut().unwrap().push(id.into());
+        }
+        let mut out = vec![];
+        doc.save_to(&mut out).unwrap();
+        out
+    }
+
+    /// A field of a saved form by full name: its `V` as text or name (empty when none), and each
+    /// widget's `/AS` (empty when none) and drawn text, in `codex_pack::form_fields` order.
+    pub(crate) fn widgets_of(pdf: &[u8], name: &str) -> (String, Vec<(String, String)>) {
+        let doc = Document::load_mem(pdf).unwrap();
+        let field = &codex_pack::form_fields(pdf)[name];
+        let id = |w: &codex_pack::FormWidget| w.id.unwrap();
+        let text = |o: &Object| lopdf::decode_text_string(o).ok().or_else(|| o.as_name().ok().map(|n| String::from_utf8_lossy(n).into_owned())).unwrap_or_default();
+        let v = doc.get_dictionary(field_of(&doc, id(&field.widgets[0]))).unwrap().get(b"V").map(text).unwrap_or_default();
+        let ws = field.widgets.iter().map(|w| (doc.get_dictionary(id(w)).unwrap().get(b"AS").map(text).unwrap_or_default(), drawn_text(&doc, id(w)).unwrap_or_default())).collect();
+        (v, ws)
+    }
+
+    /// The marked widgets of the named boxes, in order: `true` where `/AS` is the on state.
+    pub(crate) fn marks(pdf: &[u8], names: &[&str]) -> Vec<bool> {
+        names.iter().flat_map(|n| widgets_of(pdf, n).1.into_iter().map(|(state, _)| state == "Yes")).collect()
+    }
+
+    fn need_appearances(pdf: &[u8]) -> Option<bool> {
+        let doc = Document::load_mem(pdf).unwrap();
+        let acro = doc.catalog().unwrap().get(b"AcroForm").unwrap();
+        let acro = doc.dereference(acro).unwrap().1.as_dict().unwrap();
+        acro.get(b"NeedAppearances").and_then(Object::as_bool).ok()
+    }
+
+    #[test]
+    fn a_widget_entry_fills_that_widget_only_and_leaves_the_field_value_alone() {
+        let form = with_fields(&test_form(&[("Box 1", [10, 700, 100, 720], 0)]), &[("Box 4", false, 3)]);
+        let map = serde_json::json!({"widgets": [{"field": "Box 4", "widget": 2, "fill": {"row": "Wits"}}]});
+        let filled = fill(&form, Some(&map), |t| field_text(t, &[row("Wits", "3")], &[], &BTreeMap::new()), "f").unwrap();
+        assert!(filled.warnings.is_empty(), "{:?}", filled.warnings);
+        let (value, widgets) = widgets_of(&filled.pdf, "Box 4");
+        assert_eq!(value, "", "the field's value is not written");
+        let drawn: Vec<&str> = widgets.iter().map(|(_, d)| d.as_str()).collect();
+        assert_eq!(drawn, ["", "", "3"], "widget 2 shows the value; widgets 0 and 1 do not");
+        assert_eq!(read_back(&filled.pdf)["Box 1"], (String::new(), String::new()), "a field the map does not name stays empty");
+
+        // A value too wide for the one widget follows the rule of a field: `…`, the added page, a warning.
+        let long = "Lamplighter of the Long Night Road and the Bridge Beyond";
+        let cut = fill(&form, Some(&map), |_| long.into(), "f").unwrap();
+        assert!(widgets_of(&cut.pdf, "Box 4").1[2].1.ends_with('…'));
+        let doc = Document::load_mem(&cut.pdf).unwrap();
+        let added = stream_text(&doc.get_page_content(doc.get_pages()[&3]).unwrap());
+        assert!(added.contains(&format!("Box 4 (widget 2):\n{long}")), "{added}");
+        assert_eq!(cut.warnings.len(), 1);
+        assert!(cut.warnings[0].contains("Box 4 (widget 2)") && cut.warnings[0].contains("page 3"), "{}", cut.warnings[0]);
+    }
+
+    /// Ticks 1-3 and a printed box of two widgets (`Pair`); the group sets `Pair`'s widget 0 only.
+    fn group_form() -> Vec<u8> {
+        with_fields(&test_form(&[("Box 1", [10, 700, 100, 720], 0)]), &[("Tick 1", true, 1), ("Tick 2", true, 1), ("Pair", true, 2), ("Tick 3", true, 1), ("Single", true, 1)])
+    }
+
+    fn group_map() -> Value {
+        serde_json::json!({"groups": [
+            {"boxes": [{"field": "Tick 1"}, {"field": "Tick 2"}, {"field": "Pair", "widget": 0}, {"field": "Tick 3"}], "fill": {"track": {"kind": "track", "name": "Oil"}}},
+            {"boxes": [{"field": "Single"}], "fill": {"row": "Grit"}}
+        ]})
+    }
+
+    fn fill_group(current: &str) -> FilledForm {
+        let rows = [row("Oil.current", current), row("Oil.max", "4"), row("Grit", "1")];
+        fill(&group_form(), Some(&group_map()), |t| field_text(t, &rows, &[], &BTreeMap::new()), "f").unwrap()
+    }
+
+    #[test]
+    fn a_group_marks_each_box_up_to_its_number_and_a_single_box_is_a_group_of_one() {
+        let filled = fill_group("3");
+        assert!(filled.warnings.is_empty(), "{:?}", filled.warnings);
+        assert_eq!(widgets_of(&filled.pdf, "Tick 1"), ("Yes".into(), vec![("Yes".into(), String::new())]), "box 1 of 3: on, its value too");
+        assert_eq!(widgets_of(&filled.pdf, "Tick 2").1[0].0, "Yes");
+        assert_eq!(widgets_of(&filled.pdf, "Pair"), ("Off".into(), vec![("Yes".into(), String::new()), ("Off".into(), String::new())]), "a widget ref: that widget only, the field's value and other widget stay");
+        assert_eq!(widgets_of(&filled.pdf, "Tick 3"), ("Off".into(), vec![("Off".into(), String::new())]), "box 4 > 3: off");
+        assert_eq!(widgets_of(&filled.pdf, "Single").1[0].0, "Yes", "a group of one is on at 1 or more");
+        assert_eq!(Document::load_mem(&filled.pdf).unwrap().get_pages().len(), 2, "no page added");
+        assert_eq!(marks(&fill_group("1").pdf, &["Tick 1", "Tick 2", "Tick 3"]), [true, false, false], "the track's current moves the marks");
+        assert_eq!(marks(&fill_group("0").pdf, &["Tick 1", "Tick 2", "Tick 3"]), [false, false, false]);
+    }
+
+    /// The group's number on the added page, under its first field's name, and the warning.
+    fn assert_cannot_show(filled: &FilledForm, value: &str, marked: bool) {
+        assert_eq!(marks(&filled.pdf, &["Tick 1", "Tick 2", "Pair", "Tick 3"]), [marked, marked, marked, false, marked], "Pair's widget 1 is not in the group");
+        let doc = Document::load_mem(&filled.pdf).unwrap();
+        let pages = doc.get_pages();
+        assert_eq!(pages.len(), 3, "one page added");
+        let added = stream_text(&doc.get_page_content(pages[&3]).unwrap());
+        assert!(added.contains(&format!("Tick 1:\n{value}")), "{added}");
+        assert_eq!(filled.warnings.len(), 1, "{:?}", filled.warnings);
+        assert!(filled.warnings[0].contains("groups/0") && filled.warnings[0].contains("Tick 1") && filled.warnings[0].contains("page 3"), "{}", filled.warnings[0]);
+    }
+
+    #[test]
+    fn a_group_number_that_is_not_whole_marks_no_box_and_prints_on_an_added_page() {
+        assert_cannot_show(&fill_group("not computed"), "not computed", false);
+        assert_cannot_show(&fill_group("2.5"), "2.5", false);
+    }
+
+    #[test]
+    fn a_group_number_below_zero_marks_no_box_and_prints_on_an_added_page() {
+        assert_cannot_show(&fill_group("-1"), "-1", false);
+    }
+
+    #[test]
+    fn a_group_number_past_its_boxes_marks_every_box_and_prints_on_an_added_page() {
+        assert_cannot_show(&fill_group("5"), "5", true);
+    }
+
+    #[test]
+    fn the_filled_form_sets_need_appearances_false() {
+        let mut doc = Document::load_mem(&group_form()).unwrap();
+        let acro = doc.catalog().unwrap().get(b"AcroForm").unwrap().as_reference().unwrap();
+        doc.get_dictionary_mut(acro).unwrap().set("NeedAppearances", true);
+        let mut form = vec![];
+        doc.save_to(&mut form).unwrap();
+        assert_eq!(need_appearances(&fill(&form, Some(&group_map()), |_| "1".into(), "f").unwrap().pdf), Some(false));
+        assert_eq!(need_appearances(&fill(&test_form(&[("A", [10, 10, 50, 30], 0)]), None, |_| unreachable!(), "f").unwrap().pdf), Some(false));
     }
 }
