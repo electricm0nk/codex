@@ -141,3 +141,14 @@ State at the end of the second run (2026-12-14, run `wf_25b2edc1-8ef`); search `
 | CODEX-126 | E6.2 | Close, then Cancel on the Load list, opens the closed sheet again (1 smoke row) | third run |
 | CODEX-128 | E6.2 | "(over capacity)" shows with the capacity override on (1 smoke row) | third run |
 | CODEX-129 | E6.2 | an item made with the Market's Create does not show on the Gear tab (1 smoke row) | third run |
+
+State at the end of the third run (2026-12-14, run `wf_b49e9ea5-8a8`); search `subtask of: CODEX-53` = 43 cards, 32 `Done`:
+
+| Card | Found by | What | State |
+|---|---|---|---|
+| CODEX-116, 122, 126, 128, 129 | (above) | (above) | `Done` |
+| CODEX-131 | CODEX-122 | three gear smoke rows stayed red after CODEX-122: the waits were too short | `Done` (closed by CODEX-122) |
+| CODEX-138 | E6.2 | the Couatl monster race is not offered at character creation with the whole corpus (1 smoke row) | fourth run |
+| CODEX-139 | E6.2 | with the whole corpus, the first class list, the first feat picker and a sheet reload are slow | fourth run |
+| CODEX-140 | E6.2 | a cleric's deity does not grant the favored weapon's proficiency with the whole corpus (1 smoke row) | fourth run |
+| CODEX-141 | E6.2 | a Psion's Spells tab prints `Level 1` and `highest power level 0` with the whole corpus (1 smoke row) | fourth run |

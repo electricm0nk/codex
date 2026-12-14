@@ -56,6 +56,16 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
   board holds every one (54 cards on the sprint); tags sorted by D-32 (`tag: needs-todd` = 0 cards). Third run
   started (`wf_b49e9ea5-8a8`): CODEX-122 then 129, CODEX-116 then 128, CODEX-126; then E6.2 with the one full
   smoke; then E7.1 to E7.4. The lead reads the result before E7.5.
+- 2026-12-14: the third run ended (run `wf_b49e9ea5-8a8`, 10 agents; the run journal has one result line per
+  agent): CODEX-116, 122, 126, 128, 129 `complete` (CODEX-122 and 128 on the second try; CODEX-122 also closed
+  CODEX-131). CODEX-122's cause: a dev build took an empty `data/corpus` folder beside the binary as the repo
+  root, so it knew no items; since `b6a8f792e8` the dev build reads the whole corpus (`todd-review` on the card).
+  E6.2 (CODEX-73) ran the one full UI smoke on test-02 at `0344d7e6b3`: 289 rows, 267 green, 19 red, 3 manual; 16
+  of the 19 were re-pinned and are green in re-runs (the CODEX-73 receipt has the heads); 3 rows stay red, each on
+  a product fault that the whole corpus shows: CODEX-138, 140, 141; CODEX-139 is the speed of the whole corpus.
+  E6.2 is `partial`. Reconcile: 43 cards under CODEX-53, 32 `Done`; the board holds every one (59 on the sprint);
+  the lead wrote the missing D-32 block on CODEX-122. Fourth run started (`wf_6efd2be5-d6d`): CODEX-138, 139, 140,
+  141 at the same time; then E6.2 for the last rows; then E7.1 to E7.4.
 
 ## DISCOVERED
 - 2026-12-14, CODEX-122 (found card): CODEX-131 — once bought items resolve, three gear smoke rows stay red for other causes: Move to after a container rename (`sheet-gear-customize`), Wear on a ring that sits in the Pouch (`sheet-gear-wear-by-button`), no ring question (`sheet-gear-wear-ring-question`). Also `todd-review` on CODEX-122: its fix writes `authoring_workbench.rs` (no lane) and E6.2's `spec.json` re-pins.
