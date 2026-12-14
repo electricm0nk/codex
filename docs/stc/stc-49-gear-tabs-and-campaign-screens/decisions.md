@@ -177,4 +177,13 @@ Even if i were able to, all my answers would be - go figure it out."* This repla
 conflict no longer stops the launch) and D-25 for this run: a `needs-todd` question no longer waits; the lead or the
 card's agent decides, flags the decision on the card with the tag, and continues. The limits that stay are listed in
 `workflow-instruction.md §2` (the unattended-mode note). The operator reads the flagged decisions after the run:
-YouTrack search `tag: needs-todd`.
+YouTrack search `tag: todd-review` (D-32).
+
+**D-32. Two tags, two meanings (operator, 2026-12-14; passed on by the STC-48 lead session).** `needs-todd` = the
+card **waits** for the operator's answer; the comment holds a question. `todd-review` = an agent **decided without
+the operator**; the comment starts with `Decided without the operator, may be overturned:`; work goes on. Never use
+`needs-todd` for a decision already made. Same text: `docs/stc/stc-48-paizo-books-first-ten/workflow-instruction.md`
+§2.5 on `tranche-48`. On 2026-12-14 the lead moved the 9 cards of this package that carried `needs-todd`
+(CODEX-56, 58, 64, 69, 72, 73, 106, 107, 108; each one a decision already made) to `todd-review`; read back with
+`project: CODEX tag: needs-todd` (0 cards). An agent already running may still set `needs-todd`; the lead sorts it
+at the reconcile.

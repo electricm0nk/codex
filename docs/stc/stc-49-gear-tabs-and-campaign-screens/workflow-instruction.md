@@ -35,9 +35,11 @@ Each line prints its expected output. Paste the output in the receipt.
 > 🟡 **UNATTENDED MODE (operator, 2026-12-11; `decisions.md` D-31).** The operator is on the road and cannot answer.
 > *"all my answers would be - go figure it out."* So: (1) decide and flag, do not ask; (2) no question waits for the
 > operator: where this file or a card says "`needs-todd`, then wait", the lead (or the agent, for its own card)
-> picks the option it recommends, writes the question, the options and the pick as a comment on the card, adds the
-> tag `needs-todd` as a marker "decided without the operator, may be overturned", logs it in `progress.md
-> ## DISCOVERED`, and **continues**; (3) a blocker is cleared by work, not parked; (4) closure is the goal. What
+> picks the option it recommends, writes a comment on the card that starts with
+> `Decided without the operator, may be overturned:` and gives the decision, the options and what changes if it is
+> overturned, adds the tag **`todd-review`** (D-32; not `needs-todd`), logs it in `progress.md ## DISCOVERED`, and
+> **continues**. `needs-todd` is only for a card that **waits** for the operator's answer; never use it for a
+> decision already made. At each reconcile the lead moves a wrong tag: `tag todd-review untag needs-todd`; (3) a blocker is cleared by work, not parked; (4) closure is the goal. What
 > this does **not** permit: a forced push, a commit on `develop`, `develop → test` or `test → main`, a write in
 > another package's files, a secret in any output, or publisher art in the repo. If only one of those would clear
 > a blocker, that card stops and the other lanes go on.

@@ -26,6 +26,9 @@ Card state lives in YouTrack (`youtrack.md`). This file holds the log, the opera
   quote in that session's record: a message typed by the operator on 2026-12-12. With D-31 ("then start the run"),
   the lead takes the go as given and starts the run from this session.
 
+- 2026-12-14, through the STC-48 lead session (a peer message, not typed here): two tags now. `needs-todd` = waits
+  for an answer; `todd-review` = decided without the operator. Recorded as D-32. The lead moved 9 cards.
+
 ## Status matrix
 Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: YouTrack search
 `subtask of: CODEX-53 State: -Open` returns nothing.
