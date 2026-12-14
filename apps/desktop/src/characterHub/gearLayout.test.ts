@@ -23,18 +23,42 @@ function verifiesTheGearTabFillsTheCentreAndLeavesItNothingToScroll() {
   assert(fillsColumn(GEAR_LAYOUT.tabBox), 'the tab box fills the area');
   assertEqual(GEAR_LAYOUT.tabBox.minHeight, 0, 'the tab box shrinks with the window');
   assert(scrolls(GEAR_LAYOUT.tabBox), 'below the least heights of the figure and the list, the tab box scrolls, never the page');
+  assertEqual(GEAR_LAYOUT.tabBox.containerType, 'size', 'the tab box is the size the boxes in it measure against (cqh)');
 }
 
-// CODEX-116: a short window must shrink the figure, not scroll the tab box past it. So every link may shrink, and the
-// money, carried weight and Market row gives up its height (it scrolls in its own box) before the figure is cut.
-function verifiesEveryLinkGrowsAndShrinksSoTheFigureKeepsItsRoom() {
+// CODEX-116: a short window must shrink the figure, not scroll the tab box past it. Every link may shrink. The boxes
+// above the board keep their own height while the tab box has room for them and the board's 22rem, and give it up in
+// order as the tab box gets shorter (each then scrolls in its own box): first the money, carried weight and Market row,
+// then the gear heading and the tools row, which keep a least height so their first line stays in view.
+// Px of a cap at a tab-box height h (px): parse `max(<a>rem, 100cqh - <b>rem)` / `max(0px, 100cqh - <b>rem)`.
+function capAt(value: unknown, h: number): number {
+  const m = /^max\((\d+(?:\.\d+)?)(rem|px), 100cqh - (\d+(?:\.\d+)?)rem\)$/.exec(String(value));
+  assert(m !== null, `a cap reads max(<least>, 100cqh - <n>rem): ${String(value)}`);
+  const least = parseFloat(m![1]!) * (m![2] === 'rem' ? 16 : 1);
+  return Math.max(least, h - parseFloat(m![3]!) * 16);
+}
+function verifiesTheBoxesAboveTheFigureGiveUpTheirHeightInOrder() {
   assert(fillsColumn(GEAR_LAYOUT.link), 'each link between the tab box and the lists is a growing column');
   assertEqual(GEAR_LAYOUT.link.minHeight, 0, 'a link may shrink below its content, so the room left reaches the figure');
   assert(!scrolls(GEAR_LAYOUT.link), 'a link does not scroll');
-  assertEqual(GEAR_LAYOUT.topRow.flex, '0 1 auto', 'money, carried weight and the Market keep their height while there is room, and shrink when there is not');
-  assertEqual(GEAR_LAYOUT.topRow.minHeight, 0, 'that row may shrink to nothing');
-  assert(scrolls(GEAR_LAYOUT.topRow), 'what it cannot show scrolls inside its own box');
-  assertEqual(GEAR_LAYOUT.topRow.flexWrap, 'wrap', 'they sit in one row and wrap when narrow');
+  assertEqual(GEAR_LAYOUT.topRow.flexWrap, 'wrap', 'money, carried weight and the Market sit in one row and wrap when narrow');
+  for (const name of ['topRow', 'head', 'tools'] as const) {
+    const box: CSSProperties = GEAR_LAYOUT[name];
+    assertEqual(box.flex, 'none', `${name}: its own height while there is room`);
+    assert(scrolls(box), `${name}: what it cannot show scrolls inside its own box`);
+  }
+  // A 1280x1200 window leaves the tab box about 860px: the money row may keep 204px, the heading and tools theirs.
+  assert(capAt(GEAR_LAYOUT.topRow.maxHeight, 860) >= 200, 'at a tab box of 860px the money row keeps at least 200px');
+  // A 1024x600 window leaves the tab box about 220px: the money row goes, heading and tools keep one line each.
+  assertEqual(capAt(GEAR_LAYOUT.topRow.maxHeight, 220), 0, 'at a tab box of 220px the money row gives up all its height');
+  for (const name of ['head', 'tools'] as const) {
+    assert(capAt(GEAR_LAYOUT[name].maxHeight, 860) >= 300, `${name}: whole at a tab box of 860px`);
+    const least = capAt(GEAR_LAYOUT[name].maxHeight, 0);
+    assert(least > 0 && least <= 40, `${name}: keeps a first line (at most 40px) in a tiny window (got ${least})`);
+  }
+  // What stays fixed at 220px: the two least lines, the lists' least height and the board's least height fit.
+  const fixed = capAt(GEAR_LAYOUT.head.maxHeight, 220) + capAt(GEAR_LAYOUT.tools.maxHeight, 220) + 16 * (parseFloat(String(GEAR_LAYOUT.lists.minHeight)) + parseFloat(String(GEAR_LAYOUT.board.minHeight)) + 0.5 + 1.1);
+  assert(fixed <= 220, `at a tab box of 220px the least heights add to ${fixed}px, more than the box`);
 }
 
 function verifiesTheFigureTakesTheHeightAndTheListsScrollInTheirOwnBox() {
@@ -80,6 +104,8 @@ function verifiesTheGearScreenRendersTheColumn() {
     assert(html.indexOf('Drop keeps the item') > html.indexOf('data-testid="gear-lists"'), `${tab}: the caption scrolls with the lists`);
   }
   const loadout = render('loadout');
+  assert(/data-testid="gear-head" style="[^"]*overflow-y:auto/.test(loadout) && loadout.indexOf('data-testid="gear-head"') < loadout.indexOf('role="tablist"') && loadout.indexOf('role="tablist"') < loadout.indexOf('role="tabpanel"'), 'loadout: the heading, the tab buttons and the set row sit in their own box, before the tab panel');
+  assert(/data-testid="gear-tools" style="[^"]*overflow-y:auto/.test(loadout) && loadout.indexOf('data-testid="gear-tools"') < loadout.indexOf('data-testid="gear-icons"') && loadout.indexOf('data-testid="gear-filter"') < loadout.indexOf('data-testid="loadout-board"'), 'loadout: the icons and the filter sit in their own box, above the board');
   assert(/data-testid="loadout-board" style="display:flex;flex:1 1 22rem;gap:0.75rem;margin-bottom:0.5rem;max-height:34rem;min-height:[^;]+rem"/.test(loadout), 'loadout: the board takes the height, up to 34rem');
   assert(loadout.indexOf('data-testid="loadout-board"') < loadout.indexOf('data-testid="gear-lists"'), 'loadout: the figure sits above the lists box, not in it, so it stays whole in view');
   assert(loadout.indexOf('data-testid="loadout-list"') > loadout.indexOf('data-testid="gear-lists"'), 'loadout: the wearables list scrolls in the lists box');
@@ -136,7 +162,7 @@ function verifiesTheDotNumbersNeverDropBelowTheirSmallestSize() {
 }
 
 verifiesTheGearTabFillsTheCentreAndLeavesItNothingToScroll();
-verifiesEveryLinkGrowsAndShrinksSoTheFigureKeepsItsRoom();
+verifiesTheBoxesAboveTheFigureGiveUpTheirHeightInOrder();
 verifiesTheFigureTakesTheHeightAndTheListsScrollInTheirOwnBox();
 verifiesTheGearScreenRendersTheColumn();
 verifiesTheSheetGivesTheGearTabTheColumn();

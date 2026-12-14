@@ -704,6 +704,7 @@ export function GearPanels(props: GearPanelsProps) {
 
   return (
     <section aria-label="Gear" className="no-print" style={GEAR_LAYOUT.link}>
+      <div data-testid="gear-head" style={GEAR_LAYOUT.head}>
       <h3 style={{ fontSize: '0.95rem', margin: '0 0 0.25rem' }}>Gear</h3>
       <p style={{ fontSize: '0.85rem', margin: '0 0 0.5rem' }}>
         {props.armorClass !== null ? `AC ${props.armorClass}` : null}
@@ -763,7 +764,9 @@ export function GearPanels(props: GearPanelsProps) {
           </button>
         </div>
       ) : null}
+      </div>
       <div role="tabpanel" id="gear-tabpanel" aria-labelledby={`gear-tab-${props.tab}`} style={{ ...panel, ...GEAR_LAYOUT.link }}>
+        <div data-testid="gear-tools" style={GEAR_LAYOUT.tools}>
         {model.warnings.map((warning) => (
           <p key={copyId(warning.copy)} role="alert" data-testid={`gear-over-${copyId(warning.copy)}`} style={danger}>
             {warning.text}
@@ -780,6 +783,7 @@ export function GearPanels(props: GearPanelsProps) {
             <option value="notEquipped">Not equipped</option>
           </select>
         </label>
+        </div>
         {props.tab === 'loadout' ? <LoadoutBoard slots={loadoutSlots(model)} extra={wornSlotless(model)} figureDrop={figureDrop} /> : null}
         <div data-testid="gear-lists" style={GEAR_LAYOUT.lists}>
         {model.rows.length === 0 ? <p style={quiet}>Nothing held yet.</p> : null}
