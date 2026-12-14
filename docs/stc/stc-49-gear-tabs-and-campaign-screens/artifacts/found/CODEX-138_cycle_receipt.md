@@ -3,8 +3,8 @@
 - **Card ID:** CODEX-138 (found by E6.2, CODEX-73). Relates to CODEX-73.
 - **Status:** complete.
 - **Base:** `origin/tranche-49` at `1957ad91bd`; branch `stc49/CODEX-138`, worktree `.worktrees/stc49-CODEX-138`.
-- **Commits:** `1022c71efc` (unit test, row re-pin, inventory render) and this receipt's commit; landed on `tranche-49`
-  by fetch, rebase, push.
+- **Commits:** `fbe991a420` (unit test, row re-pin, inventory render; `1022c71efc` before the rebase over CODEX-141, the
+  head the green smoke ran at) and `814d941a22` (this receipt); landed on `tranche-49` by fetch, rebase, push.
 - **Build scope:** the one new unit test only (AGENTS.md rule 10), `cargo test --locked --bin codex-desktop --
   every_monster_table_creature_is_offered_or_withheld_by_name` through `scripts/run_tests.sh` (both guests held, so it
   ran here with `CARGO_TARGET_DIR=$HOME/cargo-target/stc49-CODEX-138`, deleted after): `1 passed; 0 failed; 1693
