@@ -28,7 +28,7 @@ Card state lives in YouTrack (`youtrack.md`). This file holds the log, the opera
 Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Check: YouTrack search `subtask of: CODEX-1 State: -Open` returns nothing.
 
 ## Cycle log
-(empty)
+- 2026-12-13, lead: run 1 started, `Workflow` run `wf_c12fafaa-c14` at `tranche-48` `21076091a8`. It holds E0.2, E0.3 (cards for the work STC-47 moved here), E1.1 to E1.10, E3.1, E6.1 to E6.5, the import packets, E2.1 and E2.2. Each card has an independent checker after it. It stops before E4 and E5; the lead starts run 2.
 
 ## DISCOVERED
 (empty; each entry carries its YouTrack ID)
