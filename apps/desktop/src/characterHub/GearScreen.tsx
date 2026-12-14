@@ -23,6 +23,7 @@ import {
   rowActivates,
   insideZoneId,
   filterGearRows,
+  lb,
   gearScreenModel,
   menuKeyStep,
   moveTargets,
@@ -40,7 +41,8 @@ import { GEAR_TABS, gearPlaces, tabKeyStep, tabOfPlace, type GearTab } from './g
 import { LoadoutFigure, LoadoutSlotTable } from './LoadoutFigure';
 import { loadoutSlots, type LoadoutSlot } from './loadoutSlots';
 import { loadoutList, wornSlotless } from './loadoutList';
-import { gearCatalog, isSlotlessWearable, type GearCatalog } from './gearKind';
+import { gearCatalog, gearKind, gearKindLabel, isSlotlessWearable, type GearCatalog, type GearKind } from './gearKind';
+import { nextPackSort, PACK_COLUMNS, packNote, packTable, type PackSort } from './gearPack';
 import { loadEquipmentCatalogWithNotice } from '../equipmentCatalog/equipmentCatalogRuntime';
 import { wearPlan } from './gearMoves';
 import { wearItem } from './gearWear';
@@ -119,7 +121,12 @@ export interface GearPanelsProps {
   onTab: (tab: GearTab) => void;
   /** The data rule for a slotless wearable (`isSlotlessWearable`); without it no slotless row counts as worn. */
   slotlessWearable?: (row: GearRow) => boolean;
+  /** The broad kind of a row (`gearKind`), the Pack table's type column; without it the column reads "—". */
+  kindOf?: (row: GearRow) => GearKind;
 }
+
+/** The Pack table's weight and type cells, fixed widths so the column headers line up over them. */
+const cellWidth: Record<'weight' | 'type', CSSProperties> = { weight: { display: 'inline-block', width: '5rem' }, type: { display: 'inline-block', width: '5.5rem' } };
 
 // The catalog is the same for every character: one load per app run, shared by every gear screen. A failed load is
 // not kept, so the next gear screen tries again.
@@ -521,11 +528,23 @@ export function GearPanels(props: GearPanelsProps) {
 
   // One held row with its buttons on its line (operator 5-a); a container's capacity and Customize read the copy it stands for.
   // `where`: the Loadout list's tag saying where the item is (`decisions.md` D-13).
-  const gearRow = (item: GearTreeItem, at: string, where?: string) => {
+  // `columns`: the Pack table's line, weight and type before the name (`decisions.md` D-13).
+  const kindText = (row: GearRow) => (props.kindOf ? gearKindLabel(props.kindOf(row)) : '—');
+  const gearRow = (item: GearTreeItem, at: string, where?: string, columns = false) => {
     const row = item.row;
     return (
       <div {...dragSource(row)} style={rowStyle}>
         <span>
+          {columns ? (
+            <>
+              <span data-testid="pack-weight" style={{ ...quiet, ...cellWidth.weight }}>
+                {row.weightLabel}
+              </span>
+              <span data-testid="pack-type" style={{ ...quiet, ...cellWidth.type }}>
+                {kindText(row)}
+              </span>
+            </>
+          ) : null}
           {row.label}
           {where !== undefined ? (
             <span data-testid="loadout-where" style={{ ...quiet, border: '1px solid var(--color-border)', borderRadius: '0.6rem', marginLeft: '0.4rem', padding: '0 0.4rem' }}>
@@ -534,7 +553,7 @@ export function GearPanels(props: GearPanelsProps) {
           ) : null}
           {tag(row)}
           <span style={{ ...quiet, marginLeft: '0.5rem' }}>
-            {`${row.weightLabel} · ${row.locationLabel}`}
+            {columns ? row.locationLabel : `${row.weightLabel} · ${row.locationLabel}`}
             {item.capacityLabel ? ` · ${item.capacityLabel}` : ''}
           </span>
           {item.overrideTag ? <OverrideTag flag="ignoreContainerCapacity" /> : null}
@@ -570,9 +589,9 @@ export function GearPanels(props: GearPanelsProps) {
     );
   };
   // A loose row, or a container's light box holding its own row and, indented, its contents (operator 5-b).
-  const gearLine = (item: GearTreeItem, at: string, where?: string) => (
+  const gearLine = (item: GearTreeItem, at: string, where?: string, columns = false) => (
     <div data-testid={`gear-row-${item.row.id}`} {...selectable(item.row, at)}>
-      {gearRow(item, at, where)}
+      {gearRow(item, at, where, columns)}
       {note && note.at === at ? (
         <p role="status" data-testid="gear-row-note" style={{ ...quiet, margin: '0 0 0.25rem 1rem' }}>
           {note.text}
@@ -581,16 +600,16 @@ export function GearPanels(props: GearPanelsProps) {
       {formAt(at)}
     </div>
   );
-  const gearItem = (item: GearTreeItem): ReactNode => {
+  const gearItem = (item: GearTreeItem, columns = false): ReactNode => {
     const at = `row:${item.row.id}`;
-    const line = gearLine(item, at);
+    const line = gearLine(item, at, undefined, columns);
     if (!item.row.isContainer) {
       return <div key={at}>{line}</div>;
     }
     return (
       <div key={at} data-testid={`gear-container-${copyId(item.copy)}`} {...dropZone(insideZoneId(item.copy), at, true)} style={box}>
         {line}
-        <div style={{ paddingLeft: '1rem' }}>{item.children.length === 0 ? <p style={{ ...quiet, margin: '0.2rem 0' }}>Empty</p> : item.children.map(gearItem)}</div>
+        <div style={{ paddingLeft: '1rem' }}>{item.children.length === 0 ? <p style={{ ...quiet, margin: '0.2rem 0' }}>Empty</p> : item.children.map((child) => gearItem(child, columns))}</div>
       </div>
     );
   };
@@ -605,6 +624,10 @@ export function GearPanels(props: GearPanelsProps) {
   const itemOf = new Map(model.tree.flatMap((section) => treeItems(section.items)).map((item) => [item.row, item]));
   const filtered = new Set(filterGearRows(model.rows, filter));
   const wearables = props.tab === 'loadout' ? loadoutList(model, props.slotlessWearable ?? (() => false)).filter((entry) => filtered.has(entry.row)) : [];
+  // Pack (`decisions.md` D-13): carried containers and their contents, sorted inside each container; no worn row.
+  const [packSort, setPackSort] = useState<PackSort | null>(null);
+  const pack = props.tab === 'pack' ? packTable(sections.flatMap((section) => section.items), packSort, kindText) : null;
+  const wornNote = props.tab === 'pack' ? packNote(model) : null;
   const tabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
     const next = tabKeyStep(props.tab, event.key);
     if (next) {
@@ -700,7 +723,43 @@ export function GearPanels(props: GearPanelsProps) {
             })}
           </div>
         ) : null}
-        {(props.tab === 'loadout' ? [] : sections).map((section) => (
+        {pack && wornNote ? (
+          <div data-testid="pack-table">
+            <div data-testid="pack-note" role="note" style={{ ...quiet, margin: '0.4rem 0' }}>
+              <div>{`Worn in slots: ${lb(wornNote.wornSlotLbs)} lb${wornNote.unweighed > 0 ? ` (${wornNote.unweighed} worn item${wornNote.unweighed === 1 ? '' : 's'} with no weight from the engine)` : ''}`}</div>
+              {wornNote.slotless.map((line) => (
+                <div key={line.row.id}>{line.text}</div>
+              ))}
+            </div>
+            <div role="group" aria-label="Sort the Pack table" style={{ display: 'flex', gap: 0, margin: '0.25rem 0' }}>
+              {PACK_COLUMNS.map(({ key, label }) => {
+                const on = packSort?.key === key;
+                const arrow = on ? (packSort.descending ? ' ▼' : ' ▲') : '';
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    data-testid={`pack-sort-${key}`}
+                    aria-label={`Sort by ${label.toLowerCase()}${on ? (packSort.descending ? ', descending' : ', ascending') : ''}`}
+                    aria-pressed={on}
+                    onClick={() => setPackSort(nextPackSort(packSort, key))}
+                    style={{ ...button, ...(key === 'name' ? {} : cellWidth[key]), fontWeight: on ? 700 : 400, textAlign: 'left' }}
+                  >
+                    {`${label}${arrow}`}
+                  </button>
+                );
+              })}
+            </div>
+            {pack.loose.length > 0 ? (
+              <div data-testid="pack-loose">
+                <div style={{ fontSize: '0.8rem', fontWeight: 700, marginTop: '0.4rem' }}>Not packed</div>
+                {pack.loose.map((item) => gearItem(item, true))}
+              </div>
+            ) : null}
+            {pack.containers.length === 0 ? <p style={quiet}>No carried container.</p> : pack.containers.map((item) => gearItem(item, true))}
+          </div>
+        ) : null}
+        {(props.tab === 'stash' ? sections : []).map((section) => (
           <div key={section.id} {...dropZone(section.id, `section:${section.id}`)}>
             <div data-testid={`gear-location-${section.id}`} style={{ fontSize: '0.8rem', fontWeight: 700, marginTop: '0.4rem' }}>
               {section.label}
@@ -708,7 +767,7 @@ export function GearPanels(props: GearPanelsProps) {
               {section.location.kind === 'notCarried' ? <span style={{ ...quiet, fontWeight: 400, marginLeft: '0.4rem' }}>Not counted in carried weight</span> : null}
             </div>
             {formAt(`section:${section.id}`)}
-            {section.items.map(gearItem)}
+            {section.items.map((item) => gearItem(item))}
           </div>
         ))}
         <p style={{ ...quiet, marginTop: '0.5rem' }}>{DROP_SELL_DISCARD_CAPTION}</p>
@@ -869,6 +928,7 @@ export function GearScreen(props: GearScreenProps) {
         model={model}
         tab={tab}
         slotlessWearable={catalog ? (row) => isSlotlessWearable(row, catalog) : undefined}
+        kindOf={catalog ? (row) => gearKind(row.held.itemId, catalog) : undefined}
         onTab={setTab}
         selectedId={selected?.id ?? null}
         onSelect={(row) => setSelectedId(row.id)}

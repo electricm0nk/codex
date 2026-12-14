@@ -57,6 +57,8 @@ export interface GearRow {
   held: PlacedEquipmentCopyDto;
   label: string;
   weightLabel: string;
+  /** The engine's weight of the whole row: the sum of its `perItem` lines; null where `weightLabel` is "—". */
+  weightLbs: number | null;
   locationLabel: string;
   isContainer: boolean;
   /** "x of y lb" for a one-copy container; null otherwise. */
@@ -135,7 +137,7 @@ function holderOf(rows: GearRow[], row: GearRow): CopyKeyDto {
 }
 
 /** A figure as the engine gave it, without invented precision. */
-function lb(value: number): string {
+export function lb(value: number): string {
   return Number.isInteger(value) ? String(value) : String(Number(value.toFixed(2)));
 }
 
@@ -174,8 +176,8 @@ function capacityLabel(load: ContainerLoadDto | undefined): string | null {
  * weighed copy of its item shares one bonus, so saved order is the ordinal order; a stack of bundles reads
  * `<bundles> × <lb> lb`. Else "—".
  */
-function weightLabels(held: PlacedEquipmentCopyDto[], perItem: GearContext['perItem']): Map<PlacedEquipmentCopyDto, string> {
-  const labels = new Map<PlacedEquipmentCopyDto, string>();
+function weightLabels(held: PlacedEquipmentCopyDto[], perItem: GearContext['perItem']): Map<PlacedEquipmentCopyDto, { label: string; lbs: number }> {
+  const labels = new Map<PlacedEquipmentCopyDto, { label: string; lbs: number }>();
   for (const itemId of new Set(held.map((row) => row.itemId))) {
     const weighed = held.filter((row) => row.itemId === itemId && row.activeState !== 'Absent');
     const entries = perItem.filter((entry) => entry.itemId === itemId);
@@ -188,13 +190,14 @@ function weightLabels(held: PlacedEquipmentCopyDto[], perItem: GearContext['perI
     for (const row of weighed) {
       const weights = byRow.get(row) ?? [];
       const one = weights.length > 0 && weights.every((weight) => weight === weights[0]);
+      const lbs = weights.reduce((sum, weight) => sum + weight, 0);
       if (one && weights.length === 1) {
-        labels.set(row, `${lb(weights[0])} lb`);
+        labels.set(row, { label: `${lb(weights[0])} lb`, lbs });
       } else if (one && row.quantity === weights.length) {
-        labels.set(row, `${lb(weights[0])} lb each`);
+        labels.set(row, { label: `${lb(weights[0])} lb each`, lbs });
       } else if (one) {
         // Bundles of pieces (three Arrows (20) = 60 pieces): the engine's weight per bundle, as the print words it.
-        labels.set(row, `${weights.length} × ${lb(weights[0])} lb`);
+        labels.set(row, { label: `${weights.length} × ${lb(weights[0])} lb`, lbs });
       }
     }
   }
@@ -226,7 +229,8 @@ export function gearScreenModel(held: PlacedEquipmentCopyDto[], context: GearCon
     id: copyId(row.copies[0]),
     held: row,
     label: stackLabel(row),
-    weightLabel: weights.get(row) ?? '—',
+    weightLabel: weights.get(row)?.label ?? '—',
+    weightLbs: weights.get(row)?.lbs ?? null,
     locationLabel: locationLabel(row.location),
     isContainer: row.copies.some((copy) => loadOf(copy) !== undefined),
     capacityLabel: row.copies.length === 1 ? capacityLabel(loadOf(row.copies[0])) : null,
