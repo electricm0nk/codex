@@ -38,6 +38,8 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E0.3 (CODEX-88) | complete | `922408732b` | `artifacts/epic_0/E0.3_cycle_receipt.md` (intake CODEX-89 Done; Epic E7 = CODEX-90…100; item 5 -> CODEX-101; `decisions.md` D-23, `needs-todd` on CODEX-88)
 - E3.1 (CODEX-30) | complete | see `git log --grep E3.1` on tranche-48 | `artifacts/epic_3/E3.1_cycle_receipt.md` (32 rows; Dreamscarred gate Q1 `needs-todd` on CODEX-30, pick A)
 
+- E6.1 (CODEX-83) | complete | `883f75bc5b` | `artifacts/epic_6/E6.1_cycle_receipt.md` (270 fields, no active content; three rulings in Operator replies, decided without the operator, `needs-todd` kept)
+
 ## DISCOVERED
 - CODEX-101 (from E0.3): monster, kit and racial-hit-dice classes past the first three (`docs/stc/stc-48-intake.md` item 5); `Feature`, tag `STC-49-intake`, no parent, not on the board.
 
