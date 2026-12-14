@@ -3,7 +3,7 @@ title: STC-49 — workflow instruction
 artifact_type: workflow-instruction
 bundle_id: STC-49
 date: 2026-12-10
-status: authored, not launched
+status: launched 2026-12-13
 ---
 
 # STC-49 — workflow instruction

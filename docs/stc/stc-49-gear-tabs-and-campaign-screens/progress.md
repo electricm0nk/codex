@@ -21,14 +21,22 @@ Card state lives in YouTrack (`youtrack.md`). This file holds the log, the opera
 - 2026-12-13, Todd (now `AGENTS.md` rule 10): no multi-hour run on a trivial change; do not run locally what the pull request check runs; no release check before the pull request; closure is short. This wins over any longer closure step in this package.
 - 2026-12-11, Todd: on the road; a merge conflict at go is solved by the lead, then the run starts; no question
   waits for the operator (`decisions.md` D-31).
-- **Go:** not given yet.
+- 2026-12-13, the lead of this package: the go line above was written by the STC-47 session, which started this run
+  by mistake and stopped it in its first card (no card work committed, no card moved). The lead checked the first
+  quote in that session's record: a message typed by the operator on 2026-12-12. With D-31 ("then start the run"),
+  the lead takes the go as given and starts the run from this session.
 
 ## Status matrix
 Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: YouTrack search
 `subtask of: CODEX-53 State: -Open` returns nothing.
 
 ## Cycle log
-(empty)
+- 2026-12-13: launch. Preflight check 1 holds (`git merge-base --is-ancestor origin/develop HEAD` exits 0 at
+  `2479d2c021`; `develop` = `6a9a084505`); check 4 holds (branch on origin). Run shape: one Workflow for E0.1 and the
+  three lanes; each card's agent moves its own card; the lead does the reconcile of `workflow-instruction.md §2.7`
+  when the lanes end (not after each card: a Workflow script cannot wait for the lead between cards), then starts
+  E6 and E7. `AGENTS.md` rule 10 wins over E6.2's full local check: E6.2 runs the screen tests and only the stages
+  the pull request check does not run.
 
 ## DISCOVERED
 (empty; each entry carries its YouTrack ID)
