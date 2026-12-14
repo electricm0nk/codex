@@ -1,8 +1,11 @@
 //! `read` takes a `.codexpack` (gzip tar) and refuses anything that is not
 //! plain data, each with its own error (technical-requirements R-1, D-16).
 
+mod common;
+
 use codex_pack::{FORM, MAX_IMAGE_BYTES, MAX_PACK_BYTES, ReadError, SHA_LIST, read};
 use flate2::{Compression, write::GzEncoder};
+use lopdf::{Object, dictionary};
 use sha2::{Digest, Sha256};
 use tar::{Builder, EntryType, Header};
 
@@ -271,29 +274,177 @@ fn read_refuses_bytes_that_are_not_a_gzip_tar() {
     ));
 }
 
-/// A few bytes that open like a PDF; what is inside the form is the checker's next pass.
-const FORM_BYTES: &[u8] = b"%PDF-1.7\n%%EOF\n";
-
-#[test]
-fn read_accepts_one_sheet_form_at_its_fixed_path() {
+fn with_form(form: &[u8]) -> Vec<u8> {
     let mut f = good_files();
-    f.push((FORM, FORM_BYTES));
-    let p = read(&pack(&f)).expect("a pack with its sheet form reads");
-    assert_eq!(p.members[FORM], FORM_BYTES);
+    f.push((FORM, form));
+    pack(&f)
+}
+
+/// What the pack is refused for, the form being its only fault.
+fn form_refused(form: Vec<u8>) -> Vec<ReadError> {
+    refused(&with_form(&form))
 }
 
 #[test]
-fn read_refuses_a_pdf_at_any_other_path() {
+fn read_accepts_one_clean_sheet_form_at_its_fixed_path() {
+    let form = common::clean_form();
+    let p = read(&with_form(&form)).expect("a pack with a clean sheet form reads");
+    assert_eq!(p.members[FORM], form);
+    // Packed into compressed object streams, the same form still reads.
+    let packed = common::Form::new(&["Box 1"]).bytes_in_object_streams();
+    read(&with_form(&packed)).expect("a clean form in object streams reads");
+}
+
+#[test]
+fn read_refuses_a_form_holding_a_script_form_script() {
+    // A link whose action runs a script.
+    let mut form = common::Form::new(&["Box 1"]);
+    form.annotate(dictionary! {
+        "Type" => "Annot", "Subtype" => "Link", "Rect" => vec![0.into(), 0.into(), 9.into(), 9.into()],
+        "A" => dictionary! { "S" => "JavaScript", "JS" => Object::string_literal("app.alert(1)") },
+    });
+    let got = form_refused(form.bytes());
+    assert!(
+        matches!(got.as_slice(), [ReadError::FormScript { found }] if found.contains("JS") || found.contains("JavaScript")),
+        "{got:?}"
+    );
+    // The same script hidden in a compressed object stream.
+    let mut form = common::Form::new(&["Box 1"]);
+    form.annotate(dictionary! {
+        "Type" => "Annot", "Subtype" => "Link", "Rect" => vec![0.into(), 0.into(), 9.into(), 9.into()],
+        "A" => dictionary! { "S" => "JavaScript", "JS" => Object::string_literal("app.alert(1)") },
+    });
+    let packed = form.bytes_in_object_streams();
+    assert!(
+        !packed.windows(10).any(|w| w == b"JavaScript"),
+        "the script is compressed, not plain"
+    );
+    let got = form_refused(packed);
+    assert!(
+        matches!(got.as_slice(), [ReadError::FormScript { .. }]),
+        "{got:?}"
+    );
+    // An XFA form carries its scripts in XML.
+    let mut form = common::Form::new(&["Box 1"]);
+    let at = form.acro_form;
+    form.set(at, "XFA", Object::string_literal("<xdp/>"));
+    let got = form_refused(form.bytes());
+    assert!(
+        matches!(got.as_slice(), [ReadError::FormScript { found }] if found.contains("XFA")),
+        "{got:?}"
+    );
+}
+
+#[test]
+fn read_refuses_a_form_holding_a_link_that_leaves_the_file_form_link() {
+    for (action, key) in [("URI", "URI"), ("SubmitForm", "F"), ("GoToR", "F")] {
+        let mut form = common::Form::new(&["Box 1"]);
+        form.annotate(dictionary! {
+            "Type" => "Annot", "Subtype" => "Link", "Rect" => vec![0.into(), 0.into(), 9.into(), 9.into()],
+            "A" => dictionary! { "S" => action, key => Object::string_literal("https://example.invalid/x") },
+        });
+        let got = form_refused(form.bytes());
+        assert!(
+            matches!(got.as_slice(), [ReadError::FormLink { found }] if found.contains(action)),
+            "{action}: {got:?}"
+        );
+    }
+    // A link to a page of the form itself stays in the file and passes.
+    let mut form = common::Form::new(&["Box 1"]);
+    form.annotate(dictionary! {
+        "Type" => "Annot", "Subtype" => "Link", "Rect" => vec![0.into(), 0.into(), 9.into(), 9.into()],
+        "A" => dictionary! { "S" => "Named", "N" => "FirstPage" },
+    });
+    read(&with_form(&form.bytes())).expect("a link inside the form reads");
+}
+
+#[test]
+fn read_refuses_a_form_holding_an_embedded_file_form_embedded_file() {
+    let mut form = common::Form::new(&["Box 1"]);
+    let file = form.doc.add_object(lopdf::Stream::new(
+        dictionary! { "Type" => "EmbeddedFile" },
+        b"MZ".to_vec(),
+    ));
+    let spec = form.doc.add_object(dictionary! {
+        "Type" => "Filespec", "F" => Object::string_literal("a.exe"), "EF" => dictionary! { "F" => file },
+    });
+    let at = form.catalog;
+    form.set(
+        at,
+        "Names",
+        dictionary! { "EmbeddedFiles" => dictionary! { "Names" => vec![Object::string_literal("a.exe"), spec.into()] } },
+    );
+    let got = form_refused(form.bytes());
+    assert!(
+        matches!(got.as_slice(), [ReadError::FormEmbeddedFile { .. }]),
+        "{got:?}"
+    );
+}
+
+#[test]
+fn read_refuses_a_form_holding_a_launch_or_open_action_form_launch() {
+    let mut form = common::Form::new(&["Box 1"]);
+    form.annotate(dictionary! {
+        "Type" => "Annot", "Subtype" => "Link", "Rect" => vec![0.into(), 0.into(), 9.into(), 9.into()],
+        "A" => dictionary! { "S" => "Launch", "Win" => dictionary! { "F" => Object::string_literal("cmd") } },
+    });
+    let got = form_refused(form.bytes());
+    assert!(
+        matches!(got.as_slice(), [ReadError::FormLaunch { found }] if found.contains("Launch")),
+        "{got:?}"
+    );
+    // An action the file runs by itself when it opens.
+    let mut form = common::Form::new(&["Box 1"]);
+    let at = form.catalog;
+    form.set(
+        at,
+        "OpenAction",
+        dictionary! { "S" => "Named", "N" => "Print" },
+    );
+    let got = form_refused(form.bytes());
+    assert!(
+        matches!(got.as_slice(), [ReadError::FormLaunch { found }] if found.contains("OpenAction")),
+        "{got:?}"
+    );
+}
+
+#[test]
+fn read_refuses_a_form_that_is_not_a_pdf_or_cannot_be_read_form_not_pdf() {
+    // Not a PDF by its bytes.
+    let got = form_refused(b"<html>not a form</html>".to_vec());
+    assert!(
+        matches!(got.as_slice(), [ReadError::FormNotPdf { .. }]),
+        "{got:?}"
+    );
+    // It opens like a PDF but holds nothing a reader can open.
+    let got = form_refused(b"%PDF-1.7\n%%EOF\n".to_vec());
+    assert!(
+        matches!(got.as_slice(), [ReadError::FormNotPdf { .. }]),
+        "{got:?}"
+    );
+    // A good form cut short.
+    let whole = common::clean_form();
+    let got = form_refused(whole[..whole.len() / 2].to_vec());
+    assert!(
+        matches!(got.as_slice(), [ReadError::FormNotPdf { .. }]),
+        "{got:?}"
+    );
+}
+
+#[test]
+fn read_refuses_a_second_form_or_a_form_at_another_path_extra_form() {
+    let form = common::clean_form();
     let mut f = good_files();
-    f.push(("form/second.pdf", FORM_BYTES));
-    f.push(("sheet.pdf", FORM_BYTES));
+    f.push((FORM, &form));
+    f.push(("form/second.pdf", &form));
+    f.push(("sheet.pdf", &form));
     assert_eq!(
         refused(&pack(&f)),
         [
-            ReadError::NotData {
+            ReadError::ExtraForm {
                 member: "form/second.pdf".into()
             },
-            ReadError::NotData {
+            ReadError::ExtraForm {
                 member: "sheet.pdf".into()
             }
         ]

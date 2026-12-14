@@ -69,7 +69,7 @@ pack's `MANIFEST.json`. The app prints it; a layout cannot set, move or remove i
 ## The sheet form
 
 Added in rules 1.1. A pack may hold **one** PDF form, its printed sheet, at the fixed member path `form/sheet.pdf`,
-and a **field map** at `form/fields.json`. A PDF at any other path is refused (`ReadError::NotData`,
+and a **field map** at `form/fields.json`. A PDF at any other path is refused as a second form (`ReadError::ExtraForm`,
 [safety.md](safety.md)), so a pack never holds two. The map's schema is `schema/form.schema.json`.
 
 The map names form fields, each by its name in the form, and says what fills each with **exactly one** of:
@@ -83,6 +83,15 @@ The map names form fields, each by its name in the form, and says what fills eac
 The map is data, never code: like a layout, it computes nothing; every value it fills is an engine row or a track
 the engine worked out. A form field the map does not name stays empty for the player to write in. A field mapped to
 two things, or to none, is refused at that field (`LinkError::FormMap`).
+
+The checker reads the form as data and refuses the whole pack, naming the form and the fix, if the form can do
+anything ([safety.md](safety.md)): a script or an XFA form (`ReadError::FormScript`), a link or another action that
+leaves the file (`ReadError::FormLink`), an embedded file (`ReadError::FormEmbeddedFile`), a launch action or an action
+it runs by itself, on open or on a field (`ReadError::FormLaunch`), or if it is not a PDF a reader opens, or is
+encrypted (`ReadError::FormNotPdf`). Every object of the form is looked at, those packed in compressed object
+streams too. A map entry must name a field the form has, by its full name `parent.child`
+(`LinkError::FormNoSuchField`), and a row, track or kind the pack has (`LinkError::FormNoSuchTarget`). A form with no
+map passes: every field stays empty. A map with no form is refused.
 
 **A pack with both a form and a layout:** the form prints (it is the printed sheet), and the layout still draws the
 sheet tab on screen. A pack with a form and no layout prints the form and shows the default sheet on screen.
@@ -142,4 +151,7 @@ Invented, and checked by the test:
 - a field a piece, a place, a page or the file does not have (a `foot` among them);
 - an image that is not a PNG or JPEG member under `images/`;
 - a PDF anywhere but `form/sheet.pdf`;
-- a field map that does not follow `schema/form.schema.json`, at the field that breaks it.
+- a sheet form that holds a script, a link out of the file, an embedded file or a launch or open action, or that is
+  not a PDF a reader opens;
+- a field map that does not follow `schema/form.schema.json`, at the field that breaks it;
+- a field map entry naming a field the form does not have, or a row, track or kind the pack does not have.

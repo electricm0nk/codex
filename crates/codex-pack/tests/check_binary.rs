@@ -2,6 +2,8 @@
 //! any error. A source folder is built into a pack first, the way a pack repo's build does.
 //! The packs here are the invented example (docs/packs/example) and copies of it.
 
+mod common;
+
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
@@ -183,8 +185,8 @@ fn check_binary_passes_the_example_of_rules_1_0_under_newer_rules() {
 fn check_binary_passes_the_example_with_a_sheet_form_and_its_field_map() {
     let dir = example_copy("with-form");
     std::fs::create_dir_all(dir.join("form")).unwrap();
-    // Built here, not a file of the repo: a form's own checks are the checker's next pass.
-    std::fs::write(dir.join(codex_pack::FORM), b"%PDF-1.7\n%%EOF\n").unwrap();
+    // Built here, not a file of the repo.
+    std::fs::write(dir.join(codex_pack::FORM), common::clean_form()).unwrap();
     let map = serde_json::json!({ "fields": {
         "Box 1": { "row": "Grit" },
         "Box 2": { "track": { "kind": "track", "name": "Oil" } },
@@ -194,4 +196,27 @@ fn check_binary_passes_the_example_with_a_sheet_form_and_its_field_map() {
     let out = run(&dir);
     let stdout = String::from_utf8_lossy(&out.stdout);
     assert!(out.status.success(), "exit {:?}\n{stdout}", out.status);
+}
+
+#[test]
+fn check_binary_refuses_the_whole_pack_for_a_form_with_a_script_naming_the_form_and_a_fix() {
+    let dir = example_copy("with-unsafe-form");
+    std::fs::create_dir_all(dir.join("form")).unwrap();
+    let mut form = common::Form::new(&["Box 1"]);
+    let at = form.catalog;
+    form.set(
+        at,
+        "OpenAction",
+        lopdf::dictionary! { "S" => "JavaScript", "JS" => lopdf::Object::string_literal("app.alert(1)") },
+    );
+    std::fs::write(dir.join(codex_pack::FORM), form.bytes()).unwrap();
+    let out = run(&dir);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(!out.status.success(), "{stdout}");
+    let lines: Vec<&str> = stdout
+        .lines()
+        .filter(|l| l.starts_with("form/sheet.pdf::: "))
+        .collect();
+    assert_eq!(lines.len(), 2, "a script and an open action: {stdout}");
+    assert!(lines.iter().all(|l| l.contains(". Fix: ")), "{stdout}");
 }

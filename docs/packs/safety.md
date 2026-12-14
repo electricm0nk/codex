@@ -33,7 +33,13 @@ between them.
 | It is a gzip tar (`<pack_id>-<version>.codexpack`) | `ReadError::NotGzipTar` |
 | Every member path stays inside the pack: no leading `/`, no `..`, no `\` and no drive letter | `ReadError::UnsafePath` |
 | No member is a link (symbolic or hard) | `ReadError::Link` |
-| Every member is JSON (`.json`), PNG (`.png`), JPEG (`.jpg`, `.jpeg`), the SHA list or the one sheet form `form/sheet.pdf` (rules 1.1, [sheet-layout.md](sheet-layout.md)); nothing else, no script, no program, and no PDF at any other path, so a pack holds at most one form | `ReadError::NotData` |
+| Every member is JSON (`.json`), PNG (`.png`), JPEG (`.jpg`, `.jpeg`), the SHA list or the one sheet form `form/sheet.pdf` (rules 1.1, [sheet-layout.md](sheet-layout.md)); nothing else, no script, no program | `ReadError::NotData` |
+| A pack holds at most one sheet form, at `form/sheet.pdf`: a PDF (`.pdf`) at any other path is a second form | `ReadError::ExtraForm` |
+| The sheet form is a PDF by its bytes (it starts with `%PDF-`), a PDF reader opens it, and it is not encrypted | `ReadError::FormNotPdf` |
+| The sheet form holds no script: no `/JS` or `/JavaScript` key, no `JavaScript` or `RichMediaExecute` action, no XFA form (`/XFA`), no PostScript object (`/Subtype /PS`) | `ReadError::FormScript` |
+| The sheet form holds no link or other action that leaves the file or plays media: no `/URI` key, no `URI`, `GoToR`, `GoToE`, `GoToDp`, `SubmitForm`, `ImportData`, `Thread`, `Sound`, `Movie`, `Rendition` or `GoTo3DView` action, no file specification (`/Type /Filespec`) without its file inside. A link to a place in the form itself (`GoTo`, `Named`) passes | `ReadError::FormLink` |
+| The sheet form holds no embedded file or media: no `/EmbeddedFiles` or `/EF` key, no `/Type /EmbeddedFile`, no `FileAttachment`, `RichMedia`, `3D`, `Sound`, `Movie` or `Screen` annotation | `ReadError::FormEmbeddedFile` |
+| The sheet form holds no launch action and no action it runs by itself: no `Launch` action, no `/OpenAction` (on open) and no `/AA` (on a page, a field or the file) | `ReadError::FormLaunch` |
 | No member is in the pack twice | `ReadError::DuplicateMember` |
 | One image is at most 5 MB | `ReadError::ImageTooLarge` |
 | An image's bytes are the type its name says | `ReadError::ImageBytesNotItsType` |
@@ -62,6 +68,8 @@ between them.
 | An image the layout names is a member of the pack | `LinkError::NoSuchImage` |
 | The layout follows [schema/layout.schema.json](schema/layout.schema.json) ([sheet-layout.md](sheet-layout.md)), among its rules that a `track` piece's pointer names a record of kind `track` | `LinkError::Layout` |
 | The sheet form's field map `form/fields.json` follows [schema/form.schema.json](schema/form.schema.json) ([sheet-layout.md](sheet-layout.md)): each form field maps to exactly one engine row, track or list of kinds | `LinkError::FormMap` |
+| Every field the map names is a field of the sheet form, by its full name (`parent.child`); a map with no form names fields of nothing and is refused. A form field the map does not name passes and stays empty | `LinkError::FormNoSuchField` |
+| Every target of the map is in the pack: a `row` is an engine row id (an ability, a derived value that computes a number, `<track>.current` or `.max`, `<container>.slots` or `.used`), a `track` names a track record, each of `kinds` has records | `LinkError::FormNoSuchTarget` |
 | No value is a whole web address (`http:`, `https:`, `www.`, `mailto:`, `data:` and the like, with no space in it): the app follows no link. A value with a space in it is printed words, even one that opens with a scheme word and a colon (`Data: a printed sentence.`) | `LinkError::Url` |
 | No value is a whole file path (`/…`, `~/…`, `./…`, `../…`, `C:\…`): a pack names only its own members | `LinkError::FilePath` |
 | Every formula follows the grammar of [formulas.md](formulas.md): no operator with nothing after it, no unclosed bracket, no two values with no operator, `ceil`, `floor` and `round` take one argument and `min` and `max` two or more, a die only as a whole top-level term (never in a product, a bracket or a function), at most one comparison, and exactly one in an effect's `when` | `LinkError::Formula` |

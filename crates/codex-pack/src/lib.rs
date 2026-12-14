@@ -37,20 +37,67 @@ pub struct Pack {
 /// Why `read` refused a pack. Every error found is reported, not only the first.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ReadError {
-    PackTooLarge { bytes: u64 },
+    PackTooLarge {
+        bytes: u64,
+    },
     UnpackedTooLarge,
     NotGzipTar(String),
-    UnsafePath { member: String },
-    Link { member: String },
-    NotData { member: String },
-    DuplicateMember { member: String },
-    ImageTooLarge { member: String, bytes: u64 },
-    ImageBytesNotItsType { member: String },
+    UnsafePath {
+        member: String,
+    },
+    Link {
+        member: String,
+    },
+    NotData {
+        member: String,
+    },
+    DuplicateMember {
+        member: String,
+    },
+    ImageTooLarge {
+        member: String,
+        bytes: u64,
+    },
+    ImageBytesNotItsType {
+        member: String,
+    },
     ShaListMissing,
-    ShaListMalformed { line: usize },
-    ShaNotListed { member: String },
-    ShaListedButAbsent { member: String },
-    ShaMismatch { member: String },
+    ShaListMalformed {
+        line: usize,
+    },
+    ShaNotListed {
+        member: String,
+    },
+    ShaListedButAbsent {
+        member: String,
+    },
+    ShaMismatch {
+        member: String,
+    },
+    /// The sheet form holds a script (JavaScript, an XFA form, a PostScript object); `found` is the first place.
+    FormScript {
+        found: String,
+    },
+    /// The sheet form holds a link or another action that leaves the file or plays media.
+    FormLink {
+        found: String,
+    },
+    /// The sheet form holds an embedded file (or embedded media, 3D or rich media).
+    FormEmbeddedFile {
+        found: String,
+    },
+    /// The sheet form holds a launch action or an action it runs by itself (on open, on a page, on a field).
+    FormLaunch {
+        found: String,
+    },
+    /// The sheet form is not a PDF by its bytes, or a PDF reader cannot open it (it is encrypted, among others).
+    FormNotPdf {
+        reason: String,
+    },
+    /// A PDF member that is not the one sheet form at `FORM`.
+    ExtraForm {
+        member: String,
+    },
 }
 
 impl std::fmt::Display for ReadError {
@@ -114,6 +161,30 @@ impl std::fmt::Display for ReadError {
                 f,
                 "{member}::: its SHA does not match the list. Fix: write {SHA_LIST} again after the last change."
             ),
+            Self::FormScript { found } => write!(
+                f,
+                "{FORM}::: the sheet form holds a script ({found}). Fix: save the form with no script and no XFA; a pack is data only."
+            ),
+            Self::FormLink { found } => write!(
+                f,
+                "{FORM}::: the sheet form holds a link or an action that leaves the file ({found}). Fix: remove it; the app follows no link."
+            ),
+            Self::FormEmbeddedFile { found } => write!(
+                f,
+                "{FORM}::: the sheet form holds an embedded file or media ({found}). Fix: remove it; a pack is data only."
+            ),
+            Self::FormLaunch { found } => write!(
+                f,
+                "{FORM}::: the sheet form holds a launch action or an action it runs by itself ({found}). Fix: remove the action."
+            ),
+            Self::FormNotPdf { reason } => write!(
+                f,
+                "{FORM}::: the sheet form cannot be read as a PDF ({reason}). Fix: save it again as a plain, unencrypted PDF form."
+            ),
+            Self::ExtraForm { member } => write!(
+                f,
+                "{member}::: a pack holds one sheet form, at {FORM}. Fix: keep one form, at {FORM}; remove this one."
+            ),
         }
     }
 }
@@ -164,6 +235,14 @@ pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
             errors.push(ReadError::UnsafePath { member });
             continue;
         }
+        if (kind.is_file() || kind == EntryType::Continuous)
+            && member != FORM
+            && extension(&member) == "pdf"
+        {
+            refused.push(member.clone());
+            errors.push(ReadError::ExtraForm { member });
+            continue;
+        }
         if !(kind.is_file() || kind == EntryType::Continuous) || !is_data_name(&member) {
             refused.push(member.clone());
             errors.push(ReadError::NotData { member });
@@ -196,6 +275,10 @@ pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
         }
     }
 
+    if let Some(form) = members.get(FORM) {
+        check_form(form, &mut errors);
+    }
+
     match members.remove(SHA_LIST) {
         None => errors.push(ReadError::ShaListMissing),
         Some(list) => check_sha_list(&list, &members, &refused, &mut errors),
@@ -206,6 +289,185 @@ pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
     } else {
         Err(errors)
     }
+}
+
+/// Action types (`/S`) that run a script.
+const SCRIPT_ACTIONS: &[&[u8]] = &[b"JavaScript", b"RichMediaExecute"];
+/// Action types that reach outside the file or play media. An action that stays in the
+/// file (`GoTo`, `Named`, `Hide`, `ResetForm`, `SetOCGState`, `Trans`) passes.
+const LEAVING_ACTIONS: &[&[u8]] = &[
+    b"URI",
+    b"GoToR",
+    b"GoToE",
+    b"GoToDp",
+    b"SubmitForm",
+    b"ImportData",
+    b"Thread",
+    b"Sound",
+    b"Movie",
+    b"Rendition",
+    b"GoTo3DView",
+];
+
+/// Reads the sheet form as data and refuses it if it can do anything: rules 1 to 5 of the
+/// form (docs/packs/safety.md). Every dictionary of every object is looked at, the
+/// trailer and the objects packed in object streams included; a name is matched after its
+/// `#xx` escapes are decoded. One error per rule, naming the first place it was found.
+fn check_form(data: &[u8], errors: &mut Vec<ReadError>) {
+    if !data.starts_with(b"%PDF-") {
+        errors.push(ReadError::FormNotPdf {
+            reason: "its bytes do not start with %PDF-".into(),
+        });
+        return;
+    }
+    let doc = match lopdf::Document::load_mem(data) {
+        Ok(doc) => doc,
+        Err(e) => {
+            errors.push(ReadError::FormNotPdf {
+                reason: format!("a PDF reader cannot open it: {e}"),
+            });
+            return;
+        }
+    };
+    if doc.was_encrypted() || doc.is_encrypted() {
+        errors.push(ReadError::FormNotPdf {
+            reason: "it is encrypted".into(),
+        });
+        return;
+    }
+
+    // [script, link, embedded file, launch]: the first place each was found.
+    let mut first: [Option<String>; 4] = Default::default();
+    let mut note = |rule: usize, what: String, at: lopdf::ObjectId| {
+        first[rule].get_or_insert_with(|| match at {
+            (0, _) => format!("{what} in the trailer"),
+            (n, g) => format!("{what} in object {n} {g}"),
+        });
+    };
+    let mut stack: Vec<(lopdf::ObjectId, &lopdf::Object)> =
+        doc.objects.iter().map(|(id, o)| (*id, o)).collect();
+    let trailer = lopdf::Object::Dictionary(doc.trailer.clone());
+    stack.push(((0, 0), &trailer));
+    while let Some((at, object)) = stack.pop() {
+        let dict = match object {
+            lopdf::Object::Dictionary(d) => d,
+            lopdf::Object::Stream(s) => &s.dict,
+            lopdf::Object::Array(items) => {
+                stack.extend(items.iter().map(|o| (at, o)));
+                continue;
+            }
+            _ => continue,
+        };
+        let name = |key: &[u8]| dict.get(key).and_then(lopdf::Object::as_name).ok();
+        for (key, value) in dict.iter() {
+            let what = || format!("/{}", String::from_utf8_lossy(key));
+            match key.as_slice() {
+                b"JS" | b"JavaScript" | b"XFA" => note(0, what(), at),
+                b"URI" => note(1, what(), at),
+                b"EmbeddedFiles" | b"EF" => note(2, what(), at),
+                b"OpenAction" | b"AA" => note(3, what(), at),
+                _ => {}
+            }
+            stack.push((at, value));
+        }
+        if let Some(action) = name(b"S") {
+            let what = format!("/S /{}", String::from_utf8_lossy(action));
+            if SCRIPT_ACTIONS.contains(&action) {
+                note(0, what, at);
+            } else if LEAVING_ACTIONS.contains(&action) {
+                note(1, what, at);
+            } else if action == b"Launch" {
+                note(3, what, at);
+            }
+        }
+        match name(b"Type") {
+            Some(b"EmbeddedFile") => note(2, "/Type /EmbeddedFile".into(), at),
+            // A file specification with no embedded file names a file outside the form.
+            Some(b"Filespec") if !dict.has(b"EF") => note(1, "/Type /Filespec".into(), at),
+            _ => {}
+        }
+        match name(b"Subtype") {
+            Some(b"PS") => note(0, "/Subtype /PS".into(), at),
+            Some(
+                kind @ (b"FileAttachment" | b"RichMedia" | b"3D" | b"Sound" | b"Movie" | b"Screen"),
+            ) => note(
+                2,
+                format!("/Subtype /{}", String::from_utf8_lossy(kind)),
+                at,
+            ),
+            _ => {}
+        }
+    }
+    let [script, link, embedded, launch] = first;
+    errors.extend(script.map(|found| ReadError::FormScript { found }));
+    errors.extend(link.map(|found| ReadError::FormLink { found }));
+    errors.extend(embedded.map(|found| ReadError::FormEmbeddedFile { found }));
+    errors.extend(launch.map(|found| ReadError::FormLaunch { found }));
+}
+
+/// The full names (`parent.child`) of the sheet form's fields that hold a value: the
+/// names a field map may use. A form a PDF reader cannot open has none.
+pub fn form_field_names(form: &[u8]) -> std::collections::BTreeSet<String> {
+    let mut names = std::collections::BTreeSet::new();
+    let Ok(doc) = lopdf::Document::load_mem(form) else {
+        return names;
+    };
+    let deref = |o: &lopdf::Object| -> Option<lopdf::Object> {
+        doc.dereference(o).ok().map(|(_, o)| o.clone())
+    };
+    let fields = doc
+        .catalog()
+        .ok()
+        .and_then(|c| c.get(b"AcroForm").ok())
+        .and_then(deref)
+        .and_then(|a| a.as_dict().ok()?.get(b"Fields").ok().and_then(deref))
+        .and_then(|f| f.as_array().ok().cloned())
+        .unwrap_or_default();
+    // (field, its parent's full name); `seen` stops a field tree that loops.
+    let mut stack: Vec<(lopdf::Object, String)> =
+        fields.into_iter().map(|f| (f, String::new())).collect();
+    let mut seen = std::collections::BTreeSet::new();
+    while let Some((field, parent)) = stack.pop() {
+        if let Ok(id) = field.as_reference()
+            && !seen.insert(id)
+        {
+            continue;
+        }
+        let Some(dict) = deref(&field).and_then(|f| f.as_dict().ok().cloned()) else {
+            continue;
+        };
+        let part = dict
+            .get(b"T")
+            .ok()
+            .and_then(|t| lopdf::decode_text_string(t).ok());
+        let full = match (part, parent.is_empty()) {
+            (Some(p), true) => p,
+            (Some(p), false) => format!("{parent}.{p}"),
+            (None, _) => parent,
+        };
+        // Kids with a name of their own are fields; kids without one are its widgets.
+        let kids: Vec<lopdf::Object> = dict
+            .get(b"Kids")
+            .ok()
+            .and_then(deref)
+            .and_then(|k| k.as_array().ok().cloned())
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|k| {
+                deref(k)
+                    .and_then(|k| k.as_dict().ok().map(|d| d.has(b"T")))
+                    .unwrap_or(false)
+            })
+            .collect();
+        if kids.is_empty() {
+            if !full.is_empty() {
+                names.insert(full);
+            }
+        } else {
+            stack.extend(kids.into_iter().map(|k| (k, full.clone())));
+        }
+    }
+    names
 }
 
 fn check_sha_list(
@@ -700,6 +962,10 @@ pub enum LinkError {
     Layout { field: String, message: String },
     /// A break of `form.schema.json` in the form's field map (a field mapped to two things, among others).
     FormMap { field: String, message: String },
+    /// A field map entry naming a field the sheet form does not have (or a map with no form).
+    FormNoSuchField { field: String },
+    /// A field map entry naming an engine row, a track or a kind the pack does not have.
+    FormNoSuchTarget { field: String, target: String },
     /// A whole string that is a web address: the app would follow it.
     Url {
         member: String,
@@ -809,6 +1075,14 @@ impl std::fmt::Display for LinkError {
             Self::FormMap { field, message } => write!(
                 f,
                 "{FORM_MAP}::{field}: {message}. Fix: follow docs/packs/schema/{FORM_SCHEMA}."
+            ),
+            Self::FormNoSuchField { field } => write!(
+                f,
+                "{FORM_MAP}::{field}: the sheet form {FORM} has no field of this name. Fix: name a field of the form by its full name (parent.child), or add the form."
+            ),
+            Self::FormNoSuchTarget { field, target } => write!(
+                f,
+                "{FORM_MAP}::{field}: the pack has no {target}. Fix: name an engine row (an ability, a derived value, <track>.current or .max, <container>.slots or .used), a track or a kind with records."
             ),
             Self::Url {
                 member,
@@ -960,6 +1234,39 @@ impl<'a> Index<'a> {
             .iter()
             .find(|r| str_of(r, "name").is_some_and(|n| under(n) == written))
             .copied()
+    }
+
+    /// The ids of the engine rows the pack gives (formula-sheet `pack_rows`): each ability;
+    /// each derived value that computes a number; `<track>.current` and `<track>.max`;
+    /// `<container>.slots` and `<container>.used`.
+    fn row_ids(&self) -> std::collections::BTreeSet<String> {
+        let names = |kind: &str| {
+            self.kinds
+                .get(kind)
+                .into_iter()
+                .flatten()
+                .filter_map(|r| str_of(r, "name"))
+                .collect::<Vec<_>>()
+        };
+        let numbers = self
+            .kinds
+            .get("derived_value")
+            .into_iter()
+            .flatten()
+            .filter(|r| {
+                r.get("text_only") != Some(&serde_json::Value::Bool(true))
+                    && (r.get("formula").is_some() || r.get("by_choice").is_some())
+            });
+        let mut ids: std::collections::BTreeSet<String> =
+            names("ability").into_iter().map(String::from).collect();
+        ids.extend(numbers.filter_map(|r| str_of(r, "name")).map(String::from));
+        for t in names("track") {
+            ids.extend([format!("{t}.current"), format!("{t}.max")]);
+        }
+        for c in names("slot_container") {
+            ids.extend([format!("{c}.slots"), format!("{c}.used")]);
+        }
+        ids
     }
 
     /// formulas.md "Names": an ability (name or abbreviation), a derived value, a
@@ -1601,9 +1908,53 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
                         message: e.to_string(),
                     });
                 }
+                let form_fields = pack
+                    .members
+                    .get(FORM)
+                    .map(|f| form_field_names(f))
+                    .unwrap_or_default();
+                let rows = index.row_ids();
+                let entries = form_map.get("fields").and_then(|f| f.as_object());
+                for (name, target) in entries.into_iter().flatten() {
+                    let at = |rest: &[&str]| {
+                        let mut segs = vec!["fields".to_string(), name.clone()];
+                        segs.extend(rest.iter().map(|s| s.to_string()));
+                        pointer_text(&segs)
+                    };
+                    if !form_fields.contains(name) {
+                        errors.push(LinkError::FormNoSuchField { field: at(&[]) });
+                    }
+                    let mut missing = |field: String, target: String| {
+                        errors.push(LinkError::FormNoSuchTarget { field, target })
+                    };
+                    if let Some(row) = target.get("row").and_then(|r| r.as_str())
+                        && !rows.contains(row)
+                        && !is_url(row)
+                        && !is_file_path(row)
+                    {
+                        missing(at(&["row"]), format!("row {row}"));
+                    }
+                    if let Some(track) = target.get("track").and_then(|t| str_of(t, "name"))
+                        && !index.records.contains_key(&("track", track))
+                    {
+                        missing(at(&["track"]), format!("track {track}"));
+                    }
+                    let kinds = target.get("kinds").and_then(|k| k.as_array());
+                    for (i, kind) in kinds.into_iter().flatten().enumerate() {
+                        if let Some(kind) = kind.as_str()
+                            && !index.kinds.contains_key(kind)
+                        {
+                            missing(at(&["kinds", &i.to_string()]), format!("kind {kind}"));
+                        }
+                    }
+                }
                 let mut all = Vec::new();
                 nodes(&form_map, &mut Vec::new(), &mut all);
                 for (segs, value) in &all {
+                    // A track target that names nothing is FormNoSuchTarget above, not a second error.
+                    if matches!(segs.as_slice(), [f, _, t] if f == "fields" && t == "track") {
+                        continue;
+                    }
                     check_node(
                         &index,
                         FORM_MAP,

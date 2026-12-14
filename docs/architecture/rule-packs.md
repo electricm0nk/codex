@@ -46,8 +46,11 @@ of this repo (`crates/codex-pack/Cargo.toml`). The desktop links it by path (`ap
   finds: a file over `MAX_PACK_BYTES` (50 MiB), an unpacked tar over the same limit, a member that is a link, an
   unsafe path, a member that is not JSON, PNG, JPEG or the SHA list, a duplicate member, an image over
   `MAX_IMAGE_BYTES` (5 MiB) or whose bytes are not its type, and every break of the `SHA256SUMS` list (missing,
-  malformed, a member not listed, a listed member absent, a hash that does not match). A passing file is a `Pack`:
-  every member by its path.
+  malformed, a member not listed, a listed member absent, a hash that does not match). A PDF anywhere but
+  `form/sheet.pdf` is `ExtraForm`. The sheet form itself is read as data with `lopdf` (`check_form`): every
+  object, object streams opened, is looked at, and a script, a link or action out of the file, an embedded file, a
+  launch or self-run action, or bytes that are not an openable, unencrypted PDF each refuse the pack. A passing file
+  is a `Pack`: every member by its path.
 - **`check`** returns a `Report` whose `lines` hold every error of three checks, not the first, each
   `<member>:<record>:<field>: <what is wrong>. Fix: <how>`:
   - `check_manifest`: `MANIFEST.json` against `docs/packs/schema/manifest.schema.json`; a blank maker or licence
@@ -58,7 +61,8 @@ of this repo (`crates/codex-pack/Cargo.toml`). The desktop links it by path (`ap
     the manifest's `kinds` counts must match; all records together stay under `MAX_RECORDS` (20,000).
   - `check_links`: every `{kind, name}` pointer resolves, every `{kind}` set names a kind with records, every name
     a formula reads exists, effect targets, build-step choices, an item's slot, the sheet form's field map (its
-    schema and pointers) and the layout (its schema, pointers, image and kinds) resolve, and no string is a web
+    schema, pointers, that each field it names is a field of the form by its full name, from `form_field_names`,
+    and that each row, track and kind it names is in the pack) and the layout (its schema, pointers, image and kinds) resolve, and no string is a web
     address or a file path. `parse_formula` recognises the
     grammar of `docs/packs/formulas.md` and computes nothing.
 - **The schemas are embedded at build time.** `crates/codex-pack/build.rs` writes every `*.schema.json` under

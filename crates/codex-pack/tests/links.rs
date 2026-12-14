@@ -5,9 +5,11 @@
 //! its schema and its pointers, image and kinds exist; no string is a web address or a
 //! file path. Every pack here is invented.
 
+mod common;
+
 use std::collections::BTreeMap;
 
-use codex_pack::{FORM_MAP, LAYOUT, LinkError, MANIFEST, Pack, check_links};
+use codex_pack::{FORM, FORM_MAP, LAYOUT, LinkError, MANIFEST, Pack, check_links};
 use serde_json::{Value, json};
 
 /// A pack whose every link resolves: each test breaks one.
@@ -114,6 +116,7 @@ fn pack(files: &BTreeMap<&'static str, Value>) -> Pack {
         })
         .collect();
     members.insert("images/crest.png".into(), b"\x89PNG\r\n\x1a\n".to_vec());
+    members.insert(FORM.into(), common::clean_form());
     Pack { members }
 }
 
@@ -473,4 +476,99 @@ fn links_a_web_address_in_the_form_field_map_is_refused() {
             if member == FORM_MAP && field == "fields/Box 1/row")),
         "{got:?}"
     );
+}
+
+#[test]
+fn links_a_map_naming_a_field_the_form_does_not_have_is_refused_form_no_such_field() {
+    let mut files = good();
+    files.get_mut(FORM_MAP).unwrap()["fields"]["Box 9"] = json!({ "row": "Grit" });
+    let got = errors(&files);
+    assert!(
+        matches!(got.as_slice(), [LinkError::FormNoSuchField { field }] if field == "fields/Box 9"),
+        "{got:?}"
+    );
+    assert!(
+        lines(&got)[0].starts_with("form/fields.json::fields/Box 9: "),
+        "{:?}",
+        lines(&got)
+    );
+    // A child field is named by its full name: `Name` alone is no field of the form.
+    let mut files = good();
+    files.get_mut(FORM_MAP).unwrap()["fields"]["Name"] = json!({ "row": "Grit" });
+    let got = errors(&files);
+    assert!(
+        matches!(got.as_slice(), [LinkError::FormNoSuchField { field }] if field == "fields/Name"),
+        "{got:?}"
+    );
+    // A map with no form names fields of nothing: each is refused.
+    let mut p = pack(&good());
+    p.members.remove(FORM);
+    let got = check_links(&p).expect_err("a map without its form");
+    assert_eq!(got.len(), 3, "{got:?}");
+    assert!(
+        got.iter()
+            .all(|e| matches!(e, LinkError::FormNoSuchField { .. })),
+        "{got:?}"
+    );
+}
+
+#[test]
+fn links_a_form_field_named_by_its_full_name_passes_and_an_unmapped_field_stays_free() {
+    let mut files = good();
+    files.get_mut(FORM_MAP).unwrap()["fields"]["Sheet.Name"] = json!({ "row": "Stamina" });
+    assert_eq!(check_links(&pack(&files)), Ok(()));
+    // The good map leaves `Sheet.Name` unnamed: the player writes in it.
+    assert_eq!(check_links(&pack(&good())), Ok(()));
+}
+
+#[test]
+fn links_a_map_naming_a_row_track_or_kind_the_pack_does_not_have_is_refused_form_no_such_target() {
+    let mut files = good();
+    let map = &mut files.get_mut(FORM_MAP).unwrap()["fields"];
+    map["Box 1"] = json!({ "row": "Grat" });
+    map["Box 2"] = json!({ "track": { "kind": "track", "name": "Ink" } });
+    map["Box 3"] = json!({ "kinds": ["item", "spell"] });
+    let got = errors(&files);
+    let targets: Vec<(&str, &str)> = got
+        .iter()
+        .filter_map(|e| match e {
+            LinkError::FormNoSuchTarget { field, target } => {
+                Some((field.as_str(), target.as_str()))
+            }
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        targets,
+        [
+            ("fields/Box 1/row", "row Grat"),
+            ("fields/Box 2/track", "track Ink"),
+            ("fields/Box 3/kinds/1", "kind spell")
+        ],
+        "{got:?}"
+    );
+    assert_eq!(got.len(), 3, "one error per bad target, not two: {got:?}");
+    // A track is a row by its two sides and a slot container by its slots and use; the track
+    // itself and an item are no rows.
+    for row in [
+        "Oil.current",
+        "Oil.max",
+        "Pack Frame.slots",
+        "Pack Frame.used",
+        "Wits",
+        "Reach",
+    ] {
+        let mut files = good();
+        files.get_mut(FORM_MAP).unwrap()["fields"]["Box 1"] = json!({ "row": row });
+        assert_eq!(check_links(&pack(&files)), Ok(()), "{row}");
+    }
+    for row in ["Oil", "Pack Frame", "Lantern"] {
+        let mut files = good();
+        files.get_mut(FORM_MAP).unwrap()["fields"]["Box 1"] = json!({ "row": row });
+        let got = errors(&files);
+        assert!(
+            matches!(got.as_slice(), [LinkError::FormNoSuchTarget { .. }]),
+            "{row}: {got:?}"
+        );
+    }
 }
