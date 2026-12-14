@@ -74,6 +74,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E6.6 (CODEX-132) attempt 2 | complete | receipt only | `artifacts/epic_6/E6.6_cycle_receipt.md` §6 pastes the clippy end, every `Running`/`test result` line (116 passed 0 failed), packs-full PASS, the unittest and inventory output, re-run at `b82b5f90e0`; YouTrack row gains the comment count (4); the E6.5 receipt's row gains its count (1)
 - E7.2 (CODEX-91) | partial (72 of 140 closed, `LEFT48 R2` 140 -> 68, `LEFT48 R6` 1 -> 0; count 321 -> 248; weights settled from held `.MOD` WT and eqmod WEIGHTDIV, 150 records; psion known-power line tried and reverted; left: special abilities 53, carried weight 7, gear weight 3, class-granted feats 3, class spells 2; `todd-review` on CODEX-91) | rebased SHA in `git log --grep 'E7.2: an item weighs'` | `artifacts/epic_7/E7.2_cycle_receipt.md`
 - E6.7 (CODEX-133) | partial (remainder 1: `verify.sh --only desktop` red only on CODEX-125, the starter JSON drift, pre-existing, owner E7.3; packs:: 43 passed 0 failed; six named tests unchanged; four-check clean; `todd-review`: a one-box group above 1 warns) | rebased SHA in `git log --grep 'E6.7: print fills one widget'` | `artifacts/epic_6/E6.7_cycle_receipt.md`
+- 2026-12-14 CODEX-125: found card, the drow ranger starter JSON rewritten from the converter (one line: fighter bonus Weapon Focus longsword -> Scimitar, the file's own pick); `character_hub::starter_seed_tests` 27 passed. Receipt `artifacts/found/CODEX-125_cycle_receipt.md`.
 
 ## DISCOVERED
 - CODEX-101 (from E0.3): monster, kit and racial-hit-dice classes past the first three (`docs/stc/stc-48-intake.md` item 5); `Feature`, tag `STC-49-intake`, no parent, not on the board.
@@ -94,4 +95,3 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
-- 2026-12-14 CODEX-125: found card, the drow ranger starter JSON rewritten from the converter (one line: fighter bonus Weapon Focus longsword -> Scimitar, the file's own pick); `character_hub::starter_seed_tests` 27 passed. Receipt `artifacts/found/CODEX-125_cycle_receipt.md`.
