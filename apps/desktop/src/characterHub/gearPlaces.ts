@@ -6,8 +6,8 @@ import type { GearRow } from './gearScreenModel';
  * - `worn`: in a slot, or equipped, and not a container.
  * - `pack`: a worn or carried container (a header on Pack), or inside one, at any depth.
  * - `stash`: not carried, or inside a container whose outermost container is not carried.
- * - `looseWearable`: carried in no container, and wearable; it stays where it is.
- * - `toMove`: carried in no container and not wearable, or inside a container no row reaches the outside from;
+ * - `looseWearable`: carried in no container, and a slotless wearable; it stays where it is (`decisions.md` D-10).
+ * - `toMove`: carried in no container and not a slotless wearable (a carried sword too: it is not worn), or inside a container no row reaches the outside from;
  *   it belongs in a container or the Stash.
  */
 export type GearPlace = 'worn' | 'pack' | 'stash' | 'looseWearable' | 'toMove';
@@ -45,8 +45,8 @@ export function tabKeyStep(tab: GearTab, key: string): GearTab | null {
 const sameCopy = (a: CopyKeyDto, b: CopyKeyDto) => a.itemId === b.itemId && a.bonus === b.bonus && a.ordinal === b.ordinal;
 
 /**
- * The place of every row, by row id. A row is wearable when it takes a slot, or when `slotlessWearable` says so
- * (the data rule for a slotless wearable, such as a belt pouch; without it no slotless row counts as wearable).
+ * The place of every row, by row id. `slotlessWearable` is the data rule for a slotless wearable, such as a belt
+ * pouch; without it no carried row stays loose.
  */
 export function gearPlaces(rows: ReadonlyArray<GearRow>, slotlessWearable: (row: GearRow) => boolean = () => false): Map<string, GearPlace> {
   const ownerOf = (copy: CopyKeyDto) => rows.find((row) => row.held.copies.some((candidate) => sameCopy(candidate, copy)));
@@ -82,7 +82,7 @@ export function gearPlaces(rows: ReadonlyArray<GearRow>, slotlessWearable: (row:
     if (kind === 'slot' || kind === 'equipped') {
       return 'worn';
     }
-    return row.held.slot !== 'none' || slotlessWearable(row) ? 'looseWearable' : 'toMove';
+    return row.held.slot === 'none' && slotlessWearable(row) ? 'looseWearable' : 'toMove';
   };
   return new Map(rows.map((row) => [row.id, placeOf(row)]));
 }

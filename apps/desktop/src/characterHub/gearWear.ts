@@ -25,7 +25,7 @@ function sameLocation(a: LocationDto, b: LocationDto): boolean {
 }
 
 /** `row`'s stack in a freshly read held list, at `at` when given: the one holding its first copy, else the same item by name. */
-function find(list: PlacedEquipmentCopyDto[], row: GearRow, at?: LocationDto): PlacedEquipmentCopyDto | undefined {
+export function find(list: PlacedEquipmentCopyDto[], row: GearRow, at?: LocationDto): PlacedEquipmentCopyDto | undefined {
   const same = list.filter((held) => held.itemId === row.held.itemId && held.bonus === row.held.bonus && held.name === row.held.name && (!at || sameLocation(held.location, at)));
   return same.find((held) => held.copies.some((copy) => sameCopy(copy, row.held.copies[0]))) ?? same[0];
 }

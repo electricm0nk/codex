@@ -60,7 +60,7 @@ const expected: Record<string, GearPlace> = {
   Sack: 'stash', // a container inside a not-carried one
   Torch: 'stash', // nested two deep under a not-carried container
   Shield: 'stash', // not carried, not a container
-  Dagger: 'looseWearable', // carried, in no container, takes a slot: stays, on Loadout
+  Dagger: 'toMove', // carried, in no container, takes a slot but is not worn: only a slotless wearable stays (D-10)
   Rope: 'toMove', // carried, in no container, wears nowhere
   'Lost Coin': 'toMove', // inside a container no row holds: no outermost container to read
   'Box A': 'toMove', // a containment cycle has no outermost container either

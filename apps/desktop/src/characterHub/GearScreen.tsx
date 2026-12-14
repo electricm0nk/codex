@@ -37,6 +37,7 @@ import {
   type GearTreeItem,
   type GearTreeSection,
 } from './gearScreenModel';
+import { OneTimeMoveNote, runOneTimeMove } from './gearOneTimeMove';
 import { GEAR_TABS, gearPlaces, tabKeyStep, tabOfPlace, type GearTab } from './gearPlaces';
 import { LoadoutFigure, LoadoutSlotTable } from './LoadoutFigure';
 import { loadoutSlots, type LoadoutSlot } from './loadoutSlots';
@@ -944,12 +945,16 @@ export function GearScreen(props: GearScreenProps) {
     };
   }, []);
 
+  // The character the held list in `copies` belongs to: the one-time move acts only on its own character's list.
+  const loadedFor = useRef<string | null>(null);
   useEffect(() => {
     let current = true;
+    const forId = props.characterId;
     props
       .load()
       .then((loaded) => {
         if (current) {
+          loadedFor.current = forId;
           setCopies(loaded);
           setLoadError(null);
         }
@@ -975,6 +980,26 @@ export function GearScreen(props: GearScreenProps) {
   };
   const write = (call: (savedAt: string) => Promise<unknown>) => act(props.onChange(call));
   const characterId = props.characterId;
+
+  // The one-time move (`decisions.md` D-10, D-11): on opening the gear tabs, loose carried items are put away and a
+  // note says where. It waits for the catalog (the slotless-wearable rule) and runs once per character while the
+  // screen is open, so a move the backend refuses is named in the note, not retried on every re-read.
+  const [moveNote, setMoveNote] = useState<string[]>([]);
+  const movedFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (model === null || catalog === null || loadedFor.current !== characterId || movedFor.current === characterId) {
+      return;
+    }
+    movedFor.current = characterId;
+    const calls = { move: (copy: CopyKeyDto, location: LocationDto, quantity?: number) => props.onChange((savedAt) => moveEquipmentCopy({ characterId, copy, location, quantity, savedAt })), reread: props.load };
+    setBusy(true);
+    void runOneTimeMove(model, (row) => isSlotlessWearable(row, catalog), calls)
+      .then((result) => setMoveNote(result.lines))
+      .catch((cause: unknown) => setRefusal(cause instanceof Error ? cause.message : String(cause)))
+      .finally(() => setBusy(false));
+    // `model` is rebuilt each render; the held list, the catalog and the character are what can start the move.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [copies, catalog, characterId]);
   const active = props.sets?.active ?? '';
 
   if (loadError) {
@@ -995,6 +1020,7 @@ export function GearScreen(props: GearScreenProps) {
           {catalogError}
         </p>
       ) : null}
+      <OneTimeMoveNote lines={moveNote} onClose={() => setMoveNote([])} />
       <GearPanels
         model={model}
         tab={tab}

@@ -517,8 +517,9 @@ const [loadoutHtml, packHtml, stashHtml] = [tabHtml('loadout'), tabHtml('pack'),
 assert(loadoutHtml.includes('role="tablist"') && loadoutHtml.includes('role="tabpanel"'), 'tabs: a tablist and its panel');
 assert(/data-testid="gear-tab-pack"[^>]*aria-selected="true"[^>]*tabindex="0"/.test(packHtml) && /data-testid="gear-tab-loadout"[^>]*aria-selected="false"[^>]*tabindex="-1"/.test(packHtml), 'tabs: the open tab is selected and the one in the tab order');
 const onTab = (html: string, id: string) => html.includes(`data-testid="gear-row-${id}"`);
-// The Loadout list is a second view of every wearable (`decisions.md` D-13): the stashed shield is on Stash and on Loadout.
-for (const [id, tab] of [['item:longsword-0-0', 'loadout'], ['item:cloak_of_resistance-1-0', 'loadout'], ['item:dagger-0-0', 'loadout'], ['item:backpack-0-0', 'pack'], ['item:belt_pouch-0-0', 'pack'], ['item:heavy_steel_shield-0-0', 'loadout,stash']] as const) {
+// The Loadout list is a second view of every wearable (`decisions.md` D-13): the stashed shield is on Stash and on Loadout,
+// and the dagger carried in no container is on Pack, under Not packed, until the one-time move puts it away (D-10).
+for (const [id, tab] of [['item:longsword-0-0', 'loadout'], ['item:cloak_of_resistance-1-0', 'loadout'], ['item:dagger-0-0', 'loadout,pack'], ['item:backpack-0-0', 'pack'], ['item:belt_pouch-0-0', 'pack'], ['item:heavy_steel_shield-0-0', 'loadout,stash']] as const) {
   assertEqual([onTab(loadoutHtml, id) && 'loadout', onTab(packHtml, id) && 'pack', onTab(stashHtml, id) && 'stash'].filter(Boolean).join(','), tab, `tabs: ${id} shows on ${tab} only`);
 }
 assert(loadoutHtml.includes('gear-set-select') && !packHtml.includes('gear-set-select') && !stashHtml.includes('gear-set-select'), 'tabs: the set picker is on Loadout only');
