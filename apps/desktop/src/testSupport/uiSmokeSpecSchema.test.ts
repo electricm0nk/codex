@@ -81,7 +81,8 @@ function verifiesLayoutKeysAreWellFormed(rows: SpecRow[]) {
       if (value === undefined) continue;
       assert(Array.isArray(value) && value.length > 0 && value.every((v) => typeof v === 'string' && v.length > 0), `row '${row.id}'.${key} must be a non-empty list of names`);
     }
-    for (const step of row.steps as Array<{ op?: string; w?: unknown; h?: unknown }>) {
+    for (const step of row.steps as Array<{ op?: string; w?: unknown; h?: unknown; by?: unknown }>) {
+      assert(step.by === undefined || step.by === 'label' || step.by === 'testid', `row '${row.id}' has a step with an unknown 'by': ${String(step.by)}`);
       if (step.op !== 'resize') continue;
       assert(Number.isInteger(step.w) && Number.isInteger(step.h) && (step.w as number) > 0 && (step.h as number) > 0, `row '${row.id}' has a resize step without whole-pixel w and h`);
     }

@@ -1007,9 +1007,10 @@ function runRow(row, spec, outDir) {
     runSteps(row.steps ?? []);
   } catch (cause) {
     if (cause instanceof TargetNotFoundError) {
-      const stalled = latestSnapshot();
+      const stalled = latestSnapshot().snapshot;
       const failedPath = join(outDir, `${slug}.FAILED.png`);
       driver.screenshot(failedPath);
+      writeFileSync(join(outDir, `${slug}.txt`), stalled?.bodyText ?? '');
       return {
         id: row.id,
         status: 'red',
@@ -1028,6 +1029,7 @@ function runRow(row, spec, outDir) {
   driver.screenshot(shotPath);
   // The whole screen text beside the screenshot: a red row's expect strings are re-pinned from it.
   writeFileSync(join(outDir, `${slug}.txt`), snapshot?.bodyText ?? '');
+  writeFileSync(join(outDir, `${slug}.testids.txt`), (snapshot?.boxes ?? []).map((b) => b.id).join('\n'));
 
   if (problems.length > 0) {
     const failedPath = join(outDir, `${slug}.FAILED.png`);

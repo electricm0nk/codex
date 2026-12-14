@@ -53,8 +53,8 @@ export interface UiProbeCommand {
   text?: string;
   key?: string;
   index?: number;
-  /** click/select: match `target` against each control's `labelOf`, not its `nameOf`. */
-  by?: 'label';
+  /** click/select: match `target` against each control's `labelOf` (`label`), or each element's data-testid (`testid`). */
+  by?: 'label' | 'testid';
 }
 
 /** What happened the last time a queued command was executed, echoed back on the next probe report. */
@@ -329,9 +329,10 @@ function labelOf(el: Element): string {
 }
 
 /** Resolves a command's `target`/`index` against the live DOM via `matchCommandTarget`. `null` when nothing matches. */
-function findElementByName(target: string, index: number, by?: 'label'): { el: Element; matchedName: string } | null {
-  const elements = collectInteractiveElements();
-  const names = elements.map(by === 'label' ? labelOf : nameOf);
+function findElementByName(target: string, index: number, by?: 'label' | 'testid'): { el: Element; matchedName: string } | null {
+  // `testid`: any element with a data-testid, e.g. a selectable row that is no control and has no name of its own.
+  const elements = by === 'testid' ? Array.from(document.body.querySelectorAll('[data-testid]')) : collectInteractiveElements();
+  const names = elements.map(by === 'testid' ? (el: Element) => el.getAttribute('data-testid') ?? '' : by === 'label' ? labelOf : nameOf);
   const matchIndex = matchCommandTarget(names, target, index);
   if (matchIndex === -1) {
     return null;
@@ -419,7 +420,8 @@ function executeCommand(cmd: UiProbeCommand): UiProbeLastCommand | Promise<UiPro
         // Focusing explicitly first makes `click` -> `type` behave like the
         // two-step user gesture it stands in for, for every field the runner
         // clicks before typing into.
-        if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement || (el as HTMLElement).isContentEditable) {
+        // A row with tabIndex (found by testid) takes focus too, so a following `key Enter` reaches it.
+        if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement || (el as HTMLElement).isContentEditable || (cmd.by === 'testid' && (el as HTMLElement).tabIndex >= 0)) {
           (el as HTMLElement).focus();
         }
         (el as HTMLElement).click();
