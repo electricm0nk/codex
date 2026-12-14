@@ -202,12 +202,12 @@ def check(repo: str, corpus: str | None, books: list[str]):
             raise Unusable("NO ORACLE: set PCGEN_CORPUS_ROOT (scripts/fetch-pcgen-oracle.sh)")
         kinds = book_kinds(corpus, oracle_folder(repo, corpus, book), book)
         if "race" in kinds and not os.path.isdir(os.path.join(repo, "data/corpus", book, "race")):
-            # A book whose data holds no race record is not a race book (ruling D-52). Whether its
+            # A book whose data holds no race record is not a race book. Whether its
             # conversion lost race records is not this check's question: book_census.py's pcgen_race
             # and held_race columns answer it. Said, so a dropped kind is never silent.
             kinds.discard("race")
             print(f"note: {book}: the oracle lists race records and data/corpus/{book}/race holds none; "
-                  "the race places do not apply (D-52); compare pcgen_race and held_race in book_census.py",
+                  "a book with no race record in its data is not a race book, so the race places do not apply; compare pcgen_race and held_race in book_census.py",
                   file=sys.stderr)
         for place in PLACES:
             if place.applies != "always" and place.applies not in kinds:

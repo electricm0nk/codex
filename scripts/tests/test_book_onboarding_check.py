@@ -129,6 +129,7 @@ class CheckerTest(unittest.TestCase):
         self.assertNotIn("race_corpus_books", {ln.split("\t")[1] for ln in out.splitlines()})  # data holds no race record
         self.assertIn("note: newbook: the oracle lists race records and data/corpus/newbook/race holds none", err,
                       "the dropped race kind is said, never silent")
+        self.assertNotRegex(err, r"\bD-\d+", "the note states the rule in words, not a planning-document id")
         fake_race_record(self.repo, "newbook")
         _, out, _ = run(self.args("newbook"))
         self.assertIn("race_corpus_books", {ln.split("\t")[1] for ln in out.splitlines()})
