@@ -44,7 +44,6 @@ psychic_warrior	gear.dueling_gloves_of@equipped.weight	0	0.01
 rogue	gear.dueling_gloves_of@equipped.weight	0	0.01
 rogue	gear.masterwork_thieves_tools@bag_holding_i_of_type.weight	2	0
 samurai	gear.dueling_gloves_of@equipped.weight	0	0.01
-sf_mechanic	bulk	0	1
 sf_mechanic	class_feature.combattracking	held	absent
 sf_mechanic	class_feature.exocortexmods	held	absent
 sf_mechanic	class_feature.memorymodule	held	absent
