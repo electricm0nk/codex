@@ -5,6 +5,7 @@
     "cost_gp": 15000.0,
     "description": "A ring that, once per day, detonates in a 30-foot radius dealing 10d6 points of fire damage.",
     "key": "Ring of Retribution",
+    "weight_lbs": 0.0,
     "name": "Ring of Retribution",
     "raw_bonus_chains": [],
     "raw_tokens": [

@@ -73,7 +73,7 @@
         "value": "YES"
       }
     ],
-    "weight_lbs": null
+    "weight_lbs": 0.05
   },
   "ingested_at": "2026-08-16T01:34:54Z",
   "license": "OGL",

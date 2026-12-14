@@ -29,7 +29,7 @@
 //! absolute other-user path is not).
 
 use codex_ingest::pcgen_import::corpus_literal_sweep::{
-    compare_digest, compare_tokens, cost_needs_rederivation, parse_document, tab_tokens, token_closure,
+    compare_digest, compare_tokens, cost_needs_rederivation, parse_document, weight_needs_rederivation, tab_tokens, token_closure,
     Finding,
     ProvenanceClaim, ShippedRecord, SweepTally, SYNTHESIZED_TOKEN_KEYS,
 };
@@ -221,6 +221,13 @@ fn main() -> ExitCode {
             if cost_needs_rederivation(&record, &closure) {
                 record.settled_cost_gp = match rederived_cost(&mut pricing, &repo_root, &corpus_root, &record) {
                     Ok(price) => price,
+                    Err(e) => return fatal(&e),
+                };
+            }
+            // A weight settled from a held book's `.MOD` `WT` or an eqmod's divisor is proven the same way.
+            if weight_needs_rederivation(&record, &closure) {
+                record.settled_weight_lbs = match rederived_weight(&mut pricing, &repo_root, &corpus_root, &record) {
+                    Ok(weight) => weight,
                     Err(e) => return fatal(&e),
                 };
             }
@@ -676,15 +683,8 @@ struct Pricing {
     cited: BTreeMap<String, f64>,
 }
 
-/// The price `settle_equipment_prices` would have written for `record`: the converter's positive
-/// price for its cited row, else the cited d20pfsrd list's, else the converter's zero (an
-/// eqmod-offset literal settles at 0). `None` when neither states one.
-fn rederived_cost(
-    pricing: &mut Option<Pricing>,
-    repo_root: &Path,
-    corpus_root: &Path,
-    record: &ShippedRecord,
-) -> Result<Option<f64>, String> {
+/// Builds the converter's derivation on first use.
+fn pricing_for(pricing: &mut Option<Pricing>, repo_root: &Path, corpus_root: &Path) -> Result<(), String> {
     if pricing.is_none() {
         let records_dir = repo_root.join(CORPUS_RECORDS_REL);
         let equipment = load_kind(&records_dir, "equipment")?;
@@ -697,6 +697,19 @@ fn rederived_cost(
             cited: parse_d20pfsrd_prices(&text).map_err(|e| format!("{}: {e}", list.display()))?,
         });
     }
+    Ok(())
+}
+
+/// The price `settle_equipment_prices` would have written for `record`: the converter's positive
+/// price for its cited row, else the cited d20pfsrd list's, else the converter's zero (an
+/// eqmod-offset literal settles at 0). `None` when neither states one.
+fn rederived_cost(
+    pricing: &mut Option<Pricing>,
+    repo_root: &Path,
+    corpus_root: &Path,
+    record: &ShippedRecord,
+) -> Result<Option<f64>, String> {
+    pricing_for(pricing, repo_root, corpus_root)?;
     let p = pricing.as_mut().expect("just built");
     // `data/corpus/<book>/equipment/...`: the book directory name keys the eqmod lookup.
     let book = record.record_path.strip_prefix("data/corpus/").and_then(|r| r.split('/').next()).unwrap_or("");
@@ -715,6 +728,22 @@ fn rederived_cost(
             .or(if let ConverterPrice::Priced(zero) = other { Some(zero) } else { None }),
     };
     Ok(derived)
+}
+
+/// The weight `settle_equipment_prices` would have written for `record`: the converter's settled
+/// weight for its cited row.
+fn rederived_weight(
+    pricing: &mut Option<Pricing>,
+    repo_root: &Path,
+    corpus_root: &Path,
+    record: &ShippedRecord,
+) -> Result<Option<f64>, String> {
+    pricing_for(pricing, repo_root, corpus_root)?;
+    let p = pricing.as_mut().expect("just built");
+    let identities: Vec<&str> = record.identities.iter().map(String::as_str).collect();
+    Ok(p.context
+        .converter_weight(&mut p.oracle, &record.source_path, record.source_line as u64, &identities)
+        .and_then(|weight| weight.settled))
 }
 
 struct Sweep {

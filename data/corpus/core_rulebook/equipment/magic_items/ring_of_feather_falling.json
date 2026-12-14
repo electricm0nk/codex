@@ -61,7 +61,7 @@
         "value": "This ring is crafted with a feather pattern all around its edge. It acts exactly like a feather fall spell, activated immediately if the wearer falls more than 5 feet."
       }
     ],
-    "weight_lbs": null
+    "weight_lbs": 0.0
   },
   "ingested_at": "2026-08-03T17:42:22Z",
   "license": "OGL",

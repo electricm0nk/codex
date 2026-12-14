@@ -7,7 +7,7 @@
     "category": "arms_armor",
     "name": "Spiked Armor",
     "cost_gp": null,
-    "weight_lbs": null,
+    "weight_lbs": 5.0,
     "description": "You can outfit your armor with spikes, which can deal damage in a grapple or as a separate attack.",
     "raw_tokens": [
       {

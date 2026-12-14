@@ -62,7 +62,7 @@
         "value": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.&nl;A greater ring of energy resistance grants 30 points of resistance."
       }
     ],
-    "weight_lbs": null
+    "weight_lbs": 0.0
   },
   "ingested_at": "2026-08-03T17:42:22Z",
   "license": "OGL",

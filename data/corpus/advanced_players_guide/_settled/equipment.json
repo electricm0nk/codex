@@ -747,7 +747,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": 0.01,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -2100,7 +2100,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": 1.0,
+        "weight_lbs": 3.0,
         "wield_category": null
       },
       "source_ref": {
@@ -2984,7 +2984,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": 0.01,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -3593,7 +3593,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": null,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -4720,7 +4720,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": 4.0,
+        "weight_lbs": 1.0,
         "wield_category": null
       },
       "source_ref": {
@@ -4990,7 +4990,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": null,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -5227,7 +5227,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": null,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -6997,7 +6997,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": 0.01,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -7962,7 +7962,7 @@
         ],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": 0.01,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -8001,7 +8001,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": null,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -8590,7 +8590,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": null,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -9905,7 +9905,7 @@
         ],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": 0.25,
+        "weight_lbs": 1.0,
         "wield_category": null
       },
       "source_ref": {
@@ -10228,7 +10228,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": null,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -10605,7 +10605,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": null,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -10646,7 +10646,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": null,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -10685,7 +10685,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": null,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -10777,7 +10777,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": null,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {
@@ -13301,7 +13301,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": 2.0,
+        "weight_lbs": 1.0,
         "wield_category": null
       },
       "source_ref": {
@@ -15618,7 +15618,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": 0.01,
+        "weight_lbs": 0.0,
         "wield_category": null
       },
       "source_ref": {

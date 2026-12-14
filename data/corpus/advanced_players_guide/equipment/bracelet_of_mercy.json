@@ -5,6 +5,7 @@
     "cost_gp": 15000.0,
     "description": "A metal bracelet with holy inscriptions that grants, or improves, the diseased mercy for a paladin wearer.",
     "key": "Bracelet of Mercy",
+    "weight_lbs": 0.0,
     "name": "Bracelet of Mercy",
     "raw_bonus_chains": [],
     "raw_tokens": [

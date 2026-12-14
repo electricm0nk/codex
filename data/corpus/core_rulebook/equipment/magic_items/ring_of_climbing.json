@@ -62,7 +62,7 @@
         "value": "This ring is actually a magic leather cord that ties around a finger. It continually grants the wearer a +5 competence bonus on Climb checks."
       }
     ],
-    "weight_lbs": null
+    "weight_lbs": 0.0
   },
   "ingested_at": "2026-08-03T17:42:22Z",
   "license": "OGL",

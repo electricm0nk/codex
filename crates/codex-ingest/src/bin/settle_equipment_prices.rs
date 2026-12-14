@@ -80,26 +80,35 @@ fn number(value: f64) -> String {
     serde_json::to_string(&Value::from(value)).unwrap()
 }
 
-/// `text` with its single `"cost_gp": …` line set to `cost`; the parsed result must differ from
-/// `doc` in `data.cost_gp` alone.
-fn set_record_cost(text: &str, doc: &Value, cost: f64, path: &Path) -> String {
-    let hits: Vec<usize> = text.lines().enumerate().filter(|(_, l)| l.trim_start().starts_with("\"cost_gp\":")).map(|(i, _)| i).collect();
-    assert_eq!(hits.len(), 1, "{}: expected one cost_gp line", path.display());
-    let mut out = String::with_capacity(text.len() + 16);
+/// `text` with its single `"<field>": …` line set to `value`; the parsed result must differ from
+/// `doc` in `data.<field>` alone.
+fn set_record_field(text: &str, doc: &Value, field: &str, value: f64, path: &Path) -> String {
+    let opener = format!("\"{field}\":");
+    let hits: Vec<usize> = text.lines().enumerate().filter(|(_, l)| l.trim_start().starts_with(&opener)).map(|(i, _)| i).collect();
+    assert!(hits.len() <= 1, "{}: expected at most one {field} line", path.display());
+    // A record with no such line (an older ingest writes `weight`, not `weight_lbs`) gets one, after
+    // its data's `"key"` line.
+    let key_line = || text.lines().position(|l| l.starts_with("    \"key\":")).unwrap_or_else(|| panic!("{}: no data key line", path.display()));
+    let mut out = String::with_capacity(text.len() + 32);
     for (i, line) in text.split_inclusive('\n').enumerate() {
-        if i == hits[0] {
+        if hits.is_empty() {
+            out.push_str(line);
+            if i == key_line() {
+                out.push_str(&format!("    {opener} {},\n", number(value)));
+            }
+        } else if i == hits[0] {
             let indent = &line[..line.len() - line.trim_start().len()];
             let comma = if line.trim_end().ends_with(',') { "," } else { "" };
             let newline = if line.ends_with('\n') { "\n" } else { "" };
-            out.push_str(&format!("{indent}\"cost_gp\": {}{comma}{newline}", number(cost)));
+            out.push_str(&format!("{indent}{opener} {}{comma}{newline}", number(value)));
         } else {
             out.push_str(line);
         }
     }
     let mut expected = doc.clone();
-    expected["data"]["cost_gp"] = Value::from(cost);
+    expected["data"][field] = Value::from(value);
     let parsed: Value = serde_json::from_str(&out).unwrap_or_else(|e| panic!("{}: edit broke the JSON: {e}", path.display()));
-    assert_eq!(parsed, expected, "{}: the edit moved more than data.cost_gp", path.display());
+    assert_eq!(parsed, expected, "{}: the edit moved more than data.{field}", path.display());
     out
 }
 
@@ -305,7 +314,7 @@ fn main() {
                     report.count(if price > 0.0 { "priced_by_converter" } else { "negative_settled_to_zero" });
                 }
                 settled.insert((record.book.clone(), key.clone()), price);
-                let text = set_record_cost(&record.text, &record.doc, price, &record.path);
+                let text = set_record_field(&record.text, &record.doc, "cost_gp", price, &record.path);
                 writes += 1;
                 if !check {
                     std::fs::write(&record.path, &text).unwrap_or_else(|e| panic!("{}: {e}", record.path.display()));
@@ -316,6 +325,29 @@ fn main() {
             None => report.count("still_unpriced"),
         }
     }
+    // The weight as PCGen weighs the cited row: a held book's `.MOD` `WT` (UE's Celestial Armor
+    // 20 over CRB's inherited 40) and each eqmod's `WEIGHTDIV` (a darkwood buckler 2.5, not its
+    // shield's 5). Written only where it differs from what the engine reads without it.
+    let mut weights = 0usize;
+    for record in equipment.iter_mut().filter(|r| !r.is_eqmod()) {
+        let source = &record.doc["source"];
+        let (Some(rel), Some(line)) = (source["path"].as_str(), source["line"].as_u64()) else { continue };
+        let data = record.data();
+        let identities: Vec<&str> = [&data["key"], &data["name"]].into_iter().filter_map(Value::as_str).collect();
+        let Some(weight) = prices.converter_weight(&mut oracle, rel, line, &identities) else { continue };
+        let now = data["weight_lbs"].as_f64().or(weight.stated);
+        let Some(settled) = weight.settled.filter(|w| now.is_none_or(|now| (now - w).abs() > f64::EPSILON)) else { continue };
+        let text = set_record_field(&record.text, &record.doc, "weight_lbs", settled, &record.path);
+        weights += 1;
+        writes += 1;
+        if !check {
+            std::fs::write(&record.path, &text).unwrap_or_else(|e| panic!("{}: {e}", record.path.display()));
+        }
+        record.doc["data"]["weight_lbs"] = Value::from(settled);
+        record.text = text;
+    }
+    println!("settle_equipment_prices: weights settled {weights}");
+
     // Records already settled by an earlier run: the tables read their price too.
     for record in equipment.iter().filter(|r| !r.is_eqmod()) {
         if let Some(cost) = record.data()["cost_gp"].as_f64() {
@@ -423,7 +455,9 @@ mod tests {
     fn the_record_edit_moves_cost_gp_alone_and_keeps_key_order() {
         let text = "{\n  \"population\": \"in_scope\",\n  \"data\": {\n    \"key\": \"X\",\n    \"cost_gp\": null,\n    \"weight_lbs\": 1.0\n  },\n  \"license\": \"OGL\"\n}\n";
         let doc: Value = serde_json::from_str(text).unwrap();
-        let out = set_record_cost(text, &doc, 10_200.0, Path::new("x.json"));
+        let out = set_record_field(text, &doc, "cost_gp", 10_200.0, Path::new("x.json"));
         assert_eq!(out, text.replace("\"cost_gp\": null", "\"cost_gp\": 10200.0"));
+        let out = set_record_field(text, &doc, "weight", 0.0, Path::new("x.json"));
+        assert_eq!(out, text.replace("\"key\": \"X\",\n", "\"key\": \"X\",\n    \"weight\": 0.0,\n"), "a missing field is added after the key");
     }
 }

@@ -134,8 +134,18 @@ pub fn equipment_record_from_json(data: &serde_json::Value) -> Option<EquipmentR
     // and a `weight_lbs` field has the two agree exactly). Only fires when
     // the token array itself did not already carry the token, so an enriched
     // record's own literal value always wins unchanged.
+    // `settle_equipment_prices` writes `weight_lbs` where PCGen weighs the row differently from its
+    // own `WT:` (a held book's `.MOD` `WT`, an eqmod's `WEIGHTDIV`); that settled weight stands for
+    // the row, as the settled `cost_gp` does below. An equal value leaves the literal's text alone.
+    let settled_weight = data.get("weight_lbs").and_then(serde_json::Value::as_f64);
+    if let (Some(weight), Some(token)) = (settled_weight, tokens.iter_mut().find(|t| t.key == "WT"))
+        && token.value.trim().parse::<f64>().ok() != Some(weight)
+    {
+        token.value = weight.to_string();
+        token.raw_pair = format!("WT:{weight}");
+    }
     if !tokens.iter().any(|t| t.key == "WT")
-        && let Some(weight) = data.get("weight_lbs").and_then(serde_json::Value::as_f64) {
+        && let Some(weight) = settled_weight {
             tokens.push(EquipmentToken {
                 key: "WT".to_string(),
                 value: weight.to_string(),
@@ -267,17 +277,16 @@ mod tests {
         assert_eq!(cost.value, "120");
     }
 
-    /// Negative control: an already-enriched record's own real `WT:`/
-    /// `COST:` tokens (from the ingest token array) must win unchanged --
-    /// synthesis only fires when the token is genuinely absent, never
-    /// overriding a real ingested literal.
+    /// Negative control: an already-enriched record's own real `COST:` token wins unchanged over a
+    /// differing `cost_gp`. A `weight_lbs` that differs from the row's `WT:` is the settled weight
+    /// (`settle_equipment_prices`: a held book's `.MOD` `WT`, an eqmod's divisor) and stands for the
+    /// row, as PCGen weighs it; still one `WT:` token.
     #[test]
-    fn equipment_record_from_json_never_overrides_a_real_raw_tokens_wt_or_cost() {
+    fn equipment_record_from_json_keeps_a_real_cost_and_takes_the_settled_weight() {
         let mut value: serde_json::Value = serde_json::json!({
             "key": "Test Enriched Record",
             "name": "Test Enriched Record",
-            // Deliberately different from the token-array values, to prove
-            // a real conflict resolves in the token array's favor.
+            // Deliberately different from the token-array values.
             "weight_lbs": 3.5,
             "cost_gp": 120.0
         });
@@ -286,7 +295,7 @@ mod tests {
         let record = equipment_record_from_json(&value).expect("must build a record");
         assert_eq!(record.tokens.iter().filter(|t| t.key == "WT").count(), 1, "no duplicate WT: token");
         let wt = record.tokens.iter().find(|t| t.key == "WT").unwrap();
-        assert_eq!(wt.value, "99", "the real ingested WT: token value must win, not the top-level field");
+        assert_eq!(wt.value, "3.5", "the settled weight stands for the row");
         let cost = record.tokens.iter().find(|t| t.key == "COST").unwrap();
         assert_eq!(cost.value, "1");
     }

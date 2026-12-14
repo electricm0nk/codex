@@ -53,7 +53,7 @@
         "value": "This small sack appears empty. Anyone reaching into the bag feels a small, fuzzy ball. If the ball is removed and tossed up to 20 feet away, it turns into an animal. The animal serves the character who drew it from the bag for 10 minutes (or until slain or ordered back into the bag), at which point it disappears. It can follow any of the commands described in the Handle Animal skill. Each of the three kinds of bags of tricks produces a different set of animals. Use the following tables to determine what animals can be drawn out of each.&nl;The heavy horse appears with harness and tack and accepts the character who drew it from the bag as a rider.&nl;Animals produced are always random, and only one may exist at a time. Up to 10 animals can be drawn from the bag each week, but no more than two per day. Statistics for these animals can be found in the Pathfinder RPG Bestiary.&nl;d%% Animal&nl;01-30 Grizzly Bear&nl;31-60 Lion&nl;61-80 Heavy Horse&nl;81-90 Tiger&nl;91-100 Rhinoceros"
       }
     ],
-    "weight_lbs": null
+    "weight_lbs": 1.0
   },
   "ingested_at": "2026-08-03T17:42:22Z",
   "license": "OGL",

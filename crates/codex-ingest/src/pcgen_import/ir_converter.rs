@@ -2050,6 +2050,28 @@ impl EqmodPrice {
     }
 }
 
+/// One piece's weight in lb as PCGen weighs a row (`Equipment.getWeightAsDouble`): the `WT` a
+/// `.MOD` row of a held book states (`mod_wt`), else the row's own, else its `.COPY=` base's,
+/// divided by each `EQMOD`'s `BONUS:EQM|WEIGHTDIV` (`divisor`; darkwood and mithral halve it).
+/// `EQMOD` is the row's own, else the base's, as for the price. `None` when no row states a `WT`.
+pub fn equipment_weight_lbs(
+    own: &[(String, String)],
+    base: Option<&[(String, String)]>,
+    mod_wt: Option<f64>,
+    divisor: &dyn Fn(&str) -> Option<f64>,
+) -> Option<f64> {
+    let base = base.unwrap_or(&[]);
+    let stated = || own.iter().chain(base).find(|(k, _)| k == "WT").and_then(|(_, v)| v.trim().parse::<f64>().ok());
+    let weight = mod_wt.or_else(stated)?;
+    let eqmods = |tokens: &[(String, String)]| -> Vec<String> {
+        let parts = tokens.iter().filter(|(k, _)| k == "EQMOD").flat_map(|(_, v)| v.split('.'));
+        parts.map(|p| p.split('|').next().unwrap_or("").trim().to_string()).filter(|p| !p.is_empty()).collect()
+    };
+    let own_eqmods = eqmods(own);
+    let keys = if own_eqmods.is_empty() { eqmods(base) } else { own_eqmods };
+    Some(keys.iter().filter_map(|key| divisor(key)).filter(|d| *d > 0.0).fold(weight, |w, d| w / d))
+}
+
 /// Why an item has no price the converter can state.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Unpriced {
@@ -2702,6 +2724,22 @@ mod price_tests {
             "Odd Prerequisite" => EqmodPrice::from_tokens(&[], &[chain(&["ITEMCOST", "TYPE.ARMOR", "5", "!PRETYPE:1,Shield"])]),
             _ => return None,
         })
+    }
+
+    /// CRB Darkwood Buckler (`.COPY=` of Light Wooden Shield (Base), WT 5, `EQMOD:Material ~ Darkwood`,
+    /// `BONUS:EQM|WEIGHTDIV|2`) weighs 2.5; UE's `Celestial Armor.MOD` `WT:20` replaces the Chainmail
+    /// base's 40; a row with no `WT` anywhere has no weight.
+    #[test]
+    fn a_rows_weight_is_its_mod_or_stated_wt_over_its_eqmods_divisors() {
+        let darkwood = |key: &str| (key == "Material ~ Darkwood").then_some(2.0);
+        let shield_base = tokens(&[("KEY", "Light Wooden Shield (Base)"), ("WT", "5")]);
+        let buckler = tokens(&[("KEY", "Darkwood Buckler"), ("EQMOD", "Material ~ Darkwood")]);
+        assert_eq!(equipment_weight_lbs(&buckler, Some(&shield_base), None, &darkwood), Some(2.5));
+        let chain_base = tokens(&[("KEY", "Chainmail (Base)"), ("WT", "40"), ("EQMOD", "Material ~ Steel")]);
+        let celestial = tokens(&[("KEY", "Celestial Armor"), ("EQMOD", "Material ~ Steel.Special Ability ~ +3 ~ Armor")]);
+        assert_eq!(equipment_weight_lbs(&celestial, Some(&chain_base), None, &darkwood), Some(40.0));
+        assert_eq!(equipment_weight_lbs(&celestial, Some(&chain_base), Some(20.0), &darkwood), Some(20.0));
+        assert_eq!(equipment_weight_lbs(&tokens(&[("KEY", "Rope")]), None, None, &darkwood), None);
     }
 
     fn price(own: &[(&str, &str)], base: Option<&[(&str, &str)]>) -> Result<f64, Unpriced> {
