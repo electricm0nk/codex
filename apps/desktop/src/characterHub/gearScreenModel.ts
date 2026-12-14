@@ -1,5 +1,6 @@
 import type { BodySlotDto, CopyKeyDto, LocationDto, PlacedEquipmentCopyDto } from '../boundary/listHeldEquipment';
 import type { ContainerLoadDto } from '../boundary/loadSavedCharacterDetail';
+import { mostRoom } from './gearMoves';
 
 /**
  * The gear screen's pure model (SD-41 `decisions.md §13, §14, §27, §28, §30, §32`): left rows, the
@@ -295,8 +296,12 @@ export function filterGearRows(rows: GearRow[], filter: GearFilter): GearRow[] {
   return filter === 'all' ? rows : rows.filter((row) => equipped(row) === (filter === 'equipped'));
 }
 
-/** Every place a row can go: free slots of the row's own kind (any slot under the slot override), Equipped, Carried, Not Carried, every container not it or in it. */
-export function moveTargets(model: GearModel, row: GearRow): MoveTarget[] {
+/**
+ * Every place a row can go: free slots of the row's own kind (any slot under the slot override), Equipped, Not Carried,
+ * every container not it or in it; Carried only for a slotless wearable (`slotlessWearable`, the data rule), the one
+ * row that may be carried in no container (`decisions.md` D-4, D-10).
+ */
+export function moveTargets(model: GearModel, row: GearRow, slotlessWearable: (row: GearRow) => boolean = () => false): MoveTarget[] {
   const own = row.held.location;
   const inside = new Set(row.held.copies.map(copyId));
   // Copies inside the row, transitively: a move there would be a cycle.
@@ -318,7 +323,7 @@ export function moveTargets(model: GearModel, row: GearRow): MoveTarget[] {
   for (const section of model.tree) {
     const location = section.location;
     const isOwn = location.kind === own.kind && (location.kind !== 'slot' || (own.kind === 'slot' && own.slot === location.slot));
-    if (isOwn) {
+    if (isOwn || (location.kind === 'carried' && !(row.held.slot === 'none' && slotlessWearable(row)))) {
       continue;
     }
     if (location.kind === 'slot' && !model.slotOverride && (copiesIn(section.items) >= placesOf(location.slot) || !slotKindsAllowed(row.held.slot).includes(location.slot))) {
@@ -338,11 +343,12 @@ export function moveTargets(model: GearModel, row: GearRow): MoveTarget[] {
   return targets;
 }
 
-/** A double-click's move: where, one piece of a stack, and the slot's occupant that goes to Carried first on a swap. */
+/** A double-click's move: where, one piece of a stack, and the slot's occupant to move first on a swap. */
 export type DoubleClickTarget = { location: LocationDto; label: string; quantity?: number; swapOut?: { row: GearRow; quantity?: number } } | { reason: string };
 
 /**
- * Double-click / Enter on a row (SD-43 `decisions.md §6`, operator 6): a worn item goes to Carried;
+ * Double-click / Enter on a row (SD-43 `decisions.md §6`, operator 6): a worn item comes off as the pack icon moves it
+ * (`decisions.md` D-9: the carried container with the most room), else to the Stash (D-10);
  * else the first FREE slot of its kind in `WORN_SLOTS` order; else the first slot of its kind, swapping
  * that slot's first item to Carried. A stack moves one piece. A slot-less item moves nowhere and says why.
  */
@@ -350,7 +356,8 @@ export function doubleClickTarget(model: GearModel, row: GearRow): DoubleClickTa
   const one = (held: PlacedEquipmentCopyDto) => (held.quantity > 1 ? { quantity: 1 } : {});
   const kind = row.held.location.kind;
   if (kind === 'slot' || kind === 'equipped') {
-    return { location: { kind: 'carried' }, label: 'Carried', ...one(row.held) };
+    const pick = mostRoom(model, row);
+    return pick.kind === 'container' ? { location: pick.to, label: `Into ${pick.container.label}`, ...one(row.held) } : { location: { kind: 'notCarried' }, label: 'Stash', ...one(row.held) };
   }
   const allowed = slotKindsAllowed(row.held.slot);
   const slots = model.tree.filter((section) => section.location.kind === 'slot' && allowed.includes(section.location.slot));
@@ -413,9 +420,9 @@ export const DRAG_FORMAT = 'application/x-codex-gear-row';
  * `inside-<copy>`) moves it: the same location the Move to menu would, or null where the menu offers
  * nothing (itself, inside itself, a full slot or one not of its kind without the slot override, a non-container, its own place) (`decisions.md §14`).
  */
-export function dropTarget(dataTransfer: Pick<DataTransfer, 'getData'>, targetId: string, model: GearModel): LocationDto | null {
+export function dropTarget(dataTransfer: Pick<DataTransfer, 'getData'>, targetId: string, model: GearModel, slotlessWearable?: (row: GearRow) => boolean): LocationDto | null {
   const row = model.rows.find((candidate) => candidate.id === dataTransfer.getData(DRAG_FORMAT));
-  return (row && moveTargets(model, row).find((target) => target.id === targetId)?.location) ?? null;
+  return (row && moveTargets(model, row, slotlessWearable).find((target) => target.id === targetId)?.location) ?? null;
 }
 
 /** "How many?" only on a stack: 1 to its pieces (`decisions.md §28, §30`). */

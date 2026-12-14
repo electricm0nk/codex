@@ -4,6 +4,7 @@ import type { BodySlotDto, CopyKeyDto, LocationDto, PlacedEquipmentCopyDto } fro
 import type { ContainerLoadDto } from '../boundary/loadSavedCharacterDetail';
 import { assert, assertEqual } from '../testSupport/asserts';
 import { GearPanels } from './GearScreen';
+import { mostRoom } from './gearMoves';
 import {
   copyId,
   DRAG_FORMAT,
@@ -117,7 +118,12 @@ const daggerTargets = moveTargets(model, row('Dagger')).map((target) => target.i
 assert(daggerTargets.includes('inside-item:backpack-0-0') && daggerTargets.includes('inside-item:belt_pouch-0-0'), 'targets: every container copy for a row outside them');
 const pouchTargets = moveTargets(model, row('Belt Pouch')).map((target) => target.id);
 assert(!pouchTargets.includes('inside-item:backpack-0-0'), 'targets: not the container the row is already in');
-assert(pouchTargets.includes('carried'), 'targets: out of the container to Carried');
+assert(!pouchTargets.includes('carried'), 'targets: no "Carried" without the slotless-wearable rule: nothing is carried in no container (D-4)');
+const wearableRule = (candidate: GearRow) => candidate.held.name === 'Belt Pouch';
+assert(moveTargets(model, row('Belt Pouch'), wearableRule).map((target) => target.id).includes('carried'), 'targets: a slotless wearable goes out of the container to Carried, worn (D-10)');
+assert(!moveTargets(model, row('Longsword'), wearableRule).some((target) => target.id === 'carried'), 'targets: a worn sword is offered no "Carried" (D-4, D-9)');
+assert(!moveTargets(model, row('Shield'), wearableRule).some((target) => target.id === 'carried'), 'targets: a stashed shield is offered no "Carried" (D-4)');
+assertEqual(dropTarget({ getData: () => row('Longsword').id }, 'carried', model, wearableRule), null, 'drop: a worn sword dropped on Carried moves nowhere (D-4)');
 
 // 4. Full slots are not offered; the Ring holds two.
 assert(!daggerTargets.includes('slot-wield_main'), 'targets: a full slot is not offered');
@@ -492,7 +498,10 @@ const handsFull = ringModel([held('Longsword', { kind: 'slot', slot: 'wield_main
 const dagger = doubleClickTarget(handsFull, ringRow(handsFull, 'item:dagger'));
 assert('location' in dagger && dagger.location.kind === 'slot' && dagger.location.slot === 'wield_off' && dagger.swapOut === undefined, 'double-click: a one-hand weapon takes the first FREE hand (off hand), no swap');
 const wornRing = doubleClickTarget(bothRingsOn, ringRow(bothRingsOn, 'item:ring_a'));
-assertEqual(JSON.stringify(wornRing), JSON.stringify({ location: { kind: 'carried' }, label: 'Carried' }), 'double-click: a worn item goes to Carried');
+assertEqual(JSON.stringify(wornRing), JSON.stringify({ location: { kind: 'notCarried' }, label: 'Stash' }), 'double-click: a worn item with no carried container goes to the Stash (D-9, D-10)');
+const wornSword = doubleClickTarget(model, row('Longsword'));
+const packPick = mostRoom(model, row('Longsword'));
+assert(packPick.kind === 'container' && 'location' in wornSword && JSON.stringify(wornSword.location) === JSON.stringify(packPick.to) && wornSword.label === `Into ${packPick.container.label}`, 'double-click: a worn item goes into the carried container with the most room, as the pack icon does (D-9)');
 const arrowsModel = ringModel([held('Ring A', { kind: 'carried' }, { copies: [RING_A, key('item:ring_a', 1), key('item:ring_a', 2)], slot: 'ring' })]);
 const stackMove = doubleClickTarget(arrowsModel, arrowsModel.rows[0]);
 assert('location' in stackMove && stackMove.quantity === 1, 'double-click: a stack of 3 moves ONE piece');

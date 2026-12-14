@@ -155,11 +155,11 @@ function homeTab(section: GearTreeSection): GearTab {
 }
 
 /** A "Move to" button and its keyboard-complete `role="menu"` (`decisions.md §14`). */
-function MoveToMenu(props: { model: GearModel; row: GearRow; busy: boolean; onChoose: (location: LocationDto, label: string) => void }) {
+function MoveToMenu(props: { model: GearModel; row: GearRow; busy: boolean; slotlessWearable?: (row: GearRow) => boolean; onChoose: (location: LocationDto, label: string) => void }) {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
-  const targets = open ? moveTargets(props.model, props.row) : [];
+  const targets = open ? moveTargets(props.model, props.row, props.slotlessWearable) : [];
   const items = () => Array.from(menu.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]') ?? []);
   useEffect(() => {
     if (open) {
@@ -443,7 +443,7 @@ export function GearPanels(props: GearPanelsProps) {
   // A container box (`swallow`) swallows every drop over it, so a refused or same-container drop never falls through to an outer box or section.
   const dropZone = (targetId: string, at: string, swallow = false): HTMLAttributes<HTMLDivElement> => ({
     onDragOver: (event: DragEvent<HTMLDivElement>) => {
-      if (dropTarget({ getData: (format) => (format === DRAG_FORMAT ? dragging.current : '') }, targetId, model)) {
+      if (dropTarget({ getData: (format) => (format === DRAG_FORMAT ? dragging.current : '') }, targetId, model, props.slotlessWearable)) {
         event.preventDefault();
         event.stopPropagation();
         event.dataTransfer.dropEffect = 'move';
@@ -455,11 +455,11 @@ export function GearPanels(props: GearPanelsProps) {
       event.preventDefault();
       event.stopPropagation();
       dragging.current = '';
-      const location = dropTarget(event.dataTransfer, targetId, model);
+      const location = dropTarget(event.dataTransfer, targetId, model, props.slotlessWearable);
       const row = model.rows.find((candidate) => candidate.id === event.dataTransfer.getData(DRAG_FORMAT));
       if (location && row) {
         // The same call the Move to menu makes: a stack asks "how many?" first.
-        run({ kind: 'move', row, location, targetLabel: moveTargets(model, row).find((target) => target.id === targetId)?.label }, at);
+        run({ kind: 'move', row, location, targetLabel: moveTargets(model, row, props.slotlessWearable).find((target) => target.id === targetId)?.label }, at);
       }
     },
   });
@@ -499,7 +499,7 @@ export function GearPanels(props: GearPanelsProps) {
   };
   const tag = (row: GearRow) => (row.held.override ? <OverrideTag flag={row.held.override} /> : null);
   // A row is selected by a click on it, not on one of its buttons, menus or forms.
-  // Double-click or Enter on a row (SD-43 E1.4): a worn row goes to Carried; any other row is worn (`startWear`).
+  // Double-click or Enter on a row (SD-43 E1.4): a worn row comes off as the pack icon moves it, else to the Stash (D-9, D-10); any other row is worn (`startWear`).
   const activate = (row: GearRow, at: string) => (event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>) => {
     if (props.busy || !rowActivates(event)) {
       return;
@@ -574,7 +574,7 @@ export function GearPanels(props: GearPanelsProps) {
             </button>
           ) : null}
           {customize(row, item.copy, row.label, `gear-row-customize-${row.id}`)}
-          <MoveToMenu model={model} row={row} busy={props.busy} onChoose={(location, label) => run({ kind: 'move', row, location, targetLabel: label }, at)} />
+          <MoveToMenu model={model} row={row} busy={props.busy} slotlessWearable={props.slotlessWearable} onChoose={(location, label) => run({ kind: 'move', row, location, targetLabel: label }, at)} />
           {row.held.location.kind !== 'notCarried' ? (
             <button type="button" data-testid="gear-drop" aria-label={`Drop ${row.label}`} disabled={props.busy} onClick={() => run({ kind: 'drop', row }, at)} style={button}>
               Drop
