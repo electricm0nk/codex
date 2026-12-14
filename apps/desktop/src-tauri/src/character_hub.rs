@@ -3145,7 +3145,8 @@ fn sheet_weighing(
 /// as [`codex::rules_core::encumbrance::SheetLoad`] so its Armor Class is the sheet's.
 pub(crate) fn sheet_load_at_root(root: &Path, input: &CharacterInput) -> Result<codex::rules_core::encumbrance::EncumbranceLevel, String> {
     let held_rows = held_copy_rows(root, input)?;
-    let sets = equipment_sets_at_root(root, input, &held_rows)?;
+    // Read, never written: Recompute and a change's response read the load without saving the sets.
+    let (sets, _) = equipment_sets_unsaved_at_root(root, input, &held_rows)?;
     let copy_keys = selection_copy_keys(&input.chosen.equipment_selections);
     let held_by_key: Vec<(CopyKey, &str, &[String])> = copy_keys
         .iter()
@@ -6721,6 +6722,16 @@ fn location_from_state(active_state: ActiveState, slot: BodySlot) -> Location {
 /// (`decisions.md §8`), and every bundle copy with no stated pieces gets one bundle's
 /// (`decisions.md §30` Q8: weight unchanged); the file is written only when one of those changed it.
 fn equipment_sets_at_root(root: &Path, input: &CharacterInput, rows: &[HeldEquipmentCopyDto]) -> Result<EquipmentSets, String> {
+    let (sets, changed) = equipment_sets_unsaved_at_root(root, input, rows)?;
+    if changed {
+        save_sets(root, &sets)?;
+    }
+    Ok(sets)
+}
+
+/// [`equipment_sets_at_root`] without the save: the sets, and whether they differ from the file
+/// (an old save's Default set, a bundle's pieces). For a reader that must not write.
+fn equipment_sets_unsaved_at_root(root: &Path, input: &CharacterInput, rows: &[HeldEquipmentCopyDto]) -> Result<(EquipmentSets, bool), String> {
     let selections = &input.chosen.equipment_selections;
     let keys = selection_copy_keys(selections);
     let (mut sets, mut changed) = match equipment_sets::load(root).map_err(|err| err.message)? {
@@ -6748,10 +6759,7 @@ fn equipment_sets_at_root(root: &Path, input: &CharacterInput, rows: &[HeldEquip
             changed = true;
         }
     }
-    if changed {
-        save_sets(root, &sets)?;
-    }
-    Ok(sets)
+    Ok((sets, changed))
 }
 
 /// Each copy's pieces the sets file states, for `compute_encumbrance` and `container_loads`.
@@ -14143,26 +14151,8 @@ mod tests {
     /// the printed load at medium, and every one of them takes the medium load's terms.
     #[test]
     fn small_gear_under_the_light_limit_reads_a_light_load_on_every_number_the_load_moves() {
-        use codex::rules_core::size::SizeCategory;
         let root = tempdir("one-load-small-gear");
-        let mut envelope = level_up_test_envelope("race:halfling", 1);
-        envelope.character_input.chosen.ability_scores.strength = 20;
-        envelope.character_input.chosen.ability_scores.dexterity = 20;
-        SavedCharacterStore::save(&envelope, &root).expect("seed save should succeed");
-        adjust_character_money_at_root(&root, 100_000_000).expect("funding should succeed");
-        let light = load_read(&root);
-        assert_eq!(light.load, "Light");
-        let loaded = load_saved_character_at_root(&root).unwrap();
-        let room = loaded.corpus_derived.encumbrance.light_max_lbs - loaded.corpus_derived.encumbrance.total_carried_weight_lbs;
-        assert!(room >= 25.0, "room for one Small full plate: {room}");
-        let plate = CustomEquipmentBuild { base_item_id: "Full Plate (Base)".to_owned(), size: Some(SizeCategory::Small), ..CustomEquipmentBuild::default() };
-        // Each Small suit weighs 25 lb; the engine alone weighs it at 50.
-        for _ in 0..(room / 25.0).floor() as usize {
-            assert!(matches!(bought_custom(&root, &plate, Deal::default()), PurchaseEquipmentResponse::Purchased { .. }));
-        }
-        let saved = SavedCharacterStore::load(&root).unwrap().character_input;
-        assert_ne!(codex::rules_core::pilot_compute_corpus::carried_load(&saved, corpus_fixture_bundle()), codex::rules_core::encumbrance::EncumbranceLevel::Light, "weighed at Medium size the gear is over the limit");
-        assert_eq!(load_read(&root), light, "under the light limit nothing moves");
+        let (light, plate) = small_fighter_just_under_her_light_limit(&root);
         let recomputed_ac = |root: &Path| crate::characterHub::recomputeCharacter::recompute_character_at_root(root, "g").character.expect("recompute").baseline_armor_class;
         assert_eq!(recomputed_ac(&root), light.armor_class, "Recompute reads the load the sheet prints");
 
@@ -14177,6 +14167,66 @@ mod tests {
         let dexterity = (22 - 10) / 2; // Dexterity 20 and the halfling's +2
         let capped = |cap: Option<i16>| cap.map_or(dexterity, |cap| dexterity.min(cap));
         assert_eq!(light.armor_class - medium.armor_class, capped(light.max_dex) - capped(medium.max_dex), "AC loses what the cap takes");
+    }
+
+    /// A Small fighter (Strength and Dexterity 20) holding Small full plates up to just under her
+    /// light limit, where the engine alone weighs them at Medium size and reads a heavier load: the
+    /// sheet's light reading, and the plate.
+    fn small_fighter_just_under_her_light_limit(root: &Path) -> (LoadRead, CustomEquipmentBuild) {
+        use codex::rules_core::size::SizeCategory;
+        let mut envelope = level_up_test_envelope("race:halfling", 1);
+        envelope.character_input.chosen.ability_scores.strength = 20;
+        envelope.character_input.chosen.ability_scores.dexterity = 20;
+        SavedCharacterStore::save(&envelope, root).expect("seed save should succeed");
+        adjust_character_money_at_root(root, 100_000_000).expect("funding should succeed");
+        let light = load_read(root);
+        assert_eq!(light.load, "Light");
+        let loaded = load_saved_character_at_root(root).unwrap();
+        let room = loaded.corpus_derived.encumbrance.light_max_lbs - loaded.corpus_derived.encumbrance.total_carried_weight_lbs;
+        assert!(room >= 25.0, "room for one Small full plate: {room}");
+        let plate = CustomEquipmentBuild { base_item_id: "Full Plate (Base)".to_owned(), size: Some(SizeCategory::Small), ..CustomEquipmentBuild::default() };
+        // Each Small suit weighs 25 lb; the engine alone weighs it at 50.
+        for _ in 0..(room / 25.0).floor() as usize {
+            assert!(matches!(bought_custom(root, &plate, Deal::default()), PurchaseEquipmentResponse::Purchased { .. }));
+        }
+        let saved = SavedCharacterStore::load(root).unwrap().character_input;
+        assert_ne!(codex::rules_core::pilot_compute_corpus::carried_load(&saved, corpus_fixture_bundle()), codex::rules_core::encumbrance::EncumbranceLevel::Light, "weighed at Medium size the gear is over the limit");
+        assert_eq!(load_read(root), light, "under the light limit nothing moves");
+        (light, plate)
+    }
+
+    /// Recompute reads the load and writes nothing: an old save with no sets file still has none
+    /// after Recompute; the sheet's load is what gives it its Default set.
+    #[test]
+    fn recompute_writes_no_sets_file_for_an_old_save() {
+        let root = tempdir("recompute-no-sets-file");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 1), &root).expect("seed save should succeed");
+        let sets_file = root.join(codex::saved_character::equipment_sets::EQUIPMENT_SETS_FILE);
+        assert!(!sets_file.exists(), "an old save: no sets file");
+        let recomputed = crate::characterHub::recomputeCharacter::recompute_character_at_root(&root, "g");
+        let after_recompute = sets_file.exists();
+        load_saved_character_at_root(&root).expect("load should succeed");
+        let after_load = sets_file.exists();
+        std::fs::remove_dir_all(&root).ok();
+        assert!(recomputed.success, "{:?}", recomputed.error);
+        assert!(!after_recompute, "Recompute wrote the sets file");
+        assert!(after_load, "the load writes the Default set");
+    }
+
+    /// A change's response computes the Armor Class from the load the sheet prints: the Small
+    /// fighter just under her light limit adds a skill rank, and the Armor Class the response
+    /// carries (the sheet's tile reads it) is the light load's, as a reload's is.
+    #[test]
+    fn a_change_s_response_reads_the_armor_class_at_the_load_the_sheet_prints() {
+        let root = tempdir("one-load-change");
+        let (light, _) = small_fighter_just_under_her_light_limit(&root);
+        let response = set_skill_allocations_at_root(&root, vec![SkillAllocation { skill_id: "skill:climb".to_owned(), ranks: 1 }], "2026-11-03T00:02:00Z")
+            .expect("the change should not error");
+        let after = load_read(&root);
+        std::fs::remove_dir_all(&root).ok();
+        let CreateCharacterResponse::Saved { snapshot, .. } = response else { panic!("a refused change: {response:?}") };
+        assert_eq!(after, light, "a skill rank moves no number the load moves");
+        assert_eq!(snapshot.baseline_armor_class, light.armor_class, "the response's Armor Class is the sheet's");
     }
 
     /// The armor check penalty row and the skills read one load, the one the sheet prints: a worn

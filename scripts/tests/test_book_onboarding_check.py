@@ -122,9 +122,13 @@ class CheckerTest(unittest.TestCase):
         faulted = {ln.split("\t")[1] for ln in out.splitlines()}
         self.assertNotIn("race_corpus_books", faulted)
         self.assertEqual(faulted, {p.id for p in C.PLACES if p.applies == "always"})
+        _, _, err = run(self.args("newbook"))
+        self.assertNotIn("note:", err, "no race in the oracle: nothing to say")
         _touch(os.path.join(self.corpus, "pathfinder/pub/newbook/nb_races.lst"), "Elf\tSIZE:M\n")
-        _, out, _ = run(self.args("newbook"))
+        _, out, err = run(self.args("newbook"))
         self.assertNotIn("race_corpus_books", {ln.split("\t")[1] for ln in out.splitlines()})  # data holds no race record
+        self.assertIn("note: newbook: the oracle lists race records and data/corpus/newbook/race holds none", err,
+                      "the dropped race kind is said, never silent")
         fake_race_record(self.repo, "newbook")
         _, out, _ = run(self.args("newbook"))
         self.assertIn("race_corpus_books", {ln.split("\t")[1] for ln in out.splitlines()})

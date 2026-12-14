@@ -16,6 +16,8 @@ that no other place exists.
 Usage: book_onboarding_check.py [--repo DIR] [--corpus DIR] BOOK [BOOK ...]
 Output: one line per fault, `<book>\t<place>\t<path>\t<why>`; then, if any book had a fault, the
 count places, each line starting `count\t`.
+Stderr: a `note:` line for a book whose oracle lists race records while its data holds none (the
+race places then do not apply).
 Exit: 0 no fault; 1 a fault; 2 usage, a book with no folder in the oracle (or two), no oracle, or a
 place whose anchor is gone (a moved list must not look like a clean or a faulty book).
 """
@@ -199,8 +201,14 @@ def check(repo: str, corpus: str | None, books: list[str]):
         if not corpus or not os.path.isdir(corpus):
             raise Unusable("NO ORACLE: set PCGEN_CORPUS_ROOT (scripts/fetch-pcgen-oracle.sh)")
         kinds = book_kinds(corpus, oracle_folder(repo, corpus, book), book)
-        if not os.path.isdir(os.path.join(repo, "data/corpus", book, "race")):
-            kinds.discard("race")  # a book whose data holds no race record is not a race book
+        if "race" in kinds and not os.path.isdir(os.path.join(repo, "data/corpus", book, "race")):
+            # A book whose data holds no race record is not a race book (ruling D-52). Whether its
+            # conversion lost race records is not this check's question: book_census.py's pcgen_race
+            # and held_race columns answer it. Said, so a dropped kind is never silent.
+            kinds.discard("race")
+            print(f"note: {book}: the oracle lists race records and data/corpus/{book}/race holds none; "
+                  "the race places do not apply (D-52); compare pcgen_race and held_race in book_census.py",
+                  file=sys.stderr)
         for place in PLACES:
             if place.applies != "always" and place.applies not in kinds:
                 continue
