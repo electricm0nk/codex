@@ -34,7 +34,7 @@ export function wornLabel(slot: BodySlotDto): string {
 }
 
 /** Places per slot (`data/equipment_types.json` `slots[].capacity`): the Ring holds two. */
-function placesOf(slot: BodySlotDto): number {
+export function placesOf(slot: BodySlotDto): number {
   return slot === 'ring' ? 2 : 1;
 }
 
