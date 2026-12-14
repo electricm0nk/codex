@@ -121,6 +121,9 @@ pub struct CampaignFolderSnapshot {
     pub members: Vec<FolderMember>,
     pub created_at: String,
     pub updated_at: String,
+    /// Show the in-game date column in the Adventure Log list. Off for a campaign saved without it.
+    #[serde(default)]
+    pub show_adventure_log_date: bool,
 }
 
 /// A schema-2 `campaign.json` plus the `.codex/nonce` it was read at.
