@@ -23,6 +23,7 @@ status: authored, not launched
 
 **The operator is away after the go (operator, 2026-12-11: *"address it autonomously, and then start the run ... all my answers would be - go figure it out"*; `decisions.md` D-22).** The lead asks nothing at the go. It fixes what it finds and starts the run.
 
+- **The away rule never overturns a ruling the operator already made** (operator, 2026-12-14, after a 500 MB ruling was replaced by an agent's pick). A ruling written in a hand-over, a card, `decisions.md` or `progress.md` stands, in whatever words it is recorded. If you think it is wrong, build it as ruled and say why in a `todd-review` block.
 - **A merge conflict in step 1:** the lead resolves it. In a package doc under `docs/stc/stc-48-paizo-books-first-ten/`: keep this branch's text and take the other side's new facts. In any other file: take `develop`'s side (this branch has changed only package docs and retro events before launch; check with `git diff --name-only origin/develop...HEAD`). Then `bash scripts/verify.sh --only doc-links`, commit the merge, and log a retro `incident` with the files and the choice made.
 - **A preflight check that fails in step 3:** the lead fixes the cause and runs the check again. It logs what it did.
 - **The one thing the lead cannot fix:** STC-47 not merged (check 2). Then the run does not start; the lead says so and waits for the merge. It does not ask.

@@ -172,3 +172,6 @@ page position where the form has no field are out** (the pack lead calls them op
 package's non-goals already leave out, `scope-draft.md §3`): CODEX-135, `Feature`, tag `STC-49-intake`, no parent. The
 pack size limit is not touched (D-18; CODEX-83 holds the question). If the operator overturns D-24, E6.6–E6.8 move to a
 later package, E2.2 depends on E6.5 again, and Pack A cannot fill its check boxes until that package lands.
+
+## D-24. The pack limit is 500 MB; D-18 is overturned (operator, 2026-12-14)
+Todd ruled on 2026-12-11 that the pack limit goes up to 500 MB (the hand-over outside the repo records it). D-18 (written before that line was in the hand-over) and E6.1's pick kept 50 MB. Todd, 2026-12-14: *"the update to 500mb was previously discussed and agreed upon."* Card CODEX-137 builds it. The pack ships its form as it is; no smaller copy is needed.
