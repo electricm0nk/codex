@@ -1,7 +1,7 @@
 # Cycle receipt: E6.2 UI smoke rows and the check
 
 - **Card ID:** CODEX-73 (E6.2)
-- **Status:** partial. The 10 new gear rows have not run. Two found product defects hold rows red: CODEX-116 (lane G, the figure) and CODEX-122 (new; market-bought items fall outside the corpus, and this is red on `develop` too). The full smoke has not run yet; see "Remainder".
+- **Status:** partial (attempt 2, 2026-12-14). Remainder items 2 and 3 of attempt 1 are cleared or re-classified (see "Attempt 2"). Rows still red wait on product cards: CODEX-122 (22 rows), CODEX-116 (3 figure rows), CODEX-126, CODEX-128, CODEX-129 (1 row each). The one full smoke waits on them (AGENTS rule 10).
 - **Base:** `origin/tranche-49` at `7ecd666a88`; branch `stc49/E6.2`. Code commits `2472e13d70`, `6b35129588`, `ceb36cd238`, `25e7276c5a`, `014f9e04cd`, all made before the landing rebase.
 - **Build scope:**
   - Unit tests and the typecheck ran through `scripts/run_tests.sh`. Both guests were held by STC-48, so the door ran them here, at `014f9e04cd`'s content:
@@ -98,3 +98,98 @@ The **3 blocked rows** (`sheet-market-starfinder-buy`, `-starfinder-cashless`, `
 3. **Reset after the Starfinder / Cyberpunk market rows:** 3 rows are blocked by the reset to landing. The harness cause is not yet found.
 4. **CODEX-116:** the three figure rows.
 5. **The one full smoke** (all 288 rows) runs once, after items 1 to 4, on the final code (AGENTS rule 10; retro deferral on CODEX-73).
+
+## Attempt 2 (2026-12-14)
+
+**Base:** `origin/tranche-49` at `fc21357eec`. Commits: `05b9453ad7`, `0604c18ea5`, `63e2c021d6`, `cd09a24d77`, `be3c8fc3cd`, and this receipt's commit. All of them landed by fetch, rebase and push.
+
+### What changed
+
+**`run.mjs`.**
+- When the reset to landing blocks a row, the runner now writes `<row>.blocked.txt` (the dialogs, the targets and the screen text) and `<row>.BLOCKED.png`.
+- From its fourth attempt, the reset uses the ☰ menu's Main menu.
+
+**`spec.json`: 288 rows become 289.**
+- New row `sheet-close-then-cancel-reaches-landing` (CODEX-126).
+- 92 Load-list clicks on `Aldric Ironhand` become `Aldric IronhandHuman`. This is the same pin the Brother Tomas rows already use.
+- `sheet-gear-detail-panel` selects its row by its testid `gear-row-item:longsword-0-0`. It no longer uses an offset click.
+- `sheet-gear-not-carried-weight` marker becomes `—ArmorBucklerNot Carried`.
+- `sheet-gear-drop-not-carried` runs on a clone. It buys the Sickle and drops it while the Gear tab is still open.
+- `sheet-gear-capacity-override`:
+  - the purse's "x of y" is no longer pinned;
+  - the row forbids `lb(over capacity)Override` (CODEX-128).
+- `sheet-market-create-item-carried` notes CODEX-129.
+
+`docs/testing/ui-smoke-inventory.md` was rendered again.
+
+### Causes found
+
+1. **Remainder 3 (blocked reset): cleared.** The Starfinder rows open their sheet by the sheet's own Open. After that:
+   - the sheet's Close goes to the Load list;
+   - the Load list's Cancel reopens the same sheet, because `loadFromSheet` is never cleared (`hubNavigation.ts loadCancelTarget`);
+   - so the reset went round in that loop.
+
+   The evidence: `blocked.txt` showed the Starfinder sheet after 6 attempts, with `dialogs: []` and targets `☰ Menu … Open, Close, Market` (test-02, `05b9453ad7`, `~/smoke-e62-sf`). The defect is a product fault: found card CODEX-126.
+2. **Remainder 2 (chained rows): re-classified.** The 9-row chain from `sheet-market-buy` to `sheet-gear-detail-panel` is 9/9 green on test-01 at `cd09a24d77` (`~/smoke-e62-c`). The reds in run 4 came from two other causes:
+   - the local run at load 45;
+   - a stale Load list. The harness deletes a row's clone behind the app, the Load list keeps the "(Copy)" entry, and a prefix match on `Aldric Ironhand` picked that entry first. The result was `Failed to load saved character: envelope.txt missing` (`~/smoke-e62-g3/sheet-gear-one-time-move-note.txt`).
+
+   Retro correction `1797255127082-stc49-e6.2-3ccb9f`.
+
+### Smoke runs (screen tests; evidence on the dev box, not committed)
+
+| Run | Guest, SHA | Rows | Result |
+|---|---|---|---|
+| sf | test-02, `05b9453ad7` | 3 Starfinder market rows | 2 pass, 1 blocked (diagnosis run) |
+| sf2 | test-02, `0604c18ea5` | 5 Starfinder + 5 Cyberpunk market rows, restore, new row | 11 pass, 1 red (`sheet-close-then-cancel-reaches-landing`: the screen after Cancel is the Starfinder sheet, CODEX-126) |
+| g3 | test-01, `0604c18ea5` | the 57 gear and market rows | stopped at 37 of 57: 18 pass, 19 red (the stale list was found mid-run) |
+| b | test-01, `cd09a24d77` | the 23 rows from `sheet-gear-no-carried-container-reason` on, including the 10 new gear rows | 9 pass, 14 red |
+| c | test-01, `cd09a24d77` | the market and gear chain plus the 2 re-pinned rows | 9 pass |
+| d | test-01, `be3c8fc3cd` | 7 rows round the rewritten drop and override rows | `drop-not-carried` pass; `capacity-override` red, forbid `lb(over capacity)Override` (CODEX-128); `create-item-carried` red (CODEX-129). The other 4 are red because this slice left out the rows they chain on. All 4 were green or red on CODEX-122 in g3. |
+
+Counts come from `awk '/^(PASS|FAIL|BLOCKED)/'` on each run's log under the scratchpad and from `jq '.[].status' results.json`.
+
+### Where each of the 57 gear and market rows stands
+
+The latest run of each row is used.
+
+- **Green: 30 rows.** 18 were green in g3. 5 of g3's red rows went green when run again: `sheet-gear-no-carried-container-reason` and `-one-time-move-once` in b, `-detail-panel` and `-not-carried-weight` in c, and `-drop-not-carried` in d. 7 more rows were green in b.
+  - The 10 new gear rows: `no-carried-container-reason`, `one-time-move-once` and `pack-note-and-sort` are green. The other 7 wait on CODEX-122.
+- **CODEX-122: 22 rows.** These rows are:
+  - `import-pcg-sample-report`;
+  - `sheet-gear-container-nest`, `-container-tables`, `-container-table-discard`, `-discard-filled-container-asks-empty-first`;
+  - `sheet-market-buy-quantity-stack`;
+  - `sheet-gear-bag-of-holding-weightless`, `-move-to-slot-kinds`, `-customize`, `-sacks-one-row`, `-arrows-split-quiver-backpack`, `-one-time-move-note`, `-icon-vault`, `-icon-pack`, `-wear-by-button`, `-wear-ring-question`, `-wear-swap-into-container`, `-enter-on-worn-item`;
+  - `sheet-equipment-conflict`, `-unequip`, `-equip`, `-left-behind`.
+
+  Each row's screen text names the missing items under "not shown (outside demo corpus)". Rings, the Sack, the Bag of Holding and rations are hit as well as the items CODEX-122 named (comment on CODEX-122).
+- **CODEX-116: 3 rows**, the figure rows: "box 'loadout-figure' is cut off". At 1024x600, `sheet-mid` also scrolls.
+- **CODEX-128: 1 row**, `sheet-gear-capacity-override`.
+- **CODEX-129: 1 row**, `sheet-market-create-item-carried`.
+
+Total: 30 + 22 + 3 + 1 + 1 = 57.
+
+### Audits and stages (attempt 2)
+
+**Wired-integration audit** on `origin/develop...HEAD` at `be3c8fc3cd`: `OK_NO_TOKENS` (check 1 printed nothing), `OK_NO_NOOP_HANDLERS`, `OK_NO_MOCK_LEAKS`, `OK_NO_WOULD_STRINGS`.
+
+**Unit tests:** `npm test -- uiSmokeSpecSchema uiSmokeProbe` through `scripts/run_tests.sh` on test-02 at `0604c18ea5`: 2/2 test files passed. No TypeScript changed in attempt 2, so the typecheck was not run again.
+
+**Rule 10 stage list:** `grep -n -E 'cargo test|slow_tier|npm test|npm run typecheck|verify\.sh' .github/workflows/*.yml` gives 34 lines. No workflow runs the UI smoke, and no `verify.sh` stage reads `apps/desktop/scripts/ui-smoke/` (`grep -n -i smoke scripts/verify.sh`: no hit). So the stages to run are `doc-links`, `name-terms`, `package-name-guard` and `test-inventory`. Their result is in "Verify stages (attempt 2)" below.
+
+- **Found cards:** CODEX-126, CODEX-128 and CODEX-129. Each is a Task under parent CODEX-53, Open, on sprint 233-4, and relates to CODEX-73 (all read back).
+- **Smoke rows:** all of them are listed above.
+- **Does not cover:**
+  - the 232 rows outside the gear, market, campaign, figure and stat sets, which no run touched in this attempt;
+  - the full ordered 289-row run.
+
+### Remainder (by sub-cause)
+
+1. **CODEX-122:** 22 rows. After it lands, run them on a guest and re-pin any text the screen shows differently. Known now: `sheet-gear-move-to-slot-kinds` still expects the old Move-to menu text, `Move toEquipped` and `Move toShield Equipped` (CODEX-107).
+2. **CODEX-116:** 3 figure rows.
+3. **CODEX-126, CODEX-128, CODEX-129:** 1 row each.
+4. **The one full smoke** (289 rows), once, on the final code, after items 1 to 3, on a guest. Then CODEX-73 is set to Done.
+
+### Verify stages (attempt 2)
+
+`bash scripts/verify.sh --local --only doc-links --only name-terms --only package-name-guard --only test-inventory`, with this receipt written: **PASS, 4 of 4** (`test-inventory`: 1434 units = 1434 inventory rows).

@@ -66,6 +66,8 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
 - 2026-12-14, E6.2 (CODEX-73), `needs-todd`, decided and continued: the new probe fields need harness files outside the listed lane (`run.mjs`, `lib/probe.mjs`, `render-inventory.mjs`, two test files). Pick: write them. Options on CODEX-73.
 - 2026-12-14, E6.2 (CODEX-73), `needs-todd`, decided and continued: the one full UI smoke waits for CODEX-116 and CODEX-122 (the code state changes again; AGENTS rule 10). Pick: run once after them. Options on CODEX-73.
 - 2026-12-14, E6.2 (CODEX-73) attempt 2: CODEX-126. A sheet opened by its own Open, then closed: Cancel on the Load list reopens that sheet (Close and Cancel go round; `loadFromSheet` is never cleared on Close). This was the cause of the 3 "could not reach the landing screen" smoke rows; the reset now leaves by the ☰ menu, and row `sheet-close-then-cancel-reaches-landing` pins the defect (red).
+- 2026-12-14, E6.2 (CODEX-73) attempt 2: CODEX-128. With "Ignore container capacity limits" on, the Gear tab still tags an over-full container "(over capacity)" (`gearIcons.ts overCapacity` reads the engine flag, not the override; the print path does). Row `sheet-gear-capacity-override` pins it.
+- 2026-12-14, E6.2 (CODEX-73) attempt 2: CODEX-129. An item made with the Market's Create never shows on the Gear tab (3 runs). Row `sheet-market-create-item-carried` stays red on it.
 (empty; each entry carries its YouTrack ID)
 
 ## Open blockers
