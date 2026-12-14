@@ -220,9 +220,11 @@ fn the_pre_kind_census_is_the_real_one() {
         // PREALIGN +2, PRECLASS +5, PREDEITY +77, PREMULT +45, PREPCLEVEL
         // +2, PRESKILL +7, PRESPELLTYPE +6, PRESTAT +13, PRETEXT +108,
         // PRETOTALAB +22, PREVARGTEQ +103, PREWEAPONPROF +2.
+        // adventurers_armory's 4 feats add PREABILITY +1, PRETEXT +1 and
+        // PRETOTALAB +1 (`grep -o 'PRE[A-Z]*:' aa_feats.lst`).
         ("!PREABILITY", 35),
         ("!PREALIGN", 6),
-        ("PREABILITY", 1690),
+        ("PREABILITY", 1691),
         ("PREALIGN", 28),
         ("PRECHECKBASE", 2),
         ("PRECLASS", 140),
@@ -254,8 +256,8 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESPELLTYPE", 18),
         ("PRESTAT", 268),
         ("PRETEMPLATE", 34),
-        ("PRETEXT", 300),
-        ("PRETOTALAB", 405),
+        ("PRETEXT", 301),
+        ("PRETOTALAB", 406),
         ("PREVAREQ", 12),
         ("PREVARGT", 9),
         ("PREVARGTEQ", 1092),
@@ -298,13 +300,14 @@ fn the_pre_kind_census_is_the_real_one() {
     // (2a70a072c2) add 160 clauses: PREABILITY +27, PRECLASS +5, PREMULT +22, PREPROFWITHARMOR +2,
     // PRESKILL +10, PRESTAT +11, PRETEXT +40, PRETOTALAB +15, PREVARGTEQ +26, PREWEAPONPROF +2.
     let total: usize = expected.values().sum();
-    assert_eq!(total, 5419);
+    // 5419 -> 5422 (modelled 4813 -> 4815): adventurers_armory's feats add PREABILITY +1, PRETEXT +1, PRETOTALAB +1.
+    assert_eq!(total, 5422);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 4813);
+    assert_eq!(modelled, 4815);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the

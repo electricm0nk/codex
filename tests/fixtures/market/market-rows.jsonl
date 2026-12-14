@@ -509,6 +509,30 @@
 {"category":"ArmsArmor","key":"Rhoka Sword (Serrated Edge)","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Exotic","Slashing","Sword"]}
 {"category":"ArmsArmor","key":"Sawtooth Sabre (Serrated Edge)","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Exotic","Slashing","Sword"]}
 {"category":"General","key":"Tress Tincture","list":"Weapons","types":["Alchemical","Consumable","Weapon","Ranged","Thrown","Splash"]}
+{"category":"ArmsArmor","key":"Hanbo","list":"Weapons","types":["Weapon","Melee","Light","Finesseable","Simple","Standard","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Bullets (Groaning/10)","list":"Weapons","types":["Ammunition","Standard","Bullet"]}
+{"category":"ArmsArmor","key":"Stingchuck","list":"Weapons","types":["Weapon","Resizable","Melee","Ranged","Thrown","OneHanded","Standard","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Blade Boot","list":"Weapons","types":["Weapon","Martial","Melee","Light","Finesseable","Standard","Dagger","Piercing","Clothing"]}
+{"category":"ArmsArmor","key":"Knife (Switchblade)","list":"Weapons","types":["Weapon","Martial","Melee","Light","Finesseable","Standard","Dagger","Piercing"]}
+{"category":"ArmsArmor","key":"Scabbard (Combat)","list":"Weapons","types":["Weapon","Martial","Melee","Bludgeoning","Improvised"]}
+{"category":"ArmsArmor","key":"Scabbard (Combat Sharpened)","list":"Weapons","types":["Weapon","Martial","Melee","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Terbutje (steel)","list":"Weapons","types":["Weapon","Martial","Melee","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Syringe spear","list":"Weapons","types":["Weapon","Martial","Melee","Standard","Piercing","Thrown"]}
+{"category":"ArmsArmor","key":"Arrow (Whistling/20)","list":"Weapons","types":["Ammunition","Standard","Arrow"]}
+{"category":"ArmsArmor","key":"Maulaxe (Dwarven)","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Thrown","Standard","Dwarven","Bludgeoning","Slashing"]}
+{"category":"ArmsArmor","key":"Rope Gauntlet","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Standard","Bludgeoning","Piercing"]}
+{"category":"ArmsArmor","key":"Battle Poi","list":"Weapons","types":["Weapon","Resizable","Exotic","Melee","Standard","Fire"]}
+{"category":"ArmsArmor","key":"Butterfly Knife","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Standard","Slashing","Piercing"]}
+{"category":"ArmsArmor","key":"Rhoka","list":"Weapons","types":["Weapon","Exotic","Melee","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"AA ~ Scorpion Whip","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Exotic","Slashing","Flail","Disarm","Reach","Trip"]}
+{"category":"ArmsArmor","key":"AA ~ Urumi","list":"Weapons","types":["Weapon","Resizable","EasternWeapon","Eastern","Melee","OneHanded","Exotic","Slashing","Distracting","Sword"]}
+{"category":"ArmsArmor","key":"Chain Spear (Flying Talon)","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Standard","Piercing","Slashing"]}
+{"category":"ArmsArmor","key":"Flambard","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Garrote","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Scarf (Bladed)","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","Standard","Reach","Finesseable","Slashing"]}
+{"category":"ArmsArmor","key":"Crossbow (Launching)","list":"Weapons","types":["Weapon","Resizable","Exotic","Ranged","Standard","Container","Projectile","Crossbow"]}
+{"category":"ArmsArmor","key":"Bola (Shoanti)","list":"Weapons","types":["Weapon","Exotic","Ranged","Thrown","Standard","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Sling Glove","list":"Weapons","types":["Weapon","Resizable","Exotic","Ranged","Standard","Bludgeoning"]}
 {"category":"ArmsArmor","key":"Ankus","list":"Weapons","types":["Weapon","Resizable","Melee","Martial","OneHanded","Standard","Piercing"]}
 {"category":"ArmsArmor","key":"Crook","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","Reach","TwoHanded","Standard","Bludgeoning"]}
 {"category":"ArmsArmor","key":"Deer Horn Knife","list":"Weapons","types":["Weapon","Resizable","Melee","Ranged","Exotic","Light","Standard","Piercing","Thrown"]}
@@ -595,6 +619,8 @@
 {"category":"ArmsArmor","key":"Erutaki Coat","list":"Armor","types":["Armor","Medium","ArmorProfMedium","Suit","Standard"]}
 {"category":"ArmsArmor","key":"Reinforced Tunic","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Standard","Nonmetal"]}
 {"category":"ArmsArmor","key":"Spider-silk Bodysuit","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Standard","Nonmetal"]}
+{"category":"ArmsArmor","key":"Leaf","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Standard","Nonmetal"]}
+{"category":"ArmsArmor","key":"Rosewood","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Buckler (Base)","list":"Shields","types":["Shield","Buckler"]}
 {"category":"ArmsArmor","key":"Light Wooden Shield (Base)","list":"Shields","types":["Shield","Light","Weapon","Resizable","Melee","ShieldBash","Close","Weapon Group Close","Nonmetal"]}
 {"category":"ArmsArmor","key":"Light Steel Shield (Base)","list":"Shields","types":["Shield","Light","Weapon","Resizable","Melee","ShieldBash","Close","Weapon Group Close"]}
@@ -2352,6 +2378,96 @@
 {"category":"General","key":"Poison (Rainbow Scarab Shell)","list":"Gear","types":["Goods","Poison","Consumable"]}
 {"category":"General","key":"Poison (Skinsap Extract)","list":"Gear","types":["Goods","Poison","Consumable"]}
 {"category":"General","key":"Poison (Sweetdream)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Manacles (False)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Manacles (Mithral)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Pickle Extractor","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Pocket Watch","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Prosthetic Arm","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Prosthetic Foot","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Prosthetic Hand","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Prosthetic Leg","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Pump Water Canister","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Spear-thrower","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Stationary","list":"Gear","types":["Goods","General","Writing","Documents"]}
+{"category":"General","key":"Tattoo","list":"Gear","types":["Goods","Service"]}
+{"category":"General","key":"Thurible (Censer)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Thurible Herbs","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Wandermeal","list":"Gear","types":["Goods","Food","Resizable","Consumable"]}
+{"category":"General","key":"Wrist Sheath (Spring Loaded)","list":"Gear","types":["Goods","General","Container"]}
+{"category":"General","key":"Beast Lure","list":"Gear","types":["Goods","Alchemical","Consumable","Oil"]}
+{"category":"General","key":"Bodybalm","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Distilled Terrap Sap","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Glowing Ink (Vial)","list":"Gear","types":["Goods","General","Writing","Liquid","Vial"]}
+{"category":"General","key":"Kaava Musk","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Liquid Ice","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Marker Dye (Flask)","list":"Gear","types":["Goods","Alchemical","Flask","Consumable"]}
+{"category":"General","key":"Anvil (Silver/Goldsmith)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Doctor's Mask","list":"Gear","types":["Headgear"]}
+{"category":"General","key":"Outfit (Doctor's)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Eyeglasses","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Flotation Device","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Printing Press (1-page)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Swim fins","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Thermometer","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Trespasser's Boot","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Hat (Cheap/Light)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Hat (Expensive/Heavy)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Mask (Cheap)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Mask (Expensive)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Scarf","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Scarf (Pocketed)","list":"Gear","types":["Goods"]}
+{"category":"General","key":"Scarf (Reinforced)","list":"Gear","types":["Goods"]}
+{"category":"General","key":"Vest (cheap)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Vest (expensive)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Wig","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Corentyn Wine (Bottle)","list":"Gear","types":["Goods","Liquid","Food","Consumable"]}
+{"category":"General","key":"Rumboozle (Glass)","list":"Gear","types":["Goods","Liquid","Food","Consumable"]}
+{"category":"General","key":"Tea Set (Ceremony)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Bat (Uskwood)","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Canary","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Owl","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Owl (Verduran)","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Pack Animal (Donkey)","list":"Gear","types":[]}
+{"category":"General","key":"Pack Animal (Mule)","list":"Gear","types":[]}
+{"category":"General","key":"Pack Animal (Ox)","list":"Gear","types":[]}
+{"category":"General","key":"Pack Animal (Yak)","list":"Gear","types":["Goods","Transportation","Mount","Container"]}
+{"category":"General","key":"Rat (Blue)","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Toad (Vision)","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Board Games","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Board Games (Exceptional)","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Bowling Set","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Bowling Set (Exceptional)","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Kite","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Kite (Exceptional)","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Puzzle Box (Exceptional)","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Allnight","list":"Gear","types":["Goods","Blackmarket","Consumable","Herb"]}
+{"category":"General","key":"Bachelor Snuff","list":"Gear","types":["Goods","Consumable","Herb"]}
+{"category":"General","key":"Belladonna","list":"Gear","types":["Goods","Blackmarket","Consumable","Herb"]}
+{"category":"General","key":"Clear Ear","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Flayleaf","list":"Gear","types":["Goods","Blackmarket","Consumable","Herb"]}
+{"category":"General","key":"Garlic","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Holly","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Mistletoe","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Night Tea","list":"Gear","types":["Goods","Consumable","Herb"]}
+{"category":"General","key":"Pesh","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Shoanti Barbarian Chew","list":"Gear","types":["Goods","Consumable","Herb"]}
+{"category":"General","key":"Slave","list":"Gear","types":["Service","Blackmarket"]}
+{"category":"General","key":"Slave (Hard labor)","list":"Gear","types":["Service","Blackmarket"]}
+{"category":"General","key":"Slave (Household)","list":"Gear","types":["Service","Blackmarket"]}
+{"category":"General","key":"Slave (Slip/halfling)","list":"Gear","types":["Service","Blackmarket"]}
+{"category":"General","key":"Slave (Specialized)","list":"Gear","types":["Service","Blackmarket"]}
+{"category":"General","key":"Tobacco","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Wolfsbane","list":"Gear","types":["Goods","Blackmarket","Consumable","Herb"]}
+{"category":"General","key":"Woundweal","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Authoritative Vestments","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Chains of Contrition","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Hallowed Chalice","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Instrument of the Divine","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Lock of the Saved","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Meditation Crystal","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Sanctified Rings (Pair)","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Spiked Focus Ward","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Teaching Staff","list":"Gear","types":["Foci"]}
 {"category":"General","key":"Acrobat's Pillar","list":"Gear","types":["Goods","Tools"]}
 {"category":"General","key":"Armor Truss","list":"Gear","types":["Goods","Tools"]}
 {"category":"General","key":"Exemplar Weapon Salve","list":"Gear","types":["Goods","Alchemical","Consumable"]}

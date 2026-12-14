@@ -688,6 +688,7 @@ mod tests {
         // served entry is a gap row.
         assert_eq!(by_source("Isc"), 23, "0 + 23");
         assert_eq!(by_source("Isg"), 86, "0 + 86");
+        assert_eq!(by_source("AdventurersArmory"), 4, "0 + 4");
 
         let counts = |category: &str| {
             response.entries.iter().filter(|e| e.category == category).count()
@@ -707,7 +708,8 @@ mod tests {
         // (isc_abilities_feat.lst 1 + isg_abilities_feat.lst 64 -- re-derived
         // directly against the generated `feat_gap_tables.rs`).
         // + 6 with the two Player Companion books' gap rows (3 + 3 carry `TYPE:General`).
-        assert_eq!(counts("General"), 860);
+        // + 2 with adventurers_armory's 4 gap rows (2 carry `TYPE:General`).
+        assert_eq!(counts("General"), 862);
         // CRB + APG + ACG + ARG 52 + UI 46 + UW 41 + UC 182 + UM 3 + UPsi 9,
         // and so on.
         // + 2 corpus gap rows + 65 SD31-E6-F8-002 gap rows (Ha 24, Isr 18,
@@ -717,7 +719,8 @@ mod tests {
         // + 42 with SD-32 T9 onboarding's (card 11) 109 new rows joined on
         // (isc_abilities_feat.lst 20 + isg_abilities_feat.lst 22).
         // + 27 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): adventurers_armory_2 11 + melee_tactics_toolbox 16.
-        assert_eq!(counts("Combat"), 719);
+        // + 2 with adventurers_armory's 4 gap rows (2 carry `TYPE:Combat`).
+        assert_eq!(counts("Combat"), 721);
         // Brand-new category, present ONLY as SD-32 T9 onboarding gap rows
         // (card 11): `isc_abilities_feat.lst`'s 2 `TYPE:Monstrous Mount`
         // records (`Monstrous Mount`, `Monstrous Mount Mastery`).

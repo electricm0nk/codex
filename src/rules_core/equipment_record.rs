@@ -608,7 +608,8 @@ mod container_tests {
             })
             .filter(|m| m.get("CONTAINS").is_some_and(|v| v.starts_with('*') || v.split('|').next().is_some_and(|f| f.contains('%'))))
             .count();
-        assert_eq!((flagged_a, flagged_b), (48, 48), "weightless containers: settled, source");
+        // + 2 with adventurers_armory's Elephant and Pack Animal, Yak (CONTAINS:*690|Any; 48 before).
+        assert_eq!((flagged_a, flagged_b), (50, 50), "weightless containers: settled, source");
         assert!(
             settled.iter().all(|(_, r)| r.is_container() || r.capacity() == ContainerCapacity::Unstated),
             "capacity is settled only on containers"

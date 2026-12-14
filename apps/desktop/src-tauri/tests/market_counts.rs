@@ -139,9 +139,10 @@ fn market_counts() {
     // Weapons +49, Armor +5, Shields +3; the old values were 3680, 1624, 480, 63, 31).
     println!("Magic {} Gear {} Weapons {} Armor {} Shields {}", shown["Magic"], shown["Gear"], shown["Weapons"], shown["Armor"], shown["Shields"]);
     assert_eq!(shown["Magic"], 3733);
-    assert_eq!(shown["Gear"], 1740);
-    assert_eq!(shown["Weapons"], 529);
-    assert_eq!(shown["Armor"], 68);
+    // adventurers_armory's equipment: Gear +90, Weapons +24, Armor +2 (1740, 529, 68 before).
+    assert_eq!(shown["Gear"], 1830);
+    assert_eq!(shown["Weapons"], 553);
+    assert_eq!(shown["Armor"], 70);
     assert_eq!(shown["Shields"], 34);
 
     let out = repo_root().join("tests/fixtures/market/market-counts.json");

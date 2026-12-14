@@ -3507,5 +3507,37 @@
       "d20pfsrd:https://www.d20pfsrd.com/wp-sitemap.xml",
       "d20pfsrd:https://www.d20pfsrd.com/equipment/weapons/"
     ]
+  },
+  {
+    "key": "Stingchuck",
+    "reason": "d20pfsrd lists it at '—' (no cost); a price of 0 is not a positive price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/weapons/weapon-descriptions/stingchuck/"
+    ]
+  },
+  {
+    "key": "Scarf",
+    "reason": "d20pfsrd prices it as a range (1 sp to 5 gp); the row names no one price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/goods-and-services/containers-bags-boxes-more"
+    ]
+  },
+  {
+    "key": "Holly",
+    "reason": "d20pfsrd lists it at '—' (no cost); a price of 0 is not a positive price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/goods-and-services/herbs-oils-other-substances/"
+    ]
+  },
+  {
+    "key": "Mistletoe",
+    "reason": "d20pfsrd lists it at '—' (no cost); a price of 0 is not a positive price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/goods-and-services/herbs-oils-other-substances/"
+    ]
   }
 ]
