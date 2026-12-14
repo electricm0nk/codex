@@ -11,6 +11,9 @@ const OUTLINE = [
   'M34 96 L66 96', // waist
 ].join(' ');
 
+/** A dot number's size in view-box units; its px size follows the figure's box (`GEAR_LAYOUT` keeps that box big enough). */
+export const NUMBER_SIZE = 4.6;
+
 /** The Loadout figure: every slot's numbered dot, hollow when open, filled when in use. Only numbers are drawn on it, so it can shrink with its box. */
 export function LoadoutFigure(props: { slots: ReadonlyArray<LoadoutSlot> }) {
   return (
@@ -29,7 +32,7 @@ export function LoadoutFigure(props: { slots: ReadonlyArray<LoadoutSlot> }) {
             stroke="var(--color-text)"
             strokeWidth={0.8}
           />
-          <text x={slot.x} y={slot.y} dy="0.35em" textAnchor="middle" fontSize={4.6} fontWeight={700} fill={slot.inUse ? 'var(--color-surface)' : 'var(--color-text)'}>
+          <text x={slot.x} y={slot.y} dy="0.35em" textAnchor="middle" fontSize={NUMBER_SIZE} fontWeight={700} fill={slot.inUse ? 'var(--color-surface)' : 'var(--color-text)'}>
             {slot.number}
           </text>
         </g>

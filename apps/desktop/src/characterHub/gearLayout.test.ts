@@ -3,7 +3,8 @@ import { createElement, type CSSProperties } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { assert, assertEqual } from '../testSupport/asserts';
 import { GearPanels } from './GearScreen';
-import { GEAR_LAYOUT } from './gearLayout';
+import { GEAR_LAYOUT, LEAST_NUMBER_PX } from './gearLayout';
+import { NUMBER_SIZE } from './LoadoutFigure';
 import type { BodySlotDto, LocationDto, PlacedEquipmentCopyDto } from '../boundary/listHeldEquipment';
 import { gearScreenModel } from './gearScreenModel';
 
@@ -91,9 +92,29 @@ function verifiesTheSheetGivesTheGearTabTheColumn() {
   assert(/<div style=\{GEAR_LAYOUT\.link\}>\s*<GearScreen/.test(gearTab), 'the gear screen takes the rest');
 }
 
+// CODEX-41: the figure shrinks with the window, but its dot numbers (the only link from a dot to its table row) keep a
+// smallest size. Px at the least box = the number's size in view-box units x the box's least px / the view box's units,
+// taking the smaller of height (200 units) and width (100 units), as `preserveAspectRatio="meet"` does. 1rem = 16px (no root font size is set).
+function verifiesTheDotNumbersNeverDropBelowTheirSmallestSize() {
+  const px = (value: unknown, what: string) => {
+    assert(typeof value === 'string' && value.endsWith('rem'), `${what} is set in rem`);
+    return parseFloat(value as string) * 16;
+  };
+  const loadout = render('loadout');
+  assert(loadout.includes('viewBox="0 0 100 200"'), 'the figure draws in a 100 x 200 view box');
+  assert(loadout.includes(`font-size="${NUMBER_SIZE}"`), 'each dot number is drawn at the figure\'s number size');
+  const minWidth = /data-testid="loadout-figure-drop"[^>]*style="[^"]*min-width:([^;"]+)/.exec(loadout)?.[1];
+  assert(LEAST_NUMBER_PX >= 8, `the smallest number size is at least 8px (got ${LEAST_NUMBER_PX})`);
+  const byHeight = (NUMBER_SIZE * px(GEAR_LAYOUT.board.minHeight, 'the board\'s least height')) / 200;
+  assert(byHeight >= LEAST_NUMBER_PX, `at the board's least height the dot numbers are ${byHeight.toFixed(2)}px, under the smallest ${LEAST_NUMBER_PX}px`);
+  const byWidth = (NUMBER_SIZE * px(minWidth, 'the figure box\'s least width')) / 100;
+  assert(byWidth >= LEAST_NUMBER_PX, `at the figure box's least width the dot numbers are ${byWidth.toFixed(2)}px, under the smallest ${LEAST_NUMBER_PX}px`);
+}
+
 verifiesTheGearTabFillsTheCentreAndLeavesItNothingToScroll();
 verifiesEveryLinkGrowsButNeverShrinksBelowItsContent();
 verifiesTheFigureTakesTheHeightAndTheListsScrollInTheirOwnBox();
 verifiesTheGearScreenRendersTheColumn();
 verifiesTheSheetGivesTheGearTabTheColumn();
+verifiesTheDotNumbersNeverDropBelowTheirSmallestSize();
 console.log('gearLayout.test.ts: all assertions passed');

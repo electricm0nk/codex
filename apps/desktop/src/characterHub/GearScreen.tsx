@@ -371,7 +371,7 @@ function SetPicker(props: { sets: EquipmentSetsSummaryDto; busy: boolean; action
 function LoadoutBoard(props: { slots: ReadonlyArray<LoadoutSlot>; extra: ReadonlyArray<GearRow>; figureDrop: HTMLAttributes<HTMLDivElement> }) {
   return (
     <div data-testid="loadout-board" style={GEAR_LAYOUT.board}>
-      <div data-testid="loadout-figure-drop" {...props.figureDrop} style={{ flex: '0 1 auto', aspectRatio: '1 / 2', height: '100%', minWidth: 0 }}>
+      <div data-testid="loadout-figure-drop" {...props.figureDrop} style={{ flex: '0 1 auto', aspectRatio: '1 / 2', height: '100%', minWidth: '11rem' }}>
         <LoadoutFigure slots={props.slots} />
       </div>
       <div style={{ flex: '1 1 0', minWidth: 0, overflowY: 'auto' }}>
