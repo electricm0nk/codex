@@ -42,7 +42,7 @@ export function vaultIconAction(model: GearModel, row: GearRow | null): IconActi
   return { kind: 'move', to: { kind: 'notCarried' }, label: 'Stash' };
 }
 
-/** "(over capacity)": the engine's `over` flag for that container copy, nothing worked out here. */
-export function overCapacity(model: GearModel, copy: CopyKeyDto): boolean {
-  return model.containerLoads.some((load) => load.over && load.copy.itemId === copy.itemId && load.copy.bonus === copy.bonus && load.copy.ordinal === copy.ordinal);
+/** "(over capacity)": the engine's `over` flag for that container copy, nothing worked out here; none while the character ignores capacity limits. */
+export function overCapacity(model: GearModel, copy: CopyKeyDto, ignoreCapacity = false): boolean {
+  return !ignoreCapacity && model.containerLoads.some((load) => load.over && load.copy.itemId === copy.itemId && load.copy.bonus === copy.bonus && load.copy.ordinal === copy.ordinal);
 }

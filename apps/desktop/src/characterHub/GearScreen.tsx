@@ -555,7 +555,7 @@ export function GearPanels(props: GearPanelsProps) {
             {columns ? row.locationLabel : `${row.weightLabel} · ${row.locationLabel}`}
             {item.capacityLabel ? ` · ${item.capacityLabel}` : ''}
           </span>
-          {row.isContainer && overCapacity(model, item.copy) ? (
+          {row.isContainer && overCapacity(model, item.copy, item.overrideTag) ? (
             <span data-testid={`gear-over-capacity-${copyId(item.copy)}`} style={{ ...danger, display: 'inline', marginLeft: '0.4rem' }}>
               (over capacity)
             </span>

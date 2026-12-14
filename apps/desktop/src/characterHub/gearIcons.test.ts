@@ -65,6 +65,7 @@ assert(vaultIconAction(model, null).kind === 'disabled', 'vault icon with nothin
 // 5. "(over capacity)" follows the engine's `over` flag, never a weight sum of its own.
 const overModel = modelOf(rows, [load('Backpack', 10, 60, true), load('Sack', 50, 30, false), load('Chest', 0, 500)]);
 assert(overCapacity(overModel, key(idOf('Backpack'))), 'over capacity: shown when the engine says over');
+assert(!overCapacity(overModel, key(idOf('Backpack')), true), 'over capacity: not shown when the character ignores container capacity limits');
 assert(!overCapacity(overModel, key(idOf('Sack'))), 'over capacity: not shown when the engine says not over, whatever the weights');
 assert(!overCapacity(overModel, key(idOf('Rope'))), 'over capacity: not shown for a row the engine gave no load');
 
