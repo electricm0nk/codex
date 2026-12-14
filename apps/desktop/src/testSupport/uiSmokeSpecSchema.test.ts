@@ -73,8 +73,24 @@ function verifiesNoDuplicateStepOrderIsMalformed(rows: SpecRow[]) {
   }
 }
 
+// `fullyVisible` / `noScroll` name boxes (a data-testid, else a class); a `resize` step names a window size.
+function verifiesLayoutKeysAreWellFormed(rows: SpecRow[]) {
+  for (const row of rows as Array<SpecRow & { fullyVisible?: unknown; noScroll?: unknown }>) {
+    for (const key of ['fullyVisible', 'noScroll'] as const) {
+      const value = row[key];
+      if (value === undefined) continue;
+      assert(Array.isArray(value) && value.length > 0 && value.every((v) => typeof v === 'string' && v.length > 0), `row '${row.id}'.${key} must be a non-empty list of names`);
+    }
+    for (const step of row.steps as Array<{ op?: string; w?: unknown; h?: unknown }>) {
+      if (step.op !== 'resize') continue;
+      assert(Number.isInteger(step.w) && Number.isInteger(step.h) && (step.w as number) > 0 && (step.h as number) > 0, `row '${row.id}' has a resize step without whole-pixel w and h`);
+    }
+  }
+}
+
 function main() {
   const rows = loadRows();
+  verifiesLayoutKeysAreWellFormed(rows);
   assert(rows.length > 0, 'spec.json must declare at least one row');
   verifiesIdsAreUnique(rows);
   verifiesEverySetupRefExists(rows);

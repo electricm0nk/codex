@@ -53,6 +53,7 @@ import {
   findTarget,
   pollForFreshProbe,
   readProbeFile,
+  layoutProblems,
   screenContains,
   sleepMs,
 } from './lib/probe.mjs';
@@ -625,8 +626,38 @@ function buildExamplePack(xdgDataHome) {
   console.log(`Example pack built: ${out}`);
 }
 
+// `op: 'resize'` sets the app window to w x h (OS-level, xdotool); `restoreWindowSize` puts it back to the
+// whole display after the row, whatever the row's outcome, so a small-window row never leaks into the next.
+let windowResized = false;
+function windowXdotool(...args) {
+  const env = { ...process.env, DISPLAY: `:${driver.displayNum()}` };
+  return spawnSync('xdotool', args, { encoding: 'utf8', env });
+}
+function appWindowId() {
+  const state = existsSync(driver.stateFilePath()) ? readFileSync(driver.stateFilePath(), 'utf8') : '';
+  const id = /^WINDOW_ID=(\S+)/m.exec(state)?.[1];
+  if (!id) throw new Error('resize: no WINDOW_ID in the driver state file');
+  return id;
+}
+function resizeWindow(w, h) {
+  const result = windowXdotool('windowsize', appWindowId(), String(w), String(h));
+  if (result.status !== 0) throw new Error(`resize: xdotool windowsize failed: ${result.stderr.trim()}`);
+  windowResized = true;
+  sleepMs(1500); // the webview lays out again after the resize
+}
+function restoreWindowSize() {
+  if (!windowResized) return;
+  const [w, h] = windowXdotool('getdisplaygeometry').stdout.trim().split(/\s+/);
+  if (w && h) windowXdotool('windowsize', appWindowId(), w, h);
+  windowResized = false;
+  sleepMs(1500);
+}
+
 function runStep(step) {
   switch (step.op) {
+    case 'resize':
+      resizeWindow(step.w, step.h);
+      break;
     case 'nativeFile':
       if (chooseInNativeFileDialog(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR)).startsWith('Create the campaign folder')) {
         checkCampaignFolderPick();
@@ -892,6 +923,8 @@ function assertRow(row, snapshot) {
   if (screenContains(snapshot, 'Loading')) {
     problems.push(`'Loading' still present after the row's wait budget`);
   }
+  // `fullyVisible` / `noScroll`: the probe's boxes and scroll state (lib/probe.mjs layoutProblems).
+  problems.push(...layoutProblems(snapshot, row));
   // `headingExact`: one rendered h1-h3 must read exactly this text (trimmed textContent, from the
   // probe's `headings`), so a stray prefix or suffix fails where a substring marker would pass.
   if (row.headingExact !== undefined && !(snapshot?.headings ?? []).includes(row.headingExact)) {
@@ -1212,6 +1245,11 @@ function main() {
         rendered_excerpt: null,
         reason: `runner exception: ${cause instanceof Error ? cause.message : String(cause)}`,
       };
+    }
+    try {
+      restoreWindowSize();
+    } catch (cause) {
+      console.warn(`${row.id}: could not restore the window size: ${cause instanceof Error ? cause.message : String(cause)}`);
     }
     let cleanup;
     try {
