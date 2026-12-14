@@ -256,3 +256,11 @@ So: **286 of 289 rows are green or manual** across the full run plus the re-runs
 3. CODEX-141: `sheet-spells-psion-powers-and-power-level-heading`.
 
 When those land: run only these 3 rows (with `create-character-render` first) on a guest, re-pin any text, then set CODEX-73 Done. CODEX-139 (speed) blocks no row now.
+
+## Attempt 5 (2026-12-14): partial, no new run
+
+- **What changed since the full smoke:** `git diff --name-only 0344d7e6b3 a1012fb505` lists only `apps/desktop/scripts/ui-smoke/{run.mjs,spec.json}`, `apps/desktop/src/testSupport/uiSmokeSpecSchema.test.ts`, `docs/testing/ui-smoke-inventory.md`, the retro log, this receipt and `progress.md`. No product file changed, so the full run at `0344d7e6b3` and the re-pin re-runs of attempt 4 stand as the evidence (AGENTS rule 10). No smoke and no verify stage ran in this attempt.
+- **The cards that hold rows red:** read back from YouTrack at the start of this attempt: CODEX-138 Open, CODEX-140 Open, CODEX-141 Open (CODEX-139 Open, holds no row). The five cards named Done in the dispatch (CODEX-116, 122, 126, 128, 129) were already cleared in attempt 4; the dispatch did not cover 138/140/141.
+- **Not fixed here:** each of the three is a product defect with its own card on the board; fixing it inside this card would put a second lane on one diagnosis.
+- **Clean-up:** no `~/smoke-e62-*` folder exists (`ls ~ | grep -c smoke-e62` = 0).
+- **Remainder:** unchanged from attempt 4: 3 rows, on CODEX-138, 140 and 141.
