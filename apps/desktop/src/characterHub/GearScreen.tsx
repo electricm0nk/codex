@@ -626,7 +626,12 @@ export function GearPanels(props: GearPanelsProps) {
   const wearables = props.tab === 'loadout' ? loadoutList(model, props.slotlessWearable ?? (() => false)).filter((entry) => filtered.has(entry.row)) : [];
   // Pack (`decisions.md` D-13): carried containers and their contents, sorted inside each container; no worn row.
   const [packSort, setPackSort] = useState<PackSort | null>(null);
-  const pack = props.tab === 'pack' ? packTable(sections.flatMap((section) => section.items), packSort, kindText) : null;
+  // Stash is the same table for everything not worn and not carried, with its own sort.
+  const [stashSort, setStashSort] = useState<PackSort | null>(null);
+  const tableSort = props.tab === 'stash' ? stashSort : packSort;
+  const setTableSort = props.tab === 'stash' ? setStashSort : setPackSort;
+  const pack = props.tab === 'pack' || props.tab === 'stash' ? packTable(sections.flatMap((section) => section.items), tableSort, kindText) : null;
+  const stashSection = props.tab === 'stash' ? model.tree.find((section) => section.location.kind === 'notCarried') : undefined;
   const wornNote = props.tab === 'pack' ? packNote(model) : null;
   const tabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
     const next = tabKeyStep(props.tab, event.key);
@@ -723,26 +728,38 @@ export function GearPanels(props: GearPanelsProps) {
             })}
           </div>
         ) : null}
-        {pack && wornNote ? (
-          <div data-testid="pack-table">
-            <div data-testid="pack-note" role="note" style={{ ...quiet, margin: '0.4rem 0' }}>
-              <div>{`Worn in slots: ${lb(wornNote.wornSlotLbs)} lb${wornNote.unweighed > 0 ? ` (${wornNote.unweighed} worn item${wornNote.unweighed === 1 ? '' : 's'} with no weight from the engine)` : ''}`}</div>
-              {wornNote.slotless.map((line) => (
-                <div key={line.row.id}>{line.text}</div>
-              ))}
-            </div>
-            <div role="group" aria-label="Sort the Pack table" style={{ display: 'flex', gap: 0, margin: '0.25rem 0' }}>
+        {pack ? (
+          <div data-testid={`${props.tab}-table`} {...(stashSection ? dropZone(stashSection.id, `section:${stashSection.id}`) : {})}>
+            {wornNote ? (
+              <div data-testid="pack-note" role="note" style={{ ...quiet, margin: '0.4rem 0' }}>
+                <div>{`Worn in slots: ${lb(wornNote.wornSlotLbs)} lb${wornNote.unweighed > 0 ? ` (${wornNote.unweighed} worn item${wornNote.unweighed === 1 ? '' : 's'} with no weight from the engine)` : ''}`}</div>
+                {wornNote.slotless.map((line) => (
+                  <div key={line.row.id}>{line.text}</div>
+                ))}
+              </div>
+            ) : null}
+            {stashSection ? (
+              <>
+                <div data-testid={`gear-location-${stashSection.id}`} style={{ fontSize: '0.8rem', fontWeight: 700, marginTop: '0.4rem' }}>
+                  {stashSection.label}
+                  {stashSection.places ? <span style={{ ...quiet, fontWeight: 400, marginLeft: '0.4rem' }}>{stashSection.places}</span> : null}
+                  <span style={{ ...quiet, fontWeight: 400, marginLeft: '0.4rem' }}>Not counted in carried weight</span>
+                </div>
+                {formAt(`section:${stashSection.id}`)}
+              </>
+            ) : null}
+            <div role="group" aria-label={props.tab === 'stash' ? 'Sort the Stash table' : 'Sort the Pack table'} style={{ display: 'flex', gap: 0, margin: '0.25rem 0' }}>
               {PACK_COLUMNS.map(({ key, label }) => {
-                const on = packSort?.key === key;
-                const arrow = on ? (packSort.descending ? ' ▼' : ' ▲') : '';
+                const on = tableSort?.key === key;
+                const arrow = on ? (tableSort.descending ? ' ▼' : ' ▲') : '';
                 return (
                   <button
                     key={key}
                     type="button"
-                    data-testid={`pack-sort-${key}`}
-                    aria-label={`Sort by ${label.toLowerCase()}${on ? (packSort.descending ? ', descending' : ', ascending') : ''}`}
+                    data-testid={`${props.tab}-sort-${key}`}
+                    aria-label={`Sort by ${label.toLowerCase()}${on ? (tableSort.descending ? ', descending' : ', ascending') : ''}`}
                     aria-pressed={on}
-                    onClick={() => setPackSort(nextPackSort(packSort, key))}
+                    onClick={() => setTableSort(nextPackSort(tableSort, key))}
                     style={{ ...button, ...(key === 'name' ? {} : cellWidth[key]), fontWeight: on ? 700 : 400, textAlign: 'left' }}
                   >
                     {`${label}${arrow}`}
@@ -752,24 +769,13 @@ export function GearPanels(props: GearPanelsProps) {
             </div>
             {pack.loose.length > 0 ? (
               <div data-testid="pack-loose">
-                <div style={{ fontSize: '0.8rem', fontWeight: 700, marginTop: '0.4rem' }}>Not packed</div>
+                <div style={{ fontSize: '0.8rem', fontWeight: 700, marginTop: '0.4rem' }}>{props.tab === 'stash' ? 'Loose' : 'Not packed'}</div>
                 {pack.loose.map((item) => gearItem(item, true))}
               </div>
             ) : null}
-            {pack.containers.length === 0 ? <p style={quiet}>No carried container.</p> : pack.containers.map((item) => gearItem(item, true))}
+            {pack.containers.length === 0 ? props.tab === 'pack' ? <p style={quiet}>No carried container.</p> : null : pack.containers.map((item) => gearItem(item, true))}
           </div>
         ) : null}
-        {(props.tab === 'stash' ? sections : []).map((section) => (
-          <div key={section.id} {...dropZone(section.id, `section:${section.id}`)}>
-            <div data-testid={`gear-location-${section.id}`} style={{ fontSize: '0.8rem', fontWeight: 700, marginTop: '0.4rem' }}>
-              {section.label}
-              {section.places ? <span style={{ ...quiet, fontWeight: 400, marginLeft: '0.4rem' }}>{section.places}</span> : null}
-              {section.location.kind === 'notCarried' ? <span style={{ ...quiet, fontWeight: 400, marginLeft: '0.4rem' }}>Not counted in carried weight</span> : null}
-            </div>
-            {formAt(`section:${section.id}`)}
-            {section.items.map((item) => gearItem(item))}
-          </div>
-        ))}
         <p style={{ ...quiet, marginTop: '0.5rem' }}>{DROP_SELL_DISCARD_CAPTION}</p>
         {props.detail}
         {pending?.kind === 'sell' ? (
