@@ -222,7 +222,7 @@ const html = allTabs({
 assert(html.includes('data-testid="gear-row-item:longsword-0-0"'), 'view: row testid');
 assert(html.includes('data-testid="gear-move-to"'), 'view: Move to button');
 assert(html.includes('data-testid="gear-row-customize-item:longsword-0-0"'), 'view: a Customize button on the row (E4.9)');
-assert(html.includes('data-testid="gear-location-slot-ring"') && html.includes('data-testid="gear-location-notCarried"'), 'view: tree location testids');
+assert(html.includes('data-testid="loadout-slot-table"') && html.includes('data-testid="gear-location-notCarried"'), 'view: the slot table on Loadout, location testids on the other tabs');
 assert(html.includes('data-testid="gear-set-select"') && html.includes('>Travel<'), 'view: the set picker lists the sets');
 assert(html.includes('data-testid="gear-filter"'), 'view: filter');
 assert(html.includes('Drop keeps the item and marks it Not Carried; Sell opens the sell window (Market Rate, Build or Negotiate); Discard removes it for nothing.'), 'view: caption');
@@ -517,10 +517,12 @@ const [loadoutHtml, packHtml, stashHtml] = [tabHtml('loadout'), tabHtml('pack'),
 assert(loadoutHtml.includes('role="tablist"') && loadoutHtml.includes('role="tabpanel"'), 'tabs: a tablist and its panel');
 assert(/data-testid="gear-tab-pack"[^>]*aria-selected="true"[^>]*tabindex="0"/.test(packHtml) && /data-testid="gear-tab-loadout"[^>]*aria-selected="false"[^>]*tabindex="-1"/.test(packHtml), 'tabs: the open tab is selected and the one in the tab order');
 const onTab = (html: string, id: string) => html.includes(`data-testid="gear-row-${id}"`);
-for (const [id, tab] of [['item:longsword-0-0', 'loadout'], ['item:cloak_of_resistance-1-0', 'loadout'], ['item:dagger-0-0', 'loadout'], ['item:backpack-0-0', 'pack'], ['item:belt_pouch-0-0', 'pack'], ['item:heavy_steel_shield-0-0', 'stash']] as const) {
+// The Loadout list is a second view of every wearable (`decisions.md` D-13): the stashed shield is on Stash and on Loadout.
+for (const [id, tab] of [['item:longsword-0-0', 'loadout'], ['item:cloak_of_resistance-1-0', 'loadout'], ['item:dagger-0-0', 'loadout'], ['item:backpack-0-0', 'pack'], ['item:belt_pouch-0-0', 'pack'], ['item:heavy_steel_shield-0-0', 'loadout,stash']] as const) {
   assertEqual([onTab(loadoutHtml, id) && 'loadout', onTab(packHtml, id) && 'pack', onTab(stashHtml, id) && 'stash'].filter(Boolean).join(','), tab, `tabs: ${id} shows on ${tab} only`);
 }
 assert(loadoutHtml.includes('gear-set-select') && !packHtml.includes('gear-set-select') && !stashHtml.includes('gear-set-select'), 'tabs: the set picker is on Loadout only');
 assert(stashHtml.includes('data-testid="gear-location-notCarried"') && !stashHtml.includes('gear-location-slot-ring'), 'tabs: Stash keeps Not Carried, not the slots');
+assert(!loadoutHtml.includes('data-testid="gear-location-'), 'tabs: Loadout is one list, no location sections');
 
 console.log('gearScreenModel.test.ts: 25 cases passed');

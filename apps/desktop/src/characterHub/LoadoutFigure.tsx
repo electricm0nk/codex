@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import type { GearRow } from './gearScreenModel';
 import type { LoadoutSlot } from './loadoutSlots';
 
 // The line figure: one gender-neutral outline, drawn in the figure's 100 × 200 view box, in theme colours only.
@@ -39,8 +40,8 @@ export function LoadoutFigure(props: { slots: ReadonlyArray<LoadoutSlot> }) {
 
 const cell: CSSProperties = { borderBottom: '1px solid var(--color-border)', padding: '0.15rem 0.4rem', textAlign: 'left' };
 
-/** The slot table beside the figure: the dot's number, the slot, and the item worn there or "Open". */
-export function LoadoutSlotTable(props: { slots: ReadonlyArray<LoadoutSlot> }) {
+/** The slot table beside the figure: the dot's number, the slot, and the item worn there or "Open"; then one row per worn slotless item, with no number (it has no dot). */
+export function LoadoutSlotTable(props: { slots: ReadonlyArray<LoadoutSlot>; extra?: ReadonlyArray<GearRow> }) {
   return (
     <table data-testid="loadout-slot-table" style={{ borderCollapse: 'collapse', fontSize: '0.8rem', width: '100%' }}>
       <thead>
@@ -56,6 +57,13 @@ export function LoadoutSlotTable(props: { slots: ReadonlyArray<LoadoutSlot> }) {
             <td style={{ ...cell, fontWeight: 700 }}>{slot.number}</td>
             <td style={cell}>{slot.label}</td>
             <td style={{ ...cell, color: slot.inUse ? 'var(--color-text)' : 'var(--color-text-faint)', fontStyle: slot.inUse ? 'normal' : 'italic' }}>{slot.item ?? 'Open'}</td>
+          </tr>
+        ))}
+        {(props.extra ?? []).map((row) => (
+          <tr key={row.id} data-testid={`loadout-extra-${row.id}`} data-state="in-use">
+            <td style={cell} />
+            <td style={cell}>No slot</td>
+            <td style={cell}>{row.label}</td>
           </tr>
         ))}
       </tbody>

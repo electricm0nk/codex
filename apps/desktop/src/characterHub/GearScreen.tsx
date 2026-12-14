@@ -38,6 +38,7 @@ import {
 import { GEAR_TABS, gearPlaces, tabKeyStep, tabOfPlace, type GearTab } from './gearPlaces';
 import { LoadoutFigure, LoadoutSlotTable } from './LoadoutFigure';
 import { loadoutSlots, type LoadoutSlot } from './loadoutSlots';
+import { loadoutList, wornSlotless } from './loadoutList';
 import { gearCatalog, isSlotlessWearable, type GearCatalog } from './gearKind';
 import { loadEquipmentCatalogWithNotice } from '../equipmentCatalog/equipmentCatalogRuntime';
 
@@ -355,14 +356,14 @@ function SetPicker(props: { sets: EquipmentSetsSummaryDto; busy: boolean; action
 const loadoutBox: CSSProperties = { display: 'flex', gap: '0.75rem', height: 'min(34rem, calc(100vh - 14rem))', marginBottom: '0.5rem' };
 
 /** The Loadout tab's figure and slot table, side by side. */
-function LoadoutBoard(props: { slots: ReadonlyArray<LoadoutSlot> }) {
+function LoadoutBoard(props: { slots: ReadonlyArray<LoadoutSlot>; extra: ReadonlyArray<GearRow> }) {
   return (
     <div data-testid="loadout-board" style={loadoutBox}>
       <div style={{ flex: '0 1 auto', aspectRatio: '1 / 2', height: '100%', minWidth: 0 }}>
         <LoadoutFigure slots={props.slots} />
       </div>
       <div style={{ flex: '1 1 0', minWidth: 0, overflowY: 'auto' }}>
-        <LoadoutSlotTable slots={props.slots} />
+        <LoadoutSlotTable slots={props.slots} extra={props.extra} />
       </div>
     </div>
   );
@@ -480,12 +481,18 @@ export function GearPanels(props: GearPanelsProps) {
   });
 
   // One held row with its buttons on its line (operator 5-a); a container's capacity and Customize read the copy it stands for.
-  const gearRow = (item: GearTreeItem, at: string) => {
+  // `where`: the Loadout list's tag saying where the item is (`decisions.md` D-13).
+  const gearRow = (item: GearTreeItem, at: string, where?: string) => {
     const row = item.row;
     return (
       <div {...dragSource(row)} style={rowStyle}>
         <span>
           {row.label}
+          {where !== undefined ? (
+            <span data-testid="loadout-where" style={{ ...quiet, border: '1px solid var(--color-border)', borderRadius: '0.6rem', marginLeft: '0.4rem', padding: '0 0.4rem' }}>
+              {where}
+            </span>
+          ) : null}
           {tag(row)}
           <span style={{ ...quiet, marginLeft: '0.5rem' }}>
             {`${row.weightLabel} · ${row.locationLabel}`}
@@ -519,19 +526,20 @@ export function GearPanels(props: GearPanelsProps) {
     );
   };
   // A loose row, or a container's light box holding its own row and, indented, its contents (operator 5-b).
+  const gearLine = (item: GearTreeItem, at: string, where?: string) => (
+    <div data-testid={`gear-row-${item.row.id}`} {...selectable(item.row, at)}>
+      {gearRow(item, at, where)}
+      {note && note.at === at ? (
+        <p role="status" data-testid="gear-row-note" style={{ ...quiet, margin: '0 0 0.25rem 1rem' }}>
+          {note.text}
+        </p>
+      ) : null}
+      {formAt(at)}
+    </div>
+  );
   const gearItem = (item: GearTreeItem): ReactNode => {
     const at = `row:${item.row.id}`;
-    const line = (
-      <div data-testid={`gear-row-${item.row.id}`} {...selectable(item.row, at)}>
-        {gearRow(item, at)}
-        {note && note.at === at ? (
-          <p role="status" data-testid="gear-row-note" style={{ ...quiet, margin: '0 0 0.25rem 1rem' }}>
-            {note.text}
-          </p>
-        ) : null}
-        {formAt(at)}
-      </div>
-    );
+    const line = gearLine(item, at);
     if (!item.row.isContainer) {
       return <div key={at}>{line}</div>;
     }
@@ -548,6 +556,11 @@ export function GearPanels(props: GearPanelsProps) {
   const sections = model.tree
     .map((section) => ({ ...section, items: section.items.filter((item) => shown.has(item.row)) }))
     .filter((section) => section.items.length > 0 || (filter === 'all' && homeTab(section) === props.tab));
+  // Loadout is one list instead of location sections: wearables from every place, by slot, each with its where-tag.
+  const treeItems = (items: GearTreeItem[]): GearTreeItem[] => items.flatMap((item) => [item, ...treeItems(item.children)]);
+  const itemOf = new Map(model.tree.flatMap((section) => treeItems(section.items)).map((item) => [item.row, item]));
+  const filtered = new Set(filterGearRows(model.rows, filter));
+  const wearables = props.tab === 'loadout' ? loadoutList(model, props.slotlessWearable ?? (() => false)).filter((entry) => filtered.has(entry.row)) : [];
   const tabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
     const next = tabKeyStep(props.tab, event.key);
     if (next) {
@@ -604,9 +617,18 @@ export function GearPanels(props: GearPanelsProps) {
             <option value="notEquipped">Not equipped</option>
           </select>
         </label>
-        {props.tab === 'loadout' ? <LoadoutBoard slots={loadoutSlots(model)} /> : null}
+        {props.tab === 'loadout' ? <LoadoutBoard slots={loadoutSlots(model)} extra={wornSlotless(model)} /> : null}
         {model.rows.length === 0 ? <p style={quiet}>Nothing held yet.</p> : null}
-        {sections.map((section) => (
+        {props.tab === 'loadout' ? (
+          <div data-testid="loadout-list">
+            {model.rows.length > 0 && wearables.length === 0 ? <p style={quiet}>No wearable items.</p> : null}
+            {wearables.map((entry) => {
+              const at = `row:${entry.row.id}`;
+              return <div key={at}>{gearLine(itemOf.get(entry.row)!, at, entry.where)}</div>;
+            })}
+          </div>
+        ) : null}
+        {(props.tab === 'loadout' ? [] : sections).map((section) => (
           <div key={section.id} {...dropZone(section.id, `section:${section.id}`)}>
             <div data-testid={`gear-location-${section.id}`} style={{ fontSize: '0.8rem', fontWeight: 700, marginTop: '0.4rem' }}>
               {section.label}
