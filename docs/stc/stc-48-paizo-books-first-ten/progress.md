@@ -44,6 +44,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E7.11 (CODEX-100) | complete | `ecf71c12b4` | `artifacts/epic_7/E7.11_cycle_receipt.md` (T-1 response AC 18 vs sheet 19 fixed; T-2 CMD words 39 vs value 35 fixed; T-5 Recompute writes no sets file; T-6 found real: Chain Shirt Barding read as light armour, fixed; T-4 D-52 kept, dropped race kind printed as a note)
 - E7.11 (CODEX-100) attempt 2 | complete | `ecf71c12b4` (code, unchanged) | `artifacts/epic_7/E7.11_cycle_receipt.md` (receipt names the landed SHA ecf71c12b4 and its rebase base 6b3ef4651284 with the patch-id proof; root 26, desktop 77, parity 2 passed on the landed tree 9fb5a8be03, guest test-02)
 - E7.11 (CODEX-100) attempt 3 | complete | `3f3e6577e1` | `artifacts/epic_7/E7.11_cycle_receipt.md` (D-52 id taken out of scripts/book_onboarding_check.py, rule stated in words, test asserts no D-<n> id in the note; receipt YouTrack comment count corrected to 5)
+- E6.4 (CODEX-86) | complete | `2552f6394b` | `artifacts/epic_6/E6.4_cycle_receipt.md` (form filled from engine rows; overflow: … in the field + whole value on an added page + warning; foot line a locked note on every page; packs:: 35 passed, desktop 1704 passed)
 
 ## DISCOVERED
 - CODEX-101 (from E0.3): monster, kit and racial-hit-dice classes past the first three (`docs/stc/stc-48-intake.md` item 5); `Feature`, tag `STC-49-intake`, no parent, not on the board.
