@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1422 units.
+1423 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -1440,3 +1440,4 @@ earlier path, `-` if it kept its name.
 | scripts/oracle_harness/pcg_import_parity/test_ruled_rows.py | python | Checks that the ruled-rows script joins the operator's ruled mechanisms to the difference table and writes only the ruled ledger rows | KEEP | Self-test of scripts/oracle_harness/pcg_import_parity/ruled_rows.py on hermetic tables | default | - | - |
 | src/rules_core/pilot_compute/spellcasting/spell_use.rs | rust-src | Per-spell use rows (caster level, save DC, uses) for a spell chosen through a class, a racial spell-like ability, a class-feature spell line and a worn item's spell line | KEEP | Inline unit tests of live production code; behaviour: each spell source gets its spell_use rows with the caster level, DC and uses its rule states | default | - | - |
 | apps/desktop/src/characterHub/hubNavigation.test.ts | frontend | Checks Cancel on the Load screen goes back to the open character sheet when Load was opened from it, to the main screen when it was opened from there or the open character was deleted, and that Open keeps the sheet return target. | KEEP | KEEP: asserts loadCancelTarget over the four cases and that all three sheet kinds mark Load as entered from a sheet without resetting the return target | default | - | - |
+| apps/desktop/src/characterHub/statLine.test.ts | frontend | Checks the sheet stat block collapses to one line (HP, Initiative, AC, Encumbrance) that shows the same values as the open block from one source, no condition, a triangle button with aria-expanded that remembers its state, the name box size, and no triangle on Create. | KEEP | Only test of STAT_LINE/statLineEntries/StatLine/StatBlockToggle and the sheet wiring of one StatSources to both the open block and the line | default | - | - |
