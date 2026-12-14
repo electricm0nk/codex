@@ -29,7 +29,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 
 ## Cycle log
 - 2026-12-13, lead: run 1 started, `Workflow` run `wf_c12fafaa-c14` at `tranche-48` `21076091a8`. It holds E0.2, E0.3 (cards for the work STC-47 moved here), E1.1 to E1.10, E3.1, E6.1 to E6.5, the import packets, E2.1 and E2.2. Each card has an independent checker after it. It stops before E4 and E5; the lead starts run 2.
-- E0.2 (CODEX-17) | complete | see `git log --grep E0.2` on tranche-48 | `artifacts/epic_0/E0.2_cycle_receipt.md`
+- E0.2 (CODEX-17) | complete (attempt 2: receipt evidence added) | see `git log --grep E0.2` on tranche-48 | `artifacts/epic_0/E0.2_cycle_receipt.md`
 
 ## DISCOVERED
 (empty; each entry carries its YouTrack ID)
