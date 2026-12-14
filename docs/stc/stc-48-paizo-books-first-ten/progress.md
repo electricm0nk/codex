@@ -30,9 +30,10 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 ## Cycle log
 - 2026-12-13, lead: run 1 started, `Workflow` run `wf_c12fafaa-c14` at `tranche-48` `21076091a8`. It holds E0.2, E0.3 (cards for the work STC-47 moved here), E1.1 to E1.10, E3.1, E6.1 to E6.5, the import packets, E2.1 and E2.2. Each card has an independent checker after it. It stops before E4 and E5; the lead starts run 2.
 - E0.2 (CODEX-17) | complete (attempt 2: receipt evidence added) | see `git log --grep E0.2` on tranche-48 | `artifacts/epic_0/E0.2_cycle_receipt.md`
+- E0.3 (CODEX-88) | complete | `922408732b` | `artifacts/epic_0/E0.3_cycle_receipt.md` (intake CODEX-89 Done; Epic E7 = CODEX-90…100; item 5 -> CODEX-101; `decisions.md` D-23, `needs-todd` on CODEX-88)
 
 ## DISCOVERED
-(empty; each entry carries its YouTrack ID)
+- CODEX-101 (from E0.3): monster, kit and racial-hit-dice classes past the first three (`docs/stc/stc-48-intake.md` item 5); `Feature`, tag `STC-49-intake`, no parent, not on the board.
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
