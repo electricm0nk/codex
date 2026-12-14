@@ -308,7 +308,7 @@ check is cut to save time.**
 - `docs/packs/sheet-layout.md` "How the form prints": one widget, check boxes, groups, the number rule, `NeedAppearances`.
 - No file under `apps/desktop/src/` (`decisions.md` D-20); no new crate.
 - **Done when:** `scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked packs::'` passes;
-  `bash scripts/verify.sh --only desktop` passes; the four-check audit is clean;
+  `bash scripts/verify.sh --only desktop` passes (its local run is waived by D-26: the pull request check runs the desktop stage; the tests that read the changed files stand); the four-check audit is clean;
   `git diff --name-only origin/tranche-48...HEAD -- apps/desktop/src/ | wc -l` → `0`.
 - **Does not cover:** what a viewer draws (the proof is the read-back); the real Pack A form.
 
