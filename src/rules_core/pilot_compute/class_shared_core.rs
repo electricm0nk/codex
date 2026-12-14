@@ -1858,11 +1858,6 @@ pub fn worn_defense(input: &CharacterInput, corpus: Option<&crate::rules_core::s
     let defends = |tags: &&Vec<String>| tags.iter().any(|tag| tag == "Armor" || tag == "Shield");
     for selection in input.chosen.equipment_selections.iter().filter(|s| s.active_state == ActiveState::EquippedActive) {
         let record = corpus.and_then(|corpus| equipment_converted_resolve(&selection.item_id, corpus));
-        // Barding is a mount's armor (CRB "Barding"): marked worn on the character it is not her armor.
-        let barding = |name: &str| type_tags(name).is_some_and(|tags| tags.iter().any(|tag| tag == "Barding"));
-        if barding(&selection.item_id) || record.is_some_and(|record| barding(&record.identity)) {
-            continue;
-        }
         let tags = type_tags(&selection.item_id)
             .filter(defends)
             .or_else(|| type_tags(&record?.identity).filter(defends))
@@ -4782,52 +4777,65 @@ mod class_armor_and_maneuver_tests {
         }
     }
 
-    /// The twins agree in named armour whose own record states no armour type or states its
-    /// mithral only in its own modifiers: the corpus path reads the corpus, and the headless rows,
-    /// holding that reading, put on CMD (in number and in words) the class bonus the corpus path does.
+    /// The headless rows read the armour the corpus path reads while a caller holds it: in named
+    /// armour whose own record states no armour type, or states its mithral only in its own
+    /// modifiers, the class bonus on CMD is the corpus reading's, at the headless path's own load.
     /// Brawler 18 in Dwarven Plate (heavy by its base item: no AC Bonus); Swashbuckler 14 in a
-    /// Breastplate of Vanishing (mithral in its record: light, Nimble +3 stays).
+    /// Breastplate of Vanishing (mithral in its record: light, Nimble +3 stays). The sheet's twin
+    /// (the CMD words beside the corpus path's number) is `pf1_adapter`'s
+    /// `the_sheet_s_cmd_words_state_the_total_its_number_holds_in_named_armor`.
     #[test]
-    fn the_headless_cmd_row_holds_the_corpus_path_s_class_bonus_in_named_armor() {
+    fn the_headless_rows_read_the_held_corpus_armor_in_named_armor() {
         let corpus = load_equipment_corpus(&[
             BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
             BookCorpusRoot { book_id: "ultimate_equipment", dir: Path::new("data/corpus/ultimate_equipment") },
         ]);
-        for (class, level, item) in [("brawler", 18, "Dwarven Plate"), ("swashbuckler", 14, "Breastplate of Vanishing")] {
+        for (class, level, item, on_cmd) in [("brawler", 18, "Dwarven Plate", 0), ("swashbuckler", 14, "Breastplate of Vanishing", 3)] {
             let input = wearing(class_at(class, level), &[(item, &[])]);
-            let worn = worn_defense(&input, Some(&corpus), false);
-            let unheld = compute_pilot_base_chassis(&input);
-            let base = {
-                let _worn = HeldWornDefense::hold(worn);
-                compute_pilot_base_chassis(&input)
-            };
-            let corpus_path = compute_combat_baseline_from_corpus(&base, &input, &corpus).unwrap_or_else(|unmet| panic!("{class} {level}: {unmet:?}"));
+            let modifiers = compute_pilot_base_chassis(&input).ability_modifiers;
+            let corpus_reading = worn_defense(&input, Some(&corpus), false);
             let at = format!("{class} {level} in {item}");
-            assert_eq!(row(&base, "defense.combat_maneuver_defense"), corpus_path.combat_maneuver_defense, "{at}: CMD");
-            let on_cmd = armor_class_bonuses_to_cmd(&input, &base.ability_modifiers, worn);
-            let words = &base.explanations.iter().find(|e| e.id == "defense.combat_maneuver_defense").expect("the CMD row").detail;
-            assert!(words.contains(&format!("(+{on_cmd}, CRB")), "{at}: the words state +{on_cmd}: {words}");
-            assert_ne!(row(&unheld, "defense.combat_maneuver_defense"), row(&base, "defense.combat_maneuver_defense"), "{at}: without the corpus reading the headless row reads other armour");
+            assert_eq!(armor_class_bonuses_to_cmd(&input, &modifiers, corpus_reading), on_cmd, "{at}: the corpus reading");
+            assert_ne!(headless_worn_defense(&input, false), corpus_reading, "{at}: alone, the headless path reads other armour");
+            let _worn = HeldWornDefense::hold(corpus_reading);
+            assert_eq!(headless_worn_defense(&input, true), WornDefense { encumbered: true, ..corpus_reading }, "{at}: held, at its own load");
+            assert_eq!(armor_class_bonuses_to_cmd(&input, &modifiers, headless_worn_defense(&input, false)), on_cmd, "{at}: held");
         }
+        assert_eq!(headless_worn_defense(&wearing(class_at("brawler", 18), &[("Dwarven Plate", &[])]), false).armor, None, "dropped: the hold ends");
     }
 
-    /// Barding marked worn by the character is not her armor: it reads as nothing worn, so Brawler AC
-    /// Bonus stays, while the suit it is made from reads heavy.
+    /// Barding marked worn by the character is not her armor: every barding record of the books that
+    /// hold one (37: `grep -rl '"Barding"' data/sheet_rules/*/equipment/ | awk 'END{print NR}'`) reads as
+    /// nothing worn with the corpus, so Brawler AC Bonus stays; the suit a barding is made from reads heavy.
     #[test]
     fn barding_marked_worn_by_the_character_is_not_her_armor() {
-        let corpus = load_equipment_corpus(&[
-            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
-            BookCorpusRoot { book_id: "adventurers_guide", dir: Path::new("data/corpus/adventurers_guide") },
-        ]);
+        let books = ["adventurers_guide", "core_rulebook", "ultimate_equipment"];
+        let dirs: Vec<String> = books.iter().map(|book| format!("data/corpus/{book}")).collect();
+        let roots: Vec<BookCorpusRoot> = books.iter().zip(&dirs).map(|(book, dir)| BookCorpusRoot { book_id: *book, dir: Path::new(dir) }).collect();
+        let corpus = load_equipment_corpus(&roots);
         let brawler = |item: &str| {
             let input = wearing(class_at("brawler", 18), &[(item, &[])]);
             let worn = worn_defense(&input, Some(&corpus), false);
             let base = compute_pilot_base_chassis(&input);
             let bonus = class_armor_class_bonuses(&input, &base.ability_modifiers, worn).iter().filter(|b| b.part != ArmorClassPart::Natural).map(|b| b.value).sum::<i16>();
-            (worn.armor, bonus)
+            (worn.armor, worn.shield, bonus)
         };
-        assert_eq!(brawler("Hellknight Half-Plate Barding"), (None, 4), "barding: nothing worn, AC Bonus +4");
-        assert_eq!(brawler("Hellknight Half-Plate"), (Some(ArmorWeight::Heavy), 0), "the suit itself is heavy armor");
+        let mut barding = Vec::new();
+        for book in books {
+            for entry in std::fs::read_dir(format!("data/sheet_rules/{book}/equipment")).expect("the book's rules") {
+                let rules: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(entry.expect("entry").path()).expect("read")).expect("json");
+                for rule in rules.as_array().into_iter().flatten() {
+                    if rule["tags"].as_array().is_some_and(|tags| tags.iter().any(|tag| tag.as_str() == Some("Barding"))) {
+                        barding.push(rule["label"].as_str().expect("a label").to_owned());
+                    }
+                }
+            }
+        }
+        assert_eq!(barding.len(), 37, "the barding records");
+        for item in &barding {
+            assert_eq!(brawler(item), (None, false, 4), "{item}: nothing worn, AC Bonus +4");
+        }
+        assert_eq!(brawler("Hellknight Half-Plate"), (Some(ArmorWeight::Heavy), false, 0), "the suit itself is heavy armor");
     }
 
     fn wearing(mut input: CharacterInput, items: &[(&str, &[&str])]) -> CharacterInput {
