@@ -367,6 +367,8 @@ function CharacterHubScreens({
           )
         }
         onOpenSheet={(row, detail) => {
+          // A character picked here ends "Load entered from a sheet": Close returns to this list and Cancel goes to the main screen.
+          setLoadFromSheet(false);
           setSheet({ row, detail });
           setSheetReturnMode('load');
           setMode('sheet');

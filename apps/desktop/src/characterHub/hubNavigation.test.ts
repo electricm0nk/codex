@@ -23,3 +23,9 @@ assertEqual(loadCancelTarget({ enteredFromSheet: true, sheetCharacterId: 'a', ro
 const page = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'CharacterHubPage.tsx'), 'utf8');
 assertEqual(page.split("setLoadFromSheet(true);").length - 1, 3, 'all three sheet kinds mark Load as entered from a sheet');
 assertEqual(/setSheetReturnMode\('load'\);\s*setMode\('load'\)/.test(page), false, 'Open does not reset the sheet return target');
+// sheet -> Open -> pick + Load -> Close -> Cancel = the main screen: picking a character on Load ends "entered from a sheet".
+assertEqual(
+  /onOpenSheet=\{\(row, detail\) => \{\s*setLoadFromSheet\(false\);\s*setSheet\(\{ row, detail \}\);\s*setSheetReturnMode\('load'\)/.test(page),
+  true,
+  'opening a character from the Load list clears the entered-from-sheet mark',
+);
