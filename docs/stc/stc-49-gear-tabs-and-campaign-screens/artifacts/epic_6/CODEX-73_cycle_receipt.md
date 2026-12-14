@@ -1,7 +1,7 @@
 # Cycle receipt: E6.2 UI smoke rows and the check
 
 - **Card ID:** CODEX-73 (E6.2)
-- **Status:** partial (attempt 2, 2026-12-14). Remainder items 2 and 3 of attempt 1 are cleared or re-classified (see "Attempt 2"). Rows still red wait on product cards: CODEX-122 (22 rows), CODEX-116 (3 figure rows), CODEX-126, CODEX-128, CODEX-129 (1 row each). The one full smoke waits on them (AGENTS rule 10).
+- **Status:** partial (attempt 4, 2026-12-14; see "Attempt 4" at the end: the one full smoke ran, 16 of its 19 red rows are re-pinned and green, 3 wait on product cards CODEX-138, CODEX-140, CODEX-141). Attempt 2 read: Remainder items 2 and 3 of attempt 1 are cleared or re-classified (see "Attempt 2"). Rows still red wait on product cards: CODEX-122 (22 rows), CODEX-116 (3 figure rows), CODEX-126, CODEX-128, CODEX-129 (1 row each). The one full smoke waits on them (AGENTS rule 10).
 - **Base:** `origin/tranche-49` at `7ecd666a88`; branch `stc49/E6.2`. Code commits `2472e13d70`, `6b35129588`, `ceb36cd238`, `25e7276c5a`, `014f9e04cd`, all made before the landing rebase.
 - **Build scope:**
   - Unit tests and the typecheck ran through `scripts/run_tests.sh`. Both guests were held by STC-48, so the door ran them here, at `014f9e04cd`'s content:
@@ -193,3 +193,66 @@ Total: 30 + 22 + 3 + 1 + 1 = 57.
 ### Verify stages (attempt 2)
 
 `bash scripts/verify.sh --local --only doc-links --only name-terms --only package-name-guard --only test-inventory`, with this receipt written: **PASS, 4 of 4** (`test-inventory`: 1434 units = 1434 inventory rows).
+
+## Attempt 4 (2026-12-14): the one full smoke
+
+**Base:** `origin/tranche-49` at `0344d7e6b3` (all five product cards of attempt 2 Done: CODEX-116, 122, 126, 128, 129). Branch `stc49/E6.2`; commits `1474179040` .. `cbe97d2427` and this receipt's commit, landed by fetch, rebase and push.
+
+### The full run (one, on the final code)
+
+- **Command:** `scripts/run_tests.sh -- bash -c 'cd apps/desktop && (test -d node_modules || npm ci --silent) && O=$HOME/smoke-e62-full; rm -rf $O; RUN_DESKTOP_AGENT=e62full node scripts/ui-smoke/run.mjs --out $O; echo SMOKE_EXIT=$?'`
+- **Where:** guest `test-02`, head `0344d7e6b3` (`run_tests.sh: running on guest test-02 at 0344d7e6b33a…`). About 5 h 40 min wall time (estimate from the tool timestamps, not measured by the runner).
+- **Result:** 289 rows: **267 green, 19 red, 3 manual**, 0 blocked. Counted twice: `awk '/^(PASS|FAIL|BLOCKED)/{c[$1]++}' ~/smoke-e62-full.log` gave PASS 267, FAIL 19; `jq 'group_by(.status)' results.json` on the guest gave green 267, manual 3, red 19. Real store untouched (count and sha256 equal).
+
+### The 19 red rows, by cause (sums to 19)
+
+| Cause | Rows | What changed |
+|---|---|---|
+| Pinned text old (this package's screens) | `landing-campaign-gate` (Manager heading is CSS-uppercased: marker `CAMPAIGN MANAGER`); `sheet-campaign-remove-keeps-folder` (the stat block toggle ▾ sits between Campaign and HIT POINTS); `sheet-custom-item-stowed` (no plain Carried in the Move menu since CODEX-107: moves to Not Carried, marker `Left behind`); `sheet-override-tag-slot` (Loadout tag `Worn` before the override tag) | 4 rows re-pinned |
+| Pinned text old (whole corpus since CODEX-122) | `level-up-f7c-prestige-skill-labels` (Deny the Reaper's prerequisite prints "failure to stabilize": `allowGlobalForbid: ["failure"]`) | 1 row |
+| Chain state in the full order | `sheet-market-create-item-carried` (carried total depends on the rows before: the expect keeps the Camping Kit's own line); `sheet-gear-drop-not-carried` (Aldric already holds a Sickle: marker on the Drop help line, forbid `SickleCarried, not worn`); `sheet-gear-no-carried-container-reason` (moved before `sheet-gear-container-nest`, where Aldric starts to carry a Backpack and a Belt Pouch) | 3 rows |
+| Slow with the whole corpus (CODEX-139; decided without the operator, tag `todd-review`) | `create-character-render` (`settleMs` 300000); `sheet-action-add-feat`, `-unmet-listed` (40 s after Remove, 60 s after Add Feat; add-feat also `settleMs` 180000); `open-seed-aldric`, `-elowen` (marker `Show Progression`, `settleMs` 120000); `sheet-custom-item-worn` and `sheet-gear-move-to-slot-kinds` (15 s after the Gear open, 3 s after each Move click); `sheet-weapons-rifle-attacks-and-range-bands` (the app relaunched after a save; its setup `create-character-render` now settles too) | 8 rows |
+| Product wrong, not in this package's files: found cards | `create-character-race-picker-monster-group` (CODEX-138: no Couatl offered); `sheet-bio-deity-moves-melee` (CODEX-140: Iomedae gives no longsword proficiency; the MELEE tile is the generic bonus); `sheet-spells-psion-powers-and-power-level-heading` (CODEX-141: `Level 1` and "highest power level 0") | 3 rows, still red |
+
+4 + 1 + 3 + 8 + 3 = 19.
+
+### Harness change (test first)
+
+- `run.mjs`: `waitForRowSettled(row, row.settleMs)`; a setup row that declares `settleMs` settles before the row's own steps. Without the second part, a row whose setup is `create-character-render` met the loading form after an app relaunch (full run: `sheet-weapons-rifle-attacks-and-range-bands`; `--only` run `smoke-e62-rp3`: `create-character-race-picker-monster-group` "no element named 'Filter races'").
+- `uiSmokeSpecSchema.test.ts`: new check `verifiesSettleBudgetsAreWellFormed` (`settleMs` whole ms above 12000, at most 600000; the two whole-corpus first-load rows declare it). RED: `npx tsx src/testSupport/uiSmokeSpecSchema.test.ts` -> `Error: row 'create-character-render' first loads from the whole corpus and must declare settleMs`; GREEN after the spec change (exit 0).
+- Unit gate: `scripts/run_tests.sh -- bash -c 'cd apps/desktop && npm test -- uiSmokeSpecSchema uiSmokeProbe'` (both guests held: ran here) -> `2/2 test files passed`. No TypeScript outside the test changed, so no typecheck run.
+
+### Re-runs of only the re-pinned rows
+
+| Run | Guest, head | Rows | Result |
+|---|---|---|---|
+| rr | test-01, `48d33b359a` | the 16 re-pinned rows plus `sheet-campaign-add-from-identity`, `-button-under-skills` (the campaign row's chain) | 17 of 18 green; `sheet-gear-move-to-slot-kinds` red (menus closed by the one-time move's reload) |
+| mv | test-02, `cbe97d2427` | `sheet-gear-move-to-slot-kinds` after its 15 s re-pin | 1 of 1 green |
+| rf | test-02, `48d33b359a` | `sheet-weapons-rifle-attacks-and-range-bands` alone (fresh app, setup settles) | 1 of 1 green |
+
+Counts from `grep -E '^(PASS|FAIL)' ~/smoke-e62-{rr,mv,rf}.log`. Probe runs before the final pins (`dg1`..`dg4`, `rp1`..`rp5`) are diagnosis only; their findings are in the table above and in the found cards.
+
+So: **286 of 289 rows are green or manual** across the full run plus the re-runs of the re-pinned rows; **3 rows are red on open product cards**.
+
+### Audits (diff `origin/develop...HEAD` at `cbe97d2427`)
+
+- Wired integration (no-stub-mvp-doctrine.md four checks): `OK_NO_TOKENS`, `OK_NO_NOOP_HANDLERS`, `OK_NO_MOCK_LEAKS`, `OK_NO_WOULD_STRINGS`.
+- Bundle-tag leak grep: prints nothing. Name guard on the card diff (`git diff origin/tranche-49...HEAD | python3 scripts/name_term_guard.py --scan-stdin`): 0 hits.
+- Write scope (`git diff --name-only origin/tranche-49...HEAD`): `run.mjs`, `spec.json`, `uiSmokeSpecSchema.test.ts`, `ui-smoke-inventory.md`, plus this receipt and `progress.md`. `run.mjs` and the schema test are outside E6.2's listed files; they were ruled on in attempt 1 (harness files the rows need).
+
+### Verify stages (attempt 4)
+
+`bash scripts/verify.sh --local --only doc-links --only name-terms --only package-name-guard --only test-inventory`, with this receipt and `progress.md` written, at `cbe97d2427`: **PASS, 4 of 4** (`test-inventory`: 1434 units = 1434 inventory rows). No verify stage reads `apps/desktop/scripts/ui-smoke/` (`grep -n -i smoke scripts/verify.sh`: no hit), and the PR check runs the frontend tests.
+
+- **YouTrack:** CODEX-73 stays In Progress (partial); tag `todd-review` (the wait decision above, also in the block at the top of the description).
+- **Found cards:** CODEX-138, CODEX-139, CODEX-140, CODEX-141. Each: Task, parent CODEX-53, Open, on sprint 233-4, relates to CODEX-73 (read back).
+- **Smoke rows this change breaks or needs:** the 16 re-pinned rows above; red on cards: `create-character-race-picker-monster-group`, `sheet-bio-deity-moves-melee`, `sheet-spells-psion-powers-and-power-level-heading`.
+- **Does not cover:** the re-runs prove only the re-pinned rows, each with its own chain, not a second full ordered run (AGENTS rule 10); the longer waits are sized from runs on shared guests, so a faster or slower host can still flake; the 3 manual rows; light theme; Windows and macOS.
+
+### Remainder (by sub-cause, sums to 3 rows)
+
+1. CODEX-138: `create-character-race-picker-monster-group`.
+2. CODEX-140: `sheet-bio-deity-moves-melee` (re-pin to the Longsword line when fixed).
+3. CODEX-141: `sheet-spells-psion-powers-and-power-level-heading`.
+
+When those land: run only these 3 rows (with `create-character-render` first) on a guest, re-pin any text, then set CODEX-73 Done. CODEX-139 (speed) blocks no row now.

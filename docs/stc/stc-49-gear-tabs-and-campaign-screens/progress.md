@@ -80,6 +80,10 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
 - 2026-12-14, E6.2 (CODEX-73) attempt 2: CODEX-129. An item made with the Market's Create never shows on the Gear tab (3 runs). Row `sheet-market-create-item-carried` stays red on it.
 - 2026-12-14, CODEX-116 (lane G): two decisions made without the operator, tag `todd-review` on CODEX-116. (1) On the Gear tab the stat block shows as its one line, no triangle (with it open, a 1280x1200 window leaves no room for the figure). (2) D-3 over CODEX-108's 8 px dot numbers in small windows: the boxes above the board give up height first (money row, then heading and tools, each scrolling in its own box) so the board keeps 22rem; only below that does the board shrink, to 2.5rem.
 (empty; each entry carries its YouTrack ID)
+- 2026-12-14, E6.2 (CODEX-73) attempt 4: CODEX-138. With the whole corpus (dev build since CODEX-122) the Create form offers no Couatl and does not list it as withheld. Row `create-character-race-picker-monster-group` pins it.
+- 2026-12-14, E6.2 (CODEX-73) attempt 4: CODEX-139. With the whole corpus the first class list, the first feat picker and sheet reloads take from seconds to minutes; rows re-pinned with measured waits and `settleMs`. Decision without the operator on CODEX-73 (tag `todd-review`).
+- 2026-12-14, E6.2 (CODEX-73) attempt 4: CODEX-140. A cleric's Deity (Iomedae) no longer grants the favored weapon's proficiency; the MELEE tile reads the generic bonus. Row `sheet-bio-deity-moves-melee` pins it.
+- 2026-12-14, E6.2 (CODEX-73) attempt 4: CODEX-141. A Psion's Spells tab prints `Level 1` and "highest power level 0", not `Power level 1`. Row `sheet-spells-psion-powers-and-power-level-heading` pins it.
 
 ## Open blockers
 (none)
