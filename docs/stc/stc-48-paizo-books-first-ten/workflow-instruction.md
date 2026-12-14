@@ -83,6 +83,8 @@ A wave is one card (or E3.1 beside one). After every wave the lead does the reco
 ### 2.5 Ruling needed
 The agent writes the question in a comment on its card: the context in 3 sentences, at most 3 options, its pick. It adds the tag `needs-todd`. It sets its own card back to `Open` (a card waiting on an answer is not "in progress"), writes its receipt as `blocked-escalated`, and ends. Per `decisions.md` D-11, cards that depend on it wait; cards that do not continue. When the operator answers (comment or `progress.md ## Operator replies`), the lead removes the tag, copies the answer into `progress.md`, and re-dispatches the card.
 
+**Two tags, two meanings (operator, 2026-12-14).** `needs-todd` = the card **waits** for the operator's answer; the comment holds a question. `todd-review` = the agent **decided without the operator** (away rule); the comment starts with `Decided without the operator, may be overturned:` and says the decision, the options, and what changes if it is overturned. Work goes on. Never use `needs-todd` for a decision already made. Both tags are shared with user `todd`.
+
 ### 2.6 YouTrack protocol (every agent, every card)
 Tools: the `youtrack` MCP tools (`get_issue`, `update_issue`, `add_issue_comment`, `manage_issue_tags`, `create_issue`, `link_issues`, `search_issues`). Never print the key. Card map: `youtrack.md`.
 
