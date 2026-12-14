@@ -626,6 +626,9 @@ function buildExamplePack(xdgDataHome) {
   console.log(`Example pack built: ${out}`);
 }
 
+// How long the first probe report may take after the window appears (see main()'s note).
+const FIRST_PROBE_DEFAULT_MS = 900000;
+
 // `op: 'resize'` sets the app window to w x h (OS-level, xdotool); `restoreWindowSize` puts it back to the
 // whole display after the row, whatever the row's outcome, so a small-window row never leaks into the next.
 let windowResized = false;
@@ -1184,13 +1187,18 @@ function main() {
     // appeared, on the very first launch of a session. Default here is
     // deliberately generous; override with RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS
     // if a slower box needs more.
-    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || 180000;
+    // The starter seeding runs in the app's setup, before its event loop (main.rs), so on a fresh data root the
+    // window stays black until it is done: 363 s on a 24-core box at load average 45-52 (2026-12-14, CODEX-73),
+    // where 180 s gave "no UI probe report". FIRST_PROBE_DEFAULT_MS covers that.
+    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || FIRST_PROBE_DEFAULT_MS;
     const { snapshot } = pollForFreshProbe(probePath, staleTs, firstProbeTimeoutMs, 250);
     if (!snapshot) {
       console.error(
         `run.mjs: app launched but no UI probe report arrived within ${firstProbeTimeoutMs}ms at ${probePath}. ` +
           `Either main.tsx's installUiProbe() call, ui_probe.rs's registration in generate_handler!, ` +
-          `or CODEX_UI_PROBE_FILE propagation into the tauri dev child process is broken.`,
+          `or CODEX_UI_PROBE_FILE propagation into the tauri dev child process is broken -- or the box is so loaded ` +
+          `that the starter seeding in the app's setup outlasts the wait (a black window; check the load average, ` +
+          `raise RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS).`,
       );
       driver.diagnose();
       if (!args.keep) driver.stop();
@@ -1303,7 +1311,7 @@ function main() {
     driver.stop();
     const staleTs = readProbeFile(probePath)?.ts ?? 0;
     const launchResult = driver.launch(childEnv);
-    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || 180000;
+    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || FIRST_PROBE_DEFAULT_MS;
     const { snapshot } = launchResult.status === 0 ? pollForFreshProbe(probePath, staleTs, firstProbeTimeoutMs, 250) : {};
     const problem = snapshot ? liveIsolationProblem() : 'the app did not relaunch with a fresh probe report';
     if (problem) {
@@ -1337,7 +1345,7 @@ function main() {
       const staleTs = readProbeFile(probePath)?.ts ?? 0;
       const launchResult = driver.launch(childEnv);
       if (launchResult.status === 0) {
-        const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || 180000;
+        const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || FIRST_PROBE_DEFAULT_MS;
         const { snapshot } = pollForFreshProbe(probePath, staleTs, firstProbeTimeoutMs, 250);
         const relaunchIsolationProblem = snapshot ? liveIsolationProblem() : null;
         if (relaunchIsolationProblem) {
