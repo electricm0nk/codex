@@ -53,6 +53,9 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
 - 2026-12-13, E2.1 (CODEX-58): CODEX-106 — the Gear tab page still scrolls; D-3 "no page scroll" needs a `CharacterSheet.tsx` layout change outside lane G. `needs-todd`, decided and continued: pick B, a card that holds `CharacterSheet.tsx` (lane N) does it, E6.2 adds the smoke row.
 - 2026-12-14, E3.4 (CODEX-64), `needs-todd`, decided and continued: a carried item that takes a slot (a sword) was kept loose by E1.1's place rule, against D-10 and this card's acceptance. Pick A: it is `toMove` and the one-time move puts it away (fixed in `gearPlaces.ts`). Options on CODEX-64.
 - 2026-12-14, CODEX-106, `needs-todd`, decided and continued: D-3 "no page scroll" and "no minimum window size" meet at a short window. Pick A: below the least heights (figure board 10rem, lists box 6rem) the Gear tab's own box scrolls, never the sheet's centre column; Money, Carried Weight and the Market sit in one row on the Gear tab. Options on CODEX-106.
+- 2026-12-14, E6.1 (CODEX-72): CODEX-107. Enter or double-click on a worn item, and the Move to menu's "Carried", put an item carried in no container, against D-4 and D-9 (Lane G).
+- 2026-12-14, E6.1 (CODEX-72): CODEX-108. The figure's dot numbers are 3.7 px at the board's least height, against the CODEX-41 note that labels stay readable (Lane G).
+- 2026-12-14, E6.1 (CODEX-72): CODEX-109. The in-app checks E6.1 did not run (the figure in both themes and at a small window, the menu on each screen, one imported character through the one-time move), for E6.2. `needs-todd`, decided and continued: the section 2.1 cargo limit keeps E6.1 off cargo. Pick B: check by code, hand the in-app checks to the card that builds the app. Options on CODEX-72.
 (empty; each entry carries its YouTrack ID)
 
 ## Open blockers
