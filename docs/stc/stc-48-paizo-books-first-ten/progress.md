@@ -20,8 +20,12 @@ Card state lives in YouTrack (`youtrack.md`). This file holds the log, the opera
 - 2026-12-13, Todd (now `AGENTS.md` rule 10): no multi-hour run on a trivial change; do not run locally what the pull request check runs; no release check before the pull request; closure is short. This wins over any longer closure step in this package.
 - 2026-12-14, lead: the work STC-47 moved here (`docs/stc/stc-48-intake.md`: the 436 difference rows as packets R1 to R11) gets its cards from a first intake step of the run; the packets run after the E6 chain, before E2.2. The operator is away: a question that would wait for the operator is decided by the agent's recommended option, flagged `needs-todd` as "decided without the operator, may be overturned", and the run goes on (the operator's words of 2026-12-11 quoted in `workflow-instruction.md §0`). Not permitted by this: a forced push, a commit on `develop`, a publisher file or art in the repo.
 
+- 2026-12-13, Todd, to this lead (the STC-48 session): *"Start this package using ultracode"*. The start of 2026-12-14 written above was made by the STC-47 session by mistake and stopped by it (its hand-over message); nothing ran after E0.1 and a few minutes of E0.2. This lead starts the run at `develop` `6a9a084505` (`git rev-parse --short origin/develop`), `tranche-48` `fe85cc12a6`.
+- 2026-12-13, lead: E0.1's finding (STC-47 E4.11 acceptance lines (a) and (b) missing from B6/B7) is written into `epic-breakdown.md` B6 and B7 by the lead in the launch commit; no separate card (a docs-only change of two sentences, done before E1.1). Line (c) was already covered.
+- 2026-12-13, lead: the three questions on CODEX-83 follow the away rule of the line above: E6.1 takes the lead's pick for the meaning of "template" (fill the PDF form) and for the size (a smaller copy in the pack), and goes on as if the licence answer is yes. Reason it is safe: no publisher file enters this repo in either case (`decisions.md` D-17); a "no" on the licence later only means the pack does not carry the form. The tag `needs-todd` stays on CODEX-83 until Todd answers.
+
 ## Status matrix
-Not launched. 28 work cards, all `Open`, on the board `Codex STC-48`. Check: YouTrack search `subtask of: CODEX-1 State: -Open` returns nothing.
+Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Check: YouTrack search `subtask of: CODEX-1 State: -Open` returns nothing.
 
 ## Cycle log
 (empty)

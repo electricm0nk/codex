@@ -58,9 +58,9 @@ Commands run from the repo root, inside the card's worktree, through the test do
   excluded equals `pcgen_<kind>`. The census counts **files**, not records: the receipt says what the files-versus-records
   difference is for this book, with the command. `python3 scripts/book_census.py --check` exits 0.
 - **B6. Reach.** For every kind the book has units of, a test named by what it guards (no package or tranche name) shows a record
-  of the book resolving through the catalog the player reads, with its name and description. Each new test file is a row of
+  of the book resolving through the catalog the player reads, with its name and description. For a book with equipment that carries an armour bonus, a desktop test also shows one such item with the armour bonus on the AC explanation rows (the shape of STC-47's `the_two_new_books_items_resolve`; E0.1 finding). Each new test file is a row of
   `docs/testing/test-inventory.tsv`, then `python3 scripts/test_inventory.py render` and `check`.
-- **B7. Gates.** The card's gate set in `acceptance-and-verification.md §3` passes, each as `bash scripts/verify.sh --only <stage>`.
+- **B7. Gates.** The card's gate set in `acceptance-and-verification.md §3` passes, each as `bash scripts/verify.sh --only <stage>`. The PCGen difference count does not move in a book card: `git diff --stat origin/tranche-48...HEAD -- tests/fixtures/pcg_characters/difference-count.txt` prints nothing (E0.1 finding).
 - **B8. Counts.** Every count the card moved has its old and new value found by `grep` across `tests/`, `src/`, `apps/` and its
   re-derive command in the receipt. The floors in `scripts/verify-baselines.env` are **not** touched here (E2.2).
 - **B9. Audits and receipt.** The dual audit (`workflow-instruction.md §6`), the PI audit, and the four-check wired-integration
