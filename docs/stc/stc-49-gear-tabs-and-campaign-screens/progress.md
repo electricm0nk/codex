@@ -58,6 +58,7 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
   smoke; then E7.1 to E7.4. The lead reads the result before E7.5.
 
 ## DISCOVERED
+- 2026-12-14, CODEX-122 (found card): CODEX-131 — once bought items resolve, three gear smoke rows stay red for other causes: Move to after a container rename (`sheet-gear-customize`), Wear on a ring that sits in the Pouch (`sheet-gear-wear-by-button`), no ring question (`sheet-gear-wear-ring-question`). Also `todd-review` on CODEX-122: its fix writes `authoring_workbench.rs` (no lane) and E6.2's `spec.json` re-pins.
 - 2026-12-14, CODEX-109 (in-app checks for E6.1): CODEX-116 — in the running app the Loadout figure is not wholly visible except at 1920x1200 with the stat block collapsed; the Gear tab's box scrolls (D-3.4, D-3.5; lane G).
 - 2026-12-14, E0.1 (CODEX-54): the overlap list with `tranche-47` is now 0 (merged); live overlap is `stc47/mix` on the three shared files already ruled in `risks-and-open-questions.md` section 4. No new card.
 - 2026-12-13, E1.2 (CODEX-56), `needs-todd`, decided and continued: the data cannot tell a worn slotless container (Backpack) from one that is not (Chest, Barrel, Wagon, a mount): same TYPE tokens. Pick: every container is a slotless wearable, plus records tagged with a slotless body place (`Clothing`, tattoos). Options and evidence on CODEX-56 and in `artifacts/epic_1/CODEX-56_cycle_receipt.md`.
