@@ -39,6 +39,7 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
   the pull request check does not run.
 
 ## DISCOVERED
+- 2026-12-14, E0.1 (CODEX-54): the overlap list with `tranche-47` is now 0 (merged); live overlap is `stc47/mix` on the three shared files already ruled in `risks-and-open-questions.md` section 4. No new card.
 (empty; each entry carries its YouTrack ID)
 
 ## Open blockers
