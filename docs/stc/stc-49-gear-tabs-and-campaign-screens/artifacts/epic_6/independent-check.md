@@ -21,7 +21,8 @@ Verdicts: **holds**, **does not hold** (each has a found card), **cannot tell** 
   `awk -F'|' '/^\| D-/{split($2,a,"."); gsub(/ /,"",a[1]); s[a[1]]=1} END{for(k in s) n++; print n}'` = 22. The
   arithmetic: 31 - 9 process = 22.
 - **Verdicts:** `awk -F'|' '/^\| (D|I)-/{gsub(/^ +| +$/,"",$4); c[$4]++} END{for(k in c) print c[k], k}' independent-check.md`:
-  64 holds, 3 does not hold, 5 cannot tell.
+  64 holds, 3 does not hold, 5 cannot tell (E6.1). After CODEX-109's in-app checks: 67 holds, 5 does not hold, 0 cannot
+  tell (D-3.4 and D-3.5 do not hold, CODEX-116; D-3.6, D-11.1, D-15.1, D-15.2 hold).
 
 ## Rows
 
@@ -30,9 +31,9 @@ Verdicts: **holds**, **does not hold** (each has a found card), **cannot tell** 
 | D-3.1 | One gender-neutral line figure, vector art in the app; no copied art; the reference pictures not in the repo | holds | `LoadoutFigure.tsx` `OUTLINE`: one SVG path. `git ls-files \| grep -icE 'blueprint-reference\|reference-body\|reference-equipped'` = 0 |
 | D-3.2 | Layout C: a numbered dot on each slot, matched to a slot-table row (number, slot, item or "Open"); no leader lines | holds | `loadoutSlots.ts` `FIGURE_DOTS`/`loadoutSlots`; `LoadoutSlotTable`; no line elements in `LoadoutFigure.tsx`; `loadoutSlots.test.ts` |
 | D-3.3 | An open slot and a slot in use differ without colour alone | holds | the dot is hollow (`fill="none"`) or filled; the table says "Open" in italics; `data-state` open/in-use |
-| D-3.4 | The whole figure is always visible; the page does not scroll; only lists scroll | cannot tell | Code: `gearLayout.ts` (CODEX-106). Below the least heights (board 10rem, lists 6rem) the Gear tab's box scrolls (CODEX-106, `needs-todd`, pick A). Not seen in a window: CODEX-109 |
-| D-3.5 | In a small window the figure shrinks to fit; no minimum window size | holds | the SVG `viewBox` with `height: 100%` in a flex board; no `min-width`/`min-height` on the window. Readability: row I-1 |
-| D-3.6 | Light and dark themes both work | cannot tell | Code uses theme variables only (`var(--color-text)`, `--color-text-faint`, `--color-surface`, all defined in `theme.css`). Not seen in either theme: CODEX-109 |
+| D-3.4 | The whole figure is always visible; the page does not scroll; only lists scroll | **does not hold** | Seen in the app (CODEX-109, `f196d8f00c`, imported PF character, Gear tab, Loadout): holds only at 1920x1200 with the stat block collapsed. At 1920x1200 with the stat block open (the default) the figure is cut below the hips and the Gear tab's box scrolls; at 1280x1200 collapsed it is cut below the waist; at 1280x1200 open and at 1024x600 none of it is on screen. Cause: the board's and lists' least heights (10rem, 6rem, CODEX-106 pick A) under the money/weight/Market row and the tab, set and icon rows. **CODEX-116** |
+| D-3.5 | In a small window the figure shrinks to fit; no minimum window size | **does not hold** | Code: the SVG `viewBox` with `height: 100%` in a flex board, no window minimum. Seen in the app (CODEX-109): at 1024x600 the figure does not shrink into view; the tab box scrolls and no part of the figure is on screen. Same cause as D-3.4. **CODEX-116**. Readability: row I-1 |
+| D-3.6 | Light and dark themes both work | holds | Seen in the app (CODEX-109): the Gear tab in the dark theme and, after Options -> Appearance -> Light, in the light theme, at 1920x1200: the figure's lines, the hollow open dots and the filled in-use dots (1 Main hand, 5 Armor), the slot table and the "Open" text are all readable in both. Code uses theme variables only (`theme.css`) |
 | D-4.1 | Three tabs: Loadout, Pack, Stash | holds | `gearPlaces.ts` `GEAR_TABS`; `gearPlaces.test.ts` |
 | D-4.2 | An item is in one of three places; there is no "carried, in no container" | **does not hold** | The screen still puts items there: Enter or double-click on a worn row goes to `{kind:'carried'}` (`doubleClickTarget`; `gearScreenModel.test.ts:495`), and the Move to menu offers "Carried" (`moveTargets`). **CODEX-107** |
 | D-4.3 | Loadout = worn or held; Pack = carried containers and their contents; Stash = everything else | holds | `gearPlaces`, `tabOfPlace`; `gearPlaces.test.ts`, `gearStash.test.ts` |
@@ -51,7 +52,7 @@ Verdicts: **holds**, **does not hold** (each has a found card), **cannot tell** 
 | D-9.7 | Each icon is also a button acting on the selected item | holds | `iconButton` `onClick` -> `applyIcon(selectedRow)` |
 | D-10.1 | Slotless wearables that are carried loose stay where they are | holds | `gearPlaces` `looseWearable`; `isSlotlessWearable` (every container counts: CODEX-56, `needs-todd`) |
 | D-10.2 | Everything else moves: to the carried container with the most room, else to the Stash | holds | `oneTimeMoves`; `gearOneTimeMove.test.ts`; a carried slot item counts too (CODEX-64, `needs-todd`, pick A) |
-| D-11.1 | Once, the first time the gear tabs open, with a note naming each item and where it went | cannot tell | Code: the `GearScreen` effect runs `runOneTimeMove` after the catalog loads, once per character per open; `OneTimeMoveNote`. No imported character was opened (acceptance row 5): CODEX-109 |
+| D-11.1 | Once, the first time the gear tabs open, with a note naming each item and where it went | holds | Seen in the app (CODEX-109, acceptance row 5): imported `crates/codex-ingest/tests/fixtures/pcg_stacks.pcg` ("Stack Tester"; Caltrops x100050 and Javelin x3 carried in no container; a worn Backpack). First Gear open: the note "Loose items were put away / Caltrops ×100050: moved to the Stash. / Javelin ×3: moved to the Stash." with a Close button; the Javelins now read "Stash · Not Carried"; carried weight 39 lb -> 33 lb. Stash, not the Backpack, because the engine gives the imported Backpack no container load (it is in the "not shown (outside demo corpus)" list), so the Pack icon reads "No carried container" and D-10's "else the Stash" applies. Close, then Weapons and Gear again: no note, nothing moved. Close the character, load it again, Gear: no note, nothing moved |
 | D-11.2 | The note can be closed; the items stay moved | holds | `OneTimeMoveNote` Close only clears the lines |
 | D-11.3 | "Once" is held by the data, not a stored mark | holds | No stored mark. After the move no row is "to move". But CODEX-107 makes the screen create loose items, and the note then shows again for an item the user just took off |
 | D-12 | The import is not changed | holds | `git diff --name-only origin/develop...HEAD \| grep -i import` prints nothing |
@@ -70,8 +71,8 @@ Verdicts: **holds**, **does not hold** (each has a found card), **cannot tell** 
 | D-14.5 | No triangle on the Create screen | holds | `statLine.test.ts` `verifiesTheCreateScreenHasNoTriangle` |
 | D-14.6 | The list of values in one place | holds | `STAT_LINE` |
 | D-14.7 | (lead) Open/collapsed remembered while the app runs, open at each start; encumbrance short form ("Light") | holds | module `statBlockOpen`; `levelLabel.replace(/ Load$/, '')` |
-| D-15.1 | The menu is at the top left on every screen | cannot tell | Code: the fixed copy is at `left: 18`; the two own-bar menus (`CharacterSheet.tsx`, `CampaignSheet.tsx`) come first in their bars; `grep -rn "<AppMenu\b" apps/desktop/src` lists these 3. Not seen per screen: CODEX-109 |
-| D-15.2 | (lead) The dropdown opens to the right; the menu covers no heading and no button | cannot tell | Dropdown `left: 0` (holds in code). "Covers nothing" was worked out in the E4.2 receipt (estimate, not a screenshot): CODEX-109 |
+| D-15.1 | The menu is at the top left on every screen | holds | Seen in the app (CODEX-109), ui-probe rect of "☰ Menu" on each screen: x 18, y 18 (fixed copy) on landing, Load, Create, the 7 catalogs (Equipment, Spell, Class Progression, Race Traits, Monster, Companion, Intelligent Item Components), DM toolkit, Campaign Manager, campaign create, campaign edit, the SF sheet ("SF Check Soldier"), the third system's sheet (its seeded starter character), pack build (Lantern Road, step 1); x 24, y 17-20, first in its bar, on the PF sheet and the campaign sheet. 19 screens. Also at 1024x600 on landing, Load, Create, Equipment catalog, Campaign Manager |
+| D-15.2 | (lead) The dropdown opens to the right; the menu covers no heading and no button | holds | Seen in the app (CODEX-109): the dropdown's items start at the menu's left edge and extend right (landing: Options at x 19-179; PF sheet: Main menu ... Options at x 25-185). On each of the 19 screens of D-15.1 the menu's rect overlaps no other control's rect (ui-probe targets; script check, 0 overlaps on every screen), and on the screenshots no heading sits under it; closest are the SF and third-system sheets, whose name heading starts about 8 px right of the menu |
 | D-16.1 | Menu -> Open -> Cancel goes back to the open character | holds | `loadCancelTarget`; `hubNavigation.test.ts` |
 | D-16.2 | (lead) A character opened from a campaign still closes back to the campaign after Open and Cancel | holds | `onOpen` no longer sets `sheetReturnMode` (`CharacterHubPage.tsx`) |
 | D-16.3 | (lead) The open character deleted on Load: Cancel goes to the main screen | holds | `loadCancelTarget`: not in rows -> `landing` |
@@ -106,7 +107,8 @@ Verdicts: **holds**, **does not hold** (each has a found card), **cannot tell** 
 |---|---|---|
 | CODEX-107 | D-4.2, D-9.6 (and D-11.3's note) | Enter or double-click on a worn item, and the Move to menu's "Carried", put an item carried in no container |
 | CODEX-108 | I-1 | The figure's numbers drop below a readable size on a short board |
-| CODEX-109 | D-3.4, D-3.6, D-11.1, D-15.1, D-15.2 | The in-app checks this card could not run; acceptance row 5 (the imported character) is among them |
+| CODEX-109 | D-3.4, D-3.6, D-11.1, D-15.1, D-15.2 | The in-app checks this card could not run; acceptance row 5 (the imported character) is among them. Done: results in the rows above |
+| CODEX-116 | D-3.4, D-3.5 | Raised by CODEX-109: the figure is not wholly visible in the running app; the Gear tab's box scrolls (relates to CODEX-109, not CODEX-72) |
 
 `search_issues` `Found in E6.1` returns these three. Each is subtask of CODEX-53, `Open`, on the board, and
 relates to CODEX-72.
@@ -117,12 +119,13 @@ Card E6.1 asks for three checks in the running app. Running it is a cargo build 
 (`npx tauri dev`). `workflow-instruction.md` section 2.1 lets only E5.2, E5.3, E6.2 and the closure start cargo. Two
 STC-48 cargo lanes were running on this machine. The `release-check` build folder is off limits (AGENTS.md). The
 in-app checks went to CODEX-109, for the card that builds the app (E6.2). This is flagged `needs-todd` on CODEX-72,
-with the options and the pick. The five "cannot tell" rows above are CODEX-109's, and its result replaces them.
+with the options and the pick. The five "cannot tell" rows were CODEX-109's. Its in-app results now stand in those rows (and in D-3.5, which the app
+contradicted); receipt: `artifacts/found/CODEX-109_cycle_receipt.md`.
 
 ## Does not cover
 
 - What the operator thinks of the look (the alpha build).
-- Any rendered pixel. Every "holds" is from code and the unit tests the cards added, read and not re-run here (the
+- Any rendered pixel, except the rows CODEX-109 saw in the app (D-3.4, D-3.5, D-3.6, D-11.1, D-15.1, D-15.2). Every other "holds" is from code and the unit tests the cards added, read and not re-run here (the
   pull request check runs them; AGENTS.md rule 10).
 - Rulings that change numbers on save (D-10, D-11) were not run on a real saved character.
 - The process decisions (9, listed above) were not checked.
