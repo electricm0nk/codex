@@ -25,7 +25,7 @@ assertEqual(page.split("setLoadFromSheet(true);").length - 1, 3, 'all three shee
 assertEqual(/setSheetReturnMode\('load'\);\s*setMode\('load'\)/.test(page), false, 'Open does not reset the sheet return target');
 // sheet -> Open -> pick + Load -> Close -> Cancel = the main screen: picking a character on Load ends "entered from a sheet".
 assertEqual(
-  /onOpenSheet=\{\(row, detail\) => \{\s*setLoadFromSheet\(false\);\s*setSheet\(\{ row, detail \}\);\s*setSheetReturnMode\('load'\)/.test(page),
+  /onOpenSheet=\{\(row, detail\) => \{\s*(?:\/\/[^\n]*\s*)?setLoadFromSheet\(false\);\s*setSheet\(\{ row, detail \}\);\s*setSheetReturnMode\('load'\)/.test(page),
   true,
   'opening a character from the Load list clears the entered-from-sheet mark',
 );
