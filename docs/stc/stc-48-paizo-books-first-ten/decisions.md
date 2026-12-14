@@ -175,3 +175,10 @@ later package, E2.2 depends on E6.5 again, and Pack A cannot fill its check boxe
 
 ## D-25. The pack limit is 500 MB; D-18 is overturned (operator, 2026-12-14)
 Todd ruled on 2026-12-11 that the pack limit goes up to 500 MB (the hand-over outside the repo records it). D-18 (written before that line was in the hand-over) and E6.1's pick kept 50 MB. Todd, 2026-12-14: *"the update to 500mb was previously discussed and agreed upon."* Card CODEX-137 builds it. The pack ships its form as it is; no smaller copy is needed.
+
+## D-26. Card E6.7 closes without a local full desktop stage (AGENTS.md rule 10, operator test rule 2026-12-14)
+The criterion "`bash scripts/verify.sh --only desktop` passes" on CODEX-133 is waived in its local form. The operator's test
+rule of 2026-12-14 (AGENTS.md rule 10) says: run only the tests that read the changed files; the pull request check runs the
+desktop suite. The desktop stage was run once at `d34a053e8b` (1479 passed, 1 failed; the one failure was CODEX-125, now fixed);
+the E6.7 files have not changed since (`git diff --name-only 19ce74310a d79df07c2f -- apps/desktop/src-tauri/src/packs docs/packs`
+prints nothing); the failing test and `packs::` were re-run green at `d79df07c2f`. Decided without the operator; may be overturned.
