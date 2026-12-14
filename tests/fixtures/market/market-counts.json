@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 8779,
+  "catalog_rows": 9060,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -17913,19 +17913,320 @@
       "list": "(no list)",
       "name": "STICKY",
       "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Armor / Light",
+      "list": "(no list)",
+      "name": "Horacalcum",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Armor / Medium",
+      "list": "(no list)",
+      "name": "Horacalcum",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Armor / Heavy",
+      "list": "(no list)",
+      "name": "Horacalcum",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Weapon",
+      "list": "(no list)",
+      "name": "Horacalcum",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Inubrix ~ Ammunition",
+      "list": "(no list)",
+      "name": "Inubrix",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Inubrix ~ Weapon",
+      "list": "(no list)",
+      "name": "Inubrix",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Armor / Light",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Armor / Medium",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Armor / Heavy",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Shield",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Weapon",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Item",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Hot ~ Armor",
+      "list": "(no list)",
+      "name": "Siccatite (Hot)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Hot ~ Weapon",
+      "list": "(no list)",
+      "name": "Siccatite (Hot)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Cold ~ Armor",
+      "list": "(no list)",
+      "name": "Siccatite (Cold)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Cold ~ Weapon",
+      "list": "(no list)",
+      "name": "Siccatite (Cold)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 1",
+      "list": "(no list)",
+      "name": "Skillchip Skill",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 2",
+      "list": "(no list)",
+      "name": "Skillchip Skill",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 3",
+      "list": "(no list)",
+      "name": "Skillchip Skill",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 4",
+      "list": "(no list)",
+      "name": "Skillchip Skill",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 5",
+      "list": "(no list)",
+      "name": "Skillchip Skill",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Quality ~ Timeworn ~ Item / Technological",
+      "list": "(no list)",
+      "name": "Timeworn",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Quality ~ Laser Sight ~ Firearm",
+      "list": "(no list)",
+      "name": "Laser Sight",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_ARMR_LT",
+      "list": "(no list)",
+      "name": "HORACALCUM_ARMR_LT",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_ARMR_MED",
+      "list": "(no list)",
+      "name": "HORACALCUM_ARMR_MED",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_ARMR_HVY",
+      "list": "(no list)",
+      "name": "HORACALCUM_ARMR_HVY",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_WEAP",
+      "list": "(no list)",
+      "name": "HORACALCUM_WEAP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "INUBRIX_WEAP",
+      "list": "(no list)",
+      "name": "INUBRIX_WEAP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_ARMR_LT",
+      "list": "(no list)",
+      "name": "NOQUAL_ARMR_LT",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_ARMR_MED",
+      "list": "(no list)",
+      "name": "NOQUAL_ARMR_MED",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_ARMR_HVY",
+      "list": "(no list)",
+      "name": "NOQUAL_ARMR_HVY",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_SHLD",
+      "list": "(no list)",
+      "name": "NOQUAL_SHLD",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_WEAP",
+      "list": "(no list)",
+      "name": "NOQUAL_WEAP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SICC_HOT_ARMR",
+      "list": "(no list)",
+      "name": "SICC_HOT_ARMR",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SICC_HOT_WEAP",
+      "list": "(no list)",
+      "name": "SICC_HOT_WEAP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SICC_COLD_ARMR",
+      "list": "(no list)",
+      "name": "SICC_COLD_ARMR",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SICC_COLD_WEAP",
+      "list": "(no list)",
+      "name": "SICC_COLD_WEAP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_1",
+      "list": "(no list)",
+      "name": "SKILLCHIP_1",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_2",
+      "list": "(no list)",
+      "name": "SKILLCHIP_2",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_3",
+      "list": "(no list)",
+      "name": "SKILLCHIP_3",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_4",
+      "list": "(no list)",
+      "name": "SKILLCHIP_4",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_5",
+      "list": "(no list)",
+      "name": "SKILLCHIP_5",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "TIMEWORN",
+      "list": "(no list)",
+      "name": "TIMEWORN",
+      "reason": "equipmods"
     }
   ],
   "lists": [
     {
-      "dropped": 2032,
+      "dropped": 2075,
       "dropped_by_reason": {
         "duplicate_key": 347,
-        "equipmods": 1685
+        "equipmods": 1728
       },
       "list": "(no list)",
       "shown": 0,
       "shown_with_no_type_tags": 0,
-      "source": 2032
+      "source": 2075
     },
     {
       "dropped": 29,
@@ -17934,9 +18235,9 @@
         "template": 9
       },
       "list": "Armor",
-      "shown": 70,
+      "shown": 75,
       "shown_with_no_type_tags": 0,
-      "source": 99
+      "source": 104
     },
     {
       "dropped": 210,
@@ -17946,9 +18247,9 @@
         "forget_directive": 2
       },
       "list": "Gear",
-      "shown": 1830,
+      "shown": 2030,
       "shown_with_no_type_tags": 207,
-      "source": 2040
+      "source": 2240
     },
     {
       "dropped": 84,
@@ -17968,9 +18269,9 @@
         "template": 1
       },
       "list": "Shields",
-      "shown": 34,
+      "shown": 35,
       "shown_with_no_type_tags": 0,
-      "source": 41
+      "source": 42
     },
     {
       "dropped": 197,
@@ -17979,9 +18280,9 @@
         "template": 45
       },
       "list": "Weapons",
-      "shown": 553,
+      "shown": 585,
       "shown_with_no_type_tags": 0,
-      "source": 750
+      "source": 782
     }
   ],
   "not_drop_reasons": {
