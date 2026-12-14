@@ -301,12 +301,12 @@
       "steps": [
         { "op": "click", "target": "Filter races", "by": "label" },
         { "op": "type", "text": "Couatl" },
-        { "op": "select", "target": "Couatl (", "text": "Couatl (" }
+        { "op": "select", "target": "Couatl (B1)", "text": "Couatl (B1)" }
       ],
       "marker": "Create a character",
-      "expect": ["Couatl ("],
+      "expect": ["Couatl racial modifiers:"],
       "forbid": ["Character not created"],
-      "notes": "The race picker's Monster group (CreateCharacterForm.tsx: an <optgroup label=\"Monster\"> beside \"Races\", fed by list_race_creation_roster's monster: true rows): typing 'Couatl' into the 'Filter races' search box narrows the select, and the creature race the engine offers (character_hub.rs a_monster_race_holds_its_racial_hit_dice_as_class_levels creates race:couatl) can be picked from it. The select target is an option-text substring, as the select op's own $comment entry describes. Red on CODEX-138: with the whole corpus the roster offers no Couatl."
+      "notes": "The race picker's Monster group (CreateCharacterForm.tsx: an <optgroup label=\"Monster\"> beside \"Races\", fed by list_race_creation_roster's monster: true rows): typing 'Couatl' into the 'Filter races' search box narrows the select, and the creature race the engine offers (character_hub.rs a_monster_race_holds_its_racial_hit_dice_as_class_levels creates race:couatl) can be picked from it. The select target is an option-text substring, as the select op's own $comment entry describes; its text is the option's whole text (the probe compares it exactly), and the body text never holds an option's text (innerText leaves the <select> out), so the row expects the picked race's 'racial modifiers' line. CODEX-138: the roster offers the Couatl with the whole corpus (character_hub.rs every_monster_table_creature_is_offered_or_withheld_by_name); the row was red on its own text."
     },
     {
       "id": "create-character-fill-and-submit",
