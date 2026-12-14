@@ -46,9 +46,12 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E7.11 (CODEX-100) attempt 3 | complete | `3f3e6577e1` | `artifacts/epic_7/E7.11_cycle_receipt.md` (D-52 id taken out of scripts/book_onboarding_check.py, rule stated in words, test asserts no D-<n> id in the note; receipt YouTrack comment count corrected to 5)
 - E6.4 (CODEX-86) | complete | `2552f6394b` | `artifacts/epic_6/E6.4_cycle_receipt.md` (form filled from engine rows; overflow: … in the field + whole value on an added page + warning; foot line a locked note on every page; packs:: 35 passed, desktop 1704 passed)
 - E6.5 (CODEX-87) | complete | see `git log --grep E6.5` on tranche-48 | `artifacts/epic_6/E6.5_cycle_receipt.md` (example pack form built by scripts/build_example_form.py, rules 1.1; example character fills it; packs:: 36 passed, packs-full PASS)
+- E7.3 (CODEX-92) | partial | `95c3f5ee03` | `artifacts/epic_7/E7.3_cycle_receipt.md` (0 of 84 rows closed, `LEFT48 R3` -> 84; second AI saved under Control Net's slot; remainder: drone 59, engine-required default rows 14, PF feat targets 3, SF exocortex 6, SF bulk/credits 2; scope decision `needs-todd` on CODEX-92: re-dispatch with the unowned engine files after E7.2 lands CODEX-111)
 
 ## DISCOVERED
 - CODEX-101 (from E0.3): monster, kit and racial-hit-dice classes past the first three (`docs/stc/stc-48-intake.md` item 5); `Feature`, tag `STC-49-intake`, no parent, not on the board.
+- CODEX-111 (from E7.3): the converter emits no record for the mechanic's AI level divestment options; 6 R3 rows wait on it; E7.2's files.
+- CODEX-112 (from E7.3): the drone needs an engine total, its print, and the import gate's `companion_view` (E7.4's file); 59 R3 rows.
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
