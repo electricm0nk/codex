@@ -2986,6 +2986,7 @@ pub(super) fn ground_per_weapon_combat_totals(
     // One line per copy in hand; a kind's n-th further copy is `<slug>.<n>`.
     let mut grounded: Vec<&str> = Vec::new();
     let worn_terms = feat_skill_bonus_sheet_rules::worn_item_attack_terms(input);
+    let power_attack = crate::rules_core::damage_total::power_attack_step(input, base_attack_bonus);
 
     for selection in &input.chosen.equipment_selections {
         if selection.active_state != ActiveState::EquippedActive {
@@ -3136,7 +3137,9 @@ pub(super) fn ground_per_weapon_combat_totals(
         }
         let (armor_penalty, armor_words) = armor_attack_penalty_term();
         training_term.push_str(&armor_words);
-        let attack_total = armor_penalty
+        let power_attack = power_attack.filter(|_| weapon.is_melee);
+        training_term.push_str(&crate::rules_core::damage_total::power_attack_attack_term(power_attack));
+        let attack_total = armor_penalty - power_attack.unwrap_or(0)
             + base_attack_bonus
             + attack_ability_modifier
             + focus_bonus
@@ -3307,7 +3310,7 @@ pub(super) fn unmet_combat_posture_conditions(input: &CharacterInput) -> Vec<Str
     require_active_state(
         input,
         POWER_ATTACK_ITEM_ID,
-        ActiveState::SelectedInactive,
+        &[ActiveState::SelectedInactive, ActiveState::EquippedActive],
         &mut unmet,
     );
 
@@ -3387,6 +3390,7 @@ fn worn_items_this_path_cannot_read(input: &CharacterInput, unmet: &mut Vec<Stri
     for selection in &input.chosen.equipment_selections {
         if selection.active_state == ActiveState::EquippedActive
             && selection.item_id != SHIELD_ITEM_ID
+            && selection.item_id != POWER_ATTACK_ITEM_ID
             && table_weapon(&selection.item_id).is_none()
         {
             unmet.push(format!("{} is worn, and this path holds no numbers for it", selection.item_id));
@@ -3486,7 +3490,7 @@ pub(crate) fn finesse_attack_ability_modifier(
 pub(crate) fn require_active_state(
     input: &CharacterInput,
     item_id: &str,
-    expected: ActiveState,
+    expected: &[ActiveState],
     unmet: &mut Vec<String>,
 ) {
     let actual = input
@@ -3495,7 +3499,7 @@ pub(crate) fn require_active_state(
         .iter()
         .find(|e| e.item_id == item_id)
         .map(|e| e.active_state);
-    if actual != Some(expected) {
+    if !actual.is_some_and(|state| expected.contains(&state)) {
         unmet.push(format!(
             "{item_id} must be {expected:?} for the deterministic baseline, got {actual:?}"
         ));

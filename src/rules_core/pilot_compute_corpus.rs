@@ -522,7 +522,8 @@ pub fn compute_combat_baseline_from_corpus(
         ));
     }
 
-    require_active_state(input, POWER_ATTACK_ITEM_ID, ActiveState::SelectedInactive, &mut unmet);
+    // The Power Attack toggle, off or on (on: its step is on every melee weapon line, `damage_total::power_attack_step`).
+    require_active_state(input, POWER_ATTACK_ITEM_ID, &[ActiveState::SelectedInactive, ActiveState::EquippedActive], &mut unmet);
 
     // v0.6 alpha swarm (creation-seed honesty fix): Dodge is deliberately NOT
     // required, mirroring `pilot_compute::unmet_combat_posture_conditions`'s
@@ -884,6 +885,7 @@ pub fn corpus_weapon_attack_rows(
     let worn_terms = worn_item_attack_terms(input);
     let _armor = crate::rules_core::pilot_compute::held_armor_attack_penalty().is_none().then(|| hold_armor_attack_penalty(input, corpus));
     let (armor_penalty, armor_words) = crate::rules_core::pilot_compute::armor_attack_penalty_term();
+    let power_attack = crate::rules_core::damage_total::power_attack_step(input, base.base_attack_bonus);
     let mut rows: Vec<ComputationExplanation> = Vec::new();
     // One line per copy in hand, each read with its own selection's modifiers (a keen copy);
     // a kind's n-th further copy is `<slug>.<n>`.
@@ -940,14 +942,16 @@ pub fn corpus_weapon_attack_rows(
         let ranged_term = if ranged == 0 { String::new() } else { format!(" + worn items on {on} ({ranged:+}: {worn_words})") };
         let throw_anything = equipment_converted_resolve(key, corpus).map_or(0, |record| crate::rules_core::damage_total::throw_anything_attack(input, record));
         let throw_term = if throw_anything == 0 { String::new() } else { format!(" + Throw Anything on a thrown splash weapon ({throw_anything:+})") };
-        let value = base.base_attack_bonus + ability + focus + penalty + size + training + ranged + throw_anything + armor_penalty;
+        let power_attack = power_attack.filter(|_| weapon.as_ref().is_some_and(|weapon| weapon.is_melee));
+        let power_attack_term = crate::rules_core::damage_total::power_attack_attack_term(power_attack);
+        let value = base.base_attack_bonus + ability + focus + penalty + size + training + ranged + throw_anything + armor_penalty - power_attack.unwrap_or(0);
         rows.push(ComputationExplanation {
             id,
             value,
             detail: format!(
                 "Attack bonus with the equipped {key}: base attack bonus ({:+}) + governing ability \
                  modifier ({ability:+}) + weapon feats ({focus:+}) + nonproficiency penalty ({penalty}) \
-                 + size modifier ({size:+}){training_term}{ranged_term}{throw_term}{armor_words} = {value}.{rule_detail}{proficiency_detail}",
+                 + size modifier ({size:+}){training_term}{ranged_term}{throw_term}{armor_words}{power_attack_term} = {value}.{rule_detail}{proficiency_detail}",
                 base.base_attack_bonus
             ),
         });
@@ -1124,7 +1128,9 @@ pub fn carried_weapon_combat_rows(
         rows
     };
     let mut in_hand = input.clone();
-    in_hand.chosen.equipment_selections = selections.iter().filter(|selection| selection.active_state == ActiveState::EquippedActive).cloned().collect();
+    // Power Attack is taken on an attack made, so a weapon in the pack's line holds none of it.
+    in_hand.chosen.equipment_selections =
+        selections.iter().filter(|selection| selection.active_state == ActiveState::EquippedActive && selection.item_id != POWER_ATTACK_ITEM_ID).cloned().collect();
     // The copies in hand, then the carried ones taken as in hand: the in-hand lines come first.
     let mut held = in_hand.clone();
     // Only the weapons are taken in hand: a carried or stowed item is never worn on these lines.
@@ -2186,6 +2192,47 @@ mod worn_ranged_attack_tests {
         assert_eq!(attack(&fighter, "combat.weapon_attack_bonus.acidflask"), 4);
         assert_eq!(attack(&alchemist, "combat.weapon_attack_bonus.acidflask"), 5);
         assert_eq!(attack(&alchemist, "combat.weapon_attack_bonus.daggerthrown"), attack(&fighter, "combat.weapon_attack_bonus.daggerthrown"));
+    }
+
+    /// Power Attack (CRB feat) with its toggle on: at base attack +5 (step 2) every melee weapon line is
+    /// 2 lower, the table's heavy flail and a wakizashi the table does not hold alike, and a longbow's
+    /// line and a dagger's thrown line do not move; with the toggle off, or without the feat, nothing moves. Its damage is +2 a
+    /// step, +50% two-handed: the heavy flail +6, the wakizashi +4, the longbow nothing.
+    #[test]
+    fn power_attack_on_moves_every_melee_weapon_line_and_no_ranged_one() {
+        let weapons = ["Flail (Heavy)", "Wakizashi", "Longbow", "Dagger (Base)"];
+        let toggle = |state| [("power_attack", state)];
+        let off = rows_of("class:fighter:5\nfeat=feat:power_attack", &weapons, &toggle(ActiveState::SelectedInactive));
+        let on = rows_of("class:fighter:5\nfeat=feat:power_attack", &weapons, &toggle(ActiveState::EquippedActive));
+        let no_feat = rows_of("class:fighter:5", &weapons, &toggle(ActiveState::EquippedActive));
+        let attack = |rows: &BTreeMap<String, i16>, slug: &str| *rows.get(&format!("combat.weapon_attack_bonus.{slug}")).unwrap_or_else(|| panic!("no {slug} row: {rows:?}"));
+        // A dagger's melee line takes it; its thrown line, a ranged attack, does not.
+        for (slug, moved) in [("flailheavy", -2), ("wakizashi", -2), ("longbow", 0), ("dagger", -2), ("daggerthrown", 0)] {
+            assert_eq!(attack(&on, slug) - attack(&off, slug), moved, "{slug}");
+            assert_eq!(attack(&no_feat, slug), attack(&off, slug), "{slug}: no feat, no Power Attack");
+        }
+        let damage = |state| {
+            let mut input = load_character_input_fixture(
+                "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:5\nfeat=feat:power_attack\n\
+                 ability=strength:12\nability=dexterity:16\nability=constitution:14\nability=intelligence:10\nability=wisdom:10\nability=charisma:8\n",
+            )
+            .character_input
+            .expect("the fixture loads");
+            let held = |item: &str, state| EquipmentSelection { item_id: item.to_owned(), equipped_or_active: true, active_state: state, applied_modifiers: Vec::new() };
+            input.chosen.equipment_selections = weapons.iter().map(|item| held(item, ActiveState::EquippedActive)).chain([held("power_attack", state)]).collect();
+            let corpus = load_equipment_corpus(&[
+                BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+                BookCorpusRoot { book_id: "ultimate_combat", dir: Path::new("data/corpus/ultimate_combat") },
+            ]);
+            let effects = compute_equipment_effects(&input.chosen.equipment_selections, &corpus);
+            crate::rules_core::damage_total::resolve_weapon_damage_breakdown(&input, &corpus, &effects, 1)
+                .into_iter()
+                .map(|weapon| (weapon.weapon_item_id, weapon.feat_effects.iter().filter(|effect| effect.feat_key == "Power Attack").map(|effect| effect.damage_bonus).sum::<i16>()))
+                .collect::<BTreeMap<String, i16>>()
+        };
+        let on = damage(ActiveState::EquippedActive);
+        assert_eq!([on["Flail (Heavy)"], on["Wakizashi"], on["Longbow"]], [6, 4, 0], "{on:?}");
+        assert!(damage(ActiveState::SelectedInactive).values().all(|bonus| *bonus == 0));
     }
 
     /// Weapon Finesse (CRB): Dexterity in place of Strength on a light weapon. A wakizashi, which the

@@ -87,9 +87,6 @@ pf_Paladin	ability.mercystaggered	held	absent
 pf_Paladin	ability.richparents	held	absent
 pf_Paladin	spell.preparedspells.1.compelhostility.times	1	absent
 pf_Paladin	spell.preparedspells.1.restorationlesser.times	1	absent
-pf_Paladin	weapon.flail_heavy.attack.0	10	12
-pf_Paladin	weapon.flail_heavy.attack.1	5	7
-pf_Paladin	weapon.flail_heavy.damage	1d10+13	1d10+7
 pf_Rogue	ability.brigand	held	absent
 pf_Rogue	ability.cannyobserver	held	absent
 pf_Rogue	ability.cripplingstrike	held	absent
@@ -99,8 +96,6 @@ pf_Rogue	ability.improvedevasion	held	absent
 pf_Rogue	ability.naturalbornleader	held	absent
 pf_Rogue	ability.trapspotter	held	absent
 pf_Rogue	carried.weight	36.89	36.91
-pf_Rogue	skill.disabledevice	29	27
-pf_Rogue	skill.disabledevice.misc	11	9
 pf_Rogue	skill.knowledgegeography	14	3
 pf_Rogue	skill.knowledgegeography.rank	12	1
 pf_goldielocks	ability.bite	held	absent
@@ -211,8 +206,6 @@ rogue	carried.weight	43.5	43.51
 samurai	carried.weight	64.5	64.51
 shaman	carried.weight	18.56	21.06
 shifter	carried.weight	48.5	49.5
-shifter	weapon.gauntlet_spiked.attack.0	10	2
-shifter	weapon.gauntlet_spiked.damage	1d4+4	1d4+2
 skald	ability.ragepowers	held	absent
 skald	ability.versatileperformance	held	absent
 skald	skill.knowledge.abmod	2	absent

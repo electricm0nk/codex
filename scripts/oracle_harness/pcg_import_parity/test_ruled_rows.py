@@ -74,6 +74,15 @@ class RuledRows(unittest.TestCase):
         table = [{"character": "a", "value": v, "pcgen": "1", "codex": "2", "mechanism": "m", "list": "sheet"} for v in ("weapon.x_thrown.damage", "weapon.x_thrown.attack.0")]
         self.assertEqual([c[1] for c in ruled_rows.ledger_rows(table, decisions)["sheet"]], ["weapon.x_thrown.damage"])
 
+    def test_two_rulings_of_one_mechanism_each_rule_the_rows_their_fields_match(self):
+        decisions = ruled_rows.ruled_mechanisms([
+            {"mechanism": "m", "status": "ruled", "decision": "answer 1, §7.11 (CRB thrown)", "fields": r"weapon\..*_thrown\.damage"},
+            {"mechanism": "m", "status": "ruled", "decision": "answer 1, §7.11 (CRB off-hand)", "fields": r"weapon\.gauntlet\.damage"},
+        ])
+        table = [{"character": "a", "value": v, "pcgen": "1", "codex": "2", "mechanism": "m", "list": "sheet"} for v in ("weapon.x_thrown.damage", "weapon.gauntlet.damage", "weapon.y.damage")]
+        self.assertEqual([(c[1], c[5]) for c in ruled_rows.ledger_rows(table, decisions)["sheet"]],
+                         [("weapon.gauntlet.damage", "answer 1, §7.11 (CRB off-hand)"), ("weapon.x_thrown.damage", "answer 1, §7.11 (CRB thrown)")])
+
     def test_a_ruled_decision_must_name_a_section(self):
         with self.assertRaises(SystemExit):
             ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "ruling-a"}])

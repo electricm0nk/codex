@@ -36,10 +36,11 @@ def read_tsv(path):
 
 
 def ruled_mechanisms(rulings):
-    """mechanism -> (decision, fields), for the rows marked `ruled`; anything else is refused.
+    """mechanism -> [(decision, fields)], for the rows marked `ruled`; anything else is refused.
 
     `fields` is an optional column: a regex a row's field must match in full, so a ruling covers
-    one part of a mechanism (empty: every row of it)."""
+    one part of a mechanism (empty: every row of it). A mechanism may have several rulings, one per
+    part; a row takes the first whose fields it matches."""
     out = {}
     for row in rulings:
         if row["status"] not in ("ruled", "fix"):
@@ -49,7 +50,7 @@ def ruled_mechanisms(rulings):
                 raise SystemExit(f"{row['mechanism']}: a ruled row names the section of the ruling (a §)")
             if "answer 1" in row["decision"] and "(" not in row["decision"]:
                 raise SystemExit(f"{row['mechanism']}: an answer-1 ruling cites the rule text (book and rule) in brackets")
-            out[row["mechanism"]] = (row["decision"], re.compile(row.get("fields") or ".*"))
+            out.setdefault(row["mechanism"], []).append((row["decision"], re.compile(row.get("fields") or ".*")))
     return out
 
 
@@ -66,10 +67,11 @@ def ledger_rows(table, decisions):
     """list name -> the sorted ledger rows (as cells) for the ruled mechanisms."""
     rows = {name: set() for name in LEDGERS}
     for t in table:
-        if t["mechanism"] in decisions and decisions[t["mechanism"]][1].fullmatch(t["value"]):
+        decision = next((d for d, fields in decisions.get(t["mechanism"], []) if fields.fullmatch(t["value"])), None)
+        if decision is not None:
             if t["list"] not in rows:
                 raise SystemExit(f"{t['character']} {t['value']}: unknown list {t['list']!r}")
-            rows[t["list"]].add((t["character"], t["value"], t["pcgen"], t["codex"], "ruled", decisions[t["mechanism"]][0]))
+            rows[t["list"]].add((t["character"], t["value"], t["pcgen"], t["codex"], "ruled", decision))
     return {name: sorted(cells) for name, cells in rows.items()}
 
 

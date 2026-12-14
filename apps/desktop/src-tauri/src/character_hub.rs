@@ -3429,7 +3429,9 @@ fn push_thrown_line_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
             let die_id = format!("combat.weapon_base_damage.{second}");
             let die_held = held(&die_id);
             let feat_row = sheet.explanations.iter().find(|row| row.id == feat_id).map(|row| row.value);
-            let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
+            // Power Attack is on melee damage only; this line's attack is not a melee attack.
+            let melee_only = |feat: &&WeaponFeatEffectDto| feat.feat_key != codex::rules_core::damage_total::POWER_ATTACK_EFFECT;
+            let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().filter(melee_only).map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
             let row = weapon_damage_total_row(
                 &name,
                 weapon.base_dice.map(|dice| DiceExpression { count: dice.count, die_size: dice.die_size }),
@@ -5210,7 +5212,9 @@ pub(crate) fn custom_equipment_quote(build: &CustomEquipmentBuild) -> Result<Cus
     if build.enhancement > 5 {
         return Err(format!("+{} is past +5", build.enhancement));
     }
-    if (build.enhancement > 0 || build.masterwork) && kind.is_none() {
+    // A tool is made masterwork by its own modifier (CRB "Masterwork tools"; PCGen `MWORKT`), not by a `+N`.
+    let masterwork_tool = build.masterwork && kind.is_none() && tags.iter().any(|tag| tag.eq_ignore_ascii_case("Tools"));
+    if (build.enhancement > 0 || (build.masterwork && !masterwork_tool)) && kind.is_none() {
         return Err(format!("'{base_id}' takes no masterwork or enhancement"));
     }
     let offered = custom_equipment_options(base_id);
@@ -5248,6 +5252,7 @@ pub(crate) fn custom_equipment_quote(build: &CustomEquipmentBuild) -> Result<Cus
     match kind {
         Some(kind) if build.enhancement > 0 => modifiers.push(kind.modifier_key(build.enhancement)),
         Some(kind) if build.masterwork && !part_records.iter().any(|record| quality(record)) => modifiers.push(kind.masterwork_key().to_owned()),
+        None if masterwork_tool => modifiers.push(codex::rules_core::equipment_effects::MASTERWORK_ITEM_KEY.to_owned()),
         _ => {}
     }
     modifiers.extend(parts);
@@ -26151,7 +26156,11 @@ mod tests {
 
         assert!(custom_equipment_quote(&CustomEquipmentBuild { enhancement: 0, material: None, ..dawn() }).is_err(), "Flaming needs a +1 under it");
         assert!(custom_equipment_quote(&CustomEquipmentBuild { enhancement: 6, ..dawn() }).is_err(), "past +5");
-        assert!(custom_equipment_quote(&CustomEquipmentBuild { base_item_id: "Pouch (Belt)".to_owned(), ..plus_one }).is_err(), "a pouch takes no +1");
+        assert!(custom_equipment_quote(&CustomEquipmentBuild { base_item_id: "Pouch (Belt)".to_owned(), ..plus_one.clone() }).is_err(), "a pouch takes no +1");
+        // A tool is made masterwork by the masterwork-item modifier; a +1 tool is still refused.
+        let tools = CustomEquipmentBuild { base_item_id: "Thieves' Tools".to_owned(), masterwork: true, enhancement: 0, ..plus_one };
+        assert_eq!(custom_equipment_quote(&tools).map(|quote| quote.modifiers), Ok(vec!["Special Quality ~ Masterwork ~ Item".to_owned()]));
+        assert!(custom_equipment_quote(&CustomEquipmentBuild { enhancement: 1, ..tools }).is_err(), "a tool takes no +1");
 
         let root = fund_and_seed("buy-custom-price", 2_000_000);
         let weight = worn_vs_carried_weight(&root);

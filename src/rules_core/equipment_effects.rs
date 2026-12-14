@@ -201,6 +201,18 @@ pub fn skill_set_rows(set: &str) -> Vec<String> {
     }
 }
 
+/// The modifier key that makes a tool masterwork (PCGen `MWORKT`).
+pub const MASTERWORK_ITEM_KEY: &str = "Special Quality ~ Masterwork ~ Item";
+
+/// A masterwork tool's skill bonus (CRB Thieves' Tools, masterwork: "+2 circumstance bonus on Disable
+/// Device checks"; the record's chain is gated `PRETYPE:1,Masterwork`, so the converter states it only
+/// as the record's `skill_check_bonus`): that bonus, as a circumstance bonus to its skill, when the copy
+/// holds [`MASTERWORK_ITEM_KEY`]; `None` otherwise.
+fn masterwork_tool_bonus(record: &CorpusEquipmentRecord, applied_modifiers: &[String]) -> Option<StatedBonus> {
+    let bonus = record.skill_check_bonus.as_ref().filter(|_| applied_modifiers.iter().any(|id| id == MASTERWORK_ITEM_KEY))?;
+    Some(StatedBonus { target: format!("skill:{}", crate::rules_core::sheet_rule::slug(&bonus.skill)), bonus_type: Some("Circumstance".to_owned()), value: bonus.bonus })
+}
+
 /// The worn selections' stated bonuses, stacked. A derived record stating none reads its stand-in's.
 pub fn worn_item_stated_bonuses(selections: &[EquipmentSelection], corpus: &SourcePackageContent) -> WornItemStatedBonuses {
     let worn: Vec<EquipmentSelection> =
@@ -221,7 +233,8 @@ pub fn worn_item_stated_bonuses(selections: &[EquipmentSelection], corpus: &Sour
             }
         }
         let on_the_copy = modifiers.iter().map(|modifier| modifier.stated_bonuses.as_slice());
-        for bonus in std::iter::once(stated).chain(on_the_copy).flatten() {
+        let masterwork_tool = masterwork_tool_bonus(record, &selection.applied_modifiers).filter(|bonus| stated.iter().all(|held| held.target != bonus.target));
+        for bonus in std::iter::once(stated).chain(on_the_copy).flatten().chain(masterwork_tool.as_ref()) {
             let targets = match bonus.target.strip_prefix("skill_set:") {
                 Some(set) => skill_set_rows(set),
                 None => vec![bonus.target.clone()],
@@ -938,6 +951,17 @@ mod worn_modifier_tests {
         let bonuses = worn_item_stated_bonuses(&[worn("Catskin Leather", &[])], &corpus);
         assert_eq!(bonuses.counted("skill:stealth", "Competence"), Some(5), "{:?}", bonuses.rows());
         assert_eq!(bonuses.counted("skill:acrobatics", "Competence"), Some(5), "{:?}", bonuses.rows());
+    }
+
+    /// Thieves' tools (CRB): worn plain they add nothing; worn masterwork (the copy holds the
+    /// masterwork-item modifier) they add +2 circumstance to Disable Device.
+    #[test]
+    fn masterwork_thieves_tools_add_two_circumstance_to_disable_device() {
+        let corpus = every_book();
+        let plain = worn_item_stated_bonuses(&[worn("Thieves' Tools", &[])], &corpus);
+        assert_eq!(plain.counted("skill:disable_device", "Circumstance"), None, "{:?}", plain.rows());
+        let masterwork = worn_item_stated_bonuses(&[worn("Thieves' Tools", &[MASTERWORK_ITEM_KEY])], &corpus);
+        assert_eq!(masterwork.counted("skill:disable_device", "Circumstance"), Some(2), "{:?}", masterwork.rows());
     }
 
     /// A modifier the copy's file attaches and the record also names counts once.

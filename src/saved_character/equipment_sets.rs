@@ -192,6 +192,7 @@ pub const PCGEN_EQMOD_KEYS: &[(&str, &str)] = &[
     ("MITHRAL_ITEM", "Material ~ Mithril ~ Weapon / Item"),
     ("MITHRAL_SHLD", "Material ~ Mithril ~ Shield"),
     ("MWORKA", "Special Quality ~ Masterwork ~ Armor"),
+    ("MWORKT", "Special Quality ~ Masterwork ~ Item"),
     ("MWORKW", "Special Quality ~ Masterwork ~ Weapon"),
     ("REFLC", "Special Ability ~ Reflecting ~ Shield"),
     ("RES_ACD_GRT", "Special Ability ~ Energy Resistance / Acid / Greater ~ Armor"),
@@ -261,6 +262,7 @@ pub fn eqmod_option_key(pcgen_eqmod: &str) -> Option<String> {
             key.starts_with("Material ~ ")
                 || key == "Special Quality ~ Masterwork ~ Weapon"
                 || key == "Special Quality ~ Masterwork ~ Armor"
+                || key == "Special Quality ~ Masterwork ~ Item"
                 || (key.starts_with("Special Quality ~ ") && key.contains("Size"))
         }
     };
@@ -621,6 +623,7 @@ mod tests {
     #[test]
     fn eqmod_option_key_maps_codes_and_long_keys() {
         assert_eq!(eqmod_option_key("MWORKW").as_deref(), Some("Special Quality ~ Masterwork ~ Weapon"));
+        assert_eq!(eqmod_option_key("MWORKT").as_deref(), Some("Special Quality ~ Masterwork ~ Item"), "masterwork tools");
         assert_eq!(eqmod_option_key("DARK").as_deref(), Some("Material ~ Darkwood"));
         assert_eq!(eqmod_option_key("Material ~ Darkwood").as_deref(), Some("Material ~ Darkwood"));
         assert_eq!(eqmod_option_key("Special Ability ~ Spell Effect / Single Use|SPELLNAME[Cure Light Wounds]").as_deref(), Some("Special Ability ~ Spell Effect / Single Use"));

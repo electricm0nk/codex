@@ -1827,6 +1827,35 @@ pub fn throw_anything_attack(character: &CharacterInput, record: &CorpusEquipmen
     i16::from(granted || reaches(DamageAbilityHolder::Feat("Throw Anything")))
 }
 
+/// Power Attack's step while the character takes it (CRB feat: "a -1 penalty on all melee attack
+/// rolls ... to gain a +2 bonus on all melee damage rolls ... When your base attack bonus reaches +4,
+/// and every 4 points thereafter, the penalty increases by -1 and the bonus to damage increases by
+/// +2"): `1 + BAB / 4` when the character holds the feat and its toggle row (`power_attack`) is on
+/// (`EquippedActive`); `None` otherwise. The step is the attack penalty; [`power_attack_damage`] the damage.
+pub fn power_attack_step(character: &CharacterInput, base_attack_bonus: i16) -> Option<i16> {
+    use crate::rules_core::pilot_compute::{effective_character_feats, POWER_ATTACK_ITEM_ID};
+    let on = character.chosen.equipment_selections.iter().any(|selection| selection.item_id == POWER_ATTACK_ITEM_ID && selection.active_state == ActiveState::EquippedActive);
+    (on && crate::rules_core::feat_identity::holds(&effective_character_feats(character), "Power Attack")).then(|| 1 + base_attack_bonus.max(0) / 4)
+}
+
+/// The `feat_key` of Power Attack's damage effect on a melee weapon line ([`power_attack_damage`]).
+pub const POWER_ATTACK_EFFECT: &str = "Power Attack";
+
+/// Power Attack's damage bonus at `step` (CRB feat: +2 a step; "increased by half (+50%)" with a
+/// two-handed weapon; "halved" with an off-hand weapon).
+pub fn power_attack_damage(step: i16, wield: WieldCategory, hand: WeaponHandSlot) -> i16 {
+    match (wield, hand) {
+        (WieldCategory::TwoHanded, _) => step * 3,
+        (_, WeaponHandSlot::OffHand) => step,
+        _ => step * 2,
+    }
+}
+
+/// The words a weapon line's attack detail prints for Power Attack at `step`; empty with none.
+pub fn power_attack_attack_term(step: Option<i16>) -> String {
+    step.map_or_else(String::new, |step| format!(" + Power Attack ({:+})", -step))
+}
+
 /// Swashbuckler Weapon Training's attack half (`(level - 1) / 4` on attack rolls with the weapons
 /// it reaches, the damage half's weapons): 0 when it does not reach this weapon.
 pub fn swashbuckler_weapon_training_attack(character: &CharacterInput, item_id: &str, table_key: Option<&str>, applied_modifiers: &[String]) -> i16 {
@@ -2088,6 +2117,9 @@ fn weapon_rows(
         .filter_map(|feat_key| resolve_feat_damage_effect(feat_key))
         .collect();
     let worn_damage = worn_item_named_damage(character);
+    let power_attack = (state == ActiveState::EquippedActive)
+        .then(|| power_attack_step(character, crate::rules_core::pilot_compute::compute_pilot_base_chassis(character).base_attack_bonus))
+        .flatten();
 
     let selections = &character.chosen.equipment_selections;
     let keys = copy_keys(selections.iter().map(|selection| (selection.item_id.as_str(), copy_bonus(selection))));
@@ -2126,6 +2158,13 @@ fn weapon_rows(
                 feat_effects.extend(damage_rule_effects(character, record, &selection.applied_modifiers, wield, str_modifier, bow_rating));
                 feat_effects.extend(silver_damage_penalty(record, &selection.applied_modifiers, corpus));
                 feat_effects.extend(worn_damage_reaching(&worn_damage, record));
+                if let (Some(step), Some(part)) = (power_attack, strength.as_ref().filter(|_| weapon_type_tags(record).iter().any(|tag| tag == "Melee"))) {
+                    feat_effects.push(DamageRollFeatEffect {
+                        feat_key: POWER_ATTACK_EFFECT.to_owned(),
+                        damage_bonus: power_attack_damage(step, part.wield_category, hand),
+                        table_cell: TableCellRef { rule_set: RuleSetId::Crb, table: "feats".to_owned(), row_key: "Power Attack".to_owned(), column_key: String::new() },
+                    });
+                }
             }
 
             Some(WeaponDamageBreakdown {
@@ -2565,13 +2604,16 @@ pub fn thrown_line_rows(
         let line_slug = weapon_copy_line(&format!("{kind}{suffix}"), nth);
         let ranged = if suffix == THROWN_LINE.0 { worn_ranged } else { 0 };
         let ranged_term = if ranged == 0 { String::new() } else { format!(" + worn items on ranged attacks ({ranged:+}: {worn_ranged_words})") };
-        let value = attack - melee_ability + ability + ranged;
+        // The melee line's Power Attack penalty is not on this line: it is not a melee attack.
+        let power_attack = power_attack_step(character, base_attack_bonus).unwrap_or(0);
+        let power_attack_term = if power_attack == 0 { String::new() } else { format!(" less its Power Attack ({:+})", -power_attack) };
+        let value = attack - melee_ability + ability + ranged + power_attack;
         let mut added = vec![ComputationExplanation {
             id: format!("combat.weapon_attack_bonus.{line_slug}"),
             value,
             detail: format!(
                 "Attack bonus with the equipped {line}: the {name}'s attack ({attack:+}) with {ability_name} ({ability:+}) in place of \
-                 its melee ability ({melee_ability:+}){ranged_term} = {value}: {why}; its damage adds Strength."
+                 its melee ability ({melee_ability:+}){power_attack_term}{ranged_term} = {value}: {why}; its damage adds Strength."
             ),
         }];
         added.extend(named(rows, "combat.weapon_threat_range_low.", &line_slug));
