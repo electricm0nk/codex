@@ -54,7 +54,7 @@ Figures are as of `tranche-48` at `354fa5e310` (= `origin/develop`, 2026-12-06).
 | Board | YouTrack `CODEX`, board `Codex STC-48` (agile `218-4`, sprint `233-3`), epic `CODEX-1` |
 | Epics / cards | 7 (E0–E6) / 28 (`awk '/^### E[0-9]+\.[0-9]+/{n++} END{print n}' docs/stc/stc-48-paizo-books-first-ten/epic-breakdown.md`) |
 | Intake cards | 14 tagged `STC-48-intake`: CODEX-2…13, CODEX-15 and CODEX-82 (`youtrack.md §2`; YouTrack search `tag: STC-48-intake`, denominator: all CODEX cards with that tag) |
-| Books in scope | 10 of the 121 Paizo book folders held by none of our data (`awk -F'\t' '$1=="paizo"&&$4=="none"{u++} END{print u}' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv` → `121`); the ten are the 10 largest by record count (`decisions.md` D-3). The count of records per book is **estimated** until E0.2 re-derives it |
+| Books in scope | 10 of the 119 Paizo book folders held by none of our data (`awk -F'\t' '$1=="paizo"&&$4=="none"{u++} END{print u}' docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_0/book-census.tsv` → `119`; the old census gave 121, the two folders adventurers_armory_2 and melee_tactics_toolbox are mapped since STC-47); the ten are the 10 largest by record count (`decisions.md` D-3). The count of records per book is **measured** by E0.2 (`content-unit-inventory.md`) |
 | Definition of Done | 13 rows, `scope-draft.md §4` (`awk '/^## 4/{f=1;next} /^## 5/{f=0} f && /^[0-9]+\. /{n++} END{print n}' docs/stc/stc-48-paizo-books-first-ten/scope-draft.md`) |
 | Target version | `0.48.0`; the publish stamps `0.48.<run>` |
 | Dispatch mechanism | `Workflow` script from a live local session, `workflow-instruction.md §2` |

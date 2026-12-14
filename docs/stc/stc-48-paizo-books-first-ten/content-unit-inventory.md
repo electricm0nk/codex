@@ -8,27 +8,34 @@ date: 2026-12-09
 # STC-48 — content unit inventory
 
 **Unit:** one PCGen record of one kind in one book. **Kinds:** equipment, feat, spell, class, race, class feature.
-**Status of every figure below: estimated.** Source: `docs/stc/stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv`, on the old census (files, not records). E0.2 replaces this table with measured figures and writes the command beside each.
+**Status of every figure below: measured (E0.2, 2026-12-14), not estimated.** Source: `artifacts/epic_0/book-census.tsv`, written by
+`python3 scripts/book_census.py --output docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_0/book-census.tsv` (exit 0; `--check` with the same
+`--output` exit 0; run after `eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)"`). One row of that TSV is one PCGen book folder; the
+unit counts are PCGen records by `census_independent.count_objects` rules (`.MOD` and `.FORGET` rows are not units; `class` counts distinct `CLASS:` names).
+What is still an estimate: "Done means" (held + excluded = PCGen count) is a target, not a count, until each book card holds its records; the per-kind
+count is of PCGen units, and what a card holds after exclusions is only known when that card ends.
 
-Command for the book list and the size order (denominator: the 121 Paizo book folders with no data of ours):
-`awk -F'\t' '$1=="paizo"&&$4=="none"{print $7+$8+$9+$10+$11+$12"\t"$3}' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv | sort -k1,1nr -k2,2 | head -10`
+Command for the book list and the size order (denominator: the 119 Paizo book folders with no data of ours; ten rows shown by `head -10`):
+`awk -F'\t' '$1=="paizo"&&$4=="none"{print $7+$8+$9+$10+$11+$12"\t"$3}' docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_0/book-census.tsv | sort -k1,1nr -k2,2 | head -10`
+The eleventh book is elemental_masters_handbook at 227 (`... | head -11 | tail -1`), so the ten stay (`decisions.md` D-3).
 
-| Card | Book (folder) | Size (sum of kinds, estimated) | Held now | Done means |
-|---|---|---|---|---|
-| E1.1 | adventurers_armory | 297 | 0 | held + excluded = PCGen count, per kind |
-| E1.2 | technology_guide | 286 | 0 | same |
-| E1.3 | monster_hunters_handbook | 250 | 0 | same |
-| E1.4 | animal_archive | 292 | 0 | same |
-| E1.5 | martial_arts_handbook | 294 | 0 | same |
-| E1.6 | advanced_class_origins | 292 | 0 | same |
-| E1.7 | occult_origins | 249 | 0 | same |
-| E1.8 | haunted_heroes_handbook | 243 | 0 | same |
-| E1.9 | heroes_of_golarion | 274 | 0 | same |
-| E1.10 | blood_of_the_beast | 587 | 0 | same |
+Per-row command: `awk -F'\t' -v b=<folder> '$1=="paizo"&&$3==b' <the TSV>`; columns 7-12 are the kinds above, 6 is `.MOD` rows, 13-18 are the held counts.
+Held now = the sum of columns 13-18 = 0 for every book, and column 4 (`mapped`) is `none` for every book.
 
-"Held now = 0" is by the census column 4 (`none`) for each book (`awk -F'\t' '$1=="paizo"&&$4=="none"' ... | grep -c <id>`).
+| Card | Book (folder) | Equip | Feat | Spell | Class | Race | Class feature | Total | `.MOD` rows | Held now |
+|---|---|---|---|---|---|---|---|---|---|---|
+| E1.1 | adventurers_armory | 293 | 4 | 0 | 0 | 0 | 0 | 297 | 65 | 0 |
+| E1.2 | technology_guide | 215 | 12 | 16 | 1 | 0 | 42 | 286 | 32 | 0 |
+| E1.3 | monster_hunters_handbook | 140 | 37 | 9 | 0 | 0 | 64 | 250 | 10 | 0 |
+| E1.4 | animal_archive | 133 | 13 | 10 | 0 | 13 | 123 | 292 | 69 | 0 |
+| E1.5 | martial_arts_handbook | 13 | 67 | 0 | 0 | 0 | 214 | 294 | 19 | 0 |
+| E1.6 | advanced_class_origins | 37 | 15 | 10 | 0 | 0 | 230 | 292 | 85 | 0 |
+| E1.7 | occult_origins | 1 | 13 | 18 | 0 | 0 | 217 | 249 | 31 | 0 |
+| E1.8 | haunted_heroes_handbook | 13 | 21 | 9 | 0 | 0 | 200 | 243 | 22 | 0 |
+| E1.9 | heroes_of_golarion | 8 | 21 | 0 | 0 | 0 | 245 | 274 | 150 | 0 |
+| E1.10 | blood_of_the_beast | 0 | 26 | 15 | 0 | 0 | 546 | 587 | 832 | 0 |
 
-The order of the cards is `decisions.md` D-7, not the size order above. The "Done means" figures per kind are filled in by E0.2 and are checked by E5.1.
+The order of the cards is `decisions.md` D-7, not the size order above. The "Done means" figures per kind are the Total columns above and are checked by E5.1.
 
 ## E6 units (the sheet form)
 
