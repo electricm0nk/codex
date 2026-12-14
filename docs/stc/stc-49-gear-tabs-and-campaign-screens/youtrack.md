@@ -119,3 +119,11 @@ yt "$B/agiles/218-5/sprints/233-4/issues?fields=idReadable" -d "{\"id\":\"$id\",
 On the board after CODEX-80 was added (2026-12-11): 43 cards = CODEX-53, the 27 work cards and the 15 intake cards (the
 second `yt` line above, counted with `jq length`; denominator: every card on sprint `233-4`). A new tag, if one is
 made, must be shared with user `todd`, or the operator cannot see it.
+
+## 7. Mid-run cards
+
+| Card | Found by | What | State at the lanes' end (2026-12-14) |
+|---|---|---|---|
+| CODEX-102 | E4.4 | Main menu off the pack build screen leaves without the Close question | `Open`; runs before E6.1 |
+| CODEX-103 | E4.4 | name-term guard hits in the E4.2 and E4.3 receipts | `Open`; runs before E6.1 |
+| CODEX-106 | E2.1 | the Gear tab page still scrolls; needs a `CharacterSheet.tsx` layout change | `Open`; runs before E6.1 |

@@ -37,6 +37,13 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
   when the lanes end (not after each card: a Workflow script cannot wait for the lead between cards), then starts
   E6 and E7. `AGENTS.md` rule 10 wins over E6.2's full local check: E6.2 runs the screen tests and only the stages
   the pull request check does not run.
+- 2026-12-14: the lanes ended (run `wf_68167c68-f37`): 19 of 19 dispatched cards `complete`, each on the first try
+  (the run journal, one result line per card). Reconcile (`workflow-instruction.md §2.7`): YouTrack search
+  `subtask of: CODEX-53` returns 30 cards = 19 `Done`, 8 `Open` (E6.1 to E7.6), 3 found cards (CODEX-102, 103, 106)
+  that agents left as `Submitted`; the lead set those 3 to `Open`. 19 receipts in `artifacts/` (`ls … | grep -c
+  receipt`). No card on the board is missing. Decided without the operator (tag `needs-todd`): CODEX-56, 58, 64, 69.
+  Next: the 3 found cards, then E6.1, the cards it raises, E6.2, E7.1 to E7.4; the lead reads the result before
+  E7.5 (pull request and merge).
 
 ## DISCOVERED
 - 2026-12-14, E0.1 (CODEX-54): the overlap list with `tranche-47` is now 0 (merged); live overlap is `stc47/mix` on the three shared files already ruled in `risks-and-open-questions.md` section 4. No new card.
