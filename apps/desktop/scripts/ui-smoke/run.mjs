@@ -1026,6 +1026,8 @@ function runRow(row, spec, outDir) {
   const renderedExcerpt = (snapshot?.bodyText ?? '').slice(0, 400);
 
   driver.screenshot(shotPath);
+  // The whole screen text beside the screenshot: a red row's expect strings are re-pinned from it.
+  writeFileSync(join(outDir, `${slug}.txt`), snapshot?.bodyText ?? '');
 
   if (problems.length > 0) {
     const failedPath = join(outDir, `${slug}.FAILED.png`);
