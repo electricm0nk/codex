@@ -457,7 +457,9 @@ const columnHtml = allTabs({
     onCustomizeName: noop,
     onCustomizeModifier: noop,
 });
-assert(!columnHtml.includes('grid-template-columns') && !columnHtml.includes('<table'), 'one column: no side-by-side panels, no tables');
+// The Loadout tab's slot table beside its figure is the one table (D-3 layout C replaced "no tables" for that tab only).
+const tableCount = (columnHtml.match(/<table/g) ?? []).length;
+assert(!columnHtml.includes('grid-template-columns') && tableCount === (columnHtml.match(/data-testid="loadout-slot-table"/g) ?? []).length && tableCount === 1, 'one column: no side-by-side panels, no tables but the Loadout slot table');
 assert(columnHtml.includes('12.5 lb carried'), 'one column: the carried weight is the engine figure, with Not Carried items present');
 const at = (testId: string) => columnHtml.indexOf(`data-testid="${testId}"`);
 assert(at('gear-location-carried') < at('gear-row-item:dagger-0-0') && at('gear-row-item:dagger-0-0') < at('gear-row-item:sack-0-2') && at('gear-row-item:sack-0-2') < at('gear-row-item:sack-0-10'), 'one column: Carried lists its rows in order');

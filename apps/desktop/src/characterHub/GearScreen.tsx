@@ -36,6 +36,8 @@ import {
   type GearTreeSection,
 } from './gearScreenModel';
 import { GEAR_TABS, gearPlaces, tabKeyStep, tabOfPlace, type GearTab } from './gearPlaces';
+import { LoadoutFigure, LoadoutSlotTable } from './LoadoutFigure';
+import { loadoutSlots, type LoadoutSlot } from './loadoutSlots';
 import { gearCatalog, isSlotlessWearable, type GearCatalog } from './gearKind';
 import { loadEquipmentCatalogWithNotice } from '../equipmentCatalog/equipmentCatalogRuntime';
 
@@ -348,6 +350,24 @@ function SetPicker(props: { sets: EquipmentSetsSummaryDto; busy: boolean; action
   );
 }
 
+// The figure's box takes the window's height less the sheet's bar and the tab row, so the whole figure stays in view
+// and shrinks with the window (`decisions.md` D-3); the slot table scrolls inside the same box.
+const loadoutBox: CSSProperties = { display: 'flex', gap: '0.75rem', height: 'min(34rem, calc(100vh - 14rem))', marginBottom: '0.5rem' };
+
+/** The Loadout tab's figure and slot table, side by side. */
+function LoadoutBoard(props: { slots: ReadonlyArray<LoadoutSlot> }) {
+  return (
+    <div data-testid="loadout-board" style={loadoutBox}>
+      <div style={{ flex: '0 1 auto', aspectRatio: '1 / 2', height: '100%', minWidth: 0 }}>
+        <LoadoutFigure slots={props.slots} />
+      </div>
+      <div style={{ flex: '1 1 0', minWidth: 0, overflowY: 'auto' }}>
+        <LoadoutSlotTable slots={props.slots} />
+      </div>
+    </div>
+  );
+}
+
 /** The gear screen: three tabs (Loadout, Pack, Stash), each a column of location sections holding the rows its place names, each row with its buttons on its line. */
 export function GearPanels(props: GearPanelsProps) {
   const [filter, setFilter] = useState<GearFilter>('all');
@@ -584,6 +604,7 @@ export function GearPanels(props: GearPanelsProps) {
             <option value="notEquipped">Not equipped</option>
           </select>
         </label>
+        {props.tab === 'loadout' ? <LoadoutBoard slots={loadoutSlots(model)} /> : null}
         {model.rows.length === 0 ? <p style={quiet}>Nothing held yet.</p> : null}
         {sections.map((section) => (
           <div key={section.id} {...dropZone(section.id, `section:${section.id}`)}>
