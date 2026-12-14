@@ -157,7 +157,10 @@ Detail: [persistence.md](./persistence.md) §"`pack-characters/`: rule-pack char
 `pack_print` (`packs/character.rs`) loads the saved character, lays it out with `print::layout::pack::layout` and
 typesets it through the shared frame with `print::render_document_pdf`, which prints `foot_line` (the pack's name,
 version, maker and licence) at the foot of every page. With no `filePath` the PDF goes to
-`<temp>/codex-print/<character_id>.pdf`; the command then opens it in the system's PDF viewer. Detail:
+`<temp>/codex-print/<character_id>.pdf`; the command then opens it in the system's PDF viewer. A pack that carries a
+sheet form (`form/sheet.pdf`, rules 1.1) prints by filling a copy of the form with `packs/form.rs` instead, each mapped
+field the engine row the screen shows. The example pack carries a small one (`docs/packs/example/form/`, built by
+`scripts/build_example_form.py`). Detail:
 [desktop-app.md](./desktop-app.md) §"Print: blocks, looks, layouts".
 
 ## Commands

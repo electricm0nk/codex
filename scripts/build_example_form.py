@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Builds the example pack's sheet form, docs/packs/example/form/sheet.pdf.
+
+One A4 page of plain boxes and labels in the standard Helvetica font, with one text field in each box.
+The bytes are the same on every run, so a test can compare a fresh build with the stored file.
+No script, link or embedded file: a pack is data only. Run `python3 scripts/build_example_form.py` to rewrite it.
+"""
+from pathlib import Path
+
+PAGE = (595, 842)
+MULTILINE = 1 << 12
+# name, label, [x, y, width, height], field flags, font size (0 = fit)
+FIELDS = [
+    ("Name", "Name", [40, 770, 250, 24], 0, 12),
+    ("Grit", "Grit", [40, 710, 70, 30], 0, 14),
+    ("Wits", "Wits", [130, 710, 70, 30], 0, 14),
+    ("Nerve", "Nerve", [220, 710, 70, 30], 0, 14),
+    ("Stamina", "Stamina", [40, 650, 70, 30], 0, 14),
+    ("Guard", "Guard", [130, 650, 70, 30], 0, 14),
+    ("Oil", "Oil (now / most)", [220, 650, 100, 30], 0, 14),
+    ("Gear", "Gear", [40, 500, 250, 110], MULTILINE, 10),
+    ("Notes", "Notes", [320, 500, 235, 110], MULTILINE, 10),
+]
+
+
+def build() -> bytes:
+    objs: list[bytes] = []
+
+    def add(body: str) -> int:
+        objs.append(body.encode("latin-1"))
+        return len(objs)
+
+    # Object numbers are fixed by this order: 1 catalog, 2 pages, 3 font, 4 page, 5 content, 6 acroform, 7.. widgets.
+    first_widget = 7
+    refs = " ".join(f"{first_widget + i} 0 R" for i in range(len(FIELDS)))
+    add("<< /Type /Catalog /Pages 2 0 R /AcroForm 6 0 R >>")
+    add("<< /Type /Pages /Kids [4 0 R] /Count 1 >>")
+    add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
+    add(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {PAGE[0]} {PAGE[1]}] /Resources << /Font << /F1 3 0 R >> >> "
+        f"/Contents 5 0 R /Annots [{refs}] >>")
+    ops = ["BT /F1 20 Tf 40 810 Td (Lantern Road) Tj ET", "0.5 w"]
+    for _, label, (x, y, w, h), _, _ in FIELDS:
+        ops.append(f"{x} {y} {w} {h} re S")
+        ops.append(f"BT /F1 8 Tf {x} {y + h + 3} Td ({label}) Tj ET")
+    stream = "\n".join(ops)
+    add(f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream")
+    add(f"<< /Fields [{refs}] /DR << /Font << /Helv 3 0 R >> >> /DA (/Helv 0 Tf 0 g) >>")
+    for name, _, (x, y, w, h), flags, size in FIELDS:
+        add(f"<< /Type /Annot /Subtype /Widget /FT /Tx /T ({name}) /Ff {flags} /F 4 /P 4 0 R "
+            f"/Rect [{x} {y} {x + w} {y + h}] /DA (/Helv {size} Tf 0 g) >>")
+    out = bytearray(b"%PDF-1.7\n")
+    offsets = []
+    for i, body in enumerate(objs, 1):
+        offsets.append(len(out))
+        out += f"{i} 0 obj\n".encode() + body + b"\nendobj\n"
+    xref = len(out)
+    out += f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode()
+    for off in offsets:
+        out += f"{off:010d} 00000 n \n".encode()
+    out += f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    return bytes(out)
+
+
+if __name__ == "__main__":
+    target = Path(__file__).resolve().parents[1] / "docs" / "packs" / "example" / "form" / "sheet.pdf"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(build())
+    print(f"wrote {target} ({target.stat().st_size} bytes)")

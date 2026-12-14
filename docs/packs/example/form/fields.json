@@ -1,0 +1,11 @@
+{
+  "fields": {
+    "Grit": { "row": "Grit" },
+    "Wits": { "row": "Wits" },
+    "Nerve": { "row": "Nerve" },
+    "Stamina": { "row": "Stamina" },
+    "Guard": { "row": "Guard" },
+    "Oil": { "track": { "kind": "track", "name": "Oil" } },
+    "Gear": { "kinds": ["item"] }
+  }
+}

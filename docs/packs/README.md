@@ -12,13 +12,15 @@ answer for a pack maker and for the app.
 ## The three layers
 
 1. **The file** — a gzip tar with `MANIFEST.json`, one `<kind>.json` array per kind of record, an optional
-   `layout/sheet.json`, optional PNG or JPEG images, and a SHA-256 list of its members (`SHA256SUMS`).
+   `layout/sheet.json`, an optional sheet form (`form/sheet.pdf`, one PDF, with its field map `form/fields.json`),
+   optional PNG or JPEG images, and a SHA-256 list of its members (`SHA256SUMS`).
 2. **The records** — every record shares one envelope ([schema/record.schema.json](schema/record.schema.json):
    `kind`, `name`, `source_page`, `text`, `choices`, `effects`, pointers to other records). The kinds the engine
    reads have their own schema under [schema/kinds/](schema/kinds); any other kind is carried as text.
 3. **The sheet** — numbers come from formulas the `formula-sheet` engine computes ([formulas.md](formulas.md));
    build steps become the screens that make a character ([build-steps.md](build-steps.md)); the layout places
-   pieces on the printed sheet ([sheet-layout.md](sheet-layout.md)).
+   pieces on the printed sheet ([sheet-layout.md](sheet-layout.md)). A pack that carries a sheet form prints by
+   filling the form instead; the [example pack](example) has a small one, built by `scripts/build_example_form.py`.
 
 ## The three kinds of pack maker
 

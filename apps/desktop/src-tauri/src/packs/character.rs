@@ -666,7 +666,7 @@ mod tests {
         let id = saved.character.character_id.clone();
         let file: Value = serde_json::from_slice(&fs::read(app.join(CHARACTERS_DIR).join(format!("{id}.json"))).unwrap()).unwrap();
         assert_eq!(file["game_system"], "lantern-road");
-        assert_eq!(file["pack"], serde_json::json!({"id": "lantern-road", "version": "0.1.0", "rules_version": "1.0"}));
+        assert_eq!(file["pack"], serde_json::json!({"id": "lantern-road", "version": "0.1.0", "rules_version": "1.1"}));
         assert_eq!(file["choices"]["texts"]["Name"], "Wren");
         assert!(!crate::character_hub::characters_root_from_app_data_dir(&app).exists(), "a pack character writes nothing in the characters root");
 
@@ -854,8 +854,12 @@ mod tests {
     /// records only, and the foot of every page holds the pack's name, version, maker and licence.
     #[test]
     fn pack_print_example_character_prints_every_row_by_the_layout_and_the_foot_line() {
+        // The layout path: the example without its sheet form (a pack with a form prints the form).
         let app = scratch("character-print");
-        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        let src = app.join("no-form");
+        copy_tree(&example_dir(), &src);
+        fs::remove_dir_all(src.join("form")).unwrap();
+        store_pack(&app, &codex_pack::build(&src).unwrap(), SourceKind::File, None).unwrap();
         let id = save_character(&app, sample(&app).character).unwrap().character.character_id;
         let request = PrintRequest::default();
 
@@ -903,6 +907,34 @@ mod tests {
         let missing = pack_layout::layout(&pack_layout::PackSheet { rows: &fewer, members: &loaded.members, ..sheet }).unwrap();
         let grit = missing.blocks.iter().flat_map(|b| &b.rows).find(|r| r.label == "Grit").unwrap();
         assert_eq!(grit.values, ["not computed"]);
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    /// The example pack's own form (docs/packs/example/form): the example character prints through
+    /// it, and each field reads back as docs/packs/example_expected_rows.json says (`form_fields`),
+    /// which is also the engine row the screen shows; the fields the map leaves out stay empty.
+    #[test]
+    fn pack_print_example_character_fills_the_example_form() {
+        use crate::packs::form::tests::{foot_lines, read_back};
+        let app = scratch("character-example-form");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).expect("the example, form included, passes the checker");
+        let id = save_character(&app, sample(&app).character).unwrap().character.character_id;
+        let rendered = render_pdf(&app, &id, &PrintRequest::default()).expect("the example form fills");
+        assert!(rendered.warnings.is_empty(), "every value fits its field: {:?}", rendered.warnings);
+        let fields = read_back(&rendered.pdf);
+        let want: BTreeMap<String, String> = serde_json::from_value(expected()["form_fields"].clone()).unwrap();
+        let got: BTreeMap<String, String> = fields.iter().map(|(k, (v, _))| (k.clone(), v.clone())).collect();
+        assert_eq!(got, want, "each field of the form reads back as the example's expected values");
+        for (name, (value, appearance)) in &fields {
+            assert_eq!(value, appearance, "field {name}: the appearance draws its value");
+        }
+        let rows = load_character(&app, &id).unwrap().rows;
+        for name in ["Grit", "Wits", "Nerve", "Stamina", "Guard"] {
+            assert_eq!(fields[name].0, rows.iter().find(|r| r.id == name).unwrap().value, "field {name} is the engine row");
+        }
+        let pages = lopdf::Document::load_mem(&rendered.pdf).unwrap().get_pages().len();
+        assert_eq!(pages, 1, "the example form's one page, none added");
+        assert_eq!(foot_lines(&rendered.pdf).len(), pages, "the foot line prints on the page");
         fs::remove_dir_all(&app).unwrap();
     }
 

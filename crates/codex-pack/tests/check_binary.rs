@@ -170,15 +170,33 @@ fn check_binary_refuses_a_missing_path_and_no_argument() {
 
 #[test]
 fn check_binary_passes_the_example_of_rules_1_0_under_newer_rules() {
-    // A minor only adds (docs/packs/versions.md): the example, written for 1.0 and left as
-    // it is, still passes the checker of every later 1.x.
-    let manifest: serde_json::Value =
-        serde_json::from_slice(&std::fs::read(example().join("MANIFEST.json")).unwrap()).unwrap();
-    assert_eq!(manifest["rules_version"], "1.0");
+    // A minor only adds (docs/packs/versions.md): the example as written for 1.0, that is with no
+    // sheet form and the 1.0 stamp, still passes the checker of every later 1.x.
+    let dir = std::env::temp_dir().join(format!("codex-pack-example-1-0-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    copy_tree(&example(), &dir);
+    std::fs::remove_dir_all(dir.join("form")).unwrap();
+    let mut manifest: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(dir.join("MANIFEST.json")).unwrap()).unwrap();
+    manifest["rules_version"] = "1.0".into();
+    std::fs::write(dir.join("MANIFEST.json"), serde_json::to_vec_pretty(&manifest).unwrap()).unwrap();
     assert!(codex_pack::RULES_VERSION > (1, 0) && codex_pack::RULES_VERSION.0 == 1);
-    let pack =
-        codex_pack::read(&codex_pack::build(&example()).unwrap()).expect("the example reads");
+    let pack = codex_pack::read(&codex_pack::build(&dir).unwrap()).expect("the example reads");
     assert_eq!(codex_pack::check(&pack).lines, Vec::<String>::new());
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+fn copy_tree(from: &std::path::Path, to: &std::path::Path) {
+    std::fs::create_dir_all(to).unwrap();
+    for entry in std::fs::read_dir(from).unwrap() {
+        let path = entry.unwrap().path();
+        let target = to.join(path.file_name().unwrap());
+        if path.is_dir() {
+            copy_tree(&path, &target);
+        } else {
+            std::fs::copy(&path, &target).unwrap();
+        }
+    }
 }
 
 #[test]

@@ -1,6 +1,7 @@
 """Checks the invented example pack, docs/packs/example/, against the pack rules.
 
-It checks: the manifest passes its schema and names a maker and a licence; every <kind>.json member is an array whose
+It checks: the sheet form is the one scripts/build_example_form.py builds, holds no script or link, and its field
+map names only fields the form has and passes the form schema; the manifest passes its schema and names a maker and a licence; every <kind>.json member is an array whose
 records pass their kind's schema (the record envelope for a kind with no schema) and carry that kind; the manifest's
 kind counts equal the members' lengths; the sheet layout passes the layout schema; the pack holds what the rules'
 example must show (3 abilities, 2 derived values with one `ceil`, a track, a pick list and a point-buy row, a slot
@@ -10,6 +11,7 @@ import json, subprocess, sys, unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from test_pack_schema_examples import load_schemas, pointer, validator_for
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,6 +61,29 @@ class PackExample(unittest.TestCase):
         path = PACK / "layout" / "sheet.json"
         self.assertTrue(path.is_file(), f"{path.relative_to(ROOT)} is missing")
         self.assertEqual(self.errors("layout.schema.json", json.loads(path.read_text())), [])
+
+    def test_the_sheet_form_is_what_the_repo_script_builds_and_the_manifest_says_rules_1_1(self):
+        import build_example_form as script
+        stored = PACK / "form" / "sheet.pdf"
+        self.assertTrue(stored.is_file(), f"{stored.relative_to(ROOT)} is missing")
+        self.assertEqual(stored.read_bytes(), script.build(), "run: python3 scripts/build_example_form.py")
+        self.assertEqual(script.build(), script.build(), "two builds differ")
+        self.assertEqual(json.loads((PACK / "MANIFEST.json").read_text())["rules_version"], "1.1")
+        text = stored.read_bytes().decode("latin-1")
+        for active in ("/JS", "/JavaScript", "/URI", "/Launch", "/EmbeddedFile", "/OpenAction", "/XFA"):
+            self.assertNotIn(active, text)
+
+    def test_the_form_map_passes_its_schema_and_names_only_fields_the_form_has(self):
+        fmap = json.loads((PACK / "form" / "fields.json").read_text())
+        self.assertEqual(self.errors("form.schema.json", fmap), [])
+        import build_example_form as script
+        names = {f[0] for f in script.FIELDS}
+        self.assertLessEqual(set(fmap["fields"]), names)
+        self.assertTrue(names - set(fmap["fields"]), "the form keeps a field the map leaves for the player")
+        records = {(k, r["name"]) for k, rs in kind_members().items() for r in rs}
+        for field, target in fmap["fields"].items():
+            if "track" in target:
+                self.assertIn(("track", target["track"]["name"]), records, field)
 
     def test_the_pack_shows_every_shape_the_example_must(self):
         m = kind_members()

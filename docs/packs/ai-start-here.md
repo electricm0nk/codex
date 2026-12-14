@@ -32,7 +32,11 @@ to read, in which order, and how to work. Follow it exactly; when it and another
 5. **Write the build steps** in the order the book makes a character ([build-steps.md](build-steps.md)).
 6. **Lay out the sheet** if the book has one ([sheet-layout.md](sheet-layout.md)); without a layout the pack gets the
    default sheet.
-7. **Count** each kind into the manifest's `kinds`.
+7. **Add a sheet form** only if the book's own sheet is a fillable PDF and the licence lets the pack carry it:
+   one PDF at `form/sheet.pdf` and a map `form/fields.json` from a form field to an engine row, a track or a kind
+   ([sheet-layout.md](sheet-layout.md), "The sheet form"). The pack then says rules `1.1`. The example pack's form is a
+   small one to copy the shape from.
+8. **Count** each kind into the manifest's `kinds`.
 
 ## The loop: build → check → fix
 

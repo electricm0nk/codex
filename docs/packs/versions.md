@@ -13,7 +13,7 @@ Two numbers live in a pack's `MANIFEST.json`:
 | Version | Added |
 |---|---|
 | 1.0 | the rules: records and their kinds, the manifest, build steps, formulas, the sheet layout, the limits |
-| 1.1 | the sheet form: at most one PDF form at `form/sheet.pdf` and its field map `form/fields.json` ([sheet-layout.md](sheet-layout.md), [schema/form.schema.json](schema/form.schema.json)). Only adds: every pack valid under 1.0 is valid under 1.1 unchanged, the limits do not change, and the example pack still says `1.0`. A schema's `$id` names the version that added it (`urn:codex-pack:rules-1.1:form`); the schemas of 1.0 keep theirs |
+| 1.1 | the sheet form: at most one PDF form at `form/sheet.pdf` and its field map `form/fields.json` ([sheet-layout.md](sheet-layout.md), [schema/form.schema.json](schema/form.schema.json)). Only adds: every pack valid under 1.0 is valid under 1.1 unchanged, the limits do not change, and the example pack says `1.1` because it carries a form (the test `check_binary_passes_the_example_of_rules_1_0_under_newer_rules` checks it again without the form, stamped `1.0`). A schema's `$id` names the version that added it (`urn:codex-pack:rules-1.1:form`); the schemas of 1.0 keep theirs |
 
 ## The rules
 
