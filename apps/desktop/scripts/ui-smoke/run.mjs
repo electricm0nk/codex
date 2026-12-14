@@ -1044,7 +1044,7 @@ function runRow(row, spec, outDir) {
     throw cause;
   }
 
-  const snapshot = waitForRowSettled(row);
+  const snapshot = waitForRowSettled(row, row.settleMs);
   const problems = assertRow(row, snapshot);
   const renderedExcerpt = (snapshot?.bodyText ?? '').slice(0, 400);
 
