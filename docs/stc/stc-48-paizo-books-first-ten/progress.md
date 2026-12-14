@@ -94,3 +94,4 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
+- 2026-12-14 CODEX-125: found card, the drow ranger starter JSON rewritten from the converter (one line: fighter bonus Weapon Focus longsword -> Scimitar, the file's own pick); `character_hub::starter_seed_tests` 27 passed. Receipt `artifacts/found/CODEX-125_cycle_receipt.md`.
