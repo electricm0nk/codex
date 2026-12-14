@@ -13094,7 +13094,8 @@ mod tests {
     fn the_draft_spell_options_state_known_quotas_for_hunter_skald_and_investigator() {
         // Brief 1 F7: these classes lost their picker under F5 for want of a known-spell row.
         for (class_id, id, expected) in [
-            ("class:hunter", "class_chassis.hunter.spontaneous.spells_known.spell_level_1", 2),
+            // 3 known, Summon Nature's Ally I among them (its `spells_known.automatic` row): the picker offers 2.
+            ("class:hunter", "class_chassis.hunter.spontaneous.spells_known.spell_level_1", 3),
             ("class:skald", "class_chassis.skald.spontaneous.spells_known.spell_level_1", 2),
             ("class:investigator", "class_spell.acg.investigator.formula_book_size.extract_level_1_and_higher", 2),
         ] {

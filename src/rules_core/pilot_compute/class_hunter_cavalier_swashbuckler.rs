@@ -1682,30 +1682,32 @@ pub(super) fn ground_hunter_spellcasting_chassis_and_nature_training(
         });
     }
 
-    // Brief 1 F7: the freely chosen spells-known quota per spell level (the Create screen's picker).
-    // `acg_classes.lst:143`: "The KNOWN are 1 higher than in the book for levels 1+ because all the
-    // Summon Nature's Ally spells are automatically known in addition", so levels 1+ are KNOWN - 1.
+    // Spells known per spell level: the whole `KNOWN:` column, which counts the Summon Nature's
+    // Ally of each level 1+ the hunter knows automatically (`acg_classes.lst:143`: "The KNOWN are 1
+    // higher than in the book for levels 1+ because all the Summon Nature's Ally spells are
+    // automatically known in addition"). The `automatic` row names that one spell, so the Create
+    // screen's picker offers the column less it.
     for (spell_level, known) in hunter_spells_known_table(level).iter().enumerate() {
         let Some(known) = known else {
             continue;
         };
-        let chosen = if spell_level == 0 { *known } else { known - 1 };
+        let summon = HUNTER_AUTOMATIC_KNOWN_SPELLS.iter().find(|(_, at)| usize::from(*at) == spell_level).map(|(name, _)| *name);
         explanations.push(ComputationExplanation {
             id: format!("class_chassis.hunter.spontaneous.spells_known.spell_level_{spell_level}"),
-            value: chosen,
+            value: *known,
             detail: format!(
-                "Hunter spells known to choose at hunter level {level}, spell level {spell_level}: \
-                 {chosen}, from the corpus's KNOWN: column {known} (acg_classes.lst:144-163){}",
-                if spell_level == 0 {
-                    String::new()
-                } else {
-                    " less the Summon Nature's Ally of this level the hunter knows automatically \
-                     (acg_classes.lst:143: the KNOWN column is 1 higher than the book for that \
-                     reason)"
-                        .to_owned()
-                }
+                "Hunter spells known at hunter level {level}, spell level {spell_level}: {known}, the \
+                 corpus's KNOWN: column (acg_classes.lst:144-163){}",
+                summon.map_or_else(String::new, |name| format!(", {name} among them, known automatically (ACG Hunter, Spells)"))
             ),
         });
+        if let Some(name) = summon {
+            explanations.push(ComputationExplanation {
+                id: format!("class_chassis.hunter.spontaneous.spells_known.automatic.spell_level_{spell_level}"),
+                value: 1,
+                detail: format!("Hunter spells known automatically at spell level {spell_level}: {name}, chosen by no one; the hunter chooses {} more", known - 1),
+            });
+        }
     }
 
     let wisdom_modifier = ability_modifier_for(ability_modifiers, "wisdom");
@@ -4244,11 +4246,12 @@ mod swashbuckler_finesse_tests {
 }
 
 
-/// Brief 1 F7 (tranche-17-ui): the Hunter's spells-known quota per spell level, the Create screen's
-/// picker quota. `acg_classes.lst:144-163` `KNOWN:` (pinned PCGen oracle), whose own comment
+/// The Hunter's spells known per spell level, and the Create screen's picker quota.
+/// `acg_classes.lst:144-163` `KNOWN:` (pinned PCGen oracle), whose own comment
 /// (`acg_classes.lst:143`) says the column is "1 higher than in the book for levels 1+ because all
-/// the Summon Nature's Ally spells are automatically known in addition" -- so the freely chosen
-/// quota is `KNOWN - 1` at spell levels 1+, and `KNOWN` for orisons.
+/// the Summon Nature's Ally spells are automatically known in addition". The `spells_known` row is
+/// the whole number known (the column); the `spells_known.automatic` row is the one Summon Nature's
+/// Ally of each level 1+, which the picker takes off its quota.
 #[cfg(test)]
 mod hunter_spells_known_quota_tests {
     use super::HUNTER_CLASS_ID;
@@ -4274,16 +4277,25 @@ mod hunter_spells_known_quota_tests {
         rows.iter().find(|(row, _)| *row == id).map(|(_, v)| *v)
     }
 
-    #[test]
-    fn a_level_1_hunter_chooses_four_orisons_and_two_first_level_spells() {
-        let rows = known(1);
-        assert_eq!((at(&rows, 0), at(&rows, 1), at(&rows, 2)), (Some(4), Some(2), None), "{rows:?}");
+    fn automatic(rows: &[(String, i16)], spell_level: u8) -> Option<i16> {
+        let id = format!("class_chassis.hunter.spontaneous.spells_known.automatic.spell_level_{spell_level}");
+        rows.iter().find(|(row, _)| *row == id).map(|(_, v)| *v)
     }
 
     #[test]
-    fn a_level_4_hunter_reads_the_known_column_less_its_summon_natures_ally() {
-        // acg_classes.lst:147 `KNOWN:6,5,3`.
-        let rows = known(4);
-        assert_eq!((at(&rows, 0), at(&rows, 1), at(&rows, 2)), (Some(6), Some(4), Some(2)), "{rows:?}");
+    fn a_level_1_hunter_knows_four_orisons_and_three_first_level_spells_one_of_them_summon_natures_ally() {
+        let rows = known(1);
+        assert_eq!((at(&rows, 0), at(&rows, 1), at(&rows, 2)), (Some(4), Some(3), None), "{rows:?}");
+        assert_eq!((automatic(&rows, 0), automatic(&rows, 1), automatic(&rows, 2)), (None, Some(1), None), "{rows:?}");
+    }
+
+    #[test]
+    fn a_level_14_hunter_knows_the_known_column_with_a_summon_natures_ally_at_each_level_1_to_5() {
+        // acg_classes.lst: level 14 `KNOWN:6,7,7,6,5,4`; PCGen prints 7, 7, 6, 5, 4 at levels 1-5.
+        let rows = known(14);
+        let total: Vec<_> = (0..=6).map(|level| at(&rows, level)).collect();
+        assert_eq!(total, [Some(6), Some(7), Some(7), Some(6), Some(5), Some(4), None], "{rows:?}");
+        let auto: Vec<_> = (0..=6).map(|level| automatic(&rows, level)).collect();
+        assert_eq!(auto, [None, Some(1), Some(1), Some(1), Some(1), Some(1), None], "{rows:?}");
     }
 }

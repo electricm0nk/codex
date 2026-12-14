@@ -5,7 +5,7 @@
 
 
 use super::casting_key;
-use crate::rules_core::character_input::CharacterInput;
+use crate::rules_core::character_input::{AcquisitionMode, CharacterInput};
 use crate::rules_core::feat_identity::fold;
 use crate::rules_core::pilot_compute::{AbilityModifiers, ComputationExplanation};
 use crate::rules_core::sheet_rule::{
@@ -23,6 +23,29 @@ pub(in crate::rules_core::pilot_compute) fn explain_spell_uses(
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return };
     explain_class_spells(input, ability_modifiers, package, explanations);
     explain_held_spell_lines(input, package, explanations);
+    explain_unchained_summon_monster(explanations);
+}
+
+/// The Unchained Summoner's Summon Monster spell-like ability, from its class rows: the summon
+/// monster spell it casts now, at its caster level, its uses per day. Its converted lines are gated
+/// on the Summoner's class level, which an Unchained Summoner does not have, so they are not held.
+fn explain_unchained_summon_monster(explanations: &mut Vec<ComputationExplanation>) {
+    const NUMERALS: [&str; 9] = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+    let value_of = |id: &str| explanations.iter().find(|row| row.id == id).map(|row| row.value);
+    let feature = "class_feature.pu.unchained_summoner";
+    let (Some(level), Some(uses), Some(caster_level)) = (
+        value_of(&format!("{feature}.summon_monster_spell_level")),
+        value_of(&format!("{feature}.summon_monster_uses_per_day")),
+        value_of("class_chassis.unchained_summoner.caster_level"),
+    ) else {
+        return;
+    };
+    let Some(numeral) = usize::try_from(level).ok().and_then(|level| NUMERALS.get(level.checked_sub(1)?)) else { return };
+    let name = format!("Summon Monster {numeral}");
+    let prefix = format!("spell_use.class.unchained_summoner.0.{}", fold(&name));
+    push(explanations, format!("{prefix}.caster_level"), caster_level, format!("{name}: caster level {caster_level}, the Unchained Summoner caster level"));
+    push(explanations, format!("{prefix}.times"), uses, format!("{name}: {uses} uses per day, 3 + the Charisma modifier"));
+    push(explanations, format!("{prefix}.time_unit"), 0, format!("Day: {name}"));
 }
 
 fn push(explanations: &mut Vec<ComputationExplanation>, id: String, value: i16, detail: String) {
@@ -45,7 +68,8 @@ fn allows_save(package: &SheetRulePackage, spell: &str) -> bool {
 
 /// A spell recorded under a class: the class's caster level (its casting block) and, when the
 /// spell allows a save, 10 + its level on the class's list + the class's casting ability modifier.
-/// No uses row: a known or prepared spell has no uses number of its own.
+/// A prepared spell's times: the slots the character prepared it in (one per recorded preparation).
+/// A spell only known has no uses number of its own.
 fn explain_class_spells(
     input: &CharacterInput,
     ability_modifiers: &AbilityModifiers,
@@ -67,6 +91,11 @@ fn explain_class_spells(
         let prefix = format!("spell_use.class.{class}.{level}.{spell}");
         let name = &selection.spell_id;
         push(explanations, format!("{prefix}.caster_level"), caster_level, format!("{name}: caster level {caster_level}, the {class} caster level"));
+        if selection.acquisition_mode == AcquisitionMode::Prepared {
+            let times = input.chosen.spells_selected.iter().filter(|other| other.acquisition_mode == AcquisitionMode::Prepared && other.source_class_id == selection.source_class_id && other.spell_id == selection.spell_id).count();
+            let times = i16::try_from(times).unwrap_or(i16::MAX);
+            push(explanations, format!("{prefix}.times"), times, format!("{name}: prepared {times} times"));
+        }
         let Some(stat) = super::super::class_casting_tables::casting_stat(class) else { continue };
         if allows_save(package, name) {
             let (stat_name, modifier) = stat.modifier(ability_modifiers);
@@ -221,6 +250,39 @@ mod tests {
         assert_eq!(row(&rows, "spell_use.class.wizard.0.bleed.save_dc").map(|r| r.value), Some(15));
         assert_eq!(row(&rows, "spell_use.class.wizard.0.acidsplash.caster_level").map(|r| r.value), Some(5));
         assert!(row(&rows, "spell_use.class.wizard.0.acidsplash.save_dc").is_none(), "Acid Splash allows no save");
+    }
+
+    /// A prepared spell is prepared a number of times: one per prepared slot the character records
+    /// for it. A paladin 6 who prepared Lesser Restoration twice and Compel Hostility once has a times
+    /// row of 2 and of 1; a spell only known has no times row.
+    #[test]
+    fn a_prepared_spell_is_prepared_once_per_recorded_slot() {
+        let mut input = character("race:human", &[("paladin", 6)], ("cha", 14));
+        let pick = |spell: &str, acquisition_mode| SpellSelection { spell_id: spell.to_owned(), source_class_id: "class:paladin".to_owned(), acquisition_mode };
+        input.chosen.spells_selected = vec![
+            pick("Restoration (Lesser)", AcquisitionMode::Prepared),
+            pick("Restoration (Lesser)", AcquisitionMode::Prepared),
+            pick("Compel Hostility", AcquisitionMode::Prepared),
+            pick("Bless Weapon", AcquisitionMode::Known),
+        ];
+        let rows = rows(&input);
+        assert_eq!(row(&rows, "spell_use.class.paladin.1.restorationlesser.times").map(|r| r.value), Some(2), "{rows:?}");
+        assert_eq!(row(&rows, "spell_use.class.paladin.1.compelhostility.times").map(|r| r.value), Some(1));
+        assert!(row(&rows, "spell_use.class.paladin.1.blessweapon.caster_level").is_some(), "the known spell has its caster level");
+        assert!(row(&rows, "spell_use.class.paladin.1.blessweapon.times").is_none(), "a spell only known is not prepared");
+    }
+
+    /// An Unchained Summoner 4 with Charisma 18 casts Summon Monster II as a spell-like ability
+    /// (Pathfinder Unchained, Summon Monster I: "a number of times per day equal to 3 + his Charisma
+    /// modifier"): caster level 4, 7 uses a day.
+    #[test]
+    fn an_unchained_summoners_summon_monster_is_a_class_spell_use() {
+        let rows = rows(&character("race:human", &[("unchained_summoner", 4)], ("cha", 18)));
+        let prefix = "spell_use.class.unchained_summoner.0.summonmonsterii";
+        assert_eq!(row(&rows, &format!("{prefix}.caster_level")).map(|r| r.value), Some(4), "{:?}", rows.iter().filter(|r| r.id.contains("summon")).collect::<Vec<_>>());
+        assert_eq!(row(&rows, &format!("{prefix}.times")).map(|r| r.value), Some(7));
+        assert!(row(&rows, &format!("{prefix}.time_unit")).is_some_and(|r| r.detail.starts_with("Day:")), "{rows:?}");
+        assert!(!rows.iter().any(|r| r.id.starts_with("spell_use.class.unchained_summoner.0.summonmonsteri.")), "only the level the summoner casts now");
     }
 
     /// A gnome with Charisma 16 holds Gnome Magic's Ghost Sound: caster level = character level,

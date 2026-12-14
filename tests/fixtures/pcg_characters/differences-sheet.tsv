@@ -30,11 +30,6 @@ fighter	move.walk	20	30
 gunslinger	carried.weight	41	43.5
 hunter	ability.animalfocus	held	absent
 hunter	ability.teamworkfeats	held	absent
-hunter	spells.hunter.1.known	7	6
-hunter	spells.hunter.2.known	7	6
-hunter	spells.hunter.3.known	6	5
-hunter	spells.hunter.4.known	5	4
-hunter	spells.hunter.5.known	4	3
 inquisitor	ability.domains	held	absent
 investigator	ability.trapfinding	held	absent
 investigator	carried.weight	55.5	39
@@ -67,7 +62,6 @@ oracle	skill.stealth	0	-1
 oracle	skill.stealth.misc	-2	-3
 oracle	skill.swim	0	-1
 oracle	skill.swim.misc	-2	-3
-oracle	spells.oracle.0.per_day	1	absent
 paladin	ability.resistancetoacid	held	absent
 paladin	ability.resistancetocold	held	absent
 paladin	ability.resistancetoelectricity	held	absent
@@ -81,8 +75,6 @@ pf_Paladin	ability.celestialspirit	held	absent
 pf_Paladin	ability.mercysickened	held	absent
 pf_Paladin	ability.mercystaggered	held	absent
 pf_Paladin	ability.richparents	held	absent
-pf_Paladin	spell.preparedspells.1.compelhostility.times	1	absent
-pf_Paladin	spell.preparedspells.1.restorationlesser.times	1	absent
 pf_Rogue	ability.brigand	held	absent
 pf_Rogue	ability.cannyobserver	held	absent
 pf_Rogue	ability.cripplingstrike	held	absent
@@ -196,7 +188,6 @@ pf_goldielocks	weapon.natural_primary_wing.mult	2	absent
 pf_goldielocks	weapon.natural_primary_wing.range	0	absent
 psion	carried.weight	23.5	22.5
 psion	spell.knownspells.0.detectpsionics.casterlevel	15	absent
-psion	spell.knownspells.0.detectpsionics.times	1	absent
 psychic_warrior	carried.weight	51	51.01
 rogue	carried.weight	43.5	43.51
 samurai	carried.weight	64.5	64.51
@@ -221,12 +212,8 @@ unchained_barbarian	carried.weight	54.5	58
 unchained_rogue	carried.weight	29	31.5
 unchained_summoner	ability.summonmonsteri	held	absent
 unchained_summoner	carried.weight	19.5	22
-unchained_summoner	spell.class.0.summonmonsterii.casterlevel	4	absent
-unchained_summoner	spell.class.0.summonmonsterii.times	6	absent
-unchained_summoner	spell.class.0.summonmonsterii.timeunit	Day	absent
+unchained_summoner	spell.class.0.summonmonsterii.times	6	7
 vitalist	carried.weight	19.5	22
-vitalist	spells.vitalist.0.dc	13	absent
-vitalist	spells.vitalist.0.known	2	0
 warpriest	ability.bonusfeats	held	absent
 warpriest	carried.weight	88	88.01
 witch	ability.hex	held	absent
