@@ -320,6 +320,11 @@ pub fn hand_authored_feat_tables() -> &'static [BookFeatTable] {
                 rule_set: RuleSetId::MeleeTacticsToolbox,
                 entries: &[],
             },
+            // Adventurer's Armory, added the same way.
+            BookFeatTable {
+                rule_set: RuleSetId::AdventurersArmory,
+                entries: &[],
+            },
         ]
     })
 }
@@ -609,12 +614,14 @@ mod tests {
         assert_eq!(books[23].entries.len(), 0);
         assert_eq!(books[24].rule_set, RuleSetId::MeleeTacticsToolbox);
         assert_eq!(books[24].entries.len(), 0);
+        assert_eq!(books[25].rule_set, RuleSetId::AdventurersArmory);
+        assert_eq!(books[25].entries.len(), 0);
 
         let total: usize = books.iter().map(|book| book.entries.len()).sum();
         assert_eq!(
             total,
             1578,
-            "185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns + 0 Isc + 0 Isg + 0 AdventurersArmory2 + 0 MeleeTacticsToolbox"
+            "185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns + 0 Isc + 0 Isg + 0 AdventurersArmory2 + 0 MeleeTacticsToolbox + 0 AdventurersArmory"
         );
     }
 
@@ -638,8 +645,8 @@ mod tests {
         }
         let total: usize = joined.iter().map(|book| book.entries.len()).sum();
         assert_eq!(
-            total, 2273,
-            "2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored + 649 corpus gap rows: the original 325 \
+            total, 2277,
+            "2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored + 649 corpus gap rows: the original 325 \
  (83: 1 CRB, 15 core_essentials, 48 ARG, 12 UM, 3 UI, \
  2 UC, 1 UPsi, 1 UW; 242: 61 Ha, 50 Isr, 68 Oa, 31 Iswg, \
              32 MonsterCodex) + 199 more from Mythic Adventures' first-ever compiled \

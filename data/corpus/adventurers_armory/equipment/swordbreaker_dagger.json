@@ -1,0 +1,83 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 10.0,
+    "description": null,
+    "key": "Swordbreaker (Dagger)",
+    "name": "Swordbreaker (Dagger)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Swordbreaker Dagger"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Swordbreaker (Dagger)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Light.Exotic.Slashing.BladeLight"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "WIELD",
+        "value": "Light"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "back cover"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bladelight.Weapon Group Blades Light"
+      }
+    ],
+    "weight_lbs": 3.0
+  },
+  "ingested_at": "2026-12-14T03:09:25Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 81,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory/aa_equip_arms_armor.lst",
+    "record_key": "Swordbreaker (Dagger)",
+    "sha256": "5daa8e98ff45adbe2ef6b56cdd9782086986251fdd448540fa21e0066f75b0d7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

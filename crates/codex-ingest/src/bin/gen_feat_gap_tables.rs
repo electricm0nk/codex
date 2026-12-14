@@ -295,6 +295,12 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "melee_tactics_toolbox",
         files: &["pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst"],
     },
+    // Adventurer's Armory, added the same way.
+    BookInput {
+        rule_set: RuleSetId::AdventurersArmory,
+        slug: "adventurers_armory",
+        files: &["pathfinder/paizo/player_companion/adventurers_armory/aa_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

@@ -203,6 +203,8 @@ const EQUIPMENT_BOOK_BB: &str = "BB";
 // equipment-modifier unit of each is in `docs/work-inventory.pathfinder-1e-added.json`, from the
 // files below. Routed in `cache_gen::equipment_gap`'s `book_routing` alongside these constants.
 const EQUIPMENT_BOOK_AA2: &str = "AA2";
+// The first Adventurer's Armory, added the same way (its units are in the added inventory too).
+const EQUIPMENT_BOOK_AA: &str = "AA";
 const EQUIPMENT_BOOK_MTT: &str = "MTT";
 
 /// Refuses to ship a description whose rendering the player would see as
@@ -752,6 +754,15 @@ const BOOK_INPUTS: &[BookInput] = &[
         files: &[
             "pathfinder/paizo/roleplaying_game/beginner_box/bbox_equip_magic_items.lst",
             "pathfinder/paizo/roleplaying_game/beginner_box/bbox_equip_arms_armor.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_AA,
+        slug: "adventurers_armory",
+        files: &[
+            "pathfinder/paizo/player_companion/adventurers_armory/aa_equip.lst",
+            "pathfinder/paizo/player_companion/adventurers_armory/aa_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/adventurers_armory/aa_equipmods.lst",
         ],
     },
     BookInput {

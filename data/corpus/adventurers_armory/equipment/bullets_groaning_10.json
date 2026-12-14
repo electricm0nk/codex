@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 2.0,
+    "description": "Eerie moan audible within 500 ft of flight path",
+    "key": "Bullets (Groaning/10)",
+    "name": "Bullets (Groaning/10)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Bullets, Groaning (10)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Standard.Bullet"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "BASEQTY",
+        "value": "10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "MODS",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "front cover"
+      },
+      {
+        "key": "SPROP",
+        "value": "Eerie moan audible within 500 ft of flight path"
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-14T03:09:25Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 42,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory/aa_equip_arms_armor.lst",
+    "record_key": "Bullets (Groaning/10)",
+    "sha256": "5daa8e98ff45adbe2ef6b56cdd9782086986251fdd448540fa21e0066f75b0d7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

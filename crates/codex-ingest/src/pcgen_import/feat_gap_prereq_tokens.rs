@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 642 row(s) across 20 book(s).
+         /// 644 row(s) across 21 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -678,4 +678,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::MeleeTacticsToolbox, 28, "Kraken Throttle", &["PREABILITY:3,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike,Kraken Style", "PREMULT:1,[PRETOTALAB:5],[PREVARGTEQ:MonkFeatQualify,5]", "PRESTAT:1,WIS=13", "PRETEXT:Wis 13, Improved Grapple, Improved Unarmed Strike, Kraken Style, base attack bonus +5 or monk level 5th."]),
     (RuleSetId::MeleeTacticsToolbox, 29, "Kraken Wrack", &["PREABILITY:3,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike,Kraken Throttle", "PREMULT:1,[PRETOTALAB:7],[PREVARGTEQ:MonkFeatQualify,7]", "PRESTAT:1,WIS=13", "PRETEXT:Wis 13, Improved Grapple, Improved Unarmed Strike, Kraken Style, Kraken Throttle, base attack bonus +7 or monk level 7th."]),
     (RuleSetId::MeleeTacticsToolbox, 30, "Masterpiece (Battle Song of the People's Revolt)", &["PRESKILL:1,Perform (Percussion Instruments)=4,Perform (Wind Instruments)=4", "PREVARGTEQ:MasterpieceLVL,3"]),
+    // adventurers_armory — 2 of 4 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::AdventurersArmory, 1, "Equipment Trick", &["PRETEXT:Base attack bonus +1.", "PRETOTALAB:1"]),
+    (RuleSetId::AdventurersArmory, 2, "Sly Draw", &["PREABILITY:1,CATEGORY=FEAT,Quick Draw"]),
 ];

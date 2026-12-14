@@ -803,6 +803,7 @@ rules_tables_registry! {
         "equipment_gap_tables/ULTIMATE_MAGIC_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ULTIMATE_MAGIC_GAP_ROWS);
         "equipment_gap_tables/BEGINNER_BOX_GAP_ROWS" => of_table(&cat::equipment_gap_tables::BEGINNER_BOX_GAP_ROWS);
         "equipment_gap_tables/ADVENTURERS_ARMORY_2_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ADVENTURERS_ARMORY_2_GAP_ROWS);
+        "equipment_gap_tables/ADVENTURERS_ARMORY_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ADVENTURERS_ARMORY_GAP_ROWS);
         "equipment_gap_tables/MELEE_TACTICS_TOOLBOX_GAP_ROWS" => of_table(&cat::equipment_gap_tables::MELEE_TACTICS_TOOLBOX_GAP_ROWS);
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_RULEBOOK_FEAT_GAP_ROWS);
         "feat_gap_tables/CORE_ESSENTIALS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_ESSENTIALS_FEAT_GAP_ROWS);
@@ -823,6 +824,7 @@ rules_tables_registry! {
         "feat_gap_tables/INNER_SEA_TAVERNS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_TAVERNS_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS);
         "feat_gap_tables/MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS);
+        "feat_gap_tables/ADVENTURERS_ARMORY_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVENTURERS_ARMORY_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_COMBAT_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_COMBAT_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_GODS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_GODS_FEAT_GAP_ROWS);
         "simple_kind_tables/SEVEN_KIND_DIRS" => of_table(&cat::simple_kind_tables::SEVEN_KIND_DIRS);

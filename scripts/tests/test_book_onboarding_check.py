@@ -134,6 +134,17 @@ class CheckerTest(unittest.TestCase):
         _, out, _ = run(self.args("newbook"))
         self.assertIn("race_corpus_books", {ln.split("\t")[1] for ln in out.splitlines()})
 
+    def test_the_catalog_module_applies_only_to_a_book_with_spells(self):
+        # Equipment and feats of an added book live in the shared gap tables; only a spell list is a
+        # per-book module.
+        fake_repo(self.repo)
+        fake_oracle(self.corpus, "newbook", ("equipment", "feat"))
+        _, out, _ = run(self.args("newbook"))
+        self.assertNotIn("rules_catalog_module", {ln.split("\t")[1] for ln in out.splitlines()})
+        _touch(os.path.join(self.corpus, "pathfinder/pub/newbook/nb_spells.lst"), "Light\tTYPE:Divine\n")
+        _, out, _ = run(self.args("newbook"))
+        self.assertIn("rules_catalog_module", {ln.split("\t")[1] for ln in out.splitlines()})
+
     def test_a_count_never_makes_a_fault(self):
         fake_repo(self.repo, "newbook")
         fake_oracle(self.corpus, "newbook", ("feat",))

@@ -75,6 +75,7 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/roleplaying_game/advanced_class_guide",
     "pathfinder/paizo/roleplaying_game/advanced_players_guide",
     "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+    "pathfinder/paizo/player_companion/adventurers_armory",
     "pathfinder/paizo/player_companion/adventurers_armory_2",
     "pathfinder/paizo/roleplaying_game/adventurers_guide",
     "pathfinder/paizo/roleplaying_game/beginner_box",

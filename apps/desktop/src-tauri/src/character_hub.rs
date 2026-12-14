@@ -18259,7 +18259,8 @@ mod tests {
         // this count -- it still runs against the fresh 1894 and still
         // passes empty.
         // 1894 -> 2014: the two newest player companion books' 98 + 22 Equipmods rows (1766d2d0c5).
-        assert_eq!(offered.len(), 2014, "the picker's real offered-row count");
+        // 2014 -> 2032: adventurers_armory's 18 Equipmods rows.
+        assert_eq!(offered.len(), 2032, "the picker's real offered-row count");
 
         let refused: Vec<&str> = offered
             .iter()
@@ -19592,7 +19593,8 @@ mod tests {
         // the evidence that the gap lane's rows reach a player and not
         // only a table. + 46 gap rows of the two Player Companion books
         // (adventurers_armory_2 15, melee_tactics_toolbox 31): 2227 -> 2273.
-        assert_eq!(response.entries.len(), 2273, "no record may be filtered away");
+        // + 4 gap rows of adventurers_armory: 2273 -> 2277.
+        assert_eq!(response.entries.len(), 2277, "no record may be filtered away");
         for entry in &response.entries {
             let eligibility = entry
                 .eligibility
@@ -19637,7 +19639,7 @@ mod tests {
     #[test]
     fn the_character_less_catalog_sends_no_eligibility_key() {
         let response = crate::feat_catalog::build_feat_catalog();
-        assert_eq!(response.entries.len(), 2273);
+        assert_eq!(response.entries.len(), 2277);
         assert!(response.entries.iter().all(|entry| entry.eligibility.is_none()));
         let json = serde_json::to_string(&response.entries[0]).expect("serialises");
         assert!(!json.contains("eligibility"), "{json}");
@@ -28279,6 +28281,12 @@ mod import_writes_equipment_sets;
 #[cfg(test)]
 #[path = "import_the_two_new_books.rs"]
 mod import_the_two_new_books;
+
+/// A record of each kind of an added book reaches the catalog the player reads, and its worn armour
+/// reaches the Armor Class.
+#[cfg(test)]
+#[path = "added_book_records_reach_the_player.rs"]
+mod added_book_records_reach_the_player;
 
 /// The two-master checks on the desktop's writers (SD-42 E4.3). A child module so it reaches
 /// `after_write`'s writers and `set_character_campaigns_at_root`.

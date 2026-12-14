@@ -259,6 +259,9 @@ mod tests {
                 ("Aquatic Combatant", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
                 ("Aquatic Spell", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
                 ("One Eye Open", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
+                // Reprint: adventurers_armory printed it first; adventurers_armory_2 reprints it with the same
+                // prerequisites and the same BENEFIT (aa_feats.lst vs aa2_feats.lst rows).
+                ("Equipment Trick", RuleSetId::AdventurersArmory2, RuleSetId::AdventurersArmory),
             ]
         );
 

@@ -1,0 +1,3167 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/ADVENTURERS_ARMORY_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 174,
+        "field": "description"
+      },
+      {
+        "row": 175,
+        "field": "description"
+      },
+      {
+        "row": 176,
+        "field": "description"
+      },
+      {
+        "row": 177,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "book": "AA",
+      "key": "Area Map",
+      "name": "Area Map",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 2.0,
+      "description": "if relevant, +1 to Survival/Knowledge (dungeoneering) to navigate.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Astrolabe",
+      "name": "Astrolabe",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 6.0,
+      "description": "Allows to use Int mod instead of Wis on Survival to avoid getting lost.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Backpack (Masterwork)",
+      "name": "Backpack (Masterwork)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Blanket",
+      "name": "Blanket",
+      "category": "General",
+      "cost_gp": 0.2,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Breakaway Chains",
+      "name": "Breakaway Chains",
+      "category": "General",
+      "cost_gp": 65.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Chest (Small)",
+      "name": "Chest (Small)",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Chest (Medium)",
+      "name": "Chest (Medium)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Chest (Large)",
+      "name": "Chest (Large)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 100.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Chest (Huge)",
+      "name": "Chest (Huge)",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 250.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Collapsible Plank",
+      "name": "Collapsible Plank",
+      "category": "General",
+      "cost_gp": 0.4,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Coffin (Common)",
+      "name": "Coffin (Common)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Coffin (Ornate)",
+      "name": "Coffin (Ornate)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Copy of a Key",
+      "name": "Copy of a Key",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Earplugs",
+      "name": "Earplugs",
+      "category": "General",
+      "cost_gp": 0.03,
+      "weight_lbs": 0.0,
+      "description": "+2 circumstance bonus to saves for effect requiring hearing but −5 on hearing-based Perception checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "False-Bottomed Chest",
+      "name": "False-Bottomed Chest",
+      "category": "General",
+      "cost_gp": 52.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "False-Bottomed Cup",
+      "name": "False-Bottomed Cup",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "False-Bottomed Scabbard",
+      "name": "False-Bottomed Scabbard",
+      "category": "General",
+      "cost_gp": 45.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Manacles (False)",
+      "name": "Manacles (False)",
+      "category": "General",
+      "cost_gp": 65.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Folding Chair",
+      "name": "Folding Chair",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Folding Ladder",
+      "name": "Folding Ladder",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 16.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Grappling Arrow",
+      "name": "Grappling Arrow",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Grappling Bolt",
+      "name": "Grappling Bolt",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Hammock",
+      "name": "Hammock",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_32)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_32)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": [
+        "aa_equip",
+        32
+      ]
+    },
+    {
+      "book": "AA",
+      "key": "Helmet Candle",
+      "name": "Helmet Candle",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Hourglass (1 Hour)",
+      "name": "Hourglass (1 Hour)",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Hourglass (1 minute)",
+      "name": "Hourglass (1 minute)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Hourglass (6 seconds)",
+      "name": "Hourglass (6 seconds)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Iron Spike",
+      "name": "Iron Spike",
+      "category": "General",
+      "cost_gp": 0.05,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Iron Vial",
+      "name": "Iron Vial",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 1.0,
+      "description": "hardness 5, 3 hit points, and break DC 14",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Magnet",
+      "name": "Magnet",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Marbles",
+      "name": "Marbles",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 2.0,
+      "description": "DC 10 Reflex to avoid falling unless move at half-speed",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Manacles (Mithral)",
+      "name": "Manacles (Mithral)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 2.0,
+      "description": "hardness 15, 30 hit points, and a break DC of 30",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Perfume/Cologne",
+      "name": "Perfume/Cologne",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Pickle Extractor",
+      "name": "Pickle Extractor",
+      "category": "General",
+      "cost_gp": 0.2,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Pocket Watch",
+      "name": "Pocket Watch",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Powder",
+      "name": "Powder",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Prosthetic Arm",
+      "name": "Prosthetic Arm",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Prosthetic Foot",
+      "name": "Prosthetic Foot",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Prosthetic Hand",
+      "name": "Prosthetic Hand",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Prosthetic Leg",
+      "name": "Prosthetic Leg",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Pump Water Canister",
+      "name": "Pump Water Canister",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 5.0,
+      "description": "When full the canister weight is 37 lbs",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Rice Paper (Sheet)",
+      "name": "Rice Paper (Sheet)",
+      "category": "General",
+      "cost_gp": 0.05,
+      "weight_lbs": 0.0,
+      "description": "hardness 0, 1 hit point, and break DC 2",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Sextant",
+      "name": "Sextant",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 2.0,
+      "description": "+4 circumstance to Survival to avoid getting lost",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Shaving Kit",
+      "name": "Shaving Kit",
+      "category": "General",
+      "cost_gp": 1.5,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Shovel",
+      "name": "Shovel",
+      "category": "General",
+      "cost_gp": 0.02,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Signal Horn",
+      "name": "Signal Horn",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Skeleton Key",
+      "name": "Skeleton Key",
+      "category": "General",
+      "cost_gp": 85.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Soap",
+      "name": "Soap",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Spear-thrower",
+      "name": "Spear-thrower",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": "Double range of dart, javelin, or shortspear. Move action to load.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Traveling Spellbook",
+      "name": "Traveling Spellbook",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Stationary",
+      "name": "Stationary",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Stove Can",
+      "name": "Stove Can",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "String (50 ft.)",
+      "name": "String (50 ft.)",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Twine (50 ft.)",
+      "name": "Twine (50 ft.)",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Tattoo",
+      "name": "Tattoo",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Tent (Medium)",
+      "name": "Tent (Medium)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 20.0,
+      "description": "Setup time of 30 min.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Tent (Large)",
+      "name": "Tent (Large)",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 40.0,
+      "description": "Setup time of 45 min.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Tent (Pavilion)",
+      "name": "Tent (Pavilion)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 50.0,
+      "description": "Setup time of 90 min.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Thurible (Censer)",
+      "name": "Thurible (Censer)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 3.0,
+      "description": "When filled: 30ft smoke for 1 hr, +2 fortitude save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Thurible Herbs",
+      "name": "Thurible Herbs",
+      "category": "General",
+      "cost_gp": 0.2,
+      "weight_lbs": 0.0,
+      "description": "Used to fill Thurible",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Wandermeal",
+      "name": "Wandermeal",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 0.5,
+      "description": "Filling meal, if used as only food source for over a week user must make DC15+1/day Fortitude check or be sickened until 1 day after better food eaten.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Waterproof Bag",
+      "name": "Waterproof Bag",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Wax Key Blank",
+      "name": "Wax Key Blank",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Weapon Cord",
+      "name": "Weapon Cord",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Whistle (Silent)",
+      "name": "Whistle (Silent)",
+      "category": "General",
+      "cost_gp": 0.9,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Wrist Sheath",
+      "name": "Wrist Sheath",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": "Holds 1 forearm-length item or five arrows or bolts. Move action to release 1 or more items (provokes as normal). +2 on Sleight of Hand to hide items in sheath. Can wear one wrist sheath per arm.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Wrist Sheath (Spring Loaded)",
+      "name": "Wrist Sheath (Spring Loaded)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": "Holds 1 forearm-length item or five arrows or bolts. Swift action to release 1 or more items (provokes as normal). +2 on Sleight of Hand to hide items in sheath. Can wear one wrist sheath per arm. Full-round action to insert item.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Alchemical Grease",
+      "name": "Alchemical Grease",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Alchemical Solvent (Vial)",
+      "name": "Alchemical Solvent (Vial)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 0.5,
+      "description": "Eats through adhesives",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Antiplague (Vial)",
+      "name": "Antiplague (Vial)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Beast Lure",
+      "name": "Beast Lure",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 0.5,
+      "description": "Attracts one specific kind of creature",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bladeguard",
+      "name": "Bladeguard",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bloodblock",
+      "name": "Bloodblock",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bodybalm",
+      "name": "Bodybalm",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 0.0,
+      "description": "Provides +5 alchemical bonus to Heal checks for long-term care, poison, disease.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Distilled Terrap Sap",
+      "name": "Distilled Terrap Sap",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 0.5,
+      "description": "Provides +5 alchemical bonus to saves against scent attacks within 20' for 1d6 rounds",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_108)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_108)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": [
+        "aa_equip",
+        108
+      ]
+    },
+    {
+      "book": "AA",
+      "key": "Paper Candle (Firework)",
+      "name": "Paper Candle (Firework)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Skyrocket (Firework)",
+      "name": "Skyrocket (Firework)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Starfountain (Firework)",
+      "name": "Starfountain (Firework)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 100.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Flash Powder",
+      "name": "Flash Powder",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": "10-foot burst, Fortitude DC 13 to not be blinded for 1 round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Fuse Grenade",
+      "name": "Fuse Grenade",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": "Light 1d3 round then explodes for 2d6 bludgeon + 1d6 fire for 10' burst (DC15 reflex for 1/2)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Glowing Ink (Vial)",
+      "name": "Glowing Ink (Vial)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.0,
+      "description": "+2 perception check to locate item written with this ink",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Invisible Ink (Simple)",
+      "name": "Invisible Ink (Simple)",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 0.0,
+      "description": "DC 20 Craft (Alchemy) to reveal without trigger",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Invisible Ink (Average)",
+      "name": "Invisible Ink (Average)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.0,
+      "description": "DC 25 Craft (Alchemy) to reveal without trigger",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Invisible Ink (Good)",
+      "name": "Invisible Ink (Good)",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 0.0,
+      "description": "DC 30 Craft (Alchemy) to reveal without trigger",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Invisible Ink (Superior)",
+      "name": "Invisible Ink (Superior)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 0.0,
+      "description": "DC 35 Craft (Alchemy) to reveal without trigger",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Itching Powder",
+      "name": "Itching Powder",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 2.0,
+      "description": "Fort DC12 to resist or -2 penalty to attack, save, skill, and ability checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Kaava Musk",
+      "name": "Kaava Musk",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 0.5,
+      "description": "+5 bonus to tracking target with musk on by scent",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Keros Oil (Flask)",
+      "name": "Keros Oil (Flask)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": "Taking a mouthful from the bottle is a standard action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Liquid Ice",
+      "name": "Liquid Ice",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Marker Dye (Flask)",
+      "name": "Marker Dye (Flask)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 1.0,
+      "description": "Creates obvious stain.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Scent Cloak",
+      "name": "Scent Cloak",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 2.0,
+      "description": "Add +10 to the DC for target being tracked by sent. Lasts 1 hour.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Smoke Pellet",
+      "name": "Smoke Pellet",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Sneezing Powder",
+      "name": "Sneezing Powder",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Vermin Repellent",
+      "name": "Vermin Repellent",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.0,
+      "description": "Vermin swarms must make DC 15 Fortitude check to enter your square, lasts 4 hours.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Water Purification Sponge",
+      "name": "Water Purification Sponge",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 1.0,
+      "description": "Purifies 1 pint of water. 25 uses.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Abacus",
+      "name": "Abacus",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Alchemist's Lab (Portable)",
+      "name": "Alchemist's Lab (Portable)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Anvil (Blacksmith)",
+      "name": "Anvil (Blacksmith)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Anvil (Farrier)",
+      "name": "Anvil (Farrier)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Anvil (Silver/Goldsmith)",
+      "name": "Anvil (Silver/Goldsmith)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Balancing Pole",
+      "name": "Balancing Pole",
+      "category": "General",
+      "cost_gp": 0.8,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bear Trap",
+      "name": "Bear Trap",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bellows",
+      "name": "Bellows",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Compass",
+      "name": "Compass",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Cooking Kit",
+      "name": "Cooking Kit",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Doctor's Mask",
+      "name": "Doctor's Mask",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Outfit (Doctor's)",
+      "name": "Outfit (Doctor's)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Drill",
+      "name": "Drill",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Eyeglasses",
+      "name": "Eyeglasses",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Flotation Device",
+      "name": "Flotation Device",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Juggler's Kit",
+      "name": "Juggler's Kit",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Portable Altar",
+      "name": "Portable Altar",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Printing Press (1-page)",
+      "name": "Printing Press (1-page)",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 150.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_152)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_152)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 10.0,
+      "description": "Details the strict restrictions followers must follow.",
+      "name_pi_citation": [
+        "aa_equip",
+        152
+      ]
+    },
+    {
+      "book": "AA",
+      "key": "Saw",
+      "name": "Saw",
+      "category": "General",
+      "cost_gp": 0.04,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Stretcher",
+      "name": "Stretcher",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Surgeon's Tools",
+      "name": "Surgeon's Tools",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Swim fins",
+      "name": "Swim fins",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 5.0,
+      "description": "+10 swim speed, base speed becomes 5",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Thermometer",
+      "name": "Thermometer",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Trespasser's Boot",
+      "name": "Trespasser's Boot",
+      "category": "General",
+      "cost_gp": 0.8,
+      "weight_lbs": 2.0,
+      "description": "Pit spikes, Attack+10 2d4, DC20 disable/escale, DC25 str",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Cleats",
+      "name": "Cleats",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Furs",
+      "name": "Furs",
+      "category": "General",
+      "cost_gp": 12.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Hat (Cheap/Light)",
+      "name": "Hat (Cheap/Light)",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Hat (Expensive/Heavy)",
+      "name": "Hat (Expensive/Heavy)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Outfit (Hot Weather)",
+      "name": "Outfit (Hot Weather)",
+      "category": "General",
+      "cost_gp": 8.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Mask (Cheap)",
+      "name": "Mask (Cheap)",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Mask (Expensive)",
+      "name": "Mask (Expensive)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Outfit (Pickpocket's)",
+      "name": "Outfit (Pickpocket's)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Scarf",
+      "name": "Scarf",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Scarf (Pocketed)",
+      "name": "Scarf (Pocketed)",
+      "category": "General",
+      "cost_gp": 8.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Scarf (Reinforced)",
+      "name": "Scarf (Reinforced)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Snowshoes",
+      "name": "Snowshoes",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Vest (cheap)",
+      "name": "Vest (cheap)",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Vest (expensive)",
+      "name": "Vest (expensive)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Wig",
+      "name": "Wig",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_185)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_185)",
+      "category": "General",
+      "cost_gp": 0.05,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": [
+        "aa_equip",
+        185
+      ]
+    },
+    {
+      "book": "AA",
+      "key": "Coffee (Cup)",
+      "name": "Coffee (Cup)",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Corentyn Wine (Bottle)",
+      "name": "Corentyn Wine (Bottle)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Dwarven Stout (Mug)",
+      "name": "Dwarven Stout (Mug)",
+      "category": "General",
+      "cost_gp": 0.04,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Grog (Mug)",
+      "name": "Grog (Mug)",
+      "category": "General",
+      "cost_gp": 0.02,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Kahve (Cup)",
+      "name": "Kahve (Cup)",
+      "category": "General",
+      "cost_gp": 0.02,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_191)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_191)",
+      "category": "General",
+      "cost_gp": 0.05,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": [
+        "aa_equip",
+        191
+      ]
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_192)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_192)",
+      "category": "General",
+      "cost_gp": 0.03,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": [
+        "aa_equip",
+        192
+      ]
+    },
+    {
+      "book": "AA",
+      "key": "Oldlaw Whiskey (Bottle)",
+      "name": "Oldlaw Whiskey (Bottle)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Rumboozle (Glass)",
+      "name": "Rumboozle (Glass)",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Tea (Cup)",
+      "name": "Tea (Cup)",
+      "category": "General",
+      "cost_gp": 0.02,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Tea (Ceremonial/Cup)",
+      "name": "Tea (Ceremonial/Cup)",
+      "category": "General",
+      "cost_gp": 0.04,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Tea Set (Ceremony)",
+      "name": "Tea Set (Ceremony)",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Animal Harness",
+      "name": "Animal Harness",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bat",
+      "name": "Bat",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bat (Uskwood)",
+      "name": "Bat (Uskwood)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Diminutive)",
+      "name": "Cage (Diminutive)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Fine)",
+      "name": "Cage (Fine)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Huge)",
+      "name": "Cage (Huge)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 960.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Large)",
+      "name": "Cage (Large)",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 240.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Small)",
+      "name": "Cage (Small)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 60.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Medium)",
+      "name": "Cage (Medium)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 60.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Tiny)",
+      "name": "Cage (Tiny)",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Canary",
+      "name": "Canary",
+      "category": "General",
+      "cost_gp": 0.04,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Cat",
+      "name": "Cat",
+      "category": "General",
+      "cost_gp": 0.03,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_215)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_215)",
+      "category": "General",
+      "cost_gp": 6.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": [
+        "aa_equip",
+        215
+      ]
+    },
+    {
+      "book": "AA",
+      "key": "Dog Sled",
+      "name": "Dog Sled",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 300.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Donkey Rat",
+      "name": "Donkey Rat",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Elephant",
+      "name": "Elephant",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Falcon",
+      "name": "Falcon",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Falconry Gauntlet",
+      "name": "Falconry Gauntlet",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Hawk",
+      "name": "Hawk",
+      "category": "General",
+      "cost_gp": 18.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Lizard",
+      "name": "Lizard",
+      "category": "General",
+      "cost_gp": 0.05,
+      "weight_lbs": 0.2,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_229)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_229)",
+      "category": "General",
+      "cost_gp": 12.0,
+      "weight_lbs": 0.4,
+      "description": null,
+      "name_pi_citation": [
+        "aa_equip",
+        229
+      ]
+    },
+    {
+      "book": "AA",
+      "key": "Monkey",
+      "name": "Monkey",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Owl",
+      "name": "Owl",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Owl (Verduran)",
+      "name": "Owl (Verduran)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Pack Animal (Donkey)",
+      "name": "Pack Animal, Donkey",
+      "category": "General",
+      "cost_gp": 8.0,
+      "weight_lbs": 600.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Pack Animal (Mule)",
+      "name": "Pack Animal, Mule",
+      "category": "General",
+      "cost_gp": 8.0,
+      "weight_lbs": 600.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Pack Animal (Ox)",
+      "name": "Pack Animal, Ox",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 2000.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Pack Animal (Yak)",
+      "name": "Pack Animal, Yak",
+      "category": "General",
+      "cost_gp": 24.0,
+      "weight_lbs": 4000.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Pseudodragon",
+      "name": "Pseudodragon",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 7.0,
+      "description": "Generally considered slavery to own one as a pet",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Rat",
+      "name": "Rat",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Rat (Blue)",
+      "name": "Rat, Blue",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Raven",
+      "name": "Raven",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Stirge",
+      "name": "Stirge",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Toad",
+      "name": "Toad",
+      "category": "General",
+      "cost_gp": 0.02,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Toad (Vision)",
+      "name": "Toad, Vision",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.4,
+      "description": "Hallucinogen when licked",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Weasel",
+      "name": "Weasel",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Board Games",
+      "name": "Board Games",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Board Games (Exceptional)",
+      "name": "Board Games (Exceptional)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bowling Set",
+      "name": "Bowling Set",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bowling Set (Exceptional)",
+      "name": "Bowling Set (Exceptional)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Kite",
+      "name": "Kite",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Kite (Exceptional)",
+      "name": "Kite (Exceptional)",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Loaded Dice (Average)",
+      "name": "Loaded Dice (Average)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Loaded Dice (Superior)",
+      "name": "Loaded Dice (Superior)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Marked Cards",
+      "name": "Marked Cards",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Puzzle Box (Common)",
+      "name": "Puzzle Box (Common)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Puzzle Box (Exceptional)",
+      "name": "Puzzle Box (Exceptional)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Allnight",
+      "name": "Allnight",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 0.0,
+      "description": "Eliminate fatigue for 8 hours, -2 to all skill checks, exhausted at end of effect.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bachelor Snuff",
+      "name": "Bachelor Snuff",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": "Renders male target sterile for 1d3 days when inhaled",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Belladonna",
+      "name": "Belladonna",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 0.0,
+      "description": "Causes vivid hallucinations, treats pain (non poisonous blend)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Clear Ear",
+      "name": "Clear Ear",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 0.0,
+      "description": "Onset 2 hrs; Effect 6 hours +2 alchemical bonus to perception and knowledge checks; -2 to all charisma based checks",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Flayleaf",
+      "name": "Flayleaf",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 2.0,
+      "description": "Immune to pain 4 hours after smoking, -5 penalty to saves vs. mind-altering effects",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Garlic",
+      "name": "Garlic",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Holly",
+      "name": "Holly",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Mistletoe",
+      "name": "Mistletoe",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Night Tea",
+      "name": "Night Tea",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 0.0,
+      "description": "Renders female target sterile for 1 day",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Pesh",
+      "name": "Pesh",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 0.0,
+      "description": "+15 temp hp for 1 hr; +2 morale bonus save vs. fear for 1 day; -4 penalty to Dex and Wis for 1 day; DC 10 to resist addiction",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Shoanti Barbarian Chew",
+      "name": "Shoanti Barbarian Chew",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": "Extends barbarian rage by 1 round during next hour",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Slave",
+      "name": "Slave",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 175.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Slave (Hard labor)",
+      "name": "Slave (Hard labor)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 200.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Slave (Household)",
+      "name": "Slave (Household)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 130.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Slave (Slip/halfling)",
+      "name": "Slave (Slip/halfling)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 39.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Slave (Specialized)",
+      "name": "Slave (Specialized)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 160.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Tobacco",
+      "name": "Tobacco",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Wolfsbane",
+      "name": "Wolfsbane",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.0,
+      "description": "Treats pain (non poisonous blend)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Woundweal",
+      "name": "Woundweal",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.0,
+      "description": "Injury; Fort DC 18; Freq 1 day; Effect -10 heal checks and DC25 to magically heal; Cure 2 consecutive saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Authoritative Vestments",
+      "name": "Authoritative Vestments",
+      "category": "General",
+      "cost_gp": 450.0,
+      "weight_lbs": 15.0,
+      "description": "Swift action to change attitutde (diplomacy 60ft) when activated.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Chains of Contrition",
+      "name": "Chains of Contrition",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 2.0,
+      "description": "Masterwork manacles. Activate: +5 DC, +2 hardness, +4 hp",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Hallowed Chalice",
+      "name": "Hallowed Chalice",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 2.0,
+      "description": "Activate: cure/inflict wounds as channel when drank",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Instrument of the Divine",
+      "name": "Instrument of the Divine",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 3.0,
+      "description": "Activate: sacred/profane perform bonus = channel dice",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Lock of the Saved",
+      "name": "Lock of the Saved",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": "Sturdy lock. Activate: +5 DC,  +2 hardness, +4 hp",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Meditation Crystal",
+      "name": "Meditation Crystal",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": "Charged: medidate for 1 minute and regain 1 ki or lay on hands use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Sanctified Rings (Pair)",
+      "name": "Sanctified Rings (Pair)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.0,
+      "description": "Connects two people. Cracks if one person dies or removes ring.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Spiked Focus Ward",
+      "name": "Spiked Focus Ward",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 2.0,
+      "description": "Heals for 1/2 when touched after being activated.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Teaching Staff",
+      "name": "Teaching Staff",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 5.0,
+      "description": "Activate: Can sacred/profane bonus to knowledge checks for 1 min.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Leaf",
+      "name": "Leaf",
+      "category": "ArmsArmor",
+      "cost_gp": 350.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Parade",
+      "name": "Parade",
+      "category": "ArmsArmor",
+      "cost_gp": 25.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Rosewood",
+      "name": "Rosewood",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Field Plate",
+      "name": "Field Plate",
+      "category": "ArmsArmor",
+      "cost_gp": 1200.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Stoneplate",
+      "name": "Stoneplate",
+      "category": "ArmsArmor",
+      "cost_gp": 1800.0,
+      "weight_lbs": 75.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Klar",
+      "name": "Klar",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Madu (Leather)",
+      "name": "Madu (Leather)",
+      "category": "ArmsArmor",
+      "cost_gp": 40.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Madu (Steel)",
+      "name": "Madu (Steel)",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Brass Knuckles",
+      "name": "Brass Knuckles",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Cestus",
+      "name": "Cestus",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Hanbo",
+      "name": "Hanbo",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Stake (Wood)",
+      "name": "Stake (Wood)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Mere Club",
+      "name": "Mere Club",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bayonet",
+      "name": "Bayonet",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bullets (Groaning/10)",
+      "name": "Bullets (Groaning/10)",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 5.0,
+      "description": "Eerie moan audible within 500 ft of flight path",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Stingchuck",
+      "name": "Stingchuck",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 9.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Blade Boot",
+      "name": "Blade Boot",
+      "category": "ArmsArmor",
+      "cost_gp": 25.0,
+      "weight_lbs": 2.0,
+      "description": "Considered offhand for attacks",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Dogslicer",
+      "name": "Dogslicer",
+      "category": "ArmsArmor",
+      "cost_gp": 8.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Knife (Switchblade)",
+      "name": "Knife (Switchblade)",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": "Activate as a free action",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "War Razor",
+      "name": "War Razor",
+      "category": "ArmsArmor",
+      "cost_gp": 8.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Scabbard (Combat)",
+      "name": "Scabbard (Combat)",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Scabbard (Combat Sharpened)",
+      "name": "Scabbard (Combat Sharpened)",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Klar (as weapon)",
+      "name": "Klar (as weapon)",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Scizore",
+      "name": "Scizore",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Terbutje",
+      "name": "Terbutje",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Terbutje (steel)",
+      "name": "Terbutje (steel)",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bardiche",
+      "name": "Bardiche",
+      "category": "ArmsArmor",
+      "cost_gp": 13.0,
+      "weight_lbs": 14.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bec de Corbin",
+      "name": "Bec de Corbin",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bill",
+      "name": "Bill",
+      "category": "ArmsArmor",
+      "cost_gp": 11.0,
+      "weight_lbs": 11.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Earth Breaker",
+      "name": "Earth Breaker",
+      "category": "ArmsArmor",
+      "cost_gp": 40.0,
+      "weight_lbs": 14.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Glaive-Guisarme",
+      "name": "Glaive-Guisarme",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Lucerne Hammer",
+      "name": "Lucerne Hammer",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Ogre Hook",
+      "name": "Ogre Hook",
+      "category": "ArmsArmor",
+      "cost_gp": 24.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Syringe spear",
+      "name": "Syringe spear",
+      "category": "ArmsArmor",
+      "cost_gp": 100.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Arrow (Whistling/20)",
+      "name": "Arrow (Whistling/20)",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 3.0,
+      "description": "Load keening sound audible within 500 ft of flight path",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Chakram",
+      "name": "Chakram",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Hunga Munga",
+      "name": "Hunga Munga",
+      "category": "ArmsArmor",
+      "cost_gp": 4.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Pilum",
+      "name": "Pilum",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Aklys",
+      "name": "Aklys",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Maulaxe (Dwarven)",
+      "name": "Maulaxe (Dwarven)",
+      "category": "ArmsArmor",
+      "cost_gp": 25.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Rope Gauntlet",
+      "name": "Rope Gauntlet",
+      "category": "ArmsArmor",
+      "cost_gp": 0.2,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Sawtooth Sabre",
+      "name": "Sawtooth Sabre",
+      "category": "ArmsArmor",
+      "cost_gp": 35.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Sica",
+      "name": "Sica",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Swordbreaker (Dagger)",
+      "name": "Swordbreaker (Dagger)",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Battle Poi",
+      "name": "Battle Poi",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Butterfly Knife",
+      "name": "Butterfly Knife",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_arms_armor_lst_86)",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_arms_armor_lst_86)",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 3.0,
+      "description": "Finesse - use Dex mod; Two-Handed - 1.5x Str bonus",
+      "name_pi_citation": [
+        "aa_equip_arms_armor",
+        86
+      ]
+    },
+    {
+      "book": "AA",
+      "key": "Falcata",
+      "name": "Falcata",
+      "category": "ArmsArmor",
+      "cost_gp": 18.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Khopesh",
+      "name": "Khopesh",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Rhoka",
+      "name": "Rhoka",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "AA ~ Scorpion Whip",
+      "name": "Scorpion Whip",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Shotel",
+      "name": "Shotel",
+      "category": "ArmsArmor",
+      "cost_gp": 30.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Temple Sword",
+      "name": "Temple Sword",
+      "category": "ArmsArmor",
+      "cost_gp": 30.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "AA ~ Urumi",
+      "name": "Urumi",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Chain Spear (Flying Talon)",
+      "name": "Chain Spear (Flying Talon)",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 13.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Flambard",
+      "name": "Flambard",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Garrote",
+      "name": "Garrote",
+      "category": "ArmsArmor",
+      "cost_gp": 3.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Mancatcher",
+      "name": "Mancatcher",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Meteor Hammer",
+      "name": "Meteor Hammer",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Scarf (Bladed)",
+      "name": "Scarf (Bladed)",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Boomerang",
+      "name": "Boomerang",
+      "category": "ArmsArmor",
+      "cost_gp": 3.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Crossbow (Double)",
+      "name": "Crossbow (Double)",
+      "category": "ArmsArmor",
+      "cost_gp": 300.0,
+      "weight_lbs": 18.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Lasso",
+      "name": "Lasso",
+      "category": "ArmsArmor",
+      "cost_gp": 0.1,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Crossbow (Launching)",
+      "name": "Crossbow (Launching)",
+      "category": "ArmsArmor",
+      "cost_gp": 75.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Bola (Shoanti)",
+      "name": "Bola (Shoanti)",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Sling Glove",
+      "name": "Sling Glove",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Throwing Shield",
+      "name": "Throwing Shield",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Horsechopper",
+      "name": "Horsechopper",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Poison Pill Ring ~ Ring",
+      "name": "Poison Pill Ring",
+      "category": "Equipmods",
+      "cost_gp": 20.0,
+      "weight_lbs": null,
+      "description": "Can hold a single poison pill.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Sanctified Shield ~ Shield",
+      "name": "Sanctified Shield",
+      "category": "Equipmods",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": "Adds +1 sacred/profane bonus when charged",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Throwing Shield ~ Shield",
+      "name": "Throwing Shield",
+      "category": "Equipmods",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "Can unclasp and throw as a free action (except tower).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Consecrated Weapon ~ Weapon",
+      "name": "Consecrated Weapon",
+      "category": "Equipmods",
+      "cost_gp": 150.0,
+      "weight_lbs": null,
+      "description": "Channel Smite (1/2 dmg) when charged, on next hit",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Sawback ~ Sword",
+      "name": "Sawback Sword",
+      "category": "Equipmods",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": "Crude carpentry saw",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Tear-away Clothing ~ Clothing",
+      "name": "Tear-away Clothing",
+      "category": "Equipmods",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": "Clothing can be easily torn off and removed as a standard action",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Hollowed Pommel ~ Weapon",
+      "name": "Hollowed Pommel",
+      "category": "Equipmods",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": "Can contain a single item.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Waterproof Lantern ~ Lantern",
+      "name": "Waterproof Lantern",
+      "category": "Equipmods",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Shield Sconce ~ Shield",
+      "name": "Shield Sconce",
+      "category": "Equipmods",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": "May hold a torch.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "POISON_RING",
+      "name": "POISON_RING",
+      "category": "Equipmods",
+      "cost_gp": 20.0,
+      "weight_lbs": null,
+      "description": "Can hold a single poison pill.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "SNCTFD",
+      "name": "SNCTFD",
+      "category": "Equipmods",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": "Adds +1 sacred/profane bonus when charged",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "THRWNG",
+      "name": "THRWNG",
+      "category": "Equipmods",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "Can unclasp and throw as a free action (except tower).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "CNSCRTD",
+      "name": "CNSCRTD",
+      "category": "Equipmods",
+      "cost_gp": 150.0,
+      "weight_lbs": null,
+      "description": "Channel Smite (1/2 dmg) when charged, on next hit",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "SAWBCK",
+      "name": "SAWBCK",
+      "category": "Equipmods",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": "Crude carpentry saw",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "TEARAWAY",
+      "name": "TEARAWAY",
+      "category": "Equipmods",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": "Clothing can be easily torn off and removed as a standard action",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "HLWPML",
+      "name": "HLWPML",
+      "category": "Equipmods",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": "Can contain a single item.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "LTNWTP",
+      "name": "LTNWTP",
+      "category": "Equipmods",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AA",
+      "key": "SHDSCO",
+      "name": "SHDSCO",
+      "category": "Equipmods",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": "May hold a torch.",
+      "name_pi_citation": null
+    }
+  ]
+}

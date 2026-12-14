@@ -130,6 +130,7 @@ patched).
 | ultimate_wilderness | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt | n/a | **unscreened** |
 | adventurers_armory_2 | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt (the `.pcc` COPYRIGHT block also carries one third-party line for a creature entry; 0 records written come from it) | **screened** (the equipment gap, feat gap and spell lane generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap and spell list tables **unscreened** |
 | melee_tactics_toolbox | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt | **screened** (the equipment gap, feat gap, spell lane and class feature generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap and spell list tables **unscreened** |
+| adventurers_armory | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt (the `.pcc` COPYRIGHT block carries no third-party publisher line) | **screened** (the equipment gap and feat gap generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap table screened (`gen_equipment_gap_tables`: CLEAN) |
 | **core_essentials** | Paizo Inc. | **no** | **commented out in its own file** | **commented out (`#ISOGL:YES`)** | **UNESTABLISHED from this book's own file** — see below | n/a | **unscreened** |
 
 ## Unestablished: 1 of 39

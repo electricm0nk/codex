@@ -510,4 +510,7 @@ pub enum RuleSetId {
     /// come through `feat_gap_tables`, its spells through
     /// `rules_catalog::melee_tactics_toolbox::spell_list`.
     MeleeTacticsToolbox,
+    /// Adventurer's Armory, a Player Companion book added through the one book table. Its feats
+    /// come through `feat_gap_tables`; it has no spells.
+    AdventurersArmory,
 }
