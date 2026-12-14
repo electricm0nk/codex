@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:56:35Z",
+  "data": {
+    "key": "Cyber-Soldier ~ Cybernetic Combat",
+    "name": "Cybernetic Combat",
+    "class": "Fighter",
+    "description": "[Not implemented] At 5th level, a cyber-soldier gains a +1 bonus on attack rolls with implanted weapons, cybernetic arms, and melee or thrown weapons wielded with a cybernetic arm. Weapons wielded with two cybernetic arms receive double the bonus, except when such weapons are thrown. This damage bonus increases by 1 for every 4 levels gained. This attack bonus does not stack with the attack bonus for weapon training. A cyber-soldier gains a slam attack for each cybernetic arm. These attacks deal 1d6 points of bludgeoning damage for a Medium cyber-soldier and id4 points of bludgeoning damage for a Small cyber soldier. This ability replaces weapon training 1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cyber-Soldier ~ Cybernetic Combat"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.Fighter Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "[Not implemented] At 5th level, a cyber-soldier gains a +1 bonus on attack rolls with implanted weapons, cybernetic arms, and melee or thrown weapons wielded with a cybernetic arm. Weapons wielded with two cybernetic arms receive double the bonus, except when such weapons are thrown. This damage bonus increases by 1 for every 4 levels gained. This attack bonus does not stack with the attack bonus for weapon training. A cyber-soldier gains a slam attack for each cybernetic arm. These attacks deal 1d6 points of bludgeoning damage for a Medium cyber-soldier and id4 points of bludgeoning damage for a Small cyber soldier. This ability replaces weapon training 1."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_class.lst",
+    "sha256": "414daeeeee839581a275cc8a1a3a68e0f2230dfc3a7bcc1273bba1f97ba844a2",
+    "line": 25,
+    "record_key": "Cyber-Soldier ~ Cybernetic Combat"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

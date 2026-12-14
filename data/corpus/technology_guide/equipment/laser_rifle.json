@@ -1,0 +1,87 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 20000.0,
+    "description": "A laser attack can pass through force fields and force effects, such as a wall of force, to strike a foe beyond without damaging that field. Objects like glass or other transparent barriers do not provide cover from lasers - but unlike force barriers, a transparent physical barrier still takes damage from a laser passing through it. Invisible creatures are immune to damage caused by a laser weapon. Fog, smoke, and other clouds provide cover in addition to concealment from laser attacks.",
+    "key": "Laser Rifle",
+    "name": "Laser Rifle",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Laser Rifle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Firearm.Two-Handed Ranged.Ranged.Weapon.Technological.TwoHanded.Fire"
+      },
+      {
+        "key": "COST",
+        "value": "20000"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "150"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Capacity|20"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Usage|1 charge"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Special|automatic, touch"
+      },
+      {
+        "key": "SPROP",
+        "value": "A laser attack can pass through force fields and force effects, such as a wall of force, to strike a foe beyond without damaging that field. Objects like glass or other transparent barriers do not provide cover from lasers - but unlike force barriers, a transparent physical barrier still takes damage from a laser passing through it. Invisible creatures are immune to damage caused by a laser weapon. Fog, smoke, and other clouds provide cover in addition to concealment from laser attacks."
+      }
+    ],
+    "weight_lbs": 6.0
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 19,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equip.lst",
+    "record_key": "Laser Rifle",
+    "sha256": "35116313758e99884225a61c845e333d10e82abe2a902ee2d43acdd8ccaabc26"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

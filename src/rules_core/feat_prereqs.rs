@@ -730,8 +730,8 @@ mod prerequisite_tests {
         // evaluated by this gate exactly like every other record — they are
         // not offered unconditionally. + 46 gap rows of the two Player Companion books
         // (adventurers_armory_2 15, melee_tactics_toolbox 31): 2227 -> 2273. + 4 gap rows of
-        // adventurers_armory: 2273 -> 2277.
-        assert_eq!(reports.len(), 2277);
+        // adventurers_armory: 2273 -> 2277. + 10 gap rows of technology_guide: 2277 -> 2287.
+        assert_eq!(reports.len(), 2287);
         let eligible = reports.iter().filter(|report| report.is_eligible).count();
         // 211 (of the original 690) + all 23 UCA Story Feats: every one of
         // UCA's records carries only a `PRETEXT:` prose prerequisite, which

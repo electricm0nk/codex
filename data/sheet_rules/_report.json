@@ -1,23 +1,23 @@
 {
-  "records": 50316,
-  "converted": 50316,
+  "records": 50673,
+  "converted": 50673,
   "refused": 0,
-  "rules_written": 79569,
-  "var_tables": 6377,
+  "rules_written": 79954,
+  "var_tables": 6381,
   "by_kind": {
     "ability": {
-      "records": 4412,
-      "converted": 4412,
+      "records": 4415,
+      "converted": 4415,
       "refused": 0
     },
     "class": {
-      "records": 185,
-      "converted": 185,
+      "records": 186,
+      "converted": 186,
       "refused": 0
     },
     "class_feature": {
-      "records": 18069,
-      "converted": 18069,
+      "records": 18111,
+      "converted": 18111,
       "refused": 0
     },
     "companion": {
@@ -36,18 +36,18 @@
       "refused": 0
     },
     "equipment": {
-      "records": 6745,
-      "converted": 6745,
+      "records": 6984,
+      "converted": 6984,
       "refused": 0
     },
     "equipment_modifier": {
-      "records": 1670,
-      "converted": 1670,
+      "records": 1714,
+      "converted": 1714,
       "refused": 0
     },
     "feat": {
-      "records": 2824,
-      "converted": 2824,
+      "records": 2834,
+      "converted": 2834,
       "refused": 0
     },
     "language": {
@@ -81,18 +81,18 @@
       "refused": 0
     },
     "skill": {
-      "records": 149,
-      "converted": 149,
+      "records": 150,
+      "converted": 150,
       "refused": 0
     },
     "spell": {
-      "records": 2862,
-      "converted": 2862,
+      "records": 2878,
+      "converted": 2878,
       "refused": 0
     },
     "template": {
-      "records": 2263,
-      "converted": 2263,
+      "records": 2264,
+      "converted": 2264,
       "refused": 0
     },
     "trait": {
@@ -102,7 +102,7 @@
     }
   },
   "refused_by_token_type": {},
-  "degraded_records": 347,
+  "degraded_records": 350,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -139,7 +139,7 @@
     "FORMULA\u003aidentifier DEFINEd nowhere (SightedSeekeerPLStatScore inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (SneakAttack inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (Sorcerer inside a function or under * /)": 1,
-    "FORMULA\u003amalformed (parser refusals)": 91,
+    "FORMULA\u003amalformed (parser refusals)": 94,
     "FORMULA\u003amalformed (parser refusals) (empty)": 2,
     "FORMULA\u003avar(<export token>) (ACCHECK\u003a equipment/encumbrance state)": 8,
     "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 2,

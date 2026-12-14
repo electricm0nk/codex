@@ -1,0 +1,83 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 6000.0,
+    "description": "Invisible objects and creatures can't be harmed by a laser torch.",
+    "key": "Laser Torch",
+    "name": "Laser Torch",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Laser Torch"
+      },
+      {
+        "key": "TYPE",
+        "value": "One-Handed Melee.Melee.Weapon.Technological.OneHanded.Fire.NoStrDamage"
+      },
+      {
+        "key": "COST",
+        "value": "6000"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Capacity|10"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Usage|1 charge"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Special|touch"
+      },
+      {
+        "key": "SPROP",
+        "value": "Invisible objects and creatures can't be harmed by a laser torch."
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 20,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equip.lst",
+    "record_key": "Laser Torch",
+    "sha256": "35116313758e99884225a61c845e333d10e82abe2a902ee2d43acdd8ccaabc26"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

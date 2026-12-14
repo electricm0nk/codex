@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 644 row(s) across 21 book(s).
+         /// 653 row(s) across 22 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -681,4 +681,14 @@ use codex::rules_core::rules_catalog::RuleSetId;
     // adventurers_armory — 2 of 4 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::AdventurersArmory, 1, "Equipment Trick", &["PRETEXT:Base attack bonus +1.", "PRETOTALAB:1"]),
     (RuleSetId::AdventurersArmory, 2, "Sly Draw", &["PREABILITY:1,CATEGORY=FEAT,Quick Draw"]),
+    // technology_guide — 9 of 10 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::TechnologyGuide, 0, "Craft Cybernetics", &["PREABILITY:1,CATEGORY=FEAT,Technologist", "PRESKILL:2,Heal=9,Knowledge (Engineering)=9", "PRETEXT:Prerequisites: Technologist, Heal 9 ranks, Knowledge (engineering) 9 ranks"]),
+    (RuleSetId::TechnologyGuide, 1, "Craft Pharmaceutical", &["PREABILITY:1,CATEGORY=FEAT,Technologist", "PRESKILL:2,Heal=9,Knowledge (Nature)=9", "PRETEXT:Prerequisites: Technologist, Heal 9 ranks, Knowledge (nature) 9 ranks"]),
+    (RuleSetId::TechnologyGuide, 2, "Craft Technological Arms and Armor", &["PREABILITY:1,CATEGORY=FEAT,Technologist", "PRESKILL:2,Craft (mechanical)=7,Knowledge (Engineering)=7", "PRETEXT:Prerequisites: Technologist, Craft (mechanical) 7 ranks, Knowledge (engineering) 7 ranks"]),
+    (RuleSetId::TechnologyGuide, 3, "Craft Technological Item", &["PREABILITY:1,CATEGORY=FEAT,Technologist", "PRESKILL:2,Craft (mechanical)=5,Knowledge (Engineering)=5", "PRETEXT:Prerequisites: Technologist, Craft (mechanical) 5 ranks, Knowledge (engineering) 5 ranks"]),
+    (RuleSetId::TechnologyGuide, 4, "Robot's Bane", &["PRESKILL:1,Knowledge (Engineering)=5", "PRETEXT:Prerequisite: Knowledge (engineering) 5 ranks"]),
+    (RuleSetId::TechnologyGuide, 5, "Scavenger's Luck", &["PRESKILL:1,Knowledge (Engineering)=1", "PRETEXT:Prerequisite: Knowledge (engineering) 1 rank"]),
+    (RuleSetId::TechnologyGuide, 7, "Technology Adept", &["PREABILITY:2,CATEGORY=FEAT,Exotic Weapon Proficiency (firearms),Point-Blank Shot", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]", "PRETEXT:Prerequisites: Dex 13, Exotic Weapon Proficiency (firearms), Point-Blank Shot"]),
+    (RuleSetId::TechnologyGuide, 8, "Technophobe", &["PREABILITY:1,CATEGORY=FEAT,Improved Sunder", "PRETEXT:Prerequisite: Improved Sunder"]),
+    (RuleSetId::TechnologyGuide, 9, "Wrest Charge", &["PRESKILL:2,Disable Device=5,Knowledge (Engineering)=5", "PRETEXT:Prerequisites: Disable Device 5 ranks, Knowledge (engineering) 5 ranks"]),
 ];

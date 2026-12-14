@@ -881,6 +881,7 @@ fn main() {
             RuleSetId::AdventurersArmory2 => "adventurers_armory_2",
             RuleSetId::MeleeTacticsToolbox => "melee_tactics_toolbox",
             RuleSetId::AdventurersArmory => "adventurers_armory",
+            RuleSetId::TechnologyGuide => "technology_guide",
         };
         let records = table.entries.len();
         let wired_here = table

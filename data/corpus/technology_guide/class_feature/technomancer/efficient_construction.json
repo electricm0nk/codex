@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:56:35Z",
+  "data": {
+    "key": "Technomancer ~ Efficient Construction",
+    "name": "Efficient Construction",
+    "class": "Technomancer",
+    "description": "At 2nd level, a technomancer using a technological crafting lab reduces the necessary energy expenditure of the facility by 25%%. At 10th level, this energy reduction increases to 50%%.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Technomancer ~ Efficient Construction"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Technomancer Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a technomancer using a technological crafting lab reduces the necessary energy expenditure of the facility by 25%%. At 10th level, this energy reduction increases to 50%%."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_class.lst",
+    "sha256": "414daeeeee839581a275cc8a1a3a68e0f2230dfc3a7bcc1273bba1f97ba844a2",
+    "line": 70,
+    "record_key": "Technomancer ~ Efficient Construction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

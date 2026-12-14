@@ -286,6 +286,12 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         dir: "pathfinder/paizo/player_companion/adventurers_armory",
         files: &["pathfinder/paizo/player_companion/adventurers_armory/aa_feats.lst"],
     },
+    BookSpec {
+        rule_set: RuleSetId::TechnologyGuide,
+        book_id: "technology_guide",
+        dir: "pathfinder/paizo/campaign_setting/technology_guide",
+        files: &["pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_feat.lst"],
+    },
 ];
 
 /// Hoisted to `cache_gen` (R14-04).
@@ -566,8 +572,8 @@ mod tests {
     /// test rather than silently under-covered.
     #[test]
     fn book_specs_matches_gen_feat_gap_tables_book_count() {
-        // 19 + the three Player Companion books.
-        assert_eq!(BOOK_SPECS.len(), 22, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
+        // 19 + the three Player Companion books + Technology Guide.
+        assert_eq!(BOOK_SPECS.len(), 23, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
     }
 
     #[test]

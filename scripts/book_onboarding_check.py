@@ -110,9 +110,16 @@ def _word(book: str) -> re.Pattern:
     return re.compile(rf"(?<![A-Za-z0-9_]){re.escape(book)}(?![A-Za-z0-9_])")
 
 
+def _same_anchor(line: str, anchor: str) -> bool:
+    """A fixed-size list's length moves with every book it gains, so `[&str; N]` matches any N."""
+    def norm(text):
+        return re.sub(r"\[&str; \d+\]", "[&str; N]", text)
+    return norm(line.strip()) == norm(anchor)
+
+
 def _block(text: str, place: Place) -> str:
     lines = text.splitlines()
-    starts = [i for i, ln in enumerate(lines) if ln.strip() == place.anchor]
+    starts = [i for i, ln in enumerate(lines) if _same_anchor(ln, place.anchor)]
     if len(starts) != 1:
         raise Unusable(f"{place.id}: anchor {place.anchor!r} found {len(starts)} times in {place.path}")
     for j in range(starts[0] + 1, len(lines)):

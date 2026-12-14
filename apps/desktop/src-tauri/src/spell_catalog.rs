@@ -79,7 +79,7 @@ use codex::rules_core::rules_catalog::{
     book_of_the_damned_volume_1, book_of_the_damned_volume_2, crb, horror_adventures,
     inner_sea_faiths, inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races,
     inner_sea_temples, inner_sea_world_guide, melee_tactics_toolbox, monster_codex, mythic_adventures,
-    occult_adventures, ultimate_combat, ultimate_equipment, ultimate_intrigue, ultimate_magic,
+    occult_adventures, technology_guide, ultimate_combat, ultimate_equipment, ultimate_intrigue, ultimate_magic,
     ultimate_magic_wordsofpower, ultimate_wilderness,
 };
 use codex::rules_core::sheet_rule::{ProseFamily, ProsePiece};
@@ -110,6 +110,8 @@ const BOOK_ISF: &str = "ISF";
 /// The two Player Companion books added through the one book table.
 const BOOK_AA2: &str = "AA2";
 const BOOK_MTT: &str = "MTT";
+/// Technology Guide, a Campaign Setting book added through the one book table.
+const BOOK_TG: &str = "TG";
 /// SD-32 Gate 0 book-onboarding precondition (`gate-0-book-onboarding-
 /// precondition`, AT-32-G0-003): Inner Sea Magic, the fourteenth book --
 /// this book's first record family of any kind.
@@ -309,6 +311,7 @@ fn corpus_book_dir(short_code: &str) -> &'static str {
         "AG" => "adventurers_guide",
         "AA2" => "adventurers_armory_2",
         "MTT" => "melee_tactics_toolbox",
+        "TG" => "technology_guide",
         "ISF" => "inner_sea_faiths",
         "ISM" => "inner_sea_magic",
         "ISTEM" => "inner_sea_temples",
@@ -601,6 +604,21 @@ fn map_mtt_entry(entry: &melee_tactics_toolbox::spell_list::SpellListEntry) -> S
         duration: duration_for(BOOK_MTT, entry.key),
         range: range_for(BOOK_MTT, entry.key),
         components: components_for(BOOK_MTT, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// technology_guide's table types `school`, `level` and `description` optionally, like MTT's above.
+fn map_tg_entry(entry: &technology_guide::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_TG.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_TG, entry.key),
+        duration: duration_for(BOOK_TG, entry.key),
+        range: range_for(BOOK_TG, entry.key),
+        components: components_for(BOOK_TG, entry.key),
         domains: Vec::new(),
     }
 }
@@ -1171,6 +1189,7 @@ mod tests {
             .chain(adventurers_armory_2::spell_list::SPELL_LIST.iter().map(map_aa2_entry))
             // `Vine Strike` is also an earlier book's spell: the first key wins.
             .chain(melee_tactics_toolbox::spell_list::SPELL_LIST.iter().filter(|e| e.key != "Vine Strike").map(map_mtt_entry))
+            .chain(technology_guide::spell_list::SPELL_LIST.iter().map(map_tg_entry))
             // `inner_sea_races`'s own table restates "Elemental Mastery" 5
             // times and `bestiary_4`'s own table restates two keys twice
             // each (confirmed real: `grep -oP 'key: "\K[^"]+'` on each

@@ -397,6 +397,15 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
+    BookInput {
+        id: "technology_guide",
+        display_name: "Technology Guide",
+        lst_rel: "pathfinder/paizo/campaign_setting/technology_guide/tg_spells.lst",
+        table_id: "technology_guide/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
 ]);
 
 /// Referenced so `cargo build`/`clippy` see these modules as used -- their
@@ -1182,6 +1191,7 @@ mod tests {
                 "ultimate_equipment",
                 "adventurers_armory_2",
                 "melee_tactics_toolbox",
+                "technology_guide",
             ]
         );
     }

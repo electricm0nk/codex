@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:56:35Z",
+  "data": {
+    "key": "Technomancer ~ Recondition",
+    "name": "Recondition",
+    "class": "Technomancer",
+    "description": "Through constant maintenance, a technomancer can keep a single piece of still-functioning timeworn technology in good working order. Reconditioning a timeworn technological item takes 8 hours, after which the item no longer has a chance of glitching when used by the technomancer and can be recharged normally by the technomancer but no one else. Keeping the item working requires 1 hour of maintenance each day (this can overlap with the time needed to prepare spells), or the item reverts to a normal piece of timeworn technology and must be reconditioned again. At 4th level and every 3 levels thereafter, a technomancer can keep an additional item in good working order, without increasing his daily maintenance time.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Technomancer ~ Recondition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Technomancer Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Through constant maintenance, a technomancer can keep a single piece of still-functioning timeworn technology in good working order. Reconditioning a timeworn technological item takes 8 hours, after which the item no longer has a chance of glitching when used by the technomancer and can be recharged normally by the technomancer but no one else. Keeping the item working requires 1 hour of maintenance each day (this can overlap with the time needed to prepare spells), or the item reverts to a normal piece of timeworn technology and must be reconditioned again. At 4th level and every 3 levels thereafter, a technomancer can keep an additional item in good working order, without increasing his daily maintenance time."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_class.lst",
+    "sha256": "414daeeeee839581a275cc8a1a3a68e0f2230dfc3a7bcc1273bba1f97ba844a2",
+    "line": 68,
+    "record_key": "Technomancer ~ Recondition"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -180,8 +180,8 @@ fn the_gap_rows_are_exactly_the_joined_catalog_minus_the_hand_authored_one() {
     // display-plumbing twins (PCGen's own duplicate-for-PDF-export rows,
     // never independently selectable): 358 -> 199.
     assert_eq!(
-        added, 699,
-        "the gap lane is 699 rows: 695 + 4 from adventurers_armory; 695 = 649 + 46 from the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `gen_feat_gap_tables` stdout); 649 = 540 as of `a50b7da04` (83 from the \
+        added, 709,
+        "the gap lane is 709 rows: 699 + 10 from technology_guide; 699 = 695 + 4 from adventurers_armory; 695 = 649 + 46 from the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `gen_feat_gap_tables` stdout); 649 = 540 as of `a50b7da04` (83 from the \
  original 7-book lane + 242 from the five books \
  added (horror_adventures 61 + inner_sea_races 50 \
          + occult_adventures 68 + inner_sea_world_guide 31 + monster_codex \

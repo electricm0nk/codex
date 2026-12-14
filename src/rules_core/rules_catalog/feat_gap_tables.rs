@@ -34,6 +34,7 @@ pub fn feat_gap_rows_for(rule_set: RuleSetId) -> &'static [FeatCatalogRecord] {
         RuleSetId::AdventurersArmory2 => &*ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS,
         RuleSetId::MeleeTacticsToolbox => &*MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS,
         RuleSetId::AdventurersArmory => &*ADVENTURERS_ARMORY_FEAT_GAP_ROWS,
+        RuleSetId::TechnologyGuide => &*TECHNOLOGY_GUIDE_FEAT_GAP_ROWS,
         _ => &[],
     }
 }
@@ -108,3 +109,5 @@ pub static MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS: crate::rules_core::rules_catalog
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS");
 pub static ADVENTURERS_ARMORY_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ADVENTURERS_ARMORY_FEAT_GAP_ROWS");
+pub static TECHNOLOGY_GUIDE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/TECHNOLOGY_GUIDE_FEAT_GAP_ROWS");

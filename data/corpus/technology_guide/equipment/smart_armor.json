@@ -1,0 +1,123 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 16500.0,
+    "description": "While inactive, smart armor resembles a breastplate of adamantine scales. When activated as an immediate action, smart armor expands to cover the wearer's legs and limbs, and a built-in magnetic generator hardens the armor into a rigid, plate-like form. When in this form, it uses the statistics of smart armor (expanded form). It can be collapsed back to breastplate form with a move action, and automatically retracts when it loses power.",
+    "key": "Smart Armor",
+    "name": "Smart Armor",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "8-SmartArmorAC",
+          "TYPE=Armor"
+        ]
+      },
+      {
+        "qualifiers": [
+          "VAR",
+          "ArmorCheckPenalty",
+          "5"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQMARMOR",
+          "ACCHECK",
+          "3",
+          "PREVARGTEQ:SmartArmorDeactivated,1"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQMARMOR",
+          "MAXDEX",
+          "3",
+          "PREVARGTEQ:SmartArmorDeactivated,1"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Smart Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Heavy.Technological.ArmorProfHeavy"
+      },
+      {
+        "key": "COST",
+        "value": "16500"
+      },
+      {
+        "key": "WT",
+        "value": "20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmartArmorAC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmartArmorDeactivated|0"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-5"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "35"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Equipment ~ Smart Armor"
+      },
+      {
+        "key": "DR",
+        "value": "2/-"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Capacity|60"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Usage|1 charge/10 minutes"
+      },
+      {
+        "key": "SPROP",
+        "value": "While inactive, smart armor resembles a breastplate of adamantine scales. When activated as an immediate action, smart armor expands to cover the wearer's legs and limbs, and a built-in magnetic generator hardens the armor into a rigid, plate-like form. When in this form, it uses the statistics of smart armor (expanded form). It can be collapsed back to breastplate form with a move action, and automatically retracts when it loses power."
+      }
+    ],
+    "weight_lbs": 20.0
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 71,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equip.lst",
+    "record_key": "Smart Armor",
+    "sha256": "35116313758e99884225a61c845e333d10e82abe2a902ee2d43acdd8ccaabc26"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

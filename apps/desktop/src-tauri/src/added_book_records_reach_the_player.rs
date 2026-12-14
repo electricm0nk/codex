@@ -1,13 +1,16 @@
 //! A record of each kind of an added book reaches the catalog the player reads, with its name and
 //! description, and a worn armour of the book reaches the Armor Class.
 //!
-//! The book here is Adventurer's Armory (equipment and feats only). The `.pcg` is our own
-//! (`crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg`), kept outside the comparison's
-//! test set: one Fighter wearing Field Plate. It goes through the converter the sidecar runs and
-//! the app's own `import_pcg_json`, so what is asserted is what a player's import writes.
+//! The books here are Adventurer's Armory (equipment and feats only) and Technology Guide
+//! (equipment, feats, spells, one prestige class and class features). The `.pcg` files are our own
+//! (`crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg`,
+//! `pcg_added_book_powered_armour.pcg`), kept outside the comparison's test set: one Fighter each,
+//! wearing Field Plate or an HEV Suit. They go through the converter the sidecar runs and the app's
+//! own `import_pcg_json`, so what is asserted is what a player's import writes.
 //!
-//! **Does not cover:** the print of the armour's bonus; the other records of the book; the book's
-//! abilities and traits (no catalog serves them by book).
+//! **Does not cover:** the print of the armour's bonus; the other records of the books; the books'
+//! abilities, traits, skills and templates (no catalog serves them by book); a class's own words
+//! (the class catalog serves its progression, and the class row of the source states no words).
 
 use std::path::{Path, PathBuf};
 
@@ -40,7 +43,58 @@ fn an_adventurers_armory_item_and_feat_are_served_with_their_words() {
 
 #[test]
 fn an_adventurers_armory_armour_worn_reaches_the_armor_class() {
-    let pcg = repo_root().join("crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg");
+    assert_worn_armour_reaches_the_armor_class("pcg_added_book_armour.pcg", "AA", "Field Plate", 7);
+}
+
+#[test]
+fn a_technology_guide_item_feat_spell_class_and_class_feature_are_served() {
+    let equipment = crate::equipment_catalog::build_equipment_catalog();
+    let item = equipment
+        .entries
+        .iter()
+        .find(|entry| entry.book == "TG" && entry.name == "HEV Suit")
+        .expect("HEV Suit is served from the book");
+    let words = item.description.as_deref().unwrap_or_default();
+    assert!(words.contains("inhaled poisons"), "HEV Suit's own words: {words:?}");
+
+    let feats = crate::feat_catalog::build_feat_catalog();
+    let feat = feats
+        .entries
+        .iter()
+        .find(|entry| entry.source == "TechnologyGuide" && entry.name == "Technologist")
+        .expect("Technologist is served from the book");
+    let words = feat.description.as_deref().unwrap_or_default();
+    assert!(words.contains("technology"), "Technologist's own words: {words:?}");
+
+    let spells = crate::spell_catalog::build_spell_catalog();
+    let spell = spells
+        .entries
+        .iter()
+        .find(|entry| entry.book == "TG" && entry.key == "Detect Radiation")
+        .expect("Detect Radiation is served from the book");
+    let words = spell.description.as_deref().unwrap_or_default();
+    assert!(words.contains("radioactive"), "Detect Radiation's own words: {words:?}");
+
+    let classes = crate::class_catalog::build_class_catalog();
+    let levels: Vec<u8> =
+        classes.entries.iter().filter(|entry| entry.class_id == "Technomancer").map(|entry| entry.level).collect();
+    assert_eq!(levels, (1..=10).collect::<Vec<u8>>(), "Technomancer's ten levels are served");
+
+    let feature = crate::class_feature_descriptions::list_class_feature_descriptions()
+        .into_iter()
+        .find(|row| row.book == "technology_guide" && row.key == "Technomancer ~ Recondition")
+        .expect("Recondition is served from the book");
+    assert!(feature.description.contains("timeworn"), "Recondition's own words: {:?}", feature.description);
+}
+
+#[test]
+fn a_technology_guide_armour_worn_reaches_the_armor_class() {
+    // HEV Suit's record: BONUS:COMBAT|AC|4|TYPE=Armor.
+    assert_worn_armour_reaches_the_armor_class("pcg_added_book_powered_armour.pcg", "TG", "HEV Suit", 4);
+}
+
+fn assert_worn_armour_reaches_the_armor_class(fixture: &str, book: &str, name: &str, bonus: i16) {
+    let pcg = repo_root().join("crates/codex-ingest/tests/fixtures").join(fixture);
     let unique = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
     let scratch = std::env::temp_dir().join(format!("codex-added-book-{}-{unique}", std::process::id()));
     std::fs::create_dir_all(&scratch).unwrap();
@@ -51,8 +105,8 @@ fn an_adventurers_armory_armour_worn_reaches_the_armor_class() {
     assert!(custom.is_empty(), "no line becomes a Create item: {custom:?}");
     let key = codex::rules_core::equipment_resolver::equipment_catalog_rows()
         .iter()
-        .find(|row| row.book == "AA" && row.name == "Field Plate")
-        .expect("Field Plate: no catalog row of the book")
+        .find(|row| row.book == book && row.name == name)
+        .unwrap_or_else(|| panic!("{name}: no catalog row of the book"))
         .key;
     let worn = wire
         .character_input
@@ -60,15 +114,14 @@ fn an_adventurers_armory_armour_worn_reaches_the_armor_class() {
         .equipment_selections
         .iter()
         .any(|selection| selection.item_id == key && selection.active_state == "EquippedActive");
-    assert!(worn, "Field Plate ({key}) is worn");
+    assert!(worn, "{name} ({key}) is worn");
 
     let root = scratch.join("characters").join("added-book");
     let response = import_pcg_json(&std::fs::read_to_string(&out).unwrap(), &root, "added-book", "2026-12-13T00:00:00Z", "0.0.0-test").expect("the import runs");
     assert!(matches!(response.outcome, CreateCharacterResponse::Saved { .. }), "{:?}", response.outcome);
 
-    // Field Plate's record: BONUS:COMBAT|AC|7|TYPE=Armor.
     let loaded = load_saved_character_at_root(&root).unwrap();
     let armor = loaded.explanations.iter().find(|row| row.id == "defense.armor_class.armor").map(|row| row.value);
-    assert_eq!(armor, Some(7), "the AC's armour part is Field Plate's bonus");
+    assert_eq!(armor, Some(bonus), "the AC's armour part is {name}'s bonus");
     let _ = std::fs::remove_dir_all(&scratch);
 }

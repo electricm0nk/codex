@@ -805,6 +805,7 @@ rules_tables_registry! {
         "equipment_gap_tables/ADVENTURERS_ARMORY_2_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ADVENTURERS_ARMORY_2_GAP_ROWS);
         "equipment_gap_tables/ADVENTURERS_ARMORY_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ADVENTURERS_ARMORY_GAP_ROWS);
         "equipment_gap_tables/MELEE_TACTICS_TOOLBOX_GAP_ROWS" => of_table(&cat::equipment_gap_tables::MELEE_TACTICS_TOOLBOX_GAP_ROWS);
+        "equipment_gap_tables/TECHNOLOGY_GUIDE_GAP_ROWS" => of_table(&cat::equipment_gap_tables::TECHNOLOGY_GUIDE_GAP_ROWS);
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_RULEBOOK_FEAT_GAP_ROWS);
         "feat_gap_tables/CORE_ESSENTIALS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_ESSENTIALS_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS);
@@ -824,6 +825,7 @@ rules_tables_registry! {
         "feat_gap_tables/INNER_SEA_TAVERNS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_TAVERNS_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS);
         "feat_gap_tables/MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS);
+        "feat_gap_tables/TECHNOLOGY_GUIDE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::TECHNOLOGY_GUIDE_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVENTURERS_ARMORY_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVENTURERS_ARMORY_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_COMBAT_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_COMBAT_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_GODS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_GODS_FEAT_GAP_ROWS);
@@ -842,6 +844,7 @@ rules_tables_registry! {
         "inner_sea_faiths/spell_list/SPELL_LIST" => of_table(&cat::inner_sea_faiths::spell_list::SPELL_LIST);
         "adventurers_armory_2/spell_list/SPELL_LIST" => of_table(&cat::adventurers_armory_2::spell_list::SPELL_LIST);
         "melee_tactics_toolbox/spell_list/SPELL_LIST" => of_table(&cat::melee_tactics_toolbox::spell_list::SPELL_LIST);
+        "technology_guide/spell_list/SPELL_LIST" => of_table(&cat::technology_guide::spell_list::SPELL_LIST);
         "acg/bloodrager_spell_list/BLOODRAGER_SPELL_LIST" => of_table(&cat::acg::bloodrager_spell_list::BLOODRAGER_SPELL_LIST);
         "acg/shaman_spell_list/SHAMAN_SPELL_LIST" => of_table(&cat::acg::shaman_spell_list::SHAMAN_SPELL_LIST);
         "acg/shaman_spell_list/SHAMAN_SPELLS_NOT_INGESTED" => of_table(&cat::acg::shaman_spell_list::SHAMAN_SPELLS_NOT_INGESTED);

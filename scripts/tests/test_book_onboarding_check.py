@@ -169,6 +169,13 @@ class CheckerTest(unittest.TestCase):
         self.assertIn("race_corpus_books", err)
 
 
+class AnchorLengthTest(unittest.TestCase):
+    def test_a_list_whose_length_moved_is_still_read(self):
+        place = next(p for p in C.PLACES if p.id == "class_family_books")
+        text = 'const CLASS_FAMILY_BOOKS: [&str; 18] = [\n    "newbook",\n];\n'
+        self.assertIn('"newbook"', C._block(text, place))
+
+
 class RealTreeTest(unittest.TestCase):
     def test_every_place_file_and_anchor_resolves_in_the_tree(self):
         for p in C.PLACES:

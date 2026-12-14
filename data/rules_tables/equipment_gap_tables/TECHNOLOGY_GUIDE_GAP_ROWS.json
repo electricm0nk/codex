@@ -1,0 +1,2843 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/TECHNOLOGY_GUIDE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "TG",
+      "key": "Arc Pistol",
+      "name": "Arc Pistol",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 2.0,
+      "description": "+2 circumstance bonus on attack rolls against targets that are metal or are wearing medium or heavy metal armor.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Arc Rifle",
+      "name": "Arc Rifle",
+      "category": "General",
+      "cost_gp": 20000.0,
+      "weight_lbs": 6.0,
+      "description": "+2 circumstance bonus on attack rolls against targets that are metal or are wearing medium or heavy metal armor.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Atom Gun",
+      "name": "Atom Gun",
+      "category": "General",
+      "cost_gp": 144000.0,
+      "weight_lbs": 24.0,
+      "description": "usable 3/day, deals 1d6 damage to user.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Autograpnel",
+      "name": "Autograpnel",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": 10.0,
+      "description": "300 ft max cord length, effective str of 22.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chainsaw",
+      "name": "Chainsaw",
+      "category": "General",
+      "cost_gp": 2700.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Dart Gun",
+      "name": "Dart Gun",
+      "category": "General",
+      "cost_gp": 3000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Death Ray",
+      "name": "Death Ray",
+      "category": "General",
+      "cost_gp": 140000.0,
+      "weight_lbs": 1.0,
+      "description": "Up to 10 charges, DC 10 + twice number of charges, or take 100 points of damage, save is 6d6.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "EMP Pistol",
+      "name": "EMP Pistol",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": 2.0,
+      "description": "Cannot harm living, deals half damage to androids and creatures with cybernetic implants.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "EMP Rifle",
+      "name": "EMP Rifle",
+      "category": "General",
+      "cost_gp": 24000.0,
+      "weight_lbs": 6.0,
+      "description": "Cannot harm living, deals half damage to androids and creatures with cybernetic implants.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Flare Gun",
+      "name": "Flare Gun",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Gravity Pistol",
+      "name": "Gravity Pistol",
+      "category": "General",
+      "cost_gp": 95000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Gravity Rifle",
+      "name": "Gravity Rifle",
+      "category": "General",
+      "cost_gp": 165000.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Grenade Launcher",
+      "name": "Grenade Launcher",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Id Rifle",
+      "name": "Id Rifle",
+      "category": "General",
+      "cost_gp": 50000.0,
+      "weight_lbs": 5.0,
+      "description": "take 1d4 Intelligence damage, DC 16 Fort to resist and end effect each round for 6 rounds; also may issue Suggestion to creatures that take intelligence damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Laser Pistol",
+      "name": "Laser Pistol",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 2.0,
+      "description": "A laser attack can pass through force fields and force effects, such as a wall of force, to strike a foe beyond without damaging that field. Objects like glass or other transparent barriers do not provide cover from lasers - but unlike force barriers, a transparent physical barrier still takes damage from a laser passing through it. Invisible creatures are immune to damage caused by a laser weapon. Fog, smoke, and other clouds provide cover in addition to concealment from laser attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Laser Rifle",
+      "name": "Laser Rifle",
+      "category": "General",
+      "cost_gp": 20000.0,
+      "weight_lbs": 6.0,
+      "description": "A laser attack can pass through force fields and force effects, such as a wall of force, to strike a foe beyond without damaging that field. Objects like glass or other transparent barriers do not provide cover from lasers - but unlike force barriers, a transparent physical barrier still takes damage from a laser passing through it. Invisible creatures are immune to damage caused by a laser weapon. Fog, smoke, and other clouds provide cover in addition to concealment from laser attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Laser Torch",
+      "name": "Laser Torch",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 4.0,
+      "description": "Invisible objects and creatures can't be harmed by a laser torch.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Mindrender",
+      "name": "Mindrender",
+      "category": "General",
+      "cost_gp": 56000.0,
+      "weight_lbs": 2.0,
+      "description": "DC 1 7 Fortitude save or it takes 1 negative level and is staggered for 1 round as the nanites flood the victim's brain and suppress long term memories. If the victim succeeds, he's instead sickened for 1d4 rounds and is immune to further attacks from a mindrender for 1 hour.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Monowhip",
+      "name": "Monowhip",
+      "category": "General",
+      "cost_gp": 70000.0,
+      "weight_lbs": 1.0,
+      "description": "Ignore hardness like adamantine",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nuclear Resonator",
+      "name": "Nuclear Resonator",
+      "category": "General",
+      "cost_gp": 90000.0,
+      "weight_lbs": 11.0,
+      "description": "max range is 80. The wielder make one attack roll when firing a nuclear resonator, then resolves that roll against the Armor Class of every creature in an 80 foot line from his position. The resonator's beam tunes itself to the precise molecular structure of the first creature in the line he hits, dealing 9d6 points of sonic damage to that target. Any other targets of the same creature type in the line which are subsequently struck take 5d6 points of sonic damage, while creatures of different types than the initial target take 3d6 points of sonic damage. If the attack roll is a critical threat, choose one target hit by the attack to resolve the critical confirmation against. A creature that's critically hit by a nuclear resonator must succeed at a DC 18 Fortitude saving throw to resist being stunned for 1 round and deafened for 1d6 rounds. A creature slain by a nuclear resonator is completely disintegrated (any gear carried remains unaffected).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Null Blade",
+      "name": "Null Blade",
+      "category": "General",
+      "cost_gp": 58835.0,
+      "weight_lbs": 4.0,
+      "description": "+1 construct-bane bastard sword; using it in this capacity does not consume any charges. The blade's strange alloy penetrates hardness as if it were made of adamantine. The blade can be activated as a swift action. While it's active, a shimmering field of green energy wraps around the blade, disrupting magic and technology a like, and the weapon's enhancement bonus increases to +2.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Plasmathrower",
+      "name": "Plasmathrower",
+      "category": "General",
+      "cost_gp": 30000.0,
+      "weight_lbs": 15.0,
+      "description": "When used on the slow firing setting, the weapon fires a scattering shot with no range increment; on the automatic setting, it fires individual bursts of plasma that can reach up to 3 range increments. Half the damage dealt by a plasmathrower is fire damage and the other half is electricity damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Rail Gun",
+      "name": "Rail Gun",
+      "category": "General",
+      "cost_gp": 30000.0,
+      "weight_lbs": 14.0,
+      "description": "Shots fired from a rail gun bypass an object's first 10 points of hardness, and can completely penetrate targets without hardness. When making an attack with a rail gun, make a single attack roll and compare that result to the ACs of all creatures in a line extending out to the weapon's maximum range. This weapon damages all targets with an AC equal to or lower than the attack roll. However, if the attack's damage fails to penetrate any target's hardness or damage reduction, this shot is blocked and cannot damage targets that are farther away.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Rocket Launcher",
+      "name": "Rocket Launcher",
+      "category": "General",
+      "cost_gp": 10800.0,
+      "weight_lbs": 10.0,
+      "description": "When a rocket strikes its target, it explodes in a 30-foot-radius burst that deals fire and bludgeoning damage to all creatures within that area of effect-a successful DC 15 Reflex save halves the damage for all but the target. [6d6 bludgeoning, 6d6 fire]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Sonic Pistol",
+      "name": "Sonic Pistol",
+      "category": "General",
+      "cost_gp": 13000.0,
+      "weight_lbs": 2.0,
+      "description": "A creature critically hit by a sonic pistol must succeed at a DC 15 Fortitude save to resist being permanently deafened.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Sonic Rifle",
+      "name": "Sonic Rifle",
+      "category": "General",
+      "cost_gp": 26000.0,
+      "weight_lbs": 6.0,
+      "description": "A creature critically hit by a sonic pistol must succeed at a DC 15 Fortitude save to resist being permanently deafened.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Stun Baton",
+      "name": "Stun Baton",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 2.0,
+      "description": "[1d8 electricity, 1d6 bludgeoning] All bludgeoning damage dealt by an active stun baton is nonlethal, while the electrical charge can be either nonlethal or lethal. By activating a control in the handle as a swift action, the wielder can switch the attack between a nonlethal jolt and a lethal shock. On a confirmed critical hit, a target must succeed at a Fortitude saving throw (DC = 10 + the damage dealt by the critical hit) or be staggered for 1 round. When it's not activated, a stun baton functions as a sap. A character who is proficient with saps is proficient with a stun baton .",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Stun Gun",
+      "name": "Stun Gun",
+      "category": "General",
+      "cost_gp": 3000.0,
+      "weight_lbs": 3.0,
+      "description": "A hit by a stun gun deals nonlethal damage-on a critical hit, the gun can attempt a free trip combat maneuver check against the target (CMB = user's base attack bonus + 1 0); this attempt doesn't provoke attacks of opportunity.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Vortex Gun",
+      "name": "Vortex Gun",
+      "category": "General",
+      "cost_gp": 182000.0,
+      "weight_lbs": 15.0,
+      "description": "1 00-foot-long cone-shaped vortex of devastating energy; A living creature damaged by a vortex gun must succeed at a DC 18 Fortitude saving throw to avoid being nauseated for 1 round. A critical hit also allows the user of the gun to attempt a trip combat maneuver check against the target (CMB = user's base attack bonus + 15); this attempt doesn't provoke attacks of opportunity. Flying creatures struck by a vortex gun are affected as if they were struck by hurricane force winds. A creature protected by a force field takes no damage from a vortex gun but must succeed at a DC 1 8 Reflex save or the shot automatically depletes all of the force field's remaining hit points.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "X-Laser",
+      "name": "X-Laser",
+      "category": "General",
+      "cost_gp": 40000.0,
+      "weight_lbs": 10.0,
+      "description": "The beam is stopped if it can not penetrate the hardness, fire resistance, or fire immunity of a barrier or creature. When making an attack with an x-laser, make a single attack roll and compare that result to the ACs of all creatures in a line extending out to the weapon's maximum range. This weapon damages all targets with an AC equal to or lower than the attack roll.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Zero Pistol",
+      "name": "Zero Pistol",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 2.0,
+      "description": "Any creature critically hit by a zero pistol ray must succeed at a DC 15 Fortitude saving throw or become staggered by the cold for 1 round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Zero Rifle",
+      "name": "Zero Rifle",
+      "category": "General",
+      "cost_gp": 20000.0,
+      "weight_lbs": 6.0,
+      "description": "Any creature critically hit by a zero pistol ray must succeed at a DC 15 Fortitude saving throw or become staggered by the cold for 1 round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chameleon Suit",
+      "name": "Chameleon Suit",
+      "category": "General",
+      "cost_gp": 15000.0,
+      "weight_lbs": 5.0,
+      "description": "+10 competence bonus on Stealth checks and can hide in plain sight (as a ranger in his favored terrain).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Deep Diving Suit",
+      "name": "Deep Diving Suit",
+      "category": "General",
+      "cost_gp": 26000.0,
+      "weight_lbs": 20.0,
+      "description": "wearer is immune to inhaled toxins and can breathe underwater with ease-the suit does not al low breathing in a vacuum. Can activate webbing, long fins, and flippers, which the wearer can extend (and deactivate) as a move action. While in this mode, the wearer of the suit gains a swim speed of 20 feet and a +8 bonus on Swi m checks, but the armor check penalty of the suit doubles to -4 and its land speed reduces to 20 feet (or 15 feet for slower characters, as appropriate). Swim checks are never penalized by a diving suit's armor check penalty.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Gravity Suit",
+      "name": "Gravity Suit",
+      "category": "General",
+      "cost_gp": 40000.0,
+      "weight_lbs": 5.0,
+      "description": "+5 Force Armor bonus to AC when activated. This bonus is doubled when it applies to the wearer's CMD score against bull rush, overrun, and trip attempts, and slows any fall as if the wearer were under the effect of a feather fall spell. At the cost of 1 additional charge per minute, the wearer of a gravity suit can fly at a speed of 60 ft. (average). Activating this ability is a standard action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hard Light Shield",
+      "name": "Hard Light Shield",
+      "category": "General",
+      "cost_gp": 6400.0,
+      "weight_lbs": 1.0,
+      "description": "The shield bonus counts as a force effect and applies to the wielder's touch AC against beam and ray attacks (but not other touch attacks). As a transparent force effect, a hard light shield provides no bonus against lasers. A hard light shield can be used to deliver shield bash attacks like a heavy shield. When turned off, a hard light shield provides no AC bonus and imposes no spell failure chance. Activating or deactivating a hard light shield is a move action. This item occupies the wea rer's wrist slot.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Heavy Weapon Harness",
+      "name": "Heavy Weapon Harness",
+      "category": "General",
+      "cost_gp": 9000.0,
+      "weight_lbs": 10.0,
+      "description": "allowing the user to wield heavy weapons as if they were regular firearms, using the Exotic Weapon (firearms) feat for proficiency rather than Exotic Weapon (heavy weaponry). A character with Exotic Weapon (heavy weaponry) who wears an H-belt finds the use of heavy weapons even easier, and gains a + 1 circumstance bonus on all attack rolls made with harnessed heavy weapons.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "HEV Suit",
+      "name": "HEV Suit",
+      "category": "General",
+      "cost_gp": 61000.0,
+      "weight_lbs": 20.0,
+      "description": "While powered, the suit provides immunity to inhaled poisons and diseases, and provides resistance 10 against all forms of energy except for sonic damage. An HEV suit completely protects against low radiation, and reduces the effects of medium radiation to low radiation, but it offers no protection against high or severe radiation. The suit's selfrepairing polymer resin fabric automatically seals secondary punctures or tears created by physical attacks to the wearer and damage dealt specifically against the suit. It repairs damage at the rate of 2d6 points of damage per charge consumed. While repairing damage in this manner, the suit's other protective functions listed above are any taken offline. An HEV suit has hardness 2 and 30 hit points.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Inssuit",
+      "name": "Inssuit",
+      "category": "General",
+      "cost_gp": 19250.0,
+      "weight_lbs": 10.0,
+      "description": "The wearer applies the armor's AC bonus (including enhancement bonus, if any) against touch and ranged touch attacks that deal energy damage. In addition, the inssuit provides resist energy 5 against cold, acid, and electricity.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nanite Ablative Armor",
+      "name": "Nanite Ablative Armor",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 35.0,
+      "description": "An active suit of nanite ablative armor grants its armor bonus (including any enhancement bonuses) to the wearer's touch AC against nanites. The wearer gains a +4 resistance bonus on saving throws made against nanite-related effects delivered through means other than touch attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Panic Suit",
+      "name": "Panic Suit",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 2.0,
+      "description": "When activated, it envelops the creature holding it in a full-body protective suit. While activated, it provides immunity to low radiation and resistance 5 against all forms of energy except sonic damage. Its air filters grant a +4 bonus on saving throws against inhaled poisons and diseases. A panic suit is a single-use item. When its charges run out or its wearer deactivates it, it falls apart into useless fragments.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Scatterlight Suit",
+      "name": "Scatterlight Suit",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 5.0,
+      "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Scatterlight Suit (Brown)",
+      "name": "Scatterlight Suit (Brown)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 5.0,
+      "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Scatterlight Suit (Black)",
+      "name": "Scatterlight Suit (Black)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 5.0,
+      "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Scatterlight Suit (White)",
+      "name": "Scatterlight Suit (White)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 5.0,
+      "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Scatterlight Suit (Gray)",
+      "name": "Scatterlight Suit (Gray)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 5.0,
+      "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Scatterlight Suit (Green)",
+      "name": "Scatterlight Suit (Green)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 5.0,
+      "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Scatterlight Suit (Red)",
+      "name": "Scatterlight Suit (Red)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 5.0,
+      "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Scatterlight Suit (Blue)",
+      "name": "Scatterlight Suit (Blue)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 5.0,
+      "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Scatterlight Suit (Orange)",
+      "name": "Scatterlight Suit (Orange)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 5.0,
+      "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Scatterlight Suit (Prismatic)",
+      "name": "Scatterlight Suit (Prismatic)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 5.0,
+      "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Scatterlight Suit.FORGET",
+      "name": "Scatterlight Suit.FORGET",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Smart Armor",
+      "name": "Smart Armor",
+      "category": "General",
+      "cost_gp": 16500.0,
+      "weight_lbs": 20.0,
+      "description": "While inactive, smart armor resembles a breastplate of adamantine scales. When activated as an immediate action, smart armor expands to cover the wearer's legs and limbs, and a built-in magnetic generator hardens the armor into a rigid, plate-like form. When in this form, it uses the statistics of smart armor (expanded form). It can be collapsed back to breastplate form with a move action, and automatically retracts when it loses power.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Spacesuit",
+      "name": "Spacesuit",
+      "category": "General",
+      "cost_gp": 90000.0,
+      "weight_lbs": 35.0,
+      "description": "A spacesuit is nearly identical in function to an HEV suit (see page 31), except that as long as the spacesuit is charged, it provides a bit more armor protection as well as complete protection from all radiation and exposure to vacuum. A spacesuit repairs damage to itself at the rate of 4d6 points of damage per charge consumed. It has hardness 6 and 60 hit points. A space suit is fitted with numerous small booster jets that grant the wearer a fly speed of 20 ft. (poor) in areas of zero gravity while the spacesuit is charged. The boosters impart no benefit in areas of high, low, or normal gravity.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Baseline",
+      "name": "Baseline",
+      "category": "General",
+      "cost_gp": 2250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cardioamp",
+      "name": "Cardioamp",
+      "category": "General",
+      "cost_gp": 4550.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cureall",
+      "name": "Cureall",
+      "category": "General",
+      "cost_gp": 1400.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hemochem (Grade I)",
+      "name": "Hemochem (Grade I)",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hemochem (Grade II)",
+      "name": "Hemochem (Grade II)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hemochem (Grade III)",
+      "name": "Hemochem (Grade III)",
+      "category": "General",
+      "cost_gp": 750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hemochem (Grade IV)",
+      "name": "Hemochem (Grade IV)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hemochem (Grade V)",
+      "name": "Hemochem (Grade V)",
+      "category": "General",
+      "cost_gp": 1250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hype",
+      "name": "Hype",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Torpinal",
+      "name": "Torpinal",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Vive",
+      "name": "Vive",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Zortaphen",
+      "name": "Zortaphen",
+      "category": "General",
+      "cost_gp": 2250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Biofilter",
+      "name": "Biofilter",
+      "category": "General",
+      "cost_gp": 16000.0,
+      "weight_lbs": null,
+      "description": "+4 competence bonus on saving throws against disease and poison. In addition, when the user attempts such a saving throw, she rolls twice and takes the higher result.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cranial Bomb",
+      "name": "Cranial Bomb",
+      "category": "General",
+      "cost_gp": 4500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cyberart",
+      "name": "Cyberart",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cyberfiber Muscles (Mark I)",
+      "name": "Cyberfiber Muscles (Mark I)",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cyberfiber Muscles (Mark II)",
+      "name": "Cyberfiber Muscles (Mark II)",
+      "category": "General",
+      "cost_gp": 32000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cyberfiber Muscles (Mark III)",
+      "name": "Cyberfiber Muscles (Mark III)",
+      "category": "General",
+      "cost_gp": 72000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cybernetic Arm",
+      "name": "Cybernetic Arm",
+      "category": "General",
+      "cost_gp": 4750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cybernetic Ears",
+      "name": "Cybernetic Ears",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cybernetic Eyes",
+      "name": "Cybernetic Eyes",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cybernetic Legs",
+      "name": "Cybernetic Legs",
+      "category": "General",
+      "cost_gp": 8500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Dermal Plating (Mark I)",
+      "name": "Dermal Plating (Mark I)",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Dermal Plating (Mark II)",
+      "name": "Dermal Plating (Mark II)",
+      "category": "General",
+      "cost_gp": 16000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Dermal Plating (Mark III)",
+      "name": "Dermal Plating (Mark III)",
+      "category": "General",
+      "cost_gp": 36000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Dermal Plating (Mark IV)",
+      "name": "Dermal Plating (Mark IV)",
+      "category": "General",
+      "cost_gp": 64000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Dermal Plating (Mark V)",
+      "name": "Dermal Plating (Mark V)",
+      "category": "General",
+      "cost_gp": 100000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Frenzychip",
+      "name": "Frenzychip",
+      "category": "General",
+      "cost_gp": 36400.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Implanted Weaponry",
+      "name": "Implanted Weaponry",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Skillslot",
+      "name": "Skillslot",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Thoracic Nanite Chamber (Mark I)",
+      "name": "Thoracic Nanite Chamber (Mark I)",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Thoracic Nanite Chamber (Mark II)",
+      "name": "Thoracic Nanite Chamber (Mark II)",
+      "category": "General",
+      "cost_gp": 32000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Thoracic Nanite Chamber (Mark III)",
+      "name": "Thoracic Nanite Chamber (Mark III)",
+      "category": "General",
+      "cost_gp": 72000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Wirejack Tendons (Mark I)",
+      "name": "Wirejack Tendons (Mark I)",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Wirejack Tendons (Mark II)",
+      "name": "Wirejack Tendons (Mark II)",
+      "category": "General",
+      "cost_gp": 32000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Wirejack Tendons (Mark III)",
+      "name": "Wirejack Tendons (Mark III)",
+      "category": "General",
+      "cost_gp": 72000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Access Card (Brown)",
+      "name": "Access Card (Brown)",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Access Card (Black)",
+      "name": "Access Card (Black)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Access Card (White)",
+      "name": "Access Card (White)",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Access Card (Gray)",
+      "name": "Access Card (Gray)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Access Card (Green)",
+      "name": "Access Card (Green)",
+      "category": "General",
+      "cost_gp": 160.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Access Card (Red)",
+      "name": "Access Card (Red)",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Access Card (Blue)",
+      "name": "Access Card (Blue)",
+      "category": "General",
+      "cost_gp": 360.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Access Card (Orange)",
+      "name": "Access Card (Orange)",
+      "category": "General",
+      "cost_gp": 490.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Access Card (Prismatic)",
+      "name": "Access Card (Prismatic)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Battery",
+      "name": "Battery",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Battery (Depleted)",
+      "name": "Battery (Depleted)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Camera",
+      "name": "Camera",
+      "category": "General",
+      "cost_gp": 3000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chemalyzer",
+      "name": "Chemalyzer",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chipfinder (Brown)",
+      "name": "Chipfinder (Brown)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chipfinder (Black)",
+      "name": "Chipfinder (Black)",
+      "category": "General",
+      "cost_gp": 3000.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chipfinder (White)",
+      "name": "Chipfinder (White)",
+      "category": "General",
+      "cost_gp": 7500.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chipfinder (Gray)",
+      "name": "Chipfinder (Gray)",
+      "category": "General",
+      "cost_gp": 14000.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chipfinder (Green)",
+      "name": "Chipfinder (Green)",
+      "category": "General",
+      "cost_gp": 22500.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chipfinder (Red)",
+      "name": "Chipfinder (Red)",
+      "category": "General",
+      "cost_gp": 33000.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chipfinder (Blue)",
+      "name": "Chipfinder (Blue)",
+      "category": "General",
+      "cost_gp": 45500.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chipfinder (Orange)",
+      "name": "Chipfinder (Orange)",
+      "category": "General",
+      "cost_gp": 60000.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Chipfinder (Prismatic)",
+      "name": "Chipfinder (Prismatic)",
+      "category": "General",
+      "cost_gp": 76500.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Clonepod",
+      "name": "Clonepod",
+      "category": "General",
+      "cost_gp": 60000.0,
+      "weight_lbs": 95.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Commset",
+      "name": "Commset",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cortex Gun (Mark I)",
+      "name": "Cortex Gun (Mark I)",
+      "category": "General",
+      "cost_gp": 30250.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cortex Gun (Mark II)",
+      "name": "Cortex Gun (Mark II)",
+      "category": "General",
+      "cost_gp": 60500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cortex Gun (Mark III)",
+      "name": "Cortex Gun (Mark III)",
+      "category": "General",
+      "cost_gp": 90750.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cortex Gun (Mark IV)",
+      "name": "Cortex Gun (Mark IV)",
+      "category": "General",
+      "cost_gp": 121000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cortex Gun (Mark V)",
+      "name": "Cortex Gun (Mark V)",
+      "category": "General",
+      "cost_gp": 151250.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Cylex",
+      "name": "Cylex",
+      "category": "General",
+      "cost_gp": 3600.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Detonator",
+      "name": "Detonator",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "E-Pick (Brown)",
+      "name": "E-Pick (Brown)",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "E-Pick (Black)",
+      "name": "E-Pick (Black)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "E-Pick (White)",
+      "name": "E-Pick (White)",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "E-Pick (Gray)",
+      "name": "E-Pick (Gray)",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "E-Pick (Green)",
+      "name": "E-Pick (Green)",
+      "category": "General",
+      "cost_gp": 1600.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "E-Pick (Red)",
+      "name": "E-Pick (Red)",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "E-Pick (Blue)",
+      "name": "E-Pick (Blue)",
+      "category": "General",
+      "cost_gp": 3600.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "E-Pick (Orange)",
+      "name": "E-Pick (Orange)",
+      "category": "General",
+      "cost_gp": 4900.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "E-Pick (Prismatic)",
+      "name": "E-Pick (Prismatic)",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Emergency Beacon",
+      "name": "Emergency Beacon",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Emergency Raft",
+      "name": "Emergency Raft",
+      "category": "General",
+      "cost_gp": 3600.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Emergency Shelter",
+      "name": "Emergency Shelter",
+      "category": "General",
+      "cost_gp": 18000.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Filter Mask",
+      "name": "Filter Mask",
+      "category": "General",
+      "cost_gp": 4500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Fire Extinguisher",
+      "name": "Fire Extinguisher",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 7.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Flashlight",
+      "name": "Flashlight",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Force Field (Brown)",
+      "name": "Force Field (Brown)",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Force Field (Black)",
+      "name": "Force Field (Black)",
+      "category": "General",
+      "cost_gp": 20000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Force Field (White)",
+      "name": "Force Field (White)",
+      "category": "General",
+      "cost_gp": 40000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Force Field (Gray)",
+      "name": "Force Field (Gray)",
+      "category": "General",
+      "cost_gp": 60000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Force Field (Green)",
+      "name": "Force Field (Green)",
+      "category": "General",
+      "cost_gp": 80000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Force Field (Red)",
+      "name": "Force Field (Red)",
+      "category": "General",
+      "cost_gp": 100000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Force Field (Blue)",
+      "name": "Force Field (Blue)",
+      "category": "General",
+      "cost_gp": 120000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Force Field (Orange)",
+      "name": "Force Field (Orange)",
+      "category": "General",
+      "cost_gp": 140000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Force Field (Prismatic)",
+      "name": "Force Field (Prismatic)",
+      "category": "General",
+      "cost_gp": 220000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Goo Tube",
+      "name": "Goo Tube",
+      "category": "General",
+      "cost_gp": 6.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Gravity Clip",
+      "name": "Gravity Clip",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Grenade",
+      "name": "Grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Arc grenade",
+      "name": "Arc grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Atom grenade",
+      "name": "Atom grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Bang grenade",
+      "name": "Bang grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Bio grenade",
+      "name": "Bio grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Concussion grenade",
+      "name": "Concussion grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "EMP grenade",
+      "name": "EMP grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Flash grenade",
+      "name": "Flash grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Flechette grenade",
+      "name": "Flechette grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Fragmentation grenade",
+      "name": "Fragmentation grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Gravity grenade",
+      "name": "Gravity grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Inferno grenade",
+      "name": "Inferno grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Plasma grenade",
+      "name": "Plasma grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Soft grenade",
+      "name": "Soft grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Sonic grenade",
+      "name": "Sonic grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Zero grenade",
+      "name": "Zero grenade",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Grippers",
+      "name": "Grippers",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hologram Generator (Brown)",
+      "name": "Hologram Generator (Brown)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hologram Generator (Black)",
+      "name": "Hologram Generator (Black)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hologram Generator (White)",
+      "name": "Hologram Generator (White)",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hologram Generator (Gray)",
+      "name": "Hologram Generator (Gray)",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hologram Generator (Green)",
+      "name": "Hologram Generator (Green)",
+      "category": "General",
+      "cost_gp": 30000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hologram Generator (Red)",
+      "name": "Hologram Generator (Red)",
+      "category": "General",
+      "cost_gp": 40000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hologram Generator (Blue)",
+      "name": "Hologram Generator (Blue)",
+      "category": "General",
+      "cost_gp": 50000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hologram Generator (Orange)",
+      "name": "Hologram Generator (Orange)",
+      "category": "General",
+      "cost_gp": 60000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Hologram Generator (Prismatic)",
+      "name": "Hologram Generator (Prismatic)",
+      "category": "General",
+      "cost_gp": 90000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Inertial Dampening Belt",
+      "name": "Inertial Dampening Belt",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Ion Tape",
+      "name": "Ion Tape",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Jetpack",
+      "name": "Jetpack",
+      "category": "General",
+      "cost_gp": 18000.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Laser Sight",
+      "name": "Laser Sight",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Lighter",
+      "name": "Lighter",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Lock Coder (Brown)",
+      "name": "Lock Coder (Brown)",
+      "category": "General",
+      "cost_gp": 600.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Lock Coder (Black)",
+      "name": "Lock Coder (Black)",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Lock Coder (White)",
+      "name": "Lock Coder (White)",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Lock Coder (Gray)",
+      "name": "Lock Coder (Gray)",
+      "category": "General",
+      "cost_gp": 18000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Lock Coder (Green)",
+      "name": "Lock Coder (Green)",
+      "category": "General",
+      "cost_gp": 32000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Lock Coder (Red)",
+      "name": "Lock Coder (Red)",
+      "category": "General",
+      "cost_gp": 50000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Lock Coder (Blue)",
+      "name": "Lock Coder (Blue)",
+      "category": "General",
+      "cost_gp": 72000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Lock Coder (Orange)",
+      "name": "Lock Coder (Orange)",
+      "category": "General",
+      "cost_gp": 98000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Lock Coder (Prismatic)",
+      "name": "Lock Coder (Prismatic)",
+      "category": "General",
+      "cost_gp": 200000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Magboots",
+      "name": "Magboots",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Medlance",
+      "name": "Medlance",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Motion Tracker",
+      "name": "Motion Tracker",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nanite Canister",
+      "name": "Nanite Canister",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nanite Hypogun (Brown)",
+      "name": "Nanite Hypogun (Brown)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nanite Hypogun (Black)",
+      "name": "Nanite Hypogun (Black)",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nanite Hypogun (White)",
+      "name": "Nanite Hypogun (White)",
+      "category": "General",
+      "cost_gp": 15000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nanite Hypogun (Gray)",
+      "name": "Nanite Hypogun (Gray)",
+      "category": "General",
+      "cost_gp": 28000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nanite Hypogun (Green)",
+      "name": "Nanite Hypogun (Green)",
+      "category": "General",
+      "cost_gp": 45000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nanite Hypogun (Red)",
+      "name": "Nanite Hypogun (Red)",
+      "category": "General",
+      "cost_gp": 66000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nanite Hypogun (Blue)",
+      "name": "Nanite Hypogun (Blue)",
+      "category": "General",
+      "cost_gp": 91000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nanite Hypogun (Orange)",
+      "name": "Nanite Hypogun (Orange)",
+      "category": "General",
+      "cost_gp": 125000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Nanite Hypogun (Prismatic)",
+      "name": "Nanite Hypogun (Prismatic)",
+      "category": "General",
+      "cost_gp": 178000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Neurocam",
+      "name": "Neurocam",
+      "category": "General",
+      "cost_gp": 36000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Power Cable",
+      "name": "Power Cable",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Power Receiver",
+      "name": "Power Receiver",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Quantum Box",
+      "name": "Quantum Box",
+      "category": "General",
+      "cost_gp": 40000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Radiation Detector",
+      "name": "Radiation Detector",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Robojack",
+      "name": "Robojack",
+      "category": "General",
+      "cost_gp": 30000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Signal Booster",
+      "name": "Signal Booster",
+      "category": "General",
+      "cost_gp": 9000.0,
+      "weight_lbs": 7.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Signal Jammer",
+      "name": "Signal Jammer",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Skillchip (Mark I)",
+      "name": "Skillchip (Mark I)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Skillchip (Mark II)",
+      "name": "Skillchip (Mark II)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Skillchip (Mark III)",
+      "name": "Skillchip (Mark III)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Skillchip (Mark IV)",
+      "name": "Skillchip (Mark IV)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Skillchip (Mark V)",
+      "name": "Skillchip (Mark V)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Tracker Chip",
+      "name": "Tracker Chip",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Trauma Pack",
+      "name": "Trauma Pack",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Trauma Pack Plus",
+      "name": "Trauma Pack Plus",
+      "category": "General",
+      "cost_gp": 11250.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Veemod (Brown)",
+      "name": "Veemod (Brown)",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": null,
+      "description": "Flash protection",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Veemod (Black)",
+      "name": "Veemod (Black)",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": null,
+      "description": "Magnification +2",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Veemod (White)",
+      "name": "Veemod (White)",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": null,
+      "description": "Magnification +5",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Veemod (Gray)",
+      "name": "Veemod (Gray)",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Low-Light Vision",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Veemod (Green)",
+      "name": "Veemod (Green)",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": null,
+      "description": "Magnigication +10",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Veemod (Red)",
+      "name": "Veemod (Red)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Darkvision",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Veemod (Blue)",
+      "name": "Veemod (Blue)",
+      "category": "General",
+      "cost_gp": 20000.0,
+      "weight_lbs": null,
+      "description": "All-around vision",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Veemod (Orange)",
+      "name": "Veemod (Orange)",
+      "category": "General",
+      "cost_gp": 30000.0,
+      "weight_lbs": null,
+      "description": "See in darkness",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Veemod (Prismatic)",
+      "name": "Veemod (Prismatic)",
+      "category": "General",
+      "cost_gp": 50000.0,
+      "weight_lbs": null,
+      "description": "X-ray vision",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Veemod Goggles",
+      "name": "Veemod Goggles",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Zipstick",
+      "name": "Zipstick",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Autodoc",
+      "name": "Autodoc",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1200.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Extinction Wave Device",
+      "name": "Extinction Wave Device",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1000.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Extinction Wave Device (Portable)",
+      "name": "Extinction Wave Device (Portable)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Powered Armor",
+      "name": "Powered Armor",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 50.0,
+      "description": "Powered armor protects against energy and the environment as if it were a spacesuit (see page 32). Powered armor has hardness 20 and 300 hit points. Powered armor is fitted with numerous small booster jets that grant the wearer a fly speed of 60 feet (with average maneuverability) in areas of no gravity and 20 feet (with poor maneuverability) in gravity. As a standard action, the wearer may activate the armor's self-repair system . The armor consumes a single charge and repairs 2d6 points of damage. Only 1 charge can be consumed per turn for this effect. In addition, the following technological wonders are integrated into a suit of powered armor-each of these devices drains power from the suit's charges as appropriate when they are activated and used. Camera (see page 40) in the helmet. Commset (see page 42) in the helmet. Fire extinguisher (see page 44) mounted on the left wrist. Flashlight (see page 45) mounted on the helmet. Gloves that can function as grippers (see page 47). Laser pistol (see page 2 5) mounted on the right forearm that leaves the hand free. Firing this laser pistol is always considered an off-hand attack, and the number of times it can be fired cannot be increased by feats like Improved Two Weapon Fighting. Magboots (see page 49). Three medlances (see page 49). Each medlance can be loaded with a single potion or pharmaceutical; activating an integrated med lance is an immediate action. Power receiver (see page 51). Prismatic force field (see page 45) located on hips; activating this force field is a swift action. Radiation detector (see page 51) on the right wrist. Custom veemods (see page 53) in the visor grant a +10 bonus on Perception checks, lowlight vision, darkvision up to 120 feet, and all-around vision.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Psychic Imprinter",
+      "name": "Psychic Imprinter",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Rebirthing Chamber",
+      "name": "Rebirthing Chamber",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1200.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Temporal Accelerator",
+      "name": "Temporal Accelerator",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Fission Reactor",
+      "name": "Fission Reactor",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Fusion Reactor",
+      "name": "Fusion Reactor",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Geothermal Generator",
+      "name": "Geothermal Generator",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Graviton Reactor",
+      "name": "Graviton Reactor",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Solar Generator",
+      "name": "Solar Generator",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Silverdisk",
+      "name": "Silverdisk",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Armor / Light",
+      "name": "Horacalcum",
+      "category": "Equipmods",
+      "cost_gp": 10000.0,
+      "weight_lbs": null,
+      "description": "25% more hp",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Armor / Medium",
+      "name": "Horacalcum",
+      "category": "Equipmods",
+      "cost_gp": 30000.0,
+      "weight_lbs": null,
+      "description": "25% more hp",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Armor / Heavy",
+      "name": "Horacalcum",
+      "category": "Equipmods",
+      "cost_gp": 60000.0,
+      "weight_lbs": null,
+      "description": "25% more hp",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Weapon",
+      "name": "Horacalcum",
+      "category": "Equipmods",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "25% more hp",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Inubrix ~ Ammunition",
+      "name": "Inubrix",
+      "category": "Equipmods",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": "-2 penalty on attack and damage rolls with critical of 20/x2, ignores armor and shield bonuses granted by iron or steel armor or shields.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Inubrix ~ Weapon",
+      "name": "Inubrix",
+      "category": "Equipmods",
+      "cost_gp": 5000.0,
+      "weight_lbs": null,
+      "description": "-2 penalty on attack and damage rolls with critical of 20/x2, ignores armor and shield bonuses granted by iron or steel armor or shields.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Armor / Light",
+      "name": "Noqual",
+      "category": "Equipmods",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": "30 hp/inch, hardness 15",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Armor / Medium",
+      "name": "Noqual",
+      "category": "Equipmods",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "30 hp/inch, hardness 15",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Armor / Heavy",
+      "name": "Noqual",
+      "category": "Equipmods",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "30 hp/inch, hardness 15",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Shield",
+      "name": "Noqual",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "30 hp/inch, hardness 15",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Weapon",
+      "name": "Noqual",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "+1 damage against constructs and undead created by feats or spells; 30 hp/inch, hardness 15",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Item",
+      "name": "Noqual",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "30 hp/inch, hardness 15",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Hot ~ Armor",
+      "name": "Siccatite (Hot)",
+      "category": "Equipmods",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "deals 1 point of fire damage per round to wearer and creatures grappling the wearer",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Hot ~ Weapon",
+      "name": "Siccatite (Hot)",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "deals 1 point of fire damage per round to wielder and on each hit",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Cold ~ Armor",
+      "name": "Siccatite (Cold)",
+      "category": "Equipmods",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "deals 1 point of cold damage per round to wearer and creatures grappling the wearer",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Cold ~ Weapon",
+      "name": "Siccatite (Cold)",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "deals 1 point of cold damage per round to wielder and on each hit",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 1",
+      "name": "Skillchip Skill",
+      "category": "Equipmods",
+      "cost_gp": 400.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 2",
+      "name": "Skillchip Skill",
+      "category": "Equipmods",
+      "cost_gp": 1600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 3",
+      "name": "Skillchip Skill",
+      "category": "Equipmods",
+      "cost_gp": 3600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 4",
+      "name": "Skillchip Skill",
+      "category": "Equipmods",
+      "cost_gp": 6400.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 5",
+      "name": "Skillchip Skill",
+      "category": "Equipmods",
+      "cost_gp": 10000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Special Quality ~ Timeworn ~ Item / Technological",
+      "name": "Timeworn",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "Special Quality ~ Laser Sight ~ Firearm",
+      "name": "Laser Sight",
+      "category": "Equipmods",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Capacity",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_ARMR_LT",
+      "name": "HORACALCUM_ARMR_LT",
+      "category": "Equipmods",
+      "cost_gp": 10000.0,
+      "weight_lbs": null,
+      "description": "25% more hp",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_ARMR_MED",
+      "name": "HORACALCUM_ARMR_MED",
+      "category": "Equipmods",
+      "cost_gp": 30000.0,
+      "weight_lbs": null,
+      "description": "25% more hp",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_ARMR_HVY",
+      "name": "HORACALCUM_ARMR_HVY",
+      "category": "Equipmods",
+      "cost_gp": 60000.0,
+      "weight_lbs": null,
+      "description": "25% more hp",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_WEAP",
+      "name": "HORACALCUM_WEAP",
+      "category": "Equipmods",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "25% more hp",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "INUBRIX_WEAP",
+      "name": "INUBRIX_WEAP",
+      "category": "Equipmods",
+      "cost_gp": 5000.0,
+      "weight_lbs": null,
+      "description": "-2 penalty on attack and damage rolls with critical of 20/x2, ignores armor and shield bonuses granted by iron or steel armor or shields.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_ARMR_LT",
+      "name": "NOQUAL_ARMR_LT",
+      "category": "Equipmods",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": "30 hp/inch, hardness 15",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_ARMR_MED",
+      "name": "NOQUAL_ARMR_MED",
+      "category": "Equipmods",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "30 hp/inch, hardness 15",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_ARMR_HVY",
+      "name": "NOQUAL_ARMR_HVY",
+      "category": "Equipmods",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "30 hp/inch, hardness 15",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_SHLD",
+      "name": "NOQUAL_SHLD",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "30 hp/inch, hardness 15",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_WEAP",
+      "name": "NOQUAL_WEAP",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "+1 damage against constructs and undead created by feats or spells; 30 hp/inch, hardness 15",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "SICC_HOT_ARMR",
+      "name": "SICC_HOT_ARMR",
+      "category": "Equipmods",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "deals 1 point of fire damage per round to wearer and creatures grappling the wearer",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "SICC_HOT_WEAP",
+      "name": "SICC_HOT_WEAP",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "deals 1 point of fire damage per round to wielder and on each hit",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "SICC_COLD_ARMR",
+      "name": "SICC_COLD_ARMR",
+      "category": "Equipmods",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "deals 1 point of cold damage per round to wearer and creatures grappling the wearer",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "SICC_COLD_WEAP",
+      "name": "SICC_COLD_WEAP",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "deals 1 point of cold damage per round to wielder and on each hit",
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_1",
+      "name": "SKILLCHIP_1",
+      "category": "Equipmods",
+      "cost_gp": 400.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_2",
+      "name": "SKILLCHIP_2",
+      "category": "Equipmods",
+      "cost_gp": 1600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_3",
+      "name": "SKILLCHIP_3",
+      "category": "Equipmods",
+      "cost_gp": 3600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_4",
+      "name": "SKILLCHIP_4",
+      "category": "Equipmods",
+      "cost_gp": 6400.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_5",
+      "name": "SKILLCHIP_5",
+      "category": "Equipmods",
+      "cost_gp": 10000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "TG",
+      "key": "TIMEWORN",
+      "name": "TIMEWORN",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

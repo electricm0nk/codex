@@ -105,6 +105,7 @@ use codex::rules_core::rules_catalog::inner_sea_magic as ism;
 use codex::rules_core::rules_catalog::inner_sea_races as isr;
 use codex::rules_core::rules_catalog::inner_sea_temples as istem;
 use codex::rules_core::rules_catalog::melee_tactics_toolbox as mtt;
+use codex::rules_core::rules_catalog::technology_guide as tg;
 use codex::rules_core::rules_catalog::mythic_adventures as ma;
 use codex::rules_core::rules_catalog::ultimate_magic_wordsofpower as umwop;
 use codex::rules_core::rules_catalog::crb::{
@@ -1074,6 +1075,12 @@ pub fn build_corpus_ingest_diagnostic() -> Vec<BookIngestStatus> {
             spell_list_only_counts(mtt::spell_list::SPELL_LIST.len()),
             &races,
         ),
+        book_status(
+            "technology_guide",
+            "data/rules_tables/technology_guide",
+            spell_list_only_counts(tg::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
     ]
 }
 
@@ -1250,7 +1257,8 @@ mod tests {
                 "mythic_adventures",
                 "ultimate_magic_wordsofpower",
                 "adventurers_armory_2",
-                "melee_tactics_toolbox"
+                "melee_tactics_toolbox",
+                "technology_guide"
             ]
         );
     }

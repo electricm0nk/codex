@@ -181,6 +181,7 @@ pub mod inner_sea_races;
 pub mod inner_sea_temples;
 pub mod inner_sea_world_guide;
 pub mod melee_tactics_toolbox;
+pub mod technology_guide;
 pub mod monster_chassis;
 pub mod monster_codex;
 pub mod mythic_adventures;
@@ -513,4 +514,7 @@ pub enum RuleSetId {
     /// Adventurer's Armory, a Player Companion book added through the one book table. Its feats
     /// come through `feat_gap_tables`; it has no spells.
     AdventurersArmory,
+    /// Technology Guide, a Campaign Setting book added through the one book table. Its feats come
+    /// through `feat_gap_tables`, its spells through `rules_catalog::technology_guide::spell_list`.
+    TechnologyGuide,
 }

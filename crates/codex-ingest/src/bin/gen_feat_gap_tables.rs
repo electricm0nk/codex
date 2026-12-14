@@ -301,6 +301,12 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "adventurers_armory",
         files: &["pathfinder/paizo/player_companion/adventurers_armory/aa_feats.lst"],
     },
+    // Technology Guide, added the same way.
+    BookInput {
+        rule_set: RuleSetId::TechnologyGuide,
+        slug: "technology_guide",
+        files: &["pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_feat.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

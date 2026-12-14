@@ -201,7 +201,8 @@ mod tests {
         // + 46 gap rows of the two Player Companion books (adventurers_armory_2 15,
         // melee_tactics_toolbox 31): 2227 -> 2273.
         // + 4 gap rows of adventurers_armory: 2273 -> 2277.
-        assert_eq!(checked, 2277, "the whole ingested feat catalog must be checked");
+        // + 10 gap rows of technology_guide: 2277 -> 2287.
+        assert_eq!(checked, 2287, "the whole ingested feat catalog must be checked");
     }
 
     /// A longer feat whose name merely begins with a grounded key must not

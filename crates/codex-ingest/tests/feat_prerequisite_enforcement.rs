@@ -347,7 +347,8 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // melee_tactics_toolbox 28 of 31, the per-book lines `gen_feat_gap_tables` writes into
     // `feat_gap_prereq_tokens.rs`) carry a real `PRE`-family token.
     // + 2 of adventurers_armory's 4 (Equipment Trick, Sly Draw; `feat_gap_prereq_tokens.rs`).
-    assert_eq!(with_any, 2073, "of 2277");
+    // + 9 of technology_guide's 10 (all but Technologist; `feat_gap_prereq_tokens.rs`).
+    assert_eq!(with_any, 2082, "of 2287");
 }
 
 // ---------------------------------------------------------------------------
@@ -556,7 +557,7 @@ fn every_ineligible_feat_states_a_reason_for_every_build() {
         let level = input.chosen.class_levels[0].level;
         let facts = prereq_facts(input);
         let reports = evaluate_every_catalog_feat(&facts);
-        assert_eq!(reports.len(), 2277);
+        assert_eq!(reports.len(), 2287);
         for report in &reports {
             if report.is_eligible {
                 assert_eq!(report.unavailable_reason(), None);

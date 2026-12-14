@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 8000.0,
+    "description": null,
+    "key": "Laser Sight",
+    "name": "Laser Sight",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "1"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Laser Sight ~ Firearm"
+      },
+      {
+        "key": "TYPE",
+        "value": "Firearm"
+      },
+      {
+        "key": "COST",
+        "value": "8000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      },
+      {
+        "key": "SPROP",
+        "value": "Capacity|10"
+      },
+      {
+        "key": "SPROP",
+        "value": "Usage|1 charge/hour"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 70,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equipmods.lst",
+    "record_key": "Laser Sight",
+    "sha256": "d5a2ec9e9d5db1b2d2bb2d16b7230298b0960976b2b81df59171b6d94d870508"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

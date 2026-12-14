@@ -1704,6 +1704,13 @@
       "advanced_players_guide\u003aclass_feature\u003acavalier_tactician_feat"
     ]
   },
+  "technic_training_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "technology_guide\u003aclass_feature\u003atechslinger_technic_training_choice"
+    ]
+  },
   "tiefling_language_choice": {
     "member_pool": "choice",
     "any_tags": [

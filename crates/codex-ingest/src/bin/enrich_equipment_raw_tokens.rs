@@ -565,6 +565,7 @@ fn main() {
         "adventurers_armory_2",
         "adventurers_armory",
         "melee_tactics_toolbox",
+        "technology_guide",
     ];
 
     let mut total_enriched = 0u32;
