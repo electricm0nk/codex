@@ -1818,6 +1818,15 @@ pub fn attack_ability_rule(
         .max_by_key(|(value, _)| *value)
 }
 
+/// Throw Anything's attack half (CRB feat: "a +1 circumstance bonus on attack rolls made with thrown
+/// splash weapons", `BONUS:WEAPONPROF=TYPE.Splash|TOHIT|1`): 1 for a splash weapon when the character
+/// holds the feat or the alchemist's 1st-level grant of it (the holder of the damage half), else 0.
+pub fn throw_anything_attack(character: &CharacterInput, record: &CorpusEquipmentRecord) -> i16 {
+    let reaches = |holder| ability_rule_reaches(character, ("Throw Anything", holder, DamageAbilityWeapon::Typed("Splash")), record, &[], None);
+    let granted = DAMAGE_ABILITY_RULES.iter().any(|rule| rule.source == "Throw Anything" && reaches(rule.holder));
+    i16::from(granted || reaches(DamageAbilityHolder::Feat("Throw Anything")))
+}
+
 /// Swashbuckler Weapon Training's attack half (`(level - 1) / 4` on attack rolls with the weapons
 /// it reaches, the damage half's weapons): 0 when it does not reach this weapon.
 pub fn swashbuckler_weapon_training_attack(character: &CharacterInput, item_id: &str, table_key: Option<&str>, applied_modifiers: &[String]) -> i16 {
@@ -1958,6 +1967,101 @@ fn swashbuckler_weapon_training_reaching(
     (training > 0 && piercing_melee(character, record, applied_modifiers, wield)).then_some(training)
 }
 
+/// Alchemical silver (CRB p.155, "Alchemical Silver"): "a silvered slashing or piercing weapon
+/// takes a -1 penalty on damage rolls" (`BONUS:WEAPON|DAMAGE|-1|PRETYPE:1,PIERCING,SLASHING`); the
+/// material is a modifier on the copy. `None` for any other copy.
+fn silver_damage_penalty(record: &CorpusEquipmentRecord, applied_modifiers: &[String], corpus: &SourcePackageContent) -> Option<DamageRollFeatEffect> {
+    let silver = applied_modifiers
+        .iter()
+        .filter_map(|id| equipment_converted_resolve(id, corpus))
+        .find(|modifier| modifier.identity == "Material ~ Alchemical Silver" || modifier.identity == "ALCHM")?;
+    let tags = weapon_type_tags(record);
+    tags.iter().any(|tag| tag == "Piercing" || tag == "Slashing").then(|| DamageRollFeatEffect {
+        feat_key: "Alchemical Silver: -1 on damage with a silvered piercing or slashing weapon".to_owned(),
+        damage_bonus: -1,
+        table_cell: TableCellRef { rule_set: RuleSetId::Crb, table: "equipmods".to_owned(), row_key: silver.identity.clone(), column_key: String::new() },
+    })
+}
+
+/// A worn item's damage line for a weapon it names (Greater Bracers of Archery: "+1 competence
+/// bonus on damage rolls" with a longbow or shortbow the wearer is proficient with): the weapon, the
+/// value, the line's label and its bonus type.
+type WornDamageLine = (String, i16, String, Option<String>);
+
+/// The [`WornDamageLine`]s the worn (`EquippedActive`) items state, rendered once per character from
+/// the live rule package, as the attack half is (`worn_item_attack_terms`). Empty when no worn record
+/// states a weapon line, or no package loads.
+fn worn_item_named_damage(character: &CharacterInput) -> Vec<WornDamageLine> {
+    use crate::rules_core::pilot_compute::{character_is_proficient_with, equipped_weapon_stat_block};
+    use crate::rules_core::sheet_rule::{render_sheet, BonusTarget, CharacterFacts, HeldSeed, SheetLineValue, WeaponRef};
+    let Some(package) = crate::rules_core::corpus_loader::live_sheet_rules() else { return Vec::new() };
+    let damage_weapon = |id: &str| match package.rule(id).and_then(|rule| rule.target.as_ref()) {
+        Some(BonusTarget::Damage(WeaponRef::Named(weapon))) => Some(weapon.clone()),
+        _ => None,
+    };
+    let mut worn = character.clone();
+    worn.chosen.equipment_selections.retain(|selection| selection.active_state == ActiveState::EquippedActive);
+    let records: Vec<&str> = worn
+        .chosen
+        .equipment_selections
+        .iter()
+        .filter_map(|selection| package.find("equipment", &slug(selection.item_id.strip_prefix("item:").unwrap_or(&selection.item_id))).map(String::as_str))
+        .collect();
+    let weapons: Vec<String> =
+        records.iter().flat_map(|id| (0..).map_while(move |n| package.rule(&format!("{id}#weapon{n}")).map(|_| format!("{id}#weapon{n}")))).filter_map(|id| damage_weapon(&id)).collect();
+    if weapons.is_empty() {
+        return Vec::new();
+    }
+    // The line gates on proficiency with the weapon it names; the record carries none, so the facts
+    // take the engine's own verdict, as the attack half does.
+    let mut facts = CharacterFacts::from_record(&worn);
+    for weapon in weapons {
+        if equipped_weapon_stat_block(&weapon).and_then(|entry| character_is_proficient_with(character, entry)) == Some(true) {
+            facts.proficiencies.insert(weapon);
+        }
+    }
+    render_sheet(package, &HeldSeed::from_record(&worn), &facts)
+        .iter()
+        .filter(|line| line.condition.is_none() && records.contains(&line.id.split('#').next().unwrap_or(&line.id)))
+        .filter_map(|line| {
+            let SheetLineValue::Resolved(value) = line.value else { return None };
+            let weapon = damage_weapon(&line.id)?;
+            let bonus_type = package.rule(&line.id)?.bonus_type.as_ref().map(|t| t.name.clone());
+            Some((weapon, i16::try_from(value).ok()?, line.label.clone(), bonus_type))
+        })
+        .collect()
+}
+
+/// The [`WornDamageLine`]s that name this weapon (its record's or base item's name, or the weapon its
+/// proficiency names, so a longbow's line covers the composite longbow); one bonus of a type counts,
+/// the higher.
+fn worn_damage_reaching(lines: &[WornDamageLine], record: &CorpusEquipmentRecord) -> Vec<DamageRollFeatEffect> {
+    use crate::rules_core::pilot_compute::equipped_weapon_stat_block;
+    let mut names = weapon_names(record);
+    names.extend(
+        [Some(record.identity.as_str()), record.base_item.as_deref()]
+            .into_iter()
+            .flatten()
+            .filter_map(|name| equipped_weapon_stat_block(name)?.proficiency_name)
+            .map(normalize_weapon_identity),
+    );
+    let mut best: Vec<&WornDamageLine> = Vec::new();
+    for line in lines.iter().filter(|line| names.contains(&normalize_weapon_identity(&line.0))) {
+        match best.iter_mut().find(|held| held.3.is_some() && held.3 == line.3) {
+            Some(held) if held.1 < line.1 => *held = line,
+            Some(_) => {}
+            None => best.push(line),
+        }
+    }
+    best.into_iter()
+        .map(|(_, value, label, _)| DamageRollFeatEffect {
+            feat_key: format!("{label} (worn)"),
+            damage_bonus: *value,
+            table_cell: TableCellRef { rule_set: RuleSetId::Crb, table: "equipment".to_owned(), row_key: label.clone(), column_key: String::new() },
+        })
+        .collect()
+}
+
 /// What the equipment-sets file states per copy, as [`weapon_rows`] reads it.
 struct CopyFactsIn<'a> {
     quantities: &'a [(CopyKey, u32)],
@@ -1983,6 +2087,7 @@ fn weapon_rows(
         .iter()
         .filter_map(|feat_key| resolve_feat_damage_effect(feat_key))
         .collect();
+    let worn_damage = worn_item_named_damage(character);
 
     let selections = &character.chosen.equipment_selections;
     let keys = copy_keys(selections.iter().map(|selection| (selection.item_id.as_str(), copy_bonus(selection))));
@@ -2019,6 +2124,8 @@ fn weapon_rows(
                 let wield = strength.as_ref().map(|part| part.wield_category);
                 let bow_rating = bow_ratings.iter().find(|(copy, _)| *copy == key).map(|(_, rating)| *rating);
                 feat_effects.extend(damage_rule_effects(character, record, &selection.applied_modifiers, wield, str_modifier, bow_rating));
+                feat_effects.extend(silver_damage_penalty(record, &selection.applied_modifiers, corpus));
+                feat_effects.extend(worn_damage_reaching(&worn_damage, record));
             }
 
             Some(WeaponDamageBreakdown {
@@ -3985,15 +4092,15 @@ mod granted_attack_tests {
         assert!(intelligence_entries(&acid("class:fighter:1")).is_empty());
     }
 
-    /// The Bomb row's attack row: base attack (+3 at alchemist 5) + Dexterity (+6) + size (+0) = 9,
-    /// a thrown ranged attack.
+    /// The Bomb row's attack row: base attack (+3 at alchemist 5) + Dexterity (+6) + size (+0) +
+    /// Throw Anything (+1, a thrown splash weapon) = 10, a thrown ranged attack.
     #[test]
     fn the_bomb_row_has_an_attack_row_of_base_attack_and_dexterity() {
         let input = character("class:alchemist:5", &[]);
         let corpus = corpus();
         let combat = crate::rules_core::pilot_compute_corpus::granted_attack_combat_rows(&compute_pilot_base_chassis(&input), &input, &corpus);
         let attack = combat.iter().find(|row| row.id == "combat.weapon_attack_bonus.bomb").expect("the bomb's attack row");
-        assert_eq!(attack.value, 9, "{}", attack.detail);
+        assert_eq!(attack.value, 10, "{}", attack.detail);
         assert!(granted_attack_selections(&character("class:fighter:5", &[])).is_empty());
     }
 

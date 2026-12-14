@@ -2881,6 +2881,42 @@ pub(crate) fn converted_view_covers_weapon(
         .any(|set| set.members.iter().any(|member| normalize_weapon_identity(member) == wanted))
 }
 
+thread_local! {
+    static ARMOR_ATTACK_PENALTY: std::cell::RefCell<Option<(i16, String)>> = const { std::cell::RefCell::new(None) };
+}
+
+/// The armor check penalty of the worn armor and shields their wearer is not proficient with, held
+/// on this thread while the headless weapon lines compute ([`ground_per_weapon_combat_totals`] has
+/// no corpus to read the worn items with); the corpus path works it out and holds it, as
+/// `encumbrance::SheetLoad` holds the load. Restores what it replaced when dropped.
+pub struct ArmorAttackPenalty(Option<(i16, String)>);
+
+impl ArmorAttackPenalty {
+    pub fn hold(penalty: (i16, String)) -> ArmorAttackPenalty {
+        ArmorAttackPenalty(ARMOR_ATTACK_PENALTY.with(|held| held.replace(Some(penalty))))
+    }
+}
+
+impl Drop for ArmorAttackPenalty {
+    fn drop(&mut self) {
+        ARMOR_ATTACK_PENALTY.with(|held| *held.borrow_mut() = self.0.take());
+    }
+}
+
+/// What an [`ArmorAttackPenalty`] holds on this thread; `None` when none is held.
+pub fn held_armor_attack_penalty() -> Option<(i16, String)> {
+    ARMOR_ATTACK_PENALTY.with(|held| held.borrow().clone())
+}
+
+/// The attack term of [`held_armor_attack_penalty`] and the words a weapon line's detail prints for
+/// it (CRB "Armor Proficiency": armor the wearer is not proficient with applies its armor check
+/// penalty to attack rolls); `(0, "")` when none is held.
+pub fn armor_attack_penalty_term() -> (i16, String) {
+    let (penalty, items) = held_armor_attack_penalty().unwrap_or_default();
+    let words = if penalty == 0 { String::new() } else { format!(" + armor check penalty of armor not proficient with ({penalty:+}: {items})") };
+    (penalty, words)
+}
+
 /// Grounds the per-weapon combat surfaces for every equipped weapon that
 /// resolves against the ingested CRB weapon table (task #72, stages 2-3):
 /// an attack total, the feat-granted damage bonus, and the threat range.
@@ -3098,7 +3134,10 @@ pub(super) fn ground_per_weapon_combat_totals(
             let on = if weapon.is_melee { "attacks with it" } else { "ranged attacks" };
             training_term.push_str(&format!(" + worn items on {on} ({ranged_bonus:+}: {worn_words})"));
         }
-        let attack_total = base_attack_bonus
+        let (armor_penalty, armor_words) = armor_attack_penalty_term();
+        training_term.push_str(&armor_words);
+        let attack_total = armor_penalty
+            + base_attack_bonus
             + attack_ability_modifier
             + focus_bonus
             + nonproficiency_penalty
@@ -3424,14 +3463,18 @@ pub(crate) fn weapon_training_bonus_for(
 }
 
 /// A melee weapon's attack ability before the census rules: Strength, or Dexterity through Weapon
-/// Finesse on a finesseable weapon when it is the higher.
+/// Finesse on a finesseable weapon when it is the higher. A weapon the CRB table does not hold (a
+/// wakizashi) is finesseable when its record's type tags say so (`Finesseable`).
 pub(crate) fn finesse_attack_ability_modifier(
     input: &CharacterInput,
     weapon: &weapon_tables::WeaponTableEntry,
     ability_modifiers: &AbilityModifiers,
 ) -> i16 {
+    let tagged = || {
+        crate::rules_core::equipment_types::equipment_types().as_ref().ok().and_then(|types| types.get(weapon.key)).is_some_and(|tags| tags.iter().any(|tag| tag == "Finesseable"))
+    };
     let finesse = crate::rules_core::feat_effects::holds_weapon_finesse(&effective_character_feats(input))
-        && weapon_tables::weapon_is_finesseable(weapon);
+        && (weapon_tables::weapon_is_finesseable(weapon) || tagged());
     if finesse {
         ability_modifiers.strength.max(ability_modifiers.dexterity)
     } else {

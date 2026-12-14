@@ -192,6 +192,7 @@ pub fn compute_pilot_with_corpus(
     // The headless rows read the load this path reads (the class armor gate).
     let mut base = {
         let _load = crate::rules_core::encumbrance::SheetLoad::hold(carried_load(input, corpus));
+        let _armor = hold_armor_attack_penalty(input, corpus);
         compute_pilot_base_chassis(input)
     };
 
@@ -663,11 +664,17 @@ pub fn compute_combat_baseline_from_corpus(
     for bonus in &class_bonuses {
         armor_class_parts.add(bonus.part, bonus.words.clone(), bonus.value);
     }
+    let shield_focus = shield_focus_bonus(input, worn);
+    armor_class_parts.add(ArmorClassPart::Shield, "Shield Focus (CRB: +1 to the AC bonus of the shield in use; Greater Shield Focus +1 more)", shield_focus);
+    let disciple = dragon_disciple_natural_armor(input);
+    armor_class_parts.add(ArmorClassPart::Natural, "Dragon Disciple Natural Armor Increase (CRB Table 11-4: +1 at 1st, 4th and 7th level, stacking)", disciple);
     let armor_class = armor_class_parts.total();
     debug_assert_eq!(
         armor_class,
         ARMOR_CLASS_BASE + effects.armor_class_delta + dexterity_contribution + size_armor_class_modifier + feat_armor_class_bonus
-            + class_bonuses.iter().map(|b| b.value).sum::<i16>(),
+            + class_bonuses.iter().map(|b| b.value).sum::<i16>()
+            + shield_focus
+            + disciple,
         "the parts hold every term of this path's sum"
     );
 
@@ -688,7 +695,9 @@ pub fn compute_combat_baseline_from_corpus(
     let touch = touch_armor_class(
         armor_class,
         effects.armor_class_not_against_touch() + feat_contributions.excluded_from_touch_armor_class()
-            + class_armor_class_bonuses_not_against_touch(&class_bonuses),
+            + class_armor_class_bonuses_not_against_touch(&class_bonuses)
+            + shield_focus
+            + disciple,
     );
     // SD-27, decisions.md §28 (flat-footed defect, 2026-07-31): flat-footed AC
     // on the path the shipped sheet reads. It was the LAST of the four defense
@@ -755,6 +764,22 @@ pub fn compute_combat_baseline_from_corpus(
     })
 }
 
+/// CRB Shield Focus ("Increase the AC bonus granted by any shield you are using by 1") and Greater
+/// Shield Focus (+1 more, stacking): the shield part's feat term while a shield is worn, else 0. A
+/// shield bonus, so a touch attack ignores it.
+pub fn shield_focus_bonus(input: &CharacterInput, worn: crate::rules_core::pilot_compute::WornDefense) -> i16 {
+    let feats = crate::rules_core::pilot_compute::effective_character_feats(input);
+    let held = |feat: &str| i16::from(crate::rules_core::feat_identity::holds(&feats, feat));
+    if worn.shield { held("Shield Focus") + held("Greater Shield Focus") } else { 0 }
+}
+
+/// CRB Dragon Disciple "Natural Armor Increase": +1 natural armor at 1st, 4th and 7th level, the
+/// bonuses stacking with each other and with the character's existing natural armor.
+pub fn dragon_disciple_natural_armor(input: &CharacterInput) -> i16 {
+    let level: u8 = input.chosen.class_levels.iter().filter(|held| held.class_id == "class:dragon_disciple").map(|held| held.level).sum();
+    [1, 4, 7].into_iter().filter(|step| level >= *step).count() as i16
+}
+
 /// SD-40 E2.7: the corpus-aware Armor Class's terms by part: each worn item's Armor Class (its
 /// enhancement in it, a bonus that lost to a higher one of its type at 0) in the part its bonus type
 /// names, the Dexterity contribution after the max Dex cap, the size modifier, and the shared feat
@@ -811,6 +836,32 @@ pub fn is_shield_with_no_bash(record_key: &str, corpus: &SourcePackageContent) -
         && [Some(record), base].into_iter().flatten().any(|r| r.name.to_ascii_lowercase().contains("buckler") || r.identity.to_ascii_lowercase().contains("buckler"))
 }
 
+/// CRB "Armor Proficiency" and "Shield Proficiency": "a character who is wearing armor with which
+/// he is not proficient applies its armor check penalty to attack rolls", and so a shield. The worn
+/// (`EquippedActive`) armor and shields the engine finds `input` not proficient with
+/// (`character_lacks_proficiency_with`), their armor check penalties with the copy's own material and
+/// masterwork in them: the sum (0 or less) and each as `<record> -1`.
+pub fn nonproficient_armor_attack_penalty(input: &CharacterInput, corpus: &SourcePackageContent) -> (i16, String) {
+    use crate::rules_core::equipment_resolver::{character_lacks_proficiency_with, ItemProficiencyGap};
+    let worn: Vec<EquipmentSelection> = input.chosen.equipment_selections.iter().filter(|selection| selection.active_state == ActiveState::EquippedActive).cloned().collect();
+    let mut penalty = 0;
+    let mut items = Vec::new();
+    for item in compute_equipment_effects(&worn, corpus).per_item {
+        let Some(check) = item.armor_check_penalty.filter(|check| *check < 0) else { continue };
+        if character_lacks_proficiency_with(input, &item.item_id) == ItemProficiencyGap::Armor {
+            penalty += check;
+            items.push(format!("{} {check:+}", item.equipment_record_key));
+        }
+    }
+    (penalty, items.join(", "))
+}
+
+/// Holds [`nonproficient_armor_attack_penalty`] for the headless weapon lines computed while the
+/// guard lives (`pilot_compute::ArmorAttackPenalty`).
+pub fn hold_armor_attack_penalty(input: &CharacterInput, corpus: &SourcePackageContent) -> crate::rules_core::pilot_compute::ArmorAttackPenalty {
+    crate::rules_core::pilot_compute::ArmorAttackPenalty::hold(nonproficient_armor_attack_penalty(input, corpus))
+}
+
 /// The attack row of a weapon in hand the CRB table does not hold by its own name, which the headless
 /// path cannot ground (`ground_per_weapon_combat_totals`): a variant such as `Dagger (Adamantine)`,
 /// or another book's weapon. The same terms: base attack, the governing ability, the Focus feats, the
@@ -831,6 +882,8 @@ pub fn corpus_weapon_attack_rows(
         .collect();
     let size = character_size(input).map_or(0, |size| size.armor_class_size_modifier());
     let worn_terms = worn_item_attack_terms(input);
+    let _armor = crate::rules_core::pilot_compute::held_armor_attack_penalty().is_none().then(|| hold_armor_attack_penalty(input, corpus));
+    let (armor_penalty, armor_words) = crate::rules_core::pilot_compute::armor_attack_penalty_term();
     let mut rows: Vec<ComputationExplanation> = Vec::new();
     // One line per copy in hand, each read with its own selection's modifiers (a keen copy);
     // a kind's n-th further copy is `<slug>.<n>`.
@@ -885,14 +938,16 @@ pub fn corpus_weapon_attack_rows(
         let (ranged, worn_words) = worn_terms.for_weapon(&names, is_ranged);
         let on = if is_ranged { "ranged attacks" } else { "attacks with it" };
         let ranged_term = if ranged == 0 { String::new() } else { format!(" + worn items on {on} ({ranged:+}: {worn_words})") };
-        let value = base.base_attack_bonus + ability + focus + penalty + size + training + ranged;
+        let throw_anything = equipment_converted_resolve(key, corpus).map_or(0, |record| crate::rules_core::damage_total::throw_anything_attack(input, record));
+        let throw_term = if throw_anything == 0 { String::new() } else { format!(" + Throw Anything on a thrown splash weapon ({throw_anything:+})") };
+        let value = base.base_attack_bonus + ability + focus + penalty + size + training + ranged + throw_anything + armor_penalty;
         rows.push(ComputationExplanation {
             id,
             value,
             detail: format!(
                 "Attack bonus with the equipped {key}: base attack bonus ({:+}) + governing ability \
                  modifier ({ability:+}) + weapon feats ({focus:+}) + nonproficiency penalty ({penalty}) \
-                 + size modifier ({size:+}){training_term}{ranged_term} = {value}.{rule_detail}{proficiency_detail}",
+                 + size modifier ({size:+}){training_term}{ranged_term}{throw_term}{armor_words} = {value}.{rule_detail}{proficiency_detail}",
                 base.base_attack_bonus
             ),
         });
@@ -1061,6 +1116,8 @@ pub fn carried_weapon_combat_rows(
     if !selections.iter().any(|selection| selection.active_state == ActiveState::SelectedInactive) {
         return Vec::new();
     }
+    // The armor the character wears is on every line, the carried weapons' too.
+    let _armor = hold_armor_attack_penalty(input, corpus);
     let lines = |held: &CharacterInput| {
         let mut rows = per_weapon_combat_rows(base, held);
         rows.extend(corpus_weapon_attack_rows(base, held, corpus));
@@ -1096,6 +1153,7 @@ pub fn granted_attack_combat_rows(
     input: &CharacterInput,
     corpus: &SourcePackageContent,
 ) -> Vec<ComputationExplanation> {
+    let _armor = hold_armor_attack_penalty(input, corpus);
     let mut granted = input.clone();
     granted.chosen.equipment_selections = crate::rules_core::damage_total::granted_attack_selections(input);
     let mut rows = Vec::new();
@@ -1472,6 +1530,62 @@ mod sheet_terms_tests {
         assert_eq!(flat_footed, ac, "a Rogue 4 keeps Dexterity +3 when flat-footed");
         let (ac, flat_footed) = armor(3);
         assert_eq!(flat_footed, ac - 3, "a Rogue 3 loses Dexterity +3");
+    }
+
+    /// A Rogue 3 holding the Power Attack posture the corpus baseline reads.
+    fn baseline_rogue() -> CharacterInput {
+        let mut input = character("human", 12);
+        input.chosen.class_levels = vec![crate::rules_core::character_input::CharacterClassLevel { class_id: "class:rogue".to_owned(), level: 3 }];
+        input.chosen.equipment_selections.push(EquipmentSelection {
+            item_id: POWER_ATTACK_ITEM_ID.to_owned(),
+            equipped_or_active: false,
+            active_state: ActiveState::SelectedInactive,
+            applied_modifiers: Vec::new(),
+        });
+        input
+    }
+
+    /// Shield Focus (CRB): +1 to the AC bonus of the shield in use, so AC and flat-footed AC, not
+    /// touch AC; nothing without a shield.
+    #[test]
+    fn sheet_terms_shield_focus_adds_one_to_a_worn_shield_only() {
+        let corpus = corpus();
+        let armor = |feat: bool, shield: bool| {
+            let mut input = baseline_rogue();
+            if feat {
+                input.chosen.selected_feats.push("feat:shield_focus".to_owned());
+            }
+            if shield {
+                input.chosen.equipment_selections.push(wearing(character("human", 12), "Shield (Heavy/Steel)", &[]).chosen.equipment_selections.remove(0));
+            }
+            let baseline = compute_combat_baseline_from_corpus(&compute_pilot_base_chassis(&input), &input, &corpus).unwrap_or_else(|unmet| panic!("{unmet:?}"));
+            (baseline.armor_class, baseline.flat_footed_armor_class, baseline.touch_armor_class)
+        };
+        let (with, without) = (armor(true, true), armor(false, true));
+        assert_eq!((with.0 - without.0, with.1 - without.1, with.2 - without.2), (1, 1, 0));
+        assert_eq!(armor(true, false), armor(false, false), "no shield, no bonus");
+    }
+
+    /// Dragon Disciple (CRB Table 11-4): +1 natural armor at 1st, 4th and 7th level, stacking with
+    /// other natural armor. A Dragon Disciple 4 is 2 higher on AC and flat-footed AC, not on touch.
+    #[test]
+    fn sheet_terms_dragon_disciple_natural_armor_rises_at_first_fourth_and_seventh_level() {
+        let corpus = corpus();
+        let with_levels = |level: u8| {
+            let mut input = baseline_rogue();
+            if level > 0 {
+                input.chosen.class_levels.push(crate::rules_core::character_input::CharacterClassLevel { class_id: "class:dragon_disciple".to_owned(), level });
+            }
+            input
+        };
+        assert_eq!([0, 1, 3, 4, 6, 7, 10].map(|level| dragon_disciple_natural_armor(&with_levels(level))), [0, 1, 1, 2, 2, 3, 3]);
+        let armor = |level: u8| {
+            let input = with_levels(level);
+            let baseline = compute_combat_baseline_from_corpus(&compute_pilot_base_chassis(&input), &input, &corpus).unwrap_or_else(|unmet| panic!("{unmet:?}"));
+            (baseline.armor_class, baseline.flat_footed_armor_class, baseline.touch_armor_class)
+        };
+        let (disciple, none) = (armor(4), armor(0));
+        assert_eq!((disciple.0 - none.0, disciple.1 - none.1, disciple.2 - none.2), (2, 2, 0));
     }
 
     #[test]
@@ -1951,11 +2065,15 @@ mod worn_ranged_attack_tests {
     }
 
     fn rows_with(weapons: &[&str], worn: &[(&str, ActiveState)]) -> BTreeMap<String, i16> {
-        let mut input = load_character_input_fixture(
-            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level=class:fighter:11\n\
+        rows_of("class:fighter:11", weapons, worn)
+    }
+
+    fn rows_of(class_level: &str, weapons: &[&str], worn: &[(&str, ActiveState)]) -> BTreeMap<String, i16> {
+        let mut input = load_character_input_fixture(&format!(
+            "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level={class_level}\n\
              ability=strength:12\nability=dexterity:16\nability=constitution:14\nability=intelligence:10\n\
              ability=wisdom:10\nability=charisma:8\n",
-        )
+        ))
         .character_input
         .expect("the fixture loads");
         let held = |item: &str, state: ActiveState| EquipmentSelection {
@@ -1967,7 +2085,10 @@ mod worn_ranged_attack_tests {
         input.chosen.equipment_selections =
             weapons.iter().map(|item| held(item, ActiveState::EquippedActive)).chain(worn.iter().map(|(item, state)| held(item, *state))).collect();
         let base = compute_pilot_base_chassis(&input);
-        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "ultimate_combat", dir: Path::new("data/corpus/ultimate_combat") },
+        ]);
         let mut rows = per_weapon_combat_rows(&base, &input);
         rows.extend(corpus_weapon_attack_rows(&base, &input, &corpus));
         rows.extend(baseline_attack_rows(&base, &input, (0, "")));
@@ -2049,6 +2170,65 @@ mod worn_ranged_attack_tests {
         }
         for id in ["combat.weapon_attack_bonus.crossbowlight", "combat.weapon_attack_bonus.dagger", "combat.weapon_attack_bonus.daggerthrown", "combat.baseline_ranged_attack_bonus"] {
             assert_eq!(moved(&archer, id), 0, "{id}");
+        }
+    }
+
+    /// Throw Anything (CRB feat; an alchemist's at 1st level, APG): +1 circumstance on attack rolls
+    /// with thrown splash weapons. An alchemist's acid flask is one higher than a fighter's of the same
+    /// base attack and Dexterity; a dagger in the same hands does not move.
+    #[test]
+    fn throw_anything_adds_one_to_a_splash_weapon_attack_only() {
+        let weapons = ["Acid (Flask)", "Dagger (Base)"];
+        let fighter = rows_of("class:fighter:1", &weapons, &[]);
+        let alchemist = rows_of("class:alchemist:2", &weapons, &[]);
+        let attack = |rows: &BTreeMap<String, i16>, id: &str| *rows.get(id).unwrap_or_else(|| panic!("no {id} row: {rows:?}"));
+        // Both have base attack +1 and Dexterity +3.
+        assert_eq!(attack(&fighter, "combat.weapon_attack_bonus.acidflask"), 4);
+        assert_eq!(attack(&alchemist, "combat.weapon_attack_bonus.acidflask"), 5);
+        assert_eq!(attack(&alchemist, "combat.weapon_attack_bonus.daggerthrown"), attack(&fighter, "combat.weapon_attack_bonus.daggerthrown"));
+    }
+
+    /// Weapon Finesse (CRB): Dexterity in place of Strength on a light weapon. A wakizashi, which the
+    /// CRB table does not hold, is light and tagged `Finesseable`: with the feat its line reads
+    /// Dexterity (+3), not Strength (+1).
+    #[test]
+    fn weapon_finesse_reaches_a_finesseable_weapon_the_table_does_not_hold() {
+        let attack = |rows: &BTreeMap<String, i16>| *rows.get("combat.weapon_attack_bonus.wakizashi").unwrap_or_else(|| panic!("no wakizashi row: {rows:?}"));
+        let plain = rows_of("class:rogue:5", &["Wakizashi"], &[]);
+        let finesse = rows_of("class:rogue:5\nfeat=feat:weapon_finesse", &["Wakizashi"], &[]);
+        assert_eq!(attack(&finesse) - attack(&plain), 2);
+    }
+
+    /// CRB "Armor Proficiency": armor its wearer is not proficient with puts its armor check penalty
+    /// on her attack rolls. A wizard (no armor proficiency) in a breastplate (-4) is 4 lower on a
+    /// table dagger's line, its thrown line and full attack, and on a dagger the table does not hold
+    /// by name; a fighter (proficient with all armor) in the same breastplate is not.
+    #[test]
+    fn armor_the_wearer_is_not_proficient_with_puts_its_check_penalty_on_every_weapon_line() {
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
+        let lines = |class_level: &str, breastplate: bool| -> (BTreeMap<String, i16>, (i16, String)) {
+            let mut input = load_character_input_fixture(&format!(
+                "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:human\nclass_level={class_level}\n\
+                 ability=strength:12\nability=dexterity:16\nability=constitution:14\nability=intelligence:10\n\
+                 ability=wisdom:10\nability=charisma:8\n",
+            ))
+            .character_input
+            .expect("the fixture loads");
+            let held = |item: &str| EquipmentSelection { item_id: item.to_owned(), equipped_or_active: true, active_state: ActiveState::EquippedActive, applied_modifiers: Vec::new() };
+            input.chosen.equipment_selections = ["Dagger (Base)", "Dagger (Adamantine)"].into_iter().chain(breastplate.then_some("Breastplate")).map(held).collect();
+            let receipt = compute_pilot_with_corpus(&input, &corpus);
+            let mut rows = receipt.base.explanations.clone();
+            rows.extend(corpus_weapon_attack_rows(&receipt.base, &input, &corpus));
+            (rows.into_iter().filter(|row| row.id.starts_with("combat.weapon_")).map(|row| (row.id, row.value)).collect(), nonproficient_armor_attack_penalty(&input, &corpus))
+        };
+        let ids = ["combat.weapon_attack_bonus.dagger", "combat.weapon_attack_bonus.daggerthrown", "combat.weapon_iterative_attack.daggerthrown.1", "combat.weapon_attack_bonus.daggeradamantine"];
+        for (class_level, moved) in [("class:wizard:5", -4), ("class:fighter:5", 0)] {
+            let ((bare, _), (armored, penalty)) = (lines(class_level, false), lines(class_level, true));
+            assert_eq!(penalty.0, moved, "{class_level}: {penalty:?}");
+            for id in ids {
+                let value = |rows: &BTreeMap<String, i16>| *rows.get(id).unwrap_or_else(|| panic!("{class_level}: no {id} row: {rows:?}"));
+                assert_eq!(value(&armored) - value(&bare), moved, "{class_level}: {id}");
+            }
         }
     }
 }
