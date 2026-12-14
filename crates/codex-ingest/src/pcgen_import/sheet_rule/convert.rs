@@ -1904,7 +1904,9 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
             // "Wolf" only because it happened to be the first BONUS row the closure walk
             // reached, while its 6 sibling ability-score lines (never first) always kept their
             // own labels correctly.
-            label: strip_editorial_not_implemented_markers(&if i == 0 && (!is_multi_line || matches!(record.kind.as_str(), "equipment" | "class")) { label.clone() } else { line.label }),
+            // A special ability's principal is the ability as PCGen lists it (`Rage`, `Skilled`),
+            // not its first bonus (`Rage (Will save)`): the bonus lines keep their own words.
+            label: strip_editorial_not_implemented_markers(&if i == 0 && (!is_multi_line || matches!(record.kind.as_str(), "equipment" | "class") || pool == "special_ability") { label.clone() } else { line.label }),
             value: line.value,
             also,
             prose: line_prose,
@@ -4492,6 +4494,20 @@ mod token_lowering_tests {
         );
         let whole = convert(&empty_tree(), &index, "book:class:hunter", vec![row(&[("CLASS", "Hunter"), ("KNOWNSPELLS", "LEVEL=0|LEVEL=1")], ClosureRowKind::Base, None)]);
         assert!(!whole.rules.iter().any(|r| r.id.contains("#known_spell_")), "a whole-list KNOWNSPELLS adds no line");
+    }
+
+    /// A special ability's own line carries its name (`Skilled`, `Rage`), as PCGen lists it; each
+    /// further bonus keeps its words (`Skilled (Stealth)`). A record of another pool (a creature)
+    /// keeps its first bonus's words on its first line.
+    #[test]
+    fn a_special_abilitys_own_line_carries_its_name_and_its_other_lines_their_words() {
+        let bonuses = || vec![row(&[("BONUS", "SKILL|Bluff|2|TYPE=Racial"), ("BONUS", "SKILL|Stealth|2|TYPE=Racial")], ClosureRowKind::Base, None)];
+        let index = index_of(vec![record("book:race_trait:skilled", "Skilled", "Special Ability", ""), record("book:monster:wolf", "Wolf", "", "")]);
+        let labels = |c: &Converted| c.rules.iter().map(|r| r.label.clone()).collect::<Vec<_>>();
+        let skilled = convert(&empty_tree(), &index, "book:race_trait:skilled", bonuses());
+        assert_eq!(labels(&skilled), ["Skilled", "Skilled (Stealth)"]);
+        let wolf = convert(&empty_tree(), &index, "book:monster:wolf", bonuses());
+        assert_eq!(labels(&wolf), ["Wolf (Bluff)", "Wolf (Stealth)"]);
     }
 }
 
