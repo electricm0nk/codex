@@ -23,6 +23,7 @@ date: 2026-12-09
 | 10 | YouTrack: `subtask of: CODEX-1 State: -Done`; `tag: STC-48-intake State: -Done`; `project: CODEX tag: needs-todd #Unresolved` | all three empty |
 | 11 | E5 receipts; `gh pr view`; the `develop` pipeline run | merged; green |
 | 13 | `bash scripts/verify.sh --only packs-full`; `--only desktop`; the fill test and the 8 refusal tests named in the E6.3 and E6.4 receipts, via `scripts/run_tests.sh`; `git diff --name-only --diff-filter=A origin/develop... \| grep -i '\.pdf$'` | pass; pass; pass; only the forms a repo script builds |
+| 13 (E6.6–E6.8) | the `grep -cE` line of E6.6 on `crates/codex-pack/tests/links.rs`; the 10 refusal tests and the passing map test of E6.6 and the widget, group and number tests of E6.7, via `scripts/run_tests.sh` (`cargo test -p codex-pack`; `cd apps/desktop/src-tauri && cargo test --locked packs::`); `python3 -m unittest scripts.tests.test_pack_example scripts.tests.test_pack_sheet_layout scripts.tests.test_pack_schema_examples`; `grep -n 'RULES_VERSION: (u64, u64) = (1, 1)' crates/codex-pack/src/lib.rs` | `10`; pass; OK; one line |
 | 14 | E7, with `E`, `D0`, `LEFT48` of `epic-breakdown.md §5`: `for n in 1 2 3 4 5 6 7; do test "$(LEFT48 R$n)" = 0 && echo R${n}_OK; done`; `python3 -I scripts/oracle_harness/pcg_import_parity/ruled_rows.py --check`; the citation awk of `epic-breakdown.md §5`; `awk -F'\t' 'NR>1 && $5==""' $E/d51-names.tsv \| awk 'END{print NR}'`; the acceptance lines of E7.9–E7.11 in their receipts | `R1_OK` … `R7_OK`; exit 0; `0`; `0`; each holds |
 
 ## 2. Rules for every figure
@@ -41,3 +42,6 @@ Each figure carries its command and its denominator. A figure not yet derived is
 - **E6:** the fill is proved on a small form the test builds and on the example pack. It is **not** proved on the real
   Pack A form: that file may not enter this repo, and its field map and field sources are pack-repo work. The 8 checker
   rules do not prove the form is harmless in every PDF reader; E6.3's receipt lists what it did not look at.
+- **E6.6–E6.8:** one widget, check boxes and groups are proved on forms the tests build and on the example form, read
+  back with `lopdf`; no viewer is run. Not proved on the real Pack A form (272 widgets, 203 check boxes). Marks at page
+  positions with no field are not built (CODEX-135).

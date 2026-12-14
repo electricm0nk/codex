@@ -66,6 +66,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E7.6 (CODEX-95) attempt 3 | partial (13 of 14; `LEFT48 R6` -> 1, `LEFT48 R2` -> 140) | no code change, receipt commit in `git log --grep 'E7.6: attempt 3'` | `artifacts/epic_7/E7.6_cycle_receipt.md` (remainder 1 unchanged, CODEX-91 still Open; YouTrack link CODEX-95 depends on CODEX-91 added so the card is not re-dispatched before E7.2 lands)
 - E7.5 (CODEX-94) attempt 2 | partial (15 of 16 with E7.4's wizard row; `LEFT48 R5` 2 -> 1; summoner times ruled with codex 7, CODEX-123 Done; engine half of CODEX-121 in spell_use.rs; remainder 1: psion Detect Psionics caster level, converter half of CODEX-121 in E7.2's files; CODEX-94 depends on CODEX-91; count 322) | rebased SHA in `git log --grep 'E7.5: a class'` | `artifacts/epic_7/E7.5_cycle_receipt.md`
 - E7.5 (CODEX-94) attempt 3 | partial (`LEFT48 R5` 1, unchanged; CODEX-91 still Open, its converter half not landed) | no code change, receipt commit in `git log --grep 'E7.5: attempt 3'` | `artifacts/epic_7/E7.5_cycle_receipt.md`
+- E6.6 design step (no card; intake CODEX-82) | complete (cards E6.6–E6.8 = CODEX-132…134, `Open`, on the sprint; CODEX-135 `STC-49-intake`; 43 work cards; D-24 `todd-review` on CODEX-132) | rebased SHA in `git log --grep 'E6.6 design'` | `artifacts/epic_6/E6.6-design_cycle_receipt.md`
 
 ## DISCOVERED
 - CODEX-101 (from E0.3): monster, kit and racial-hit-dice classes past the first three (`docs/stc/stc-48-intake.md` item 5); `Feature`, tag `STC-49-intake`, no parent, not on the board.
@@ -82,6 +83,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-105 (from E1.1): `enrich_equipment_raw_tokens` (whole corpus) and `gen_equipment_gap_tables` rewrite held books' committed data; E1.1 reverted them. `Task`, on the board, `needs-todd` (pick: fold into E7.2).
 - CODEX-124 (from E7.4): the engine prints no `combat.weapon_category.<slug>` row for a class feature's attack (shifter claws); 1 R4 row (skald); E7.1's files.
 - CODEX-125 (from E1.1 attempt 2): `character_hub::starter_seed_tests::starter_seed_the_imported_starter_json_is_the_converters_output_for_its_build` fails at tranche-48 `2083688b1a`: the converter now keeps the file's Weapon Focus (Scimitar) as the fighter bonus pick where the committed `starter_drow_ranger.import.json` holds longsword (`CODEX_WRITE_IMPORTED_STARTER=1`, then a `jq -S` diff: 1 line). Read from dd905409d3 and 1b1b72b812 (E7.3), not bisected. The PR check runs this test, so it is on the Definition of Done. `Task`, on the board, related to CODEX-92, `needs-todd` (pick: E7.3's owner rewrites the JSON after checking the pick).
+- CODEX-135 (from the E6.6 design step): marks drawn at page positions where a pack's sheet form has no field (rank marks, a node graph); `Feature`, tag `STC-49-intake`, no parent, not on the board (`decisions.md` D-24).
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.

@@ -149,3 +149,26 @@ CODEX-90…100 (`youtrack.md §3`). How E0.3 placed it (decided without the oper
   `a68293e830` fix) is already in `develop` as `1b8f3a57d1` with its own test
   (`unchained_monk_flurry_in_a_mix_reads_the_total_base_attack_bonus`); its third commit (`15566a6ee8`) raises a floor,
   which is E2.2's job. The branch is not merged or deleted here.
+
+## The sheet form's follow-up (E6.6–E6.8, 2026-12-14)
+
+**D-24. One widget, check boxes and groups are in STC-48, as E6.6 to E6.8 (design step of 2026-12-14; decided without the
+operator, may be overturned; `todd-review` on CODEX-132).** The Pack A lead's reading of the real form (comment of
+2026-12-11, posted on CODEX-82 on 2026-12-14) never reached E6: E6.1–E6.5 fill text fields by full name only, and a map entry
+on a check box stops the print. The operator's ruling of 2026-12-14, passed on by the pack lead: *the app work comes first,
+then the pack follows*; he had seen the pack's release still print the app's drawn sheet. Why here and not in a later
+package:
+- The files are E6's (D-20), already this package's and written by no other card; STC-49 is frontend only.
+- Rules 1.1 exists only on `tranche-48` (`git tag --contains bfb78724d0` → nothing; `git merge-base --is-ancestor bfb78724d0
+  origin/develop` → exit 1). Done here, the widget and group shapes join 1.1 before any build carries it; done later, the
+  pack maker would build against a 1.1 that cannot fill the form and then move to a 1.2. So this is **1.1 extended, not
+  1.2** (`technical-design.md §8.1` choice 8). E6.6 checks the tag line again first.
+- The package is open: E7 and the books still run, and E2.2 has not started, so the full check still runs after the last
+  write. E2.2 and E5.1 now wait for E6.8 too.
+Choices inside it (`technical-design.md §8.1`): a widget is named by (field name, widget index), not by (page, position);
+a single check box is a group of one; a number a group cannot show prints on the added page with a warning; the change
+only adds (a `fields` entry on a check box still stops the print and is not made a checker refusal). **Marks drawn at a
+page position where the form has no field are out** (the pack lead calls them optional; they are the free placement the
+package's non-goals already leave out, `scope-draft.md §3`): CODEX-135, `Feature`, tag `STC-49-intake`, no parent. The
+pack size limit is not touched (D-18; CODEX-83 holds the question). If the operator overturns D-24, E6.6–E6.8 move to a
+later package, E2.2 depends on E6.5 again, and Pack A cannot fill its check boxes until that package lands.

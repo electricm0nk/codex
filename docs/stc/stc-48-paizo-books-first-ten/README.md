@@ -36,7 +36,8 @@ Codex does not. Paizo OGL books only; no other publisher (`decisions.md` D-4). B
 that were in the STC-48 intake: a license sort of every other publisher and game system (research only), and the
 retirement of two legacy wire values (waiting on the testers' version). A **late requirement** (operator, 2026-12-11,
 intake card CODEX-82) adds one epic, E6: a rule pack may print on its own sheet form, a PDF the app fills
-(`decisions.md` D-15 to D-20). The work STC-47 left (436 import difference rows and its open review findings) is
+(`decisions.md` D-15 to D-20); its follow-up E6.6–E6.8 (2026-12-14) lets the map fill one widget, check boxes and groups
+(`decisions.md` D-24). The work STC-47 left (436 import difference rows and its open review findings) is
 Epic E7, carded by the intake step E0.3 on 2026-12-14 (`decisions.md` D-23). The run is an **experiment in visibility**: the
 operator reads progress from the YouTrack board, not from this folder.
 
@@ -53,7 +54,7 @@ Figures are as of `tranche-48` at `354fa5e310` (= `origin/develop`, 2026-12-06).
 | Slug | `paizo-books-first-ten` |
 | Canonical branch | `tranche-48` (local only; pushed at launch, `workflow-instruction.md §1`) |
 | Board | YouTrack `CODEX`, board `Codex STC-48` (agile `218-4`, sprint `233-3`), epic `CODEX-1` |
-| Epics / cards | 8 (E0–E7) / 40 (`awk '/^### E[0-9]+\.[0-9]+/{n++} END{print n}' docs/stc/stc-48-paizo-books-first-ten/epic-breakdown.md`) |
+| Epics / cards | 8 (E0–E7) / 43 (`awk '/^### E[0-9]+\.[0-9]+/{n++} END{print n}' docs/stc/stc-48-paizo-books-first-ten/epic-breakdown.md`) |
 | Intake cards | 15 tagged `STC-48-intake`: CODEX-2…13, CODEX-15, CODEX-82 and CODEX-89 (`youtrack.md §2`; YouTrack search `tag: STC-48-intake`, denominator: all CODEX cards with that tag) |
 | Books in scope | 10 of the 119 Paizo book folders held by none of our data (`awk -F'\t' '$1=="paizo"&&$4=="none"{u++} END{print u}' docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_0/book-census.tsv` → `119`; the old census gave 121, the two folders adventurers_armory_2 and melee_tactics_toolbox are mapped since STC-47); the ten are the 10 largest by record count (`decisions.md` D-3). The count of records per book is **measured** by E0.2 (`content-unit-inventory.md`) |
 | Definition of Done | 14 rows, `scope-draft.md §4` (`awk '/^## 4/{f=1;next} /^## 5/{f=0} f && /^[0-9]+\. /{n++} END{print n}' docs/stc/stc-48-paizo-books-first-ten/scope-draft.md`) |

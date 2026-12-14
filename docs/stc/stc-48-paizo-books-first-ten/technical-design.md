@@ -137,3 +137,97 @@ code; a difference is a `correction`.**
 
 **Open design points the cards settle and record:** the fixed member path of the form (E6.2); what a too-long value does
 (E6.4); whether the foot line prints on a form sheet (E6.4); what happens if the real form has no usable fields (E6.1).
+
+### 8.1 The follow-up: one widget, check boxes, groups (E6.6–E6.8, 2026-12-14)
+
+**Why.** E6.1–E6.5 fill **text fields by full field name only**; a map entry on a check box stops the print
+(`docs/packs/sheet-layout.md`, "How the form prints"; `grep -n "text fields only" apps/desktop/src-tauri/src/packs/form.rs`).
+The Pack A lead's reading of the real form (comment of 2026-12-11, posted on CODEX-82 on 2026-12-14) did not reach E6 before
+it was built. Its figures, by that lead's script outside this repo, agree with E6.1's own count (E6.1 receipt §1): 270
+fields, 272 widgets; 203 check box fields with one widget each; 67 text fields on 69 widgets. What the design lacks:
+
+| Gap (pack lead) | Fact | This design |
+|---|---|---|
+| a. one field name sits on three boxes; no name carries meaning | 69 text widgets on 67 text fields (E6.1 §1); a value set by name shows in every widget of the field | a map entry may name **one widget**: (field name, widget index) |
+| b. check boxes, and a group filled left to right up to a number; 71 printed boxes hold two widgets with different names | 203 check box fields, 203 widgets (E6.1 §1); 132 printed boxes = 61 + 71 × 2 widgets (pack lead) | a **group** of check boxes filled to an engine row or a track; a single box is a group of one; a printed box with two widgets is two fields, the map names the one it sets |
+| c. a long value in a small text field | already built by E6.4 | kept as it is; said plainly below |
+| d. marks at a page position with no field (18 rank marks, a node graph) | printed art, no widget (pack lead) | **out** of this package: CODEX-135 (`Feature`, tag `STC-49-intake`) |
+
+**The map after E6.6 (rules 1.1, form `docs/packs/schema/form.schema.json`).** `fields` stays as it is. Two optional lists
+are added; a map holds at least one of the three.
+
+```json
+{
+  "fields":  { "Box 1": { "row": "Grit" } },
+  "widgets": [ { "field": "Box 4", "widget": 2, "fill": { "row": "Wits" } } ],
+  "groups":  [ { "boxes": [ { "field": "Tick 1" }, { "field": "Tick 2" }, { "field": "Pair A", "widget": 0 } ],
+                 "fill": { "track": { "kind": "track", "name": "Oil" } } } ]
+}
+```
+
+| Shape | Fills | Rule |
+|---|---|---|
+| `fields` (unchanged) | every widget of a **text** field, and its value | as E6.2–E6.4 |
+| `widgets[]`: `field`, `widget` (required), `fill` = one target of today (`row`, `track`, `kinds`) | **one widget** of a text field: its appearance only | the field's value (`V`) is not written, so the other widgets of the name stay as they are |
+| `groups[]`: `boxes` (1 or more box refs, left to right), `fill` = `row` or `track` | check boxes | box *i* (from 1) is on when *i* ≤ the number; a `track` fills to its `current` (`<name>.current`); to fill to the maximum, name the row `<name>.max` |
+| box ref: `field`, `widget` (optional) | one check box | with `widget`: that widget's state only; without: the whole field (its value and every widget) |
+
+Choices and reasons:
+
+1. **A widget is named by (field name, widget index), not by (page, position).** The index is the widget's place among the
+   field's widgets in the field's `/Kids` array, from 0; a field that is its own widget has one widget, index 0. **One
+   definition**, in `crates/codex-pack` (`form_fields`), read by both the checker and the print, so the two never count
+   differently. Reasons against (page, position): (i) name and index already pick each of the 272 widgets once, since a
+   full field name is unique in a form; (ii) a position is two decimals that must match within a tolerance, so a near miss
+   picks no widget or two, silently; (iii) both break when the publisher ships a new PDF, but a stale (name, index) is
+   refused by the checker (`FormNoSuchField`, `FormNoSuchWidget`, `FormFieldKind`), while a moved position may still hit
+   something; (iv) the only use left for a position is a mark where no field exists, which is gap d, out. The map and the
+   form travel in one pack and are checked together, so "this exact file only" (pack lead's fault 1) is held by the checker.
+2. **A single check box is a group of one** (on when the number is 1 or more). One rule, not two.
+3. **A printed box with two widgets** (pack lead's fault 3) is two check box fields. The map names the one it sets; the other
+   is not named and is set to nothing (it keeps the form's own state, off in a blank form). No "both" shape: nothing needs it.
+4. **The print computes nothing.** The number is an engine row's value or a track's current, the same row the screen shows.
+   Comparing a box's place with it is the display rule, as the `track` piece prints `current / max`.
+5. **A number the group cannot show is never dropped silently** (the same promise as a long text). Not a whole number (for
+   example `not computed`), below 0, or more than the group's boxes: the group marks what it can (no box, or every box),
+   the value prints whole on the added page under "Values longer than their field on the sheet" with the group's first
+   field name, and the print returns a warning naming the group and the page.
+6. **The filled copy sets `NeedAppearances` false**, so a viewer draws the appearances the fill wrote and does not rebuild
+   them from the field values; a widget entry leaves the field's value alone, and a rebuild would draw it.
+7. **Strictly adds.** Every map valid today stays valid and fills the same (`fields`-only maps; the example's
+   `form/fields.json`). A `fields` entry naming a check box still stops the print, as E6.4 built it; the checker does not
+   start refusing it, because that would turn a pack the checker passes today into one it refuses.
+8. **Rules 1.1, extended; not 1.2** (`decisions.md` D-24). No build carried 1.1: every alpha tag holds `(1, 0)`
+   (`for t in $(git tag --sort=-creatordate | head -5); do git show $t:crates/codex-pack/src/lib.rs | grep -o 'RULES_VERSION: (u64, u64) = ([0-9], [0-9])'; done`
+   → five lines `(1, 0)` on 2026-12-14); the commit that made 1.1 (`bfb78724d0`) is in no tag (`git tag --contains bfb78724d0`
+   → nothing) and not in `develop` (`git merge-base --is-ancestor bfb78724d0 origin/develop` → exit 1); the publish
+   workflow runs only on `develop`, `test` and `main` (`sed -n '/^on:/,/^jobs:/p' .github/workflows/publish-tester-release.yml`).
+   The only way 1.1 reaches a build is E5.5, after E2.2, after E6.8. `docs/packs/versions.md` "What the numbers promise" is
+   a promise to pack makers about versions a build carried; a 1.2 for a 1.1 no app ever read would make pack makers stamp
+   1.2 for nothing. E6.6 re-checks the tag line first; if a tag holds 1.1 by then, the step is 1.2.
+
+**The checker (E6.6) refuses, naming the member, the entry and the fix:**
+
+| Error kind | When |
+|---|---|
+| `LinkError::FormNoSuchWidget` (new) | a widget index the field does not have |
+| `LinkError::FormFieldKind` (new) | a `widgets` entry on a field that is not text; a box that is not a check box, or a check box widget with no single on state in its appearance |
+| `LinkError::FormWidgetTwice` (new) | one widget filled by two entries (a `fields` entry and a `widgets` entry on the same field; two entries on one widget; one box in two groups or twice in a group; a whole-field box ref and a widget ref of that field) |
+| `LinkError::FormNoSuchField` (as today) | a `widgets` entry or box ref naming a field the form does not have; any entry when the pack has no form |
+| `LinkError::FormNoSuchTarget` (as today) | a `widgets` or `groups` fill naming a row, track or kind the pack does not have |
+| `LinkError::FormMap` (as today, schema) | a group filled from `kinds`; a group with no box; a `widgets` entry without `widget`; a key the schema does not have |
+
+The trust boundary of `docs/packs/safety.md` is unchanged: the form is still read as data and refused if it can act
+(rules 1–6 of E6.3); the new reader only lists fields, widgets, pages and appearance state names.
+
+**What the app does with a long value in a small text field (gap c, built by E6.4, kept).** The text keeps the field's own
+font size; it is **not** shrunk to fit its width. A field whose size is 0 ("auto") gets the largest size its **height**
+allows, at most 12 points (9 in a multi-line field). If the value is still too wide or too long, the field shows the start
+that fits, ending in `…`; the whole value prints on a page added after the form's pages, under "Values longer than their
+field on the sheet", with the field's name; and the print returns a warning naming the field and that page
+(`docs/packs/sheet-layout.md`, "A value longer than its field"; `apps/desktop/src-tauri/src/packs/form.rs` `fit`). A
+`widgets` entry follows the same rule.
+
+**Not in this design:** marks drawn at page positions (CODEX-135); a field's font other than the standard Helvetica; radio,
+choice and signature fields (the real form has none: E6.1 §1); the pack size limit (`decisions.md` D-18, CODEX-83 holds it;
+untouched).

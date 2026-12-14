@@ -28,7 +28,7 @@ side is Epic E6. The pack side is not in this package (§3).
 | E3 | Research: the license sort of every other publisher and system (read-only; runs beside E1) | 1 |
 | E4 | Retire two legacy wire values (waits on the testers' version) | 2 |
 | E5 | Closure | 6 |
-| E6 | Late requirement: a rule pack prints on its own sheet form (PDF). Runs beside E1 and ends before E2.2 (`decisions.md` D-19) | 5 |
+| E6 | Late requirement: a rule pack prints on its own sheet form (PDF). Runs beside E1 and ends before E2.2 (`decisions.md` D-19). E6.6–E6.8: the follow-up for one widget, check boxes and groups (`decisions.md` D-24) | 8 |
 | E7 | The import rows moved from STC-47: 436 difference rows (R1–R7), the 61 names of D-51 (R8), review findings (R9, R11), the tail's gaps (R10). After E6.5, before E2.2 (`decisions.md` D-23) | 11 |
 
 Cards are listed with their YouTrack numbers in `youtrack.md §3`; the criteria are in `epic-breakdown.md`.
@@ -74,7 +74,13 @@ Cards are listed with their YouTrack numbers in `youtrack.md §3`; the criteria 
     it back, and each mapped field equals its engine row. A pack with no form prints as before. The checker refuses each
     of the 8 unsafe or wrong shapes of `epic-breakdown.md` E6.3, one test each. The example pack carries a small form and
     prints through it. `bash scripts/verify.sh --only packs-full` and `--only desktop` pass. No `.pdf` file is in the diff
-    except the forms a repo script builds (`workflow-instruction.md §6` audit 6).
+    except the forms a repo script builds (`workflow-instruction.md §6` audit 6). **Follow-up (E6.6–E6.8, `decisions.md`
+    D-24):** a map entry may fill one widget, named by (field name, widget index), and a group of check boxes left to right up
+    to an engine row or a track; a single check box is a group of one; a number a group cannot show is marked as far as it
+    goes, prints whole on the added page and gives a warning. The checker refuses each of the 10 wrong shapes of
+    `epic-breakdown.md` E6.6, one test each. A test fills one widget of a three-widget field and a group, reads them back,
+    and the marked boxes move with the character. The example pack's form carries one check box and one group and prints
+    through them. Every map valid before E6.6 stays valid; the rules stay 1.1.
 14. **The import rows moved from STC-47 (E7).** With `E`, `D0` and `LEFT48` of `epic-breakdown.md §5`, each of
     `for n in 1 2 3 4 5 6 7; do test "$(LEFT48 R$n)" = 0 && echo R${n}_OK; done` prints `R1_OK` to `R7_OK` (the 436 rows of
     `$D0` are gone from the two difference lists or ruled under STC-47 D-41); `ruled_rows.py --check` exits 0 and the citation

@@ -15,6 +15,7 @@ date: 2026-12-09
 | Retire `release_notes_path` | `docs/stc/stc-48-intake.md` item 1 (on `tranche-47`) = CODEX-12 | E4.1 |
 | Retire legacy wire values | same file, item 3 = CODEX-13 | E4.2 |
 | A rule pack prints on its own sheet form (app side) | operator, 2026-12-11 = CODEX-82; handover of the STC-49 lead | E6 |
+| The sheet form fills one widget, check boxes and groups (app side) | Pack A lead's reading of the form, posted on CODEX-82 2026-12-14; operator: app first, then the pack | E6.6–E6.8 (`decisions.md` D-24) |
 
 ## Structurally implied
 | Item | Why | Where |
@@ -27,6 +28,7 @@ date: 2026-12-09
 | Item | Card |
 |---|---|
 | The other 111 Paizo books | CODEX-14, tag `STC-49-intake` |
+| Marks drawn at page positions where a pack's sheet form has no field (rank marks, a node graph; Pack A lead, 2026-12-11) | CODEX-135, tag `STC-49-intake` (`decisions.md` D-24) |
 | Other OGL publishers, pack model | after STC-46 and a few releases (`decisions.md` D-4) |
 | Non-OGL publishers, private repo | the license sort feeds this (E3.1) |
 

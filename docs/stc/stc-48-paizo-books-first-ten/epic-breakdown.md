@@ -19,12 +19,13 @@ date: 2026-12-09
 | E7.2 → E7.7 | E7.2 after E1.10; E7.7 after E7.1 and E7.2 | opus | E7.2 regenerates `data/sheet_rules/**` and `data/corpus/**`. All of E7 is `Done` before E2.2. |
 | E1.1 → E1.2 → … → E1.10 | **no**, one at a time, in this order | opus | Every book writes the shared files (book table, count pins, `data/sheet_rules/_*`). `decisions.md` D-7. |
 | E2.1 | no | opus (read-only) | After E1.10. Fresh agent, no book-card context. |
-| E2.2 | no | sonnet | After E2.1 and every card it raised, **and after E6.5 and E7.1–E7.11**. Runs the full gate. |
+| E2.2 | no | sonnet | After E2.1 and every card it raised, **and after E6.8 and E7.1–E7.11**. Runs the full gate. |
 | E3.1 | **yes-always** (beside E0.2–E2.2) | opus | Reads the PCGen data, writes one file under `artifacts/epic_3/`. Own worktree. |
 | E4.1 → E4.2 | no | opus | After E2.2. Waits on the testers' version; a question stops only these two and E5. |
 | E5.1 → E5.2 → … → E5.6 | no | sonnet / opus / haiku | Closure. E5.1 can stop it all. |
 | E6.1 | **yes-after-E0.1** (beside E0.2–E1.10) | opus (read-only on the repo) | Gate of E6: counts the form, holds three operator questions. A waiting question stops E6.2–E6.5, then E2.2 and E5; the book cards go on. |
 | E6.2 → E6.3 → E6.4 → E6.5 | no within E6; **yes** beside the book cards | opus, opus, opus, sonnet | Pack and print files only (`decisions.md` D-20). Must be `Done` before E2.2. Numbered last, not run last (`decisions.md` D-19). |
+| E6.6 → E6.7 → E6.8 | no within E6; **yes** beside the book and E7 cards, after E6.5 | opus, opus, sonnet | The follow-up of 2026-12-14 (`decisions.md` D-24): one widget, check boxes, groups. D-20 files only. An E6 card takes one of the 3 cargo lanes: while it runs, one E7 card (not two) runs beside the book card. Must be `Done` before E2.2. |
 
 **Shared-file partition.** The files every E1 card writes: `crates/codex-ingest/src/pcgen_import/system_books.rs`,
 `docs/work-inventory.pathfinder-1e-added.json`, `docs/governance/license-matrix.md`, `data/sheet_rules/_*`, the count-pinning
@@ -44,7 +45,7 @@ frontend files; if an E6 card needs a file under `apps/desktop/src/`, stop and a
 regeneration), which runs after E1.10. No E7 card writes an E6 file (`decisions.md` D-20). The E7 files are listed per card in
 §5, one writer per file; the shared difference lists are settled by the rebase rule in §5's head.
 
-**Counts.** 8 epics, 40 cards: E0 3, E1 10, E2 2, E3 1, E4 2, E5 6, E6 5, E7 11 (`awk '/^### E[0-9]+\.[0-9]+/{n++} END{print n}' epic-breakdown.md` → 40).
+**Counts.** 8 epics, 43 cards: E0 3, E1 10, E2 2, E3 1, E4 2, E5 6, E6 8, E7 11 (`awk '/^### E[0-9]+\.[0-9]+/{n++} END{print n}' epic-breakdown.md` → 43).
 
 ## 2. The book criterion (B1–B9), used by E1.1–E1.10
 
@@ -143,7 +144,7 @@ B1–B9 for `blood_of_the_beast`. Estimated: 26 feats, 15 spells, 546 class feat
 - Each finding is a `correction` event and a card (`Found in E2.1:`), or a note why it is not one. **Done when** the report is in `artifacts/epic_2/` and every card it raised is `Done`.
 
 ### E2.2 — Full check and count floors (CODEX-29)
-**Tier:** sonnet. **Depends on:** E2.1 and its cards; E6.5; E7.1 to E7.11 (§5).
+**Tier:** sonnet. **Depends on:** E2.1 and its cards; E6.5 and E6.6 to E6.8; E7.1 to E7.11 (§5).
 - `scripts/verify.sh` (full) exits 0 through `scripts/run_tests.sh`; exit code captured on the next line, never piped; the number of suites run is checked, not only the summary line.
 - Every `test result: FAILED` line, if there is one, is traced to its `Running` line and a named suite.
 - `scripts/verify.sh --full --show-actuals`; the floors in `scripts/verify-baselines.env` that moved up are raised in **one separate commit** with that output in the message. No floor goes down.
@@ -168,7 +169,7 @@ B1–B9 for `blood_of_the_beast`. Estimated: 26 feats, 15 spells, 546 class feat
 - A grep for each retired string across `scripts/`, `.github/`, the release docs folder (not closed packages' prose) finds none in live code; the old files that must keep them for the closed history are named.
 
 ### E5.1 — Closure scan (CODEX-33)
-**Tier:** sonnet. **Depends on:** E2.2, E3.1, E4.2, E7.1 to E7.11.
+**Tier:** sonnet. **Depends on:** E2.2, E3.1, E4.2, E6.6 to E6.8, E7.1 to E7.11.
 - Every Definition of Done row in `scope-draft.md §4` is checked with its command and its output is in the receipt. Rows 1–9 and row 14 (E7) first; then row 10: every work card `Done`, every `STC-48-intake` card is `Done` with a comment that names its work cards and each of those work cards is `Done`, `project: CODEX tag: needs-todd #Unresolved` empty. Row 11: the retrospective section on the YouTrack process exists (E5.2). Row 13: the commands of `acceptance-and-verification.md §1` row 13.
 - **If anything is short, the card stops here:** no retrospective, no sweep, no pull request. The report names the shortfall with its command. That is a correct result.
 
@@ -242,6 +243,90 @@ start from were **read, not run**, at `24d1af5c24` on 2026-12-11: `grep -n "fn p
 - `docs/packs/example_expected_rows.json` and the example's print test cover the form: the example character prints through it.
 - `docs/architecture/rule-packs.md`, `docs/packs/README.md` and `docs/packs/ai-start-here.md` say a pack may carry a sheet form.
 - **Done when:** `python3 -m pytest scripts/tests/test_pack_example.py` and `bash scripts/verify.sh --only packs-full` pass; audit 6 of `workflow-instruction.md §6` lists only the example form.
+
+### E6.6 — Rules 1.1 extended: one widget, check-box groups; the checker (CODEX-132)
+**Tier:** opus. **Depends on:** E6.5. The design is `technical-design.md §8.1`; `decisions.md` D-24. **A trust boundary: no
+check is cut to save time.**
+- **First:** `git tag --contains bfb78724d0` prints nothing (1.1 is in no build). If it prints a tag, the step is 1.2, not 1.1:
+  write that as a `correction` to `technical-design.md §8.1` and D-24, tag `todd-review`, and go on with 1.2.
+- Test first. `docs/packs/schema/form.schema.json` gains `widgets` and `groups` (the shapes of `§8.1`); `fields` becomes
+  optional and a map holds at least one of the three. `RULES_VERSION` stays `(1, 1)`; every schema keeps `x-rules-version`
+  `1.1`. **Every map valid today stays valid**: the example's `form/fields.json` and `schema/examples/valid/form-fields.json`
+  pass unchanged; a new valid example uses all three shapes.
+- `codex_pack::form_fields(form)` lists, per full field name, the field's type (text, check box, other), its widgets in
+  `/Kids` order (index from 0; a field that is its own widget has index 0 only), each widget's page, and each check box
+  widget's on-state names. `form_field_names` stays, built from it. This is the **one** definition of the widget index; the
+  print (E6.7) reads it.
+- Three new error kinds, a row each in `docs/packs/safety.md`: `LinkError::FormNoSuchWidget`, `FormFieldKind`,
+  `FormWidgetTwice` (`§8.1`, the checker table). Each line names `form/fields.json::<path>` (`widgets/0`, `groups/1/boxes/2`)
+  and a fix.
+- **One test per refusal, ten**, in `crates/codex-pack/tests/links.rs`, each on a form `tests/common/mod.rs` builds (a text
+  field with three widgets, a check box field with two widgets, four one-widget check boxes, one check box with no on state):
+  `links_a_widget_entry_naming_no_field_is_refused_form_no_such_field`,
+  `links_a_widget_entry_past_the_fields_widgets_is_refused_form_no_such_widget`,
+  `links_a_widget_entry_on_a_check_box_is_refused_form_field_kind`,
+  `links_a_widget_entry_naming_no_row_is_refused_form_no_such_target`,
+  `links_a_group_box_naming_no_field_is_refused_form_no_such_field`,
+  `links_a_group_box_past_the_fields_widgets_is_refused_form_no_such_widget`,
+  `links_a_group_box_on_a_text_field_or_a_box_with_no_on_state_is_refused_form_field_kind`,
+  `links_a_group_filled_from_no_row_or_track_is_refused_form_no_such_target`,
+  `links_a_group_filled_from_kinds_or_with_no_box_is_refused_form_map`,
+  `links_one_widget_filled_by_two_entries_is_refused_form_widget_twice`. Plus one that passes: a map with all three shapes
+  on that form, and `form_fields` giving the three-widget field indexes 0, 1, 2 on the pages the test placed them.
+- `docs/packs/sheet-layout.md` "The sheet form": the three shapes, the widget index rule, a group's rule, the checker's
+  refusals, with an invented example the doc test checks (`scripts/tests/test_pack_sheet_layout.py`). How the print fills
+  them is E6.7's text. `docs/packs/versions.md`: the 1.1 row names the widget and group shapes.
+- **Done when:** `scripts/run_tests.sh -- bash -c 'cargo clippy -p codex-pack --tests -- -D warnings && cargo test -p codex-pack'` passes;
+  `grep -cE '^fn links_(a_widget_entry|a_group|one_widget)_.*_(form_no_such_field|form_no_such_widget|form_field_kind|form_no_such_target|form_map|form_widget_twice)\(' crates/codex-pack/tests/links.rs` → `10`;
+  `python3 -m unittest scripts.tests.test_pack_rule_docs scripts.tests.test_pack_schema_examples scripts.tests.test_pack_sheet_layout` OK;
+  `bash scripts/verify.sh --only packs-full` passes; `python3 scripts/test_inventory.py check` ok; audit 6 adds no `.pdf`.
+- **Does not cover** (write it in the receipt): the print (E6.7); the real Pack A form (outside the repo).
+
+### E6.7 — Print fills one widget, check boxes and groups (CODEX-133)
+**Tier:** opus. **Depends on:** E6.6.
+- Test first, in `apps/desktop/src-tauri/src/packs/form.rs` (and `character.rs` only where the values reach the fill). The
+  fill reads widgets through `codex_pack::form_fields` (E6.6); its own walk of the field tree is replaced, so the checker
+  and the print cannot count widgets differently.
+- A `widgets` entry fills **that widget only**: its appearance, by the rule of today (size, `…`, the added page, a
+  warning). The field's `V` is not written. Test: fill widget 2 of a three-widget field; read back: widget 2 shows the
+  value, widgets 0 and 1 do not.
+- A group: the number is the engine row's value, or the track's `<name>.current` row. Box *i* (from 1) is on when *i* ≤ the
+  number: `/AS` = the widget's on state; else `/AS /Off`. A whole-field box ref also sets the field's `V`. Test: read back
+  each box's `/AS`.
+- **A number the group cannot show** (not a whole number, below 0, more than its boxes): marks no box or every box, prints
+  the value whole on the added page under the group's first field name, and returns a warning naming the group and the
+  page. One test for each of the three.
+- **It moves with the character:** the test changes the test character's track current and the number of marked boxes
+  follows (`AGENTS.md`: "a magnitude is not wired until it moves on the twin the player reads").
+- The filled copy sets `/NeedAppearances false` in the form's `/AcroForm` (test reads it back).
+- Unchanged and green, no edit to their bodies: `a_form_is_filled_from_engine_rows_and_reads_back_field_by_field`,
+  `a_value_longer_than_its_field_ends_in_an_ellipsis_and_prints_whole_on_an_added_page`,
+  `a_map_naming_a_field_that_is_not_text_is_refused_by_name`,
+  `pack_print_with_a_sheet_form_fills_each_mapped_field_with_its_engine_row`,
+  `pack_print_example_character_prints_every_row_by_the_layout_and_the_foot_line`,
+  `pack_print_example_character_fills_the_example_form`.
+- `docs/packs/sheet-layout.md` "How the form prints": one widget, check boxes, groups, the number rule, `NeedAppearances`.
+- No file under `apps/desktop/src/` (`decisions.md` D-20); no new crate.
+- **Done when:** `scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked packs::'` passes;
+  `bash scripts/verify.sh --only desktop` passes; the four-check audit is clean;
+  `git diff --name-only origin/tranche-48...HEAD -- apps/desktop/src/ | wc -l` → `0`.
+- **Does not cover:** what a viewer draws (the proof is the read-back); the real Pack A form.
+
+### E6.8 — Example pack: one check box and one group; docs stay true (CODEX-134)
+**Tier:** sonnet. **Depends on:** E6.7.
+- `scripts/build_example_form.py` adds to the example form one single check box and one group of at least three check
+  boxes, where one printed box holds two widgets (two fields, one over the other: the map names one), plain boxes in
+  standard Helvetica. A fresh build equals the stored `docs/packs/example/form/sheet.pdf` (the existing test).
+- `docs/packs/example/form/fields.json`: the single box filled from an engine row of the example (a `groups` entry of one
+  box), the group from the `Oil` track. `docs/packs/example_expected_rows.json` `form_fields` holds each box's state for
+  the sample character; `pack_print_example_character_fills_the_example_form` reads them back.
+- `docs/packs/README.md`, `docs/packs/ai-start-here.md` (step 7), `docs/architecture/rule-packs.md` say a map may name one
+  widget and fill check boxes and groups.
+- **Done when:** `python3 -m unittest scripts.tests.test_pack_example` OK;
+  `scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked packs::'` passes;
+  `bash scripts/verify.sh --only packs-full` passes; audit 6 lists only `docs/packs/example/form/sheet.pdf`, built by
+  `scripts/build_example_form.py`, under 200000 bytes.
+- **Does not cover:** the real Pack A form, and how any viewer draws the boxes.
 
 ## 5. Epic E7: the import rows moved from STC-47 (intake step E0.3, 2026-12-14)
 
