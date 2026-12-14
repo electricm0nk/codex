@@ -33,7 +33,9 @@ import {
   type GearModel,
   type GearRow,
   type GearTreeItem,
+  type GearTreeSection,
 } from './gearScreenModel';
+import { GEAR_TABS, gearPlaces, tabKeyStep, tabOfPlace, type GearTab } from './gearPlaces';
 
 const DROP_SELL_DISCARD_CAPTION =
   'Drop keeps the item and marks it Not Carried; Sell opens the sell window (Market Rate, Build or Negotiate); Discard removes it for nothing.';
@@ -101,6 +103,14 @@ export interface GearPanelsProps {
   onSelect?: (row: GearRow) => void;
   /** The selected row's detail panel (SD-42 `decisions.md §27.4`). */
   detail?: ReactNode;
+  /** The open tab: Loadout, Pack or Stash; each held row shows on the one tab its place names. */
+  tab: GearTab;
+  onTab: (tab: GearTab) => void;
+}
+
+/** The tab a location section belongs to when it holds nothing: slots on Loadout, Carried on Pack, Not Carried on Stash. */
+function homeTab(section: GearTreeSection): GearTab {
+  return section.location.kind === 'carried' ? 'pack' : section.location.kind === 'notCarried' ? 'stash' : 'loadout';
 }
 
 /** A "Move to" button and its keyboard-complete `role="menu"` (`decisions.md §14`). */
@@ -316,7 +326,7 @@ function SetPicker(props: { sets: EquipmentSetsSummaryDto; busy: boolean; action
   );
 }
 
-/** The gear screen: one column under the equipment set, a section per location, each row with its buttons on its line (SD-43 E1.2). */
+/** The gear screen: three tabs (Loadout, Pack, Stash), each a column of location sections holding the rows its place names, each row with its buttons on its line. */
 export function GearPanels(props: GearPanelsProps) {
   const [filter, setFilter] = useState<GearFilter>('all');
   const [pending, setPending] = useState<(Pending & { at: string }) | null>(null);
@@ -490,11 +500,20 @@ export function GearPanels(props: GearPanelsProps) {
       </div>
     );
   };
-  // The filter narrows each section's top-level rows; a container shows all it holds.
-  const shown = new Set(filterGearRows(model.rows, filter));
+  // The tab keeps the top-level rows its place names; the filter narrows them; a container shows all it holds.
+  const places = gearPlaces(model.rows);
+  const shown = new Set(filterGearRows(model.rows, filter).filter((row) => tabOfPlace(places.get(row.id)!) === props.tab));
   const sections = model.tree
     .map((section) => ({ ...section, items: section.items.filter((item) => shown.has(item.row)) }))
-    .filter((section) => filter === 'all' || section.items.length > 0);
+    .filter((section) => section.items.length > 0 || (filter === 'all' && homeTab(section) === props.tab));
+  const tabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const next = tabKeyStep(props.tab, event.key);
+    if (next) {
+      event.preventDefault();
+      props.onTab(next);
+      document.getElementById(`gear-tab-${next}`)?.focus();
+    }
+  };
 
   return (
     <section aria-label="Gear" className="no-print" style={{ marginBottom: '1.25rem' }}>
@@ -504,13 +523,32 @@ export function GearPanels(props: GearPanelsProps) {
         {props.armorClass !== null && props.carriedLbs !== null ? ' · ' : null}
         {props.carriedLbs !== null ? `${Number(props.carriedLbs.toFixed(2))} lb carried` : null}
       </p>
-      {props.sets ? <SetPicker sets={props.sets} busy={props.busy} actions={props.onSets} /> : null}
+      <div role="tablist" aria-label="Gear" style={{ display: 'flex', gap: '0.25rem', marginBottom: '0.5rem' }}>
+        {GEAR_TABS.map(({ tab, label }) => (
+          <button
+            key={tab}
+            type="button"
+            role="tab"
+            id={`gear-tab-${tab}`}
+            data-testid={`gear-tab-${tab}`}
+            aria-selected={props.tab === tab}
+            aria-controls="gear-tabpanel"
+            tabIndex={props.tab === tab ? 0 : -1}
+            onClick={() => props.onTab(tab)}
+            onKeyDown={tabKey}
+            style={{ ...button, fontWeight: props.tab === tab ? 700 : 400 }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {props.sets && props.tab === 'loadout' ? <SetPicker sets={props.sets} busy={props.busy} actions={props.onSets} /> : null}
       {props.refusal ? (
         <p role="alert" style={danger}>
           {props.refusal}
         </p>
       ) : null}
-      <div style={panel}>
+      <div role="tabpanel" id="gear-tabpanel" aria-labelledby={`gear-tab-${props.tab}`} style={panel}>
         {model.warnings.map((warning) => (
           <p key={copyId(warning.copy)} role="alert" data-testid={`gear-over-${copyId(warning.copy)}`} style={danger}>
             {warning.text}
@@ -603,6 +641,7 @@ export function GearScreen(props: GearScreenProps) {
   const [refusal, setRefusal] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [tab, setTab] = useState<GearTab>('loadout');
   const [detail, setDetail] = useState<{ id: string; dto: HeldEquipmentDetailDto } | { id: string; error: string } | null>(null);
   const model = copies === null ? null : gearScreenModel(copies, props.context);
   // A sold, discarded or regrouped row is no longer there to describe.
@@ -671,6 +710,8 @@ export function GearScreen(props: GearScreenProps) {
   return (
     <GearPanels
       model={model}
+      tab={tab}
+      onTab={setTab}
       selectedId={selected?.id ?? null}
       onSelect={(row) => setSelectedId(row.id)}
       detail={

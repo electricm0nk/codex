@@ -172,6 +172,9 @@ function aSelectedRowIsMarkedAndItsPanelMountsUnderTheTables() {
       onSets: { activate: noop, create: noop, rename: noop, remove: noop },
       onCustomizeName: noop,
       onCustomizeModifier: noop,
+      // Both rows are carried in no container and wear nowhere: their place is Pack until they are moved.
+      tab: 'pack',
+      onTab: noop,
       selectedId: 'Sack-0-0',
       detail,
     }),
@@ -202,6 +205,8 @@ function aLongItemNameShowsWholeAndWraps() {
       onSets: { activate: noop, create: noop, rename: noop, remove: noop },
       onCustomizeName: noop,
       onCustomizeModifier: noop,
+      tab: 'pack',
+      onTab: noop,
     }),
   );
   const row = markup.slice(markup.indexOf('data-testid="gear-row-Long-0-0"'));
