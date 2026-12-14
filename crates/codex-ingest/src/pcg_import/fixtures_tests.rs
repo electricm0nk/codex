@@ -669,9 +669,30 @@ fn pcg_import_fixtures_a_material_that_lightens_an_item_is_a_modifier_the_engine
 #[test]
 fn pcg_import_fixtures_a_starfinder_pick_goes_under_the_core_rule_that_offers_it() {
     let package = catalog().for_game_mode("Starfinder").expect("the Starfinder catalog").starfinder_package().expect("its package");
-    let pick = super::map::starfinder_pick(package, &["mechanic_trick_overclocking".to_owned()]).expect("a rule offers the trick");
+    let pick = super::map::starfinder_pick(package, &["mechanic_trick_overclocking".to_owned()], &[]).expect("a rule offers the trick");
     assert_eq!(pick.selection_id, "core:ability:mechanic_trick_overclocking");
     assert_eq!(pick.choice_set_id, "core:ability:mechanic_class_feature_mechanic_trick");
+}
+
+/// A pick whose first slot is full goes under the next rule that offers it: the mechanic's second
+/// AI (Exocortex, after Drone) is the pick of Control Net's "Add Another AI", not a second pick of
+/// the one-pick AI slot, and the character still computes.
+///
+/// Does not cover: what the exocortex grants at its level. With a second AI the level comes from the
+/// file's "Mechanic AI Level Divestment" lines, and the converted package holds no record for them.
+#[test]
+fn pcg_import_fixtures_a_second_pick_of_a_full_slot_goes_under_the_next_slot_that_offers_it() {
+    let file = oracle_fixture("sf_mechanic.pcg");
+    let picks: Vec<(&str, &str)> =
+        file.character_input.chosen.selected_choices.iter().map(|choice| (choice.choice_set_id.as_str(), choice.selection_id.as_str())).collect();
+    let ai_slot = "core:ability:mechanic_class_feature_artificial_intelligence";
+    assert!(picks.contains(&(ai_slot, "core:ability:mechanic_artificial_intelligence_drone")), "{picks:?}");
+    assert_eq!(picks.iter().filter(|(slot, _)| *slot == ai_slot).count(), 1, "the AI slot offers one pick: {picks:?}");
+    assert!(
+        picks.contains(&("core:pool_option:mechanic_control_net_selection_add_another_ai", "core:ability:mechanic_artificial_intelligence_exocortex")),
+        "{picks:?}"
+    );
+    assert_eq!(sf_verdict(&file), Ok(()));
 }
 
 /// The oracle's level-20 mechanic chose ten mechanic tricks; the import holds every one of them,

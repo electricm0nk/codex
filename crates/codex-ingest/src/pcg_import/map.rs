@@ -38,7 +38,7 @@ use codex::rules_core::pilot_compute::sf_chassis::{self, SfChassisBuild};
 use codex::rules_core::pilot_compute::sf_defense::{self, SfBuild};
 use codex::rules_core::pilot_compute::sf_loadout::{self, SfLoadout};
 use codex::rules_core::pilot_compute::{sf_attack, sf_skills, sf_spells};
-use codex::rules_core::sheet_rule::{Ability, Choice, Effect, Fact, OptionSet, SheetRulePackage, offer_selects, split_rule_id};
+use codex::rules_core::sheet_rule::{Ability, Choice, Effect, Expr, Fact, OptionSet, SheetRule, SheetRulePackage, offer_selects, split_rule_id};
 use codex::rules_core::sheet_rule_package::linked_picks;
 use codex::saved_character::equipment_sets::{
     CopyFacts, CopyKey, DEFAULT_SET_NAME, EquipmentSet, EquipmentSets, Location, SetEntry, copy_keys, eqmod_option_key, project,
@@ -327,7 +327,7 @@ fn holds_a_follower(package: &SheetRulePackage, input: &CharacterInput, kind: &s
 /// Far Shot`): the option its key names, alone or as the line's name with the key's choice.
 fn companion_pick(package: &SheetRulePackage, line: &Line, key: &str) -> Option<ChoiceWire> {
     let choice = key.split_once(" ~ ").map_or(key, |(_, right)| right);
-    let mut pick = starfinder_pick(package, &[slug(key), slug(&format!("{} {choice}", line.value()))])?;
+    let mut pick = starfinder_pick(package, &[slug(key), slug(&format!("{} {choice}", line.value()))], &[])?;
     // An option a drone mod offers too (Skill Subroutines' skill units) is the companion modifier's pick.
     let option = package.rule(&pick.selection_id)?;
     if let Some(slot) = package
@@ -341,16 +341,23 @@ fn companion_pick(package: &SheetRulePackage, line: &Line, key: &str) -> Option<
 }
 
 /// The option record one of `wanted` names (a core record first), under the first rule that offers it
-/// (a core rule first).
-pub(super) fn starfinder_pick(package: &SheetRulePackage, wanted: &[String]) -> Option<ChoiceWire> {
+/// (a core rule first) and is not full: a rule whose fixed count the `taken` picks already fill takes
+/// no more, so a mechanic's second AI is the pick of Control Net's "Add Another AI".
+pub(super) fn starfinder_pick(package: &SheetRulePackage, wanted: &[String], taken: &[ChoiceWire]) -> Option<ChoiceWire> {
     let option = package
         .rules
         .values()
         .filter(|rule| !rule.id.contains('#') && wanted.iter().any(|w| split_rule_id(&rule.id).2 == w))
         .min_by_key(|rule| !rule.id.starts_with("core:"))?;
     // A core slot first, as for the option: another book's rule that also offers it (a trick that
-    // grants tricks) is one the character may not hold.
-    let slot = package.rules.values().filter(|rule| rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option))).min_by_key(|rule| !rule.id.starts_with("core:"))?;
+    // grants tricks) is one the character may not hold. The sort is stable: file order otherwise.
+    let mut slots: Vec<&SheetRule> = package.rules.values().filter(|rule| rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option))).collect();
+    slots.sort_by_key(|rule| !rule.id.starts_with("core:"));
+    let open = |slot: &SheetRule| match slot.offers.as_ref().map(|offer| &offer.count) {
+        Some(Expr::Const(count)) => taken.iter().filter(|pick| pick.choice_set_id == slot.id).count() < usize::try_from(*count).unwrap_or(0),
+        _ => true,
+    };
+    let slot = slots.iter().find(|slot| open(slot)).or(slots.first())?;
     Some(ChoiceWire { choice_set_id: slot.id.clone(), selection_id: option.id.clone() })
 }
 
@@ -969,7 +976,7 @@ impl<'a> Importer<'a> {
     /// no record or no offer matches.
     fn read_starfinder_pick(&mut self, line: &Line, key: &str) -> bool {
         let Some(package) = self.catalog.starfinder_package() else { return false };
-        let Some(pick) = starfinder_pick(package, &[slug(key), slug(&format!("{} {key}", line.value()))]) else { return false };
+        let Some(pick) = starfinder_pick(package, &[slug(key), slug(&format!("{} {key}", line.value()))], &self.choices) else { return false };
         self.mapped(line, &format!("selectedChoices {} {}", pick.choice_set_id, pick.selection_id));
         self.picks.push((pick.clone(), line.clone(), self.report.lines.len() - 1));
         self.choices.push(pick);
