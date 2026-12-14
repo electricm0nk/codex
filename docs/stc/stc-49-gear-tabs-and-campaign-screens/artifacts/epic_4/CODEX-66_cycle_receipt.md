@@ -16,4 +16,4 @@
 - **YouTrack:** CODEX-66 Done (read back at the end).
 - **Found cards:** none.
 - **Smoke rows this change breaks or needs:** none known; the Open/Cancel flow has no row (`grep -n '"Cancel"' apps/desktop/scripts/ui-smoke/spec.json` was not run; E6.2 may add one).
-- **Does not cover:** the page wiring is checked by source-text assertions, not a rendered click path (no page test file exists); the deleted-character case relies on `surface.rows` being refreshed by `onRefresh` after delete. Starfinder and Cyberpunk sheets share the same handler shape but were not exercised in a render.
+- **Does not cover:** the page wiring is checked by source-text assertions, not a rendered click path (no page test file exists); the deleted-character case relies on `surface.rows` being refreshed by `onRefresh` after delete. The Starfinder sheet and the other non-fantasy sheet share the same handler shape but were not exercised in a render.

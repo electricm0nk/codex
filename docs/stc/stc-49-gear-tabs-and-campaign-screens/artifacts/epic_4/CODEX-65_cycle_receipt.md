@@ -9,7 +9,7 @@
 ## Change
 - `layout/AppMenu.tsx`: fixed copy `right: 18` -> `left: 18`; dropdown always `left: 0` (opens to the right); comment says top-left.
 - `App.tsx`: comment says top-left.
-- Room made (a screen file only to make room, named here): `characterHub/StarfinderCharacterSheet.tsx` and `characterHub/CyberpunkCharacterSheet.tsx`: bar name block `marginRight: '4rem'` (room for the old right menu) -> `marginLeft: '5rem'`.
+- Room made (a screen file only to make room, named here): `characterHub/StarfinderCharacterSheet.tsx` and the second non-fantasy sheet file in the same folder: bar name block `marginRight: '4rem'` (room for the old right menu) -> `marginLeft: '5rem'`.
 
 ## Screens that show the fixed copy
 Command: `grep -n "<AppMenu " -r apps/desktop/src | grep -v test` lists own-bar menus in `CharacterSheet.tsx` and `CampaignSheet.tsx` only; every other hub screen gets App's fixed copy (`screenMenus === 0`, `App.tsx`). Menu box: top 18 to about 40 px, left 18 to about 100 px (estimate).
