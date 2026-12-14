@@ -760,6 +760,13 @@ pub fn new_adventure_log_entry(request: NewAdventureLogEntryRequest) -> Result<S
     new_adventure_log_entry_impl(&request)
 }
 
+/// Delete: removes one Adventure Log entry file, by the path `list_adventure_log` gave it.
+#[tauri::command]
+pub fn delete_adventure_log_entry(campaign_dir: String, path: String) -> Result<(), String> {
+    let dir = require_absolute(&campaign_dir)?;
+    adventure_log::delete_entry(&dir, &path).map_err(|err| err.message)
+}
+
 #[tauri::command]
 pub fn list_maps(campaign_dir: String) -> Result<Vec<maps::MapEntry>, String> {
     list_maps_impl(&campaign_dir)
@@ -1373,6 +1380,34 @@ mod tests {
         assert_eq!(listed.iter().map(|e| e.path.as_str()).collect::<Vec<_>>(), [rel.as_str()]);
         assert!(new_adventure_log_entry_impl(&request("Session 1")).is_err(), "a taken name is refused");
         assert!(list_adventure_log_impl("relative").is_err());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn adventure_log_delete_command_removes_one_entry() {
+        let root = temp_dir("adventure-log-delete");
+        let opened = create_campaign_folder_at(&root.join("app-data"), &create_request(&root, "Log")).unwrap();
+        let dir = opened.campaign_dir.clone();
+        let new = |title: &str| {
+            new_adventure_log_entry_impl(&NewAdventureLogEntryRequest {
+                campaign_dir: dir.clone(),
+                author: "Dana".to_owned(),
+                title: title.to_owned(),
+                today: "2026-11-17".to_owned(),
+            })
+            .unwrap()
+        };
+        let (gone, kept) = (new("Session 1"), new("Session 2"));
+        let campaign_json = fs::read(Path::new(&dir).join("campaign.json")).unwrap();
+        delete_adventure_log_entry(dir.clone(), gone.clone()).unwrap();
+        let listed = list_adventure_log_impl(&dir).unwrap();
+        assert_eq!(listed.iter().map(|e| e.path.as_str()).collect::<Vec<_>>(), [kept.as_str()]);
+        assert!(delete_adventure_log_entry(dir.clone(), gone).is_err(), "a deleted entry is gone");
+        assert!(delete_adventure_log_entry(dir.clone(), "campaign.json".to_owned()).is_err());
+        assert!(delete_adventure_log_entry(dir.clone(), "Adventure Log/../campaign.json".to_owned()).is_err());
+        assert!(delete_adventure_log_entry("relative".to_owned(), kept.clone()).is_err(), "an absolute campaign folder only");
+        assert_eq!(fs::read(Path::new(&dir).join("campaign.json")).unwrap(), campaign_json);
+        assert!(Path::new(&dir).join(&kept).is_file());
         let _ = fs::remove_dir_all(&root);
     }
 
