@@ -46,6 +46,7 @@ import { nextPackSort, PACK_COLUMNS, packNote, packTable, type PackSort } from '
 import { loadEquipmentCatalogWithNotice } from '../equipmentCatalog/equipmentCatalogRuntime';
 import { wearPlan } from './gearMoves';
 import { wearItem } from './gearWear';
+import { GEAR_ICONS, overCapacity, packIconAction, vaultIconAction, type GearIcon } from './gearIcons';
 
 const DROP_SELL_DISCARD_CAPTION =
   'Drop keeps the item and marks it Not Carried; Sell opens the sell window (Market Rate, Build or Negotiate); Discard removes it for nothing.';
@@ -556,6 +557,11 @@ export function GearPanels(props: GearPanelsProps) {
             {columns ? row.locationLabel : `${row.weightLabel} · ${row.locationLabel}`}
             {item.capacityLabel ? ` · ${item.capacityLabel}` : ''}
           </span>
+          {row.isContainer && overCapacity(model, item.copy) ? (
+            <span data-testid={`gear-over-capacity-${copyId(item.copy)}`} style={{ ...danger, display: 'inline', marginLeft: '0.4rem' }}>
+              (over capacity)
+            </span>
+          ) : null}
           {item.overrideTag ? <OverrideTag flag="ignoreContainerCapacity" /> : null}
           {(row.held.properties ?? []).map((property) => (
             <span key={property} data-testid="gear-property" style={{ ...quiet, display: 'block' }}>
@@ -633,6 +639,62 @@ export function GearPanels(props: GearPanelsProps) {
   const pack = props.tab === 'pack' || props.tab === 'stash' ? packTable(sections.flatMap((section) => section.items), tableSort, kindText) : null;
   const stashSection = props.tab === 'stash' ? model.tree.find((section) => section.location.kind === 'notCarried') : undefined;
   const wornNote = props.tab === 'pack' ? packNote(model) : null;
+  // The pack and vault icons (D-9): a button for the selected row and a drop zone for a dragged one.
+  const selectedRow = model.rows.find((row) => row.id === props.selectedId) ?? null;
+  const iconAction = (icon: GearIcon, row: GearRow | null) => (icon === 'pack' ? packIconAction(model, row) : vaultIconAction(model, row));
+  const applyIcon = (icon: GearIcon, row: GearRow | null) => {
+    const action = iconAction(icon, row);
+    if (row && action.kind === 'move') {
+      run({ kind: 'move', row, location: action.to, targetLabel: action.label }, `row:${row.id}`);
+    }
+  };
+  const iconButton = (icon: GearIcon) => {
+    const action = iconAction(icon, selectedRow);
+    const name = icon === 'pack' ? 'Pack' : 'Vault';
+    const reasonId = `gear-icon-${icon}-reason`;
+    const label = action.kind === 'move' && selectedRow ? `${name}: put ${selectedRow.label} ${icon === 'pack' ? action.label.replace(/^Into /, 'into ') : 'in the Stash'}` : name;
+    return (
+      <span key={icon} style={{ alignItems: 'center', display: 'inline-flex', gap: '0.3rem' }}>
+        <button
+          type="button"
+          data-testid={`gear-icon-${icon}`}
+          aria-label={label}
+          aria-describedby={action.kind === 'disabled' ? reasonId : undefined}
+          disabled={props.busy || action.kind === 'disabled'}
+          onClick={() => applyIcon(icon, selectedRow)}
+          onDragOver={(event: DragEvent<HTMLButtonElement>) => {
+            const row = model.rows.find((candidate) => candidate.id === dragging.current) ?? null;
+            if (!props.busy && iconAction(icon, row).kind === 'move') {
+              event.preventDefault();
+              event.dataTransfer.dropEffect = 'move';
+            }
+          }}
+          onDrop={(event: DragEvent<HTMLButtonElement>) => {
+            event.preventDefault();
+            dragging.current = '';
+            if (!props.busy) {
+              applyIcon(icon, model.rows.find((candidate) => candidate.id === event.dataTransfer.getData(DRAG_FORMAT)) ?? null);
+            }
+          }}
+          style={{ ...button, alignItems: 'center', display: 'inline-flex', fontSize: '0.8rem', gap: '0.3rem', opacity: action.kind === 'disabled' ? 0.5 : 1 }}
+        >
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4">
+            {icon === 'pack' ? (
+              <path d="M5 4V3a3 3 0 0 1 6 0v1M3 6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8H3zM6 9h4" />
+            ) : (
+              <path d="M2 2h12v11H2zM2 13v1.5M14 13v1.5M8 5.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 5.5V4.5M11 7.5h1" />
+            )}
+          </svg>
+          {name}
+        </button>
+        {action.kind === 'disabled' ? (
+          <span id={reasonId} data-testid={reasonId} style={quiet}>
+            {action.reason}
+          </span>
+        ) : null}
+      </span>
+    );
+  };
   const tabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
     const next = tabKeyStep(props.tab, event.key);
     if (next) {
@@ -709,6 +771,9 @@ export function GearPanels(props: GearPanelsProps) {
             {warning.text}
           </p>
         ))}
+        <div role="group" aria-label="Put the selected item away" data-testid="gear-icons" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', margin: '0 0 0.4rem' }}>
+          {GEAR_ICONS[props.tab].map(iconButton)}
+        </div>
         <label style={{ fontSize: '0.8rem' }}>
           Show{' '}
           <select data-testid="gear-filter" value={filter} onChange={(event) => setFilter(event.target.value as GearFilter)}>
