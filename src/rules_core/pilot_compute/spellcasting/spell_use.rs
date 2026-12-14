@@ -9,7 +9,7 @@ use crate::rules_core::character_input::{AcquisitionMode, CharacterInput};
 use crate::rules_core::feat_identity::fold;
 use crate::rules_core::pilot_compute::{AbilityModifiers, ComputationExplanation};
 use crate::rules_core::sheet_rule::{
-    held_set, id_slug, render_held_unprinted, render_sheet, slug, split_rule_id, CharacterFacts, HeldSeed, HeldSet, ProseFamily, ProsePiece, SheetLineValue, SheetRulePackage, SheetValue,
+    held_set, id_slug, render_held_unprinted, render_sheet, slug, split_rule_id, BonusTarget, CharacterFacts, HeldSeed, HeldSet, ProseFamily, ProsePiece, SheetLineValue, SheetRulePackage, SheetValue,
     ValueRole,
 };
 
@@ -23,7 +23,31 @@ pub(in crate::rules_core::pilot_compute) fn explain_spell_uses(
     let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return };
     explain_class_spells(input, ability_modifiers, package, explanations);
     explain_held_spell_lines(input, package, explanations);
+    explain_class_known_spell_lines(input, package, explanations);
     explain_unchained_summon_monster(explanations);
+}
+
+/// A class's automatically known spell (`KNOWNSPELLS`, converted to the class record's held
+/// `#known_spell_<spell>` line, a spells-known bonus at the spell's level): its caster level is the
+/// class's. A known spell has no uses number of its own.
+fn explain_class_known_spell_lines(input: &CharacterInput, package: &SheetRulePackage, explanations: &mut Vec<ComputationExplanation>) {
+    let facts = CharacterFacts::from_record(input);
+    let seed = HeldSeed::from_record(input);
+    for line in render_sheet(package, &seed, &facts).into_iter().chain(render_held_unprinted(package, &seed, &facts)) {
+        let Some((_, spell)) = line.id.split_once("#known_spell_") else { continue };
+        let (_, "class", class) = split_rule_id(&line.id) else { continue };
+        let Some(BonusTarget::SpellsKnown { level, .. }) = package.rule(&line.id).and_then(|rule| rule.target.as_ref()) else { continue };
+        let Some(caster_level) = explanations.iter().find(|row| casting_key(&row.id).is_some_and(|(c, kind, _)| c == class && kind == "caster_level")).map(|row| row.value) else {
+            continue;
+        };
+        let name = line.label.split_once(": ").map_or(spell, |(_, rest)| rest.split(" (level").next().unwrap_or(rest));
+        push(
+            explanations,
+            format!("spell_use.class.{class}.{level}.{}.caster_level", fold(spell)),
+            caster_level,
+            format!("{name}: caster level {caster_level}, the {class} caster level (known automatically)"),
+        );
+    }
 }
 
 /// The Unchained Summoner's Summon Monster spell-like ability, from its class rows: the summon
@@ -283,6 +307,18 @@ mod tests {
         assert_eq!(row(&rows, &format!("{prefix}.times")).map(|r| r.value), Some(7));
         assert!(row(&rows, &format!("{prefix}.time_unit")).is_some_and(|r| r.detail.starts_with("Day:")), "{rows:?}");
         assert!(!rows.iter().any(|r| r.id.starts_with("spell_use.class.unchained_summoner.0.summonmonsteri.")), "only the level the summoner casts now");
+    }
+
+    /// A class's automatically known spell (its converted `#known_spell_<spell>` line, the class's
+    /// `KNOWNSPELLS`): a hunter 3 knows Summon Nature's Ally I (ACG Hunter: "all the Summon Nature's
+    /// Ally spells are automatically known"), at the hunter caster level 3; a known spell has no uses row.
+    #[test]
+    fn a_class_known_spell_line_has_the_class_caster_level() {
+        let rows = rows(&character("race:human", &[("hunter", 3)], ("wis", 16)));
+        let prefix = "spell_use.class.hunter.1.summonnaturesallyi";
+        assert_eq!(row(&rows, &format!("{prefix}.caster_level")).map(|r| r.value), Some(3), "{:?}", rows.iter().filter(|r| r.id.contains("summon")).collect::<Vec<_>>());
+        assert!(row(&rows, &format!("{prefix}.times")).is_none(), "a known spell has no uses number");
+        assert!(!rows.iter().any(|r| r.id.starts_with("spell_use.class.hunter.2.summonnaturesallyii.")), "not known before hunter 4");
     }
 
     /// A gnome with Charisma 16 holds Gnome Magic's Ghost Sound: caster level = character level,

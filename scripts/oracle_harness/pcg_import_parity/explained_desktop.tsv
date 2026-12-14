@@ -160,6 +160,7 @@ unchained_rogue	weapon.buckler_darkwood.crit	20	absent	ruled	answer 1, decisions
 unchained_rogue	weapon.buckler_darkwood.damage	1d3+1	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 unchained_rogue	weapon.buckler_darkwood.mult	2	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 unchained_rogue	weapon.buckler_darkwood.range	0	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
+unchained_summoner	spell.class.0.summonmonsterii.times	6	7	ruled	answer 1, decisions.md §7.11 (Pathfinder Unchained, Summoner, Summon Monster I: "a number of times per day equal to 3 + his Charisma modifier"; Charisma 18 with the worn Headband of Alluring Charisma +2 gives modifier +4, so 7; PCGen prints 6)
 unchained_summoner	weapon.buckler_darkwood.attack.0	-1	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 unchained_summoner	weapon.buckler_darkwood.basedamage	1d3	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 unchained_summoner	weapon.buckler_darkwood.category	Non-Standard-Melee	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)

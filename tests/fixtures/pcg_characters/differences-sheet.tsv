@@ -199,7 +199,6 @@ unchained_barbarian	carried.weight	54.5	58
 unchained_rogue	carried.weight	29	31.5
 unchained_summoner	ability.summonmonsteri	held	absent
 unchained_summoner	carried.weight	19.5	22
-unchained_summoner	spell.class.0.summonmonsterii.times	6	7
 vitalist	carried.weight	19.5	22
 warpriest	ability.bonusfeats	held	absent
 warpriest	carried.weight	88	88.01
