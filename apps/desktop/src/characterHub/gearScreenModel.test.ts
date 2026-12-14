@@ -211,7 +211,7 @@ const html = allTabs({
     sets: { active: 'Default', names: ['Default', 'Travel'] },
     busy: false,
     refusal: 'equipment.slot_taken: Main hand is full',
-    onMove: noop,
+    onMove: noop, onWear: noop,
     onDrop: noop,
     onSell: noop, loadSellPrice: async () => null,
     onDiscard: noop,
@@ -237,7 +237,7 @@ const tagged = allTabs({
     carriedLbs: 40.5,
     busy: false,
     refusal: null,
-    onMove: noop,
+    onMove: noop, onWear: noop,
     onDrop: noop,
     onSell: noop, loadSellPrice: async () => null,
     onDiscard: noop,
@@ -320,7 +320,7 @@ const nestHtml = allTabs({
     carriedLbs: null,
     busy: false,
     refusal: null,
-    onMove: noop,
+    onMove: noop, onWear: noop,
     onDrop: noop,
     onSell: noop, loadSellPrice: async () => null,
     onDiscard: noop,
@@ -449,7 +449,7 @@ const columnHtml = allTabs({
     carriedLbs: 12.5,
     busy: false,
     refusal: null,
-    onMove: noop,
+    onMove: noop, onWear: noop,
     onDrop: noop,
     onSell: noop, loadSellPrice: async () => null,
     onDiscard: noop,
@@ -505,13 +505,13 @@ assert(rowActivates({ type: 'dblclick', target: target(false) }), 'double-click 
 assert(!rowActivates({ type: 'dblclick', target: target(true) }), 'double-click inside a row button does not fire');
 assert(rowActivates({ type: 'keydown', key: 'Enter', target: target(false) }), 'Enter on a focused row fires the same function');
 assert(!rowActivates({ type: 'keydown', key: 'Enter', target: target(true) }) && !rowActivates({ type: 'keydown', key: ' ', target: target(false) }), 'Enter on a button, or another key, does not');
-const rowHtml = allTabs({ model: ropeModel, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop });
+const rowHtml = allTabs({ model: ropeModel, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onWear: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop });
 assert(/data-testid="gear-row-item:rope-0-0"[^>]*tabindex="0"/.test(rowHtml), 'Enter: the row takes focus');
 
 // 25. Three tabs: a keyboard-usable tab row; each row on the one tab its place names; sets on Loadout only.
 const tabHtml = (tab: 'loadout' | 'pack' | 'stash') =>
   renderToStaticMarkup(
-    createElement(GearPanels, { model, tab, onTab: noop, sets: { active: 'Default', names: ['Default'] }, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop }),
+    createElement(GearPanels, { model, tab, onTab: noop, sets: { active: 'Default', names: ['Default'] }, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onWear: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop }),
   );
 const [loadoutHtml, packHtml, stashHtml] = [tabHtml('loadout'), tabHtml('pack'), tabHtml('stash')];
 assert(loadoutHtml.includes('role="tablist"') && loadoutHtml.includes('role="tabpanel"'), 'tabs: a tablist and its panel');

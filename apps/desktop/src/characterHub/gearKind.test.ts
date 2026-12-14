@@ -111,7 +111,7 @@ assertEqual(placeOf('Rope (Hemp/50 ft)'), 'toMove', 'a carried rope is moved');
 // The screen passes the rule on: with it the carried outfit is on the Loadout tab; without it, it is not.
 const noop = () => undefined;
 const loadout = (slotlessWearable?: (row: (typeof model.rows)[number]) => boolean) =>
-  renderToStaticMarkup(createElement(GearPanels, { model, tab: 'loadout', onTab: noop, slotlessWearable, sets: { active: 'Default', names: ['Default'] }, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop }));
+  renderToStaticMarkup(createElement(GearPanels, { model, tab: 'loadout', onTab: noop, slotlessWearable, sets: { active: 'Default', names: ['Default'] }, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onWear: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop }));
 assert(loadout((row) => isSlotlessWearable(row, catalog)).includes("Outfit (Explorer's)".replace("'", '&#x27;')), 'the Loadout tab shows the carried outfit');
 assert(!loadout().includes('Outfit (Explorer'), 'without the rule the outfit is not on Loadout');
 

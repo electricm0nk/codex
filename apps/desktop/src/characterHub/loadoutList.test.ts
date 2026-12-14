@@ -68,7 +68,7 @@ assert(table.lastIndexOf('data-testid="loadout-slot-') < table.indexOf('data-tes
 // 5. The Loadout tab renders the list in that order with the tags, and the set picker; the rope is not on it.
 const noop = () => undefined;
 const html = renderToStaticMarkup(
-  createElement(GearPanels, { model, tab: 'loadout', onTab: noop, slotlessWearable: wearable, sets: { active: 'Default', names: ['Default', 'Travel'] }, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop }),
+  createElement(GearPanels, { model, tab: 'loadout', onTab: noop, slotlessWearable: wearable, sets: { active: 'Default', names: ['Default', 'Travel'] }, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onWear: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop }),
 );
 const at = (name: string) => html.indexOf(`data-testid="gear-row-item:${name}-0-0"`);
 assert(at('helmet') > 0 && at('helmet') < at('gauntlets') && at('gauntlets') < at('ring_of_swimming') && at('ring_of_swimming') < at('ring_of_protection') && at('ring_of_protection') < at('backpack'), 'the tab lists the rows in slot order');

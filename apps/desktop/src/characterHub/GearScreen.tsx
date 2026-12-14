@@ -28,6 +28,7 @@ import {
   moveTargets,
   parseQuantity,
   quantityPrompt,
+  slotKindsAllowed,
   type GearContext,
   type GearFilter,
   type GearModel,
@@ -41,6 +42,8 @@ import { loadoutSlots, type LoadoutSlot } from './loadoutSlots';
 import { loadoutList, wornSlotless } from './loadoutList';
 import { gearCatalog, isSlotlessWearable, type GearCatalog } from './gearKind';
 import { loadEquipmentCatalogWithNotice } from '../equipmentCatalog/equipmentCatalogRuntime';
+import { wearPlan } from './gearMoves';
+import { wearItem } from './gearWear';
 
 const DROP_SELL_DISCARD_CAPTION =
   'Drop keeps the item and marks it Not Carried; Sell opens the sell window (Market Rate, Build or Negotiate); Discard removes it for nothing.';
@@ -89,8 +92,11 @@ export interface GearPanelsProps {
   busy: boolean;
   /** The backend's refusal of the last change, word for word. */
   refusal: string | null;
-  /** `swapOut` (a double-click on a full slot): that row goes to Carried first, in the same write. */
-  onMove: (row: GearRow, location: LocationDto, quantity?: number, swapOut?: { row: GearRow; quantity?: number }) => void;
+  onMove: (row: GearRow, location: LocationDto, quantity?: number) => void;
+  /** Wear `row` in its own slot (`wearItem`); `takeOff`: the ring the user chose to take off. */
+  onWear: (row: GearRow, takeOff?: GearRow) => void;
+  /** The last wear's note naming what came off and where it went. */
+  notice?: string | null;
   onDrop: (row: GearRow, quantity?: number) => void;
   onSell: (row: GearRow, quantity?: number, negotiatedGp?: number) => void;
   /** The sell window's bundle price for a row (`sellBundleGp`); `null` when none is listed. */
@@ -355,11 +361,11 @@ function SetPicker(props: { sets: EquipmentSetsSummaryDto; busy: boolean; action
 // and shrinks with the window (`decisions.md` D-3); the slot table scrolls inside the same box.
 const loadoutBox: CSSProperties = { display: 'flex', gap: '0.75rem', height: 'min(34rem, calc(100vh - 14rem))', marginBottom: '0.5rem' };
 
-/** The Loadout tab's figure and slot table, side by side. */
-function LoadoutBoard(props: { slots: ReadonlyArray<LoadoutSlot>; extra: ReadonlyArray<GearRow> }) {
+/** The Loadout tab's figure and slot table, side by side; a drop anywhere on the figure wears the item (D-5). */
+function LoadoutBoard(props: { slots: ReadonlyArray<LoadoutSlot>; extra: ReadonlyArray<GearRow>; figureDrop: HTMLAttributes<HTMLDivElement> }) {
   return (
     <div data-testid="loadout-board" style={loadoutBox}>
-      <div style={{ flex: '0 1 auto', aspectRatio: '1 / 2', height: '100%', minWidth: 0 }}>
+      <div data-testid="loadout-figure-drop" {...props.figureDrop} style={{ flex: '0 1 auto', aspectRatio: '1 / 2', height: '100%', minWidth: 0 }}>
         <LoadoutFigure slots={props.slots} />
       </div>
       <div style={{ flex: '1 1 0', minWidth: 0, overflowY: 'auto' }}>
@@ -451,22 +457,55 @@ export function GearPanels(props: GearPanelsProps) {
       }
     },
   });
+  // Wear (D-5 to D-8): the ring question first when both places are in use; a slotless row says why on its line.
+  const [note, setNote] = useState<{ at: string; text: string } | null>(null);
+  const [ringAsk, setRingAsk] = useState<{ row: GearRow; rings: GearRow[] } | null>(null);
+  const isWorn = (row: GearRow) => row.held.location.kind === 'slot' || row.held.location.kind === 'equipped';
+  const canWear = (row: GearRow) => !isWorn(row) && slotKindsAllowed(row.held.slot).length > 0;
+  const startWear = (row: GearRow, at: string) => {
+    const plan = wearPlan(model, row);
+    if (plan.kind === 'none') {
+      setNote({ at, text: plan.reason });
+    } else if (plan.kind === 'ask') {
+      setNote(null);
+      setRingAsk({ row, rings: plan.rings });
+    } else {
+      setNote(null);
+      props.onWear(row);
+    }
+  };
+  const figureDrop: HTMLAttributes<HTMLDivElement> = {
+    onDragOver: (event: DragEvent<HTMLDivElement>) => {
+      const row = model.rows.find((candidate) => candidate.id === dragging.current);
+      if (row && canWear(row)) {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+      }
+    },
+    onDrop: (event: DragEvent<HTMLDivElement>) => {
+      event.preventDefault();
+      dragging.current = '';
+      const row = model.rows.find((candidate) => candidate.id === event.dataTransfer.getData(DRAG_FORMAT));
+      if (row && !props.busy) {
+        startWear(row, `row:${row.id}`);
+      }
+    },
+  };
   const tag = (row: GearRow) => (row.held.override ? <OverrideTag flag={row.held.override} /> : null);
   // A row is selected by a click on it, not on one of its buttons, menus or forms.
-  // Double-click or Enter on a row (SD-43 E1.4): the Move to write, to the slot or to Carried; a slot-less row says why.
-  const [note, setNote] = useState<{ at: string; text: string } | null>(null);
+  // Double-click or Enter on a row (SD-43 E1.4): a worn row goes to Carried; any other row is worn (`startWear`).
   const activate = (row: GearRow, at: string) => (event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>) => {
     if (props.busy || !rowActivates(event)) {
       return;
     }
     event.preventDefault();
     const target = doubleClickTarget(model, row);
-    if ('reason' in target) {
-      setNote({ at, text: target.reason });
+    if (!isWorn(row) || 'reason' in target) {
+      startWear(row, at);
       return;
     }
     setNote(null);
-    props.onMove(row, target.location, target.quantity, target.swapOut);
+    props.onMove(row, target.location, target.quantity);
   };
   const selectable = (row: GearRow, at: string) => ({
     'aria-selected': props.selectedId === row.id,
@@ -506,6 +545,11 @@ export function GearPanels(props: GearPanelsProps) {
           ))}
         </span>
         <span style={{ display: 'flex', flexShrink: 0, gap: '0.3rem' }}>
+          {props.selectedId === row.id && canWear(row) ? (
+            <button type="button" data-testid="gear-wear" aria-label={`Wear ${row.label}`} disabled={props.busy} onClick={() => startWear(row, at)} style={button}>
+              Wear
+            </button>
+          ) : null}
           {customize(row, item.copy, row.label, `gear-row-customize-${row.id}`)}
           <MoveToMenu model={model} row={row} busy={props.busy} onChoose={(location, label) => run({ kind: 'move', row, location, targetLabel: label }, at)} />
           {row.held.location.kind !== 'notCarried' ? (
@@ -603,6 +647,34 @@ export function GearPanels(props: GearPanelsProps) {
           {props.refusal}
         </p>
       ) : null}
+      {props.notice ? (
+        <p role="status" data-testid="gear-wear-note" style={{ ...quiet, margin: '0 0 0.25rem' }}>
+          {props.notice}
+        </p>
+      ) : null}
+      {ringAsk ? (
+        <div role="dialog" aria-label="Which ring comes off?" data-testid="gear-ring-question" style={{ ...box, alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+          <span style={{ fontSize: '0.8rem' }}>{`Both ring places are in use. Which ring comes off for ${ringAsk.row.label}?`}</span>
+          {ringAsk.rings.map((ring) => (
+            <button
+              key={ring.id}
+              type="button"
+              data-testid={`gear-ring-off-${ring.id}`}
+              disabled={props.busy}
+              onClick={() => {
+                setRingAsk(null);
+                props.onWear(ringAsk.row, ring);
+              }}
+              style={button}
+            >
+              {`Take off ${ring.label}`}
+            </button>
+          ))}
+          <button type="button" onClick={() => setRingAsk(null)} style={button}>
+            Cancel
+          </button>
+        </div>
+      ) : null}
       <div role="tabpanel" id="gear-tabpanel" aria-labelledby={`gear-tab-${props.tab}`} style={panel}>
         {model.warnings.map((warning) => (
           <p key={copyId(warning.copy)} role="alert" data-testid={`gear-over-${copyId(warning.copy)}`} style={danger}>
@@ -617,7 +689,7 @@ export function GearPanels(props: GearPanelsProps) {
             <option value="notEquipped">Not equipped</option>
           </select>
         </label>
-        {props.tab === 'loadout' ? <LoadoutBoard slots={loadoutSlots(model)} extra={wornSlotless(model)} /> : null}
+        {props.tab === 'loadout' ? <LoadoutBoard slots={loadoutSlots(model)} extra={wornSlotless(model)} figureDrop={figureDrop} /> : null}
         {model.rows.length === 0 ? <p style={quiet}>Nothing held yet.</p> : null}
         {props.tab === 'loadout' ? (
           <div data-testid="loadout-list">
@@ -764,9 +836,11 @@ export function GearScreen(props: GearScreenProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.refreshKey]);
 
+  const [notice, setNotice] = useState<string | null>(null);
   const act = (result: Promise<string | null>) => {
     setBusy(true);
     setRefusal(null);
+    setNotice(null);
     void result.then(setRefusal).finally(() => setBusy(false));
   };
   const write = (call: (savedAt: string) => Promise<unknown>) => act(props.onChange(call));
@@ -812,17 +886,22 @@ export function GearScreen(props: GearScreenProps) {
         sets={props.sets}
         busy={busy}
         refusal={refusal}
-        onMove={(row, location, quantity, swapOut) =>
-          write(async (savedAt) => {
-            if (swapOut) {
-              const out = await moveEquipmentCopy({ characterId, copy: swapOut.row.held.copies[0], location: { kind: 'carried' }, quantity: swapOut.quantity, savedAt });
-              if (out.kind === 'Blocked') {
-                return out;
-              }
-            }
-            return moveEquipmentCopy({ characterId, copy: row.held.copies[0], location, quantity, savedAt });
-          })
-        }
+        onMove={(row, location, quantity) => write((savedAt) => moveEquipmentCopy({ characterId, copy: row.held.copies[0], location, quantity, savedAt }))}
+        notice={notice}
+        onWear={(row, takeOff) => {
+          setBusy(true);
+          setRefusal(null);
+          setNotice(null);
+          const calls = { move: (copy: CopyKeyDto, location: LocationDto, quantity?: number) => props.onChange((savedAt) => moveEquipmentCopy({ characterId, copy, location, quantity, savedAt })), reread: props.load };
+          void wearItem(model, row, calls, takeOff)
+            .then((result) => {
+              // A ring question here means the held list changed since the click; the user asks again on the new list.
+              setRefusal(result.kind === 'ask' ? 'Both ring places are in use now; pick the ring again.' : result.refusal);
+              setNotice(result.kind === 'done' ? result.note : null);
+            })
+            .catch((cause: unknown) => setRefusal(cause instanceof Error ? cause.message : String(cause)))
+            .finally(() => setBusy(false));
+        }}
         onDrop={(row, quantity) => write((savedAt) => moveEquipmentCopy({ characterId, copy: row.held.copies[0], location: { kind: 'notCarried' }, quantity, savedAt }))}
         onSell={(row, quantity, negotiatedGp) => act(props.onSell(row.held, quantity, negotiatedGp))}
         loadSellPrice={async ({ held }) => {

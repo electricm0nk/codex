@@ -87,7 +87,7 @@ assertEqual((table.match(/<tr[^>]*data-testid="loadout-slot-/g) ?? []).length, F
 // 5. The Loadout tab shows the figure and the table; Pack and Stash do not.
 const noop = () => undefined;
 const panels = (tab: 'loadout' | 'pack' | 'stash') =>
-  renderToStaticMarkup(createElement(GearPanels, { model: worn, tab, onTab: noop, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop }));
+  renderToStaticMarkup(createElement(GearPanels, { model: worn, tab, onTab: noop, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onWear: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop }));
 assert(panels('loadout').includes('data-testid="loadout-figure"') && panels('loadout').includes('data-testid="loadout-slot-table"'), 'the Loadout tab shows the figure and the slot table');
 assert(!panels('pack').includes('loadout-figure') && !panels('stash').includes('loadout-figure'), 'Pack and Stash do not');
 
