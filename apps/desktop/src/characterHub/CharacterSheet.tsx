@@ -180,6 +180,7 @@ import { StatBox, StatTile, fmt, fmtOrAbsent, panel } from './panels/StatBox';
 import { AppMenu } from '../layout/AppMenu';
 import { SquareBlock, initiativeRow } from './panels/SquareBlock';
 import { NAME_BOX_STYLE, StatBlockToggle, StatLine, isStatBlockOpen, rememberStatBlockOpen, type StatSources } from './statLine';
+import { GEAR_LAYOUT } from './gearLayout';
 import { SHEET_LAYOUT, SHEET_REGION_STYLES, boxesInColumn, type SheetBoxId, type SheetStack } from './sheetLayout';
 import { SheetFrame } from './SheetFrame';
 import { ensureClassRosterLoaded, useClassCatalog } from './classRoster';
@@ -1655,10 +1656,13 @@ function GearTab(props: {
   const unresolved = props.corpusDerived?.unresolvedEquipmentItemIds ?? [];
   const encumbrance = props.corpusDerived?.encumbrance;
   return (
-    <div>
-      <MoneyPanel money={props.money} busy={props.moneyBusy} error={props.moneyError} onAdjust={props.onAdjustMoney} />
-      <EncumbrancePanel encumbrance={encumbrance} />
-      <MarketButton onClick={props.onOpenMarket} testId="pf-gear-market" />
+    <div style={GEAR_LAYOUT.link}>
+      <div style={GEAR_LAYOUT.topRow}>
+        <MoneyPanel money={props.money} busy={props.moneyBusy} error={props.moneyError} onAdjust={props.onAdjustMoney} />
+        <EncumbrancePanel encumbrance={encumbrance} />
+        <MarketButton onClick={props.onOpenMarket} testId="pf-gear-market" />
+      </div>
+      <div style={GEAR_LAYOUT.link}>
       <GearScreen
         characterId={props.characterId}
         load={props.loadHeldEquipment}
@@ -1677,6 +1681,7 @@ function GearTab(props: {
         onPickModifier={props.onPickModifier}
         describe={(copy) => describeHeldEquipment({ characterId: props.characterId, copy })}
       />
+      </div>
       {unresolved.length > 0 ? <UnresolvedNotice ids={unresolved} kind="item" /> : null}
     </div>
   );
@@ -4644,8 +4649,8 @@ export function CharacterSheet(props: {
             <StatLine stats={stats} open={false} onToggle={toggleStatBlock} />
           )}
 
-          {/* Weapons / Defense / Gear — bottom, spanning the middle. */}
-          <div style={{ marginTop: '0.4rem' }}>
+          {/* Weapons / Defense / Gear — bottom, spanning the middle. The Gear tab takes the rest of the column (D-3). */}
+          <div style={tab === 'Gear' ? GEAR_LAYOUT.area : { marginTop: '0.4rem' }}>
             <div style={{ borderBottom: '1px solid var(--color-border)', display: 'flex', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '1rem' }}>
               {SHEET_TABS.map((name) => {
                 const active = name === tab;
@@ -4671,7 +4676,7 @@ export function CharacterSheet(props: {
               })}
             </div>
 
-            <div style={{ ...panel, minHeight: 200, padding: '1.25rem' }}>
+            <div style={tab === 'Gear' ? { ...panel, ...GEAR_LAYOUT.tabBox } : { ...panel, minHeight: 200, padding: '1.25rem' }}>
               {renderTabContent(tab)}
             </div>
           </div>

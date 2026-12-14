@@ -47,6 +47,7 @@ import { nextPackSort, PACK_COLUMNS, packNote, packTable, type PackSort } from '
 import { loadEquipmentCatalogWithNotice } from '../equipmentCatalog/equipmentCatalogRuntime';
 import { wearPlan } from './gearMoves';
 import { wearItem } from './gearWear';
+import { GEAR_LAYOUT } from './gearLayout';
 import { GEAR_ICONS, overCapacity, packIconAction, vaultIconAction, type GearIcon } from './gearIcons';
 
 const DROP_SELL_DISCARD_CAPTION =
@@ -366,14 +367,10 @@ function SetPicker(props: { sets: EquipmentSetsSummaryDto; busy: boolean; action
   );
 }
 
-// The figure's box takes the window's height less the sheet's bar and the tab row, so the whole figure stays in view
-// and shrinks with the window (`decisions.md` D-3); the slot table scrolls inside the same box.
-const loadoutBox: CSSProperties = { display: 'flex', gap: '0.75rem', height: 'min(34rem, calc(100vh - 14rem))', marginBottom: '0.5rem' };
-
 /** The Loadout tab's figure and slot table, side by side; a drop anywhere on the figure wears the item (D-5). */
 function LoadoutBoard(props: { slots: ReadonlyArray<LoadoutSlot>; extra: ReadonlyArray<GearRow>; figureDrop: HTMLAttributes<HTMLDivElement> }) {
   return (
-    <div data-testid="loadout-board" style={loadoutBox}>
+    <div data-testid="loadout-board" style={GEAR_LAYOUT.board}>
       <div data-testid="loadout-figure-drop" {...props.figureDrop} style={{ flex: '0 1 auto', aspectRatio: '1 / 2', height: '100%', minWidth: 0 }}>
         <LoadoutFigure slots={props.slots} />
       </div>
@@ -706,7 +703,7 @@ export function GearPanels(props: GearPanelsProps) {
   };
 
   return (
-    <section aria-label="Gear" className="no-print" style={{ marginBottom: '1.25rem' }}>
+    <section aria-label="Gear" className="no-print" style={GEAR_LAYOUT.link}>
       <h3 style={{ fontSize: '0.95rem', margin: '0 0 0.25rem' }}>Gear</h3>
       <p style={{ fontSize: '0.85rem', margin: '0 0 0.5rem' }}>
         {props.armorClass !== null ? `AC ${props.armorClass}` : null}
@@ -766,7 +763,7 @@ export function GearPanels(props: GearPanelsProps) {
           </button>
         </div>
       ) : null}
-      <div role="tabpanel" id="gear-tabpanel" aria-labelledby={`gear-tab-${props.tab}`} style={panel}>
+      <div role="tabpanel" id="gear-tabpanel" aria-labelledby={`gear-tab-${props.tab}`} style={{ ...panel, ...GEAR_LAYOUT.link }}>
         {model.warnings.map((warning) => (
           <p key={copyId(warning.copy)} role="alert" data-testid={`gear-over-${copyId(warning.copy)}`} style={danger}>
             {warning.text}
@@ -784,6 +781,7 @@ export function GearPanels(props: GearPanelsProps) {
           </select>
         </label>
         {props.tab === 'loadout' ? <LoadoutBoard slots={loadoutSlots(model)} extra={wornSlotless(model)} figureDrop={figureDrop} /> : null}
+        <div data-testid="gear-lists" style={GEAR_LAYOUT.lists}>
         {model.rows.length === 0 ? <p style={quiet}>Nothing held yet.</p> : null}
         {props.tab === 'loadout' ? (
           <div data-testid="loadout-list">
@@ -872,6 +870,7 @@ export function GearPanels(props: GearPanelsProps) {
             onClose={() => setCustomizing(null)}
           />
         ) : null}
+        </div>
       </div>
     </section>
   );
