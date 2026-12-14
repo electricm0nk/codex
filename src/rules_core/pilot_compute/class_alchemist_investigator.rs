@@ -635,15 +635,7 @@ pub(super) fn unmet_alchemist_extract_conditions(
         .map(|s| s.spell_id.as_str())
         .collect();
 
-    if recorded.is_empty() {
-        unmet.push(
-            "no alchemist extracts recorded in the formula book (AcquisitionMode::Known)"
-                .to_owned(),
-        );
-    }
-    if prepared.is_empty() {
-        unmet.push("no alchemist extracts prepared today (AcquisitionMode::Prepared)".to_owned());
-    }
+    // An empty formula book is a sheet with blank extract lines, not a refusal.
 
     for spell_id in &prepared {
         if !recorded.contains(spell_id) {
@@ -952,6 +944,7 @@ pub(super) fn push_alchemist_other_features_deferred_diagnostic(
     let discovery_recognized = choice_selection(input, ALCHEMIST_DISCOVERY_CHOICE_ID)
         == Some(FERAL_MUTAGEN_DISCOVERY_SELECTION);
     let discovery_granted_yet = level >= ALCHEMIST_DISCOVERY_GRANT_LEVEL;
+    let discovery_blank = choice_selection(input, ALCHEMIST_DISCOVERY_CHOICE_ID).is_none();
 
     let remainder = "the other 34 Discoveries (a chooser-list of real mechanical variety, 35 \
          shared `KEY:Discovery ~ ...` records in all), Grand Discovery, Swift Alchemy, Swift \
@@ -988,6 +981,11 @@ pub(super) fn push_alchemist_other_features_deferred_diagnostic(
              no Discovery gap to block on at this level at all. What is deferred, honestly and \
              non-blockingly: {remainder}"
         )
+    } else if discovery_blank {
+        format!(
+            "{ALCHEMIST_CLASS_ID} has {grounded}. No Discovery is recorded: the slot prints \
+             blank, and nothing is computed from it. What is deferred, non-blockingly: {remainder}"
+        )
     } else {
         format!(
             "{ALCHEMIST_CLASS_ID} remains blocked beyond {grounded}: no recognized Discovery \
@@ -998,7 +996,8 @@ pub(super) fn push_alchemist_other_features_deferred_diagnostic(
     diagnostics.push(ComputationDiagnostic {
         id: "class_feature.apg.alchemist.other_features_deferred.unsupported".to_owned(),
         message,
-        claim_blocking: !discovery_recognized,
+        // A blank Discovery slot is no refusal; a Discovery recorded that this engine does not model is.
+        claim_blocking: !discovery_recognized && !discovery_blank,
     });
 }
 
@@ -1334,9 +1333,8 @@ pub(super) fn parse_investigator_extract_id(spell_id: &str) -> Option<u8> {
 /// Return the list of unmet conditions for Investigator's prepared-
 /// extract posture (deepening 2026-07-26, task #8). Mirrors
 /// `unmet_arcanist_spellbook_conditions`'s exact shape: an empty list
-/// means the posture is fully supported (an Investigator with at least
-/// one extract recorded (`AcquisitionMode::Known`) and at least one
-/// prepared today (`AcquisitionMode::Prepared`), every prepared extract
+/// means the posture is fully supported (an Investigator whose formula
+/// book may be empty -- blank extract lines, not a refusal -- every prepared extract
 /// already recorded, and no extract level's prepared count exceeding
 /// that level's total slot budget). No arcane-school mechanic exists for
 /// Investigator (same as Arcanist), so every prepared extract costs
@@ -1363,15 +1361,7 @@ pub(super) fn unmet_investigator_extract_conditions(
         .map(|s| s.spell_id.as_str())
         .collect();
 
-    if recorded.is_empty() {
-        unmet.push(
-            "no investigator extracts recorded in the formula book (AcquisitionMode::Known)"
-                .to_owned(),
-        );
-    }
-    if prepared.is_empty() {
-        unmet.push("no investigator extracts prepared today (AcquisitionMode::Prepared)".to_owned());
-    }
+    // An empty formula book is a sheet with blank extract lines, not a refusal.
 
     for spell_id in &prepared {
         if !recorded.contains(spell_id) {
@@ -1969,8 +1959,8 @@ mod alchemist_dispatch_widening_safety_tests {
 
         assert_eq!(
             receipt.status,
-            HeadlessReceiptStatus::Blocked,
-            "Alchemist stays Blocked on other-features even while actively, validly mutated: \
+            HeadlessReceiptStatus::Computed,
+            "Alchemist with a blank Discovery slot computes while actively, validly mutated: \
              {:?}",
             receipt.computation.diagnostics
         );
@@ -1980,7 +1970,7 @@ mod alchemist_dispatch_widening_safety_tests {
                 .diagnostics
                 .iter()
                 .any(|d| d.id == "class_feature.apg.alchemist.other_features_deferred.unsupported"
-                    && d.claim_blocking),
+                    && !d.claim_blocking),
             "expected the other_features_deferred diagnostic even while mutated: {:?}",
             receipt.computation.diagnostics
         );
@@ -2220,8 +2210,8 @@ mod alchemist_dispatch_widening_safety_tests {
 
         assert_eq!(
             receipt.status,
-            HeadlessReceiptStatus::Blocked,
-            "Alchemist stays Blocked on other_features_deferred alone, even with a real, valid \
+            HeadlessReceiptStatus::Computed,
+            "Alchemist with a blank Discovery slot computes, even with a real, valid \
              prepared-extract posture: {:?}",
             receipt.computation.diagnostics
         );
@@ -2241,7 +2231,7 @@ mod alchemist_dispatch_widening_safety_tests {
                 .diagnostics
                 .iter()
                 .any(|d| d.id == "class_feature.apg.alchemist.other_features_deferred.unsupported"
-                    && d.claim_blocking),
+                    && !d.claim_blocking),
             "expected other_features_deferred even with a valid extract posture: {:?}",
             receipt.computation.diagnostics
         );
@@ -2263,24 +2253,21 @@ mod alchemist_dispatch_widening_safety_tests {
         assert_eq!(save_dc.value, 11, "10 + 1 + 0 = 11: {:?}", save_dc);
     }
 
-    /// An Alchemist with no extracts recorded/prepared at all is a
-    /// genuine, honest "hasn't started casting yet" posture -- claim-
-    /// blocks on the dedicated prepared_extracts diagnostic, mirroring
-    /// Investigator's/Arcanist's own "must have a real formula book" bar.
+    /// An Alchemist with no extracts recorded/prepared at all is a sheet
+    /// with blank extract lines: no prepared_extracts refusal.
     #[test]
-    fn single_class_alchemist_with_zero_extracts_stays_blocked_on_the_prepared_extracts_diagnostic()
+    fn single_class_alchemist_with_zero_extracts_carries_no_prepared_extracts_refusal()
     {
         let input = human_alchemist_input(1);
         let receipt = build_pilot_headless_receipt(&input);
 
         assert!(
-            receipt
+            !receipt
                 .computation
                 .diagnostics
                 .iter()
-                .any(|d| d.id == "class_spell.apg.alchemist.prepared_extracts.unsupported"
-                    && d.claim_blocking),
-            "expected the prepared_extracts diagnostic for a bare Alchemist with no extracts: \
+                .any(|d| d.id == "class_spell.apg.alchemist.prepared_extracts.unsupported"),
+            "an empty formula book is blank extract lines, not a refusal: \
              {:?}",
             receipt.computation.diagnostics
         );
@@ -2797,24 +2784,21 @@ mod investigator_dispatch_widening_safety_tests {
         assert_eq!(save_dc.value, 11, "10 + 1 + 0 = 11: {:?}", save_dc);
     }
 
-    /// An Investigator with no extracts recorded/prepared at all is a
-    /// genuine, honest "hasn't started casting yet" posture -- claim-
-    /// blocks on the dedicated prepared_extracts diagnostic, mirroring
-    /// Arcanist's own "must have a real spellbook" bar.
+    /// An Investigator with no extracts recorded/prepared at all is a sheet
+    /// with blank extract lines: no prepared_extracts refusal.
     #[test]
-    fn single_class_investigator_with_zero_extracts_stays_blocked_on_the_prepared_extracts_diagnostic()
+    fn single_class_investigator_with_zero_extracts_carries_no_prepared_extracts_refusal()
     {
         let input = human_investigator_input(1);
         let receipt = build_pilot_headless_receipt(&input);
 
         assert!(
-            receipt
+            !receipt
                 .computation
                 .diagnostics
                 .iter()
-                .any(|d| d.id == "class_spell.acg.investigator.prepared_extracts.unsupported"
-                    && d.claim_blocking),
-            "expected the prepared_extracts diagnostic for a bare Investigator with no extracts: \
+                .any(|d| d.id == "class_spell.acg.investigator.prepared_extracts.unsupported"),
+            "an empty formula book is blank extract lines, not a refusal: \
              {:?}",
             receipt.computation.diagnostics
         );

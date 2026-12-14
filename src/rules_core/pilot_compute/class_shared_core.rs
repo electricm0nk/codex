@@ -1576,6 +1576,12 @@ pub(crate) const WEAPON_FOCUS_FEAT_ID: &str = "feat:weapon_focus";
 
 pub(crate) const WEAPON_FOCUS_LONGSWORD_SELECTION: &str = "feat:weapon_focus:weapon:longsword";
 
+/// Whether a Fighter's 1st-level bonus-feat pick is Weapon Focus on a named weapon, any weapon: the
+/// producer (`weapon_focus_facts_from_choices`) puts the +1 on whichever weapon the pick names.
+pub(crate) fn is_weapon_focus_on_a_weapon(selection: Option<&str>) -> bool {
+    selection.and_then(|s| s.strip_prefix("feat:weapon_focus:weapon:")).is_some_and(|weapon| !weapon.trim().is_empty())
+}
+
 // SD13-E5-F9 canonical Human Fighter feat-choice seam. These name the exact accepted
 // deterministic feat-choice selections on the level-1/2/3 seam. This slice preserves
 // these selections and claim-blocks any deviation of the named slots; it grounds no

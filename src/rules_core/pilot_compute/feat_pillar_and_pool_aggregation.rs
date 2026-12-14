@@ -3348,9 +3348,9 @@ pub(super) fn unmet_combat_posture_conditions(input: &CharacterInput) -> Vec<Str
     // so the two checks don't silently diverge if either is ever touched again.
     if fighter_level_in_mix(input).is_some() {
         let fighter_bonus_selection = choice_selection(input, FIGHTER_BONUS_FEAT_CHOICE_ID);
-        if fighter_bonus_selection != Some(WEAPON_FOCUS_LONGSWORD_SELECTION) {
+        if !is_weapon_focus_on_a_weapon(fighter_bonus_selection) {
             unmet.push(format!(
-                "{FIGHTER_BONUS_FEAT_CHOICE_ID} selection must be {WEAPON_FOCUS_LONGSWORD_SELECTION}, got {fighter_bonus_selection:?}"
+                "{FIGHTER_BONUS_FEAT_CHOICE_ID} selection must be Weapon Focus on a weapon (feat:weapon_focus:weapon:<weapon>), got {fighter_bonus_selection:?}"
             ));
         }
     }

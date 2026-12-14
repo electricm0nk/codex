@@ -47,7 +47,7 @@ use crate::rules_core::pilot_compute::{
     CLIMB_SKILL_ID, FIGHTER_BONUS_FEAT_CHOICE_ID, FIGHTER_CLASS_ID,
     INTIMIDATE_SKILL_ID, MAX_SUPPORTED_FIGHTER_LEVEL, MAX_SUPPORTED_WIZARD_LEVEL,
     POWER_ATTACK_ITEM_ID, SWIM_SKILL_ID,
-    WEAPON_FOCUS_LONGSWORD_SELECTION,
+    is_weapon_focus_on_a_weapon,
     WEAPON_NONPROFICIENCY_ATTACK_PENALTY, WIZARD_CLASS_ID,
 };
 use crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{worn_item_attack_terms, worn_item_ranged_attack_term};
@@ -534,10 +534,10 @@ pub fn compute_combat_baseline_from_corpus(
     // SD-42 E4.17 (h): nor is Weapon Focus, mirroring the same function.
     if fighter_level_in_mix(input).is_some() {
         let fighter_bonus_selection = choice_selection(input, FIGHTER_BONUS_FEAT_CHOICE_ID);
-        if fighter_bonus_selection != Some(WEAPON_FOCUS_LONGSWORD_SELECTION) {
+        if !is_weapon_focus_on_a_weapon(fighter_bonus_selection) {
             unmet.push(format!(
-                "{FIGHTER_BONUS_FEAT_CHOICE_ID} selection must be \
-                 {WEAPON_FOCUS_LONGSWORD_SELECTION}, got {fighter_bonus_selection:?}"
+                "{FIGHTER_BONUS_FEAT_CHOICE_ID} selection must be Weapon Focus on a weapon \
+                 (feat:weapon_focus:weapon:<weapon>), got {fighter_bonus_selection:?}"
             ));
         }
     }

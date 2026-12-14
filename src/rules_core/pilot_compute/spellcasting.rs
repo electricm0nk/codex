@@ -307,25 +307,36 @@ mod spellcasting_shaped_class_closure_tests {
         }
     }
 
-    /// The blockers are genuinely gated on the seeds, not deleted: with
-    /// no canonical seeds at all, every one of the four stays `Blocked`.
+    /// An empty formula book or spellbook is a sheet with blank spell lines, not a refusal: with no
+    /// spell recorded, none of the four prepared casters carries a `class_spell.` blocker, and the
+    /// slots per day still print. A blank Discovery (Alchemist) or bloodline (Bloodrager) slot is
+    /// likewise no refusal. A recorded spell the rules refuse still is (the test below).
     #[test]
-    fn every_one_of_the_four_stays_blocked_without_its_canonical_seeds() {
-        for class_id in [
-            ALCHEMIST_CLASS_ID,
-            INVESTIGATOR_CLASS_ID,
-            WARPRIEST_CLASS_ID,
-            BLOODRAGER_CLASS_ID,
-        ] {
+    fn an_empty_spellbook_or_a_blank_class_pick_is_no_refusal() {
+        for class_id in [ALCHEMIST_CLASS_ID, INVESTIGATOR_CLASS_ID, WARPRIEST_CLASS_ID, super::ARCANIST_CLASS_ID] {
             for level in 1..=20u8 {
-                let input = bare(class_id, level);
-                assert_eq!(
-                    build_pilot_headless_receipt(&input).status,
-                    HeadlessReceiptStatus::Blocked,
-                    "{class_id} level {level} must stay Blocked with no seeds"
-                );
+                let blocking = blocking_ids(&bare(class_id, level));
+                assert!(!blocking.iter().any(|id| id.starts_with("class_spell.")), "{class_id} level {level}: {blocking:?}");
             }
         }
+        for (class_id, id) in [
+            (ALCHEMIST_CLASS_ID, "class_feature.apg.alchemist.other_features_deferred.unsupported"),
+            (BLOODRAGER_CLASS_ID, "class_feature.acg.bloodrager.other_features_deferred.unsupported"),
+        ] {
+            for level in 1..=20u8 {
+                assert!(!blocking_ids(&bare(class_id, level)).iter().any(|b| b == id), "{class_id} level {level}");
+            }
+        }
+        assert_eq!(build_pilot_headless_receipt(&bare(BLOODRAGER_CLASS_ID, 5)).status, HeadlessReceiptStatus::Computed);
+        assert_eq!(
+            explanation_value(&bare(ALCHEMIST_CLASS_ID, 1), "class_spell.apg.alchemist.total_extracts_per_day.extract_level_1"),
+            Some(1),
+            "the slots print with no extract recorded"
+        );
+        // A discovery the engine does not model, recorded, still refuses.
+        let mut unknown = bare(ALCHEMIST_CLASS_ID, 2);
+        unknown.chosen.selected_choices.push(choice(ALCHEMIST_DISCOVERY_CHOICE_ID, "discovery:not_a_discovery"));
+        assert!(blocking_ids(&unknown).iter().any(|b| b == "class_feature.apg.alchemist.other_features_deferred.unsupported"));
     }
 
     /// Alchemist's and Investigator's extract postures are one shared
@@ -339,6 +350,8 @@ mod spellcasting_shaped_class_closure_tests {
             INVESTIGATOR_CLASS_ID,
             AcquisitionMode::Known,
         ));
+        // The alchemist prepares it: only its own formula book may hold it.
+        alchemist.chosen.spells_selected.push(spell(CANONICAL_EXTRACT_SPELL_ID, ALCHEMIST_CLASS_ID, AcquisitionMode::Prepared));
         assert!(
             blocking_ids(&alchemist)
                 .contains(&"class_spell.apg.alchemist.prepared_extracts.unsupported".to_owned()),

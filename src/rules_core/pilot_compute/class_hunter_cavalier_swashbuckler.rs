@@ -693,15 +693,22 @@ pub(super) fn ground_cavalier_named_features(
     }
 
     if !order_selected && !dragon_order_selected {
+        // A blank Order slot is a sheet with no Order printed, not a refusal; an Order recorded
+        // that this engine does not model is.
+        let order_blank = choice_selection(input, CAVALIER_ORDER_CHOICE_ID).is_none();
         diagnostics.push(ComputationDiagnostic {
             id: "class_feature.apg.cavalier.order_powers.unsupported".to_owned(),
-            message: "Cavalier remains blocked on its Order burden: no recognized Order of the \
+            message: if order_blank {
+                "Cavalier has no Order recorded: no Order's powers are printed or computed".to_owned()
+            } else {
+                "Cavalier remains blocked on its Order burden: no recognized Order of the \
                  Sword or Order of the Dragon choice is present (these are the two canonical \
                  Orders grounded in this codebase; the other four -- Cockatrice, Lion, Shield, \
                  Star -- carry challenge riders that are opponent- or ally-conditioned), so no \
                  Order support is claimed"
-                .to_owned(),
-            claim_blocking: true,
+                    .to_owned()
+            },
+            claim_blocking: !order_blank,
         });
     }
     order_selected || dragon_order_selected
@@ -775,7 +782,7 @@ pub(super) fn ground_cavalier_mount_and_defer_the_rest(
              about a single feature's own facets. {}",
             cavalier_deferred_remainder_posture(order_of_the_sword_recorded)
         ),
-        claim_blocking: !order_of_the_sword_recorded,
+        claim_blocking: !order_of_the_sword_recorded && choice_selection(input, CAVALIER_ORDER_CHOICE_ID).is_some(),
     });
 }
 
@@ -3833,13 +3840,20 @@ mod cavalier_named_feature_tests {
     fn order_of_the_sword_grounds_only_when_explicitly_recorded() {
         let bare = build_pilot_headless_receipt(&cavalier(1));
         assert!(
-            bare.computation
-                .diagnostics
-                .iter()
-                .any(|d| d.id == "class_feature.apg.cavalier.order_powers.unsupported"
-                    && d.claim_blocking),
-            "a Cavalier with no recorded Order stays blocked on it: {:?}",
+            !bare.computation.diagnostics.iter().any(|d| d.id.starts_with("class_feature.apg.cavalier.") && d.claim_blocking),
+            "a Cavalier with no recorded Order is a blank Order slot, not a refusal: {:?}",
             bare.computation.diagnostics
+        );
+        let mut unknown = cavalier(1);
+        unknown.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: CAVALIER_ORDER_CHOICE_ID.to_owned(),
+            selection_id: "order:lion".to_owned(),
+        });
+        assert!(
+            build_pilot_headless_receipt(&unknown).computation.diagnostics.iter().any(|d| d.id
+                == "class_feature.apg.cavalier.order_powers.unsupported"
+                && d.claim_blocking),
+            "an Order recorded that the engine does not model still refuses"
         );
 
         let mut sworn = cavalier(1);
@@ -3878,13 +3892,20 @@ mod cavalier_named_feature_tests {
     fn order_of_the_dragon_grounds_only_when_explicitly_recorded() {
         let bare = build_pilot_headless_receipt(&cavalier(1));
         assert!(
-            bare.computation
-                .diagnostics
-                .iter()
-                .any(|d| d.id == "class_feature.apg.cavalier.order_powers.unsupported"
-                    && d.claim_blocking),
-            "a Cavalier with no recorded Order stays blocked on it: {:?}",
+            !bare.computation.diagnostics.iter().any(|d| d.id.starts_with("class_feature.apg.cavalier.") && d.claim_blocking),
+            "a Cavalier with no recorded Order is a blank Order slot, not a refusal: {:?}",
             bare.computation.diagnostics
+        );
+        let mut unknown = cavalier(1);
+        unknown.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: CAVALIER_ORDER_CHOICE_ID.to_owned(),
+            selection_id: "order:lion".to_owned(),
+        });
+        assert!(
+            build_pilot_headless_receipt(&unknown).computation.diagnostics.iter().any(|d| d.id
+                == "class_feature.apg.cavalier.order_powers.unsupported"
+                && d.claim_blocking),
+            "an Order recorded that the engine does not model still refuses"
         );
 
         let mut sworn = cavalier(1);

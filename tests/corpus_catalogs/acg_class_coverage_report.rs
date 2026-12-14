@@ -486,9 +486,12 @@ fn acg_classes_ground_real_bab_save_and_carry_their_own_deferred_feature_record(
         //
         // Adding a class to this set is a claim that it computes at all 20
         // levels; `v06_class_state_dump` is the check.
+        // The Bloodrager's blocker is its Bloodline pick; the minimal fixture records none, and a
+        // blank pick slot is no refusal (an unmodelled bloodline recorded still is).
         let expected_claim_blocking = !matches!(
             class_id,
-            AcgClassId::Brawler
+            AcgClassId::Bloodrager
+                | AcgClassId::Brawler
                 | AcgClassId::Hunter
                 | AcgClassId::Skald
                 | AcgClassId::Slayer

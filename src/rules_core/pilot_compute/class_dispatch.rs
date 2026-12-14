@@ -316,8 +316,8 @@ mod apg_class_chassis_dispatch_tests {
 
         assert_eq!(
             receipt.status,
-            HeadlessReceiptStatus::Blocked,
-            "Cavalier must stay Blocked on its other-features-deferred posture alone: {:?}",
+            HeadlessReceiptStatus::Computed,
+            "a Cavalier with a blank Order slot computes: {:?}",
             receipt.computation.diagnostics
         );
         assert!(
@@ -335,7 +335,7 @@ mod apg_class_chassis_dispatch_tests {
                 .diagnostics
                 .iter()
                 .any(|d| d.id == "class_feature.apg.cavalier.other_features_deferred.unsupported"
-                    && d.claim_blocking),
+                    && !d.claim_blocking),
             "expected the new narrower other_features_deferred diagnostic: {:?}",
             receipt.computation.diagnostics
         );
@@ -370,8 +370,8 @@ mod apg_class_chassis_dispatch_tests {
 
         assert_eq!(
             receipt.status,
-            HeadlessReceiptStatus::Blocked,
-            "Alchemist must stay Blocked on its deferred other-features posture alone: {:?}",
+            HeadlessReceiptStatus::Computed,
+            "an Alchemist with a blank Discovery slot and an empty formula book computes: {:?}",
             receipt.computation.diagnostics
         );
         assert!(
@@ -389,7 +389,7 @@ mod apg_class_chassis_dispatch_tests {
                 .diagnostics
                 .iter()
                 .any(|d| d.id == "class_feature.apg.alchemist.other_features_deferred.unsupported"
-                    && d.claim_blocking),
+                    && !d.claim_blocking),
             "expected the new narrower other_features_deferred diagnostic: {:?}",
             receipt.computation.diagnostics
         );
@@ -797,7 +797,8 @@ mod apg_class_chassis_dispatch_tests {
                 computed.push(class_id);
             }
         }
-        assert_eq!(computed, Vec::<&str>::new(), "the classes that compute alone at 4 on this fixture");
+        // The Alchemist and the Cavalier compute with a blank Discovery / Order slot.
+        assert_eq!(computed, ["class:alchemist", "class:cavalier"], "the classes that compute alone at 4 on this fixture");
     }
 
     /// A level beyond an APG class's real `MAXLEVEL:20` ceiling stays
@@ -1041,8 +1042,8 @@ mod acg_class_chassis_dispatch_tests {
 
         assert_eq!(
             receipt.status,
-            HeadlessReceiptStatus::Blocked,
-            "Bloodrager must stay Blocked on its deferred spellcasting posture alone: {:?}",
+            HeadlessReceiptStatus::Computed,
+            "a Bloodrager with a blank Bloodline slot computes: {:?}",
             receipt.computation.diagnostics
         );
         assert!(
@@ -1064,7 +1065,7 @@ mod acg_class_chassis_dispatch_tests {
                 .iter()
                 .any(|d| d.id
                     == "class_feature.acg.bloodrager.other_features_deferred.unsupported"
-                    && d.claim_blocking),
+                    && !d.claim_blocking),
             "expected the narrower other_features_deferred diagnostic: {:?}",
             receipt.computation.diagnostics
         );
@@ -1258,14 +1259,12 @@ mod acg_class_chassis_dispatch_tests {
             receipt.computation.diagnostics
         );
         assert!(
-            receipt
+            !receipt
                 .computation
                 .diagnostics
                 .iter()
-                .any(|d| d.id == "class_spell.acg.arcanist.prepared_spellbook.unsupported"
-                    && d.claim_blocking),
-            "a bare Arcanist with no recorded spells is a genuinely valid but incomplete \
-             posture, mirroring Wizard's own pre-bootstrap-fix shape: {:?}",
+                .any(|d| d.id == "class_spell.acg.arcanist.prepared_spellbook.unsupported"),
+            "a bare Arcanist with no recorded spells has blank spell lines, not a refusal: {:?}",
             receipt.computation.diagnostics
         );
 
@@ -1341,14 +1340,12 @@ mod acg_class_chassis_dispatch_tests {
             receipt.computation.diagnostics
         );
         assert!(
-            receipt
+            !receipt
                 .computation
                 .diagnostics
                 .iter()
-                .any(|d| d.id == "class_spell.acg.warpriest.prepared_spellbook.unsupported"
-                    && d.claim_blocking),
-            "a bare Warpriest with no recorded spells is a genuinely valid but incomplete \
-             posture: {:?}",
+                .any(|d| d.id == "class_spell.acg.warpriest.prepared_spellbook.unsupported"),
+            "a bare Warpriest with no recorded spells has blank spell lines, not a refusal: {:?}",
             receipt.computation.diagnostics
         );
 
@@ -2226,7 +2223,8 @@ mod acg_class_chassis_dispatch_tests {
                 computed.push(class_id);
             }
         }
-        assert_eq!(computed, vec!["class:brawler", "class:hunter", "class:skald", "class:slayer", "class:swashbuckler"], "the classes that compute alone at 4 on this fixture");
+        assert_eq!(computed, // The Bloodrager computes with a blank Bloodline slot.
+        vec!["class:bloodrager", "class:brawler", "class:hunter", "class:skald", "class:slayer", "class:swashbuckler"], "the classes that compute alone at 4 on this fixture");
     }
 
     /// A level beyond an ACG class's real `MAXLEVEL:20` ceiling stays

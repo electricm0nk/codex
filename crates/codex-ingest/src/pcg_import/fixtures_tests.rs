@@ -637,10 +637,12 @@ fn pcg_import_fixtures_a_default_row_is_added_only_while_the_engine_needs_it() {
     assert!(!file.report.lines.iter().any(|line| line.outcome == Outcome::Added && line.to.contains("Cure Light Wounds")), "no report line for a row not added");
     engine_verdict(&character_input(&file)).expect("the file's own extracts compute");
 
-    // The same class with no extract in its file still computes: the default is added, and reported.
-    let bare = convert("PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Alchemist|LEVEL:1\n", "inline.pcg", catalog()).unwrap();
-    engine_verdict(&character_input(&bare)).expect("computes with the default");
-    assert!(bare.report.lines.iter().any(|line| line.outcome == Outcome::Added && line.to.contains("Cure Light Wounds")), "{:?}", bare.report.lines);
+    // The same class with no extract in its file computes with an empty formula book: no default
+    // extract and no default Discovery is added, as the engine refuses neither blank.
+    let bare = convert("PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nRACE:Human\nCLASS:Alchemist|LEVEL:2\n", "inline.pcg", catalog()).unwrap();
+    engine_verdict(&character_input(&bare)).expect("computes with blank extract lines");
+    assert!(bare.character_input.chosen.spells_selected.is_empty(), "{:?}", bare.character_input.chosen.spells_selected);
+    assert!(!bare.report.lines.iter().any(|line| line.outcome == Outcome::Added && (line.to.contains("Cure Light Wounds") || line.to.contains("discovery"))), "{:?}", bare.report.lines);
 }
 
 /// PCGen writes a special material as an eqmod and no `WT` (`Material ~ Mithril ~ Armor / Light`):
@@ -774,7 +776,7 @@ fn pcg_import_fixtures_a_fighters_bonus_pick_is_tried_as_the_files_weapon_focus(
     let file = converted(&repo_root().join("tests/fixtures/pcg_characters/barbarian/barbarian.pcg"));
     let chosen = &file.character_input.chosen;
     let bonus = chosen.selected_choices.iter().find(|choice| choice.choice_set_id == "choice:fighter_bonus_feat").expect("a fighter's bonus pick");
-    assert!(["feat:weapon_focus:weapon:Greataxe", "feat:weapon_focus:weapon:longsword"].contains(&bonus.selection_id.as_str()), "{bonus:?}");
+    assert_eq!(bonus.selection_id, "feat:weapon_focus:weapon:Greataxe", "the engine takes a Weapon Focus on any weapon");
     // The pick the import kept computes no worse than the longsword would.
     let mut longsword = character_input(&file);
     for choice in longsword.chosen.selected_choices.iter_mut().filter(|choice| choice.choice_set_id == "choice:fighter_bonus_feat") {
@@ -806,3 +808,4 @@ fn pcg_import_fixtures_a_power_attack_temporary_bonus_turns_the_toggle_on() {
     assert!(super::map::power_attack_bonus("FEAT=Power Attack (Two-Handed)") && super::map::power_attack_bonus("FEAT=Power Attack"));
     assert!(!super::map::power_attack_bonus("FEAT=Deadly Aim") && !super::map::power_attack_bonus("SPELL=Bless"));
 }
+

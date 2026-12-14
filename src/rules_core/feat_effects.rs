@@ -950,6 +950,14 @@ const IMPROVED_CRITICAL_TARGET_CHOICE_SET: &str = "choice:improved_critical_targ
 const SLASHING_GRACE_FEAT_KEY: &str = "Slashing Grace";
 const SLASHING_GRACE_TARGET_CHOICE_SET: &str = "choice:slashing_grace_target";
 
+/// Rapid Reload's and Improved Natural Attack's catalog keys and the weapon each chose. The feat line
+/// prints the pick (`Rapid Reload (Pistol)`, `Improved Natural Attack (Bite)`): the rule is printed,
+/// not simulated, so the sheet's feat line is the reader.
+const RAPID_RELOAD_FEAT_KEY: &str = "Rapid Reload";
+const RAPID_RELOAD_TARGET_CHOICE_SET: &str = "choice:rapid_reload_target";
+const IMPROVED_NATURAL_ATTACK_FEAT_KEY: &str = "Improved Natural Attack";
+const IMPROVED_NATURAL_ATTACK_TARGET_CHOICE_SET: &str = "choice:improved_natural_attack_target";
+
 /// Every weapon explicitly named by an Improved Critical selection, deduplicated
 /// case-insensitively, in first-seen order.
 ///
@@ -1592,8 +1600,10 @@ pub struct ChooserFeatContract {
 /// **Deliberately not the corpus-wide set of `CHOOSE:` feats.** Many more
 /// corpus feats carry a `CHOOSE:` token, but a target recorded for a feat no
 /// producer reads would be decorative -- it would render in a UI and change
-/// nothing. This table is exactly the feats with a live producer above, so
-/// anything a caller records against it reaches real arithmetic.
+/// nothing. This table is the feats with a live producer above, plus the
+/// feats whose rule the sheet prints with its pick and computes nothing from
+/// (Rapid Reload, Improved Natural Attack): there the printed feat line is
+/// the reader.
 ///
 /// Every field references the same private constant its producer uses rather
 /// than repeating the literal, so a contract cannot drift from the code that
@@ -1657,6 +1667,19 @@ pub const CHOOSER_FEAT_CONTRACTS: &[ChooserFeatContract] = &[
     ChooserFeatContract {
         feat_key: SLASHING_GRACE_FEAT_KEY,
         choice_set_id: SLASHING_GRACE_TARGET_CHOICE_SET,
+        selection_prefix: WEAPON_SELECTION_PREFIX,
+        target_kind: ChooserTargetKind::Weapon,
+    },
+    ChooserFeatContract {
+        feat_key: RAPID_RELOAD_FEAT_KEY,
+        choice_set_id: RAPID_RELOAD_TARGET_CHOICE_SET,
+        selection_prefix: WEAPON_SELECTION_PREFIX,
+        target_kind: ChooserTargetKind::Weapon,
+    },
+    // A natural attack (Bite, Claw) is a weapon target here, as Weapon Focus (Bite) already is.
+    ChooserFeatContract {
+        feat_key: IMPROVED_NATURAL_ATTACK_FEAT_KEY,
+        choice_set_id: IMPROVED_NATURAL_ATTACK_TARGET_CHOICE_SET,
         selection_prefix: WEAPON_SELECTION_PREFIX,
         target_kind: ChooserTargetKind::Weapon,
     },
