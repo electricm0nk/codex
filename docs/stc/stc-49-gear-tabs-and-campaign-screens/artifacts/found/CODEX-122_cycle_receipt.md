@@ -1,7 +1,7 @@
 # Cycle receipt: CODEX-122, market items read "outside demo corpus", with no weight, and are not containers
 
 - **Card ID:** CODEX-122 (found by E6.2, CODEX-73). Relates to CODEX-73.
-- **Status:** partial. The cause is fixed and proven; 19 of the 22 rows run green on a guest. 3 rows stay red for causes that are not this card's; they are on found card CODEX-131 (remainder below).
+- **Status:** complete (attempt 2). The cause is fixed and proven; all 22 rows have run green on a guest: 19 in attempt 1, the last 3 in attempt 2 (section "Attempt 2" at the end). Attempt 1 ended partial.
 - **Base:** `origin/tranche-49` at `e73b9ce9ac`; branch `stc49/CODEX-122`, worktree `.worktrees/stc49-CODEX-122`
   (`git merge-base --is-ancestor origin/tranche-49 HEAD` exit 0).
 - **Commits (landed on `tranche-49` by fetch, rebase, push):** `b6a8f792e8` (the fix and its test), `7f1bc90c22`,
@@ -11,7 +11,7 @@
   `scripts/run_tests.sh` on guest `test-02`, 17 passed, 0 failed, 1 ignored (the child-process probe). No TypeScript
   changed, so no `npm test` and no typecheck. Not the desktop suite, not the workspace suite: the pull request check
   runs those.
-- **YouTrack:** `In Progress` (partial; read back after the last change). Comments by this card: 7 (start; cause and RED/GREEN; pushed and pass a; the "Decided without the operator" scope decision; found card; pass c; the partial end comment). Tag `todd-review`.
+- **YouTrack (attempt 2):** `Done`, read back after the change; CODEX-131 `Done` too (its rows are green; see Attempt 2). **Attempt 1:** `In Progress` (partial; read back after the last change). Comments by this card: 7 (start; cause and RED/GREEN; pushed and pass a; the "Decided without the operator" scope decision; found card; pass c; the partial end comment). Tag `todd-review`.
 - **Found cards:** CODEX-131 (Task, parent CODEX-53, Open, on the board, relates to CODEX-122): `sheet-gear-customize`, `sheet-gear-wear-by-button`, `sheet-gear-wear-ring-question`.
 - **Smoke rows this change breaks or needs (for E6.2):** see "Smoke rows" below.
 - **Does not cover:** see the section of that name at the end.
@@ -157,3 +157,59 @@ Retro: incident `1797261644500-stc49-codex-122-126981`, recurrence key `dev-buil
   item(s) have no corpus weight"); a bought Helmet reads 0 lb.
 - The smoke ran on one guest and one window size. The rows prove the screen text named in each row, not the whole
   Gear tab.
+
+## Attempt 2 (the 3 rows of CODEX-131)
+
+- **Base:** `origin/tranche-49` at `d5da1062f9`; branch `stc49/CODEX-122` (the attempt-1 worktree and branch were gone; a new one was cut).
+- **Commit:** `5bf2472d35` before the rebase (`spec.json`, `docs/testing/ui-smoke-inventory.md`), and this receipt's commit.
+- **Cause:** not product. The three rows were timed too short for the dev build. A write (a move, a rename, the
+  one-time move's moves) takes several seconds in the dev build, and the screen holds the controls disabled while it
+  runs (`disabled={props.busy}`). The probe's `click` calls `el.click()` on a disabled button and still answers ok
+  (`src/testSupport/uiProbe.ts`, `case 'click'`), so the row goes on as though the click had worked.
+  - `sheet-gear-wear-ring-question`: 3 one-time moves (each ring to the Stash) were still running 15 s after Gear;
+    the first Wear (Ring of Climbing) hit a disabled button. Pass e: Ring 1 Protection, Ring 2 Swimming, Climbing in
+    the Stash, no question.
+  - `sheet-gear-wear-by-button`: the text was read 4 s after Wear, before the write ended. Pass f (40 s after Gear,
+    still 4 s after Wear): red; pass g (12 s after Wear): `16\tRing 1\tRing of Climbing` on screen.
+  - `sheet-gear-customize`: 6 s after the rename, the Chain Shirt's Move to was still disabled, so no menu opened.
+    Pass f (20 s after the first rename): the move worked and the row went on to step 47; pass g (20 s after the
+    move and after the second rename): green.
+  - The one-time move now puts the bought rings in the Stash on Aldric's clone (no carried container); attempt 1 saw
+    the Pouch, Belt, which an earlier row in the chain had bought. The row notes already said Stash.
+- **Change (spec only):** 40 s after Gear in the two ring rows; 12 s after each Wear (3 waits); 20 s after each
+  rename and after the move in the customize row (3 waits). The two ring rows allow the global forbid `failure`:
+  the selected ring's detail panel prints the label `Arcane spell failure` (the only `failure` on the page:
+  `grep -n -i failure ~/smoke-c122-g.log` lists the two row failures and two `Arcane spell failure` lines). Notes
+  say why each wait is that long. Inventory rendered again (289 rows, 19 screens).
+- **Tests:** no product code changed, so no unit test. `npx tsx src/testSupport/uiSmokeSpecSchema.test.ts` through
+  `scripts/run_tests.sh` on `test-02`: exit 0.
+
+Smoke passes, each `scripts/run_tests.sh -- bash -c 'cd apps/desktop && ... RUN_DESKTOP_AGENT=<agent> node scripts/ui-smoke/run.mjs --only <rows> --out $HOME/smoke-c122-<x>'`, all on guest `test-01`; logs `~/smoke-c122-{e,f,g,h}.log` on the dev box; counts from the runner's summary line:
+
+| Pass | Tree | Rows | Result |
+|---|---|---|---|
+| e | `d5da1062f9` (unchanged) | the 3 | 0/3 green: the faults reproduced |
+| f | + 40 s after Gear, 20 s after the first rename | the 3 | 1/3: `-wear-ring-question` green; `-customize` past the move, red at the second rename's `Name`; `-wear-by-button` red |
+| g | + 12 s after Wear, 20 s after the move and the second rename | the 3 | 1/3: `-customize` green; both ring rows show the expected text and are red only on the global forbid `failure` |
+| h | + `allowGlobalForbid: ["failure"]` on the two ring rows | the 2 ring rows | 2/2 green |
+
+The customize row is unchanged from pass g to h except its notes text, so pass g stands for it.
+
+**The 22 rows now: 22 green, 0 red** (19 from attempt 1, latest run of each; 3 from passes g and h).
+
+**Audits (attempt 2, `origin/tranche-49...HEAD`):** 1 bundle-tag leaks: nothing; 2 no-stub: nothing; 3 name guard:
+`name-terms: stdin 48 lines, 0 hits`, exit 0; 4 wired integration: `OK_NO_TOKENS`, `OK_NO_NOOP_HANDLERS`,
+`OK_NO_MOCK_LEAKS`, `OK_NO_WOULD_STRINGS`; 5 write scope: `spec.json`, `ui-smoke-inventory.md` (E6.2's files, as the
+brief allows for re-pins), this receipt, the retro event file. STC-48 overlap: none
+(`git diff --name-only origin/develop...origin/tranche-48 | grep -E "spec.json|ui-smoke-inventory"` prints nothing).
+
+**Retro:** incident `1797269606915-stc49-codex-122-541fdd`, recurrence key `smoke-click-on-disabled-control`.
+
+**Not built (AGENTS.md rule 8, said plainly):** the mechanism that would stop this recurring is for the probe to
+refuse a disabled target, so the runner retries until the control is enabled. I chose not to build it here: it
+changes what every one of the 289 rows does, and only the full smoke (E6.2's one run) could prove that. Rows that
+click a control known to be disabled, such as `sheet-override-tag-feat`'s first `Add`, would turn red after 150 s.
+The fixed waits remain timing-dependent: a slower guest could need longer.
+
+**Does not cover (attempt 2):** one guest (`test-01`), one window size, one run per row state. The rows prove the
+screen text each one names; they do not prove that a write never outlasts the new waits.
