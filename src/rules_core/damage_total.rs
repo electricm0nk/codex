@@ -4263,6 +4263,15 @@ mod granted_attack_tests {
         let claw = category("class:shifter:1", "combat.weapon_category.shifterclaw").expect("a claw category row");
         assert!(claw.starts_with("Natural-Melee:"), "{claw}");
         assert!(category("class:kineticist:5", "combat.weapon_category.kineticblast").is_none());
+        let bite = category("class:dragon_disciple:2", "combat.weapon_category.dragonbite").expect("a bite category row");
+        assert!(bite.starts_with("Natural-Melee:"), "{bite}");
+        let input = with_prehensile_hair(character("class:witch:1", &[]));
+        let hair = crate::rules_core::pilot_compute_corpus::granted_attack_combat_rows(&compute_pilot_base_chassis(&input), &input, &corpus)
+            .into_iter()
+            .find(|row| row.id == "combat.weapon_category.hair")
+            .map(|row| row.detail)
+            .expect("a hair category row");
+        assert!(hair.starts_with("Natural-Melee:"), "{hair}");
     }
 }
 
