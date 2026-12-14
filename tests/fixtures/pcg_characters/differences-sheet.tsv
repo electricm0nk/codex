@@ -208,7 +208,6 @@ skald	skill.knowledge.abmod	2	absent
 skald	skill.knowledge.acheck	NONE	absent
 skald	skill.knowledge.misc	3	absent
 skald	skill.knowledge.rank	0	absent
-skald	weapon.claw_natural_primary_shifter.category	Natural-Melee	absent
 slayer	carried.weight	49.5	50.51
 sorcerer	carried.weight	36	35.5
 spiritualist	carried.weight	21.56	21.06

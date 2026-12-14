@@ -4247,6 +4247,23 @@ mod granted_attack_tests {
         let hair = attack(&with_prehensile_hair(character("class:witch:1", &[])), "combat.weapon_attack_bonus.hair");
         assert_eq!(hair.value, -1, "{}", hair.detail);
     }
+
+    /// A natural class-feature attack (the shifter's claws) prints its category row as the sheet words it,
+    /// `Natural-Melee`; a kinetic blast is no natural attack and prints none.
+    #[test]
+    fn a_natural_class_feature_attack_prints_its_category_row() {
+        let corpus = corpus();
+        let category = |class: &str, id: &str| {
+            let input = character(class, &[]);
+            crate::rules_core::pilot_compute_corpus::granted_attack_combat_rows(&compute_pilot_base_chassis(&input), &input, &corpus)
+                .into_iter()
+                .find(|row| row.id == id)
+                .map(|row| row.detail)
+        };
+        let claw = category("class:shifter:1", "combat.weapon_category.shifterclaw").expect("a claw category row");
+        assert!(claw.starts_with("Natural-Melee:"), "{claw}");
+        assert!(category("class:kineticist:5", "combat.weapon_category.kineticblast").is_none());
+    }
 }
 
 /// The line id of each Weapons row (`<slug>` for the

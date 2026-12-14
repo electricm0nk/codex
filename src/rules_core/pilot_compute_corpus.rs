@@ -1178,6 +1178,14 @@ pub fn granted_attack_combat_rows(
         let value = base.base_attack_bonus + ability + attack.attack_penalty + size;
         let count = if attack.attacks > 1 { format!(" ({} attacks)", attack.attacks) } else { String::new() };
         let secondary = if attack.attack_penalty == 0 { String::new() } else { format!(" + secondary natural attack ({:+})", attack.attack_penalty) };
+        // A blast is no natural attack; the claws, the bite and the hair are, as a Natural weapon line reads.
+        if attack.name != "Kinetic Blast" {
+            rows.push(ComputationExplanation {
+                id: format!("combat.weapon_category.{}", normalize_weapon_identity(attack.name)),
+                value: 0,
+                detail: format!("Natural-Melee: category of the {}, a natural attack.", attack.name),
+            });
+        }
         rows.push(ComputationExplanation {
             id: format!("combat.weapon_attack_bonus.{}", normalize_weapon_identity(attack.name)),
             value,
