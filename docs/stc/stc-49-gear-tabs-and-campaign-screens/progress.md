@@ -43,6 +43,7 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
 - 2026-12-13, E1.2 (CODEX-56), `needs-todd`, decided and continued: the data cannot tell a worn slotless container (Backpack) from one that is not (Chest, Barrel, Wagon, a mount): same TYPE tokens. Pick: every container is a slotless wearable, plus records tagged with a slotless body place (`Clothing`, tattoos). Options and evidence on CODEX-56 and in `artifacts/epic_1/CODEX-56_cycle_receipt.md`.
 - 2026-12-13, E4.4 (CODEX-81): CODEX-102 — Main menu off the pack build screen leaves without the Close question (Lane N).
 - 2026-12-13, E4.4 (CODEX-81): CODEX-103 — name-term guard hits in the CODEX-65 and CODEX-66 receipts (tranche diff against develop, 2 hits).
+- 2026-12-13, E2.1 (CODEX-58): CODEX-106 — the Gear tab page still scrolls; D-3 "no page scroll" needs a `CharacterSheet.tsx` layout change outside lane G. `needs-todd`, decided and continued: pick B, a card that holds `CharacterSheet.tsx` (lane N) does it, E6.2 adds the smoke row.
 (empty; each entry carries its YouTrack ID)
 
 ## Open blockers
