@@ -39,7 +39,9 @@ Each line prints its expected output. Paste the output in the receipt.
 > `Decided without the operator, may be overturned:` and gives the decision, the options and what changes if it is
 > overturned, adds the tag **`todd-review`** (D-32; not `needs-todd`), logs it in `progress.md ## DISCOVERED`, and
 > **continues**. `needs-todd` is only for a card that **waits** for the operator's answer; never use it for a
-> decision already made. At each reconcile the lead moves a wrong tag: `tag todd-review untag needs-todd`; (3) a blocker is cleared by work, not parked; (4) closure is the goal. What
+> decision already made. The decision also goes into a block at the top of the card's description (the form is in
+> `decisions.md` D-32). At each reconcile the lead moves a wrong tag (`tag todd-review untag needs-todd`) and
+> writes a missing block; (3) a blocker is cleared by work, not parked; (4) closure is the goal. What
 > this does **not** permit: a forced push, a commit on `develop`, `develop → test` or `test → main`, a write in
 > another package's files, a secret in any output, or publisher art in the repo. If only one of those would clear
 > a blocker, that card stops and the other lanes go on.

@@ -187,3 +187,20 @@ the operator**; the comment starts with `Decided without the operator, may be ov
 (CODEX-56, 58, 64, 69, 72, 73, 106, 107, 108; each one a decision already made) to `todd-review`; read back with
 `project: CODEX tag: needs-todd` (0 cards). An agent already running may still set `needs-todd`; the lead sorts it
 at the reconcile.
+
+**The decision is the first thing on the card (operator, 2026-12-14, second message through the STC-48 lead:
+*"that only works when it's clear what decision was made without me."*).** Whoever sets `todd-review` also puts
+this block at the **top of the card's description**, in short plain sentences (the operator reads on a phone):
+
+```
+> **TODD REVIEW: decided without you (<date>). Work goes on.**
+> **Decision:** ...
+> **Other options:** ...
+> **If you overturn it:** ...
+> **To agree:** remove the tag `todd-review`. **To overturn:** write a comment.
+```
+
+One block per card; a later decision on the same card goes into the same block. A `needs-todd` card gets the same
+block with the title `TODD: this card waits for your answer` and the lines Question, Options, My pick. Done on the
+9 cards above on 2026-12-14 (each description read back). For a card that an agent tags without the block, the lead
+writes the block at the reconcile.
