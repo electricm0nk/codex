@@ -10,7 +10,7 @@ import { loadPackCharacterList, mustAskBeforeClose, packCharacterList } from './
  * stands and no save was made.
  */
 
-const pack = (packId: string, name: string | null): StoredPack => ({ packId, name, version: '1.0.0', maker: null, license: null, source: null, errors: [] });
+const pack = (packId: string, name: string | null): StoredPack => ({ packId, name, version: '1.0.0', maker: null, license: null, source: null, errors: [], offered: false });
 const character = (character_id: string, saved_at_ms: number): SavedPackCharacter => ({ character_id, label: `Hero ${character_id}`, pack_version: '1.0.0', saved_at_ms });
 
 function theListGivesPackCharactersWithTheirPackNameNewestFirstInsideAPack() {

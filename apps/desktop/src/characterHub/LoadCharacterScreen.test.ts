@@ -93,7 +93,7 @@ function verifiesThePcgenVersionIsTheVersionLine() {
 }
 
 function verifiesAPackCharacterRowShowsItsPackAndOpensItThere() {
-  const pack = { packId: 'lantern-road', name: 'Lantern Road', version: '1.0.0', maker: null, license: null, source: null, errors: [] };
+  const pack = { packId: 'lantern-road', name: 'Lantern Road', version: '1.0.0', maker: null, license: null, source: null, errors: [], offered: false };
   const row: PackCharacterRow = { pack, packName: 'Lantern Road', character: { character_id: 'pc-7', label: 'Wren', pack_version: '1.0.0', saved_at_ms: 1765280000000 } };
   const opened: PackCharacterRow[] = [];
   const props = { rows: [row], errors: ['Grey Moor: not JSON'], onOpen: (r: PackCharacterRow) => opened.push(r) };
@@ -108,9 +108,9 @@ function verifiesAPackCharacterRowShowsItsPackAndOpensItThere() {
   const walk = (node: unknown): void => {
     if (Array.isArray(node)) return node.forEach(walk);
     if (node && typeof node === 'object' && 'props' in node) {
-      const p = (node as { type: unknown; props: Record<string, unknown> }).props;
-      if ((node as { type: unknown }).type === 'button') buttons.push(node as { props: { onClick: () => void } });
-      walk(p.children);
+      const element = node as unknown as { type: unknown; props: { children?: unknown; onClick: () => void } };
+      if (element.type === 'button') buttons.push(element);
+      walk(element.props.children);
     }
   };
   walk(tree);
