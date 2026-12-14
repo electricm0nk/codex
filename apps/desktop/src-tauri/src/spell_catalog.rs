@@ -1031,7 +1031,7 @@ mod tests {
         // Plus Ultimate Psionics' 403 served powers (`power_entries`), 13 of them with no `Components`
         // line in their converted rule.
         // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key); one of them (the MTT masterpiece) states no `Components`.
-        assert_eq!((entries.len(), without), (2481 + 403 + 16, 36 + 13 + 1));
+        assert_eq!((entries.len(), without), (2481 + 403 + 16 + 16, 36 + 13 + 1)); // + technology_guide's 16 spells, each stating components
     }
 
     #[test]
@@ -1261,9 +1261,10 @@ mod tests {
         // Then Ultimate Psionics' powers: 421 converted `power` records, less the 18 whose name a
         // spell already serves, 2481 -> 2884.
         // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key): 2884 -> 2900.
-        assert_eq!(response.entries.len(), 2481 + 403 + 16);
+        assert_eq!(response.entries.len(), 2481 + 403 + 16 + 16);
         assert_eq!(book_entries(BOOK_AA2).len(), 6);
         assert_eq!(book_entries(BOOK_MTT).len(), 10);
+        assert_eq!(book_entries(BOOK_TG).len(), 16);
         assert_eq!(book_entries(BOOK_UP).len(), 403);
         assert_eq!(book_entries(BOOK_CRB).len(), 664);
         assert_eq!(book_entries(BOOK_APG).len(), 297);
@@ -1324,7 +1325,7 @@ mod tests {
                     BOOK_CRB, BOOK_APG, BOOK_ACG, BOOK_ARG, BOOK_UI, BOOK_UM, BOOK_OA, BOOK_UC,
                     BOOK_ISG, BOOK_UW, BOOK_AG, BOOK_ISF, BOOK_ISM, BOOK_ISTEM, BOOK_HA, BOOK_B1,
                     BOOK_B4, BOOK_BOTD1, BOOK_BOTD2, BOOK_ISI, BOOK_ISR, BOOK_ISWG, BOOK_MC,
-                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP, BOOK_AA2, BOOK_MTT,
+                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP, BOOK_AA2, BOOK_MTT, BOOK_TG,
                 ]
                 .contains(&entry.book.as_str())
             );
@@ -1364,7 +1365,7 @@ mod tests {
         let described = entries.iter().filter(|e| e.description.as_deref().is_some_and(|d| !d.is_empty())).count();
         println!("spell catalog rows served={} with a description={}", entries.len(), described);
         // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key).
-        assert_eq!(entries.len(), 2481 + 403 + 16, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
+        assert_eq!(entries.len(), 2481 + 403 + 16 + 16, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
         assert!(
             described >= 2410,
             "the converted package served {described} of {} descriptions; the floor \

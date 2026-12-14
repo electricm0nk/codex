@@ -271,8 +271,8 @@ mod tests {
         .map(|(s, a, b)| (s.to_string(), a.to_string(), b.to_string()))
         .collect();
         assert_eq!(shadowed, expected, "(slug, first book, shadowed book)");
-        // Distinct slugs: the same 122 `generic_class_chassis` resolves.
-        assert_eq!(first.len(), 122);
+        // Distinct slugs: the same 123 `generic_class_chassis` resolves (122 + the Technomancer).
+        assert_eq!(first.len(), 123);
     }
 
     #[test]
@@ -320,7 +320,8 @@ mod tests {
         // `advanced_players_guide` (+17: 6 base, Antipaladin, 2 `Ex-*`, 8
         // prestige; Eidolon is `Monster`) appended -- the same +44 as
         // `generic_class_chassis`'s 78 -> 122, since neither book repeats a slug.
-        assert_eq!(records.len(), 125);
+        // + technology_guide's Technomancer: 126.
+        assert_eq!(records.len(), 126);
     }
 
     #[test]
@@ -404,7 +405,8 @@ mod tests {
         // SD-36 Epic F2a: 78 -> 112 = 122 distinct slugs (`generic_class_chassis`)
         // less the 10 CRB base classes `generic_class_catalog_entries` does not
         // re-list because `class_tables()` already prints them.
-        assert_eq!(distinct.len(), 112);
+        // + technology_guide's Technomancer: 113.
+        assert_eq!(distinct.len(), 113);
         // None shares a display name with an existing CRB/PU row (would
         // silently merge into an unrelated progression otherwise).
         let crb_pu_names = [

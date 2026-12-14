@@ -7866,7 +7866,7 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "Special Quality ~ Laser Sight ~ Firearm",
+        "identity": "Laser Sight",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
@@ -9641,50 +9641,6 @@
         "source_path": ""
       }
     },
-    "scatterlight_suit.json": {
-      "record": {
-        "ability_score_bonus": null,
-        "armor_class_bonus_type": "Armor",
-        "armor_class_chain_bonus": 1,
-        "base_damage_dice": null,
-        "base_item": null,
-        "cost_gp": null,
-        "critical_multiplier": null,
-        "critical_threat_range": null,
-        "damage_size_steps": 0,
-        "eqmod_references": [],
-        "identity": "Scatterlight Suit",
-        "intelligent_item": null,
-        "is_modifier": false,
-        "is_natural_attack": false,
-        "is_shield": false,
-        "name": "Scatterlight Suit",
-        "skill_check_bonus": null,
-        "spell_resistance_bonus": null,
-        "stat_effect": {
-          "armor_check_penalty": -1,
-          "armor_class_bonus": 1,
-          "max_dex": 8,
-          "spell_failure": 5.0
-        },
-        "stated_bonuses": [],
-        "states_base_damage": false,
-        "var_bonuses": [
-          {
-            "bonus": 1,
-            "name": "ArmorCheckPenalty"
-          }
-        ],
-        "weapon_enhancement": null,
-        "weight_divisor": null,
-        "weight_lbs": 5.0,
-        "wield_category": null
-      },
-      "source_ref": {
-        "line": 1,
-        "source_path": ""
-      }
-    },
     "scatterlight_suit_black.json": {
       "record": {
         "ability_score_bonus": null,
@@ -10205,7 +10161,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": null,
+        "cost_gp": 400.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -10244,7 +10200,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": null,
+        "cost_gp": 1600.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -10283,7 +10239,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": null,
+        "cost_gp": 3600.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -10322,7 +10278,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": null,
+        "cost_gp": 6400.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
@@ -10361,7 +10317,7 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
-        "cost_gp": null,
+        "cost_gp": 10000.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,

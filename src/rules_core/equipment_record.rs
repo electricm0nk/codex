@@ -599,7 +599,8 @@ mod container_tests {
         // 139 -> 153: adventurers_armory's 14 containers, lb +2, unlimited +8, and 4 whose oracle row
         // states no CONTAINS (False-Bottomed Chest, False-Bottomed Cup, Poison Pill Ring and its
         // POISON_RING twin): unstated, as the source says.
-        assert_eq!(tally(&a), (153, 78, 71, 4), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
+        // 153 -> 154: technology_guide's one container, unlimited +1.
+        assert_eq!(tally(&a), (154, 78, 72, 4), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
         // SD-42 E4.7: the weightless containers, settled (A) and by the source's flag (B).
         let flagged_a = settled.iter().filter(|(_, r)| r.is_container() && r.contents_weight_pct < 100).count();
         let flagged_b = maps

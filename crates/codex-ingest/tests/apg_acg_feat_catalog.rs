@@ -320,8 +320,9 @@ fn cross_book_feat_key_repeats_are_exactly_the_known_set() {
 #[test]
 fn the_aggregate_catalog_spans_every_ingested_book() {
     let books = all_feat_tables();
-    // 23 + the three Player Companion books (AdventurersArmory2, MeleeTacticsToolbox, AdventurersArmory).
-    assert_eq!(books.len(), 26);
+    // 23 + the three Player Companion books (AdventurersArmory2, MeleeTacticsToolbox, AdventurersArmory)
+    // + TechnologyGuide.
+    assert_eq!(books.len(), 27);
 
     let entries_for = |rule_set: RuleSetId| {
         books

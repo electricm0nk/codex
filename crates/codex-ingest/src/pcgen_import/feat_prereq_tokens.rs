@@ -1661,7 +1661,7 @@ pub const HAND_ROW_COUNT: usize = 1429;
 /// + 9 of technology_guide's 10: 644 -> 653).
 pub const GAP_ROW_COUNT: usize = 653;
 /// Both together — the joined catalog's prerequisite-bearing record count.
-pub const JOINED_ROW_COUNT: usize = 2073;
+pub const JOINED_ROW_COUNT: usize = 2082;
 
 #[cfg(test)]
 mod tests {

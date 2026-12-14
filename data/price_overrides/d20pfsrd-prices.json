@@ -244,5 +244,35 @@
     "price_gp": 20.0,
     "url": "https://www.d20pfsrd.com/equipment/weapons/",
     "fetched_at": "2026-11-13T20:04:31Z"
+  },
+  {
+    "key": "Skillchip (Mark I)",
+    "price_gp": 400.0,
+    "url": "https://www.d20pfsrd.com/equipment/goods-and-services/technological-gear/",
+    "fetched_at": "2026-12-14T17:45:00Z"
+  },
+  {
+    "key": "Skillchip (Mark II)",
+    "price_gp": 1600.0,
+    "url": "https://www.d20pfsrd.com/equipment/goods-and-services/technological-gear/",
+    "fetched_at": "2026-12-14T17:45:00Z"
+  },
+  {
+    "key": "Skillchip (Mark III)",
+    "price_gp": 3600.0,
+    "url": "https://www.d20pfsrd.com/equipment/goods-and-services/technological-gear/",
+    "fetched_at": "2026-12-14T17:45:00Z"
+  },
+  {
+    "key": "Skillchip (Mark IV)",
+    "price_gp": 6400.0,
+    "url": "https://www.d20pfsrd.com/equipment/goods-and-services/technological-gear/",
+    "fetched_at": "2026-12-14T17:45:00Z"
+  },
+  {
+    "key": "Skillchip (Mark V)",
+    "price_gp": 10000.0,
+    "url": "https://www.d20pfsrd.com/equipment/goods-and-services/technological-gear/",
+    "fetched_at": "2026-12-14T17:45:00Z"
   }
 ]

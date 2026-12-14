@@ -3539,5 +3539,109 @@
       "converter",
       "d20pfsrd:https://www.d20pfsrd.com/equipment/goods-and-services/herbs-oils-other-substances/"
     ]
+  },
+  {
+    "key": "Powered Armor",
+    "reason": "an artifact: d20pfsrd and the book state no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Autodoc",
+    "reason": "an artifact: d20pfsrd and the book state no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Extinction Wave Device",
+    "reason": "an artifact: d20pfsrd and the book state no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Extinction Wave Device (Portable)",
+    "reason": "an artifact: d20pfsrd and the book state no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Psychic Imprinter",
+    "reason": "an artifact: d20pfsrd and the book state no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Rebirthing Chamber",
+    "reason": "an artifact: d20pfsrd and the book state no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Temporal Accelerator",
+    "reason": "an artifact: d20pfsrd and the book state no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Fission Reactor",
+    "reason": "a power generator: d20pfsrd's stat block states yield, hardness and hit points, no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Fusion Reactor",
+    "reason": "a power generator: d20pfsrd's stat block states yield, hardness and hit points, no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Geothermal Generator",
+    "reason": "a power generator: d20pfsrd's stat block states yield, hardness and hit points, no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Graviton Reactor",
+    "reason": "a power generator: d20pfsrd's stat block states yield, hardness and hit points, no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Solar Generator",
+    "reason": "a power generator: d20pfsrd's stat block states yield, hardness and hit points, no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/technological-equipment/technological-artifacts/"
+    ]
+  },
+  {
+    "key": "Grenade",
+    "reason": "a generic slot or item-kind placeholder (the base a magic item is built on); d20pfsrd prices only the named items of its kind",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/equipment/goods-and-services/technological-gear/"
+    ]
   }
 ]

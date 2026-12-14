@@ -376,7 +376,7 @@ mod tests {
             assert!(resolve(&class_id, 1).is_some(), "{bare} must resolve a real chassis at level 1");
             resolved += 1;
         }
-        assert_eq!(resolved, 122, "every conventional class must resolve a real chassis");
+        assert_eq!(resolved, 123, "every conventional class must resolve a real chassis");
     }
 
     #[test]

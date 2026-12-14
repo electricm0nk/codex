@@ -11,7 +11,7 @@
     "signed_off": false,
     "signed_off_at": null
   },
-  "records_processed": 351,
+  "records_processed": 350,
   "records_redacted": 5,
   "redaction_policy": {
     "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
@@ -21,5 +21,5 @@
     "schema_preserving": true
   },
   "redistribution_posture": "ogl-notice-attached",
-  "screening_method_note": "records_processed 351 = find data/corpus/technology_guide -mindepth 2 -name '*.json' ! -name LICENSE.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l (per kind: equipment: 282 (239 equipment + 43 equipment modifiers), feat: 10, spell: 16, class: 1, class_feature: 42); records_redacted 5 = the records among them whose pi_marker or pi_field is set or whose license is not OGL (5 class features; 4 of them under a Codex-generated neutral name). Every record was written by a generator that screens each field against docs/governance/ogl-pi-blacklist.md's term list and the row's own NAMEISPI:/DESCISPI: declaration (gen_cache_equipment_gap, gen_cache_feat_gap, gen_cache_spell_lane_dump, gen_cache_class_feature, scripts/ingest_class.py). This is NOT an exhaustive human legal review; it is a bounded term scan plus the corpus's own declared-PI tokens. The book's .pcc COPYRIGHT block carries no third-party publisher line (its last line credits the PCGen data team's conversion), so no record is left out for a third-party copyright."
+  "screening_method_note": "records_processed 350 = find data/corpus/technology_guide -mindepth 2 -name '*.json' ! -name LICENSE.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l (per kind: equipment: 281 (238 equipment + 43 equipment modifiers; the base the book's `.FORGET` row drops is not held), feat: 10, spell: 16, class: 1, class_feature: 42); records_redacted 5 = the records among them whose pi_marker or pi_field is set or whose license is not OGL (5 class features; 4 of them under a Codex-generated neutral name). Every record was written by a generator that screens each field against docs/governance/ogl-pi-blacklist.md's term list and the row's own NAMEISPI:/DESCISPI: declaration (gen_cache_equipment_gap, gen_cache_feat_gap, gen_cache_spell_lane_dump, gen_cache_class_feature, scripts/ingest_class.py). This is NOT an exhaustive human legal review; it is a bounded term scan plus the corpus's own declared-PI tokens. The book's .pcc COPYRIGHT block carries no third-party publisher line (its last line credits the PCGen data team's conversion), so no record is left out for a third-party copyright."
 }

@@ -3190,7 +3190,8 @@ mod tests {
         // `Any` / `Not` (see `every_prestige_class_gets_a_carrier_or_is_named_unknown`):
         // wizard 7 -> 15 (+6 `Any` gates, +harrower, +pathfinder_savant),
         // fighter 50 -> 52 (+evangelist, +pure_legion_enforcer).
-        assert_eq!(wizard_only, 15, "measured wizard-only prestige carrier count moved off 15");
+        // + technology_guide's Technomancer (PRESPELLTYPE Arcane): wizard 15 -> 16.
+        assert_eq!(wizard_only, 16, "measured wizard-only prestige carrier count moved off 16");
         assert_eq!(cleric_only, 5, "measured cleric-only prestige carrier count moved off 5");
         assert_eq!(fighter, 52, "measured fighter-floor prestige carrier count moved off 52");
         // Measured after the F0-check fix for findings 1/4: mystic_theurge

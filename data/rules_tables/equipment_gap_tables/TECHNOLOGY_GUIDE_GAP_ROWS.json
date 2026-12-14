@@ -421,20 +421,10 @@
     },
     {
       "book": "TG",
-      "key": "Scatterlight Suit",
-      "name": "Scatterlight Suit",
-      "category": "General",
-      "cost_gp": null,
-      "weight_lbs": 5.0,
-      "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
-      "name_pi_citation": null
-    },
-    {
-      "book": "TG",
       "key": "Scatterlight Suit (Brown)",
       "name": "Scatterlight Suit (Brown)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 100.0,
       "weight_lbs": 5.0,
       "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
       "name_pi_citation": null
@@ -444,7 +434,7 @@
       "key": "Scatterlight Suit (Black)",
       "name": "Scatterlight Suit (Black)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 150.0,
       "weight_lbs": 5.0,
       "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
       "name_pi_citation": null
@@ -454,7 +444,7 @@
       "key": "Scatterlight Suit (White)",
       "name": "Scatterlight Suit (White)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 200.0,
       "weight_lbs": 5.0,
       "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
       "name_pi_citation": null
@@ -464,7 +454,7 @@
       "key": "Scatterlight Suit (Gray)",
       "name": "Scatterlight Suit (Gray)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 700.0,
       "weight_lbs": 5.0,
       "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
       "name_pi_citation": null
@@ -474,7 +464,7 @@
       "key": "Scatterlight Suit (Green)",
       "name": "Scatterlight Suit (Green)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 1000.0,
       "weight_lbs": 5.0,
       "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
       "name_pi_citation": null
@@ -484,7 +474,7 @@
       "key": "Scatterlight Suit (Red)",
       "name": "Scatterlight Suit (Red)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 1400.0,
       "weight_lbs": 5.0,
       "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
       "name_pi_citation": null
@@ -494,7 +484,7 @@
       "key": "Scatterlight Suit (Blue)",
       "name": "Scatterlight Suit (Blue)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 3600.0,
       "weight_lbs": 5.0,
       "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
       "name_pi_citation": null
@@ -504,7 +494,7 @@
       "key": "Scatterlight Suit (Orange)",
       "name": "Scatterlight Suit (Orange)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 6000.0,
       "weight_lbs": 5.0,
       "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
       "name_pi_citation": null
@@ -514,19 +504,9 @@
       "key": "Scatterlight Suit (Prismatic)",
       "name": "Scatterlight Suit (Prismatic)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 12000.0,
       "weight_lbs": 5.0,
       "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
-      "name_pi_citation": null
-    },
-    {
-      "book": "TG",
-      "key": "Scatterlight Suit.FORGET",
-      "name": "Scatterlight Suit.FORGET",
-      "category": "General",
-      "cost_gp": null,
-      "weight_lbs": null,
-      "description": null,
       "name_pi_citation": null
     },
     {
@@ -1494,7 +1474,7 @@
       "key": "Arc grenade",
       "name": "Arc grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 750.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1504,7 +1484,7 @@
       "key": "Atom grenade",
       "name": "Atom grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 6000.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1514,7 +1494,7 @@
       "key": "Bang grenade",
       "name": "Bang grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 250.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1524,7 +1504,7 @@
       "key": "Bio grenade",
       "name": "Bio grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 3300.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1534,7 +1514,7 @@
       "key": "Concussion grenade",
       "name": "Concussion grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 750.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1544,7 +1524,7 @@
       "key": "EMP grenade",
       "name": "EMP grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 750.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1554,7 +1534,7 @@
       "key": "Flash grenade",
       "name": "Flash grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 750.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1564,7 +1544,7 @@
       "key": "Flechette grenade",
       "name": "Flechette grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 750.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1574,7 +1554,7 @@
       "key": "Fragmentation grenade",
       "name": "Fragmentation grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 750.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1584,7 +1564,7 @@
       "key": "Gravity grenade",
       "name": "Gravity grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 2250.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1594,7 +1574,7 @@
       "key": "Inferno grenade",
       "name": "Inferno grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 750.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1604,7 +1584,7 @@
       "key": "Plasma grenade",
       "name": "Plasma grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 1600.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1614,7 +1594,7 @@
       "key": "Soft grenade",
       "name": "Soft grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 750.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1624,7 +1604,7 @@
       "key": "Sonic grenade",
       "name": "Sonic grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 1000.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -1634,7 +1614,7 @@
       "key": "Zero grenade",
       "name": "Zero grenade",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 750.0,
       "weight_lbs": 1.0,
       "description": null,
       "name_pi_citation": null
@@ -2094,7 +2074,7 @@
       "key": "Skillchip (Mark I)",
       "name": "Skillchip (Mark I)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 400.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -2104,7 +2084,7 @@
       "key": "Skillchip (Mark II)",
       "name": "Skillchip (Mark II)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 1600.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -2114,7 +2094,7 @@
       "key": "Skillchip (Mark III)",
       "name": "Skillchip (Mark III)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 3600.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -2124,7 +2104,7 @@
       "key": "Skillchip (Mark IV)",
       "name": "Skillchip (Mark IV)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 6400.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null
@@ -2134,7 +2114,7 @@
       "key": "Skillchip (Mark V)",
       "name": "Skillchip (Mark V)",
       "category": "General",
-      "cost_gp": null,
+      "cost_gp": 10000.0,
       "weight_lbs": null,
       "description": null,
       "name_pi_citation": null

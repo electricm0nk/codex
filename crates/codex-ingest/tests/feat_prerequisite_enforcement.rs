@@ -222,9 +222,12 @@ fn the_pre_kind_census_is_the_real_one() {
         // PRETOTALAB +22, PREVARGTEQ +103, PREWEAPONPROF +2.
         // adventurers_armory's 4 feats add PREABILITY +1, PRETEXT +1 and
         // PRETOTALAB +1 (`grep -o 'PRE[A-Z]*:' aa_feats.lst`).
+        // technology_guide's 10 feats add PREABILITY +6, PREMULT +1, PRESKILL +7, PRETEXT +9 and
+        // PREVARGTEQ +2 (`grep -o 'PRE[A-Z]*:' tg_abilities_feat.lst` gives PREABILITY 8: the other 2
+        // are the two `CATEGORY:Internal` Exotic Weapon Proficiency rows, which are not feats).
         ("!PREABILITY", 35),
         ("!PREALIGN", 6),
-        ("PREABILITY", 1691),
+        ("PREABILITY", 1697),
         ("PREALIGN", 28),
         ("PRECHECKBASE", 2),
         ("PRECLASS", 140),
@@ -238,7 +241,7 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRELEVEL", 40),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 454),
+        ("PREMULT", 455),
         ("PREPCLEVEL", 14),
         ("PREPROFWITHARMOR", 7),
         ("PREPROFWITHSHIELD", 9),
@@ -247,7 +250,7 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESIZEEQ", 2),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 363),
+        ("PRESKILL", 370),
         ("PRESPELL", 38),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
@@ -256,11 +259,11 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESPELLTYPE", 18),
         ("PRESTAT", 268),
         ("PRETEMPLATE", 34),
-        ("PRETEXT", 301),
+        ("PRETEXT", 310),
         ("PRETOTALAB", 406),
         ("PREVAREQ", 12),
         ("PREVARGT", 9),
-        ("PREVARGTEQ", 1092),
+        ("PREVARGTEQ", 1094),
         ("PREVARLT", 4),
         ("PREVARLTEQ", 2),
         ("PREVISION", 2),
@@ -301,13 +304,15 @@ fn the_pre_kind_census_is_the_real_one() {
     // PRESKILL +10, PRESTAT +11, PRETEXT +40, PRETOTALAB +15, PREVARGTEQ +26, PREWEAPONPROF +2.
     let total: usize = expected.values().sum();
     // 5419 -> 5422 (modelled 4813 -> 4815): adventurers_armory's feats add PREABILITY +1, PRETEXT +1, PRETOTALAB +1.
-    assert_eq!(total, 5422);
+    // 5422 -> 5447 (modelled 4815 -> 4831): technology_guide's feats, +25 clauses, 16 of them modelled
+    // (all but PRETEXT's +9).
+    assert_eq!(total, 5447);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 4815);
+    assert_eq!(modelled, 4831);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the

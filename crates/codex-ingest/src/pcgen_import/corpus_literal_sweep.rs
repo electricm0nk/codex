@@ -297,7 +297,10 @@ pub fn token_closure(
 ) -> BTreeSet<String> {
     let mut closure: BTreeSet<String> =
         tab_tokens(base_row).into_iter().map(str::to_string).collect();
-    for identity in identities {
+    // The cited row's own `KEY:` is an identity too: a record renamed under a neutral name ships a
+    // name no `.MOD` row targets.
+    let own_key = tab_tokens(base_row).into_iter().find_map(|t| t.strip_prefix("KEY:")).map(str::to_string);
+    for identity in identities.iter().chain(own_key.iter()) {
         for row in mod_index.get(identity).into_iter().flatten() {
             closure.extend(tab_tokens(row).into_iter().map(str::to_string));
         }
@@ -937,6 +940,18 @@ mod tests {
             }
         }
         token_closure(rows[0], identities, &index, None)
+    }
+
+    /// A record shipped under a Codex-generated neutral name keeps the `.MOD` rows that target its
+    /// cited row's own `KEY:`: the name it ships under is not one a `.MOD` row can name.
+    #[test]
+    fn a_renamed_record_keeps_the_mod_rows_of_its_cited_rows_own_key() {
+        let identities: BTreeSet<String> = ["Codex-Named Unit (x)".to_string()].into_iter().collect();
+        let rows = [
+            "Real Name\tKEY:Archetype ~ Real Name\tCATEGORY:Archetype",
+            "CATEGORY=Archetype|Archetype ~ Real Name.MOD\tFACT:Trapfinding|true",
+        ];
+        assert!(closure_of(&rows, &identities).contains("FACT:Trapfinding|true"));
     }
 
     // ---- the detection cases: each of these MUST go red on a corrupted record

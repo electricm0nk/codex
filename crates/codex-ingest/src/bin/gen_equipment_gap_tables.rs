@@ -926,7 +926,7 @@ fn is_non_record_line(first: &str, fields: &[&str]) -> bool {
     {
         return true;
     }
-    if first.contains(".MOD") {
+    if first.contains(".MOD") || first.ends_with(".FORGET") {
         return true;
     }
     // `SD31-E6-F10-003`: a PFS organized-play legality OVERLAY row -- e.g.
@@ -1110,6 +1110,24 @@ fn parse_lst(text: &str, category: &'static str, base_fields: &HashMap<String, B
             line: line_number,
             name_pi_citation: None,
         });
+    }
+    // A same-file `.MOD` row restates fields of a record above it (a copy's own price), and a
+    // `.FORGET` row removes a record (PCGen drops it once its copies are made).
+    for line in text.lines() {
+        let fields = tab_fields(line);
+        let Some(first) = fields.first().map(|f| f.trim()) else { continue };
+        if let Some(target) = first.strip_suffix(".FORGET") {
+            out.retain(|r| r.key != target && r.name != target);
+        } else if let Some(target) = first.strip_suffix(".MOD").filter(|t| !t.starts_with("CATEGORY=")) {
+            for record in out.iter_mut().filter(|r| r.key == target || r.name == target) {
+                if let Some(cost) = numeric(&fields, "COST:") {
+                    record.cost_gp = Some(cost);
+                }
+                if let Some(weight) = numeric(&fields, "WT:") {
+                    record.weight_lbs = Some(weight);
+                }
+            }
+        }
     }
     out
 }
@@ -1509,6 +1527,22 @@ mod chosen_selection_tests {
 #[cfg(test)]
 mod copy_inheritance_tests {
     use super::*;
+
+    /// A book prices its copies in a later `.MOD` row of the same file, and drops the base it copied
+    /// with `.FORGET` (the shape of the light-diffusing armour and grenades of one equipment file).
+    #[test]
+    fn a_same_file_mod_row_prices_its_copy_and_a_forget_row_drops_its_record() {
+        let text = "Suit\t\tCOST:0\t\tWT:5\t\tSPROP:Hazy\n\
+                     Suit.COPY=Suit (Red)\n\
+                     Suit.FORGET\n\
+                     Suit (Red).MOD\t\tCOST:1400\t\tSPROP:Touch AC Bonus +6\n";
+        let base_fields = collect_base_fields(&[text.to_string()]);
+        let records = parse_lst(text, "General", &base_fields);
+        let keys: Vec<&str> = records.iter().map(|r| r.key.as_str()).collect();
+        assert_eq!(keys, ["Suit (Red)"], "the forgotten base and the .FORGET line are not records");
+        assert_eq!(records[0].cost_gp, Some(1400.0), "the .MOD row's COST prices the copy");
+        assert_eq!(records[0].weight_lbs, Some(5.0), "a field the .MOD row leaves unstated stays inherited");
+    }
 
     /// The proof case, reproduced from the real corpus (`SD31-E6-F6-001`):
     /// `acg_equipmods.lst`'s "Answering" `.COPY=` row states only

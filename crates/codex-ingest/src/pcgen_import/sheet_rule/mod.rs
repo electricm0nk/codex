@@ -2187,7 +2187,9 @@ mod term_level_refusal_gate {
         // `COUNT[FEATTYPE=...]` term convert it now; no record became degraded.
         // 350 -> 346: the four Ring of Wizardry records (I-IV) convert their spell-cast multiplier now.
         // 346 -> 347: the Adventurer's Armory 2 Heavy Lifter template joins the package degraded.
-        assert_eq!(degraded.len(), 347, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 347 -> 350: technology_guide's three Laser Sight records (an item, its modifier, and the firearm
+        // special quality) join degraded: their `SPROP` formula is refused, the words print.
+        assert_eq!(degraded.len(), 350, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

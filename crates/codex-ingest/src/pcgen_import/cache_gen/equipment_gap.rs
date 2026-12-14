@@ -457,10 +457,25 @@ fn is_equipment_shaped_file(path: &Path) -> bool {
 /// it (POSIX-separated) so the caller can build both the citation
 /// `source.path` and re-open the file.
 pub(crate) fn find_citation(book_dir: &Path, key: &str, name: &str) -> Option<(PathBuf, u32)> {
+    find_citation_of_kind(book_dir, key, name, None)
+}
+
+/// [`find_citation`] for a record whose kind is known: an equipment modifier (`Some(true)`) is first
+/// sought in the book's `*equipmods*` files, an item (`Some(false)`) first in its other equipment
+/// files. An item and a hidden modifier copy can share a name (a sight sold as gear in
+/// `tg_equip.lst`, and `Special Quality ~ Laser Sight ~ Firearm.COPY=Laser Sight` in
+/// `tg_equipmods.lst`); without its kind the item would cite the modifier's copy line.
+pub(crate) fn find_citation_of_kind(book_dir: &Path, key: &str, name: &str, modifier: Option<bool>) -> Option<(PathBuf, u32)> {
     let flat = list_lst_files_flat(book_dir);
     let (flat_equip, flat_other): (Vec<PathBuf>, Vec<PathBuf>) =
         flat.into_iter().partition(|p| is_equipment_shaped_file(p));
-    if let Some(hit) = try_files(&flat_equip, book_dir, key, name) {
+    if let Some(modifier) = modifier {
+        let is_modifier_file = |p: &PathBuf| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.contains("equipmods"));
+        let (own, rest): (Vec<PathBuf>, Vec<PathBuf>) = flat_equip.iter().cloned().partition(|p| is_modifier_file(p) == modifier);
+        if let Some(hit) = try_files(&own, book_dir, key, name).or_else(|| try_files(&rest, book_dir, key, name)) {
+            return Some(hit);
+        }
+    } else if let Some(hit) = try_files(&flat_equip, book_dir, key, name) {
         return Some(hit);
     }
     let nested = list_lst_files_recursive_excluding_flat(book_dir);
@@ -734,7 +749,7 @@ pub fn generate(
         let (rel_path, line) = match entry.name_pi_citation {
             Some((file, ln)) => (PathBuf::from(super::cited_file(file)), ln),
             None => {
-                let Some(found) = find_citation(&book_dir, entry.key, entry.name) else {
+                let Some(found) = find_citation_of_kind(&book_dir, entry.key, entry.name, Some(entry.category == "Equipmods")) else {
                     report.unresolved_citations.push(format!("{book_id}:{}", entry.key));
                     continue;
                 };
@@ -1505,6 +1520,27 @@ mod tests {
         std::fs::remove_dir_all(&dir).ok();
     }
 
+    /// An item and a hidden equipment-modifier copy can share a name across two files (a sight sold as
+    /// gear in `*_equip.lst`, and `Special Quality ~ ... .COPY=<that name>` in `*_equipmods.lst`). The
+    /// item's own first-column row, in the file searched first, is its citation, not the copy line of
+    /// a later file.
+    #[test]
+    fn an_items_own_row_outranks_a_same_named_copy_in_a_later_file() {
+        let dir = std::env::temp_dir().join(format!("cgeq_test_item_vs_later_copy_{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("tg_equip.lst"), "Sight\tTYPE:Technological\tCOST:8000\tWT:1\n").unwrap();
+        std::fs::write(
+            dir.join("tg_equipmods.lst"),
+            "Sight\tKEY:Special Quality ~ Sight ~ Firearm\tCOST:8000\n\
+             Special Quality ~ Sight ~ Firearm.COPY=Sight\tVISIBLE:NO\n",
+        )
+        .unwrap();
+        assert_eq!(find_citation_of_kind(&dir, "Sight", "Sight", Some(false)), Some((PathBuf::from("tg_equip.lst"), 1)));
+        // The modifier of the same name keeps its own copy line.
+        assert_eq!(find_citation_of_kind(&dir, "Sight", "Sight", Some(true)), Some((PathBuf::from("tg_equipmods.lst"), 2)));
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
     /// Full-population regression for the `try_files` strategy reorder
     /// above (`decisions.md §17`'s "prove it across the full population,
     /// not just the traced case"). Re-resolves EVERY already-shipped
@@ -1598,7 +1634,9 @@ mod tests {
                 let Some(src_line) = source.get("line").and_then(|v| v.as_u64()) else { continue };
 
                 checked += 1;
-                match find_citation(book_dir, key, name) {
+                // The generators write a modifier under `equipment/equipmods/`.
+                let modifier = Some(file.components().any(|c| c.as_os_str() == "equipmods"));
+                match find_citation_of_kind(book_dir, key, name, modifier) {
                     Some((resolved_path, resolved_line)) => {
                         let resolved_rel = resolved_path.to_string_lossy().replace('\\', "/");
                         let resolved_path_str = format!("{book_rel_dir}/{resolved_rel}");

@@ -160,7 +160,7 @@ const EXPECTED_PER_BOOK: &[(&str, usize)] = &[
     ("AA", 311),
     // Technology Guide, added the same way: 239 equipment (215 declared + 24 `.COPY=`) + 43
     // equipment_modifier rows + 1 `.FORGET` row (Scatterlight Suit) the corpus writer skips.
-    ("TG", 283),
+    ("TG", 281),
 ];
 
 #[test]
@@ -173,8 +173,8 @@ fn the_gap_lane_carries_one_row_per_previously_engine_does_not_hold_unit() {
          re-derive the per-book figures from docs/work-inventory.json before changing them"
     );
     assert_eq!(
-        total, 2916,
-        "2916 = 2633 + 283 (technology_guide, TG). 2633 = 2322 + 311 (adventurers_armory, AA). 2322 = 1973 + 349 (the two added Player Companion books: AA2 258 + MTT 91, see \
+        total, 2914,
+        "2914 = 2633 + 281 (technology_guide, TG: 283 rows less the base its `.FORGET` row drops and that `.FORGET` line). 2633 = 2322 + 311 (adventurers_armory, AA). 2322 = 1973 + 349 (the two added Player Companion books: AA2 258 + MTT 91, see \
          EXPECTED_PER_BOOK). 1973 = 1954 + 19 (`decisions.md §27b`: `beginner_box` \
          had no BOOK_INPUT entry at all -- see EXPECTED_PER_BOOK's `BB` entry above). \
          1954 = 1953 + 1 (the book-onboarding pass, group C, `decisions.md §20` residual: \

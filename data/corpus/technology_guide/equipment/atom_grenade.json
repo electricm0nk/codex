@@ -3,7 +3,7 @@
   "completeness": "chassis_only",
   "data": {
     "category": "General",
-    "cost_gp": null,
+    "cost_gp": 6000.0,
     "description": null,
     "key": "Atom grenade",
     "name": "Atom grenade",
@@ -32,7 +32,7 @@
     ],
     "weight_lbs": 1.0
   },
-  "ingested_at": "2026-12-14T11:41:02Z",
+  "ingested_at": "2026-12-14T17:36:23Z",
   "license": "OGL",
   "pi_field": null,
   "pi_marker": null,

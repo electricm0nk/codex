@@ -3,7 +3,7 @@
   "completeness": "full",
   "data": {
     "category": "General",
-    "cost_gp": null,
+    "cost_gp": 12000.0,
     "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
     "key": "Scatterlight Suit (Prismatic)",
     "name": "Scatterlight Suit (Prismatic)",
@@ -76,7 +76,7 @@
     ],
     "weight_lbs": 5.0
   },
-  "ingested_at": "2026-12-14T11:41:02Z",
+  "ingested_at": "2026-12-14T17:36:23Z",
   "license": "OGL",
   "pi_field": null,
   "pi_marker": null,
