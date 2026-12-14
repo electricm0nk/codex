@@ -40,6 +40,7 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
 
 ## DISCOVERED
 - 2026-12-14, E0.1 (CODEX-54): the overlap list with `tranche-47` is now 0 (merged); live overlap is `stc47/mix` on the three shared files already ruled in `risks-and-open-questions.md` section 4. No new card.
+- 2026-12-13, E1.2 (CODEX-56), `needs-todd`, decided and continued: the data cannot tell a worn slotless container (Backpack) from one that is not (Chest, Barrel, Wagon, a mount): same TYPE tokens. Pick: every container is a slotless wearable, plus records tagged with a slotless body place (`Clothing`, tattoos). Options and evidence on CODEX-56 and in `artifacts/epic_1/CODEX-56_cycle_receipt.md`.
 (empty; each entry carries its YouTrack ID)
 
 ## Open blockers
