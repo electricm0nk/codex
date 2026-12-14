@@ -385,7 +385,10 @@ export function spellLevelSections(
   explanations: readonly ExplanationDto[],
   copied: ReadonlySet<string> | null = null
 ): SpellLevelSection[] {
-  const quotas = knownQuotas(explanations);
+  const psionic = psionicClasses(explanations);
+  const psionicIds = new Set(psionic.map((entry) => entry.classId));
+  // A manifester's cap is its one powers-known row (the Powers line); the class record's per-level known table is not a per-level cap here.
+  const quotas = knownQuotas(explanations).filter((quota) => !psionicIds.has(`class:${quota.classToken}`));
   const perDay = buildSpellsPerDaySurface(explanations).rows;
   const bookClasses = new Set(resolved.map((row) => row.sourceClassId).filter((classId) => spellbookClass(explanations, classId)));
   const rows: SpellTabRow[] = resolved.map((row) => {
@@ -402,8 +405,6 @@ export function spellLevelSections(
     if (row.classLevel !== null) levels.add(row.classLevel);
   }
   // A psionic class's power levels, 1 to its highest, each get a section; a level only powers reach is headed "Power level N".
-  const psionic = psionicClasses(explanations);
-  const psionicIds = new Set(psionic.map((entry) => entry.classId));
   const powerLevels = new Set(psionic.flatMap((entry) => Array.from({ length: Math.max(entry.highestLevel ?? 0, 0) }, (_, index) => index + 1)));
   for (const level of powerLevels) levels.add(level);
   const powersOnly = (level: number) =>
