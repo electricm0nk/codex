@@ -1,4 +1,4 @@
-import { useEffect, useState, useLayoutEffect } from 'react';
+import { useEffect, useRef, useState, useLayoutEffect } from 'react';
 import { characterCreationGate, loadCharacterHubListSurfaceRuntime } from './characterHubRuntime';
 import {
   replaceRowInSurface,
@@ -16,6 +16,7 @@ import { isCyberpunkCharacter } from './cyberpunkSheetModel';
 import { isStarfinderCharacter } from './starfinderSheetModel';
 import { listPacks, type StoredPack } from '../packs/packStore';
 import { PackBuildScreen } from '../packs/build/PackBuildScreen';
+import { closeAfterAsking } from '../packs/build/packCharacterList';
 import { LandingScreen, type RuleSetId } from './LandingScreen';
 import { LoadCharacterScreen } from './LoadCharacterScreen';
 import { CharacterSheet } from './CharacterSheet';
@@ -88,8 +89,10 @@ function CharacterHubScreens({
     onWideChange(mode === 'create');
   }, [mode, onWideChange]);
   // Every ☰ menu off the main screen starts with "Main menu" (decisions.md §26.1): claimed here, released on return.
+  // On the pack build screen it asks that screen's Close question first (the screen keeps `packMustAsk` current).
   const offMain = mode !== 'landing';
-  useLayoutEffect(() => (offMain ? claimMain(() => setMode('landing')) : undefined), [offMain, claimMain]);
+  const packMustAsk = useRef(false);
+  useLayoutEffect(() => (offMain ? claimMain(() => { if (closeAfterAsking(packMustAsk.current, (q) => window.confirm(q))) setMode('landing'); }) : undefined), [offMain, claimMain]);
   const [ruleSet, setRuleSet] = useState<RuleSetId>('pathfinder-1e');
   const [packs, setPacks] = useState<StoredPack[]>([]);
   // The pack whose build screens are open (mode 'pack-build').
@@ -172,6 +175,7 @@ function CharacterHubScreens({
         packId={buildPack.packId}
         packName={buildPack.name ?? buildPack.packId}
         openCharacterId={openPackCharacter}
+        mustAskRef={packMustAsk}
         onClose={() => setMode(openPackCharacter ? 'load' : 'landing')}
       />
     );

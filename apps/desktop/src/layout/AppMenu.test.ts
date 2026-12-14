@@ -106,11 +106,18 @@ for (const other of [
 }
 assert(!read('characterHub/CharacterSheet.tsx').includes('setMenuOpen'), "the sheet's dropdown is the lifted AppMenu, not a copy");
 
-// The hub claims Main menu whenever it is off the main screen; App's host holds the claim.
+// The hub claims Main menu whenever it is off the main screen; App's host holds the claim. Leaving the pack
+// build screen that way asks the build screen's Close question first (its `mustAskRef`).
 assert(
-  /useLayoutEffect\(\s*\(\)\s*=>\s*\(offMain \? claimMain\(\(\) => setMode\('landing'\)\) : undefined\)/.test(hub) &&
+  /useLayoutEffect\(\s*\(\)\s*=>\s*\(offMain \? claimMain\(\(\) => \{ if \(closeAfterAsking\(packMustAsk\.current, \(q\) => window\.confirm\(q\)\)\) setMode\('landing'\); \}\) : undefined\)/.test(hub) &&
     /const offMain = mode !== 'landing';/.test(hub),
-  "CharacterHubPage.tsx claims claimMain under mode !== 'landing' with () => setMode('landing')"
+  "CharacterHubPage.tsx claims claimMain under mode !== 'landing', asking closeAfterAsking(packMustAsk.current, ...) before setMode('landing')"
+);
+const build = read('packs/build/PackBuildScreen.tsx');
+assert(/mustAskRef=\{packMustAsk\}/.test(hub), 'the hub hands the pack build screen its must-ask ref');
+assert(
+  /props\.mustAskRef\.current = mustAskBeforeClose\(answers, buildSaved\)/.test(build) && /props\.mustAskRef\.current = false/.test(build),
+  'the pack build screen keeps the ref at mustAskBeforeClose and clears it when it goes'
 );
 assert(/claimMain:\s*\(next\b/.test(app) && /\{ \.\.\.menuCallbacks, goMain \}/.test(app) && /<CharacterHubPage claimMain=\{menuCallbacks\.claimMain\}[ />]/.test(app), "App's menu host implements claimMain and hands AppMenu the claimed goMain");
 

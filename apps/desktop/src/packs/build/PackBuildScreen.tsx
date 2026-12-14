@@ -25,7 +25,7 @@ import {
   type SheetInputs,
   type StepAnswer,
 } from './buildSteps';
-import { mustAskBeforeClose } from './packCharacterList';
+import { closeAfterAsking, mustAskBeforeClose } from './packCharacterList';
 
 /**
  * Making a pack character (technical-design §7.8): one screen per build step, in `order`. Next
@@ -35,9 +35,16 @@ import { mustAskBeforeClose } from './packCharacterList';
  * saved characters are listed (`pack_list_characters`); Open shows one on the same saved screen
  * (`pack_load_character`), computed against the newest stored copy of its pack. `openCharacterId`
  * (from the Load screen) opens that saved character at once. Close asks first while an answer stands
- * and the build is not saved; after a save the saved list is loaded again.
+ * and the build is not saved; after a save the saved list is loaded again. `mustAskRef` holds the same
+ * "must ask" for the ☰ menu's Main menu, which leaves this screen from outside it.
  */
-export function PackBuildScreen(props: { packId: string; packName: string; openCharacterId?: string | null; onClose: () => void }) {
+export function PackBuildScreen(props: {
+  packId: string;
+  packName: string;
+  openCharacterId?: string | null;
+  onClose: () => void;
+  mustAskRef?: { current: boolean };
+}) {
   const [steps, setSteps] = useState<BuildStep[] | null>(null);
   const [view, setView] = useState<PackView | null>(null);
   const [at, setAt] = useState(0);
@@ -49,6 +56,13 @@ export function PackBuildScreen(props: { packId: string; packName: string; openC
   const [list, setList] = useState<SavedPackCharacter[]>([]);
   // True once this build was saved by Finish and save (opening another saved character does not save it).
   const [buildSaved, setBuildSaved] = useState(false);
+
+  useEffect(() => {
+    if (props.mustAskRef) props.mustAskRef.current = mustAskBeforeClose(answers, buildSaved);
+  }, [answers, buildSaved, props.mustAskRef]);
+  useEffect(() => () => {
+    if (props.mustAskRef) props.mustAskRef.current = false;
+  }, [props.mustAskRef]);
 
   function loadList() {
     packListCharacters(props.packId).then(setList, (cause: unknown) => setErrors(errorLines(cause)));
@@ -114,8 +128,7 @@ export function PackBuildScreen(props: { packId: string; packName: string; openC
         <button
           type="button"
           onClick={() => {
-            if (mustAskBeforeClose(answers, buildSaved) && !window.confirm('Close and lose this character?')) return;
-            props.onClose();
+            if (closeAfterAsking(mustAskBeforeClose(answers, buildSaved), (q) => window.confirm(q))) props.onClose();
           }}
         >
           Close

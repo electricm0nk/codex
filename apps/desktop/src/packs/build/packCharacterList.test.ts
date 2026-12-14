@@ -1,7 +1,7 @@
 import { assert, assertEqual } from '../../testSupport/asserts';
 import type { StoredPack } from '../packStore';
 import type { SavedPackCharacter, StepAnswer } from './buildSteps';
-import { loadPackCharacterList, mustAskBeforeClose, packCharacterList } from './packCharacterList';
+import { closeAfterAsking, loadPackCharacterList, mustAskBeforeClose, packCharacterList } from './packCharacterList';
 
 /**
  * Rule-pack characters on the Load screen: one list built from every stored pack's saved characters,
@@ -64,7 +64,19 @@ function closeAsksOnlyWithAnAnswerAndNoSave() {
   assertEqual(mustAskBeforeClose({ Abilities: { method: 'Point buy', values: {}, picks: {}, texts: {} } }, false), true, 'a chosen method counts');
 }
 
+// Close and the ☰ menu's Main menu leave the build screen through this one question.
+function leavingAsksTheQuestionOnlyWhenItMust() {
+  const asked: string[] = [];
+  const answer = (reply: boolean) => (question: string) => (asked.push(question), reply);
+  assertEqual(closeAfterAsking(false, answer(false)), true, 'nothing to lose: leave with no question');
+  assertEqual(asked.length, 0, 'no question asked');
+  assertEqual(closeAfterAsking(true, answer(false)), false, 'the player says no: stay');
+  assertEqual(closeAfterAsking(true, answer(true)), true, 'the player says yes: leave');
+  assertEqual(asked.join('|'), 'Close and lose this character?|Close and lose this character?', 'the question');
+}
+
 theListGivesPackCharactersWithTheirPackNameNewestFirstInsideAPack();
+leavingAsksTheQuestionOnlyWhenItMust();
 aPackWhoseListFailsKeepsTheGoodPacks();
 await theLoaderAsksEveryStoredPackAndSurvivesARejection();
 closeAsksOnlyWithAnAnswerAndNoSave();

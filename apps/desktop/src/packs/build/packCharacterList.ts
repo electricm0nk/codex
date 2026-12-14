@@ -61,3 +61,8 @@ function isAnswered(answer: StepAnswer): boolean {
 export function mustAskBeforeClose(answers: Record<string, StepAnswer>, saved: boolean): boolean {
   return !saved && Object.values(answers).some(isAnswered);
 }
+
+/** Leaving the build screen (Close, or the ☰ menu's Main menu): true to leave; asks first only when `mustAsk`. */
+export function closeAfterAsking(mustAsk: boolean, confirm: (question: string) => boolean): boolean {
+  return !mustAsk || confirm('Close and lose this character?');
+}
