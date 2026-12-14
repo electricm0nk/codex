@@ -41,6 +41,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E6.1 (CODEX-83) | complete | `883f75bc5b` | `artifacts/epic_6/E6.1_cycle_receipt.md` (270 fields, no active content; three rulings in Operator replies, decided without the operator, `needs-todd` kept)
 - E6.2 (CODEX-84) | complete | `bfb78724d0` | `artifacts/epic_6/E6.2_cycle_receipt.md` (rules 1.1: one form at `form/sheet.pdf`, field map `form/fields.json`, `LinkError::FormMap`; 1.0 example passes unchanged; 23 pack doc/schema tests, 96 crate tests)
 - E6.3 (CODEX-85) | complete | `f011e99b8d` | `artifacts/epic_6/E6.3_cycle_receipt.md` (8 rules, 8 tests, 8 error kinds; form read with lopdf; codex-pack 105 passed, packs-full PASS; a map with no form is refused)
+- E7.11 (CODEX-100) | complete | `ecf71c12b4` | `artifacts/epic_7/E7.11_cycle_receipt.md` (T-1 response AC 18 vs sheet 19 fixed; T-2 CMD words 39 vs value 35 fixed; T-5 Recompute writes no sets file; T-6 found real: Chain Shirt Barding read as light armour, fixed; T-4 D-52 kept, dropped race kind printed as a note)
 
 ## DISCOVERED
 - CODEX-101 (from E0.3): monster, kit and racial-hit-dice classes past the first three (`docs/stc/stc-48-intake.md` item 5); `Feature`, tag `STC-49-intake`, no parent, not on the board.
