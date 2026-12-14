@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1420 units.
+1421 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -1438,3 +1438,4 @@ earlier path, `-` if it kept its name.
 | scripts/oracle_harness/pcg_import_parity/test_classify.py | python | Checks that the difference classifier names a natural attack gear line by its primary or secondary type and an amulet of natural armour as gear weight | KEEP | Self-test of docs/stc/stc-47-pcgen-import/artifacts/epic_0/e0.3/classify.py on single hand-made rows | default | - | - |
 | scripts/oracle_harness/pcg_import_parity/test_ruled_rows.py | python | Checks that the ruled-rows script joins the operator's ruled mechanisms to the difference table and writes only the ruled ledger rows | KEEP | Self-test of scripts/oracle_harness/pcg_import_parity/ruled_rows.py on hermetic tables | default | - | - |
 | src/rules_core/pilot_compute/spellcasting/spell_use.rs | rust-src | Per-spell use rows (caster level, save DC, uses) for a spell chosen through a class, a racial spell-like ability, a class-feature spell line and a worn item's spell line | KEEP | Inline unit tests of live production code; behaviour: each spell source gets its spell_use rows with the caster level, DC and uses its rule states | default | - | - |
+| apps/desktop/src/characterHub/hubNavigation.test.ts | frontend | Checks Cancel on the Load screen goes back to the open character sheet when Load was opened from it, to the main screen when it was opened from there or the open character was deleted, and that Open keeps the sheet return target. | KEEP | KEEP: asserts loadCancelTarget over the four cases and that all three sheet kinds mark Load as entered from a sheet without resetting the return target | default | - | - |

@@ -30,6 +30,7 @@ import { StarfinderCatalogScreen } from '../starfinderCatalog/StarfinderCatalogS
 import type { StarfinderCatalogKind } from '../boundary/loadStarfinderCatalog';
 import { CyberpunkCatalogScreen } from '../cyberpunkCatalog/CyberpunkCatalogScreen';
 import { DmToolkitScreen } from '../dmToolkit/DmToolkitScreen';
+import { loadCancelTarget } from './hubNavigation';
 import { CampaignManagerScreen } from '../campaign/CampaignManagerScreen';
 import { CreateCampaignScreen } from '../campaign/CreateCampaignScreen';
 import { EditCampaignScreen } from '../campaign/EditCampaignScreen';
@@ -105,6 +106,8 @@ function CharacterHubScreens({
   // Where the ✕ on the character sheet should return to — Load Character
   // normally, but the campaign screen when opened from a party member there.
   const [sheetReturnMode, setSheetReturnMode] = useState<Mode>('load');
+  // True while Load is open from a character sheet (its Cancel goes back to that sheet).
+  const [loadFromSheet, setLoadFromSheet] = useState(false);
   // The open campaign's folder (SD-42 `decisions.md §11`: a campaign is its folder).
   const [activeCampaignDir, setActiveCampaignDir] = useState<string | null>(null);
   const [surface, setSurface] = useState<CharacterHubListSurface | null>(null);
@@ -130,7 +133,10 @@ function CharacterHubScreens({
         onSelectRuleSet={setRuleSet}
         onCreate={() => setMode('create')}
         createGate={characterCreationGate(ruleSet)}
-        onLoad={() => setMode('load')}
+        onLoad={() => {
+          setLoadFromSheet(false);
+          setMode('load');
+        }}
         onBrowseEquipment={() => setMode('equipmentCatalog')}
         onBrowseSpells={() => setMode('spellCatalog')}
         onBrowseClasses={() => setMode('classCatalog')}
@@ -275,7 +281,7 @@ function CharacterHubScreens({
         }}
         onClose={() => setMode(sheetReturnMode)}
         onOpen={() => {
-          setSheetReturnMode('load');
+          setLoadFromSheet(true);
           setMode('load');
         }}
       />
@@ -290,7 +296,7 @@ function CharacterHubScreens({
         detail={sheet.detail}
         onClose={() => setMode(sheetReturnMode)}
         onOpen={() => {
-          setSheetReturnMode('load');
+          setLoadFromSheet(true);
           setMode('load');
         }}
       />
@@ -320,7 +326,7 @@ function CharacterHubScreens({
           // operator can pick a different saved character, regardless of
           // whether this sheet was opened from Load Character or from a
           // campaign party member's sheet.
-          setSheetReturnMode('load');
+          setLoadFromSheet(true);
           setMode('load');
         }}
         onCloned={reload}
@@ -337,7 +343,15 @@ function CharacterHubScreens({
       <LoadCharacterScreen
         surface={surface}
         error={error}
-        onCancel={() => setMode('landing')}
+        onCancel={() =>
+          setMode(
+            loadCancelTarget({
+              enteredFromSheet: loadFromSheet,
+              sheetCharacterId: sheet?.row.characterId ?? null,
+              rows: surface?.rows ?? null,
+            }),
+          )
+        }
         onOpenSheet={(row, detail) => {
           setSheet({ row, detail });
           setSheetReturnMode('load');
