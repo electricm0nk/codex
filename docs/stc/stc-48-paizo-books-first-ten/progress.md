@@ -16,7 +16,9 @@ Card state lives in YouTrack (`youtrack.md`). This file holds the log, the opera
 - 2026-12-11, Todd: the sheet-PDF requirement (CODEX-82) *"belongs in either 48 or 49"*; the STC-49 lead chose 48; Todd told this lead to put it in the package and make the cards. Done the same day: Epic E6, CODEX-83…87.
 - **Open questions to Todd (on CODEX-83, `needs-todd`, asked 2026-12-11):** what "template" means; the licence; the 58 MB size. E6.2–E6.5 wait for all three.
 - 2026-12-11, Todd: step 1 of the go is a pull of `develop` into the worktree. A merge conflict: the lead resolves it and starts the run; no questions at the go (`decisions.md` D-22).
-- **Go:** not given yet.
+- **Go: given.** 2026-12-12, Todd: *"Let's move batch 5 to stc-48. I want to get it started along with 49."* 2026-12-13, Todd, after the STC-47 merge (PR #448, `b11a3ce329`): *"for now, carry on - let's get this done."* Started 2026-12-14 at `develop` `6a9a084505`.
+- 2026-12-13, Todd (now `AGENTS.md` rule 10): no multi-hour run on a trivial change; do not run locally what the pull request check runs; no release check before the pull request; closure is short. This wins over any longer closure step in this package.
+- 2026-12-14, lead: the work STC-47 moved here (`docs/stc/stc-48-intake.md`: the 436 difference rows as packets R1 to R11) gets its cards from a first intake step of the run; the packets run after the E6 chain, before E2.2. The operator is away: a question that would wait for the operator is decided by the agent's recommended option, flagged `needs-todd` as "decided without the operator, may be overturned", and the run goes on (the operator's words of 2026-12-11 quoted in `workflow-instruction.md §0`). Not permitted by this: a forced push, a commit on `develop`, a publisher file or art in the repo.
 
 ## Status matrix
 Not launched. 28 work cards, all `Open`, on the board `Codex STC-48`. Check: YouTrack search `subtask of: CODEX-1 State: -Open` returns nothing.
