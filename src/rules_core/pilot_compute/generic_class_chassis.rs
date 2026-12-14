@@ -363,11 +363,11 @@ mod tests {
         // class_chassis` 5 NPC + Ex-Barbarian + Ex-Paladin), so this module's
         // `resolve` -- the LAST arm of `compute_class_chassis` -- never answers
         // for them; the remaining 2 (Ex-Antipaladin, Ex-Inquisitor) no other
-        // registry claims. 78 + 18 + 24 + 2 = 122. Re-derive:
-        // `generic_class_records().len()`.
+        // registry claims. 78 + 18 + 24 + 2 = 122; + 1, technology_guide's Technomancer: 123.
+        // Re-derive: `generic_class_records().len()`.
         assert_eq!(
             generic_class_records().len(),
-            122,
+            123,
             "the converted chassis population over CLASS_FAMILY_BOOKS"
         );
         let mut resolved = 0usize;

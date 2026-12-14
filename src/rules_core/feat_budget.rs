@@ -838,6 +838,7 @@ mod tests {
                 "advanced_class_guide:class_feature:daring_infiltrator_bonus_feats",
                 "advanced_class_guide:class_feature:swashbuckler_bonus_feats",
                 "occult_adventures:class_feature:battle_host_bonus_feats",
+                "technology_guide:class_feature:techslinger_bonus_feats",
                 "ultimate_combat:class_feature:gunslinger_bonus_feats",
             ]
         );

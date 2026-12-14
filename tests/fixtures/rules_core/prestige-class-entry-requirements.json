@@ -804,6 +804,18 @@
       ]
     },
     {
+      "class_id": "class:technomancer",
+      "display_name": "Technomancer",
+      "source_book": "technology_guide",
+      "source_file": "pathfinder/paizo/campaign_setting/technology_guide/tg_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:2,CATEGORY=FEAT,Skill Focus (Knowledge (Engineering)),Technologist",
+        "PRESKILL:3,Disable Device=6,Knowledge (engineering)=6,Spellcraft=6",
+        "PRESPELLTYPE:1,Arcane=3",
+        "PRETEXT:Feats: Skill Focus (Knowledge [engineering]), Technologist. Skills: Disable Device 6 ranks, Knowledge (engineering) 6 ranks, Spellcraft 6 ranks. Special: Ability to cast 3rd-level arcane spells."
+      ]
+    },
+    {
       "class_id": "class:telekinetic_weaponmaster",
       "display_name": "Telekinetic Weaponmaster",
       "source_book": "ultimate_psionics",

@@ -779,7 +779,8 @@ mod tests {
         let books = crate::rules_core::class_census::prestige_scan_books();
         let book_refs: Vec<&str> = books.iter().map(String::as_str).collect();
         let all = records(&book_refs);
-        assert_eq!(all.len(), 177, "measured chassis-bearing population moved off 177");
+        // + 1: technology_guide's Technomancer (177 -> 178).
+        assert_eq!(all.len(), 178, "measured chassis-bearing population moved off 178");
         let missing: Vec<String> = all
             .values()
             .filter(|chassis| chassis.hit_die.is_none())
@@ -829,7 +830,8 @@ mod tests {
         let books = crate::rules_core::class_census::prestige_scan_books();
         let book_refs: Vec<&str> = books.iter().map(String::as_str).collect();
         let all = records(&book_refs);
-        assert_eq!(all.len(), 177, "measured chassis-bearing population moved off 177");
+        // + 1: technology_guide's Technomancer (177 -> 178).
+        assert_eq!(all.len(), 178, "measured chassis-bearing population moved off 178");
         let mut missing: Vec<String> = all
             .values()
             .filter(|chassis| chassis.skill_ranks_per_level.is_none())
@@ -935,7 +937,8 @@ mod tests {
         // book -- cyphermage, hellknight, red_mantis_assassin -- and the
         // 5 ids without one are named by
         // `registry_ids_without_a_chassis_record_are_named`).
-        assert_eq!(records.len(), 135, "registry chassis-record population moved off 135");
+        // + 1: technology_guide's Technomancer (135 -> 136).
+        assert_eq!(records.len(), 136, "registry chassis-record population moved off 136");
         let mut not_good_or_poor = Vec::new();
         for (id, chassis) in &records {
             for index in 0..3 {
@@ -1109,7 +1112,7 @@ mod tests {
         // Over every chassis record the registry knows: HP is Unknown exactly
         // where the hit die is absent (0 of 135 today), named by class.
         let (records, _) = registry_chassis_records();
-        assert_eq!(records.len(), 135);
+        assert_eq!(records.len(), 136); // 135 + technology_guide's Technomancer
         let mut unknown_hp = Vec::new();
         for (id, chassis) in &records {
             match (chassis.hit_die, chassis.hit_points(1, true, 0)) {
@@ -1149,7 +1152,7 @@ mod tests {
         // Over every chassis record the registry knows: skill points are
         // Known for 135 of 135 (Unknown for none; any Unknown is named).
         let (records, _) = registry_chassis_records();
-        assert_eq!(records.len(), 135);
+        assert_eq!(records.len(), 136); // 135 + technology_guide's Technomancer
         let unknown: Vec<&String> = records
             .iter()
             .filter(|(_, c)| matches!(c.skill_points(1, 0), Err(u) if u.id == SKILL_POINTS_UNKNOWN))

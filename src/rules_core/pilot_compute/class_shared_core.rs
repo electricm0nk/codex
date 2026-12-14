@@ -4459,8 +4459,9 @@ mod generic_class_family_gate_tests {
             checked += 1;
         }
         // All 74 census prestige ids carry a converted chassis row since F2a:
-        // 56 from the original 14 class-family books + 18 from CRB/APG.
-        assert_eq!(checked, 74, "prestige classes with a real chassis row in the generic population");
+        // 56 from the original 14 class-family books + 18 from CRB/APG; + 1, technology_guide's
+        // Technomancer: 75.
+        assert_eq!(checked, 75, "prestige classes with a real chassis row in the generic population");
     }
 
     /// Past a class's own ceiling, or for a multiclass input, the arm refuses.

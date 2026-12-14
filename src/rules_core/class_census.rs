@@ -2478,7 +2478,8 @@ mod tests {
         assert_eq!(counts.get(&ClassFamily::UltimateCombat).copied().unwrap_or(0), 3, "{message}");
         assert_eq!(counts.get(&ClassFamily::UntabledExoticBase).copied().unwrap_or(0), 20, "{message}");
         assert_eq!(counts.get(&ClassFamily::CrbNpcEx).copied().unwrap_or(0), 7, "{message}");
-        assert_eq!(counts.get(&ClassFamily::Prestige).copied().unwrap_or(0), 74, "{message}");
+        // + 1 Prestige: technology_guide's Technomancer (the book joined `CLASS_FAMILY_BOOKS`): 74 -> 75.
+        assert_eq!(counts.get(&ClassFamily::Prestige).copied().unwrap_or(0), 75, "{message}");
         // SD-36 Epic F2a (2026-09-24): +2, `GenericOnly`. Appending
         // `core_rulebook` and `advanced_players_guide` to `generic_class_
         // chassis`'s `CLASS_FAMILY_BOOKS` brought APG's two `Ex-*` variant
@@ -2488,7 +2489,7 @@ mod tests {
         // every one of the 135 earlier ids keeps its family (the per-family
         // asserts above are unchanged). Logged as a scripts/retro.py correction.
         assert_eq!(counts.get(&ClassFamily::GenericOnly).copied().unwrap_or(0), 2, "{message}");
-        assert_eq!(entries.len(), 137, "measured census total moved off 137 (135 + F2a's 2 GenericOnly) -- {message}");
+        assert_eq!(entries.len(), 138, "measured census total moved off 138 (135 + F2a's 2 GenericOnly + the Technomancer) -- {message}");
     }
 
     #[test]
@@ -2509,7 +2510,8 @@ mod tests {
         let entries = census();
         // 137 since SD-36 Epic F2a: the published 135 plus the two
         // `GenericOnly` APG `Ex-*` classes (see `every_registry_is_swept_once`).
-        assert_eq!(entries.len(), 137, "merged census id set moved off 137 (135 + 2 GenericOnly)");
+        // 138 since technology_guide's Technomancer joined the prestige family.
+        assert_eq!(entries.len(), 138, "merged census id set moved off 138 (135 + 2 GenericOnly + the Technomancer)");
 
         let mut by_family: BTreeMap<ClassFamily, BTreeSet<String>> = BTreeMap::new();
         for entry in entries.values() {
@@ -2523,8 +2525,8 @@ mod tests {
         assert_eq!(non_prestige_total, 63, "non-prestige id SET moved off 31+3+20+7+2 GenericOnly=63");
         assert_eq!(
             by_family.get(&ClassFamily::Prestige).map(BTreeSet::len).unwrap_or(0),
-            74,
-            "prestige id SET moved off the published 74"
+            75,
+            "prestige id SET moved off 75 (the published 74 + the Technomancer)"
         );
         // The SET-level check the count-only test does not make: summing
         // each family's own de-duplicated SET size must still reach 135 --
@@ -2624,7 +2626,7 @@ mod tests {
             only_in_census,
             only_in_fixture,
         );
-        assert_eq!(census_prestige.len(), 74, "measured prestige-tagged class count, of the fixture's own 74");
+        assert_eq!(census_prestige.len(), 75, "measured prestige-tagged class count, of the fixture's own 75");
     }
 
     #[test]
@@ -2739,11 +2741,11 @@ mod tests {
         let entries = census();
         let expected: BTreeSet<String> =
             entries.values().filter(|e| !e.is_prestige).map(|e| e.class_id.clone()).collect();
-        // 63 = 137 - Prestige's 74, the same partition
+        // 63 = 138 - Prestige's 75, the same partition
         // `every_registry_is_swept_once` measures per family
         // (11+6+10+4=31 tabled + 3 UltimateCombat + 20 UntabledExoticBase +
         // 7 CrbNpcEx + 2 GenericOnly = 63; the 2 since SD-36 Epic F2a).
-        assert_eq!(expected.len(), 63, "non-prestige count moved off 137-74=63");
+        assert_eq!(expected.len(), 63, "non-prestige count moved off 138-75=63");
 
         let fixture = load_sweep_fixture().expect("shared deterministic fixture must load cleanly");
         let results = sweep_non_prestige(&fixture, &entries);
@@ -2900,7 +2902,7 @@ mod tests {
     fn prestige_carrier_is_deterministic() {
         let entries = census();
         let prestige = prestige_entries(&entries);
-        assert_eq!(prestige.len(), 74, "measured prestige population moved off 74");
+        assert_eq!(prestige.len(), 75, "measured prestige population moved off 75");
         for entry in &prestige {
             let first = carrier_assignment(entry);
             let second = carrier_assignment(entry);
@@ -2916,7 +2918,7 @@ mod tests {
     fn every_prestige_class_gets_a_carrier_or_is_named_unknown() {
         let entries = census();
         let prestige = prestige_entries(&entries);
-        assert_eq!(prestige.len(), 74, "measured prestige population moved off 74");
+        assert_eq!(prestige.len(), 75, "measured prestige population moved off 75");
 
         // `carrier_assignment`'s `Err` covers two distinct root causes, kept
         // apart here by their own distinguishable message shape: a LOAD
@@ -3166,8 +3168,8 @@ mod tests {
         }
         assert_eq!(
             wizard_only + cleric_only + dual + fighter + unknown + named,
-            74,
-            "carrier buckets must partition all 74 prestige classes"
+            75,
+            "carrier buckets must partition all 75 prestige classes"
         );
         // F0-check finding 7(b): §2's own review-finding-14 evidence
         // (23 BAB-term + 43 neither = 66 fighter-carrier, 2 dual, 6
@@ -3419,7 +3421,7 @@ mod tests {
         let fixture = load_sweep_fixture().expect("shared deterministic fixture must load cleanly");
         let results: Vec<ClassSweepResult> =
             prestige.iter().map(|entry| sweep_class(&fixture, entry)).collect();
-        assert_eq!(results.len(), 74, "an id was swept more than once, or one was skipped");
+        assert_eq!(results.len(), 75, "an id was swept more than once, or one was skipped");
         let blocked = results.iter().filter(|r| !r.computed()).count();
         // Recorded, not forced: today's honest baseline is that every
         // prestige class alone is Blocked (no chassis population accepts a
@@ -3429,8 +3431,8 @@ mod tests {
         // assertion goes red and the baseline moves with a logged
         // `scripts/retro.py correction` -- not a silent widening.
         assert_eq!(
-            blocked, 74,
-            "prestige-alone Blocked count moved off the measured baseline of 74 -- log a correction \
+            blocked, 75,
+            "prestige-alone Blocked count moved off the measured baseline of 75 -- log a correction \
              before raising BASELINE_CENSUS_PRESTIGE_ALONE_BLOCKED"
         );
     }
@@ -3882,7 +3884,7 @@ mod tests {
         let fixture = load_sweep_fixture().expect("shared fixture loads");
         let entries = census();
         let rows = roster_reasons(&fixture, &entries);
-        assert_eq!(rows.len(), 137, "census id count moved off 137");
+        assert_eq!(rows.len(), 138, "census id count moved off 138");
 
         let mut by_reason: BTreeMap<RosterReason, Vec<String>> = BTreeMap::new();
         for (entry, sweep, reason) in &rows {
@@ -3908,7 +3910,7 @@ mod tests {
         let count = |reason: RosterReason| by_reason.get(&reason).map_or(0, Vec::len);
         let summary = format!("{by_reason:?}");
         assert_eq!(count(RosterReason::Offered), 59, "offered: {summary}");
-        assert_eq!(count(RosterReason::Prestige), 74, "prestige: {summary}");
+        assert_eq!(count(RosterReason::Prestige), 75, "prestige: {summary}");
         assert_eq!(count(RosterReason::ExState), 4, "ex_state: {summary}");
         assert_eq!(count(RosterReason::NotComputed), 0, "not_computed: {summary}");
         assert_eq!(count(RosterReason::HitDieAbsent), 0, "hit_die_absent: {summary}");
@@ -3978,7 +3980,7 @@ mod tests {
         for line in &raw {
             println!("  RAW {line}");
         }
-        assert_eq!(gates, 74, "the census prestige population moved");
+        assert_eq!(gates, 75, "the census prestige population moved");
         assert!(raw.is_empty(), "{} of {lines} printed requirement lines print a raw id:\n{}", raw.len(), raw.join("\n"));
         let archer_line = archer_line.expect("arcane archer's Weapon Focus (longbow) line");
         assert!(archer_line.contains("requires Longbow chosen for Weapon Focus"), "{archer_line}");
@@ -4046,7 +4048,7 @@ mod tests {
         for line in &examples {
             println!("  EXAMPLE {line}");
         }
-        assert_eq!(gates, 74, "the census prestige population moved");
+        assert_eq!(gates, 75, "the census prestige population moved");
         assert!(terms > 0, "the scan found no skill term");
         assert!(slugs.is_empty(), "{} of {terms} skill terms print a slug:\n{}", slugs.len(), slugs.join("\n"));
     }

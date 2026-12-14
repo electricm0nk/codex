@@ -475,7 +475,8 @@ mod tests {
         eprintln!("gatherable rules by list: {by_target:?}");
         let expected: std::collections::BTreeMap<&str, usize> = [
             ("Hp", 10),
-            ("Initiative", 10),
+            // + 1 with technology_guide (`data/sheet_rules/technology_guide`).
+            ("Initiative", 11),
             ("Fortitude", 40),
             ("Reflex", 45),
             // Hp, Fortitude, Reflex, Will and Ac fell (15, 52, 58, 77, 178 before) when the converter
@@ -486,7 +487,8 @@ mod tests {
             // 9 more aspect entries, all on `print: false` rules (the racial-traits rows of creature
             // races now convert, without a printed line).
             // + 1 with adventurers_armory (its Heirloom Weapon trait).
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1),
+            // + 1 with technology_guide.
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
             // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.
