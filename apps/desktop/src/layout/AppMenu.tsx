@@ -80,7 +80,7 @@ export function AppMenuList(props: { items: ReadonlyArray<AppMenuItem>; onChosen
 
 /**
  * The ☰ menu. In a screen's top bar it lists the screen's entries plus Options and claims the bar;
- * `fixed` is App's own copy, top-right, shown on every screen without one.
+ * `fixed` is App's own copy, top-left, shown on every screen without one.
  */
 export function AppMenu(props: { items: ReadonlyArray<AppMenuItem>; fixed?: boolean }) {
   const host = useContext(AppMenuHostContext);
@@ -90,7 +90,7 @@ export function AppMenu(props: { items: ReadonlyArray<AppMenuItem>; fixed?: bool
   const [open, setOpen] = useState(false);
   const { claimMenu } = host;
   useLayoutEffect(() => (props.fixed ? undefined : claimMenu()), [claimMenu, props.fixed]);
-  const wrapper: CSSProperties = props.fixed ? { position: 'fixed', right: 18, top: 18, zIndex: 950 } : { position: 'relative' };
+  const wrapper: CSSProperties = props.fixed ? { position: 'fixed', left: 18, top: 18, zIndex: 950 } : { position: 'relative' };
   return (
     <div style={wrapper}>
       <button
@@ -103,7 +103,7 @@ export function AppMenu(props: { items: ReadonlyArray<AppMenuItem>; fixed?: bool
       {open ? (
         <>
           <div onClick={() => setOpen(false)} style={{ inset: 0, position: 'fixed', zIndex: 20 }} />
-          <div style={{ ...DROPDOWN_STYLE, ...(props.fixed ? { right: 0 } : { left: 0 }) }}>
+          <div style={{ ...DROPDOWN_STYLE, left: 0 }}>
             <AppMenuList items={withOptions(props.items, host.openOptions, host.goMain)} onChosen={() => setOpen(false)} />
           </div>
         </>

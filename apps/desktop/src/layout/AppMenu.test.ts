@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
@@ -63,6 +63,20 @@ const app = read('App.tsx');
 assert(!app.includes('⚙') && !/aria-label="Open\s+settings"/.test(app), 'the fixed ⚙ button is removed from App.tsx');
 assert(/openOptions:\s*\(\)\s*=>\s*setSettingsOpen\(true\)/.test(app), 'the menu host opens the existing SettingsModal');
 assert(/screenMenus === 0 \? <AppMenu items=\{\[\]\} fixed \/>/.test(app), 'App shows its own ☰ menu on every screen that has none');
+
+// The fixed copy sits top-left and its dropdown opens to the right (operator, decisions.md D-15).
+const menuSource = read('layout/AppMenu.tsx');
+assert(/props\.fixed \? \{ position: 'fixed', left: 18, top: 18, zIndex: 950 \}/.test(menuSource), "the fixed ☰ menu's style is left: 18, top: 18");
+assert(!/position: 'fixed', right:/.test(menuSource), 'the fixed ☰ menu is not pinned to the right');
+assert(/\{ \.\.\.DROPDOWN_STYLE, left: 0 \}/.test(menuSource), "the dropdown is left-anchored (opens to the right)");
+assert(!/top-right/.test(app + menuSource), 'no comment still says top-right');
+// A sheet in SheetFrame that draws no bar menu of its own shows the fixed copy over its bar, so its bar name clears it on the left.
+const framed = readdirSync(join(srcRoot, 'characterHub')).filter((name) => name.endsWith('CharacterSheet.tsx') && read(`characterHub/${name}`).includes('<SheetFrame') && !read(`characterHub/${name}`).includes('<AppMenu '));
+assert(framed.length === 2, `two framed sheets have no menu of their own: ${framed.join()}`);
+for (const name of framed) {
+  const source = read(`characterHub/${name}`);
+  assert(/marginLeft: '5rem'/.test(source) && !/marginRight: '4rem'/.test(source), `${name}: the bar name leaves room on the left for the menu`);
+}
 
 // Every screen kind the hub renders (CharacterHubPage's Mode union → its component) has a ☰ menu:
 // its own (with Options) or App's.
