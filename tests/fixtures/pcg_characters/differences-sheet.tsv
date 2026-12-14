@@ -15,8 +15,6 @@ bloodrager	carried.weight	50.5	54
 brawler	ability.bonusfeats	held	absent
 cryptic	ability.trapfinding	held	absent
 cryptic	carried.weight	18.5	21
-cryptic	skill.perception	7	10
-cryptic	skill.perception.misc	5	8
 cryptic	weapon.crossbow_light.crit	17-20	19-20
 dread	ability.resistancetocold	held	absent
 dread	ability.resistancetoelectricity	held	absent
@@ -30,8 +28,6 @@ druid	carried.weight	57.06	56.06
 fighter	carried.weight	71.5	72.51
 fighter	move.walk	20	30
 gunslinger	carried.weight	41	43.5
-gunslinger	skill.perception	10	13
-gunslinger	skill.perception.misc	7	10
 hunter	ability.animalfocus	held	absent
 hunter	ability.teamworkfeats	held	absent
 hunter	spells.hunter.1.known	7	6
@@ -170,7 +166,7 @@ pf_goldielocks	spell.knownspells.9.wish.times	1	absent
 pf_goldielocks	sr	34	0
 pf_goldielocks	weapon.bite_natural_primary.attack.0	38	absent
 pf_goldielocks	weapon.bite_natural_primary.basedamage	4d8	absent
-pf_goldielocks	weapon.bite_natural_primary.category	Natural-Natural,Melee	absent
+pf_goldielocks	weapon.bite_natural_primary.category	Natural-Melee	absent
 pf_goldielocks	weapon.bite_natural_primary.crit	20	absent
 pf_goldielocks	weapon.bite_natural_primary.damage	4d8+24	absent
 pf_goldielocks	weapon.bite_natural_primary.mult	2	absent
@@ -178,14 +174,14 @@ pf_goldielocks	weapon.bite_natural_primary.range	0	absent
 pf_goldielocks	weapon.claws_natural_primary.attack.0	38	absent
 pf_goldielocks	weapon.claws_natural_primary.attack.1	38	absent
 pf_goldielocks	weapon.claws_natural_primary.basedamage	4d6	absent
-pf_goldielocks	weapon.claws_natural_primary.category	Natural-Natural,Melee	absent
+pf_goldielocks	weapon.claws_natural_primary.category	Natural-Melee	absent
 pf_goldielocks	weapon.claws_natural_primary.crit	20	absent
 pf_goldielocks	weapon.claws_natural_primary.damage	4d6+16	absent
 pf_goldielocks	weapon.claws_natural_primary.mult	2	absent
 pf_goldielocks	weapon.claws_natural_primary.range	0	absent
 pf_goldielocks	weapon.natural_primary_slap_tail.attack.0	36	absent
 pf_goldielocks	weapon.natural_primary_slap_tail.basedamage	4d6	absent
-pf_goldielocks	weapon.natural_primary_slap_tail.category	Natural-Natural,Melee	absent
+pf_goldielocks	weapon.natural_primary_slap_tail.category	Natural-Melee	absent
 pf_goldielocks	weapon.natural_primary_slap_tail.crit	20	absent
 pf_goldielocks	weapon.natural_primary_slap_tail.damage	4d6+24	absent
 pf_goldielocks	weapon.natural_primary_slap_tail.mult	2	absent
@@ -193,7 +189,7 @@ pf_goldielocks	weapon.natural_primary_slap_tail.range	0	absent
 pf_goldielocks	weapon.natural_primary_wing.attack.0	36	absent
 pf_goldielocks	weapon.natural_primary_wing.attack.1	36	absent
 pf_goldielocks	weapon.natural_primary_wing.basedamage	2d8	absent
-pf_goldielocks	weapon.natural_primary_wing.category	Natural-Natural,Melee	absent
+pf_goldielocks	weapon.natural_primary_wing.category	Natural-Melee	absent
 pf_goldielocks	weapon.natural_primary_wing.crit	20	absent
 pf_goldielocks	weapon.natural_primary_wing.damage	2d8+8	absent
 pf_goldielocks	weapon.natural_primary_wing.mult	2	absent
@@ -212,14 +208,7 @@ skald	skill.knowledge.abmod	2	absent
 skald	skill.knowledge.acheck	NONE	absent
 skald	skill.knowledge.misc	3	absent
 skald	skill.knowledge.rank	0	absent
-skald	weapon.claw_natural_primary_shifter.attack.0	12	absent
-skald	weapon.claw_natural_primary_shifter.attack.1	12	absent
-skald	weapon.claw_natural_primary_shifter.basedamage	1d4	absent
-skald	weapon.claw_natural_primary_shifter.category	Natural-Natural,Melee	absent
-skald	weapon.claw_natural_primary_shifter.crit	20	absent
-skald	weapon.claw_natural_primary_shifter.damage	1d4+4	absent
-skald	weapon.claw_natural_primary_shifter.mult	2	absent
-skald	weapon.claw_natural_primary_shifter.range	0	absent
+skald	weapon.claw_natural_primary_shifter.category	Natural-Melee	absent
 slayer	carried.weight	49.5	50.51
 sorcerer	carried.weight	36	35.5
 spiritualist	carried.weight	21.56	21.06
@@ -243,4 +232,3 @@ warpriest	ability.bonusfeats	held	absent
 warpriest	carried.weight	88	88.01
 witch	ability.hex	held	absent
 witch	carried.weight	26.06	28.56
-wizard	spells.wizard.0.known	21	absent

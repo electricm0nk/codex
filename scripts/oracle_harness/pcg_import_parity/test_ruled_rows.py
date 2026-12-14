@@ -83,6 +83,14 @@ class RuledRows(unittest.TestCase):
         self.assertEqual([(c[1], c[5]) for c in ruled_rows.ledger_rows(table, decisions)["sheet"]],
                          [("weapon.gauntlet.damage", "answer 1, §7.11 (CRB off-hand)"), ("weapon.x_thrown.damage", "answer 1, §7.11 (CRB thrown)")])
 
+    def test_a_ruling_may_name_the_value_the_engine_reads_now_where_it_moved_after_the_table_was_made(self):
+        decisions = ruled_rows.ruled_mechanisms([
+            {"mechanism": "m", "status": "ruled", "decision": "answer 1, §7.11 (SF Armory x)", "fields": r"gear\.a@carried\.weight", "codex": "0.1"},
+            {"mechanism": "m", "status": "ruled", "decision": "answer 1, §7.11 (SF Armory y)", "fields": r"gear\.b@carried\.weight"},
+        ])
+        table = [{"character": "a", "value": v, "pcgen": "0", "codex": "absent", "mechanism": "m", "list": "import"} for v in ("gear.a@carried.weight", "gear.b@carried.weight")]
+        self.assertEqual([(c[1], c[3]) for c in ruled_rows.ledger_rows(table, decisions)["import"]], [("gear.a@carried.weight", "0.1"), ("gear.b@carried.weight", "absent")])
+
     def test_a_ruled_decision_must_name_a_section(self):
         with self.assertRaises(SystemExit):
             ruled_rows.ruled_mechanisms([{"mechanism": "m", "status": "ruled", "decision": "ruling-a"}])

@@ -1,4 +1,4 @@
-mechanism	status	decision	fields
+mechanism	status	decision	fields	codex
 domain-slot-counted-apart	ruled	Q-E1.7-2, decisions.md §2.4	
 carried-weapon-attack-as-if-wielded	ruled	Q-E1.7-4, decisions.md §2.7	
 item-outside-the-equipment-set	ruled	Q-E1.7-6, decisions.md §2.8	
@@ -20,3 +20,8 @@ item-spell-numbers	ruled	answer 1, decisions.md §7.11 (CRB Magic Items, Saving 
 starfinder-bulk-and-credits	ruled	answer 1, decisions.md §7.11 (SF Armory p.112 Diffraction cloak: bulk 1 at every mark; PCGen's own record keeps it as QUALITY:BULK|1 and BONUS:VAR|Bulk|1 but prints the carried bulk from WT:0.0)	bulk
 weapon-attack-total	ruled	answer 1, decisions.md §7.11 (CRB Two-Weapon Fighting: "a -6 penalty with your regular attack or attacks with your primary hand and a -10 penalty to the attack with your off hand ... If your off-hand weapon is light, the penalties are reduced by 2 each"; CRB Strength Bonus: "When you hit with a weapon in your off hand, you add only 1/2 your Strength bonus"; PCGen puts the -4 on the primary-hand kukri but prints the Secondary Hand spiked gauntlet with neither the -8 nor half Strength)	weapon\.gauntlet_spiked\.attack\.0
 weapon-damage-ability	ruled	answer 1, decisions.md §7.11 (CRB Two-Weapon Fighting: "a -6 penalty with your regular attack or attacks with your primary hand and a -10 penalty to the attack with your off hand ... If your off-hand weapon is light, the penalties are reduced by 2 each"; CRB Strength Bonus: "When you hit with a weapon in your off hand, you add only 1/2 your Strength bonus"; PCGen puts the -4 on the primary-hand kukri but prints the Secondary Hand spiked gauntlet with neither the -8 nor half Strength)	weapon\.gauntlet_spiked\.damage
+gear-weight-not-read	ruled	answer 1, decisions.md §7.11 (SF Armory p.117 Travel treads: bulk L; PCGen's own record keeps it as QUALITY:BULK|L and BONUS:VAR|LightBulk|1 but prints the line's weight from WT, which the record does not state, so 0)	gear\.2_mk_travel_treads@carried\.weight	0.1
+gear-weight-not-read	ruled	answer 1, decisions.md §7.11 (SF Armory p.125 Telekinetic gloves: bulk L; PCGen's own record keeps it as QUALITY:BULK|L and BONUS:VAR|LightBulk|1 but prints the line's weight from WT, which the record does not state, so 0)	gear\.gloves_telekinetic@carried\.weight	0.1
+gear-weight-not-read	ruled	answer 1, decisions.md §7.11 (SF Armory p.112 Diffraction cloak: bulk 1 at every mark; PCGen's own record keeps it as QUALITY:BULK|1 and BONUS:VAR|Bulk|1 but prints the carried bulk from WT:0.0)	gear\.3_cloak_diffraction_mk@equipped\.weight	1
+worn-item-skill-bonus	ruled	Q-E1.7-9, decisions.md §2.6	skill\.perception	
+skill-parts-no-engine-row	ruled	Q-E1.7-9, decisions.md §2.6	skill\.perception\.misc	

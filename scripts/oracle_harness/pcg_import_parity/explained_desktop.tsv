@@ -17,6 +17,8 @@ bloodrager	weapon.buckler_darkwood.crit	20	absent	ruled	answer 1, decisions.md �
 bloodrager	weapon.buckler_darkwood.damage	1d3+3	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 bloodrager	weapon.buckler_darkwood.mult	2	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 bloodrager	weapon.buckler_darkwood.range	0	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
+cryptic	skill.perception	7	10	ruled	Q-E1.7-9, decisions.md §2.6
+cryptic	skill.perception.misc	5	8	ruled	Q-E1.7-9, decisions.md §2.6
 cryptic	spell.ringoffeatherfalling.0.featherfall.dc	10	11	ruled	answer 1, decisions.md §7.11 (CRB Magic Items, Saving Throws Against Magic Item Powers: the DC is 10 + the spell's level + the modifier of the minimum ability score needed to cast that level; PCGen prints 10)
 cryptic	weapon.buckler_darkwood.attack.0	0	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 cryptic	weapon.buckler_darkwood.basedamage	1d3	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
@@ -32,6 +34,8 @@ druid	spell.magicitem.0.fly.dc	10	14	ruled	answer 1, decisions.md §7.11 (CRB Ma
 druid	spell.ringoffreedomofmovement.0.freedomofmovement.dc	10	16	ruled	answer 1, decisions.md §7.11 (CRB Magic Items, Saving Throws Against Magic Item Powers: the DC is 10 + the spell's level + the modifier of the minimum ability score needed to cast that level; PCGen prints 10)
 fighter	spell.ringoffreedomofmovement.0.freedomofmovement.dc	10	16	ruled	answer 1, decisions.md §7.11 (CRB Magic Items, Saving Throws Against Magic Item Powers: the DC is 10 + the spell's level + the modifier of the minimum ability score needed to cast that level; PCGen prints 10)
 fighter	weapon.glaive_keen.crit	18-20	19-20	ruled	answer 1, decisions.md §7.11 (CRB Improved Critical: it does not stack with keen or any other effect that widens the threat range; PCGen stacks them)
+gunslinger	skill.perception	10	13	ruled	Q-E1.7-9, decisions.md §2.6
+gunslinger	skill.perception.misc	7	10	ruled	Q-E1.7-9, decisions.md §2.6
 gunslinger	spell.ringoffeatherfalling.0.featherfall.dc	10	11	ruled	answer 1, decisions.md §7.11 (CRB Magic Items, Saving Throws Against Magic Item Powers: the DC is 10 + the spell's level + the modifier of the minimum ability score needed to cast that level; PCGen prints 10)
 gunslinger	weapon.buckler_darkwood.attack.0	5	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)
 gunslinger	weapon.buckler_darkwood.basedamage	1d3	absent	ruled	answer 1, decisions.md §7.11 (CRB Shield Bash: a buckler cannot bash; Codex prints no line)

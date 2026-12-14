@@ -291,7 +291,7 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
             }
             [group @ ("WEAPON" | "ARMOR" | "SHIELD" | "FIREARM"), i, sub] => {
                 if let Some(line) = named.get(&(*group, *i)) {
-                    put(format!("{line}.{}", sub.to_ascii_lowercase()), text);
+                    put(format!("{line}.{}", sub.to_ascii_lowercase()), if *sub == "CATEGORY" { category_words(text) } else { (*text).to_owned() }.as_str());
                 }
             }
             // A spell's own numbers, in the book that holds it. Book 0 at a level with no number known
@@ -323,6 +323,62 @@ fn pcgen_view(text: &str) -> (BTreeMap<String, String>, Vec<String>) {
 
 /// The sheet's view of the imported character, keyed like [`pcgen_view`]: the load response's
 /// effective scores and the engine's explanation rows, nothing summed here.
+/// The weapon lines of the sheet's attack rows, each slug to PCGen's line key. A held weapon's row words
+/// "with the equipped <name>:"; a class feature's attack (a shifter's claws) has no record to hold, and its
+/// row words "with <name> (<n> attacks):": PCGen prints it as the natural attack `<name> (Natural/Primary)`
+/// (`Secondary` when the row says it is a secondary natural attack).
+fn weapon_lines<'a>(rows: &'a [ExplanationDto], seen: &mut BTreeMap<String, usize>) -> BTreeMap<&'a str, String> {
+    let mut weapons: BTreeMap<&str, String> = BTreeMap::new();
+    for row in rows {
+        let Some(slug) = row.id.strip_prefix("combat.weapon_attack_bonus.") else { continue };
+        let name = if let Some((_, rest)) = row.detail.split_once("with the equipped ") {
+            rest.split_once(':').map(|(name, _)| name.to_owned())
+        } else {
+            let kind = if row.detail.contains("secondary natural attack") { "Secondary" } else { "Primary" };
+            row.detail.strip_prefix("Attack bonus with ").map(|rest| format!("{} (Natural/{kind})", rest.split(['(', ':']).next().unwrap_or(rest).trim()))
+        };
+        if let Some(name) = name {
+            weapons.entry(slug).or_insert_with(|| unique(seen, format!("weapon.{}", weapon_key(&name))));
+        }
+    }
+    weapons
+}
+
+/// The second and later attacks of a class feature's full attack ("(2 attacks)"): each is the line's
+/// attack at the same bonus, as PCGen prints a shifter's two claws as `attack.0` and `attack.1`.
+fn natural_attack_repeats(rows: &[ExplanationDto], weapons: &BTreeMap<&str, String>) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    for row in rows {
+        let Some(line) = row.id.strip_prefix("combat.weapon_attack_bonus.").and_then(|slug| weapons.get(slug)) else { continue };
+        let count = row.detail.split_once(" attacks)").and_then(|(head, _)| head.rsplit_once('(')).and_then(|(_, n)| n.parse::<usize>().ok());
+        for n in 1..count.unwrap_or(0) {
+            out.insert(format!("{line}.attack.{n}"), row.value.to_string());
+        }
+    }
+    out
+}
+
+/// The critical range, multiplier and range of a class feature's attack line, from its row of the sheet's
+/// Weapons table (a held weapon's are engine rows of its own line): the range as the sheet prints it
+/// (`20`, `19-20`), the range increment `0` for an attack with none, as PCGen prints it.
+fn granted_line_parts(line: &str, threat: Option<[u8; 2]>, multiplier: Option<u8>, range: Option<u16>) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    if let Some([low, _]) = threat {
+        out.insert(format!("{line}.crit"), if low == 20 { "20".to_owned() } else { format!("{low}-20") });
+    }
+    if let Some(multiplier) = multiplier {
+        out.insert(format!("{line}.mult"), multiplier.to_string());
+    }
+    out.insert(format!("{line}.range"), range.unwrap_or(0).to_string());
+    out
+}
+
+/// PCGen's category of a natural attack repeats the proficiency in the use words
+/// (`Natural-Natural,Melee`); the sheet prints `<proficiency>-<use>`.
+fn category_words(text: &str) -> String {
+    text.replacen("Natural-Natural,", "Natural-", 1)
+}
+
 fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
     let s = &sheet.ability_scores;
     let mut out: BTreeMap<String, String> = [("STR", s.strength), ("DEX", s.dexterity), ("CON", s.constitution), ("INT", s.intelligence), ("WIS", s.wisdom), ("CHA", s.charisma)]
@@ -332,13 +388,15 @@ fn codex_view(sheet: &LoadSavedCharacterResponse) -> BTreeMap<String, String> {
     // A weapon's rows end in the engine's own word for it; the attack row's words name the weapon:
     // "Attack bonus with the equipped <name>: ...".
     let mut seen = BTreeMap::new();
-    let mut weapons: BTreeMap<&str, String> = BTreeMap::new();
-    for row in &sheet.explanations {
-        if let (Some(slug), Some(name)) = (row.id.strip_prefix("combat.weapon_attack_bonus."), row.detail.split_once("with the equipped ").and_then(|(_, rest)| rest.split_once(':'))) {
-            weapons.entry(slug).or_insert_with(|| unique(&mut seen, format!("weapon.{}", weapon_key(name.0))));
+    let weapons = weapon_lines(&sheet.explanations, &mut seen);
+    out.extend(two_weapon_view(&sheet.explanations, &weapons));
+    out.extend(natural_attack_repeats(&sheet.explanations, &weapons));
+    for weapon in sheet.weapon_damage.iter().filter(|weapon| weapon.granted) {
+        let slug = codex::rules_core::damage_total::weapon_feat_damage_row_id(weapon.weapon_record_key.as_deref().unwrap_or(&weapon.weapon_item_id)).replacen("combat.weapon_damage_bonus.", "", 1);
+        if let Some(line) = weapons.get(slug.as_str()) {
+            out.extend(granted_line_parts(line, weapon.critical_threat_range, weapon.critical_multiplier, weapon.range_increment));
         }
     }
-    out.extend(two_weapon_view(&sheet.explanations, &weapons));
     // The parts the row-id contract names, read through one table; a full attack, the senses, the load
     // and the special abilities of the sheet's lines. They go first: a row read here answers before the
     // arms below, which read the single attack and the race's senses.
@@ -453,6 +511,35 @@ fn two_weapon_view(rows: &[ExplanationDto], weapons: &BTreeMap<&str, String>) ->
 /// A wizard knows every 0-level spell of its list (the spellbook holds them all): each is a known
 /// spell at the wizard's caster level, used 1 time, with the save DC of a 0-level spell (the 1st-level DC
 /// less 1). `held` is the sheet's `class:<id>`s; no wizard, no rows.
+/// The converted books a PCGen file loads (`CAMPAIGN:<book name>` lines), as their folder ids
+/// (`Advanced Player's Guide` -> `advanced_players_guide`).
+fn file_books(pcg: &str) -> BTreeSet<String> {
+    pcg.lines().filter_map(|line| line.strip_prefix("CAMPAIGN:")).map(|name| name.trim().to_ascii_lowercase().replace('\'', "").split(|c: char| !c.is_ascii_alphanumeric()).filter(|w| !w.is_empty()).collect::<Vec<_>>().join("_")).collect()
+}
+
+/// The 0-level spells of the wizard's list that the books a file loads print: the spellbook PCGen holds.
+/// A spell no converted book prints, or a file whose books name no converted book, is not held back.
+fn wizard_cantrips_in_books(held: &BTreeSet<String>, books: &BTreeSet<String>) -> Vec<&'static str> {
+    use codex::rules_core::game_system::GameSystem;
+    let Some(entries) = held.contains("class:wizard").then(|| codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries("class:wizard")).flatten() else { return Vec::new() };
+    let package = sheet_rule_package_for(GameSystem::Pathfinder1e).as_ref().expect("the converted package loads");
+    let mut printed_in: BTreeMap<String, BTreeSet<&str>> = BTreeMap::new();
+    for id in package.rules.keys().filter(|id| !id.contains('#')) {
+        if let [book, "spell", slug] = id.split(':').collect::<Vec<_>>()[..] {
+            printed_in.entry(fold(slug)).or_default().insert(book);
+        }
+    }
+    let known_books = printed_in.values().flatten().any(|book| books.contains(*book));
+    entries.into_iter().filter(|(key, level)| *level == 0 && (!known_books || printed_in.get(&fold(key)).is_none_or(|printed| printed.iter().any(|book| books.contains(*book))))).map(|(key, _)| key).collect()
+}
+
+/// The wizard's known 0-level spells, as PCGen's `SPELLLISTKNOWN` for level 0 counts them: those of the
+/// books the file loads.
+fn wizard_known_cantrips(held: &BTreeSet<String>, books: &BTreeSet<String>) -> BTreeMap<String, String> {
+    let cantrips = wizard_cantrips_in_books(held, books);
+    if cantrips.is_empty() { BTreeMap::new() } else { BTreeMap::from([("spells.wizard.0.known".to_owned(), cantrips.len().to_string())]) }
+}
+
 fn wizard_cantrip_view(rows: &[ExplanationDto], held: &BTreeSet<String>) -> BTreeMap<String, String> {
     let value_of = |id: &str| rows.iter().find(|row| row.id == id).map(|row| row.value);
     let Some(entries) = held.contains("class:wizard").then(|| codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries("class:wizard")).flatten() else { return BTreeMap::new() };
@@ -850,7 +937,7 @@ fn gate(build: &str, pcg: &Path, export: &str, rows: &[Explained]) -> Compared {
     let (mut pcgen, unread) = pcgen_view(export);
     let sheet = sheet_of(pcg, build);
     let codex = match &sheet {
-        Ok(sheet) => codex_view(sheet).into_iter().chain(class_list_view(&pcgen_classes(export), &held_classes(&sheet.summary.class_summary))).collect(),
+        Ok(sheet) => codex_view(sheet).into_iter().chain(class_list_view(&pcgen_classes(export), &held_classes(&sheet.summary.class_summary))).chain(wizard_known_cantrips(&held_classes(&sheet.summary.class_summary), &file_books(&std::fs::read_to_string(pcg).unwrap_or_default()))).collect(),
         // A refused import has none of PCGen's values: every one is a difference, and so is the refusal.
         Err(refused) => {
             pcgen.insert("import".into(), "computes".into());
@@ -1457,4 +1544,47 @@ fn pcg_import_parity_desktop_an_unchained_casters_level_and_concentration_read_u
     let fields = read(&[row("class_chassis.unchained_summoner.concentration", 8, "x"), row("class_chassis.unchained_summoner.class_level", 4, "x")], &[]);
     assert_eq!(fields.get("spells.summoner.concentration").map(String::as_str), Some("8"), "{fields:?}");
     assert_eq!(fields.get("spells.summoner.level").map(String::as_str), Some("4"), "{fields:?}");
+}
+
+/// A class feature's attack row ("with Shifter Claw (2 attacks)") is PCGen's natural attack line
+/// `Shifter Claw (Natural/Primary)`, its two claws the line's `attack.0` and `attack.1`; a held
+/// weapon's row ("with the equipped Longsword") keeps its own key.
+#[test]
+fn pcg_import_parity_desktop_a_class_features_attack_reads_as_pcgens_natural_attack_line() {
+    let rows = [
+        row("combat.weapon_attack_bonus.shifterclaw", 12, "Attack bonus with Shifter Claw (2 attacks): base attack bonus (+3) + Strength (+9) = 12."),
+        row("combat.weapon_attack_bonus.hair", 3, "Attack bonus with Hair: base (+3) + Intelligence (+5) + secondary natural attack (-5) = 3."),
+        row("combat.weapon_attack_bonus.longsword", 7, "Attack bonus with the equipped Longsword: base (+3) = 7."),
+    ];
+    let weapons = weapon_lines(&rows, &mut BTreeMap::new());
+    assert_eq!(weapons.get("shifterclaw").map(String::as_str), Some("weapon.claw_natural_primary_shifter"));
+    assert_eq!(weapons.get("hair").map(String::as_str), Some("weapon.hair_natural_secondary"));
+    assert_eq!(weapons.get("longsword").map(String::as_str), Some("weapon.longsword"));
+    let repeats = natural_attack_repeats(&rows, &weapons);
+    assert_eq!(repeats, BTreeMap::from([("weapon.claw_natural_primary_shifter.attack.1".to_owned(), "12".to_owned())]));
+}
+
+/// A class feature's attack line reads its critical range, multiplier and range from the Weapons table's
+/// row (a range increment of none prints `0`), and PCGen's natural-attack category is the sheet's words.
+#[test]
+fn pcg_import_parity_desktop_a_class_features_attack_line_reads_its_weapons_table_row() {
+    let parts = granted_line_parts("weapon.claw_natural_primary_shifter", Some([20, 20]), Some(2), None);
+    assert_eq!(parts, BTreeMap::from([("weapon.claw_natural_primary_shifter.crit".to_owned(), "20".to_owned()), ("weapon.claw_natural_primary_shifter.mult".to_owned(), "2".to_owned()), ("weapon.claw_natural_primary_shifter.range".to_owned(), "0".to_owned())]));
+    assert_eq!(granted_line_parts("weapon.x", Some([19, 20]), None, Some(10)).get("weapon.x.crit").map(String::as_str), Some("19-20"));
+    assert_eq!(category_words("Natural-Natural,Melee"), "Natural-Melee");
+    assert_eq!(category_words("Martial-Melee"), "Martial-Melee");
+}
+
+/// The wizard's known 0-level spells are those of the books the file loads: its count is PCGen's level-0
+/// `known`, and a book not loaded holds none back.
+#[test]
+fn pcg_import_parity_desktop_a_wizard_knows_the_cantrips_of_the_books_the_file_loads() {
+    let wizard = BTreeSet::from(["class:wizard".to_owned()]);
+    let books = file_books("CAMPAIGN:Core Rulebook\nCAMPAIGN:Ultimate Equipment\nCAMPAIGN:Advanced Player's Guide\n");
+    assert_eq!(books.len(), 3);
+    assert_eq!(wizard_known_cantrips(&wizard, &books), BTreeMap::from([("spells.wizard.0.known".to_owned(), "21".to_owned())]));
+    let more = wizard_cantrips_in_books(&wizard, &file_books("CAMPAIGN:Core Rulebook\nCAMPAIGN:Ultimate Combat\n"));
+    assert!(more.iter().any(|key| fold(key) == "hauntedfeyaspect"), "a loaded book's cantrip is in the book");
+    assert!(!wizard_cantrips_in_books(&wizard, &books).iter().any(|key| fold(key) == "hauntedfeyaspect"));
+    assert!(wizard_known_cantrips(&BTreeSet::from(["class:fighter".to_owned()]), &books).is_empty());
 }

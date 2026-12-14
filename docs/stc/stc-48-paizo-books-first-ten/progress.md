@@ -52,6 +52,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E7.3 (CODEX-92) attempt 3 | partial | rebased SHA in `git log --grep 'E7.3: fighter bonus Weapon Focus'` | `artifacts/epic_7/E7.3_cycle_receipt.md` (9 rows closed by engine change: fighter bonus Weapon Focus on any weapon 3, empty spellbook no refusal 4, Rapid Reload / Improved Natural Attack picks 2; count 426; `LEFT48 R3` -> 74 = drone 59 (CODEX-112) + granted feats 4 (found CODEX-119, E7.2) + psion power target 1 + exocortex 6 (CODEX-111) + credits 1 + witch 1 (CODEX-118) + wizard 2 (CODEX-117))
 - E7.1 (CODEX-90) attempt 2 | complete (39 of 39; LEFT48 R1 7 -> 0, R1_OK) | `a5ee506e30` | `artifacts/epic_7/E7.1_cycle_receipt.md` (Power Attack toggle on in the engine: pf_Paladin flail 3 closed, its spiked gauntlet 3 new rows ruled (CRB all melee attacks); masterwork tools MWORKT: pf_Rogue Disable Device 2 closed; shifter off-hand gauntlet 2 ruled (CRB Two-Weapon Fighting); ruled_rows.py: several rulings per mechanism; count 394 -> 387; CODEX-113/114/115 closed)
 - E1.1 (CODEX-18) | complete | `39b6a882f9` | `artifacts/epic_1/E1.1_cycle_receipt.md` (adventurers_armory: equipment 293/293, feat 4/4 held; find() prefers a numeric equipment printing; found CODEX-104 Done, CODEX-105, CODEX-120; CODEX-110 withdrawn)
+- E7.4 (CODEX-93) | partial (34 of 35; LEFT48 R4 35 -> 1) | rebased SHA in `git log --grep 'E7.4: the comparison reads'` | `artifacts/epic_7/E7.4_cycle_receipt.md` (SF bulk read as gear weight 23, skald shifter claw line 7, Perception pair 4 ruled Q-E1.7-9, 3 new SF bulk-L rows ruled; also CODEX-117 wizard cantrips of the file's books: R3 -2, R5 -1; count 387 -> 350; remainder 1 row: engine category row, CODEX-124, E7.1's files)
 
 ## DISCOVERED
 - CODEX-101 (from E0.3): monster, kit and racial-hit-dice classes past the first three (`docs/stc/stc-48-intake.md` item 5); `Feature`, tag `STC-49-intake`, no parent, not on the board.
@@ -66,6 +67,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-104 (from E1.1): `book_onboarding_check.py` asked every book for a `rules_catalog` module; fixed in E1.1 (the place applies to a book with spells). `Task`, on the board.
 - CODEX-120 (from E1.1): Rosewood's source row joins `SPROP:` onto `BONUS:COMBAT|AC|2|TYPE=Armor`, so its +2 armour bonus reaches no AC row and it shows no words. `Task`, on the board, `needs-todd` (pick: own card, converter token split).
 - CODEX-105 (from E1.1): `enrich_equipment_raw_tokens` (whole corpus) and `gen_equipment_gap_tables` rewrite held books' committed data; E1.1 reverted them. `Task`, on the board, `needs-todd` (pick: fold into E7.2).
+- CODEX-124 (from E7.4): the engine prints no `combat.weapon_category.<slug>` row for a class feature's attack (shifter claws); 1 R4 row (skald); E7.1's files.
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
