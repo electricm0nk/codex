@@ -1,4 +1,4 @@
-# Safety (rules 1.0)
+# Safety (rules 1.1)
 
 A pack is **data only**. The app reads it and draws a sheet from it; nothing in a pack is ever run, opened, followed
 or fetched. This page lists the limits and every thing the pack checker refuses. The checker is the crate
@@ -18,7 +18,7 @@ check the checker has is named here or in [versions.md](versions.md).
 | one image | 5 MB |
 | all records of the pack together | 20,000 records |
 
-The limits are the manifest schema's `x-limits` ([schema/manifest.schema.json](schema/manifest.schema.json)). They
+The sheet form has no limit of its own: it counts toward the pack's 50 MB. The limits are the manifest schema's `x-limits` ([schema/manifest.schema.json](schema/manifest.schema.json)). They
 change only with a new rules version ([versions.md](versions.md)).
 
 ## The rules
@@ -33,7 +33,7 @@ between them.
 | It is a gzip tar (`<pack_id>-<version>.codexpack`) | `ReadError::NotGzipTar` |
 | Every member path stays inside the pack: no leading `/`, no `..`, no `\` and no drive letter | `ReadError::UnsafePath` |
 | No member is a link (symbolic or hard) | `ReadError::Link` |
-| Every member is JSON (`.json`), PNG (`.png`), JPEG (`.jpg`, `.jpeg`) or the SHA list; nothing else, no script, no program | `ReadError::NotData` |
+| Every member is JSON (`.json`), PNG (`.png`), JPEG (`.jpg`, `.jpeg`), the SHA list or the one sheet form `form/sheet.pdf` (rules 1.1, [sheet-layout.md](sheet-layout.md)); nothing else, no script, no program, and no PDF at any other path, so a pack holds at most one form | `ReadError::NotData` |
 | No member is in the pack twice | `ReadError::DuplicateMember` |
 | One image is at most 5 MB | `ReadError::ImageTooLarge` |
 | An image's bytes are the type its name says | `ReadError::ImageBytesNotItsType` |
@@ -61,6 +61,7 @@ between them.
 | A `from_choice` or `by_choice.step` names a build step or a pick list ([build-steps.md](build-steps.md)) | `LinkError::NoSuchPick` |
 | An image the layout names is a member of the pack | `LinkError::NoSuchImage` |
 | The layout follows [schema/layout.schema.json](schema/layout.schema.json) ([sheet-layout.md](sheet-layout.md)), among its rules that a `track` piece's pointer names a record of kind `track` | `LinkError::Layout` |
+| The sheet form's field map `form/fields.json` follows [schema/form.schema.json](schema/form.schema.json) ([sheet-layout.md](sheet-layout.md)): each form field maps to exactly one engine row, track or list of kinds | `LinkError::FormMap` |
 | No value is a whole web address (`http:`, `https:`, `www.`, `mailto:`, `data:` and the like, with no space in it): the app follows no link. A value with a space in it is printed words, even one that opens with a scheme word and a colon (`Data: a printed sentence.`) | `LinkError::Url` |
 | No value is a whole file path (`/…`, `~/…`, `./…`, `../…`, `C:\…`): a pack names only its own members | `LinkError::FilePath` |
 | Every formula follows the grammar of [formulas.md](formulas.md): no operator with nothing after it, no unclosed bracket, no two values with no operator, `ceil`, `floor` and `round` take one argument and `min` and `max` two or more, a die only as a whole top-level term (never in a product, a bracket or a function), at most one comparison, and exactly one in an effect's `when` | `LinkError::Formula` |

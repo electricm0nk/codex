@@ -1,7 +1,7 @@
 //! The rule-pack checker. A pack is data only: `read` opens a `.codexpack`
 //! (gzip tar, decisions.md D-3) and refuses any member that is not JSON, PNG,
-//! JPEG or the SHA list, any unsafe path or link, and anything over the
-//! limits (technical-requirements R-1, decisions.md D-16).
+//! JPEG, the SHA list or the one sheet form at `FORM`, any unsafe path or link,
+//! and anything over the limits (technical-requirements R-1, decisions.md D-16).
 
 use std::collections::BTreeMap;
 use std::io::Read;
@@ -17,6 +17,13 @@ pub const MAX_PACK_BYTES: u64 = 50 * 1024 * 1024;
 pub const MAX_IMAGE_BYTES: u64 = 5 * 1024 * 1024;
 /// The member holding `<sha256 hex>  <member>` per line, as `sha256sum` writes it.
 pub const SHA_LIST: &str = "SHA256SUMS";
+
+/// The pack's one sheet form, a PDF (rules 1.1, docs/packs/sheet-layout.md). A PDF at any
+/// other path is `ReadError::NotData`, so a pack holds at most one.
+pub const FORM: &str = "form/sheet.pdf";
+/// The form's field map: each form field name to one engine row, track or list of kinds.
+pub const FORM_MAP: &str = "form/fields.json";
+const FORM_SCHEMA: &str = "form.schema.json";
 
 const PNG_MAGIC: &[u8] = b"\x89PNG\r\n\x1a\n";
 const JPEG_MAGIC: &[u8] = b"\xff\xd8\xff";
@@ -73,7 +80,7 @@ impl std::fmt::Display for ReadError {
             ),
             Self::NotData { member } => write!(
                 f,
-                "{member}::: it is not JSON, PNG or JPEG. Fix: a pack is data only; remove it."
+                "{member}::: it is not JSON, PNG, JPEG or the sheet form {FORM}. Fix: a pack is data only; remove it."
             ),
             Self::DuplicateMember { member } => write!(
                 f,
@@ -243,7 +250,7 @@ fn check_sha_list(
 /// The member holding the manifest.
 pub const MANIFEST: &str = "MANIFEST.json";
 /// The `major.minor` of the pack rules this checker follows (`docs/packs`, D-5).
-pub const RULES_VERSION: (u64, u64) = (1, 0);
+pub const RULES_VERSION: (u64, u64) = (1, 1);
 
 const MANIFEST_SCHEMA: &str = include_str!("../../../docs/packs/schema/manifest.schema.json");
 
@@ -691,6 +698,8 @@ pub enum LinkError {
     NoSuchImage { field: String, image: String },
     /// A break of `layout.schema.json` (a piece the rules do not have, among others).
     Layout { field: String, message: String },
+    /// A break of `form.schema.json` in the form's field map (a field mapped to two things, among others).
+    FormMap { field: String, message: String },
     /// A whole string that is a web address: the app would follow it.
     Url {
         member: String,
@@ -796,6 +805,10 @@ impl std::fmt::Display for LinkError {
             Self::Layout { field, message } => write!(
                 f,
                 "{LAYOUT}::{field}: {message}. Fix: follow docs/packs/schema/{LAYOUT_SCHEMA}."
+            ),
+            Self::FormMap { field, message } => write!(
+                f,
+                "{FORM_MAP}::{field}: {message}. Fix: follow docs/packs/schema/{FORM_SCHEMA}."
             ),
             Self::Url {
                 member,
@@ -1302,8 +1315,9 @@ fn as_kind_set(v: &serde_json::Value) -> Option<&str> {
 
 /// Checks every link of a pack (technical-design §4 step 5), after `check_records`:
 /// pointers, `choices.from`, formula names, effect targets, build-step choices, an
-/// item's slot, the layout (its schema, pointers, image and kinds), and that no
-/// string in a kind file, the layout or the manifest is a web address or a file path.
+/// item's slot, the layout (its schema, pointers, image and kinds), the form's field map
+/// (its schema and pointers), and that no string in a kind file, the layout, the field map
+/// or the manifest is a web address or a file path.
 pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
     let files: Vec<(String, String, Vec<serde_json::Value>)> = pack
         .members
@@ -1567,6 +1581,42 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
         }
     }
 
+    if let Some(bytes) = pack.members.get(FORM_MAP) {
+        match serde_json::from_slice::<serde_json::Value>(bytes) {
+            Err(e) => errors.push(LinkError::FormMap {
+                field: String::new(),
+                message: format!("it is not JSON ({e})"),
+            }),
+            Ok(form_map) => {
+                let schema = compile_schemas(SCHEMAS)
+                    .remove(FORM_SCHEMA)
+                    .expect("the form schema");
+                for e in schema.iter_errors(&form_map) {
+                    errors.push(LinkError::FormMap {
+                        field: e
+                            .instance_path()
+                            .as_str()
+                            .trim_start_matches('/')
+                            .to_string(),
+                        message: e.to_string(),
+                    });
+                }
+                let mut all = Vec::new();
+                nodes(&form_map, &mut Vec::new(), &mut all);
+                for (segs, value) in &all {
+                    check_node(
+                        &index,
+                        FORM_MAP,
+                        "",
+                        &pointer_text(segs),
+                        value,
+                        &mut errors,
+                    );
+                }
+            }
+        }
+    }
+
     if let Some(manifest) = pack
         .members
         .get(MANIFEST)
@@ -1650,7 +1700,9 @@ fn is_safe_path(path: &str) -> bool {
 }
 
 fn is_data_name(path: &str) -> bool {
-    path == SHA_LIST || matches!(extension(path).as_str(), "json" | "png" | "jpg" | "jpeg")
+    path == SHA_LIST
+        || path == FORM
+        || matches!(extension(path).as_str(), "json" | "png" | "jpg" | "jpeg")
 }
 
 fn extension(path: &str) -> String {

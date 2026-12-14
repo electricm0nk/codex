@@ -1,4 +1,4 @@
-# Sheet layout (rules 1.0)
+# Sheet layout (rules 1.1)
 
 A pack may say how its printed sheet looks, in one member of the pack file: `layout/sheet.json`. The layout lists
 **pages**; each page lists **pieces**, each with a place on a **12-column grid**. The app turns the layout into the
@@ -7,6 +7,9 @@ same layout on screen. The schema is `schema/layout.schema.json`; every example 
 example layouts are in `schema/examples/` (`layout-*.json`). The test `scripts/tests/test_pack_sheet_layout.py`
 checks that the table below and the schema list the same pieces, that the schema's grid is the print grid, and that
 the example below passes.
+
+Since rules 1.1 a pack may instead, or as well, carry its printed sheet as a **sheet form**: one PDF form and a map
+saying what fills each of its fields ([The sheet form](#the-sheet-form)).
 
 A layout is data, never code: it places pieces, and it never computes a number. Every number on the sheet is an
 engine explanation row (`number`) or the current and maximum of a track (`track`), both worked out by the engine.
@@ -63,9 +66,44 @@ no record of the pack. An image names a member of the pack, never a web address 
 The foot of every page of a pack's sheet prints the pack's **name, version, maker and licence line**, from the
 pack's `MANIFEST.json`. The app prints it; a layout cannot set, move or remove it (a `foot` field is refused).
 
+## The sheet form
+
+Added in rules 1.1. A pack may hold **one** PDF form, its printed sheet, at the fixed member path `form/sheet.pdf`,
+and a **field map** at `form/fields.json`. A PDF at any other path is refused (`ReadError::NotData`,
+[safety.md](safety.md)), so a pack never holds two. The map's schema is `schema/form.schema.json`.
+
+The map names form fields, each by its name in the form, and says what fills each with **exactly one** of:
+
+| Field | Fills the form field with |
+|---|---|
+| `row` | one engine explanation row's value (the row's id), as the `number` piece prints it |
+| `track` | a track's current and maximum (a pointer to a `track` record), as the `track` piece prints it |
+| `kinds` | the records of the named kinds the character has, a line each, as the `list` piece prints them |
+
+The map is data, never code: like a layout, it computes nothing; every value it fills is an engine row or a track
+the engine worked out. A form field the map does not name stays empty for the player to write in. A field mapped to
+two things, or to none, is refused at that field (`LinkError::FormMap`).
+
+**A pack with both a form and a layout:** the form prints (it is the printed sheet), and the layout still draws the
+sheet tab on screen. A pack with a form and no layout prints the form and shows the default sheet on screen.
+
+Invented, and checked by the test:
+
+```json
+{
+  "fields": {
+    "Box 1": { "row": "Grit" },
+    "Box 2": { "track": { "kind": "track", "name": "Oil" } },
+    "Box 3": { "kinds": ["item"] }
+  }
+}
+```
+
+The form's limits are the pack's: the whole pack file, the form included, is at most 50 MB ([safety.md](safety.md)).
+
 ## A pack with no layout
 
-A pack with no `layout/sheet.json` gets the default sheet: every row of every ability, derived value and track,
+A pack with no `layout/sheet.json` and no sheet form gets the default sheet: every row of every ability, derived value and track,
 then the lists.
 
 ## An example layout
@@ -102,4 +140,6 @@ Invented, and checked by the test:
 - a piece the rules do not have, at `/pages/<n>/pieces/<m>/piece`;
 - a piece past the grid's last column, at its `place/span`;
 - a field a piece, a place, a page or the file does not have (a `foot` among them);
-- an image that is not a PNG or JPEG member under `images/`.
+- an image that is not a PNG or JPEG member under `images/`;
+- a PDF anywhere but `form/sheet.pdf`;
+- a field map that does not follow `schema/form.schema.json`, at the field that breaks it.

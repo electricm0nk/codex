@@ -165,3 +165,33 @@ fn check_binary_refuses_a_missing_path_and_no_argument() {
     let out = binary().output().unwrap();
     assert_eq!(out.status.code(), Some(2));
 }
+
+#[test]
+fn check_binary_passes_the_example_of_rules_1_0_under_newer_rules() {
+    // A minor only adds (docs/packs/versions.md): the example, written for 1.0 and left as
+    // it is, still passes the checker of every later 1.x.
+    let manifest: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(example().join("MANIFEST.json")).unwrap()).unwrap();
+    assert_eq!(manifest["rules_version"], "1.0");
+    assert!(codex_pack::RULES_VERSION > (1, 0) && codex_pack::RULES_VERSION.0 == 1);
+    let pack =
+        codex_pack::read(&codex_pack::build(&example()).unwrap()).expect("the example reads");
+    assert_eq!(codex_pack::check(&pack).lines, Vec::<String>::new());
+}
+
+#[test]
+fn check_binary_passes_the_example_with_a_sheet_form_and_its_field_map() {
+    let dir = example_copy("with-form");
+    std::fs::create_dir_all(dir.join("form")).unwrap();
+    // Built here, not a file of the repo: a form's own checks are the checker's next pass.
+    std::fs::write(dir.join(codex_pack::FORM), b"%PDF-1.7\n%%EOF\n").unwrap();
+    let map = serde_json::json!({ "fields": {
+        "Box 1": { "row": "Grit" },
+        "Box 2": { "track": { "kind": "track", "name": "Oil" } },
+        "Box 3": { "kinds": ["item"] }
+    } });
+    std::fs::write(dir.join(codex_pack::FORM_MAP), map.to_string()).unwrap();
+    let out = run(&dir);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(out.status.success(), "exit {:?}\n{stdout}", out.status);
+}

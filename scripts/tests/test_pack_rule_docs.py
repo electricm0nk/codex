@@ -75,6 +75,18 @@ class PackRuleDocs(unittest.TestCase):
                        f"{limits['records']:,} records"):
             self.assertIn(stated, text)
 
+    def test_every_page_heading_states_the_checker_rules_version(self):
+        m = re.search(r"pub const RULES_VERSION: \(u64, u64\) = \((\d+), (\d+)\);", CHECKER.read_text())
+        self.assertIsNotNone(m, "RULES_VERSION not found in the checker")
+        version = f"{m.group(1)}.{m.group(2)}"
+        headed = {}
+        for page in sorted(PACKS.glob("*.md")):
+            h = re.search(r"^# .*\(rules (\d+\.\d+)\)", page.read_text(), re.M)
+            if h:
+                headed[page.name] = h.group(1)
+        self.assertIn("versions.md", headed)
+        self.assertEqual({p: v for p, v in headed.items() if v != version}, {})
+
     def test_readme_links_every_page(self):
         text = (PACKS / "README.md").read_text()
         for page in sorted(p.name for p in PACKS.glob("*.md") if p.name != "README.md"):

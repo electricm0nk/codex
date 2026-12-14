@@ -11,7 +11,7 @@ import jsonschema
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "docs" / "packs" / "schema"
 EXAMPLES = SCHEMA_DIR / "examples"
-RULES_VERSION = "1.0"
+RULES_VERSION = "1.1"
 # decisions.md D-16: 50 MB per pack, 5 MB per image, 20,000 records per pack.
 LIMITS = {"pack_bytes": 50 * 1024 * 1024, "image_bytes": 5 * 1024 * 1024, "records": 20000}
 

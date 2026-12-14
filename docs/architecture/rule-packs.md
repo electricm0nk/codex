@@ -6,7 +6,7 @@
 > code at that commit; each names its file and symbol.
 
 A **rule pack** is a game system that does not ship with the app: one gzip tar file, `<pack_id>-<version>.codexpack`,
-holding JSON records, an optional sheet layout and images, never code. The rules a pack follows, and the pages a pack
+holding JSON records, an optional sheet layout, an optional sheet form (one PDF) and images, never code. The rules a pack follows, and the pages a pack
 maker reads, live under `docs/packs/` (`docs/packs/README.md`); this page describes the code that reads a pack.
 The two third-party packs the app is tested with are called Pack A and Pack B in this repo.
 
@@ -51,14 +51,15 @@ of this repo (`crates/codex-pack/Cargo.toml`). The desktop links it by path (`ap
 - **`check`** returns a `Report` whose `lines` hold every error of three checks, not the first, each
   `<member>:<record>:<field>: <what is wrong>. Fix: <how>`:
   - `check_manifest`: `MANIFEST.json` against `docs/packs/schema/manifest.schema.json`; a blank maker or licence
-    has its own error. `version_rule` compares the pack's `rules_version` with `RULES_VERSION` (1.0): a newer one
+    has its own error. `version_rule` compares the pack's `rules_version` with `RULES_VERSION` (1.1): a newer one
     asks for a newer app, an older major asks the pack maker to update.
   - `check_records`: each top-level `<kind>.json` is one JSON array; each record is checked against
     `kinds/<kind>.schema.json`, or the record envelope `record.schema.json` for a kind with no schema of its own;
     the manifest's `kinds` counts must match; all records together stay under `MAX_RECORDS` (20,000).
   - `check_links`: every `{kind, name}` pointer resolves, every `{kind}` set names a kind with records, every name
-    a formula reads exists, effect targets, build-step choices, an item's slot and the layout (its schema, pointers,
-    image and kinds) resolve, and no string is a web address or a file path. `parse_formula` recognises the
+    a formula reads exists, effect targets, build-step choices, an item's slot, the sheet form's field map (its
+    schema and pointers) and the layout (its schema, pointers, image and kinds) resolve, and no string is a web
+    address or a file path. `parse_formula` recognises the
     grammar of `docs/packs/formulas.md` and computes nothing.
 - **The schemas are embedded at build time.** `crates/codex-pack/build.rs` writes every `*.schema.json` under
   `docs/packs/schema` into `SCHEMAS`, so a schema changed there changes the check without a code change.

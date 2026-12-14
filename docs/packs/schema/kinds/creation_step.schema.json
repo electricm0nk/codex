@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:codex-pack:rules-1.0:kinds:creation_step",
-  "x-rules-version": "1.0",
+  "x-rules-version": "1.1",
   "title": "Build step",
   "description": "One step of making a character. The app draws one screen per step, in order, from the step's pieces; build-steps.md describes each piece. A step that is text_only takes nothing and shows its text.",
   "allOf": [

@@ -2,10 +2,10 @@
 
 A **rule pack** is a game system that does not ship with the app. It is one file, `<pack_id>-<version>.codexpack`,
 published as a GitHub repo's release or handed over as a file. Anyone may write a pack, give it away or sell it;
-the app itself is always free. A pack is **data only**: records, a sheet layout and images, never
+the app itself is always free. A pack is **data only**: records, a sheet layout, a sheet form and images, never
 code ([safety.md](safety.md)).
 
-These pages are the rules a pack follows, **rules 1.0**. The rules are JSON Schema (2020-12) files under
+These pages are the rules a pack follows, **rules 1.1**. The rules are JSON Schema (2020-12) files under
 [schema/](schema); the pages explain them. One checker, the crate `crates/codex-pack`, holds a pack to them: the same
 answer for a pack maker and for the app.
 

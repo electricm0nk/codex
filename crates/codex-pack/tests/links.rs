@@ -7,7 +7,7 @@
 
 use std::collections::BTreeMap;
 
-use codex_pack::{LAYOUT, LinkError, MANIFEST, Pack, check_links};
+use codex_pack::{FORM_MAP, LAYOUT, LinkError, MANIFEST, Pack, check_links};
 use serde_json::{Value, json};
 
 /// A pack whose every link resolves: each test breaks one.
@@ -83,6 +83,14 @@ fn good() -> BTreeMap<&'static str, Value> {
                 { "piece": "rule_text", "place": { "x": 0, "span": 12 },
                   "record": { "kind": "ability", "name": "Grit" } }
             ] }] }),
+        ),
+        (
+            FORM_MAP,
+            json!({ "fields": {
+                "Box 1": { "row": "Grit" },
+                "Box 2": { "track": { "kind": "track", "name": "Oil" } },
+                "Box 3": { "kinds": ["item"] }
+            } }),
         ),
         (
             MANIFEST,
@@ -416,4 +424,53 @@ fn links_errors_name_member_record_and_field_with_a_fix() {
     );
     assert!(got[1].starts_with("item.json:Rope:slot: "), "{}", got[1]);
     assert!(got.iter().all(|l| l.contains(". Fix: ")), "{got:?}");
+}
+
+#[test]
+fn links_a_pack_with_no_form_field_map_passes() {
+    let mut files = good();
+    files.remove(FORM_MAP);
+    assert_eq!(check_links(&pack(&files)), Ok(()));
+}
+
+#[test]
+fn links_a_form_field_mapped_to_two_things_is_refused_at_that_field() {
+    let mut files = good();
+    files.get_mut(FORM_MAP).unwrap()["fields"]["Box 1"]["kinds"] = json!(["item"]);
+    let got = errors(&files);
+    assert_eq!(got.len(), 1, "{got:?}");
+    assert!(
+        matches!(&got[0], LinkError::FormMap { field, .. } if field == "fields/Box 1"),
+        "{got:?}"
+    );
+    assert!(
+        lines(&got)[0].starts_with("form/fields.json::fields/Box 1: "),
+        "{:?}",
+        lines(&got)
+    );
+}
+
+#[test]
+fn links_a_form_field_map_that_is_not_json_is_refused() {
+    let mut p = pack(&good());
+    p.members.insert(FORM_MAP.into(), b"{ not json".to_vec());
+    let got = check_links(&p).expect_err("a broken field map");
+    assert!(
+        matches!(got.as_slice(), [LinkError::FormMap { field, .. }] if field.is_empty()),
+        "{got:?}"
+    );
+}
+
+#[test]
+fn links_a_web_address_in_the_form_field_map_is_refused() {
+    let mut files = good();
+    files.get_mut(FORM_MAP).unwrap()["fields"]["Box 1"]["row"] =
+        json!("https://example.invalid/row");
+    let got = errors(&files);
+    assert!(
+        got.iter()
+            .any(|e| matches!(e, LinkError::Url { member, field, .. }
+            if member == FORM_MAP && field == "fields/Box 1/row")),
+        "{got:?}"
+    );
 }

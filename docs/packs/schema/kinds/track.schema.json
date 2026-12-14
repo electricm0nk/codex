@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:codex-pack:rules-1.0:kinds:track",
-  "x-rules-version": "1.0",
+  "x-rules-version": "1.1",
   "title": "Track",
   "description": "A two-value track: a max from a formula and a current side; formulas read either side (<name>.current, <name>.max). Effects may lower the max.",
   "allOf": [

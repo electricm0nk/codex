@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:codex-pack:rules-1.0:kinds:rules_table",
-  "x-rules-version": "1.0",
+  "x-rules-version": "1.1",
   "title": "Rules table",
   "description": "A printed table: column headings and rows of cells. Each row has one cell per column (the checker counts them).",
   "allOf": [

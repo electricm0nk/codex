@@ -1,12 +1,19 @@
-# Versions (rules 1.0)
+# Versions (rules 1.1)
 
 Two numbers live in a pack's `MANIFEST.json`:
 
 - `version` — the pack's own version, `major.minor.patch`. The pack maker sets it; the app shows it and keeps only
   the newest pack (a saved character follows the newest pack).
-- `rules_version` — the version of these rules the pack follows, `major.minor`. These rules are **1.0**; every
+- `rules_version` — the version of these rules the pack follows, `major.minor`. These rules are **1.1**; every
   schema under [schema/](schema) carries it as `x-rules-version`, and the checker holds the same number
   (`RULES_VERSION` in [`crates/codex-pack/src/lib.rs`](../../crates/codex-pack/src/lib.rs)).
+
+## What each version added
+
+| Version | Added |
+|---|---|
+| 1.0 | the rules: records and their kinds, the manifest, build steps, formulas, the sheet layout, the limits |
+| 1.1 | the sheet form: at most one PDF form at `form/sheet.pdf` and its field map `form/fields.json` ([sheet-layout.md](sheet-layout.md), [schema/form.schema.json](schema/form.schema.json)). Only adds: every pack valid under 1.0 is valid under 1.1 unchanged, the limits do not change, and the example pack still says `1.0`. A schema's `$id` names the version that added it (`urn:codex-pack:rules-1.1:form`); the schemas of 1.0 keep theirs |
 
 ## The rules
 

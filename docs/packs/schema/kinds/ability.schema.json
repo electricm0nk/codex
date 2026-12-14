@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:codex-pack:rules-1.0:kinds:ability",
-  "x-rules-version": "1.0",
+  "x-rules-version": "1.1",
   "title": "Ability",
   "description": "A base score the player sets at creation; formulas read it by its name or abbreviation.",
   "allOf": [

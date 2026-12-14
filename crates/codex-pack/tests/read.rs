@@ -1,7 +1,7 @@
 //! `read` takes a `.codexpack` (gzip tar) and refuses anything that is not
 //! plain data, each with its own error (technical-requirements R-1, D-16).
 
-use codex_pack::{MAX_IMAGE_BYTES, MAX_PACK_BYTES, ReadError, SHA_LIST, read};
+use codex_pack::{FORM, MAX_IMAGE_BYTES, MAX_PACK_BYTES, ReadError, SHA_LIST, read};
 use flate2::{Compression, write::GzEncoder};
 use sha2::{Digest, Sha256};
 use tar::{Builder, EntryType, Header};
@@ -269,4 +269,33 @@ fn read_refuses_bytes_that_are_not_a_gzip_tar() {
         refused(b"{\"plain\":\"json\"}").as_slice(),
         [ReadError::NotGzipTar(_)]
     ));
+}
+
+/// A few bytes that open like a PDF; what is inside the form is the checker's next pass.
+const FORM_BYTES: &[u8] = b"%PDF-1.7\n%%EOF\n";
+
+#[test]
+fn read_accepts_one_sheet_form_at_its_fixed_path() {
+    let mut f = good_files();
+    f.push((FORM, FORM_BYTES));
+    let p = read(&pack(&f)).expect("a pack with its sheet form reads");
+    assert_eq!(p.members[FORM], FORM_BYTES);
+}
+
+#[test]
+fn read_refuses_a_pdf_at_any_other_path() {
+    let mut f = good_files();
+    f.push(("form/second.pdf", FORM_BYTES));
+    f.push(("sheet.pdf", FORM_BYTES));
+    assert_eq!(
+        refused(&pack(&f)),
+        [
+            ReadError::NotData {
+                member: "form/second.pdf".into()
+            },
+            ReadError::NotData {
+                member: "sheet.pdf".into()
+            }
+        ]
+    );
 }

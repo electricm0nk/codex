@@ -8,7 +8,7 @@ to read, in which order, and how to work. Follow it exactly; when it and another
 
 1. [README.md](README.md) — what a pack is: the file, the records, the sheet.
 2. [safety.md](safety.md) — the limits and every thing the checker refuses. Read all of it before you write a line.
-3. [versions.md](versions.md) — set `rules_version` to `1.0`.
+3. [versions.md](versions.md) — set `rules_version` to `1.1` (a pack of `1.0` still loads).
 4. [schema/manifest.schema.json](schema/manifest.schema.json), [schema/record.schema.json](schema/record.schema.json)
    and every schema under [schema/kinds/](schema/kinds). The `description` of each field says what it holds.
 5. [formulas.md](formulas.md) — the only grammar a formula may use.

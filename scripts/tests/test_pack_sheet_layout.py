@@ -3,7 +3,9 @@
 It checks: the doc's table of sheet pieces and the schema's list of pieces are the same seven; the schema's grid is
 the print grid's 12 columns (GRID_COLUMNS in the desktop print model); the doc's example layout passes; a layout
 naming a piece the rules do not have is refused at that piece; a piece placed past the grid's last column is refused
-at its span; and a layout cannot set the foot line (the app prints it from the manifest).
+at its span; a layout cannot set the foot line (the app prints it from the manifest); the doc's sheet form section
+names the checker's form and field-map member paths and its example field map passes form.schema.json; and a field
+map entry that maps a field to two things is refused at that field.
 """
 import json, re, sys, unittest
 from pathlib import Path
@@ -14,7 +16,9 @@ from test_pack_schema_examples import load_schemas, pointer, validator_for
 ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT / "docs" / "packs" / "sheet-layout.md"
 PRINT_MODEL = ROOT / "apps" / "desktop" / "src-tauri" / "src" / "print" / "model.rs"
+CHECKER = ROOT / "crates" / "codex-pack" / "src" / "lib.rs"
 SCHEMA = "layout.schema.json"
+FORM_SCHEMA = "form.schema.json"
 PIECES = {"text", "number", "box_group", "track", "list", "image", "rule_text"}
 
 
@@ -34,10 +38,15 @@ def doc_pieces():
     return re.findall(r"^\| `([a-z_]+)` \|", doc_section("The sheet pieces"), re.M)
 
 
-def doc_example():
-    """The one JSON block under the doc's `## An example layout`."""
-    m = re.search(r"```json\n(.*?)\n```", doc_section("An example layout"), re.S)
+def doc_example(title="An example layout"):
+    """The one JSON block under the doc's `## <title>`."""
+    m = re.search(r"```json\n(.*?)\n```", doc_section(title), re.S)
     return json.loads(m.group(1)) if m else None
+
+
+def checker_const(name):
+    m = re.search(rf'pub const {name}: &str = "([^"]+)";', CHECKER.read_text())
+    return m.group(1) if m else None
 
 
 class PackSheetLayout(unittest.TestCase):
@@ -85,6 +94,32 @@ class PackSheetLayout(unittest.TestCase):
         layout = {"pages": [{"pieces": [{"piece": "text", "place": {"x": 0, "span": 12}, "text": "Notes"}]}],
                   "foot": "anything"}
         self.assertEqual(self.errors(layout), [("", "additionalProperties")])
+
+
+    def form_errors(self, form_map):
+        return sorted((pointer(e.absolute_path), e.validator)
+                      for e in validator_for(self.schemas, FORM_SCHEMA).iter_errors(form_map))
+
+    def test_the_doc_names_the_checker_form_member_paths(self):
+        section = doc_section("The sheet form")
+        for name in ("FORM", "FORM_MAP"):
+            path = checker_const(name)
+            self.assertIsNotNone(path, f"pub const {name} not found in the checker")
+            self.assertIn(f"`{path}`", section, f"sheet-layout.md 'The sheet form' does not name {path}")
+
+    def test_the_doc_example_field_map_passes_and_uses_every_target(self):
+        self.assertIn(FORM_SCHEMA, self.schemas)
+        form_map = doc_example("The sheet form")
+        self.assertIsNotNone(form_map, "the doc has no example field map")
+        self.assertEqual(self.form_errors(form_map), [])
+        targets = {k for entry in form_map["fields"].values() for k in entry}
+        self.assertEqual(targets, {"row", "track", "kinds"})
+
+    def test_a_field_mapped_to_two_targets_is_refused_at_that_field(self):
+        form_map = {"fields": {"Box 1": {"row": "Grit", "kinds": ["item"]}}}
+        self.assertEqual(self.form_errors(form_map), [("/fields/Box 1", "oneOf")])
+        del form_map["fields"]["Box 1"]["kinds"]
+        self.assertEqual(self.form_errors(form_map), [])
 
 
 if __name__ == "__main__":
