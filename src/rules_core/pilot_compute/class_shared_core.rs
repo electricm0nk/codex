@@ -1858,6 +1858,11 @@ pub fn worn_defense(input: &CharacterInput, corpus: Option<&crate::rules_core::s
     let defends = |tags: &&Vec<String>| tags.iter().any(|tag| tag == "Armor" || tag == "Shield");
     for selection in input.chosen.equipment_selections.iter().filter(|s| s.active_state == ActiveState::EquippedActive) {
         let record = corpus.and_then(|corpus| equipment_converted_resolve(&selection.item_id, corpus));
+        // Barding is a mount's armor (CRB "Barding"): marked worn on the character it is not hers.
+        let barding = |name: &str| type_tags(name).is_some_and(|tags| tags.iter().any(|tag| tag == "Barding"));
+        if barding(&selection.item_id) || record.is_some_and(|record| barding(&record.identity)) {
+            continue;
+        }
         let tags = type_tags(&selection.item_id)
             .filter(defends)
             .or_else(|| type_tags(&record?.identity).filter(defends))
