@@ -1229,6 +1229,14 @@
       "skillRanksPerLevel": 6
     },
     {
+      "classId": "class:technomancer",
+      "hitDie": 6,
+      "hitPointsDie": 6,
+      "label": "Technomancer",
+      "reason": "prestige",
+      "skillRanksPerLevel": 4
+    },
+    {
       "classId": "class:telekinetic_weaponmaster",
       "hitDie": 10,
       "hitPointsDie": 10,

@@ -2710,6 +2710,38 @@
     },
     {
       "blocker": null,
+      "book": "technology_guide",
+      "classId": "class:technomancer",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires Skill Focus and requires Knowledge engineering chosen for Skill Focus, requires Technologist"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Disable Device ranks at least 6, Knowledge (Engineering) ranks at least 6, Spellcraft ranks at least 6"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest arcane spell level at least 3"
+        },
+        {
+          "condition": "Feats: Skill Focus (Knowledge [engineering]), Technologist. Skills: Disable Device 6 ranks, Knowledge (engineering) 6 ranks, Spellcraft 6 ranks. Special: Ability to cast 3rd-level arcane spells.",
+          "status": "situational",
+          "text": "Feats: Skill Focus (Knowledge [engineering]), Technologist. Skills: Disable Device 6 ranks, Knowledge (engineering) 6 ranks, Spellcraft 6 ranks. Special: Ability to cast 3rd-level arcane spells."
+        }
+      ],
+      "hitDie": 6,
+      "label": "Technomancer",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
       "book": "ultimate_psionics",
       "classId": "class:telekinetic_weaponmaster",
       "entryRequirements": [

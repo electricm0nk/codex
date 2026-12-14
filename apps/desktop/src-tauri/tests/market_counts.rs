@@ -140,10 +140,11 @@ fn market_counts() {
     println!("Magic {} Gear {} Weapons {} Armor {} Shields {}", shown["Magic"], shown["Gear"], shown["Weapons"], shown["Armor"], shown["Shields"]);
     assert_eq!(shown["Magic"], 3733);
     // adventurers_armory's equipment: Gear +90, Weapons +24, Armor +2 (1740, 529, 68 before).
-    assert_eq!(shown["Gear"], 1830);
-    assert_eq!(shown["Weapons"], 553);
-    assert_eq!(shown["Armor"], 70);
-    assert_eq!(shown["Shields"], 34);
+    // technology_guide's 238 items: Gear +200, Weapons +32, Armor +5, Shields +1 (1830, 553, 70, 34 before).
+    assert_eq!(shown["Gear"], 2030);
+    assert_eq!(shown["Weapons"], 585);
+    assert_eq!(shown["Armor"], 75);
+    assert_eq!(shown["Shields"], 35);
 
     let out = repo_root().join("tests/fixtures/market/market-counts.json");
     std::fs::create_dir_all(out.parent().unwrap()).unwrap();
