@@ -981,10 +981,18 @@ function runRow(row, spec, outDir) {
 
   const landed = resetToLanding();
   if (!landed) {
+    // What the reset was stuck on: the screen, its dialogs and the click targets it could see.
+    const stuck = latestSnapshot({ requireFresh: false, timeoutMs: 2000 }).snapshot;
+    const stuckPath = join(outDir, `${slug}.BLOCKED.png`);
+    driver.screenshot(stuckPath);
+    writeFileSync(
+      join(outDir, `${slug}.blocked.txt`),
+      `dialogs: ${JSON.stringify(stuck?.dialogs ?? [])}\ntargets: ${JSON.stringify((stuck?.targets ?? []).map((t) => t.name))}\n\n${stuck?.bodyText ?? ''}`,
+    );
     return {
       id: row.id,
       status: 'blocked',
-      screenshot: null,
+      screenshot: existsSync(stuckPath) ? stuckPath : null,
       rendered_excerpt: null,
       reason: 'could not reach the landing screen within 6 reset attempts',
     };
