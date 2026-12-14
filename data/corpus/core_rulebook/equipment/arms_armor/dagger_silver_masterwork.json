@@ -5,10 +5,16 @@
   "data": {
     "key": "Dagger (Silver/Masterwork)",
     "category": "arms_armor",
-    "name": "Dagger (Base)",
+    "name": "Masterwork Silver Dagger",
     "cost_gp": 322.0,
     "weight_lbs": null,
-    "description": "As a masterwork weapon, this alchemical silver dagger has a +1 enhancement bonus on attack rolls (but not to damage rolls)."
+    "description": "As a masterwork weapon, this alchemical silver dagger has a +1 enhancement bonus on attack rolls (but not to damage rolls).",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Dagger (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

@@ -5,10 +5,16 @@
   "data": {
     "key": "Rhino Hide",
     "category": "arms_armor",
-    "name": "Hide Armor (Base)",
+    "name": "Rhino Hide",
     "cost_gp": 5165.0,
     "weight_lbs": null,
-    "description": "This +2 hide armor is made from rhinoceros hide. In addition to granting a +2 enhancement bonus to AC, it has a -1 armor check penalty and deals an additional 2d6 points of damage on any successful charge attack made by the wearer, including a mounted charge."
+    "description": "This +2 hide armor is made from rhinoceros hide. In addition to granting a +2 enhancement bonus to AC, it has a -1 armor check penalty and deals an additional 2d6 points of damage on any successful charge attack made by the wearer, including a mounted charge.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Hide Armor (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

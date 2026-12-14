@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "This spell wards the subject and creates a mystic connection between you and the subject so that some of its wounds are transferred to you.",
     "key": "Wand of Shield Other",
-    "name": "Wand",
+    "name": "Wand of Shield Other",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

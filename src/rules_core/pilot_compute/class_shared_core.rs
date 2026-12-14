@@ -45,7 +45,8 @@ impl PilotBaseChassisComputation {
     ) -> Self {
         let (seed, facts) = self.sheet_rule_seed(input, package, extra_race_traits);
         self.sheet_lines = crate::rules_core::sheet_rule::render_sheet(package, &seed, &facts);
-        drop_the_bonus_of_an_item_not_worn(&mut self.sheet_lines, input, package);
+        let held = crate::rules_core::sheet_rule::held_set(package, &seed, &facts);
+        drop_the_bonus_of_an_item_not_worn(&mut self.sheet_lines, input, package, &held);
         // SD-36 F6b: a class line's hit die is the one its hit points are computed from.
         super::hit_die_source::print_hit_die_lines(&mut self.sheet_lines);
         self
@@ -81,13 +82,248 @@ impl PilotBaseChassisComputation {
     }
 }
 
+/// The senses a `senses.<sense>` row may name (the row-id contract).
+pub const HELD_SENSES: [&str; 7] = ["darkvision", "low_light_vision", "blindsense", "blindsight", "tremorsense", "see_in_darkness", "scent"];
+
+/// One stat-block `Senses` entry as `(sense slug, range)`: `Darkvision 60 ft.` is
+/// `("darkvision", 60)`, a sense with no range is 1. `None` for a `.CLEAR.` entry or a sense
+/// [`HELD_SENSES`] does not name.
+pub(crate) fn parse_sense(entry: &str) -> Option<(String, i16)> {
+    let entry = entry.trim();
+    if entry.starts_with('.') {
+        return None;
+    }
+    let (name, range) = match entry.find(|c: char| c.is_ascii_digit()) {
+        Some(at) => {
+            let digits: String = entry[at..].chars().take_while(char::is_ascii_digit).collect();
+            (&entry[..at], digits.parse::<i16>().ok()?)
+        }
+        None => (entry, 1),
+    };
+    let sense = crate::rules_core::sheet_rule::slug(name);
+    HELD_SENSES.contains(&sense.as_str()).then_some((sense, range))
+}
+
+/// One feat a held record grants and the character did not choose (operator answer Q2: shown as
+/// granted, never added to the chosen feats).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GrantedFeat {
+    /// The feat's id tail (`improved_critical`), as `feat.granted.<feat>` keys it.
+    pub feat: String,
+    /// Each target the granting records name for this feat (their `GrantedRuleOption` facts), as the
+    /// source writes it (`Longbow`, `Crossbow (Hand)`), sorted; empty when the grant names none.
+    pub targets: Vec<String>,
+    /// What grants it, in words: `the worn <item>`, the granting record's label, `the <class> class`
+    /// or `the <race> race`.
+    pub source: String,
+}
+
+/// Every feat the character's held records grant and the character did not choose, with its targets
+/// and source: the import comparison's reader of the `feat.granted.*` rows. Computes the chassis
+/// (`compute_pilot_base_chassis`); `extra_race_traits` are the race resolver's traits, as
+/// [`PilotBaseChassisComputation::with_sheet_rules`] takes them. A record held only through an item
+/// that is not `EquippedActive` grants nothing.
+pub fn granted_feats(
+    input: &CharacterInput,
+    package: &crate::rules_core::sheet_rule::SheetRulePackage,
+    extra_race_traits: &[String],
+) -> Vec<GrantedFeat> {
+    compute_pilot_base_chassis(input).granted_feats(input, package, extra_race_traits)
+}
+
+/// A feat target as a row-id tail: its words lower-cased and sorted, joined by `_`
+/// (`Crossbow (Hand)` -> `crossbow_hand`), the comparison's own key for a gear or target name.
+fn target_slug(target: &str) -> String {
+    let mut words: Vec<String> = target.split(|c: char| !c.is_ascii_alphanumeric()).filter(|w| !w.is_empty()).map(str::to_ascii_lowercase).collect();
+    words.sort();
+    words.join("_")
+}
+
+impl PilotBaseChassisComputation {
+    /// [`granted_feats`] over this computation.
+    pub(crate) fn granted_feats(
+        &self,
+        input: &CharacterInput,
+        package: &crate::rules_core::sheet_rule::SheetRulePackage,
+        extra_race_traits: &[String],
+    ) -> Vec<GrantedFeat> {
+        use crate::rules_core::sheet_rule::{held_set, id_slug, split_rule_id, Effect, GRANTED_RULE_OPTION_FACT};
+        let (seed, facts) = self.sheet_rule_seed(input, package, extra_race_traits);
+        let held = held_set(package, &seed, &facts);
+        let worn: Vec<&String> = input
+            .chosen
+            .equipment_selections
+            .iter()
+            .filter(|selection| selection.active_state == ActiveState::EquippedActive)
+            .filter_map(|selection| package.find("equipment", &id_slug(&selection.item_id)))
+            .collect();
+        // The record a held record's grant chain starts from (itself when nothing granted it).
+        let root = |id: &str| -> String {
+            let mut at = id.split('#').next().unwrap_or(id).to_owned();
+            for _ in 0..32 {
+                match held.rules.get(&at).and_then(|entry| entry.via.clone()) {
+                    Some(via) if via != at => at = via.split('#').next().unwrap_or(&via).to_owned(),
+                    _ => break,
+                }
+            }
+            at
+        };
+        let label = |id: &str| package.rule(id).map_or_else(|| id.to_owned(), |rule| rule.label.clone());
+        let through_a_stowed_item = |id: &str| {
+            let root = root(id);
+            split_rule_id(&root).1 == "equipment" && !worn.iter().any(|worn| **worn == root)
+        };
+        // Targets by granted feat rule id, from every held granter's `GrantedRuleOption` facts, with
+        // the first granter that names them.
+        let mut targets: std::collections::BTreeMap<&str, (Vec<String>, &str)> = std::collections::BTreeMap::new();
+        for id in held.rules.keys().filter(|id| !held.removed.contains(*id) && !through_a_stowed_item(id)) {
+            for effect in package.rule(id).map_or(&[][..], |rule| rule.grants.as_slice()) {
+                let Effect::FactDeclare { name, value } = effect else { continue };
+                let Some((feat, target)) = value.split_once('|').filter(|_| name == GRANTED_RULE_OPTION_FACT) else { continue };
+                let (list, _) = targets.entry(feat).or_insert_with(|| (Vec::new(), id.as_str()));
+                if !list.iter().any(|held| held == target) {
+                    list.push(target.to_owned());
+                }
+            }
+        }
+        let mut granted: Vec<GrantedFeat> = Vec::new();
+        for (id, entry) in &held.rules {
+            let (_, kind, slug) = split_rule_id(id);
+            // A class feature in the feat pool prints as the feat its label names (Martial Weapon
+            // Proficiency Output is Martial Weapon Proficiency).
+            let printed = (kind == "class_feature")
+                .then(|| package.rule(id))
+                .flatten()
+                .filter(|rule| rule.pool == "feat")
+                .and_then(|rule| package.find("feat", &crate::rules_core::sheet_rule::slug(&rule.label)))
+                .map(|feat_id| split_rule_id(feat_id).2);
+            let feat = printed.unwrap_or(slug);
+            if (kind != "feat" && printed.is_none()) || id.contains('#') || held.removed.contains(id) {
+                continue;
+            }
+            if granted.iter().any(|done| done.feat == feat) || through_a_stowed_item(id) {
+                continue;
+            }
+            // A chosen feat stays chosen; a held record that also grants it with targets of its own
+            // still shows those targets as a granted line naming that record (operator answer Q2).
+            let chosen = seed.feats.iter().any(|chosen| chosen == feat);
+            let granter = targets.get(id.as_str()).map(|(_, granter)| *granter);
+            if chosen && granter.is_none() {
+                continue;
+            }
+            let root = if chosen { root(granter.unwrap_or(id)) } else { root(id) };
+            let source = if split_rule_id(&root).1 == "equipment" {
+                format!("the worn {}", label(&root))
+            } else if let Some(granter) = granter.filter(|_| chosen) {
+                label(granter)
+            } else if let Some(via) = &entry.via {
+                label(via)
+            } else if let Some(class) = &entry.holder_class {
+                format!("the {class} class")
+            } else {
+                seed.race.as_deref().map_or_else(|| "a held record".to_owned(), |race| format!("the {race} race"))
+            };
+            let mut feat_targets = targets.get(id.as_str()).map(|(list, _)| list.clone()).unwrap_or_default();
+            feat_targets.sort();
+            granted.push(GrantedFeat { feat: feat.to_owned(), targets: feat_targets, source });
+        }
+        granted
+    }
+
+    /// The rows the held records state, over the same held set as
+    /// [`with_sheet_rules`](Self::with_sheet_rules) (printed and unprinted records alike):
+    /// - `feat.granted.<feat>` (value 1) for every feat [`granted_feats`] names, and
+    ///   `feat.granted.<feat>.<target>` for each of its targets, its words naming the source
+    ///   ("granted by the worn <item>", the granting record, the class or the race; operator
+    ///   answer Q2, decisions §7.11: never added to the chosen feats);
+    /// - `senses.<sense>` for every sense a held record's `Senses` entry states, the longest range
+    ///   of its sources, every source named;
+    ///
+    /// A record held only through an item the character does not wear (`EquippedActive`) gives
+    /// nothing.
+    pub fn held_record_rows(
+        &self,
+        input: &CharacterInput,
+        package: &crate::rules_core::sheet_rule::SheetRulePackage,
+        extra_race_traits: &[String],
+    ) -> Vec<ComputationExplanation> {
+        use crate::rules_core::sheet_rule::{id_slug, render_held_unprinted, render_sheet, split_rule_id};
+        let (seed, facts) = self.sheet_rule_seed(input, package, extra_race_traits);
+        let held = crate::rules_core::sheet_rule::held_set(package, &seed, &facts);
+        let worn: Vec<&String> = input
+            .chosen
+            .equipment_selections
+            .iter()
+            .filter(|selection| selection.active_state == ActiveState::EquippedActive)
+            .filter_map(|selection| package.find("equipment", &id_slug(&selection.item_id)))
+            .collect();
+        let root = |id: &str| -> String {
+            let mut at = id.split('#').next().unwrap_or(id).to_owned();
+            for _ in 0..32 {
+                match held.rules.get(&at).and_then(|entry| entry.via.clone()) {
+                    Some(via) if via != at => at = via.split('#').next().unwrap_or(&via).to_owned(),
+                    _ => break,
+                }
+            }
+            at
+        };
+        let through_a_stowed_item = |id: &str| {
+            let root = root(id);
+            split_rule_id(&root).1 == "equipment" && !worn.iter().any(|worn| **worn == root)
+        };
+        let mut rows = Vec::new();
+
+        for granted in self.granted_feats(input, package, extra_race_traits) {
+            let name = package.find("feat", &granted.feat).and_then(|id| package.rule(id)).map_or_else(|| granted.feat.clone(), |rule| rule.label.clone());
+            let detail = format!("{name}: granted by {}; not a chosen feat", granted.source);
+            for target in &granted.targets {
+                rows.push(ComputationExplanation {
+                    id: format!("feat.granted.{}.{}", granted.feat, target_slug(target)),
+                    value: 1,
+                    detail: format!("{name} ({target}): granted by {}; not a chosen feat", granted.source),
+                });
+            }
+            rows.push(ComputationExplanation { id: format!("feat.granted.{}", granted.feat), value: 1, detail });
+        }
+
+        // Senses, from the printed and unprinted lines alike.
+        let mut senses: Vec<(String, i16, Vec<String>)> = Vec::new();
+        let lines = render_sheet(package, &seed, &facts).into_iter().chain(render_held_unprinted(package, &seed, &facts));
+        for line in lines.filter(|line| !through_a_stowed_item(&line.id)) {
+            for entry in line.prose.lines().filter_map(|text| text.strip_prefix("Senses: ")) {
+                let Some((sense, range)) = parse_sense(entry) else { continue };
+                let source = format!("{} ({})", line.label, entry.trim());
+                match senses.iter_mut().find(|(held_sense, _, _)| *held_sense == sense) {
+                    Some((_, best, sources)) => {
+                        *best = (*best).max(range);
+                        if !sources.contains(&source) {
+                            sources.push(source);
+                        }
+                    }
+                    None => senses.push((sense, range, vec![source])),
+                }
+            }
+        }
+        rows.extend(senses.into_iter().map(|(sense, range, sources)| ComputationExplanation {
+            id: format!("senses.{sense}"),
+            value: range,
+            detail: format!("{sense}: {range} from {}", sources.join("; ")),
+        }));
+
+        rows
+    }
+}
+
 /// A stowed item's line keeps its words and gives no bonus, so the printed sheet agrees with its own
 /// totals: only `EquippedActive` feeds them. A held rule that targets a stat stops being a number; a
-/// `#` sibling that is only that bonus goes. A copy worn beside a copy stowed keeps the bonus.
+/// `#` sibling that is only that bonus goes. A copy worn beside a copy stowed keeps the bonus. A
+/// record the item grants (the bracers' Aspect of the Falcon) is the item's line too: its grant chain
+/// in `held` starts at the item.
 fn drop_the_bonus_of_an_item_not_worn(
     lines: &mut Vec<crate::rules_core::sheet_rule::SheetLine>,
     input: &CharacterInput,
     package: &crate::rules_core::sheet_rule::SheetRulePackage,
+    held: &crate::rules_core::sheet_rule::HeldSet,
 ) {
     use crate::rules_core::sheet_rule::{id_slug, SheetLineValue};
     let rule_of = |item_id: &str| package.find("equipment", &id_slug(item_id));
@@ -106,9 +342,21 @@ fn drop_the_bonus_of_an_item_not_worn(
     if stowed.is_empty() {
         return;
     }
+    // The record a held record's grant chain starts from (itself when nothing granted it).
+    let root = |id: &str| -> String {
+        let mut at = id.to_owned();
+        for _ in 0..32 {
+            match held.rules.get(&at).and_then(|entry| entry.via.clone()) {
+                Some(via) if via != at => at = via.split('#').next().unwrap_or(&via).to_owned(),
+                _ => break,
+            }
+        }
+        at
+    };
     lines.retain_mut(|line| {
         let (principal, sibling) = line.id.split_once('#').map_or((line.id.as_str(), false), |(head, _)| (head, true));
-        if !stowed.iter().any(|rule| rule.as_str() == principal) {
+        let root = root(principal);
+        if !stowed.iter().any(|rule| rule.as_str() == principal || **rule == root) {
             return true;
         }
         if package.rule(&line.id).is_none_or(|rule| rule.target.is_none()) {
@@ -1399,7 +1647,7 @@ pub(crate) struct CombatSizeModifiers {
 ///
 /// # Why the size comes from `race_resolver` and not `rules_catalog::crb`
 ///
-/// `race_resolver::race_size_for_race_token` is the authority per
+/// `character_size` (a held template's size, else `race_resolver::race_size_for_race_token`) is the authority per
 /// `decisions.md §25.5`: it covers all 18 in-scope races and reads each one's
 /// `~ Size` racial-default trait `TEMPLATE:SIZE_<code>`, which is *not* always
 /// the chassis' `FACT:BaseSize` (Aasimar and Tiefling carry `FACT:BaseSize|S`
@@ -1411,7 +1659,7 @@ pub(super) fn combat_size_modifiers(
     input: &CharacterInput,
     diagnostics: &mut Vec<ComputationDiagnostic>,
 ) -> CombatSizeModifiers {
-    match race_size_for_race_token(&input.chosen.race_id) {
+    match character_size(input) {
         Some(size) => CombatSizeModifiers {
             armor_class_and_attack: size.armor_class_size_modifier(),
             special: size.special_size_modifier(),
@@ -1520,6 +1768,165 @@ pub(crate) fn combat_maneuver_defense(
         + special_size_modifier
 }
 
+/// One class feature's bonus to Armor Class, in the part its bonus type puts it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ClassArmorClassBonus {
+    pub part: ArmorClassPart,
+    pub words: String,
+    pub value: i16,
+    /// A dodge bonus is lost with the Dexterity bonus; Defensive Instinct is not a dodge bonus.
+    pub kept_when_flat_footed: bool,
+}
+
+/// The fighter level Armor Training reads (CRB Fighter): the character's Fighter levels in any
+/// class mix, 0 when it has none.
+pub(crate) fn armor_training_level(input: &CharacterInput) -> u8 {
+    input.chosen.class_levels.iter().filter(|held| held.class_id == FIGHTER_CLASS_ID).map(|held| held.level).sum()
+}
+
+/// A suit of armor's weight class (CRB Table 6-6), after mithral makes it one lighter.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ArmorWeight {
+    Light,
+    Medium,
+    Heavy,
+}
+
+/// What a character wears and carries that a class feature's armor condition reads: the heaviest
+/// worn armor, whether a shield is worn, and whether the load is medium or heavier.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct WornDefense {
+    pub armor: Option<ArmorWeight>,
+    pub shield: bool,
+    pub encumbered: bool,
+}
+
+impl WornDefense {
+    /// Light or no armor.
+    fn light_or_none(self) -> bool {
+        self.armor.is_none_or(|weight| weight == ArmorWeight::Light)
+    }
+}
+
+/// The worn armor and shield of `input`, read from each worn item's type tags (its equipment record
+/// in the live rule package, else `data/equipment_types.json`); a record that states neither `Armor`
+/// nor `Shield` reads its resolved record's, then its base item's (`corpus`). The weight is the
+/// proficiency weight (`ArmorProf<weight>`: Elven Chain is light "in all ways"), else the weight
+/// tag. `encumbered` is the caller's load. Mithral armor, by a modifier on the copy or in the record,
+/// is one category lighter (CRB "Special Materials", Mithral: "one category lighter than normal for
+/// purposes of movement and other limitations").
+pub fn worn_defense(input: &CharacterInput, corpus: Option<&crate::rules_core::source_content::SourcePackageContent>, encumbered: bool) -> WornDefense {
+    use crate::rules_core::equipment_resolver::equipment_converted_resolve;
+    let mut worn = WornDefense { encumbered, ..WornDefense::default() };
+    let package = crate::rules_core::corpus_loader::live_sheet_rules();
+    let types = crate::rules_core::equipment_types::equipment_types().as_ref().ok();
+    let type_tags = |name: &str| -> Option<&'static Vec<String>> {
+        let key = name.strip_prefix("item:").unwrap_or(name);
+        let record_tags = package.and_then(|package| package.rule(package.find("equipment", &crate::rules_core::sheet_rule::slug(key))?)).map(|rule| &rule.tags);
+        record_tags.or_else(|| types?.get(key).or_else(|| types?.get(&format!("{key} (Base)"))))
+    };
+    let defends = |tags: &&Vec<String>| tags.iter().any(|tag| tag == "Armor" || tag == "Shield");
+    for selection in input.chosen.equipment_selections.iter().filter(|s| s.active_state == ActiveState::EquippedActive) {
+        let record = corpus.and_then(|corpus| equipment_converted_resolve(&selection.item_id, corpus));
+        let tags = type_tags(&selection.item_id)
+            .filter(defends)
+            .or_else(|| type_tags(&record?.identity).filter(defends))
+            .or_else(|| type_tags(record?.base_item.as_deref()?).filter(defends));
+        let Some(tags) = tags else { continue };
+        let has = |tag: &str| tags.iter().any(|held| held == tag);
+        if has("Shield") {
+            worn.shield = true;
+        } else if has("Armor") {
+            let in_the_record = record.map_or(&[][..], |record| record.eqmod_references.as_slice());
+            let mithral = selection.applied_modifiers.iter().chain(in_the_record).any(|modifier| modifier.starts_with("Material ~ Mithril ~ Armor"));
+            let stated = ["Heavy", "Medium", "Light"]
+                .into_iter()
+                .find(|weight| has(&format!("ArmorProf{weight}")))
+                .or_else(|| ["Heavy", "Medium"].into_iter().find(|weight| has(weight)));
+            let weight = match (stated, mithral) {
+                (Some("Heavy"), false) => ArmorWeight::Heavy,
+                (Some("Heavy"), true) | (Some("Medium"), false) => ArmorWeight::Medium,
+                _ => ArmorWeight::Light,
+            };
+            worn.armor = worn.armor.max(Some(weight));
+        }
+    }
+    worn
+}
+
+/// The class features' bonuses to Armor Class, each at its own class's level and under its record's
+/// own condition on what is worn: Brawler AC Bonus (ACG, "when wearing light or no armor"),
+/// Swashbuckler Nimble (ACG) and Gunslinger Nimble (UC) ("while wearing light or no armor"), all
+/// dodge; Wilder Elude Attack (UP), dodge, whose record states no condition; Shifter Defensive
+/// Instinct (UW), misc, kept when flat-footed. An archetype that replaces the feature (Brawler AC Bonus,
+/// either Nimble) takes it away.
+pub fn class_armor_class_bonuses(input: &CharacterInput, ability_modifiers: &AbilityModifiers, worn: WornDefense) -> Vec<ClassArmorClassBonus> {
+    use crate::rules_core::rules_catalog::{ultimate_psionics::wilder_features, ultimate_wilderness::shifter_features};
+    let level_of = |class: &str| input.chosen.class_levels.iter().find(|c| c.class_id == class).map(|c| c.level);
+    let dodge = |words: String, value: i16| ClassArmorClassBonus { part: ArmorClassPart::Dodge, words, value, kept_when_flat_footed: false };
+    let mut bonuses = Vec::new();
+    if let Some(level) = level_of("class:brawler").filter(|_| worn.light_or_none())
+        && archetype_resolver::archetype_claiming_slot_entry(input, "Brawler", "BrawlerACBonus").is_none()
+    {
+        bonuses.push(dodge("Brawler AC Bonus (dodge)".to_owned(), brawler_ac_bonus(level)));
+    }
+    if let Some(level) = level_of("class:swashbuckler").filter(|_| worn.light_or_none())
+        && archetype_resolver::archetype_claiming_slot_entry(input, "Swashbuckler", "SwashbucklerNimble").is_none()
+    {
+        bonuses.push(dodge("Swashbuckler Nimble (dodge)".to_owned(), swashbuckler_nimble_dodge_bonus(level)));
+    }
+    if let Some(level) = level_of("class:gunslinger").filter(|_| worn.light_or_none())
+        && archetype_resolver::archetype_claiming_slot_entry(input, "Gunslinger", "GunslingerNimble").is_none()
+    {
+        bonuses.push(dodge("Gunslinger Nimble (dodge)".to_owned(), (i16::from(level) + 2) / 4));
+    }
+    if let Some(bonus) = level_of("class:wilder").and_then(wilder_features::elude_attack_ac_bonus) {
+        bonuses.push(dodge("Wilder Elude Attack (dodge)".to_owned(), bonus));
+    }
+    // The record: the level term and half the Wisdom bonus always, the other half "when unarmored,
+    // not using a shield, unencumbered" (`ShifterACWisBonus/2` twice, once gated).
+    if let Some(bonus) = level_of("class:shifter").and_then(|level| shifter_features::defensive_instinct_ac_bonus(level, ability_modifiers.wisdom)) {
+        let unarmored = worn.armor.is_none() && !worn.shield && !worn.encumbered;
+        let wisdom = ability_modifiers.wisdom.max(0);
+        let value = bonus + if unarmored { wisdom - wisdom / 2 } else { 0 };
+        bonuses.push(ClassArmorClassBonus { part: ArmorClassPart::Misc, words: "Shifter Defensive Instinct".to_owned(), value, kept_when_flat_footed: true });
+    }
+    // A creature race's natural armour: kept when flat-footed, ignored by a touch attack and by CMD.
+    bonuses.push(ClassArmorClassBonus {
+        part: ArmorClassPart::Natural,
+        words: "Natural armor (creature)".to_owned(),
+        value: super::creature_natural_armor(input),
+        kept_when_flat_footed: true,
+    });
+    bonuses.retain(|bonus| bonus.value != 0);
+    bonuses
+}
+
+/// What a touch attack ignores of the [`class_armor_class_bonuses`]: their natural armour.
+pub fn class_armor_class_bonuses_not_against_touch(bonuses: &[ClassArmorClassBonus]) -> i16 {
+    bonuses.iter().filter(|bonus| bonus.part == ArmorClassPart::Natural).map(|bonus| bonus.value).sum()
+}
+
+/// The bonuses to Armor Class that Combat Maneuver Defense also takes and no worn item states (CRB
+/// "Combat Maneuver Defense": dodge, and the other types a class feature gives): the feat dodge bonus
+/// and every [`class_armor_class_bonuses`] term but natural armour. A worn item's are left out: the sheet adds those itself.
+pub fn armor_class_bonuses_to_cmd(input: &CharacterInput, ability_modifiers: &AbilityModifiers, worn: WornDefense) -> i16 {
+    feat_derived_pillar_contributions(input, ability_modifiers.strength).dodge_armor_class_bonus
+        + class_armor_class_bonuses(input, ability_modifiers, worn).iter().filter(|bonus| bonus.part != ArmorClassPart::Natural).map(|bonus| bonus.value).sum::<i16>()
+}
+
+/// What a class adds to Combat Maneuver Bonus over base attack, ability and size: Monk Maneuver
+/// Training (CRB Monk: "uses his monk level in place of his base attack bonus" for CMB), the monk
+/// level less the monk's three-quarter base attack.
+pub fn class_combat_maneuver_bonus(input: &CharacterInput) -> i16 {
+    input
+        .chosen
+        .class_levels
+        .iter()
+        .find(|c| c.class_id == MONK_CLASS_ID)
+        .map_or(0, |monk| monk_maneuver_training_cmb_bonus(monk.level))
+}
+
 /// PF1 touch Armor Class: the character's **own** Armor Class total with the
 /// contributors a touch attack ignores removed.
 ///
@@ -1577,6 +1984,22 @@ pub(crate) fn flat_footed_armor_class(
     dodge_typed_bonuses: i16,
 ) -> i16 {
     armor_class - dexterity_contribution_to_armor_class.max(0) - dodge_typed_bonuses
+}
+
+/// The shared Uncanny Dodge record every class's own Uncanny Dodge reaches (through `Default`, once
+/// the class's tracker raises the Uncanny Dodge level).
+pub const UNCANNY_DODGE_RULE: &str = "core_rulebook:class_feature:uncanny_dodge";
+
+/// Uncanny Dodge (CRB Barbarian, Rogue): the character "does not lose his Dexterity bonus to AC
+/// if the attacker is invisible" nor when flat-footed -- so it keeps its Dexterity and dodge
+/// bonuses on the flat-footed figure ([`flat_footed_armor_class`] then denies nothing). Read from
+/// the held set over the process's converted package; false when the package does not load.
+pub fn keeps_dexterity_when_flat_footed(input: &CharacterInput, base: &PilotBaseChassisComputation) -> bool {
+    use crate::rules_core::sheet_rule::{held_set, CharacterFacts, HeldSeed};
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return false };
+    let seed = HeldSeed::from_character(input, base);
+    let facts = CharacterFacts::from_character(input, base).with_linked_picks(package, &seed);
+    held_set(package, &seed, &facts).holds(UNCANNY_DODGE_RULE)
 }
 
 /// The PF1 size-category name, for explanation strings.
@@ -1829,9 +2252,10 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
     // known, so the "unrecognized class" fallback below stands down for it.
     // The `0`s it substitutes stay gated: that rule id is claim-blocking and
     // `contract::printed_sheet_cell_map` blocks the chassis cells on it.
-    let prestige_alone = diagnostics
-        .iter()
-        .any(|d| d.id == PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID);
+    // A monster class the race does not grant stands it down the same way.
+    let prestige_alone = diagnostics.iter().any(|d| {
+        d.id == PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID || d.id == MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID
+    });
     let (base_attack_bonus, base_saves) = computed_chassis
             .unwrap_or_else(|| {
             if prestige_alone {
@@ -2213,8 +2637,11 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
 
     // Brief 2 E1: last, so every initiative record above is already in `explanations`.
     ground_initiative_total(ability_modifiers.dexterity, &mut explanations);
+    // The misc parts beside the totals above.
+    let size_modifier = character_size(input).map(SizeCategory::armor_class_size_modifier);
+    upsert_total_part_rows(&mut explanations, base_attack_bonus, base_saves, ability_modifiers, size_modifier);
 
-    PilotBaseChassisComputation {
+    let mut computation = PilotBaseChassisComputation {
         ability_modifiers,
         base_attack_bonus,
         base_saves,
@@ -2225,7 +2652,26 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
         explanations,
         diagnostics,
         sheet_lines: Vec::new(),
+    };
+    keep_dexterity_on_the_flat_footed_row(input, &mut computation);
+    computation
+}
+
+/// Uncanny Dodge on the headless flat-footed row, from the same held-set predicate the corpus path
+/// reads ([`keeps_dexterity_when_flat_footed`]): the flat-footed AC is the AC. Run last, because the
+/// predicate reads the finished computation's class-feature rows.
+fn keep_dexterity_on_the_flat_footed_row(input: &CharacterInput, computation: &mut PilotBaseChassisComputation) {
+    let armor_class = computation.baseline_armor_class;
+    let Some(at) = computation.explanations.iter().position(|row| row.id == "defense.flat_footed_armor_class") else { return };
+    if computation.explanations[at].value == armor_class || !keeps_dexterity_when_flat_footed(input, computation) {
+        return;
     }
+    let row = &mut computation.explanations[at];
+    row.value = armor_class;
+    row.detail = format!(
+        "Flat-footed armor class: Uncanny Dodge (CRB Rogue, Barbarian: \"does not lose her Dexterity bonus to AC\" when \
+         flat-footed) keeps every term, so it is the armor class = {armor_class}"
+    );
 }
 
 /// Apply the Human ability-bonus choice's PF1 Core Rulebook +2 racial adjustment
@@ -2250,7 +2696,18 @@ pub fn compute_pilot_base_chassis(input: &CharacterInput) -> PilotBaseChassisCom
 /// this same Human-bonus arithmetic a second time, or falling back to the
 /// pre-bonus raw scores, which would be wrong for a Human whose chosen
 /// ability-bonus target is the relevant ability.
+///
+/// The class boosts to a score ([`apply_class_ability_boosts`]) are added here too, so every
+/// reader of the effective scores (combat, damage, encumbrance, the hub) holds them.
 pub fn apply_human_ability_bonus(
+    input: &CharacterInput,
+    explanations: &mut Vec<ComputationExplanation>,
+) -> AbilityScores {
+    let scores = human_ability_bonus(input, explanations);
+    apply_class_ability_boosts(input, scores, explanations)
+}
+
+fn human_ability_bonus(
     input: &CharacterInput,
     explanations: &mut Vec<ComputationExplanation>,
 ) -> AbilityScores {
@@ -2298,6 +2755,29 @@ pub fn apply_human_ability_bonus(
 
 /// Look up the chosen score for a named ability. Unknown ability names yield
 /// `None` rather than fabricating a value.
+/// Dragon Disciple Ability Boost (CRB Dragon Disciple, "Ability Boost (Ex)"): Strength +2 at 2nd
+/// and 4th level, Constitution +2 at 6th, Intelligence +2 at 8th, added to the score before the
+/// modifiers are derived. One `class_feature.dragon_disciple.ability_boost.<ability>` row per raised
+/// score.
+pub fn apply_class_ability_boosts(
+    input: &CharacterInput,
+    mut scores: AbilityScores,
+    explanations: &mut Vec<ComputationExplanation>,
+) -> AbilityScores {
+    let level: u8 = input.chosen.class_levels.iter().filter(|c| c.class_id == "class:dragon_disciple").map(|c| c.level).sum();
+    for (ability, steps) in [("strength", [2u8, 4].as_slice()), ("constitution", &[6]), ("intelligence", &[8])] {
+        let boost = 2 * steps.iter().filter(|step| level >= **step).count() as i16;
+        let Some(score) = ability_score_for(&scores, ability).filter(|_| boost > 0) else { continue };
+        scores = with_ability_score(scores, ability, score + boost);
+        explanations.push(ComputationExplanation {
+            id: format!("class_feature.dragon_disciple.ability_boost.{ability}"),
+            value: boost,
+            detail: format!("Dragon Disciple {level} Ability Boost: {ability} {score} + {boost} = {}", score + boost),
+        });
+    }
+    scores
+}
+
 pub(super) fn ability_score_for(scores: &AbilityScores, ability: &str) -> Option<i16> {
     match ability {
         "strength" => Some(scores.strength),
@@ -3569,7 +4049,9 @@ pub(super) fn is_supported_generic_class_family_single_class(input: &CharacterIn
     if generic_class_chassis::is_prestige(&class_level.class_id) {
         return false;
     }
-    generic_class_chassis::resolve(&class_level.class_id, class_level.level).is_some()
+    generic_class_chassis::resolve(&class_level.class_id, class_level.level)
+        .or_else(|| generic_class_chassis::resolve_monster(&input.chosen.race_id, &class_level.class_id, class_level.level))
+        .is_some()
 }
 
 /// A single-class character at a level `untabled_base_class_chassis::
@@ -3957,5 +4439,477 @@ mod generic_class_family_gate_tests {
             .class_levels
             .push(CharacterClassLevel { class_id: "class:ninja".to_owned(), level: 2 });
         assert!(!is_supported_generic_class_family_single_class(&mix));
+    }
+}
+
+/// Vision: one `senses.<sense>` row per sense a held record states (race trait,
+/// worn item, class feature), the range its value; a stowed item states none.
+#[cfg(test)]
+mod held_record_senses_tests {
+    use super::*;
+    use crate::rules_core::character_input::EquipmentSelection;
+    use crate::rules_core::class_census::load_sweep_fixture;
+    use crate::rules_core::class_seeds::input_for;
+    use crate::rules_core::sheet_rule::SheetRulePackage;
+    use crate::rules_core::sheet_rule_package;
+
+    fn package() -> &'static SheetRulePackage {
+        sheet_rule_package::package().as_ref().expect("the converted package loads")
+    }
+
+    fn sense(rows: &[ComputationExplanation], id: &str) -> Option<(i16, String)> {
+        rows.iter().find(|row| row.id == id).map(|row| (row.value, row.detail.clone()))
+    }
+
+    fn with_goggles(state: ActiveState) -> CharacterInput {
+        with_worn(class_at("fighter", 1), "item:goggles_of_night", state)
+    }
+
+    #[test]
+    fn worn_goggles_of_night_state_darkvision_sixty_and_stowed_ones_none() {
+        let input = with_goggles(ActiveState::EquippedActive);
+        let rows = compute_pilot_base_chassis(&input).held_record_rows(&input, package(), &[]);
+        let (range, detail) = sense(&rows, "senses.darkvision").unwrap_or_else(|| panic!("darkvision: {rows:?}"));
+        assert_eq!(range, 60);
+        assert!(detail.contains("Goggles of Night"), "the source is named: {detail}");
+        let stowed = with_goggles(ActiveState::SelectedInactive);
+        let rows = compute_pilot_base_chassis(&stowed).held_record_rows(&stowed, package(), &[]);
+        assert_eq!(sense(&rows, "senses.darkvision"), None, "{rows:?}");
+    }
+
+    #[test]
+    fn a_race_trait_states_its_sense_and_the_longest_range_wins() {
+        let input = with_goggles(ActiveState::EquippedActive);
+        let traits = ["Drow ~ Vision".to_owned()];
+        let rows = compute_pilot_base_chassis(&input).held_record_rows(&input, package(), &traits);
+        let (range, detail) = sense(&rows, "senses.darkvision").expect("darkvision");
+        assert_eq!(range, 120, "Drow 120 ft. beats the goggles' 60 ft.: {detail}");
+        assert_eq!(rows.iter().filter(|row| row.id == "senses.darkvision").count(), 1);
+    }
+
+    fn held_ids(input: &CharacterInput) -> Vec<String> {
+        use crate::rules_core::sheet_rule::{held_set, CharacterFacts, HeldSeed};
+        let computation = compute_pilot_base_chassis(input);
+        let seed = HeldSeed::from_character(input, &computation);
+        let facts = CharacterFacts::from_character(input, &computation).with_linked_picks(package(), &seed);
+        held_set(package(), &seed, &facts).rules.into_keys().collect()
+    }
+
+    fn class_at(class: &str, level: u8) -> CharacterInput {
+        input_for(&load_sweep_fixture().expect("census fixture"), class, level)
+    }
+
+    fn with_worn(mut input: CharacterInput, item: &str, state: ActiveState) -> CharacterInput {
+        input.chosen.equipment_selections.push(EquipmentSelection {
+            item_id: item.to_owned(),
+            equipped_or_active: state == ActiveState::EquippedActive,
+            active_state: state,
+            applied_modifiers: Vec::new(),
+        });
+        input
+    }
+
+    /// Operator answer Q2: a feat a worn item grants is a granted line naming the item, with each
+    /// target the item's grant names, and is never a chosen feat. A first-level Fighter (base attack
+    /// +1) still gets it: an automatic grant does not ask the feat's own prerequisite (base attack +8).
+    #[test]
+    fn worn_bracers_grant_improved_critical_with_its_bow_targets_and_stowed_ones_nothing() {
+        let input = with_worn(class_at("fighter", 1), "item:bracers_of_falcon_s_aim", ActiveState::EquippedActive);
+        let granted = granted_feats(&input, package(), &[]);
+        let critical = granted.iter().find(|g| g.feat == "improved_critical").unwrap_or_else(|| panic!("{granted:?}"));
+        assert_eq!(critical.source, "the worn Bracers of Falcon's Aim");
+        for target in ["Longbow", "Shortbow", "Crossbow (Hand)"] {
+            assert!(critical.targets.iter().any(|t| t == target), "{target}: {critical:?}");
+        }
+        assert!(!input.chosen.selected_feats.iter().any(|f| f.contains("critical")), "never a chosen feat");
+        let rows = compute_pilot_base_chassis(&input).held_record_rows(&input, package(), &[]);
+        for id in ["feat.granted.improved_critical", "feat.granted.improved_critical.longbow", "feat.granted.improved_critical.crossbow_hand"] {
+            let row = rows.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("{id}: {rows:?}"));
+            assert!(row.detail.contains("Bracers of Falcon's Aim"), "{row:?}");
+        }
+        let stowed = with_worn(class_at("fighter", 1), "item:bracers_of_falcon_s_aim", ActiveState::SelectedInactive);
+        assert!(!granted_feats(&stowed, package(), &[]).iter().any(|g| g.feat == "improved_critical"));
+    }
+
+    /// A feat the character chose and a worn item also grants keeps the item's targets as a granted
+    /// line naming the item; the chosen feat stays chosen and the item's targets are not added to it.
+    #[test]
+    fn a_chosen_feat_a_worn_item_also_grants_keeps_the_items_targets_as_a_granted_line() {
+        let mut input = with_worn(class_at("fighter", 1), "item:bracers_of_falcon_s_aim", ActiveState::EquippedActive);
+        input.chosen.selected_feats.push("feat:improved_critical".to_owned());
+        let granted = granted_feats(&input, package(), &[]);
+        let critical = granted.iter().find(|g| g.feat == "improved_critical").unwrap_or_else(|| panic!("{granted:?}"));
+        assert_eq!(critical.source, "the worn Bracers of Falcon's Aim");
+        assert!(critical.targets.iter().any(|t| t == "Longbow"), "{critical:?}");
+        let rows = compute_pilot_base_chassis(&input).held_record_rows(&input, package(), &[]);
+        let row = rows.iter().find(|row| row.id == "feat.granted.improved_critical.longbow").unwrap_or_else(|| panic!("{rows:?}"));
+        assert!(row.detail.contains("Bracers of Falcon's Aim"), "{row:?}");
+        input.chosen.equipment_selections.clear();
+        assert!(!granted_feats(&input, package(), &[]).iter().any(|g| g.feat == "improved_critical"), "a chosen feat alone is no granted line");
+    }
+
+    /// The class grants come from the converted class records, not a hand list: the Monk's Stunning
+    /// Fist (granted "even if he does not meet the prerequisites") and Improved Unarmed Strike at 1st
+    /// level, the Ranger's Endurance from 3rd.
+    #[test]
+    fn class_granted_feats_come_from_the_class_records() {
+        let monk = granted_feats(&class_at("monk", 1), package(), &[]);
+        for feat in ["stunning_fist", "improved_unarmed_strike"] {
+            let grant = monk.iter().find(|g| g.feat == feat).unwrap_or_else(|| panic!("{feat}: {monk:?}"));
+            assert!(grant.source.starts_with("Monk") || grant.source.contains("Stunning Fist") || grant.source.contains("Unarmed Strike"), "the class record is named: {grant:?}");
+        }
+        assert!(!granted_feats(&class_at("ranger", 2), package(), &[]).iter().any(|g| g.feat == "endurance"));
+        let ranger = granted_feats(&class_at("ranger", 3), package(), &[]);
+        assert!(ranger.iter().any(|g| g.feat == "endurance"), "{ranger:?}");
+        assert!(granted_feats(&class_at("fighter", 1), package(), &[]).is_empty(), "a Fighter 1 is granted no feat");
+    }
+
+    /// A class feature in the feat pool that prints as a feat (`Martial Weapon Proficiency Output`,
+    /// granted by the Samurai and the Aegis at 1st level) is a granted line of the feat it prints.
+    #[test]
+    fn a_feat_pool_class_feature_is_granted_as_the_feat_it_prints() {
+        for class in ["samurai", "aegis"] {
+            let granted = granted_feats(&class_at(class, 1), package(), &[]);
+            assert!(granted.iter().any(|g| g.feat == "martial_weapon_proficiency"), "{class}: {granted:?}");
+            assert!(!granted.iter().any(|g| g.feat == "martial_weapon_proficiency_output"), "{class}: keyed as the feat, not the output record");
+        }
+    }
+
+    /// The shared Uncanny Dodge record is held from the record every character holds (`Default`,
+    /// once the class's tracker raises the Uncanny Dodge level), so only from the class level that
+    /// grants it: Rogue 4, not Rogue 2.
+    #[test]
+    fn uncanny_dodge_is_held_from_the_class_level_that_grants_it() {
+        let uncanny = "core_rulebook:class_feature:uncanny_dodge".to_owned();
+        assert!(held_ids(&class_at("rogue", 4)).contains(&uncanny), "a Rogue 4 holds Uncanny Dodge");
+        assert!(!held_ids(&class_at("rogue", 2)).contains(&uncanny), "a Rogue 2 does not");
+        assert!(held_ids(&class_at("barbarian", 2)).contains(&uncanny), "a Barbarian 2 holds Uncanny Dodge");
+        assert!(!held_ids(&class_at("fighter", 4)).contains(&uncanny), "a Fighter 4 does not");
+    }
+
+    #[test]
+    fn uncanny_dodge_keeps_dexterity_when_flat_footed_from_the_level_that_grants_it() {
+        for (class, level, keeps) in [("rogue", 4, true), ("rogue", 2, false), ("barbarian", 2, true), ("barbarian", 1, false), ("fighter", 4, false)] {
+            let input = class_at(class, level);
+            assert_eq!(keeps_dexterity_when_flat_footed(&input, &compute_pilot_base_chassis(&input)), keeps, "{class} {level}");
+        }
+    }
+
+    #[test]
+    fn a_sense_with_no_range_states_one() {
+        assert_eq!(parse_sense("Low-Light Vision"), Some(("low_light_vision".to_owned(), 1)));
+        assert_eq!(parse_sense("Darkvision 60 ft."), Some(("darkvision".to_owned(), 60)));
+        assert_eq!(parse_sense("Tremorsense 30 ft."), Some(("tremorsense".to_owned(), 30)));
+        assert_eq!(parse_sense(".CLEAR.Darkvision"), None, "a clear states no sense");
+        assert_eq!(parse_sense("Smog Sight"), None, "a sense the row-id contract does not name");
+    }
+}
+
+
+/// Class bonuses to Armor Class, the AC bonuses Combat Maneuver Defense also takes, Monk Maneuver
+/// Training on CMB, and Uncanny Dodge on the headless flat-footed row: each read by both combat paths
+/// from one function.
+#[cfg(test)]
+mod class_armor_and_maneuver_tests {
+    use super::*;
+    use crate::rules_core::character_input::EquipmentSelection;
+    use crate::rules_core::class_census::load_sweep_fixture;
+    use crate::rules_core::class_seeds::input_for;
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use crate::rules_core::pilot_compute_corpus::compute_combat_baseline_from_corpus;
+    use crate::rules_core::source_content::SourcePackageContent;
+    use std::path::Path;
+
+    /// The census character of `class` at `level`, holding nothing but Power Attack (inactive), the
+    /// posture both combat paths compute for.
+    fn class_at(class: &str, level: u8) -> CharacterInput {
+        let mut input = input_for(&load_sweep_fixture().expect("census fixture"), class, level);
+        input.chosen.equipment_selections = vec![EquipmentSelection {
+            item_id: POWER_ATTACK_ITEM_ID.to_owned(),
+            equipped_or_active: false,
+            active_state: ActiveState::SelectedInactive,
+            applied_modifiers: Vec::new(),
+        }];
+        input
+    }
+
+    fn row(base: &PilotBaseChassisComputation, id: &str) -> i16 {
+        base.explanations.iter().find(|row| row.id == id).map(|row| row.value).unwrap_or_else(|| panic!("{id}: {:?}", base.diagnostics))
+    }
+
+    fn bonuses(input: &CharacterInput) -> Vec<(ArmorClassPart, i16, bool)> {
+        let base = compute_pilot_base_chassis(input);
+        class_armor_class_bonuses(input, &base.ability_modifiers, WornDefense::default()).into_iter().map(|b| (b.part, b.value, b.kept_when_flat_footed)).collect()
+    }
+
+    #[test]
+    fn class_armor_class_bonuses_name_each_class_at_its_own_level() {
+        assert_eq!(bonuses(&class_at("brawler", 18)), [(ArmorClassPart::Dodge, 4, false)], "Brawler 18 AC Bonus +4");
+        assert_eq!(bonuses(&class_at("brawler", 3)), [], "no AC Bonus before 4th");
+        assert_eq!(bonuses(&class_at("swashbuckler", 14)), [(ArmorClassPart::Dodge, 3, false)], "Nimble (14+1)/4");
+        assert_eq!(bonuses(&class_at("gunslinger", 5)), [(ArmorClassPart::Dodge, 1, false)], "Nimble (5+2)/4");
+        assert_eq!(bonuses(&class_at("wilder", 11)), [(ArmorClassPart::Dodge, 3, false)], "Elude Attack (11+2)/4");
+        let shifter = bonuses(&class_at("shifter", 10));
+        assert!(matches!(shifter.as_slice(), [(ArmorClassPart::Misc, value, true)] if *value >= 2), "Defensive Instinct is misc and kept flat-footed: {shifter:?}");
+        assert_eq!(bonuses(&class_at("fighter", 10)), []);
+    }
+
+    #[test]
+    fn cmd_takes_the_feat_dodge_bonus_and_the_class_ac_bonuses() {
+        let mut brawler = class_at("brawler", 18);
+        brawler.chosen.selected_feats.retain(|feat| feat != "feat:dodge");
+        brawler.chosen.selected_choices.retain(|choice| choice.selection_id != "feat:dodge");
+        let base = compute_pilot_base_chassis(&brawler);
+        assert_eq!(armor_class_bonuses_to_cmd(&brawler, &base.ability_modifiers, WornDefense::default()), 4);
+        brawler.chosen.selected_feats.push("feat:dodge".to_owned());
+        let base = compute_pilot_base_chassis(&brawler);
+        assert_eq!(armor_class_bonuses_to_cmd(&brawler, &base.ability_modifiers, WornDefense::default()), 5, "Dodge 1 + AC Bonus 4");
+        let fighter = class_at("fighter", 1);
+        assert_eq!(armor_class_bonuses_to_cmd(&fighter, &compute_pilot_base_chassis(&fighter).ability_modifiers, WornDefense::default()), 1, "Dodge alone");
+    }
+
+    #[test]
+    fn monk_maneuver_training_puts_the_monk_level_on_cmb() {
+        assert_eq!(class_combat_maneuver_bonus(&class_at("monk", 5)), 2, "monk 5 for a base attack of 3");
+        assert_eq!(class_combat_maneuver_bonus(&class_at("monk", 2)), 1);
+        assert_eq!(class_combat_maneuver_bonus(&class_at("fighter", 5)), 0);
+        assert_eq!(class_combat_maneuver_bonus(&class_at("unchained_monk", 5)), 0, "full base attack: nothing to replace");
+    }
+
+    /// The headless rows read the same functions: CMB and CMD carry the class terms, AC the class
+    /// parts, and flat-footed AC denies the class dodge bonuses.
+    #[test]
+    fn the_headless_rows_carry_the_class_terms() {
+        for (class, level) in [("brawler", 18), ("monk", 5), ("swashbuckler", 14), ("wilder", 11), ("shifter", 10)] {
+            let input = class_at(class, level);
+            let base = compute_pilot_base_chassis(&input);
+            let modifiers = base.ability_modifiers;
+            let special = character_size(&input).map_or(0, SizeCategory::special_size_modifier);
+            let cmb = combat_maneuver_bonus(base.base_attack_bonus, modifiers.strength, modifiers.dexterity, character_size(&input), special);
+            assert_eq!(row(&base, "combat.combat_maneuver_bonus"), cmb + class_combat_maneuver_bonus(&input), "{class} CMB");
+            let cmd = combat_maneuver_defense(base.base_attack_bonus, modifiers.strength, modifiers.dexterity, special);
+            assert_eq!(row(&base, "defense.combat_maneuver_defense"), cmd + armor_class_bonuses_to_cmd(&input, &modifiers, worn_defense(&input, None, false)), "{class} CMD");
+            let class_bonuses = class_armor_class_bonuses(&input, &modifiers, worn_defense(&input, None, false));
+            for part in [ArmorClassPart::Dodge, ArmorClassPart::Misc] {
+                let class_part: i16 = class_bonuses.iter().filter(|b| b.part == part).map(|b| b.value).sum();
+                assert!(row(&base, part.id()) >= class_part, "{class} {part:?} part holds the class bonus");
+            }
+            let denied: i16 = class_bonuses.iter().filter(|b| !b.kept_when_flat_footed).map(|b| b.value).sum();
+            let ac = row(&base, "defense.baseline_armor_class");
+            let dexterity = row(&base, "defense.armor_class.dexterity").max(0);
+            let feat_dodge = feat_derived_pillar_contributions(&input, modifiers.strength).denied_to_flat_footed_armor_class();
+            if !keeps_dexterity_when_flat_footed(&input, &base) {
+                assert_eq!(row(&base, "defense.flat_footed_armor_class"), ac - dexterity - feat_dodge - denied, "{class} flat-footed");
+            }
+        }
+    }
+
+    fn corpus() -> SourcePackageContent<'static> {
+        load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }])
+    }
+
+    /// Uncanny Dodge reaches both twins: the headless flat-footed row is the AC for a Rogue 4 and a
+    /// Barbarian 2, as the corpus path's is; a Rogue 3 still loses its Dexterity on both.
+    #[test]
+    fn uncanny_dodge_keeps_the_headless_flat_footed_row_at_the_armor_class_as_the_corpus_path_does() {
+        let corpus = corpus();
+        for (class, level, keeps) in [("rogue", 4, true), ("barbarian", 2, true), ("rogue", 3, false)] {
+            let input = class_at(class, level);
+            let base = compute_pilot_base_chassis(&input);
+            let headless = row(&base, "defense.flat_footed_armor_class");
+            let ac = row(&base, "defense.baseline_armor_class");
+            assert_eq!(headless == ac, keeps, "{class} {level}: flat-footed {headless}, AC {ac}");
+            let sheet = compute_combat_baseline_from_corpus(&base, &input, &corpus).unwrap_or_else(|unmet| panic!("{unmet:?}"));
+            assert_eq!(sheet.flat_footed_armor_class == sheet.armor_class, keeps, "{class} {level} corpus path");
+        }
+    }
+
+    /// The twins agree: the headless receipt and the corpus path give one melee line, one Armor Class,
+    /// one flat-footed AC, one CMB and one CMD; the melee line is also the sheet's baseline row.
+    #[test]
+    fn the_headless_receipt_and_the_corpus_path_agree_on_every_defense_and_maneuver_total() {
+        let corpus = corpus();
+        for (class, level) in [("brawler", 18), ("monk", 5), ("swashbuckler", 14), ("wilder", 11), ("shifter", 10), ("rogue", 4), ("rogue", 3), ("fighter", 5)] {
+            let input = class_at(class, level);
+            let base = compute_pilot_base_chassis(&input);
+            let corpus_path = compute_combat_baseline_from_corpus(&base, &input, &corpus).unwrap_or_else(|unmet| panic!("{class} {level}: {unmet:?}"));
+            let sheet_melee = crate::rules_core::pilot_compute_corpus::baseline_attack_rows(&base, &input, (0, ""))
+                .into_iter()
+                .find(|row| row.id == "combat.baseline_melee_attack_bonus")
+                .map(|row| row.value);
+            let at = format!("{class} {level}");
+            assert_eq!(row(&base, "combat.baseline_melee_attack_bonus"), corpus_path.melee_attack_bonus, "{at} melee");
+            assert_eq!(sheet_melee, Some(corpus_path.melee_attack_bonus), "{at} sheet melee row");
+            assert_eq!(row(&base, "defense.baseline_armor_class"), corpus_path.armor_class, "{at} AC");
+            assert_eq!(row(&base, "defense.flat_footed_armor_class"), corpus_path.flat_footed_armor_class, "{at} flat-footed AC");
+            assert_eq!(row(&base, "combat.combat_maneuver_bonus"), corpus_path.combat_maneuver_bonus, "{at} CMB");
+            assert_eq!(row(&base, "defense.combat_maneuver_defense"), corpus_path.combat_maneuver_defense, "{at} CMD");
+        }
+    }
+
+    fn wearing(mut input: CharacterInput, items: &[(&str, &[&str])]) -> CharacterInput {
+        input.chosen.equipment_selections.extend(items.iter().map(|(item, modifiers)| EquipmentSelection {
+            item_id: (*item).to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: modifiers.iter().map(|m| (*m).to_owned()).collect(),
+        }));
+        input
+    }
+
+    const MITHRAL_MEDIUM: &[&str] = &["Material ~ Mithril ~ Armor / Medium"];
+
+    #[test]
+    fn worn_defense_reads_the_armor_weight_the_shield_and_mithral() {
+        let worn = |items: &[(&str, &[&str])]| worn_defense(&wearing(class_at("fighter", 1), items), None, false);
+        assert_eq!(worn(&[]), WornDefense::default());
+        assert_eq!(worn(&[("Chain Shirt", &[])]).armor, Some(ArmorWeight::Light));
+        assert_eq!(worn(&[("Breastplate", &[])]).armor, Some(ArmorWeight::Medium));
+        assert_eq!(worn(&[("Breastplate", MITHRAL_MEDIUM)]).armor, Some(ArmorWeight::Light), "mithral: one category lighter");
+        assert_eq!(worn(&[("Full Plate", &[])]).armor, Some(ArmorWeight::Heavy));
+        assert_eq!(worn(&[("Full Plate", &["Material ~ Mithril ~ Armor / Heavy"])]).armor, Some(ArmorWeight::Medium));
+        let buckler = worn(&[("Buckler", &[])]);
+        assert_eq!((buckler.armor, buckler.shield), (None, true), "a shield is not armor");
+        assert!(worn_defense(&class_at("fighter", 1), None, true).encumbered);
+    }
+
+    /// Each class bonus under its record's own condition: Brawler AC Bonus and both Nimbles only in
+    /// light or no armor (mithral medium armor counts as light), Elude Attack whatever is worn, and
+    /// Defensive Instinct's second half of the Wisdom bonus only unarmored, with no shield and unencumbered.
+    #[test]
+    fn class_armor_class_bonuses_follow_the_armor_the_character_wears() {
+        let value = |class: &str, level: u8, items: &[(&str, &[&str])], encumbered: bool| {
+            let mut input = wearing(class_at(class, level), items);
+            // Wisdom 17 (+3): an odd bonus, so its two halves differ.
+            input.chosen.ability_scores.wisdom = 17;
+            let base = compute_pilot_base_chassis(&input);
+            class_armor_class_bonuses(&input, &base.ability_modifiers, worn_defense(&input, None, encumbered)).iter().filter(|b| b.part != ArmorClassPart::Natural).map(|b| b.value).sum::<i16>()
+        };
+        for (class, level, bonus) in [("brawler", 18, 4), ("swashbuckler", 14, 3), ("gunslinger", 5, 1)] {
+            assert_eq!(value(class, level, &[], false), bonus, "{class} unarmored");
+            assert_eq!(value(class, level, &[("Chain Shirt", &[])], false), bonus, "{class} in light armor");
+            assert_eq!(value(class, level, &[("Breastplate", MITHRAL_MEDIUM)], false), bonus, "{class} in mithral medium armor");
+            assert_eq!(value(class, level, &[("Breastplate", &[])], false), 0, "{class} in medium armor");
+            assert_eq!(value(class, level, &[("Full Plate", &[])], false), 0, "{class} in heavy armor");
+        }
+        assert_eq!(value("wilder", 11, &[("Breastplate", &[])], false), 3, "Elude Attack states no armor condition");
+        let (level_term, wisdom) = (10 / 4, 3);
+        assert_eq!(value("shifter", 10, &[], false), level_term + wisdom, "unarmored: the whole Wisdom bonus");
+        for (items, encumbered, words) in [
+            (&[("Breastplate", &[][..])][..], false, "in armor"),
+            (&[("Buckler", &[][..])][..], false, "with a shield"),
+            (&[][..], true, "encumbered"),
+        ] {
+            assert_eq!(value("shifter", 10, items, encumbered), level_term + wisdom / 2, "{words}: half the Wisdom bonus");
+        }
+    }
+
+    /// A named suit or shield whose own record states no `Armor` or `Shield` type reads its base
+    /// item's; a record's proficiency weight (`ArmorProf<weight>`) is its weight; a record whose own
+    /// modifiers make it mithral is one category lighter.
+    #[test]
+    fn worn_defense_reads_named_armor_by_its_base_item_and_its_proficiency_weight() {
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "ultimate_equipment", dir: Path::new("data/corpus/ultimate_equipment") },
+        ]);
+        let value = |class: &str, level: u8, item: &str| {
+            let mut input = wearing(class_at(class, level), &[(item, &[])]);
+            input.chosen.ability_scores.wisdom = 17;
+            let base = compute_pilot_base_chassis(&input);
+            class_armor_class_bonuses(&input, &base.ability_modifiers, worn_defense(&input, Some(&corpus), false)).iter().filter(|b| b.part != ArmorClassPart::Natural).map(|b| b.value).sum::<i16>()
+        };
+        assert_eq!(value("brawler", 18, "Dwarven Plate"), 0, "full plate by its base item: no AC Bonus");
+        assert_eq!(value("shifter", 10, "Lion's Shield"), 10 / 4 + 3 / 2, "a shield by its base item: half the Wisdom bonus");
+        assert_eq!(value("swashbuckler", 14, "Elven Chain"), 3, "light by its proficiency weight: Nimble stays");
+        assert_eq!(value("swashbuckler", 14, "Breastplate of Vanishing"), 3, "a mithral breastplate record is light");
+        let worn = |item: &str| worn_defense(&wearing(class_at("fighter", 1), &[(item, &[])]), Some(&corpus), false).armor;
+        assert_eq!(worn("Dwarven Plate"), Some(ArmorWeight::Heavy));
+        assert_eq!(worn("Elven Chain"), Some(ArmorWeight::Light));
+        assert_eq!(worn("Breastplate of Vanishing"), Some(ArmorWeight::Light));
+    }
+
+    /// The headless receipt reads the load the corpus path reads: a shifter carrying a medium load
+    /// loses the unarmoured half of Defensive Instinct on both.
+    #[test]
+    fn the_twins_agree_on_the_class_armor_class_bonus_of_an_encumbered_character() {
+        let corpus = corpus();
+        let mut input = class_at("shifter", 10);
+        input.chosen.ability_scores.strength = 8;
+        input.chosen.equipment_selections.push(EquipmentSelection {
+            item_id: "Full Plate".to_owned(),
+            equipped_or_active: false,
+            active_state: ActiveState::SelectedInactive,
+            applied_modifiers: Vec::new(),
+        });
+        let receipt = crate::rules_core::pilot_compute_corpus::compute_pilot_with_corpus(&input, &corpus);
+        assert_ne!(receipt.corpus_derived.encumbrance.level, crate::rules_core::encumbrance::EncumbranceLevel::Light, "50 lb on Strength 8");
+        let sheet = compute_combat_baseline_from_corpus(&receipt.base, &input, &corpus).unwrap_or_else(|unmet| panic!("{unmet:?}"));
+        assert_eq!(row(&receipt.base, "defense.baseline_armor_class"), sheet.armor_class, "AC");
+        assert_eq!(row(&receipt.base, "defense.combat_maneuver_defense"), sheet.combat_maneuver_defense, "CMD");
+        let mut bare = class_at("shifter", 10);
+        bare.chosen.ability_scores.strength = 8;
+        let unencumbered = compute_combat_baseline_from_corpus(&compute_pilot_base_chassis(&bare), &bare, &corpus).unwrap_or_else(|unmet| panic!("{unmet:?}"));
+        assert!(sheet.combat_maneuver_defense < unencumbered.combat_maneuver_defense, "the load takes the unarmoured half");
+    }
+
+    /// Both twins read the gate: a shifter in a chain shirt reads the same smaller AC and CMD on the
+    /// headless receipt and the corpus path, and a brawler keeps its AC Bonus in it on both.
+    #[test]
+    fn the_twins_agree_on_the_class_armor_class_bonus_of_a_character_in_armor() {
+        let corpus = corpus();
+        for (class, level) in [("shifter", 10), ("brawler", 18), ("swashbuckler", 14)] {
+            let bare = class_at(class, level);
+            let armored = wearing(class_at(class, level), &[(CHAIN_SHIRT_ITEM_ID, &[])]);
+            let totals = |input: &CharacterInput| {
+                let base = compute_pilot_base_chassis(input);
+                let sheet = compute_combat_baseline_from_corpus(&base, input, &corpus).unwrap_or_else(|unmet| panic!("{class}: {unmet:?}"));
+                assert_eq!(row(&base, "defense.baseline_armor_class"), sheet.armor_class, "{class} AC");
+                assert_eq!(row(&base, "defense.combat_maneuver_defense"), sheet.combat_maneuver_defense, "{class} CMD");
+                (sheet.armor_class, sheet.combat_maneuver_defense)
+            };
+            let ((bare_ac, bare_cmd), (armored_ac, armored_cmd)) = (totals(&bare), totals(&armored));
+            let modifiers = compute_pilot_base_chassis(&bare).ability_modifiers;
+            let lost = if class == "shifter" { modifiers.wisdom.max(0) - modifiers.wisdom.max(0) / 2 } else { 0 };
+            assert_eq!(bare_cmd - armored_cmd, lost, "{class} CMD");
+            let chain_shirt = armored_ac - bare_ac + lost;
+            assert!(chain_shirt > 0, "{class}: the chain shirt's own bonus is the rest of the change ({chain_shirt})");
+        }
+    }
+}
+
+/// Dragon Disciple Ability Boost on the scores every total reads.
+#[cfg(test)]
+mod class_ability_boost_tests {
+    use super::*;
+    use crate::rules_core::character_input::load_character_input_fixture;
+
+    fn sorcerer_dragon_disciple(disciple: u8) -> CharacterInput {
+        let mut fixture = "case_id=case:test\nsource_package_id=core_rulebook\nrace_id=race:elf\nclass_level=class:sorcerer:5\n".to_owned();
+        if disciple > 0 {
+            fixture.push_str(&format!("class_level=class:dragon_disciple:{disciple}\n"));
+        }
+        fixture.push_str("ability=strength:14\nability=dexterity:12\nability=constitution:12\nability=intelligence:10\nability=wisdom:10\nability=charisma:18\n");
+        load_character_input_fixture(&fixture).character_input.expect("the fixture loads")
+    }
+
+    fn row(input: &CharacterInput, id: &str) -> Option<i16> {
+        compute_pilot_base_chassis(input).explanations.iter().find(|row| row.id == id).map(|row| row.value)
+    }
+
+    #[test]
+    fn dragon_disciple_ability_boost_raises_strength_by_four_at_fourth_level() {
+        let four = sorcerer_dragon_disciple(4);
+        assert_eq!(row(&four, "ability_modifier.strength"), Some(4), "Str 14 + 4 = 18");
+        assert_eq!(compute_pilot_base_chassis(&four).ability_modifiers.strength, 4);
+        // The effective scores every other reader takes (damage, encumbrance, the hub) hold it too.
+        assert_eq!(apply_human_ability_bonus(&four, &mut Vec::new()).strength, 18);
+        assert_eq!(row(&four, "ability_modifier.constitution"), Some(1), "no Constitution boost before 6th");
+        assert_eq!(row(&sorcerer_dragon_disciple(1), "ability_modifier.strength"), Some(2), "none at 1st");
+        assert_eq!(row(&sorcerer_dragon_disciple(2), "ability_modifier.strength"), Some(3), "Str 16 at 2nd");
+        let eight = sorcerer_dragon_disciple(8);
+        assert_eq!(row(&eight, "ability_modifier.constitution"), Some(2), "Con 12 + 2");
+        assert_eq!(row(&eight, "ability_modifier.intelligence"), Some(1), "Int 10 + 2");
+        assert_eq!(row(&sorcerer_dragon_disciple(0), "class_feature.dragon_disciple.ability_boost.strength"), None);
     }
 }

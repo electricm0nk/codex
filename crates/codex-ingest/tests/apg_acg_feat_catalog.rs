@@ -296,6 +296,11 @@ fn cross_book_feat_key_repeats_are_exactly_the_known_set() {
             ("Returning Throw", RuleSetId::Upsi, RuleSetId::Isr),
             ("Desert Dweller", RuleSetId::Uw, RuleSetId::Iswg),
             ("Strangler", RuleSetId::Uc, RuleSetId::MonsterCodex),
+            // Reprints: melee_tactics_toolbox printed these three first; ultimate_wilderness reprints
+            // them with the same prerequisites and the same BENEFIT (mtt_feats.lst vs uw_feats.lst rows).
+            ("Aquatic Combatant", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
+            ("Aquatic Spell", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
+            ("One Eye Open", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
         ]
     );
 
@@ -312,7 +317,8 @@ fn cross_book_feat_key_repeats_are_exactly_the_known_set() {
 #[test]
 fn the_aggregate_catalog_spans_every_ingested_book() {
     let books = all_feat_tables();
-    assert_eq!(books.len(), 23);
+    // 23 + the two Player Companion books (AdventurersArmory2, MeleeTacticsToolbox).
+    assert_eq!(books.len(), 25);
 
     let entries_for = |rule_set: RuleSetId| {
         books
@@ -376,9 +382,11 @@ fn the_aggregate_catalog_spans_every_ingested_book() {
     // non-`NAMEISPI:YES` declarations; `isg_abilities_feat.lst`'s 86).
     assert_eq!(entries_for(RuleSetId::Isc), 23); // 0 + 23
     assert_eq!(entries_for(RuleSetId::Isg), 86); // 0 + 86
+    assert_eq!(entries_for(RuleSetId::AdventurersArmory2), 15); // 0 + 15
+    assert_eq!(entries_for(RuleSetId::MeleeTacticsToolbox), 31); // 0 + 31
 
     let total: usize = books.iter().map(|b| b.entries.len()).sum();
-    assert_eq!(total, 2227, "186 CRB + 172 APG + 129 ACG + 235 ARG + 17 PU + 23 UCA + 107 UI + 136 UW + 263 UC + 156 UM + 222 UPsi + 15 Ce + 61 Ha + 50 Isr + 68 Oa + 31 Iswg + 32 MonsterCodex + 199 Mythic + 6 Isi + 1 Botd2 + 9 InnerSeaTaverns + 23 Isc + 86 Isg = 1578 hand-authored + 649 corpus gap rows (83, 242, 199, after excluded 159 VISIBLE:EXPORT twins from the raw 358, Gate 0 book-onboarding precondition's 9, onboarding's (card 11) 109)");
+    assert_eq!(total, 2273, "2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 186 CRB + 172 APG + 129 ACG + 235 ARG + 17 PU + 23 UCA + 107 UI + 136 UW + 263 UC + 156 UM + 222 UPsi + 15 Ce + 61 Ha + 50 Isr + 68 Oa + 31 Iswg + 32 MonsterCodex + 199 Mythic + 6 Isi + 1 Botd2 + 9 InnerSeaTaverns + 23 Isc + 86 Isg = 1578 hand-authored + 649 corpus gap rows (83, 242, 199, after excluded 159 VISIBLE:EXPORT twins from the raw 358, Gate 0 book-onboarding precondition's 9, onboarding's (card 11) 109)");
 }
 
 #[test]

@@ -1,0 +1,21 @@
+{
+  "card": "E4.13n3",
+  "lens": "damage",
+  "stage": "refute-damage (round 3, after fix round 2 cb61d137b5 + docs 64804c3ceb)",
+  "read_at": {"origin/tranche-47": "1a90ff96c820448b8a58d15c7585cb6cac31c243", "origin/stc47/e4.13n3": "64804c3ceb1a1e2966e2361dcb7a6f53f5d6f36d"},
+  "earlier_rounds": ["verify-damage-round1.json (hub token; closed)", "verify-damage-round2.json (2 points; both closed below)"],
+  "refuted": false,
+  "points": [],
+  "checked_and_held": [
+    "Round-2 point 1 (sheet test could not fail) closed: the effect body moved verbatim into exported startPlayerMadeItemsLoad (same then/catch/cancel; the effect still returns the cancel; setStatus/loadCharacterCustom same as before). starfinderSheet.test.ts now pins the effect line and the <PlayerMadeItemsList items={playerMadeItems} /> line in the whitespace-normalised source (deleting either makes the assert throw) and runs the loader with an injected load (asks for the id, shows equipment, failure message, cancelled shows nothing). The vacuous 'no list' SSR assert was removed, not kept. RED fix2-red-wiring.log 'Error: the sheet reads the player-made items with load_character_custom when it opens' (a behaviour line). Cmd: git diff 9add5bc964 64804c3ceb -- apps/ ; cat $HAND/logs/fix2-red-wiring.log",
+    "Round-2 point 2 (inventory prose) closed: sf1e.rs row now states the 108.6 s figure is the 4-test measurement and the 5th test is untimed; starfinderSheet.test.ts evidence names the list, the wiring pin and the injected-loader run. Cmd: git diff 9add5bc964 64804c3ceb -- docs/testing/test-inventory.tsv",
+    "Fix round 2 touched no .rs file (git diff --stat 9add5bc964 64804c3ceb: 2 frontend files + docs), so the round-2 cargo evidence (fix-verify-desktop.log, 1589 passed, 0 FAILED) still stands for the Rust side.",
+    "fix2-verify-npm.log: runs 'tsc --noEmit' (typecheck) then '231/231 test files passed.'; 'starfinderSheet: 4 seeds, 212 engine rows rendered' and 'PASS src/characterHub/starfinderSheet.test.ts' (no seed test weakened: same 4 seeds as before).",
+    "fix2-smoke.log: '2/2 green, 0 red', real store 'UNTOUCHED' (count 15379 and sha256 equal before/after), 0 leftover. Screenshot smoke-fix2/import-pcg-sf-player-made-item-opens.png viewed: Starfinder sheet, PLAYER-MADE ITEMS with 3 records, the long computer name whole on one line at 1920 px, other boxes intact.",
+    "allowGlobalForbid ['failure'] on the new smoke row is an existing pattern: 33 rows of spec.json carry it (python over git show of spec.json). A failed custom.json read would still fail the row: the marker 'PLAYER-MADE ITEMS' renders only for a non-empty list.",
+    "Whole-branch footprint vs tranche-47 (git diff --stat): code files character_custom.rs, print/mod.rs, print/layout/sf1e.rs, StarfinderCharacterSheet.tsx, starfinderSheet.test.ts, ui-smoke spec.json; no hub/adapter DTO, no saved shape, no STC-46 file, no data/** file. Saved shapes, other systems (pf1 unchanged, Pack B default) as held in round 2.",
+    "Name scan re-run with the branch's guard and hash list: git diff origin/develop...origin/stc47/e4.13n3 -> 45811 lines, 0 hits; git log -p origin/tranche-47..origin/stc47/e4.13n3 -> 3947 lines, 0 hits (the receipt's 45761/3857 were taken before the final docs commit 64804c3ceb).",
+    "Retro: 2 corrections in stc47-e4.13n3-fix.jsonl for the two round-2 points, each with the claimed/actual pair."
+  ],
+  "not_checked": "No cargo or npm run (read-only stage): the mutation runs in the receipt not reproduced (by reading: removing either pinned line breaks the source.includes assert); test_inventory.py check and package_name_guard.py not re-run (need a checkout); the source-text pin is brittle to a harmless reformat that changes tokens (it would fail loud, not pass silently); a mounted-DOM test of the effect does not exist (disclosed in the receipt); the slow tier; a narrow window wrap on screen; the PDF by eye."
+}

@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to cold, as though using the Elemental Spell (cold) feat.",
     "key": "Rod (Elemental Cold/Lesser)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Elemental Cold/Lesser)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

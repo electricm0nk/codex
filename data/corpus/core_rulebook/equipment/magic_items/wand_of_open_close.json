@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "You can open or close (your choice) a door, chest, box, window, bag, pouch, bottle, barrel, or other container.",
     "key": "Wand of Open/Close",
-    "name": "Wand",
+    "name": "Wand of Open/Close",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

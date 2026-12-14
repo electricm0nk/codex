@@ -14,8 +14,16 @@
       0
     ],
     [
+      "Acute Senses",
+      2
+    ],
+    [
       "Adjustable Disguise",
       3
+    ],
+    [
+      "Aerial Tracks",
+      4
     ],
     [
       "Aid",
@@ -38,8 +46,16 @@
       1
     ],
     [
+      "Anticipate Thoughts",
+      2
+    ],
+    [
       "Arcane Sight",
       3
+    ],
+    [
+      "Aspect of the Nightingale",
+      1
     ],
     [
       "Atonement",
@@ -47,6 +63,10 @@
     ],
     [
       "Aura Sight",
+      4
+    ],
+    [
+      "Ban Corruption",
       4
     ],
     [
@@ -62,8 +82,28 @@
       5
     ],
     [
+      "Barbed Chains",
+      1
+    ],
+    [
+      "Battlemind Link",
+      4
+    ],
+    [
+      "Beacon of Luck",
+      4
+    ],
+    [
+      "Bestow Weapon Proficiency",
+      2
+    ],
+    [
       "Blade Barrier",
       6
+    ],
+    [
+      "Blade of Light",
+      4
     ],
     [
       "Blasphemy",
@@ -82,12 +122,44 @@
       1
     ],
     [
+      "Blessing of the Mole",
+      3
+    ],
+    [
+      "Blessing of the Watch",
+      1
+    ],
+    [
+      "Blistering Invective",
+      2
+    ],
+    [
       "Blood Biography",
       3
     ],
     [
+      "Blood Ties",
+      5
+    ],
+    [
+      "Bloodbath",
+      2
+    ],
+    [
       "Bloodhound",
       2
+    ],
+    [
+      "Bone Flense",
+      3
+    ],
+    [
+      "Boneshaker",
+      2
+    ],
+    [
+      "Bowstaff",
+      1
     ],
     [
       "Brand",
@@ -98,8 +170,36 @@
       4
     ],
     [
+      "Brand of Conformity",
+      1
+    ],
+    [
+      "Brand of Hobbling",
+      2
+    ],
+    [
+      "Brand of Tracking",
+      4
+    ],
+    [
       "Break Enchantment",
       5
+    ],
+    [
+      "Brightest Light",
+      4
+    ],
+    [
+      "Brittle Portal",
+      2
+    ],
+    [
+      "Brow Gasher",
+      2
+    ],
+    [
+      "Build Trust",
+      2
     ],
     [
       "Bullet Ward",
@@ -108,6 +208,14 @@
     [
       "Burst Bonds",
       1
+    ],
+    [
+      "Burst of Glory",
+      4
+    ],
+    [
+      "Burst of Speed",
+      3
     ],
     [
       "Calm Emotions",
@@ -130,6 +238,10 @@
       1
     ],
     [
+      "Channel Vigor",
+      3
+    ],
+    [
       "Chaos Hammer",
       4
     ],
@@ -142,6 +254,34 @@
       6
     ],
     [
+      "Cleansing Fire",
+      4
+    ],
+    [
+      "Codex-Named Unit (spell_adventurers_guide_ag_spells_lst_34)",
+      6
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_gods_isg_spells_lst_51)",
+      2
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_gods_isg_spells_lst_7)",
+      1
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_magic_ism_spells_lst_28)",
+      3
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_world_guide_iswg_spells_lst_20)",
+      6
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_world_guide_iswg_spells_lst_9)",
+      1
+    ],
+    [
       "Command",
       1
     ],
@@ -150,8 +290,28 @@
       5
     ],
     [
+      "Commune with Texts",
+      6
+    ],
+    [
+      "Compel Hostility",
+      1
+    ],
+    [
+      "Compelling Rant",
+      5
+    ],
+    [
       "Comprehend Languages",
       1
+    ],
+    [
+      "Conditional Curse",
+      4
+    ],
+    [
+      "Conditional Favor",
+      2
     ],
     [
       "Confess",
@@ -162,11 +322,19 @@
       2
     ],
     [
+      "Contagious Zeal",
+      3
+    ],
+    [
       "Continual Flame",
       3
     ],
     [
       "Coordinated Effort",
+      3
+    ],
+    [
+      "Countless Eyes",
       3
     ],
     [
@@ -176,6 +344,14 @@
     [
       "Create Water",
       0
+    ],
+    [
+      "Cruel Jaunt",
+      6
+    ],
+    [
+      "Crusader's Edge",
+      4
     ],
     [
       "Cure Critical Wounds",
@@ -206,8 +382,24 @@
       1
     ],
     [
+      "Curse of Magic Negation",
+      4
+    ],
+    [
+      "Curse of the Outcast",
+      4
+    ],
+    [
+      "Damnation",
+      3
+    ],
+    [
       "Darkness",
       2
+    ],
+    [
+      "Daybreak Arrow",
+      3
     ],
     [
       "Daylight",
@@ -218,6 +410,22 @@
       0
     ],
     [
+      "Daze (Mass)",
+      4
+    ],
+    [
+      "Deadeye's Arrow",
+      1
+    ],
+    [
+      "Deadeye's Lore",
+      1
+    ],
+    [
+      "Deadly Juggernaut",
+      3
+    ],
+    [
       "Death Knell",
       2
     ],
@@ -226,11 +434,39 @@
       4
     ],
     [
+      "Deathless",
+      4
+    ],
+    [
+      "Decapitate",
+      5
+    ],
+    [
+      "Deceitful Veneer",
+      4
+    ],
+    [
       "Deeper Darkness",
       3
     ],
     [
+      "Defending Bone",
+      2
+    ],
+    [
+      "Delay Pain",
+      2
+    ],
+    [
       "Delay Poison",
+      2
+    ],
+    [
+      "Delay Poison (Communal)",
+      3
+    ],
+    [
+      "Demand Offering",
       2
     ],
     [
@@ -242,8 +478,24 @@
       2
     ],
     [
+      "Desperate Weapon",
+      1
+    ],
+    [
+      "Detect Anxieties",
+      3
+    ],
+    [
       "Detect Chaos",
       1
+    ],
+    [
+      "Detect Charm",
+      1
+    ],
+    [
+      "Detect Desires",
+      3
     ],
     [
       "Detect Evil",
@@ -262,6 +514,10 @@
       0
     ],
     [
+      "Detect Magic (Greater)",
+      2
+    ],
+    [
       "Detect Poison",
       0
     ],
@@ -278,6 +534,14 @@
       1
     ],
     [
+      "Detect the Faithful",
+      1
+    ],
+    [
+      "Detoxify",
+      3
+    ],
+    [
       "Dictum",
       6
     ],
@@ -288,6 +552,14 @@
     [
       "Discern Lies",
       4
+    ],
+    [
+      "Discovery Torch",
+      2
+    ],
+    [
+      "Disguise Other",
+      2
     ],
     [
       "Disguise Self",
@@ -322,12 +594,20 @@
       6
     ],
     [
+      "Disrupt Silence",
+      3
+    ],
+    [
       "Disrupt Undead",
       0
     ],
     [
       "Disrupting Weapon",
       5
+    ],
+    [
+      "Distressing Tone",
+      2
     ],
     [
       "Divination",
@@ -342,12 +622,36 @@
       4
     ],
     [
+      "Divine Pursuit",
+      5
+    ],
+    [
       "Doom",
       1
     ],
     [
+      "Ear-Piercing Scream",
+      1
+    ],
+    [
+      "Early Judgment",
+      2
+    ],
+    [
+      "Effortless Armor",
+      2
+    ],
+    [
+      "Eldritch Fever",
+      3
+    ],
+    [
       "Enchantment Foil",
       4
+    ],
+    [
+      "Enshroud Thoughts",
+      2
     ],
     [
       "Enthrall",
@@ -356,6 +660,22 @@
     [
       "Expeditious Retreat",
       1
+    ],
+    [
+      "Fabricate Disguise",
+      1
+    ],
+    [
+      "Fairness",
+      2
+    ],
+    [
+      "Fallback Strategy",
+      1
+    ],
+    [
+      "False Alibi",
+      3
     ],
     [
       "Fear",
@@ -368,6 +688,10 @@
     [
       "Fester (Mass)",
       6
+    ],
+    [
+      "Find Quarry",
+      4
     ],
     [
       "Find Traps",
@@ -386,6 +710,18 @@
       2
     ],
     [
+      "Fleshworm Infestation",
+      4
+    ],
+    [
+      "Fleshy Facade",
+      2
+    ],
+    [
+      "Flickering Lights",
+      2
+    ],
+    [
       "Focused Scrutiny",
       2
     ],
@@ -394,16 +730,44 @@
       2
     ],
     [
+      "Forbid Action",
+      1
+    ],
+    [
+      "Forbid Action (Greater)",
+      5
+    ],
+    [
       "Forbiddance",
       6
+    ],
+    [
+      "Forced Quiet",
+      1
     ],
     [
       "Forced Repentance",
       4
     ],
     [
+      "Forceful Strike",
+      4
+    ],
+    [
+      "Foster Hatred",
+      5
+    ],
+    [
       "Freedom of Movement",
       4
+    ],
+    [
+      "Freedom's Toast",
+      5
+    ],
+    [
+      "Funereal Weapon",
+      1
     ],
     [
       "Geas (Lesser)",
@@ -414,12 +778,24 @@
       5
     ],
     [
+      "Ghost Whip",
+      2
+    ],
+    [
       "Ghostbane Dirge",
       2
     ],
     [
       "Ghostbane Dirge (Mass)",
       5
+    ],
+    [
+      "Ghostly Disguise",
+      2
+    ],
+    [
+      "Glimpse of Truth",
+      4
     ],
     [
       "Glyph of Warding",
@@ -442,12 +818,32 @@
       3
     ],
     [
+      "Handy Grapnel",
+      1
+    ],
+    [
       "Harm",
       6
     ],
     [
+      "Harvest Knowledge",
+      4
+    ],
+    [
+      "Haunting Reminder",
+      2
+    ],
+    [
+      "Haze of Dreams",
+      1
+    ],
+    [
       "Heal",
       6
+    ],
+    [
+      "Hedging Weapons",
+      1
     ],
     [
       "Heightened Awareness",
@@ -460,6 +856,14 @@
     [
       "Heroism",
       3
+    ],
+    [
+      "Hex Ward",
+      1
+    ],
+    [
+      "Hidden Presence",
+      2
     ],
     [
       "Hidden Speech",
@@ -478,8 +882,16 @@
       2
     ],
     [
+      "Hollow Heroism",
+      4
+    ],
+    [
       "Holy Ice Weapon",
       2
+    ],
+    [
+      "Holy Javelin",
+      3
     ],
     [
       "Holy Smite",
@@ -494,8 +906,24 @@
       2
     ],
     [
+      "Horn of Pursuit",
+      1
+    ],
+    [
+      "Howling Agony",
+      2
+    ],
+    [
+      "Hunter's Blessing",
+      5
+    ],
+    [
       "Hunter's Eye",
       3
+    ],
+    [
+      "Hunter's Lore",
+      2
     ],
     [
       "Inflict Critical Wounds",
@@ -518,8 +946,40 @@
       6
     ],
     [
+      "Inflict Pain",
+      2
+    ],
+    [
+      "Inflict Pain (Mass)",
+      5
+    ],
+    [
       "Inflict Serious Wounds",
       3
+    ],
+    [
+      "Inheritor's Smite",
+      2
+    ],
+    [
+      "Instant Fake",
+      3
+    ],
+    [
+      "Instant Portrait",
+      1
+    ],
+    [
+      "Instrument of Agony",
+      2
+    ],
+    [
+      "Interrogation",
+      1
+    ],
+    [
+      "Interrogation (Greater)",
+      4
     ],
     [
       "Invisibility",
@@ -538,6 +998,18 @@
       3
     ],
     [
+      "Iron Stake",
+      2
+    ],
+    [
+      "Isolate",
+      3
+    ],
+    [
+      "Judgment Light",
+      4
+    ],
+    [
       "Keen Edge",
       3
     ],
@@ -546,16 +1018,108 @@
       2
     ],
     [
+      "Knock (Mass)",
+      6
+    ],
+    [
+      "Know Peerage",
+      2
+    ],
+    [
+      "Know the Enemy",
+      1
+    ],
+    [
+      "Leashed Shackles",
+      4
+    ],
+    [
       "Legend Lore",
       6
+    ],
+    [
+      "Lend Judgment",
+      1
+    ],
+    [
+      "Lend Judgment (Greater)",
+      5
     ],
     [
       "Light",
       0
     ],
     [
+      "Light Prison",
+      2
+    ],
+    [
+      "Litany of Defense",
+      2
+    ],
+    [
+      "Litany of Eloquence",
+      3
+    ],
+    [
+      "Litany of Entanglement",
+      3
+    ],
+    [
+      "Litany of Escape",
+      4
+    ],
+    [
+      "Litany of Madness",
+      6
+    ],
+    [
+      "Litany of Righteousness",
+      3
+    ],
+    [
+      "Litany of Sight",
+      4
+    ],
+    [
+      "Litany of Sloth",
+      1
+    ],
+    [
+      "Litany of Thunder",
+      5
+    ],
+    [
+      "Litany of Vengeance",
+      5
+    ],
+    [
+      "Litany of Warding",
+      3
+    ],
+    [
+      "Litany of Weakness",
+      1
+    ],
+    [
       "Locate Object",
       3
+    ],
+    [
+      "Locate Weakness",
+      3
+    ],
+    [
+      "Lock Gaze",
+      1
+    ],
+    [
+      "Longshot",
+      1
+    ],
+    [
+      "Mage's Decree",
+      5
     ],
     [
       "Magic Circle against Chaos",
@@ -574,6 +1138,14 @@
       3
     ],
     [
+      "Magic Siege Engine",
+      2
+    ],
+    [
+      "Magic Siege Engine (Greater)",
+      4
+    ],
+    [
       "Magic Vestment",
       3
     ],
@@ -590,11 +1162,43 @@
       3
     ],
     [
+      "Mark of Blood",
+      2
+    ],
+    [
       "Mark of Justice",
       5
     ],
     [
+      "Mark of the Reptile God",
+      4
+    ],
+    [
+      "Meticulous Match",
+      3
+    ],
+    [
+      "Miasmal Dread",
+      3
+    ],
+    [
       "Muffle Sound",
+      2
+    ],
+    [
+      "Mythic Severance",
+      3
+    ],
+    [
+      "Named Bullet",
+      4
+    ],
+    [
+      "Named Bullet (Greater)",
+      6
+    ],
+    [
+      "Necrostasis",
       2
     ],
     [
@@ -602,15 +1206,47 @@
       4
     ],
     [
+      "Night of Blades",
+      3
+    ],
+    [
       "Nondetection",
       3
+    ],
+    [
+      "Oath of Anonymity",
+      0
     ],
     [
       "Obscure Object",
       3
     ],
     [
+      "Open Book",
+      2
+    ],
+    [
+      "Open and Shut",
+      1
+    ],
+    [
       "Order's Wrath",
+      4
+    ],
+    [
+      "Overwhelming Presence",
+      6
+    ],
+    [
+      "Pack Empathy",
+      3
+    ],
+    [
+      "Peacebond",
+      1
+    ],
+    [
+      "Peacebond (Greater)",
       4
     ],
     [
@@ -622,32 +1258,108 @@
       4
     ],
     [
+      "Persuasive Goad",
+      1
+    ],
+    [
+      "Pick Your Poison",
+      1
+    ],
+    [
+      "Pillow Talk",
+      3
+    ],
+    [
+      "Plague Bearer",
+      6
+    ],
+    [
+      "Planar Inquiry",
+      3
+    ],
+    [
       "Planeslayer's Call",
       4
+    ],
+    [
+      "Poisoned Egg",
+      1
     ],
     [
       "Prayer",
       3
     ],
     [
+      "Preserve Grace",
+      1
+    ],
+    [
+      "Probe History",
+      4
+    ],
+    [
+      "Profane Nimbus",
+      5
+    ],
+    [
+      "Prognostication",
+      6
+    ],
+    [
       "Protection from Chaos",
       1
+    ],
+    [
+      "Protection from Chaos (Communal)",
+      2
     ],
     [
       "Protection from Energy",
       3
     ],
     [
+      "Protection from Energy (Communal)",
+      4
+    ],
+    [
       "Protection from Evil",
       1
+    ],
+    [
+      "Protection from Evil (Communal)",
+      2
     ],
     [
       "Protection from Good",
       1
     ],
     [
+      "Protection from Good (Communal)",
+      2
+    ],
+    [
       "Protection from Law",
       1
+    ],
+    [
+      "Protection from Law (Communal)",
+      2
+    ],
+    [
+      "Psychic Reading",
+      2
+    ],
+    [
+      "Qualm",
+      2
+    ],
+    [
+      "Quick Change",
+      2
+    ],
+    [
+      "Quieting Weapons",
+      4
     ],
     [
       "Read Magic",
@@ -655,6 +1367,10 @@
     ],
     [
       "Rebuke",
+      4
+    ],
+    [
+      "Red Hand of the Killer",
       4
     ],
     [
@@ -678,6 +1394,14 @@
       2
     ],
     [
+      "Replay Tracks",
+      4
+    ],
+    [
+      "Reprobation",
+      4
+    ],
+    [
       "Repulsion",
       6
     ],
@@ -686,12 +1410,20 @@
       2
     ],
     [
+      "Resist Energy (Communal)",
+      3
+    ],
+    [
       "Resistance",
       0
     ],
     [
       "Resounding Blow",
       5
+    ],
+    [
+      "Respectful Quiet",
+      3
     ],
     [
       "Restoration",
@@ -706,6 +1438,18 @@
       3
     ],
     [
+      "Returning Weapon",
+      1
+    ],
+    [
+      "Returning Weapon (Communal)",
+      2
+    ],
+    [
+      "Reveal Secrets",
+      1
+    ],
+    [
       "Righteous Might",
       5
     ],
@@ -714,15 +1458,39 @@
       3
     ],
     [
+      "Rotting Alliance",
+      6
+    ],
+    [
+      "Rumormonger",
+      2
+    ],
+    [
       "Sacred Bond",
       2
+    ],
+    [
+      "Sacred Nimbus",
+      5
+    ],
+    [
+      "Sadomasochism",
+      3
     ],
     [
       "Sanctify Armor",
       4
     ],
     [
+      "Sanctify Corpse",
+      1
+    ],
+    [
       "Sanctuary",
+      1
+    ],
+    [
+      "Scarify",
       1
     ],
     [
@@ -730,16 +1498,52 @@
       3
     ],
     [
+      "Secret Speech",
+      1
+    ],
+    [
       "See Invisibility",
       2
+    ],
+    [
+      "Seek Shelter",
+      4
     ],
     [
       "Seek Thoughts",
       3
     ],
     [
+      "Selective Alarm",
+      3
+    ],
+    [
       "Sending",
       4
+    ],
+    [
+      "Sense Fear",
+      2
+    ],
+    [
+      "Sense Madness",
+      2
+    ],
+    [
+      "Sessile Spirit",
+      4
+    ],
+    [
+      "Shackle",
+      2
+    ],
+    [
+      "Shadow Barbs",
+      4
+    ],
+    [
+      "Shamefully Overdressed",
+      2
     ],
     [
       "Shared Wrath",
@@ -762,6 +1566,14 @@
       3
     ],
     [
+      "Shifted Steps",
+      2
+    ],
+    [
+      "Shroud of Darkness",
+      5
+    ],
+    [
       "Sift",
       0
     ],
@@ -770,20 +1582,48 @@
       2
     ],
     [
+      "Slave to Sin",
+      3
+    ],
+    [
       "Sleepwalk",
       4
+    ],
+    [
+      "Smite Abomination",
+      4
+    ],
+    [
+      "Soul Vault",
+      3
     ],
     [
       "Speak with Dead",
       3
     ],
     [
+      "Spell Gauge",
+      2
+    ],
+    [
       "Spell Immunity",
       4
     ],
     [
+      "Spell Immunity (Communal)",
+      5
+    ],
+    [
       "Spell Resistance",
       5
+    ],
+    [
+      "Spiral Ascent",
+      3
+    ],
+    [
+      "Spiral Descent",
+      2
     ],
     [
       "Spiritual Weapon",
@@ -795,6 +1635,14 @@
     ],
     [
       "Stoneskin",
+      4
+    ],
+    [
+      "Stoneskin (Communal)",
+      5
+    ],
+    [
+      "Straitjacket",
       4
     ],
     [
@@ -810,8 +1658,36 @@
       3
     ],
     [
+      "Sun's Disdain",
+      2
+    ],
+    [
+      "Sun's Disdain (Mass)",
+      5
+    ],
+    [
+      "Surmount Affliction",
+      2
+    ],
+    [
+      "Tactical Acumen",
+      2
+    ],
+    [
       "Telepathic Bond",
       5
+    ],
+    [
+      "Terrible Remorse",
+      3
+    ],
+    [
+      "Thaumaturgic Circle",
+      4
+    ],
+    [
+      "They Know",
+      3
     ],
     [
       "Tireless Pursuers",
@@ -824,6 +1700,14 @@
     [
       "Tongues",
       2
+    ],
+    [
+      "Transplant Visage",
+      4
+    ],
+    [
+      "True Appraisal",
+      1
     ],
     [
       "True Seeing",
@@ -842,6 +1726,10 @@
       2
     ],
     [
+      "Unerring Weapon",
+      1
+    ],
+    [
       "Unhallow",
       5
     ],
@@ -854,24 +1742,64 @@
       2
     ],
     [
+      "Unshakable Zeal",
+      6
+    ],
+    [
       "Unwilling Shield",
       5
+    ],
+    [
+      "Vexing Miscalculation",
+      2
     ],
     [
       "Virtue",
       0
     ],
     [
+      "Vocal Alteration",
+      1
+    ],
+    [
+      "Voluminous Vocabulary",
+      2
+    ],
+    [
+      "Wall of Silver",
+      5
+    ],
+    [
       "Ward the Faithful",
       3
+    ],
+    [
+      "Wartrain Mount",
+      1
     ],
     [
       "Weapon of Awe",
       2
     ],
     [
+      "Weapons Against Evil",
+      1
+    ],
+    [
+      "Weaponwand",
+      1
+    ],
+    [
       "Whispering Wind",
       2
+    ],
+    [
+      "Wither Limb",
+      6
+    ],
+    [
+      "Witness",
+      3
     ],
     [
       "Word of Chaos",

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Bloody-Knuckled Rowdy ~ Combat Style Student",
+    "name": "Combat Style Student",
+    "class": "Bloodrager",
+    "description": "A bloody-knuckled rowdy gains a bonus style feat or a feat with a style feat as a prerequisite. The bloodyknuckled rowdy treats his bloodrager levels as monk levels when qualifying for and calculating the effects of style feats and feats that have style feats as prerequisites.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloody-Knuckled Rowdy ~ Combat Style Student"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.ArchetypeAbility.SpecialQuality.BloodragerUncannyDodge.BloodragerImprovedUncannyDodge"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonkFeatQualify|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A bloody-knuckled rowdy gains a bonus style feat or a feat with a style feat as a prerequisite. The bloodyknuckled rowdy treats his bloodrager levels as monk levels when qualifying for and calculating the effects of style feats and feats that have style feats as prerequisites."
+      },
+      {
+        "key": "DESC",
+        "value": " The bloody-knuckled rowdy also gains the Combat Style Master feat. He doesn't need to meet the prerequisites for this feat.|PREVARGTEQ:BloodragerLVL,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|TYPE=Style"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Combat Style Master|PREVARGTEQ:BloodragerLVL,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkFeatQualify|BloodragerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 17,
+    "record_key": "Bloody-Knuckled Rowdy ~ Combat Style Student"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

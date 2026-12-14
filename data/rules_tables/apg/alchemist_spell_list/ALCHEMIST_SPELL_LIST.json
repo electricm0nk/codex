@@ -10,8 +10,20 @@
   },
   "rows": [
     [
+      "Ablative Barrier",
+      2
+    ],
+    [
+      "Absorb Toxicity",
+      3
+    ],
+    [
       "Absorbing Touch",
       3
+    ],
+    [
+      "Acute Senses",
+      2
     ],
     [
       "Adhesive Blood",
@@ -19,6 +31,10 @@
     ],
     [
       "Adhesive Spittle",
+      1
+    ],
+    [
+      "Adjuring Step",
       1
     ],
     [
@@ -30,8 +46,24 @@
       4
     ],
     [
+      "Age Resistance",
+      4
+    ],
+    [
+      "Age Resistance (Greater)",
+      5
+    ],
+    [
+      "Age Resistance (Lesser)",
+      3
+    ],
+    [
       "Aid",
       2
+    ],
+    [
+      "Air Breathing",
+      3
     ],
     [
       "Air Step",
@@ -40,6 +72,10 @@
     [
       "Air Walk",
       4
+    ],
+    [
+      "Air Walk (Communal)",
+      5
     ],
     [
       "Alchemical Allocation",
@@ -58,11 +94,31 @@
       6
     ],
     [
+      "Ancestral Memory",
+      5
+    ],
+    [
       "Anchored Step",
       3
     ],
     [
+      "Animal Aspect",
+      2
+    ],
+    [
+      "Animal Aspect (Greater)",
+      3
+    ],
+    [
       "Ant Haul",
+      1
+    ],
+    [
+      "Ant Haul (Communal)",
+      2
+    ],
+    [
+      "Anticipate Peril",
       1
     ],
     [
@@ -72,6 +128,14 @@
     [
       "Arcane Sight",
       3
+    ],
+    [
+      "Assume Appearance",
+      3
+    ],
+    [
+      "Assume Appearance (Greater)",
+      4
     ],
     [
       "Aura Sight",
@@ -102,12 +166,28 @@
       6
     ],
     [
+      "Bestow Weapon Proficiency",
+      2
+    ],
+    [
+      "Bleaching Resistance",
+      4
+    ],
+    [
+      "Blistering Invective",
+      2
+    ],
+    [
       "Blood Armor",
       2
     ],
     [
       "Blood Sentinel",
       3
+    ],
+    [
+      "Blood Transcription",
+      2
     ],
     [
       "Bloodhound",
@@ -130,11 +210,87 @@
       1
     ],
     [
+      "Bottled Ooze (1)",
+      1
+    ],
+    [
+      "Bottled Ooze (2)",
+      2
+    ],
+    [
+      "Bottled Ooze (3)",
+      3
+    ],
+    [
+      "Bottled Ooze (4)",
+      4
+    ],
+    [
+      "Bottled Ooze (5)",
+      5
+    ],
+    [
+      "Bottled Ooze (6)",
+      6
+    ],
+    [
+      "Bouncy Body",
+      1
+    ],
+    [
       "Bull's Strength",
       2
     ],
     [
+      "Bullet Shield",
+      2
+    ],
+    [
+      "Burrow",
+      3
+    ],
+    [
+      "Burst of Speed",
+      3
+    ],
+    [
+      "Caging Bomb Admixture",
+      6
+    ],
+    [
       "Cat's Grace",
+      2
+    ],
+    [
+      "Catatonia",
+      2
+    ],
+    [
+      "Caustic Blood",
+      4
+    ],
+    [
+      "Certain Grip",
+      2
+    ],
+    [
+      "Channel Vigor",
+      3
+    ],
+    [
+      "Codex-Named Unit (spell_adventurers_guide_ag_spells_lst_4)",
+      2
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_intrigue_isi_spells_lst_13)",
+      2
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_intrigue_isi_spells_lst_15)",
+      2
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_world_guide_iswg_spells_lst_21)",
       2
     ],
     [
@@ -146,8 +302,16 @@
       5
     ],
     [
+      "Countless Eyes",
+      3
+    ],
+    [
       "Crafter's Fortune",
       1
+    ],
+    [
+      "Crimson Breath",
+      4
     ],
     [
       "Cure Critical Wounds",
@@ -170,12 +334,36 @@
       2
     ],
     [
+      "Darkvision (Communal)",
+      3
+    ],
+    [
+      "Darkvision (Greater)",
+      4
+    ],
+    [
       "Death Ward",
       4
     ],
     [
+      "Deathless",
+      4
+    ],
+    [
+      "Decollate",
+      4
+    ],
+    [
+      "Defensive Shock",
+      2
+    ],
+    [
       "Delay Poison",
       2
+    ],
+    [
+      "Delay Poison (Communal)",
+      3
     ],
     [
       "Delayed Consumption",
@@ -196,6 +384,10 @@
     [
       "Detonate",
       4
+    ],
+    [
+      "Diminished Detection",
+      2
     ],
     [
       "Disable Construct",
@@ -226,8 +418,20 @@
       5
     ],
     [
+      "Dream Reality",
+      5
+    ],
+    [
+      "Dust Form",
+      5
+    ],
+    [
       "Eagle's Splendor",
       2
+    ],
+    [
+      "Echolocation",
+      4
     ],
     [
       "Elemental Aura",
@@ -262,8 +466,20 @@
       1
     ],
     [
+      "Endure Elements (Communal)",
+      3
+    ],
+    [
       "Enlarge Person",
       1
+    ],
+    [
+      "Enshroud Thoughts",
+      2
+    ],
+    [
+      "Eruptive Pustules",
+      3
     ],
     [
       "Expeditious Retreat",
@@ -282,8 +498,32 @@
       4
     ],
     [
+      "Fabricate Disguise",
+      1
+    ],
+    [
       "False Life",
       2
+    ],
+    [
+      "False Life (Greater)",
+      4
+    ],
+    [
+      "Ferment",
+      1
+    ],
+    [
+      "Fey Form I",
+      3
+    ],
+    [
+      "Fey Form II",
+      5
+    ],
+    [
+      "Fey Form III",
+      6
     ],
     [
       "Fire Breath",
@@ -292,6 +532,18 @@
     [
       "Fire Shield",
       4
+    ],
+    [
+      "Fire's Friend",
+      2
+    ],
+    [
+      "Firebelly",
+      1
+    ],
+    [
+      "Fleshy Facade",
+      2
     ],
     [
       "Fluid Form",
@@ -322,8 +574,24 @@
       3
     ],
     [
+      "Ghostly Disguise",
+      2
+    ],
+    [
       "Giant Form I",
       6
+    ],
+    [
+      "Glimpse of Truth",
+      5
+    ],
+    [
+      "Grasping Vine",
+      2
+    ],
+    [
+      "Harvest Knowledge",
+      4
     ],
     [
       "Haste",
@@ -346,7 +614,15 @@
       3
     ],
     [
+      "Hypercognition",
+      3
+    ],
+    [
       "Identify",
+      1
+    ],
+    [
+      "Illusion of Calm",
       1
     ],
     [
@@ -366,6 +642,10 @@
       1
     ],
     [
+      "Ironskin",
+      2
+    ],
+    [
       "Jump",
       1
     ],
@@ -374,15 +654,43 @@
       1
     ],
     [
+      "Kinetic Reverberation",
+      2
+    ],
+    [
+      "Languid Bomb Admixture",
+      5
+    ],
+    [
+      "Languid Venom",
+      2
+    ],
+    [
       "Levitate",
       2
+    ],
+    [
+      "Lightning Lash Bomb Admixture",
+      3
     ],
     [
       "Long Arm",
       1
     ],
     [
+      "Longshot",
+      1
+    ],
+    [
       "Magic Jar",
+      5
+    ],
+    [
+      "Marionette Possession",
+      3
+    ],
+    [
+      "Mask from Divination",
       5
     ],
     [
@@ -392,6 +700,26 @@
     [
       "Monkey Fish",
       1
+    ],
+    [
+      "Monstrous Physique I",
+      3
+    ],
+    [
+      "Monstrous Physique II",
+      4
+    ],
+    [
+      "Monstrous Physique III",
+      5
+    ],
+    [
+      "Monstrous Physique IV",
+      6
+    ],
+    [
+      "Mutagenic Touch",
+      4
     ],
     [
       "Nauseating Trail",
@@ -414,8 +742,28 @@
       3
     ],
     [
+      "Obscure Poison",
+      1
+    ],
+    [
+      "Ooze Form I",
+      5
+    ],
+    [
+      "Ooze Form II",
+      6
+    ],
+    [
+      "Orchid's Drop",
+      3
+    ],
+    [
       "Overland Flight",
       5
+    ],
+    [
+      "Overstimulate",
+      2
     ],
     [
       "Owl's Wisdom",
@@ -434,6 +782,10 @@
       1
     ],
     [
+      "Plague Bearer",
+      6
+    ],
+    [
       "Planar Adaptation",
       5
     ],
@@ -450,12 +802,28 @@
       5
     ],
     [
+      "Polypurpose Panacea",
+      1
+    ],
+    [
+      "Pouncing Fury",
+      2
+    ],
+    [
       "Protection from Arrows",
       2
     ],
     [
+      "Protection from Arrows (Communal)",
+      3
+    ],
+    [
       "Protection from Energy",
       3
+    ],
+    [
+      "Quick Change",
+      2
     ],
     [
       "Rage",
@@ -478,8 +846,16 @@
       3
     ],
     [
+      "Resinous Skin",
+      3
+    ],
+    [
       "Resist Energy",
       2
+    ],
+    [
+      "Resist Energy (Communal)",
+      3
     ],
     [
       "Restoration",
@@ -494,6 +870,22 @@
       5
     ],
     [
+      "Scale Spikes",
+      2
+    ],
+    [
+      "Scale Spikes (Greater)",
+      4
+    ],
+    [
+      "Scarify",
+      1
+    ],
+    [
+      "See Alignment",
+      1
+    ],
+    [
       "See Invisibility",
       2
     ],
@@ -506,12 +898,32 @@
       5
     ],
     [
+      "Shadow Bomb Admixture",
+      2
+    ],
+    [
       "Shadow Walk",
       6
     ],
     [
+      "Shapechanger's Gift",
+      5
+    ],
+    [
       "Shield",
       1
+    ],
+    [
+      "Shifted Steps",
+      2
+    ],
+    [
+      "Shock Shield",
+      1
+    ],
+    [
+      "Skinsend",
+      2
     ],
     [
       "Sonic Form",
@@ -530,6 +942,14 @@
       2
     ],
     [
+      "Spider Climb (Communal)",
+      3
+    ],
+    [
+      "Spirit Share",
+      1
+    ],
+    [
       "Statue",
       6
     ],
@@ -542,6 +962,26 @@
       4
     ],
     [
+      "Stoneskin (Communal)",
+      5
+    ],
+    [
+      "Swallow Poison",
+      5
+    ],
+    [
+      "Targeted Bomb Admixture",
+      1
+    ],
+    [
+      "Tattoo Potion",
+      2
+    ],
+    [
+      "Temporary Graft",
+      3
+    ],
+    [
       "Thorn Body",
       3
     ],
@@ -550,8 +990,24 @@
       3
     ],
     [
+      "Tongues (Communal)",
+      4
+    ],
+    [
+      "Touch Injection",
+      2
+    ],
+    [
+      "Touch of Slime",
+      4
+    ],
+    [
       "Touch of the Sea",
       1
+    ],
+    [
+      "Transfiguring Touch",
+      5
     ],
     [
       "Transformation",
@@ -562,8 +1018,16 @@
       2
     ],
     [
+      "Transplant Visage",
+      5
+    ],
+    [
       "True Seeing",
       6
+    ],
+    [
+      "True Skill",
+      1
     ],
     [
       "True Strike",
@@ -578,16 +1042,68 @@
       4
     ],
     [
+      "Undead Anatomy I",
+      3
+    ],
+    [
+      "Undead Anatomy II",
+      5
+    ],
+    [
+      "Undead Anatomy III",
+      6
+    ],
+    [
       "Undetectable Alignment",
       2
+    ],
+    [
+      "Unerring Tracker",
+      5
     ],
     [
       "Universal Formula",
       4
     ],
     [
+      "Vermin Shape I",
+      4
+    ],
+    [
+      "Vermin Shape II",
+      5
+    ],
+    [
+      "Verminous Transformation",
+      6
+    ],
+    [
+      "Vine Strike",
+      2
+    ],
+    [
+      "Viper Bomb Admixture",
+      4
+    ],
+    [
+      "Vitriolic Mist",
+      4
+    ],
+    [
+      "Vocal Alteration",
+      1
+    ],
+    [
+      "Voluminous Vocabulary",
+      3
+    ],
+    [
       "Vomit Swarm",
       2
+    ],
+    [
+      "Walk through Space",
+      6
     ],
     [
       "Water Breathing",
@@ -596,6 +1112,18 @@
     [
       "Wind Walk",
       6
+    ],
+    [
+      "Wing Thorns",
+      3
+    ],
+    [
+      "Wizened Appearance",
+      1
+    ],
+    [
+      "Youthful Appearance",
+      1
     ]
   ]
 }

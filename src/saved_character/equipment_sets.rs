@@ -416,6 +416,21 @@ pub fn project(set: &EquipmentSet, copies: &[CopyKey]) -> Vec<ActiveState> {
     states
 }
 
+/// The state each copy's weapon line reads: [`project`]'s, except that a copy stowed in a container
+/// left behind (on a mount, in a pack) is carried, not in hand. Every owned weapon has a line, one
+/// per place the set lists it; a copy left behind on its own has none. Only weapon lines read this:
+/// the load still weighs what is left behind as nothing.
+pub fn weapon_line_states(set: &EquipmentSet, copies: &[CopyKey]) -> Vec<ActiveState> {
+    project(set, copies)
+        .into_iter()
+        .zip(copies)
+        .map(|(state, copy)| match (state, location_of(set, copy)) {
+            (ActiveState::Absent, Location::Inside { .. }) => ActiveState::SelectedInactive,
+            (state, _) => state,
+        })
+        .collect()
+}
+
 /// [`project`], and the copies (in `copies` order) whose container chain loops back on itself.
 pub fn project_with_cycles(set: &EquipmentSet, copies: &[CopyKey]) -> (Vec<ActiveState>, Vec<CopyKey>) {
     let mut cycles = Vec::new();
@@ -650,6 +665,24 @@ mod tests {
             ]
         );
         assert_eq!(project(&set_of(vec![]), &[key("z", 0)]), vec![ActiveState::SelectedInactive], "unnamed = Carried");
+    }
+
+    /// Every owned weapon has a line: a copy stowed in a container left behind (a mount, a pack) is
+    /// carried, not in hand, for its weapon line; a copy left behind on its own has none.
+    #[test]
+    fn a_copy_stowed_in_a_container_left_behind_has_a_carried_weapon_line() {
+        let (dog, rapier, dagger, sword) = (key("custom:dog", 0), key("item:rapier", 0), key("item:dagger", 0), key("item:longsword", 0));
+        let set = set_of(vec![
+            (dog.clone(), Location::NotCarried),
+            (rapier.clone(), Location::Inside { container: dog.clone() }),
+            (dagger.clone(), Location::NotCarried),
+            (sword.clone(), Location::Slot { slot: BodySlot::WieldMain }),
+        ]);
+        let copies = [dog, rapier, dagger, sword];
+        assert_eq!(
+            weapon_line_states(&set, &copies),
+            vec![ActiveState::Absent, ActiveState::SelectedInactive, ActiveState::Absent, ActiveState::EquippedActive]
+        );
     }
 
     #[test]

@@ -1,0 +1,87 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 70.0,
+    "description": "Successful sunder attacks deal an additional 4 points of damage. Requires a thunderstone to function; otherwise, it functions as a greatclub. Inserting a thunderstone is a standard action, and powers the weapon for 24 hours, after which the thunderstone is consumed.",
+    "key": "Piston Maul (Gnome)",
+    "name": "Piston Maul, Gnome",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Piston Maul (Gnome)"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Greatclub"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.TwoHanded.Exotic.Standard.Bludgeoning.Gnome"
+      },
+      {
+        "key": "COST",
+        "value": "70"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Successful sunder attacks deal an additional 4 points of damage. Requires a thunderstone to function; otherwise, it functions as a greatclub. Inserting a thunderstone is a standard action, and powers the weapon for 24 hours, after which the thunderstone is consumed."
+      },
+      {
+        "key": "TYPE",
+        "value": "Hammer.Weapon Group Hammers.Weapon Group Hammers TwoHanded"
+      }
+    ],
+    "weight_lbs": 15.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 58,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_arms_armor.lst",
+    "record_key": "Piston Maul (Gnome)",
+    "sha256": "c2b0148a9dcde8433f1b42efe4b7f3022e56b7d811a638b7295de4099db55ec4"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Smites foes with divine fire (1d6/level damage).",
     "key": "Wand of Flame Strike",
-    "name": "Wand",
+    "name": "Wand of Flame Strike",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

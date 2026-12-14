@@ -379,6 +379,24 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
+    BookInput {
+        id: "adventurers_armory_2",
+        display_name: "Adventurer's Armory 2",
+        lst_rel: "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_spells.lst",
+        table_id: "adventurers_armory_2/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "melee_tactics_toolbox",
+        display_name: "Melee Tactics Toolbox",
+        lst_rel: "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_spells.lst",
+        table_id: "melee_tactics_toolbox/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
 ]);
 
 /// Referenced so `cargo build`/`clippy` see these modules as used -- their
@@ -1162,6 +1180,8 @@ mod tests {
                 "book_of_the_damned_volume_2",
                 "mythic_adventures",
                 "ultimate_equipment",
+                "adventurers_armory_2",
+                "melee_tactics_toolbox",
             ]
         );
     }

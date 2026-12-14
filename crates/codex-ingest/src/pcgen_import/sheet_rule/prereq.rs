@@ -2,7 +2,7 @@
 //! `Situational`, `SYNTHESIS.md` C9). Each arm cites the mapping-table row it transcribes.
 
 use super::ctx::{split_top_level, RecordCtx, RuleLookup};
-use super::formula::{ability, cmp_expr, convert_formula};
+use super::formula::{ability, cmp_expr, convert_formula, integer_literal};
 use codex::rules_core::game_system::GameSystem;
 use codex::rules_core::sheet_rule::{Applies, Cmp, DeityRef, Expr, HeldFilter, Holdable, ProfRef, RuleId, SpellKind};
 
@@ -162,6 +162,30 @@ fn equipped_census_words(op: Cmp, phrase: &str, rhs: &Expr) -> Option<Applies> {
     }))
 }
 
+/// The words for `<load> <op> <n>`, PCGen's load numbered light 0, medium 1, heavy 2, overloaded 3.
+/// `None` for a set of loads these words do not name.
+fn load_words(op: Cmp, n: i32) -> Option<Applies> {
+    let allowed: Vec<i32> = (0..=3)
+        .filter(|l| match op {
+            Cmp::Eq => *l == n,
+            Cmp::Ne => *l != n,
+            Cmp::Lt => *l < n,
+            Cmp::Lte => *l <= n,
+            Cmp::Gt => *l > n,
+            Cmp::Gte => *l >= n,
+        })
+        .collect();
+    let words = match allowed.as_slice() {
+        [0] => "while carrying a light load",
+        [0, 1] => "while carrying no more than a medium load",
+        [0, 1, 2] => "while carrying no more than a heavy load",
+        [1] => "while carrying a medium load",
+        [2] => "while carrying a heavy load",
+        _ => return None,
+    };
+    Some(situational(words))
+}
+
 /// A gate as a 0/1 `Expr` for folding into an addend (row 19 / C17); `None` when the gate
 /// reads a held-set fact the arithmetic cannot express.
 pub fn applies_as_01(a: &Applies) -> Option<Expr> {
@@ -249,6 +273,14 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
             }
             let mut terms = Vec::new();
             for pair in parts.chunks(2) {
+                // The character's load the sheet does not hold: print the gate's words
+                // (Fast Movement, `PREVARLT:ENCUMBERANCE,2,...`, `cr_abilities_class.lst:420`).
+                if matches!(pair[0].trim().to_ascii_uppercase().as_str(), "ENCUMBERANCE" | "ENCUMBRANCE")
+                    && let Some(words) = integer_literal(pair[1].trim()).and_then(|n| load_words(op, n))
+                {
+                    terms.push(words);
+                    continue;
+                }
                 // An equipped-item census the sheet does not hold: print the gate's words
                 // rather than refuse the row it sits on (`equipped_census_phrase`).
                 if let Some(phrase) = equipped_census_phrase(pair[0].trim())
@@ -621,10 +653,25 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
             at_least(n, of)
         }
         // Situational rows (C9): the words come from a per-type template, never the token body.
+        // The gate holds only for a character with armour of that type among their gear (an armour
+        // record carries `ArmorProf<Light|Medium|Heavy>`; a heavy shield carries `Heavy` too, so
+        // the bare weight word is read as the armour tag), and prints that it must be worn.
+        // shortcut: gear carried but not worn opens the gate; a worn-armour fact would close it.
         "PREARMORTYPE" => {
-            let (_, items) = count_prefix(body);
-            let kinds: Vec<String> = items.iter().map(|i| i.trim_start_matches("TYPE.").trim_start_matches("TYPE=").to_ascii_lowercase()).collect();
-            situational(&format!("while wearing {} armor", kinds.join(" or ")))
+            let (n, items) = count_prefix(body);
+            let tags: Vec<String> = items
+                .iter()
+                .map(|i| {
+                    let tag = i.trim_start_matches("TYPE.").trim_start_matches("TYPE=").trim_end_matches(']');
+                    if ["Light", "Medium", "Heavy"].iter().any(|w| w.eq_ignore_ascii_case(tag)) { format!("ArmorProf{tag}") } else { tag.to_string() }
+                })
+                .collect();
+            let words: Vec<String> = tags
+                .iter()
+                .map(|t| t.strip_prefix("ArmorProf").unwrap_or(t).replace('_', " ").to_ascii_lowercase().trim_end_matches(" armor").to_string())
+                .collect();
+            let of: Vec<Applies> = tags.into_iter().map(|tag| holds(Holdable::RuleTag { pool: String::new(), tag })).collect();
+            Applies::All(vec![at_least(n, of), situational(&format!("while wearing {} armor", words.join(" or ")))])
         }
         "PREEQUIP" | "PREEQUIPPRIMARY" | "PREEQUIPSECONDARY" | "PREEQUIPBOTH" | "PREEQUIPTWOWEAPON" => {
             let (_, items) = count_prefix(body);
@@ -816,7 +863,27 @@ fn names_own_row(ctx: &RecordCtx, category: &str, name: &str) -> bool {
 
 /// [`resolve_holdable_rule`], plus the `(base, option)` a parameterised `<Base> (<Option>)` name
 /// carried when only its base resolved (`None` for a name that resolved whole, or did not resolve).
-fn resolve_holdable_rule_with_option(ctx: &mut RecordCtx, category: &str, name: &str) -> (Holdable, Option<(String, String)>) {
+/// `<Base> (<Option>)` or `<Base>(<Option>)` -> `(base, option)`, the option being the whole last
+/// parenthesised group, its own parentheses kept (`Improved Critical(Crossbow (Hand))` ->
+/// `Improved Critical`, `Crossbow (Hand)`; `ug_spells`' bow-aspect grant writes no space).
+pub(super) fn parameter_of(name: &str) -> Option<(&str, &str)> {
+    let body = name.trim().strip_suffix(')')?;
+    let mut depth = 0usize;
+    for (i, c) in body.char_indices().rev() {
+        match c {
+            ')' => depth += 1,
+            '(' if depth == 0 => {
+                let base = body[..i].trim_end();
+                return (!base.is_empty()).then(|| (base, body[i + 1..].trim()));
+            }
+            '(' => depth -= 1,
+            _ => {}
+        }
+    }
+    None
+}
+
+pub(super) fn resolve_holdable_rule_with_option(ctx: &mut RecordCtx, category: &str, name: &str) -> (Holdable, Option<(String, String)>) {
     match ctx.resolve_rule_checked(category, name) {
         RuleLookup::Found(id) => return (Holdable::Rule(id), None),
         RuleLookup::Ambiguous => {
@@ -828,9 +895,7 @@ fn resolve_holdable_rule_with_option(ctx: &mut RecordCtx, category: &str, name: 
     if names_own_row(ctx, category, name) {
         return (Holdable::Rule(ctx.record.id.clone()), None);
     }
-    if let Some((base, option)) = name.rsplit_once(" (")
-        && let Some(option) = option.strip_suffix(')')
-    {
+    if let Some((base, option)) = parameter_of(name) {
         match ctx.resolve_rule_checked(category, base) {
             RuleLookup::Found(id) => {
                 // Parameterised: the base rule, with the option the caller may gate on
@@ -1007,5 +1072,31 @@ mod tests {
         assert!(applies_as_01(&g).is_some());
         let h = Applies::Holds { what: Holdable::Rule("a:b:c".into()), count: 1 };
         assert!(applies_as_01(&h).is_none());
+    }
+
+    /// `PREARMORTYPE:1,TYPE.ArmorProfHeavy` (the default record's grant of the armour gauntlet,
+    /// `cr_abilities_class.lst`) holds only for a character with heavy armour among their gear,
+    /// and prints "while wearing heavy armor". A bare weight word reads as the armour tag, since a
+    /// heavy shield is tagged `Heavy` too.
+    #[test]
+    fn an_armour_type_gate_asks_for_armour_of_that_type() {
+        let tree = tree_with_parent(&[]);
+        let index = CorpusIndex::default();
+        let record = minimal_record("book:class_feature:default");
+        let closure = Closure::default();
+        let mut ctx = RecordCtx::new(&tree, &index, &record, &closure);
+        let heavy = |tag: &str| Applies::Holds { what: Holdable::RuleTag { pool: String::new(), tag: tag.into() }, count: 1 };
+        for token in ["PREARMORTYPE:1,TYPE.ArmorProfHeavy", "PREARMORTYPE:1,TYPE.Heavy"] {
+            let gate = convert_pre_token(&mut ctx, token).expect(token);
+            assert_eq!(gate, Applies::All(vec![heavy("ArmorProfHeavy"), Applies::Situational { text: "while wearing heavy armor".into() }]), "{token}");
+        }
+        let either = convert_pre_token(&mut ctx, "PREARMORTYPE:1,TYPE.Medium,TYPE.Heavy").unwrap();
+        assert_eq!(
+            either,
+            Applies::All(vec![
+                Applies::AtLeast { n: 1, of: vec![heavy("ArmorProfMedium"), heavy("ArmorProfHeavy")] },
+                Applies::Situational { text: "while wearing medium or heavy armor".into() },
+            ])
+        );
     }
 }

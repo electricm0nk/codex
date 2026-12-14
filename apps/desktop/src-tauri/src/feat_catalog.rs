@@ -166,6 +166,8 @@ fn corpus_book_dir(rule_set: RuleSetId) -> &'static str {
         RuleSetId::InnerSeaMagic => "inner_sea_magic",
         RuleSetId::InnerSeaTaverns => "inner_sea_taverns",
         RuleSetId::InnerSeaTemples => "inner_sea_temples",
+        RuleSetId::AdventurersArmory2 => "adventurers_armory_2",
+        RuleSetId::MeleeTacticsToolbox => "melee_tactics_toolbox",
     }
 }
 
@@ -512,7 +514,7 @@ mod tests {
         println!("feat rows={total_rows} with_description={with_description}");
         println!("by book: {served_by_book:?}");
 
-        assert_eq!(total_rows, 2227, "the served catalog is the whole aggregate, unchanged");
+        assert_eq!(total_rows, 2273, "the served catalog is the whole aggregate, unchanged");
         assert!(
             with_description >= FEAT_PROSE_FLOOR,
             "served feat descriptions fell to {with_description}, below the pinned floor of \
@@ -609,7 +611,7 @@ mod tests {
                 );
             }
         }
-        assert_eq!(total, 649, "the feat gap lane is 649 rows (83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
+        assert_eq!(total, 695, "the feat gap lane is 695 rows (46 from the two Player Companion books: adventurers_armory_2 15, melee_tactics_toolbox 31; 83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
     }
 
     #[test]
@@ -617,8 +619,8 @@ mod tests {
         let response = build_feat_catalog();
         assert_eq!(
             response.entries.len(),
-            2227,
-            "1578 hand-authored (185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA \
+            2273,
+            "2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored (185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA \
              + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa \
              + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns \
              + 0 Isc + 0 Isg) \
@@ -703,7 +705,8 @@ mod tests {
         // + 65 with SD-32 T9 onboarding's (card 11) 109 new rows joined on
         // (isc_abilities_feat.lst 1 + isg_abilities_feat.lst 64 -- re-derived
         // directly against the generated `feat_gap_tables.rs`).
-        assert_eq!(counts("General"), 854);
+        // + 6 with the two Player Companion books' gap rows (3 + 3 carry `TYPE:General`).
+        assert_eq!(counts("General"), 860);
         // CRB + APG + ACG + ARG 52 + UI 46 + UW 41 + UC 182 + UM 3 + UPsi 9,
         // and so on.
         // + 2 corpus gap rows + 65 SD31-E6-F8-002 gap rows (Ha 24, Isr 18,
@@ -712,19 +715,25 @@ mod tests {
         // inner_sea_taverns rows joined on (`Implacable`, `TYPE:Combat`).
         // + 42 with SD-32 T9 onboarding's (card 11) 109 new rows joined on
         // (isc_abilities_feat.lst 20 + isg_abilities_feat.lst 22).
-        assert_eq!(counts("Combat"), 692);
+        // + 27 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): adventurers_armory_2 11 + melee_tactics_toolbox 16.
+        assert_eq!(counts("Combat"), 719);
         // Brand-new category, present ONLY as SD-32 T9 onboarding gap rows
         // (card 11): `isc_abilities_feat.lst`'s 2 `TYPE:Monstrous Mount`
         // records (`Monstrous Mount`, `Monstrous Mount Mastery`).
         assert_eq!(counts("Monstrous Mount"), 2, "inner_sea_combat's own TYPE:Monstrous Mount feats");
+        // melee_tactics_toolbox's gap rows whose TYPE names two categories (its `_FEAT_GAP_ROWS.json`).
+        assert_eq!(counts("Combat,Style"), 6);
+        assert_eq!(counts("Combat,Teamwork"), 4);
         // + UW 1 + UM 2 + UPsi 3.
         // + 1 corpus gap row (`Craft Construct`, via core_essentials).
-        assert_eq!(counts("ItemCreation"), 15);
+        // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): adventurers_armory_2 1.
+        assert_eq!(counts("ItemCreation"), 16);
         // + UI 4 + UW 2 + UM 9.
         // + 7 SD31-E6-F8-002 gap rows (Oa 6, Ha 1).
         // +1 with `SD31-E6-F2-007`'s 358 Mythic Adventures rows joined on
         // (`Ascendant Spell`, `TYPE:Metamagic`).
-        assert_eq!(counts("Metamagic"), 59);
+        // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
+        assert_eq!(counts("Metamagic"), 60);
         // + UI 2 + UW 3 + UC 7 + UM 1.
         // + 29 SD31-E6-F8-002 gap rows (Isr 26, MonsterCodex 3).
         // + 1 with SD-32 Gate 0 book-onboarding precondition's 9
@@ -763,7 +772,8 @@ mod tests {
         // UM's own new categories -- Bard `Masterpiece` performance feats
         // and Wizard `Discovery`-as-feat records. No other book carries
         // either facet.
-        assert_eq!(counts("Masterpiece"), 15);
+        // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
+        assert_eq!(counts("Masterpiece"), 16);
         assert_eq!(counts("Discovery"), 11);
         // UPsi's own new categories -- `Psionic` (this book's dominant
         // facet) and `Metapsionic` (its metamagic equivalent). No other
@@ -863,6 +873,9 @@ mod tests {
             // SD-32 T9 onboarding (card 11) -- brand-new category, present
             // only as `inner_sea_combat`'s own gap rows.
             "Monstrous Mount",
+            // melee_tactics_toolbox's gap rows: two TYPE lines the generator keeps joined.
+            "Combat,Style",
+            "Combat,Teamwork",
         ]
         .iter()
         .map(|category| counts(category))
@@ -1124,7 +1137,8 @@ mod tests {
         // no Metamagic feat records. + 7 corpus gap rows (SD31-E6-F8-002:
         // occult_adventures 6, horror_adventures 1). +1 with
         // `SD31-E6-F2-007`'s Mythic `Ascendant Spell` (`TYPE:Metamagic`).
-        assert_eq!(response.entries.len(), 59);
+        // +1 with melee_tactics_toolbox's one `TYPE:Metamagic` gap row.
+        assert_eq!(response.entries.len(), 60);
         for entry in &response.entries {
             assert_eq!(entry.category, "Metamagic");
         }

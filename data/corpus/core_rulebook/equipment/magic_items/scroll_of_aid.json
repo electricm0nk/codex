@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "+1 on attack rolls and saves against fear, 1d8 temporary hp +1/level (max +10).",
     "key": "Scroll of Aid",
-    "name": "Scroll",
+    "name": "Scroll of Aid",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

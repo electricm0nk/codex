@@ -1,0 +1,13 @@
+diff --git a/data/corpus/core_rulebook/_settled/equipment.json b/data/corpus/core_rulebook/_settled/equipment.json
+index 4f57ba0f4d..f3f566437c 100644
+--- a/data/corpus/core_rulebook/_settled/equipment.json
++++ b/data/corpus/core_rulebook/_settled/equipment.json
+@@ -3157,7 +3157,7 @@
+         "is_modifier": false,
+         "is_natural_attack": false,
+         "is_shield": false,
+-        "name": "Light Wooden Shield (Base)",
++        "name": "Darkwood Buckler",
+         "skill_check_bonus": null,
+         "spell_resistance_bonus": null,
+         "stat_effect": {

@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 1500.0,
+    "description": "Creatures hit taks a -2 penalty to CMD against bull rush, reposition, and trip combat maneuvers until the end of their next turn or until after being subject to such a maneuver (whichever comes first).",
+    "key": "Special Quality ~ Brutally Weighted ~ Weapon / Martial",
+    "name": "Brutally Weighted",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "1"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Brutally Weighted ~ Weapon / Martial"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Martial.Bludgeoning.Melee"
+      },
+      {
+        "key": "COST",
+        "value": "1500"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "4,Weapon,Bludgeoning,Melee,Martial"
+      },
+      {
+        "key": "SPROP",
+        "value": "Creatures hit taks a -2 penalty to CMD against bull rush, reposition, and trip combat maneuvers until the end of their next turn or until after being subject to such a maneuver (whichever comes first)."
+      },
+      {
+        "key": "SPROP",
+        "value": "Treat as an exotic weapon, rather than as a martial weapon.|PREVAREQ:BrutallyWeightedDrawback,0"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 42,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equipmods.lst",
+    "record_key": "Special Quality ~ Brutally Weighted ~ Weapon / Martial",
+    "sha256": "994aac3d25e9c3cd0c0e351237f31a16226d25cd035fa734da4f77925d1a0f47"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

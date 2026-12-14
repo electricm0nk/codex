@@ -751,7 +751,7 @@ impl RuleSystemAdapter for StarfinderAdapter {
             sheet_rules_unavailable_reason: None,
             feat_skill_bonuses: Default::default(),
             conditional_notes: Default::default(),
-            languages: Default::default(),
+            languages: crate::character_hub::LanguagesDto { known: crate::character_hub::load_character_bio_at_root(root)?.languages },
             fly_maneuverability: None,
             resistances: Default::default(),
             equipment_sets: None,

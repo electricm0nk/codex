@@ -1104,15 +1104,15 @@ fn is_shield_of(record: &EquipmentRecord) -> bool {
 /// stated in that module's own doc comments, which stayed with the numbers.
 fn arms_armor_stat_effect_of(record: &EquipmentRecord) -> EquipmentStatEffect {
     EquipmentStatEffect {
-        armor_class_bonus: armor_class_chain_bonus_of(record)
-            .or_else(|| tempbonus_combat_ac_of(record)),
+        armor_class_bonus: armor_class_chain_bonus_of(record),
         max_dex: equipment_token_i16(record, "MAXDEX")
             .or_else(|| eqmarmor_chain_value_of(record, "MAXDEX")),
         spell_failure: equipment_token_value(record, "SPELLFAILURE")
             .and_then(|value| value.parse().ok())
             .or_else(|| eqmarmor_chain_value_of(record, "SPELLFAILURE").map(f32::from)),
         armor_check_penalty: equipment_token_i16(record, "ACCHECK")
-            .or_else(|| eqmarmor_chain_value_of(record, "ACCHECK")),
+            .or_else(|| eqmarmor_chain_value_of(record, "ACCHECK"))
+            .or_else(|| printed_armor_check_penalty_of(record)),
     }
 }
 
@@ -1148,23 +1148,29 @@ fn armor_class_chain_bonus_of(record: &EquipmentRecord) -> Option<i16> {
     })
 }
 
-/// The consumable-triggered sibling of the standing AC chain, read only for
-/// the item's own total and never for a referenced modifier's contribution.
-fn tempbonus_combat_ac_of(record: &EquipmentRecord) -> Option<i16> {
-    record.tokens.iter().find_map(|token| {
-        if token.key != "TEMPBONUS" {
-            return None;
-        }
-        let parts: Vec<&str> = token.value.split('|').collect();
-        if parts.len() < 4
-            || (parts[0] != "PC" && parts[0] != "ANYPC")
-            || parts[1] != "COMBAT"
-            || parts[2] != "AC"
-        {
-            return None;
-        }
-        parts[3].parse::<i16>().ok()
+/// One row of `data/armor_check_overrides/armor-check-penalties.json`: an item whose line holds
+/// only `BASEITEM` (its material is in its name) and whose book text states its armor check penalty.
+#[derive(Debug, serde::Deserialize)]
+struct ArmorCheckOverride {
+    key: String,
+    armor_check_penalty: i16,
+    #[allow(dead_code)] // parsed so an uncited row fails; read by the tests and by people.
+    source: CapacitySource,
+}
+
+/// The override list, compiled in so every conversion sees it.
+fn armor_check_overrides() -> &'static [ArmorCheckOverride] {
+    static ROWS: std::sync::OnceLock<Vec<ArmorCheckOverride>> = std::sync::OnceLock::new();
+    ROWS.get_or_init(|| {
+        serde_json::from_str(include_str!("../../../../data/armor_check_overrides/armor-check-penalties.json"))
+            .expect("data/armor_check_overrides/armor-check-penalties.json parses")
     })
+}
+
+/// The book's stated penalty for a record with none of its own, by identity (`KEY`, else name).
+fn printed_armor_check_penalty_of(record: &EquipmentRecord) -> Option<i16> {
+    let identity = equipment_token_value(record, "KEY").unwrap_or(record.name.as_str());
+    armor_check_overrides().iter().find(|row| row.key == identity).map(|row| row.armor_check_penalty)
 }
 
 /// A modifier record's own `BONUS:EQMARMOR|<field>|<n>` magnitude -- the
@@ -1338,8 +1344,15 @@ fn weapon_enhancement_of(record: &EquipmentRecord) -> Option<WeaponEnhancementBo
             continue;
         }
 
+        // A chain typed other than Enhancement (the archery bracers' Proficiency and Competence
+        // chains) is a typed bonus of its own, carried by the item's sheet rules, not the weapon's.
+        let other_type = qualifiers
+            .iter()
+            .filter_map(|q| q.strip_prefix("TYPE="))
+            .any(|t| !t.eq_ignore_ascii_case("Enhancement"));
         if let Some(name) = subject.and_then(|s| s.strip_prefix("WEAPONPROF="))
             && !name.starts_with("TYPE.")
+            && !other_type
             && is_roll_shape
             && qualifiers.len() >= 3
             && let Ok(bonus_value) = qualifiers[2].parse::<i16>()
@@ -2156,7 +2169,23 @@ pub fn equipment_price_gp(
             }
         }
     }
+    // A kit whose data states `COST:0` sells for the price its own text prints ("Price 995 gp",
+    // a special property or its description):
+    // the book prices the bundle as one, and its parts are not on the row.
+    if total <= 0.0 && types.iter().any(|word| word == "KIT")
+        && let Some(printed) = ["SPROP", "DESC"].into_iter().find_map(|key| first(key).and_then(printed_price_gp))
+    {
+        return Ok(printed);
+    }
     Ok(total)
+}
+
+/// The price a record's text prints as "Price <N> gp" (`1,665`, `999.6`), if any.
+fn printed_price_gp(text: &str) -> Option<f64> {
+    let (_, after) = text.split_once("Price ")?;
+    let number: String = after.chars().take_while(|c| c.is_ascii_digit() || *c == ',' || *c == '.').collect();
+    let number = number.trim_end_matches(['.', ',']);
+    after[number.len()..].trim_start().starts_with("gp").then(|| number.replace(',', "").parse().ok()).flatten()
 }
 
 /// One cost formula over `vars` (`%NAME` and `NAME` both read `vars["NAME"]`), in `f64`.
@@ -2547,6 +2576,86 @@ mod tests {
         assert!(corpus.len() > 1000, "settled equipment identities read: {}", corpus.len());
         assert_eq!(unmatched_capacity_override_keys(capacity_overrides(), &corpus), Vec::<&str>::new());
     }
+
+    /// Every row of the armor-check list is cited and names a record of the settled corpus.
+    #[test]
+    fn armor_check_override_rows_are_cited_and_name_settled_records() {
+        let rows = armor_check_overrides();
+        assert!(!rows.is_empty() && rows.iter().all(|row| !row.source.kind.is_empty() && !row.source.reference.is_empty()));
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut corpus = std::collections::BTreeSet::new();
+        for book in codex::rules_core::settled_corpus::corpus_book_dirs(&root.join("data/corpus")) {
+            if let Ok(bundle) = codex::rules_core::settled_corpus::read_equipment_bundle(&book) {
+                corpus.extend(bundle.records.into_values().map(|entry| entry.record.identity));
+            }
+        }
+        let missing: Vec<&str> = rows.iter().map(|row| row.key.as_str()).filter(|key| !corpus.contains(*key)).collect();
+        assert_eq!(missing, Vec::<&str>::new());
+    }
+
+    /// The penalty a record's own description prints, read from its words alone: "no armor check
+    /// penalty" is 0, "an armor check penalty of -2" and "a -1 armor check penalty" are the number.
+    fn printed_penalty(description: &str) -> Option<i16> {
+        let text = description.to_ascii_lowercase();
+        if text.contains("no armor check penalty") {
+            return Some(0);
+        }
+        let number = |s: &str| s.trim_start().split(|c: char| !(c == '-' || c.is_ascii_digit())).next().and_then(|n| n.parse::<i16>().ok());
+        if let Some((_, after)) = text.split_once("armor check penalty of ") {
+            return number(after);
+        }
+        let (before, _) = text.split_once(" armor check penalty")?;
+        number(before.rsplit(' ').next()?)
+    }
+
+    #[test]
+    fn printed_penalty_reads_the_three_forms_the_book_writes() {
+        assert_eq!(printed_penalty("It has no armor check penalty."), Some(0));
+        assert_eq!(printed_penalty("a maximum Dexterity bonus of +8, an armor check penalty of -2, and"), Some(-2));
+        assert_eq!(printed_penalty("it has a -1 armor check penalty and deals"), Some(-1));
+        assert_eq!(printed_penalty("otherwise identical to masterwork full plate"), None);
+    }
+
+    /// The armor-check list against the book, not against itself: each row's number is the one its
+    /// record's own description prints (read from the corpus record's words, never from the list),
+    /// or, for a record whose words name a masterwork base ("otherwise identical to masterwork full
+    /// plate"), the base's settled penalty lessened by masterwork's 1.
+    #[test]
+    fn every_armor_check_override_is_the_number_its_record_prints() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut words = std::collections::BTreeMap::<String, String>::new();
+        let mut stack = vec![root.join("data/corpus/core_rulebook/equipment")];
+        while let Some(dir) = stack.pop() {
+            for entry in std::fs::read_dir(&dir).expect("the equipment folder reads").flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    if !path.ends_with("_settled") {
+                        stack.push(path);
+                    }
+                    continue;
+                }
+                let Ok(doc) = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&path).unwrap_or_default()) else { continue };
+                if let (Some(key), Some(text)) = (doc["data"]["key"].as_str(), doc["data"]["description"].as_str()) {
+                    words.insert(key.to_string(), text.to_string());
+                }
+            }
+        }
+        let bundle = codex::rules_core::settled_corpus::read_equipment_bundle(&root.join("data/corpus/core_rulebook")).expect("the settled bundle reads");
+        let settled_penalty = |identity: &str| bundle.records.values().find(|e| e.record.identity == identity).and_then(|e| e.record.stat_effect.armor_check_penalty);
+        let mut wrong = Vec::new();
+        for row in armor_check_overrides() {
+            let text = words.get(&row.key).unwrap_or_else(|| panic!("{}: no description in the corpus", row.key));
+            let printed = printed_penalty(text).or_else(|| {
+                let base = text.to_ascii_lowercase().split_once("masterwork ").map(|(_, rest)| rest.split(|c: char| !c.is_ascii_alphabetic() && c != ' ').next().unwrap_or("").trim().to_string())?;
+                let base = base.split(' ').map(|w| format!("{}{}", w[..1].to_ascii_uppercase(), &w[1..])).collect::<Vec<_>>().join(" ");
+                settled_penalty(&format!("{base} (Base)")).map(|p| (p + 1).min(0))
+            });
+            if printed != Some(row.armor_check_penalty) {
+                wrong.push(format!("{}: list {} printed {printed:?}", row.key, row.armor_check_penalty));
+            }
+        }
+        assert_eq!(wrong, Vec::<String>::new());
+    }
 }
 
 #[cfg(test)]
@@ -2623,6 +2732,50 @@ mod price_tests {
         }
     }
 
+    /// A `WEAPONPROF=<weapon>` chain typed other than Enhancement is no enhancement of the weapon:
+    /// the Greater Bracers of Archery (`cr_equip_magic_items.lst`) state a +4 Proficiency (when not
+    /// proficient) and a +2 Competence (when proficient) for each of two bows, and summing them read
+    /// +12 to hit, scoped to the last bow named. Enhancement-typed and untyped chains are kept.
+    #[test]
+    fn a_weapon_bonus_typed_other_than_enhancement_is_not_the_weapons_enhancement() {
+        let bracers = equipment_record_to_corpus(&eqmod_record(
+            &[("KEY", "Bracers of Archery (Greater)")],
+            &[
+                &["WEAPONPROF=Longbow", "TOHIT", "4", "!PREWEAPONPROF:1,Longbow", "TYPE=Proficiency"],
+                &["WEAPONPROF=Shortbow", "TOHIT", "4", "!PREWEAPONPROF:1,Shortbow", "TYPE=Proficiency"],
+                &["WEAPONPROF=Longbow", "TOHIT", "2", "PREWEAPONPROF:1,Longbow", "TYPE=Competence"],
+                &["WEAPONPROF=Longbow", "DAMAGE", "1", "PREWEAPONPROF:1,Longbow", "TYPE=Competence"],
+                &["WEAPONPROF=Shortbow", "TOHIT", "2", "PREWEAPONPROF:1,Shortbow", "TYPE=Competence"],
+                &["WEAPONPROF=Shortbow", "DAMAGE", "1", "PREWEAPONPROF:1,Shortbow", "TYPE=Competence"],
+            ],
+        ));
+        assert_eq!(bracers.weapon_enhancement, None);
+        let horseshoes = equipment_record_to_corpus(&eqmod_record(
+            &[("KEY", "Horseshoes of Crushing Blows +1")],
+            &[&["WEAPONPROF=Hoof", "DAMAGE,TOHIT", "1", "TYPE=Enhancement", "PREWEAPONPROF:1,Hoof"]],
+        ));
+        let hoof = horseshoes.weapon_enhancement.expect("an enhancement-typed chain is kept");
+        assert_eq!((hoof.tohit_bonus, hoof.damage_bonus, hoof.weapon_prof_scope.as_deref()), (Some(1), Some(1), Some("Hoof")));
+        let sword = equipment_record_to_corpus(&eqmod_record(&[("KEY", "Cursed Sword -2")], &[&["WEAPONPROF=Longsword", "TOHIT,DAMAGE", "-2"]]));
+        assert_eq!(sword.weapon_enhancement.and_then(|w| w.tohit_bonus), Some(-2), "an untyped chain is kept");
+    }
+
+    /// Celestial Armor (`cr_equip_arms_armor.lst:66`, `Chainmail (Base).COPY=Celestial Armor`:
+    /// `EQMOD:...Special Ability ~ +3 ~ Armor...`, `MAXDEX:8`, `SPELLFAILURE:15`; CRB "This bright
+    /// silver or gold +3 chainmail ... maximum Dexterity bonus of +8 ... arcane spell failure chance
+    /// of 15%") settles with its +3 armour modifier, its own maximum Dexterity bonus and its spell
+    /// failure, not the chainmail's.
+    #[test]
+    fn celestial_armor_settles_its_plus_three_max_dex_and_spell_failure() {
+        let path = crate::repo_root().join("data/corpus/core_rulebook/_settled/equipment.json");
+        let bundle: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&path).expect("the settled bundle reads")).expect("parses");
+        let record = &bundle["records"]["arms_armor/celestial_armor.json"]["record"];
+        let eqmods: Vec<&str> = record["eqmod_references"].as_array().expect("a list").iter().filter_map(|v| v.as_str()).collect();
+        assert!(eqmods.iter().any(|e| e.contains("+3 ~ Armor")), "{eqmods:?}");
+        assert_eq!(record["stat_effect"]["max_dex"], serde_json::json!(8));
+        assert_eq!(record["stat_effect"]["spell_failure"].as_f64(), Some(15.0));
+    }
+
     /// SD-41 E2.6: the settled terms price an item as [`equipment_price_gp`] does from the tokens
     /// (two implementations of one sum), and a formula with any other variable is unpriced.
     #[test]
@@ -2688,6 +2841,21 @@ mod price_tests {
         // Astral Armor (Ultimate Psionics): COST:-150 beside the masterwork eqmod's +150.
         let own = [("TYPE", "Armor.Medium.Suit"), ("COST", "-150"), ("EQMOD", "Special Quality ~ Masterwork ~ Armor")];
         assert_eq!(price(&own, None), Ok(0.0));
+    }
+
+    /// A kit stated at `COST:0` whose text prints its price takes it ("Price 1,665 gp",
+    /// "Price 999.6 gp."); a kit with no printed price, and an item that is not a kit, stay at 0.
+    #[test]
+    fn equipment_price_a_kit_at_zero_takes_the_price_its_text_prints() {
+        let kit = |desc: &str| price(&[("TYPE", "Kit"), ("COST", "0"), ("DESC", desc)], None);
+        assert_eq!(kit("Contents: a lantern. Price 1,665 gp. Weight 20 lbs."), Ok(1665.0));
+        assert_eq!(kit("A pack. Price 999.6 gp. Weight approx 67 lbs."), Ok(999.6));
+        assert_eq!(kit("Price 995 gp"), Ok(995.0));
+        // The data row prints it as a special property.
+        assert_eq!(price(&[("TYPE", "Kit"), ("COST", "0"), ("WT", "0"), ("SPROP", "Price 999.6 gp. Weight approx 67 lbs.")], None), Ok(999.6));
+        assert_eq!(kit("Provides details on a region. Price varies."), Ok(0.0));
+        assert_eq!(price(&[("TYPE", "Goods.Tools.Book"), ("COST", "0"), ("DESC", "Price 5 gp.")], None), Ok(0.0));
+        assert_eq!(price(&[("TYPE", "Kit"), ("COST", "12"), ("DESC", "Price 5 gp.")], None), Ok(12.0));
     }
 
     #[test]

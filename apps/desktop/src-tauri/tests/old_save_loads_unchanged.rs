@@ -173,14 +173,14 @@ fn old_save_loads_unchanged() {
     let summary = sheet.equipment_sets.as_ref().expect("the response names the sets");
     assert_eq!((summary.active.as_str(), summary.names.clone()), ("Default", vec!["Default".to_owned()]));
 
-    // Read from the same files on the base: `snapshot.baselineArmorClass` 16, 29 lb, Light, and the seven rows.
+    // Read from the same files on the base: `snapshot.baselineArmorClass` 16, 29 lb, Light, and the eight part rows (the base row of 10 left out).
     assert_eq!(sheet.snapshot.as_ref().expect("Aldric computes").baseline_armor_class, 16, "armor_class");
     assert_eq!(sheet.corpus_derived.encumbrance.total_carried_weight_lbs, 29.0, "total_carried_weight_lbs");
     assert_eq!(sheet.corpus_derived.encumbrance.level, "Light", "level");
     let armor_class_rows: Vec<(&str, i16)> = sheet
         .explanations
         .iter()
-        .filter(|row| row.id.starts_with("defense.armor_class."))
+        .filter(|row| row.id.starts_with("defense.armor_class.") && row.id != "defense.armor_class.base")
         .map(|row| (row.id.as_str(), row.value))
         .collect();
     assert_eq!(
@@ -192,7 +192,8 @@ fn old_save_loads_unchanged() {
             ("defense.armor_class.size", 0),
             ("defense.armor_class.natural", 0),
             ("defense.armor_class.deflection", 0),
-            ("defense.armor_class.misc", 1),
+            ("defense.armor_class.misc", 0),
+            ("defense.armor_class.dodge", 1),
         ]
     );
     std::fs::remove_dir_all(&root).ok();

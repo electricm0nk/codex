@@ -10,8 +10,24 @@
   },
   "rows": [
     [
+      "Abundant Ammunition",
+      1
+    ],
+    [
       "Accelerate Poison",
       2
+    ],
+    [
+      "Acute Senses",
+      2
+    ],
+    [
+      "Aerial Tracks",
+      3
+    ],
+    [
+      "Air Bubble",
+      1
     ],
     [
       "Air Step",
@@ -24,6 +40,22 @@
     [
       "Allfood",
       2
+    ],
+    [
+      "Alpha Instinct",
+      2
+    ],
+    [
+      "Animal Ambassador",
+      3
+    ],
+    [
+      "Animal Aspect",
+      2
+    ],
+    [
+      "Animal Aspect (Greater)",
+      3
     ],
     [
       "Animal Growth",
@@ -42,6 +74,22 @@
       1
     ],
     [
+      "Ant Haul (Communal)",
+      2
+    ],
+    [
+      "Anticipate Peril",
+      1
+    ],
+    [
+      "Apport Animal",
+      3
+    ],
+    [
+      "Aquatic Cavalry",
+      2
+    ],
+    [
       "Arrow Eruption",
       2
     ],
@@ -54,6 +102,10 @@
       1
     ],
     [
+      "Aspect of the Nightingale",
+      1
+    ],
+    [
       "Aspect of the Stag",
       3
     ],
@@ -62,12 +114,32 @@
       4
     ],
     [
+      "Badger's Ferocity",
+      2
+    ],
+    [
       "Barkskin",
       2
     ],
     [
       "Bear's Endurance",
       2
+    ],
+    [
+      "Blade Snare",
+      3
+    ],
+    [
+      "Blast Barrier",
+      3
+    ],
+    [
+      "Bleed for Your Master",
+      3
+    ],
+    [
+      "Blessing of the Mole",
+      3
     ],
     [
       "Blessing of the Salamander",
@@ -86,11 +158,39 @@
       4
     ],
     [
+      "Bowstaff",
+      1
+    ],
+    [
+      "Brightest Light",
+      4
+    ],
+    [
+      "Brow Gasher",
+      2
+    ],
+    [
       "Bullet Ward",
       2
     ],
     [
+      "Burning Sands",
+      1
+    ],
+    [
+      "Burrow",
+      3
+    ],
+    [
+      "Burst of Speed",
+      3
+    ],
+    [
       "Call Animal",
+      1
+    ],
+    [
+      "Call Weapon",
       1
     ],
     [
@@ -114,6 +214,10 @@
       3
     ],
     [
+      "Channel the Gift",
+      3
+    ],
+    [
       "Charm Animal",
       1
     ],
@@ -126,6 +230,14 @@
       3
     ],
     [
+      "Codex-Named Unit (spell_inner_sea_intrigue_isi_spells_lst_11)",
+      3
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_world_guide_iswg_spells_lst_15)",
+      4
+    ],
+    [
       "Command Plants",
       3
     ],
@@ -136,6 +248,22 @@
     [
       "Companion Life Link",
       2
+    ],
+    [
+      "Companion Mind Link",
+      3
+    ],
+    [
+      "Companion Transposition",
+      4
+    ],
+    [
+      "Compel Hostility",
+      1
+    ],
+    [
+      "Control Vermin",
+      4
     ],
     [
       "Create Treasure Map",
@@ -162,7 +290,31 @@
       3
     ],
     [
+      "Darkvision (Communal)",
+      4
+    ],
+    [
+      "Darkvision (Greater)",
+      4
+    ],
+    [
+      "Deadeye's Arrow",
+      1
+    ],
+    [
+      "Deadeye's Lore",
+      1
+    ],
+    [
       "Delay Poison",
+      1
+    ],
+    [
+      "Delay Poison (Communal)",
+      3
+    ],
+    [
+      "Desperate Weapon",
       1
     ],
     [
@@ -182,24 +334,64 @@
       1
     ],
     [
+      "Detect the Faithful",
+      1
+    ],
+    [
+      "Detoxify",
+      2
+    ],
+    [
+      "Diagnose Disease",
+      1
+    ],
+    [
       "Diminish Plants",
       3
+    ],
+    [
+      "Dream Feast",
+      1
     ],
     [
       "Eagle Eye",
       2
     ],
     [
+      "Echo",
+      1
+    ],
+    [
+      "Effortless Armor",
+      2
+    ],
+    [
+      "Elemental Mastery",
+      4
+    ],
+    [
       "Endure Elements",
       1
+    ],
+    [
+      "Endure Elements (Communal)",
+      2
     ],
     [
       "Enemy Insight",
       2
     ],
     [
+      "Enshroud Thoughts",
+      3
+    ],
+    [
       "Entangle",
       1
+    ],
+    [
+      "Entice Fey (Lesser)",
+      4
     ],
     [
       "Feather Step",
@@ -207,6 +399,22 @@
     ],
     [
       "Feather Step (Mass)",
+      3
+    ],
+    [
+      "Fickle Winds",
+      3
+    ],
+    [
+      "Find Quarry",
+      4
+    ],
+    [
+      "Forest Friend",
+      2
+    ],
+    [
+      "Forest's Sense",
       3
     ],
     [
@@ -218,8 +426,20 @@
       1
     ],
     [
+      "Grasping Vine",
+      2
+    ],
+    [
       "Gravity Bow",
       1
+    ],
+    [
+      "Green Caress",
+      4
+    ],
+    [
+      "Greensight",
+      2
     ],
     [
       "Grove of Respite",
@@ -230,7 +450,15 @@
       2
     ],
     [
+      "Handy Grapnel",
+      1
+    ],
+    [
       "Heightened Awareness",
+      1
+    ],
+    [
+      "Hidden Spring",
       1
     ],
     [
@@ -246,6 +474,10 @@
       2
     ],
     [
+      "Horn of Pursuit",
+      1
+    ],
+    [
       "Hunter's Eye",
       2
     ],
@@ -254,12 +486,36 @@
       1
     ],
     [
+      "Hunter's Lore",
+      2
+    ],
+    [
+      "Ice Slick",
+      2
+    ],
+    [
+      "Insect Spies",
+      3
+    ],
+    [
       "Instant Enemy",
+      3
+    ],
+    [
+      "Instant Fake",
       3
     ],
     [
       "Invisibility Alarm",
       1
+    ],
+    [
+      "Iron Stake",
+      2
+    ],
+    [
+      "Ironskin",
+      2
     ],
     [
       "Jump",
@@ -270,16 +526,40 @@
       1
     ],
     [
+      "Know the Enemy",
+      1
+    ],
+    [
+      "Lament of Summer's Last Breath",
+      2
+    ],
+    [
       "Lead Blades",
       1
+    ],
+    [
+      "Liberating Command",
+      1
+    ],
+    [
+      "Life Blast",
+      3
     ],
     [
       "Life Bubble",
       3
     ],
     [
+      "Locate Weakness",
+      2
+    ],
+    [
       "Lockjaw",
       2
+    ],
+    [
+      "Longshot",
+      1
     ],
     [
       "Longstrider",
@@ -290,12 +570,32 @@
       3
     ],
     [
+      "Lose the Trail",
+      1
+    ],
+    [
       "Magic Fang",
       1
     ],
     [
       "Magic Fang (Greater)",
       3
+    ],
+    [
+      "Meticulous Match",
+      3
+    ],
+    [
+      "Mirage",
+      3
+    ],
+    [
+      "Named Bullet",
+      3
+    ],
+    [
+      "Named Bullet (Greater)",
+      4
     ],
     [
       "Negate Aroma",
@@ -306,11 +606,27 @@
       3
     ],
     [
+      "Night of Blades",
+      4
+    ],
+    [
       "Nondetection",
       3
     ],
     [
+      "Overstimulate",
+      2
+    ],
+    [
+      "Overwhelming Poison",
+      4
+    ],
+    [
       "Owl's Wisdom",
+      2
+    ],
+    [
+      "Pack Empathy",
       2
     ],
     [
@@ -326,15 +642,47 @@
       3
     ],
     [
+      "Pocketful of Vipers",
+      3
+    ],
+    [
+      "Pouncing Fury",
+      2
+    ],
+    [
+      "Preserve",
+      1
+    ],
+    [
       "Protection from Energy",
       2
+    ],
+    [
+      "Protection from Energy (Communal)",
+      3
     ],
     [
       "Protective Spirit",
       2
     ],
     [
+      "Quick Change",
+      2
+    ],
+    [
+      "Quieting Weapons",
+      3
+    ],
+    [
+      "Raise Animal Companion",
+      4
+    ],
+    [
       "Read Magic",
+      1
+    ],
+    [
+      "Read Weather",
       1
     ],
     [
@@ -346,12 +694,20 @@
       1
     ],
     [
+      "Reloading Hands",
+      2
+    ],
+    [
       "Remove Disease",
       3
     ],
     [
       "Repel Vermin",
       3
+    ],
+    [
+      "Replay Tracks",
+      2
     ],
     [
       "Residual Tracking",
@@ -362,6 +718,62 @@
       1
     ],
     [
+      "Resist Energy (Communal)",
+      3
+    ],
+    [
+      "Returning Weapon",
+      1
+    ],
+    [
+      "Returning Weapon (Communal)",
+      2
+    ],
+    [
+      "Ricochet Shot",
+      2
+    ],
+    [
+      "Ropeweave",
+      2
+    ],
+    [
+      "Scale Spikes",
+      2
+    ],
+    [
+      "Scale Spikes (Greater)",
+      3
+    ],
+    [
+      "Scamper",
+      2
+    ],
+    [
+      "Sea Stallion",
+      4
+    ],
+    [
+      "Sea Steed",
+      2
+    ],
+    [
+      "Seed Spies",
+      2
+    ],
+    [
+      "Selective Alarm",
+      2
+    ],
+    [
+      "Sense Fear",
+      2
+    ],
+    [
+      "Shackle",
+      2
+    ],
+    [
       "Shield Companion",
       2
     ],
@@ -370,12 +782,24 @@
       2
     ],
     [
+      "Siege Scatter",
+      4
+    ],
+    [
+      "Signs of the Land",
+      3
+    ],
+    [
       "Slipstream",
       2
     ],
     [
       "Snare",
       2
+    ],
+    [
+      "Soothing Mud",
+      3
     ],
     [
       "Speak with Animals",
@@ -402,6 +826,22 @@
       3
     ],
     [
+      "Sturdy Tree Fort",
+      4
+    ],
+    [
+      "Substitute Trail",
+      4
+    ],
+    [
+      "Summon Flight of Eagles",
+      4
+    ],
+    [
+      "Summon Minor Ally",
+      1
+    ],
+    [
       "Summon Nature's Ally I",
       1
     ],
@@ -415,6 +855,30 @@
     ],
     [
       "Summon Nature's Ally IV",
+      4
+    ],
+    [
+      "Sun Metal",
+      1
+    ],
+    [
+      "Sunstalker",
+      3
+    ],
+    [
+      "Tail Current",
+      3
+    ],
+    [
+      "Tailwind",
+      3
+    ],
+    [
+      "Tamer's Lash",
+      1
+    ],
+    [
+      "Terrain Bond",
       4
     ],
     [
@@ -442,11 +906,31 @@
       1
     ],
     [
+      "Tracking Mark",
+      1
+    ],
+    [
       "Tree Shape",
       3
     ],
     [
       "Tree Stride",
+      4
+    ],
+    [
+      "Unbreakable Heart",
+      1
+    ],
+    [
+      "Underbrush Decoy",
+      1
+    ],
+    [
+      "Undetectable Trap",
+      2
+    ],
+    [
+      "Unerring Tracker",
       4
     ],
     [
@@ -458,12 +942,52 @@
       2
     ],
     [
+      "Vex Giant",
+      3
+    ],
+    [
+      "Vigilant Rest",
+      3
+    ],
+    [
+      "Vine Strike",
+      2
+    ],
+    [
+      "Wall of Brine",
+      3
+    ],
+    [
+      "Wartrain Mount",
+      1
+    ],
+    [
       "Water Walk",
       3
     ],
     [
+      "Water Walk (Communal)",
+      2
+    ],
+    [
+      "Web Shelter",
+      2
+    ],
+    [
+      "Wilderness Soldiers",
+      2
+    ],
+    [
       "Wind Wall",
       2
+    ],
+    [
+      "With the Wind",
+      2
+    ],
+    [
+      "Zephyr's Fleetness",
+      3
     ]
   ]
 }

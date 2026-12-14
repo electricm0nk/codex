@@ -5,7 +5,7 @@
     "cost_gp": 1125.0,
     "description": "Subjects in fog get -10 to Wis and Will checks.",
     "key": "Scroll of Mind Fog",
-    "name": "Scroll",
+    "name": "Scroll of Mind Fog",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

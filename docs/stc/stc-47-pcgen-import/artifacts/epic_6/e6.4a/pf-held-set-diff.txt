@@ -1,0 +1,15 @@
+# Pathfinder held-set diff, D-36 engine (after) vs origin/tranche-47 a516dffeb3 engine (before)
+# population: every PF class (no '#') at levels 1,3,7,11,20 + every archetype record on its class at 7 and 20; probe test (not committed) in src/rules_core/ability_budget.rs tests, cargo test --release, local
+# diff: python3 set compare of (seed, held rule id) over probe-after.tsv / probe-before.tsv in the card's handoff folder
+seeds after 2622 before 2622 same seeds True
+held rows after 209212 before 209206
+seeds that moved 4
+gained (held after D-36, not before): 3
+  + 2 advanced_class_guide:class_feature:maneuver_training_i_selection_overrun
+  + 2 advanced_class_guide:class_feature:maneuver_training_i_selection_bull_rush
+  + 2 advanced_class_guide:class_feature:maneuver_training_i_selection_grapple
+lost (held before, not after): 0
+  seed ultimate_wilderness:class_feature:brawler_archetype_living_avalanche@20
+  seed ultimate_wilderness:class_feature:brawler_archetype_living_avalanche@7
+  seed ultimate_wilderness:class_feature:brawler_archetype_verdant_grappler@20
+  seed ultimate_wilderness:class_feature:brawler_archetype_verdant_grappler@7

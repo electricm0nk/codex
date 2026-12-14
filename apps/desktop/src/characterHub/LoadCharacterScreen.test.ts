@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { assert } from '../testSupport/asserts';
 import type { PcgImportReport } from '../boundary/importPcg';
-import { ImportFileChoices, PcgImportReportPanel } from './LoadCharacterScreen';
+import { ImportFileChoices, ImportReportPrompt, PcgImportReportPanel, pcgImportedStatus, pcgenVersionOf } from './LoadCharacterScreen';
 
 const report = (over: Partial<PcgImportReport> = {}): PcgImportReport => ({
   sourceFile: 'pf_Rogue.pcg',
@@ -11,6 +11,7 @@ const report = (over: Partial<PcgImportReport> = {}): PcgImportReport => ({
   unmappedClasses: [],
   unmappedRace: null,
   warnings: [],
+  importErrors: [],
   lines: [
     { key: 'RACE', from: 'Human', outcome: 'mapped', to: 'race:human' },
     { key: 'EQUIPNAME', from: 'Odd Hat', outcome: 'custom', to: 'custom equipment' },
@@ -54,7 +55,48 @@ function verifiesAReportWithNothingToFlagHasNoEmptySections() {
   }
 }
 
+function verifiesTheReportListsWhatTheImportLeftOut() {
+  const html = panel({ importErrors: ['spell Haste: not on the Skald list'] });
+  assert(html.includes('Import Errors') && html.includes('spell Haste: not on the Skald list'), 'the Import Errors section');
+  assert(!panel().includes('Import Errors'), 'no section when nothing was left out');
+}
+
+function verifiesAnImportWithErrorsSaysHowManyAndStillSaves() {
+  assert(pcgImportedStatus('Aldric', report()) === 'Imported "Aldric".', 'no errors');
+  assert(pcgImportedStatus('Aldric', report({ importErrors: ['a', 'b'] })) === 'Imported "Aldric" with 2 errors (see Import Errors in its notes).', 'two errors');
+  assert(pcgImportedStatus('Aldric', report({ importErrors: ['a'] })) === 'Imported "Aldric" with 1 error (see Import Errors in its notes).', 'one error');
+}
+
+
+const preview = { title: 'PCGen import errors', body: 'A PCGen import left out 1 thing(s).', shown: 'A PCGen import left out 1 thing(s).\n\n---\nVersion: 0.47.0 & more' };
+const prompt = (result: string | null, sending = false) =>
+  renderToStaticMarkup(createElement(ImportReportPrompt, { preview, result, sending, onYes: () => {}, onNo: () => {}, onClose: () => {} }));
+
+function verifiesTheReportPromptShowsTheExactTextAndAsks() {
+  const html = prompt(null);
+  assert(html.includes('Version: 0.47.0 &amp; more'), 'the whole text that is sent, diagnostics included');
+  assert(html.includes('>Yes, send it<') && html.includes('>No<'), 'it asks');
+  assert(!html.includes('>Close<'), 'no outcome yet');
+}
+
+function verifiesTheReportPromptShowsTheOutcomeInItsOwnWords() {
+  const html = prompt('Rejected: 403.');
+  assert(html.includes('Rejected: 403.') && html.includes('>Close<'), 'the outcome and a way out');
+  assert(!html.includes('>Yes, send it<'), 'it does not ask twice');
+  assert(prompt(null, true).includes('disabled'), 'Yes cannot be pressed twice while sending');
+}
+
+function verifiesThePcgenVersionIsTheVersionLine() {
+  assert(pcgenVersionOf(report({ lines: [{ key: 'VERSION', from: '6.09.08.RC1', outcome: 'setting', to: '' }] })) === '6.09.08.RC1', 'the VERSION line');
+  assert(pcgenVersionOf(report()) === null, 'none in the file');
+}
+
 verifiesTheImportButtonOffersBothKindsOfFile();
+verifiesTheReportPromptShowsTheExactTextAndAsks();
+verifiesTheReportPromptShowsTheOutcomeInItsOwnWords();
+verifiesThePcgenVersionIsTheVersionLine();
+verifiesTheReportListsWhatTheImportLeftOut();
+verifiesAnImportWithErrorsSaysHowManyAndStillSaves();
 verifiesTheReportNamesTheFileAndEveryLine();
 verifiesTheReportShowsWarningsAndWhatCodexDoesNotHold();
 verifiesAReportWithNothingToFlagHasNoEmptySections();

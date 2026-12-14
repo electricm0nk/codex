@@ -151,7 +151,10 @@ pub fn catalog_field_summary(package: &SheetRulePackage, rule: &SheetRule) -> Op
         }
     }
     if let Some(target) = &rule.target {
-        let mut line = format!("Adds to {}", target_words(package, target));
+        let mut line = match target {
+            BonusTarget::Other(what) if what == crate::rules_core::sheet_rule::SIZE_CATEGORY_TARGET => "Sets the size category (Fine 0 to Colossal 8)".to_owned(),
+            _ => format!("Adds to {}", target_words(package, target)),
+        };
         if let Some(bonus_type) = rule.bonus_type.as_ref().filter(|b| !b.name.trim().is_empty()) {
             line = format!("{line} as a {} bonus", bonus_type.name);
         }
@@ -1154,6 +1157,19 @@ mod tests {
         assert_eq!(
             catalog_field_summary(&package, &rule).as_deref(),
             Some("Value: 2; Adds to Will saves as a Racial bonus")
+        );
+    }
+
+    /// A template's size line sets the size category as an ordinal; it adds nothing.
+    #[test]
+    fn a_size_template_line_sets_the_size_category_and_adds_nothing() {
+        let mut rule = rule_with(Vec::new());
+        rule.value = SheetValue::Number(Expr::Const(4));
+        rule.target = Some(BonusTarget::Other(crate::rules_core::sheet_rule::SIZE_CATEGORY_TARGET.into()));
+        let package = package_with(rule.clone());
+        assert_eq!(
+            catalog_field_summary(&package, &rule).as_deref(),
+            Some("Value: 4; Sets the size category (Fine 0 to Colossal 8)")
         );
     }
 

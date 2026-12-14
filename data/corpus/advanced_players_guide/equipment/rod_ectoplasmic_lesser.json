@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day that have full effect against incorporeal creatures, as though using the Ectoplasmic Spell feat.",
     "key": "Rod (Ectoplasmic/Lesser)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Ectoplasmic/Lesser)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

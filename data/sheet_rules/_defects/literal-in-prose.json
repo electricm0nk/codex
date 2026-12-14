@@ -51,6 +51,7 @@
   "horror_adventures\u003aclass_feature\u003amedium_deceiver_spirit\u003a description (DESC\u003a)",
   "inner_sea_intrigue\u003aclass_feature\u003aguerrilla_skilled_liar\u003a description (BONUS\u003a)",
   "inner_sea_races\u003atrait\u003atrait_mistrusted\u003a aspect (\u0025LIST)",
+  "melee_tactics_toolbox\u003afeat\u003aarmored_athlete\u003a aspect (\u0025LIST)",
   "ultimate_combat\u003afeat\u003ahorse_master\u003a benefit (CL\u003d)",
   "ultimate_equipment\u003aequipment_modifier\u003amasterwork_tool\u003a sprop (\u0025CHOICE)",
   "ultimate_equipment\u003aequipment_modifier\u003aspecial_ability_defiant_armor\u003a sprop (\u0025CHOICE)"

@@ -5,7 +5,7 @@
     "cost_gp": 1000.0,
     "description": "Teleports creatures inside circle.",
     "key": "Scroll of Teleportation Circle",
-    "name": "Scroll",
+    "name": "Scroll of Teleportation Circle",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

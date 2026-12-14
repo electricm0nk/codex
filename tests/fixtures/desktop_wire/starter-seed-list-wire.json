@@ -26,6 +26,15 @@
       "savedAt": "2026-01-01T00:00:00.000Z",
       "raceId": "race:human",
       "classSummary": "class:cleric:3,class:fighter:2"
+    },
+    {
+      "characterId": "00000000-0000-0000-0000-000000000007",
+      "displayLabel": "Drizzt Do'Urden",
+      "gameSystem": "pf1",
+      "schemaVersion": 2,
+      "savedAt": "2026-01-01T00:00:00.000Z",
+      "raceId": "race:drow",
+      "classSummary": "class:fighter:10,class:barbarian:1,class:ranger:5"
     }
   ],
   "unreadableCount": 0

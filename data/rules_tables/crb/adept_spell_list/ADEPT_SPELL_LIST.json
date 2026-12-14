@@ -1,0 +1,301 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "crb/adept_spell_list/ADEPT_SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "crb",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    [
+      "Aid",
+      2
+    ],
+    [
+      "Animal Trance",
+      2
+    ],
+    [
+      "Animate Dead",
+      3
+    ],
+    [
+      "Baleful Polymorph",
+      5
+    ],
+    [
+      "Bear's Endurance",
+      2
+    ],
+    [
+      "Bestow Curse",
+      3
+    ],
+    [
+      "Bless",
+      1
+    ],
+    [
+      "Break Enchantment",
+      5
+    ],
+    [
+      "Bull's Strength",
+      2
+    ],
+    [
+      "Burning Hands",
+      1
+    ],
+    [
+      "Cat's Grace",
+      2
+    ],
+    [
+      "Cause Fear",
+      1
+    ],
+    [
+      "Codex-Named Unit (spell_inner_sea_gods_isg_spells_lst_51)",
+      2
+    ],
+    [
+      "Command",
+      1
+    ],
+    [
+      "Commune",
+      5
+    ],
+    [
+      "Comprehend Languages",
+      1
+    ],
+    [
+      "Contagion",
+      3
+    ],
+    [
+      "Continual Flame",
+      3
+    ],
+    [
+      "Create Water",
+      0
+    ],
+    [
+      "Cure Critical Wounds",
+      4
+    ],
+    [
+      "Cure Light Wounds",
+      1
+    ],
+    [
+      "Cure Moderate Wounds",
+      2
+    ],
+    [
+      "Cure Serious Wounds",
+      3
+    ],
+    [
+      "Darkness",
+      2
+    ],
+    [
+      "Daylight",
+      3
+    ],
+    [
+      "Deeper Darkness",
+      3
+    ],
+    [
+      "Delay Poison",
+      2
+    ],
+    [
+      "Detect Chaos",
+      1
+    ],
+    [
+      "Detect Evil",
+      1
+    ],
+    [
+      "Detect Good",
+      1
+    ],
+    [
+      "Detect Law",
+      1
+    ],
+    [
+      "Detect Magic",
+      0
+    ],
+    [
+      "Endure Elements",
+      1
+    ],
+    [
+      "Enemy's Heart",
+      2
+    ],
+    [
+      "Face of the Devourer",
+      1
+    ],
+    [
+      "Ghost Sound",
+      0
+    ],
+    [
+      "Guidance",
+      0
+    ],
+    [
+      "Heal",
+      5
+    ],
+    [
+      "Invisibility",
+      2
+    ],
+    [
+      "Light",
+      0
+    ],
+    [
+      "Lightning Bolt",
+      3
+    ],
+    [
+      "Major Creation",
+      5
+    ],
+    [
+      "Mending",
+      0
+    ],
+    [
+      "Minor Creation",
+      4
+    ],
+    [
+      "Mirror Image",
+      2
+    ],
+    [
+      "Neutralize Poison",
+      3
+    ],
+    [
+      "Obscuring Mist",
+      1
+    ],
+    [
+      "Polymorph",
+      4
+    ],
+    [
+      "Preserve",
+      1
+    ],
+    [
+      "Protection from Chaos",
+      1
+    ],
+    [
+      "Protection from Evil",
+      1
+    ],
+    [
+      "Protection from Good",
+      1
+    ],
+    [
+      "Protection from Law",
+      1
+    ],
+    [
+      "Purify Food and Drink",
+      0
+    ],
+    [
+      "Raise Dead",
+      5
+    ],
+    [
+      "Read Magic",
+      0
+    ],
+    [
+      "Remove Curse",
+      3
+    ],
+    [
+      "Remove Disease",
+      3
+    ],
+    [
+      "Resist Energy",
+      2
+    ],
+    [
+      "Restoration",
+      4
+    ],
+    [
+      "Scarify",
+      1
+    ],
+    [
+      "Scorching Ray",
+      2
+    ],
+    [
+      "See Invisibility",
+      2
+    ],
+    [
+      "Sleep",
+      1
+    ],
+    [
+      "Stabilize",
+      0
+    ],
+    [
+      "Stoneskin",
+      4
+    ],
+    [
+      "Tongues",
+      3
+    ],
+    [
+      "Touch of Fatigue",
+      0
+    ],
+    [
+      "True Seeing",
+      5
+    ],
+    [
+      "Wall of Fire",
+      4
+    ],
+    [
+      "Wall of Stone",
+      5
+    ],
+    [
+      "Web",
+      2
+    ]
+  ]
+}

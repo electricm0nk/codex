@@ -5,7 +5,7 @@
     "cost_gp": 0.1,
     "description": "Bullets are shaped metal balls, designed to be used by a sling or halfling sling staff. Bullets come in a leather pouch that holds 10 bullets.",
     "key": "Bullets (Sling/10)",
-    "name": "Sling Bullet (Base)",
+    "name": "Bullets, Sling (10)",
     "raw_tokens": [
       {
         "key": "KEY",

@@ -799,9 +799,8 @@ fn next_mutation_revision_id(character_id: &str, current_revision_id: &str) -> S
 /// computing the corpus-aware receipt twice would be wasteful. On failure,
 /// returns the full diagnostic list — the original headless diagnostics
 /// with the two posture-specific ones replaced by the real corpus-aware
-/// unmet reasons when either combat or selected-skill blocked, or the
-/// original diagnostics verbatim when something else (chassis, spellbook,
-/// etc.) blocked regardless.
+/// unmet reasons, whether combat or selected-skill blocked or something
+/// else (chassis, spellbook, etc.) did: the headless pair is never shown.
 pub(crate) fn resolve_unified_pilot_snapshot(
     character_input: &CharacterInput,
     corpus: &SourcePackageContent,
@@ -819,23 +818,35 @@ pub(crate) fn resolve_unified_pilot_snapshot(
             && diagnostic.id != "combat.baseline_unsupported"
             && diagnostic.id != "skill.selected_modifier.unsupported"
     });
-    if other_diagnostics_present {
-        return Err(receipt.computation.diagnostics.clone());
-    }
 
+    // Computed even when another refusal stands: the two posture diagnostics the player reads are
+    // always the corpus path's, never the headless path's (which holds no numbers for most gear).
     let combat_result =
         compute_combat_baseline_from_corpus(&receipt.computation, character_input, corpus);
     let skills_result =
         compute_selected_skill_modifiers_from_corpus(&receipt.computation, character_input, corpus);
 
     match (combat_result, skills_result) {
-        (Ok(combat), Ok(skills)) => {
+        (Ok(combat), Ok(skills)) if !other_diagnostics_present => {
+            // Ruling Q-E1.7-1: the sheet's melee and ranged lines are base attack, ability and
+            // size with no weapon, each further attack its own row; a weapon's line keeps its own number.
+            let worn_attack_sources = worn_items.attack_sources();
+            let baseline_attacks = codex::rules_core::pilot_compute_corpus::baseline_attack_rows(
+                &corpus_receipt.base,
+                character_input,
+                (worn_items.attack(), &worn_attack_sources),
+            );
+            let baseline_melee = baseline_attacks
+                .iter()
+                .find(|row| row.id == "combat.baseline_melee_attack_bonus")
+                .map(|row| row.value)
+                .expect("the corpus path computed, so the race's size is known and the melee line is written");
             let snapshot = PilotSnapshot {
                 ability_modifiers: receipt.computation.ability_modifiers,
                 base_attack_bonus: receipt.computation.base_attack_bonus,
                 base_saves: receipt.computation.base_saves,
                 combat: PilotCombatViewModel {
-                    baseline_melee_attack_bonus: combat.melee_attack_bonus + worn_items.attack(),
+                    baseline_melee_attack_bonus: baseline_melee,
                 },
                 defense: PilotDefenseViewModel {
                     baseline_armor_class: combat.armor_class,
@@ -886,8 +897,7 @@ pub(crate) fn resolve_unified_pilot_snapshot(
             // `corpus_receipt.base.explanations` straight onto the wire), so
             // the corpus-aware values must be substituted into it here --
             // exactly the substitution this function already performs one field
-            // up, where `combat.melee_attack_bonus`/`combat.armor_class`
-            // replace the receipt's own hardcoded pair.
+            // up, where `combat.armor_class` replaces the receipt's own.
             //
             // Without it the sheet would render the hardcoded path's numbers
             // beside the corpus path's Armor Class. The two agree for every
@@ -901,14 +911,13 @@ pub(crate) fn resolve_unified_pilot_snapshot(
             upsert_corpus_aware_combat_explanations(&mut corpus_receipt, &combat);
             let weapon_rows = corpus_weapon_attack_rows(&corpus_receipt.base, character_input, corpus);
             corpus_receipt.base.explanations.extend(weapon_rows);
-            // SD-42 E4.17 (d): the ranged attack beside the melee one; what a worn item states on
-            // every attack is on it too.
-            if let Some(mut ranged) = codex::rules_core::pilot_compute_corpus::ranged_attack_baseline_row(&corpus_receipt.base, character_input) {
-                if !worn_items.attack_sources().is_empty() {
-                    ranged.value += worn_items.attack();
-                    ranged.detail = format!("{}; worn items: {}", ranged.detail, worn_items.attack_sources());
+            // SD-42 E4.17 (d) and the row-id contract: the melee and ranged lines, what a worn item states on every
+            // attack on each; a row already filed keeps its place and takes these words.
+            for row in baseline_attacks {
+                match corpus_receipt.base.explanations.iter_mut().find(|held| held.id == row.id) {
+                    Some(held) => *held = row,
+                    None => corpus_receipt.base.explanations.push(row),
                 }
-                corpus_receipt.base.explanations.push(ranged);
             }
             for (id, save) in [
                 ("defense.total_save.fortitude", "fortitude"),
@@ -919,50 +928,50 @@ pub(crate) fn resolve_unified_pilot_snapshot(
                     row.value += worn_items.save(save);
                 }
             }
-            let attack_sources = worn_items.attack_sources();
-            if !attack_sources.is_empty() {
-                if let Some(row) = corpus_receipt.base.explanations.iter_mut().find(|row| row.id == "combat.baseline_melee_attack_bonus") {
-                    row.value += worn_items.attack();
-                    row.detail = format!("{}; worn items: {attack_sources}", row.detail);
-                }
-            }
+            codex::rules_core::pilot_compute::upsert_total_part_rows(
+                &mut corpus_receipt.base.explanations,
+                corpus_receipt.base.base_attack_bonus,
+                corpus_receipt.base.base_saves,
+                corpus_receipt.base.ability_modifiers,
+                codex::rules_core::pilot_compute::character_size(character_input).map(|s| s.armor_class_size_modifier()),
+            );
             corpus_receipt.base.total_saves = snapshot.defense.total_save;
             Ok((snapshot, corpus_receipt))
         }
         (combat_result, skills_result) => {
+            let mut combat_unmet = combat_result.err().map(|unmet| ComputationDiagnostic {
+                id: "combat.baseline_unsupported".to_owned(),
+                message: format!(
+                    "baseline combat totals need a supported chassis, the Power Attack \
+                     row and Weapon Focus, and no item is required to be worn; unmet \
+                     conditions: {}",
+                    unmet.join("; ")
+                ),
+                claim_blocking: true,
+            });
+            let mut skills_unmet = skills_result.err().map(|unmet| ComputationDiagnostic {
+                id: "skill.selected_modifier.unsupported".to_owned(),
+                message: format!(
+                    "selected skill modifiers require every equipped item to resolve \
+                     against the corpus with known math; unmet conditions: {}",
+                    unmet.join("; ")
+                ),
+                claim_blocking: true,
+            });
+            // Each headless posture line is replaced where it stood (the order the player reads, and
+            // the comparison lists, stay as they were) or dropped when the corpus path holds it.
             let mut diagnostics: Vec<ComputationDiagnostic> = receipt
                 .computation
                 .diagnostics
                 .iter()
-                .filter(|diagnostic| {
-                    diagnostic.id != "combat.baseline_unsupported"
-                        && diagnostic.id != "skill.selected_modifier.unsupported"
+                .filter_map(|diagnostic| match diagnostic.id.as_str() {
+                    "combat.baseline_unsupported" => combat_unmet.take(),
+                    "skill.selected_modifier.unsupported" => skills_unmet.take(),
+                    _ => Some(diagnostic.clone()),
                 })
-                .cloned()
                 .collect();
-            if let Err(unmet) = combat_result {
-                diagnostics.push(ComputationDiagnostic {
-                    id: "combat.baseline_unsupported".to_owned(),
-                    message: format!(
-                        "baseline combat totals need a supported chassis, the Power Attack \
-                         row and Weapon Focus, and no item is required to be worn; unmet \
-                         conditions: {}",
-                        unmet.join("; ")
-                    ),
-                    claim_blocking: true,
-                });
-            }
-            if let Err(unmet) = skills_result {
-                diagnostics.push(ComputationDiagnostic {
-                    id: "skill.selected_modifier.unsupported".to_owned(),
-                    message: format!(
-                        "selected skill modifiers require every equipped item to resolve \
-                         against the corpus with known math; unmet conditions: {}",
-                        unmet.join("; ")
-                    ),
-                    claim_blocking: true,
-                });
-            }
+            diagnostics.extend(combat_unmet);
+            diagnostics.extend(skills_unmet);
             Err(diagnostics)
         }
     }
@@ -1048,9 +1057,10 @@ fn upsert_corpus_aware_combat_explanations(
             });
     }
 
-    // Melee and Armor Class keep the row the fixed-posture path wrote, whose prose names its terms.
-    // That path refuses armor it holds no numbers for, and the sheet reads this one, so the row is
-    // written here then.
+    // Armor Class keeps the row the fixed-posture path wrote, whose prose names its terms. That path
+    // refuses armor it holds no numbers for, and the sheet reads this one, so the row is written here
+    // then. The melee row is never this path's: its sum holds weapon terms (ruling Q-E1.7-1), and the
+    // caller writes the line from `baseline_attack_rows`.
     let corpus_detail = |id: &str, value: i16| {
         format!(
             "{id} = {value}, computed by the corpus-aware combat baseline \
@@ -1058,12 +1068,6 @@ fn upsert_corpus_aware_combat_explanations(
              character's actual resolved equipment loadout"
         )
     };
-    let id = "combat.baseline_melee_attack_bonus";
-    if !corpus_receipt.base.explanations.iter().any(|explanation| explanation.id == id) {
-        let detail = corpus_detail(id, combat.melee_attack_bonus);
-        corpus_receipt.base.explanations.push(ComputationExplanation { id: id.to_owned(), value: combat.melee_attack_bonus, detail });
-    }
-
     // SD-40 E2.7: the Armor Class row and its seven parts are the number the sheet prints
     // (`PilotDefenseViewModel.baseline_armor_class = combat.armor_class`). The fixed path's row and
     // parts stay, verbatim, when its sum is this one. A worn item it does not read (a Ring of
@@ -1677,9 +1681,14 @@ mod tests {
         let row = sheet.explanations.iter().find(|row| row.id == "defense.baseline_armor_class").unwrap_or_else(|| panic!("{case}: the AC row"));
         let printed = sheet.snapshot.as_ref().unwrap_or_else(|| panic!("{case}: a snapshot")).baseline_armor_class;
         let parts: Vec<(String, i16)> =
-            sheet.explanations.iter().filter(|row| row.id.starts_with("defense.armor_class.")).map(|row| (row.id.clone(), row.value)).collect();
+            sheet
+                .explanations
+                .iter()
+                .filter(|row| row.id.starts_with("defense.armor_class.") && row.id != codex::rules_core::pilot_compute::ARMOR_CLASS_BASE_ROW_ID)
+                .map(|row| (row.id.clone(), row.value))
+                .collect();
         let ids: Vec<&str> = parts.iter().map(|(id, _)| id.as_str()).collect();
-        assert_eq!(ids, codex::rules_core::pilot_compute::ArmorClassPart::ALL.map(|part| part.id()), "{case}: seven parts, once each");
+        assert_eq!(ids, codex::rules_core::pilot_compute::ArmorClassPart::ALL.map(|part| part.id()), "{case}: eight parts, once each");
         let total = 10 + parts.iter().map(|(_, value)| value).sum::<i16>();
         assert_eq!((total, total), (row.value, printed), "{case}: 10 + {parts:?} is the AC row and the printed AC");
         (printed, parts)
@@ -1710,9 +1719,9 @@ mod tests {
         }
         let (aldric_ac, aldric) = &seeds[0];
         assert_eq!(
-            (part(aldric, "armor"), part(aldric, "dexterity"), part(aldric, "misc"), part(aldric, "deflection")),
-            (4, 1, 1, 0),
-            "Aldric: Chain Shirt +4, Dex +1, Dodge +1: {aldric:?}"
+            (part(aldric, "armor"), part(aldric, "dexterity"), part(aldric, "misc"), part(aldric, "deflection"), part(aldric, "dodge")),
+            (4, 1, 0, 0, 1),
+            "Aldric: Chain Shirt +4, Dex +1, Dodge +1 in its own part: {aldric:?}"
         );
 
         // E2.MC's probe: a Ring of Protection +1 bought from the Market and worn.
@@ -1797,34 +1806,46 @@ mod tests {
     /// class-list switch does not lift it, and a `spells_known:<class>:1` grant admits it as the
     /// class's own spell. The Psychic Detective is an Investigator holding the archetype whose record
     /// carries `TEMPLATE:Psychic Detective` (the oracle gives the class no chassis of its own).
-    /// Guardian Naga, Spirit Naga and Sorcerer/Cleric (Arcane) are host-only classes (a naga race, a
-    /// creature kit) whose hub path waits on the operator's ruling; their rule is
-    /// `class_casting_tables`' own test.
+    /// Guardian Naga and Spirit Naga are classes only their own naga race may take: that naga holds
+    /// its racial hit dice first, then the class levels. A Couatl, holding only its racial hit dice,
+    /// casts as a Sorcerer/Cleric (Arcane) of the level its race grants (9: its 8 and the one level
+    /// its one named spellcasting class adds).
     #[test]
     fn a_spell_past_the_known_count_of_a_tabled_caster_is_refused_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does() {
         use crate::character_custom::{load_character_custom_at_root, save_character_custom_at_root, CustomGrantDto};
         use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
         const AT: &str = "2026-12-05T00:00:00Z";
         // (caster, the class the character takes, the archetype that makes it the caster, the class
-        // level its table first opens 1st-level spells at: the Medium's at 4).
-        for (slug, host, archetype, level) in [
-            ("summoner", "summoner", None, 1),
-            ("medium", "medium", None, 4),
-            ("mesmerist", "mesmerist", None, 1),
-            ("occultist", "occultist", None, 1),
-            ("psychic", "psychic", None, 1),
-            ("spiritualist", "spiritualist", None, 1),
-            ("psychic_detective", "investigator", Some("occult_adventures:class_feature:investigator_archetype_psychic_detective"), 1),
+        // level its table first opens 1st-level spells at: the Medium's at 4, the race when it is
+        // not a Human).
+        for (slug, host, archetype, level, race) in [
+            ("summoner", "summoner", None, 1, None),
+            ("medium", "medium", None, 4, None),
+            ("mesmerist", "mesmerist", None, 1, None),
+            ("occultist", "occultist", None, 1, None),
+            ("psychic", "psychic", None, 1, None),
+            ("spiritualist", "spiritualist", None, 1, None),
+            ("psychic_detective", "investigator", Some("occult_adventures:class_feature:investigator_archetype_psychic_detective"), 1, None),
+            ("guardian_naga", "guardian_naga", None, 12, Some("race:naga (guardian)")),
+            ("spirit_naga", "spirit_naga", None, 10, Some("race:naga (spirit)")),
+            ("sorcerer_cleric_arcane", "couatl_outsider", None, 12, Some("race:couatl")),
         ] {
             let class_id = format!("class:{slug}");
             let root = tempdir(&format!("known-count-{slug}"));
             let mut envelope = seed_envelope(&format!("known-count-{slug}"), level);
             let request = CreateCharacterRequest {
+                race_id: race.unwrap_or("race:human").to_owned(),
                 class_id: format!("class:{host}"),
                 ability_scores: AbilityScoresDto { strength: 16, dexterity: 16, constitution: 16, intelligence: 16, wisdom: 16, charisma: 16 },
                 ..request_for(&format!("known-count-{slug}"), level)
             };
             envelope.character_input = compose_character_input(&request);
+            // A monster race holds its racial hit dice first, as creation gives them (once: the Couatl's host is them).
+            if let Some((racial_class, hit_dice)) =
+                race.and_then(codex::rules_core::pilot_compute::class_chassis_sheet_rules::racial_class_level).filter(|(racial_class, _)| *racial_class != format!("class:{host}"))
+            {
+                envelope.character_input.chosen.class_levels.insert(0, CharacterClassLevel { class_id: racial_class, level: hit_dice });
+            }
             SavedCharacterStore::save(&envelope, &root).expect("save");
             if let Some(archetype) = archetype {
                 let response = crate::abilities::add_ability_selection_at_root(&root, "archetype", archetype, AT).expect("the archetype add runs");
@@ -1867,6 +1888,61 @@ mod tests {
             assert_eq!(held(&spell), vec![(class_id.clone(), AcquisitionMode::Known)], "{slug}: held as the class's own known spell");
             std::fs::remove_dir_all(&root).ok();
         }
+    }
+
+    /// A monster class whose record names the one race that may take it (Guardian Naga: the Naga
+    /// (Guardian)) is refused to every other race, alone, beside a Fighter level or beside another
+    /// naga's racial hit dice, with that race named. Its own naga takes it beside its racial hit
+    /// dice, on the class record's row, and the level-up picker offers it to that naga only.
+    #[test]
+    fn a_monster_class_is_refused_to_a_race_its_prerace_does_not_name() {
+        use codex::rules_core::pilot_compute::class_chassis_sheet_rules;
+        use codex::rules_core::pilot_compute::{compute_pilot_base_chassis, level_up_mix_blocker};
+        const NOT_GRANTED: &str = "class_chassis.monster_class_not_granted";
+        const GUARDIAN: &str = "class:guardian_naga";
+        let input_of = |race: &str, levels: &[(&str, u8)]| -> CharacterInput {
+            let mut input = compose_character_input(&CreateCharacterRequest { race_id: race.to_owned(), ..request_for("prerace", 1) });
+            input.chosen.class_levels =
+                levels.iter().map(|(class_id, level)| CharacterClassLevel { class_id: (*class_id).to_owned(), level: *level }).collect();
+            input
+        };
+
+        for (race, levels) in [
+            ("race:human", &[(GUARDIAN, 1)][..]),
+            ("race:human", &[("class:fighter", 1), (GUARDIAN, 1)][..]),
+            ("race:naga (spirit)", &[("class:aberration", 10), (GUARDIAN, 1)][..]),
+        ] {
+            let base = compute_pilot_base_chassis(&input_of(race, levels));
+            let refusal = base.diagnostics.iter().find(|d| d.id == NOT_GRANTED);
+            assert!(
+                refusal.is_some_and(|d| d.claim_blocking && d.message.contains("bestiary:monster:naga_guardian")),
+                "{race} {levels:?}: refused, naming the race the record requires: {:?}",
+                base.diagnostics
+            );
+        }
+        let mut leveled = input_of("race:human", &[("class:fighter", 1)]);
+        apply_level_up(&mut leveled, GUARDIAN);
+        let blocker = level_up_mix_blocker(&leveled, GUARDIAN).expect("the level-up into it is refused");
+        assert_eq!(blocker.id, NOT_GRANTED, "{blocker:?}");
+
+        // Its own naga: Aberration 12 (base attack 9) and Guardian Naga 4 (the record's row, x3/4: 3).
+        let base = compute_pilot_base_chassis(&input_of("race:naga (guardian)", &[("class:aberration", 12), (GUARDIAN, 4)]));
+        assert!(!base.diagnostics.iter().any(|d| d.claim_blocking && d.id.starts_with("class_chassis")), "{:?}", base.diagnostics);
+        let row = class_chassis_sheet_rules::record("bestiary", "guardian_naga").and_then(|record| record.row_at(4)).expect("a row at 4");
+        assert_eq!(row.base_attack_bonus, 3, "x3/4 of 4, by hand");
+        assert_eq!(base.base_attack_bonus, 9 + row.base_attack_bonus);
+
+        let offered = |input: &CharacterInput| {
+            crate::character_hub::build_level_up_class_options(input)
+                .expect("options")
+                .add_base
+                .into_iter()
+                .find(|option| option.class_id == GUARDIAN)
+        };
+        let option = offered(&input_of("race:naga (guardian)", &[("class:aberration", 12)])).expect("offered to its naga");
+        assert_eq!(option.blocker, None, "{option:?}");
+        assert_eq!(offered(&input_of("race:human", &[("class:fighter", 1)])), None, "not offered to a Human");
+        assert_eq!(offered(&input_of("race:naga (spirit)", &[("class:aberration", 10)])), None, "not offered to the other naga");
     }
 
     /// A psionic class's count of powers known is the engine's `<class>_manifesting.powers_known` row:
@@ -2017,6 +2093,20 @@ mod tests {
         )
     }
 
+    /// Ruling Q-E1.7-1: the corpus path's `melee_attack_bonus` holds weapon terms (Weapon Focus here),
+    /// so the substitution writes no melee row from it; the sheet's melee row is `baseline_attack_rows`'.
+    #[test]
+    fn the_corpus_substitution_writes_no_melee_row_with_weapon_terms() {
+        let input = compose_character_input(&measured_screen_build("no-weapon-melee-row", "race:human"));
+        let receipt = build_pilot_headless_receipt(&input);
+        let combat = compute_combat_baseline_from_corpus(&receipt.computation, &input, corpus_fixture_bundle()).expect("the build computes");
+        let mut corpus_receipt = compute_pilot_with_corpus(&input, corpus_fixture_bundle());
+        corpus_receipt.base.explanations.retain(|row| row.id != "combat.baseline_melee_attack_bonus");
+        upsert_corpus_aware_combat_explanations(&mut corpus_receipt, &combat);
+        let melee = corpus_receipt.base.explanations.iter().find(|row| row.id == "combat.baseline_melee_attack_bonus");
+        assert!(melee.is_none(), "a melee row from the weapon-term sum: {melee:?}");
+    }
+
     /// The no-extra-feats case, which is what `create_character` actually
     /// produces.
     fn measured_cells(request: &CreateCharacterRequest) -> (i16, i16, i16, i16, i16, i16) {
@@ -2032,7 +2122,7 @@ mod tests {
     /// TOUCH    14     15
     /// CMB      +3     +2
     /// CMD      17     16
-    /// MELEE    +4     +5
+    /// MELEE    +4     +5   (the weapon line's; the sheet's melee line is +4 now: no weapon term)
     /// ```
     ///
     /// Asserted through `resolve_unified_pilot_snapshot` rather than against
@@ -2054,7 +2144,20 @@ mod tests {
         );
         assert_eq!(cmb, 2, "CMB: BAB +1 + STR +2 + special size -1");
         assert_eq!(cmd, 16, "CMD: 10 + BAB +1 + STR +2 + DEX +4 + special size -1");
-        assert_eq!(melee, 5, "melee: BAB +1 + STR +2 + Weapon Focus +1 + size +1");
+        assert_eq!(melee, 4, "melee: BAB +1 + STR +2 + size +1, no weapon term (Weapon Focus is the weapon line's)");
+    }
+
+    /// The sheet's melee and ranged lines (base attack, ability, size; no weapon term)
+    /// reach the adapter's output with their misc parts, computed after the ranged row and the worn
+    /// items are in (A1's `upsert_total_part_rows`), and the snapshot's melee is the melee row.
+    #[test]
+    fn the_melee_and_ranged_lines_and_their_misc_parts_reach_the_adapter_output() {
+        let input = compose_character_input(&measured_screen_build("hobgoblin-size-cells", "race:hobgoblin"));
+        let (snapshot, receipt) = resolve_unified_pilot_snapshot(&input, corpus_fixture_bundle()).unwrap_or_else(|d| panic!("{d:?}"));
+        let row = |id: &str| receipt.base.explanations.iter().find(|row| row.id == id).map(|row| row.value);
+        assert_eq!(row("combat.baseline_melee_attack_bonus"), Some(snapshot.combat.baseline_melee_attack_bonus));
+        assert_eq!(row("combat.baseline_melee_attack_misc"), Some(0), "nothing but base attack, Strength and size");
+        assert_eq!(row("combat.baseline_ranged_attack_misc"), Some(0), "the ranged row is in before the parts are made");
     }
 
     /// The regression half. The identical build at Medium size must produce the
@@ -2072,7 +2175,7 @@ mod tests {
         assert_eq!(flat_footed, 14);
         assert_eq!(cmb, 3);
         assert_eq!(cmd, 17);
-        assert_eq!(melee, 4);
+        assert_eq!(melee, 3, "BAB +1 + STR +2, no weapon term");
     }
 
     /// SD-27 `decisions.md §28`, the flat-footed defect, closed end to end on
@@ -2716,6 +2819,64 @@ mod tests {
             "a non-caster with no resolved spell must carry no spellbook block: {:?}",
             snapshot.spellbook
         );
+    }
+
+    /// A worn item the headless path holds no number for, beside another refusal: the other refusal
+    /// reaches the player, the headless path's "holds no numbers" line does not (the sheet's corpus
+    /// path reads the item). The Chain Shirt comes off first: beside it the headless path ignores
+    /// every other worn item, and the test would pass for the wrong reason. A Fighter 21 is the other
+    /// refusal: no Fighter chassis row past level 20.
+    #[test]
+    fn resolve_unified_pilot_snapshot_lists_the_other_refusal_without_the_worn_item_line() {
+        let mut input = compose_character_input(&request_for("worn-items-beside-a-refusal", 21));
+        input.chosen.equipment_selections.retain(|selection| selection.item_id != "item:chain_shirt");
+        input.chosen.equipment_selections.push(EquipmentSelection {
+            item_id: "Full Plate (Base)".to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: Vec::new(),
+        });
+        let headless = build_pilot_headless_receipt(&input).computation.diagnostics;
+        assert!(headless.iter().any(|d| d.message.contains("holds no numbers")), "the headless path refuses the plate: {headless:?}");
+
+        let diagnostics = resolve_unified_pilot_snapshot(&input, corpus_fixture_bundle()).expect_err("a Fighter 21 is refused");
+        assert!(diagnostics.iter().any(|d| d.id == "class_chassis.unsupported" && d.claim_blocking), "{diagnostics:?}");
+        let worn_lines: Vec<&str> =
+            diagnostics.iter().map(|d| d.message.as_str()).filter(|message| message.contains("holds no numbers")).collect();
+        assert!(worn_lines.is_empty(), "the corpus path reads the plate; no worn-item line: {worn_lines:?}");
+    }
+
+    /// The same through a PCGen import: a Fighter 21 wearing Full Plate and a Cloak of Resistance is
+    /// refused for its level, and the refusal the player reads carries no worn-item line.
+    #[test]
+    fn import_pcg_json_with_worn_items_and_another_refusal_lists_only_the_other_refusal() {
+        use crate::character_hub::{import_pcg_json, CreateCharacterResponse};
+        let dir = tempdir("worn-items-import");
+        let pcg = dir.join("fighter.pcg");
+        let mut text = String::from("PCGVERSION:2.0\nGAMEMODE:Pathfinder_RPG\nCHARACTERNAME:Worn\nRACE:Human\nCLASS:Fighter|LEVEL:21\n");
+        text.push_str("STAT:STR|SCORE:16\nSTAT:DEX|SCORE:12\nSTAT:CON|SCORE:14\nSTAT:INT|SCORE:10\nSTAT:WIS|SCORE:10\nSTAT:CHA|SCORE:8\n");
+        text.push_str("EQUIPNAME:Full Plate|OUTPUTORDER:1|COST:1500|WT:50.0|QUANTITY:1.0\n");
+        text.push_str("EQUIPNAME:Cloak of Resistance +1|OUTPUTORDER:2|COST:1000|WT:1.0|QUANTITY:1.0\n");
+        text.push_str("EQUIPSET:Default Set|ID:0.1|USETEMPMODS:Y\n");
+        text.push_str("EQUIPSET:Armor|ID:0.1.01|VALUE:Full Plate|QUANTITY:1.0|USETEMPMODS:Y\n");
+        text.push_str("EQUIPSET:Shoulders|ID:0.1.02|VALUE:Cloak of Resistance +1|QUANTITY:1.0|USETEMPMODS:Y\n");
+        text.push_str("CALCEQUIPSET:0.1\n");
+        std::fs::write(&pcg, text).expect("write the file");
+        let out = dir.join("out.json");
+        let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+        codex_ingest::pcg_import::run(&pcg, &out, &repo).expect("the converter reads the file");
+        let json = std::fs::read_to_string(&out).expect("the converter's JSON");
+        let root = dir.join("character");
+
+        let response = import_pcg_json(&json, &root, "worn-import", TEST_SAVED_AT, "0.0.0-test").expect("the import runs");
+        std::fs::remove_dir_all(&dir).ok();
+        let CreateCharacterResponse::Blocked { diagnostics } = response.outcome else {
+            panic!("a Fighter 21 is refused");
+        };
+        assert!(diagnostics.iter().any(|d| d.id == "class_chassis.unsupported" && d.claim_blocking), "{diagnostics:?}");
+        let worn_lines: Vec<&str> =
+            diagnostics.iter().map(|d| d.message.as_str()).filter(|message| message.contains("holds no numbers")).collect();
+        assert!(worn_lines.is_empty(), "no worn-item line: {worn_lines:?}");
     }
 
     // ----- Pathfinder Unchained classes (SD-27, 2026-07-31) -----

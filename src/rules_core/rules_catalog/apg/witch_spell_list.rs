@@ -23,8 +23,9 @@ mod tests {
 
     #[test]
     fn the_list_matches_the_verified_corpus_extraction() {
-        assert_eq!(WITCH_SPELL_LIST.len(), 326, "326 real Witch spell records");
-        let expected = [16, 37, 58, 49, 43, 31, 29, 25, 23, 15];
+        // STC-47 E4.1: the list carries every held book's rows (class/spell census), not only CRB/APG/ACG.
+        assert_eq!(WITCH_SPELL_LIST.len(), 799, "799 real Witch spell records");
+        let expected = [16, 118, 153, 133, 108, 83, 63, 57, 39, 29];
         for (level, want) in expected.iter().enumerate() {
             let count = WITCH_SPELL_LIST
                 .iter()

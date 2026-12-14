@@ -25,6 +25,7 @@ const feats = createElement(FeatsTab, {
   selectedFeats: [],
   chosenFeatTargets: [],
   featBudget,
+  grantedFeats: [{ id: 'feat.granted.improved_critical', name: 'Improved Critical', source: 'granted by the worn Bracers of Falcons Aim' }],
   admitted: [],
   onAddFeat: () => undefined,
   onRemoveFeat: () => undefined,
@@ -41,6 +42,8 @@ assertEqual(labels.join(), PCGEN_ORDER.join(), 'the sub-tab bar renders the seve
 assert(html.includes('aria-selected="true"') && /aria-selected="true"[^>]*>Feats</.test(html), 'Feats is the sub-tab open by default');
 assert(html.includes(budgetLine), `the Feats sub-tab renders the feat budget line "${budgetLine}"`);
 assert(html.includes('Add Feat'), 'the Feats sub-tab keeps its Add Feat control');
+// A feat a held record grants shows as its own line naming the source, beside the chosen feats.
+assert(html.includes('Improved Critical') && html.includes('granted by the worn Bracers'), 'the Feats sub-tab shows a granted feat line naming its item');
 
 // SD-43 E3.9: every sub-tab has its engine (Traits E3.2/E3.3, Class Features E3.4, Racial Abilities E3.6,
 // Archetype E3.7, Background and Misc E3.9): none renders a pending-engine notice; each shows its panel.

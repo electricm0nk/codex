@@ -1,0 +1,90 @@
+line_kind	count	today_target	right_target	verdict	oracle_lines	sample_lines	files
+ABILITY	956	Field: CATEGORY:FEAT to selectedFeats + a target choice; a Favored Class Bonus taken as hit points or skill ranks to custom.grants and skillAllocations; other categories to a custom feat	selectedFeats	right	368	588	73
+AGE	84	Field: bio.age	bio.age	right	46	38	84
+AGESET	84	Derived: age category	Derived	right	46	38	84
+ALIGN	78	Field: bio.alignment	bio.alignment	right	41	37	78
+ALLOWDEBT	75	Setting	Setting	right	37	38	75
+AUTORESIZEGEAR	75	Setting	Setting	right	37	38	75
+AUTOSORTGEAR	31	Setting	Setting	right	0	31	31
+AUTOSORTSKILLS	7	Setting	Setting	right	7	0	7
+AUTOSPELLS	84	Setting	Setting	right	46	38	84
+BIRTHDAY	76	Field: bio.biography, one Label: value line	bio.biography	right	38	38	76
+BIRTHPLACE	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+CALCEQUIPSET	84	Field: which EQUIPSET is the set imported, and its name	which EQUIPSET	right	46	38	84
+CAMPAIGN	84	Setting	Setting	right	46	38	84
+CAMPAIGNS	0	Setting	Setting	right	0	0	0
+CATCHPHRASE	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+CHARACTERASSET	84	Field: bio.notes, under its own heading before the import block	bio.notes	right	46	38	84
+CHARACTERBIO	84	Field: bio.biography, a paragraph	bio.biography	right	46	38	84
+CHARACTERCOMP	84	Field: bio.notes, under its own heading before the import block	bio.notes	right	46	38	84
+CHARACTERDESC	84	Field: bio.biography, a paragraph	bio.biography	right	46	38	84
+CHARACTERDMNOTES	72	Field: bio.notes, under its own heading before the import block	bio.notes	right	34	38	72
+CHARACTERMAGIC	84	Field: bio.notes, under its own heading before the import block	bio.notes	right	46	38	84
+CHARACTERNAME	84	Field: displayLabel	displayLabel	right	46	38	84
+CHARACTERTYPE	53	Setting	Setting	right	23	30	53
+CHRONICLEENTRY	6	Record: a custom feat	custom	custom-right	2	4	6
+CITY	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+CLASS	122	Field: classLevels	classLevels	right	79	43	82
+CLASSABILITIESLEVEL	557	Field: hitPoints: each level's HITPOINTS, when the file states every level's; skill points per level are derived	hitPoints	right	270	287	82
+DEITY	40	Field: bio.deity	bio.deity	right	16	24	40
+DOMAIN	22	Field: selectedChoices: its class's domain pick, in place of the default one; a domain the class cannot pick is a custom feat	selectedChoices	right	13	9	11
+EQUIPNAME	1042	Field: one equipmentSelections row and one equipmentSets stack per place the line is in, its QUANTITY the stack's pieces; BASEITEM first, PLUSnW/A/S to an applied +n modifier; the custom name and every DATA property per CUSTOM_PROPERTIES	equipmentSelections	right	234	808	63
+EQUIPSET	1107	Field: equipmentSets: a slot word to a Slot (PCGEN_SLOTS), Equipped, Carried, Not Carried, or inside the entry above it; activeState is the set's projection	equipmentSets	right	281	826	84
+EXPERIENCE	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+EXPERIENCETABLE	53	Setting	Setting	right	23	30	53
+EYECOLOR	84	Field: bio.eyes	bio.eyes	right	46	38	84
+FAVOREDCLASS	8	Derived: favored class	Derived	right	8	0	8
+FEAT	32	Field: selectedFeats + a target choice (the older form of ABILITY)	selectedFeats	right	32	0	8
+FEATPOOL	84	Derived: feat budget	Derived	right	46	38	84
+FOLLOWER	6	Record: a custom feat	custom	custom-right	3	3	6
+GAMEMODE	84	Setting	Setting	right	46	38	84
+GENDER	84	Field: bio.sex	bio.sex	right	46	38	84
+HAIRCOLOR	84	Field: bio.hair	bio.hair	right	46	38	84
+HAIRSTYLE	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+HANDED	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+HEIGHT	84	Field: bio.height	bio.height	right	46	38	84
+IGNORECOST	75	Setting	Setting	right	37	38	75
+INTERESTS	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+KIT	26	Record: a custom feat	custom	custom-right	6	20	25
+LANGUAGE	76	Field: bio.languages, in file order, once each	bio.languages	right	42	34	76
+LOADCOMPANIONS	84	Setting	Setting	right	46	38	84
+LOCATION	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+MASTER	6	Record: a custom feat	custom	custom-right	3	3	6
+MONEY	84	Field: money.totalCopper, gp x 100	money.totalCopper	right	46	38	84
+NOTE	27	Field: bio.notes, under Note: and its name, before the import block; an empty note is skipped	bio.notes	right	19	8	24
+PCGVERSION	84	Setting	Setting	right	46	38	84
+PERSONALITYTRAIT1	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+PERSONALITYTRAIT2	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+PHOBIAS	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+PLAYERNAME	84	Field: bio.playerName	bio.playerName	right	46	38	84
+POOLPOINTS	84	Setting	Setting	right	46	38	84
+POOLPOINTSAVAIL	76	Setting	Setting	right	38	38	76
+PORTRAIT	84	Setting	Setting	right	46	38	84
+PORTRAITTHUMBNAILRECT	14	Setting	Setting	right	2	12	14
+PREVIEWSHEET	47	Setting	Setting	right	18	29	47
+PURCHASEPOINTS	84	Setting	Setting	right	46	38	84
+RACE	84	Field: raceId	raceId	right	46	38	84
+REGION	68	Field: bio.biography, one Label: value line	bio.biography	right	34	34	68
+ROLLMETHOD	84	Setting	Setting	right	46	38	84
+SKILL	2525	Field: skillAllocations, ranks summed over CLASSBOUGHT	skillAllocations	right	1106	1419	80
+SKILLFILTER	38	Setting	Setting	right	15	23	38
+SKILLSOUTPUTORDER	77	Setting	Setting	right	39	38	77
+SKINCOLOR	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+SPEECHPATTERN	84	Field: bio.biography, one Label: value line	bio.biography	right	46	38	84
+SPELLBOOK	28	Derived: the spell lists	Derived	right	8	20	15
+SPELLLIST	7	Derived: the spell lists	Derived	right	3	4	7
+SPELLNAME	732	Field: spellsSelected	spellsSelected	right	134	598	21
+STAT	504	Field: abilityScores, plus the race's adjustments	abilityScores	right	276	228	84
+SUPPRESSBIOFIELDS	51	Setting	Setting	right	21	30	51
+TABLABEL	78	Setting	Setting	right	43	35	78
+TABNAME	84	Setting	Setting	right	46	38	84
+TEMPBONUS	7	Record: a custom feat	custom	custom-right	3	4	7
+TEMPLATE	0	Record: a custom feat per template	custom	custom-right	0	0	0
+TEMPLATESAPPLIED	255	Record: a custom feat per template	custom	custom-right	82	173	59
+USEHIGHERKNOWN	76	Setting	Setting	right	38	38	76
+USEHIGHERPREPPED	76	Setting	Setting	right	38	38	76
+USERPOOL	1868	Derived: ability pools	Derived	right	962	906	73
+USETEMPMODS	84	Setting	Setting	right	46	38	84
+VERSION	84	Setting	Setting	right	46	38	84
+WEAPONPROF	644	Derived: proficiencies	Derived	right	284	360	71
+WEIGHT	84	Field: bio.weight	bio.weight	right	46	38	84

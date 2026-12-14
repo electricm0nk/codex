@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 2000.0,
+    "description": "1/day, for 10 rounds, can make held melee weapon overcome damage reduction as though made of cold iron. Manufactured weapon suffer a -2 on attack rolls.",
+    "key": "Quickmetal Bracers (Cold Iron)",
+    "name": "Quickmetal Bracers (Cold Iron)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Glove"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPROP",
+        "value": "1/day, for 10 rounds, can make held melee weapon overcome damage reduction as though made of cold iron. Manufactured weapon suffer a -2 on attack rolls."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 17,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_magic_items.lst",
+    "record_key": "Quickmetal Bracers (Cold Iron)",
+    "sha256": "a7d242629cb18e80a4cbc625910766126b8a26aa3116fa584dbe81b29a76270c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "1d4+1 damage; +1 missile per two levels above 1st (max 5).",
     "key": "Scroll of Magic Missile",
-    "name": "Scroll",
+    "name": "Scroll of Magic Missile",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

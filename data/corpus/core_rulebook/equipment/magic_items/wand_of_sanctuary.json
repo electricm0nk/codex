@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Any opponent attempting to directly attack the warded creature, even with a targeted spell, must attempt a Will save.",
     "key": "Wand of Sanctuary",
-    "name": "Wand",
+    "name": "Wand of Sanctuary",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

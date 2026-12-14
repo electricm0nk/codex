@@ -91,7 +91,7 @@ use crate::class_catalog::ClassCatalogEntryDto;
 /// CRB's NPC and `Ex-*` classes and APG's base and `Ex-*` classes join the
 /// browser; the ten CRB base classes the tabled catalog already prints are not
 /// re-listed (see [`generic_class_catalog_entries`]).
-const CLASS_FAMILY_BOOKS: [&str; 16] = [
+const CLASS_FAMILY_BOOKS: [&str; 17] = [
     "adventurers_guide",
     "book_of_the_damned_volume_1",
     "book_of_the_damned_volume_2",
@@ -106,6 +106,8 @@ const CLASS_FAMILY_BOOKS: [&str; 16] = [
     "ultimate_magic",
     "ultimate_wilderness",
     "ultimate_psionics",
+    // Its class lines only modify other books' classes (no class record of its own today).
+    "melee_tactics_toolbox",
     "core_rulebook",
     "advanced_players_guide",
 ];
@@ -243,7 +245,8 @@ mod tests {
     #[test]
     fn class_family_books_end_with_crb_then_apg_and_every_shadowed_slug_is_named() {
         let n = CLASS_FAMILY_BOOKS.len();
-        assert_eq!(n, 16);
+        // 16 + melee_tactics_toolbox (no class record of its own today).
+        assert_eq!(n, 17);
         assert_eq!(&CLASS_FAMILY_BOOKS[n - 2..], &["core_rulebook", "advanced_players_guide"]);
         let (records, _) = load_generic_class_progressions(&repo());
         let mut first: std::collections::BTreeMap<String, String> = Default::default();

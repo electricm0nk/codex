@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "You can detect the aura that surrounds undead creatures.",
     "key": "Wand of Detect Undead",
-    "name": "Wand",
+    "name": "Wand of Detect Undead",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

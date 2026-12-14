@@ -5,7 +5,7 @@
     "cost_gp": 500.0,
     "description": "Blocks planar travel, damages creatures of different alignment.",
     "key": "Scroll of Forbiddance",
-    "name": "Scroll",
+    "name": "Scroll of Forbiddance",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

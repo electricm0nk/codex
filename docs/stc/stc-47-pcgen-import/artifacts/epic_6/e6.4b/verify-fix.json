@@ -1,0 +1,5 @@
+{"sha_tested":"f6261e7374f2de58869b74365ab39aaa8ae7abef","runs":[
+{"cmd":"cargo test --locked --bin codex-desktop sf_choices::tests::a_change_that_would_undo (pre-change)","exit":101,"line":"test result: FAILED. 0 passed; 1 failed (Saved where Blocked was expected)","host":"door","log":"not committed (D-26)"},
+{"cmd":"cargo test --locked --bin codex-desktop -- sf_choices sf_level_up","exit":0,"line":"test result: ok. 19 passed; 0 failed; 2 ignored","host":"door","log":"not committed (D-26)"},
+{"cmd":"cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast","exit":0,"line":"bin: ok. 1345 passed; 0 failed; 230 ignored; 6 suites, 0 FAILED","host":"door","log":"not committed (D-26)"},
+{"cmd":"cargo clippy --locked --tests (desktop)","exit":0,"line":"Finished, no warnings","host":"local"}]}

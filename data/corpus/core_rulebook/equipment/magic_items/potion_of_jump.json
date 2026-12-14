@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "+10 enhancement bonus on Acrobatics checks made to jump for 1 minute",
     "key": "Potion of Jump",
-    "name": "Potion",
+    "name": "Potion of Jump",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

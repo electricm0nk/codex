@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "One creature of 5 HD or less flees for 1d4 rounds.",
     "key": "Scroll of Cause Fear (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Cause Fear (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

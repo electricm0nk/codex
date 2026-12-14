@@ -9,10 +9,8 @@ pub(crate) use super::*;
 /// `unmet_sorcerer_known_spell_conditions`/`sorcerer_spells_known_table`/
 /// `ground_sorcerer_known_spells`'s own shape, not Wizard's/Arcanist's/
 /// Warpriest's own simpler prepared-spellbook shape. `SPELLLIST:2|Cleric|
-/// Oracle` reuses Cleric's own spell-list content directly
-/// (`cleric_spell_list::cleric_spell_level`) for the shared portion; the
-/// Oracle-specific bonus-spell-list portion stays explicitly out of
-/// scope, named honestly. See
+/// Oracle` reads the Cleric list and the Oracle's own together
+/// (`class_spell_level("class:oracle", ..)`). See
 /// `docs/release/v0.6/oracle-apg-full-build-scoping.md` for the full
 /// corpus verification and scope record.
 pub(super) const ORACLE_CLASS_ID: &str = "class:oracle";
@@ -417,13 +415,10 @@ pub(super) fn oracle_spells_known_table(level: u8) -> [Option<i16>; 10] {
 
 /// Return the list of unmet conditions for Oracle's real known-spell
 /// posture, mirroring `unmet_sorcerer_known_spell_conditions`'s own shape
-/// exactly, substituting Oracle's own bounded 1-3 table and reusing
-/// `cleric_spell_list::cleric_spell_level` directly for the per-spell-id
-/// level lookup (`SPELLLIST:2|Cleric|Oracle` means the Cleric portion of
-/// Oracle's spell list is genuinely shared; the Oracle-specific bonus-
-/// spell-list portion stays explicitly out of scope, so a spell that is
-/// only on the Oracle-specific list is treated the same as any other
-/// off-list spell -- named honestly, not silently accepted). An empty
+/// exactly, substituting Oracle's own bounded 1-3 table and reading
+/// `class_spell_level("class:oracle", ..)` for the per-spell-id level lookup
+/// (`SPELLLIST:2|Cleric|Oracle`: the Cleric list and the Oracle's own list
+/// together, a spell on both at the lower level). An empty
 /// list means the posture is fully valid; zero known spells is always
 /// valid, same reasoning as Sorcerer's own posture.
 pub(super) fn unmet_oracle_known_spell_conditions(input: &CharacterInput, oracle_level: u8) -> Vec<String> {
@@ -449,10 +444,10 @@ pub(super) fn unmet_oracle_known_spell_conditions(input: &CharacterInput, oracle
 
     let mut known_per_level: [i16; 10] = [0; 10];
     for spell_id in &known {
-        let Some(spell_level) = cleric_spell_list::cleric_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:oracle", spell_id) else {
             unmet.push(format!(
-                "known spell '{spell_id}' is not on the real PF1 cleric spell list \
-                 (Oracle's own bonus spell-list portion is explicitly out of scope)"
+                "known spell '{spell_id}' is not on the real PF1 Oracle spell list \
+                 (the cleric spell list and the Oracle's own)"
             ));
             continue;
         };
@@ -504,8 +499,8 @@ pub(super) fn ground_oracle_known_spells(
         detail: format!(
             "Oracle level {oracle_level} known-spell selection ({} spells, \
              AcquisitionMode::Known): {}. Each known spell is verified against the real PF1 \
-             cleric spell list (`cleric_spell_list::cleric_spell_level`, all ingested books, the \
-             shared portion of `SPELLLIST:2|Cleric|Oracle`) and the Oracle Spells Known \
+             Oracle spell list (`class_spell_level`, every held book: the Cleric list and the \
+             Oracle's own, `SPELLLIST:2|Cleric|Oracle`) and the Oracle Spells Known \
              table's own per-level cap for levels 1-3. Real PF1 Oracle rules have no daily \
              preparation step at all (unlike Cleric/Wizard/Arcanist/Warpriest) -- an oracle's \
              known spells are permanent once learned, cast spontaneously. This grounds the \
@@ -2097,8 +2092,8 @@ mod oracle_dispatch_widening_safety_tests {
         );
     }
 
-    /// An Oracle known spell not on the real Cleric spell list (the
-    /// shared portion of `SPELLLIST:2|Cleric|Oracle`) is a genuine
+    /// An Oracle known spell on neither the Cleric list nor the Oracle's own
+    /// (`SPELLLIST:2|Cleric|Oracle`) is a genuine
     /// posture violation and must claim-block via known_spells.
     #[test]
     fn single_class_oracle_with_an_off_list_known_spell_stays_blocked_on_known_spells() {

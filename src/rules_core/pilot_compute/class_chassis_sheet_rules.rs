@@ -45,8 +45,8 @@ use std::sync::OnceLock;
 use crate::support::paths::repo_root;
 
 use crate::rules_core::sheet_rule::{
-    evaluate_expr_from_facts, Applies, BonusTarget, CharacterFacts, Cmp, Expr, ProseFamily,
-    ProsePiece, Rat, Save, SheetRule, SheetValue,
+    evaluate_expr_from_facts, Applies, BonusTarget, CharacterFacts, Cmp, Effect, Expr, ProseFamily,
+    ProsePiece, Rat, Save, SheetRule, SheetValue, CREATURE_KIT_LEVELS_FACT, RACIAL_HIT_DICE_FACT,
 };
 
 /// The default level ceiling for a class whose converted record states none:
@@ -475,6 +475,66 @@ pub fn hit_die_from_package(class_slug: &str) -> Option<(u8, String)> {
     read(class_slug).or_else(|| read(package.base_class_of(class_slug)?))
 }
 
+/// A race's racial hit dice as its converted record states them
+/// ([`RACIAL_HIT_DICE_FACT`]): `(class rule id, n)`, `n` levels of that Monster-typed class.
+/// `race_id` is a `race:<key>` token or a bare key; the record is the one of that slug in kind
+/// `race`, else in kind `monster`: the first of the two whose record states the fact (a slug both
+/// kinds carry, whose race record states none, still reads its monster record). `None` when
+/// neither states one.
+pub fn racial_hit_dice(race_id: &str) -> Option<(String, u8)> {
+    let package = crate::rules_core::sheet_rule_package::package().as_ref().ok()?;
+    let name = race_id.trim();
+    let slug = crate::rules_core::sheet_rule::slug(name.strip_prefix("race:").unwrap_or(name));
+    ["race", "monster"].iter().filter_map(|kind| package.find(kind, &slug)).find_map(|id| {
+        package.rule(id)?.grants.iter().find_map(|effect| match effect {
+            Effect::FactDeclare { name, value } if name == RACIAL_HIT_DICE_FACT => {
+                let (class, n) = value.rsplit_once(':')?;
+                Some((class.to_string(), n.parse().ok()?))
+            }
+            _ => None,
+        })
+    })
+}
+
+/// The creature kits that add levels of the Monster-typed class `class_rule` (`<book>:class:<slug>`)
+/// to a creature's racial hit dice, as its converted record states them
+/// ([`CREATURE_KIT_LEVELS_FACT`]): `(kit name, n)`. Empty when the record states none.
+pub fn creature_kit_levels(class_rule: &str) -> Vec<(String, u8)> {
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
+    let Some(rule) = package.rule(class_rule) else { return Vec::new() };
+    rule.grants
+        .iter()
+        .filter_map(|effect| match effect {
+            Effect::FactDeclare { name, value } if name == CREATURE_KIT_LEVELS_FACT => {
+                let (kit, n) = value.rsplit_once(':')?;
+                Some((kit.to_string(), n.parse().ok()?))
+            }
+            _ => None,
+        })
+        .collect()
+}
+
+/// The class level a character of `race_id` holds for its racial hit dice --
+/// `("class:<slug>", n)` -- only when the engine's chassis gate accepts it: the record states
+/// the fact, the class is a Monster-tagged class record, and that record has a row at `n`.
+/// The one predicate creation, the race roster and the chassis share.
+pub fn racial_class_level(race_id: &str) -> Option<(String, u8)> {
+    let (class_rule, n) = racial_hit_dice(race_id)?;
+    let class_id = format!("class:{}", crate::rules_core::sheet_rule::split_rule_id(&class_rule).2);
+    super::generic_class_chassis::resolve_monster(race_id, &class_id, n)?;
+    Some((class_id, n))
+}
+
+/// The Monster-typed classes a character of `race_id` may take level by level, as
+/// `("class:<slug>", display name, max level)`: each class whose record names this race and is not
+/// the race's racial hit dice (a naga's own naga class). The level-up picker offers these.
+pub fn race_named_classes(race_id: &str) -> Vec<(String, String, u8)> {
+    super::generic_class_chassis::race_named_classes(race_id)
+        .into_iter()
+        .map(|record| (format!("class:{}", record.slug), record.display_name.clone(), record.max_level))
+        .collect()
+}
+
 /// Builds one class's chassis from its converted rule file's rows, or `None`
 /// when the file is not a chassis-bearing class record.
 fn chassis_from_rules(book: &str, slug: &str, rules: &[SheetRule]) -> Option<ClassChassis> {
@@ -517,11 +577,15 @@ fn chassis_from_rules(book: &str, slug: &str, rules: &[SheetRule]) -> Option<Cla
     }
     let level_var =
         if ids.len() == 1 { ids.into_iter().next().unwrap_or_default() } else { slug.to_string() };
+    // A Monster-typed class is a creature's racial hit dice, which the class table does not cap
+    // (a great wyrm holds more than 20): with no stated ceiling its rows run to the type's limit.
     let max_level = rules
         .iter()
         .find_map(|r| ceiling_in(&r.applies, &level_var))
         .unwrap_or(if tags.iter().any(|t| t == "Prestige") {
             DEFAULT_PRESTIGE_MAX_LEVEL
+        } else if tags.iter().any(|t| t == "Monster") {
+            u8::MAX
         } else {
             DEFAULT_MAX_LEVEL
         });

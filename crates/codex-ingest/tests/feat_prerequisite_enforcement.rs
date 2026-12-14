@@ -222,10 +222,10 @@ fn the_pre_kind_census_is_the_real_one() {
         // PRETOTALAB +22, PREVARGTEQ +103, PREWEAPONPROF +2.
         ("!PREABILITY", 35),
         ("!PREALIGN", 6),
-        ("PREABILITY", 1663),
+        ("PREABILITY", 1690),
         ("PREALIGN", 28),
         ("PRECHECKBASE", 2),
-        ("PRECLASS", 135),
+        ("PRECLASS", 140),
         ("PREDEITY", 81),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
@@ -236,33 +236,33 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRELEVEL", 40),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 432),
+        ("PREMULT", 454),
         ("PREPCLEVEL", 14),
-        ("PREPROFWITHARMOR", 5),
+        ("PREPROFWITHARMOR", 7),
         ("PREPROFWITHSHIELD", 9),
         ("PRERACE", 41),
         ("PRERULE", 4),
         ("PRESIZEEQ", 2),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 353),
+        ("PRESKILL", 363),
         ("PRESPELL", 38),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
         ("PRESPELLSCHOOL", 1),
         ("PRESPELLSCHOOLSUB", 2),
         ("PRESPELLTYPE", 18),
-        ("PRESTAT", 257),
+        ("PRESTAT", 268),
         ("PRETEMPLATE", 34),
-        ("PRETEXT", 260),
-        ("PRETOTALAB", 390),
+        ("PRETEXT", 300),
+        ("PRETOTALAB", 405),
         ("PREVAREQ", 12),
         ("PREVARGT", 9),
-        ("PREVARGTEQ", 1066),
+        ("PREVARGTEQ", 1092),
         ("PREVARLT", 4),
         ("PREVARLTEQ", 2),
         ("PREVISION", 2),
-        ("PREWEAPONPROF", 21),
+        ("PREWEAPONPROF", 23),
     ]
     .into_iter()
     .map(|(kind, count)| (kind.to_owned(), count))
@@ -294,14 +294,17 @@ fn the_pre_kind_census_is_the_real_one() {
     // (inner_sea_taverns) add 6 total clauses (PREABILITY +2, PREDEITY +1,
     // PRESKILL +2, PREVARGTEQ +1), 5 of which are modelled (all but
     // PREDEITY's +1, not in `MODELLED_KINDS`).
+    // 5259 -> 5419 (modelled 4697 -> 4813): the two newest player companion books' feats
+    // (2a70a072c2) add 160 clauses: PREABILITY +27, PRECLASS +5, PREMULT +22, PREPROFWITHARMOR +2,
+    // PRESKILL +10, PRESTAT +11, PRETEXT +40, PRETOTALAB +15, PREVARGTEQ +26, PREWEAPONPROF +2.
     let total: usize = expected.values().sum();
-    assert_eq!(total, 5259);
+    assert_eq!(total, 5419);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 4697);
+    assert_eq!(modelled, 4813);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
@@ -337,7 +340,10 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 108 of SD-32 T9 onboarding's (card 11) 109 new rows (inner_sea_combat
     // 23 + inner_sea_gods 86) carry a real `PRE`-family token -- re-derived
     // via `feats_all::tests::the_per_book_prerequisite_coverage_is_the_real_one`.
-    assert_eq!(with_any, 2030, "of 2227");
+    // + 41 of the two Player Companion books' 46 gap rows (adventurers_armory_2 13 of 15,
+    // melee_tactics_toolbox 28 of 31, the per-book lines `gen_feat_gap_tables` writes into
+    // `feat_gap_prereq_tokens.rs`) carry a real `PRE`-family token.
+    assert_eq!(with_any, 2071, "of 2273");
 }
 
 // ---------------------------------------------------------------------------
@@ -546,7 +552,7 @@ fn every_ineligible_feat_states_a_reason_for_every_build() {
         let level = input.chosen.class_levels[0].level;
         let facts = prereq_facts(input);
         let reports = evaluate_every_catalog_feat(&facts);
-        assert_eq!(reports.len(), 2227);
+        assert_eq!(reports.len(), 2273);
         for report in &reports {
             if report.is_eligible {
                 assert_eq!(report.unavailable_reason(), None);

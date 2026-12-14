@@ -5,10 +5,16 @@
   "data": {
     "key": "Spear",
     "category": "arms_armor",
-    "name": "Spear (Base)",
+    "name": "Spear",
     "cost_gp": 2.0,
     "weight_lbs": null,
-    "description": "A spear is 5 feet in length and can be thrown."
+    "description": "A spear is 5 feet in length and can be thrown.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Spear (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

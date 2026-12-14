@@ -1,0 +1,689 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "apg/antipaladin_spell_list/ANTIPALADIN_SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "apg",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    [
+      "Adjustable Disguise",
+      3
+    ],
+    [
+      "Agonizing Rebuke",
+      2
+    ],
+    [
+      "Ancestral Regression",
+      3
+    ],
+    [
+      "Animal Purpose Training",
+      1
+    ],
+    [
+      "Animate Dead",
+      3
+    ],
+    [
+      "Aquatic Cavalry",
+      2
+    ],
+    [
+      "Bane",
+      1
+    ],
+    [
+      "Barbed Chains",
+      1
+    ],
+    [
+      "Battle Trance",
+      3
+    ],
+    [
+      "Bestow Auras",
+      3
+    ],
+    [
+      "Bestow Curse",
+      3
+    ],
+    [
+      "Bestow Weapon Proficiency",
+      2
+    ],
+    [
+      "Blade of Dark Triumph",
+      3
+    ],
+    [
+      "Bleed for Your Master",
+      2
+    ],
+    [
+      "Blindness/Deafness",
+      2
+    ],
+    [
+      "Bloatbomb",
+      4
+    ],
+    [
+      "Blood Blaze",
+      1
+    ],
+    [
+      "Blood Scent",
+      2
+    ],
+    [
+      "Blood Ties",
+      4
+    ],
+    [
+      "Bloodbath",
+      1
+    ],
+    [
+      "Boneshaker",
+      1
+    ],
+    [
+      "Borrow Corruption",
+      2
+    ],
+    [
+      "Brittle Portal",
+      2
+    ],
+    [
+      "Bull's Strength",
+      2
+    ],
+    [
+      "Bullet Ward",
+      2
+    ],
+    [
+      "Burst of Speed",
+      3
+    ],
+    [
+      "Cause Fear",
+      1
+    ],
+    [
+      "Charnel House",
+      3
+    ],
+    [
+      "Command",
+      1
+    ],
+    [
+      "Companion Transposition",
+      4
+    ],
+    [
+      "Conditional Curse",
+      4
+    ],
+    [
+      "Conditional Favor",
+      1
+    ],
+    [
+      "Contagion",
+      3
+    ],
+    [
+      "Corruption Resistance",
+      2
+    ],
+    [
+      "Crime Wave",
+      4
+    ],
+    [
+      "Crime of Opportunity",
+      1
+    ],
+    [
+      "Cruel Jaunt",
+      4
+    ],
+    [
+      "Curse Water",
+      1
+    ],
+    [
+      "Dark Whispers",
+      1
+    ],
+    [
+      "Darkness",
+      2
+    ],
+    [
+      "Darkvision",
+      2
+    ],
+    [
+      "Darkvision (Communal)",
+      3
+    ],
+    [
+      "Darkvision (Greater)",
+      4
+    ],
+    [
+      "Deadly Juggernaut",
+      3
+    ],
+    [
+      "Death Candle",
+      1
+    ],
+    [
+      "Death Knell",
+      1
+    ],
+    [
+      "Deceitful Veneer",
+      3
+    ],
+    [
+      "Decollate",
+      4
+    ],
+    [
+      "Deeper Darkness",
+      3
+    ],
+    [
+      "Defile Armor",
+      3
+    ],
+    [
+      "Demand Offering",
+      1
+    ],
+    [
+      "Desecrate",
+      2
+    ],
+    [
+      "Desperate Weapon",
+      1
+    ],
+    [
+      "Detect Anxieties",
+      2
+    ],
+    [
+      "Detect Desires",
+      2
+    ],
+    [
+      "Detect Poison",
+      1
+    ],
+    [
+      "Detect the Faithful",
+      1
+    ],
+    [
+      "Disguise Self",
+      1
+    ],
+    [
+      "Dispel Good",
+      4
+    ],
+    [
+      "Dispel Law",
+      4
+    ],
+    [
+      "Dispel Magic",
+      3
+    ],
+    [
+      "Doom",
+      1
+    ],
+    [
+      "Eagle's Splendor",
+      2
+    ],
+    [
+      "Enemy's Heart",
+      2
+    ],
+    [
+      "Eyes of the Void",
+      4
+    ],
+    [
+      "Fabricate Disguise",
+      1
+    ],
+    [
+      "Face of the Devourer",
+      1
+    ],
+    [
+      "Fear",
+      4
+    ],
+    [
+      "Flesh Puppet",
+      2
+    ],
+    [
+      "Flesh Puppet Horde",
+      3
+    ],
+    [
+      "Foster Hatred",
+      4
+    ],
+    [
+      "Ghoul Hunger",
+      2
+    ],
+    [
+      "Grasping Corpse",
+      1
+    ],
+    [
+      "Harvest Knowledge",
+      4
+    ],
+    [
+      "Haunting Reminder",
+      1
+    ],
+    [
+      "Hedging Weapons",
+      1
+    ],
+    [
+      "Hold Person",
+      2
+    ],
+    [
+      "Hunger for Flesh",
+      3
+    ],
+    [
+      "Illusion of Treachery",
+      3
+    ],
+    [
+      "Illusion of Treachery (Greater)",
+      4
+    ],
+    [
+      "Improve Trap",
+      2
+    ],
+    [
+      "Incessant Buzzing",
+      1
+    ],
+    [
+      "Inflict Light Wounds",
+      1
+    ],
+    [
+      "Inflict Moderate Wounds",
+      3
+    ],
+    [
+      "Inflict Pain",
+      2
+    ],
+    [
+      "Inflict Pain (Mass)",
+      4
+    ],
+    [
+      "Inflict Serious Wounds",
+      4
+    ],
+    [
+      "Invisibility",
+      2
+    ],
+    [
+      "Invisibility (Greater)",
+      4
+    ],
+    [
+      "Ironbeard",
+      1
+    ],
+    [
+      "Ironskin",
+      2
+    ],
+    [
+      "Isolate",
+      3
+    ],
+    [
+      "Life of Crime",
+      4
+    ],
+    [
+      "Linebreaker",
+      1
+    ],
+    [
+      "Litany of Defense",
+      2
+    ],
+    [
+      "Litany of Eloquence",
+      2
+    ],
+    [
+      "Litany of Entanglement",
+      2
+    ],
+    [
+      "Litany of Escape",
+      3
+    ],
+    [
+      "Litany of Madness",
+      4
+    ],
+    [
+      "Litany of Sight",
+      3
+    ],
+    [
+      "Litany of Sloth",
+      1
+    ],
+    [
+      "Litany of Thunder",
+      4
+    ],
+    [
+      "Litany of Vengeance",
+      4
+    ],
+    [
+      "Litany of Warding",
+      2
+    ],
+    [
+      "Litany of Weakness",
+      1
+    ],
+    [
+      "Longshot",
+      1
+    ],
+    [
+      "Lose the Trail",
+      2
+    ],
+    [
+      "Magic Circle against Good",
+      3
+    ],
+    [
+      "Magic Circle against Law",
+      3
+    ],
+    [
+      "Magic Siege Engine",
+      2
+    ],
+    [
+      "Magic Siege Engine (Greater)",
+      4
+    ],
+    [
+      "Magic Weapon",
+      1
+    ],
+    [
+      "Magic Weapon (Greater)",
+      3
+    ],
+    [
+      "Mark of the Reptile God",
+      4
+    ],
+    [
+      "Miasmal Dread",
+      2
+    ],
+    [
+      "Murderous Command",
+      1
+    ],
+    [
+      "Murderous Crow",
+      1
+    ],
+    [
+      "Night of Blades",
+      4
+    ],
+    [
+      "Nondetection",
+      3
+    ],
+    [
+      "Nondetection (Communal)",
+      4
+    ],
+    [
+      "Obscure Poison",
+      1
+    ],
+    [
+      "Open Book",
+      2
+    ],
+    [
+      "Overwhelming Poison",
+      4
+    ],
+    [
+      "Painful Revelation",
+      2
+    ],
+    [
+      "Pernicious Poison",
+      2
+    ],
+    [
+      "Poison",
+      4
+    ],
+    [
+      "Profane Nimbus",
+      4
+    ],
+    [
+      "Protection from Good",
+      1
+    ],
+    [
+      "Protection from Good (Communal)",
+      2
+    ],
+    [
+      "Protection from Law",
+      1
+    ],
+    [
+      "Protection from Law (Communal)",
+      2
+    ],
+    [
+      "Read Magic",
+      1
+    ],
+    [
+      "Resounding Blow",
+      4
+    ],
+    [
+      "Sadomasochism",
+      3
+    ],
+    [
+      "Savage Maw",
+      1
+    ],
+    [
+      "Scare",
+      2
+    ],
+    [
+      "Scarify",
+      1
+    ],
+    [
+      "Screaming Flames",
+      3
+    ],
+    [
+      "Sense Fear",
+      1
+    ],
+    [
+      "Sentry Skull",
+      1
+    ],
+    [
+      "Shadow of Doubt",
+      4
+    ],
+    [
+      "Shared Sacrifice",
+      3
+    ],
+    [
+      "Shifted Steps",
+      2
+    ],
+    [
+      "Shroud of Darkness",
+      4
+    ],
+    [
+      "Sickening Strikes",
+      2
+    ],
+    [
+      "Silence",
+      2
+    ],
+    [
+      "Slay Living",
+      4
+    ],
+    [
+      "Summon Minor Monster",
+      1
+    ],
+    [
+      "Summon Monster I",
+      1
+    ],
+    [
+      "Summon Monster II",
+      2
+    ],
+    [
+      "Summon Monster III",
+      3
+    ],
+    [
+      "Summon Monster IV",
+      4
+    ],
+    [
+      "Torpid Reanimation",
+      4
+    ],
+    [
+      "Touch of Bloodletting",
+      2
+    ],
+    [
+      "Toxic Gift",
+      2
+    ],
+    [
+      "Transplant Visage",
+      4
+    ],
+    [
+      "Unadulterated Loathing",
+      2
+    ],
+    [
+      "Undetectable Alignment",
+      2
+    ],
+    [
+      "Undetectable Trap",
+      2
+    ],
+    [
+      "Unholy Sword",
+      4
+    ],
+    [
+      "Utter Contempt",
+      3
+    ],
+    [
+      "Vampiric Touch",
+      3
+    ],
+    [
+      "Vestment of the Champion",
+      2
+    ],
+    [
+      "Vigilant Rest",
+      3
+    ],
+    [
+      "Vile Dog Transformation",
+      3
+    ],
+    [
+      "Vine Strike",
+      2
+    ],
+    [
+      "Wartrain Mount",
+      1
+    ],
+    [
+      "Widen Auras",
+      2
+    ],
+    [
+      "Wing Thorns",
+      3
+    ]
+  ]
+}

@@ -310,6 +310,16 @@ pub fn hand_authored_feat_tables() -> &'static [BookFeatTable] {
                 rule_set: RuleSetId::Isg,
                 entries: &[],
             },
+            // The two Player Companion books added through the one book table: no hand-authored
+            // table, an empty slice so `feat_gap_rows_for`'s rows of each join on below.
+            BookFeatTable {
+                rule_set: RuleSetId::AdventurersArmory2,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::MeleeTacticsToolbox,
+                entries: &[],
+            },
         ]
     })
 }
@@ -526,7 +536,7 @@ mod tests {
     #[test]
     fn spans_every_ingested_book_with_their_real_counts() {
         let books = hand_authored_feat_tables();
-        assert_eq!(books.len(), 23);
+        assert_eq!(books.len(), 25);
         assert_eq!(books[0].rule_set, RuleSetId::Crb);
         assert_eq!(books[0].entries.len(), 185);
         assert_eq!(books[1].rule_set, RuleSetId::Apg);
@@ -594,12 +604,17 @@ mod tests {
         assert_eq!(books[21].entries.len(), 0);
         assert_eq!(books[22].rule_set, RuleSetId::Isg);
         assert_eq!(books[22].entries.len(), 0);
+        // The two Player Companion books added through the one book table.
+        assert_eq!(books[23].rule_set, RuleSetId::AdventurersArmory2);
+        assert_eq!(books[23].entries.len(), 0);
+        assert_eq!(books[24].rule_set, RuleSetId::MeleeTacticsToolbox);
+        assert_eq!(books[24].entries.len(), 0);
 
         let total: usize = books.iter().map(|book| book.entries.len()).sum();
         assert_eq!(
             total,
             1578,
-            "185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns + 0 Isc + 0 Isg"
+            "185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns + 0 Isc + 0 Isg + 0 AdventurersArmory2 + 0 MeleeTacticsToolbox"
         );
     }
 
@@ -623,8 +638,8 @@ mod tests {
         }
         let total: usize = joined.iter().map(|book| book.entries.len()).sum();
         assert_eq!(
-            total, 2227,
-            "1578 hand-authored + 649 corpus gap rows: the original 325 \
+            total, 2273,
+            "2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored + 649 corpus gap rows: the original 325 \
  (83: 1 CRB, 15 core_essentials, 48 ARG, 12 UM, 3 UI, \
  2 UC, 1 UPsi, 1 UW; 242: 61 Ha, 50 Isr, 68 Oa, 31 Iswg, \
              32 MonsterCodex) + 199 more from Mythic Adventures' first-ever compiled \

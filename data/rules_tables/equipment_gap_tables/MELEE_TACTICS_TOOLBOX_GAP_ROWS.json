@@ -1,0 +1,923 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/MELEE_TACTICS_TOOLBOX_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "MTT",
+      "key": "Ankus",
+      "name": "Ankus",
+      "category": "ArmsArmor",
+      "cost_gp": 8.0,
+      "weight_lbs": 5.0,
+      "description": "Disarm, trip",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Crook",
+      "name": "Crook",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 5.0,
+      "description": "Reach, trip",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Deer Horn Knife",
+      "name": "Deer Horn Knife",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 3.0,
+      "description": "Blocking, monk",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Elven Branched Spear",
+      "name": "Elven Branched Spear",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 10.0,
+      "description": "Brace, reach, +2 on attacks of opportunity provoked by movement.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Estoc",
+      "name": "Estoc",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 4.0,
+      "description": "Wieldable one-handed with Exotic Weapon Proficiency (Estoc), can be used with Weapon Finesse if also have Exotic Weapon Proficiency (Estoc)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Gandasa",
+      "name": "Gandasa",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Gnome Pincher",
+      "name": "Gnome Pincher",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": "Disarm, steal",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Halfling Rope-Shot",
+      "name": "Halfling Rope-Shot",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 4.0,
+      "description": "Disarm",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Kumade",
+      "name": "Kumade",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 4.0,
+      "description": "Grapple, can be climbed as a 5-foot length of rope.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Kumade (Collapsible)",
+      "name": "Kumade (Collapsible)",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 4.0,
+      "description": "Grapple, can be climbed as a 5-foot length of rope.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Machete",
+      "name": "Machete",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": "+1 circumstance bonus on Survival checks in the wild.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Manople",
+      "name": "Manople",
+      "category": "ArmsArmor",
+      "cost_gp": 17.0,
+      "weight_lbs": 4.0,
+      "description": "Blocking, disarm, full-round action to don, +10 on disarm attempts",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Orc Skull Ram",
+      "name": "Orc Skull Ram",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 20.0,
+      "description": "Reach, on a successful critical hit with a skull ram, you can attempt a combat maneuver check to bull rush your opponent as a free action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Planson",
+      "name": "Planson",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 10.0,
+      "description": "Brace",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Tongi",
+      "name": "Tongi",
+      "category": "ArmsArmor",
+      "cost_gp": 18.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Weighted Spear",
+      "name": "Weighted Spear",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 8.0,
+      "description": "Brace, double",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Morningstar (Cold Iron)",
+      "name": "Morningstar (Cold Iron)",
+      "category": "ArmsArmor",
+      "cost_gp": 8.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Sickle (Silver)",
+      "name": "Sickle (Silver)",
+      "category": "ArmsArmor",
+      "cost_gp": 6.0,
+      "weight_lbs": 2.0,
+      "description": "Trip",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Advocate's Armor",
+      "name": "Advocate's Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 15.0,
+      "description": "1/day, when hit with sneak attack or critical, cast lesser geas on attacker, Will DC 19",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Alchemist's Suit",
+      "name": "Alchemist's Suit",
+      "category": "ArmsArmor",
+      "cost_gp": 100.0,
+      "weight_lbs": 15.0,
+      "description": "Holds up to 8 vials of potions, poisons, etc. and can activate one as  immediate action when bludgeoned.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Armiger's Armor",
+      "name": "Armiger's Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 1500.0,
+      "weight_lbs": 50.0,
+      "description": "Adamantine, lt. fortified, armor can be donned, removed with a command word.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Armor of the Sands",
+      "name": "Armor of the Sands",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 15.0,
+      "description": "Endure elements, 1/day become incorporeal to ignore a single attack.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Gelugon Armor",
+      "name": "Gelugon Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 1500.0,
+      "weight_lbs": 50.0,
+      "description": "Tail attack deals 1d10 points of damage plus 2d6 points of cold damage for a Medium wearer.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Mammoth's Hide",
+      "name": "Mammoth's Hide",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 25.0,
+      "description": "Endure elements vs. cold, +3d6 damage on charge attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Wizard's Mail",
+      "name": "Wizard's Mail",
+      "category": "ArmsArmor",
+      "cost_gp": 100.0,
+      "weight_lbs": 15.0,
+      "description": "Greater slick",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Writhing Armor",
+      "name": "Writhing Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 30.0,
+      "weight_lbs": 4.0,
+      "description": "May use a strand of silk as a +1 whip, +4 dodge bonus on withdraw action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Elephant Shield",
+      "name": "Elephant Shield",
+      "category": "ArmsArmor",
+      "cost_gp": 40.0,
+      "weight_lbs": 5.0,
+      "description": "+3 to bull rush, 1/day grapple opponent as swift action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Shield of the Mazeborn",
+      "name": "Shield of the Mazeborn",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 15.0,
+      "description": "Bashing, know direction at will, find the path 1/week, immune to maze spell.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Spellbane Shield",
+      "name": "Spellbane Shield",
+      "category": "ArmsArmor",
+      "cost_gp": 30.0,
+      "weight_lbs": 45.0,
+      "description": "can grant full cover, +3 on saves against spells, spell-like and supernatural abilities, -10 points of damage from such sources.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Akitonian Blade",
+      "name": "Akitonian Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 11.0,
+      "weight_lbs": 11.0,
+      "description": "Brace, improves wielder's Acrobatic abilities",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Dakak's Tusks",
+      "name": "Dakak's Tusks",
+      "category": "ArmsArmor",
+      "cost_gp": 8.0,
+      "weight_lbs": 6.0,
+      "description": "Paired weapons, vicious, attached,",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Dinosaur-Killer",
+      "name": "Dinosaur-Killer",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 8.0,
+      "description": "Brace, animal-bane, +2 shield bonus if strikes charging opponent, may bull rush after opponent's charge",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Diplomat's Traveling Stick",
+      "name": "Diplomat's Traveling Stick",
+      "category": "ArmsArmor",
+      "cost_gp": 45.0,
+      "weight_lbs": 4.0,
+      "description": "+3 on Diplomacy when sheathed, 1/day demoralize opponents in 30 ft.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Goad of Obedience",
+      "name": "Goad of Obedience",
+      "category": "ArmsArmor",
+      "cost_gp": 8.0,
+      "weight_lbs": 5.0,
+      "description": "Disarm, trip, +2 wild empathy, 5/day charm animal DC 11 Will, 1/day hold animal DC 13 Will.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Hourglass Quarterstaff",
+      "name": "Hourglass Quarterstaff",
+      "category": "ArmsArmor",
+      "cost_gp": 45300.0,
+      "weight_lbs": 4.0,
+      "description": "Disruption, invigorating, three fold aspect 1/day, identify age category of viewed creatures",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Husk Dart",
+      "name": "Husk Dart",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.5,
+      "description": "Target of successful critical suffers feast of ashes DC 16 Fort, if failed, wielder gains 2d6 temp hp (and 1 Ki pool point if appropriate)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Infecting Spike",
+      "name": "Infecting Spike",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 2.0,
+      "description": "deals extra piercing damage on a successful grapple attack, infects wounded with red ache (DC 15 Fort, no onset), wearer gains +4 on saves vs. disease",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Leng Flail (Lesser)",
+      "name": "Leng Flail (Lesser)",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 10.0,
+      "description": "Trip, disarm, spider climb at will",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Leng Flail (Greater)",
+      "name": "Leng Flail (Greater)",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 10.0,
+      "description": "Trip, disarm, spider climb at will, throwing, critical hit deals hallucinations 1d4 rounds, DC 19 Will",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Pirate's Arm",
+      "name": "Pirate's Arm",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 8.0,
+      "description": "Seaborne, +4 on Escape Artist and to escape grapples",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Riddling Khopesh",
+      "name": "Riddling Khopesh",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 8.0,
+      "description": "Trip, 1/day answer ridles to gain weapon benefits",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Acrobat's Pillar",
+      "name": "Acrobat's Pillar",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Armor Truss",
+      "name": "Armor Truss",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Exemplar Weapon Salve",
+      "name": "Exemplar Weapon Salve",
+      "category": "General",
+      "cost_gp": 350.0,
+      "weight_lbs": 1.0,
+      "description": "Turns a typical nonmagical melee weapon into a masterwork weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Handle Harness",
+      "name": "Handle Harness",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Manacles (Quickcatch)",
+      "name": "Manacles (Quickcatch)",
+      "category": "General",
+      "cost_gp": 180.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Rockshard Canister",
+      "name": "Rockshard Canister",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 25.0,
+      "description": "Allows bludgeoning weapon to deal piercing damage for 10 minutes.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Reinforcing Boss",
+      "name": "Reinforcing Boss",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Reinforcing Boss (Masterwork)",
+      "name": "Reinforcing Boss (Masterwork)",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Breakaway Boss",
+      "name": "Breakaway Boss",
+      "category": "General",
+      "cost_gp": 120.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Breakaway Boss (Masterwork)",
+      "name": "Breakaway Boss (Masterwork)",
+      "category": "General",
+      "cost_gp": 170.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Hooked Boss",
+      "name": "Hooked Boss",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Hooked Boss (Masterwork)",
+      "name": "Hooked Boss (Masterwork)",
+      "category": "General",
+      "cost_gp": 130.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Illuminating Boss",
+      "name": "Illuminating Boss",
+      "category": "General",
+      "cost_gp": 35.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Illuminating Boss (Masterwork)",
+      "name": "Illuminating Boss (Masterwork)",
+      "category": "General",
+      "cost_gp": 85.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Sunderblock",
+      "name": "Sunderblock",
+      "category": "General",
+      "cost_gp": 35.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Surefoot Training Blocks",
+      "name": "Surefoot Training Blocks",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Waster",
+      "name": "Waster",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Amulet of Quaking Strikes",
+      "name": "Amulet of Quaking Strikes",
+      "category": "General",
+      "cost_gp": 28000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Anchoring Bracers",
+      "name": "Anchoring Bracers",
+      "category": "General",
+      "cost_gp": 30000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Arms of the Marilith",
+      "name": "Arms of the Marilith",
+      "category": "General",
+      "cost_gp": 30000.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Corset of Delicate Moves",
+      "name": "Corset of Delicate Moves",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Crown of Challenge",
+      "name": "Crown of Challenge",
+      "category": "General",
+      "cost_gp": 21000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Eyes of the Liar",
+      "name": "Eyes of the Liar",
+      "category": "General",
+      "cost_gp": 16000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Gladiator's Sandals",
+      "name": "Gladiator's Sandals",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Ratcheting Gauntlets",
+      "name": "Ratcheting Gauntlets",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Serpentform Belt",
+      "name": "Serpentform Belt",
+      "category": "General",
+      "cost_gp": 20000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Swordmaster's Shirt",
+      "name": "Swordmaster's Shirt",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Vestments of War",
+      "name": "Vestments of War",
+      "category": "General",
+      "cost_gp": 14000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Channeling ~ Shield",
+      "name": "Channeling",
+      "category": "Equipmods",
+      "cost_gp": 18000.0,
+      "weight_lbs": null,
+      "description": "Positive or negative keyed, 3/day wielder of same key can add 1 die to channeled energy, resist opposite energy 10 points.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Evolving ~ Armor",
+      "name": "Evolving",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "1/day fuse with armor and gain 2 eidolon evolutions",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Frosted ~ Armor",
+      "name": "Frosted",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "+4 to CMD vs. grapple attempts, 1d8 cold damage/round to opponents that grapple, pin, or swallow wearer",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Singing ~ Shield",
+      "name": "Singing",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Bardic countersong for 10 rounds 1/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Volcanic ~ Armor",
+      "name": "Volcanic",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "1/day armor erupts, smoke grants concealment, lava deals 1d6 fire damage in 5-ft. radius, next round lava is difficult terrain, wearer immune to all effects.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Culling ~ Melee",
+      "name": "Culling",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "+2d6 damage to all attacks made during a cleaving attack.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Growing ~ Melee",
+      "name": "Growing",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "1/day weapon grows 1 size category for 10 minutes, wielder not penalized for weapon size",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Shrinking ~ Melee",
+      "name": "Shrinking",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "On command, weapon shrinks to size of a dagger, returns to normal on command",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Smashing ~ Melee",
+      "name": "Smashing",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "+2d6 damage to inanimate objects",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Spell Siphon ~ Melee",
+      "name": "Spell Siphon",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Forego critical to attempt to steal combat spell(s)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "Special Ability ~ Sticky ~ Melee",
+      "name": "Sticky",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Forego critical to attempt a steal combat maneuver at +2",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "CHANNEL",
+      "name": "CHANNEL",
+      "category": "Equipmods",
+      "cost_gp": 18000.0,
+      "weight_lbs": null,
+      "description": "Positive or negative keyed, 3/day wielder of same key can add 1 die to channeled energy, resist opposite energy 10 points.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "EVOLVE",
+      "name": "EVOLVE",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "1/day fuse with armor and gain 2 eidolon evolutions",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "FROSTED",
+      "name": "FROSTED",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "+4 to CMD vs. grapple attempts, 1d8 cold damage/round to opponents that grapple, pin, or swallow wearer",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "SINGING",
+      "name": "SINGING",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Bardic countersong for 10 rounds 1/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "VOLCANIC",
+      "name": "VOLCANIC",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "1/day armor erupts, smoke grants concealment, lava deals 1d6 fire damage in 5-ft. radius, next round lava is difficult terrain, wearer immune to all effects.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "CULLING",
+      "name": "CULLING",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "+2d6 damage to all attacks made during a cleaving attack.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "GROWING",
+      "name": "GROWING",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "1/day weapon grows 1 size category for 10 minutes, wielder not penalized for weapon size",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "SHRINK",
+      "name": "SHRINK",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "On command, weapon shrinks to size of a dagger, returns to normal on command",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "SMASH",
+      "name": "SMASH",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "+2d6 damage to inanimate objects",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "SPELLSIPHON",
+      "name": "SPELLSIPHON",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Forego critical to attempt to steal combat spell(s)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MTT",
+      "key": "STICKY",
+      "name": "STICKY",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Forego critical to attempt a steal combat maneuver at +2",
+      "name_pi_citation": null
+    }
+  ]
+}

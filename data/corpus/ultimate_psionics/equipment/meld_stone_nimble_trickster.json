@@ -5,7 +5,7 @@
     "cost_gp": 3040.0,
     "description": "+8 to Tumble, +6 to Escape Artist and Stealth",
     "key": "Meld Stone (Nimble Trickster)",
-    "name": "Meld Stone of the [NAME]",
+    "name": "Meld Stone (Nimble Trickster)",
     "raw_bonus_chains": [
       {
         "qualifiers": [

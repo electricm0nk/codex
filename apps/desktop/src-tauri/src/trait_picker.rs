@@ -463,7 +463,7 @@ mod tests {
                 + CASTER_LEVEL_SKILL_TRAIT_BONUSES.len()
                 + DRAWBACKS.len()
         );
-        assert_eq!(options.len(), 53 + 17, "53 traits and the 17 drawbacks");
+        assert_eq!(options.len(), 54 + 17, "54 traits (D-5 adds Chance Savior) and the 17 drawbacks");
     }
 
     /// Brief 1 F3: every `ultimate_campaign` drawback is offered, flagged `is_drawback`, with the

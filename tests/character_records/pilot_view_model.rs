@@ -58,7 +58,7 @@ fn supported_deterministic_pilot_projects_computed_view_model() {
     assert_eq!(snapshot.base_saves.reflex, 0);
     assert_eq!(snapshot.base_saves.will, 0);
 
-    assert_eq!(snapshot.combat.baseline_melee_attack_bonus, 6);
+    assert_eq!(snapshot.combat.baseline_melee_attack_bonus, 5);
     assert_eq!(snapshot.defense.baseline_armor_class, 17);
     assert_eq!(snapshot.defense.total_save.fortitude, 4);
     assert_eq!(snapshot.defense.total_save.reflex, 2);

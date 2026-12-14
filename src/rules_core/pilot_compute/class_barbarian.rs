@@ -1620,7 +1620,7 @@ pub(super) fn unmet_bloodrager_known_spell_conditions(input: &CharacterInput, le
     let mut known_per_level = [0i16; 4];
 
     for spell_id in &known {
-        let Some(spell_level) = acg::bloodrager_spell_list::bloodrager_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:bloodrager", spell_id) else {
             unmet.push(format!(
                 "known spell '{spell_id}' is not on the real PF1 Bloodrager spell list \
                  (`SPELLLIST:1|Bloodrager`, its own list rather than a borrowed one)"

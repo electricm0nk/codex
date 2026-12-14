@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "One touch/level deals 1d6 damage and possibly 1 Str damage.",
     "key": "Scroll of Chill Touch",
-    "name": "Scroll",
+    "name": "Scroll of Chill Touch",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

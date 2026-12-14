@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Frees creatures from paralysis or slow effect.",
     "key": "Scroll of Remove Paralysis",
-    "name": "Scroll",
+    "name": "Scroll of Remove Paralysis",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

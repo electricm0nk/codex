@@ -3522,16 +3522,14 @@ mod tests {
         assert_eq!(storm_kindler.mixes[0].1.carrier_level, 6);
         assert!(storm_kindler.carrier_reason.as_deref().unwrap_or("").contains("HighestSpellLevel(Any)"));
 
-        // A prohibition names the fighter floor; the mix then stops at the save gate, the
-        // oracle-formula defect pinned in multiclass_fold -- a refusal, never a number.
+        // A prohibition names the fighter floor. Its converted save formula is the oracle-formula
+        // defect pinned in multiclass_fold; since STC-47 E4.2 the fold reads the oracle's own
+        // good/poor declaration for it, so the mix computes.
         let pure_legion_enforcer = row("class:pure_legion_enforcer");
         assert_eq!(pure_legion_enforcer.carriers, vec![PrestigeCarrier::Fighter]);
-        assert_eq!(pure_legion_enforcer.status, "blocked");
-        assert!(
-            pure_legion_enforcer.mixes[0].0.blocking.iter().any(|b| b.id == "multiclass.save_shape.unrecognized"),
-            "{:?}",
-            pure_legion_enforcer.mixes[0].0.blocking
-        );
+        let blocking: Vec<&str> = pure_legion_enforcer.mixes[0].0.blocking.iter().map(|b| b.id.as_str()).collect();
+        assert!(blocking.is_empty(), "{blocking:?}");
+        assert_eq!(pure_legion_enforcer.status, "computed");
 
         // F3c2: the third caster branch names the sorcerer and the draconic bloodline; the
         // sorcerer 5 mix (draconic pick seeded) reaches the engine. F3c4 (pin moved,

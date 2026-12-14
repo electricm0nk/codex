@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Castellan ~ Castle Defender",
+    "name": "Castle Defender",
+    "class": "Cavalier",
+    "description": "A castellan gains a +%1 bonus to AC and an additional +%1 bonus on attack rolls when he is on higher ground. He also gains an additional +%1 bonus to AC and Reflex saves when he has cover other than soft cover from other creatures.|1+(CavalierLVL>=11)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Castellan ~ Castle Defender"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.ArchetypeAbility.SpecialQuality.CavalierMount"
+      },
+      {
+        "key": "DESC",
+        "value": "A castellan gains a +%1 bonus to AC and an additional +%1 bonus on attack rolls when he is on higher ground. He also gains an additional +%1 bonus to AC and Reflex saves when he has cover other than soft cover from other creatures.|1+(CavalierLVL>=11)"
+      },
+      {
+        "key": "DESC",
+        "value": " He gains evasion (as a rogue) when he has cover (but not soft cover) against the source of the attack. This works even when wearing medium or heavy armor.|PREVARGTEQ:CavalierLVL,6|PREVARLT:CavalierLVL,16"
+      },
+      {
+        "key": "DESC",
+        "value": " He gains improved evasion (as a rogue) when he has cover (but not soft cover) against the source of the attack. This works even when wearing medium or heavy armor.|PREVARGTEQ:CavalierLVL,16"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 28,
+    "record_key": "Castellan ~ Castle Defender"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

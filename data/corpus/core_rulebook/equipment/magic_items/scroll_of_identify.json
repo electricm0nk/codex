@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Gives +10 bonus to identify magic items.",
     "key": "Scroll of Identify",
-    "name": "Scroll",
+    "name": "Scroll of Identify",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

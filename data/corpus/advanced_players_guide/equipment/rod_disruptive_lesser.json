@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day that are disruptive, as though using the Disruptive Spell feat.",
     "key": "Rod (Disruptive/Lesser)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Disruptive/Lesser)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

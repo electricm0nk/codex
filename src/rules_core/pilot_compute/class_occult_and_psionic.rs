@@ -763,6 +763,44 @@ pub(super) fn is_supported_multiclass_mix(input: &CharacterInput) -> bool {
         && multiclass_fold::multiclass_mix_rejections(input).is_empty()
 }
 
+/// The claim-blocking diagnostic a Monster-tagged class gets when the character's race may not
+/// hold it at this level: neither the race's racial hit dice at exactly their count, nor a class
+/// whose record names this race. The class is known, so `class_chassis.unsupported` stands down
+/// for it, as for a prestige class alone.
+pub(crate) const MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID: &str = "class_chassis.monster_class_not_granted";
+
+/// The words of [`MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID`] for `class_id` at `level`: the race the
+/// class's record requires when it names one, else the racial hit dice rule.
+pub(crate) fn monster_class_not_granted_message(input: &CharacterInput, class_id: &str, level: u8) -> String {
+    let race_id = &input.chosen.race_id;
+    let racial = super::class_chassis_sheet_rules::racial_class_level(race_id);
+    match generic_class_chassis::prerace(class_id) {
+        Some(race) if racial.as_ref().is_none_or(|(held, _)| held != class_id) => {
+            if generic_class_chassis::prerace_admits(race_id, class_id) {
+                format!("{class_id} {level}: its record has no row at this level, so no chassis values were computed")
+            } else {
+                format!(
+                    "{class_id} {level}: its record admits only the race {race}; {race_id} is not that race, so no \
+                     chassis values were computed"
+                )
+            }
+        }
+        _ => {
+            let granted = racial.map_or("grants no racial hit dice".to_owned(), |(class, n)| format!("grants {class} {n}"));
+            format!(
+                "{class_id} {level}: a monster class is held only as a race's racial hit dice, at the count \
+                 the race's record states; {race_id} {granted}, so no chassis values were computed"
+            )
+        }
+    }
+}
+
+/// Whether `class_id` at `level` is a Monster-tagged class the character's race may not hold there.
+pub(crate) fn monster_class_not_granted(input: &CharacterInput, class_id: &str, level: u8) -> bool {
+    generic_class_chassis::monster_record(class_id).is_some()
+        && generic_class_chassis::resolve_monster(&input.chosen.race_id, class_id, level).is_none()
+}
+
 /// SD-36 Epic F2b: the claim-blocking diagnostic a prestige class as a
 /// character's only class gets (see `compute_class_chassis`).
 pub(crate) const PRESTIGE_REQUIRES_BASE_CLASS_LEVELS_DIAGNOSTIC_ID: &str =
@@ -783,6 +821,14 @@ pub(super) fn compute_class_chassis(
     let [class_level] = input.chosen.class_levels.as_slice() else {
         return None;
     };
+    if monster_class_not_granted(input, &class_level.class_id, class_level.level) {
+        diagnostics.push(ComputationDiagnostic {
+            id: MONSTER_CLASS_NOT_GRANTED_DIAGNOSTIC_ID.to_owned(),
+            message: monster_class_not_granted_message(input, &class_level.class_id, class_level.level),
+            claim_blocking: true,
+        });
+        return None;
+    }
     if generic_class_chassis::is_prestige(&class_level.class_id) {
         // SD-36 Epic F2b (`epic-f-class-completion.md` §4, F2.2): the
         // prestige-alone game rule. A prestige class cannot be a character's
@@ -1090,7 +1136,10 @@ pub(super) fn compute_class_chassis(
             ),
         });
         Some((base_attack_bonus, base_saves))
-    } else if let Some(row) = generic_class_chassis::resolve(&class_level.class_id, class_level.level) {
+    } else if let Some(row) = generic_class_chassis::resolve(&class_level.class_id, class_level.level)
+        .or_else(|| generic_class_chassis::resolve_monster(&input.chosen.race_id, &class_level.class_id, class_level.level))
+    {
+        // Also a Monster-typed class its race may hold (`generic_class_chassis::resolve_monster`).
         // SD-36 Epic F2a: the LAST chassis arm. Its population now also covers
         // `core_rulebook`/`advanced_players_guide` (122 classes); every base class
         // a bespoke arm above owns is dispatched there first, so what this arm
@@ -3457,7 +3506,7 @@ pub(super) fn ground_shifter_class_features(
 ) {
     use crate::rules_core::rules_catalog::ultimate_wilderness::shifter_features as sf;
     let wis = ability_modifiers.wisdom;
-    let size = race_size_for_race_token(&input.chosen.race_id);
+    let size = character_size(input);
 
     if let Some(v) = sf::shifter_aspect_minutes(level) {
         explanations.push(ComputationExplanation {
@@ -3768,8 +3817,8 @@ pub(super) fn compute_multiclass_base_chassis(
         let bab = multiclass_fold::member_base_attack_bonus(input, class_level, ability_modifiers)?;
         total_bab += bab;
 
-        // SD-21 E7.29 / SD-36 F3b: each class's UN-ROUNDED save value is summed
-        // and the total is floored once. The per-class value is exact: a CRB
+        // SD-21 E7.29 / SD-36 F3b, ruling Q-5b: multiclass_member rounds each class down;
+        // the values are summed, so the floor below is a no-op. Each comes from a CRB
         // table class's `level/2 + 2` or `level/3`, or any other class's own
         // converted `Expr` (its base or prestige table form), and only for a save
         // whose shape is Good or Poor (`multiclass_fold::multiclass_member`).
@@ -3815,8 +3864,8 @@ pub(super) fn compute_multiclass_base_chassis(
         id: "class_chassis.base_save.fortitude".to_owned(),
         value: total_saves.fortitude,
         detail: format!(
-            "Multiclass base Fortitude save {}: PF1's sum-fractions-then-round-down-once rule, \
-             fractional total {fort_fraction} across ({fort_terms})",
+            "Multiclass base Fortitude save {}: each class's base save rounded down, then added (ruling Q-5b): \
+             total {fort_fraction} across ({fort_terms})",
             total_saves.fortitude
         ),
     });
@@ -3824,8 +3873,8 @@ pub(super) fn compute_multiclass_base_chassis(
         id: "class_chassis.base_save.reflex".to_owned(),
         value: total_saves.reflex,
         detail: format!(
-            "Multiclass base Reflex save {}: PF1's sum-fractions-then-round-down-once rule, \
-             fractional total {ref_fraction} across ({ref_terms})",
+            "Multiclass base Reflex save {}: each class's base save rounded down, then added (ruling Q-5b): \
+             total {ref_fraction} across ({ref_terms})",
             total_saves.reflex
         ),
     });
@@ -3833,8 +3882,8 @@ pub(super) fn compute_multiclass_base_chassis(
         id: "class_chassis.base_save.will".to_owned(),
         value: total_saves.will,
         detail: format!(
-            "Multiclass base Will save {}: PF1's sum-fractions-then-round-down-once rule, \
-             fractional total {will_fraction} across ({will_terms})",
+            "Multiclass base Will save {}: each class's base save rounded down, then added (ruling Q-5b): \
+             total {will_fraction} across ({will_terms})",
             total_saves.will
         ),
     });
@@ -3886,9 +3935,9 @@ pub(super) struct CasterLevelRule {
     /// The class level at which the corpus's own `PRECLASS:` gate on the
     /// token opens. `1` where the token carries no gate at all.
     first_casting_class_level: u8,
-    /// The corpus's declared `SPELLSTAT:` for the class. Carried purely so
-    /// the record can name it; no ability-score arithmetic is done with it
-    /// here (bonus spell slots and save DCs are explicitly out of scope).
+    /// The corpus's declared `SPELLSTAT:` for the class. No arithmetic is done
+    /// with it here; the casting block reads it through
+    /// [`caster_level_rule_spell_stat`] for save DCs and concentration.
     spell_stat: &'static str,
 }
 
@@ -4144,6 +4193,25 @@ pub(super) const CASTER_LEVEL_RULES: &[CasterLevelRule] = &[
 pub(super) fn caster_level_rule(class_id: &str) -> Option<&'static CasterLevelRule> {
     let name = class_id.strip_prefix("class:")?;
     CASTER_LEVEL_RULES.iter().find(|r| r.class_name == name)
+}
+
+/// The class's casting ability as its `CASTER_LEVEL_RULES` row declares it (`"INT"`, `"WIS"`,
+/// `"CHA"`); `None` for a class with no row. Read by the casting block
+/// (`spellcasting::explain_casting_blocks`).
+pub(super) fn caster_level_rule_spell_stat(class_id: &str) -> Option<&'static str> {
+    caster_level_rule(class_id).map(|rule| rule.spell_stat)
+}
+
+/// The key ability of an Ultimate Psionics manifesting class: the score its
+/// `<class>_max_power_level` reads above (`ground_<class>_class_features`). Power save DCs and
+/// concentration read its modifier.
+pub(super) fn psionic_key_ability(slug: &str) -> Option<&'static str> {
+    Some(match slug {
+        "psion" | "cryptic" | "tactician" => "INT",
+        "dread" | "wilder" => "CHA",
+        "marksman" | "psychic_warrior" | "vitalist" => "WIS",
+        _ => return None,
+    })
 }
 
 /// `"wizard"` -> `"Wizard"`, for the prose in a caster-level record. Every
