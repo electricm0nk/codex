@@ -1127,6 +1127,7 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("advanced_class_guide", "2014-08"),
     ("advanced_players_guide", "2010-08"),
     ("advanced_race_guide", "2012-06"),
+    ("adventurers_armory", "2010-04"),
     ("adventurers_armory_2", "2017-06"),
     ("adventurers_guide", "2017-06"),
     ("beginner_box", "2011-10"),
@@ -1387,20 +1388,33 @@ impl SheetRulePackage {
 
     /// The rule of `kind` with this slug. When several books carry the slug, `core_rulebook`
     /// wins; else, for a feat, the newest printing ([`book_source_date`], ties to the first book
-    /// id); else the lexicographically first book id -- one line per record, never one per
-    /// printing.
+    /// id); for equipment, the first book id whose record states a number when the first book's
+    /// states words only; else the lexicographically first book id -- one line per record,
+    /// never one per printing.
     pub fn find(&self, kind: &str, slug: &str) -> Option<&RuleId> {
         let ids = self.by_kind_slug.get(kind)?.get(slug)?;
         if let Some(core) = ids.iter().find(|id| id.starts_with("core_rulebook:")) {
             return Some(core);
         }
         let first = ids.iter().min()?;
+        // An equipment printing whose data states words only yields to one stating the bonus as
+        // a number (an earlier book's data often carries the rule as prose only).
+        if kind == "equipment" && ids.len() > 1 && !self.states_a_number(first) {
+            if let Some(numeric) = ids.iter().filter(|id| self.states_a_number(id)).min() {
+                return Some(numeric);
+            }
+        }
         let date = |id: &RuleId| book_source_date(split_rule_id(id).0);
         // shortcut: only feats take the newest printing, and an undated first book (a variant line) keeps the first book; every other kind keeps the first book id.
         if kind != "feat" || date(first).is_none() {
             return Some(first);
         }
         ids.iter().filter(|id| date(id).is_some()).max_by(|a, b| date(a).cmp(&date(b)).then_with(|| b.cmp(a)))
+    }
+
+    /// Whether the record's principal rule or a sibling states a bonus with a target.
+    fn states_a_number(&self, id: &str) -> bool {
+        std::iter::once(id).chain(self.siblings_of(id).into_iter().map(String::as_str)).any(|rule| self.rule(rule).is_some_and(|r| r.target.is_some()))
     }
 
     /// Every rule of `kind` with this slug, one per book that carries it (empty when none).
@@ -4302,15 +4316,30 @@ mod evaluate_tests {
         assert_eq!(bonuses.skills.get("swim"), Some(&2), "{bonuses:#?}");
     }
 
-    /// Any kind but a feat keeps the first book's printing when two books other than the Core
-    /// Rulebook print the same name: the Aklys resolves to the older book though a newer one
-    /// prints it too.
+    /// Any kind but a feat keeps the first book id's printing when books other than the Core
+    /// Rulebook print the same name: three books print the Aklys and the lowest book id wins, not
+    /// the newest printing.
     #[test]
     fn a_non_feat_two_books_print_keeps_the_first_book() {
         let package = package();
-        assert_eq!(package.find_all("equipment", "aklys").len(), 2);
-        assert_eq!(package.find("equipment", "aklys").map(String::as_str), Some("bestiary:equipment:aklys"));
+        assert_eq!(package.find_all("equipment", "aklys").len(), 3);
+        assert_eq!(package.find("equipment", "aklys").map(String::as_str), Some("adventurers_armory:equipment:aklys"));
         assert_eq!(package.find("feat", "power_attack").map(String::as_str), Some("core_rulebook:feat:power_attack"), "the Core Rulebook stays first");
+    }
+
+    /// An equipment printing whose data states words only yields to a printing of the same name
+    /// whose data states the bonus as a number: the Juggler's Kit and the portable Alchemist's
+    /// Lab keep their +1 though the first book id (an earlier printing) states them as words.
+    #[test]
+    fn an_equipment_printing_with_words_only_yields_to_one_stating_its_number() {
+        let package = package();
+        assert_eq!(package.find("equipment", "juggler_s_kit").map(String::as_str), Some("ultimate_equipment:equipment:juggler_s_kit"));
+        assert_eq!(
+            package.find("equipment", "alchemist_s_lab_portable").map(String::as_str),
+            Some("advanced_players_guide:equipment:alchemist_s_lab_portable")
+        );
+        // Both printings state words only: the first book id stays.
+        assert_eq!(package.find("equipment", "aklys").map(String::as_str), Some("adventurers_armory:equipment:aklys"));
     }
 
     /// Every book the live package holds either has a printing date or is named undated, so a

@@ -1657,10 +1657,10 @@ pub fn feat_gap_prereq_tokens(
 /// The relocated hand-authored row count, asserted above and cited by the
 /// cycle receipt.
 pub const HAND_ROW_COUNT: usize = 1429;
-/// The relocated gap-row count.
-pub const GAP_ROW_COUNT: usize = 642;
+/// The relocated gap-row count (+ 2 of adventurers_armory's 4 gap rows carry a `PRE` token: 642 -> 644).
+pub const GAP_ROW_COUNT: usize = 644;
 /// Both together — the joined catalog's prerequisite-bearing record count.
-pub const JOINED_ROW_COUNT: usize = 2071;
+pub const JOINED_ROW_COUNT: usize = 2073;
 
 #[cfg(test)]
 mod tests {

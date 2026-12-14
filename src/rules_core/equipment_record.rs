@@ -537,7 +537,8 @@ mod container_tests {
             tagged_rows += container_rows.len();
             weapon_rows += container_rows.iter().filter(|row| has(row, "Weapon")).count();
         }
-        assert_eq!((tagged_files, tagged_rows, weapon_rows), (243, 284, 126), "sheet-rule Container tag population");
+        // + adventurers_armory's equipment rules (15 files, 16 rows, 3 weapons): (243, 284, 126) -> (258, 300, 129).
+        assert_eq!((tagged_files, tagged_rows, weapon_rows), (258, 300, 129), "sheet-rule Container tag population");
     }
 
     #[test]
@@ -560,7 +561,8 @@ mod container_tests {
         let count = |rows: &[&str], kind: &str| rows.iter().filter(|k| **k == kind).count();
         assert_eq!(
             (contains.len(), count(&contains, "lb"), count(&contains, "unlim"), count(&contains, "unstated"), count(&contains, "other")),
-            (221, 132, 89, 0, 0),
+            // + adventurers_armory's 12 CONTAINS records (3 lb, 9 unlimited): (221, 132, 89) -> (233, 135, 98).
+            (233, 135, 98, 0, 0),
             "CONTAINS records by first field, behind the weight flag (the 49 `*` records were unstated)"
         );
 
@@ -592,7 +594,10 @@ mod container_tests {
         assert_eq!(tally(&a), tally(&b), "settled containers agree with the source predicate");
         // 130 -> 139 unlimited +9: the newest equipment book's sash, three hollow canes, four treasure
         // chests and spring-loaded scroll case (1766d2d0c5).
-        assert_eq!(tally(&a), (139, 76, 63, 0), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
+        // 139 -> 153: adventurers_armory's 14 containers, lb +2, unlimited +8, and 4 whose oracle row
+        // states no CONTAINS (False-Bottomed Chest, False-Bottomed Cup, Poison Pill Ring and its
+        // POISON_RING twin): unstated, as the source says.
+        assert_eq!(tally(&a), (153, 78, 71, 4), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
         // SD-42 E4.7: the weightless containers, settled (A) and by the source's flag (B).
         let flagged_a = settled.iter().filter(|(_, r)| r.is_container() && r.contents_weight_pct < 100).count();
         let flagged_b = maps
@@ -635,7 +640,8 @@ mod container_tests {
             maps.iter().filter(|m| m.get("BASEQTY").and_then(|q| q.parse::<u32>().ok()).is_some_and(|q| q > 0)).count(),
         );
         assert_eq!(a, b, "settled ammunition fields agree with the source tokens");
-        assert_eq!(a, (89, 78, 243, 38), "uses ammunition, names a family, is ammunition, states BASEQTY");
+        // + adventurers_armory's records: (89, 78, 243, 38) -> (91, 80, 245, 41).
+        assert_eq!(a, (91, 80, 245, 41), "uses ammunition, names a family, is ammunition, states BASEQTY");
     }
 
     #[test]

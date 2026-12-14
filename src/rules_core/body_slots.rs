@@ -764,11 +764,13 @@ mod tests {
         println!("WieldMain with no hand tag (handedness unknown from tags): {weapons_no_hand_tag}");
         println!("#bonus rows whose slot_of differs from their principal: {bonus_rows_differ}");
 
-        assert_eq!(rules.len(), 8066);
-        assert_eq!(with_tag, 3299);
+        // + adventurers_armory's 299 equipment rules (293 records and their `#` rows; `data/sheet_rules/adventurers_armory/equipment`):
+        // 8066 -> 8365, tagged 3299 -> 3387, resolved 3216 -> 3290, principals 2231 -> 2300.
+        assert_eq!(rules.len(), 8365);
+        assert_eq!(with_tag, 3387);
         assert_eq!(with_line, 1617);
-        assert_eq!(resolved(&all), 3216);
-        assert_eq!(resolved(&principals), 2231);
+        assert_eq!(resolved(&all), 3290);
+        assert_eq!(resolved(&principals), 2300);
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");
     }

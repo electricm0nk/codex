@@ -874,7 +874,10 @@ mod prerequisite_tests {
         // that are not the Core Rulebook). Diffing the eligible set before and after: only the two
         // catalog rows of `Extended Animal Focus` leave. The newer printing requires the Hunter's
         // Animal Focus, which this Fighter does not hold; the older one's typed-ability gate let it in.
-        assert_eq!(eligible, 545, "a starting Fighter's real eligible-feat count");
+        // **545 -> 548** when adventurers_armory's 4 feat gap rows joined (2273 -> 2277 records):
+        // Rapid Reload (Spear-thrower), Equipment Trick and Splash Weapon Mastery are open to a
+        // starting Fighter; Sly Draw needs Quick Draw. Attributed by the rows' own prerequisites.
+        assert_eq!(eligible, 548, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

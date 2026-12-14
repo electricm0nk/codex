@@ -62,6 +62,8 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-114 (from E7.1): shifter off-hand spiked gauntlet line, PCGen 10 / 1d4+4 vs Codex 2 / 1d4+2 (2 rows); undiagnosed.
 - CODEX-115 (from E7.1): Power Attack toggle from an import (pf_Paladin heavy flail, 3 rows); `needs-todd`, decided without the operator: engine support.
 - CODEX-119 (from E7.3 attempt 3): four granted feats PCGen does not hold come from the converted package (alchemist Extra Bombs, bloodrager Eschew Materials at 3, cavalier Skill Focus via Expert Trainer); 4 R3 rows; E7.2's files.
+- CODEX-104 (from E1.1): `book_onboarding_check.py` asked every book for a `rules_catalog` module; fixed in E1.1 (the place applies to a book with spells). `Task`, on the board.
+- CODEX-105 (from E1.1): `enrich_equipment_raw_tokens` (whole corpus) and `gen_equipment_gap_tables` rewrite held books' committed data; E1.1 reverted them. `Task`, on the board, `needs-todd` (pick: fold into E7.2).
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.

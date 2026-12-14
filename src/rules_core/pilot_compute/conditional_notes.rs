@@ -485,10 +485,12 @@ mod tests {
             ("Ac", 162),
             // 9 more aspect entries, all on `print: false` rules (the racial-traits rows of creature
             // races now convert, without a printed line).
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9),
+            // + 1 with adventurers_armory (its Heirloom Weapon trait).
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
-            ("combat maneuver entries", 22),
+            // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.
+            ("combat maneuver entries", 22 + 10),
             // SD-40 E2.28: the entries only `render_held_unprinted` reaches (the five ACG Vermin
             // Focus CombatBonus records; eight SaveBonus records), E2.19's receipt "Figures".
             ("combat maneuver entries on print: false rules", 5),

@@ -58,6 +58,13 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("class_feature", "tempest_druid_sodden_shore_sense"),
     ("class_feature", "verdant_bloodline"),
     ("equipment", "aklys"),
+    // adventurers_armory printed these first; the later printing's data states the bonus as a
+    // number (portable alchemist's lab, area map, juggler's kit) or words the rule more fully
+    // (fuse grenade, skyrocket). `find()` takes an equipment printing that states a number over
+    // one that states words only, so the first three keep their bonus; the last two print the
+    // first book's shorter words.
+    ("equipment", "alchemist_s_lab_portable"),
+    ("equipment", "area_map"),
     ("equipment", "binding_contract"),
     ("equipment", "cat_s_eye_crown"),
     ("equipment", "celestial_shield"),
@@ -65,13 +72,16 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("equipment", "dawnflower_sash"),
     ("equipment", "dogslicer"),
     ("equipment", "elysian_shield"),
+    ("equipment", "fuse_grenade"),
     ("equipment", "halo_of_inner_calm"),
     ("equipment", "horsechopper"),
+    ("equipment", "juggler_s_kit"),
     ("equipment", "madu_leather"),
     ("equipment", "madu_steel"),
     ("equipment", "mammoth_hide"),
     ("equipment", "ring_of_rat_fangs"),
     ("equipment", "ring_of_the_sophisticate"),
+    ("equipment", "skyrocket_firework"),
     ("equipment", "slippers_of_the_triton"),
     ("equipment", "stonemist_cloak"),
     // Surfaced when the feat's redacted tokens kept a neutral name (both printings read
