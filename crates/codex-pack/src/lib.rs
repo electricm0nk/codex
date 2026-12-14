@@ -405,16 +405,65 @@ fn check_form(data: &[u8], errors: &mut Vec<ReadError>) {
     errors.extend(launch.map(|found| ReadError::FormLaunch { found }));
 }
 
-/// The full names (`parent.child`) of the sheet form's fields that hold a value: the
-/// names a field map may use. A form a PDF reader cannot open has none.
-pub fn form_field_names(form: &[u8]) -> std::collections::BTreeSet<String> {
-    let mut names = std::collections::BTreeSet::new();
+/// What a form field is, as a field map fills it: a text field, a check box, or another kind
+/// (a push button, a radio button, a choice, a signature) the map does not fill.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FieldKind {
+    Text,
+    CheckBox,
+    Other,
+}
+
+/// One widget (the annotation that shows a field on a page) of a form field.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FormWidget {
+    /// The widget's object in the form, when it is an indirect object.
+    pub id: Option<(u32, u16)>,
+    /// The page it is on, from 1, or `None` when no page holds it.
+    pub page: Option<u32>,
+    /// The names of its normal appearance's states other than `Off`: a check box's on state.
+    pub on_states: Vec<String>,
+}
+
+/// A form field that holds a value, as `form_fields` reads it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FormField {
+    pub kind: FieldKind,
+    /// Its widgets in the order of the field's `/Kids`; the index is a widget's place in it,
+    /// from 0. A field that is its own widget has one widget, index 0.
+    pub widgets: Vec<FormWidget>,
+}
+
+/// The sheet form's fields that hold a value, by full name (`parent.child`): each field's kind
+/// and its widgets. The one definition of a widget's index, read by the checker and the print.
+/// A form a PDF reader cannot open has none.
+pub fn form_fields(form: &[u8]) -> std::collections::BTreeMap<String, FormField> {
+    let mut out = std::collections::BTreeMap::new();
     let Ok(doc) = lopdf::Document::load_mem(form) else {
-        return names;
+        return out;
     };
     let deref = |o: &lopdf::Object| -> Option<lopdf::Object> {
         doc.dereference(o).ok().map(|(_, o)| o.clone())
     };
+    let dict_of = |o: &lopdf::Object| deref(o).and_then(|o| o.as_dict().ok().cloned());
+    // Each annotation a page lists, to the page's number.
+    let mut on_page = std::collections::BTreeMap::new();
+    for (number, page) in doc.get_pages() {
+        let annots = doc
+            .get_dictionary(page)
+            .ok()
+            .and_then(|p| p.get(b"Annots").ok())
+            .and_then(deref)
+            .and_then(|a| a.as_array().ok().cloned())
+            .unwrap_or_default();
+        for a in annots {
+            if let Ok(id) = a.as_reference() {
+                on_page.entry(id).or_insert(number);
+            }
+        }
+    }
+    let pages: std::collections::BTreeMap<_, _> =
+        doc.get_pages().into_iter().map(|(n, id)| (id, n)).collect();
     let fields = doc
         .catalog()
         .ok()
@@ -423,17 +472,19 @@ pub fn form_field_names(form: &[u8]) -> std::collections::BTreeSet<String> {
         .and_then(|a| a.as_dict().ok()?.get(b"Fields").ok().and_then(deref))
         .and_then(|f| f.as_array().ok().cloned())
         .unwrap_or_default();
-    // (field, its parent's full name); `seen` stops a field tree that loops.
-    let mut stack: Vec<(lopdf::Object, String)> =
-        fields.into_iter().map(|f| (f, String::new())).collect();
+    // (field, its parent's full name, the inherited /FT and /Ff); `seen` stops a field tree that loops.
+    let mut stack: Vec<(lopdf::Object, String, Option<Vec<u8>>, i64)> = fields
+        .into_iter()
+        .map(|f| (f, String::new(), None, 0))
+        .collect();
     let mut seen = std::collections::BTreeSet::new();
-    while let Some((field, parent)) = stack.pop() {
+    while let Some((field, parent, ft, ff)) = stack.pop() {
         if let Ok(id) = field.as_reference()
             && !seen.insert(id)
         {
             continue;
         }
-        let Some(dict) = deref(&field).and_then(|f| f.as_dict().ok().cloned()) else {
+        let Some(dict) = dict_of(&field) else {
             continue;
         };
         let part = dict
@@ -445,29 +496,86 @@ pub fn form_field_names(form: &[u8]) -> std::collections::BTreeSet<String> {
             (Some(p), false) => format!("{parent}.{p}"),
             (None, _) => parent,
         };
-        // Kids with a name of their own are fields; kids without one are its widgets.
+        let ft = dict
+            .get(b"FT")
+            .ok()
+            .and_then(|t| t.as_name().ok())
+            .map(<[u8]>::to_vec)
+            .or(ft);
+        let ff = dict
+            .get(b"Ff")
+            .ok()
+            .and_then(|f| f.as_i64().ok())
+            .unwrap_or(ff);
         let kids: Vec<lopdf::Object> = dict
             .get(b"Kids")
             .ok()
             .and_then(deref)
             .and_then(|k| k.as_array().ok().cloned())
-            .unwrap_or_default()
-            .into_iter()
-            .filter(|k| {
-                deref(k)
-                    .and_then(|k| k.as_dict().ok().map(|d| d.has(b"T")))
-                    .unwrap_or(false)
-            })
+            .unwrap_or_default();
+        // Kids with a name of their own are fields; kids without one are its widgets.
+        let named: Vec<lopdf::Object> = kids
+            .iter()
+            .filter(|k| dict_of(k).is_some_and(|d| d.has(b"T")))
+            .cloned()
             .collect();
-        if kids.is_empty() {
-            if !full.is_empty() {
-                names.insert(full);
-            }
-        } else {
-            stack.extend(kids.into_iter().map(|k| (k, full.clone())));
+        if !named.is_empty() {
+            stack.extend(named.into_iter().map(|k| (k, full.clone(), ft.clone(), ff)));
+            continue;
         }
+        if full.is_empty() {
+            continue;
+        }
+        let widget = |w: &lopdf::Object, d: &lopdf::Dictionary| {
+            let id = w.as_reference().ok();
+            let page = id.and_then(|id| on_page.get(&id).copied()).or_else(|| {
+                d.get(b"P")
+                    .ok()
+                    .and_then(|p| p.as_reference().ok())
+                    .and_then(|p| pages.get(&p).copied())
+            });
+            let on_states = d
+                .get(b"AP")
+                .ok()
+                .and_then(deref)
+                .and_then(|ap| ap.as_dict().ok()?.get(b"N").ok().and_then(deref))
+                .and_then(|n| n.as_dict().ok().cloned())
+                .map(|n| {
+                    n.iter()
+                        .map(|(k, _)| String::from_utf8_lossy(k).into_owned())
+                        .filter(|k| k != "Off")
+                        .collect()
+                })
+                .unwrap_or_default();
+            FormWidget {
+                id,
+                page,
+                on_states,
+            }
+        };
+        let widgets: Vec<FormWidget> = if kids.is_empty() {
+            let own = dict.get(b"Subtype").ok().and_then(|s| s.as_name().ok()) == Some(b"Widget");
+            own.then(|| widget(&field, &dict)).into_iter().collect()
+        } else {
+            kids.iter()
+                .filter_map(|k| dict_of(k).map(|d| widget(k, &d)))
+                .collect()
+        };
+        // ISO 32000 table 226: bit 16 radio, bit 17 push button.
+        let kind = match ft.as_deref() {
+            Some(b"Tx") => FieldKind::Text,
+            Some(b"Btn") if ff & (1 << 15 | 1 << 16) == 0 => FieldKind::CheckBox,
+            _ => FieldKind::Other,
+        };
+        out.insert(full, FormField { kind, widgets });
     }
-    names
+    out
+}
+
+/// The full names (`parent.child`) of the sheet form's fields that hold a value: the
+/// names a field map may use, the keys of `form_fields`.
+pub fn form_field_names(form: &[u8]) -> std::collections::BTreeSet<String> {
+    form_fields(form).into_keys().collect()
 }
 
 fn check_sha_list(
@@ -966,6 +1074,18 @@ pub enum LinkError {
     FormNoSuchField { field: String },
     /// A field map entry naming an engine row, a track or a kind the pack does not have.
     FormNoSuchTarget { field: String, target: String },
+    /// A `widgets` entry or a group box naming a widget index the form field does not have.
+    FormNoSuchWidget {
+        field: String,
+        name: String,
+        widget: u64,
+        widgets: usize,
+    },
+    /// A `widgets` entry on a field that is not text; a group box that is not a check box, or a
+    /// check box widget with no single on state in its appearance.
+    FormFieldKind { field: String, reason: String },
+    /// One widget filled by two entries of the map; `first` is the entry that fills it first.
+    FormWidgetTwice { field: String, first: String },
     /// A whole string that is a web address: the app would follow it.
     Url {
         member: String,
@@ -1083,6 +1203,23 @@ impl std::fmt::Display for LinkError {
             Self::FormNoSuchTarget { field, target } => write!(
                 f,
                 "{FORM_MAP}::{field}: the pack has no {target}. Fix: name an engine row (an ability, a derived value, <track>.current or .max, <container>.slots or .used), a track or a kind with records."
+            ),
+            Self::FormNoSuchWidget {
+                field,
+                name,
+                widget,
+                widgets,
+            } => write!(
+                f,
+                "{FORM_MAP}::{field}: the form field {name} has {widgets} widget(s), so no widget {widget}. Fix: name a widget by its place in the field's /Kids, from 0 (a field that is its own widget has widget 0 only)."
+            ),
+            Self::FormFieldKind { field, reason } => write!(
+                f,
+                "{FORM_MAP}::{field}: {reason}. Fix: a widgets entry names a text field; a group box names a check box whose widget has one on state in its appearance (/AP /N)."
+            ),
+            Self::FormWidgetTwice { field, first } => write!(
+                f,
+                "{FORM_MAP}::{field}: this widget is already filled by {first}. Fix: fill each widget once: remove one of the two entries."
             ),
             Self::Url {
                 member,
@@ -1908,51 +2045,159 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
                         message: e.to_string(),
                     });
                 }
-                let form_fields = pack
+                let form = pack
                     .members
                     .get(FORM)
-                    .map(|f| form_field_names(f))
+                    .map(|f| form_fields(f))
                     .unwrap_or_default();
                 let rows = index.row_ids();
+                // Each widget a map entry fills, (field, index), to the first entry that fills it.
+                let mut filled = BTreeMap::new();
                 let entries = form_map.get("fields").and_then(|f| f.as_object());
                 for (name, target) in entries.into_iter().flatten() {
-                    let at = |rest: &[&str]| {
-                        let mut segs = vec!["fields".to_string(), name.clone()];
-                        segs.extend(rest.iter().map(|s| s.to_string()));
-                        pointer_text(&segs)
-                    };
-                    if !form_fields.contains(name) {
-                        errors.push(LinkError::FormNoSuchField { field: at(&[]) });
-                    }
-                    let mut missing = |field: String, target: String| {
-                        errors.push(LinkError::FormNoSuchTarget { field, target })
-                    };
-                    if let Some(row) = target.get("row").and_then(|r| r.as_str())
-                        && !rows.contains(row)
-                        && !is_url(row)
-                        && !is_file_path(row)
-                    {
-                        missing(at(&["row"]), format!("row {row}"));
-                    }
-                    if let Some(track) = target.get("track").and_then(|t| str_of(t, "name"))
-                        && !index.records.contains_key(&("track", track))
-                    {
-                        missing(at(&["track"]), format!("track {track}"));
-                    }
-                    let kinds = target.get("kinds").and_then(|k| k.as_array());
-                    for (i, kind) in kinds.into_iter().flatten().enumerate() {
-                        if let Some(kind) = kind.as_str()
-                            && !index.kinds.contains_key(kind)
-                        {
-                            missing(at(&["kinds", &i.to_string()]), format!("kind {kind}"));
+                    let segs = ["fields", name.as_str()];
+                    match form.get(name) {
+                        None => errors.push(LinkError::FormNoSuchField {
+                            field: pointer_text(&segs.map(String::from)),
+                        }),
+                        Some(field) => {
+                            let all = (0..field.widgets.len()).map(|w| (name.clone(), w));
+                            claim(&mut filled, all, &pointer_text(&segs.map(String::from)));
                         }
+                    }
+                    form_targets(&index, &rows, target, &segs, &mut errors);
+                }
+                let list = |key: &str| {
+                    form_map
+                        .get(key)
+                        .and_then(|l| l.as_array())
+                        .into_iter()
+                        .flatten()
+                        .enumerate()
+                };
+                for (i, entry) in list("widgets") {
+                    let at = format!("widgets/{i}");
+                    // A shape the schema refuses (no field, no index) is FormMap only.
+                    let (Some(name), Some(w)) = (
+                        entry.get("field").and_then(|f| f.as_str()),
+                        entry.get("widget").and_then(|w| w.as_u64()),
+                    ) else {
+                        continue;
+                    };
+                    match form.get(name) {
+                        None => errors.push(LinkError::FormNoSuchField {
+                            field: format!("{at}/field"),
+                        }),
+                        Some(field) if field.kind != FieldKind::Text => {
+                            errors.push(LinkError::FormFieldKind {
+                                field: at.clone(),
+                                reason: format!(
+                                    "the form field {name} is {}, and a widgets entry fills a text field",
+                                    kind_words(field.kind)
+                                ),
+                            })
+                        }
+                        Some(field) if w >= field.widgets.len() as u64 => {
+                            errors.push(LinkError::FormNoSuchWidget {
+                                field: format!("{at}/widget"),
+                                name: name.to_string(),
+                                widget: w,
+                                widgets: field.widgets.len(),
+                            })
+                        }
+                        Some(_) => {
+                            let one = [(name.to_string(), w as usize)];
+                            if let Some(first) = claim(&mut filled, one, &at) {
+                                errors.push(LinkError::FormWidgetTwice { field: at.clone(), first });
+                            }
+                        }
+                    }
+                    if let Some(fill) = entry.get("fill") {
+                        form_targets(
+                            &index,
+                            &rows,
+                            fill,
+                            &["widgets", &i.to_string(), "fill"],
+                            &mut errors,
+                        );
+                    }
+                }
+                for (g, group) in list("groups") {
+                    let boxes = group.get("boxes").and_then(|b| b.as_array());
+                    for (b, bx) in boxes.into_iter().flatten().enumerate() {
+                        let at = format!("groups/{g}/boxes/{b}");
+                        let Some(name) = bx.get("field").and_then(|f| f.as_str()) else {
+                            continue;
+                        };
+                        let widget = bx.get("widget").and_then(|w| w.as_u64());
+                        let Some(field) = form.get(name) else {
+                            errors.push(LinkError::FormNoSuchField {
+                                field: format!("{at}/field"),
+                            });
+                            continue;
+                        };
+                        let kind = |reason: String| LinkError::FormFieldKind {
+                            field: at.clone(),
+                            reason,
+                        };
+                        if field.kind != FieldKind::CheckBox {
+                            errors.push(kind(format!(
+                                "the form field {name} is {}, and a group box is a check box",
+                                kind_words(field.kind)
+                            )));
+                            continue;
+                        }
+                        let covered: Vec<usize> = match widget {
+                            Some(w) if w >= field.widgets.len() as u64 => {
+                                errors.push(LinkError::FormNoSuchWidget {
+                                    field: format!("{at}/widget"),
+                                    name: name.to_string(),
+                                    widget: w,
+                                    widgets: field.widgets.len(),
+                                });
+                                continue;
+                            }
+                            Some(w) => vec![w as usize],
+                            None => (0..field.widgets.len()).collect(),
+                        };
+                        if covered.is_empty()
+                            || covered
+                                .iter()
+                                .any(|&w| field.widgets[w].on_states.len() != 1)
+                        {
+                            errors.push(kind(format!(
+                                "the check box {name} has a widget with no single on state in its appearance, so it cannot be set on"
+                            )));
+                            continue;
+                        }
+                        let these = covered.into_iter().map(|w| (name.to_string(), w));
+                        if let Some(first) = claim(&mut filled, these, &at) {
+                            errors.push(LinkError::FormWidgetTwice {
+                                field: at.clone(),
+                                first,
+                            });
+                        }
+                    }
+                    if let Some(fill) = group.get("fill") {
+                        form_targets(
+                            &index,
+                            &rows,
+                            fill,
+                            &["groups", &g.to_string(), "fill"],
+                            &mut errors,
+                        );
                     }
                 }
                 let mut all = Vec::new();
                 nodes(&form_map, &mut Vec::new(), &mut all);
                 for (segs, value) in &all {
                     // A track target that names nothing is FormNoSuchTarget above, not a second error.
-                    if matches!(segs.as_slice(), [f, _, t] if f == "fields" && t == "track") {
+                    let fill_track = match segs.as_slice() {
+                        [f, _, t] => f == "fields" && t == "track",
+                        [_, _, fill, t] => fill == "fill" && t == "track",
+                        _ => false,
+                    };
+                    if fill_track {
                         continue;
                     }
                     check_node(
@@ -1996,6 +2241,65 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
 
 /// The checks every node gets wherever it stands: a pointer resolves, a `{kind}`
 /// set names a kind with records, a string is neither a web address nor a file path.
+/// Marks each widget of `widgets` filled by the map entry `at`, unless one is filled already:
+/// then nothing is marked and the entry that filled it first is returned.
+fn claim(
+    filled: &mut BTreeMap<(String, usize), String>,
+    widgets: impl IntoIterator<Item = (String, usize)>,
+    at: &str,
+) -> Option<String> {
+    let widgets: Vec<_> = widgets.into_iter().collect();
+    if let Some(first) = widgets.iter().find_map(|w| filled.get(w)) {
+        return Some(first.clone());
+    }
+    filled.extend(widgets.into_iter().map(|w| (w, at.to_string())));
+    None
+}
+
+fn kind_words(kind: FieldKind) -> &'static str {
+    match kind {
+        FieldKind::Text => "a text field",
+        FieldKind::CheckBox => "a check box",
+        FieldKind::Other => "neither a text field nor a check box",
+    }
+}
+
+/// The targets of one field map fill (`row`, `track`, `kinds`, at `segs`) are in the pack.
+fn form_targets(
+    index: &Index,
+    rows: &std::collections::BTreeSet<String>,
+    target: &serde_json::Value,
+    segs: &[&str],
+    errors: &mut Vec<LinkError>,
+) {
+    let at = |rest: &[&str]| {
+        let all: Vec<String> = segs.iter().chain(rest).map(|s| s.to_string()).collect();
+        pointer_text(&all)
+    };
+    let mut missing =
+        |field: String, target: String| errors.push(LinkError::FormNoSuchTarget { field, target });
+    if let Some(row) = target.get("row").and_then(|r| r.as_str())
+        && !rows.contains(row)
+        && !is_url(row)
+        && !is_file_path(row)
+    {
+        missing(at(&["row"]), format!("row {row}"));
+    }
+    if let Some(track) = target.get("track").and_then(|t| str_of(t, "name"))
+        && !index.records.contains_key(&("track", track))
+    {
+        missing(at(&["track"]), format!("track {track}"));
+    }
+    let kinds = target.get("kinds").and_then(|k| k.as_array());
+    for (i, kind) in kinds.into_iter().flatten().enumerate() {
+        if let Some(kind) = kind.as_str()
+            && !index.kinds.contains_key(kind)
+        {
+            missing(at(&["kinds", &i.to_string()]), format!("kind {kind}"));
+        }
+    }
+}
+
 fn check_node(
     index: &Index,
     member: &str,

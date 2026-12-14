@@ -9,7 +9,9 @@ mod common;
 
 use std::collections::BTreeMap;
 
-use codex_pack::{FORM, FORM_MAP, LAYOUT, LinkError, MANIFEST, Pack, check_links};
+use codex_pack::{
+    FORM, FORM_MAP, FieldKind, LAYOUT, LinkError, MANIFEST, Pack, check_links, form_fields,
+};
 use serde_json::{Value, json};
 
 /// A pack whose every link resolves: each test breaks one.
@@ -571,4 +573,319 @@ fn links_a_map_naming_a_row_track_or_kind_the_pack_does_not_have_is_refused_form
             "{row}: {got:?}"
         );
     }
+}
+
+/// The good pack carrying the widget form (`common::widget_form`) and the map `map`.
+fn widget_pack(map: Value) -> Pack {
+    let mut files = good();
+    files.insert(FORM_MAP, map);
+    let mut p = pack(&files);
+    p.members.insert(FORM.into(), common::widget_form());
+    p
+}
+
+fn widget_errors(map: Value) -> Vec<LinkError> {
+    check_links(&widget_pack(map)).expect_err("a planted form map error")
+}
+
+/// A map using all three shapes on the widget form; every test breaks one entry of it.
+fn all_shapes() -> Value {
+    json!({
+        "fields": { "Box 1": { "row": "Grit" } },
+        "widgets": [
+            { "field": "Notes", "widget": 0, "fill": { "row": "Wits" } },
+            { "field": "Notes", "widget": 2, "fill": { "track": { "kind": "track", "name": "Oil" } } }
+        ],
+        "groups": [
+            { "boxes": [ { "field": "Tick 1" }, { "field": "Tick 2" }, { "field": "Pair", "widget": 0 } ],
+              "fill": { "track": { "kind": "track", "name": "Oil" } } },
+            { "boxes": [ { "field": "Tick 3" } ], "fill": { "row": "Oil.max" } }
+        ]
+    })
+}
+
+/// The one error of `got`, its line starting `form/fields.json::<at>: ` and naming a fix.
+fn one_at(got: &[LinkError], at: &str) {
+    assert_eq!(got.len(), 1, "{got:?}");
+    let line = got[0].to_string();
+    assert!(line.starts_with(&format!("{FORM_MAP}::{at}: ")), "{line}");
+    assert!(line.contains(". Fix: "), "{line}");
+}
+
+#[test]
+fn links_a_map_with_all_three_shapes_passes_and_form_fields_indexes_widgets_in_kids_order() {
+    assert_eq!(check_links(&widget_pack(all_shapes())), Ok(()));
+    // Either list alone is a map; `fields` is optional.
+    for only in ["widgets", "groups"] {
+        let mut map = json!({});
+        map[only] = all_shapes()[only].clone();
+        assert_eq!(check_links(&widget_pack(map)), Ok(()), "{only}");
+    }
+    let fields = form_fields(&common::widget_form());
+    let notes = &fields["Notes"];
+    assert_eq!(notes.kind, FieldKind::Text);
+    let pages: Vec<Option<u32>> = notes.widgets.iter().map(|w| w.page).collect();
+    assert_eq!(
+        pages,
+        [Some(1), Some(2), Some(2)],
+        "widgets 0, 1, 2 on the pages placed"
+    );
+    assert!(notes.widgets.iter().all(|w| w.id.is_some()));
+    let pair = &fields["Pair"];
+    assert_eq!(pair.kind, FieldKind::CheckBox);
+    let on: Vec<&[String]> = pair
+        .widgets
+        .iter()
+        .map(|w| w.on_states.as_slice())
+        .collect();
+    assert_eq!(on, [&["Left".to_string()][..], &["Right".to_string()][..]]);
+    assert_eq!(
+        fields["Tick 1"].widgets.len(),
+        1,
+        "a field that is its own widget has index 0 only"
+    );
+    assert_eq!(fields["Tick 1"].widgets[0].on_states, ["Yes"]);
+    assert!(fields["Blank"].widgets[0].on_states.is_empty());
+    assert_eq!(fields["Sheet.Name"].kind, FieldKind::Text);
+    // `form_field_names` is built from it: the same names.
+    let names: Vec<&String> = fields.keys().collect();
+    let by_name = codex_pack::form_field_names(&common::widget_form());
+    assert_eq!(names, by_name.iter().collect::<Vec<_>>());
+}
+
+#[test]
+fn links_a_widget_entry_naming_no_field_is_refused_form_no_such_field() {
+    let mut map = all_shapes();
+    map["widgets"][1]["field"] = json!("Notes 2");
+    let got = widget_errors(map);
+    assert!(
+        matches!(&got[..], [LinkError::FormNoSuchField { field }] if field == "widgets/1/field"),
+        "{got:?}"
+    );
+    one_at(&got, "widgets/1/field");
+    // No form: every entry names a field of nothing.
+    let mut p = widget_pack(json!({ "widgets": all_shapes()["widgets"].clone() }));
+    p.members.remove(FORM);
+    let got = check_links(&p).expect_err("a map without its form");
+    assert_eq!(got.len(), 2, "{got:?}");
+    assert!(
+        got.iter()
+            .all(|e| matches!(e, LinkError::FormNoSuchField { .. })),
+        "{got:?}"
+    );
+}
+
+#[test]
+fn links_a_widget_entry_past_the_fields_widgets_is_refused_form_no_such_widget() {
+    let mut map = all_shapes();
+    map["widgets"][1]["widget"] = json!(3);
+    let got = widget_errors(map);
+    assert!(
+        matches!(&got[..], [LinkError::FormNoSuchWidget { field, name, widget: 3, widgets: 3 }]
+            if field == "widgets/1/widget" && name == "Notes"),
+        "{got:?}"
+    );
+    one_at(&got, "widgets/1/widget");
+    // A field that is its own widget has widget 0 only.
+    let mut map = all_shapes();
+    map["widgets"][0] = json!({ "field": "Box 2", "widget": 1, "fill": { "row": "Wits" } });
+    let got = widget_errors(map);
+    assert!(
+        matches!(&got[..], [LinkError::FormNoSuchWidget { widgets: 1, .. }]),
+        "{got:?}"
+    );
+}
+
+#[test]
+fn links_a_widget_entry_on_a_check_box_is_refused_form_field_kind() {
+    for (field, widget) in [("Tick 4", 0), ("Pair", 1)] {
+        let mut map = all_shapes();
+        map["widgets"][0] = json!({ "field": field, "widget": widget, "fill": { "row": "Wits" } });
+        let got = widget_errors(map);
+        assert!(
+            matches!(&got[..], [LinkError::FormFieldKind { field, .. }] if field == "widgets/0"),
+            "{got:?}"
+        );
+        one_at(&got, "widgets/0");
+        assert!(
+            got[0].to_string().contains(field),
+            "the line names the form field: {}",
+            got[0]
+        );
+    }
+}
+
+#[test]
+fn links_a_widget_entry_naming_no_row_is_refused_form_no_such_target() {
+    let mut map = all_shapes();
+    map["widgets"][0]["fill"] = json!({ "row": "Grat" });
+    map["widgets"][1]["fill"] = json!({ "track": { "kind": "track", "name": "Ink" } });
+    let got = widget_errors(map);
+    let targets: Vec<(&str, &str)> = got
+        .iter()
+        .filter_map(|e| match e {
+            LinkError::FormNoSuchTarget { field, target } => {
+                Some((field.as_str(), target.as_str()))
+            }
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        targets,
+        [
+            ("widgets/0/fill/row", "row Grat"),
+            ("widgets/1/fill/track", "track Ink")
+        ]
+    );
+    assert_eq!(got.len(), 2, "one error per bad target: {got:?}");
+    let mut map = all_shapes();
+    map["widgets"][0]["fill"] = json!({ "kinds": ["item", "spell"] });
+    let got = widget_errors(map);
+    assert!(
+        matches!(&got[..], [LinkError::FormNoSuchTarget { field, .. }] if field == "widgets/0/fill/kinds/1"),
+        "{got:?}"
+    );
+}
+
+#[test]
+fn links_a_group_box_naming_no_field_is_refused_form_no_such_field() {
+    let mut map = all_shapes();
+    map["groups"][0]["boxes"][1]["field"] = json!("Tick 9");
+    let got = widget_errors(map);
+    assert!(
+        matches!(&got[..], [LinkError::FormNoSuchField { field }] if field == "groups/0/boxes/1/field"),
+        "{got:?}"
+    );
+    one_at(&got, "groups/0/boxes/1/field");
+}
+
+#[test]
+fn links_a_group_box_past_the_fields_widgets_is_refused_form_no_such_widget() {
+    for (field, widget, widgets) in [("Pair", 2, 2), ("Tick 2", 1, 1)] {
+        let mut map = all_shapes();
+        map["groups"][0]["boxes"][2] = json!({ "field": field, "widget": widget });
+        let got = widget_errors(map);
+        assert!(
+            matches!(&got[..], [LinkError::FormNoSuchWidget { field: at, name, widgets: n, .. }]
+                if at == "groups/0/boxes/2/widget" && name == field && *n == widgets),
+            "{got:?}"
+        );
+        one_at(&got, "groups/0/boxes/2/widget");
+    }
+}
+
+#[test]
+fn links_a_group_box_on_a_text_field_or_a_box_with_no_on_state_is_refused_form_field_kind() {
+    for bad in [
+        json!({ "field": "Box 3" }),
+        json!({ "field": "Notes", "widget": 1 }),
+        json!({ "field": "Sheet.Name" }),
+        json!({ "field": "Blank" }),
+    ] {
+        let mut map = all_shapes();
+        map["groups"][1]["boxes"][0] = bad.clone();
+        let got = widget_errors(map);
+        assert!(
+            matches!(&got[..], [LinkError::FormFieldKind { field, .. }] if field == "groups/1/boxes/0"),
+            "{bad}: {got:?}"
+        );
+        one_at(&got, "groups/1/boxes/0");
+    }
+}
+
+#[test]
+fn links_a_group_filled_from_no_row_or_track_is_refused_form_no_such_target() {
+    let mut map = all_shapes();
+    map["groups"][0]["fill"] = json!({ "track": { "kind": "track", "name": "Ink" } });
+    map["groups"][1]["fill"] = json!({ "row": "Oil" });
+    let got = widget_errors(map);
+    let targets: Vec<(&str, &str)> = got
+        .iter()
+        .filter_map(|e| match e {
+            LinkError::FormNoSuchTarget { field, target } => {
+                Some((field.as_str(), target.as_str()))
+            }
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        targets,
+        [
+            ("groups/0/fill/track", "track Ink"),
+            ("groups/1/fill/row", "row Oil")
+        ]
+    );
+    assert_eq!(
+        got.len(),
+        2,
+        "one error per bad target, not a second NoSuchRecord: {got:?}"
+    );
+}
+
+#[test]
+fn links_a_group_filled_from_kinds_or_with_no_box_is_refused_form_map() {
+    let form_map_at = |map: Value, at: &str| {
+        let got = widget_errors(map);
+        assert!(
+            !got.is_empty()
+                && got
+                    .iter()
+                    .all(|e| matches!(e, LinkError::FormMap { field, .. } if field == at)),
+            "{at}: {got:?}"
+        );
+    };
+    let mut map = all_shapes();
+    map["groups"][0]["fill"] = json!({ "kinds": ["item"] });
+    form_map_at(map, "groups/0/fill");
+    let mut map = all_shapes();
+    map["groups"][1]["boxes"] = json!([]);
+    form_map_at(map, "groups/1/boxes");
+    // A widgets entry without its widget index, and a map with none of the three shapes.
+    let mut map = all_shapes();
+    map["widgets"][0].as_object_mut().unwrap().remove("widget");
+    form_map_at(map, "widgets/0");
+    form_map_at(json!({}), "");
+}
+
+#[test]
+fn links_one_widget_filled_by_two_entries_is_refused_form_widget_twice() {
+    let twice = |plant: &dyn Fn(&mut Value), at: &str, first: &str| {
+        let mut map = all_shapes();
+        plant(&mut map);
+        let got = widget_errors(map);
+        assert!(
+            matches!(&got[..], [LinkError::FormWidgetTwice { field, first: f }] if field == at && f == first),
+            "{at}: {got:?}"
+        );
+        one_at(&got, at);
+    };
+    // A `fields` entry and a `widgets` entry on one field.
+    twice(
+        &|m| m["widgets"][0] = json!({ "field": "Box 1", "widget": 0, "fill": { "row": "Wits" } }),
+        "widgets/0",
+        "fields/Box 1",
+    );
+    // Two `widgets` entries on one widget.
+    twice(
+        &|m| m["widgets"][1]["widget"] = json!(0),
+        "widgets/1",
+        "widgets/0",
+    );
+    // One box in two groups, and twice in one group.
+    twice(
+        &|m| m["groups"][1]["boxes"][0] = json!({ "field": "Tick 1" }),
+        "groups/1/boxes/0",
+        "groups/0/boxes/0",
+    );
+    twice(
+        &|m| m["groups"][0]["boxes"][1] = json!({ "field": "Tick 1" }),
+        "groups/0/boxes/1",
+        "groups/0/boxes/0",
+    );
+    // A whole-field box ref and a widget ref of that field.
+    twice(
+        &|m| m["groups"][1]["boxes"][0] = json!({ "field": "Pair" }),
+        "groups/1/boxes/0",
+        "groups/0/boxes/2",
+    );
 }

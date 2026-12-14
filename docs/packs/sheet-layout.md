@@ -72,7 +72,10 @@ Added in rules 1.1. A pack may hold **one** PDF form, its printed sheet, at the 
 and a **field map** at `form/fields.json`. A PDF at any other path is refused as a second form (`ReadError::ExtraForm`,
 [safety.md](safety.md)), so a pack never holds two. The map's schema is `schema/form.schema.json`.
 
-The map names form fields, each by its name in the form, and says what fills each with **exactly one** of:
+The map holds at least one of three shapes: `fields`, `widgets` and `groups`.
+
+**`fields`** names form fields, each by its full name in the form, and says what fills each (every widget of the
+field) with **exactly one** of:
 
 | Field | Fills the form field with |
 |---|---|
@@ -83,6 +86,36 @@ The map names form fields, each by its name in the form, and says what fills eac
 The map is data, never code: like a layout, it computes nothing; every value it fills is an engine row or a track
 the engine worked out. A form field the map does not name stays empty for the player to write in. A field mapped to
 two things, or to none, is refused at that field (`LinkError::FormMap`).
+
+**A widget and its index.** A form field shows on the page through its widgets; one field name may sit on several
+boxes, and a value set by name shows in every one. A widget is named by the field's full name and its **index**: its
+place among the field's widgets in the field's `/Kids` array, from 0. A field that is its own widget has one widget,
+index 0. The checker and the print read the index from one definition (`codex_pack::form_fields`), so they never
+count differently.
+
+**`widgets`** is a list of entries, each filling **one widget** of a text field: `field` (the full name), `widget`
+(the index) and `fill` (one `row`, `track` or `kinds`, as above). It sets that widget's appearance only, not the
+field's value, so the field's other widgets stay as they are.
+
+**`groups`** is a list of check box groups, each with `boxes` (one or more, left to right) and `fill` (a `row` or a
+`track`, never `kinds`). Box *i*, counting from 1, is on when *i* is at most the number: the row's value, or the
+track's current (to fill to a track's maximum, name the row `<track>.max`). A single box is a group of one: on when
+the number is 1 or more. A box names a check box `field` and, optionally, one `widget` of it: with `widget`, that
+widget's state only; without it, the whole field and every widget. A printed box made of two widgets with two names
+is two check box fields: the map names the one it sets, and the other keeps the form's own state.
+
+**The checker refuses**, each at `form/fields.json::<path>` (`widgets/0`, `groups/1/boxes/2`) with a fix:
+
+| Refusal | When |
+|---|---|
+| `LinkError::FormNoSuchField` | an entry or box names a field the form does not have; any entry when the pack has no form |
+| `LinkError::FormNoSuchWidget` | a widget index the field does not have |
+| `LinkError::FormFieldKind` | a `widgets` entry on a field that is not text; a box that is not a check box, or a check box widget with no single on state in its appearance |
+| `LinkError::FormWidgetTwice` | one widget filled by two entries: a `fields` entry and a `widgets` entry on one field, two `widgets` entries on one widget, one box in two groups or twice in one, a whole-field box and a box naming one of its widgets |
+| `LinkError::FormNoSuchTarget` | a fill naming a row, track or kind the pack does not have |
+| `LinkError::FormMap` | a break of the schema: a group filled from `kinds`, a group with no box, a `widgets` entry with no `widget`, a map with none of the three shapes |
+
+A `fields` entry naming a check box passes the checker, as it always has; the print stops on it (below).
 
 The checker reads the form as data and refuses the whole pack, naming the form and the fix, if the form can do
 anything ([safety.md](safety.md)): a script or an XFA form (`ReadError::FormScript`), a link or another action that
@@ -104,7 +137,15 @@ Invented, and checked by the test:
     "Box 1": { "row": "Grit" },
     "Box 2": { "track": { "kind": "track", "name": "Oil" } },
     "Box 3": { "kinds": ["item"] }
-  }
+  },
+  "widgets": [
+    { "field": "Notes", "widget": 2, "fill": { "row": "Wits" } }
+  ],
+  "groups": [
+    { "boxes": [ { "field": "Tick 1" }, { "field": "Tick 2" }, { "field": "Pair", "widget": 0 } ],
+      "fill": { "track": { "kind": "track", "name": "Oil" } } },
+    { "boxes": [ { "field": "Tick 3" } ], "fill": { "row": "Oil.max" } }
+  ]
 }
 ```
 
@@ -112,8 +153,10 @@ Invented, and checked by the test:
 Each mapped field gets its value (the field's `V`) and an appearance drawn in the standard Helvetica font, so every
 viewer and printer shows the same text: a `row` is the row's value (`not computed` when the engine gave none), a
 `track` is `current / max`, a `kinds` entry is the names of the records the character picked, one line each in a
-multi-line field and joined by `, ` in a one-line field. The print computes nothing. Only text fields are filled: a
-map entry naming a check box, a choice or a signature field stops the print with that field's name. The form's own
+multi-line field and joined by `, ` in a one-line field. The print computes nothing. It fills the `fields` entries;
+it does not yet fill `widgets` and `groups`, which the checker already holds to the rules above. Only text fields are
+filled by name: a `fields` entry naming a check box, a choice or a signature field stops the print with that field's
+name. The form's own
 page size is kept; the Paper choice does not apply to a form. A character outside the font's Western set prints as
 `?` in the appearance; the field's value keeps it.
 
@@ -174,4 +217,6 @@ Invented, and checked by the test:
 - a sheet form that holds a script, a link out of the file, an embedded file or a launch or open action, or that is
   not a PDF a reader opens;
 - a field map that does not follow `schema/form.schema.json`, at the field that breaks it;
-- a field map entry naming a field the form does not have, or a row, track or kind the pack does not have.
+- a field map entry naming a field the form does not have, or a row, track or kind the pack does not have;
+- a `widgets` entry or group box naming a widget the field does not have, a field of the wrong kind, or a widget
+  another entry fills.

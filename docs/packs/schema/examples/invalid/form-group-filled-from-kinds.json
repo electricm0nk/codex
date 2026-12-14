@@ -1,0 +1,13 @@
+{
+  "schema": "form.schema.json",
+  "fails_because": {
+    "keyword": "oneOf",
+    "at": "/groups/0/fill",
+    "reason": "a check box group fills to a number, an engine row or a track, never a list of kinds"
+  },
+  "instance": {
+    "groups": [
+      { "boxes": [ { "field": "Tick 1" } ], "fill": { "kinds": ["item"] } }
+    ]
+  }
+}

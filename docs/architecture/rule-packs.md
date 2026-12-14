@@ -61,8 +61,9 @@ of this repo (`crates/codex-pack/Cargo.toml`). The desktop links it by path (`ap
     the manifest's `kinds` counts must match; all records together stay under `MAX_RECORDS` (20,000).
   - `check_links`: every `{kind, name}` pointer resolves, every `{kind}` set names a kind with records, every name
     a formula reads exists, effect targets, build-step choices, an item's slot, the sheet form's field map (its
-    schema, pointers, that each field it names is a field of the form by its full name, from `form_field_names`,
-    and that each row, track and kind it names is in the pack) and the layout (its schema, pointers, image and kinds) resolve, and no string is a web
+    schema, pointers, that each field it names is a field of the form by its full name, from `form_fields`, the
+    one definition of a widget's index, that each `widgets` entry names a text field's widget and each group box a
+    check box with one on state, that no widget is filled twice, and that each row, track and kind it names is in the pack) and the layout (its schema, pointers, image and kinds) resolve, and no string is a web
     address or a file path. `parse_formula` recognises the
     grammar of `docs/packs/formulas.md` and computes nothing.
 - **The schemas are embedded at build time.** `crates/codex-pack/build.rs` writes every `*.schema.json` under

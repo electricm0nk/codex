@@ -4,8 +4,10 @@ It checks: the doc's table of sheet pieces and the schema's list of pieces are t
 the print grid's 12 columns (GRID_COLUMNS in the desktop print model); the doc's example layout passes; a layout
 naming a piece the rules do not have is refused at that piece; a piece placed past the grid's last column is refused
 at its span; a layout cannot set the foot line (the app prints it from the manifest); the doc's sheet form section
-names the checker's form and field-map member paths and its example field map passes form.schema.json; and a field
-map entry that maps a field to two things is refused at that field.
+names the checker's form and field-map member paths and its example field map passes form.schema.json and uses
+the fields, widgets and groups shapes; the section names every form-map refusal of the checker; a field map entry
+that maps a field to two things is refused at that field; and a group filled from kinds or with no box, a widgets
+entry with no index and an empty map break the schema.
 """
 import json, re, sys, unittest
 from pathlib import Path
@@ -114,6 +116,28 @@ class PackSheetLayout(unittest.TestCase):
         self.assertEqual(self.form_errors(form_map), [])
         targets = {k for entry in form_map["fields"].values() for k in entry}
         self.assertEqual(targets, {"row", "track", "kinds"})
+        self.assertTrue(form_map.get("widgets"), "the example fills one widget")
+        self.assertTrue(form_map.get("groups"), "the example fills a check box group")
+        self.assertTrue(any("widget" in b for g in form_map["groups"] for b in g["boxes"]),
+                        "a group box names one widget")
+
+    def test_the_doc_sheet_form_section_names_every_form_map_refusal_of_the_checker(self):
+        section = doc_section("The sheet form")
+        found = set(re.findall(r"^    (Form(?:Map|NoSuch\w+|FieldKind|WidgetTwice))\b", CHECKER.read_text(), re.M))
+        self.assertEqual(found, {"FormMap", "FormNoSuchField", "FormNoSuchTarget", "FormNoSuchWidget",
+                                 "FormFieldKind", "FormWidgetTwice"})
+        for kind in found:
+            self.assertIn(f"`LinkError::{kind}`", section, f"'The sheet form' does not name LinkError::{kind}")
+
+    def test_a_group_filled_from_kinds_or_with_no_box_breaks_the_schema_at_that_group(self):
+        group = {"boxes": [{"field": "Tick 1"}], "fill": {"row": "Grit"}}
+        self.assertEqual(self.form_errors({"groups": [group]}), [])
+        self.assertEqual(self.form_errors({"groups": [dict(group, fill={"kinds": ["item"]})]}),
+                         [("/groups/0/fill", "oneOf")])
+        self.assertEqual(self.form_errors({"groups": [dict(group, boxes=[])]}), [("/groups/0/boxes", "minItems")])
+        self.assertEqual(self.form_errors({"widgets": [{"field": "Notes", "fill": {"row": "Grit"}}]}),
+                         [("/widgets/0", "required")])
+        self.assertEqual(self.form_errors({}), [("", "minProperties")])
 
     def test_a_field_mapped_to_two_targets_is_refused_at_that_field(self):
         form_map = {"fields": {"Box 1": {"row": "Grit", "kinds": ["item"]}}}
