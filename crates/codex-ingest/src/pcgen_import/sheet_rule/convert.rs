@@ -742,7 +742,8 @@ fn known_spell_lines(ctx: &mut RecordCtx, closure: &Closure, class: &str, label:
             ctx.pi_term_hits.push("spell known".into());
             continue;
         }
-        let records: Vec<RecordRef> = ctx.index.records.iter().filter(|r| r.kind == "spell" && r.name.eq_ignore_ascii_case(spell)).cloned().collect();
+        // A psionic class names powers (`up_powers.lst`, `CLASSES:Psion=0`) the way a caster names spells.
+        let records: Vec<RecordRef> = ctx.index.records.iter().filter(|r| matches!(r.kind.as_str(), "spell" | "power") && r.name.eq_ignore_ascii_case(spell)).cloned().collect();
         let level = records
             .iter()
             .flat_map(|r| spell_classes(ctx.tree, r))
@@ -4492,6 +4493,22 @@ mod token_lowering_tests {
         );
         let whole = convert(&empty_tree(), &index, "book:class:hunter", vec![row(&[("CLASS", "Hunter"), ("KNOWNSPELLS", "LEVEL=0|LEVEL=1")], ClosureRowKind::Base, None)]);
         assert!(!whole.rules.iter().any(|r| r.id.contains("#known_spell_")), "a whole-list KNOWNSPELLS adds no line");
+    }
+
+    /// The psion's `KNOWNSPELLS:Detect Psionics` names a power (`up_powers.lst`, `CLASSES:Psion=0`),
+    /// not a spell: it resolves against the power records too and is one more level-0 power known.
+    #[test]
+    fn a_class_that_knows_a_named_power_knows_one_more_of_its_level() {
+        let mut detect = of_kind(record("book:power:detect", "Detect Psionics", "", ""), "power");
+        detect.shipped_tokens = Some(vec![("CLASSES".into(), "Psion=0".into())]);
+        let index = index_of(vec![of_kind(record("book:class:psion", "Psion", "", ""), "class"), detect]);
+        let rows = vec![
+            row(&[("CLASS", "Psion"), ("KNOWNSPELLS", "Detect Psionics")], ClosureRowKind::Base, None),
+            row(&[("KNOWN", "1,2")], ClosureRowKind::LevelLine, Some(1)),
+        ];
+        let c = convert(&empty_tree(), &index, "book:class:psion", rows);
+        let known: Vec<&BonusTarget> = c.rules.iter().filter(|r| r.id.contains("#known_spell_")).filter_map(|r| r.target.as_ref()).collect();
+        assert_eq!(known, [&BonusTarget::SpellsKnown { class: "psion".into(), level: 0 }], "{:?}", c.rules.iter().map(|r| &r.id).collect::<Vec<_>>());
     }
 }
 
