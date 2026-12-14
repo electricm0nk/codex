@@ -1,0 +1,47 @@
+{
+  "channel": "alpha",
+  "eligibility": {
+    "appimage_install": true,
+    "deb_install": true,
+    "min_supported_version": "0.0.0",
+    "required_install_kind": "any"
+  },
+  "linux_appimage": {
+    "name": "Codex_0.47.190_amd64.AppImage",
+    "sha256": "2572fe3afab9538147bcb8e8b2eec2a8f4bb62f9286c4e56eeb948412e968f0f",
+    "size_bytes": 126093816,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.47.190-6a9a0845/Codex_0.47.190_amd64.AppImage"
+  },
+  "linux_deb": {
+    "name": "Codex_0.47.190_amd64.deb",
+    "sha256": "77ec0f8d55a7e59e1cfba6a9fc7eb45f3dafaabe1e0ec38b58edb6c0d9cb21bb",
+    "size_bytes": 57445778,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.47.190-6a9a0845/Codex_0.47.190_amd64.deb"
+  },
+  "macos_dmg": {
+    "name": "Codex_0.47.190_aarch64.dmg",
+    "sha256": "930b82bf8557d1ee89cdc10bca0596de341577ed4019e4d722ea4e51d772153c",
+    "size_bytes": 55152271,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.47.190-6a9a0845/Codex_0.47.190_aarch64.dmg"
+  },
+  "promotion_lineage": {
+    "promoted_at": "2026-12-14T04:24:59Z",
+    "source_branch": "develop",
+    "source_commit": "6a9a084505b1f7aa5f286e4a45af1620222ad98b"
+  },
+  "release_notes_hash": "815679e82c014ac26e3e73a264ea7433e5ba053e3e3c34423a666bb20cae827e",
+  "release_notes_path": "docs/release/SD-16/release-notes.md",
+  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/6a9a084505b1f7aa5f286e4a45af1620222ad98b/docs/stc/stc-47-pcgen-import/release-notes.md",
+  "schema_version": "1.2.0",
+  "signature": null,
+  "source_branch": "develop",
+  "source_commit": "6a9a084505b1f7aa5f286e4a45af1620222ad98b",
+  "tag": "alpha/v0.47.190-6a9a0845",
+  "tranche_id": "STC-CODEX-SD-16",
+  "version": "0.47.190",
+  "workflow_provenance": {
+    "run_attempt": 1,
+    "run_id": "49197438824",
+    "workflow": ".github/workflows/publish-tester-release.yml"
+  }
+}
