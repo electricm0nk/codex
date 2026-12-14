@@ -241,3 +241,36 @@ The critic read every line the package added to `docs/architecture` (`git diff o
 - **UI smoke rows, run once on this box by the lead's order** (`/usr/bin/Xvfb` present; `pgrep -c cargo` -> 0 before the start): `cd apps/desktop && RUN_DESKTOP_AGENT=closure node scripts/ui-smoke/run.mjs --only import-errors-section,import-report-decline,load-restore-starter-characters --out /home/ubuntu/cargo-target/stc47-handoff/closure/ui-smoke`. Result per row (`results.json`): `import-errors-section` not-run, `import-report-decline` not-run, `load-restore-starter-characters` not-run, reason `not executed`. The runner: `run.mjs: app launched but no UI probe report arrived within 180000ms`. The app's launch log also reads `Failed to seed default character: starter character '<the imported starter>' did not compute (warnings: [three gear modifier lines "not applied: ... is not a ... offered on ..."]; left out: []); not seeding`, and the isolated root held 6 characters at the end, not 7. Logs: `/home/ubuntu/cargo-target/stc47-handoff/closure/ui-smoke.log`, `ui-smoke-tauri-dev.log` (outside the repo). **Recorded as moved, not fixed:** STC-48 packet R10, two lines (the rows; the starter that does not seed), in `../stc-48-intake.md` item 4 and `forward-scope-register.md` §8. Neither stops the merge or the three-system build (`decisions.md` §7.14), so neither is fixed here.
 - **Status:** not set (E7.1 stays open for its `--release` run, its sweep and its acceptance).
 
+
+- cycle_id: 2026-12-14T01:51:44Z
+  row_or_kind: graphify:update
+  bundle: STC-47
+  branch: b11a3ce3297e06058ca74050ed735bfec93da526
+  integration_target: tranche-47
+  branch_tip: b11a3ce3
+  graphify_exit_code: 0
+  outcome: success
+  wall_clock_seconds: 1396.6
+  log_path: graphify-out/.truth-up-run-2026-12-14T01:51:44Z.log
+  evidence_tier_before: (recorded by operator at receipt read time)
+  evidence_tier_after: (recorded by operator at receipt read time)
+  receipt_note: graphify succeeded
+
+### STC-47 E7.1 sweep (2026-12-13)
+
+- Source: `/home/ubuntu/cargo-target/stc47-handoff/closure/sweep-receipt.md` (outside the repo). Merge proof: `git merge-base --is-ancestor origin/stc47/batch1 origin/tranche-47` exit 0.
+- Found 53 stc47 worktrees (`git worktree list | awk '/\/stc47-/{n++}END{print n+0}'`), 53 local branches, 51 origin branches. Removed 52 worktrees, 52 local branches, 51 origin branches. Kept: `stc47/mix` (3 plus lines in `git cherry origin/tranche-47 stc47/mix`). Disk used 527G to 361G (`df -h /`).
+- Release check and UI smoke rows: not run to the end; moved to STC-48 R10 (decisions §7.16).
+
+### STC-47 E7.4 graphify (2026-12-14)
+
+- graphify ran at b11a3ce329 (tree clean, `git rev-parse HEAD` = `git rev-parse origin/tranche-47`, checked before the run). Gate: `scripts/graphify-update.sh`, exit 0, 1396.6 s; the block above (`row_or_kind: graphify:update`) is its receipt.
+- Nodes: 62801 before and 62801 after (`python3 -c "import json;print(len(json.load(open('graphify-out/graph.json'))['nodes']))"`). No `--force`, no `graphify update`. The node-count guard did not fire.
+
+### STC-47 E7.5 pull request and publish (2026-12-14)
+
+- PR 448 tranche-47 into develop, merge commit b11a3ce329 (`gh pr view 448 --json mergeCommit`), all 11 checks green. Publish run 49177883559 at that commit: success (`gh run view 49177883559 --json jobs`): Stamp, Test before publish, linux, macos, Finalize success; windows skipped (develop builds it on test and main). Receipt outside the repo: `/home/ubuntu/cargo-target/stc47-handoff/closure/e7.5-receipt.md`.
+
+### STC-47 E7.6 next trees (2026-12-14)
+
+- origin/develop merged into `.worktrees/tranche-48` (head a4fc9e7994) and `.worktrees/tranche-49` (head 84b5585020); both clean before, no conflicts, no copy on origin so nothing pushed. Acceptance printed E7_6_OK. Not checked: no build or test in those trees. Receipt: `/home/ubuntu/cargo-target/stc47-handoff/closure/e7.6-receipt.md`.

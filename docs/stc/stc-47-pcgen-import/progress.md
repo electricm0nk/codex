@@ -19,8 +19,8 @@ status: launched
 | E4 the import | 36 | 36 | complete; 19 of them moved to STC-48 (14 with rows, 5 run gaps R10) and E4.MC with its moved clauses (decisions §7.15) |
 | E5 monster classes | 5 | 5 | complete |
 | E6 Starfinder picks | 4 | 4 | complete |
-| E7 closure | 6 | 2 | E7.2, E7.3 complete; E7.1 in progress; E7.4 to E7.6 not started |
-| Total | 59 | 55 | Runs A to C closed 2026-12-13 (decisions §7.13 to §7.15); Run D: E7.2 and E7.3 complete 2026-12-13 |
+| E7 closure | 6 | 6 | E7.1 to E7.6 complete (E7.1 with the release check and UI smoke rows moved to STC-48 R10, decisions §7.16) |
+| Total | 59 | 59 | Runs A to C closed 2026-12-13 (decisions §7.13 to §7.15); Run D: E7.1 to E7.6 complete 2026-12-13/14 |
 
 Card counts come from `kanban.md`. Run this in the package folder: `awk -F'|' '$2 ~ /^ (C|E)[0-9]/ {gsub(/ /,"",$2); split($2,a,"."); g=(a[1] ~ /^C/)?"C":a[1]; n[g]++; if ($5 ~ /^ complete *$/) c[g]++; if ($12 ~ /moved to STC-48/) m[g]++} END {for (e in n) print e, n[e], c[e]+0, m[e]+0}' kanban.md | sort`. On 2026-12-13 it prints C 2 2 0, E0 6 6 0, E4 36 36 20, E5 5 5 0, E6 4 4 0, E7 6 0 0 (59 cards, 53 complete, 20 receipt cells that say moved: the 19 moved cards and E4.MC). The board check `python3 -I artifacts/cycle_0/gen_workflow.py --rows < kanban.md` prints rowCount 59.
 
@@ -59,6 +59,7 @@ with parallel lanes is never resumed; a new run starts with `START=<card>`.)
 | tail | 2026-12-13 | inline script (session folder `workflows/scripts/stc47-tail-wf_4e2ab859-e4e.js`) | The fix-only tail of STC-47 (`triage-run-4.md` §4.1): the red test (D-51), the three high findings (D-53), the two checks that exit 1 (D-52), then ONE full run, a close-out, the UI smoke rows, and the list for STC-48 |
 | operator ruling | 2026-12-13 | — | All remaining issues may move to STC-48 (`decisions.md` §7.14). No more fix pass here; only a failure that stops the merge or the build is fixed. The closing documents are drafted while the tail's full run goes |
 | operator ruling | 2026-12-13 | — | The release check is stopped (`decisions.md` §7.16): 40 stages passed, 0 failed, stopped in its slow stage; it and the three UI smoke rows move to STC-48 R10. E7.1 closes; E7.4 (the graph) runs after the merge in a docs pull request |
+| closing run handle | 2026-12-14 | — | PR 448 (tranche-47 into develop) merged as b11a3ce329 after 11 checks passed; publish-tester-release.yml run 49177883559 at that commit: success on linux and macos, windows skipped (develop builds it on test and main only). Graphify ran at b11a3ce329 (exit 0, 1396.6 s). E7.6: tranche-48 head a4fc9e7994 and tranche-49 head 84b5585020, local only. The after-merge docs PR carries this row. Not done here: release check and UI smoke rows (STC-48 R10) |
 
 ## Pause (2026-12-07, operator's order)
 
@@ -179,12 +180,12 @@ All 58 cards (source: `kanban.md`). Launch waits for the operator's go in `## Op
 | E4.13n5 | sonnet | cmp | C | complete |
 | E4.13 | fable | main | C | complete (moved to STC-48 R7, R5, R1; decisions §7.15) |
 | E4.MC | fable | main | C | complete |
-| E7.1 | fable | main | D | in-progress (forward scope, retrospective, UI smoke run: a4352c3e21; `--release` and the sweep to come) |
+| E7.1 | fable | main | D | complete (release check and UI smoke rows moved to STC-48 R10; sweep done) |
 | E7.2 | sonnet | main | D | complete (a3107f4863) |
 | E7.3 | opus | main | D | complete (b45cc2f224) |
-| E7.4 | sonnet | main | D | not started |
-| E7.5 | fable | main | D | not started |
-| E7.6 | sonnet | main | D | not started |
+| E7.4 | sonnet | main | D | complete (graphify ran at b11a3ce329, exit 0) |
+| E7.5 | fable | main | D | complete (PR 448, merge b11a3ce329, publish run 49177883559) |
+| E7.6 | sonnet | main | D | complete (E7_6_OK; local only) |
 
 ## Epic report: E0 and Run A (E0.MC, 2026-12-07)
 
