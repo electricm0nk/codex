@@ -1025,6 +1025,8 @@ function runRow(row, spec, outDir) {
         };
       }
       runSteps(setupRow.steps ?? [], `setup ${setupId}`);
+      // A setup row that declares settleMs waits it out here too: after an app relaunch the first Create visit loads again.
+      if (setupRow.settleMs) waitForRowSettled(setupRow, setupRow.settleMs);
     }
     runSteps(row.steps ?? []);
   } catch (cause) {
