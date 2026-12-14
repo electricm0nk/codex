@@ -1121,8 +1121,9 @@ pub struct SheetRulePackage {
 /// `book_source_dates` reads it; the order [`SheetRulePackage::find`] uses for a feat two books
 /// print. Generated: for each book directory in `codex-ingest`'s `system_books.rs`, the one
 /// `SOURCEDATE:` its `.pcc` files state under `$PCGEN_CORPUS_ROOT`. Left out, so undated: a book
-/// whose `.pcc` files state no single date, and the variant lines (mythic, unchained), whose
-/// same-named record is another object (a mythic version), not a reprint.
+/// whose `.pcc` files state no single date; the variant lines (mythic, unchained), whose
+/// same-named record is another object (a mythic version), not a reprint; and another
+/// publisher's book (`ultimate_psionics`), whose same-named feat is another feat.
 const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("advanced_class_guide", "2014-08"),
     ("advanced_players_guide", "2010-08"),
@@ -1160,7 +1161,6 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("ultimate_equipment", "2012-08"),
     ("ultimate_intrigue", "2016-04"),
     ("ultimate_magic", "2011-05"),
-    ("ultimate_psionics", "2013-12"),
     ("ultimate_wilderness", "2017-11"),
 ];
 
@@ -1387,10 +1387,11 @@ impl SheetRulePackage {
     }
 
     /// The rule of `kind` with this slug. When several books carry the slug, `core_rulebook`
-    /// wins; else, for a feat, the newest printing ([`book_source_date`], ties to the first book
-    /// id); for equipment, the first book id whose record states a number when the first book's
-    /// states words only; else the lexicographically first book id -- one line per record,
-    /// never one per printing.
+    /// wins; else, for a feat, the newest dated printing ([`book_source_date`], ties to the first
+    /// book id), an undated book's record only when no dated book carries the slug; for
+    /// equipment, the first book id whose record states a number when the first book's states
+    /// words only; else the lexicographically first book id -- one line per record, never one
+    /// per printing.
     pub fn find(&self, kind: &str, slug: &str) -> Option<&RuleId> {
         let ids = self.by_kind_slug.get(kind)?.get(slug)?;
         if let Some(core) = ids.iter().find(|id| id.starts_with("core_rulebook:")) {
@@ -1404,12 +1405,11 @@ impl SheetRulePackage {
                 return Some(numeric);
             }
         }
-        let date = |id: &RuleId| book_source_date(split_rule_id(id).0);
-        // shortcut: only feats take the newest printing, and an undated first book (a variant line) keeps the first book; every other kind keeps the first book id.
-        if kind != "feat" || date(first).is_none() {
+        if kind != "feat" {
             return Some(first);
         }
-        ids.iter().filter(|id| date(id).is_some()).max_by(|a, b| date(a).cmp(&date(b)).then_with(|| b.cmp(a)))
+        let date = |id: &RuleId| book_source_date(split_rule_id(id).0);
+        ids.iter().filter(|id| date(id).is_some()).max_by(|a, b| date(a).cmp(&date(b)).then_with(|| b.cmp(a))).or(Some(first))
     }
 
     /// Whether the record's principal rule or a sibling states a bonus with a target.
@@ -4327,6 +4327,46 @@ mod evaluate_tests {
         assert_eq!(package.find("feat", "power_attack").map(String::as_str), Some("core_rulebook:feat:power_attack"), "the Core Rulebook stays first");
     }
 
+    /// A mythic record that shares a feat's name is another feat (the mythic version), not a newer
+    /// printing: the plain name resolves to the dated printing, so a witch holding Accursed Hex
+    /// holds the Ultimate Magic feat and not the mythic one with its granted output feat.
+    #[test]
+    fn a_variant_line_record_does_not_win_over_a_dated_printing_of_the_feat() {
+        let package = package();
+        assert_eq!(package.find_all("feat", "accursed_hex").len(), 2);
+        assert_eq!(package.find("feat", "accursed_hex").map(String::as_str), Some("ultimate_magic:feat:accursed_hex"));
+    }
+
+    /// A feat another publisher prints under the same name is a different feat, not a newer
+    /// printing: Feral Combat Training stays the Ultimate Combat feat (2011-01), not the later
+    /// other-publisher record (2013-12) with other benefit text.
+    #[test]
+    fn a_feat_another_publisher_prints_under_the_same_name_is_not_a_newer_printing() {
+        let package = package();
+        assert_eq!(package.find("feat", "feral_combat_training").map(String::as_str), Some("ultimate_combat:feat:feral_combat_training"));
+    }
+
+    /// Every kind but a feat keeps the first book id (an equipment printing stating a number
+    /// first): one name per kind of the names whose newest printing would change a number.
+    #[test]
+    fn a_non_feat_name_two_books_print_keeps_todays_printing_in_every_kind() {
+        let package = package();
+        for (kind, slug, book) in [
+            ("ability", "alchemist", "advanced_players_guide"),
+            ("class_feature", "verdant_bloodline", "advanced_class_guide"),
+            ("companion", "familiar_dodo", "bestiary_4"),
+            ("equipment", "corset_of_the_vishkanya", "advanced_race_guide"),
+            ("equipment", "dogslicer", "advanced_race_guide"),
+            ("internal_flag", "racial_traits_maenad", "bestiary_4"),
+            ("monster", "maenad", "bestiary_4"),
+            ("race_trait", "gnome_academician", "advanced_players_guide"),
+            ("skill", "craft_tattoos", "inner_sea_magic"),
+            ("trait", "trait_child_of_nature", "advanced_players_guide"),
+        ] {
+            assert_eq!(package.find(kind, slug).map(String::as_str), Some(format!("{book}:{kind}:{slug}").as_str()));
+        }
+    }
+
     /// An equipment printing whose data states words only yields to a printing of the same name
     /// whose data states the bonus as a number: the Juggler's Kit and the portable Alchemist's
     /// Lab keep their +1 though the first book id (an earlier printing) states them as words.
@@ -4346,7 +4386,7 @@ mod evaluate_tests {
     /// newly converted book cannot fall out of the newest-printing order unnoticed.
     #[test]
     fn every_book_in_the_package_has_a_printing_date_or_is_named_undated() {
-        const UNDATED_BOOKS: &[&str] = &["core_essentials", "mythic_adventures", "pathfinder_unchained"];
+        const UNDATED_BOOKS: &[&str] = &["core_essentials", "mythic_adventures", "pathfinder_unchained", "ultimate_psionics"];
         let missing: Vec<String> = std::fs::read_dir(repo().join("data/sheet_rules"))
             .expect("the package folder")
             .flatten()

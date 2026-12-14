@@ -442,16 +442,23 @@ fn feat_rule_index(
 ) -> std::collections::BTreeMap<String, crate::rules_core::sheet_rule::RuleId> {
     use crate::rules_core::feat_identity;
     let mut out = std::collections::BTreeMap::new();
-    for rule in package.rules_of_kind("feat") {
-        if rule.id.contains('#') {
-            continue;
-        }
-        let (_, _, slug) = split_rule_id(&rule.id);
-        let printing = || package.find("feat", slug).cloned().unwrap_or_else(|| rule.id.clone());
-        out.entry(feat_identity::fold(slug)).or_insert_with(printing);
-        if !rule.label.is_empty() {
-            out.entry(feat_identity::fold(&rule.label)).or_insert_with(printing);
-        }
+    let records: Vec<_> = package.rules_of_kind("feat").filter(|rule| !rule.id.contains('#')).collect();
+    let printing = |rule: &SheetRule| package.find("feat", split_rule_id(&rule.id).2).cloned().unwrap_or_else(|| rule.id.clone());
+    // Slugs first, so another record's label never takes a feat's own slug key.
+    for rule in &records {
+        out.entry(feat_identity::fold(split_rule_id(&rule.id).2)).or_insert_with(|| printing(rule));
+    }
+    // A label two records carry means the one it names ("Two-Weapon Fighting (Mythic)" is the
+    // mythic feat `two_weapon_fighting`, not the output record `mythic_feat_output_two_weapon_fighting`).
+    let names_itself = |rule: &SheetRule| feat_identity::fold(&rule.label).starts_with(&feat_identity::fold(split_rule_id(&rule.id).2));
+    let mut labelled: Vec<_> = records.iter().filter(|rule| !rule.label.is_empty()).collect();
+    labelled.sort_by_key(|rule| !names_itself(rule));
+    for rule in labelled {
+        // A label names the printing find resolves when that printing carries it; else its own
+        // record (a mythic version's "Accursed Hex (Mythic)" is not the plain feat).
+        let found = printing(rule);
+        let id = if package.rule(&found).is_some_and(|f| f.label == rule.label) { found } else { rule.id.clone() };
+        out.entry(feat_identity::fold(&rule.label)).or_insert(id);
     }
     out
 }
@@ -481,7 +488,9 @@ pub fn evaluate_catalog_feat_prerequisites(
     rule_set: RuleSetId,
     facts: &PrereqFacts,
 ) -> FeatPrerequisiteReport {
-    let Some(rule) = converted_feat_rule(facts, record.key) else {
+    // A Mythic Adventures row carries its base feat's key; it means that book's own record.
+    let mythic = (rule_set == RuleSetId::Mythic).then(|| facts.package.rule(&format!("mythic_adventures:feat:{}", crate::rules_core::sheet_rule::slug(record.key)))).flatten();
+    let Some(rule) = mythic.or_else(|| converted_feat_rule(facts, record.key)) else {
         return FeatPrerequisiteReport {
             feat_key: record.key.to_owned(),
             rule_set,
@@ -629,11 +638,27 @@ mod prerequisite_tests {
                 let (_, _, slug) = split_rule_id(&rule.id);
                 let found = package.find("feat", slug)?;
                 let kept = facts.feat_index.get(&crate::rules_core::feat_identity::fold(slug))?;
-                // shortcut: a slug key another record's label took first is a different question (which record a name means), not which printing; skipped here.
-                (split_rule_id(kept).2 == slug && kept != found).then(|| (slug.to_owned(), kept.clone(), found.clone()))
+                (kept != found).then(|| (slug.to_owned(), kept.clone(), found.clone()))
             })
             .collect();
         assert!(wrong.is_empty(), "index keeps another printing than find: {wrong:?}");
+    }
+
+    /// A name means the record that carries it: the slug of a feat is never taken by another
+    /// record's label (Mythic Paragon's output record is labelled "Mythic Paragon"), and a mythic
+    /// version's own label ("Accursed Hex (Mythic)") means the mythic record, not the plain feat.
+    #[test]
+    fn a_feat_name_means_the_record_that_carries_it() {
+        let facts = character_prereq_facts(&character(1, 13, &[])).expect("data/sheet_rules/ must be loadable in a repo checkout");
+        let key = |name: &str| facts.feat_index.get(&crate::rules_core::feat_identity::fold(name)).map(String::as_str);
+        assert_eq!(key("mythic_paragon"), Some("mythic_adventures:feat:mythic_paragon"));
+        assert_eq!(key("Accursed Hex"), Some("ultimate_magic:feat:accursed_hex"));
+        assert_eq!(key("Accursed Hex (Mythic)"), Some("mythic_adventures:feat:accursed_hex"));
+        assert_eq!(key("Two-Weapon Fighting (Mythic)"), Some("mythic_adventures:feat:two_weapon_fighting"));
+        // The Mythic Adventures catalog row carries the base feat's key and means the mythic feat,
+        // which needs the base feat first: a fighter 1 without it is refused.
+        let row = |rule_set| evaluate_every_catalog_feat(&facts).into_iter().find(|r| r.rule_set == rule_set && r.feat_key == "Accursed Hex").expect("the catalog row");
+        assert!(!row(RuleSetId::Mythic).is_eligible, "the mythic row reads the mythic record's gate");
     }
 
     /// The defect, stated as the operator stated it.
@@ -877,7 +902,19 @@ mod prerequisite_tests {
         // **545 -> 548** when adventurers_armory's 4 feat gap rows joined (2273 -> 2277 records):
         // Rapid Reload (Spear-thrower), Equipment Trick and Splash Weapon Mastery are open to a
         // starting Fighter; Sly Draw needs Quick Draw. Attributed by the rows' own prerequisites.
-        assert_eq!(eligible, 548, "a starting Fighter's real eligible-feat count");
+        // **548 -> 494** when a feat name means the record that carries it. Diffing the eligible
+        // set before and after (each eligible row's rule set and key written out by a one-off
+        // print in this test, `cargo test --lib -- a_starting_fighter_keeps_a_real_catalog`, on
+        // both trees; `diff` -> 61 rows leave, 7 join): 55 Mythic Adventures rows leave because the
+        // row now reads that book's own record, which needs the base feat first (Dodge, Iron
+        // Will, Power Attack, Weapon Focus, ...; before, the row's base key resolved to the base
+        // feat); 6 Mythic rows leave because a feat's slug is no longer taken by its mythic
+        // output record's label (Mythic Paragon, Mythic Spell Lore, Potent Surge, Titan Strike,
+        // Two-Fisted Drinker, Valiant Vault: the real gate is checked); 7 join because a plain
+        // feat no longer resolves to its mythic version (Ultimate Combat: Death from Above,
+        // Distance Thrower, Strong Comeback; Ultimate Magic: Accursed Hex, Divine Interference,
+        // Prophetic Visionary, Warrior Priest). 548 - 55 - 6 + 7 = 494.
+        assert_eq!(eligible, 494, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine
