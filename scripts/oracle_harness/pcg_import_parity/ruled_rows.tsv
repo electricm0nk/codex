@@ -26,3 +26,4 @@ gear-weight-not-read	ruled	answer 1, decisions.md §7.11 (SF Armory p.112 Diffra
 worn-item-skill-bonus	ruled	Q-E1.7-9, decisions.md §2.6	skill\.perception	
 skill-parts-no-engine-row	ruled	Q-E1.7-9, decisions.md §2.6	skill\.perception\.misc	
 per-spell-numbers-no-engine-row	ruled	answer 1, decisions.md §7.11 (Ultimate Psionics, Manifesting Powers: a manifester manifests any power it knows by spending power points from its daily pool; a known power has no number of uses of its own; PCGen prints TIMES 1 for a known power)	spell\.knownspells\.0\.detectpsionics\.times
+armour-or-load-slows-speed	ruled	answer 1, decisions.md §7.11 (CRB Fighter, Armor Training: "a fighter can also move at his normal speed while wearing medium armor. At 7th level, a fighter can move at his normal speed while wearing heavy armor"; the fighter 15 in full plate with a light load moves 30 ft., PCGen slows him to 20)	move\.walk	

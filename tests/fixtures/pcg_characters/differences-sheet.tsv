@@ -5,11 +5,6 @@ alchemist	ability.resistancetofire	held	absent
 alchemist	ability.skilled	held	absent
 barbarian	ability.rage	held	absent
 barbarian	ability.standardrage	held	absent
-barbarian	move.walk	50	40
-bard	skill.knowledge.abmod	2	absent
-bard	skill.knowledge.acheck	NONE	absent
-bard	skill.knowledge.misc	5	absent
-bard	skill.knowledge.rank	0	absent
 bloodrager	ability.bloodrage	held	absent
 bloodrager	carried.weight	50.5	54
 brawler	ability.bonusfeats	held	absent
@@ -23,10 +18,8 @@ dread	ability.skilled	held	absent
 dread	carried.weight	28	28.01
 drizzt_dourden	ability.rage	held	absent
 drizzt_dourden	ability.standardrage	held	absent
-drizzt_dourden	move.walk	40	30
 druid	carried.weight	57.06	56.06
 fighter	carried.weight	71.5	72.51
-fighter	move.walk	20	30
 gunslinger	carried.weight	41	43.5
 hunter	ability.animalfocus	held	absent
 hunter	ability.teamworkfeats	held	absent
@@ -84,8 +77,6 @@ pf_Rogue	ability.improvedevasion	held	absent
 pf_Rogue	ability.naturalbornleader	held	absent
 pf_Rogue	ability.trapspotter	held	absent
 pf_Rogue	carried.weight	36.89	36.91
-pf_Rogue	skill.knowledgegeography	14	3
-pf_Rogue	skill.knowledgegeography.rank	12	1
 pf_goldielocks	ability.bite	held	absent
 pf_goldielocks	ability.blindsense	held	absent
 pf_goldielocks	ability.claw	held	absent
@@ -195,10 +186,6 @@ shaman	carried.weight	18.56	21.06
 shifter	carried.weight	48.5	49.5
 skald	ability.ragepowers	held	absent
 skald	ability.versatileperformance	held	absent
-skald	skill.knowledge.abmod	2	absent
-skald	skill.knowledge.acheck	NONE	absent
-skald	skill.knowledge.misc	3	absent
-skald	skill.knowledge.rank	0	absent
 slayer	carried.weight	49.5	50.51
 sorcerer	carried.weight	36	35.5
 spiritualist	carried.weight	21.56	21.06

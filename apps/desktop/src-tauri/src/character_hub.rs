@@ -3355,7 +3355,8 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     push_armor_and_shield_rows(&sheet_input, &corpus_receipt.corpus_derived.equipment_effects, &copy_keys, &sets, &mut sheet.explanations);
     let ability_modifiers = snapshot.as_ref().map_or(corpus_receipt.base.ability_modifiers, |snapshot| snapshot.ability_modifiers);
     let selected_skill_modifiers = snapshot.as_ref().map(|snapshot| snapshot.skill.selected_modifier);
-    push_skill_total_rows(&envelope.character_input, ability_modifiers, selected_skill_modifiers, &mut sheet);
+    let item_skill_ranks = item_granted_skill_ranks(&sets, &copy_keys, &envelope.character_input.chosen.equipment_selections);
+    push_skill_total_rows(&envelope.character_input, ability_modifiers, selected_skill_modifiers, &item_skill_ranks, &mut sheet);
     Ok((sheet, breakdowns.into_iter().map(|breakdown| breakdown.copy).collect()))
 }
 
@@ -3757,6 +3758,7 @@ fn push_skill_total_rows(
     input: &CharacterInput,
     abilities: codex::rules_core::pilot_compute::AbilityModifiers,
     selected: Option<codex::rules_core::pilot_compute::SelectedSkillModifiers>,
+    item_skill_ranks: &[(String, String)],
     sheet: &mut LoadSavedCharacterResponse,
 ) {
     let armor_check_penalty = codex::rules_core::pilot_compute_corpus::armor_check_penalty_from_corpus(input, corpus_fixture_bundle());
@@ -3767,10 +3769,18 @@ fn push_skill_total_rows(
         .iter()
         .map(|held| (held.class_id.clone(), class_skill_view(&codex::rules_core::sheet_rule::id_slug(&held.class_id), held.level)))
         .collect();
+    let hit_dice = sheet
+        .explanations
+        .iter()
+        .find(|row| row.id == "class_chassis.character_level")
+        .map_or_else(|| input.chosen.class_levels.iter().map(|held| i16::from(held.level)).sum(), |row| row.value);
     let mut rows = Vec::new();
     for skill_id in sheet_skill_row_ids_and(codex::rules_core::skill_allocation::allocated_specialty_ids(input)) {
         let skill = skill_id.trim_start_matches("skill:");
-        let ranks: i16 = input.chosen.skill_allocations.iter().filter(|allocation| allocation.skill_id == skill_id).map(|allocation| i16::from(allocation.ranks)).sum();
+        let bought: i16 = input.chosen.skill_allocations.iter().filter(|allocation| allocation.skill_id == skill_id).map(|allocation| i16::from(allocation.ranks)).sum();
+        // A worn item's ranks equal the Hit Dice and do not stack with the ranks bought.
+        let item_ranks = item_skill_ranks.iter().find(|(granted, _)| *granted == skill_id).filter(|_| hit_dice > bought);
+        let ranks = if item_ranks.is_some() { hit_dice } else { bought };
         let Some((ability, ability_modifier)) = sheet_skill_ability(&skill_id, abilities) else { continue };
         let granted_by: Vec<&str> = class_views
             .iter()
@@ -3820,6 +3830,9 @@ fn push_skill_total_rows(
         if trait_modifier != 0 {
             detail.push_str(&format!("; {trait_row} {trait_modifier:+}"));
         }
+        if let Some((_, item)) = item_ranks {
+            detail.push_str(&format!("; {item} grants {hit_dice} ranks (the Hit Dice) in place of {bought} bought"));
+        }
         let value = engine_total.unwrap_or_else(|| skill_total(terms)) + trait_modifier + size + focus;
         rows.push(ExplanationDto { id: format!("skill.total.{skill}"), value, detail });
         // The total's parts, each a row; misc is the rest, PCGen's own definition.
@@ -3850,7 +3863,57 @@ fn push_skill_total_rows(
             rows.push(skill_ranks_row(skill, ranks));
         }
     }
+    rows.extend(untrained_knowledge_rows(&rows, &sheet.explanations));
     sheet.explanations.extend(rows);
+}
+
+/// The untrained Knowledge line (`skill.*.knowledge`) of a character whose Bardic Knowledge lets every
+/// Knowledge check be made untrained: the parts of the lowest total of a Knowledge skill with no
+/// ranks, the bonus every Knowledge has. None without the feature, or with ranks in every Knowledge.
+fn untrained_knowledge_rows(skill_rows: &[ExplanationDto], sheet: &[ExplanationDto]) -> Vec<ExplanationDto> {
+    if !sheet.iter().any(|row| row.id.contains("bardic_knowledge") && row.value > 0 && !row.detail.contains("correctly absent")) {
+        return Vec::new();
+    }
+    let part = |prefix: &str, skill: &str| skill_rows.iter().find(|row| row.id.strip_prefix(prefix) == Some(skill)).map(|row| row.value);
+    let Some((skill, total)) = skill_rows
+        .iter()
+        .filter_map(|row| row.id.strip_prefix("skill.total.").filter(|skill| skill.starts_with("knowledge_")).map(|skill| (skill, row.value)))
+        .filter(|(skill, _)| part("skill.ranks.", skill) == Some(0))
+        .min_by_key(|(_, total)| *total)
+    else {
+        return Vec::new();
+    };
+    let (ability, armor_check) = (part("skill.ability_modifier.", skill).unwrap_or(0), part("skill.armor_check.", skill).unwrap_or(0));
+    let misc = total - ability;
+    let words = format!("Knowledge, untrained (Bardic Knowledge): as {skill}, which has no ranks");
+    vec![
+        ExplanationDto { id: "skill.ranks.knowledge".to_owned(), value: 0, detail: format!("0 ranks; {words}") },
+        ExplanationDto { id: "skill.ability_modifier.knowledge".to_owned(), value: ability, detail: format!("Intelligence {ability:+}; {words}") },
+        ExplanationDto { id: "skill.misc.knowledge".to_owned(), value: misc, detail: format!("Misc {misc:+} of a total {total:+}; {words}") },
+        ExplanationDto { id: "skill.armor_check.knowledge".to_owned(), value: armor_check, detail: format!("No armor check penalty; {words}") },
+    ]
+}
+
+/// The skills a worn copy grants ranks in, with the copy's name: a headband of vast intelligence's
+/// `MAX_KNW|<skill>` or `MAX_GNL|<skill>` line (the PCGen import keeps it on the copy, with or without
+/// its `EQMOD ` word). The ranks equal the Hit Dice (CRB Chapter 15, Headband of Vast Intelligence).
+fn item_granted_skill_ranks(sets: &EquipmentSets, copy_keys: &[CopyKey], selections: &[EquipmentSelection]) -> Vec<(String, String)> {
+    let fold = |text: &str| text.chars().filter(char::is_ascii_alphanumeric).collect::<String>().to_ascii_lowercase();
+    let skills = sheet_skill_row_ids();
+    let mut out = Vec::new();
+    for (copy, selection) in copy_keys.iter().zip(selections).filter(|(_, selection)| selection.active_state == ActiveState::EquippedActive) {
+        let Some(facts) = sets.copies.get(&copy.map_key()) else { continue };
+        for line in &facts.properties {
+            let Some((key, skill)) = line.strip_prefix("EQMOD ").unwrap_or(line).split_once('|') else { continue };
+            if !matches!(key.trim(), "MAX_KNW" | "MAX_GNL" | "Special Ability ~ Bonus Skill / Maximize Knowledge" | "Special Ability ~ Bonus Skill / Maximize Any Skill") {
+                continue;
+            }
+            if let Some(id) = skills.iter().find(|id| fold(id.trim_start_matches("skill:")) == fold(skill)) {
+                out.push((id.clone(), copy_display_name(sets, copy, &selection.item_id)));
+            }
+        }
+    }
+    out
 }
 
 fn skill_ranks_row(skill: &str, ranks: i16) -> ExplanationDto {
@@ -4023,16 +4086,45 @@ const FAST_MOVEMENT_ROWS: [(&str, bool); 5] = [
 ];
 
 /// The class and feat increases to the base land speed the worn armor and the load allow, each named,
-/// read from the engine's own rows: fast movement ([`FAST_MOVEMENT_ROWS`]) and Fleet (+5 ft. a pick,
-/// in light or no armor with a light load). Each comes before the armor or the load slows the speed.
+/// read from the engine's own rows: fast movement ([`FAST_MOVEMENT_ROWS`]; for a character with
+/// several classes, the same rows under the class's prefix, else its held feature's row and level) and Fleet (+5 ft. a pick, in
+/// light or no armor with a light load). Each comes before the armor or the load slows the speed.
 fn speed_increases(explanations: &[ExplanationDto], input: &CharacterInput, armor: Option<&str>, load: &str) -> Vec<(String, i16)> {
     let light_load = load == "Light";
     let below_heavy_load = matches!(load, "Light" | "Medium");
+    let allowed = |unarmored: bool| if unarmored { armor.is_none() && light_load } else { armor != Some("Heavy") && below_heavy_load };
     let mut increases: Vec<(String, i16)> = FAST_MOVEMENT_ROWS
         .iter()
-        .filter(|(_, unarmored)| if *unarmored { armor.is_none() && light_load } else { armor != Some("Heavy") && below_heavy_load })
+        .filter(|(_, unarmored)| allowed(*unarmored))
         .filter_map(|(id, _)| explanations.iter().find(|row| row.id == *id && row.value > 0).map(|row| (format!("fast movement ({id})"), row.value)))
         .collect();
+    // With several classes each class's rows carry a `multiclass.<class>.` prefix; where a class has
+    // none of them, its held feature's row (`…corpus_record.fast_movement`) and its level give the feet.
+    for held in &input.chosen.class_levels {
+        let class = codex::rules_core::sheet_rule::id_slug(&held.class_id);
+        let prefix = format!("multiclass.{class}.");
+        let stated = FAST_MOVEMENT_ROWS.iter().find_map(|(id, unarmored)| {
+            let id = format!("{prefix}{id}");
+            explanations.iter().find(|row| row.id == id).map(|row| (id, row.value, *unarmored))
+        });
+        let (id, feet, unarmored) = match stated {
+            Some(stated) => stated,
+            None => {
+                let id = format!("{prefix}class_feature.{class}.corpus_record.fast_movement");
+                if !explanations.iter().any(|row| row.id == id && row.value > 0 && !row.detail.contains("correctly absent")) {
+                    continue;
+                }
+                use codex::rules_core::rules_catalog::pathfinder_unchained::{barbarian_features, monk_features};
+                // The monk's rises 10 ft. every three levels and needs no armor; the others' are a flat 10 ft.
+                let monk = class.contains("monk");
+                let feet = if monk { monk_features::fast_movement_bonus_feet(held.level) } else { barbarian_features::fast_movement_bonus_feet(held.level) };
+                (format!("{id}, {class} {}", held.level), feet.unwrap_or(0), monk)
+            }
+        };
+        if feet > 0 && allowed(unarmored) {
+            increases.push((format!("fast movement ({id})"), feet));
+        }
+    }
     let fleet = feat_effects::base_speed_bonus_from_feats(&input.chosen.selected_feats);
     if fleet > 0 && matches!(armor, None | Some("Light")) && light_load {
         increases.push(("Fleet".to_owned(), fleet));
@@ -13954,6 +14046,70 @@ mod tests {
         let (value, detail) = speed(&root);
         assert_eq!(value, 20, "heavy armor: neither bonus, 30 slowed: {detail}");
         std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A barbarian with a second class keeps fast movement (+10 ft.), and an unarmored monk with a
+    /// second class keeps his (+10 ft. per three monk levels): the class's rows under its
+    /// `multiclass.<class>.` prefix give it, as the class row does for one class.
+    #[test]
+    fn fast_movement_reaches_the_land_speed_of_a_character_with_two_classes() {
+        for (class, level, speed) in [("class:barbarian", 1, 40), ("class:monk", 6, 50)] {
+            let root = tempdir("two-class-speed");
+            let response = create_character_at_root(&root, &request_for_class("race:human", class, level), "test-version".to_owned()).expect("create call should not error");
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+            mutate_saved_character_at_root(&root, "2026-12-14T00:00:00Z", |input| {
+                input.chosen.class_levels.push(CharacterClassLevel { class_id: "class:fighter".to_owned(), level: 1 });
+            })
+            .expect("save");
+            // The created kit's Chain Shirt off: a monk's fast movement needs no armor.
+            worn_vs_carried_set(&root, "item:chain_shirt", ActiveState::SelectedInactive);
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            std::fs::remove_dir_all(&root).ok();
+            let row = loaded.explanations.iter().find(|row| row.id == "speed.land").expect("the row");
+            let held: Vec<(&str, i16)> = loaded.explanations.iter().filter(|row| row.id.contains("fast_movement") || row.id.starts_with("multiclass.")).map(|row| (row.id.as_str(), row.value)).collect();
+            let worn: Vec<&str> = loaded.explanations.iter().filter(|row| row.id.starts_with("defense.armor_total_ac.")).map(|row| row.detail.as_str()).collect();
+            assert_eq!(row.value, speed, "{class} {level} / fighter 1: {}; load {}; armor {worn:?}; {held:?}", row.detail, loaded.corpus_derived.encumbrance.level);
+            assert!(row.detail.contains("fast movement"), "{}", row.detail);
+        }
+    }
+
+    /// Bardic Knowledge lets every Knowledge check be made untrained: the sheet holds that line's parts
+    /// (`skill.*.knowledge`: no ranks, the Intelligence modifier, the misc bonus every Knowledge with no
+    /// ranks has, no armor check penalty). A character without it has no such line.
+    #[test]
+    fn bardic_knowledge_gives_the_untrained_knowledge_line_its_parts() {
+        for (class, held) in [("class:bard", true), ("class:fighter", false)] {
+            let root = saved_root_for("untrained-knowledge", compose_character_input(&request_for_class("race:human", class, 2)));
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            std::fs::remove_dir_all(&root).ok();
+            if !held {
+                assert_eq!(part_row(&loaded, "skill.misc.knowledge"), None, "{class}");
+                continue;
+            }
+            let intelligence = part_row(&loaded, "ability_modifier.intelligence").expect("the Intelligence row");
+            assert_eq!(part_row(&loaded, "skill.ranks.knowledge"), Some(0));
+            assert_eq!(part_row(&loaded, "skill.ability_modifier.knowledge"), Some(intelligence));
+            assert_eq!(part_row(&loaded, "skill.misc.knowledge"), Some(1), "Bardic Knowledge at bard 2: half the level");
+            assert_eq!(part_row(&loaded, "skill.armor_check.knowledge"), Some(0));
+        }
+    }
+
+    /// A headband of vast intelligence grants ranks equal to the wearer's Hit Dice in the skill its
+    /// copy names (`EQMOD MAX_KNW|<skill>`, the PCGen import's line); they do not stack with ranks
+    /// already held (CRB Chapter 15, Headband of Vast Intelligence).
+    #[test]
+    fn a_headband_grants_its_named_skill_ranks_equal_to_the_hit_dice() {
+        let root = tempdir("headband-ranks");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 5), &root).expect("seed save");
+        worn_vs_carried_hold(&root, "Headband of Vast Intelligence +2", ActiveState::EquippedActive);
+        assert_eq!(part_row(&load_saved_character_at_root(&root).unwrap(), "skill.ranks.knowledge_geography"), Some(0));
+        copy_overrides_write(&root, &sets_key("Headband of Vast Intelligence +2", 0), |facts| facts.properties = vec!["EQMOD MAX_KNW|Knowledge (Geography)".to_owned()]);
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&root).ok();
+        assert_eq!(part_row(&loaded, "skill.ranks.knowledge_geography"), Some(5), "5 Hit Dice");
+        let total = loaded.explanations.iter().find(|row| row.id == "skill.total.knowledge_geography").expect("the total");
+        assert!(total.detail.contains("Headband of Vast Intelligence +2"), "{}", total.detail);
+        assert_eq!(part_row(&loaded, "skill.ranks.knowledge_history"), Some(0), "only the named skill");
     }
 
     /// A dwarf's darkvision is a row of the held records (`senses.darkvision`, 60 ft.), and Slow and
