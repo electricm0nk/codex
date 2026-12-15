@@ -292,6 +292,7 @@ pub fn token_kind(token: &str) -> Option<&str> {
 /// stripped before dispatch.
 pub const MODELLED_KINDS: &[&str] = &[
     "PREABILITY",
+    "PREATT",
     "PRECLASS",
     "PREFACT",
     "PREHD",
@@ -330,6 +331,7 @@ pub const UNMODELLED_KINDS: &[(&str, &str)] = &[
     ("PREVAREQ", "the referenced PCGen variable is not modelled"),
     ("PREVARLT", "the referenced PCGen variable is not modelled"),
     ("PREVARLTEQ", "the referenced PCGen variable is not modelled"),
+    ("PREVARNEQ", "the referenced PCGen variable is not modelled"),
     ("PREVISION", "racial vision modes are not modelled"),
     ("PREWEAPONPROF", "weapon proficiency is not modelled"),
     ("PREMOVE", "movement-type prerequisites are not modelled"),
@@ -397,7 +399,8 @@ pub fn evaluate_prerequisite_token(token: &str, facts: &CharacterPrereqFacts) ->
         }
         "PRESKILL" => evaluate_skill(token, body, facts),
         "PRESTAT" => evaluate_stat(token, body, facts),
-        "PRETOTALAB" => evaluate_total_ab(token, body, facts),
+        // `PREATT:` is PCGen's older spelling of the same base-attack floor.
+        "PRETOTALAB" | "PREATT" => evaluate_total_ab(token, body, facts),
         "PREVARGT" | "PREVARGTEQ" => evaluate_var(token, body, facts, bare_kind == "PREVARGTEQ"),
         "PRETEXT" => return ClauseOutcome::Informational { text: body.to_owned() },
         _ => {

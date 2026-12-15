@@ -239,22 +239,27 @@ fn the_pre_kind_census_is_the_real_one() {
         // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT and
         // PREPROFWITHSHIELD, declared unmodelled in `pre_tokens.rs`).
         ("!PRERACE", 2),
-        ("PREABILITY", 1841),
+        ("PREABILITY", 1856),
         ("PREALIGN", 29),
+        // heroes_of_golarion's 21 feats add PREATT +2 (new, modelled as a base-attack floor in `pre_tokens.rs`),
+        // PREVARNEQ +1 (new, declared unmodelled), PREABILITY +15, PRECLASS +1, PREDEITY +2, PREFACT +13,
+        // PREMULT +6, PRESKILL +5, PRESTAT +1, PRETEXT +3, PREVARGTEQ +2, PREWEAPONPROF +2 (this test's own
+        // failing-run output, diffed per kind).
+        ("PREATT", 2),
         ("PRECHECKBASE", 3),
-        ("PRECLASS", 154),
-        ("PREDEITY", 82),
+        ("PRECLASS", 155),
+        ("PREDEITY", 84),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
         ("PREDR", 1),
-        ("PREFACT", 243),
+        ("PREFACT", 256),
         ("PREHANDSGTEQ", 1),
         ("PREHD", 9),
         ("PRELEGSGTEQ", 1),
         ("PRELEVEL", 40),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 487),
+        ("PREMULT", 493),
         ("PREPCLEVEL", 15),
         ("PREPROFWITHARMOR", 7),
         ("PREPROFWITHSHIELD", 10),
@@ -263,24 +268,25 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESIZEEQ", 2),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 402),
+        ("PRESKILL", 407),
         ("PRESPELL", 40),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
         ("PRESPELLSCHOOL", 1),
         ("PRESPELLSCHOOLSUB", 2),
         ("PRESPELLTYPE", 18),
-        ("PRESTAT", 276),
+        ("PRESTAT", 277),
         ("PRETEMPLATE", 34),
-        ("PRETEXT", 372),
+        ("PRETEXT", 375),
         ("PRETOTALAB", 449),
         ("PREVAREQ", 14),
         ("PREVARGT", 14),
-        ("PREVARGTEQ", 1156),
+        ("PREVARGTEQ", 1158),
         ("PREVARLT", 4),
         ("PREVARLTEQ", 2),
+        ("PREVARNEQ", 1),
         ("PREVISION", 2),
-        ("PREWEAPONPROF", 24),
+        ("PREWEAPONPROF", 26),
     ]
     .into_iter()
     .map(|(kind, count)| (kind.to_owned(), count))
@@ -334,13 +340,15 @@ fn the_pre_kind_census_is_the_real_one() {
     // 5855 -> 5877 (modelled 5169 -> 5189): haunted_heroes_handbook's feats, +22 clauses, 20 of them modelled
     // (all but PREALIGN's +1 and PRECHECKBASE's +1): PREABILITY +11, PREALIGN +1, PRECHECKBASE +1, PRECLASS +1,
     // PREMULT +2, PRESKILL +4, PRETOTALAB +2 (this test's own failing-run output, diffed per kind).
-    assert_eq!(total, 5877);
+    // 5877 -> 5930 (modelled 5189 -> 5234): heroes_of_golarion's feats, +53 clauses, 45 of them modelled
+    // (all but PREDEITY's +2, PRETEXT's +3, PREVARNEQ's +1 and PREWEAPONPROF's +2).
+    assert_eq!(total, 5930);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 5189);
+    assert_eq!(modelled, 5234);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
