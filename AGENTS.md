@@ -106,10 +106,13 @@ If those fields are missing, stop. Planning-ready is not execution-ready.
      The exception is a file that most tests read: the book loader, a shared fixture, `Cargo.toml`, `Cargo.lock`, a
      build script, `scripts/verify.sh`. Name the file in the receipt and run the full set once for that batch.
      No script derives the list yet (`scripts/affected_tests.py` is **not built**); until it is, the agent derives
-     the list by hand with the commands above. Earned (operator, 2026-12-14): the slow tier lists 380 tests and
-     24.2 hours of test time, and 50 of them hold 43% of it
-     (`awk -F'\t' 'NR>1{n++; s+=$4} END{print n, s/3600}' scripts/slow-tier.tsv`); a batch that changed one module
-     paid for all of it.
+     the list by hand with the commands above. Earned (operator, 2026-12-14): a batch that changed one module paid
+     for the whole slow tier. It held 380 tests
+     (`git show 5eb4abba39:scripts/slow-tier.tsv | awk -F'\t' 'NR>1{n++} END{print n}'`), and in PR check run
+     49150750370 its two steps took 5,257.5 s (root) and 10,698.7 s (desktop), in two parallel jobs
+     (`gh api repos/electricm0nk/codex/actions/jobs/<job id>/logs | awk '/##\[group\]Run python3 scripts\/slow_tier/{a=$1} /slow tier (root|desktop):/{b=$1} END{print a, b}'`,
+     then subtract the two times; job ids from `gh run view 49150750370 --json jobs`). The `seconds` column of
+     `scripts/slow-tier.tsv` is an old listing, not a cost.
    - **No release check (`scripts/verify.sh --release`) before the pull request into `develop`.** It is a rehearsal of
      the merge. The PR check and the build pipeline are the gate. A closure card that asks for it yields to this rule.
    - **Closure is short by design.** The last steps of a package are: the board, the docs, the sweep, the pull
