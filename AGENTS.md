@@ -88,8 +88,9 @@ If those fields are missing, stop. Planning-ready is not execution-ready.
    - A package instruction that asks for a duplicate long run on unchanged code yields to this rule. Say in the
      receipt which run stands as the evidence, with its head and its command.
    - **Do not run on your machine what the pull request check runs.** The PR check (`.github/workflows/pr-tests.yml`)
-     runs the workspace tests, the desktop tests, the slow tier (`scripts/slow_tier.py run root` and `run desktop`),
-     the typecheck and the frontend tests. The build after the merge (`.github/workflows/publish-tester-release.yml`)
+     runs the workspace tests, the desktop tests, the slow tier (`scripts/slow_tier.py run root`, and
+     `run desktop --part 1/2` and `2/2` as two jobs), the typecheck and the frontend tests.
+     The build after the merge (`.github/workflows/publish-tester-release.yml`)
      runs the tests again. Before a pull request, a local long run does only what no workflow runs, once per code
      state; today that is the screen tests (`apps/desktop/scripts/ui-smoke`). An agent still runs the unit tests of
      the files it changes, and one full local run is right while a package still changes code in batches. Derive the

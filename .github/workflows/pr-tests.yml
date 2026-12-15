@@ -16,7 +16,8 @@ name: PR tests (develop)
 #
 # Shape: `changes` lists the PR's files; `root` and `desktop` run the two
 # cargo workspaces as parallel jobs (wall time is the longer job, not the
-# sum), and both are skipped when every changed file is under docs/ or ends
+# sum), `desktop-slow` runs the desktop slow tier as two more parallel jobs,
+# and all are skipped when every changed file is under docs/ or ends
 # in .md. `pack-a` (pack-a-tests.yml) runs the Pack A end-to-end test with
 # the PACK_A_REPO and PACK_A_TOKEN secrets, skipped on the same rule. `report` always runs and carries the check name, so a skipped
 # sweep can neither hang a required check nor pass a failed one.
@@ -199,9 +200,6 @@ jobs:
         working-directory: apps/desktop/src-tauri
         run: cargo test --locked
 
-      - name: Run desktop slow-tier tests
-        run: python3 scripts/slow_tier.py run desktop
-
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
@@ -218,6 +216,74 @@ jobs:
         working-directory: apps/desktop
         run: npm test
 
+  # The desktop slow tier, split in two by scripts/slow_tier.py --part (balanced by listed seconds), each half
+  # its own runner beside the desktop job. Setup is copied from the desktop job; both parts restore one cache,
+  # part 1 alone saves it, so the two never race on one cache write.
+  desktop-slow:
+    name: Test desktop slow tier (part ${{ matrix.part }} of 2)
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+
+    env:
+      # Tests are built with light optimization (opt-level 1) in CI only. The
+      # oracle-reading suites parse the PCGen corpus; unoptimized they took
+      # 69 min (core) + 14 min (desktop) on job 123177169190. Local builds
+      # are unchanged: this is a CI env var, not a Cargo.toml profile.
+      CARGO_PROFILE_TEST_OPT_LEVEL: "1"
+      # Drop debuginfo: the ubuntu-latest runner disk filled during desktop shell
+      # tests (ld Bus error / No space left on device).
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+
+    steps:
+      - name: Free runner disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL" || true
+          df -h /
+
+      - uses: actions/checkout@v7
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            mold
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            apps/desktop/src-tauri -> target
+          save-if: ${{ matrix.part == 1 }}
+
+      # Fetches the pinned PCGen oracle checkout so `cargo test` has a real
+      # corpus to read. Without this step, CI runs 35050389421 ("Publish
+      # tester release" on develop after PR #391) and 35045137495 both hit
+      # `PinnedTree::load(...).expect(...)` panics in oracle-reading tests —
+      # PR #391 guarded one lib test, but the wider `cargo test` run reaches
+      # dozens more that assume the oracle is present. The oracle is test
+      # input only; it is never shipped.
+      - name: Fetch the pinned PCGen oracle (test input only; never shipped)
+        run: |
+          scripts/fetch-pcgen-oracle.sh --dest "$HOME/workspace/repos/pcgen" --quiet
+          echo "PCGEN_REPO_DIR=$HOME/workspace/repos/pcgen" >> "$GITHUB_ENV"
+          echo "PCGEN_CORPUS_ROOT=$HOME/workspace/repos/pcgen/data" >> "$GITHUB_ENV"
+
+      # The `slow` tier (scripts/slow-tier.tsv), this job's half of the desktop rows. It builds the desktop tests itself.
+      - name: Run desktop slow-tier tests
+        run: python3 -u scripts/slow_tier.py run desktop --part ${{ matrix.part }}/2
+
   # The end-to-end test with Pack A's real file, with the two Pack A secrets (R-12: it fails without
   # them). A PR from a fork gets no secrets, so its check fails here.
   pack-a:
@@ -231,7 +297,7 @@ jobs:
 
   report:
     name: Test (PR into develop)
-    needs: [changes, root, desktop, pack-a]
+    needs: [changes, root, desktop, desktop-slow, pack-a]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -242,11 +308,13 @@ jobs:
           CODE: ${{ needs.changes.outputs.code }}
           ROOT: ${{ needs.root.result }}
           DESKTOP: ${{ needs.desktop.result }}
+          DESKTOP_SLOW: ${{ needs.desktop-slow.result }}
           PACK_A: ${{ needs.pack-a.result }}
         run: |
-          echo "changes=$CHANGES code=$CODE root=$ROOT desktop=$DESKTOP pack_a=$PACK_A"
+          echo "changes=$CHANGES code=$CODE root=$ROOT desktop=$DESKTOP desktop_slow=$DESKTOP_SLOW pack_a=$PACK_A"
           test "$CHANGES" = success
           if [ "$CODE" = true ]; then want=success; else want=skipped; fi
           test "$ROOT" = "$want"
           test "$DESKTOP" = "$want"
+          test "$DESKTOP_SLOW" = "$want"
           test "$PACK_A" = "$want"
