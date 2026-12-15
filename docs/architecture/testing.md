@@ -87,8 +87,8 @@
 | You changed... | Run this |
 |---|---|
 | anything, per batch (AGENTS.md rule 10) | `python3 scripts/affected_tests.py`: prints the commands for the tests that name the changed files (a search by name: a test that reaches the file only through another module is not picked; the PR check is the gate), the slow tests it leaves to the PR check and the rule per file; exit 3 = FULL (a file most tests read: run the full set once); a file under "no rule" is widened, and the printed widened command is enough |
-| a brief, dispatch prompt or package doc, before dispatch | `python3 scripts/brief_check.py <file.md>` (or `-` for stdin): lists each repo path that does not exist and each count with no command in its paragraph; exit 1 = findings; it cannot see a stale command or a wrong meaning |
-| merging a pull request | `scripts/merge_pr.sh <n>`: refuses unless the PR is open, mergeable and every check passed; deletes the worktree and branches only after the state reads MERGED; tests in `scripts/tests/test_merge_pr.py` |
+| a brief, dispatch prompt or package doc, before dispatch | `python3 scripts/brief_check.py <file.md>` (or `-` for stdin): lists each repo path that does not exist and each count with no command in its paragraph; exit 1 = findings; it cannot see a stale command, a wrong meaning, or a figure in a paragraph that holds any backticked command |
+| merging a pull request | `scripts/merge_pr.sh <n>`: refuses unless the PR is open, mergeable and every check passed; deletes the worktree and branches only after the state reads MERGED, only when they point at the PR's head commit (the remote with a lease), never for a fork's PR; tests in `scripts/tests/test_merge_pr.py` |
 | `src/**/*.rs` (rules-core) | `cargo test --locked` from repo root |
 | `crates/codex-ingest/**/*.rs` (PCGen converter/oracle) | `cargo test --locked -p codex-ingest` from repo root |
 | `apps/desktop/src-tauri/src/**/*.rs` | `cd apps/desktop/src-tauri && cargo test --locked` |

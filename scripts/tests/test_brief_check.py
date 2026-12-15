@@ -66,6 +66,13 @@ class PathCheck(Base):
                 "`scripts/made.py` *new*; `docs/notes/pkg/part-e0-f3-...`; a stray `scripts/stray.py`; `ls src/node_modules/pkg/index.js`; `grep -v '^scripts/pattern.py'`\n")
         self.assertEqual(self.kinds(text), [])
 
+    def test_dir_only_ignore_pattern_matches_a_missing_dir(self):
+        (self.root / ".gitignore").write_text("target/\n")
+        self.assertEqual(self.kinds("Build output lands in `src/sub/target`.\n"), [])
+
+    def test_add_or_create_right_before_a_path_exempt(self):
+        self.assertEqual(self.kinds("Add `scripts/made.py` and create scripts/made2.py.\n"), [])
+
     def test_globs_placeholders_urls_and_refs_exempt(self):
         text = ("`scripts/*.py`, `docs/notes/area-N-x/a.md`, `docs/<pkg>/a.md`, `$ROOT/src/x.rs`, "
                 "https://example.org/src/x.rs, origin/develop, and/or, `scripts/tool.py::Case`\n")
@@ -102,6 +109,45 @@ class FigureCheck(Base):
         ])
         self.assertEqual(self.kinds(text), [])
 
+    def test_spec_arithmetic_versions_units_and_lists_pass(self):
+        text = "\n\n".join([
+            "The table must contain exactly 21 rows.",
+            "Each pass adds 13 x 13 = 169 computes.",
+            "Pack 3 x Arrows (20) = 60 arrows.",
+            "It keeps the Java 25 requirement.",
+            "A backpack 60 lb of gear.",
+            "A 7 x 11 grid.",
+            "Covers levels 2 and 3 deterministic outputs.",
+            "Holds 4 pouches + chalk.",
+            "The seed must contain exactly 21 rows: 7 race rows, 12 class rows.",
+            "Java 25 is required for 6.09 development.",
+            "| `cd apps/x && cargo test --locked` | 636 passed, 0 failed |",
+            "So roughly **30% of the catalog** sits outside.",
+            "It probes 8 specialties × 21 pairs.",
+            "Four creatures rate EL 5 vs APL 1.",
+            "| Java 25 availability | not installed |",
+        ])
+        self.assertEqual(self.kinds(text), [])
+
+    def test_sentence_start_capital_is_not_a_name(self):
+        self.assertEqual([k for _, k, _ in self.kinds("The suite holds rows. The 436 rows fail.\n")],
+                         ["bare-figure"])
+
+    def test_counts_next_to_arithmetic_or_plus_still_flagged(self):
+        text = "\n\n".join([
+            "Custody: 41 entries + 4 remainders.",
+            "Sabotage = disable it: 14 of 187 red.",
+            "Population: 4,334 + 392 = 4,726 of 23,315.",
+            "- **Acceptance:** All 26 code-bearing criteria pass.",
+            "The 17 deferred books.",
+            "| 5 Price 35 books |",
+            "Board: 13,458 / 38,372 = 35.07%.",
+            "Met (6 rows + `x`).",
+            "No disagreements. Reads 84% of corpus.",
+        ])
+        found = [x[2].split()[0] for x in self.kinds(text + "\n")]
+        self.assertEqual(found, ["41", "4", "14", "4,726", "26", "17", "35", "35.07%", "6", "84%"])
+
     def test_ratio_is_a_figure(self):
         self.assertEqual([k for _, k, _ in self.kinds("It reaches 214 of 1,404 rows.\n")], ["bare-figure"])
 
@@ -131,6 +177,21 @@ class Cli(Base):
         self.assertEqual(doc["findings"][0]["kind"], "bare-figure")
         self.assertEqual(doc["findings"][0]["file"], "-")
         self.assertIn("cannot_see", doc)
+
+    def test_cannot_see_names_every_blind_spot(self):
+        for words in ("about", "first folder", "any backticked command"):
+            self.assertIn(words, bc.CANNOT_SEE)
+
+    def test_root_comes_from_the_file_not_the_cwd(self):
+        (self.root / "dirty.md").write_text("Edit `scripts/nope.py`.\n")
+        with tempfile.TemporaryDirectory() as away:
+            r = subprocess.run([sys.executable, str(SCRIPT), str(self.root / "dirty.md")], capture_output=True,
+                               text=True, cwd=away)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            (Path(away) / "x.md").write_text("x\n")
+            r = subprocess.run([sys.executable, str(SCRIPT), "x.md"], capture_output=True, text=True, cwd=away)
+            self.assertEqual(r.returncode, 2)
+            self.assertIn("not inside a git repo", r.stderr)
 
     def test_bad_utf8_is_bad_input(self):
         (self.root / "bin.md").write_bytes(b"\xff\xfe\x00bad")
