@@ -1,6 +1,6 @@
 ---
 title: STC-49 — Gear Tabs, Mannequin and Campaign Screens — Release Package
-status: authored, not launched — launch waits for the operator's go (scope-draft.md §7)
+status: closed 2026-12-15 — merged into develop as 21e42205a7 (pull request 453); alpha-v0.49.193
 bundle_id: STC-49
 slug: gear-tabs-and-campaign-screens
 scope: docs/stc/stc-49-gear-tabs-and-campaign-screens
