@@ -152,3 +152,12 @@ State at the end of the third run (2026-12-14, run `wf_b49e9ea5-8a8`); search `s
 | CODEX-139 | E6.2 | with the whole corpus, the first class list, the first feat picker and a sheet reload are slow | fourth run |
 | CODEX-140 | E6.2 | a cleric's deity does not grant the favored weapon's proficiency with the whole corpus (1 smoke row) | fourth run |
 | CODEX-141 | E6.2 | a Psion's Spells tab prints `Level 1` and `highest power level 0` with the whole corpus (1 smoke row) | fourth run |
+
+State at the end of the fourth run (2026-12-15, run `wf_6efd2be5-d6d`); search `subtask of: CODEX-53` = 46 cards, 38 `Done`:
+
+| Card | Found by | What | State |
+|---|---|---|---|
+| CODEX-138, 139, 140, 141 | (above) | (above) | `Done` |
+| CODEX-142 | CODEX-141 | the printed spell page of a manifester prints per-level known lines (found by reading) | fifth run |
+| CODEX-148 | E6.2 | Enter on a worn Longsword moves nothing unless the market rows ran first | fifth run |
+| CODEX-149 | E7.1 | CODEX-101 and CODEX-135 carried `STC-49-intake` but are features for a later package; moved to tag `next-package-intake` (`todd-review`) | `Done` |

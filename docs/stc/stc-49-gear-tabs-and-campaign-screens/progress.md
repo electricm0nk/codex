@@ -66,6 +66,16 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
   E6.2 is `partial`. Reconcile: 43 cards under CODEX-53, 32 `Done`; the board holds every one (59 on the sprint);
   the lead wrote the missing D-32 block on CODEX-122. Fourth run started (`wf_6efd2be5-d6d`): CODEX-138, 139, 140,
   141 at the same time; then E6.2 for the last rows; then E7.1 to E7.4.
+- 2026-12-15: the fourth run ended (run `wf_6efd2be5-d6d`, 8 agents; the run journal has one result line per
+  agent): CODEX-138 (the row was wrong, not the product), CODEX-139 (measured; one small fix in the equipment
+  resolver; the longer smoke waits stay, `todd-review`), CODEX-140 (the Bio blur did not refresh the weapons
+  table; fixed), CODEX-141 (the Spells tab read a manifester's known table as per-level caps; fixed) are
+  `complete`. E6.2 (CODEX-73) is `complete`: 289 of 289 smoke rows green or manual, by the full run at
+  `0344d7e6b3` plus later runs of 151 rows (heads in the CODEX-73 receipt). E7.1 (CODEX-74) is `partial`: two
+  found cards are `Open`, CODEX-142 and CODEX-148. Reconcile: 46 cards under CODEX-53, 38 `Done`; the board holds
+  every one (62 on the sprint); every `todd-review` card of the package (14) has its D-32 block; `needs-todd` is
+  empty; the lead shared the new tag `next-package-intake` with user `todd`. Fifth run started
+  (`wf_8d44b74e-c81`): CODEX-142 and CODEX-148, then E7.1 to E7.4.
 
 ## DISCOVERED
 - 2026-12-14, CODEX-122 (found card): CODEX-131 — once bought items resolve, three gear smoke rows stay red for other causes: Move to after a container rename (`sheet-gear-customize`), Wear on a ring that sits in the Pouch (`sheet-gear-wear-by-button`), no ring question (`sheet-gear-wear-ring-question`). Also `todd-review` on CODEX-122: its fix writes `authoring_workbench.rs` (no lane) and E6.2's `spec.json` re-pins.
