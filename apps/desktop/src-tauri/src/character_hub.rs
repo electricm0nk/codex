@@ -19755,7 +19755,8 @@ mod tests {
         // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324.
         // + 13 gap rows of animal_archive: 2324 -> 2337.
         // + 67 gap rows of martial_arts_handbook: 2337 -> 2404.
-        assert_eq!(response.entries.len(), 2404, "no record may be filtered away");
+        // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
+        assert_eq!(response.entries.len(), 2418, "no record may be filtered away");
         for entry in &response.entries {
             let eligibility = entry
                 .eligibility
@@ -19800,7 +19801,7 @@ mod tests {
     #[test]
     fn the_character_less_catalog_sends_no_eligibility_key() {
         let response = crate::feat_catalog::build_feat_catalog();
-        assert_eq!(response.entries.len(), 2404);
+        assert_eq!(response.entries.len(), 2418); // + 14 gap rows of advanced_class_origins
         assert!(response.entries.iter().all(|entry| entry.eligibility.is_none()));
         let json = serde_json::to_string(&response.entries[0]).expect("serialises");
         assert!(!json.contains("eligibility"), "{json}");

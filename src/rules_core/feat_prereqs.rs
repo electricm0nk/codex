@@ -734,7 +734,8 @@ mod prerequisite_tests {
         // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324.
         // + 13 gap rows of animal_archive: 2324 -> 2337.
         // + 67 gap rows of martial_arts_handbook: 2337 -> 2404.
-        assert_eq!(reports.len(), 2404);
+        // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
+        assert_eq!(reports.len(), 2418);
         let eligible = reports.iter().filter(|report| report.is_eligible).count();
         // 211 (of the original 690) + all 23 UCA Story Feats: every one of
         // UCA's records carries only a `PRETEXT:` prose prerequisite, which

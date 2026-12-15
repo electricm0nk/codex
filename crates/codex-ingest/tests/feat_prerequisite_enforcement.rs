@@ -375,7 +375,7 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 37 of monster_hunters_handbook's 37 (`feat_gap_prereq_tokens.rs`: every row carries one).
     // + 13 of animal_archive's 13 (`feat_gap_prereq_tokens.rs`: every row carries one).
     // + 66 of martial_arts_handbook's 67 (Merciful Takedown carries none).
-    assert_eq!(with_any, 2198, "of 2404");
+    assert_eq!(with_any, 2212, "of 2418"); // + 14 of advanced_class_origins (every row carries one)
 }
 
 // ---------------------------------------------------------------------------
@@ -584,7 +584,7 @@ fn every_ineligible_feat_states_a_reason_for_every_build() {
         let level = input.chosen.class_levels[0].level;
         let facts = prereq_facts(input);
         let reports = evaluate_every_catalog_feat(&facts);
-        assert_eq!(reports.len(), 2404); // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
+        assert_eq!(reports.len(), 2418); // + 14 of advanced_class_origins: 2404 -> 2418; // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
         for report in &reports {
             if report.is_eligible {
                 assert_eq!(report.unavailable_reason(), None);
