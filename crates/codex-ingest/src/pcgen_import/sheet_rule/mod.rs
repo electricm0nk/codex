@@ -2226,7 +2226,10 @@ mod term_level_refusal_gate {
         // Versatile Performance ~ Dance reading `SKILL.<name>.MISC`.
         // 369 -> 370: occult_origins's Quell Energy spell joins degraded: its `DESC` formula is refused by the
         // parser (malformed), the words print.
-        assert_eq!(degraded.len(), 370, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 370 -> 372: haunted_heroes_handbook's two records join degraded, the words print: the Possessed Hand
+        // feat (its `BONUS:COMBAT` formula is refused by the parser, malformed) and Rivethun Spirit Channeler ~
+        // Wisdom (its `BONUS:STAT` targets `BASESPELLSTAT;Class` and `BASESPELLKNOWNSTAT;Class` have no mapping).
+        assert_eq!(degraded.len(), 372, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 9394,
+  "catalog_rows": 9407,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -18359,9 +18359,9 @@
         "forget_directive": 2
       },
       "list": "Gear",
-      "shown": 2214,
+      "shown": 2221,
       "shown_with_no_type_tags": 209,
-      "source": 2425
+      "source": 2432
     },
     {
       "dropped": 89,
@@ -18370,9 +18370,9 @@
         "duplicate_key": 65
       },
       "list": "Magic",
-      "shown": 3863,
+      "shown": 3868,
       "shown_with_no_type_tags": 0,
-      "source": 3952
+      "source": 3957
     },
     {
       "dropped": 7,
@@ -18392,9 +18392,9 @@
         "template": 45
       },
       "list": "Weapons",
-      "shown": 589,
+      "shown": 590,
       "shown_with_no_type_tags": 0,
-      "source": 786
+      "source": 787
     }
   ],
   "not_drop_reasons": {

@@ -774,10 +774,12 @@ mod generic_pool_group_selection_wiring_tests {
         // newly-traced zero-content gap, see receipt) remain the honest 3 unresolved via this
         // resolver -- `52 - 48 - 1(Sanguine, desc-formula only, see the sibling test below) = 3`.
         // Every other pool UNCHANGED, re-verified.
+        // haunted_heroes_handbook adds one sorcerer bloodline group (Possessed) and one cleric domain
+        // group, each with a resolvable member: 48/52 -> 49/53 and 47/72 -> 48/73 (this test's own report).
         assert!(
-            report.contains("Sorcerer Bloodline: 48/52")
+            report.contains("Sorcerer Bloodline: 49/53")
                 && report.contains("Bloodrager Bloodline: 13/13")
-                && report.contains("Cleric Domain: 47/72")
+                && report.contains("Cleric Domain: 48/73")
                 && report.contains("Shaman Spirit: 11/13")
                 && report.contains("Warpriest Blessing: 0/39")
                 && report.contains("Cavalier Order: 1/8"),
@@ -874,9 +876,9 @@ mod generic_pool_group_selection_wiring_tests {
         // exactly -- proof this pass did not silently change or duplicate the first resolver's
         // own measure, only add a second one alongside it.
         assert!(
-            report.contains("Sorcerer Bloodline: bonus_vars=48/52")
+            report.contains("Sorcerer Bloodline: bonus_vars=49/53")
                 && report.contains("Bloodrager Bloodline: bonus_vars=13/13")
-                && report.contains("Cleric Domain: bonus_vars=47/72")
+                && report.contains("Cleric Domain: bonus_vars=48/73")
                 && report.contains("Shaman Spirit: bonus_vars=11/13")
                 && report.contains("Warpriest Blessing: bonus_vars=0/39")
                 && report.contains("Cavalier Order: bonus_vars=1/8"),
@@ -976,9 +978,9 @@ mod generic_pool_group_selection_wiring_tests {
         // Groveborn, Primal, Anarchic -- all three now exhaustively `§27b`-proven, zero real,
         // un-traced Sorcerer Bloodline work remaining. Every other pool UNCHANGED.
         assert!(
-            report.contains("Sorcerer Bloodline: bonus_vars=48/52, combined(bonus_vars OR desc_formula)=49/52")
+            report.contains("Sorcerer Bloodline: bonus_vars=49/53, combined(bonus_vars OR desc_formula)=50/53")
                 && report.contains("Bloodrager Bloodline: bonus_vars=13/13, combined(bonus_vars OR desc_formula)=13/13")
-                && report.contains("Cleric Domain: bonus_vars=47/72, combined(bonus_vars OR desc_formula)=52/72")
+                && report.contains("Cleric Domain: bonus_vars=48/73, combined(bonus_vars OR desc_formula)=53/73")
                 && report.contains("Shaman Spirit: bonus_vars=11/13, combined(bonus_vars OR desc_formula)=12/13")
                 && report.contains("Warpriest Blessing: bonus_vars=0/39, combined(bonus_vars OR desc_formula)=9/39")
                 && report.contains("Cavalier Order: bonus_vars=1/8, combined(bonus_vars OR desc_formula)=2/8"),

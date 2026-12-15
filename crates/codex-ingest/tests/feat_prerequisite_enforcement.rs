@@ -239,10 +239,10 @@ fn the_pre_kind_census_is_the_real_one() {
         // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT and
         // PREPROFWITHSHIELD, declared unmodelled in `pre_tokens.rs`).
         ("!PRERACE", 2),
-        ("PREABILITY", 1830),
-        ("PREALIGN", 28),
-        ("PRECHECKBASE", 2),
-        ("PRECLASS", 153),
+        ("PREABILITY", 1841),
+        ("PREALIGN", 29),
+        ("PRECHECKBASE", 3),
+        ("PRECLASS", 154),
         ("PREDEITY", 82),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
@@ -254,7 +254,7 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRELEVEL", 40),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 485),
+        ("PREMULT", 487),
         ("PREPCLEVEL", 15),
         ("PREPROFWITHARMOR", 7),
         ("PREPROFWITHSHIELD", 10),
@@ -263,7 +263,7 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESIZEEQ", 2),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 398),
+        ("PRESKILL", 402),
         ("PRESPELL", 40),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
@@ -273,7 +273,7 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESTAT", 276),
         ("PRETEMPLATE", 34),
         ("PRETEXT", 372),
-        ("PRETOTALAB", 447),
+        ("PRETOTALAB", 449),
         ("PREVAREQ", 14),
         ("PREVARGT", 14),
         ("PREVARGTEQ", 1156),
@@ -331,13 +331,16 @@ fn the_pre_kind_census_is_the_real_one() {
     // 5835 -> 5855 (modelled 5152 -> 5169): occult_origins's feats, +20 clauses, 17 of them modelled
     // (all but PREDEITY's +1, PRESPELL's +1 and PRETEXT's +1): PREABILITY +7, PRECLASS +1, PREDEITY +1,
     // PRESKILL +9, PRESPELL +1, PRETEXT +1.
-    assert_eq!(total, 5855);
+    // 5855 -> 5877 (modelled 5169 -> 5189): haunted_heroes_handbook's feats, +22 clauses, 20 of them modelled
+    // (all but PREALIGN's +1 and PRECHECKBASE's +1): PREABILITY +11, PREALIGN +1, PRECHECKBASE +1, PRECLASS +1,
+    // PREMULT +2, PRESKILL +4, PRETOTALAB +2 (this test's own failing-run output, diffed per kind).
+    assert_eq!(total, 5877);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 5169);
+    assert_eq!(modelled, 5189);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the

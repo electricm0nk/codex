@@ -784,11 +784,14 @@ mod tests {
         // + occult_origins's 1 equipment rule (Scarab of the Second Throne, an amulet;
         // `data/sheet_rules/occult_origins/equipment`): 8933 -> 8934, tagged 3558 -> 3559,
         // resolved 3476 -> 3477, principals 2482 -> 2483 (this test's own F-12/F-13 print).
-        assert_eq!(rules.len(), 8934);
-        assert_eq!(with_tag, 3559);
+        // + haunted_heroes_handbook's 13 equipment rules (13 records, no `#` rows;
+        // `data/sheet_rules/haunted_heroes_handbook/equipment`): 8934 -> 8947, tagged 3559 -> 3562,
+        // resolved 3477 -> 3480, principals 2483 -> 2486 (this test's own F-12/F-13 print).
+        assert_eq!(rules.len(), 8947);
+        assert_eq!(with_tag, 3562);
         assert_eq!(with_line, 1617);
-        assert_eq!(resolved(&all), 3477);
-        assert_eq!(resolved(&principals), 2483);
+        assert_eq!(resolved(&all), 3480);
+        assert_eq!(resolved(&principals), 2486);
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");
     }

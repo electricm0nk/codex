@@ -941,7 +941,12 @@ mod prerequisite_tests {
         // **515 -> 516** when occult_origins's 13 feat gap rows joined (2418 -> 2431 records): one is open to
         // this Fighter, listed by a one-off print of the book's eligible rows in this test: Chakra Mandala, with
         // one "not verified" note (no roster of the Ki Pool) and no unmet clause.
-        assert_eq!(eligible, 516, "a starting Fighter's real eligible-feat count");
+        // **516 -> 523** when haunted_heroes_handbook's 20 feat gap rows joined (2431 -> 2451 records): seven are
+        // open to this Fighter, listed by a one-off print of the book's eligible rows in this test, none with an
+        // unmet clause: five with no prerequisite (Banish Possessor, Possessed Hand, Respectful Prey, Spirit Ridden,
+        // Spiritual Training), Spirit Ally ("not verified": spellcasting prerequisites are not modelled) and
+        // Subconscious Usurpation ("not verified": base saving-throw prerequisites are not modelled).
+        assert_eq!(eligible, 523, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

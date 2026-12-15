@@ -3643,5 +3643,14 @@
       "converter",
       "d20pfsrd:https://www.d20pfsrd.com/equipment/goods-and-services/technological-gear/"
     ]
+  },
+  {
+    "key": "Siphoned Haunt Grenade",
+    "reason": "the PCGen row carries no COST token (hhh_equip_magic_items.lst); d20pfsrd lookups by name found no page that prices it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/wondrous-items/r-z/siphoned-haunt-grenade/",
+      "d20pfsrd:https://www.d20pfsrd.com/feats/item-creation-feats/haunt-scavenger/"
+    ]
   }
 ]

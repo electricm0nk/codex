@@ -587,6 +587,7 @@
 {"category":"General","key":"Double Spear","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","TwoHanded","Double","Piercing","Spear","Weapon Group Spears","Weapon Group Double"]}
 {"category":"General","key":"Split-Blade Sword","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","OneHanded","Slashing","Sword","BladeHeavy","Weapon Group Blades Heavy"]}
 {"category":"General","key":"Traveling Kettle","list":"Weapons","types":["Weapon","Resizable","Melee","Simple","Light","Finesseable","Bludgeoning","Weapon Group Monk"]}
+{"category":"General","key":"Repellent Salts","list":"Weapons","types":["Alchemical","Consumable","Weapon","Ranged","Thrown","Fire","Splash"]}
 {"category":"ArmsArmor","key":"Padded Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Leather Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Studded Leather (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit"]}
@@ -2911,6 +2912,13 @@
 {"category":"General","key":"Quintain","list":"Gear","types":["Goods","Tools"]}
 {"category":"General","key":"Handwraps","list":"Gear","types":["Glove"]}
 {"category":"General","key":"Wandering Punishment","list":"Gear","types":[]}
+{"category":"General","key":"False Ectoplasm","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Haunt Detector","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Mindburn Incense","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Pump Organ","list":"Gear","types":["Goods","Tools","Instrument","Keyboard"]}
+{"category":"General","key":"Quicksilver Barometer","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Spirit Compass","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Storm Glass","list":"Gear","types":["Goods","Tools"]}
 {"category":"ArmsArmor","key":"Mattock of the Titans","list":"Magic","types":["Magic","Wondrous","Tool","Weapon","Melee","Martial","OneHanded","Bludgeoning","Hammer","Metal","Adamantine","Masterwork"]}
 {"category":"ArmsArmor","key":"Axe of the Dwarvish Lords","list":"Magic","types":["Artifact","Major"]}
 {"category":"General","key":"Potion","list":"Magic","types":["Potion","Consumable","Combat Gear"]}
@@ -6774,3 +6782,8 @@
 {"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Undead)","list":"Magic","types":["Magic","Wondrous","Glove"]}
 {"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Vermin)","list":"Magic","types":["Magic","Wondrous","Glove"]}
 {"category":"MagicItems","key":"Scarab of the Second Throne","list":"Magic","types":["Magic","Wondrous","Amulet"]}
+{"category":"MagicItems","key":"Jar of Haunt Siphoning","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Papyrus of Eternal Rest","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Psychic Aurascope","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Shawl of the Lingering","list":"Magic","types":["Magic","Wondrous","Headgear"]}
+{"category":"MagicItems","key":"Siphoned Haunt Grenade","list":"Magic","types":["Magic","Wondrous","Consumable","Weapon","Ranged","Thrown","Splash"]}
