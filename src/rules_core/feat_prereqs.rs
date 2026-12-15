@@ -735,8 +735,9 @@ mod prerequisite_tests {
         // + 13 gap rows of animal_archive: 2324 -> 2337.
         // + 67 gap rows of martial_arts_handbook: 2337 -> 2404.
         // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
-        // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451.
-        assert_eq!(reports.len(), 2451);
+        // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451;
+        // + 21 of heroes_of_golarion: 2451 -> 2472.
+        assert_eq!(reports.len(), 2472);
         let eligible = reports.iter().filter(|report| report.is_eligible).count();
         // 211 (of the original 690) + all 23 UCA Story Feats: every one of
         // UCA's records carries only a `PRETEXT:` prose prerequisite, which

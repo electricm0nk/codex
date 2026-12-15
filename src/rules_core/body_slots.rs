@@ -787,7 +787,8 @@ mod tests {
         // + haunted_heroes_handbook's 13 equipment rules (13 records, no `#` rows;
         // `data/sheet_rules/haunted_heroes_handbook/equipment`): 8934 -> 8947, tagged 3559 -> 3562,
         // resolved 3477 -> 3480, principals 2483 -> 2486 (this test's own F-12/F-13 print).
-        assert_eq!(rules.len(), 8947);
+        // + heroes_of_golarion's 8 equipment rules (8 records, no `#` rows): 8947 -> 8955.
+        assert_eq!(rules.len(), 8955);
         assert_eq!(with_tag, 3562);
         assert_eq!(with_line, 1617);
         assert_eq!(resolved(&all), 3480);

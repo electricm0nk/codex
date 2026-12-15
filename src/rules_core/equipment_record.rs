@@ -539,7 +539,8 @@ mod container_tests {
         }
         // + adventurers_armory's equipment rules (15 files, 16 rows, 3 weapons): (243, 284, 126) -> (258, 300, 129).
         // + technology_guide's equipment rules: (258, 300, 129) -> (260, 302, 130).
-        assert_eq!((tagged_files, tagged_rows, weapon_rows), (260, 302, 130), "sheet-rule Container tag population");
+        // + heroes_of_golarion's Air Repeater and Breech-Loader (two Container weapons): (260, 302, 130) -> (262, 304, 132).
+        assert_eq!((tagged_files, tagged_rows, weapon_rows), (262, 304, 132), "sheet-rule Container tag population");
     }
 
     #[test]
@@ -564,7 +565,9 @@ mod container_tests {
             (contains.len(), count(&contains, "lb"), count(&contains, "unlim"), count(&contains, "unstated"), count(&contains, "other")),
             // + adventurers_armory's 12 CONTAINS records (3 lb, 9 unlimited): (221, 132, 89) -> (233, 135, 98).
             // + technology_guide's 1 CONTAINS record (unlimited): (233, 135, 98) -> (234, 135, 99).
-            (234, 135, 99, 0, 0),
+            // + heroes_of_golarion's 2 CONTAINS records (Air Repeater, Breech-Loader; `CONTAINS:1|FirearmCartridge=..`,
+            // a number first): (234, 135, 99) -> (236, 137, 99).
+            (236, 137, 99, 0, 0),
             "CONTAINS records by first field, behind the weight flag (the 49 `*` records were unstated)"
         );
 
@@ -646,7 +649,9 @@ mod container_tests {
         assert_eq!(a, b, "settled ammunition fields agree with the source tokens");
         // + adventurers_armory's records: (89, 78, 243, 38) -> (91, 80, 245, 41).
         // + technology_guide's 3 Ammunition records: (91, 80, 245, 41) -> (91, 80, 248, 41).
-        assert_eq!(a, (91, 80, 248, 41), "uses ammunition, names a family, is ammunition, states BASEQTY");
+        // + heroes_of_golarion's 2 firearms (projectile, each naming its cartridge family) and 6 Ammunition
+        // records: (91, 80, 248, 41) -> (93, 82, 254, 41) (this test's failing-run output).
+        assert_eq!(a, (93, 82, 254, 41), "uses ammunition, names a family, is ammunition, states BASEQTY");
     }
 
     #[test]

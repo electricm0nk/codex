@@ -4393,7 +4393,8 @@ mod evaluate_tests {
     /// newly converted book cannot fall out of the newest-printing order unnoticed.
     #[test]
     fn every_book_in_the_package_has_a_printing_date_or_is_named_undated() {
-        const UNDATED_BOOKS: &[&str] = &["core_essentials", "mythic_adventures", "pathfinder_unchained", "ultimate_psionics"];
+        // heroes_of_golarion: its `.pcc` states no `SOURCEDATE:`.
+        const UNDATED_BOOKS: &[&str] = &["core_essentials", "heroes_of_golarion", "mythic_adventures", "pathfinder_unchained", "ultimate_psionics"];
         let missing: Vec<String> = std::fs::read_dir(repo().join("data/sheet_rules"))
             .expect("the package folder")
             .flatten()
