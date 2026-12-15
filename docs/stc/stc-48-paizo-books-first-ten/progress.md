@@ -123,3 +123,4 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
+- E1.7 (CODEX-24) | complete | rebased SHA in `git log --grep 'E1.7: receipt'` on tranche-48 | `artifacts/epic_1/E1.7_cycle_receipt.md` (Occult Origins: equipment 1, feats 13, spells 18 (17 served; Ancestral Memory under ISWG), class features 217, all held; 31 of 31 .MOD rows land; 695 other-book files each with a cause; no found cards)
