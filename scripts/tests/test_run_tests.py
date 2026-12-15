@@ -163,6 +163,7 @@ class Door(unittest.TestCase):
             "RUN_TESTS_CONFIG": str(self.tmp / "no-config.env"),
             "RUN_TESTS_GUESTS": "g1=u@fake:2222:url g2=u@fake:2223:url2",
             "RUN_TESTS_MAX_CARGO": "1000",
+            "CI": "", "GITHUB_ACTIONS": "", "RUN_TESTS_WIDE_REASON": "",
         }
 
     def tearDown(self):
@@ -435,6 +436,83 @@ class Door(unittest.TestCase):
         subprocess.run(["bash", str(DOOR), "--tree", str(self.tree), "--", "true"], capture_output=True, text=True, env=env, timeout=120)
         [res] = self.results()
         self.assertEqual((res["forced_empty"], res["reason"]), (False, "no guest configured"))
+
+
+    # --- the wide-run gate: a whole-set run needs the picker's FULL, a stated reason, or CI ---
+
+    def wide_tree(self, picker_exit=None):
+        """A tree with a fake cargo (prints its args), a fake verify.sh, and optionally a fake picker exiting so."""
+        (self.bin / "cargo").write_text('#!/usr/bin/env bash\necho "cargo ran: $*"\n')
+        (self.bin / "cargo").chmod(0o755)
+        (self.tree / "scripts").mkdir()
+        (self.tree / "scripts" / "verify.sh").write_text('echo "verify ran: $*"\n')
+        if picker_exit is not None:
+            (self.tree / "scripts" / "affected_tests.py").write_text(f"import sys; print('FULL'); sys.exit({picker_exit})\n")
+        git(self.tree, "add", "scripts")
+        git(self.tree, "commit", "-q", "-m", "fakes")
+
+    def test_wide_run_without_reason_is_refused_and_runs_nothing(self):
+        self.wide_tree()
+        r = self.door("--tree", str(self.tree), "--", "cargo", "test", "--locked", "--workspace")
+        self.assertEqual(r.returncode, 77, r.stderr)
+        self.assertNotIn("cargo ran", r.stdout)
+        self.assertIn("python3 scripts/affected_tests.py --base", r.stderr)
+        self.assertIn("RUN_TESTS_WIDE_REASON", r.stderr)
+        self.assertFalse((self.state / "locks").exists() and any((self.state / "locks").iterdir()), "no guest lock taken")
+        self.assertFalse((self.state / "results").exists() and self.results(), "no result: nothing ran")
+        for cmd in (["python3", "scripts/slow_tier.py", "run", "root"], ["bash", "scripts/verify.sh", "--local"],
+                    ["bash", "scripts/verify.sh", "--release"], ["cargo", "test", "--manifest-path", "x/Cargo.toml", "--", "--ignored"]):
+            self.assertEqual(self.door("--tree", str(self.tree), "--", *cmd).returncode, 77, cmd)
+
+    def test_wide_run_with_a_reason_runs_and_the_result_holds_the_reason(self):
+        self.wide_tree()
+        r = self.door("--tree", str(self.tree), "--", "cargo", "test", "--workspace", RUN_TESTS_WIDE_REASON="Cargo.lock changed")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("cargo ran: test --workspace", r.stdout)
+        [res] = self.results()
+        self.assertEqual(res["wide"], "reason: Cargo.lock changed")
+
+    def test_wide_run_when_the_picker_says_full_runs(self):
+        self.wide_tree(picker_exit=3)
+        r = self.door("--tree", str(self.tree), "--", "bash", "scripts/verify.sh", "--local")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("verify ran: --local", r.stdout)
+        [res] = self.results()
+        self.assertEqual(res["wide"], "picker: FULL")
+
+    def test_wide_run_when_the_picker_fails_is_refused(self):
+        self.wide_tree(picker_exit=2)
+        r = self.door("--tree", str(self.tree), "--", "cargo", "test", "--workspace")
+        self.assertEqual(r.returncode, 77, r.stderr)
+        self.assertNotIn("cargo ran", r.stdout)
+
+    def test_wide_run_in_ci_runs(self):
+        self.wide_tree()
+        for env in ({"CI": "true"}, {"GITHUB_ACTIONS": "true"}):
+            r = self.door("--tree", str(self.tree), "--", "python3", "-c", "print('slow ran')", "scripts/slow_tier.py", "run", **env)
+            self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual([res["wide"] for res in self.results()], ["ci", "ci"])
+
+    def test_narrow_runs_pass_the_gate_with_no_picker_and_no_reason(self):
+        self.wide_tree()  # no picker in the tree: a narrow run must not depend on it
+        for cmd, out in ((["cargo", "test", "--workspace", "pf_sheet_prints_the_ac"], "cargo ran: test --workspace pf_sheet_prints_the_ac"),
+                         (["bash", "scripts/verify.sh", "--local", "--only", "doc-links"], "verify ran: --local --only doc-links"),
+                         (["cargo", "test", "-p", "codex-pack", "packs::loader"], "cargo ran: test -p codex-pack packs::loader")):
+            r = self.door("--tree", str(self.tree), "--", *cmd)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn(out, r.stdout)
+        self.assertEqual([res["wide"] for res in self.results()], [None, None, None])
+
+    def test_ci_and_the_release_check_never_reach_the_door(self):
+        # The workflows call verify.sh with --local, and --release stays out of the door: so nothing in CI or inside
+        # the release check is refused. A workflow that called the door without --local would still pass by CI=true.
+        src = VERIFY.read_text()
+        self.assertIn('*" --local "*|*" --release "*|', src)
+        for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
+            for line in wf.read_text().splitlines():
+                if "verify.sh" in line and "run:" in line:
+                    self.assertIn("--local", line, f"{wf.name}: {line}")
+                self.assertNotIn("run_tests.sh", line, wf.name)
 
 
 if __name__ == "__main__":

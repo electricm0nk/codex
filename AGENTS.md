@@ -109,7 +109,9 @@ If those fields are missing, stop. Planning-ready is not execution-ready.
      `python3 scripts/affected_tests.py` derives the list: with no files it reads
      `git diff --name-only origin/develop...HEAD` plus uncommitted and untracked files (`--base <ref>`, or name the
      files), and prints the commands to run now, the slow tests it leaves to the PR check, and the rule that matched
-     each file. It only prints; it runs nothing. It is a search by name: over 300 commits it named 86.6 % of the
+     each file. It only prints; it runs nothing. The door (`scripts/run_tests.sh`) refuses a wide run (the slow tier,
+     the full `verify.sh` set, a `cargo test` of a whole workspace) with exit 77 unless the picker says FULL or
+     `RUN_TESTS_WIDE_REASON` states a reason. The picker is a search by name: over 300 commits it named 86.6 % of the
      test files each commit changed with its source (`python3 scripts/affected_tests.py backtest --commits 300`,
      origin/develop at e1d10f1f51). That figure is a proxy over co-changed tests, which the picker runs anyway: a
      test that reads the changed code only through another module is not picked, is not counted in it, and its slow
