@@ -30,8 +30,8 @@ Card state lives in YouTrack (`youtrack.md`). This file holds the log, the opera
   for an answer; `todd-review` = decided without the operator. Recorded as D-32. The lead moved 9 cards.
 
 ## Status matrix
-Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: YouTrack search
-`subtask of: CODEX-53 State: -Open` returns nothing.
+Closed 2026-12-15. All 46 cards under CODEX-53 are `Done`, and CODEX-53 is `Done`. Check: YouTrack search
+`subtask of: CODEX-53 State: -Done` returns nothing.
 
 ## Cycle log
 - 2026-12-13: launch. Preflight check 1 holds (`git merge-base --is-ancestor origin/develop HEAD` exits 0 at
@@ -88,6 +88,14 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
   every `todd-review` card of the package has its D-32 block. Two receipt slips, not corrected: the CODEX-77
   record is the section in `receipts.md`, not a file under `artifacts/epic_7/`; the CODEX-142 receipt says 3
   comments, the card has 2. Next: E7.5 (CODEX-78), the pull request `tranche-49 -> develop`.
+- 2026-12-15: E7.5 (CODEX-78) `complete`. Pull request #453: the first check run had 10 passes and 1 failure
+  ("Validate bound release manifest(s)": the release notes had no `Defects Fixed`, `Operational Notes` and `Update
+  Eligibility` headings). The lead added them (`919a2c9fe1`); all 11 checks passed; merged as `21e42205a7`. Build
+  run 49586162327 (`publish-tester-release.yml`) on `develop`: success on Linux and macOS, Windows skipped on
+  `develop`. Release `alpha-v0.49.193-21e42205`. Receipt: `artifacts/epic_7/CODEX-78_cycle_receipt.md`.
+- 2026-12-15: E7.6 (CODEX-79) `complete`. The graph was rebuilt at `develop` `21e42205a7` (run `wf_b8574a11-e5c`,
+  12 agents): 62801 to 65124 nodes, 137365 to 143352 edges; no node-count guard fired; no `--force`. Receipt:
+  `artifacts/epic_7/CODEX-79_cycle_receipt.md`. CODEX-53 is `Done`. The package is closed.
 
 ## DISCOVERED
 - 2026-12-14, CODEX-122 (found card): CODEX-131 — once bought items resolve, three gear smoke rows stay red for other causes: Move to after a container rename (`sheet-gear-customize`), Wear on a ring that sits in the Pouch (`sheet-gear-wear-by-button`), no ring question (`sheet-gear-wear-ring-question`). Also `todd-review` on CODEX-122: its fix writes `authoring_workbench.rs` (no lane) and E6.2's `spec.json` re-pins.

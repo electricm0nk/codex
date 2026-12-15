@@ -23,7 +23,7 @@ Count: `find docs/stc/stc-49-gear-tabs-and-campaign-screens/artifacts -name '*cy
 | E6 | CODEX-72 (independent check), 73 (UI smoke, 289 of 289) | `artifacts/epic_6/` |
 | E7 | CODEX-74 (scan), 75 (retrospective), 76 (sweep), 77 (this release surface) | `artifacts/epic_7/` |
 
-Found-work cards have receipts under `artifacts/found/`. The E7.5 pull request and E7.6 graph receipts are appended by those cards.
+Found-work cards have receipts under `artifacts/found/`. The E7.5 pull request receipt is `artifacts/epic_7/CODEX-78_cycle_receipt.md`; the E7.6 graph receipt is `artifacts/epic_7/CODEX-79_cycle_receipt.md`.
 
 ## Closure-script receipts
 
