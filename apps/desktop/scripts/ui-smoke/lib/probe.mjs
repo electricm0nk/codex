@@ -136,3 +136,24 @@ export function screenContains(snapshot, needle) {
   }
   return false;
 }
+
+/**
+ * A row's layout checks, read from the probe's `boxes` and `scrolling` (uiProbe.ts): every name in
+ * `row.fullyVisible` is a box the window and every clipping ancestor show whole; no name in `row.noScroll`
+ * scrolls. A snapshot without those fields fails the check rather than passing it.
+ */
+export function layoutProblems(snapshot, row) {
+  const problems = [];
+  const boxes = Array.isArray(snapshot?.boxes) ? snapshot.boxes : null;
+  for (const id of row.fullyVisible ?? []) {
+    const box = boxes?.find((b) => b.id === id);
+    if (!box) problems.push(`box not on screen: '${id}'`);
+    else if (!box.fullyVisible) problems.push(`box '${id}' is cut off (not wholly inside the window and the boxes around it)`);
+  }
+  const scrolling = Array.isArray(snapshot?.scrolling) ? snapshot.scrolling : null;
+  for (const name of row.noScroll ?? []) {
+    if (!scrolling) problems.push(`the probe reported no scroll state (checking '${name}')`);
+    else if (scrolling.includes(name)) problems.push(`'${name}' scrolls`);
+  }
+  return problems;
+}

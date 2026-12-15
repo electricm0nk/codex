@@ -16,6 +16,9 @@ import { buildPreviewDetail } from './previewData';
 import { formatHeldClasses } from './characterProgression';
 import { toCharacterMutationRefresh } from './characterSheetRefresh';
 import { restoreStarterCharactersMessage, starterSeedErrorsMessage } from './starterCharactersModel';
+import { listPacks } from '../packs/packStore';
+import { packListCharacters } from '../packs/build/buildSteps';
+import { loadPackCharacterList, type PackCharacterRow } from '../packs/build/packCharacterList';
 
 /**
  * Load Character screen, patterned after Pathbuilder's loader: a selectable
@@ -279,12 +282,44 @@ export function PcgImportReportPanel(props: { report: PcgImportReport; onClose: 
   );
 }
 
+/** The saved rule-pack characters, each with its pack's name and an Open that shows it on its pack's screen. */
+export function PackCharacterRows(props: { rows: PackCharacterRow[]; errors: string[]; onOpen: (row: PackCharacterRow) => void }) {
+  if (props.rows.length === 0 && props.errors.length === 0) return null;
+  return (
+    <section aria-label="Rule-pack characters" style={{ borderTop: '1px solid var(--color-border)', padding: '0.75rem 1rem' }}>
+      <h3 style={{ fontSize: '0.9rem', margin: '0 0 0.5rem' }}>Rule-pack characters</h3>
+      {props.errors.length ? (
+        <ul role="alert" style={{ color: 'var(--color-error)', fontSize: '0.8rem', margin: '0 0 0.5rem', paddingLeft: '1.2rem' }}>
+          {props.errors.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      ) : null}
+      {props.rows.map((row) => (
+        <div key={`${row.pack.packId}/${row.character.character_id}`} style={{ alignItems: 'center', display: 'flex', gap: '0.5rem', padding: '0.35rem 0' }}>
+          <div style={{ flex: 1 }}>
+            <p style={{ fontWeight: 700, margin: 0 }}>{row.character.label}</p>
+            <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.78rem', margin: '0.15rem 0 0' }}>
+              {row.packName} · saved {new Date(row.character.saved_at_ms).toLocaleString()}
+            </p>
+          </div>
+          <button type="button" aria-label={`Open ${row.character.label} (${row.packName})`} onClick={() => props.onOpen(row)} style={barButton('default', true)}>
+            Open
+          </button>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export function LoadCharacterScreen(props: {
   surface: CharacterHubListSurface | null;
   error: string | null;
   onCancel: () => void;
   onOpenSheet: (row: CharacterHubListRowSurface, detail: LoadSavedCharacterResponse | null) => void;
   onRefresh: () => void;
+  /** Opens a saved rule-pack character on its pack's screen. */
+  onOpenPackCharacter: (row: PackCharacterRow) => void;
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detail, setDetail] = useState<LoadSavedCharacterResponse | null>(null);
@@ -301,6 +336,7 @@ export function LoadCharacterScreen(props: {
   const [reportSending, setReportSending] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const [seedNotice, setSeedNotice] = useState<string | null>(null);
+  const [packCharacters, setPackCharacters] = useState<{ rows: PackCharacterRow[]; errors: string[] }>({ rows: [], errors: [] });
 
   const rows = props.surface?.rows ?? [];
   const selectedRow = rows.find((row) => row.characterId === selectedId) ?? null;
@@ -343,6 +379,28 @@ export function LoadCharacterScreen(props: {
       .catch((cause: unknown) => {
         if (!cancelled) {
           setSeedNotice(cause instanceof Error ? cause.message : 'Could not read the starter character status.');
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Every stored pack's saved characters (`pack_list_characters`), beside the others.
+  useEffect(() => {
+    if (!hasTauriRuntime()) {
+      return;
+    }
+    let cancelled = false;
+    loadPackCharacterList({ listPacks, packListCharacters })
+      .then((list) => {
+        if (!cancelled) {
+          setPackCharacters(list);
+        }
+      })
+      .catch((cause: unknown) => {
+        if (!cancelled) {
+          setPackCharacters({ rows: [], errors: [cause instanceof Error ? cause.message : 'Could not list the rule packs.'] });
         }
       });
     return () => {
@@ -630,6 +688,7 @@ export function LoadCharacterScreen(props: {
               </button>
             );
           })}
+          <PackCharacterRows rows={packCharacters.rows} errors={packCharacters.errors} onOpen={props.onOpenPackCharacter} />
         </div>
 
         {/* Detail pane */}

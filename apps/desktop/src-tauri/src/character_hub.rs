@@ -13421,6 +13421,25 @@ mod tests {
         }
     }
 
+    /// No monster-table creature is dropped without a reason: each key is offered (as a race or a
+    /// monster race) or named in a diagnostic line. The Couatl, which the engine creates
+    /// (`a_monster_race_holds_its_racial_hit_dice_as_class_levels`), is offered.
+    #[test]
+    fn every_monster_table_creature_is_offered_or_withheld_by_name() {
+        let roster = build_race_creation_roster();
+        let offered: BTreeSet<&str> = roster.races.iter().map(|race| race.race_id.as_str()).collect();
+        let mut dropped = BTreeSet::new();
+        for row in codex::rules_core::race_resolver::monster_race_rows() {
+            let key = row.monster.key;
+            let named = roster.diagnostics.iter().any(|line| line.contains(&format!("{key}:")));
+            if !offered.contains(format!("race:{}", key.to_lowercase()).as_str()) && !named {
+                dropped.insert(key);
+            }
+        }
+        assert!(dropped.is_empty(), "{} creatures dropped with no reason: {dropped:?}", dropped.len());
+        assert!(offered.contains("race:couatl"), "the Couatl is offered");
+    }
+
     /// A monster class is never offered as a pick: the class creation roster holds none of the
     /// Monster-tagged classes the monster races hold.
     #[test]
