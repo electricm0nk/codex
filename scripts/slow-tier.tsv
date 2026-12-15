@@ -41,14 +41,11 @@ root	unittests src/lib.rs [codex]	rules_core::pilot_compute::feat_skill_bonus_sh
 root	unittests src/lib.rs [codex]	rules_core::class_census::tests::sweep_mix_panel_row_reports_a_real_status_and_dedupes_blocking_ids	463.871
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_a_base_category_abilityselection_is_a_parameter_pick	618.902
 root	unittests src/lib.rs [codex]	rules_core::class_census::tests::census_id_set_matches_the_published_partition	548.4
-root	unittests src/lib.rs [codex]	rules_core::class_census::tests::sweep_covers_exactly_the_non_prestige_ids	514.526
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_owned_pool_yields_a_grant_row_or_is_a_listed_gap	677.877
 root	unittests src/lib.rs [codex]	rules_core::rules_catalog::crb::weapon_tables::class_weapon_proficiency_tests::every_census_class_has_a_known_proficiency_answer	126.581
 root	unittests src/lib.rs [codex]	rules_core::class_census::tests::prestige_alone_is_blocked_with_the_game_rule	655.782
-root	unittests src/lib.rs [codex]	rules_core::class_census::tests::every_prestige_class_alone_is_measured_today	661.171
 root	unittests src/lib.rs [codex]	rules_core::pilot_compute::class_facts_sheet_rules::tests::every_roster_class_answer_is_counted	429.406
 root	unittests src/lib.rs [codex]	rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable	2912.04
-root	unittests src/bin/class_census.rs [class_census]	tests::partition_non_prestige_never_folds_in_the_prestige_ids	851.382
 root	tests/race_rules/main.rs [race_rules]	alternate_racial_traits_change_computed_values::every_alternate_computes_on_its_own_race_without_an_unknown_key_diagnostic	145.356
 root	tests/class_levels/main.rs [class_levels]	class_chassis_and_hit_points_pin::every_class_chassis_and_hit_point_total_matches_its_pinned_value	63.526
 root	tests/class_levels/main.rs [class_levels]	class_skill_bonus_follows_class_record::every_census_class_prints_the_class_skill_bonus_its_record_grants	121.508

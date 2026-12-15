@@ -928,7 +928,7 @@ mod tests {
         fs::remove_dir_all(&app).unwrap();
     }
 
-    /// End to end with Pack A (R-12, G-4, G-5): pulls Pack A's latest release (`v0.2.1`) with
+    /// End to end with Pack A (R-12, G-4, G-5): pulls Pack A's latest release (`v0.3.0`) with
     /// PACK_A_REPO and PACK_A_TOKEN, makes a character through every build step by a scripted
     /// choice list, saves it and prints it. Run only by name (`--ignored --exact`), locally and by
     /// the PR check's Pack A job; with either variable unset it fails, it never skips. No record's
@@ -953,7 +953,7 @@ mod tests {
             .unwrap_or_else(|err| panic!("the pull failed: {}", err.replace(&key, "<key>").replace(&repo, "<repo>")));
         let crate::packs::github::Pull::Stored(stored) = pulled else { panic!("a first pull stores the pack") };
         assert!(stored.offered, "Pack A passes the checker: {} errors", stored.errors.len());
-        assert_eq!(stored.version.as_deref(), Some("0.2.1"), "the latest release is the tag this test is pinned to");
+        assert_eq!(stored.version.as_deref(), Some("0.3.0"), "the latest release is the tag this test is pinned to");
         let loaded = load_pack(&app, &stored.pack_id).unwrap();
         let records = &loaded.records;
         let kind_of = |kind: &'static str| records.iter().filter(move |r| str_of(r, "kind") == Some(kind));
