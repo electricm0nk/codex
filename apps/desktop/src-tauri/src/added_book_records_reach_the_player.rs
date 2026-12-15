@@ -4,7 +4,8 @@
 //! The books here are Adventurer's Armory (equipment and feats only), Technology Guide
 //! (equipment, feats, spells, one prestige class and class features) and Monster Hunter's
 //! Handbook (equipment, feats, spells and class features; it has no armour with an armour bonus,
-//! so no Armor Class test). The `.pcg` files are our own
+//! so no Armor Class test), and Animal Archive (equipment, feats, spells and class features; no
+//! armour with an armour bonus either). The `.pcg` files are our own
 //! (`crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg`,
 //! `pcg_added_book_powered_armour.pcg`), kept outside the comparison's test set: one Fighter each,
 //! wearing Field Plate or an HEV Suit. They go through the converter the sidecar runs and the app's
@@ -129,6 +130,43 @@ fn a_monster_hunters_handbook_item_feat_spell_and_class_feature_are_served() {
         .find(|row| row.book == "monster_hunters_handbook" && row.key == "Oozemaster ~ Ooze Bomb")
         .expect("Ooze Bomb is served from the book");
     assert!(feature.description.contains("acid"), "Ooze Bomb's own words: {:?}", feature.description);
+}
+
+#[test]
+fn an_animal_archive_item_feat_spell_and_class_feature_are_served() {
+    // The book's equipment rows print no words of their own (`grep -c DESC: anar_equipment.lst` is
+    // 0), so the item is checked by name, book and price.
+    let equipment = crate::equipment_catalog::build_equipment_catalog();
+    let item = equipment
+        .entries
+        .iter()
+        .find(|entry| entry.book == "ANAR" && entry.name == "Aquatic Pinger")
+        .expect("Aquatic Pinger is served from the book");
+    assert_eq!(item.cost_gp, Some(6.0), "Aquatic Pinger's price (COST:6)");
+
+    let feats = crate::feat_catalog::build_feat_catalog();
+    let feat = feats
+        .entries
+        .iter()
+        .find(|entry| entry.source == "AnimalArchive" && entry.name == "Familiar Focus")
+        .expect("Familiar Focus is served from the book");
+    let words = feat.description.as_deref().unwrap_or_default();
+    assert!(words.contains("master"), "Familiar Focus's own words: {words:?}");
+
+    let spells = crate::spell_catalog::build_spell_catalog();
+    let spell = spells
+        .entries
+        .iter()
+        .find(|entry| entry.book == "ANAR" && entry.key == "Scamper")
+        .expect("Scamper is served from the book");
+    let words = spell.description.as_deref().unwrap_or_default();
+    assert!(words.contains("Acrobatics"), "Scamper's own words: {words:?}");
+
+    let feature = crate::class_feature_descriptions::list_class_feature_descriptions()
+        .into_iter()
+        .find(|row| row.book == "animal_archive" && row.key == "Huntmaster ~ Bestial Challenge")
+        .expect("Bestial Challenge is served from the book");
+    assert!(feature.description.contains("hunting pack"), "Bestial Challenge's own words: {:?}", feature.description);
 }
 
 fn assert_worn_armour_reaches_the_armor_class(fixture: &str, book: &str, name: &str, bonus: i16) {
