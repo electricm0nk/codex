@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Focused Plant Expertise",
+    "category": "Combat",
+    "name": "Focused Plant Expertise",
+    "description": "You are quick to dodge and slash anything that would ensnare you. You gain a bonus equal to half your favored enemy (plant) bonus on Reflex saves to avoid being entangled and to your CMD whenever an opponent attempts to grapple you. Your weapons' critical hit multipliers increase by one against creatures with the plant type.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Plant"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 21,
+    "record_key": "Focused Plant Expertise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

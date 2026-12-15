@@ -1154,6 +1154,7 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("inner_sea_temples", "2015-11"),
     ("inner_sea_world_guide", "2011-03"),
     ("melee_tactics_toolbox", "2015-03"),
+    ("monster_hunters_handbook", "2017-04"),
     ("technology_guide", "2014-08"),
     ("monster_codex", "2014-11"),
     ("occult_adventures", "2015-07"),

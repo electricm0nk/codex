@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Order of the Hero ~ Monster Expert",
+    "name": "Monster Expert",
+    "class": "Order of the Hero",
+    "description": "The cavalier learns how to dodge the attacks of his monstrous foes and the traps in their lairs. He gains a +%1 bonus on Fortitude and Reflex saves against abilities and spells that have an area of effect.|CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Hero ~ Monster Expert"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier learns how to dodge the attacks of his monstrous foes and the traps in their lairs. He gains a +%1 bonus on Fortitude and Reflex saves against abilities and spells that have an area of effect.|CHA"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 on Fortitude and Reflex saves vs. area of effect spells and abilities.|CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 60,
+    "record_key": "Order of the Hero ~ Monster Expert"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

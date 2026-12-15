@@ -1,13 +1,13 @@
 {
-  "records": 50673,
-  "converted": 50673,
+  "records": 50934,
+  "converted": 50934,
   "refused": 0,
-  "rules_written": 79954,
-  "var_tables": 6381,
+  "rules_written": 80223,
+  "var_tables": 6382,
   "by_kind": {
     "ability": {
-      "records": 4415,
-      "converted": 4415,
+      "records": 4422,
+      "converted": 4422,
       "refused": 0
     },
     "class": {
@@ -16,8 +16,8 @@
       "refused": 0
     },
     "class_feature": {
-      "records": 18111,
-      "converted": 18111,
+      "records": 18175,
+      "converted": 18175,
       "refused": 0
     },
     "companion": {
@@ -36,8 +36,8 @@
       "refused": 0
     },
     "equipment": {
-      "records": 6984,
-      "converted": 6984,
+      "records": 7124,
+      "converted": 7124,
       "refused": 0
     },
     "equipment_modifier": {
@@ -46,8 +46,8 @@
       "refused": 0
     },
     "feat": {
-      "records": 2834,
-      "converted": 2834,
+      "records": 2871,
+      "converted": 2871,
       "refused": 0
     },
     "language": {
@@ -86,8 +86,8 @@
       "refused": 0
     },
     "spell": {
-      "records": 2878,
-      "converted": 2878,
+      "records": 2887,
+      "converted": 2887,
       "refused": 0
     },
     "template": {
@@ -96,13 +96,13 @@
       "refused": 0
     },
     "trait": {
-      "records": 506,
-      "converted": 506,
+      "records": 510,
+      "converted": 510,
       "refused": 0
     }
   },
   "refused_by_token_type": {},
-  "degraded_records": 348,
+  "degraded_records": 349,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -132,6 +132,7 @@
     "FORMULA\u003aidentifier DEFINEd nowhere (Inquisitor inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (MarskmanStyleLVL inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (MonateryFame inside a function or under * /)": 1,
+    "FORMULA\u003aidentifier DEFINEd nowhere (Occultist inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (OccultistNecromanticFocus inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (PrometheanManifestation inside a function or under * /)": 2,
     "FORMULA\u003aidentifier DEFINEd nowhere (PsychicWarriorPL inside a function or under * /)": 1,

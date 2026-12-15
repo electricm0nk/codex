@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Banishing Warden ~ Smite Evil",
+    "name": "Smite Evil",
+    "class": "Paladin",
+    "description": "A banishing warden's smite evil deals its bonus damage only on the first attack against outsiders (but not dragons or undead). However, it damages any evil outsider, not only those with the evil subtype (including native outsiders). This modifies smite evil.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Banishing Warden ~ Smite Evil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Feature.BanishingWardenClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "A banishing warden's smite evil deals its bonus damage only on the first attack against outsiders (but not dragons or undead). However, it damages any evil outsider, not only those with the evil subtype (including native outsiders). This modifies smite evil."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 105,
+    "record_key": "Banishing Warden ~ Smite Evil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

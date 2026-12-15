@@ -292,6 +292,12 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         dir: "pathfinder/paizo/campaign_setting/technology_guide",
         files: &["pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_feat.lst"],
     },
+    BookSpec {
+        rule_set: RuleSetId::MonsterHuntersHandbook,
+        book_id: "monster_hunters_handbook",
+        dir: "pathfinder/paizo/player_companion/monster_hunters_handbook",
+        files: &["pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst"],
+    },
 ];
 
 /// Hoisted to `cache_gen` (R14-04).
@@ -572,8 +578,8 @@ mod tests {
     /// test rather than silently under-covered.
     #[test]
     fn book_specs_matches_gen_feat_gap_tables_book_count() {
-        // 19 + the three Player Companion books + Technology Guide.
-        assert_eq!(BOOK_SPECS.len(), 23, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
+        // 19 + the three Player Companion books + Technology Guide + Monster Hunter's Handbook.
+        assert_eq!(BOOK_SPECS.len(), 24, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
     }
 
     #[test]

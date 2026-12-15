@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Order of the Hero ~ Resist Energy",
+    "name": "Resist Energy",
+    "class": "Order of the Hero",
+    "description": "The cavalier can steel himself against harmful energies. Once|!PRECLASS:1,Cavalier=12 Twice|PRECLASS:1,Cavalier=12|!PRECLASS:1,Cavalier=16 Three times|PRECLASS:1,Cavalier=16|!PRECLASS:1,Cavalier=20 Four times|PRECLASS:1,Cavalier=20 per day as a move action, he chooses one of the following: acid, cold, electricity, or fire. He gains energy resistance %1 against the chosen type for 1 minute.|5*((CavalierLVL-4)/4)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Hero ~ Resist Energy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier can steel himself against harmful energies."
+      },
+      {
+        "key": "DESC",
+        "value": "Once|!PRECLASS:1,Cavalier=12"
+      },
+      {
+        "key": "DESC",
+        "value": "Twice|PRECLASS:1,Cavalier=12|!PRECLASS:1,Cavalier=16"
+      },
+      {
+        "key": "DESC",
+        "value": "Three times|PRECLASS:1,Cavalier=16|!PRECLASS:1,Cavalier=20"
+      },
+      {
+        "key": "DESC",
+        "value": "Four times|PRECLASS:1,Cavalier=20"
+      },
+      {
+        "key": "DESC",
+        "value": "per day as a move action, he chooses one of the following: acid, cold, electricity, or fire. He gains energy resistance %1 against the chosen type for 1 minute.|5*((CavalierLVL-4)/4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 61,
+    "record_key": "Order of the Hero ~ Resist Energy"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Dimensional Step Up",
+    "category": "General",
+    "name": "Dimensional Step Up",
+    "description": "Even teleportation cannot keep you from confronting your foe. Once per day, when an adjacent foe moves using a teleportation spell, spell-like ability, or similar ability (including effects like a shadowdancer's shadow jump ability), you can follow the creature as an immediate action. This ability has no range limit; you simply appear adjacent to the target wherever its destination happens to be. You cannot use this ability to travel to another plane. This feat does not provide you any means of returning, nor does it grant you knowledge of where your foe is going.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Dimensional Agility,Step Up",
+      "PRETOTALAB:12",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Monk ~ Abundant Step],[PRESPELL:1,Dimension Door]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 10,
+    "record_key": "Dimensional Step Up"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

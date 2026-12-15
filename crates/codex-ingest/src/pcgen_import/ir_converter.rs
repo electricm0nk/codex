@@ -2202,9 +2202,11 @@ pub fn equipment_price_gp(
     Ok(total)
 }
 
-/// The price a record's text prints as "Price <N> gp" (`1,665`, `999.6`), if any.
+/// The price a record's text prints as "Price <N> gp" (`1,665`, `999.6`), in any letter case, if any.
 fn printed_price_gp(text: &str) -> Option<f64> {
-    let (_, after) = text.split_once("Price ")?;
+    // ASCII lowering keeps every byte offset, so the index found in it is an index into `text`.
+    let at = text.to_ascii_lowercase().find("price ")?;
+    let after = &text[at + "price ".len()..];
     let number: String = after.chars().take_while(|c| c.is_ascii_digit() || *c == ',' || *c == '.').collect();
     let number = number.trim_end_matches(['.', ',']);
     after[number.len()..].trim_start().starts_with("gp").then(|| number.replace(',', "").parse().ok()).flatten()
@@ -2882,13 +2884,15 @@ mod price_tests {
     }
 
     /// A kit stated at `COST:0` whose text prints its price takes it ("Price 1,665 gp",
-    /// "Price 999.6 gp."); a kit with no printed price, and an item that is not a kit, stay at 0.
+    /// "Price 999.6 gp.", "PRICE 257 gp"); a kit with no printed price, and an item that is not a kit, stay at 0.
     #[test]
     fn equipment_price_a_kit_at_zero_takes_the_price_its_text_prints() {
         let kit = |desc: &str| price(&[("TYPE", "Kit"), ("COST", "0"), ("DESC", desc)], None);
         assert_eq!(kit("Contents: a lantern. Price 1,665 gp. Weight 20 lbs."), Ok(1665.0));
         assert_eq!(kit("A pack. Price 999.6 gp. Weight approx 67 lbs."), Ok(999.6));
         assert_eq!(kit("Price 995 gp"), Ok(995.0));
+        // Some books print the word in capitals ("PRICE 257 gp. Weight 15.5 lbs.").
+        assert_eq!(kit("PRICE 257 gp. Weight 15.5 lbs. This kit includes a bottle."), Ok(257.0));
         // The data row prints it as a special property.
         assert_eq!(price(&[("TYPE", "Kit"), ("COST", "0"), ("WT", "0"), ("SPROP", "Price 999.6 gp. Weight approx 67 lbs.")], None), Ok(999.6));
         assert_eq!(kit("Provides details on a region. Price varies."), Ok(0.0));

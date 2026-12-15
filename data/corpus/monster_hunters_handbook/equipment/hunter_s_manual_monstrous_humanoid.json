@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 90.0,
+    "description": null,
+    "key": "Hunter's Manual (Monstrous Humanoid)",
+    "name": "Hunter's Manual (Monstrous Humanoid)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General.Book"
+      },
+      {
+        "key": "COST",
+        "value": "90"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-15T01:31:12Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 27,
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_general.lst",
+    "record_key": "Hunter's Manual (Monstrous Humanoid)",
+    "sha256": "783cec37e4e6baf1e2af4f0385d1b411d488cfa26e68a6e0160adc6b2964c5be"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Expanded Hunter Tactics",
+    "category": "Combat",
+    "name": "Expanded Hunter Tactics",
+    "description": "You're able to train your allies as you do your animal companion. As a move action, you can grant a teamwork feat you know to a single ally within 30 feet who can see and hear you. The selected ally gains the benefits of this bonus feat for rounds, but only while the ally is adjacent to you or your animal companion. A given ally can benefit from this feat only once per day.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Hunter ~ Hunter Tactics"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 11,
+    "record_key": "Expanded Hunter Tactics"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

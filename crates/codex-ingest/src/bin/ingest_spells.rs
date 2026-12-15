@@ -406,6 +406,15 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
+    BookInput {
+        id: "monster_hunters_handbook",
+        display_name: "Monster Hunter's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_spells.lst",
+        table_id: "monster_hunters_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
 ]);
 
 /// Referenced so `cargo build`/`clippy` see these modules as used -- their
@@ -1192,6 +1201,7 @@ mod tests {
                 "adventurers_armory_2",
                 "melee_tactics_toolbox",
                 "technology_guide",
+                "monster_hunters_handbook",
             ]
         );
     }

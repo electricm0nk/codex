@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Occultist Archetype ~ Psychodermist",
+    "name": "Psychodermist",
+    "class": "Occultist Archetype",
+    "description": "Rather than tapping the psychic energy residing within esoteric items, psychodermists form supernatural bonds with trophies taken from creatures they have slain. Through these mementos, these occultists manifest not only their own magic, but also the unique powers of their fallen foes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Occultist Archetype ~ Psychodermist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.OccultistArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "Rather than tapping the psychic energy residing within esoteric items, psychodermists form supernatural bonds with trophies taken from creatures they have slain. Through these mementos, these occultists manifest not only their own magic, but also the unique powers of their fallen foes."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Occultist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Occultist Archetype ~ Psychodermist],[!PREFACT:1,ABILITIES,Occultist_Archetype_ClassSkills=True,Occultist_Archetype_Implements=True,Occultist_Archetype_MagicItemSkill=True,Occultist_Archetype_ObjectReading=True,Occultist_Archetype_AuraSight=True,Occultist_Archetype_OutsideContact=True,Occultist_Archetype_BindingCircles=True,Occultist_Archetype_FastCircles=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Psychodermist ~ Class Skills|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Psychodermist ~ Trophies|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Psychodermist ~ Monster Hunting Lore|PRECLASS:1,Occultist=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Psychodermist ~ Discern Death|PRECLASS:1,Occultist=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Psychodermist ~ Seek Prey|PRECLASS:1,Occultist=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Psychodermist ~ Residual Hatred|PRECLASS:1,Occultist=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Psychodermist ~ Manifest Abilities|PRECLASS:1,Occultist=12"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_Implements|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_MagicItemSkill|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_ObjectReading|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_AuraSight|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_OutsideContact|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_BindingCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_FastCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_MagicItemSkill|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_ObjectReading|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_AuraSight|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_OutsideContact|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_BindingCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_FastCircles|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/support/mhh_abilities_class_oa.lst",
+    "sha256": "0e6d6f3f80b090f5bc09c021604390270bc2c5daea648c769f8f936fbd6525bb",
+    "line": 7,
+    "record_key": "Occultist Archetype ~ Psychodermist"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -71,6 +71,7 @@ pub fn equipment_gap_rows() -> impl Iterator<Item = &'static EquipmentGapRow> {
         &*ADVENTURERS_ARMORY_GAP_ROWS,
         &*MELEE_TACTICS_TOOLBOX_GAP_ROWS,
         &*TECHNOLOGY_GUIDE_GAP_ROWS,
+        &*MONSTER_HUNTERS_HANDBOOK_GAP_ROWS,
     ]
     .into_iter()
     .flat_map(|rows| rows.iter())
@@ -158,3 +159,5 @@ pub static ADVENTURERS_ARMORY_GAP_ROWS: crate::rules_core::rules_catalog::Table<
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/ADVENTURERS_ARMORY_GAP_ROWS");
 pub static TECHNOLOGY_GUIDE_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/TECHNOLOGY_GUIDE_GAP_ROWS");
+pub static MONSTER_HUNTERS_HANDBOOK_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/MONSTER_HUNTERS_HANDBOOK_GAP_ROWS");

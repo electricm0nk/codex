@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Knowledgeable Spellcaster",
+    "category": "General",
+    "name": "Knowledgeable Spellcaster",
+    "description": "Your vast knowledge of opponents lets you more effectively cast spells on them. When you select this feat, choose one Knowledge skill in which you have at least 5 ranks. When you succeed at a check with that Knowledge skill to identify a creature's abilities and weaknesses, you can learn one less piece of information in order to gain a +3 bonus on caster level checks to overcome that creature's spell resistance (if any). If you have 10 or more ranks in the selected Knowledge skill, you can learn two fewer pieces of information to increase this bonus to +5. [Special] You can take this feat multiple times. Each time you take this feat, you must select a different Knowledge skill.",
+    "prerequisites": [
+      "PRESKILL:1,Knowledge (arcana)=5,Knowledge (dungeoneering)=5,Knowledge (local)=5,Knowledge (nature)=5,Knowledge (planes)=5,Knowledge (religion)=5",
+      "PRECLASS:1,SPELLCASTER.Arcane=7,Divine=7,Psychic=7"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 28,
+    "record_key": "Knowledgeable Spellcaster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

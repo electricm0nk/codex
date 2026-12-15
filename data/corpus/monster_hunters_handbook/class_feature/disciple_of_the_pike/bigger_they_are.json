@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Disciple of the Pike ~ Bigger They Are",
+    "name": "Bigger They Are",
+    "class": "Cavalier",
+    "description": "A disciple of the pike gains a +1 dodge bonus to AC against creatures larger than he is. This bonus increases by 1 if the creature is two size categories larger. The bonus increases to +3 against a creature three size categories larger.|PRECLASS:1,Cavalier=6 The bonus increases to +4 against creatures four size categories larger.|PRECLASS:1,Cavalier=12",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Disciple of the Pike ~ Bigger They Are"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.DiscipleOfThePikeClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "A disciple of the pike gains a +1 dodge bonus to AC against creatures larger than he is. This bonus increases by 1 if the creature is two size categories larger."
+      },
+      {
+        "key": "DESC",
+        "value": "The bonus increases to +3 against a creature three size categories larger.|PRECLASS:1,Cavalier=6"
+      },
+      {
+        "key": "DESC",
+        "value": "The bonus increases to +4 against creatures four size categories larger.|PRECLASS:1,Cavalier=12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 42,
+    "record_key": "Disciple of the Pike ~ Bigger They Are"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

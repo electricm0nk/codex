@@ -208,6 +208,8 @@ const EQUIPMENT_BOOK_AA: &str = "AA";
 const EQUIPMENT_BOOK_MTT: &str = "MTT";
 // Technology Guide, a Campaign Setting book added the same way.
 const EQUIPMENT_BOOK_TG: &str = "TG";
+// Monster Hunter's Handbook, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_MHH: &str = "MHH";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -792,6 +794,15 @@ const BOOK_INPUTS: &[BookInput] = &[
         files: &[
             "pathfinder/paizo/campaign_setting/technology_guide/tg_equip.lst",
             "pathfinder/paizo/campaign_setting/technology_guide/tg_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_MHH,
+        slug: "monster_hunters_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_general.lst",
+            "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_magic_items.lst",
         ],
     },
 ];

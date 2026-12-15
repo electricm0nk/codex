@@ -4174,6 +4174,65 @@
       ],
       "type": "object"
     },
+    "monster_hunters_handbook__spell_list__Pf1SchoolId": {
+      "description": "The full 9-school PF1 spell-school enum, mirroring every other book's own copy exactly.",
+      "enum": [
+        "Abjuration",
+        "Conjuration",
+        "Divination",
+        "Enchantment",
+        "Evocation",
+        "Illusion",
+        "Necromancy",
+        "Transmutation",
+        "Universal"
+      ],
+      "type": "string"
+    },
+    "monster_hunters_handbook__spell_list__SpellListEntry": {
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "level": {
+          "format": "uint8",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name_pi_line": {
+          "description": "`decisions.md §24`: `Some(line)` ONLY when `key` above is a Codex-generated neutral identity (the row's real name is Product Identity) -- carries the real citation line so `cache_gen::spell_lane_dump` can resolve it without a name-based lookup. `None` for an ordinary entry.",
+          "format": "uint32",
+          "minimum": 0.0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "school": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/monster_hunters_handbook__spell_list__Pf1SchoolId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "type": "object"
+    },
     "mythic_adventures__spell_list__Pf1SchoolId": {
       "description": "The full 9-school PF1 spell-school enum, mirroring every other book's own copy exactly.",
       "enum": [
@@ -5851,6 +5910,24 @@
       "properties": {
         "rows": {
           "items": {
+            "$ref": "#/definitions/EquipmentGapRow"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "equipment_gap_tables/MONSTER_HUNTERS_HANDBOOK_GAP_ROWS"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
             "$ref": "#/definitions/FeatCatalogRecord"
           },
           "type": "array"
@@ -6216,6 +6293,24 @@
           "type": "array"
         },
         "table": {
+          "const": "feat_gap_tables/MONSTER_HUNTERS_HANDBOOK_FEAT_GAP_ROWS"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/FeatCatalogRecord"
+          },
+          "type": "array"
+        },
+        "table": {
           "const": "feat_gap_tables/ADVENTURERS_ARMORY_FEAT_GAP_ROWS"
         }
       },
@@ -6551,6 +6646,24 @@
         },
         "table": {
           "const": "technology_guide/spell_list/SPELL_LIST"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/monster_hunters_handbook__spell_list__SpellListEntry"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "monster_hunters_handbook/spell_list/SPELL_LIST"
         }
       },
       "required": [
@@ -11126,6 +11239,7 @@
         "equipment_gap_tables/ADVENTURERS_ARMORY_GAP_ROWS",
         "equipment_gap_tables/MELEE_TACTICS_TOOLBOX_GAP_ROWS",
         "equipment_gap_tables/TECHNOLOGY_GUIDE_GAP_ROWS",
+        "equipment_gap_tables/MONSTER_HUNTERS_HANDBOOK_GAP_ROWS",
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS",
         "feat_gap_tables/CORE_ESSENTIALS_FEAT_GAP_ROWS",
         "feat_gap_tables/ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS",
@@ -11146,6 +11260,7 @@
         "feat_gap_tables/ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS",
         "feat_gap_tables/MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS",
         "feat_gap_tables/TECHNOLOGY_GUIDE_FEAT_GAP_ROWS",
+        "feat_gap_tables/MONSTER_HUNTERS_HANDBOOK_FEAT_GAP_ROWS",
         "feat_gap_tables/ADVENTURERS_ARMORY_FEAT_GAP_ROWS",
         "feat_gap_tables/INNER_SEA_COMBAT_FEAT_GAP_ROWS",
         "feat_gap_tables/INNER_SEA_GODS_FEAT_GAP_ROWS",
@@ -11165,6 +11280,7 @@
         "adventurers_armory_2/spell_list/SPELL_LIST",
         "melee_tactics_toolbox/spell_list/SPELL_LIST",
         "technology_guide/spell_list/SPELL_LIST",
+        "monster_hunters_handbook/spell_list/SPELL_LIST",
         "acg/bloodrager_spell_list/BLOODRAGER_SPELL_LIST",
         "acg/shaman_spell_list/SHAMAN_SPELL_LIST",
         "acg/shaman_spell_list/SHAMAN_SPELLS_NOT_INGESTED",

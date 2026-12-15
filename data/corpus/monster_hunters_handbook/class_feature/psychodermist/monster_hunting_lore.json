@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Psychodermist ~ Monster Hunting Lore",
+    "name": "Monster Hunting Lore",
+    "class": "Psychodermist",
+    "description": "A psychodermist gains a bonus equal to half his occultist level on skill checks made to craft trophies and Knowledge checks made to identify the abilities and weaknesses of creatures.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychodermist ~ Monster Hunting Lore"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occultist Class Feature.PsychodermistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "A psychodermist gains a bonus equal to half his occultist level on skill checks made to craft trophies and Knowledge checks made to identify the abilities and weaknesses of creatures."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/support/mhh_abilities_class_oa.lst",
+    "sha256": "0e6d6f3f80b090f5bc09c021604390270bc2c5daea648c769f8f936fbd6525bb",
+    "line": 11,
+    "record_key": "Psychodermist ~ Monster Hunting Lore"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

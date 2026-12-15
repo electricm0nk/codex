@@ -224,6 +224,7 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         "MC" => "monster_codex",
         "MTT" => "melee_tactics_toolbox",
         "TG" => "technology_guide",
+        "MHH" => "monster_hunters_handbook",
         "MYTHIC" => "mythic_adventures",
         "OA" => "occult_adventures",
         "UW" => "ultimate_wilderness",

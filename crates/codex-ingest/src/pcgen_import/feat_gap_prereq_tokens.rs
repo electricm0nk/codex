@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 653 row(s) across 22 book(s).
+         /// 690 row(s) across 23 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -691,4 +691,42 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::TechnologyGuide, 7, "Technology Adept", &["PREABILITY:2,CATEGORY=FEAT,Exotic Weapon Proficiency (firearms),Point-Blank Shot", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]", "PRETEXT:Prerequisites: Dex 13, Exotic Weapon Proficiency (firearms), Point-Blank Shot"]),
     (RuleSetId::TechnologyGuide, 8, "Technophobe", &["PREABILITY:1,CATEGORY=FEAT,Improved Sunder", "PRETEXT:Prerequisite: Improved Sunder"]),
     (RuleSetId::TechnologyGuide, 9, "Wrest Charge", &["PRESKILL:2,Disable Device=5,Knowledge (Engineering)=5", "PRETEXT:Prerequisites: Disable Device 5 ranks, Knowledge (engineering) 5 ranks"]),
+    // monster_hunters_handbook — 37 of 37 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::MonsterHuntersHandbook, 0, "Anatomical Savant", &["PREABILITY:1,CATEGORY=FEAT,Weapon Focus", "PRETOTALAB:12"]),
+    (RuleSetId::MonsterHuntersHandbook, 1, "Baneful Judgment", &["PREABILITY:3,CATEGORY=Special Ability,Inquisitor ~ Bane,TYPE.InquisitorJudgment,Inquisitor ~ Monster Lore"]),
+    (RuleSetId::MonsterHuntersHandbook, 2, "Bull-Catcher Style", &["PREABILITY:2,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]"]),
+    (RuleSetId::MonsterHuntersHandbook, 3, "Bull-Catcher Toss", &["PREABILITY:1,CATEGORY=FEAT,Bull-Catcher Style", "PRETOTALAB:8", "PRECLASS:1,Brawler=4,Monk=4"]),
+    (RuleSetId::MonsterHuntersHandbook, 4, "Bull-Catcher Wrangle", &["PREABILITY:1,CATEGORY=FEAT,Bull-Catcher Toss", "PRETOTALAB:12", "PRECLASS:1,Brawler=8,Monk=8"]),
+    (RuleSetId::MonsterHuntersHandbook, 5, "Claw Wrench", &["PREABILITY:2,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]"]),
+    (RuleSetId::MonsterHuntersHandbook, 6, "Creature Focus", &["!PREABILITY:1,CATEGORY=Special Ability,Basic Favored Enemy", "PRETEXT:No levels in a class that grants the favored enemy class feature."]),
+    (RuleSetId::MonsterHuntersHandbook, 7, "Dimensional Step Up", &["PREABILITY:2,CATEGORY=FEAT,Dimensional Agility,Step Up", "PRETOTALAB:12", "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Monk ~ Abundant Step],[PRESPELL:1,Dimension Door]"]),
+    (RuleSetId::MonsterHuntersHandbook, 8, "Expanded Hunter Tactics", &["PREABILITY:1,CATEGORY=Special Ability,Hunter ~ Hunter Tactics"]),
+    (RuleSetId::MonsterHuntersHandbook, 9, "Focused Aberration Expertise (Fortitude)", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Aberration", "!PREABILITY:1,CATEGORY=FEAT,Focused Aberration Expertise (Will)"]),
+    (RuleSetId::MonsterHuntersHandbook, 10, "Focused Aberration Expertise (Will)", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Aberration", "!PREABILITY:1,CATEGORY=FEAT,Focused Aberration Expertise (Fortitude)"]),
+    (RuleSetId::MonsterHuntersHandbook, 11, "Focused Animal Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Animal"]),
+    (RuleSetId::MonsterHuntersHandbook, 12, "Focused Construct Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Construct"]),
+    (RuleSetId::MonsterHuntersHandbook, 13, "Focused Dragon Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Dragon"]),
+    (RuleSetId::MonsterHuntersHandbook, 14, "Focused Fey Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Fey"]),
+    (RuleSetId::MonsterHuntersHandbook, 15, "Focused Magical Beast Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Magical Beast"]),
+    (RuleSetId::MonsterHuntersHandbook, 16, "Focused Ooze Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Ooze"]),
+    (RuleSetId::MonsterHuntersHandbook, 17, "Focused Outsider Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Favored Enemy ~ Outsider (Air),Favored Enemy ~ Favored Enemy ~ Outsider (Chaotic),Favored Enemy ~ Favored Enemy ~ Outsider (Earth),Favored Enemy ~ Favored Enemy ~ Outsider (Evil),Favored Enemy ~ Favored Enemy ~ Outsider (Fire),Favored Enemy ~ Favored Enemy ~ Outsider (Good),Favored Enemy ~ Favored Enemy ~ Outsider (Lawful),Favored Enemy ~ Favored Enemy ~ Outsider (Native),Favored Enemy ~ Favored Enemy ~ Outsider (Water)"]),
+    (RuleSetId::MonsterHuntersHandbook, 18, "Focused Plant Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Plant"]),
+    (RuleSetId::MonsterHuntersHandbook, 19, "Focused Target", &["PREABILITY:1,CATEGORY=Special Ability,Slayer ~ Studied Target", "PREVARGTEQ:SlayerStudiedTargetBonus,2"]),
+    (RuleSetId::MonsterHuntersHandbook, 20, "Focused Undead Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Undead"]),
+    (RuleSetId::MonsterHuntersHandbook, 21, "Focused Vermin Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Vermin"]),
+    (RuleSetId::MonsterHuntersHandbook, 22, "Grisly Ornament", &["PREABILITY:1,CATEGORY=FEAT,Harvest Parts"]),
+    (RuleSetId::MonsterHuntersHandbook, 23, "Harvest Parts", &["PRESKILL:1,TYPE.Craft=1,Heal=1"]),
+    (RuleSetId::MonsterHuntersHandbook, 24, "Improved Punishing Step", &["PREABILITY:2,CATEGORY=FEAT,Dodge,Punishing Step", "PRETOTALAB:8", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]"]),
+    (RuleSetId::MonsterHuntersHandbook, 25, "Knowledgeable Spellcaster", &["PRESKILL:1,Knowledge (arcana)=5,Knowledge (dungeoneering)=5,Knowledge (local)=5,Knowledge (nature)=5,Knowledge (planes)=5,Knowledge (religion)=5", "PRECLASS:1,SPELLCASTER.Arcane=7,Divine=7,Psychic=7"]),
+    (RuleSetId::MonsterHuntersHandbook, 26, "Maze Expert", &["PREABILITY:1,CATEGORY=FEAT,Skill Focus (Survival)", "PRESKILL:1,Survival=5"]),
+    (RuleSetId::MonsterHuntersHandbook, 27, "Monster Spotter", &["PREABILITY:1,CATEGORY=FEAT,Skill Focus (Knowledge%)", "PRESKILL:1,TYPE.Knowledge=3"]),
+    (RuleSetId::MonsterHuntersHandbook, 28, "Monstrous Crafter", &["PREABILITY:3,CATEGORY=FEAT,Craft Wondrous Item,Grisly Ornament,Harvest Parts"]),
+    (RuleSetId::MonsterHuntersHandbook, 29, "Monstrous Disguise", &["PRESKILL:2,Disguise=5,Knowledge (nature)=5"]),
+    (RuleSetId::MonsterHuntersHandbook, 30, "Monstrous Masquerade", &["PREABILITY:1,CATEGORY=FEAT,Monstrous Disguise", "PRESKILL:2,Disguise=9,Knowledge (nature)=9"]),
+    (RuleSetId::MonsterHuntersHandbook, 31, "Needle in a Haystack", &["PREABILITY:1,CATEGORY=FEAT,Skill Focus (Perception)", "PRESKILL:1,Perception=3"]),
+    (RuleSetId::MonsterHuntersHandbook, 32, "Pacify Animal", &["PREABILITY:1,CATEGORY=Special Ability,Wild Empathy"]),
+    (RuleSetId::MonsterHuntersHandbook, 33, "Punishing Step", &["PREABILITY:1,CATEGORY=FEAT,Dodge", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]"]),
+    (RuleSetId::MonsterHuntersHandbook, 34, "Resisting Grappler", &["PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]"]),
+    (RuleSetId::MonsterHuntersHandbook, 35, "Shared Quarry", &["PREABILITY:2,CATEGORY=Special Ability,Ranger ~ Hunter's Bond,Ranger ~ Quarry"]),
+    (RuleSetId::MonsterHuntersHandbook, 36, "Stone to Flesh Savant", &["PREABILITY:2,CATEGORY=Special Ability,Paladin ~ Lay on Hands,Paladin ~ Mercy", "PRECLASS:1,Paladin=12"]),
 ];

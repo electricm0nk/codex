@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Oozemaster ~ Ooze Resistance",
+    "name": "Ooze Resistance",
+    "class": "Alchemist",
+    "description": "An oozemaster becomes especially resistant to the abilities of his chosen foes. He gains a +%1 bonus on saving throws against the extraordinary and supernatural abilities of oozes.|1+min(7,(AlchemistLVL+1)/3)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oozemaster ~ Ooze Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Feature.OozemasterClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "An oozemaster becomes especially resistant to the abilities of his chosen foes. He gains a +%1 bonus on saving throws against the extraordinary and supernatural abilities of oozes.|1+min(7,(AlchemistLVL+1)/3)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 12,
+    "record_key": "Oozemaster ~ Ooze Resistance"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

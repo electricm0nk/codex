@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Abolisher ~ Expose Aberration",
+    "name": "Expose Aberration",
+    "class": "Inquisitor",
+    "description": "An abolisher can use detect aberration at will. When she hits a creature with a weapon attack, she automatically knows if the creature is an aberration or not. She can activate her bane ability as an immediate action after she hits an aberration but before damage is rolled. This ability alters bane.|PRECLASS:1,Inquisitor=5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Abolisher ~ Expose Aberration"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.AbolisherClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "An abolisher can use detect aberration at will. When she hits a creature with a weapon attack, she automatically knows if the creature is an aberration or not."
+      },
+      {
+        "key": "DESC",
+        "value": "She can activate her bane ability as an immediate action after she hits an aberration but before damage is rolled. This ability alters bane.|PRECLASS:1,Inquisitor=5"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=InquisitorLVL|Detect Aberration"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 95,
+    "record_key": "Abolisher ~ Expose Aberration"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

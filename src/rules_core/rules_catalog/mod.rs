@@ -181,6 +181,7 @@ pub mod inner_sea_races;
 pub mod inner_sea_temples;
 pub mod inner_sea_world_guide;
 pub mod melee_tactics_toolbox;
+pub mod monster_hunters_handbook;
 pub mod technology_guide;
 pub mod monster_chassis;
 pub mod monster_codex;
@@ -517,4 +518,8 @@ pub enum RuleSetId {
     /// Technology Guide, a Campaign Setting book added through the one book table. Its feats come
     /// through `feat_gap_tables`, its spells through `rules_catalog::technology_guide::spell_list`.
     TechnologyGuide,
+    /// Monster Hunter's Handbook, a Player Companion book added through the one book table. Its
+    /// feats come through `feat_gap_tables`, its spells through
+    /// `rules_catalog::monster_hunters_handbook::spell_list`.
+    MonsterHuntersHandbook,
 }

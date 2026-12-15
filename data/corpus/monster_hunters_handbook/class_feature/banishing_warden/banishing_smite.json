@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Banishing Warden ~ Banishing Smite",
+    "name": "Banishing Smite",
+    "class": "Paladin",
+    "description": "Once|!PRECLASS:1,Paladin=9 Twice|PRECLASS:1,Paladin=9|!PRECLASS:1,Paladin=15 Three times|PRECLASS:1,Paladin=15 per day when the banishing warden confirms a critical hit against a target of her smite evil effect, she can attempt to forcibly banish the target to its home plane. The creature struck must succeed at a Will save (DC %1) or be sent back to its home plane as per dismissal.|10+PaladinLVL/2+CHA A creature dismissed in this manner takes %1 damage at the start of its next turn.|2*PaladinLVL|PRECLASS:1,Paladin=10 This ability replaces the mercy gained at 3rd level. A banishing warden still receives the benefits of the mercy class ability starting at 6th level and onward.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Banishing Warden ~ Banishing Smite"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Feature.BanishingWardenClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "Once|!PRECLASS:1,Paladin=9"
+      },
+      {
+        "key": "DESC",
+        "value": "Twice|PRECLASS:1,Paladin=9|!PRECLASS:1,Paladin=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Three times|PRECLASS:1,Paladin=15"
+      },
+      {
+        "key": "DESC",
+        "value": "per day when the banishing warden confirms a critical hit against a target of her smite evil effect, she can attempt to forcibly banish the target to its home plane. The creature struck must succeed at a Will save (DC %1) or be sent back to its home plane as per dismissal.|10+PaladinLVL/2+CHA"
+      },
+      {
+        "key": "DESC",
+        "value": "A creature dismissed in this manner takes %1 damage at the start of its next turn.|2*PaladinLVL|PRECLASS:1,Paladin=10"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability replaces the mercy gained at 3rd level. A banishing warden still receives the benefits of the mercy class ability starting at 6th level and onward."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 106,
+    "record_key": "Banishing Warden ~ Banishing Smite"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

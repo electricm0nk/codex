@@ -307,6 +307,12 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "technology_guide",
         files: &["pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_feat.lst"],
     },
+    // Monster Hunter's Handbook, added the same way.
+    BookInput {
+        rule_set: RuleSetId::MonsterHuntersHandbook,
+        slug: "monster_hunters_handbook",
+        files: &["pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

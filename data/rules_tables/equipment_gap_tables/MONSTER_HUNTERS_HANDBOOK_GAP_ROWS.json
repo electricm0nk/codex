@@ -1,0 +1,1413 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/MONSTER_HUNTERS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "MHH",
+      "key": "Bone Bearer's Cutter",
+      "name": "Bone Bearer's Cutter",
+      "category": "ArmsArmor",
+      "cost_gp": 21802.0,
+      "weight_lbs": null,
+      "description": "1/day, as a standard action, make a melee attack at -5; if successful, dagger is lodged in target's bone, target takes -2 on attacks, damage, Reflex for one minute or until removed (DC 15 strength check)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Hunter's Kit (Aberration)",
+      "name": "Monster Hunter's Kit (Aberration)",
+      "category": "General",
+      "cost_gp": 257.0,
+      "weight_lbs": 0.0,
+      "description": "PRICE 257 gp. Weight 15.5 lbs. This kit includes a bear trap, a footprint book, a scent cloak, a dose of soothe syrup, a dose of wismuth salix, and monster bait and an odor stalk keyed to aberrations.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Hunter's Kit (Animal)",
+      "name": "Monster Hunter's Kit (Animal)",
+      "category": "General",
+      "cost_gp": 202.0,
+      "weight_lbs": 0.0,
+      "description": "PRICE 202 gp. Weight 15 lbs. This kit includes a bear trap, a footprint book, a scent cloak, and monster bait and an odor stalk keyed to animals.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Hunter's Kit (Dragon)",
+      "name": "Monster Hunter's Kit (Dragon)",
+      "category": "General",
+      "cost_gp": 202.0,
+      "weight_lbs": 0.0,
+      "description": "PRICE 202 gp. Weight 15 lbs. This kit includes a bear trap, a footprint book, a scent cloak, and monster bait and an odor stalk keyed to dragons.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Hunter's Kit (Fey)",
+      "name": "Monster Hunter's Kit (Fey)",
+      "category": "General",
+      "cost_gp": 224.0,
+      "weight_lbs": 0.0,
+      "description": "PRICE 224 gp. Weight 15.5 lbs. This kit includes a cold iron bear trap, a footprint book, a scent cloak, one dose of cold iron weapon blanch, and monster bait and an odor stalk keyed to fey.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Hunter's Kit (Magical Beast)",
+      "name": "Monster Hunter's Kit (Magical Beast)",
+      "category": "General",
+      "cost_gp": 202.0,
+      "weight_lbs": 0.0,
+      "description": "PRICE 202 gp. Weight 15 lbs. This kit includes a bear trap, a footprint book, a scent cloak, and monster bait and an odor stalk keyed to magical beast.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Hunter's Kit (Monstrous Humanoid)",
+      "name": "Monster Hunter's Kit (Monstrous Humanoid)",
+      "category": "General",
+      "cost_gp": 202.0,
+      "weight_lbs": 0.0,
+      "description": "PRICE 202 gp. Weight 15 lbs. This kit includes a bear trap, a footprint book, a scent cloak, and monster bait and an odor stalk keyed to monstrous humanoids.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Hunter's Kit (Ooze)",
+      "name": "Monster Hunter's Kit (Ooze)",
+      "category": "General",
+      "cost_gp": 232.0,
+      "weight_lbs": 0.0,
+      "description": "PRICE 232 gp. Weight 17 lbs. This kit includes a bear trap, a footprint book, a scent cloak, two alkali flasks, and monster bait and an odor stalk keyed to oozes.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Hunter's Kit (Outsider)",
+      "name": "Monster Hunter's Kit (Outsider)",
+      "category": "General",
+      "cost_gp": 202.0,
+      "weight_lbs": 0.0,
+      "description": "PRICE 202 gp. Weight 15 lbs. This kit includes a bear trap, a footprint book, a scent cloak, and monster bait and an odor stalk keyed to a specific outsider type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Hunter's Kit (Plant)",
+      "name": "Monster Hunter's Kit (Plant)",
+      "category": "General",
+      "cost_gp": 202.0,
+      "weight_lbs": 0.0,
+      "description": "PRICE 202 gp. Weight 15 lbs. This kit includes a bear trap, a footprint book, a scent cloak, and monster bait and an odor stalk keyed to plants.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Hunter's Kit (Undead)",
+      "name": "Monster Hunter's Kit (Undead)",
+      "category": "General",
+      "cost_gp": 202.0,
+      "weight_lbs": 0.0,
+      "description": "PRICE 202 gp. Weight 15 lbs. This kit includes a bear trap, a footprint book, a scent cloak, and monster bait and an odor stalk keyed to undead.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Hunter's Kit (Vermin)",
+      "name": "Monster Hunter's Kit (Vermin)",
+      "category": "General",
+      "cost_gp": 202.0,
+      "weight_lbs": 0.0,
+      "description": "PRICE 202 gp. Weight 15 lbs. This kit includes a bear trap, a footprint book, a scent cloak, and monster bait and an odor stalk keyed to vermin.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Beast-Hunter Whistle",
+      "name": "Beast-Hunter Whistle",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Bottled Musk",
+      "name": "Bottled Musk",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Chemical Ward",
+      "name": "Chemical Ward",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Display Stand",
+      "name": "Display Stand",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 16.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Aberration)",
+      "name": "Hunter's Manual (Aberration)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Animal)",
+      "name": "Hunter's Manual (Animal)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Construct)",
+      "name": "Hunter's Manual (Construct)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Dragon)",
+      "name": "Hunter's Manual (Dragon)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Fey)",
+      "name": "Hunter's Manual (Fey)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Magical Beast)",
+      "name": "Hunter's Manual (Magical Beast)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Monstrous Humanoid)",
+      "name": "Hunter's Manual (Monstrous Humanoid)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Ooze)",
+      "name": "Hunter's Manual (Ooze)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Outsider)",
+      "name": "Hunter's Manual (Outsider)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Plant)",
+      "name": "Hunter's Manual (Plant)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Undead)",
+      "name": "Hunter's Manual (Undead)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Hunter's Manual (Vermin)",
+      "name": "Hunter's Manual (Vermin)",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Bait (Aberration)",
+      "name": "Monster Bait (Aberration)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Bait (Animal)",
+      "name": "Monster Bait (Animal)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Bait (Dragon)",
+      "name": "Monster Bait (Dragon)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Bait (Fey)",
+      "name": "Monster Bait (Fey)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Bait (Magical Beast)",
+      "name": "Monster Bait (Magical Beast)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Bait (Monstrous Humanoid)",
+      "name": "Monster Bait (Monstrous Humanoid)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Bait (Ooze)",
+      "name": "Monster Bait (Ooze)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Bait (Outsider)",
+      "name": "Monster Bait (Outsider)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Bait (Plant)",
+      "name": "Monster Bait (Plant)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Bait (Undead)",
+      "name": "Monster Bait (Undead)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Bait (Vermin)",
+      "name": "Monster Bait (Vermin)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monster Dummy",
+      "name": "Monster Dummy",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Odor Stalk (Aberration)",
+      "name": "Odor Stalk (Aberration)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Odor Stalk (Animal)",
+      "name": "Odor Stalk (Animal)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Odor Stalk (Dragon)",
+      "name": "Odor Stalk (Dragon)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Odor Stalk (Fey)",
+      "name": "Odor Stalk (Fey)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Odor Stalk (Magical Beast)",
+      "name": "Odor Stalk (Magical Beast)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Odor Stalk (Monstrous Humanoid)",
+      "name": "Odor Stalk (Monstrous Humanoid)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Odor Stalk (Ooze)",
+      "name": "Odor Stalk (Ooze)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Odor Stalk (Outsider)",
+      "name": "Odor Stalk (Outsider)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Odor Stalk (Plant)",
+      "name": "Odor Stalk (Plant)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Odor Stalk (Undead)",
+      "name": "Odor Stalk (Undead)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Odor Stalk (Vermin)",
+      "name": "Odor Stalk (Vermin)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.1,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Poison Sponge",
+      "name": "Poison Sponge",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Static Wool",
+      "name": "Static Wool",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Taxidermy Tools",
+      "name": "Taxidermy Tools",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Venomblock",
+      "name": "Venomblock",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Wrangler's Gloves",
+      "name": "Wrangler's Gloves",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Bear Trap (Cold Iron)",
+      "name": "Bear Trap (Cold Iron)",
+      "category": "General",
+      "cost_gp": 4.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Detecting Dart",
+      "name": "Detecting Dart",
+      "category": "MagicItems",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Melding Cloak",
+      "name": "Melding Cloak",
+      "category": "MagicItems",
+      "cost_gp": 25000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Monstrous Dye",
+      "name": "Monstrous Dye",
+      "category": "MagicItems",
+      "cost_gp": 2250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Bones/Aberration)",
+      "name": "Necklace of Beast's Might (Bones/Aberration)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the aberration type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the aberration type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Bones/Animal)",
+      "name": "Necklace of Beast's Might (Bones/Animal)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the animal type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the animal type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Bones/Dragon)",
+      "name": "Necklace of Beast's Might (Bones/Dragon)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the dragon type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the dragon type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Bones/Fey)",
+      "name": "Necklace of Beast's Might (Bones/Fey)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the fey type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the fey type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Bones/Magical Beast)",
+      "name": "Necklace of Beast's Might (Bones/Magical Beast)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the magical beast type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the magical Beast type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Bones/Monstrous Humanoid)",
+      "name": "Necklace of Beast's Might (Bones/Monstrous Humanoid)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the monstrous humanoid type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the monstrous Humanoid type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Bones/Ooze)",
+      "name": "Necklace of Beast's Might (Bones/Ooze)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the ooze type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the ooze type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Bones/Outsider)",
+      "name": "Necklace of Beast's Might (Bones/Outsider)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the outsider type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the outsider type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Bones/Plant)",
+      "name": "Necklace of Beast's Might (Bones/Plant)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the plant type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the plant type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Bones/Undead)",
+      "name": "Necklace of Beast's Might (Bones/Undead)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the undead type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the undead type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Bones/Vermin)",
+      "name": "Necklace of Beast's Might (Bones/Vermin)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the vermin type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the vermin type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Claws/Aberration)",
+      "name": "Necklace of Beast's Might (Claws/Aberration)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the aberration type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the aberration type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Claws/Animal)",
+      "name": "Necklace of Beast's Might (Claws/Animal)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the animal type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the animal type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Claws/Dragon)",
+      "name": "Necklace of Beast's Might (Claws/Dragon)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the dragon type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the dragon type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Claws/Fey)",
+      "name": "Necklace of Beast's Might (Claws/Fey)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the fey type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the fey type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Claws/Magical Beast)",
+      "name": "Necklace of Beast's Might (Claws/Magical Beast)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the magical beast type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the magical beast type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Claws/Monstrous Humanoid)",
+      "name": "Necklace of Beast's Might (Claws/Monstrous Humanoid)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the monstrous humanoid type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the monstrous humanoid type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Claws/Ooze)",
+      "name": "Necklace of Beast's Might (Claws/Ooze)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the ooze type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the ooze type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Claws/Outsider)",
+      "name": "Necklace of Beast's Might (Claws/Outsider)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the outsider type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the outsider type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Claws/Plant)",
+      "name": "Necklace of Beast's Might (Claws/Plant)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the plant type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the plant type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Claws/Undead)",
+      "name": "Necklace of Beast's Might (Claws/Undead)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the undead type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the undead type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Claws/Vermin)",
+      "name": "Necklace of Beast's Might (Claws/Vermin)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the vermin type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the vermin type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Eyes/Aberration)",
+      "name": "Necklace of Beast's Might (Eyes/Aberration)",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the aberration type is within 100 feet of the wearer; Wearer gains +5 on Knowledge checks to identify creatures of the aberration type and on Perception checks opposed by such creatures' Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Eyes/Animal)",
+      "name": "Necklace of Beast's Might (Eyes/Animal)",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the animal type is within 100 feet of the wearer; Wearer gains +5 on Knowledge checks to identify creatures of the animal type and on Perception checks opposed by such creatures' Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Eyes/Dragon)",
+      "name": "Necklace of Beast's Might (Eyes/Dragon)",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the dragon type is within 100 feet of the wearer; Wearer gains +5 on Knowledge checks to identify creatures of the dragon type and on Perception checks opposed by such creatures' Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Eyes/Fey)",
+      "name": "Necklace of Beast's Might (Eyes/Fey)",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the fey type is within 100 feet of the wearer; Wearer gains +5 on Knowledge checks to identify creatures of the fey type and on Perception checks opposed by such creatures' Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Eyes/Magical Beast)",
+      "name": "Necklace of Beast's Might (Eyes/Magical Beast)",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the magical beast type is within 100 feet of the wearer; Wearer gains +5 on Knowledge checks to identify creatures of the magical beast type and on Perception checks opposed by such creatures' Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Eyes/Monstrous Humanoid)",
+      "name": "Necklace of Beast's Might (Eyes/Monstrous Humanoid)",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the monstrous humanoid type is within 100 feet of the wearer; Wearer gains +5 on Knowledge checks to identify creatures of the monstrous humanoid type and on Perception checks opposed by such creatures' Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Eyes/Ooze)",
+      "name": "Necklace of Beast's Might (Eyes/Ooze)",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the ooze type is within 100 feet of the wearer; Wearer gains +5 on Knowledge checks to identify creatures of the ooze type and on Perception checks opposed by such creatures' Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Eyes/Outsider)",
+      "name": "Necklace of Beast's Might (Eyes/Outsider)",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the outsider type is within 100 feet of the wearer; Wearer gains +5 on Knowledge checks to identify creatures of the outsider type and on Perception checks opposed by such creatures' Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Eyes/Plant)",
+      "name": "Necklace of Beast's Might (Eyes/Plant)",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the plant type is within 100 feet of the wearer; Wearer gains +5 on Knowledge checks to identify creatures of the plant type and on Perception checks opposed by such creatures' Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Eyes/Undead)",
+      "name": "Necklace of Beast's Might (Eyes/Undead)",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the undead type is within 100 feet of the wearer; Wearer gains +5 on Knowledge checks to identify creatures of the undead type and on Perception checks opposed by such creatures' Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Eyes/Vermin)",
+      "name": "Necklace of Beast's Might (Eyes/Vermin)",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the vermin type is within 100 feet of the wearer; Wearer gains +5 on Knowledge checks to identify creatures of the vermin type and on Perception checks opposed by such creatures' Disguise checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Hair/Aberration)",
+      "name": "Necklace of Beast's Might (Hair/Aberration)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the aberration type is within 100 feet of the wearer; Wearer gains +2 bonus on Survival checks to track creatures of the aberration type, and the scent special ability, but only to notice odors of such creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Hair/Animal)",
+      "name": "Necklace of Beast's Might (Hair/Animal)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the animal type is within 100 feet of the wearer; Wearer gains +2 bonus on Survival checks to track creatures of the animal type, and the scent special ability, but only to notice odors of such creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Hair/Dragon)",
+      "name": "Necklace of Beast's Might (Hair/Dragon)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the dragon type is within 100 feet of the wearer; Wearer gains +2 bonus on Survival checks to track creatures of the dragon type, and the scent special ability, but only to notice odors of such creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Hair/Fey)",
+      "name": "Necklace of Beast's Might (Hair/Fey)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the fey type is within 100 feet of the wearer; Wearer gains +2 bonus on Survival checks to track creatures of the fey type, and the scent special ability, but only to notice odors of such creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Hair/Magical Beast)",
+      "name": "Necklace of Beast's Might (Hair/Magical Beast)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the magical beast type is within 100 feet of the wearer; Wearer gains +2 bonus on Survival checks to track creatures of the magical beast type, and the scent special ability, but only to notice odors of such creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Hair/Monstrous Humanoid)",
+      "name": "Necklace of Beast's Might (Hair/Monstrous Humanoid)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the monstrous humanoid type is within 100 feet of the wearer; Wearer gains +2 bonus on Survival checks to track creatures of the monstrous humanoid type, and the scent special ability, but only to notice odors of such creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Hair/Ooze)",
+      "name": "Necklace of Beast's Might (Hair/Ooze)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the ooze type is within 100 feet of the wearer; Wearer gains +2 bonus on Survival checks to track creatures of the ooze type, and the scent special ability, but only to notice odors of such creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Hair/Outsider)",
+      "name": "Necklace of Beast's Might (Hair/Outsider)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the outsider type is within 100 feet of the wearer; Wearer gains +2 bonus on Survival checks to track creatures of the outsider type, and the scent special ability, but only to notice odors of such creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Hair/Plant)",
+      "name": "Necklace of Beast's Might (Hair/Plant)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the plant type is within 100 feet of the wearer; Wearer gains +2 bonus on Survival checks to track creatures of the plant type, and the scent special ability, but only to notice odors of such creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Hair/Undead)",
+      "name": "Necklace of Beast's Might (Hair/Undead)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the undead type is within 100 feet of the wearer; Wearer gains +2 bonus on Survival checks to track creatures of the undead type, and the scent special ability, but only to notice odors of such creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Hair/Vermin)",
+      "name": "Necklace of Beast's Might (Hair/Vermin)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the vermin type is within 100 feet of the wearer; Wearer gains +2 bonus on Survival checks to track creatures of the vermin type, and the scent special ability, but only to notice odors of such creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Horns/Aberration)",
+      "name": "Necklace of Beast's Might (Horns/Aberration)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the aberration type is within 100 feet of the wearer; Wearer gains +2 on combat maneuvers and to CMD against creatures of the aberration type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Horns/Animal)",
+      "name": "Necklace of Beast's Might (Horns/Animal)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the animal type is within 100 feet of the wearer; Wearer gains +2 on combat maneuvers and to CMD against creatures of the animal type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Horns/Dragon)",
+      "name": "Necklace of Beast's Might (Horns/Dragon)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the dragon type is within 100 feet of the wearer; Wearer gains +2 on combat maneuvers and to CMD against creatures of the dragon type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Horns/Fey)",
+      "name": "Necklace of Beast's Might (Horns/Fey)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the fey type is within 100 feet of the wearer; Wearer gains +2 on combat maneuvers and to CMD against creatures of the fey type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Horns/Magical Beast)",
+      "name": "Necklace of Beast's Might (Horns/Magical Beast)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the magical beast type is within 100 feet of the wearer; Wearer gains +2 on combat maneuvers and to CMD against creatures of the magical beast type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Horns/Monstrous Humanoid)",
+      "name": "Necklace of Beast's Might (Horns/Monstrous Humanoid)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the monstrous humanoid type is within 100 feet of the wearer; Wearer gains +2 on combat maneuvers and to CMD against creatures of the monstrous humanoid type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Horns/Ooze)",
+      "name": "Necklace of Beast's Might (Horns/Ooze)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the ooze type is within 100 feet of the wearer; Wearer gains +2 on combat maneuvers and to CMD against creatures of the ooze type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Horns/Outsider)",
+      "name": "Necklace of Beast's Might (Horns/Outsider)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the outsider type is within 100 feet of the wearer; Wearer gains +2 on combat maneuvers and to CMD against creatures of the outsider type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Horns/Plant)",
+      "name": "Necklace of Beast's Might (Horns/Plant)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the plant type is within 100 feet of the wearer; Wearer gains +2 on combat maneuvers and to CMD against creatures of the plant type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Horns/Undead)",
+      "name": "Necklace of Beast's Might (Horns/Undead)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the undead type is within 100 feet of the wearer; Wearer gains +2 on combat maneuvers and to CMD against creatures of the undead type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Horns/Vermin)",
+      "name": "Necklace of Beast's Might (Horns/Vermin)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the vermin type is within 100 feet of the wearer; Wearer gains +2 on combat maneuvers and to CMD against creatures of the vermin type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Scales/Aberration)",
+      "name": "Necklace of Beast's Might (Scales/Aberration)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the aberration type is within 100 feet of the wearer; Wearer gains +2 bonus to AC against attacks made by creatures of the aberration type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Scales/Animal)",
+      "name": "Necklace of Beast's Might (Scales/Animal)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the animal type is within 100 feet of the wearer; Wearer gains +2 bonus to AC against attacks made by creatures of the animal type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Scales/Dragon)",
+      "name": "Necklace of Beast's Might (Scales/Dragon)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the dragon type is within 100 feet of the wearer; Wearer gains +2 bonus to AC against attacks made by creatures of the dragon type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Scales/Fey)",
+      "name": "Necklace of Beast's Might (Scales/Fey)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the fey type is within 100 feet of the wearer; Wearer gains +2 bonus to AC against attacks made by creatures of the fey type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Scales/Magical Beast)",
+      "name": "Necklace of Beast's Might (Scales/Magical Beast)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the magical beast type is within 100 feet of the wearer; Wearer gains +2 bonus to AC against attacks made by creatures of the magical beast type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Scales/Monstrous Humanoid)",
+      "name": "Necklace of Beast's Might (Scales/Monstrous Humanoid)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the monstrous humanoid type is within 100 feet of the wearer; Wearer gains +2 bonus to AC against attacks made by creatures of the monstrous humanoid type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Scales/Ooze)",
+      "name": "Necklace of Beast's Might (Scales/Ooze)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the ooze type is within 100 feet of the wearer; Wearer gains +2 bonus to AC against attacks made by creatures of the ooze type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Scales/Outsider)",
+      "name": "Necklace of Beast's Might (Scales/Outsider)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the outsider type is within 100 feet of the wearer; Wearer gains +2 bonus to AC against attacks made by creatures of the outsider type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Scales/Plant)",
+      "name": "Necklace of Beast's Might (Scales/Plant)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the plant type is within 100 feet of the wearer; Wearer gains +2 bonus to AC against attacks made by creatures of the plant type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Scales/Undead)",
+      "name": "Necklace of Beast's Might (Scales/Undead)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the undead type is within 100 feet of the wearer; Wearer gains +2 bonus to AC against attacks made by creatures of the undead type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Scales/Vermin)",
+      "name": "Necklace of Beast's Might (Scales/Vermin)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the vermin type is within 100 feet of the wearer; Wearer gains +2 bonus to AC against attacks made by creatures of the vermin type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Teeth/Aberration)",
+      "name": "Necklace of Beast's Might (Teeth/Aberration)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the aberration type is within 100 feet of the wearer; Wearer gains +2 bonus damage rolls against creatures of the aberration type; Wearer's critical hits against such creatures deal 1d6 bleed damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Teeth/Animal)",
+      "name": "Necklace of Beast's Might (Teeth/Animal)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the animal type is within 100 feet of the wearer; Wearer gains +2 bonus damage rolls against creatures of the animal type; Wearer's critical hits against such creatures deal 1d6 bleed damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Teeth/Dragon)",
+      "name": "Necklace of Beast's Might (Teeth/Dragon)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the dragon type is within 100 feet of the wearer; Wearer gains +2 bonus damage rolls against creatures of the dragon type; Wearer's critical hits against such creatures deal 1d6 bleed damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Teeth/Fey)",
+      "name": "Necklace of Beast's Might (Teeth/Fey)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the fey type is within 100 feet of the wearer; Wearer gains +2 bonus damage rolls against creatures of the fey type; Wearer's critical hits against such creatures deal 1d6 bleed damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Teeth/Magical Beast)",
+      "name": "Necklace of Beast's Might (Teeth/Magical Beast)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the magical beast type is within 100 feet of the wearer; Wearer gains +2 bonus damage rolls against creatures of the magical beast type; Wearer's critical hits against such creatures deal 1d6 bleed damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Teeth/Monstrous Humanoid)",
+      "name": "Necklace of Beast's Might (Teeth/Monstrous Humanoid)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the monstrous humanoid type is within 100 feet of the wearer; Wearer gains +2 bonus damage rolls against creatures of the monstrous humanoid type; Wearer's critical hits against such creatures deal 1d6 bleed damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Teeth/Ooze)",
+      "name": "Necklace of Beast's Might (Teeth/Ooze)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the ooze type is within 100 feet of the wearer; Wearer gains +2 bonus damage rolls against creatures of the ooze type; Wearer's critical hits against such creatures deal 1d6 bleed damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Teeth/Outsider)",
+      "name": "Necklace of Beast's Might (Teeth/Outsider)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the outsider type is within 100 feet of the wearer; Wearer gains +2 bonus damage rolls against creatures of the outsider type; Wearer's critical hits against such creatures deal 1d6 bleed damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Teeth/Plant)",
+      "name": "Necklace of Beast's Might (Teeth/Plant)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the plant type is within 100 feet of the wearer; Wearer gains +2 bonus damage rolls against creatures of the plant type; Wearer's critical hits against such creatures deal 1d6 bleed damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Teeth/Undead)",
+      "name": "Necklace of Beast's Might (Teeth/Undead)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the undead type is within 100 feet of the wearer; Wearer gains +2 bonus damage rolls against creatures of the undead type; Wearer's critical hits against such creatures deal 1d6 bleed damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Necklace of Beast's Might (Teeth/Vermin)",
+      "name": "Necklace of Beast's Might (Teeth/Vermin)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Quietly rattles when a creature of the vermin type is within 100 feet of the wearer; Wearer gains +2 bonus damage rolls against creatures of the vermin type; Wearer's critical hits against such creatures deal 1d6 bleed damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Nest Revealer",
+      "name": "Nest Revealer",
+      "category": "MagicItems",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Penetrating Whetstone",
+      "name": "Penetrating Whetstone",
+      "category": "MagicItems",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MHH",
+      "key": "Pocket Prey",
+      "name": "Pocket Prey",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

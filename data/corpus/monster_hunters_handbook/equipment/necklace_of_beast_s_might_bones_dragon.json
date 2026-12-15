@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 12000.0,
+    "description": "Quietly rattles when a creature of the dragon type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the dragon type.",
+    "key": "Necklace of Beast's Might (Bones/Dragon)",
+    "name": "Necklace of Beast's Might (Bones/Dragon)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Neck.Necklace"
+      },
+      {
+        "key": "COST",
+        "value": "12000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "SPROP",
+        "value": "Quietly rattles when a creature of the dragon type is within 100 feet of the wearer; Wearer gains DR 2/- against natural attacks from creatures of the dragon type."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T01:31:12Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_magic_items.lst",
+    "record_key": "Necklace of Beast's Might (Bones/Dragon)",
+    "sha256": "bb582716d1c6861865cfdf2e118a6cac6a8f11990816bca27659809b3d33be0b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

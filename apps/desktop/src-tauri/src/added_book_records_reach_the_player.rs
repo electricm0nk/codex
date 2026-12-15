@@ -1,8 +1,10 @@
 //! A record of each kind of an added book reaches the catalog the player reads, with its name and
 //! description, and a worn armour of the book reaches the Armor Class.
 //!
-//! The books here are Adventurer's Armory (equipment and feats only) and Technology Guide
-//! (equipment, feats, spells, one prestige class and class features). The `.pcg` files are our own
+//! The books here are Adventurer's Armory (equipment and feats only), Technology Guide
+//! (equipment, feats, spells, one prestige class and class features) and Monster Hunter's
+//! Handbook (equipment, feats, spells and class features; it has no armour with an armour bonus,
+//! so no Armor Class test). The `.pcg` files are our own
 //! (`crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg`,
 //! `pcg_added_book_powered_armour.pcg`), kept outside the comparison's test set: one Fighter each,
 //! wearing Field Plate or an HEV Suit. They go through the converter the sidecar runs and the app's
@@ -91,6 +93,42 @@ fn a_technology_guide_item_feat_spell_class_and_class_feature_are_served() {
 fn a_technology_guide_armour_worn_reaches_the_armor_class() {
     // HEV Suit's record: BONUS:COMBAT|AC|4|TYPE=Armor.
     assert_worn_armour_reaches_the_armor_class("pcg_added_book_powered_armour.pcg", "TG", "HEV Suit", 4);
+}
+
+#[test]
+fn a_monster_hunters_handbook_item_feat_spell_and_class_feature_are_served() {
+    let equipment = crate::equipment_catalog::build_equipment_catalog();
+    let item = equipment
+        .entries
+        .iter()
+        .find(|entry| entry.book == "MHH" && entry.name == "Necklace of Beast's Might (Teeth/Undead)")
+        .expect("Necklace of Beast's Might (Teeth/Undead) is served from the book");
+    let words = item.description.as_deref().unwrap_or_default();
+    assert!(words.contains("bleed"), "the necklace's own words: {words:?}");
+
+    let feats = crate::feat_catalog::build_feat_catalog();
+    let feat = feats
+        .entries
+        .iter()
+        .find(|entry| entry.source == "MonsterHuntersHandbook" && entry.name == "Monster Spotter")
+        .expect("Monster Spotter is served from the book");
+    let words = feat.description.as_deref().unwrap_or_default();
+    assert!(words.contains("disguises"), "Monster Spotter's own words: {words:?}");
+
+    let spells = crate::spell_catalog::build_spell_catalog();
+    let spell = spells
+        .entries
+        .iter()
+        .find(|entry| entry.book == "MHH" && entry.key == "Diminish Resistance")
+        .expect("Diminish Resistance is served from the book");
+    let words = spell.description.as_deref().unwrap_or_default();
+    assert!(words.contains("resistance"), "Diminish Resistance's own words: {words:?}");
+
+    let feature = crate::class_feature_descriptions::list_class_feature_descriptions()
+        .into_iter()
+        .find(|row| row.book == "monster_hunters_handbook" && row.key == "Oozemaster ~ Ooze Bomb")
+        .expect("Ooze Bomb is served from the book");
+    assert!(feature.description.contains("acid"), "Ooze Bomb's own words: {:?}", feature.description);
 }
 
 fn assert_worn_armour_reaches_the_armor_class(fixture: &str, book: &str, name: &str, bonus: i16) {

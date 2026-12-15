@@ -253,6 +253,7 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         "AA2" => Some(("adventurers_armory_2", "pathfinder/paizo/player_companion/adventurers_armory_2")),
         "MTT" => Some(("melee_tactics_toolbox", "pathfinder/paizo/player_companion/melee_tactics_toolbox")),
         "TG" => Some(("technology_guide", "pathfinder/paizo/campaign_setting/technology_guide")),
+        "MHH" => Some(("monster_hunters_handbook", "pathfinder/paizo/player_companion/monster_hunters_handbook")),
         _ => None,
     }
 }
