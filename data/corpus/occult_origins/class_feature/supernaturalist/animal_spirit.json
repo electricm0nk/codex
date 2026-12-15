@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Supernaturalist ~ Animal Spirit",
+    "name": "Animal Spirit",
+    "class": "Druid",
+    "description": "A supernaturalist can perform a seance to call an animal spirit of any animal with which she is familiar to serve as her companion and guide. The supernaturalist gains spirit, spirit bonus, spirit surge, and taboo abilities as a medium (Occult Adventures 30) 3 levels lower than her druid level. The supernaturalist’s allies cannot participate in this seance. &nl; Favored Location: Native terrain of the animal type being invoked. &nl; Influence Penalty: You become wild and savage, taking a -%1 penalty on caster level checks, Charisma- and Intelligence-based ability checks, and skill checks. &nl; Taboos: Choose one: you must not speak (except with animals and plants); you must not wield manufactured weapons; you must not eat anything you did not kill or harvest yourself.|SpiritBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Supernaturalist ~ Animal Spirit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.SupernaturalistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpiritBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "A supernaturalist can perform a seance to call an animal spirit of any animal with which she is familiar to serve as her companion and guide. The supernaturalist gains spirit, spirit bonus, spirit surge, and taboo abilities as a medium (Occult Adventures 30) 3 levels lower than her druid level. The supernaturalist’s allies cannot participate in this seance. &nl; Favored Location: Native terrain of the animal type being invoked. &nl; Influence Penalty: You become wild and savage, taking a -%1 penalty on caster level checks, Charisma- and Intelligence-based ability checks, and skill checks. &nl; Taboos: Choose one: you must not speak (except with animals and plants); you must not wield manufactured weapons; you must not eat anything you did not kill or harvest yourself.|SpiritBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritBonus|1+DruidLVL/4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Supernaturalist ~ Spirit Bonus|Supernaturalist ~ Seance Boon|Supernaturalist ~ Totem Transformation"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Supernaturalist ~ Pack Leader|PREVARGTEQ:DruidLVL,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Supernaturalist ~ Wildstrike|PREVARGTEQ:DruidLVL,11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Supernaturalist ~ Wild Heart|PREVARGTEQ:DruidLVL,17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/support/oo_abilities_class_arg.lst",
+    "sha256": "4cf218107910af0d62e008cab66361445eab5485755b2330e0b2b08fee59bdfc",
+    "line": 11,
+    "record_key": "Supernaturalist ~ Animal Spirit"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Remorse ~ Keening",
+    "name": "Keening",
+    "class": "Id Rager / Remorse",
+    "description": "While raging, an id rager can wail about her misdeeds once per day as a standard action, affecting all creatures within a 30-foot cone with the terrible remorse spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Remorse ~ Keening"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2f"
+      },
+      {
+        "key": "DESC",
+        "value": "While raging, an id rager can wail about her misdeeds once per day as a standard action, affecting all creatures within a 30-foot cone with the terrible remorse spell."
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|CASTERLEVEL=BloodragerLVL|Terrible Remorse,10+BloodragerLVL/2+CHA|PREVAREQ:Raging,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 328,
+    "record_key": "Id Rager / Remorse ~ Keening"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

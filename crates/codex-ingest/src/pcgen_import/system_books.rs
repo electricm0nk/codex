@@ -109,6 +109,7 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/player_companion/monster_hunters_handbook",
     "pathfinder/paizo/roleplaying_game/mythic_adventures",
     "pathfinder/paizo/roleplaying_game/occult_adventures",
+    "pathfinder/paizo/player_companion/occult_origins",
     "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
     "pathfinder/paizo/campaign_setting/technology_guide",
     "pathfinder/paizo/roleplaying_game/ultimate_campaign",

@@ -257,6 +257,7 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         "ANAR" => Some(("animal_archive", "pathfinder/paizo/player_companion/animal_archive")),
         "MAH" => Some(("martial_arts_handbook", "pathfinder/paizo/player_companion/martial_arts_handbook")),
         "ACO" => Some(("advanced_class_origins", "pathfinder/paizo/player_companion/advanced_class_origins")),
+        "OO" => Some(("occult_origins", "pathfinder/paizo/player_companion/occult_origins")),
         _ => None,
     }
 }

@@ -333,6 +333,12 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "advanced_class_origins",
         files: &["pathfinder/paizo/player_companion/advanced_class_origins/aco_feats.lst"],
     },
+    // Occult Origins, added the same way.
+    BookInput {
+        rule_set: RuleSetId::OccultOrigins,
+        slug: "occult_origins",
+        files: &["pathfinder/paizo/player_companion/occult_origins/oo_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

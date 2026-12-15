@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:01Z",
+  "data": {
+    "key": "Careful Reader",
+    "category": "General",
+    "name": "Careful Reader",
+    "description": "[redacted PI]",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_feats.lst",
+    "sha256": "0f31b1bb30f4a5518dcf274eed23207e9370f9e961669a47363a9d7ee025e92d",
+    "line": 3,
+    "record_key": "Careful Reader"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "True Silvered Throne ~ Wandering Ritual",
+    "name": "Wandering Ritual",
+    "class": "Shaman",
+    "description": "A true silvered throne can attempt to coax a nearby spirit into service with a 1-minute-long ritual once|!PRECLASS:1,Shaman=8 twice|PRECLASS:1,Shaman=8|!PRECLASS:1,Shaman=14 three times|PRECLASS:1,Shaman=14 per day, gaining that spirit’s spirit ability and adding its list of spells to those he can cast using his spirit magic. The silvered throne can maintain this bond for 1 hour, or until he dismisses the spirit as a free action. He also gains this spirit’s greater spirit power while bonded.|PRECLASS:1,Shaman=12 He gains its true spirit power as well.|PRECLASS:1,Shaman=20",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "True Silvered Throne ~ Wandering Ritual"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Features.TrueSilveredThroneClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "A true silvered throne can attempt to coax a nearby spirit into service with a 1-minute-long ritual"
+      },
+      {
+        "key": "DESC",
+        "value": "once|!PRECLASS:1,Shaman=8"
+      },
+      {
+        "key": "DESC",
+        "value": "twice|PRECLASS:1,Shaman=8|!PRECLASS:1,Shaman=14"
+      },
+      {
+        "key": "DESC",
+        "value": "three times|PRECLASS:1,Shaman=14"
+      },
+      {
+        "key": "DESC",
+        "value": "per day, gaining that spirit’s spirit ability and adding its list of spells to those he can cast using his spirit magic. The silvered throne can maintain this bond for 1 hour, or until he dismisses the spirit as a free action."
+      },
+      {
+        "key": "DESC",
+        "value": "He also gains this spirit’s greater spirit power while bonded.|PRECLASS:1,Shaman=12"
+      },
+      {
+        "key": "DESC",
+        "value": "He gains its true spirit power as well.|PRECLASS:1,Shaman=20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 358,
+    "record_key": "True Silvered Throne ~ Wandering Ritual"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

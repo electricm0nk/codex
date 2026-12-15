@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:01Z",
+  "data": {
+    "key": "Spirit Symbiosis",
+    "category": "General",
+    "name": "Spirit Symbiosis",
+    "description": "Your phantom is impressionable and easily influenced by contact with new spirits. When you cast speak with dead, you can choose not to gain any of the normal effects of the spell, instead temporarily merging the summoned spirit into your phantom, exchanging your phantom’s current emotional focus and all related abilities for a new emotional focus of your choice. This new emotional focus persists for 10 minutes per class level you have, after which your phantom’s original emotional focus returns.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_feats.lst",
+    "sha256": "0f31b1bb30f4a5518dcf274eed23207e9370f9e961669a47363a9d7ee025e92d",
+    "line": 9,
+    "record_key": "Spirit Symbiosis"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

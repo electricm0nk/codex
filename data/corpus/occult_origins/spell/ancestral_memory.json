@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:03Z",
+  "data": {
+    "key": "Ancestral Memory",
+    "school": "Divination",
+    "level": null,
+    "description": "Open your mind to vaste experiences of your ancestors. Gain +5 insight bonus to Intelligence-based skill checks. (70+CASTERLEVEL)%% chance of obtaining specific ancestral memory [GM discretion] to assist in overcoming problem."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_spells.lst",
+    "sha256": "d2ec77f40339092d904eb8ea23e79d71c7346e0a0b4dae80e9644bf02ac02a84",
+    "line": 22,
+    "record_key": "Ancestral Memory"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

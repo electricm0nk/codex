@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:01Z",
+  "data": {
+    "key": "Trepanation",
+    "category": "General",
+    "name": "Trepanation",
+    "description": "Through careful study and practice, you have learned how to relieve pressure in the brain to balance the humors, promote health, and ward off outside influence. You can perform the faith healing occult skill unlock (OA) even if you can’t use psychic magic. If you can cast psychic spells or have the Psychic Sensitivity (OA) feat, you can use faith healing one additional time per day. So long as you have a healer’s kit or surgeon’s tools, you can spend 1 hour performing a full trepanation on a creature. This procedure requires a Heal check (DC = 20 + the target’s Hit Dice). If you’re successful, the target gains a +2 insight bonus on saving throws against curses, possession, and spells from the enchantment (compulsion) school. These effects persist for days. If you fail the check, the target takes 1d3 points of Intelligence, Wisdom, and Charisma damage. You can perform this procedure on yourself, but the DC increases by 5.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_feats.lst",
+    "sha256": "0f31b1bb30f4a5518dcf274eed23207e9370f9e961669a47363a9d7ee025e92d",
+    "line": 13,
+    "record_key": "Trepanation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

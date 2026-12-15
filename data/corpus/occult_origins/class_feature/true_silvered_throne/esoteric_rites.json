@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "True Silvered Throne ~ Esoteric Rites",
+    "name": "Esoteric Rites",
+    "class": "Shaman",
+    "description": "A true silvered throne gains a +%1 insight bonus on skill checks attempted as part of an occult ritual. If the true silvered throne is the ritual’s primary caster, he also adds this bonus to the caster level of the ritual’s effect.|min(5,(ShamanLVL-4)/4)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "True Silvered Throne ~ Esoteric Rites"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Features.TrueSilveredThroneClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "A true silvered throne gains a +%1 insight bonus on skill checks attempted as part of an occult ritual. If the true silvered throne is the ritual’s primary caster, he also adds this bonus to the caster level of the ritual’s effect.|min(5,(ShamanLVL-4)/4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 359,
+    "record_key": "True Silvered Throne ~ Esoteric Rites"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

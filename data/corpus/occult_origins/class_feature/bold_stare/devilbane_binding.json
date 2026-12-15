@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Bold Stare ~ Devilbane Binding",
+    "name": "Devilbane Binding",
+    "class": "Bold Stare",
+    "description": "The hypnotic stare -%1 penalty also applies to all Charisma checks to escape planar binding spells, and applies to the target’s spell resistance against a planar binding spell (-%2 vs. outsiders).|HypnoticStarePenalty|HypnoticStarePenalty*2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bold Stare ~ Devilbane Binding"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BoldStare.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "The hypnotic stare -%1 penalty also applies to all Charisma checks to escape planar binding spells, and applies to the target’s spell resistance against a planar binding spell (-%2 vs. outsiders).|HypnoticStarePenalty|HypnoticStarePenalty*2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 111,
+    "record_key": "Bold Stare ~ Devilbane Binding"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

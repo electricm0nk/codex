@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Dedication ~ Dutiful Strike",
+    "name": "Dutiful Strike",
+    "class": "Id Rager / Dedication",
+    "description": "When a creature makes an attack against the id rager while he is raging, the id rager gains a +2 bonus on attack rolls against that target, and deals damage against that target as if the id rager were one size category larger. For the purposes of this ability, an attack includes any harmful spell targeting the id rager of whose area or effect includes the id rager. Dutiful strike lasts for 1 minute, until another creature attacks the id rager (at which point this effect transfers to the new attacker), or until the attacking creature is reduced to fewer than 0 hit points, whichever occurs first.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Dedication ~ Dutiful Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2d"
+      },
+      {
+        "key": "DESC",
+        "value": "When a creature makes an attack against the id rager while he is raging, the id rager gains a +2 bonus on attack rolls against that target, and deals damage against that target as if the id rager were one size category larger. For the purposes of this ability, an attack includes any harmful spell targeting the id rager of whose area or effect includes the id rager. Dutiful strike lasts for 1 minute, until another creature attacks the id rager (at which point this effect transfers to the new attacker), or until the attacking creature is reduced to fewer than 0 hit points, whichever occurs first."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 292,
+    "record_key": "Id Rager / Dedication ~ Dutiful Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

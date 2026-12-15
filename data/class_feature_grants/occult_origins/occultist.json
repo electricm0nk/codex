@@ -1,0 +1,107 @@
+[
+  {
+    "key": "Reliquarian ~ Diminished Focus Power",
+    "class": "Occultist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 133
+    }
+  },
+  {
+    "key": "Reliquarian ~ Divine Focus",
+    "class": "Occultist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 133
+    }
+  },
+  {
+    "key": "Reliquarian ~ Domain",
+    "class": "Occultist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 133
+    }
+  },
+  {
+    "key": "Reliquarian ~ Faithful",
+    "class": "Occultist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 133
+    }
+  },
+  {
+    "key": "Reliquarian ~ Orisons",
+    "class": "Occultist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 133
+    }
+  },
+  {
+    "key": "Reliquarian ~ Sacred Implements",
+    "class": "Occultist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 133
+    }
+  },
+  {
+    "key": "Reliquarian ~ Spells",
+    "class": "Occultist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 133
+    }
+  }
+]

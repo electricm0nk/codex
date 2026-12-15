@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Wild Talent ~ Gravity Master",
+    "name": "Gravity Master",
+    "class": "Wild Talent",
+    "description": "Element void; Type utility (Sp); Level 9; Burn 0 &nl; You can create areas of altered gravity. This functions as reverse gravity, but you can choose for the gravity in the area to pull toward any direction (not just up). If you use this wild talent, any previous use of this wild talent expires immediately.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Gravity Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent.Utility Wild Talent Void"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Void,18"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisites gravity control, greater gravity control"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wild Talent ~ Gravity Control (Greater)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "Element void; Type utility (Sp); Level 9; Burn 0"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; You can create areas of altered gravity. This functions as reverse gravity, but you can choose for the gravity in the area to pull toward any direction (not just up). If you use this wild talent, any previous use of this wild talent expires immediately."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 57,
+    "record_key": "Wild Talent ~ Gravity Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

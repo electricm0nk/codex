@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:01Z",
+  "data": {
+    "key": "Cranial Adjustment",
+    "category": "General",
+    "name": "Cranial Adjustment",
+    "description": "You have learned to manually adjust the plates that make up the skull, inducing altered states in your subjects. You can perform the hypnotism occult skill unlock (OA) even if you can’t use psychic magic. If you can cast psychic spells or have the Psychic Sensitivity (OA) feat, you can use hypnotism one additional time per day. You can use the Sleight of Hand skill in place of Diplomacy to hypnotize a subject, but doing so requires 10 minutes of contact with the target’s skull. You can perform an adjustment that takes 1 hour to access the deeper recesses of a target’s emotional mind, either granting the target a +2 bonus or imposing a –2 penalty on the target’s saving throws against mind-affecting emotion effects for 24 hours.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_feats.lst",
+    "sha256": "0f31b1bb30f4a5518dcf274eed23207e9370f9e961669a47363a9d7ee025e92d",
+    "line": 5,
+    "record_key": "Cranial Adjustment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

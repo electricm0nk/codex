@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Psychic Discipline Enlightenment ~ Bonus Spells",
+    "name": "Bonus Spells",
+    "class": "Psychic Discipline Enlightenment",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Enlightenment ~ Bonus Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=1|Acute Senses|PRECLASS:1,Psychic=1|PREVAREQ:Psychic_CF_DisciplineSpell1,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=2|Identify|PRECLASS:1,Psychic=4|PREVAREQ:Psychic_CF_DisciplineSpell2,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=3|Clairaudience/Clairvoyance|PRECLASS:1,Psychic=6|PREVAREQ:Psychic_CF_DisciplineSpell3,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=4|Thoughtsense|PRECLASS:1,Psychic=8|PREVAREQ:Psychic_CF_DisciplineSpell4,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=5|Atonement|PRECLASS:1,Psychic=10|PREVAREQ:Psychic_CF_DisciplineSpell5,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=6|Arcane Sight (Greater)|PRECLASS:1,Psychic=12|PREVAREQ:Psychic_CF_DisciplineSpell6,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=7|Circle of Clarity|PRECLASS:1,Psychic=14|PREVAREQ:Psychic_CF_DisciplineSpell7,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=8|Protection from Spells|PRECLASS:1,Psychic=16|PREVAREQ:Psychic_CF_DisciplineSpell8,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=9|Overwhelming Presence|PRECLASS:1,Psychic=18|PREVAREQ:Psychic_CF_DisciplineSpell9,0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 187,
+    "record_key": "Psychic Discipline Enlightenment ~ Bonus Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

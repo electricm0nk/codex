@@ -673,6 +673,20 @@
     ],
     "rules": []
   },
+  "codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_102_wizard_spell_0": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "MediumWizard0"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_102_wizard_spell_1": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "MediumWizard1"
+    ],
+    "rules": []
+  },
   "codex_named_unit_class_feature_ultimate_wilderness_uw_abilities_class_lst_635": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -880,6 +894,13 @@
       "ultimate_psionics\u003afeat\u003aexpanded_knowledge"
     ]
   },
+  "fated_guide_manifestation_replacement": {
+    "member_pool": "internal",
+    "any_tags": [
+      "FatedGuideManifestationReplacement"
+    ],
+    "rules": []
+  },
   "feral_combat_training": {
     "member_pool": "feat",
     "any_tags": [],
@@ -1069,6 +1090,68 @@
     ],
     "rules": []
   },
+  "id_rager_anger_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerAngerFeat"
+    ],
+    "rules": [
+      "ultimate_magic\u003afeat\u003askill_focus_intimidate"
+    ]
+  },
+  "id_rager_dedication_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerDedicationFeat"
+    ],
+    "rules": []
+  },
+  "id_rager_despair_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerDespairFeat"
+    ],
+    "rules": [
+      "ultimate_magic\u003afeat\u003askill_focus_intimidate"
+    ]
+  },
+  "id_rager_fear_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerFearFeat"
+    ],
+    "rules": [
+      "ultimate_magic\u003afeat\u003askill_focus_intimidate"
+    ]
+  },
+  "id_rager_hatred_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerHatredFeat"
+    ],
+    "rules": []
+  },
+  "id_rager_jealousy_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerJealousyFeat"
+    ],
+    "rules": []
+  },
+  "id_rager_remorse_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerRemorseFeat"
+    ],
+    "rules": []
+  },
+  "id_rager_zeal_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerZealFeat"
+    ],
+    "rules": []
+  },
   "insightful_deed": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -1156,6 +1239,14 @@
     "any_tags": [
       "Infusion Wild Talent Fire",
       "Utility Wild Talent Fire"
+    ],
+    "rules": []
+  },
+  "kineticist_infusion_or_wild_talent_void": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Infusion Wild Talent Void",
+      "Utility Wild Talent Void"
     ],
     "rules": []
   },
@@ -1684,6 +1775,14 @@
     "member_pool": "choice",
     "any_tags": [
       "Suli Language Choice"
+    ],
+    "rules": []
+  },
+  "supernaturalist_nature_bond": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "NatureBond",
+      "SupernaturalistNatureBond"
     ],
     "rules": []
   },

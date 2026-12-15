@@ -1,0 +1,43 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 250.0,
+    "description": "If worn by a true silvered throne in the amulet slot, the scarab provides a +4 bonus to AC against sneak attacks and attacks of opportunity",
+    "key": "Scarab of the Second Throne",
+    "name": "Scarab of the Second Throne",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Amulet"
+      },
+      {
+        "key": "COST",
+        "value": "250"
+      },
+      {
+        "key": "SPROP",
+        "value": "If worn by a true silvered throne in the amulet slot, the scarab provides a +4 bonus to AC against sneak attacks and attacks of opportunity"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T15:20:56Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 3,
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_equip_magic_items.lst",
+    "record_key": "Scarab of the Second Throne",
+    "sha256": "ef026b8ff5c1157bbce7ed3580718cd2580082a4676d49fb947e48b772228d38"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,9 +1,9 @@
 {
-  "records": 51927,
-  "converted": 51927,
+  "records": 52185,
+  "converted": 52185,
   "refused": 0,
-  "rules_written": 81390,
-  "var_tables": 6459,
+  "rules_written": 81657,
+  "var_tables": 6464,
   "by_kind": {
     "ability": {
       "records": 4435,
@@ -16,8 +16,8 @@
       "refused": 0
     },
     "class_feature": {
-      "records": 18742,
-      "converted": 18742,
+      "records": 18959,
+      "converted": 18959,
       "refused": 0
     },
     "companion": {
@@ -36,8 +36,8 @@
       "refused": 0
     },
     "equipment": {
-      "records": 7307,
-      "converted": 7307,
+      "records": 7308,
+      "converted": 7308,
       "refused": 0
     },
     "equipment_modifier": {
@@ -46,8 +46,8 @@
       "refused": 0
     },
     "feat": {
-      "records": 2966,
-      "converted": 2966,
+      "records": 2979,
+      "converted": 2979,
       "refused": 0
     },
     "language": {
@@ -76,8 +76,8 @@
       "refused": 0
     },
     "race_trait": {
-      "records": 2607,
-      "converted": 2607,
+      "records": 2616,
+      "converted": 2616,
       "refused": 0
     },
     "skill": {
@@ -86,8 +86,8 @@
       "refused": 0
     },
     "spell": {
-      "records": 2907,
-      "converted": 2907,
+      "records": 2925,
+      "converted": 2925,
       "refused": 0
     },
     "template": {
@@ -102,7 +102,7 @@
     }
   },
   "refused_by_token_type": {},
-  "degraded_records": 369,
+  "degraded_records": 370,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -140,7 +140,7 @@
     "FORMULA\u003aidentifier DEFINEd nowhere (SightedSeekeerPLStatScore inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (SneakAttack inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (Sorcerer inside a function or under * /)": 1,
-    "FORMULA\u003amalformed (parser refusals)": 95,
+    "FORMULA\u003amalformed (parser refusals)": 96,
     "FORMULA\u003amalformed (parser refusals) (empty)": 2,
     "FORMULA\u003avar(<export token>) (ACCHECK\u003a equipment/encumbrance state)": 8,
     "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 2,

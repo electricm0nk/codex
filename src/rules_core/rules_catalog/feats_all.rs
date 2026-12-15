@@ -350,6 +350,11 @@ pub fn hand_authored_feat_tables() -> &'static [BookFeatTable] {
                 rule_set: RuleSetId::AdvancedClassOrigins,
                 entries: &[],
             },
+            // Occult Origins, added the same way.
+            BookFeatTable {
+                rule_set: RuleSetId::OccultOrigins,
+                entries: &[],
+            },
         ]
     })
 }
@@ -566,7 +571,7 @@ mod tests {
     #[test]
     fn spans_every_ingested_book_with_their_real_counts() {
         let books = hand_authored_feat_tables();
-        assert_eq!(books.len(), 31); // + Advanced Class Origins
+        assert_eq!(books.len(), 32); // + Advanced Class Origins, Occult Origins
         assert_eq!(books[0].rule_set, RuleSetId::Crb);
         assert_eq!(books[0].entries.len(), 185);
         assert_eq!(books[1].rule_set, RuleSetId::Apg);
@@ -651,6 +656,8 @@ mod tests {
         assert_eq!(books[29].entries.len(), 0);
         assert_eq!(books[30].rule_set, RuleSetId::AdvancedClassOrigins);
         assert_eq!(books[30].entries.len(), 0);
+        assert_eq!(books[31].rule_set, RuleSetId::OccultOrigins);
+        assert_eq!(books[31].entries.len(), 0);
 
         let total: usize = books.iter().map(|book| book.entries.len()).sum();
         assert_eq!(

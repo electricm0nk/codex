@@ -433,6 +433,15 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
+    BookInput {
+        id: "occult_origins",
+        display_name: "Occult Origins",
+        lst_rel: "pathfinder/paizo/player_companion/occult_origins/oo_spells.lst",
+        table_id: "occult_origins/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
 ]);
 
 /// Referenced so `cargo build`/`clippy` see these modules as used -- their
@@ -1222,6 +1231,7 @@ mod tests {
                 "monster_hunters_handbook",
                 "animal_archive",
                 "advanced_class_origins",
+                "occult_origins",
             ]
         );
     }

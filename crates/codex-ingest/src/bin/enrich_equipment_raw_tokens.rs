@@ -570,6 +570,7 @@ fn main() {
         "animal_archive",
         "martial_arts_handbook",
         "advanced_class_origins",
+        "occult_origins",
     ];
 
     let mut total_enriched = 0u32;

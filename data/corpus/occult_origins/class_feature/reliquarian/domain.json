@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Reliquarian ~ Domain",
+    "name": "Domain",
+    "class": "Reliquarian",
+    "description": "A reliquarian gains access to one of her deity’s domains. She treats her occultist level as her cleric level for the purposes of access to domain powers and their strength. Additionally, the reliquarian adds the domain’s spells to her occultist spell list and her spells known. [NOTE: Domains added, but unable to automatically convert spells to occultist list. Character sheet will still show them as Domain spells.]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reliquarian ~ Domain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occultist Class Features.ReliquarianClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "A reliquarian gains access to one of her deity’s domains. She treats her occultist level as her cleric level for the purposes of access to domain powers and their strength. Additionally, the reliquarian adds the domain’s spells to her occultist spell list and her spells known. [NOTE: Domains added, but unable to automatically convert spells to occultist list. Character sheet will still show them as Domain spells.]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domains"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLVL|OccultistLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "DOMAIN|NUMBER|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 137,
+    "record_key": "Reliquarian ~ Domain"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

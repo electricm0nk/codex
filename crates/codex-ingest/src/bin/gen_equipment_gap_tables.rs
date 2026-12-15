@@ -216,6 +216,8 @@ const EQUIPMENT_BOOK_ANAR: &str = "ANAR";
 const EQUIPMENT_BOOK_MAH: &str = "MAH";
 // Advanced Class Origins, a Player Companion book added the same way.
 const EQUIPMENT_BOOK_ACO: &str = "ACO";
+// Occult Origins, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_OO: &str = "OO";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -834,6 +836,13 @@ const BOOK_INPUTS: &[BookInput] = &[
             "pathfinder/paizo/player_companion/advanced_class_origins/aco_equip_arms_armor.lst",
             "pathfinder/paizo/player_companion/advanced_class_origins/aco_equip_magic_items.lst",
             "pathfinder/paizo/player_companion/advanced_class_origins/aco_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_OO,
+        slug: "occult_origins",
+        files: &[
+            "pathfinder/paizo/player_companion/occult_origins/oo_equip_magic_items.lst",
         ],
     },
 ];

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Serpent-Fire Adept ~ Linked Chakras",
+    "name": "Linked Chakras",
+    "class": "Monk",
+    "description": "The serpent-fire adept can open multiple chakras at once as a standard action. The round that she does this, she is required to make saving throws only to resist being overwhelmed by the highest chakra she opens, though the save DCs are increased by 5. She can do this once|!PRECLASS:1,Monk=12 twice|PRECLASS:1,Mink=12|!PRECLASS:1,Monk=17 three times|PRECLASS:1,Monk=17 per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serpent-Fire Adept ~ Linked Chakras"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.SerpentFireAdeptClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "The serpent-fire adept can open multiple chakras at once as a standard action. The round that she does this, she is required to make saving throws only to resist being overwhelmed by the highest chakra she opens, though the save DCs are increased by 5. She can do this"
+      },
+      {
+        "key": "DESC",
+        "value": "once|!PRECLASS:1,Monk=12"
+      },
+      {
+        "key": "DESC",
+        "value": "twice|PRECLASS:1,Mink=12|!PRECLASS:1,Monk=17"
+      },
+      {
+        "key": "DESC",
+        "value": "three times|PRECLASS:1,Monk=17"
+      },
+      {
+        "key": "DESC",
+        "value": "per day."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 243,
+    "record_key": "Serpent-Fire Adept ~ Linked Chakras"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

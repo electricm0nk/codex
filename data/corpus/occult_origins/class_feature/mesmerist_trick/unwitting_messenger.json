@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Mesmerist Trick ~ Unwitting Messenger",
+    "name": "Unwitting Messenger",
+    "class": "Mesmerist Trick",
+    "description": "The mesmerist describes a recipient to the subject while implanting this trick, then recites a verbal message no longer than %1 words. The subject of unwitting messenger has no memory of the message or the target recipient. When the subject encounters the specified recipient, she repeats the message verbatim, but does not recall speaking the message or its contents. The message remains buried in the subject’s subconscious for 24 hours, after which time it disappears if not delivered. The subject of unwitting messenger can be fooled by mundane disguises or illusions, causing her to deliver the message to the wrong recipient.|MesmeristLVL*5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mesmerist Trick ~ Unwitting Messenger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MesmeristTrick.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "DESC",
+        "value": "The mesmerist describes a recipient to the subject while implanting this trick, then recites a verbal message no longer than %1 words. The subject of unwitting messenger has no memory of the message or the target recipient. When the subject encounters the specified recipient, she repeats the message verbatim, but does not recall speaking the message or its contents. The message remains buried in the subject’s subconscious for 24 hours, after which time it disappears if not delivered. The subject of unwitting messenger can be fooled by mundane disguises or illusions, causing her to deliver the message to the wrong recipient.|MesmeristLVL*5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 124,
+    "record_key": "Mesmerist Trick ~ Unwitting Messenger"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

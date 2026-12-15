@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 783 row(s) across 26 book(s).
+         /// 796 row(s) across 27 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -825,4 +825,18 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::AdvancedClassOrigins, 11, "Totem Beast", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.Animal Companion", "PRESTAT:1,WIS=13", "PRETEXT:Wis 13, animal companion class feature."]),
     (RuleSetId::AdvancedClassOrigins, 12, "Unfair Grip", &["PREABILITY:3,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike,Power Attack", "PRESTAT:2,STR=13,DEX=13", "PRETEXT:Str 13, Dex 13, Improved Grapple, Improved Unarmed Strike, Power Attack, base attack bonus +1.", "PRETOTALAB:1"]),
     (RuleSetId::AdvancedClassOrigins, 13, "Dervish Dance", &["PREVAREQ:HasWeaponFinesseFeat,1", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]", "PRESKILL:1,Perform (Dance)=2", "PREWEAPONPROF:1,Scimitar"]),
+    // occult_origins — 13 of 13 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::OccultOrigins, 0, "Careful Reader", &["PRESKILL:2,Linguistics=3,Spellcraft=3"]),
+    (RuleSetId::OccultOrigins, 1, "Chakra Mandala", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.Ki Pool"]),
+    (RuleSetId::OccultOrigins, 2, "Cranial Adjustment", &["PREABILITY:1,CATEGORY=FEAT,Deft Hands,Trepanation"]),
+    (RuleSetId::OccultOrigins, 3, "Cranial Implantation", &["PREABILITY:1,CATEGORY=FEAT,Self-Sufficient,Trepanation", "PRESKILL:1,Heal=7"]),
+    (RuleSetId::OccultOrigins, 4, "Haruspicy", &["PRESKILL:1,Knowledge (religion)=3"]),
+    (RuleSetId::OccultOrigins, 5, "Overwhelming Phantom", &["PREABILITY:1,CATEGORY=Special Ability,Spiritualist ~ Phantom", "PRECLASS:1,Spiritualist=15"]),
+    (RuleSetId::OccultOrigins, 6, "Spirit Symbiosis", &["PREABILITY:1,CATEGORY=Special Ability,Spiritualist ~ Phantom", "PRESPELL:1,Speak with Dead"]),
+    (RuleSetId::OccultOrigins, 7, "Rhabdomancy", &["PRESKILL:2,Knowledge (nature)=3,Survival=3"]),
+    (RuleSetId::OccultOrigins, 8, "Ritual Hex", &["PREABILITY:1,CATEGORY=Special Ability,Shaman ~ Hex,Witch ~ Hex", "PRESKILL:2,Knowledge (arcana)=4,Knowledge (history)=4"]),
+    (RuleSetId::OccultOrigins, 9, "Spectrum Sight", &["PREABILITY:1,CATEGORY=FEAT,Alertness", "PRESKILL:1,Perception=5"]),
+    (RuleSetId::OccultOrigins, 10, "Trepanation", &["PRESKILL:2,Heal=5,Knowledge (arcana)=2"]),
+    (RuleSetId::OccultOrigins, 11, "Truth in Wine", &["PRESKILL:1,Appraise=3"]),
+    (RuleSetId::OccultOrigins, 12, "Deific Obedience", &["PREDEITY:1,Y", "PRESKILL:1,Knowledge (religion)=3", "PRETEXT:Prerequisites: Knowledge (religion) 3 ranks, must worship a deity."]),
 ];

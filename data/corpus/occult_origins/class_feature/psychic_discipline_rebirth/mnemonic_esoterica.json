@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Psychic Discipline Rebirth ~ Mnemonic Esoterica",
+    "name": "Mnemonic Esoterica",
+    "class": "Psychic Discipline Rebirth",
+    "description": "By reaching into the recesses of your past lives, you gain knowledge beyond that of most psychics. Select a single additional spellcasting class. Once per day when you prepare your spells, you can add one spell from this class’s spell list to your spells known and class spell list for 24 hours. This spell must be 1 level lower than the highest-level spell you can cast, and you cast it as if it were psychic magic. You can decide to change the spellcasting class from which you draw this spell each time you gain a new level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Rebirth ~ Mnemonic Esoterica"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "By reaching into the recesses of your past lives, you gain knowledge beyond that of most psychics. Select a single additional spellcasting class. Once per day when you prepare your spells, you can add one spell from this class’s spell list to your spells known and class spell list for 24 hours. This spell must be 1 level lower than the highest-level spell you can cast, and you cast it as if it were psychic magic. You can decide to change the spellcasting class from which you draw this spell each time you gain a new level."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 196,
+    "record_key": "Psychic Discipline Rebirth ~ Mnemonic Esoterica"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

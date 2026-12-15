@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager ~ Atavistic Avatar",
+    "name": "Atavistic Avatar",
+    "class": "Bloodrager",
+    "description": "An id rager chooses one emotional focus to define his core: anger, dedication, despair, fear, hatred, jealousy, remorse (see page 19), or zeal. He gains Skill Focus as a bonus feat in one skill associated with his atavistic focus. &nl; When the id rager enters a bloodrage, he gains additional powers as if he were a phantom (Pathfinder RPG Occult Adventures 78) with the emotional focus he selected as his atavistic focus. He is considered to be both a phantom and a spiritualist for the purposes of abilities whose effect references both a phantom and a spiritualist, such as a dedication phantom’s dutiful strike, and treats his bloodrager level as both his spiritualist level and his phantom Hit Dice when determining abilities and save DCs. This ability does not allow the id rager to become incorporeal. &nl; The id rager gains Lightning Reflexes, Great Fortitude, or Iron Will as a bonus feat.|PRECLASS:1,Bloodrager=4 &nl; The id rager can meditate for 1 hour to change his atavistic focus for 24 hours or until he decides to return to his permanent atavistic focus as a free action. When he changes his focus, he loses access to his Skill Focus feat and the feat he gained at 4th level, and he wields emotional focus powers as if his spiritualist level and phantom Hit Dice were 3 lower.|PRECLASS:1,Bloodrager=8 &nl; The id rager gains Skill Focus in both of the skills associated with his atavistic focus. If circumstances cause him to lose one Skill Focus feat, he loses both.|PRECLASS:1,Bloodrager=12",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager ~ Atavistic Avatar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Features.IdRagerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "An id rager chooses one emotional focus to define his core: anger, dedication, despair, fear, hatred, jealousy, remorse (see page 19), or zeal. He gains Skill Focus as a bonus feat in one skill associated with his atavistic focus. &nl; When the id rager enters a bloodrage, he gains additional powers as if he were a phantom (Pathfinder RPG Occult Adventures 78) with the emotional focus he selected as his atavistic focus. He is considered to be both a phantom and a spiritualist for the purposes of abilities whose effect references both a phantom and a spiritualist, such as a dedication phantom’s dutiful strike, and treats his bloodrager level as both his spiritualist level and his phantom Hit Dice when determining abilities and save DCs. This ability does not allow the id rager to become incorporeal."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; The id rager gains Lightning Reflexes, Great Fortitude, or Iron Will as a bonus feat.|PRECLASS:1,Bloodrager=4"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; The id rager can meditate for 1 hour to change his atavistic focus for 24 hours or until he decides to return to his permanent atavistic focus as a free action. When he changes his focus, he loses access to his Skill Focus feat and the feat he gained at 4th level, and he wields emotional focus powers as if his spiritualist level and phantom Hit Dice were 3 lower.|PRECLASS:1,Bloodrager=8"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; The id rager gains Skill Focus in both of the skills associated with his atavistic focus. If circumstances cause him to lose one Skill Focus feat, he loses both.|PRECLASS:1,Bloodrager=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Id Rager Avatar|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Id Rager Save Feat|1|PRECLASS:1,Bloodrager=4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 268,
+    "record_key": "Id Rager ~ Atavistic Avatar"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}
