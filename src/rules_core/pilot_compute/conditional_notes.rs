@@ -477,13 +477,15 @@ mod tests {
             ("Hp", 10),
             // + 1 with technology_guide (`data/sheet_rules/technology_guide`).
             ("Initiative", 11),
-            ("Fortitude", 40),
-            ("Reflex", 45),
+            // + 1 each to Fortitude, Reflex, Will and Ac with animal_archive (its Shield Companion spell:
+            // `data/sheet_rules/animal_archive/spell/shield_companion.json`, #bonus0..3).
+            ("Fortitude", 41),
+            ("Reflex", 46),
             // Hp, Fortitude, Reflex, Will and Ac fell (15, 52, 58, 77, 178 before) when the converter
             // stopped reading a `.MOD` row twice that the record already holds: 196 duplicate
             // situational rules (spell and mutagen bonuses) left the package.
-            ("Will", 63),
-            ("Ac", 162),
+            ("Will", 64),
+            ("Ac", 163),
             // 9 more aspect entries, all on `print: false` rules (the racial-traits rows of creature
             // races now convert, without a printed line).
             // + 1 with adventurers_armory (its Heirloom Weapon trait).

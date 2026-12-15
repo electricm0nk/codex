@@ -772,11 +772,14 @@ mod tests {
         // + monster_hunters_handbook's 140 equipment rules (140 records, no `#` rows;
         // `data/sheet_rules/monster_hunters_handbook/equipment`): 8609 -> 8749, tagged 3431 -> 3509,
         // resolved 3350 -> 3428, principals 2357 -> 2435.
-        assert_eq!(rules.len(), 8749);
-        assert_eq!(with_tag, 3509);
+        // + animal_archive's 133 equipment rules (133 records, no `#` rows;
+        // `data/sheet_rules/animal_archive/equipment`): 8749 -> 8882, tagged 3509 -> 3514,
+        // resolved 3428 -> 3433, principals 2435 -> 2440.
+        assert_eq!(rules.len(), 8882);
+        assert_eq!(with_tag, 3514);
         assert_eq!(with_line, 1617);
-        assert_eq!(resolved(&all), 3428);
-        assert_eq!(resolved(&principals), 2435);
+        assert_eq!(resolved(&all), 3433);
+        assert_eq!(resolved(&principals), 2440);
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");
     }

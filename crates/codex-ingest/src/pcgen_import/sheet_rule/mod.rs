@@ -2217,7 +2217,9 @@ mod term_level_refusal_gate {
         // refused, the words print.
         // 348 -> 349: monster_hunters_handbook's Psychodermist ~ Discern Death joins degraded: its `DESC`
         // formula names `Occultist`, which no `DEFINE` states; the words print.
-        assert_eq!(degraded.len(), 349, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 349 -> 350: animal_archive's Sure-Footed joins degraded: its `PRELEGSGTEQ` gate has no mapping; the
+        // words print.
+        assert_eq!(degraded.len(), 350, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

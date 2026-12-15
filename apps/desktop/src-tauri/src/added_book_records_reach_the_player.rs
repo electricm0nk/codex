@@ -134,6 +134,8 @@ fn a_monster_hunters_handbook_item_feat_spell_and_class_feature_are_served() {
 
 #[test]
 fn an_animal_archive_item_feat_spell_and_class_feature_are_served() {
+    // Six of the book's ten spell keys (Scamper among them) are served from an earlier book's
+    // record (first key wins), so the spell checked is one only this book prints.
     // The book's equipment rows print no words of their own (`grep -c DESC: anar_equipment.lst` is
     // 0), so the item is checked by name, book and price.
     let equipment = crate::equipment_catalog::build_equipment_catalog();
@@ -157,10 +159,10 @@ fn an_animal_archive_item_feat_spell_and_class_feature_are_served() {
     let spell = spells
         .entries
         .iter()
-        .find(|entry| entry.book == "ANAR" && entry.key == "Scamper")
-        .expect("Scamper is served from the book");
+        .find(|entry| entry.book == "ANAR" && entry.key == "Share Shape")
+        .expect("Share Shape is served from the book");
     let words = spell.description.as_deref().unwrap_or_default();
-    assert!(words.contains("Acrobatics"), "Scamper's own words: {words:?}");
+    assert!(words.contains("familiar"), "Share Shape's own words: {words:?}");
 
     let feature = crate::class_feature_descriptions::list_class_feature_descriptions()
         .into_iter()

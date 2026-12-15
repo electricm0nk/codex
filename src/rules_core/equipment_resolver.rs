@@ -920,7 +920,8 @@ mod tests {
         // + 311 gap rows of adventurers_armory (same file's `EXPECTED_PER_BOOK`): 8,779.
         // + 281 gap rows of technology_guide (same file's `EXPECTED_PER_BOOK`): 9,060.
         // + 140 gap rows of monster_hunters_handbook (same file's `EXPECTED_PER_BOOK`): 9,200.
-        assert_eq!(rows.len(), 9_200);
+        // + 135 gap rows of animal_archive (133 items + 2 modifiers; same file's `EXPECTED_PER_BOOK`): 9,335.
+        assert_eq!(rows.len(), 9_335);
 
         // CRB first, then the documented chain order -- the property the
         // "CRB behaviour unchanged" guarantee rests on.

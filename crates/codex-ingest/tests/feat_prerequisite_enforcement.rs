@@ -228,9 +228,14 @@ fn the_pre_kind_census_is_the_real_one() {
         // monster_hunters_handbook's 37 feats add !PREABILITY +3, PREABILITY +33, PRECLASS +4,
         // PREMULT +6, PRESKILL +7, PRESPELL +1, PRETEXT +1, PRETOTALAB +5 and PREVARGTEQ +11
         // (`grep -o 'PRE[A-Z]*:' mhh_feats.lst | sort | uniq -c`: PREABILITY 36 = 33 + 3 negated).
+        // animal_archive's 13 feats add !PRERACE +2 (new), PREABILITY +4, PRELEGSGTEQ +1 (new, declared
+        // unmodelled in `pre_tokens.rs`), PREMULT +1, PRERACE +9, PRESKILL +3, PRETEXT +12 and PREVARGT +5
+        // (this test's own failing-run output; `grep -o 'PRE[A-Z]*:' anar_feats.lst | sort | uniq -c`
+        // gives PRERACE 11 = 9 + 2 negated).
         ("!PREABILITY", 38),
         ("!PREALIGN", 6),
-        ("PREABILITY", 1730),
+        ("!PRERACE", 2),
+        ("PREABILITY", 1734),
         ("PREALIGN", 28),
         ("PRECHECKBASE", 2),
         ("PRECLASS", 144),
@@ -241,19 +246,20 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PREFACT", 243),
         ("PREHANDSGTEQ", 1),
         ("PREHD", 9),
+        ("PRELEGSGTEQ", 1),
         ("PRELEVEL", 40),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 461),
+        ("PREMULT", 462),
         ("PREPCLEVEL", 14),
         ("PREPROFWITHARMOR", 7),
         ("PREPROFWITHSHIELD", 9),
-        ("PRERACE", 41),
+        ("PRERACE", 50),
         ("PRERULE", 4),
         ("PRESIZEEQ", 2),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 377),
+        ("PRESKILL", 380),
         ("PRESPELL", 39),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
@@ -262,10 +268,10 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESPELLTYPE", 18),
         ("PRESTAT", 268),
         ("PRETEMPLATE", 34),
-        ("PRETEXT", 311),
+        ("PRETEXT", 323),
         ("PRETOTALAB", 411),
         ("PREVAREQ", 12),
-        ("PREVARGT", 9),
+        ("PREVARGT", 14),
         ("PREVARGTEQ", 1105),
         ("PREVARLT", 4),
         ("PREVARLTEQ", 2),
@@ -311,13 +317,15 @@ fn the_pre_kind_census_is_the_real_one() {
     // (all but PRETEXT's +9).
     // 5447 -> 5518 (modelled 4831 -> 4900): monster_hunters_handbook's feats, +71 clauses, 69 of
     // them modelled (all but PRESPELL's +1 and PRETEXT's +1).
-    assert_eq!(total, 5518);
+    // 5518 -> 5555 (modelled 4900 -> 4924): animal_archive's feats, +37 clauses, 24 of them modelled
+    // (all but PRELEGSGTEQ's +1 and PRETEXT's +12).
+    assert_eq!(total, 5555);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 4900);
+    assert_eq!(modelled, 4924);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
@@ -359,7 +367,8 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 2 of adventurers_armory's 4 (Equipment Trick, Sly Draw; `feat_gap_prereq_tokens.rs`).
     // + 9 of technology_guide's 10 (all but Technologist; `feat_gap_prereq_tokens.rs`).
     // + 37 of monster_hunters_handbook's 37 (`feat_gap_prereq_tokens.rs`: every row carries one).
-    assert_eq!(with_any, 2119, "of 2324");
+    // + 13 of animal_archive's 13 (`feat_gap_prereq_tokens.rs`: every row carries one).
+    assert_eq!(with_any, 2132, "of 2337");
 }
 
 // ---------------------------------------------------------------------------
@@ -568,7 +577,7 @@ fn every_ineligible_feat_states_a_reason_for_every_build() {
         let level = input.chosen.class_levels[0].level;
         let facts = prereq_facts(input);
         let reports = evaluate_every_catalog_feat(&facts);
-        assert_eq!(reports.len(), 2324); // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324.
+        assert_eq!(reports.len(), 2337); // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337.
         for report in &reports {
             if report.is_eligible {
                 assert_eq!(report.unavailable_reason(), None);

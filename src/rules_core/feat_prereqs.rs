@@ -732,7 +732,8 @@ mod prerequisite_tests {
         // (adventurers_armory_2 15, melee_tactics_toolbox 31): 2227 -> 2273. + 4 gap rows of
         // adventurers_armory: 2273 -> 2277. + 10 gap rows of technology_guide: 2277 -> 2287.
         // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324.
-        assert_eq!(reports.len(), 2324);
+        // + 13 gap rows of animal_archive: 2324 -> 2337.
+        assert_eq!(reports.len(), 2337);
         let eligible = reports.iter().filter(|report| report.is_eligible).count();
         // 211 (of the original 690) + all 23 UCA Story Feats: every one of
         // UCA's records carries only a `PRETEXT:` prose prerequisite, which
@@ -921,7 +922,11 @@ mod prerequisite_tests {
         // five are open to this Fighter, listed by a one-off print of the book's eligible rows in this
         // test: Baneful Judgment, Creature Focus, Focused Outsider Expertise, Harvest Parts and
         // Resisting Grappler. Attributed by that list, not by a reason per row.
-        assert_eq!(eligible, 500, "a starting Fighter's real eligible-feat count");
+        // **500 -> 509** when animal_archive's 13 feat gap rows joined (2324 -> 2337 records): nine are
+        // open to this Fighter, listed by a one-off print of the book's eligible rows in this test:
+        // Boon Companion, Extra Item Slot, Familiar Focus, Familiar Spell, Master Of Your Kind, Spell
+        // Sponge, Stable Gallop, Sure-Footed and Valiant Steed. Attributed by that list, not by a reason per row.
+        assert_eq!(eligible, 509, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

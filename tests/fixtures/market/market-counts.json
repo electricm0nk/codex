@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 9200,
+  "catalog_rows": 9335,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -18214,19 +18214,33 @@
       "list": "(no list)",
       "name": "TIMEWORN",
       "reason": "equipmods"
+    },
+    {
+      "book": "ANAR",
+      "key": "Special Quality ~ Combat-Trained ~ Animal",
+      "list": "(no list)",
+      "name": "Combat-Trained",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ANAR",
+      "key": "COMBAT_TRAINED",
+      "list": "(no list)",
+      "name": "COMBAT_TRAINED",
+      "reason": "equipmods"
     }
   ],
   "lists": [
     {
-      "dropped": 2075,
+      "dropped": 2077,
       "dropped_by_reason": {
         "duplicate_key": 347,
-        "equipmods": 1728
+        "equipmods": 1730
       },
       "list": "(no list)",
       "shown": 0,
       "shown_with_no_type_tags": 0,
-      "source": 2075
+      "source": 2077
     },
     {
       "dropped": 29,
@@ -18247,9 +18261,9 @@
         "forget_directive": 2
       },
       "list": "Gear",
-      "shown": 2086,
+      "shown": 2207,
       "shown_with_no_type_tags": 208,
-      "source": 2296
+      "source": 2417
     },
     {
       "dropped": 84,
@@ -18258,9 +18272,9 @@
         "duplicate_key": 65
       },
       "list": "Magic",
-      "shown": 3817,
+      "shown": 3829,
       "shown_with_no_type_tags": 0,
-      "source": 3901
+      "source": 3913
     },
     {
       "dropped": 7,

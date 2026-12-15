@@ -2779,6 +2779,127 @@
 {"category":"General","key":"Venomblock","list":"Gear","types":["Goods","General","Consumable"]}
 {"category":"General","key":"Wrangler's Gloves","list":"Gear","types":["Goods","General"]}
 {"category":"General","key":"Bear Trap (Cold Iron)","list":"Gear","types":[]}
+{"category":"General","key":"Aquatic Pinger","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Barding Stitches","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Beast-Training Kit","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Birdfeed (Per Day)","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Bird-Training Kit","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Carnivore Feed (Per Day)","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Dandy Brush","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Mastodon Brush","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Poison Caps","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Training Sleeve","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Whet Bone","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Deodorizing Agent (Vial)","list":"Gear","types":["Special Substances"]}
+{"category":"General","key":"Fury Drops","list":"Gear","types":["Special Substances"]}
+{"category":"General","key":"Noxious Aromatic (Flask)","list":"Gear","types":["Special Substances"]}
+{"category":"General","key":"Aurochs","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Bison","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Boar","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Elk","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Giant Chameleon","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Giant Frilled Lizard","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Giant Gecko","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Giant Owl","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Giant Vulture","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Goblin Dog","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Lion","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Ram","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Rhinoceros","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Roc","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Tiger","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Woolly Rhinoceros","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Allosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Ankylosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Archelon","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Arsinoitherium","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Baluchitherium","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Basilosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Brachiosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Compsognathus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Deinoychus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Dimetrodon","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Elasmosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Glyptodon","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Iguanodon","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Megalania","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Megaloceros","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Megatherium","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Pachycephalosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Parasaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Pteranodon","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Spinosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Stegosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Triceratops","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Tylosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Tyrannosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Blue Whale","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Crimson Whale","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Crocodile","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Dolphin","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Dwarf Caiman","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Electric Eel","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Gar","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Frog","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Gar","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Moray Eel","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Octopus","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Squid","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Toad","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Great White Whale","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Manta Ray","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Marine Iguana","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Narwhal","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Orca","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Sea Krait","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Seal","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Shark","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Squid","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Stingray","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Whale","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Dire Ape","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Badger","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Bat","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Bear","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Boar","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Crocodile","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Hyena","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Lion","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Shark","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Tiger","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Wolf","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Wolverine","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Antelope","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Baboon","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Behemoth Hippopotamus","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Cheetah","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Constrictor Snake","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Dodo","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Eagle","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Emperor Cobra","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Giant Anaconda","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Giant Porcupine","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Giant Skunk","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Giant Snapping Turtle","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Gorilla","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Great Horned Owl","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Grizzly Bear","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Hippopotamus","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Hyena","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Kangaroo","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Leopard","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Mongoose","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Monitor Lizard","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Osprey","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Poison Frog","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Porcupine","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Snail Kite","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Snapping Turtle","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Thylacine","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Toucan","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Vulture","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Wolf","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Wolverine","list":"Gear","types":["Animal","Other Animal"]}
 {"category":"ArmsArmor","key":"Mattock of the Titans","list":"Magic","types":["Magic","Wondrous","Tool","Weapon","Melee","Martial","OneHanded","Bludgeoning","Hammer","Metal","Adamantine","Masterwork"]}
 {"category":"ArmsArmor","key":"Axe of the Dwarvish Lords","list":"Magic","types":["Artifact","Major"]}
 {"category":"General","key":"Potion","list":"Magic","types":["Potion","Consumable","Combat Gear"]}
@@ -6596,3 +6717,15 @@
 {"category":"MagicItems","key":"Nest Revealer","list":"Magic","types":["Magic","Wondrous","Consumable"]}
 {"category":"MagicItems","key":"Penetrating Whetstone","list":"Magic","types":["Magic","Wondrous","Consumable"]}
 {"category":"MagicItems","key":"Pocket Prey","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Circlet of Speaking","list":"Magic","types":["Magic","Headband"]}
+{"category":"General","key":"Collar of Obediance","list":"Magic","types":["Magic","Amulet","Neck"]}
+{"category":"General","key":"Horseshoes of Sacred Silver","list":"Magic","types":["Magic","Boot","Feet"]}
+{"category":"General","key":"Pull-Ring of Scent","list":"Magic","types":["Magic","Helm","Headband"]}
+{"category":"General","key":"Saddle of the Sky-River","list":"Magic","types":["Magic","Torso","Chest"]}
+{"category":"General","key":"Familiar Metamagic Rod (Lesser)","list":"Magic","types":["Rod","Magic"]}
+{"category":"General","key":"Familiar Metamagic Rod","list":"Magic","types":["Rod","Magic"]}
+{"category":"General","key":"Familiar Metamagic Rod (Greater)","list":"Magic","types":["Rod","Magic"]}
+{"category":"General","key":"Figurine of Wondrous Power (Glass Walrus)","list":"Magic","types":["Magic","Slotless"]}
+{"category":"General","key":"Instant Muzzle","list":"Magic","types":["Magic","Slotless"]}
+{"category":"General","key":"Rod of Animal Training","list":"Magic","types":["Magic","Slotless"]}
+{"category":"General","key":"Tamer's Whip","list":"Magic","types":["Magic","Slotless"]}

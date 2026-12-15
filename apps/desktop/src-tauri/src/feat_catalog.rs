@@ -518,7 +518,7 @@ mod tests {
         println!("feat rows={total_rows} with_description={with_description}");
         println!("by book: {served_by_book:?}");
 
-        assert_eq!(total_rows, 2324, "the served catalog is the whole aggregate, unchanged");
+        assert_eq!(total_rows, 2337, "the served catalog is the whole aggregate, unchanged");
         assert!(
             with_description >= FEAT_PROSE_FLOOR,
             "served feat descriptions fell to {with_description}, below the pinned floor of \
@@ -615,7 +615,7 @@ mod tests {
                 );
             }
         }
-        assert_eq!(total, 746, "the feat gap lane is 746 rows (37 from monster_hunters_handbook; 10 from technology_guide; 4 from adventurers_armory; 46 from the two Player Companion books: adventurers_armory_2 15, melee_tactics_toolbox 31; 83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
+        assert_eq!(total, 759, "the feat gap lane is 759 rows (13 from animal_archive; 37 from monster_hunters_handbook; 10 from technology_guide; 4 from adventurers_armory; 46 from the two Player Companion books: adventurers_armory_2 15, melee_tactics_toolbox 31; 83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
     }
 
     #[test]
@@ -623,8 +623,8 @@ mod tests {
         let response = build_feat_catalog();
         assert_eq!(
             response.entries.len(),
-            2324,
-            "2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored (185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA \
+            2337,
+            "2337 = 2324 + 13 feat gap rows of animal_archive; 2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored (185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA \
              + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa \
              + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns \
              + 0 Isc + 0 Isg) \
@@ -694,6 +694,7 @@ mod tests {
         assert_eq!(by_source("AdventurersArmory"), 4, "0 + 4");
         assert_eq!(by_source("TechnologyGuide"), 10, "0 + 10");
         assert_eq!(by_source("MonsterHuntersHandbook"), 37, "0 + 37");
+        assert_eq!(by_source("AnimalArchive"), 13, "0 + 13");
 
         let counts = |category: &str| {
             response.entries.iter().filter(|e| e.category == category).count()
@@ -716,7 +717,8 @@ mod tests {
         // + 2 with adventurers_armory's 4 gap rows (2 carry `TYPE:General`).
         // + 9 with technology_guide's 10 gap rows (9 carry category General).
         // + 13 with monster_hunters_handbook's 37 gap rows (13 carry category General; its `_FEAT_GAP_ROWS.json`).
-        assert_eq!(counts("General"), 884);
+        // + 1 with animal_archive's 13 gap rows (Boon Companion; its `_FEAT_GAP_ROWS.json`).
+        assert_eq!(counts("General"), 885);
         // CRB + APG + ACG + ARG 52 + UI 46 + UW 41 + UC 182 + UM 3 + UPsi 9,
         // and so on.
         // + 2 corpus gap rows + 65 SD31-E6-F8-002 gap rows (Ha 24, Isr 18,
@@ -746,7 +748,8 @@ mod tests {
         // +1 with `SD31-E6-F2-007`'s 358 Mythic Adventures rows joined on
         // (`Ascendant Spell`, `TYPE:Metamagic`).
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
-        assert_eq!(counts("Metamagic"), 60);
+        // + 1 with animal_archive's gap rows (Familiar Spell).
+        assert_eq!(counts("Metamagic"), 61);
         // + UI 2 + UW 3 + UC 7 + UM 1.
         // + 29 SD31-E6-F8-002 gap rows (Isr 26, MonsterCodex 3).
         // + 1 with SD-32 Gate 0 book-onboarding precondition's 9
@@ -769,9 +772,10 @@ mod tests {
         // hand-authored tables' own `ItemCreation`).
         assert_eq!(counts("Monster"), 12, "horror_adventures' own TYPE:Monster feats");
         assert_eq!(counts("Item Creation"), 1, "horror_adventures, one TYPE:Item Creation feat");
-        // UW's own new category -- Companion/animal-focused feats. No
-        // other book carries this facet.
-        assert_eq!(counts("Animal"), 11);
+        // UW's category -- Companion/animal-focused feats (UW 11); animal_archive is the
+        // other book that carries it.
+        // + 11 with animal_archive's 13 gap rows (its `_FEAT_GAP_ROWS.json` category Animal).
+        assert_eq!(counts("Animal"), 22);
         // UC's own new categories -- Gunslinger Grit, and its own bare
         // `Critical`/`Style`/`Called Shot` facets, distinct from the
         // `Combat.*` sub-facets that fold to `Combat`. `UcPanache` never
@@ -1151,7 +1155,8 @@ mod tests {
         // occult_adventures 6, horror_adventures 1). +1 with
         // `SD31-E6-F2-007`'s Mythic `Ascendant Spell` (`TYPE:Metamagic`).
         // +1 with melee_tactics_toolbox's one `TYPE:Metamagic` gap row.
-        assert_eq!(response.entries.len(), 60);
+        // +1 with animal_archive's one `TYPE:Metamagic` gap row (Familiar Spell).
+        assert_eq!(response.entries.len(), 61);
         for entry in &response.entries {
             assert_eq!(entry.category, "Metamagic");
         }

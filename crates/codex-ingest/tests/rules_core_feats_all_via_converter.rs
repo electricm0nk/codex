@@ -262,6 +262,9 @@ mod tests {
                 // Reprint: adventurers_armory printed it first; adventurers_armory_2 reprints it with the same
                 // prerequisites and the same BENEFIT (aa_feats.lst vs aa2_feats.lst rows).
                 ("Equipment Trick", RuleSetId::AdventurersArmory2, RuleSetId::AdventurersArmory),
+                // Reprint: animal_archive printed it first; ultimate_wilderness reprints it with the same
+                // prerequisites (anar_feats.lst:5 vs uw_feats.lst:21, the same `PREMULT:` line).
+                ("Boon Companion", RuleSetId::Uw, RuleSetId::AnimalArchive),
             ]
         );
 

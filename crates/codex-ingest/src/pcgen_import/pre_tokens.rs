@@ -341,6 +341,8 @@ pub const UNMODELLED_KINDS: &[(&str, &str)] = &[
     // Guessing "2 hands" would deny or allow on an assumption, which is the
     // exact failure the third `ClauseOutcome` variant exists to prevent.
     ("PREHANDSGTEQ", "the number of a creature's hands is not modelled"),
+    // Same reason for legs: animal_archive's Sure-Footed (`PRELEGSGTEQ:1,4`).
+    ("PRELEGSGTEQ", "the number of a creature's legs is not modelled"),
     ("PRERULE", "PCGen house-rule-flag prerequisites are not modelled"),
     // Arrived with `SD31-E6-F8-002`'s five-book feat gap lane (2026-08-16).
     // `PRESIZEEQ` (exact-size match) is a close sibling of the already-
