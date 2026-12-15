@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 9060,
+  "catalog_rows": 9200,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -18247,9 +18247,9 @@
         "forget_directive": 2
       },
       "list": "Gear",
-      "shown": 2030,
-      "shown_with_no_type_tags": 207,
-      "source": 2240
+      "shown": 2086,
+      "shown_with_no_type_tags": 208,
+      "source": 2296
     },
     {
       "dropped": 84,
@@ -18258,9 +18258,9 @@
         "duplicate_key": 65
       },
       "list": "Magic",
-      "shown": 3733,
+      "shown": 3817,
       "shown_with_no_type_tags": 0,
-      "source": 3817
+      "source": 3901
     },
     {
       "dropped": 7,

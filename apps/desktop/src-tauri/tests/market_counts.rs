@@ -138,10 +138,11 @@ fn market_counts() {
     // newest books' equipment (172 + 92 equipment sheet rules): shown + 226, dropped 38 (the 226 is Magic +53, Gear +116,
     // Weapons +49, Armor +5, Shields +3; the old values were 3680, 1624, 480, 63, 31).
     println!("Magic {} Gear {} Weapons {} Armor {} Shields {}", shown["Magic"], shown["Gear"], shown["Weapons"], shown["Armor"], shown["Shields"]);
-    assert_eq!(shown["Magic"], 3733);
+    // monster_hunters_handbook's 140 items: Magic +84, Gear +56 (3733, 2030 before; this test's own print).
+    assert_eq!(shown["Magic"], 3817);
     // adventurers_armory's equipment: Gear +90, Weapons +24, Armor +2 (1740, 529, 68 before).
     // technology_guide's 238 items: Gear +200, Weapons +32, Armor +5, Shields +1 (1830, 553, 70, 34 before).
-    assert_eq!(shown["Gear"], 2030);
+    assert_eq!(shown["Gear"], 2086);
     assert_eq!(shown["Weapons"], 585);
     assert_eq!(shown["Armor"], 75);
     assert_eq!(shown["Shields"], 35);

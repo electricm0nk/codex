@@ -2723,6 +2723,62 @@
 {"category":"General","key":"Graviton Reactor","list":"Gear","types":["Power Generator"]}
 {"category":"General","key":"Solar Generator","list":"Gear","types":["Power Generator"]}
 {"category":"General","key":"Silverdisk","list":"Gear","types":["Coin"]}
+{"category":"General","key":"Monster Hunter's Kit (Aberration)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Animal)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Dragon)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Fey)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Magical Beast)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Monstrous Humanoid)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Ooze)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Outsider)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Plant)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Undead)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Vermin)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Beast-Hunter Whistle","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Bottled Musk","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Chemical Ward","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Display Stand","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Hunter's Manual (Aberration)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Animal)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Construct)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Dragon)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Fey)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Magical Beast)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Monstrous Humanoid)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Ooze)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Outsider)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Plant)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Undead)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Vermin)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Monster Bait (Aberration)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Animal)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Dragon)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Fey)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Magical Beast)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Monstrous Humanoid)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Ooze)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Outsider)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Plant)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Undead)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Vermin)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Dummy","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Odor Stalk (Aberration)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Animal)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Dragon)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Fey)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Magical Beast)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Monstrous Humanoid)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Ooze)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Outsider)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Plant)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Undead)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Vermin)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Poison Sponge","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Static Wool","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Taxidermy Tools","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Venomblock","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Wrangler's Gloves","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Bear Trap (Cold Iron)","list":"Gear","types":[]}
 {"category":"ArmsArmor","key":"Mattock of the Titans","list":"Magic","types":["Magic","Wondrous","Tool","Weapon","Melee","Martial","OneHanded","Bludgeoning","Hammer","Metal","Adamantine","Masterwork"]}
 {"category":"ArmsArmor","key":"Axe of the Dwarvish Lords","list":"Magic","types":["Artifact","Major"]}
 {"category":"General","key":"Potion","list":"Magic","types":["Potion","Consumable","Combat Gear"]}
@@ -6456,3 +6512,87 @@
 {"category":"General","key":"Serpentform Belt","list":"Magic","types":["Magic","Wondrous","Belt"]}
 {"category":"General","key":"Swordmaster's Shirt","list":"Magic","types":["Magic","Wondrous","Shirt"]}
 {"category":"General","key":"Vestments of War","list":"Magic","types":["Magic","Wondrous","Robe"]}
+{"category":"ArmsArmor","key":"Bone Bearer's Cutter","list":"Magic","types":["Magic"]}
+{"category":"MagicItems","key":"Detecting Dart","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Melding Cloak","list":"Magic","types":["Magic","Wondrous","Shoulders","Cloak"]}
+{"category":"MagicItems","key":"Monstrous Dye","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Nest Revealer","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Penetrating Whetstone","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Pocket Prey","list":"Magic","types":["Magic","Wondrous"]}
