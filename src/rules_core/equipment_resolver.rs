@@ -26,6 +26,7 @@ use crate::rules_core::rules_catalog::{
 };
 use crate::rules_core::equipment_record::CorpusEquipmentRecord;
 use crate::rules_core::source_content::{SourceContentKind, SourcePackageContent};
+use std::collections::HashMap;
 
 fn normalize_equipment_name(name: &str) -> String {
     let stripped = match name.find('(') {
@@ -86,15 +87,9 @@ fn resolve_equipment_pair<'a>(
 ) -> Option<(&'a CorpusEquipmentRecord, Option<TableCellRef>)> {
     let needle = item_id.strip_prefix("item:").unwrap_or(item_id);
     let normalized_needle = normalize_equipment_name(needle);
-
-    let records: Vec<&'a CorpusEquipmentRecord> = corpus
-        .records_by_kind(SourceContentKind::Equipment)
-        .into_iter()
-        .filter_map(|record| match record.payload {
-            SourceContentPayload::Equipment(converted) => Some(converted),
-            _ => None,
-        })
-        .collect();
+    let lookup = corpus.equipment_lookup.get_or_init(|| EquipmentLookup::of(corpus));
+    let record_at = |rank: usize| lookup.record(corpus, rank);
+    let first_of = |map: &HashMap<String, usize>| [map.get(needle), map.get(item_id)].into_iter().flatten().min().copied();
 
     // A record's corpus IDENTITY is its `KEY:` token when it carries one and
     // its NAME when it does not -- the same rule `equipment_catalog_rows()`
@@ -131,37 +126,67 @@ fn resolve_equipment_pair<'a>(
     // own `KEY:` when the source line carried one, else its name
     // (SD-35 `AT-35-E6-003-RULED` cycle 10). Before cycle 13 this function
     // re-derived it here, off the parser row, through `equipment_key_token`.
-    for converted in &records {
-        if converted.identity == needle || converted.identity == item_id {
-            return Some((converted, table_cell_for(rule_set, &converted.identity)));
+    let rank = first_of(&lookup.identity)
+        .or_else(|| first_of(&lookup.name))
+        .or_else(|| lookup.normalized_name.get(&normalized_needle).copied())
+        .or_else(|| {
+            // A legacy `item:<slug>` minted from a name the record no longer carries (PCGen's name
+            // replaced it): the identity it normalizes from, and only when that is one item.
+            let ranks = lookup.normalized_identity.get(&normalized_needle)?;
+            let identity = the_one_identity(ranks.iter().map(|&rank| record_at(rank).identity.as_str()).collect())?;
+            lookup.identity.get(identity).copied()
+        })?;
+    let found = record_at(rank);
+    Some((found, table_cell_for(rule_set, &found.identity)))
+}
+
+/// Where each equipment record of a bundle answers, as its rank in `records_by_kind` order (by
+/// provenance, then insertion): the first rank wins, as the resolver's passes always read it. Built
+/// once per bundle (`SourcePackageContent::equipment_lookup`), so a resolve is a few map reads and
+/// not a copy and sort of every record: the sheet resolves each held item many times per load,
+/// over every book's equipment.
+#[derive(Debug, Clone, Default)]
+pub struct EquipmentLookup {
+    /// The bundle's `records` positions of its equipment records, in `records_by_kind` order.
+    order: Vec<usize>,
+    identity: HashMap<String, usize>,
+    name: HashMap<String, usize>,
+    normalized_name: HashMap<String, usize>,
+    /// Every rank, not the first: the legacy pass needs each identity a slug normalizes from.
+    normalized_identity: HashMap<String, Vec<usize>>,
+}
+
+impl EquipmentLookup {
+    fn of(corpus: &SourcePackageContent<'_>) -> Self {
+        let mut lookup = EquipmentLookup {
+            order: (0..corpus.records.len()).filter(|&at| equipment_at(corpus, at).is_some()).collect(),
+            ..Default::default()
+        };
+        // A stable sort: records of one provenance keep their insertion order, as in `records_by_kind`.
+        lookup.order.sort_by(|&a, &b| {
+            let (a, b) = (&corpus.records[a].source_ref, &corpus.records[b].source_ref);
+            (a.source_path.as_str(), a.line).cmp(&(b.source_path.as_str(), b.line))
+        });
+        for (rank, &at) in lookup.order.iter().enumerate() {
+            let record = equipment_at(corpus, at).expect("the order holds equipment records only");
+            lookup.identity.entry(record.identity.clone()).or_insert(rank);
+            lookup.name.entry(record.name.clone()).or_insert(rank);
+            lookup.normalized_name.entry(normalize_equipment_name(&record.name)).or_insert(rank);
+            lookup.normalized_identity.entry(normalize_equipment_name(&record.identity)).or_default().push(rank);
         }
+        lookup
     }
 
-    for converted in &records {
-        if converted.name == needle || converted.name == item_id {
-            return Some((converted, table_cell_for(rule_set, &converted.identity)));
-        }
+    fn record<'a>(&self, corpus: &SourcePackageContent<'a>, rank: usize) -> &'a CorpusEquipmentRecord {
+        equipment_at(corpus, self.order[rank]).expect("the order holds equipment records only")
     }
+}
 
-    for converted in &records {
-        if normalize_equipment_name(&converted.name) == normalized_needle {
-            return Some((converted, table_cell_for(rule_set, &converted.identity)));
-        }
+fn equipment_at<'a>(corpus: &SourcePackageContent<'a>, at: usize) -> Option<&'a CorpusEquipmentRecord> {
+    match (corpus.records[at].kind, corpus.records[at].payload) {
+        (SourceContentKind::Equipment, SourceContentPayload::Equipment(converted)) => Some(converted),
+        _ => None,
     }
-
-    // A legacy `item:<slug>` minted from a name the record no longer carries (PCGen's name replaced
-    // it): the identity it normalizes from, and only when that is one item.
-    let identity = the_one_identity(
-        records
-            .iter()
-            .filter(|converted| normalize_equipment_name(&converted.identity) == normalized_needle)
-            .map(|converted| converted.identity.as_str())
-            .collect(),
-    )?;
-    records
-        .iter()
-        .find(|converted| converted.identity == identity)
-        .map(|converted| (*converted, table_cell_for(rule_set, &converted.identity)))
 }
 
 /// The one item a legacy slug's identities name, or none when they name several: `item:shield` is
@@ -632,6 +657,60 @@ fn legacy_catalog_row<'a>(rows: &'a [EquipmentCatalogRow], item_id: &str) -> Opt
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn every_book_equipment() -> SourcePackageContent<'static> {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let dirs: Vec<(String, std::path::PathBuf)> = std::fs::read_dir("data/corpus")
+            .expect("data/corpus")
+            .flatten()
+            .filter(|entry| entry.path().join("_settled/equipment.json").is_file())
+            .map(|entry| (entry.file_name().to_string_lossy().into_owned(), entry.path()))
+            .collect();
+        let roots: Vec<BookCorpusRoot> =
+            dirs.iter().map(|(book, dir)| BookCorpusRoot { book_id: book, dir: dir.as_path() }).collect();
+        load_equipment_corpus(&roots)
+    }
+
+    /// The sheet resolves each held item many times per load, over every book's equipment. One
+    /// resolve must cost far less than copying and sorting that equipment once; measured against
+    /// that copy on the same machine at the same moment, so a loaded host moves both sides.
+    /// Before the lookup, every resolve made that copy (`one resolve 528.811µs, one copy 360.7µs`).
+    #[test]
+    fn resolving_an_item_costs_less_than_copying_the_equipment_list() {
+        let corpus = every_book_equipment();
+        let started = std::time::Instant::now();
+        for _ in 0..5 {
+            assert!(!corpus.records_by_kind(SourceContentKind::Equipment).is_empty());
+        }
+        let copy = started.elapsed() / 5;
+        // The first resolve builds the bundle's lookup, once; the sheet pays it once per process.
+        assert!(equipment_converted_resolve("item:longsword", &corpus).is_some());
+        let started = std::time::Instant::now();
+        for _ in 0..20 {
+            assert!(equipment_converted_resolve("item:longsword", &corpus).is_some());
+        }
+        let resolve = started.elapsed() / 20;
+        assert!(resolve * 4 < copy, "one resolve {resolve:?}, one copy of the equipment list {copy:?}");
+    }
+
+    /// Every record of every book answers to its identity with the record the provenance order
+    /// puts first, as it did when the resolver read `records_by_kind` (population: every settled
+    /// equipment record of every book).
+    #[test]
+    fn every_identity_resolves_to_the_first_record_in_provenance_order() {
+        let corpus = every_book_equipment();
+        let mut first: std::collections::HashMap<&str, &CorpusEquipmentRecord> = std::collections::HashMap::new();
+        for record in corpus.records_by_kind(SourceContentKind::Equipment) {
+            if let SourceContentPayload::Equipment(item) = record.payload {
+                first.entry(item.identity.as_str()).or_insert(item);
+            }
+        }
+        assert!(first.len() > 5_000, "every book came in: {}", first.len());
+        for (identity, expected) in &first {
+            let got = equipment_converted_resolve(identity, &corpus).unwrap_or_else(|| panic!("{identity} resolves"));
+            assert!(std::ptr::eq(got, *expected), "{identity}: got {} from another record", got.name);
+        }
+    }
 
 
 

@@ -1743,7 +1743,7 @@ pub(crate) mod tests {
     #[test]
     fn a_packaged_app_reads_the_starfinder_package_from_its_resource_root() {
         let staged = tempdir("packaged-root");
-        std::fs::create_dir_all(staged.join(GameSystem::Pathfinder1e.corpus_relative())).expect("corpus dir");
+        std::fs::create_dir_all(staged.join(GameSystem::Pathfinder1e.corpus_relative()).join("core_rulebook")).expect("corpus dir");
         let class_dir = staged.join(GameSystem::Starfinder1e.sheet_rules_relative().expect("Starfinder has a sheet-rule package")).join("core/class");
         std::fs::create_dir_all(&class_dir).expect("sheet rules dir");
         std::fs::copy(

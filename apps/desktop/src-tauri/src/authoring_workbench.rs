@@ -223,7 +223,7 @@ pub fn bind_rules_tables_package_root() {
 }
 
 /// The first candidate root, in priority order, whose `data/corpus`
-/// subdirectory actually exists on disk — the selection rule behind step 2
+/// subdirectory holds at least one book folder — the selection rule behind step 2
 /// of [`codex_repo_root`]'s doc comment, split out as a pure function of an
 /// explicit candidate list.
 ///
@@ -241,7 +241,13 @@ pub fn bind_rules_tables_package_root() {
 /// loader that calls [`codex_repo_root`] today reads that system's corpus.
 fn first_candidate_root_carrying_corpus(candidates: &[PathBuf]) -> Option<PathBuf> {
     let corpus = GameSystem::Pathfinder1e.corpus_relative();
-    candidates.iter().find(|root| root.join(corpus).is_dir()).cloned()
+    // A book folder, not the bare `data/corpus`: a dev build copies the generated, still empty
+    // `resources/corpus_bundle/` beside the binary, and that root holds no book.
+    let holds_a_book = |root: &&PathBuf| {
+        std::fs::read_dir(root.join(corpus))
+            .is_ok_and(|entries| entries.flatten().any(|entry| entry.path().is_dir()))
+    };
+    candidates.iter().find(holds_a_book).cloned()
 }
 
 /// Resolve a requested package root: absolute paths pass through, repo-relative
@@ -491,7 +497,7 @@ mod tests {
 
     /// SD-37 E4a.2: a packaged app reads the Pathfinder rules tables from its bundled resources
     /// (`data/rules_tables/`, laid out by `tauri.conf.json`), not from the build machine's
-    /// checkout. A resource root is staged with the `data/corpus` marker `codex_repo_root` looks
+    /// checkout. A resource root is staged with the `data/corpus` book folder `codex_repo_root` looks
     /// for and ONE package table whose first row is edited; a child process of this test binary,
     /// with `CODEX_REPO_ROOT` unset and `CODEX_DESKTOP_RESOURCE_DIR` naming the staged root,
     /// runs the startup binding and reads that table through the catalog. The checkout's own
@@ -500,7 +506,7 @@ mod tests {
     fn a_packaged_app_reads_the_rules_tables_from_its_resource_root() {
         let staged = std::env::temp_dir().join(format!("codex-rules-tables-packaged-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&staged);
-        std::fs::create_dir_all(staged.join(GameSystem::Pathfinder1e.corpus_relative())).expect("corpus dir");
+        std::fs::create_dir_all(staged.join(GameSystem::Pathfinder1e.corpus_relative()).join("core_rulebook")).expect("corpus dir");
         let table = "crb/class_tables/class_tables.json";
         let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../data/rules_tables").join(table);
         let mut package: serde_json::Value =
@@ -595,6 +601,29 @@ mod tests {
             "the first candidate that actually carries data/corpus must win, and win as itself \
              (not one path segment too deep), so callers can join it with data/corpus again"
         );
+    }
+
+    /// A dev build copies `resources/corpus_bundle/` beside the binary as `data/corpus/`. Until
+    /// `scripts/gen-corpus-bundle.mjs` runs, that bundle is empty, and an empty `data/corpus` is
+    /// not a corpus: picking it left the sheet with the fixture alone, so a bought Backpack read
+    /// "not shown (outside demo corpus)". The root that holds a book must win.
+    #[test]
+    fn first_candidate_root_carrying_corpus_skips_an_empty_data_corpus_dir() {
+        let base = std::env::temp_dir().join(format!(
+            "codex-desktop-empty-corpus-test-{}-{:?}",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        let empty = base.join("empty");
+        let full = base.join("full");
+        std::fs::create_dir_all(empty.join("data/corpus")).unwrap();
+        std::fs::write(empty.join("data/corpus/.gitkeep"), "").unwrap();
+        std::fs::create_dir_all(full.join("data/corpus/core_rulebook")).unwrap();
+
+        let result = first_candidate_root_carrying_corpus(&[empty, full.clone()]);
+        let _ = std::fs::remove_dir_all(&base);
+
+        assert_eq!(result, Some(full));
     }
 
     #[test]

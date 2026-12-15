@@ -2,7 +2,8 @@
 
 > Scope: How the Tauri desktop shell is built, how it talks to the Rust backend, and how its frontend surfaces are organized.
 > Merge pass: **2026-10-07, `tranche/17` merged with `develop` @ `fd68740f60` (PR #396)** (SD-37 E7.9a) — the bundled resources, the command count (92) and the root-resolution chain were re-derived on the merged tree; the two passes below are otherwise kept as written.
-> Last verified: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)** for the command count (184), the `packs/*`
+> Last verified: **2026-12-15 against `tranche-49` (STC-49 E7.4)** for the Gear screen's three tabs, the top-left menu, Open then Cancel, the stat line, the Campaign Manager screen and the Adventure Log pane (§"STC-49: gear tabs and campaign screens"), and the command count: 186 by the awk below at this branch (185 on `origin/develop`; the one added is `delete_adventure_log_entry`). The 169 and 184 figures further down are the older passes' counts.
+> Earlier: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)** for the command count (184), the `packs/*`
 > inventory rows and the pack sheet in §"Print: blocks, looks, layouts".
 > Earlier: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the command count (103) and
 > inventory rows, the rule-system adapter seam (three adapters), §"Cyberpunk RED surface", the bundled-resources list, the
@@ -33,7 +34,7 @@ re-derives the same corrections independently:
   (`preview_level_up`) and grant lookup.
 - **The sheet's `☰ Menu` has no bare no-ops left.** `Open`, `Recompute`, `Clone`, `Export`, and
   `Print` are all wired to real handlers (`CharacterSheet.tsx`'s `menuItems`).
-- **Options live in a `☰` menu on every screen** (`layout/AppMenu.tsx`): `withOptions` appends an
+- **Options live in a `☰` menu on every screen, at the top left** (`layout/AppMenu.tsx`; the dropdown opens to the right): `withOptions` appends an
   `Options` entry, last, that opens the Settings modal; a screen that draws its own `☰` menu in its
   top bar claims the menu (`claimMenu`) and App hides its own. There is no ⚙ button.
 - **`StubScreen.tsx` still exists as a component but nothing imports it** (confirmed by grep across
@@ -101,7 +102,7 @@ stateDiagram-v2
 ```
 *The Character Hub's own mode machine — every top-level screen the app can show, and how it returns to `landing`.*
 
-The Campaign Manager has no access gate: `campaign-list` lists the known campaign folders and
+The Campaign Manager has no access gate (its top banner is a static display, not a button; Open campaign is in the bottom bar): `campaign-list` lists the known campaign folders and
 offers Create, Open and the migration screen (which opens by itself while pre-folder campaigns exist);
 see [persistence.md](./persistence.md).
 
@@ -178,7 +179,7 @@ Grouped by the Rust file that defines each command:
 | `print/mod.rs` | `save_sheet_pdf`, `print_sheet_pdf` | The sheet's PDF for a `PrintRequest` (paper, the eight `PrintSections` boxes, the campaigns the frontend's store lists the character in): the character's `LoadSavedCharacterResponse` goes through the system's layout (`print/layout/`: `pf1e.rs`, `sf1e.rs`, `cpr.rs`) into a `SheetDocument` (`print/model.rs`, blocks in `print/blocks/`), which Typst used as a library typesets with the bundled Liberation Sans faces only (`print/typst.rs`). See §"Print: blocks, looks, layouts". `save_sheet_pdf` writes where the save-as dialog said and opens it; `print_sheet_pdf` writes `<temp>/codex-print/<characterId>.pdf` and opens that in the system PDF viewer. Both open through `tauri-plugin-opener`; the print path computes no number | `PrintDialog.tsx` via `boundary/saveSheetPdf.ts` |
 | `campaign_folder.rs` (known folders, create, open, migrate) | `list_known_campaigns`, `add_known_campaign_folder`, `forget_known_campaign_folder`, `create_campaign_folder`, `open_campaign_folder`, `save_campaign_json`, `migrate_campaign` | The known-folders list (`<app data>/campaign-folders.json`), making a campaign folder's layout, reading `campaign.json` with its nonce, saving it with conflict detection, and migrating a pre-folder campaign (see [persistence.md](./persistence.md)) | `CampaignManagerScreen.tsx`, `CreateCampaignScreen.tsx`, `EditCampaignScreen.tsx`, `CampaignMigrationScreen.tsx`, `CampaignMembershipDialog.tsx` via `boundary/campaignFolder/knownCampaigns.ts`, `migrateCampaign.ts` |
 | `campaign_folder.rs` (files) | `read_campaign_file`, `write_campaign_file`, `stat_campaign_file`, `list_campaign_tree`, `create_party_resources_starter`, `save_attachment` | Plain file IO inside one campaign folder (every path through `folder::relative`); `stat_campaign_file` gives the editor its mtime check; `save_attachment` copies a dropped image into `Attachments/` | the editor and the four tabs, `CampaignHelpScreen.tsx`'s live tree, via `boundary/campaignFolder/campaignFiles.ts`, `attachments.ts` |
-| `campaign_folder.rs` (tabs) | `list_adventure_log`, `new_adventure_log_entry`, `list_maps`, `add_map`, `set_map_pins`, `list_wiki_folders`, `add_wiki_folder`, `rename_wiki_folder`, `delete_wiki_folder`, `list_wiki_pages`, `new_wiki_page`, `resolve_wiki_link`, `wiki_backlinks`, `search_campaign` | The Adventure Log, Maps and Wiki over `codex::campaign::{adventure_log, maps, wiki}` | `campaign/tabs/{AdventureLogTab,MapsTab,WikiTab}.tsx` via `boundary/campaignFolder/adventureLog.ts`, `maps.ts`, `wiki.ts` |
+| `campaign_folder.rs` (tabs) | `list_adventure_log`, `new_adventure_log_entry`, `delete_adventure_log_entry`, `list_maps`, `add_map`, `set_map_pins`, `list_wiki_folders`, `add_wiki_folder`, `rename_wiki_folder`, `delete_wiki_folder`, `list_wiki_pages`, `new_wiki_page`, `resolve_wiki_link`, `wiki_backlinks`, `search_campaign` | The Adventure Log, Maps and Wiki over `codex::campaign::{adventure_log, maps, wiki}` | `campaign/tabs/{AdventureLogTab,MapsTab,WikiTab}.tsx` via `boundary/campaignFolder/adventureLog.ts`, `maps.ts`, `wiki.ts` |
 | `campaign_folder.rs` (characters) | `list_campaign_characters`, `load_campaign_character`, `import_campaign_character`, `diff_campaign_character`, `load_character_campaigns`, `get_device_identity`, `set_device_name` | The `Characters/` backups: list, open read-only, import as a stand-in or as the moved master, the file diff with this device's copy; a character's memberships; this install's device id and name | `CampaignSheet.tsx`'s Characters list, `EncounterBuilderScreen.tsx`'s party (`list_campaign_characters`), `PrintDialog.tsx` (`load_character_campaigns`), `settings/DeviceNameField.tsx` via `boundary/campaignFolder/characters.ts` |
 | `character_hub.rs` (SD-42 gear detail) | `describe_held_equipment` | One held copy's record (weight, cost, type, slot, weapon or armor stats, capacity, description, book) and the copy itself (name, size, modifiers, overrides, quantity, location) | `GearDetail.tsx` via `boundary/describeHeldEquipment.ts` |
 | `equipment_catalog.rs` | `list_equipment_catalog`, `list_equipment` | The equipment table store of **every ingested PF1 book**, not CRB alone (module's own header doc comment) — **8,119** entries test-pinned (`:1237`) across **29** distinct books; the full book roster and its derivation live in [status.md](./status.md)'s capability matrix, not restated here; additive filtered query | `EquipmentCatalogScreen.tsx`; `CharacterSheet.tsx`'s item pickers |
@@ -546,6 +547,21 @@ Under the Cyberpunk Red chip on `LandingScreen.tsx` (`CharacterHubPage.tsx` rout
 - **Starters** — three starter characters are seeded on a fresh install and returned by Restore starter characters (see
   [persistence.md](./persistence.md)).
 - **Harnesses** — 23 of the 127 ui-smoke rows are Cyberpunk rows (`jq -r '[(.rows|length), ([.rows[]|select(.id|test("cyberpunk"))]|length)]|map(tostring)|join(" ")' apps/desktop/scripts/ui-smoke/spec.json` → `127 23`). The Pathfinder render-hash pair and the Starfinder seed-line files are unchanged by it.
+
+## STC-49: gear tabs and campaign screens
+
+Frontend files unless named. Decisions in `docs/stc/stc-49-gear-tabs-and-campaign-screens/decisions.md` (D-n below).
+
+- **Gear tabs** (`GearScreen.tsx`, `characterHub/gearPlaces.ts`). Three tabs, Loadout, Pack, Stash (`GEAR_TABS`; `role="tablist"`, arrow keys). `gearPlaces(rows, slotlessWearable)` gives every row one place: `worn`, `pack`, `stash`, `looseWearable` (a carried slotless wearable) or `toMove` (D-4, D-10). The page does not scroll; only the lists do (D-3).
+- **Loadout** (`LoadoutFigure.tsx`, `loadoutSlots.ts`, `loadoutList.ts`): a vector line figure with a numbered dot per slot and a slot table beside it; the list holds only wearable items, wherever they are, with a place tag; worn slotless items are extra rows with no dot (D-13). Sets live here.
+- **Wear and take off** (`gearWear.ts`): a dropped item picks its slot; a slot in use swaps; Ring takes the first empty place; hands are settled by the item's needs (D-5 to D-8). Item kind comes from `gearKind.ts` (broad kind: weapon, armor, gear, magic item).
+- **Pack and Stash** (`gearPack.ts`; the Stash tab in `GearScreen.tsx`): a table with weight and type before the name; the column buttons sort inside each container only (D-13). The pack icon and vault icon (`gearIcons.ts`) act on the selected row and accept a drop; the pack icon picks the carried container with the most room (`mostRoom`) and tags "(over capacity)" when none fits; it is disabled with a reason when no container is carried (D-9).
+- **One-time move** (`gearOneTimeMove.tsx`): on opening the tabs, each `toMove` row is moved by the existing `move_equipment_copy`, and a note lists the moves. Held by the data, not by a stored mark (D-11).
+- **Stat line** (`statLine.tsx`): a triangle on the sheet folds the stat block into one line (HP, Initiative, AC, Encumbrance) read from the same sources as the open block; open at each app start (D-14). The Gear tab shows the line only.
+- **Navigation** (`hubNavigation.ts`): `loadCancelTarget` sends Cancel on Load back to the open sheet, or to the main screen when the sheet's character was deleted; a campaign return survives Open then Cancel (D-16).
+- **Rule-pack characters** (`packs/build/packCharacterList.ts`, `LoadCharacterScreen.tsx`): saved pack characters are in the Load list with the pack name; Close before the save asks (D-29).
+- **Campaign Manager** (`campaign/CampaignManagerScreen.tsx`): `CampaignManagerDisplay` is a static div; the bottom bar reads New campaign, Open campaign (disabled with no selection), Open folder, Edit, Help, Cancel (D-17).
+- **Adventure Log** (`campaign/tabs/AdventureLogTab.tsx`, `AdventureLogView.tsx`, `adventureLogModel.ts`): list on the left, read-only pane on the right (the first row when none is selected); toolbar Add, Edit (reads Done while the editor is in the pane), Delete, which asks "Are you sure? This will delete for all users." and calls `delete_adventure_log_entry` via `boundary/campaignFolder/adventureLog.ts` (`codex::campaign::adventure_log::delete_entry` removes one `Adventure Log/<name>.md`, nothing else). The In-game date column shows only when the campaign's `showAdventureLogDate` is on (Create and Edit Campaign dialogs; see [persistence.md](./persistence.md)) (D-18 to D-21).
 
 ## Frontend directory map
 

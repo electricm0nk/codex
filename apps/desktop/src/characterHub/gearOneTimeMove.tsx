@@ -1,0 +1,75 @@
+import type { LocationDto } from '../boundary/listHeldEquipment';
+import { mostRoom } from './gearMoves';
+import { gearPlaces } from './gearPlaces';
+import type { GearModel, GearRow } from './gearScreenModel';
+import { find, type WearCalls } from './gearWear';
+
+/**
+ * The one-time move (`decisions.md` D-10, D-11; `technical-design.md` §2.6): when the gear tabs open, each row whose
+ * place is "to move" goes into the carried container with the most room (`mostRoom`), else to the Stash. "Once" is
+ * held by the data: after the move no row is "to move", so the next open finds nothing and shows no note.
+ */
+export interface OneTimeMove {
+  row: GearRow;
+  to: LocationDto;
+  /** The new place, as the note says it: "into Sack", "to the Stash". */
+  where: string;
+}
+
+/** The moves to make, in held order. Planned from one read of the engine's loads; capacity never blocks (the `over` tag shows it). */
+export function oneTimeMoves(model: GearModel, slotlessWearable: (row: GearRow) => boolean): OneTimeMove[] {
+  const places = gearPlaces(model.rows, slotlessWearable);
+  return model.rows
+    .filter((row) => places.get(row.id) === 'toMove')
+    .map((row) => {
+      const pick = mostRoom(model, row);
+      return pick.kind === 'container' ? { row, to: pick.to, where: `into ${pick.container.label}` } : { row, to: { kind: 'notCarried' }, where: 'to the Stash' };
+    });
+}
+
+/**
+ * Makes the moves one call at a time, reading the held list again after each so no copy key is reused. A refused or
+ * failed move does not stop the others; it is named in the note with the message, and the item stays "to move"
+ * (Pack shows it under Not packed). Resolves to the note's lines: none when nothing was to move.
+ */
+export async function runOneTimeMove(model: GearModel, slotlessWearable: (row: GearRow) => boolean, calls: WearCalls): Promise<{ lines: string[] }> {
+  const moves = oneTimeMoves(model, slotlessWearable);
+  let list = model.rows.map((row) => row.held);
+  const lines: string[] = [];
+  for (const move of moves) {
+    const now = find(list, move.row, move.row.held.location);
+    let refusal: string | null;
+    if (!now) {
+      refusal = 'It is no longer where it was.';
+    } else {
+      try {
+        refusal = await calls.move(now.copies[0], move.to);
+      } catch (cause: unknown) {
+        refusal = cause instanceof Error ? cause.message : String(cause);
+      }
+      list = await calls.reread();
+    }
+    lines.push(refusal === null ? `${move.row.label}: moved ${move.where}.` : `${move.row.label}: not moved. ${refusal}`);
+  }
+  return { lines };
+}
+
+/** The note after the move: each item and its new place, or why it did not move. Close hides it; the items stay moved. */
+export function OneTimeMoveNote(props: { lines: ReadonlyArray<string>; onClose: () => void }) {
+  if (props.lines.length === 0) {
+    return null;
+  }
+  return (
+    <div role="status" data-testid="gear-one-time-move-note" style={{ border: '1px solid #c9c2b0', borderRadius: 4, fontSize: '0.8rem', margin: '0 0 0.5rem', padding: '0.4rem 0.6rem' }}>
+      <div style={{ fontWeight: 700 }}>Loose items were put away</div>
+      <ul style={{ margin: '0.2rem 0', paddingLeft: '1.2rem' }}>
+        {props.lines.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      <button type="button" data-testid="gear-one-time-move-close" onClick={props.onClose}>
+        Close
+      </button>
+    </div>
+  );
+}

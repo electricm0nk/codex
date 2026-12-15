@@ -184,7 +184,7 @@ export function CyberpunkCharacterSheet(props: {
     <SheetFrame
       testId="cpr-character-sheet"
       bar={
-        <div style={{ alignItems: 'center', display: 'flex', flex: 1, gap: '0.75rem', justifyContent: 'space-between', marginRight: '4rem' }}>
+        <div style={{ alignItems: 'center', display: 'flex', flex: 1, gap: '0.75rem', justifyContent: 'space-between', marginLeft: '5rem' }}>
         <div>
           <h2 data-cpr-name style={{ margin: 0 }}>{sheet.name}</h2>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', margin: '0.2rem 0 0' }}>Cyberpunk RED</p>

@@ -11,7 +11,7 @@ import { notACampaignFolder } from './campaignFolderModel';
 import { CampaignMigrationScreen } from './CampaignMigrationScreen';
 import { CampaignHelpButton } from './CampaignHelpScreen';
 import { legacyMigrationRows, olderCampaignFolder } from './campaignMigrationModel';
-import { ActionBanner, CAMPAIGN_MANAGER_ART } from '../characterHub/LandingScreen';
+import { CAMPAIGN_MANAGER_ART } from '../characterHub/LandingScreen';
 
 function hasLegacyCampaigns(): boolean {
   try {
@@ -24,7 +24,7 @@ function hasLegacyCampaigns(): boolean {
 /**
  * Campaign Manager: the known campaign folders (`<app data>/campaign-folders.json`) on the left,
  * each with Forget, the selected folder's `campaign.json` on the right (its typed members, the
- * creator first) under the open banner, and a bottom action bar (New campaign… / Open folder… / Edit / Cancel) —
+ * creator first) under the Campaign Manager display, and a bottom action bar (New campaign… / Open campaign / Open folder… / Edit / Help / Cancel) —
  * patterned after the Load Character screen. A campaign is identified by its folder path. Older
  * (pre-folder) campaigns open the migration screen first (`decisions.md §14`).
  */
@@ -46,20 +46,77 @@ function formatDate(iso: string): string {
   return Number.isNaN(parsed.getTime()) ? iso : parsed.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
-export const OPEN_CAMPAIGN_HINT = 'Select a campaign to open it';
+/** The main screen's Campaign Manager banner as a static display: same art, tint, scrim and height, no click, no hover (`landing-banner` is the hover class). */
+export function CampaignManagerDisplay() {
+  return (
+    <div
+      data-testid="campaign-manager-display"
+      style={{
+        alignItems: 'flex-end',
+        backgroundImage: CAMPAIGN_MANAGER_ART,
+        backgroundPosition: 'center',
+        backgroundSize: 'cover',
+        border: '2px solid var(--color-accent)',
+        borderRadius: 14,
+        display: 'flex',
+        justifyContent: 'flex-end',
+        minHeight: 100,
+        overflow: 'hidden',
+        padding: '1.1rem 1.4rem',
+        position: 'relative',
+        width: '100%',
+      }}
+    >
+      <span aria-hidden style={{ backgroundColor: 'var(--color-accent)', inset: 0, mixBlendMode: 'color', opacity: 0.4, position: 'absolute' }} />
+      <span aria-hidden style={{ background: 'linear-gradient(90deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 100%)', inset: 0, position: 'absolute' }} />
+      <span
+        style={{
+          color: '#ffffff',
+          fontSize: 'clamp(1.5rem, 3.2vw, 2.1rem)',
+          fontWeight: 800,
+          lineHeight: 1.05,
+          position: 'relative',
+          textAlign: 'right',
+          textShadow: '0 2px 8px rgba(0, 0, 0, 0.6)',
+          textTransform: 'uppercase',
+        }}
+      >
+        Campaign Manager
+      </span>
+    </div>
+  );
+}
 
-/** The open button: the main screen's Campaign Manager banner, at the full width of the detail column, shorter (100 px, not 160). */
-export function OpenCampaignBanner(props: { opened: OpenedCampaign | null; onOpen: (campaignDir: string) => void }) {
+/** The bottom bar: New campaign…, Open campaign, Open folder…, Edit, Help, Cancel. Open campaign and Edit need a selection. */
+export function CampaignActionBar(props: {
+  opened: OpenedCampaign | null;
+  onCreate: () => void;
+  onOpen: (campaignDir: string) => void;
+  onOpenFolder: () => void;
+  onEdit: (campaignDir: string) => void;
+  onCancel: () => void;
+}) {
   const { opened } = props;
   return (
-    <ActionBanner
-      title={opened ? `Open ${opened.campaign.name}` : 'Open campaign'}
-      art={CAMPAIGN_MANAGER_ART}
-      onClick={() => opened && props.onOpen(opened.campaignDir)}
-      disabled={!opened}
-      disabledHint={OPEN_CAMPAIGN_HINT}
-      minHeight={100}
-    />
+    <div style={{ borderTop: '1px solid var(--color-border)', display: 'flex', gap: '0.6rem', marginTop: '1rem', paddingTop: '1rem' }}>
+      <button type="button" onClick={props.onCreate} style={barButton('default', true)}>
+        New campaign…
+      </button>
+      <button type="button" onClick={() => opened && props.onOpen(opened.campaignDir)} disabled={!opened} style={barButton('default', Boolean(opened))}>
+        Open campaign
+      </button>
+      <button type="button" onClick={props.onOpenFolder} style={barButton('default', true)}>
+        Open folder…
+      </button>
+      <button type="button" onClick={() => opened && props.onEdit(opened.campaignDir)} disabled={!opened} style={barButton('default', Boolean(opened))}>
+        Edit
+      </button>
+      <CampaignHelpButton campaignDir={opened?.campaignDir ?? null} style={barButton('default', true)} />
+      <div style={{ flex: 1 }} />
+      <button type="button" onClick={props.onCancel} style={barButton('default', true)}>
+        Cancel
+      </button>
+    </div>
   );
 }
 
@@ -221,7 +278,6 @@ export function CampaignManagerScreen(props: {
 
   return (
     <section style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 8rem)', marginTop: '1rem' }}>
-      <h2 style={{ margin: '0 0 1rem' }}>Campaign Manager</h2>
       {pickedNotCampaign ? (
         <div role="alert" data-testid="campaign-not-a-folder" style={{ alignItems: 'center', display: 'flex', gap: '0.8rem', margin: '0 0 1rem' }}>
           <span style={{ color: 'var(--color-error)', overflowWrap: 'anywhere' }}>{pickedNotCampaign} is not a campaign folder.</span>
@@ -291,32 +347,23 @@ export function CampaignManagerScreen(props: {
           })}
         </div>
 
-        {/* Detail column: the open banner over the selected campaign's preview */}
+        {/* Detail column: the Campaign Manager display over the selected campaign's preview */}
         <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: '1rem', minWidth: 0 }}>
-          <OpenCampaignBanner opened={selected} onOpen={props.onLoad} />
+          <CampaignManagerDisplay />
           <div style={{ border: '1px solid var(--color-border)', borderRadius: 12, flex: 1, overflowY: 'auto', padding: '1.25rem' }}>
             <DetailPane opened={selected} error={openError} selected={Boolean(selectedId)} />
           </div>
         </div>
       </div>
 
-      {/* Action bar */}
-      <div style={{ borderTop: '1px solid var(--color-border)', display: 'flex', gap: '0.6rem', marginTop: '1rem', paddingTop: '1rem' }}>
-        <button type="button" onClick={props.onCreate} style={barButton('default', true)}>
-          New campaign…
-        </button>
-        <button type="button" onClick={() => void handleOpenFolder()} style={barButton('default', true)}>
-          Open folder…
-        </button>
-        <button type="button" onClick={() => selected && props.onEdit(selected.campaignDir)} disabled={!selected} style={barButton('default', Boolean(selected))}>
-          Edit
-        </button>
-        <CampaignHelpButton campaignDir={selected?.campaignDir ?? null} style={barButton('default', true)} />
-        <div style={{ flex: 1 }} />
-        <button type="button" onClick={props.onCancel} style={barButton('default', true)}>
-          Cancel
-        </button>
-      </div>
+      <CampaignActionBar
+        opened={selected}
+        onCreate={props.onCreate}
+        onOpen={props.onLoad}
+        onOpenFolder={() => void handleOpenFolder()}
+        onEdit={props.onEdit}
+        onCancel={props.onCancel}
+      />
     </section>
   );
 }

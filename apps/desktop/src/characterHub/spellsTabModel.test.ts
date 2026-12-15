@@ -635,6 +635,35 @@ function verifiesAPsionReadsItsPowerPointsKnownNOfMAndPowerLevelSections() {
 }
 
 /**
+ * A Psion 1 with Intelligence 10 (highest power level 0) that knows the 1st-level power Astral
+ * Traveler. The engine also emits the class record's per-level known table
+ * (`class_chassis.psion.spells_known.spell_level_0` 4, `_1` 3: `KNOWN:4,3`); a manifester's cap is
+ * its one powers-known row on the Powers line, so the tab prints no per-level "known" line and no
+ * cantrip section for it, and the power's level is headed "Power level 1".
+ */
+function verifiesAManifesterIgnoresTheClassRecordsPerLevelKnownTable() {
+  const levels: ClassSpellLevelsDto[] = [
+    { classId: 'class:psion', known: true, spellcasting: 'listIngested', spellType: 'Psionic', entries: [{ key: 'Astral Traveler', level: 1 }] },
+  ];
+  const catalog: SpellCatalogEntryDto[] = [
+    { key: 'Astral Traveler', book: 'UP', school: 'Psychoportation', level: 1, description: 'Travel the Astral Plane.', duration: null, range: null },
+  ];
+  const rows = resolveSelectedSpellEntries([selection('Astral Traveler', 'Known', 'class:psion')], catalog, levels);
+  const explanations = [
+    engineRow('class_feature.untabled.psion.psion_manifesting.power_points', 2),
+    engineRow('class_feature.untabled.psion.psion_manifesting.powers_known', 3),
+    engineRow('class_feature.untabled.psion.psion_manifesting.max_power_level', 0),
+    engineRow('class_chassis.psion.spells_known.spell_level_0', 4),
+    engineRow('class_chassis.psion.spells_known.spell_level_1', 3),
+  ];
+  assertEqual(powerLines(rows, explanations).join('|'), 'Psion: 2 power points per day · known 1 of 3 powers · highest power level 0', 'the Powers line reads the engine rows');
+  const sections = spellLevelSections(rows, explanations);
+  assertEqual(sections.map((section) => section.heading).join('|'), 'Power level 1', 'the known power\'s level is a power level; no section from the per-level known table');
+  assertEqual(sections.flatMap((section) => section.known).length, 0, 'no per-level known line for a manifester');
+  assertEqual(sections[0].rows.map((row) => row.name).join('|'), 'Astral Traveler', 'the power sits under its level');
+}
+
+/**
  * A casting class an archetype grants (the Investigator's Psychic Detective): the engine's
  * `class_spell.oa.psychic_detective.*` rows give the tab its per-day and known lines under the granted
  * class, and its spell sits at its level on that class's list. No extract row, no Investigator line.
@@ -661,6 +690,7 @@ function verifiesAnArchetypesGrantedCastingClassReadsItsPerDayAndKnownRows() {
 async function main() {
   verifiesAnArchetypesGrantedCastingClassReadsItsPerDayAndKnownRows();
   verifiesAPsionReadsItsPowerPointsKnownNOfMAndPowerLevelSections();
+  verifiesAManifesterIgnoresTheClassRecordsPerLevelKnownTable();
   verifiesAWizardTabHoldsPerDayNumbersBookRoomAndMarksACopiedSpellItCannotCastYet();
   verifiesAMagusTabHoldsPerDayNumbersAndMarksACopiedSpellItCannotCastYet();
   verifiesACasterWithoutASpellbookShowsNoWayInOrMark();

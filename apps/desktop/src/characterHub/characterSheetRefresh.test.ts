@@ -1,4 +1,5 @@
-import { isWizardSpellBootstrap, toCharacterMutationRefresh } from './characterSheetRefresh';
+import { isWizardSpellBootstrap, publishOneRead, toCharacterMutationRefresh } from './characterSheetRefresh';
+import type { LoadSavedCharacterResponse } from '../boundary/loadSavedCharacterDetail';
 import { makeCharacterSummary } from '../testSupport/makeCharacterSummary';
 import { assert, assertEqual } from '../testSupport/asserts';
 
@@ -17,6 +18,7 @@ async function main() {
   verifiesBlockedOutcomeSurfacesRealDiagnosticVerbatim();
   verifiesBlockedOutcomeWithNoBlockingDiagnosticsFallsBackToHonestMessage();
   verifiesWizardSpellBootstrapDetection();
+  await verifiesOneReadReachesTheDetailAndTheEngineRecords();
 }
 
 /**
@@ -135,6 +137,29 @@ function verifiesWizardSpellBootstrapDetection() {
     ),
     'existing spells from a different class do not count toward this Wizard bootstrap check'
   );
+}
+
+/**
+ * A bio save that moves the deity re-reads the character (a Cleric's favored weapon loses its -4). The Weapons
+ * table reads the sheet's engine records, not the detail, so the one read must reach both; before, it reached
+ * only the detail and the Longsword line kept its -4 until the sheet was opened again.
+ */
+async function verifiesOneReadReachesTheDetailAndTheEngineRecords() {
+  const read = { weaponDamage: [{ itemId: 'Longsword' }] } as unknown as LoadSavedCharacterResponse;
+  let loads = 0;
+  const detail: LoadSavedCharacterResponse[] = [];
+  const engineRecords: LoadSavedCharacterResponse[] = [];
+  await publishOneRead(
+    async () => {
+      loads += 1;
+      return read;
+    },
+    (loaded) => detail.push(loaded),
+    (loaded) => engineRecords.push(loaded),
+  );
+  assertEqual(loads, 1, 'one read of the character, not one per consumer');
+  assert(detail.length === 1 && detail[0] === read, 'the detail gets the read');
+  assert(engineRecords.length === 1 && engineRecords[0] === read, 'the engine records (the Weapons table) get the same read');
 }
 
 main().catch((error: unknown) => {

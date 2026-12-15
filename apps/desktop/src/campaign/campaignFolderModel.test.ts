@@ -1,4 +1,7 @@
-import { notACampaignFolder, partyCharacterIds, relocationNotice } from './campaignFolderModel';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { CreateCampaignScreen } from './CreateCampaignScreen';
+import { NEW_CAMPAIGN_SHOW_DATE, notACampaignFolder, partyCharacterIds, relocationNotice, showDateColumn, withDateOption } from './campaignFolderModel';
 import type { CampaignTreeEntry } from '../boundary/campaignFolder/types';
 import { assert, assertEqual } from '../testSupport/asserts';
 
@@ -54,7 +57,20 @@ function testRelocationNoticeNamesBothFolders() {
   );
 }
 
+function testDateColumnOptionDefaultsOffAndIsSaved() {
+  assertEqual(showDateColumn({}), false, 'a campaign.json without the field hides the column');
+  assertEqual(showDateColumn({ showAdventureLogDate: true }), true, 'a saved true shows it');
+  assertEqual(NEW_CAMPAIGN_SHOW_DATE, false, 'Create starts unchecked');
+  assertEqual(withDateOption({ name: 'x' }, true).showAdventureLogDate, true, 'both dialogs save the check box value');
+  assertEqual(withDateOption({ name: 'x' }, false).showAdventureLogDate, false, 'and an unchecked box saves false');
+  const html = renderToStaticMarkup(createElement(CreateCampaignScreen, { onCancel: () => {}, onCreated: () => {} }));
+  const box = html.match(/<input[^>]*id="campaign-show-date"[^>]*>/);
+  assert(box !== null, 'the Create dialog has the check box');
+  assert(!/checked/.test(box![0]), 'the Create dialog renders it unchecked');
+}
+
 testPartyIsTheFolderCharactersThisInstallHolds();
 testNotACampaignFolderIsRecognised();
 testRelocationNoticeNamesBothFolders();
-console.log('campaignFolderModel.test.ts: 3 cases passed');
+testDateColumnOptionDefaultsOffAndIsSaved();
+console.log('campaignFolderModel.test.ts: 4 cases passed');

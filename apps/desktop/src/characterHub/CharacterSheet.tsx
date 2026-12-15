@@ -66,7 +66,7 @@ import { cloneCharacter } from '../boundary/cloneCharacter';
 import { recomputeCharacter, type RecomputedCharacterSnapshotDto } from '../boundary/recomputeCharacter';
 import { buildRecomputeCharacterRequest } from './characterHubRuntime';
 import { ActionBanner, CAMPAIGN_MANAGER_ART, type RuleSetId } from './LandingScreen';
-import { blockedMessageFromDiagnostics, toCharacterMutationRefresh } from './characterSheetRefresh';
+import { blockedMessageFromDiagnostics, publishOneRead, toCharacterMutationRefresh } from './characterSheetRefresh';
 import { resolveSpellRouting } from './spellRoutingModel';
 import { getHideUnmetFeats, setHideUnmetFeats } from '../settings/featPickerPreference';
 import {
@@ -179,6 +179,8 @@ import { conditionalBonusLines } from './conditionalBonusesModel';
 import { StatBox, StatTile, fmt, fmtOrAbsent, panel } from './panels/StatBox';
 import { AppMenu } from '../layout/AppMenu';
 import { SquareBlock, initiativeRow } from './panels/SquareBlock';
+import { NAME_BOX_STYLE, StatBlockToggle, StatLine, isStatBlockOpen, rememberStatBlockOpen, type StatSources } from './statLine';
+import { GEAR_LAYOUT } from './gearLayout';
 import { SHEET_LAYOUT, SHEET_REGION_STYLES, boxesInColumn, type SheetBoxId, type SheetStack } from './sheetLayout';
 import { SheetFrame } from './SheetFrame';
 import { ensureClassRosterLoaded, useClassCatalog } from './classRoster';
@@ -423,7 +425,7 @@ function LevelBenefitCard(props: { benefit: LevelEntry; skillPoints: number | nu
 
 function IdentityPanel(props: { name: string; campaign: string; onEditCampaigns: () => void }) {
   return (
-    <div style={{ ...panel, alignItems: 'center', display: 'flex', gap: '0.75rem', justifyContent: 'space-between', padding: '0.6rem 0.75rem' }}>
+    <div style={NAME_BOX_STYLE}>
       <div style={{ minWidth: 0 }}>
         <p style={{ color: 'var(--color-text-muted)', fontSize: '0.6rem', margin: 0 }}>Character Name</p>
         <p style={{ fontWeight: 700, margin: '0.1rem 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{props.name}</p>
@@ -1654,10 +1656,13 @@ function GearTab(props: {
   const unresolved = props.corpusDerived?.unresolvedEquipmentItemIds ?? [];
   const encumbrance = props.corpusDerived?.encumbrance;
   return (
-    <div>
-      <MoneyPanel money={props.money} busy={props.moneyBusy} error={props.moneyError} onAdjust={props.onAdjustMoney} />
-      <EncumbrancePanel encumbrance={encumbrance} />
-      <MarketButton onClick={props.onOpenMarket} testId="pf-gear-market" />
+    <div style={GEAR_LAYOUT.link}>
+      <div style={GEAR_LAYOUT.topRow}>
+        <MoneyPanel money={props.money} busy={props.moneyBusy} error={props.moneyError} onAdjust={props.onAdjustMoney} />
+        <EncumbrancePanel encumbrance={encumbrance} />
+        <MarketButton onClick={props.onOpenMarket} testId="pf-gear-market" />
+      </div>
+      <div style={GEAR_LAYOUT.link}>
       <GearScreen
         characterId={props.characterId}
         load={props.loadHeldEquipment}
@@ -1676,6 +1681,7 @@ function GearTab(props: {
         onPickModifier={props.onPickModifier}
         describe={(copy) => describeHeldEquipment({ characterId: props.characterId, copy })}
       />
+      </div>
       {unresolved.length > 0 ? <UnresolvedNotice ids={unresolved} kind="item" /> : null}
     </div>
   );
@@ -2650,6 +2656,11 @@ export function CharacterSheet(props: {
     };
   }, [props.row.classSummary]);
   const [leftCollapsed, setLeftCollapsed] = useState(false);
+  const [statBlockOpen, setStatBlockOpen] = useState(isStatBlockOpen);
+  function toggleStatBlock() {
+    rememberStatBlockOpen(!statBlockOpen);
+    setStatBlockOpen(!statBlockOpen);
+  }
   // Show Progression: the level history in a drawer, closed until asked for.
   const [progressionDrawer, dispatchProgressionDrawer] = useReducer(progressionDrawerReducer, PROGRESSION_DRAWER_CLOSED);
   const progressionButtonRef = useRef<HTMLButtonElement>(null);
@@ -3795,7 +3806,11 @@ export function CharacterSheet(props: {
       // The one bio field the rules read: a Cleric's deity decides a favored weapon's attack row.
       if (bio.deity !== sheetDeity.current) {
         sheetDeity.current = bio.deity;
-        props.onDetailRefreshed(await loadSavedCharacterDetail({ characterId: props.row.characterId }));
+        await publishOneRead(
+          () => loadSavedCharacterDetail({ characterId: props.row.characterId }),
+          props.onDetailRefreshed,
+          (loaded) => void refreshEngineRecords(loaded),
+        );
       }
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : 'Could not save the bio fields.');
@@ -3850,9 +3865,9 @@ export function CharacterSheet(props: {
    * the section — the browser preview (no Tauri runtime) takes this path
    * on mount and keeps its seeded sample records.
    */
-  async function refreshEngineRecords() {
+  async function refreshEngineRecords(read?: LoadSavedCharacterResponse) {
     try {
-      const loaded = await loadSavedCharacterDetail({ characterId: props.row.characterId });
+      const loaded = read ?? (await loadSavedCharacterDetail({ characterId: props.row.characterId }));
       setEngineRecords({
         explanations: loaded.explanations,
         weaponDamage: loaded.weaponDamage,
@@ -4027,6 +4042,8 @@ export function CharacterSheet(props: {
   // E8.6: the engine's `hit_points.max` and `speed.land` rows, computed in Rust from the saved rolls,
   // the GM's grants and worn items; the printed sheet carries the same two values.
   const hp = sheetHitPoints(engineRecords.explanations);
+  // The open stat block and its collapsed line read these, and only these.
+  const stats: StatSources = { hp, initiative: initiativeRow(engineRecords.explanations), ac, encumbrance: props.detail?.corpusDerived?.encumbrance };
   // SD-27 `decisions.md §28` defect 1: CMB/CMD are engine values now
   // (`pilot_compute::combat_maneuver_bonus` / `combat_maneuver_defense`, called
   // by both compute paths). They were `baseAttackBonus + abilities.strength`
@@ -4340,9 +4357,9 @@ export function CharacterSheet(props: {
         return (
           <div style={boxStyle}>
             <SquareBlock
-              hp={hp}
-              initiative={initiativeRow(engineRecords.explanations)}
-              encumbrance={props.detail?.corpusDerived?.encumbrance}
+              hp={stats.hp}
+              initiative={stats.initiative}
+              encumbrance={stats.encumbrance}
               conditions={custom.conditions}
             />
           </div>
@@ -4372,7 +4389,7 @@ export function CharacterSheet(props: {
       case 'abilities':
         return <AbilitiesPanel scores={engineRecords.abilityScores} abilities={abilities} boxStyle={boxStyle} />;
       case 'armorClass':
-        return <ArmorClassPanel ac={ac} touch={touch} flatFooted={flatFooted} boxStyle={boxStyle} />;
+        return <ArmorClassPanel ac={stats.ac} touch={touch} flatFooted={flatFooted} boxStyle={boxStyle} />;
       case 'attack':
         return <AttackPanel baseAttackBonus={baseAttackBonus} melee={meleeAttackBonus} ranged={rangedAttackBonus} cmb={cmb} cmd={cmd} boxStyle={boxStyle} />;
       case 'speed':
@@ -4624,10 +4641,21 @@ export function CharacterSheet(props: {
             </div>
           ) : null}
           {/* Under the name, one row: the 2x2 beside the 1x4, which wraps under it when narrow. Placed by SHEET_LAYOUT. */}
-          <div style={SHEET_REGION_STYLES.combatRow}>{renderSheetRegion('combatRow')}</div>
+          {/* The triangle collapses the block to one line the size of the name box. */}
+          {/* On the Gear tab the line stands in for the block, so the figure has the column (D-3, CODEX-116). */}
+          {statBlockOpen && tab !== 'Gear' ? (
+            <>
+              <div style={{ display: 'flex' }}>
+                <StatBlockToggle open onToggle={toggleStatBlock} />
+              </div>
+              <div style={SHEET_REGION_STYLES.combatRow}>{renderSheetRegion('combatRow')}</div>
+            </>
+          ) : (
+            <StatLine stats={stats} open={false} onToggle={tab === 'Gear' ? undefined : toggleStatBlock} />
+          )}
 
-          {/* Weapons / Defense / Gear — bottom, spanning the middle. */}
-          <div style={{ marginTop: '0.4rem' }}>
+          {/* Weapons / Defense / Gear — bottom, spanning the middle. The Gear tab takes the rest of the column (D-3). */}
+          <div style={tab === 'Gear' ? GEAR_LAYOUT.area : { marginTop: '0.4rem' }}>
             <div style={{ borderBottom: '1px solid var(--color-border)', display: 'flex', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '1rem' }}>
               {SHEET_TABS.map((name) => {
                 const active = name === tab;
@@ -4653,7 +4681,7 @@ export function CharacterSheet(props: {
               })}
             </div>
 
-            <div style={{ ...panel, minHeight: 200, padding: '1.25rem' }}>
+            <div style={tab === 'Gear' ? { ...panel, ...GEAR_LAYOUT.tabBox } : { ...panel, minHeight: 200, padding: '1.25rem' }}>
               {renderTabContent(tab)}
             </div>
           </div>

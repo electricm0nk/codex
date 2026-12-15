@@ -1,4 +1,4 @@
-import { useEffect, useState, useLayoutEffect } from 'react';
+import { useEffect, useRef, useState, useLayoutEffect } from 'react';
 import { characterCreationGate, loadCharacterHubListSurfaceRuntime } from './characterHubRuntime';
 import {
   replaceRowInSurface,
@@ -16,6 +16,7 @@ import { isCyberpunkCharacter } from './cyberpunkSheetModel';
 import { isStarfinderCharacter } from './starfinderSheetModel';
 import { listPacks, type StoredPack } from '../packs/packStore';
 import { PackBuildScreen } from '../packs/build/PackBuildScreen';
+import { closeAfterAsking } from '../packs/build/packCharacterList';
 import { LandingScreen, type RuleSetId } from './LandingScreen';
 import { LoadCharacterScreen } from './LoadCharacterScreen';
 import { CharacterSheet } from './CharacterSheet';
@@ -30,6 +31,7 @@ import { StarfinderCatalogScreen } from '../starfinderCatalog/StarfinderCatalogS
 import type { StarfinderCatalogKind } from '../boundary/loadStarfinderCatalog';
 import { CyberpunkCatalogScreen } from '../cyberpunkCatalog/CyberpunkCatalogScreen';
 import { DmToolkitScreen } from '../dmToolkit/DmToolkitScreen';
+import { loadCancelTarget } from './hubNavigation';
 import { CampaignManagerScreen } from '../campaign/CampaignManagerScreen';
 import { CreateCampaignScreen } from '../campaign/CreateCampaignScreen';
 import { EditCampaignScreen } from '../campaign/EditCampaignScreen';
@@ -87,12 +89,16 @@ function CharacterHubScreens({
     onWideChange(mode === 'create');
   }, [mode, onWideChange]);
   // Every ☰ menu off the main screen starts with "Main menu" (decisions.md §26.1): claimed here, released on return.
+  // On the pack build screen it asks that screen's Close question first (the screen keeps `packMustAsk` current).
   const offMain = mode !== 'landing';
-  useLayoutEffect(() => (offMain ? claimMain(() => setMode('landing')) : undefined), [offMain, claimMain]);
+  const packMustAsk = useRef(false);
+  useLayoutEffect(() => (offMain ? claimMain(() => { if (closeAfterAsking(packMustAsk.current, (q) => window.confirm(q))) setMode('landing'); }) : undefined), [offMain, claimMain]);
   const [ruleSet, setRuleSet] = useState<RuleSetId>('pathfinder-1e');
   const [packs, setPacks] = useState<StoredPack[]>([]);
   // The pack whose build screens are open (mode 'pack-build').
   const [buildPack, setBuildPack] = useState<StoredPack | null>(null);
+  // A saved pack character opened from the Load screen: shown on its pack's screen, whose Close returns to Load.
+  const [openPackCharacter, setOpenPackCharacter] = useState<string | null>(null);
   // Re-listed each time the landing screen shows and each time Settings closes over it, so a pack
   // added or removed in Settings shows at once.
   useEffect(() => {
@@ -105,6 +111,8 @@ function CharacterHubScreens({
   // Where the ✕ on the character sheet should return to — Load Character
   // normally, but the campaign screen when opened from a party member there.
   const [sheetReturnMode, setSheetReturnMode] = useState<Mode>('load');
+  // True while Load is open from a character sheet (its Cancel goes back to that sheet).
+  const [loadFromSheet, setLoadFromSheet] = useState(false);
   // The open campaign's folder (SD-42 `decisions.md §11`: a campaign is its folder).
   const [activeCampaignDir, setActiveCampaignDir] = useState<string | null>(null);
   const [surface, setSurface] = useState<CharacterHubListSurface | null>(null);
@@ -130,7 +138,10 @@ function CharacterHubScreens({
         onSelectRuleSet={setRuleSet}
         onCreate={() => setMode('create')}
         createGate={characterCreationGate(ruleSet)}
-        onLoad={() => setMode('load')}
+        onLoad={() => {
+          setLoadFromSheet(false);
+          setMode('load');
+        }}
         onBrowseEquipment={() => setMode('equipmentCatalog')}
         onBrowseSpells={() => setMode('spellCatalog')}
         onBrowseClasses={() => setMode('classCatalog')}
@@ -151,6 +162,7 @@ function CharacterHubScreens({
         packs={packs}
         onOpenPack={(pack) => {
           setBuildPack(pack);
+          setOpenPackCharacter(null);
           setMode('pack-build');
         }}
       />
@@ -158,7 +170,15 @@ function CharacterHubScreens({
   }
 
   if (mode === 'pack-build' && buildPack) {
-    return <PackBuildScreen packId={buildPack.packId} packName={buildPack.name ?? buildPack.packId} onClose={() => setMode('landing')} />;
+    return (
+      <PackBuildScreen
+        packId={buildPack.packId}
+        packName={buildPack.name ?? buildPack.packId}
+        openCharacterId={openPackCharacter}
+        mustAskRef={packMustAsk}
+        onClose={() => setMode(openPackCharacter ? 'load' : 'landing')}
+      />
+    );
   }
 
   if (mode === 'equipmentCatalog') {
@@ -275,7 +295,7 @@ function CharacterHubScreens({
         }}
         onClose={() => setMode(sheetReturnMode)}
         onOpen={() => {
-          setSheetReturnMode('load');
+          setLoadFromSheet(true);
           setMode('load');
         }}
       />
@@ -290,7 +310,7 @@ function CharacterHubScreens({
         detail={sheet.detail}
         onClose={() => setMode(sheetReturnMode)}
         onOpen={() => {
-          setSheetReturnMode('load');
+          setLoadFromSheet(true);
           setMode('load');
         }}
       />
@@ -320,7 +340,7 @@ function CharacterHubScreens({
           // operator can pick a different saved character, regardless of
           // whether this sheet was opened from Load Character or from a
           // campaign party member's sheet.
-          setSheetReturnMode('load');
+          setLoadFromSheet(true);
           setMode('load');
         }}
         onCloned={reload}
@@ -337,13 +357,28 @@ function CharacterHubScreens({
       <LoadCharacterScreen
         surface={surface}
         error={error}
-        onCancel={() => setMode('landing')}
+        onCancel={() =>
+          setMode(
+            loadCancelTarget({
+              enteredFromSheet: loadFromSheet,
+              sheetCharacterId: sheet?.row.characterId ?? null,
+              rows: surface?.rows ?? null,
+            }),
+          )
+        }
         onOpenSheet={(row, detail) => {
+          // A character picked here ends "Load entered from a sheet": Close returns to this list and Cancel goes to the main screen.
+          setLoadFromSheet(false);
           setSheet({ row, detail });
           setSheetReturnMode('load');
           setMode('sheet');
         }}
         onRefresh={reload}
+        onOpenPackCharacter={(row) => {
+          setBuildPack(row.pack);
+          setOpenPackCharacter(row.character.character_id);
+          setMode('pack-build');
+        }}
       />
     );
   }

@@ -130,3 +130,18 @@ export function toCharacterMutationRefresh(
     },
   };
 }
+
+/**
+ * Reads the character once and hands the read to the sheet's detail and to its engine records. The Weapons table
+ * (each weapon's attack line) reads the engine records, not the detail, so a re-read that reaches only the detail
+ * leaves those lines as they were: a Cleric's deity, set in the Bio, kept the favored weapon's -4 on screen.
+ */
+export async function publishOneRead(
+  load: () => Promise<LoadSavedCharacterResponse>,
+  toDetail: (loaded: LoadSavedCharacterResponse) => void,
+  toEngineRecords: (loaded: LoadSavedCharacterResponse) => void,
+): Promise<void> {
+  const loaded = await load();
+  toDetail(loaded);
+  toEngineRecords(loaded);
+}
