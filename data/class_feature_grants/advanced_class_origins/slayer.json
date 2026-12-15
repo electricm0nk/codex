@@ -1,0 +1,152 @@
+[
+  {
+    "key": "Pureblade ~ Aberration Hunter",
+    "class": "Slayer",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 343
+    }
+  },
+  {
+    "key": "Pureblade ~ Aberration Slayer",
+    "class": "Slayer",
+    "level": 20,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 343
+    }
+  },
+  {
+    "key": "Pureblade ~ Alien Prescience",
+    "class": "Slayer",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 343
+    }
+  },
+  {
+    "key": "Pureblade ~ Discern Weakness",
+    "class": "Slayer",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 343
+    }
+  },
+  {
+    "key": "Pureblade ~ Steely Mind",
+    "class": "Slayer",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 343
+    }
+  },
+  {
+    "key": "Sczarni Executioner ~ Assassinate",
+    "class": "Slayer",
+    "level": 10,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 355
+    }
+  },
+  {
+    "key": "Sczarni Executioner ~ Class Skills",
+    "class": "Slayer",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 355
+    }
+  },
+  {
+    "key": "Sczarni Executioner ~ Focused Killer",
+    "class": "Slayer",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 355
+    }
+  },
+  {
+    "key": "Sczarni Executioner ~ Painful Strike",
+    "class": "Slayer",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 355
+    }
+  },
+  {
+    "key": "Sczarni Executioner ~ Swift Death",
+    "class": "Slayer",
+    "level": 14,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 355
+    }
+  }
+]

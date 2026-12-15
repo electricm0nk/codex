@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:50:55Z",
+  "data": {
+    "key": "Know Weakness",
+    "category": "Combat",
+    "name": "Know Weakness",
+    "description": "You are well versed in the susceptibilities of your foes. When you successfully identify a creature with the appropriate Knowledge check, you gain a +1 bonus on attack and damage rolls against that creature for 1 round.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_feats.lst",
+    "sha256": "05639be80fa7583c9c8554b29eaddffae9714f2c0bb23ae23b53303fbffb4751",
+    "line": 14,
+    "record_key": "Know Weakness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -310,6 +310,12 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         dir: "pathfinder/paizo/player_companion/martial_arts_handbook",
         files: &["pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst", "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_feats_oa.lst"],
     },
+    BookSpec {
+        rule_set: RuleSetId::AdvancedClassOrigins,
+        book_id: "advanced_class_origins",
+        dir: "pathfinder/paizo/player_companion/advanced_class_origins",
+        files: &["pathfinder/paizo/player_companion/advanced_class_origins/aco_feats.lst"],
+    },
 ];
 
 /// Hoisted to `cache_gen` (R14-04).
@@ -590,8 +596,9 @@ mod tests {
     /// test rather than silently under-covered.
     #[test]
     fn book_specs_matches_gen_feat_gap_tables_book_count() {
-        // 19 + the three Player Companion books + Technology Guide + Monster Hunter's Handbook + Animal Archive + Martial Arts Handbook.
-        assert_eq!(BOOK_SPECS.len(), 26, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
+        // 19 + the three Player Companion books + Technology Guide + Monster Hunter's Handbook + Animal Archive + Martial Arts Handbook
+        // + Advanced Class Origins.
+        assert_eq!(BOOK_SPECS.len(), 27, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
     }
 
     #[test]

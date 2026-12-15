@@ -196,6 +196,7 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("monster_hunters_handbook", "pathfinder/paizo/player_companion/monster_hunters_handbook", "mhh_abilities_class.lst"),
     ("animal_archive", "pathfinder/paizo/player_companion/animal_archive", "anar_abilities_class.lst"),
     ("martial_arts_handbook", "pathfinder/paizo/player_companion/martial_arts_handbook", "mah_abilities_class.lst"),
+    ("advanced_class_origins", "pathfinder/paizo/player_companion/advanced_class_origins", "aco_abilities_class.lst"),
 ];
 
 /// Substring every `class_feature` book's own `*abilities_class*.lst`
@@ -1783,8 +1784,8 @@ mod tests {
     fn book_primary_files_covers_the_23_in_scope_books() {
         // 23 + melee_tactics_toolbox, a Player Companion book added through the one book table, and
         // technology_guide, a Campaign Setting book added the same way, and monster_hunters_handbook,
-        // a Player Companion book, and animal_archive and martial_arts_handbook, two more.
-        assert_eq!(BOOK_PRIMARY_FILES.len(), 28);
+        // a Player Companion book, and animal_archive and martial_arts_handbook, two more, and advanced_class_origins.
+        assert_eq!(BOOK_PRIMARY_FILES.len(), 29);
         // `ultimate_psionics` is back in scope this cycle -- the
         // `book_dir_of` 5-segment-path finding that excluded it went stale
         // once `book_dir_of` gained a 4-segment `dreamscarred_press`

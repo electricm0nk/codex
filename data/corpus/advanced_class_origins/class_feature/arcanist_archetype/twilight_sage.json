@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Arcanist Archetype ~ Twilight Sage",
+    "name": "Twilight Sage",
+    "class": "Arcanist Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcanist Archetype ~ Twilight Sage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.ArcanistArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Arcanist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Arcanist Archetype ~ Twilight Sage],[!PREFACT:1,ABILITIES,Arcanist_Archetype_ConsumeSpells=True,Arcanist_Archetype_ArcanistExploit1=True,Arcanist_Archetype_ArcanistExploit11=True,Arcanist_Archetype_MagicalSupremacy=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Twilight Sage ~ Consume Life|PRECLASS:1,Arcanist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Twilight Sage ~ Necromantic Focus|PRECLASS:1,Arcanist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Twilight Sage ~ Twilight Barrier|PRECLASS:1,Arcanist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Twilight Sage ~ Twilight Transfer|PRECLASS:1,Arcanist=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Twilight Sage ~ Death's Release|PRECLASS:1,Arcanist=20"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_Archetype_ConsumeSpells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_Archetype_ArcanistExploit1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_Archetype_ArcanistExploit11|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_Archetype_MagicalSupremacy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_CF_ConsumeSpells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_CF_ArcanistExploit1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_CF_ArcanistExploit11|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_CF_MagicalSupremacy|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 10,
+    "record_key": "Arcanist Archetype ~ Twilight Sage"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

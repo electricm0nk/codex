@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:50:55Z",
+  "data": {
+    "key": "Totem Beast",
+    "category": "General",
+    "name": "Totem Beast",
+    "description": "[redacted PI]",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_feats.lst",
+    "sha256": "05639be80fa7583c9c8554b29eaddffae9714f2c0bb23ae23b53303fbffb4751",
+    "line": 18,
+    "record_key": "Totem Beast"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

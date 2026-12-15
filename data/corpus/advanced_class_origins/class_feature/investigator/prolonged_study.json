@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Investigator ~ Prolonged Study",
+    "name": "Prolonged Study*",
+    "class": "Investigator",
+    "description": "The investigator can study his opponents for long periods of time. The effects of his studied combat ability last for %1 rounds or until he deals damage with a studied strike, whichever comes first.|max(2,INT*2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Investigator ~ Prolonged Study"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.InvestigatorTalent"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "InvestigatorTalentLVL,13"
+      },
+      {
+        "key": "DESC",
+        "value": "The investigator can study his opponents for long periods of time. The effects of his studied combat ability last for %1 rounds or until he deals damage with a studied strike, whichever comes first.|max(2,INT*2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 269,
+    "record_key": "Investigator ~ Prolonged Study"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

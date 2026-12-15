@@ -1,0 +1,92 @@
+[
+  {
+    "key": "Shackles Corsair ~ Deeds",
+    "class": "Swashbuckler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 374
+    }
+  },
+  {
+    "key": "Shackles Corsair ~ Swagger",
+    "class": "Swashbuckler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 374
+    }
+  },
+  {
+    "key": "Whirling Dervish ~ Dawnflower's Mercy",
+    "class": "Swashbuckler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 386
+    }
+  },
+  {
+    "key": "Whirling Dervish ~ Deeds",
+    "class": "Swashbuckler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 386
+    }
+  },
+  {
+    "key": "Whirling Dervish ~ Dervish Dance",
+    "class": "Swashbuckler",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 386
+    }
+  },
+  {
+    "key": "Whirling Dervish ~ Dervish Finesse",
+    "class": "Swashbuckler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 386
+    }
+  }
+]

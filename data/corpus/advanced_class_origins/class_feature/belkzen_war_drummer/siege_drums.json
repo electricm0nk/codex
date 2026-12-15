@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Belkzen War Drummer ~ Siege Drums",
+    "name": "Siege Drums",
+    "class": "Skald",
+    "description": "A war drummer gains access to the following raging song; Siege Drums - The Belkzen war drummer can shatter massive walls, doors, and other inanimate obstacles using his war drums. This ability works as the shatter spell, except the drummer can increase the amount of damage and size of the object damaged by playing for longer periods. The siege drummer can affect objects weighing up to %1 pounds, plus an additional %2 pounds for each additional round he plays. The damage dealt increases by 2d6 per round (to a maximum of 20d6 after 10 rounds). The damage is dealt only after the drummer ceases playing.|SkaldLVL*10|SkaldLVL*5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Belkzen War Drummer ~ Siege Drums"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.BelkzenWarDrummerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A war drummer gains access to the following raging song; Siege Drums - The Belkzen war drummer can shatter massive walls, doors, and other inanimate obstacles using his war drums. This ability works as the shatter spell, except the drummer can increase the amount of damage and size of the object damaged by playing for longer periods. The siege drummer can affect objects weighing up to %1 pounds, plus an additional %2 pounds for each additional round he plays. The damage dealt increases by 2d6 per round (to a maximum of 20d6 after 10 rounds). The damage is dealt only after the drummer ceases playing.|SkaldLVL*10|SkaldLVL*5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 326,
+    "record_key": "Belkzen War Drummer ~ Siege Drums"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

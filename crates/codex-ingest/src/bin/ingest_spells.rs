@@ -424,6 +424,15 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
+    BookInput {
+        id: "advanced_class_origins",
+        display_name: "Advanced Class Origins",
+        lst_rel: "pathfinder/paizo/player_companion/advanced_class_origins/aco_spells.lst",
+        table_id: "advanced_class_origins/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
 ]);
 
 /// Referenced so `cargo build`/`clippy` see these modules as used -- their
@@ -1212,6 +1221,7 @@ mod tests {
                 "technology_guide",
                 "monster_hunters_handbook",
                 "animal_archive",
+                "advanced_class_origins",
             ]
         );
     }

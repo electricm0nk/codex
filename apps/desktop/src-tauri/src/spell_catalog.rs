@@ -75,7 +75,7 @@ use codex::rules_core::derived_evaluator_fixture_check::{
     spell_book_corpus_dir_for_short_code, CasterLevelLinearFormula, SpellRangeFormula,
 };
 use codex::rules_core::rules_catalog::{
-    acg, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
+    acg, advanced_class_origins, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
     book_of_the_damned_volume_1, book_of_the_damned_volume_2, crb, horror_adventures,
     inner_sea_faiths, inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races,
     inner_sea_temples, inner_sea_world_guide, melee_tactics_toolbox, monster_codex, mythic_adventures,
@@ -116,6 +116,8 @@ const BOOK_TG: &str = "TG";
 const BOOK_MHH: &str = "MHH";
 /// Animal Archive, a Player Companion book added through the one book table.
 const BOOK_ANAR: &str = "ANAR";
+/// Advanced Class Origins, a Player Companion book added through the one book table.
+const BOOK_ACO: &str = "ACO";
 /// SD-32 Gate 0 book-onboarding precondition (`gate-0-book-onboarding-
 /// precondition`, AT-32-G0-003): Inner Sea Magic, the fourteenth book --
 /// this book's first record family of any kind.
@@ -318,6 +320,7 @@ fn corpus_book_dir(short_code: &str) -> &'static str {
         "TG" => "technology_guide",
         "MHH" => "monster_hunters_handbook",
         "ANAR" => "animal_archive",
+        "ACO" => "advanced_class_origins",
         "ISF" => "inner_sea_faiths",
         "ISM" => "inner_sea_magic",
         "ISTEM" => "inner_sea_temples",
@@ -640,6 +643,21 @@ fn map_anar_entry(entry: &animal_archive::spell_list::SpellListEntry) -> SpellCa
         duration: duration_for(BOOK_ANAR, entry.key),
         range: range_for(BOOK_ANAR, entry.key),
         components: components_for(BOOK_ANAR, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// advanced_class_origins's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_aco_entry(entry: &advanced_class_origins::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_ACO.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_ACO, entry.key),
+        duration: duration_for(BOOK_ACO, entry.key),
+        range: range_for(BOOK_ACO, entry.key),
+        components: components_for(BOOK_ACO, entry.key),
         domains: Vec::new(),
     }
 }
@@ -1229,6 +1247,7 @@ mod tests {
             .chain(technology_guide::spell_list::SPELL_LIST.iter().map(map_tg_entry))
             .chain(monster_hunters_handbook::spell_list::SPELL_LIST.iter().map(map_mhh_entry))
             .chain(animal_archive::spell_list::SPELL_LIST.iter().map(map_anar_entry))
+            .chain(advanced_class_origins::spell_list::SPELL_LIST.iter().map(map_aco_entry))
             // `inner_sea_races`'s own table restates "Elemental Mastery" 5
             // times and `bestiary_4`'s own table restates two keys twice
             // each (confirmed real: `grep -oP 'key: "\K[^"]+'` on each
@@ -1370,7 +1389,7 @@ mod tests {
                     BOOK_ISG, BOOK_UW, BOOK_AG, BOOK_ISF, BOOK_ISM, BOOK_ISTEM, BOOK_HA, BOOK_B1,
                     BOOK_B4, BOOK_BOTD1, BOOK_BOTD2, BOOK_ISI, BOOK_ISR, BOOK_ISWG, BOOK_MC,
                     BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP, BOOK_AA2, BOOK_MTT, BOOK_TG,
-                    BOOK_MHH, BOOK_ANAR,
+                    BOOK_MHH, BOOK_ANAR, BOOK_ACO,
                 ]
                 .contains(&entry.book.as_str())
             );

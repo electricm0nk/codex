@@ -1,13 +1,13 @@
 {
-  "records": 51608,
-  "converted": 51608,
+  "records": 51927,
+  "converted": 51927,
   "refused": 0,
-  "rules_written": 81036,
-  "var_tables": 6390,
+  "rules_written": 81390,
+  "var_tables": 6459,
   "by_kind": {
     "ability": {
-      "records": 4434,
-      "converted": 4434,
+      "records": 4435,
+      "converted": 4435,
       "refused": 0
     },
     "class": {
@@ -16,8 +16,8 @@
       "refused": 0
     },
     "class_feature": {
-      "records": 18514,
-      "converted": 18514,
+      "records": 18742,
+      "converted": 18742,
       "refused": 0
     },
     "companion": {
@@ -36,23 +36,23 @@
       "refused": 0
     },
     "equipment": {
-      "records": 7270,
-      "converted": 7270,
+      "records": 7307,
+      "converted": 7307,
       "refused": 0
     },
     "equipment_modifier": {
-      "records": 1718,
-      "converted": 1718,
+      "records": 1724,
+      "converted": 1724,
       "refused": 0
     },
     "feat": {
-      "records": 2951,
-      "converted": 2951,
+      "records": 2966,
+      "converted": 2966,
       "refused": 0
     },
     "language": {
-      "records": 136,
-      "converted": 136,
+      "records": 137,
+      "converted": 137,
       "refused": 0
     },
     "monster": {
@@ -86,23 +86,23 @@
       "refused": 0
     },
     "spell": {
-      "records": 2897,
-      "converted": 2897,
+      "records": 2907,
+      "converted": 2907,
       "refused": 0
     },
     "template": {
-      "records": 2277,
-      "converted": 2277,
+      "records": 2278,
+      "converted": 2278,
       "refused": 0
     },
     "trait": {
-      "records": 510,
-      "converted": 510,
+      "records": 530,
+      "converted": 530,
       "refused": 0
     }
   },
   "refused_by_token_type": {},
-  "degraded_records": 350,
+  "degraded_records": 369,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -121,8 +121,8 @@
     "FORMULA\u003aMOVE[WALK]": 2,
     "FORMULA\u003aidentifier DEFINEd nowhere (ARMORACCHECK inside a function or under * /)": 2,
     "FORMULA\u003aidentifier DEFINEd nowhere (BeastmophLVL inside a function or under * /)": 1,
-    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlinePowers inside a function or under * /)": 12,
-    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlineSpells inside a function or under * /)": 11,
+    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlinePowers inside a function or under * /)": 14,
+    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlineSpells inside a function or under * /)": 13,
     "FORMULA\u003aidentifier DEFINEd nowhere (Cavalier inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (CharmLVL inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (ClecricLVL inside a function or under * /)": 1,
@@ -140,7 +140,7 @@
     "FORMULA\u003aidentifier DEFINEd nowhere (SightedSeekeerPLStatScore inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (SneakAttack inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (Sorcerer inside a function or under * /)": 1,
-    "FORMULA\u003amalformed (parser refusals)": 92,
+    "FORMULA\u003amalformed (parser refusals)": 95,
     "FORMULA\u003amalformed (parser refusals) (empty)": 2,
     "FORMULA\u003avar(<export token>) (ACCHECK\u003a equipment/encumbrance state)": 8,
     "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 2,
@@ -153,7 +153,7 @@
     "FORMULA\u003avar(HD)": 1,
     "FORMULA\u003avar(HP)": 1,
     "FORMULA\u003avar(MOVE)": 2,
-    "FORMULA\u003avar(SKILL.<name>.MISC)": 20,
+    "FORMULA\u003avar(SKILL.<name>.MISC)": 21,
     "FORMULA\u003avar(SKILLRANK)": 1,
     "FORMULA\u003avar(SPELLFAILURE)": 5,
     "FORMULA\u003avar(STAT)": 8,
@@ -162,7 +162,8 @@
     "NATURALATTACKS (die shape)": 7,
     "SIZE (formula)": 1,
     "SPELLS (PI-redacted token)": 78,
-    "unmapped\u003aPRELEGSGTEQ": 1
+    "unmapped\u003aPRELEGSGTEQ": 1,
+    "unmapped\u003aPREREGION": 13
   },
   "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6",
   "converter_version": "sheet_rule_convert/0.16.0"

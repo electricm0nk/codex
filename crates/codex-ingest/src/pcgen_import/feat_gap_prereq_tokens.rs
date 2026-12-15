@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 769 row(s) across 25 book(s).
+         /// 783 row(s) across 26 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -810,4 +810,19 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::MartialArtsHandbook, 64, "Elemental Ki", &["PREABILITY:2,CATEGORY=Special Ability,TYPE.Ki Pool,Kineticist ~ Burn,Wild Talent ~ Kinetic Fist", "PREABILITY:1,CATEGORY=Special Ability,TYPE.Flurry of Blows,Brawler ~ Brawler's Flurry", "PREVARGTEQ:KineticistLVL,4"]),
     (RuleSetId::MartialArtsHandbook, 65, "Enduring Might", &["PREABILITY:1,CATEGORY=Special Ability,Kineticist ~ Gather Power", "PREABILITY:1,CATEGORY=FEAT,Gather Might", "PREVARGTEQ:KineticistLVL,8"]),
     (RuleSetId::MartialArtsHandbook, 66, "Gather Might", &["PREABILITY:1,CATEGORY=Special Ability,Kineticist ~ Gather Power", "PREVARGTEQ:KineticistLVL,8"]),
+    // advanced_class_origins — 14 of 14 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::AdvancedClassOrigins, 0, "Ambush Sense", &["PREABILITY:1,CATEGORY=Special Ability,Trap Sense", "PRESTAT:1,INT=13", "PRETEXT:Int 13, trap sense class feature."]),
+    (RuleSetId::AdvancedClassOrigins, 1, "Amplified Hex", &["PREABILITY:1,CATEGORY=Special Ability,Witch ~ Hex,Shaman ~ Hex", "PRETEXT:Hex class feature."]),
+    (RuleSetId::AdvancedClassOrigins, 2, "Eldritch Aid", &["PRECLASS:1,SPELLCASTER=1", "PRETEXT:Caster level 1st."]),
+    (RuleSetId::AdvancedClassOrigins, 3, "Expanded Spell Kenning", &["PREABILITY:1,CATEGORY=Special Ability,Skald ~ Spell Kenning", "PRETEXT:Spell kenning class feature."]),
+    (RuleSetId::AdvancedClassOrigins, 4, "Expanded Studies", &["PRECLASS:1,Hunter=16,Warpriest=16", "PRESTAT:1,WIS=17", "PRETEXT:Wis 17, hunter or warpriest level 16th."]),
+    (RuleSetId::AdvancedClassOrigins, 5, "Fencing Grace", &["PREABILITY:1,CATEGORY=FEAT,Weapon Focus (Rapier)", "PREVAREQ:HasWeaponFinesseFeat,1", "PRESTAT:1,DEX=13", "PRETEXT:Dex 13, Weapon Finesse, Weapon Focus (rapier)."]),
+    (RuleSetId::AdvancedClassOrigins, 6, "Fighting Frenzy", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.Rage", "PRESTAT:1,CHA=13", "PRETEXT:Cha 13, rage class feature."]),
+    (RuleSetId::AdvancedClassOrigins, 7, "Know Weakness", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.Bardic Knowledge", "PRETEXT:Bardic knowledge class feature."]),
+    (RuleSetId::AdvancedClassOrigins, 8, "Mad Magic", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.Bloodrage,Rage Power ~ Perfect Clarity", "PRETEXT:Bloodrage class feature or perfect clarity rage power."]),
+    (RuleSetId::AdvancedClassOrigins, 9, "Onslaught", &["PREABILITY:1,CATEGORY=FEAT,Power Attack", "PREABILITY:1,CATEGORY=Special Ability,Sneak Attack", "PRESTAT:1,STR=13", "PRETEXT:Str 13, Power Attack, base attack bonus +1, sneak attack class feature.", "PRETOTALAB:1"]),
+    (RuleSetId::AdvancedClassOrigins, 10, "Pack Tactics", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.Animal Companion", "PRESTAT:1,INT=13", "PRETEXT:Int 13, animal companion class feature."]),
+    (RuleSetId::AdvancedClassOrigins, 11, "Totem Beast", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.Animal Companion", "PRESTAT:1,WIS=13", "PRETEXT:Wis 13, animal companion class feature."]),
+    (RuleSetId::AdvancedClassOrigins, 12, "Unfair Grip", &["PREABILITY:3,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike,Power Attack", "PRESTAT:2,STR=13,DEX=13", "PRETEXT:Str 13, Dex 13, Improved Grapple, Improved Unarmed Strike, Power Attack, base attack bonus +1.", "PRETOTALAB:1"]),
+    (RuleSetId::AdvancedClassOrigins, 13, "Dervish Dance", &["PREVAREQ:HasWeaponFinesseFeat,1", "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]", "PRESKILL:1,Perform (Dance)=2", "PREWEAPONPROF:1,Scimitar"]),
 ];

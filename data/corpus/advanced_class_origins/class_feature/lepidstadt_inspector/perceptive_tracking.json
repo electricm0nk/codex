@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Lepidstadt Inspector ~ Perceptive Tracking",
+    "name": "Perceptive Tracking",
+    "class": "Investigator",
+    "description": "A Lepidstadt inspector must take the perceptive tracking talent as his investigator talent. He doesn't need to be trained in Perception to do so.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lepidstadt Inspector ~ Perceptive Tracking"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Features.LepidstadtInspectorClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A Lepidstadt inspector must take the perceptive tracking talent as his investigator talent. He doesn't need to be trained in Perception to do so."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Investigator ~ Perceptive Tracking"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 260,
+    "record_key": "Lepidstadt Inspector ~ Perceptive Tracking"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

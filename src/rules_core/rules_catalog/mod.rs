@@ -149,6 +149,7 @@ impl<'a, T: Send + Sync + 'static> IntoIterator for &'a Derived<T> {
 }
 
 pub mod acg;
+pub mod advanced_class_origins;
 pub mod advanced_race_guide;
 pub mod adventurers_armory_2;
 pub mod adventurers_guide;
@@ -529,4 +530,8 @@ pub enum RuleSetId {
     /// Martial Arts Handbook, a Player Companion book added through the one book table. Its feats
     /// come through `feat_gap_tables`; it prints no spells.
     MartialArtsHandbook,
+    /// Advanced Class Origins, a Player Companion book added through the one book table. Its
+    /// feats come through `feat_gap_tables`, its spells through
+    /// `rules_catalog::advanced_class_origins::spell_list`.
+    AdvancedClassOrigins,
 }

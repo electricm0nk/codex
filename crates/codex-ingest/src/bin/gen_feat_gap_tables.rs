@@ -327,6 +327,12 @@ const BOOK_INPUTS: &[BookInput] = &[
         // like Ultimate Intrigue's `support/ui_feats_oa.lst` above: the book ships them.
         files: &["pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst", "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_feats_oa.lst"],
     },
+    // Advanced Class Origins, added the same way.
+    BookInput {
+        rule_set: RuleSetId::AdvancedClassOrigins,
+        slug: "advanced_class_origins",
+        files: &["pathfinder/paizo/player_companion/advanced_class_origins/aco_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

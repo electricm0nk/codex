@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Kyton Bloodrager Bloodline ~ Agony's Embrace",
+    "name": "Agony's Embrace",
+    "class": "Bloodrager",
+    "description": "Whenever you're hit by a critical hit, your morale bonus to Strength from your bloodrage increases by 2 for 1d6 rounds or until your rage ends.|AgonysEmbraceBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kyton Bloodrager Bloodline ~ Agony's Embrace"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Kyton Bloodrager Bloodline ~ Power LVL 12.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Kyton"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Kyton_BloodlineProgressionLVL,12"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Kyton_BloodlinePower12LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AgonysEmbraceBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AgonysEmbraceBonus|2+if(Bloodrager_Kyton_BloodlineLVL>=16,2,0)+if(Bloodrager_Kyton_BloodlineLVL>=20,2,0)"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you're hit by a critical hit, your morale bonus to Strength from your bloodrage increases by 2 for 1d6 rounds or until your rage ends.|AgonysEmbraceBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|KytonBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 105,
+    "record_key": "Kyton Bloodrager Bloodline ~ Agony's Embrace"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

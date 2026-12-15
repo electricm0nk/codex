@@ -1157,6 +1157,7 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("monster_hunters_handbook", "2017-04"),
     ("animal_archive", "2013-03"),
     ("martial_arts_handbook", "2018-11"),
+    ("advanced_class_origins", "2014-10"),
     ("technology_guide", "2014-08"),
     ("monster_codex", "2014-11"),
     ("occult_adventures", "2015-07"),

@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)",
+    "name": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)",
+    "class": null,
+    "description": "These inspectors are tasked with assuming nothing and asking difficult and unpopular questions as necessary to get to the truth behind a problem. Inspectors are well-prepared to deal with mystical threats, but they are also mindful that what some claim are supernatural problems may well be just the result of more mundane threats such as bandits, wild beasts, or public hysteria.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.InvestigatorArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Investigator=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)_Trapfinding=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)_TrapSense=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)_PoisonResistance=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)_PoisonImmunity=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)_Talent3=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)_Talent5=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)_SwiftAlchemy=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "These inspectors are tasked with assuming nothing and asking difficult and unpopular questions as necessary to get to the truth behind a problem. Inspectors are well-prepared to deal with mystical threats, but they are also mindful that what some claim are supernatural problems may well be just the result of more mundane threats such as bandits, wild beasts, or public hysteria."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256) ~ Interrogation|PRECLASS:1,Investigator=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256) ~ Keen Mind|PRECLASS:1,Investigator=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256) ~ Perceptive Tracking|PRECLASS:1,Investigator=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256) ~ Relentless Pursuit|PRECLASS:1,Investigator=5"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_Trapfinding|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_TrapSense|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_PoisonResistance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_PoisonImmunity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_Talent3|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_Talent5|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_SwiftAlchemy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_Trapfinding|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_TrapSense|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_PoisonResistance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_PoisonImmunity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_Talent3|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_Talent5|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_SwiftAlchemy|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 256,
+    "record_key": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_256)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "advanced_class_origins:aco_abilities_class.lst:256"
+  }
+}

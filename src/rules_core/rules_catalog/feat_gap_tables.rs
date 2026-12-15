@@ -38,6 +38,7 @@ pub fn feat_gap_rows_for(rule_set: RuleSetId) -> &'static [FeatCatalogRecord] {
         RuleSetId::MonsterHuntersHandbook => &*MONSTER_HUNTERS_HANDBOOK_FEAT_GAP_ROWS,
         RuleSetId::AnimalArchive => &*ANIMAL_ARCHIVE_FEAT_GAP_ROWS,
         RuleSetId::MartialArtsHandbook => &*MARTIAL_ARTS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::AdvancedClassOrigins => &*ADVANCED_CLASS_ORIGINS_FEAT_GAP_ROWS,
         _ => &[],
     }
 }
@@ -120,3 +121,5 @@ pub static ANIMAL_ARCHIVE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ANIMAL_ARCHIVE_FEAT_GAP_ROWS");
 pub static MARTIAL_ARTS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/MARTIAL_ARTS_HANDBOOK_FEAT_GAP_ROWS");
+pub static ADVANCED_CLASS_ORIGINS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ADVANCED_CLASS_ORIGINS_FEAT_GAP_ROWS");

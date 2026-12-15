@@ -62,7 +62,7 @@ use codex::rules_core::pi_screening::{
 };
 use codex::rules_core::shape_b_v1::{License, PI_MARKER_REDACTED, REDACTED_PI_MARKER};
 use codex::rules_core::rules_catalog::{
-    adventurers_armory_2, adventurers_guide, bestiary, bestiary_4, bestiary_6,
+    advanced_class_origins, adventurers_armory_2, adventurers_guide, bestiary, bestiary_4, bestiary_6,
     book_of_the_damned_volume_1, book_of_the_damned_volume_2, horror_adventures, inner_sea_faiths,
     inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races, inner_sea_temples,
     inner_sea_world_guide, melee_tactics_toolbox, monster_codex, monster_hunters_handbook, animal_archive, technology_guide, mythic_adventures, occult_adventures, ultimate_combat, ultimate_equipment,
@@ -634,6 +634,21 @@ fn book_specs() -> Vec<BookSpec> {
             dir: "pathfinder/paizo/player_companion/animal_archive",
             spell_file: "anar_spells.lst",
             entries: animal_archive::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "advanced_class_origins",
+            dir: "pathfinder/paizo/player_companion/advanced_class_origins",
+            spell_file: "aco_spells.lst",
+            entries: advanced_class_origins::spell_list::SPELL_LIST
                 .iter()
                 .map(|e| NormalizedEntry {
                     key: e.key,

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:50:59Z",
+  "data": {
+    "key": "Defensive Grace",
+    "school": "Transmutation",
+    "level": 5,
+    "description": "Each round you can roll an inspiration die without expending a use of inspiration and gain the result as a dodge bonus to AC for that round. You are immune to precision damage (including the extra damage from the precise strike deed, sneak attack, studied combat, and studied strike). If a critical hit is confirmed against you, you can dismiss this spell as an immediate action to negate the critical and make the attack instead deal normal damage."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_spells.lst",
+    "sha256": "86617d505019b007e8cb35b6111cc23e670da4d5e4be279c72114894c727c748",
+    "line": 11,
+    "record_key": "Defensive Grace"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

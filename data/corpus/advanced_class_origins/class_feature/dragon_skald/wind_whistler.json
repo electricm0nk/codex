@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Dragon Skald ~ Wind Whistler",
+    "name": "Wind Whistler",
+    "class": "Skald",
+    "description": "A dragon skald adds alter winds, fog cloud, and obscuring mist to his class spell list, at the same levels the wizard gains them. He still must add these spells to his spells known as normal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Skald ~ Wind Whistler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.DragonSkaldClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonSkaldSkillBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A dragon skald adds alter winds, fog cloud, and obscuring mist to his class spell list, at the same levels the wizard gains them. He still must add these spells to his spells known as normal."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bard=1|Alter Winds,Obscuring Mist"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bard=2|Fog Cloud"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 334,
+    "record_key": "Dragon Skald ~ Wind Whistler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}
