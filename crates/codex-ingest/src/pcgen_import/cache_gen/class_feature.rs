@@ -1783,8 +1783,8 @@ mod tests {
     fn book_primary_files_covers_the_23_in_scope_books() {
         // 23 + melee_tactics_toolbox, a Player Companion book added through the one book table, and
         // technology_guide, a Campaign Setting book added the same way, and monster_hunters_handbook,
-        // a Player Companion book, and animal_archive, another.
-        assert_eq!(BOOK_PRIMARY_FILES.len(), 27);
+        // a Player Companion book, and animal_archive and martial_arts_handbook, two more.
+        assert_eq!(BOOK_PRIMARY_FILES.len(), 28);
         // `ultimate_psionics` is back in scope this cycle -- the
         // `book_dir_of` 5-segment-path finding that excluded it went stale
         // once `book_dir_of` gained a 4-segment `dreamscarred_press`

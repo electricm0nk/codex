@@ -234,11 +234,14 @@ fn the_pre_kind_census_is_the_real_one() {
         // gives PRERACE 11 = 9 + 2 negated).
         ("!PREABILITY", 38),
         ("!PREALIGN", 6),
+        // martial_arts_handbook's 67 feats add PREABILITY +77, PRECLASS +6, PREMULT +22, PREPCLEVEL +1,
+        // PREPROFWITHSHIELD +1, PRERACE +3, PRESKILL +8, PRETEXT +35, PRETOTALAB +34 and PREVARGTEQ +49
+        // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT).
         ("!PRERACE", 2),
-        ("PREABILITY", 1734),
+        ("PREABILITY", 1811),
         ("PREALIGN", 28),
         ("PRECHECKBASE", 2),
-        ("PRECLASS", 144),
+        ("PRECLASS", 150),
         ("PREDEITY", 81),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
@@ -250,16 +253,16 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRELEVEL", 40),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 462),
-        ("PREPCLEVEL", 14),
+        ("PREMULT", 484),
+        ("PREPCLEVEL", 15),
         ("PREPROFWITHARMOR", 7),
-        ("PREPROFWITHSHIELD", 9),
-        ("PRERACE", 50),
+        ("PREPROFWITHSHIELD", 10),
+        ("PRERACE", 53),
         ("PRERULE", 4),
         ("PRESIZEEQ", 2),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 380),
+        ("PRESKILL", 388),
         ("PRESPELL", 39),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
@@ -268,11 +271,11 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESPELLTYPE", 18),
         ("PRESTAT", 268),
         ("PRETEMPLATE", 34),
-        ("PRETEXT", 323),
-        ("PRETOTALAB", 411),
+        ("PRETEXT", 358),
+        ("PRETOTALAB", 445),
         ("PREVAREQ", 12),
         ("PREVARGT", 14),
-        ("PREVARGTEQ", 1105),
+        ("PREVARGTEQ", 1154),
         ("PREVARLT", 4),
         ("PREVARLTEQ", 2),
         ("PREVISION", 2),
@@ -319,13 +322,15 @@ fn the_pre_kind_census_is_the_real_one() {
     // them modelled (all but PRESPELL's +1 and PRETEXT's +1).
     // 5518 -> 5555 (modelled 4900 -> 4924): animal_archive's feats, +37 clauses, 24 of them modelled
     // (all but PRELEGSGTEQ's +1 and PRETEXT's +12).
-    assert_eq!(total, 5555);
+    // 5555 -> 5791 (modelled 4924 -> 5125): martial_arts_handbook's feats, +236 clauses, 201 of them
+    // modelled (all but PRETEXT's +35).
+    assert_eq!(total, 5791);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 4924);
+    assert_eq!(modelled, 5125);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
@@ -368,7 +373,8 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 9 of technology_guide's 10 (all but Technologist; `feat_gap_prereq_tokens.rs`).
     // + 37 of monster_hunters_handbook's 37 (`feat_gap_prereq_tokens.rs`: every row carries one).
     // + 13 of animal_archive's 13 (`feat_gap_prereq_tokens.rs`: every row carries one).
-    assert_eq!(with_any, 2132, "of 2337");
+    // + 66 of martial_arts_handbook's 67 (Merciful Takedown carries none).
+    assert_eq!(with_any, 2198, "of 2404");
 }
 
 // ---------------------------------------------------------------------------
@@ -577,7 +583,7 @@ fn every_ineligible_feat_states_a_reason_for_every_build() {
         let level = input.chosen.class_levels[0].level;
         let facts = prereq_facts(input);
         let reports = evaluate_every_catalog_feat(&facts);
-        assert_eq!(reports.len(), 2337); // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337.
+        assert_eq!(reports.len(), 2404); // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
         for report in &reports {
             if report.is_eligible {
                 assert_eq!(report.unavailable_reason(), None);

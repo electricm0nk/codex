@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 9335,
+  "catalog_rows": 9350,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -18228,19 +18228,33 @@
       "list": "(no list)",
       "name": "COMBAT_TRAINED",
       "reason": "equipmods"
+    },
+    {
+      "book": "MAH",
+      "key": "Special Quality ~ Seax Strength",
+      "list": "(no list)",
+      "name": "Seax Strength",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MAH",
+      "key": "Special Quality ~ Split-blade Dexterity",
+      "list": "(no list)",
+      "name": "Split-blade Dexterity",
+      "reason": "equipmods"
     }
   ],
   "lists": [
     {
-      "dropped": 2077,
+      "dropped": 2079,
       "dropped_by_reason": {
         "duplicate_key": 347,
-        "equipmods": 1730
+        "equipmods": 1732
       },
       "list": "(no list)",
       "shown": 0,
       "shown_with_no_type_tags": 0,
-      "source": 2077
+      "source": 2079
     },
     {
       "dropped": 29,
@@ -18261,9 +18275,9 @@
         "forget_directive": 2
       },
       "list": "Gear",
-      "shown": 2207,
-      "shown_with_no_type_tags": 208,
-      "source": 2417
+      "shown": 2214,
+      "shown_with_no_type_tags": 209,
+      "source": 2424
     },
     {
       "dropped": 84,
@@ -18272,9 +18286,9 @@
         "duplicate_key": 65
       },
       "list": "Magic",
-      "shown": 3829,
+      "shown": 3831,
       "shown_with_no_type_tags": 0,
-      "source": 3913
+      "source": 3915
     },
     {
       "dropped": 7,
@@ -18294,9 +18308,9 @@
         "template": 45
       },
       "list": "Weapons",
-      "shown": 585,
+      "shown": 589,
       "shown_with_no_type_tags": 0,
-      "source": 782
+      "source": 786
     }
   ],
   "not_drop_reasons": {

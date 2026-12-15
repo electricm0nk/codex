@@ -324,8 +324,8 @@ fn cross_book_feat_key_repeats_are_exactly_the_known_set() {
 fn the_aggregate_catalog_spans_every_ingested_book() {
     let books = all_feat_tables();
     // 23 + the three Player Companion books (AdventurersArmory2, MeleeTacticsToolbox, AdventurersArmory)
-    // + TechnologyGuide + MonsterHuntersHandbook + AnimalArchive.
-    assert_eq!(books.len(), 29);
+    // + TechnologyGuide + MonsterHuntersHandbook + AnimalArchive + MartialArtsHandbook.
+    assert_eq!(books.len(), 30);
 
     let entries_for = |rule_set: RuleSetId| {
         books
@@ -395,9 +395,10 @@ fn the_aggregate_catalog_spans_every_ingested_book() {
     assert_eq!(entries_for(RuleSetId::TechnologyGuide), 10); // 0 + 10
     assert_eq!(entries_for(RuleSetId::MonsterHuntersHandbook), 37); // 0 + 37
     assert_eq!(entries_for(RuleSetId::AnimalArchive), 13); // 0 + 13
+    assert_eq!(entries_for(RuleSetId::MartialArtsHandbook), 67); // 0 + 67
 
     let total: usize = books.iter().map(|b| b.entries.len()).sum();
-    assert_eq!(total, 2337, "2337 = 2324 + 13 feat gap rows of animal_archive; 2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 186 CRB + 172 APG + 129 ACG + 235 ARG + 17 PU + 23 UCA + 107 UI + 136 UW + 263 UC + 156 UM + 222 UPsi + 15 Ce + 61 Ha + 50 Isr + 68 Oa + 31 Iswg + 32 MonsterCodex + 199 Mythic + 6 Isi + 1 Botd2 + 9 InnerSeaTaverns + 23 Isc + 86 Isg = 1578 hand-authored + 649 corpus gap rows (83, 242, 199, after excluded 159 VISIBLE:EXPORT twins from the raw 358, Gate 0 book-onboarding precondition's 9, onboarding's (card 11) 109)");
+    assert_eq!(total, 2404, "2404 = 2337 + 67 feat gap rows of martial_arts_handbook; 2337 = 2324 + 13 feat gap rows of animal_archive; 2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 186 CRB + 172 APG + 129 ACG + 235 ARG + 17 PU + 23 UCA + 107 UI + 136 UW + 263 UC + 156 UM + 222 UPsi + 15 Ce + 61 Ha + 50 Isr + 68 Oa + 31 Iswg + 32 MonsterCodex + 199 Mythic + 6 Isi + 1 Botd2 + 9 InnerSeaTaverns + 23 Isc + 86 Isg = 1578 hand-authored + 649 corpus gap rows (83, 242, 199, after excluded 159 VISIBLE:EXPORT twins from the raw 358, Gate 0 book-onboarding precondition's 9, onboarding's (card 11) 109)");
 }
 
 #[test]

@@ -164,6 +164,8 @@ const EXPECTED_PER_BOOK: &[(&str, usize)] = &[
     ("MHH", 140),
     // Animal Archive: 133 equipment + 2 equipment_modifier rows (`gen_equipment_gap_tables` stdout: 135).
     ("ANAR", 135),
+    // Martial Arts Handbook: 13 equipment + 2 equipment_modifier rows (`gen_equipment_gap_tables` stdout: 15).
+    ("MAH", 15),
 ];
 
 #[test]

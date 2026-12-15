@@ -204,7 +204,8 @@ mod tests {
         // + 10 gap rows of technology_guide: 2277 -> 2287.
         // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324.
         // + 13 gap rows of animal_archive: 2324 -> 2337.
-        assert_eq!(checked, 2337, "the whole ingested feat catalog must be checked");
+        // + 67 gap rows of martial_arts_handbook: 2337 -> 2404.
+        assert_eq!(checked, 2404, "the whole ingested feat catalog must be checked");
     }
 
     /// A longer feat whose name merely begins with a grounded key must not

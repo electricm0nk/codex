@@ -485,7 +485,9 @@ mod tests {
             // stopped reading a `.MOD` row twice that the record already holds: 196 duplicate
             // situational rules (spell and mutagen bonuses) left the package.
             ("Will", 64),
-            ("Ac", 163),
+            // + 1 with martial_arts_handbook (Brawling Blademaster ~ Nimble, a situational AC bonus:
+            // `data/sheet_rules/martial_arts_handbook/class_feature/brawling_blademaster_nimble.json`).
+            ("Ac", 164),
             // 9 more aspect entries, all on `print: false` rules (the racial-traits rows of creature
             // races now convert, without a printed line).
             // + 1 with adventurers_armory (its Heirloom Weapon trait).

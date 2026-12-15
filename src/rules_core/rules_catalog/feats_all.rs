@@ -561,7 +561,7 @@ mod tests {
     #[test]
     fn spans_every_ingested_book_with_their_real_counts() {
         let books = hand_authored_feat_tables();
-        assert_eq!(books.len(), 29);
+        assert_eq!(books.len(), 30);
         assert_eq!(books[0].rule_set, RuleSetId::Crb);
         assert_eq!(books[0].entries.len(), 185);
         assert_eq!(books[1].rule_set, RuleSetId::Apg);
@@ -642,12 +642,14 @@ mod tests {
         assert_eq!(books[27].entries.len(), 0);
         assert_eq!(books[28].rule_set, RuleSetId::AnimalArchive);
         assert_eq!(books[28].entries.len(), 0);
+        assert_eq!(books[29].rule_set, RuleSetId::MartialArtsHandbook);
+        assert_eq!(books[29].entries.len(), 0);
 
         let total: usize = books.iter().map(|book| book.entries.len()).sum();
         assert_eq!(
             total,
             1578,
-            "185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns + 0 Isc + 0 Isg + 0 AdventurersArmory2 + 0 MeleeTacticsToolbox + 0 AdventurersArmory + 0 TechnologyGuide + 0 MonsterHuntersHandbook + 0 AnimalArchive"
+            "185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns + 0 Isc + 0 Isg + 0 AdventurersArmory2 + 0 MeleeTacticsToolbox + 0 AdventurersArmory + 0 TechnologyGuide + 0 MonsterHuntersHandbook + 0 AnimalArchive + 0 MartialArtsHandbook"
         );
     }
 
@@ -671,8 +673,8 @@ mod tests {
         }
         let total: usize = joined.iter().map(|book| book.entries.len()).sum();
         assert_eq!(
-            total, 2337,
-            "2337 = 2324 + 13 feat gap rows of animal_archive; 2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored + 649 corpus gap rows: the original 325 \
+            total, 2404,
+            "2404 = 2337 + 67 feat gap rows of martial_arts_handbook; 2337 = 2324 + 13 feat gap rows of animal_archive; 2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored + 649 corpus gap rows: the original 325 \
  (83: 1 CRB, 15 core_essentials, 48 ARG, 12 UM, 3 UI, \
  2 UC, 1 UPsi, 1 UW; 242: 61 Ha, 50 Isr, 68 Oa, 31 Iswg, \
              32 MonsterCodex) + 199 more from Mythic Adventures' first-ever compiled \

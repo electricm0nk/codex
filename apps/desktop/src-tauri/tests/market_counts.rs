@@ -140,11 +140,12 @@ fn market_counts() {
     println!("Magic {} Gear {} Weapons {} Armor {} Shields {}", shown["Magic"], shown["Gear"], shown["Weapons"], shown["Armor"], shown["Shields"]);
     // monster_hunters_handbook's 140 items: Magic +84, Gear +56 (3733, 2030 before; this test's own print).
     // animal_archive's 133 items: Magic +12, Gear +121 (3817, 2086 before; this test's own print).
-    assert_eq!(shown["Magic"], 3829);
+    // martial_arts_handbook's 13 items: Magic +2, Gear +7, Weapons +4 (3829, 2207, 585 before; this test's own print).
+    assert_eq!(shown["Magic"], 3831);
     // adventurers_armory's equipment: Gear +90, Weapons +24, Armor +2 (1740, 529, 68 before).
     // technology_guide's 238 items: Gear +200, Weapons +32, Armor +5, Shields +1 (1830, 553, 70, 34 before).
-    assert_eq!(shown["Gear"], 2207);
-    assert_eq!(shown["Weapons"], 585);
+    assert_eq!(shown["Gear"], 2214);
+    assert_eq!(shown["Weapons"], 589);
     assert_eq!(shown["Armor"], 75);
     assert_eq!(shown["Shields"], 35);
 

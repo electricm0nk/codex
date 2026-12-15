@@ -583,6 +583,10 @@
 {"category":"General","key":"X-Laser","list":"Weapons","types":["Heavy Weaponry","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Fire"]}
 {"category":"General","key":"Zero Pistol","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","Cold"]}
 {"category":"General","key":"Zero Rifle","list":"Weapons","types":["Firearm","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Cold"]}
+{"category":"General","key":"Broken-Back Seax","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","Piercing","Slashing","Sword","BladeLight","Weapon Group Blades Light"]}
+{"category":"General","key":"Double Spear","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","TwoHanded","Double","Piercing","Spear","Weapon Group Spears","Weapon Group Double"]}
+{"category":"General","key":"Split-Blade Sword","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","OneHanded","Slashing","Sword","BladeHeavy","Weapon Group Blades Heavy"]}
+{"category":"General","key":"Traveling Kettle","list":"Weapons","types":["Weapon","Resizable","Melee","Simple","Light","Finesseable","Bludgeoning","Weapon Group Monk"]}
 {"category":"ArmsArmor","key":"Padded Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Leather Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Studded Leather (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit"]}
@@ -2900,6 +2904,13 @@
 {"category":"General","key":"Vulture","list":"Gear","types":["Animal","Other Animal"]}
 {"category":"General","key":"Wolf","list":"Gear","types":["Animal","Other Animal"]}
 {"category":"General","key":"Wolverine","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Belled Catsuit","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Billy Ten-Bells","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Halteres","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Meels","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Quintain","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Handwraps","list":"Gear","types":["Glove"]}
+{"category":"General","key":"Wandering Punishment","list":"Gear","types":[]}
 {"category":"ArmsArmor","key":"Mattock of the Titans","list":"Magic","types":["Magic","Wondrous","Tool","Weapon","Melee","Martial","OneHanded","Bludgeoning","Hammer","Metal","Adamantine","Masterwork"]}
 {"category":"ArmsArmor","key":"Axe of the Dwarvish Lords","list":"Magic","types":["Artifact","Major"]}
 {"category":"General","key":"Potion","list":"Magic","types":["Potion","Consumable","Combat Gear"]}
@@ -6729,3 +6740,5 @@
 {"category":"General","key":"Instant Muzzle","list":"Magic","types":["Magic","Slotless"]}
 {"category":"General","key":"Rod of Animal Training","list":"Magic","types":["Magic","Slotless"]}
 {"category":"General","key":"Tamer's Whip","list":"Magic","types":["Magic","Slotless"]}
+{"category":"General","key":"Infested Bandages","list":"Magic","types":["Magic","Glove"]}
+{"category":"General","key":"Secure Sheath","list":"Magic","types":["Magic","Wondrous","LeastMinor"]}
