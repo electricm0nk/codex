@@ -2,6 +2,7 @@
 """The test picker: which tests read the files a batch changed, as commands to copy (AGENTS.md rule 10).
 
   affected_tests.py [--base <ref>] [--json] [files...]    pick the tests; it prints commands, it never runs them
+                                                          (files are relative to the repo root, not the current dir)
   affected_tests.py backtest [--commits N] [--ref <ref>]  how often the picker finds the tests real commits changed
 
 With no files it reads `git diff --name-only <base>...HEAD` (default base origin/develop) plus uncommitted and
@@ -15,12 +16,15 @@ Rules, the smallest set that is honest:
     package, its leaf as a qualifier (`b::`) when no other module of the package has that leaf, and, for a module
     three or more segments deep, its parent's path (`a::b` for `a::b::c`: a test of the parent's facade reaches
     the child through it); a package's src/lib.rs or src/main.rs, which names every module, is picked only when
-    it changes itself
+    it changes itself. A changed src/lib.rs (a library crate root, which may hold the whole crate) runs every Rust
+    test of its package and every test of a dependent package that names the crate (`codex_pack::`); a changed
+    src/main.rs or src/bin/ root runs its whole target
   3 a data file runs the tests and `verify.sh` stages that name its path, its path inside its package, its file name
     or a directory above it
   4 a Python or shell script runs its `test_<name>` file and the tests and stages that name it
   5 a frontend module runs its sibling `*.test.*` and the frontend tests that import it by relative path
-  6 docs (`*.md` outside `data/`, anything under `docs/`) run nothing, unless rule 3's search finds a test naming them
+  6 docs (`*.md` outside `data/`, and the retro event logs under `docs/retro/events/`) run nothing, unless rule 3's
+    search finds a test naming them; any other file under `docs/` (a .json, .tsv or .jsonl code may read) is rule 3
   7 anything else, and any rule 2-5 file no test names, FAILS CLOSED: listed under "no rule" and widened to the
     default tests of its package or workspace. The list is never empty for a file the picker cannot place.
 The slow tier (scripts/slow-tier.tsv) and the `verify.sh` sweep stages are never run per batch; the picked ones are
@@ -33,11 +37,13 @@ How wide the proof is (AGENTS.md rule 7). The picker is a search by name. It doe
   - a data file whose path a test builds from parts (`root.join("data").join(name)`) or reads through a loader,
   - a frontend module imported only through another module (it follows one import, not the chain),
   - a `#[path = ...]` include, a macro that names a module, or a doc test.
+The slow tests it lists are only those of the tests it picked, so a slow test it misses is not listed either.
 Measured recall (`python3 scripts/affected_tests.py backtest --commits 300`, origin/develop at e1d10f1f51, on the
 tree that added this script): of the 1,675 test files that 300 commits changed alongside their source, the picker
-named 1,437 (85.8 %); with the 14.7 % of commits that were FULL counted as run, 95.2 %. Mean 95.8 test files picked
+named 1,451 (86.6 %); with the 14.7 % of commits that were FULL counted as run, 95.8 %. Mean 96.8 test files picked
 per commit; 24.0 % of commits had a file under "no rule". Without the parent-module token of rule 2 it was 970
-(57.9 %). The back-test runs on the current tree, not the parent's (see `backtest`), so a test written later that
+(57.9 %). The figure is a proxy over co-changed tests, which rule 1 runs anyway; a test that reads the changed code
+through another module and was not changed with it is not measured. The back-test runs on the current tree, not the parent's (see `backtest`), so a test written later that
 names the module counts as found.
 """
 import argparse, bisect, json, os, re, subprocess, sys, tomllib
@@ -51,7 +57,8 @@ REPO = Path(__file__).resolve().parents[1]
 DESKTOP = "apps/desktop/src-tauri"
 FRONTEND_APP = "apps/desktop"
 HONESTY = ("note: a search by name; a test that reads the changed code only through another function or module "
-           "is not picked")
+           "is not picked, and its slow tests are not listed; the PR check is the gate (back-test: "
+           "python3 scripts/affected_tests.py backtest --commits 300)")
 
 # Files most tests read. A change to one is FULL: the batch runs the full set once (AGENTS.md rule 10).
 BROAD = {
@@ -70,7 +77,7 @@ BROAD = {
     "apps/desktop/package.json": "frontend dependencies and its `npm test` script",
     "apps/desktop/package-lock.json": "frontend lock file: every frontend test runs against it",
     "apps/desktop/scripts/run-tests.mjs": "the frontend test runner itself",
-    "tests/common/mod.rs": "shared helpers every root test program includes by `#[path]`",
+    "tests/common/mod.rs": "shared helpers most root test programs include by `mod common`",
     "tests/support/paths.rs": "shared path helpers of the root integration tests",
     "crates/codex-ingest/tests/common/mod.rs": "shared helpers of the codex-ingest integration tests",
     "crates/codex-ingest/tests/common/operator_samples.rs": "shared helpers of the codex-ingest integration tests",
@@ -282,8 +289,13 @@ def broad_reason(path):
     return None
 
 
+# Under docs/, only prose and the append-only retro event logs (retro.py's tests use their own temp dir) are docs:
+# any other file there may be a contract code reads (docs/retro/schema.json), so it takes rule 3 and fails closed.
+DOCS_LOGS = "docs/retro/events/"
+
+
 def is_docs(path):
-    return path.startswith("docs/") or (path.endswith(".md") and not path.startswith("data/"))
+    return (path.endswith(".md") and not path.startswith("data/")) or path.startswith(DOCS_LOGS)
 
 
 def bounded(name):
@@ -356,6 +368,18 @@ def match(index, path):
         if place is None:
             return "7 no rule", "a Rust file outside any test target", set(), set(), widen(index, path)
         mod, own = place["module"], place["dir"]
+        if place["kind"] == "lib" and not mod:
+            # a library crate root holds code every module and test of the package reaches; dependents reach it by
+            # the crate's name
+            ident = place["ident"]
+            tests = {path} | {t for t in index.tests if index.tests[t].startswith("rust") and
+                                 index.package_of(t) == own and rust_place(index, t)}
+            tests |= {t for t in index.hits(f"{ident}::", rf"(?<![\w]){ident}::")
+                      if index.package_of(t) in index.dependents(own) - {own}}
+            detail = f"crate root of {place['package']}: every test of the package and of dependents naming it"
+            if not any(t in index.tests for t in tests):
+                return "7 no rule", detail + "; none found", set(), set(), widen(index, path)
+            return "2 rust source", detail, tests, stages_naming(index, {(path, None)}), None
         tests = {path}  # its own target: the module's unit tests, or a crate, bin or test root's whole target
         if mod:
             prefix = path[:-3].removesuffix("/mod") + "/"
@@ -503,7 +527,7 @@ def render(r):
             out.append(f"  {names[g]}:")
             out += [f"    {c}" for c in r["commands"][g]]
     if not any(r["commands"].values()):
-        out.append("  nothing (no changed file is read by a test)")
+        out.append("  nothing (no test or stage names a changed file)")
     if r["slow_left_to_pr_check"]:
         out += ["", f"left to the PR check (slow tier, never per batch; {len(r['slow_left_to_pr_check'])}; names in "
                     "--json):"]
@@ -518,7 +542,9 @@ def render(r):
 
 def changed_files(repo, base):
     git(repo, "rev-parse", "--verify", "--quiet", base + "^{commit}")
-    listed = git(repo, "diff", "--name-only", f"{base}...HEAD") + git(repo, "diff", "--name-only", "HEAD") + \
+    # --no-renames: a rename lists its old path too, the one the tests and stages that just broke still name
+    listed = git(repo, "diff", "--name-only", "--no-renames", f"{base}...HEAD") + \
+        git(repo, "diff", "--name-only", "--no-renames", "HEAD") + \
         git(repo, "ls-files", "--others", "--exclude-standard")
     return sorted(set(filter(None, listed.splitlines())))
 
@@ -554,7 +580,7 @@ def backtest(index, commits=300, ref="origin/develop"):
     It runs on the CURRENT tree (`index`), not the parent's: a test file a commit adds does not exist in its parent,
     so the parent could never pick it; the current tree holds it, as the working tree does when an agent runs the
     picker. A commit's test files gone from the current tree are dropped and counted."""
-    log = git(index.repo, "log", ref, "--no-merges", "--format=@%H %P", "--name-only", "-n", str(commits * 20))
+    log = git(index.repo, "log", ref, "--no-merges", "--no-renames", "--format=@%H %P", "--name-only", "-n", str(commits * 20))
     rows, dropped_files, skipped = [], 0, 0
     for block in log.split("\n@")[0:]:
         lines = [l for l in block.lstrip("@").splitlines() if l.strip()]

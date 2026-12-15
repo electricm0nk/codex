@@ -109,11 +109,13 @@ If those fields are missing, stop. Planning-ready is not execution-ready.
      `python3 scripts/affected_tests.py` derives the list: with no files it reads
      `git diff --name-only origin/develop...HEAD` plus uncommitted and untracked files (`--base <ref>`, or name the
      files), and prints the commands to run now, the slow tests it leaves to the PR check, and the rule that matched
-     each file. It only prints; it runs nothing. It is a search by name: over 300 commits it named 85.8 % of the
+     each file. It only prints; it runs nothing. It is a search by name: over 300 commits it named 86.6 % of the
      test files each commit changed with its source (`python3 scripts/affected_tests.py backtest --commits 300`,
-     origin/develop at e1d10f1f51). A file that most tests read exits 3 with FULL and names the file: run the full
-     set once. A file no rule places fails closed: it is listed under "no rule" and widened to its package or
-     workspace; for that file, derive the list by hand with the commands above. Earned (operator, 2026-12-14): a batch that changed one module paid
+     origin/develop at e1d10f1f51). That figure is a proxy over co-changed tests, which the picker runs anyway: a
+     test that reads the changed code only through another module is not picked, is not counted in it, and its slow
+     tests are not in the printed slow list. The PR check stays the gate. A file that most tests read exits 3 with
+     FULL and names the file: run the full set once. A file no rule places fails closed: it is listed under "no rule"
+     and widened to its package or workspace; the printed widened command is enough for that file. Earned (operator, 2026-12-14): a batch that changed one module paid
      for the whole slow tier. It held 380 tests
      (`git show 5eb4abba39:scripts/slow-tier.tsv | awk -F'\t' 'NR>1{n++} END{print n}'`), and in PR check run
      49150750370 its two steps took 5,257.5 s (root) and 10,698.7 s (desktop), in two parallel jobs

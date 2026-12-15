@@ -52,6 +52,10 @@ TREE = {
     "scripts/slow-tier.tsv": "workspace\tsuite\ttest\tseconds\n"
                              "root\ttests/slowpoke.rs [slowpoke]\theavy\t90\n",
     "docs/readme.md": "nothing reads this\n",
+    "docs/contract.json": "{}\n",
+    "docs/retro/events/me.jsonl": "{}\n",
+    "crates/bare/Cargo.toml": '[package]\nname = "bare"\n',
+    "crates/bare/src/lib.rs": "pub fn b() {}\n",
     "data/rules/x.json": "{}\n",
     "data/rules/unread.json": "{}\n",
 }
@@ -156,6 +160,19 @@ class Rules(Base):
                          ["cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop "
                           "--bin codex-desktop"])
 
+    def test_rule_2_a_library_crate_root_picks_every_test_of_its_package_and_dependents_naming_it(self):
+        r = self.pick("src/lib.rs")
+        self.assertEqual(r["no_rule"], [])
+        for t in ("tests/facade.rs", "tests/solo.rs", "tests/fam/m.rs", "src/a/b.rs", "crates/dep/tests/uses.rs"):
+            self.assertIn(t, r["tests"])
+        self.assertIn("cargo test -p core --lib", r["commands"]["rust_unit"])
+        self.assertIn("cargo test -p dep-crate --test uses", r["commands"]["rust_integration"])
+
+    def test_rule_2_a_library_crate_root_no_test_reaches_fails_closed(self):
+        r = self.pick("crates/bare/src/lib.rs")
+        self.assertEqual(r["no_rule"], ["crates/bare/src/lib.rs"])
+        self.assertIn("cargo test -p bare", r["commands"]["widened"])
+
     def test_rule_2_a_module_that_no_test_names_and_has_no_tests_fails_closed(self):
         r = self.pick("src/lone.rs")
         self.assertEqual(r["no_rule"], ["src/lone.rs"])
@@ -191,6 +208,16 @@ class Rules(Base):
         r = self.pick("docs/readme.md")
         self.assertEqual((r["tests"], r["no_rule"], r["verdict"]), ([], [], "list"))
         self.assertEqual(self.why(r, "docs/readme.md")["rule"], "6 docs")
+
+    def test_rule_6_a_data_file_under_docs_that_no_test_names_fails_closed(self):
+        r = self.pick("docs/contract.json")
+        self.assertEqual(r["no_rule"], ["docs/contract.json"])
+        self.assertTrue(r["commands"]["widened"])
+        self.assertNotIn("nothing (", at.render(r))
+
+    def test_rule_6_retro_event_logs_are_docs(self):
+        r = self.pick("docs/retro/events/me.jsonl")
+        self.assertEqual((r["no_rule"], self.why(r, "docs/retro/events/me.jsonl")["rule"]), ([], "6 docs"))
 
     def test_rule_7_unknown_file_is_never_an_empty_list(self):
         r = self.pick("weird/thing.bin")
@@ -261,6 +288,17 @@ class Main(Base):
         code, out = self.run_main("--base", "basebr", "--json")
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(out)["files"], ["data/rules/x.json", "docs/new.md", "docs/readme.md"])
+
+
+    def test_a_renamed_file_lists_its_old_path_too(self):
+        g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=self.repo,
+                                      check=True, capture_output=True)
+        g("commit", "-qm", "base")
+        g("branch", "basebr")
+        g("mv", "data/rules/x.json", "data/rules/moved.json")
+        g("commit", "-qm", "rename")
+        code, out = self.run_main("--base", "basebr", "--json")
+        self.assertEqual(json.loads(out)["files"], ["data/rules/moved.json", "data/rules/x.json"])
 
 
 class Backtest(Base):
