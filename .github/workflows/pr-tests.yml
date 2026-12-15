@@ -301,8 +301,9 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      # Pass: the classifier succeeded, and both sweeps succeeded (code PR) or
-      # were both skipped (docs-only PR). Anything else fails the check.
+      # Pass: the classifier succeeded, and the four jobs (root, desktop, desktop-slow,
+      # pack-a) all succeeded (code PR) or were all skipped (docs-only PR). Anything
+      # else fails the check.
       - env:
           CHANGES: ${{ needs.changes.result }}
           CODE: ${{ needs.changes.outputs.code }}

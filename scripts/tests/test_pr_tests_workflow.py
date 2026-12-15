@@ -1,5 +1,6 @@
 """The PR check (.github/workflows/pr-tests.yml): root and desktop sweeps as two parallel jobs, a docs-only
-PR skips both, and one always-run job reports the result.
+PR skips them, and one always-run job reports the result of the four jobs it checks (root, desktop,
+desktop-slow, pack-a).
 
 Runs the shell the workflow ships (the `changes` step with a fake `gh`, the report step with the needs
 results in env), so the predicate and the verdict tested here are the ones CI runs.
@@ -148,7 +149,7 @@ class Classify(unittest.TestCase):
 
 
 class Report(unittest.TestCase):
-    def test_code_pr_passes_only_when_both_sweeps_and_the_pack_a_job_pass(self):
+    def test_code_pr_passes_only_when_root_desktop_desktop_slow_and_pack_a_all_pass(self):
         ok = dict(changes="success", code="true", root="success", desktop="success", desktop_slow="success",
                   pack_a="success")
         self.assertEqual(verdict(**ok), 0)
@@ -156,7 +157,7 @@ class Report(unittest.TestCase):
             for bad in ("failure", "cancelled", "skipped"):
                 self.assertNotEqual(verdict(**dict(ok, **{job: bad})), 0, (job, bad))
 
-    def test_docs_only_pr_passes_with_both_sweeps_skipped(self):
+    def test_docs_only_pr_passes_with_root_desktop_desktop_slow_and_pack_a_all_skipped(self):
         self.assertEqual(verdict(changes="success", code="false", root="skipped", desktop="skipped",
                                  desktop_slow="skipped", pack_a="skipped"), 0)
         self.assertNotEqual(verdict(changes="success", code="false", root="skipped", desktop="skipped",

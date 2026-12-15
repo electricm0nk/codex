@@ -129,15 +129,15 @@ class Parts(unittest.TestCase):
 
 class FakeCargo:
     """Stands in for subprocess.Popen for `cargo`: records the command and prints `test <name> ... ok` per given
-    name. Any other program (the `git grep` of `check`) goes to the real Popen."""
-    calls, real = [], subprocess.Popen
+    name, except the names in `drop`. Any other program (the `git grep` of `check`) goes to the real Popen."""
+    calls, real, drop = [], subprocess.Popen, []
 
     def __new__(cls, cmd, **kw):
         return super().__new__(cls) if cmd[0] == "cargo" else cls.real(cmd, **kw)
 
     def __init__(self, cmd, **_):
         FakeCargo.calls.append(cmd)
-        names = cmd[cmd.index("--exact") + 1:]
+        names = [n for n in cmd[cmd.index("--exact") + 1:] if n not in FakeCargo.drop]
         by_suite = {}
         for r in slow_tier.rows():
             if r["test"] in names:
@@ -154,8 +154,8 @@ class FakeCargo:
 
 
 class Run(unittest.TestCase):
-    def run_main(self, *argv, extra=()):
-        FakeCargo.calls, FakeCargo.extra = [], list(extra)
+    def run_main(self, *argv, extra=(), drop=()):
+        FakeCargo.calls, FakeCargo.extra, FakeCargo.drop = [], list(extra), list(drop)
         slow_tier.subprocess.Popen = FakeCargo
         self.addCleanup(setattr, slow_tier.subprocess, "Popen", FakeCargo.real)
         with open("/dev/null", "w") as sink:
@@ -188,6 +188,12 @@ class Run(unittest.TestCase):
             self.assertEqual(FakeCargo.calls, [], bad)
         with self.assertRaises(SystemExit):
             self.run_main("run", "desktop", "--part")
+
+    def test_a_part_fails_when_one_of_its_listed_tests_did_not_run(self):
+        dropped = slow_tier.parts("desktop", slow_tier.rows(), 2)[0][0]["test"]
+        code, [cmd] = self.run_main("run", "desktop", "--part", "1/2", drop=[dropped])
+        self.assertIn(dropped, cmd)  # cargo was asked for it, and printed no line for it
+        self.assertEqual(code, 1)
 
     def test_a_part_fails_when_a_test_of_another_part_ran(self):
         other = slow_tier.parts("desktop", slow_tier.rows(), 2)[1][0]["test"]
