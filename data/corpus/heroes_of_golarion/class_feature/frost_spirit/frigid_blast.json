@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Frost Spirit ~ Frigid Blast",
+    "name": "Frigid Blast",
+    "class": "Shaman",
+    "description": "The shaman gains cold resistance 10. In addition, as a standard action, she can summon an icy blast in a 20-foot-radius burst originating from a point she can see within 30 feet. This blast deals %1d6 cold damage to each creature caught in the burst. Each target can attempt a Reflex saving throw to halve this damage. The shaman can use this ability %2 times per day, but she must wait at least 1d4 rounds between each use.|ShamanFrigidBlastDamage|ShamanFrigidBlastTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Frost Spirit ~ Frigid Blast"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.Supernatural.SpecialAttack.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanFrigidBlastDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanFrigidBlastTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman gains cold resistance 10. In addition, as a standard action, she can summon an icy blast in a 20-foot-radius burst originating from a point she can see within 30 feet. This blast deals %1d6 cold damage to each creature caught in the burst. Each target can attempt a Reflex saving throw to halve this damage. The shaman can use this ability %2 times per day, but she must wait at least 1d4 rounds between each use.|ShamanFrigidBlastDamage|ShamanFrigidBlastTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|10|TYPE=Resistance"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanFrigidBlastDamage|ShamanSpiritLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanFrigidBlastTimes|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 291,
+    "record_key": "Frost Spirit ~ Frigid Blast"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

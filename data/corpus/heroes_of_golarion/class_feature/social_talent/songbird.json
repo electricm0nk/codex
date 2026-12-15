@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Social Talent ~ Songbird",
+    "name": "Songbird",
+    "class": "Social Talent",
+    "description": "The vigilante gains the use of animal messenger once per day as a spell-like ability, with a caster level equal to his character level. He also gains Handle Animal as a class skill.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Social Talent ~ Songbird"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Social Talent.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Vigilante|TIMES=1|CASTERLEVEL=TL|Animal Messenger"
+      },
+      {
+        "key": "DESC",
+        "value": "The vigilante gains the use of animal messenger once per day as a spell-like ability, with a caster level equal to his character level. He also gains Handle Animal as a class skill."
+      },
+      {
+        "key": "CSKILL",
+        "value": "Handle Animal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 419,
+    "record_key": "Social Talent ~ Songbird"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

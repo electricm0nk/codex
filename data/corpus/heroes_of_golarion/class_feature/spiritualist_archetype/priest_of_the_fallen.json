@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Spiritualist Archetype ~ Priest of the Fallen",
+    "name": "Priest of the Fallen",
+    "class": "Spiritualist Archetype",
+    "description": "Countless hero-gods have risen and fallen through Iblydos’s long  history, leaving behind mighty spirits. Those attuned to these fallen hero-gods can become conduits for their restless souls and agents acting out their divine will. The result is a priest of the fallen, a spiritualist who channels her land’s legends and provides a vessel for mighty heroes to perform heroic acts once more.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spiritualist Archetype ~ Priest of the Fallen"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SpiritualistArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Spiritualist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Priest of the Fallen],[!PREFACT:1,ABILITIES,Spiritualist_Archetype_BondedManifestation=True,Spiritualist_Archetype_EctoplasmicBondedManifestation=True,Spiritualist_Archetype_IncorporealBondedManifestation=True,Spiritualist_Archetype_PhantomRecall=True,Spiritualist_Archetype_DualBond=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Countless hero-gods have risen and fallen through Iblydos’s long  history, leaving behind mighty spirits. Those attuned to these fallen hero-gods can become conduits for their restless souls and agents acting out their divine will. The result is a priest of the fallen, a spiritualist who channels her land’s legends and provides a vessel for mighty heroes to perform heroic acts once more."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Priest of the Fallen ~ Mythmaker"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Priest of the Fallen ~ Channel Energy|PRECLASS:1,Spiritualist=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Priest of the Fallen ~ Phantom Call|PRECLASS:1,Spiritualist=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Priest of the Fallen ~ Masterful Faith|PRECLASS:1,Spiritualist=17"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Priest of the Fallen ~ True Legend|PRECLASS:1,Spiritualist=20"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_BondedManifestation|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_EctoplasmicBondedManifestation|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_IncorporealBondedManifestation|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_PhantomRecall|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_DualBond|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_BondedManifestation|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_EctoplasmicBondedManifestation|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_IncorporealBondedManifestation|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_PhantomRecall|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_DualBond|True"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Spiritualist"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 12,
+    "record_key": "Spiritualist Archetype ~ Priest of the Fallen"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

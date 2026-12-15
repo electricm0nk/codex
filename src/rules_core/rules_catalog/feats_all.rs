@@ -360,6 +360,11 @@ pub fn hand_authored_feat_tables() -> &'static [BookFeatTable] {
                 rule_set: RuleSetId::HauntedHeroesHandbook,
                 entries: &[],
             },
+            // heroes_of_golarion (HEOG), added the same way.
+            BookFeatTable {
+                rule_set: RuleSetId::Heog,
+                entries: &[],
+            },
         ]
     })
 }

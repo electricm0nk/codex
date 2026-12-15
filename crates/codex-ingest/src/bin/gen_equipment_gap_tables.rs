@@ -220,6 +220,8 @@ const EQUIPMENT_BOOK_ACO: &str = "ACO";
 const EQUIPMENT_BOOK_OO: &str = "OO";
 // Haunted Heroes Handbook, a Player Companion book added the same way.
 const EQUIPMENT_BOOK_HHH: &str = "HHH";
+// heroes_of_golarion, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_HEOG: &str = "HEOG";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -854,6 +856,11 @@ const BOOK_INPUTS: &[BookInput] = &[
             "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_equip_general.lst",
             "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_equip_magic_items.lst",
         ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_HEOG,
+        slug: "heroes_of_golarion",
+        files: &["pathfinder/paizo/player_companion/heroes_of_golarion/heog_equip.lst"],
     },
 ];
 

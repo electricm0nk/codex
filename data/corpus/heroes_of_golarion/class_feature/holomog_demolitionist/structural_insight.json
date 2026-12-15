@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Holomog Demolitionist ~ Structural Insight",
+    "name": "Structural Insight",
+    "class": "Investigator",
+    "description": "At 2nd level, a Holomog demolitionist gains an insight bonus equal to his investigator level on Acrobatics checks to move through difficult terrain. At 5th level, when attempting to damage objects and structures, he ignores the first 5 points of hardness. At 8th level, the Holomog demolitionist gains a +2 insight bonus on attack rolls when attempting to sunder an item. At 11th level, he can attempt a sunder combat maneuver check against a wall no more than 5 feet thick. If the damage from the sunder combat maneuver exceeds the wallâ€™s hardness, the Holomog demolitionist creates a 5-foot opening in the wall, through which a Medium creature can easily pass. This replaces poison resistance.|!PREABILITY:1,CATEGORY=Archetype,Investigator Archetype ~ Holomog Demolitionist",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Holomog Demolitionist ~ Structural Insight"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a Holomog demolitionist gains an insight bonus equal to his investigator level on Acrobatics checks to move through difficult terrain. At 5th level, when attempting to damage objects and structures, he ignores the first 5 points of hardness. At 8th level, the Holomog demolitionist gains a +2 insight bonus on attack rolls when attempting to sunder an item. At 11th level, he can attempt a sunder combat maneuver check against a wall no more than 5 feet thick. If the damage from the sunder combat maneuver exceeds the wallâ€™s hardness, the Holomog demolitionist creates a 5-foot opening in the wall, through which a Medium creature can easily pass."
+      },
+      {
+        "key": "DESC",
+        "value": "This replaces poison resistance.|!PREABILITY:1,CATEGORY=Archetype,Investigator Archetype ~ Holomog Demolitionist"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Acrobatics=Difficult Terrain|2|TYPE=Insight"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+2 insight bonus on attack rolls when attempting to sunder an item.|PRECLASS:1,Investigator=8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 17,
+    "record_key": "Holomog Demolitionist ~ Structural Insight"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

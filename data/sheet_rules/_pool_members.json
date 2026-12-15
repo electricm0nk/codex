@@ -1335,6 +1335,19 @@
       "melee_tactics_toolbox\u003aclass_feature\u003amasterpiece_battle_song_of_the_people_s_revolt"
     ]
   },
+  "medium_death_curse": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_cairn",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_crag",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_fjord",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_ice",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_taiga",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_tarn",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_tor"
+    ]
+  },
   "mendevian_priest_teamwork_feat": {
     "member_pool": "feat",
     "any_tags": [
@@ -1399,6 +1412,20 @@
     "member_pool": "internal",
     "any_tags": [
       "MythicImprovedFamiliarAbilityScoreBonus"
+    ],
+    "rules": []
+  },
+  "mythic_medium_choice": {
+    "member_pool": "internal",
+    "any_tags": [
+      "MythicMediumChoice"
+    ],
+    "rules": []
+  },
+  "mythic_psychic_spellcaster_choice": {
+    "member_pool": "internal",
+    "any_tags": [
+      "MythicPsychicSpellcasterChoice"
     ],
     "rules": []
   },
@@ -1661,6 +1688,13 @@
       "Size"
     ],
     "rules": []
+  },
+  "skill_focus": {
+    "member_pool": "feat",
+    "any_tags": [],
+    "rules": [
+      "core_rulebook\u003afeat\u003askill_focus"
+    ]
   },
   "slotted_ioun_rule": {
     "member_pool": "special_ability",
@@ -1930,6 +1964,13 @@
     "any_tags": [
       "WoodRevelation",
       "GeneralRevelation"
+    ],
+    "rules": []
+  },
+  "wyrwood_experimental_body": {
+    "member_pool": "internal",
+    "any_tags": [
+      "WyrwoodExperimentalBody"
     ],
     "rules": []
   },

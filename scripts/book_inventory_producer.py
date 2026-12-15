@@ -22,7 +22,8 @@ unproven kind is refused.
 
 Every row of an asked book (a line of a `.lst` file whose first tab field is not blank) lands in
 exactly one disposition; units = unit_row + mod_only_rescue - duplicate_identity per book, checked
-here. A `.lst` file the census classifier cannot name, or one that is not UTF-8, refuses the book
+here; then a unit of `THIRD_PARTY_LEFT_OUT` is taken out and listed in the book's `third_party_left_out`.
+A `.lst` file the census classifier cannot name, or one that is not UTF-8, refuses the book
 (`UNCLASSIFIED_FILES`); the retired producer skipped such a file without a word.
 
 Usage:
@@ -515,6 +516,17 @@ def enumerate_corpus(corpus: str, book_dirs: dict[str, str]):
     return en, units
 
 
+# Units of an added book left out because the record is the creature of a third-party copyright line of
+# the book's `.pcc` (the license rule for added books: such a record is left out and listed). unit id ->
+# the reason, printed in the book's `third_party_left_out`.
+_DEATH_WORM = "the Death Worm: a third-party monster-book `COPYRIGHT:` line of _heroes_of_golarion.pcc"
+THIRD_PARTY_LEFT_OUT: dict[str, str] = {
+    "heroes_of_golarion:companion:companion_death_worm": _DEATH_WORM,
+    "heroes_of_golarion:companion:beast_speaker_mastery_death_worm": _DEATH_WORM,
+    "heroes_of_golarion:ability:beast_speaker_companion_death_worm": _DEATH_WORM,
+}
+
+
 # --- oracle and frozen file -------------------------------------------------------------------------
 
 def oracle_paths():
@@ -560,13 +572,16 @@ def produce(repo: str, corpus: str, sha: str, books: list[str], book_dirs: dict[
         n = e["disp"]["unit_row"] + e["mod_only_rescue"] - e["duplicate_identity"]
         if n != len(us) or any(u["book"] != b for u in us):
             raise Refused(f"{b}: units {len(us)} != unit_row + mod_only_rescue - duplicate_identity ({n})")
+        left_out = {u["id"]: THIRD_PARTY_LEFT_OUT[u["id"]] for u in us if u["id"] in THIRD_PARTY_LEFT_OUT}
+        us = [u for u in us if u["id"] not in left_out]
         unproven = sorted({u["kind"] for u in us} - KINDS_PROVEN)
         if unproven:
             raise Refused(f"{b}: unproven kind(s) {', '.join(unproven)} (KINDS_PROVEN; see --agreement)")
         out_books.append({"id": b, "dir": book_dirs[b], "rows": sum(e["disp"].values()), "units": len(us),
                           "dispositions": dict(e["disp"]), "duplicate_identity": e["duplicate_identity"],
                           "duplicate_mod_target": e["duplicate_mod_target"],
-                          "mod_only_rescue": e["mod_only_rescue"], "files_not_enumerated": e["not_enumerated"]})
+                          "mod_only_rescue": e["mod_only_rescue"], "files_not_enumerated": e["not_enumerated"],
+                          **({"third_party_left_out": left_out} if left_out else {})})
         out_units += [{"id": u["id"], "book": b, "kind": u["kind"], "name": u["name"], "corpus_key": u["key"],
                        "origin": u["origin"], "visible": u["visible"], "type_facet": u["type_facet"],
                        "source_file": u["file"], "source_line": u["line"]} for u in us]
@@ -576,7 +591,7 @@ def produce(repo: str, corpus: str, sha: str, books: list[str], book_dirs: dict[
         "oracle_sha": sha,
         "contract": ("Units of the Pathfinder books added after the frozen docs/work-inventory.json, made by the "
                      "retired producer's enumeration rules. Every row of an added book is in exactly one "
-                     "disposition; units = unit_row + mod_only_rescue - duplicate_identity per book. "
+                     "disposition; units = unit_row + mod_only_rescue - duplicate_identity - third_party_left_out per book. "
                      "Deterministic: no timestamp."),
         "kinds_proven": sorted(KINDS_PROVEN),
         "books": out_books,

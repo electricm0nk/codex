@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Wild Talent ~ Tengu Blade Lore",
+    "name": "Tengu Blade Lore",
+    "class": "Wild Talent",
+    "description": "Element universal; Type utility (Su); Level 2; Burn 0; &nl; Whenever you use kinetic blade or an infusion that lists kinetic blade as a prerequisite, the weapon you create counts as having one of the following weapon special features of your choice: blocking, brace, deadly, disarm, distracting, sunder, or trip.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Tengu Blade Lore"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent.Utility Wild Talent Universal.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wild Talent ~ Kinetic Blade"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsTengu=true"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Base,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Element universal; Type utility (Su); Level 2; Burn 0;"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Whenever you use kinetic blade or an infusion that lists kinetic blade as a prerequisite, the weapon you create counts as having one of the following weapon special features of your choice: blocking, brace, deadly, disarm, distracting, sunder, or trip."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 169,
+    "record_key": "Wild Talent ~ Tengu Blade Lore"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

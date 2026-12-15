@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Medusa Bloodrager Bloodline ~ Gift of the Ancients",
+    "name": "Gift of the Ancients",
+    "class": "Bloodrager",
+    "description": "At 4th level, you gain a +%1 resistance bonus on saving throws against gaze attacks and to resist poison. You also gain a +%1 competence bonus on Perception checks. At 8th level, these bonuses increase by 2.|MedusaGiftAncientsBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medusa Bloodrager Bloodline ~ Gift of the Ancients"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Medusa Bloodrager Bloodline ~ Power LVL 04.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Medusa"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Medusa_BloodlineProgressionLVL,4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower4LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MedusaGiftAncientsBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 4th level, you gain a +%1 resistance bonus on saving throws against gaze attacks and to resist poison. You also gain a +%1 competence bonus on Perception checks. At 8th level, these bonuses increase by 2.|MedusaGiftAncientsBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perception|MedusaGiftAncientsBonus|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MedusaGiftAncientsBonus|if(BloodragerBloodlineLVL<8,2,4)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|MedusaBloodragerBloodlinePowers"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 resistance bonus on saving throws against gaze attacks and to resist poison.|MedusaGiftAncientsBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 89,
+    "record_key": "Medusa Bloodrager Bloodline ~ Gift of the Ancients"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

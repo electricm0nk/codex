@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Frost Spirit Hex ~ Wilds-Attuned",
+    "name": "Wilds-Attuned",
+    "class": "Witch",
+    "description": "The shaman receives Animal Affinity as a bonus feat and gains a +4 insight bonus on Knowledge (nature) checks when in a cold climate.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Frost Spirit Hex ~ Wilds-Attuned"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.ShamanFrostHex.Extraordinary.SpecialQuality"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Wilds-Attuned"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ShamanFrostSpirit,1"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman receives Animal Affinity as a bonus feat and gains a +4 insight bonus on Knowledge (nature) checks when in a cold climate."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Animal Affinity"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Knowledge (Nature)=Cold Climate|4|TYPE=Insight"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 282,
+    "record_key": "Frost Spirit Hex ~ Wilds-Attuned"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

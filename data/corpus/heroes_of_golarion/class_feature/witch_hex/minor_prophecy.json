@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Witch Hex ~ Minor Prophecy",
+    "name": "Minor Prophecy",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_MinorProphecy The witch can call on her prophetic ancestors to cast augury once per day. She can spend a full hour casting the spell to negate the need for material components, but this reduces the accuracy of the spell by 5%%.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Minor Prophecy"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.MinorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMinorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,1]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_MinorProphecy|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Witch|CASTERLEVEL=WitchHexAbilityLVL|Augury"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_MinorProphecy"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can call on her prophetic ancestors to cast augury once per day. She can spend a full hour casting the spell to negate the need for material components, but this reduces the accuracy of the spell by 5%%."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Minor Prophecy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_MinorProphecy|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_MinorProphecy|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Minor Prophecy)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 451,
+    "record_key": "Witch Hex ~ Minor Prophecy"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

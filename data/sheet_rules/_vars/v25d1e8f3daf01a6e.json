@@ -1,0 +1,1 @@
+{"var":"v25d1e8f3daf01a6e","label":"Master Has Beast Speaker","declared_by":["heroes_of_golarion:feat:beast_speaker"],"contributions":[{"rule_id":"heroes_of_golarion:feat:beast_speaker","expr":{"Const":1},"bonus_type":{"name":"Boolean","mode":"Plain"},"when":"Always"}],"provenance":{}}

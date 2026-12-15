@@ -199,6 +199,7 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("advanced_class_origins", "pathfinder/paizo/player_companion/advanced_class_origins", "aco_abilities_class.lst"),
     ("occult_origins", "pathfinder/paizo/player_companion/occult_origins", "oo_abilities_class.lst"),
     ("haunted_heroes_handbook", "pathfinder/paizo/player_companion/haunted_heroes_handbook", "hhh_abilities_class.lst"),
+    ("heroes_of_golarion", "pathfinder/paizo/player_companion/heroes_of_golarion", "heog_abilities_class.lst"),
 ];
 
 /// Substring every `class_feature` book's own `*abilities_class*.lst`

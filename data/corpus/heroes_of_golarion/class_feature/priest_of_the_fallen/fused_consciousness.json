@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Priest of the Fallen ~ Fused Consciousness",
+    "name": "Fused Consciousness",
+    "class": "Priest of the Fallen",
+    "description": "At 10th level, this ability functions as usual, except the phantom retreats to the Ethereal Plane rather than the priest’s consciousness. &nl; This alters fused consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Priest of the Fallen",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Priest of the Fallen ~ Fused Consciousness"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 10th level, this ability functions as usual, except the phantom retreats to the Ethereal Plane rather than the priest’s consciousness."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; This alters fused consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Priest of the Fallen"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 33,
+    "record_key": "Priest of the Fallen ~ Fused Consciousness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

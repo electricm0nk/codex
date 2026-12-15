@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Plague Eater ~ Greater Spiritual Inoculation",
+    "name": "Greater Spiritual Inoculation",
+    "class": "Plague Eater",
+    "description": "At 12th level, the plague eater becomes immune to disease, including supernatural and magical diseases. In addition, whenever a manifested phantom is in ectoplasmic form, each of the plague eater’s allies within the phantom’s reach gains a +4 circumstance bonus on saving throws against disease. This ability alters greater spiritual interference.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Plague Eater ~ Greater Spiritual Inoculation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 12th level, the plague eater becomes immune to disease, including supernatural and magical diseases. In addition, whenever a manifested phantom is in ectoplasmic form, each of the plague eater’s allies within the phantom’s reach gains a +4 circumstance bonus on saving throws against disease."
+      },
+      {
+        "key": "DESC",
+        "value": "This ability alters greater spiritual interference.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 23,
+    "record_key": "Plague Eater ~ Greater Spiritual Inoculation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Frost Spirit ~ Guardian of the North",
+    "name": "Guardian of the North",
+    "class": "Shaman",
+    "description": "As a standard action, the shaman assumes the form, as beast shape IV, of one of the following animals: dire bear, dire tiger, mastodon, or woolly rhinoceros. The duration of this transformation is %1 hours. The shaman can use this ability once per day.|ShamanGuardianOfTheNorthDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Frost Spirit ~ Guardian of the North"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.Supernatural.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanGuardianOfTheNorthDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, the shaman assumes the form, as beast shape IV, of one of the following animals: dire bear, dire tiger, mastodon, or woolly rhinoceros. The duration of this transformation is %1 hours. The shaman can use this ability once per day.|ShamanGuardianOfTheNorthDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanGuardianOfTheNorthDuration|ShamanSpiritLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 292,
+    "record_key": "Frost Spirit ~ Guardian of the North"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

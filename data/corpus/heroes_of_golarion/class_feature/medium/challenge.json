@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Medium ~ Ardril ~ Challenge",
+    "name": "Challenge",
+    "class": "Medium",
+    "description": "You gain the challenge ability as a cavalier of your level. When you challenge a foe, your attacks ignore any damage reduction your target has. In addition, you gain a +2 bonus on saving throws until the challenge ends.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium ~ Ardril ~ Challenge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the challenge ability as a cavalier of your level. When you challenge a foe, your attacks ignore any damage reduction your target has. In addition, you gain a +2 bonus on saving throws until the challenge ends."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Cavalier ~ Challenge"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CavalierOrderChallengeBonus|(MediumLVL+3)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CavalierChallengeLVL|MediumLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CavalierChallengeTimes|(MediumLVL+2)/3"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|ALL|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 67,
+    "record_key": "Medium ~ Ardril ~ Challenge"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:tempbonus",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

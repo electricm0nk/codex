@@ -812,6 +812,7 @@ rules_tables_registry! {
         "equipment_gap_tables/ADVANCED_CLASS_ORIGINS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ADVANCED_CLASS_ORIGINS_GAP_ROWS);
         "equipment_gap_tables/OCCULT_ORIGINS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::OCCULT_ORIGINS_GAP_ROWS);
         "equipment_gap_tables/HAUNTED_HEROES_HANDBOOK_GAP_ROWS" => of_table(&cat::equipment_gap_tables::HAUNTED_HEROES_HANDBOOK_GAP_ROWS);
+        "equipment_gap_tables/HEROES_OF_GOLARION_GAP_ROWS" => of_table(&cat::equipment_gap_tables::HEROES_OF_GOLARION_GAP_ROWS);
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_RULEBOOK_FEAT_GAP_ROWS);
         "feat_gap_tables/CORE_ESSENTIALS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_ESSENTIALS_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS);
@@ -838,6 +839,7 @@ rules_tables_registry! {
         "feat_gap_tables/ADVANCED_CLASS_ORIGINS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVANCED_CLASS_ORIGINS_FEAT_GAP_ROWS);
         "feat_gap_tables/OCCULT_ORIGINS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::OCCULT_ORIGINS_FEAT_GAP_ROWS);
         "feat_gap_tables/HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS);
+        "feat_gap_tables/HEROES_OF_GOLARION_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::HEROES_OF_GOLARION_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVENTURERS_ARMORY_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVENTURERS_ARMORY_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_COMBAT_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_COMBAT_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_GODS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_GODS_FEAT_GAP_ROWS);

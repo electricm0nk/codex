@@ -888,6 +888,7 @@ fn main() {
             RuleSetId::AdvancedClassOrigins => "advanced_class_origins",
             RuleSetId::OccultOrigins => "occult_origins",
             RuleSetId::HauntedHeroesHandbook => "haunted_heroes_handbook",
+            RuleSetId::Heog => "heroes_of_golarion",
         };
         let records = table.entries.len();
         let wired_here = table

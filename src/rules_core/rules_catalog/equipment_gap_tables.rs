@@ -77,6 +77,7 @@ pub fn equipment_gap_rows() -> impl Iterator<Item = &'static EquipmentGapRow> {
         &*ADVANCED_CLASS_ORIGINS_GAP_ROWS,
         &*OCCULT_ORIGINS_GAP_ROWS,
         &*HAUNTED_HEROES_HANDBOOK_GAP_ROWS,
+        &*HEROES_OF_GOLARION_GAP_ROWS,
     ]
     .into_iter()
     .flat_map(|rows| rows.iter())
@@ -176,3 +177,5 @@ pub static OCCULT_ORIGINS_GAP_ROWS: crate::rules_core::rules_catalog::Table<Equi
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/OCCULT_ORIGINS_GAP_ROWS");
 pub static HAUNTED_HEROES_HANDBOOK_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/HAUNTED_HEROES_HANDBOOK_GAP_ROWS");
+pub static HEROES_OF_GOLARION_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/HEROES_OF_GOLARION_GAP_ROWS");

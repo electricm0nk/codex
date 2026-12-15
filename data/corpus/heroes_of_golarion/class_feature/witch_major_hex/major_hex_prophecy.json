@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Witch Major Hex ~ Prophecy",
+    "name": "Major Hex - Prophecy",
+    "class": "Witch Major Hex",
+    "description": "DC %1 |WitchHexDC_Prophecy The witch can call on her prophetic ancestors and cast divination once per day. She can spend a full hour casting the spell in place of providing the usual material components.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Major Hex ~ Prophecy"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.MajorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMajorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,10]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_Prophecy|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Witch|CASTERLEVEL=WitchHexAbilityLVL|Divination"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_Prophecy"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can call on her prophetic ancestors and cast divination once per day. She can spend a full hour casting the spell in place of providing the usual material components."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Prophecy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Prophecy|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Prophecy|2|PREABILITY:1,CATEGORY=FEAT|Ability Focus(Witch Hex ~ Prophecy)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 457,
+    "record_key": "Witch Major Hex ~ Prophecy"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Aspect ~ Lion ~ Minor",
+    "name": "Minor Aspect of the Lion",
+    "class": "Shifter Aspect",
+    "description": "You gain a +%1 competence bonus on Intimidate checks. This bonus increases to +6 at 8th level and +8 at 15th level.|if(ShifterLionAspectLVL<8,4,if(ShifterLionAspectLVL<15,6,8))",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Aspect_of_the_Lion_2"
+      },
+      {
+        "key": "KEY",
+        "value": "Shifter Aspect ~ Lion ~ Minor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 competence bonus on Intimidate checks. This bonus increases to +6 at 8th level and +8 at 15th level.|if(ShifterLionAspectLVL<8,4,if(ShifterLionAspectLVL<15,6,8))"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Intimidate|if(ShifterLionAspectLVL<8,4,if(ShifterLionAspectLVL<15,6,8))|TYPE=Competence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 318,
+    "record_key": "Shifter Aspect ~ Lion ~ Minor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

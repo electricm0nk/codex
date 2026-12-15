@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Wild Talent ~ Clockwork Puppet",
+    "name": "Clockwork Puppet",
+    "class": "Wild Talent",
+    "description": "Element earth; Type utility (Su); Level 5; Burn 0; &nl; You can weave metal into clockwork parts, creating clockwork constructs to attack your foes. This functions as the aether puppet wild talent, except the object animated gains the clockwork subtype and cannot have the stone Construction Point ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Clockwork Puppet"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent.Utility Wild Talent Earth.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Composite Blast ~ Metal Blast"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Earth,5"
+      },
+      {
+        "key": "DESC",
+        "value": "Element earth; Type utility (Su); Level 5; Burn 0;"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; You can weave metal into clockwork parts, creating clockwork constructs to attack your foes. This functions as the aether puppet wild talent, except the object animated gains the clockwork subtype and cannot have the stone Construction Point ability."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 174,
+    "record_key": "Wild Talent ~ Clockwork Puppet"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -93,6 +93,7 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/roleplaying_game/core_essentials",
     "pathfinder/paizo/roleplaying_game/core_rulebook",
     "pathfinder/paizo/player_companion/haunted_heroes_handbook",
+    "pathfinder/paizo/player_companion/heroes_of_golarion",
     "pathfinder/paizo/roleplaying_game/horror_adventures",
     "pathfinder/paizo/campaign_setting/inner_sea_bestiary",
     "pathfinder/paizo/campaign_setting/inner_sea_combat",

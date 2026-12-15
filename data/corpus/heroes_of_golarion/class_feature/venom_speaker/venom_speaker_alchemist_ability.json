@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Venom Speaker ~ Alchemist ability",
+    "name": "Venom Speaker Alchemist ability",
+    "class": "Venom Speaker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Venom Speaker ~ Alchemist ability"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wild Talent.Utility Wild Talent"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wild Talent ~ Venom Speaker"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Kineticist=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Venom Speaker Alchemist Choice|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 184,
+    "record_key": "Venom Speaker ~ Alchemist ability"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

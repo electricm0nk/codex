@@ -176,6 +176,7 @@ fn corpus_book_dir(rule_set: RuleSetId) -> &'static str {
         RuleSetId::AdvancedClassOrigins => "advanced_class_origins",
         RuleSetId::OccultOrigins => "occult_origins",
         RuleSetId::HauntedHeroesHandbook => "haunted_heroes_handbook",
+        RuleSetId::Heog => "heroes_of_golarion",
     }
 }
 

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Wild Talent ~ Venom Infusion",
+    "name": "Venom Infusion",
+    "class": "Wild Talent",
+    "description": "Element universal; Type substance infusion; Level 4; Burn 3; Associated Blasts any simple or composite; Saving Throw Fortitude negates; All of your blasts are mildly toxic. Creatures that take damage from your blast are sickened for 1 round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Venom Infusion"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Infusion Wild Talent.Infusion Wild Talent Universal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wild Talent ~ Venom Speaker"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Base,4"
+      },
+      {
+        "key": "DESC",
+        "value": "Element universal; Type substance infusion; Level 4; Burn 3; Associated Blasts any simple or composite; Saving Throw Fortitude negates;"
+      },
+      {
+        "key": "DESC",
+        "value": "All of your blasts are mildly toxic. Creatures that take damage from your blast are sickened for 1 round."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 180,
+    "record_key": "Wild Talent ~ Venom Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

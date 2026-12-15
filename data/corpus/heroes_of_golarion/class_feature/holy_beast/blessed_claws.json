@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Holy Beast ~ Blessed Claws",
+    "name": "Blessed Claws",
+    "class": "Holy Beast",
+    "description": "This ability functions as the shifter’s claws class feature, except the holy beast shifter’s default claws are long and thin, dealing piercing damage. At 3rd level, her claws are treated as one type of aligned weapon (chaotic, evil, good, or lawful) within one step of her deity’s alignment in addition to ignoring DR/cold iron, DR/magic, and DR/silver. If multiple alignment components are available to the holy beast, she selects one; this choice cannot be changed later. This alters shifter claws.|!PREABILITY:1,CATEGORY=Archetype,Shifter Archetype ~ Holy Beast",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Holy Beast ~ Blessed Claws"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shifter Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability functions as the shifter’s claws class feature, except the holy beast shifter’s default claws are long and thin, dealing piercing damage. At 3rd level, her claws are treated as one type of aligned weapon (chaotic, evil, good, or lawful) within one step of her deity’s alignment in addition to ignoring DR/cold iron, DR/magic, and DR/silver. If multiple alignment components are available to the holy beast, she selects one; this choice cannot be changed later."
+      },
+      {
+        "key": "DESC",
+        "value": "This alters shifter claws.|!PREABILITY:1,CATEGORY=Archetype,Shifter Archetype ~ Holy Beast"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_uw.lst",
+    "sha256": "9fc84de24529c8d1328b77c912238e97a3462c0a7d817b2e4934ae8f846bef6d",
+    "line": 10,
+    "record_key": "Holy Beast ~ Blessed Claws"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Plague Eater ~ Fused Well-Being",
+    "name": "Fused Well-Being",
+    "class": "Plague Eater",
+    "description": "At 10th level, a plague eater always gains the benefits of bonded senses when her phantom is manifested. She also gains the skill ranks and bonus to resist disease granted by the spirit’s emotional focus, even when her phantom is manifested. This replaces fused consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Plague Eater ~ Fused Well-Being"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 10th level, a plague eater always gains the benefits of bonded senses when her phantom is manifested. She also gains the skill ranks and bonus to resist disease granted by the spirit’s emotional focus, even when her phantom is manifested."
+      },
+      {
+        "key": "DESC",
+        "value": "This replaces fused consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 22,
+    "record_key": "Plague Eater ~ Fused Well-Being"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

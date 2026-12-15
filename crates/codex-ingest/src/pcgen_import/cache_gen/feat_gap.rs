@@ -328,6 +328,12 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         dir: "pathfinder/paizo/player_companion/haunted_heroes_handbook",
         files: &["pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_feats.lst"],
     },
+    BookSpec {
+        rule_set: RuleSetId::Heog,
+        book_id: "heroes_of_golarion",
+        dir: "pathfinder/paizo/player_companion/heroes_of_golarion",
+        files: &["pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst"],
+    },
 ];
 
 /// Hoisted to `cache_gen` (R14-04).

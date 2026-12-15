@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Plague Eater ~ Disfiguring Touch",
+    "name": "Disfiguring Touch",
+    "class": "Plague Eater",
+    "description": "At 7th level, a plague eater can inflict upon others the superficial disfigurement associated with plague by casting disfiguring touchUM as a spell-like ability once per day. At 11th level and every 4 levels thereafter, the spiritualist can use this ability an additional time per day (to a maximum of four times per day at 19th level). This replaces calm spirit.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Plague Eater ~ Disfiguring Touch"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlagueEaterDisfiguringTimes|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Spiritualist|TIMES=PlagueEaterDisfiguringTimes|Disfiguring Touch"
+      },
+      {
+        "key": "DESC",
+        "value": "At 7th level, a plague eater can inflict upon others the superficial disfigurement associated with plague by casting disfiguring touchUM as a spell-like ability once per day. At 11th level and every 4 levels thereafter, the spiritualist can use this ability an additional time per day (to a maximum of four times per day at 19th level)."
+      },
+      {
+        "key": "DESC",
+        "value": "This replaces calm spirit.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PlagueEaterDisfiguringTimes|min((classlevel(\"Spiritualist\")-3)/4,4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 20,
+    "record_key": "Plague Eater ~ Disfiguring Touch"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

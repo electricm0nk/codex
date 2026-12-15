@@ -1,0 +1,93 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/HEROES_OF_GOLARION_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "HEOG",
+      "key": "Air Reservoir",
+      "name": "Air Reservoir",
+      "category": "General",
+      "cost_gp": 6.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HEOG",
+      "key": "Alchemical Cartridge (Gray Dust)",
+      "name": "Alchemical Cartridge (Gray Dust)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HEOG",
+      "key": "Alchemical Cartridge (Gray Dust Shot)",
+      "name": "Alchemical Cartridge (Gray Dust Shot)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HEOG",
+      "key": "Alchemical Cartridge (Smoke)",
+      "name": "Alchemical Cartridge (Smoke)",
+      "category": "General",
+      "cost_gp": 35.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HEOG",
+      "key": "Bullet (Screaming)",
+      "name": "Bullet (Screaming)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HEOG",
+      "key": "Dispelling Bullet",
+      "name": "Dispelling Bullet",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": null,
+      "description": "This +1 firearm bullet deals no damage but instead dispels one magical effect on the target, as dispel magic cast by a 5th-level wizard. If the target has multiple magical effects active, the lowest-level effect is targeted.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HEOG",
+      "key": "Air Repeater",
+      "name": "Air Repeater",
+      "category": "General",
+      "cost_gp": 600.0,
+      "weight_lbs": 6.0,
+      "description": "Misfire 1 (A misfire while an air repeater has the broken condition does not cause the firearm to explode, but it does destroy the air reservoir.)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HEOG",
+      "key": "Breech-Loader",
+      "name": "Breech-Loader",
+      "category": "General",
+      "cost_gp": 3000.0,
+      "weight_lbs": 4.0,
+      "description": "Misfire 1 (5 ft.)",
+      "name_pi_citation": null
+    }
+  ]
+}

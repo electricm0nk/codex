@@ -1,0 +1,181 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Bloodrager Bloodline ~ Medusa",
+    "name": "Medusa Bloodrager Bloodline",
+    "class": "Bloodrager",
+    "description": "No magical creature is more iconic in Iblydan lore than the medusa. Perhaps your lineage traces back to a medusa, or an ancestor survived a medusaâ€™s petrifying gaze and was forever changed by the experience. However the medusaâ€™s influence entered your bloodline, when you bloodrage, you gain fearsome and ancient powers.|PREVAREQ:Bloodrager_Medusa_Description,0",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodrager Bloodline ~ Medusa"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.SpecialQuality.ClassSpecialization.Bloodrager Bloodline"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlineLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlineProgressionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlineSpells1|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePowers|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower1|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower4|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower8|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower12|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower16|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower20|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower1LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower4LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower8LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower12LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower16LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower1Times|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_Description|0"
+      },
+      {
+        "key": "DESC",
+        "value": "No magical creature is more iconic in Iblydan lore than the medusa. Perhaps your lineage traces back to a medusa, or an ancestor survived a medusaâ€™s petrifying gaze and was forever changed by the experience. However the medusaâ€™s influence entered your bloodline, when you bloodrage, you gain fearsome and ancient powers.|PREVAREQ:Bloodrager_Medusa_Description,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Medusa Bloodrager Bloodline ~ Bonus Spells|PREVARGTEQ:Bloodrager_Medusa_BloodlineSpells1,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Medusa Bloodrager Bloodline ~ Bloodline Powers|PREVARGTEQ:Bloodrager_Medusa_BloodlinePowers,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Medusa Bloodrager Bloodline ~ Power LVL 01|PREVARGTEQ:Bloodrager_Medusa_BloodlinePower1,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Medusa Bloodrager Bloodline ~ Power LVL 04|PREVARGTEQ:Bloodrager_Medusa_BloodlinePower4,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Medusa Bloodrager Bloodline ~ Power LVL 08|PREVARGTEQ:Bloodrager_Medusa_BloodlinePower8,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Medusa Bloodrager Bloodline ~ Power LVL 12|PREVARGTEQ:Bloodrager_Medusa_BloodlinePower12,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Medusa Bloodrager Bloodline ~ Power LVL 16|PREVARGTEQ:Bloodrager_Medusa_BloodlinePower16,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Medusa Bloodrager Bloodline ~ Power LVL 20|PREVARGTEQ:Bloodrager_Medusa_BloodlinePower20,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Medusa_BloodlinePower1LVL|Bloodrager_Medusa_BloodlineLVL+BloodragerBloodlinePower1LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Medusa_BloodlinePower4LVL|Bloodrager_Medusa_BloodlineLVL+BloodragerBloodlinePower4LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Medusa_BloodlinePower8LVL|Bloodrager_Medusa_BloodlineLVL+BloodragerBloodlinePower8LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Medusa_BloodlinePower12LVL|Bloodrager_Medusa_BloodlineLVL+BloodragerBloodlinePower12LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Medusa_BloodlinePower16LVL|Bloodrager_Medusa_BloodlineLVL+BloodragerBloodlinePower16LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Medusa_BloodlinePower20LVL|Bloodrager_Medusa_BloodlineLVL+BloodragerBloodlinePower20LVLBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Bloodline|Medusa"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 65,
+    "record_key": "Bloodrager Bloodline ~ Medusa"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
@@ -71,6 +72,17 @@ class ProducerTest(unittest.TestCase):
                          (1, 1, 1))
         self.assertEqual(book["units"], d["unit_row"] + book["mod_only_rescue"] - book["duplicate_identity"])
         self.assertEqual(BIP.render(inv), BIP.render(self.produce(["newbook"])))  # deterministic
+
+    def test_a_unit_under_a_third_party_copyright_line_is_left_out_and_listed(self):
+        reason = "the creature of a third-party copyright line of the book"
+        with unittest.mock.patch.dict(BIP.THIRD_PARTY_LEFT_OUT, {"newbook:skill:fib": reason}):
+            inv = self.produce(["newbook"])
+        self.assertEqual([u["id"] for u in inv["units"]], ["newbook:skill:appraise", "newbook:skill:lore"])
+        book = inv["books"][0]
+        self.assertEqual(book["third_party_left_out"], {"newbook:skill:fib": reason})
+        self.assertEqual(book["units"], book["dispositions"]["unit_row"] + book["mod_only_rescue"]
+                         - book["duplicate_identity"] - len(book["third_party_left_out"]))
+        self.assertNotIn("third_party_left_out", self.produce(["newbook"])["books"][0])  # only when it applies
 
     def test_feat_spell_and_equipment_rows_are_units_only_with_their_classifying_token(self):
         _touch(os.path.join(self.nb, "nb_feats.lst"),

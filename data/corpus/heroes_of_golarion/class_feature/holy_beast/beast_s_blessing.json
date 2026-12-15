@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Holy Beast ~ Beast's Blessing",
+    "name": "Beast's Blessing",
+    "class": "Holy Beast",
+    "description": "A holy beast must worship a deity.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Holy Beast ~ Beast's Blessing"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shifter Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A holy beast must worship a deity."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_uw.lst",
+    "sha256": "9fc84de24529c8d1328b77c912238e97a3462c0a7d817b2e4934ae8f846bef6d",
+    "line": 9,
+    "record_key": "Holy Beast ~ Beast's Blessing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

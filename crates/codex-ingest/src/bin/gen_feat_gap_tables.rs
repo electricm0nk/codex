@@ -345,6 +345,12 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "haunted_heroes_handbook",
         files: &["pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_feats.lst"],
     },
+    // heroes_of_golarion (HEOG), added the same way.
+    BookInput {
+        rule_set: RuleSetId::Heog,
+        slug: "heroes_of_golarion",
+        files: &["pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

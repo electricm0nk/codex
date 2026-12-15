@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Aspect ~ Snapping Turtle ~ Minor",
+    "name": "Minor Aspect of the Snapping Turtle",
+    "class": "Shifter Aspect",
+    "description": "You gain a +%1 enhancement bonus to Wisdom. At 8th level, this bonus increases to +4, and at 15th level, it increases to +6.|if(ShifterSnappingTurtleAspectLVL<8,2,if(ShifterSnappingTurtleAspectLVL<15,4,6))",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Aspect_of_the_SnappingTurtle_2"
+      },
+      {
+        "key": "KEY",
+        "value": "Shifter Aspect ~ Snapping Turtle ~ Minor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 enhancement bonus to Wisdom. At 8th level, this bonus increases to +4, and at 15th level, it increases to +6.|if(ShifterSnappingTurtleAspectLVL<8,2,if(ShifterSnappingTurtleAspectLVL<15,4,6))"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|WIS|if(ShifterSnappingTurtleAspectLVL<8,2,if(ShifterSnappingTurtleAspectLVL<15,4,6))|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 330,
+    "record_key": "Shifter Aspect ~ Snapping Turtle ~ Minor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:tempbonus",
+    "derived:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

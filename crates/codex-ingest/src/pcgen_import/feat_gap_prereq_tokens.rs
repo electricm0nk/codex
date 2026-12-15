@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 811 row(s) across 28 book(s).
+         /// 832 row(s) across 29 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -855,4 +855,26 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::HauntedHeroesHandbook, 15, "Spirit Oni Master", &["PRESKILL:1,Knowledge (planes)=4", "PREALIGN:LN,LE,NE"]),
     (RuleSetId::HauntedHeroesHandbook, 18, "Studied Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Investigator ~ Inspirational Expertise"]),
     (RuleSetId::HauntedHeroesHandbook, 19, "Subconscious Usurpation", &["PRECHECKBASE:1,Will=2"]),
+    // heroes_of_golarion — 21 of 21 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::Heog, 0, "Beast Speaker", &["PREMULT:3,[PRESKILL:1,Handle Animal=7],[PREABILITY:1,CATEGORY=Internal,Companion ~ Animal Companion],[PREVARGTEQ:AnimalCompanionMasterLVL,7]"]),
+    (RuleSetId::Heog, 1, "Beast Speaker Mastery", &["PREMULT:4,[PREABILITY:1,CATEGORY=FEAT,Beast Speaker],[PREVARGTEQ:TL,BeastSpeakerMasteryPreLvl],[PREVARNEQ:BeastSpeakerMasteryPreLvl,0],[PREABILITY:1,CATEGORY=Internal,TYPE.BeastSpeakerCompanion]"]),
+    (RuleSetId::Heog, 2, "Dragon Shot", &["PREMULT:2,[PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Amateur Gunslinger],[PREABILITY:1,CATEGORY=Special Ability,Gunslinger ~ Grit]],[PRESKILL:1,Spellcraft=5]"]),
+    (RuleSetId::Heog, 3, "Infused Spell Cartridges", &["PREABILITY:2,CATEGORY=FEAT,Arcane Strike,Spell Cartridges", "PRESTAT:1,INT=15", "PRETEXT:Ability to cast 4th-level arcane spells", "PREWEAPONPROF:1,TYPE=Firearm"]),
+    (RuleSetId::Heog, 4, "Mental Stare", &["PREABILITY:1,CATEGORY=Special Ability,Mesmerist ~ Hypnotic Stare"]),
+    (RuleSetId::Heog, 5, "Overpowering Stare", &["PREABILITY:1,CATEGORY=Special Ability,Mesmerist ~ Painful Stare", "PRECLASS:1,Mesmerist=11"]),
+    (RuleSetId::Heog, 6, "Recall Ammunition", &["PREMULT:3,[PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Amateur Gunslinger],[PREABILITY:1,CATEGORY=Special Ability,Gunslinger ~ Grit]],[PREATT:9],[PRESKILL:1,Spellcraft=5]"]),
+    (RuleSetId::Heog, 7, "Spell Cartridges", &["PREABILITY:1,CATEGORY=FEAT,Arcane Strike", "PRETEXT:Ability to cast 4th-level arcane spells", "PREWEAPONPROF:1,TYPE=Firearm"]),
+    (RuleSetId::Heog, 8, "Consume Power", &["PREFACT:1,TEMPLATES,IsWyrwood=true", "PRESKILL:1,Spellcraft=3"]),
+    (RuleSetId::Heog, 9, "Expressionless", &["PREFACT:1,TEMPLATES,IsWyrwood=true"]),
+    (RuleSetId::Heog, 10, "Freeze in Place", &["PREFACT:1,TEMPLATES,IsWyrwood=true", "PRESKILL:1,Stealth=5"]),
+    (RuleSetId::Heog, 11, "Ioun Resonance", &["PREFACT:1,TEMPLATES,IsWyrwood=true"]),
+    (RuleSetId::Heog, 12, "Lifecrafting", &["PREABILITY:2,CATEGORY=FEAT,Craft Construct,Leadership", "PREFACT:1,TEMPLATES,IsWyrwood=true"]),
+    (RuleSetId::Heog, 13, "Magical Heart", &["PREABILITY:2,CATEGORY=FEAT,Arcane Strike,Improved Unarmed Strike", "PREFACT:1,TEMPLATES,IsWyrwood=true"]),
+    (RuleSetId::Heog, 14, "Occult Conduit", &["PREABILITY:2,CATEGORY=Special Ability,Occultist ~ Implements,Occultist ~ Mental Focus", "PREFACT:1,TEMPLATES,IsWyrwood=true", "PRETEXT:Caster level 5th"]),
+    (RuleSetId::Heog, 15, "Sword's Shadow", &["PREABILITY:1,CATEGORY=FEAT,Deft Hands", "PREATT:7", "PREFACT:1,TEMPLATES,IsWyrwood=true"]),
+    (RuleSetId::Heog, 16, "Glorious Blaze", &["PREDEITY:[redacted PI]", "PREFACT:1,TEMPLATES,IsGoblin=true"]),
+    (RuleSetId::Heog, 17, "Mental Derail", &["PREFACT:1,TEMPLATES,IsGoblin=true"]),
+    (RuleSetId::Heog, 18, "Piercing Chant", &["PREFACT:1,TEMPLATES,IsGoblin=true"]),
+    (RuleSetId::Heog, 19, "Robust Stench", &["PREFACT:1,TEMPLATES,IsGoblin=true"]),
+    (RuleSetId::Heog, 20, "Sacred Pyromania", &["PREDEITY:[redacted PI]", "PREFACT:1,TEMPLATES,IsGoblin=true"]),
 ];

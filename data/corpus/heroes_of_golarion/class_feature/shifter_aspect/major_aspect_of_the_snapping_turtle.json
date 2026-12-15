@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Aspect ~ Snapping Turtle ~ Major",
+    "name": "Major Aspect of the Snapping Turtle",
+    "class": "Shifter Aspect",
+    "description": "Your shape changes to that of a Large giant snapping turtle. While in this form, you gain low-light vision, scent (30 feet), a swim speed of 20 feet, and a bite attack (1d8 + %1 damage).|1.5*STR",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Aspect_of_the_SnappingTurtle_3"
+      },
+      {
+        "key": "KEY",
+        "value": "Shifter Aspect ~ Snapping Turtle ~ Major"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShifterSnappingTurtleMajor|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your shape changes to that of a Large giant snapping turtle. While in this form, you gain low-light vision, scent (30 feet), a swim speed of 20 feet, and a bite attack (1d8 + %1 damage).|1.5*STR"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, you gain an insight bonus equal to your Wisdom modifier to your CMD against bull rush, drag, overrun, reposition, and trip attempts.|PREVARGTEQ:ShifterSnappingTurtleAspectLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "At 15th level, you gain DR 5/silver.|PREVARGTEQ:ShifterSnappingTurtleAspectLVL,15"
+      },
+      {
+        "key": "MOVE",
+        "value": "Swim,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Low-Light Vision|Scent|PREVAREQ:ShifterSnappingTurtleMajor,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Snapping Turtle Aspect ~ Natural Attack|PREVAREQ:ShifterSnappingTurtleMajor,1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|ShifterSnappingTurtleMajor|1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEADD|TYPE.Swim|20"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|CMD_BullRush,CMD_Drag,CMD_Overrun,CMD_Reposition,CMD_Trip|WIS|TYPE=Insight|PREVARGTEQ:ShifterSnappingTurtleAspectLVL,8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 331,
+    "record_key": "Shifter Aspect ~ Snapping Turtle ~ Major"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:prose_formula_segment",
+    "derived:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,75 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Sphinx Bloodrager Bloodline ~ Master of Mysteries",
+    "name": "Master of Mysteries",
+    "class": "Bloodrager",
+    "description": "At 16th level, you can cast either maze or symbol of insanity once per day as a spell-like ability, with a caster level equal to your character level. You also gain spell resistance equal to 11 + your level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sphinx Bloodrager Bloodline ~ Master of Mysteries"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Sphinx Bloodrager Bloodline ~ Power LVL 16.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Sphinx"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Sphinx_BloodlineProgressionLVL,16"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Sphinx_BloodlinePower16LVL|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Bloodrager|CASTERLEVEL=TL|Maze|Symbol of Insanity"
+      },
+      {
+        "key": "DESC",
+        "value": "At 16th level, you can cast either maze or symbol of insanity once per day as a spell-like ability, with a caster level equal to your character level. You also gain spell resistance equal to 11 + your level."
+      },
+      {
+        "key": "SR",
+        "value": "11+classlevel(\"Bloodrager\")"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|SphinxBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 139,
+    "record_key": "Sphinx Bloodrager Bloodline ~ Master of Mysteries"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard",
+    "derived:spells",
+    "derived:sr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

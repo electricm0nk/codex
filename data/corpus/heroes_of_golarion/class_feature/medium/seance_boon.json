@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Medium ~ Psomeira Seance Boon",
+    "name": "Seance Boon",
+    "class": "Medium",
+    "description": "You gain a +2 morale bonus on attack rolls against creatures that are at least one size category larger than you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium ~ Psomeira Seance Boon"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.SpecialQuality.Supernatural.SeanceBoon"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 morale bonus on attack rolls against creatures that are at least one size category larger than you."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 63,
+    "record_key": "Medium ~ Psomeira Seance Boon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

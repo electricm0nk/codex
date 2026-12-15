@@ -544,4 +544,8 @@ pub enum RuleSetId {
     /// feats come through `feat_gap_tables`, its spells through
     /// `rules_catalog::haunted_heroes_handbook::spell_list`.
     HauntedHeroesHandbook,
+    /// The Player Companion book `heroes_of_golarion` (`SOURCESHORT:HEOG`), added through the one book
+    /// table; named by its book code because its title holds a Product Identity term. Its feats come
+    /// through `feat_gap_tables`; it has no spells.
+    Heog,
 }

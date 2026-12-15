@@ -335,7 +335,7 @@ fn a_heroes_of_golarion_item_feat_and_class_feature_are_served() {
     let feat = feats
         .entries
         .iter()
-        .find(|entry| entry.source == "HeroesOfGolarion" && entry.name == "Beast Speaker")
+        .find(|entry| entry.source == "Heog" && entry.name == "Beast Speaker")
         .expect("Beast Speaker is served from the book");
     let words = feat.description.as_deref().unwrap_or_default();
     assert!(words.contains("beast speakers"), "Beast Speaker's own words: {words:?}");

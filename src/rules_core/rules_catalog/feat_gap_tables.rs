@@ -41,6 +41,7 @@ pub fn feat_gap_rows_for(rule_set: RuleSetId) -> &'static [FeatCatalogRecord] {
         RuleSetId::AdvancedClassOrigins => &*ADVANCED_CLASS_ORIGINS_FEAT_GAP_ROWS,
         RuleSetId::OccultOrigins => &*OCCULT_ORIGINS_FEAT_GAP_ROWS,
         RuleSetId::HauntedHeroesHandbook => &*HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::Heog => &*HEROES_OF_GOLARION_FEAT_GAP_ROWS,
         _ => &[],
     }
 }
@@ -129,3 +130,5 @@ pub static OCCULT_ORIGINS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/OCCULT_ORIGINS_FEAT_GAP_ROWS");
 pub static HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS");
+pub static HEROES_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HEROES_OF_GOLARION_FEAT_GAP_ROWS");
