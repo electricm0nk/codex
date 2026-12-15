@@ -5,8 +5,8 @@
 | Card | CODEX-137 (package card E6-limit), status complete |
 | Date | 2026-12-14 |
 | Base | `origin/tranche-48` `0bd10abb20` |
-| Work commit | `a70ed02b2b` (code, docs, tests) before the rebase; landed SHA: `git log --oneline --grep 'E6-limit' origin/tranche-48` |
-| YouTrack | CODEX-137 `Done`; tag `todd-review` with the decision block at the top of the description; comment count: `yt -g "$B/issues/CODEX-137/comments?fields=id" \| jq length` (4 at the time of the Done comment) |
+| Work commit | `a70ed02b2b` (code, docs, tests) and `ee2806f66c` (receipt, decisions) on `origin/tranche-48`; pushed without a rebase (the base had not moved), so the runs of section 3 ran on the landed code |
+| YouTrack | CODEX-137 `Done`; tag `todd-review` with the decision block at the top of the description; comment count: `yt -g "$B/issues/CODEX-137/comments?fields=id" \| jq length` (3 after the Done comment: `get_issue` `totalComments` 3, read back with State `Done`, 2026-12-14) |
 | Found cards | none |
 | Remainder | none |
 | Scope | D-20 files plus `scripts/build_example_form.py` (the example form's builder, a pack file; it gained `--pad-to` to build the timing form) and package docs; `git diff --name-only origin/tranche-48...HEAD -- apps/desktop/src/ \| wc -l` -> 0 |
