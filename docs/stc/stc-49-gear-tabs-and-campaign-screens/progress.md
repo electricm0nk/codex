@@ -76,6 +76,18 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
   every one (62 on the sprint); every `todd-review` card of the package (14) has its D-32 block; `needs-todd` is
   empty; the lead shared the new tag `next-package-intake` with user `todd`. Fifth run started
   (`wf_8d44b74e-c81`): CODEX-142 and CODEX-148, then E7.1 to E7.4.
+- 2026-12-15: the lead merged `origin/develop` (at `e1d10f1f51`) into `tranche-49` with no conflict, head
+  `414b45632a`; `python3 scripts/test_inventory.py render` then `check` printed "ok: 1434 units = 1434 inventory
+  rows". Reason: the PR check "Pack A end to end" needs that commit (peer message from the STC-47 session, checked
+  with `git merge-base --is-ancestor e1d10f1f51 origin/develop`).
+- 2026-12-15: the fifth run ended (run `wf_8d44b74e-c81`, 6 agents, all `complete`): CODEX-148 (the smoke row
+  waited too short a time; no product change; the speed work is CODEX-150, tag `next-package-intake`,
+  `todd-review`), CODEX-142 (the printed spell page of a manifester; fixed, `caded063bd`), E7.1 (CODEX-74), E7.2
+  (CODEX-75, the retrospective), E7.3 (CODEX-76, the sweep), E7.4 (CODEX-77, version 0.49.0, `2a5e1024a7`).
+  Reconcile: 46 cards under CODEX-53, 44 `Done`; `Open` are CODEX-78 and CODEX-79 only; `needs-todd` is empty;
+  every `todd-review` card of the package has its D-32 block. Two receipt slips, not corrected: the CODEX-77
+  record is the section in `receipts.md`, not a file under `artifacts/epic_7/`; the CODEX-142 receipt says 3
+  comments, the card has 2. Next: E7.5 (CODEX-78), the pull request `tranche-49 -> develop`.
 
 ## DISCOVERED
 - 2026-12-14, CODEX-122 (found card): CODEX-131 — once bought items resolve, three gear smoke rows stay red for other causes: Move to after a container rename (`sheet-gear-customize`), Wear on a ring that sits in the Pouch (`sheet-gear-wear-by-button`), no ring question (`sheet-gear-wear-ring-question`). Also `todd-review` on CODEX-122: its fix writes `authoring_workbench.rs` (no lane) and E6.2's `spec.json` re-pins.

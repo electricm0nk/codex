@@ -158,6 +158,7 @@ State at the end of the fourth run (2026-12-15, run `wf_6efd2be5-d6d`); search `
 | Card | Found by | What | State |
 |---|---|---|---|
 | CODEX-138, 139, 140, 141 | (above) | (above) | `Done` |
-| CODEX-142 | CODEX-141 | the printed spell page of a manifester prints per-level known lines (found by reading) | fifth run |
-| CODEX-148 | E6.2 | Enter on a worn Longsword moves nothing unless the market rows ran first | fifth run |
+| CODEX-142 | CODEX-141 | the printed spell page of a manifester prints per-level known lines (found by reading) | `Done` |
+| CODEX-148 | E6.2 | Enter on a worn Longsword moves nothing unless the market rows ran first | `Done` (the row waited too short a time; `todd-review`) |
 | CODEX-149 | E7.1 | CODEX-101 and CODEX-135 carried `STC-49-intake` but are features for a later package; moved to tag `next-package-intake` (`todd-review`) | `Done` |
+| CODEX-150 | CODEX-148 | a gear write is slow on a fresh app (each write loads the sheet three times); a Feature with tag `next-package-intake`, no parent, not on the package board | `Submitted`; not a card of this package |
