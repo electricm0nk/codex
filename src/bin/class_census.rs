@@ -189,13 +189,15 @@ fn run_json(json_path: &str) -> i32 {
     let results = sweep_non_prestige(&fixture, &entries);
     std::panic::set_hook(previous_hook);
 
-    // F0-check finding 2 (RED first): `blocked` is a count over the
+    // F0-check finding 2: `blocked` is a count over the
     // NON-PRESTIGE sweep, exactly as `computed` is -- never `ids -
     // computed`. The old `ids - computed` silently folded every one of the
     // 74 prestige ids (never swept in `results` at all) into "blocked", so
     // `blocked` (93) + `computed` (42) equalled the FULL merged `ids` (135)
-    // instead of `non_prestige_swept` (61) -- see
-    // `partition_non_prestige_never_folds_in_the_prestige_ids` below.
+    // instead of `non_prestige_swept` (61). The test
+    // `partition_non_prestige_never_folds_in_the_prestige_ids` below guards
+    // `partition_non_prestige` itself; no test checks that this call site
+    // passes it the non-prestige sweep.
     let (computed, blocked) = partition_non_prestige(&results);
 
     // SD-36 F4a: every row states whether the desktop creation roster offers it, and if not,
@@ -538,51 +540,38 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use codex::rules_core::class_census::load_sweep_fixture;
+    use codex::rules_core::class_census::ClassFamily;
 
-    /// F0-check finding 2 (RED first, `cargo test --locked -j 2 --bin
-    /// class_census`): `partition_non_prestige`'s own `(computed, blocked)`
-    /// pair must sum to the non-prestige population it was measured over
-    /// (`results.len()`) -- NEVER the full merged census `ids`, which also
-    /// carries the 74 prestige ids `sweep_non_prestige` never sweeps at
-    /// all. This is the exact invariant whose violation (`blocked = ids -
-    /// computed`) made `docs/architecture/status.md` print "93 of 135" for
-    /// a population of 61.
+    fn row(class_id: &str, levels_blocked: Vec<u8>) -> ClassSweepResult {
+        ClassSweepResult {
+            class_id: class_id.to_string(),
+            family: ClassFamily::Crb,
+            books: Vec::new(),
+            registries: Vec::new(),
+            max_level: 20,
+            levels_computed: Vec::new(),
+            levels_blocked,
+            blocking: Vec::new(),
+        }
+    }
+
+    /// F0-check finding 2 (`cargo test --locked --bin class_census`):
+    /// `partition_non_prestige`'s `(computed, blocked)` pair counts only the
+    /// rows it was given -- NEVER the full merged census `ids`, which also
+    /// carries the prestige ids `sweep_non_prestige` never sweeps. The old
+    /// `blocked = ids - computed` made `docs/architecture/status.md` print
+    /// "93 of 135" for a population of 61. Two hand-built rows (one
+    /// Computed, one Blocked) pin both counts exactly, so any `blocked` that
+    /// is not "rows that are not Computed" fails here.
     #[test]
-    #[ignore = "slow"]
     fn partition_non_prestige_never_folds_in_the_prestige_ids() {
-        let entries = census();
-        let ids = entries.len();
-        let fixture = load_sweep_fixture().expect("shared deterministic fixture must load cleanly");
-
-        let previous_hook = std::panic::take_hook();
-        std::panic::set_hook(Box::new(|_| {}));
-        let results = sweep_non_prestige(&fixture, &entries);
-        std::panic::set_hook(previous_hook);
-
-        let (computed, blocked) = partition_non_prestige(&results);
-
+        let results = [row("computed_class", Vec::new()), row("blocked_class", vec![1])];
         assert_eq!(
-            computed + blocked,
-            results.len(),
-            "computed + blocked must partition exactly the non-prestige population swept"
+            partition_non_prestige(&results),
+            (1, 1),
+            "one Computed and one Blocked row must partition as (1, 1) -- blocked counts the \
+             swept rows that are not Computed, never ids - computed"
         );
-        // The real corpus has prestige ids at all (74, measured elsewhere),
-        // so the non-prestige population is strictly smaller than the full
-        // merged census -- proving the two denominators are genuinely
-        // different, not coincidentally equal in this fixture.
-        assert!(
-            results.len() < ids,
-            "non-prestige population ({}) must be strictly smaller than the full census ({ids}) \
-             -- otherwise this test cannot distinguish the fixed denominator from the old bug",
-            results.len()
-        );
-        assert_ne!(
-            computed + blocked,
-            ids,
-            "computed + blocked ({}) must NOT equal the full merged ids ({ids}) -- that is \
-             exactly the F0-check finding 2 regression shape (`blocked = ids - computed`)",
-            computed + blocked
-        );
+        assert_eq!(partition_non_prestige(&[]), (0, 0), "no rows swept, nothing to count");
     }
 }
