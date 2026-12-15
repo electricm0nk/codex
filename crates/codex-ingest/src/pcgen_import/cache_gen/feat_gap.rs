@@ -298,6 +298,12 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         dir: "pathfinder/paizo/player_companion/monster_hunters_handbook",
         files: &["pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst"],
     },
+    BookSpec {
+        rule_set: RuleSetId::AnimalArchive,
+        book_id: "animal_archive",
+        dir: "pathfinder/paizo/player_companion/animal_archive",
+        files: &["pathfinder/paizo/player_companion/animal_archive/anar_feats.lst"],
+    },
 ];
 
 /// Hoisted to `cache_gen` (R14-04).

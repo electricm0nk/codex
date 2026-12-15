@@ -210,6 +210,8 @@ const EQUIPMENT_BOOK_MTT: &str = "MTT";
 const EQUIPMENT_BOOK_TG: &str = "TG";
 // Monster Hunter's Handbook, a Player Companion book added the same way.
 const EQUIPMENT_BOOK_MHH: &str = "MHH";
+// Animal Archive, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_ANAR: &str = "ANAR";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -803,6 +805,14 @@ const BOOK_INPUTS: &[BookInput] = &[
             "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_arms_armor.lst",
             "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_general.lst",
             "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_ANAR,
+        slug: "animal_archive",
+        files: &[
+            "pathfinder/paizo/player_companion/animal_archive/anar_equipment.lst",
+            "pathfinder/paizo/player_companion/animal_archive/anar_equipmods.lst",
         ],
     },
 ];

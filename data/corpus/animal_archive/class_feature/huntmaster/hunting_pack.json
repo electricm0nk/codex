@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Huntmaster ~ Hunting Pack",
+    "name": "Hunting Pack",
+    "class": "Huntmaster",
+    "description": "At 1st level, a huntmaster forms a close bond with an animal companion. This animal companion functions as a druid's animal companion, using the cavalier's level as his effective druid level. He can choose either a bird or a dog when selecting his animal companion. The huntmaster can have more than one animal companion, but he must divide up his effective druid level between his companions to determine the abilities of each companion. Each time a huntmaster's effective druid level increases, he must decide how to allocate the increase among his animal companions (including the option of adding a new 1st-level companion). Once an effective druid level is allocated to a particular companion, it cannot be redistributed while that companion is in the huntmaster's service (he must release a companion or wait until a companion dies to allocate its levels to another companion). The share spells animal companion ability does not give the huntmaster the ability to cast a single spell so that it affects all of his animal companions. A huntmaster's animal companions gain a bonus on Survival checks to follow tracks equal to i/2 the cavalier's class level (minimum i). This ability replaces mount.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Huntmaster ~ Hunting Pack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.ClassFeatures.CavalierClassFeatures.SpecialQuality.Huntmaster Companion"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionMasterLVL_Huntmaster|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HuntmasterCompanionLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a huntmaster forms a close bond with an animal companion. This animal companion functions as a druid's animal companion, using the cavalier's level as his effective druid level. He can choose either a bird or a dog when selecting his animal companion. The huntmaster can have more than one animal companion, but he must divide up his effective druid level between his companions to determine the abilities of each companion. Each time a huntmaster's effective druid level increases, he must decide how to allocate the increase among his animal companions (including the option of adding a new 1st-level companion). Once an effective druid level is allocated to a particular companion, it cannot be redistributed while that companion is in the huntmaster's service (he must release a companion or wait until a companion dies to allocate its levels to another companion). The share spells animal companion ability does not give the huntmaster the ability to cast a single spell so that it affects all of his animal companions. A huntmaster's animal companions gain a bonus on Survival checks to follow tracks equal to i/2 the cavalier's class level (minimum i). This ability replaces mount."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Huntmaster Companion Choice|HuntmasterCompanionLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HuntmasterCompanionLVL|CompanionMasterLVL_Huntmaster"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CompanionMasterLVL_Huntmaster|classlevel(\"Cavalier\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 23,
+    "record_key": "Huntmaster ~ Hunting Pack"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

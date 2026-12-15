@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Huntmaster ~ Class Skills",
+    "name": "Class Skills",
+    "class": "Huntmaster",
+    "description": "A huntmaster gains Knowledge (nature), Stealth, and Survival as class skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Huntmaster ~ Class Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.CavalierClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A huntmaster gains Knowledge (nature), Stealth, and Survival as class skills."
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Nature)|Stealth|Survival"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 20,
+    "record_key": "Huntmaster ~ Class Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

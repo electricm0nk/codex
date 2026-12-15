@@ -313,6 +313,12 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "monster_hunters_handbook",
         files: &["pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst"],
     },
+    // Animal Archive, added the same way.
+    BookInput {
+        rule_set: RuleSetId::AnimalArchive,
+        slug: "animal_archive",
+        files: &["pathfinder/paizo/player_companion/animal_archive/anar_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

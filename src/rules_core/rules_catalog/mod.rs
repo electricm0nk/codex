@@ -152,6 +152,7 @@ pub mod acg;
 pub mod advanced_race_guide;
 pub mod adventurers_armory_2;
 pub mod adventurers_guide;
+pub mod animal_archive;
 pub mod apg;
 pub mod archetype_swap;
 pub mod beastiary1;
@@ -522,4 +523,7 @@ pub enum RuleSetId {
     /// feats come through `feat_gap_tables`, its spells through
     /// `rules_catalog::monster_hunters_handbook::spell_list`.
     MonsterHuntersHandbook,
+    /// Animal Archive, a Player Companion book added through the one book table. Its feats come
+    /// through `feat_gap_tables`, its spells through `rules_catalog::animal_archive::spell_list`.
+    AnimalArchive,
 }

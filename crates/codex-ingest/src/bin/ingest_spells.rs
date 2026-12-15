@@ -415,6 +415,15 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
+    BookInput {
+        id: "animal_archive",
+        display_name: "Animal Archive",
+        lst_rel: "pathfinder/paizo/player_companion/animal_archive/anar_spells.lst",
+        table_id: "animal_archive/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
 ]);
 
 /// Referenced so `cargo build`/`clippy` see these modules as used -- their
@@ -1202,6 +1211,7 @@ mod tests {
                 "melee_tactics_toolbox",
                 "technology_guide",
                 "monster_hunters_handbook",
+                "animal_archive",
             ]
         );
     }

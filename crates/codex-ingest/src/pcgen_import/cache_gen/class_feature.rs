@@ -194,6 +194,7 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("melee_tactics_toolbox", "pathfinder/paizo/player_companion/melee_tactics_toolbox", "mtt_abilities_class.lst"),
     ("technology_guide", "pathfinder/paizo/campaign_setting/technology_guide", "tg_abilities_class.lst"),
     ("monster_hunters_handbook", "pathfinder/paizo/player_companion/monster_hunters_handbook", "mhh_abilities_class.lst"),
+    ("animal_archive", "pathfinder/paizo/player_companion/animal_archive", "anar_abilities_class.lst"),
 ];
 
 /// Substring every `class_feature` book's own `*abilities_class*.lst`

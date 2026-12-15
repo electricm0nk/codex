@@ -1,0 +1,25 @@
+{
+  "book": "animal_archive",
+  "classified_at": "2026-12-15T03:40:00Z",
+  "license_declaration": {
+    "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md \u00a72.2; the book's own _animal_archive.pcc carries ISOGL:YES, a live COPYRIGHT block and a real OGL.txt",
+    "product_identity_note": "Named deities, NPCs and unique places are Product Identity; item, feat, spell and class-feature rules text is Open Game Content.",
+    "product_identity_source": "the book's OGL Section 15 Product Identity section (_animal_archive.pcc COPYRIGHT block)"
+  },
+  "operator_sign_off": {
+    "note": "Set true only after an operator has reviewed this book's classification pass, per docs/governance/ogl-pi-blacklist.md's DRAFT header.",
+    "signed_off": false,
+    "signed_off_at": null
+  },
+  "records_processed": 282,
+  "records_redacted": 0,
+  "redaction_policy": {
+    "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
+    "blacklist_version_reviewed": "2026-07-27",
+    "marker": "[redacted PI]",
+    "pi_field_recorded": true,
+    "schema_preserving": true
+  },
+  "redistribution_posture": "ogl-notice-attached",
+  "screening_method_note": "records_processed 282 = find data/corpus/animal_archive -mindepth 2 -name '*.json' ! -name LICENSE.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l (per kind: equipment: 135 (133 items + 2 in equipment/equipmods), feat: 13, spell: 10, class_feature: 124); records_redacted 0 = the records among them whose pi_marker or pi_field is set or whose license is not OGL (none: the book's .lst files carry no NAMEISPI:YES or DESCISPI:YES token, and no record hit the blacklist term screen). Every record was written by a generator that screens each field against docs/governance/ogl-pi-blacklist.md's term list and the row's own NAMEISPI:/DESCISPI: declaration (gen_cache_equipment_gap, gen_cache_feat_gap, gen_cache_spell_lane_dump, gen_cache_class_feature). This is NOT an exhaustive human legal review; it is a bounded term scan plus the corpus's own declared-PI tokens. The book's .pcc COPYRIGHT block carries one third-party line (Necromancer Games' Tome of Horrors Complete, for the Axe Beak); no record of the book is that creature or names it (grep -il 'axe beak' over the book's .lst files prints nothing), so no record is left out for a third-party copyright."
+}

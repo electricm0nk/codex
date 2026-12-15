@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Huntmaster ~ Animal Trainer",
+    "name": "Animal Trainer",
+    "class": "Huntmaster",
+    "description": "At 4th level, a huntmaster's expert trainer ability applies to birds and dogs rather than mounts. This modifies the expert trainer ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Huntmaster ~ Animal Trainer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.ClassFeatures.CavalierClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 4th level, a huntmaster's expert trainer ability applies to birds and dogs rather than mounts. This modifies the expert trainer ability."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 26,
+    "record_key": "Huntmaster ~ Animal Trainer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

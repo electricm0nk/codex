@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Bodyguard ~ Animal Feats",
+    "name": "Animal Feats",
+    "class": "Bodyguard",
+    "description": "In addition to the standard animal companion feats, a bodyguard may select Bodyguard, Combat Patrol, Heroic Defiance, Heroic Recovery, and In Harm's Way.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bodyguard ~ Animal Feats"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompanionClassFeatures.ArchetypeAbility.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatBodyguard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatCombatPatrol|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatHeroicDefiance|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatHeroicRecovery|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatInHarmsWay|0"
+      },
+      {
+        "key": "DESC",
+        "value": "In addition to the standard animal companion feats, a bodyguard may select Bodyguard, Combat Patrol, Heroic Defiance, Heroic Recovery, and In Harm's Way."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatBodyguard|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatCombatPatrol|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatHeroicDefiance|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatHeroicRecovery|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatInHarmsWay|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Companion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 121,
+    "record_key": "Bodyguard ~ Animal Feats"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

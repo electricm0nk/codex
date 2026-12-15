@@ -883,6 +883,7 @@ fn main() {
             RuleSetId::AdventurersArmory => "adventurers_armory",
             RuleSetId::TechnologyGuide => "technology_guide",
             RuleSetId::MonsterHuntersHandbook => "monster_hunters_handbook",
+            RuleSetId::AnimalArchive => "animal_archive",
         };
         let records = table.entries.len();
         let wired_here = table

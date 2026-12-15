@@ -567,6 +567,7 @@ fn main() {
         "melee_tactics_toolbox",
         "technology_guide",
         "monster_hunters_handbook",
+        "animal_archive",
     ];
 
     let mut total_enriched = 0u32;

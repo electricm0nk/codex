@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 690 row(s) across 23 book(s).
+         /// 703 row(s) across 24 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -729,4 +729,18 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::MonsterHuntersHandbook, 34, "Resisting Grappler", &["PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]"]),
     (RuleSetId::MonsterHuntersHandbook, 35, "Shared Quarry", &["PREABILITY:2,CATEGORY=Special Ability,Ranger ~ Hunter's Bond,Ranger ~ Quarry"]),
     (RuleSetId::MonsterHuntersHandbook, 36, "Stone to Flesh Savant", &["PREABILITY:2,CATEGORY=Special Ability,Paladin ~ Lay on Hands,Paladin ~ Mercy", "PRECLASS:1,Paladin=12"]),
+    // animal_archive — 13 of 13 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::AnimalArchive, 0, "Boon Companion", &["PREMULT:1,[PREVARGT:AnimalCompanionLVL,0],[PREVARGT:FamiliarLVL,0],[PREVARGT:SpecialMountLVL,0],[PREVARGT:CavalierMountLVL,0],[PREVARGT:HuntmasterCompanionLVL,0],[PREABILITY:1,CATEGORY=Special Ability,TYPE.Animal Companion,TYPE.Familiar,TYPE.Mount,TYPE.Special Mount,TYPE.Huntmaster Companion]"]),
+    (RuleSetId::AnimalArchive, 1, "Critical Conduit", &["PREABILITY:1,CATEGORY=Special Ability,Familiar ~ Deliver Touch Spells", "PRERACE:1,RACESUBTYPE=Familiar", "PRETEXT:Prerequisites: Deliver touch spells ability, familiar."]),
+    (RuleSetId::AnimalArchive, 2, "Extra Item Slot", &["!PRERACE:1,RACETYPE=Humanoid,RACETYPE=Outsider", "PRETEXT:Prerequisite: Non-humanoid body shape."]),
+    (RuleSetId::AnimalArchive, 3, "Familiar Focus", &["PRERACE:1,RACESUBTYPE=Familiar", "PRETEXT:Prerequisite: Familiar."]),
+    (RuleSetId::AnimalArchive, 4, "Familiar Spell", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.Familiar", "PRETEXT:Prerequisite: Spellcaster with familiar class feature."]),
+    (RuleSetId::AnimalArchive, 5, "Jumper", &["!PRERACE:1,RACETYPE=Humanoid,RACETYPE=Outsider", "PRESKILL:1,Acrobatics=1", "PRETEXT:Prerequisites: Acrobatics 1 rank, creature type other than humanoid or outsider."]),
+    (RuleSetId::AnimalArchive, 6, "Lithe Attacker", &["PREABILITY:1,CATEGORY=FEAT,Narrow Frame", "PRERACE:1,RACETYPE=Animal,RACETYPE=Magical Beast", "PRESKILL:1,Escape Artist=5", "PRETEXT:Prerequisites: Narrow Frame, Escape Artist 5 ranks, animal or magical beast."]),
+    (RuleSetId::AnimalArchive, 7, "Master Of Your Kind", &["PRERACE:1,RACESUBTYPE=Familiar", "PRETEXT:Prerequisites: Familiar, speak with animals of its kind ability."]),
+    (RuleSetId::AnimalArchive, 8, "Narrow Frame", &["PRERACE:1,RACETYPE=Animal,RACETYPE=Magical Beast", "PRESKILL:1,Escape Artist=1", "PRETEXT:Prerequisites: Escape Artist 1 rank, animal or magical beast."]),
+    (RuleSetId::AnimalArchive, 9, "Spell Sponge", &["PRERACE:1,RACESUBTYPE=Familiar,RACETYPE=Companion", "PRETEXT:Prerequisites: Animal companion or familiar, share spells ability."]),
+    (RuleSetId::AnimalArchive, 10, "Stable Gallop", &["PRERACE:1,RACETYPE=Animal,RACETYPE=Magical Beast", "PRETEXT:Prerequisite: Animal or magical beast."]),
+    (RuleSetId::AnimalArchive, 11, "Sure-Footed", &["PRELEGSGTEQ:4", "PRERACE:1,RACETYPE=Animal,RACETYPE=Magical Beast", "PRETEXT:Prerequisite: Quadruped animal or magical beast."]),
+    (RuleSetId::AnimalArchive, 12, "Valiant Steed", &["PRERACE:1,RACETYPE=Animal,RACETYPE=Magical Beast", "PRETEXT:Prerequisite: Animal or magical beast."]),
 ];

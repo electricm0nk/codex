@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T03:26:38Z",
+  "data": {
+    "key": "Sea Steed",
+    "school": "Transmutation",
+    "level": 2,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_spells.lst",
+    "sha256": "e9acca94a4d1988afadf3e9b4e987793d67b4a8b3217f298a827040dca26d1ad",
+    "line": 13,
+    "record_key": "Sea Steed"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

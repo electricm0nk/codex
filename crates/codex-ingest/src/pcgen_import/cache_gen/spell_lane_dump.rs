@@ -65,7 +65,7 @@ use codex::rules_core::rules_catalog::{
     adventurers_armory_2, adventurers_guide, bestiary, bestiary_4, bestiary_6,
     book_of_the_damned_volume_1, book_of_the_damned_volume_2, horror_adventures, inner_sea_faiths,
     inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races, inner_sea_temples,
-    inner_sea_world_guide, melee_tactics_toolbox, monster_codex, monster_hunters_handbook, technology_guide, mythic_adventures, occult_adventures, ultimate_combat, ultimate_equipment,
+    inner_sea_world_guide, melee_tactics_toolbox, monster_codex, monster_hunters_handbook, animal_archive, technology_guide, mythic_adventures, occult_adventures, ultimate_combat, ultimate_equipment,
     ultimate_intrigue, ultimate_magic, ultimate_magic_wordsofpower, ultimate_wilderness,
 };
 
@@ -619,6 +619,21 @@ fn book_specs() -> Vec<BookSpec> {
             dir: "pathfinder/paizo/player_companion/monster_hunters_handbook",
             spell_file: "mhh_spells.lst",
             entries: monster_hunters_handbook::spell_list::SPELL_LIST
+                .iter()
+                .map(|e| NormalizedEntry {
+                    key: e.key,
+                    name_pi_line: e.name_pi_line,
+                    school: e.school.map(|s| format!("{s:?}")),
+                    level: e.level,
+                    description: e.description,
+                })
+                .collect(),
+        },
+        BookSpec {
+            book_id: "animal_archive",
+            dir: "pathfinder/paizo/player_companion/animal_archive",
+            spell_file: "anar_spells.lst",
+            entries: animal_archive::spell_list::SPELL_LIST
                 .iter()
                 .map(|e| NormalizedEntry {
                     key: e.key,

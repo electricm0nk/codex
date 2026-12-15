@@ -31,7 +31,7 @@ use crate::rules_core::rules_catalog::{
     acg, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
     bestiary_6, book_of_the_damned_volume_1, book_of_the_damned_volume_2, crb, horror_adventures,
     inner_sea_faiths, inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races,
-    inner_sea_temples, inner_sea_world_guide, melee_tactics_toolbox, monster_codex, monster_hunters_handbook, mythic_adventures, technology_guide,
+    inner_sea_temples, inner_sea_world_guide, melee_tactics_toolbox, monster_codex, monster_hunters_handbook, mythic_adventures, technology_guide, animal_archive,
     occult_adventures, ultimate_combat, ultimate_equipment, ultimate_intrigue, ultimate_magic,
     ultimate_magic_wordsofpower, ultimate_wilderness,
 };
@@ -135,6 +135,8 @@ pub const SPELL_BOOK_MTT: &str = "MTT";
 pub const SPELL_BOOK_TG: &str = "TG";
 /// Monster Hunter's Handbook, a Player Companion book added through the one book table.
 pub const SPELL_BOOK_MHH: &str = "MHH";
+/// Animal Archive, a Player Companion book added through the one book table.
+pub const SPELL_BOOK_ANAR: &str = "ANAR";
 
 /// One ingested spell record, normalized across every book's own
 /// `spell_list` table.
@@ -472,6 +474,14 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             description: entry.description,
             domains: &[],
         });
+        let anar_rows = animal_archive::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+            book: SPELL_BOOK_ANAR,
+            key: entry.key,
+            school: entry.school.map(|school| format!("{school:?}")),
+            level: entry.level,
+            description: entry.description,
+            domains: &[],
+        });
         let chained: Vec<SpellCatalogRow> = crb_rows
             .chain(apg_rows)
             .chain(acg_rows)
@@ -503,6 +513,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             .chain(mtt_rows)
             .chain(tg_rows)
             .chain(mhh_rows)
+            .chain(anar_rows)
             .collect();
         // SD-31 wave-24 (integration cycle, W24-INTEGRATE): a later-chained
         // book can genuinely reprint an earlier book's spell verbatim (e.g.

@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Companion Archetype ~ Bodyguard",
+    "name": "Bodyguard",
+    "class": "Companion Archetype",
+    "description": "Some companions live lives of faithful devotion and steady vigilance, standing watch through long hours and always ready to leap into action to protect their master.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Companion Archetype ~ Bodyguard"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.CompanionArchetype.CF_CompanionAnimalFeats.CF_CompanionShareSpells.CF_CompanionEvasion.CF_CompanionMultiattack.CF_CompanionImprovedEvasion"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Companion=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Companion Archetype ~ Bodyguard],[!PREABILITY:1,CATEGORY=Archetype,TYPE.CF_CompanionAnimalFeats,TYPE.CF_CompanionShareSpells,TYPE.CF_CompanionEvasion,TYPE.CF_CompanionMultiattack,TYPE.CF_CompanionImprovedEvasion]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionAnimalFeats|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionShareSpells|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionEvasion|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionMultiattack|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionImprovedEvasion|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Some companions live lives of faithful devotion and steady vigilance, standing watch through long hours and always ready to leap into action to protect their master."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Bodyguard ~ Animal Feats|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Bodyguard ~ Shared Vigilance|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Bodyguard ~ Tenacious Guardian|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Bodyguard ~ Uncanny Dodge|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Bodyguard ~ Greater Tenacity|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionAnimalFeats|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionShareSpells|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionEvasion|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionMultiattack|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionImprovedEvasion|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Companion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 114,
+    "record_key": "Companion Archetype ~ Bodyguard"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

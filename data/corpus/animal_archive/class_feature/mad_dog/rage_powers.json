@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Mad Dog ~ Rage Powers",
+    "name": "Rage Powers",
+    "class": "Mad Dog",
+    "description": "The following rage powers complement the mad dog archetype: animal fury, beast totemArc, bestial leaper0c, primal scent0c, raging leaper, reckless abandonArc, scent, sprint0c, swift foot, and terrifying howl. The following new rage powers also complement this archetype: Ferocious Beast, Ferocious Beast, Greater.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mad Dog ~ Rage Powers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BarbarianClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The following rage powers complement the mad dog archetype: animal fury, beast totemArc, bestial leaper0c, primal scent0c, raging leaper, reckless abandonArc, scent, sprint0c, swift foot, and terrifying howl. The following new rage powers also complement this archetype: Ferocious Beast, Ferocious Beast, Greater."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 87,
+    "record_key": "Mad Dog ~ Rage Powers"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

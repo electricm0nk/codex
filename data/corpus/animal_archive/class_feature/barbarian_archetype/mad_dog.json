@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Barbarian Archetype ~ Mad Dog",
+    "name": "Mad Dog",
+    "class": "Barbarian",
+    "description": "Though named for the wild savages who fight alongside rabid dogs, mad dogs employ all manner of beasts as their battle brethren.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Barbarian Archetype ~ Mad Dog"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.BarbarianArchetype.BarbarianRage.BarbarianCFRagePower.BarbarianCFUncannyDodge.BarbarianCFImprovedUncannyDodge.BarbarianCFIndomitableWill.BarbarianRagePower2.BarbarianRagePower6.BarbarianRagePower10.BarbarianRagePower14.BarbarianRagePower18.BarbarianUncannyDodge.BarbarianImprovedUncannyDodge.BarbarianIndomitableWill"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Barbarian=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Barbarian Archetype ~ Mad Dog],[!PREABILITY:1,CATEGORY=Archetype,TYPE.BarbarianCFRagePowers,TYPE.BarbarianCFUncannyDodge,TYPE.BarbarianCFImprovedUncannyDodge,TYPE.BarbarianCFIndomitableWill,TYPE.BarbarianRagePowers,TYPE.BarbarianRagePower2,TYPE.BarbarianRagePower6,TYPE.BarbarianRagePower10,TYPE.BarbarianRagePower14,TYPE.BarbarianRagePower18,TYPE.BarbarianUncannyDodge,TYPE.BarbarianImprovedUncannyDodge,TYPE.BarbarianIndomitableWill]"
+      },
+      {
+        "key": "DESC",
+        "value": "Though named for the wild savages who fight alongside rabid dogs, mad dogs employ all manner of beasts as their battle brethren."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Barbarian Class Feature|AUTOMATIC|Mad Dog ~ War Beast|PRECLASS:1,Barbarian=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Barbarian Class Feature|AUTOMATIC|Mad Dog ~ Pack Tactics|PRECLASS:1,Barbarian=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Barbarian Class Feature|AUTOMATIC|Mad Dog ~ Rage|PRECLASS:1,Barbarian=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Barbarian Class Feature|AUTOMATIC|Mad Dog ~ Ferocious Fetch|PRECLASS:1,Barbarian=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Barbarian Class Feature|AUTOMATIC|Mad Dog ~ Damage Reduction|PRECLASS:1,Barbarian=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Barbarian Class Feature|AUTOMATIC|Mad Dog ~ Throat Cutter|PRECLASS:1,Barbarian=14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Barbarian Class Feature|AUTOMATIC|Mad Dog ~ Rage Powers|PRECLASS:1,Barbarian=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Barbarian"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 7,
+    "record_key": "Barbarian Archetype ~ Mad Dog"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}
