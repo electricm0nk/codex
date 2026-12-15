@@ -1,5 +1,6 @@
 """The PR check (.github/workflows/pr-tests.yml): root and desktop sweeps as two parallel jobs, a docs-only
-PR skips both, and one always-run job reports the result.
+PR skips them, and one always-run job reports the result of the four jobs it checks (root, desktop,
+desktop-slow, pack-a).
 
 Runs the shell the workflow ships (the `changes` step with a fake `gh`, the report step with the needs
 results in env), so the predicate and the verdict tested here are the ones CI runs.
@@ -58,13 +59,29 @@ class Shape(unittest.TestCase):
             self.assertEqual(JOBS[j]["needs"], "changes")
             self.assertIn("needs.changes.outputs.code == 'true'", JOBS[j]["if"])
 
-    def test_each_job_runs_its_slow_tier_after_its_sweep(self):
-        for job, ws in (("root", "root"), ("desktop", "desktop")):
-            cmds = [s.get("run", "").strip() for s in JOBS[job]["steps"]]
-            tier = f"python3 scripts/slow_tier.py run {ws}"
-            self.assertIn(tier, cmds)
-            sweep = next(i for i, c in enumerate(cmds) if c.startswith("cargo test --locked"))
-            self.assertGreater(cmds.index(tier), sweep)
+    def test_root_job_runs_its_slow_tier_after_its_sweep(self):
+        cmds = [s.get("run", "").strip() for s in JOBS["root"]["steps"]]
+        tier = "python3 scripts/slow_tier.py run root"
+        self.assertIn(tier, cmds)
+        self.assertGreater(cmds.index(tier), cmds.index("cargo test --locked --workspace"))
+
+    def test_desktop_slow_tier_runs_as_two_side_by_side_parts_outside_the_desktop_job(self):
+        self.assertNotIn("slow_tier.py", runs("desktop"))
+        job = JOBS["desktop-slow"]
+        self.assertEqual(job["strategy"], {"fail-fast": False, "matrix": {"part": [1, 2]}})
+        self.assertEqual(job["needs"], "changes")
+        self.assertEqual(job["if"], JOBS["desktop"]["if"])
+        self.assertIn("python3 -u scripts/slow_tier.py run desktop --part ${{ matrix.part }}/2",
+                      [s.get("run", "").strip() for s in job["steps"]])
+
+    def test_desktop_slow_job_copies_the_desktop_setup_and_one_part_saves_the_cache(self):
+        job, desk = JOBS["desktop-slow"], JOBS["desktop"]
+        self.assertEqual(job["env"], desk["env"])
+        self.assertEqual(job["runs-on"], desk["runs-on"])
+        setup = desk["steps"][:[s.get("run", "").strip() for s in desk["steps"]].index("cargo test --locked")]
+        cache = next(s for s in job["steps"] if s.get("uses", "").startswith("Swatinem/rust-cache"))
+        self.assertEqual(cache["with"].pop("save-if"), "${{ matrix.part == 1 }}")
+        self.assertEqual(job["steps"][:len(setup)], setup)
 
     def test_root_job_runs_the_packs_full_stage_after_its_sweep(self):
         cmds = [s.get("run", "").strip() for s in JOBS["root"]["steps"]]
@@ -89,7 +106,7 @@ class Shape(unittest.TestCase):
         r = JOBS["report"]
         self.assertEqual(r["name"], REPORT_NAME)
         self.assertEqual(r["if"], "always()")
-        self.assertEqual(sorted(r["needs"]), ["changes", "desktop", "pack-a", "root"])
+        self.assertEqual(sorted(r["needs"]), ["changes", "desktop", "desktop-slow", "pack-a", "root"])
         self.assertEqual([j for j in JOBS.values() if j.get("name") == REPORT_NAME], [r])
 
 
@@ -132,19 +149,24 @@ class Classify(unittest.TestCase):
 
 
 class Report(unittest.TestCase):
-    def test_code_pr_passes_only_when_both_sweeps_and_the_pack_a_job_pass(self):
-        ok = dict(changes="success", code="true", root="success", desktop="success", pack_a="success")
+    def test_code_pr_passes_only_when_root_desktop_desktop_slow_and_pack_a_all_pass(self):
+        ok = dict(changes="success", code="true", root="success", desktop="success", desktop_slow="success",
+                  pack_a="success")
         self.assertEqual(verdict(**ok), 0)
-        for job in ("root", "desktop", "pack_a"):
+        for job in ("root", "desktop", "desktop_slow", "pack_a"):
             for bad in ("failure", "cancelled", "skipped"):
                 self.assertNotEqual(verdict(**dict(ok, **{job: bad})), 0, (job, bad))
 
-    def test_docs_only_pr_passes_with_both_sweeps_skipped(self):
-        self.assertEqual(verdict(changes="success", code="false", root="skipped", desktop="skipped", pack_a="skipped"), 0)
+    def test_docs_only_pr_passes_with_root_desktop_desktop_slow_and_pack_a_all_skipped(self):
+        self.assertEqual(verdict(changes="success", code="false", root="skipped", desktop="skipped",
+                                 desktop_slow="skipped", pack_a="skipped"), 0)
+        self.assertNotEqual(verdict(changes="success", code="false", root="skipped", desktop="skipped",
+                                    desktop_slow="success", pack_a="skipped"), 0)
 
     def test_a_failed_classifier_fails_the_check(self):
         for c in ("failure", "cancelled"):
-            self.assertNotEqual(verdict(changes=c, code="", root="skipped", desktop="skipped", pack_a="skipped"), 0)
+            self.assertNotEqual(verdict(changes=c, code="", root="skipped", desktop="skipped", desktop_slow="skipped",
+                                        pack_a="skipped"), 0)
 
 
 if __name__ == "__main__":
