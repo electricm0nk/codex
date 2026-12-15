@@ -1146,6 +1146,23 @@ mod tests {
         ));
     }
 
+    /// `PREATT:N` is PCGen's older spelling of a base-attack-bonus floor (Sword's Shadow: `PREATT:7`).
+    #[test]
+    fn preatt_is_a_base_attack_bonus_floor() {
+        assert!(matches!(evaluate_prerequisite_token("PREATT:7", &fighter(6, 13, &[])), ClauseOutcome::Unmet { .. }));
+        assert!(matches!(evaluate_prerequisite_token("PREATT:7", &fighter(7, 13, &[])), ClauseOutcome::Met { .. }));
+    }
+
+    /// `PREVARNEQ:` reads a PCGen variable, like `PREVAREQ:`: named unmodelled, never guessed.
+    #[test]
+    fn prevarneq_is_named_unmodelled() {
+        assert!(matches!(
+            evaluate_prerequisite_token("PREVARNEQ:BeastSpeakerMasteryPreLvl,0", &fighter(7, 13, &[])),
+            ClauseOutcome::Unmodelled { .. }
+        ));
+        assert!(UNMODELLED_KINDS.iter().any(|(kind, _)| *kind == "PREVARNEQ"));
+    }
+
     /// The exact defect this work exists to close, at the clause level.
     #[test]
     fn a_fighter_1_fails_every_improved_two_weapon_fighting_clause() {
