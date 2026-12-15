@@ -2189,7 +2189,9 @@ mod term_level_refusal_gate {
         // 346 -> 347: the Adventurer's Armory 2 Heavy Lifter template joins the package degraded.
         // 347 -> 348: technology_guide's Laser Sight firearm special quality joins degraded: its `SPROP` formula is
         // refused, the words print.
-        assert_eq!(degraded.len(), 348, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 348 -> 349: monster_hunters_handbook's Psychodermist ~ Discern Death joins degraded: its `DESC`
+        // formula names `Occultist`, which no `DEFINE` states; the words print.
+        assert_eq!(degraded.len(), 349, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

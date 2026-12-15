@@ -919,7 +919,8 @@ mod tests {
         // melee_tactics_toolbox 91, `tests/corpus_catalogs/equipment_gap_tables.rs`): 8,468.
         // + 311 gap rows of adventurers_armory (same file's `EXPECTED_PER_BOOK`): 8,779.
         // + 281 gap rows of technology_guide (same file's `EXPECTED_PER_BOOK`): 9,060.
-        assert_eq!(rows.len(), 9_060);
+        // + 140 gap rows of monster_hunters_handbook (same file's `EXPECTED_PER_BOOK`): 9,200.
+        assert_eq!(rows.len(), 9_200);
 
         // CRB first, then the documented chain order -- the property the
         // "CRB behaviour unchanged" guarantee rests on.

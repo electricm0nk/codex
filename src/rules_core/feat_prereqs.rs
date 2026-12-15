@@ -917,7 +917,11 @@ mod prerequisite_tests {
         // Prophetic Visionary, Warrior Priest). 548 - 55 - 6 + 7 = 494.
         // **494 -> 495** when technology_guide's 10 feat gap rows joined (2277 -> 2287 records): of them
         // only Technologist states no prerequisite (`feat_gap_prereq_tokens.rs`: 9 of 10 carry one).
-        assert_eq!(eligible, 495, "a starting Fighter's real eligible-feat count");
+        // **495 -> 500** when monster_hunters_handbook's 37 feat gap rows joined (2287 -> 2324 records):
+        // five are open to this Fighter, listed by a one-off print of the book's eligible rows in this
+        // test: Baneful Judgment, Creature Focus, Focused Outsider Expertise, Harvest Parts and
+        // Resisting Grappler. Attributed by that list, not by a reason per row.
+        assert_eq!(eligible, 500, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

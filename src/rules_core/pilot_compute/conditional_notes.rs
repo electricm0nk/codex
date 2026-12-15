@@ -488,7 +488,8 @@ mod tests {
             // races now convert, without a printed line).
             // + 1 with adventurers_armory (its Heirloom Weapon trait).
             // + 1 with technology_guide.
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1),
+            // + 1 with monster_hunters_handbook (`data/sheet_rules/monster_hunters_handbook`; this test's own count).
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
             // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.

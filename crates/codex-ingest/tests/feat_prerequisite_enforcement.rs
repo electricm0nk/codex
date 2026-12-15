@@ -225,12 +225,15 @@ fn the_pre_kind_census_is_the_real_one() {
         // technology_guide's 10 feats add PREABILITY +6, PREMULT +1, PRESKILL +7, PRETEXT +9 and
         // PREVARGTEQ +2 (`grep -o 'PRE[A-Z]*:' tg_abilities_feat.lst` gives PREABILITY 8: the other 2
         // are the two `CATEGORY:Internal` Exotic Weapon Proficiency rows, which are not feats).
-        ("!PREABILITY", 35),
+        // monster_hunters_handbook's 37 feats add !PREABILITY +3, PREABILITY +33, PRECLASS +4,
+        // PREMULT +6, PRESKILL +7, PRESPELL +1, PRETEXT +1, PRETOTALAB +5 and PREVARGTEQ +11
+        // (`grep -o 'PRE[A-Z]*:' mhh_feats.lst | sort | uniq -c`: PREABILITY 36 = 33 + 3 negated).
+        ("!PREABILITY", 38),
         ("!PREALIGN", 6),
-        ("PREABILITY", 1697),
+        ("PREABILITY", 1730),
         ("PREALIGN", 28),
         ("PRECHECKBASE", 2),
-        ("PRECLASS", 140),
+        ("PRECLASS", 144),
         ("PREDEITY", 81),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
@@ -241,7 +244,7 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRELEVEL", 40),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 455),
+        ("PREMULT", 461),
         ("PREPCLEVEL", 14),
         ("PREPROFWITHARMOR", 7),
         ("PREPROFWITHSHIELD", 9),
@@ -250,8 +253,8 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESIZEEQ", 2),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 370),
-        ("PRESPELL", 38),
+        ("PRESKILL", 377),
+        ("PRESPELL", 39),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
         ("PRESPELLSCHOOL", 1),
@@ -259,11 +262,11 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESPELLTYPE", 18),
         ("PRESTAT", 268),
         ("PRETEMPLATE", 34),
-        ("PRETEXT", 310),
-        ("PRETOTALAB", 406),
+        ("PRETEXT", 311),
+        ("PRETOTALAB", 411),
         ("PREVAREQ", 12),
         ("PREVARGT", 9),
-        ("PREVARGTEQ", 1094),
+        ("PREVARGTEQ", 1105),
         ("PREVARLT", 4),
         ("PREVARLTEQ", 2),
         ("PREVISION", 2),
@@ -306,13 +309,15 @@ fn the_pre_kind_census_is_the_real_one() {
     // 5419 -> 5422 (modelled 4813 -> 4815): adventurers_armory's feats add PREABILITY +1, PRETEXT +1, PRETOTALAB +1.
     // 5422 -> 5447 (modelled 4815 -> 4831): technology_guide's feats, +25 clauses, 16 of them modelled
     // (all but PRETEXT's +9).
-    assert_eq!(total, 5447);
+    // 5447 -> 5518 (modelled 4831 -> 4900): monster_hunters_handbook's feats, +71 clauses, 69 of
+    // them modelled (all but PRESPELL's +1 and PRETEXT's +1).
+    assert_eq!(total, 5518);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 4831);
+    assert_eq!(modelled, 4900);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
@@ -353,7 +358,8 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // `feat_gap_prereq_tokens.rs`) carry a real `PRE`-family token.
     // + 2 of adventurers_armory's 4 (Equipment Trick, Sly Draw; `feat_gap_prereq_tokens.rs`).
     // + 9 of technology_guide's 10 (all but Technologist; `feat_gap_prereq_tokens.rs`).
-    assert_eq!(with_any, 2082, "of 2287");
+    // + 37 of monster_hunters_handbook's 37 (`feat_gap_prereq_tokens.rs`: every row carries one).
+    assert_eq!(with_any, 2119, "of 2324");
 }
 
 // ---------------------------------------------------------------------------
