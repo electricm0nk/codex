@@ -5,7 +5,8 @@
 //! (equipment, feats, spells, one prestige class and class features) and Monster Hunter's
 //! Handbook (equipment, feats, spells and class features; it has no armour with an armour bonus,
 //! so no Armor Class test), and Animal Archive (equipment, feats, spells, class features, and its
-//! companion and familiar creatures in the companion catalog; no armour with an armour bonus either). The `.pcg` files are our own
+//! companion and familiar creatures in the companion catalog; no armour with an armour bonus either), and
+//! Martial Arts Handbook (equipment, feats and class features; no armour bonus). The `.pcg` files are our own
 //! (`crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg`,
 //! `pcg_added_book_powered_armour.pcg`), kept outside the comparison's test set: one Fighter each,
 //! wearing Field Plate or an HEV Suit. They go through the converter the sidecar runs and the app's
@@ -169,6 +170,35 @@ fn an_animal_archive_item_feat_spell_and_class_feature_are_served() {
         .find(|row| row.book == "animal_archive" && row.key == "Huntmaster ~ Bestial Challenge")
         .expect("Bestial Challenge is served from the book");
     assert!(feature.description.contains("hunting pack"), "Bestial Challenge's own words: {:?}", feature.description);
+}
+
+#[test]
+fn a_martial_arts_handbook_item_feat_and_class_feature_are_served() {
+    // The book prints no spells, classes or races; no item of it carries an armour bonus
+    // (`grep -c 'BONUS:COMBAT|AC' mah_equipment.lst` is 0), so no Armor Class test.
+    let equipment = crate::equipment_catalog::build_equipment_catalog();
+    let item = equipment
+        .entries
+        .iter()
+        .find(|entry| entry.book == "MAH" && entry.name == "Belled Catsuit")
+        .expect("Belled Catsuit is served from the book");
+    let words = item.description.as_deref().unwrap_or_default();
+    assert!(words.contains("bells"), "Belled Catsuit's own words: {words:?}");
+
+    let feats = crate::feat_catalog::build_feat_catalog();
+    let feat = feats
+        .entries
+        .iter()
+        .find(|entry| entry.source == "MartialArtsHandbook" && entry.name == "Octopus Style")
+        .expect("Octopus Style is served from the book");
+    let words = feat.description.as_deref().unwrap_or_default();
+    assert!(words.contains("more than one enemy"), "Octopus Style's own words: {words:?}");
+
+    let feature = crate::class_feature_descriptions::list_class_feature_descriptions()
+        .into_iter()
+        .find(|row| row.book == "martial_arts_handbook" && row.key == "Softstrike Monk ~ Feather Touch")
+        .expect("Feather Touch is served from the book");
+    assert!(feature.description.contains("nonlethal"), "Feather Touch's own words: {:?}", feature.description);
 }
 
 #[test]
