@@ -2245,7 +2245,10 @@ mod term_level_refusal_gate {
         // 575 -> 489 (a `.MOD` row the shipped list already holds is read once): 86 lines that were a
         // second copy of a line of the same record (78 in class features, 8 in spells) go; the set of
         // distinct numbered lines of every degraded record is unchanged.
-        assert_eq!(numbered_count, 489, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 489 -> 495: advanced_class_origins's degraded records hold 6 numbered lines: Black Blood and Kyton
+        // Bloodline 1 each, Skald Versatile Performance ~ Dance 2 (#bonus0, #bonus1), the Cultist Lineage trait 1,
+        // the Scion of the Shory trait 1 (#spell0_message).
+        assert_eq!(numbered_count, 495, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape

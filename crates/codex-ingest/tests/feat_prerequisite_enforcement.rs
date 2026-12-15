@@ -325,8 +325,8 @@ fn the_pre_kind_census_is_the_real_one() {
     // (all but PRELEGSGTEQ's +1 and PRETEXT's +12).
     // 5555 -> 5791 (modelled 4924 -> 5124): martial_arts_handbook's feats, +236 clauses, 200 of them
     // modelled (all but PRETEXT's +35 and PREPROFWITHSHIELD's +1).
-    // 5791 -> 5835 (modelled 5124 -> 5155): advanced_class_origins's feats, +44 clauses, 31 of them modelled
-    // (all but PRETEXT's +13): PREABILITY +12, PRECLASS +2, PREMULT +1, PRESKILL +1, PRESTAT +8, PRETEXT +13,
+    // 5791 -> 5835 (modelled 5124 -> 5152): advanced_class_origins's feats, +44 clauses, 28 of them modelled
+    // (all but PRETEXT's +13, PREVAREQ's +2 and PREWEAPONPROF's +1): PREABILITY +12, PRECLASS +2, PREMULT +1, PRESKILL +1, PRESTAT +8, PRETEXT +13,
     // PRETOTALAB +2, PREVAREQ +2, PREVARGTEQ +2, PREWEAPONPROF +1.
     assert_eq!(total, 5835);
     let modelled: usize = expected
@@ -334,7 +334,7 @@ fn the_pre_kind_census_is_the_real_one() {
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 5155);
+    assert_eq!(modelled, 5152);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
