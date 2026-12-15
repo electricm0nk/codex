@@ -33,9 +33,10 @@ to read, in which order, and how to work. Follow it exactly; when it and another
 6. **Lay out the sheet** if the book has one ([sheet-layout.md](sheet-layout.md)); without a layout the pack gets the
    default sheet.
 7. **Add a sheet form** only if the book's own sheet is a fillable PDF and the licence lets the pack carry it:
-   one PDF at `form/sheet.pdf` and a map `form/fields.json` from a form field to an engine row, a track or a kind
-   ([sheet-layout.md](sheet-layout.md), "The sheet form"). The pack then says rules `1.1`. The example pack's form is a
-   small one to copy the shape from.
+   one PDF at `form/sheet.pdf` and a map `form/fields.json` from a form field to an engine row, a track or a kind. A map may also name one widget
+   of a text field, and fill check boxes: a group of boxes (a single box is a group of one) filled left to right up to an
+   engine row's number or a track's current ([sheet-layout.md](sheet-layout.md), "The sheet form"). The pack then says
+   rules `1.1`. The example pack's form is a small one to copy the shape from; it has one check box and one group.
 8. **Count** each kind into the manifest's `kinds`.
 
 ## The loop: build → check → fix

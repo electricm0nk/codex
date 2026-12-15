@@ -20,7 +20,9 @@ answer for a pack maker and for the app.
 3. **The sheet** — numbers come from formulas the `formula-sheet` engine computes ([formulas.md](formulas.md));
    build steps become the screens that make a character ([build-steps.md](build-steps.md)); the layout places
    pieces on the printed sheet ([sheet-layout.md](sheet-layout.md)). A pack that carries a sheet form prints by
-   filling the form instead; the [example pack](example) has a small one, built by `scripts/build_example_form.py`.
+   filling the form instead: a map fills text fields, may name one widget of a field, and fills check boxes and groups of
+   check boxes up to a number. The [example pack](example) has a small form with one check box and one group, built by
+   `scripts/build_example_form.py`.
 
 ## The three kinds of pack maker
 

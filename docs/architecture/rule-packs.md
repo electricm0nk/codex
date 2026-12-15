@@ -160,7 +160,7 @@ typesets it through the shared frame with `print::render_document_pdf`, which pr
 version, maker and licence) at the foot of every page. With no `filePath` the PDF goes to
 `<temp>/codex-print/<character_id>.pdf`; the command then opens it in the system's PDF viewer. A pack that carries a
 sheet form (`form/sheet.pdf`, rules 1.1) prints by filling a copy of the form with `packs/form.rs` instead, each mapped
-field the engine row the screen shows. The example pack carries a small one (`docs/packs/example/form/`, built by
+field, one named widget, check box and group of check boxes the engine row or track the screen shows. The example pack carries a small one, with one check box and one group, (`docs/packs/example/form/`, built by
 `scripts/build_example_form.py`). Detail:
 [desktop-app.md](./desktop-app.md) §"Print: blocks, looks, layouts".
 

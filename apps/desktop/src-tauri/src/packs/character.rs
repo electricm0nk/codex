@@ -923,11 +923,23 @@ mod tests {
         assert!(rendered.warnings.is_empty(), "every value fits its field: {:?}", rendered.warnings);
         let fields = read_back(&rendered.pdf);
         let want: BTreeMap<String, String> = serde_json::from_value(expected()["form_fields"].clone()).unwrap();
-        let got: BTreeMap<String, String> = fields.iter().map(|(k, (v, _))| (k.clone(), v.clone())).collect();
+        // A check box reads back as the state of its widgets (`Yes` or `Off`), a text field as its value.
+        let boxes: BTreeSet<String> = codex_pack::form_fields(&rendered.pdf).into_iter().filter(|(_, f)| f.kind == codex_pack::FieldKind::CheckBox).map(|(n, _)| n).collect();
+        let got: BTreeMap<String, String> = fields
+            .iter()
+            .map(|(k, (v, _))| {
+                let read = if boxes.contains(k) { crate::packs::form::tests::widgets_of(&rendered.pdf, k).1.iter().map(|(s, _)| s.as_str()).collect::<Vec<_>>().join(",") } else { v.clone() };
+                (k.clone(), read)
+            })
+            .collect();
         assert_eq!(got, want, "each field of the form reads back as the example's expected values");
-        for (name, (value, appearance)) in &fields {
+        for (name, (value, appearance)) in fields.iter().filter(|(n, _)| !boxes.contains(*n)) {
             assert_eq!(value, appearance, "field {name}: the appearance draws its value");
         }
+        let on = |names: Vec<String>| crate::packs::form::tests::marks(&rendered.pdf, &names.iter().map(String::as_str).collect::<Vec<_>>());
+        assert_eq!(on(vec!["Grit Mark".into()]), [true], "a single box is on for Ready 1");
+        assert_eq!(on((1..=9).map(|i| format!("Oil {i}")).collect()), [true, true, true, true, true, true, true, false, false], "the Oil boxes fill to the track's current, 7");
+        assert_eq!(on(vec!["Oil 5 under".into()]), [false], "the second field of the printed box stays off");
         let rows = load_character(&app, &id).unwrap().rows;
         for name in ["Grit", "Wits", "Nerve", "Stamina", "Guard"] {
             assert_eq!(fields[name].0, rows.iter().find(|r| r.id == name).unwrap().value, "field {name} is the engine row");

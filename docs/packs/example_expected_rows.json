@@ -1,5 +1,5 @@
 {
-  "description": "The example pack's sample character and the explanation rows the formula-sheet engine gives it. Grit 4, Wits 3 and Nerve 4 cost 3 + 2 + 3 = 8 points by the pack's Ability Costs table; two pieces of gear fill 3 of the Pack Frame's 4 slots. Kept beside the pack folder, not in it: every file in docs/packs/example is a pack member. form_fields: what each field of the example's sheet form (form/sheet.pdf) reads back after the print fills it for this character; a field the map does not name (Name, Notes) is empty.",
+  "description": "The example pack's sample character and the explanation rows the formula-sheet engine gives it. Grit 4, Wits 3 and Nerve 4 cost 3 + 2 + 3 = 8 points by the pack's Ability Costs table; two pieces of gear fill 3 of the Pack Frame's 4 slots. Kept beside the pack folder, not in it: every file in docs/packs/example is a pack member. form_fields: what each field of the example's sheet form (form/sheet.pdf) reads back after the print fills it for this character; a text field the map does not name (Name, Notes) is empty; a check box reads back as its state, Yes or Off, and the box the map does not name (Oil 5 under) is Off.",
   "character": {
     "abilities": {
       "Grit": 4,
@@ -73,6 +73,17 @@
       ]
     },
     {
+      "id": "Ready",
+      "label": "Ready",
+      "value": "1",
+      "parts": [
+        {
+          "label": "the smaller of Grit and 1",
+          "value": "1"
+        }
+      ]
+    },
+    {
       "id": "Oil.current",
       "label": "Oil current",
       "value": "7",
@@ -120,6 +131,17 @@
     "Oil": "7 / 7",
     "Gear": "Tin Lantern\nCoil of Rope",
     "Name": "",
-    "Notes": ""
+    "Notes": "",
+    "Grit Mark": "Yes",
+    "Oil 1": "Yes",
+    "Oil 2": "Yes",
+    "Oil 3": "Yes",
+    "Oil 4": "Yes",
+    "Oil 5": "Yes",
+    "Oil 6": "Yes",
+    "Oil 7": "Yes",
+    "Oil 8": "Off",
+    "Oil 9": "Off",
+    "Oil 5 under": "Off"
   }
 }

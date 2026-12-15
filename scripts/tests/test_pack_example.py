@@ -77,9 +77,12 @@ class PackExample(unittest.TestCase):
         fmap = json.loads((PACK / "form" / "fields.json").read_text())
         self.assertEqual(self.errors("form.schema.json", fmap), [])
         import build_example_form as script
-        names = {f[0] for f in script.FIELDS}
-        self.assertLessEqual(set(fmap["fields"]), names)
-        self.assertTrue(names - set(fmap["fields"]), "the form keeps a field the map leaves for the player")
+        names = {f[0] for f in script.FIELDS} | {b[0] for b in script.BOXES}
+        grouped = [b["field"] for g in fmap["groups"] for b in g["boxes"]]
+        self.assertLessEqual(set(fmap["fields"]) | set(grouped), names)
+        self.assertTrue(names - set(fmap["fields"]) - set(grouped), "the form keeps a field the map leaves for the player")
+        self.assertEqual([len(g["boxes"]) for g in fmap["groups"]], [1, 9], "one single box, one group of several")
+        self.assertIn("Oil 5 under", names - set(grouped), "the second field of the printed box the map does not name")
         records = {(k, r["name"]) for k, rs in kind_members().items() for r in rs}
         for field, target in fmap["fields"].items():
             if "track" in target:

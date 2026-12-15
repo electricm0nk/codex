@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Builds the example pack's sheet form, docs/packs/example/form/sheet.pdf.
 
-One A4 page of plain boxes and labels in the standard Helvetica font, with one text field in each box.
+One A4 page of plain boxes and labels in the standard Helvetica font, with one text field in each box, one
+check box, and a row of nine check boxes whose fifth printed box holds two widgets (two fields, one over the other).
 The bytes are the same on every run, so a test can compare a fresh build with the stored file.
 No script, link or embedded file: a pack is data only. Run `python3 scripts/build_example_form.py` to rewrite it.
 """
@@ -21,6 +22,12 @@ FIELDS = [
     ("Gear", "Gear", [40, 500, 250, 110], MULTILINE, 10),
     ("Notes", "Notes", [320, 500, 235, 110], MULTILINE, 10),
 ]
+# Check boxes: one single box, and a row of nine; the fifth printed box of the row has a second field under it.
+BOX = 16
+SINGLE = ("Grit Mark", "Grit marked", 330, 715)
+ROW = [(f"Oil {i + 1}", 340 + 22 * i, 655) for i in range(9)]
+UNDER = ("Oil 5 under", ROW[4][1], ROW[4][2])
+BOXES = [(SINGLE[0], SINGLE[2], SINGLE[3])] + ROW + [UNDER]
 
 
 def build() -> bytes:
@@ -32,7 +39,9 @@ def build() -> bytes:
 
     # Object numbers are fixed by this order: 1 catalog, 2 pages, 3 font, 4 page, 5 content, 6 acroform, 7.. widgets.
     first_widget = 7
+    on_obj = first_widget + len(FIELDS)  # then the off appearance, then one widget per check box
     refs = " ".join(f"{first_widget + i} 0 R" for i in range(len(FIELDS)))
+    refs += "".join(f" {on_obj + 2 + i} 0 R" for i in range(len(BOXES)))
     add("<< /Type /Catalog /Pages 2 0 R /AcroForm 6 0 R >>")
     add("<< /Type /Pages /Kids [4 0 R] /Count 1 >>")
     add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
@@ -42,12 +51,22 @@ def build() -> bytes:
     for _, label, (x, y, w, h), _, _ in FIELDS:
         ops.append(f"{x} {y} {w} {h} re S")
         ops.append(f"BT /F1 8 Tf {x} {y + h + 3} Td ({label}) Tj ET")
+    for _, x, y in [SINGLE[:1] + SINGLE[2:]] + ROW:
+        ops.append(f"{x} {y} {BOX} {BOX} re S")
+    ops.append(f"BT /F1 8 Tf {SINGLE[2]} {SINGLE[3] + BOX + 3} Td ({SINGLE[1]}) Tj ET")
+    ops.append(f"BT /F1 8 Tf {ROW[0][1]} {ROW[0][2] + BOX + 3} Td (Oil boxes) Tj ET")
     stream = "\n".join(ops)
     add(f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream")
     add(f"<< /Fields [{refs}] /DR << /Font << /Helv 3 0 R >> >> /DA (/Helv 0 Tf 0 g) >>")
     for name, _, (x, y, w, h), flags, size in FIELDS:
         add(f"<< /Type /Annot /Subtype /Widget /FT /Tx /T ({name}) /Ff {flags} /F 4 /P 4 0 R "
             f"/Rect [{x} {y} {x + w} {y + h}] /DA (/Helv {size} Tf 0 g) >>")
+    mark = f"2 2 m {BOX - 2} {BOX - 2} l {BOX - 2} 2 m 2 {BOX - 2} l S"
+    for body in (mark, ""):
+        add(f"<< /Type /XObject /Subtype /Form /BBox [0 0 {BOX} {BOX}] /Length {len(body)} >>\nstream\n{body}\nendstream")
+    for name, x, y in BOXES:
+        add(f"<< /Type /Annot /Subtype /Widget /FT /Btn /T ({name}) /V /Off /AS /Off /F 4 /P 4 0 R "
+            f"/Rect [{x} {y} {x + BOX} {y + BOX}] /AP << /N << /Yes {on_obj} 0 R /Off {on_obj + 1} 0 R >> >> >>")
     out = bytearray(b"%PDF-1.7\n")
     offsets = []
     for i, body in enumerate(objs, 1):

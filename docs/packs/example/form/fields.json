@@ -7,5 +7,22 @@
     "Guard": { "row": "Guard" },
     "Oil": { "track": { "kind": "track", "name": "Oil" } },
     "Gear": { "kinds": ["item"] }
-  }
+  },
+  "groups": [
+    { "boxes": [{ "field": "Grit Mark" }], "fill": { "row": "Ready" } },
+    {
+      "boxes": [
+        { "field": "Oil 1" },
+        { "field": "Oil 2" },
+        { "field": "Oil 3" },
+        { "field": "Oil 4" },
+        { "field": "Oil 5" },
+        { "field": "Oil 6" },
+        { "field": "Oil 7" },
+        { "field": "Oil 8" },
+        { "field": "Oil 9" }
+      ],
+      "fill": { "track": { "kind": "track", "name": "Oil" } }
+    }
+  ]
 }
