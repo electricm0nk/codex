@@ -99,6 +99,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-127 (from E1.2): B1's inventory command with a single `--book` rewrites `docs/work-inventory.pathfinder-1e-added.json` with that book only, dropping the other added books; `todd-review` (decided: fix before E1.3). `Task`, Open, on the board.
 - CODEX-130 (from E1.2): `pcg_import_stacks::stacks_samples_emit_one_copy_per_line` fails at dc04239e22 (pf_Paladin `power_attack|0|0`); related to CODEX-115; `todd-review` (decided: fix in STC-48, the PR check runs the test). `Task`, Open, on the board.
 - CODEX-136 (from E1.2): the advanced_class_guide gap table ships two `.FORGET` directives as items; the generator fix of E1.2 drops them when that table is regenerated; related to CODEX-105; `todd-review` (decided: fold into CODEX-105). `Task`, Open, on the board.
+- E6.8 (CODEX-134) | complete | `git log --grep 'E6.8: example form'` on tranche-48 | `artifacts/epic_6/E6.8_cycle_receipt.md` (todd-review: example pack gets a derived value `Ready` so the single box gets a 0/1 row)
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
