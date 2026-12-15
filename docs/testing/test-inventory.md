@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1420 units.
+1421 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -572,6 +572,7 @@ earlier path, `-` if it kept its name.
 | scripts/release/test-promotion-gates.test.sh | shell | Checks that each alpha and beta promotion gate blocks by name when its condition fails, passes with a full PR body when all hold, and never calls gh pr create. | KEEP | promote-alpha-to-beta.sh, promote-beta-to-stable.sh and _lib-gates.sh all exist | default | - | - |
 | scripts/test_inventory.py | python | Prints one path and kind row per tracked test unit in the repo. | KEEP | Not a test: the E0.2 census tool, matched by the census test_*.py name rule; its own tests are scripts/tests/test_test_inventory.py | default | - | - |
 | scripts/test_timing.py | python | Times a cargo test suite with build, link and run split and reads the same split from a CI log. | KEEP | Not a test: the E0.1 timing instrument, matched by the census test_*.py name rule; its own tests are scripts/tests/test_test_timing.py | default | - | - |
+| scripts/tests/test_affected_tests.py | python | Checks the test picker: from changed files to the commands that run the tests that read them, per rule, with the FULL verdict for a file most tests read and fail-closed widening for a file no rule places | KEEP | each rule on a fake tree; module paths of mod.rs, nested, bin, integration and desktop files; FULL per broad class; slow tests listed apart; exit codes and --json; every broad file exists and every pickable test file is in the inventory | default | - | - |
 | scripts/tests/test_audit_fallback_join_identity.py | python | Checks that the fallback-join audit reports a key_index or cross-book hit with no on-disk record of the same book, kind and key as a mismatch, and reports none for a real one. | KEEP | Target scripts/audit_fallback_join_identity.py exists; mismatch cases assert a desynced index is reported | default | - | - |
 | scripts/tests/test_book_census.py | python | Checks that the book census gives every PCGen book folder with a .pcc one row (mapped to our folder by the mapping table or none) with PCGen units and held records per kind, closes the .pcc accounting, carries the last column forward, and fails on a stale TSV, an unmapped folder of ours or a mapping entry that matches no book. | KEEP | Target scripts/book_census.py exists | default | - | - |
 | scripts/tests/test_book_inventory_producer.py | python | Checks that the added-book inventory producer writes the empty file with no book, gives an added book its units by the retired producer's rules (feat, spell, equipment, class, race, monster, race-trait, template and .MOD-rescue rows) with every row in exactly one disposition, is deterministic, measures zero agreement difference against a frozen file made by the same rules, holds every kind proven, treats a proficiency file as engine config, and refuses a book with frozen units, a book not in the book table, an unknown file family and a file that is not UTF-8. | KEEP | Target scripts/book_inventory_producer.py exists | default | - | - |
