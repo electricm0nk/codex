@@ -362,11 +362,13 @@ the script.
   crates across worktrees or speed up linking or test runs. Linux builds link with mold
   (`.cargo/config.toml` `[target.x86_64-unknown-linux-gnu]`; `scripts/tests/test_fast_linker.py` checks it).
 - **PR check.** `.github/workflows/pr-tests.yml` classifies the changed files, then runs `Test root workspace`
-  and `Test desktop (shell and frontend)` in parallel, each with its slow tier (`scripts/slow_tier.py run root|desktop`);
-  a PR whose every file is under `docs/` or ends in `.md` skips both. `scripts/test_inventory.py check` and
+  (with its slow tier, `scripts/slow_tier.py run root`), `Test desktop (shell and frontend)`, the desktop slow tier
+  as the two-part matrix job `desktop-slow` (`scripts/slow_tier.py run desktop --part K/2`, K = 1, 2) and
+  `Pack A end to end`, all in parallel; a PR whose every file is under `docs/` or ends in `.md` skips them all.
+  `scripts/test_inventory.py check` and
   `scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` run on every PR, docs-only
-  included (in the classify job). The `Test (PR into develop)` report job passes when both test jobs passed (code PR)
-  or were both skipped (docs-only PR).
+  included (in the classify job). The `Test (PR into develop)` report job passes when `root`, `desktop`,
+  `desktop-slow` and `pack-a` all passed (code PR) or were all skipped (docs-only PR).
 - **Slow tier.** A test that takes too long for the default run is marked `#[ignore = "slow"]` and listed in
   `scripts/slow-tier.tsv` (workspace, suite, test, measured seconds). A plain `cargo test` skips it; `verify.sh`
   stage `slow` and the PR check run it; `python3 scripts/slow_tier.py run` runs it alone. 99 root and 277 desktop
