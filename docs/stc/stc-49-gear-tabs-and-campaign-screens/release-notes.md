@@ -35,13 +35,25 @@ Each line names the decision that holds it (`decisions.md`) and the card receipt
 - **Adventure Log (D-18 to D-21).** A read-only view pane, Add, Edit, Delete in place of "+", a delete question, and a
   per-campaign option that shows the In-game date column. (CODEX-69, 70, 71.)
 
-## Saved-file change
+## Defects Fixed
+
+- The Bio tab: a change of a Bio field did not refresh the weapons table. Fixed (CODEX-140).
+- The Spells tab and the printed spell page: a manifester (for example a Psion) showed per-level known lines from the
+  class table. Now the lines read `Power level N` (CODEX-141, CODEX-142).
+- A development build read an empty corpus when an empty `data/corpus` folder was next to the binary. Fixed (CODEX-122).
+- The equipment lookup is built one time per bundle, not one time per item (CODEX-139).
+- A character picked on the Load list clears the mark "Load entered from a sheet", so Cancel after Close reaches the
+  landing screen (CODEX-126).
+
+## Operational Notes
+
+### Saved-file change
 
 `campaign.json` gains `showAdventureLogDate` (boolean, `#[serde(default)]`, so a file saved before this change reads as
 false). Schema version is unchanged (2). Test: `campaign::folder::tests::campaign_date_column_option_defaults_off_and_round_trips`.
 One command is added: `delete_adventure_log_entry`. Count by the `desktop-app.md` method: 186 at `tranche-49`, 185 on `origin/develop`.
 
-## Version surfaces
+### Version surfaces
 
 0.47.0 to 0.49.0 in `apps/desktop/package.json`, `package-lock.json` (two places), `src-tauri/tauri.conf.json`,
 `src-tauri/Cargo.toml`, the `codex-desktop` entry of `src-tauri/Cargo.lock`, the publish stamp in
@@ -60,3 +72,8 @@ are not touched here.
 
 Found work for later packages carries the tag `next-package-intake` in YouTrack (for example CODEX-101, 135, 150). The
 pull request check can still find faults this package did not run locally; none is known at the time of writing.
+
+## Update Eligibility
+
+Update eligibility is set at publish time by the release manifest (`tools/release/check_release_manifest.py`). This
+document does not decide it. The repo keeps `0.49.0` until the publish workflow stamps `0.49.<run>`.
