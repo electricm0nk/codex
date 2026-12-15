@@ -239,10 +239,10 @@ fn the_pre_kind_census_is_the_real_one() {
         // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT and
         // PREPROFWITHSHIELD, declared unmodelled in `pre_tokens.rs`).
         ("!PRERACE", 2),
-        ("PREABILITY", 1811),
+        ("PREABILITY", 1823),
         ("PREALIGN", 28),
         ("PRECHECKBASE", 2),
-        ("PRECLASS", 150),
+        ("PRECLASS", 152),
         ("PREDEITY", 81),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
@@ -254,7 +254,7 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRELEVEL", 40),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 484),
+        ("PREMULT", 485),
         ("PREPCLEVEL", 15),
         ("PREPROFWITHARMOR", 7),
         ("PREPROFWITHSHIELD", 10),
@@ -263,24 +263,24 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESIZEEQ", 2),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 388),
+        ("PRESKILL", 389),
         ("PRESPELL", 39),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
         ("PRESPELLSCHOOL", 1),
         ("PRESPELLSCHOOLSUB", 2),
         ("PRESPELLTYPE", 18),
-        ("PRESTAT", 268),
+        ("PRESTAT", 276),
         ("PRETEMPLATE", 34),
-        ("PRETEXT", 358),
-        ("PRETOTALAB", 445),
-        ("PREVAREQ", 12),
+        ("PRETEXT", 371),
+        ("PRETOTALAB", 447),
+        ("PREVAREQ", 14),
         ("PREVARGT", 14),
-        ("PREVARGTEQ", 1154),
+        ("PREVARGTEQ", 1156),
         ("PREVARLT", 4),
         ("PREVARLTEQ", 2),
         ("PREVISION", 2),
-        ("PREWEAPONPROF", 23),
+        ("PREWEAPONPROF", 24),
     ]
     .into_iter()
     .map(|(kind, count)| (kind.to_owned(), count))
@@ -325,13 +325,16 @@ fn the_pre_kind_census_is_the_real_one() {
     // (all but PRELEGSGTEQ's +1 and PRETEXT's +12).
     // 5555 -> 5791 (modelled 4924 -> 5124): martial_arts_handbook's feats, +236 clauses, 200 of them
     // modelled (all but PRETEXT's +35 and PREPROFWITHSHIELD's +1).
-    assert_eq!(total, 5791);
+    // 5791 -> 5835 (modelled 5124 -> 5155): advanced_class_origins's feats, +44 clauses, 31 of them modelled
+    // (all but PRETEXT's +13): PREABILITY +12, PRECLASS +2, PREMULT +1, PRESKILL +1, PRESTAT +8, PRETEXT +13,
+    // PRETOTALAB +2, PREVAREQ +2, PREVARGTEQ +2, PREWEAPONPROF +1.
+    assert_eq!(total, 5835);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 5124);
+    assert_eq!(modelled, 5155);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the

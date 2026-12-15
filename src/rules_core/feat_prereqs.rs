@@ -933,7 +933,11 @@ mod prerequisite_tests {
         // Stick-Fighting Style (`PRETOTALAB:1`, met), Merciful Takedown (no prerequisite) and Block Chakras
         // (its ki pool, flurry and psychic gates are each "not verified": the character record carries no
         // roster of those pools, the same note Occult Adventures' Spiritual Balance gets).
-        assert_eq!(eligible, 512, "a starting Fighter's real eligible-feat count");
+        // **512 -> 515** when advanced_class_origins's 14 feat gap rows joined (2404 -> 2418 records): three are
+        // open to this Fighter, listed by a one-off print of the book's eligible rows in this test, each with one
+        // "not verified" note and no unmet clause: Eldritch Aid (spellcasting prerequisites are not modelled),
+        // Know Weakness (no roster of the Bardic Knowledge pool) and Mad Magic (no roster of the Bloodrage pool).
+        assert_eq!(eligible, 515, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

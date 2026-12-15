@@ -778,11 +778,14 @@ mod tests {
         // + martial_arts_handbook's 14 equipment rules (13 records and one `#` row, double_spear#alt;
         // `data/sheet_rules/martial_arts_handbook/equipment`): 8882 -> 8896, tagged 3514 -> 3522,
         // resolved 3433 -> 3440, principals 2440 -> 2446 (this test's own F-12/F-13 print).
-        assert_eq!(rules.len(), 8896);
-        assert_eq!(with_tag, 3522);
+        // + advanced_class_origins's 37 equipment rules (37 records, no `#` rows;
+        // `data/sheet_rules/advanced_class_origins/equipment`): 8896 -> 8933, tagged 3522 -> 3558,
+        // resolved 3440 -> 3476, principals 2446 -> 2482 (this test's own F-12/F-13 print).
+        assert_eq!(rules.len(), 8933);
+        assert_eq!(with_tag, 3558);
         assert_eq!(with_line, 1617);
-        assert_eq!(resolved(&all), 3440);
-        assert_eq!(resolved(&principals), 2446);
+        assert_eq!(resolved(&all), 3476);
+        assert_eq!(resolved(&principals), 2482);
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");
     }

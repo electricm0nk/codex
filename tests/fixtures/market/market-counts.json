@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 9350,
+  "catalog_rows": 9393,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -18242,19 +18242,103 @@
       "list": "(no list)",
       "name": "Split-blade Dexterity",
       "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_arms_armor_lst_10)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_arms_armor_lst_10)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_40)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_40)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_41)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_41)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_42)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_42)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_43)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_43)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_44)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_44)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Special Ability ~ Corsair ~ Armor",
+      "list": "(no list)",
+      "name": "Corsair",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "Special Ability ~ Crusading ~ Armor",
+      "list": "(no list)",
+      "name": "Crusading",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "Special Ability ~ Skewering ~ Melee",
+      "list": "(no list)",
+      "name": "Skewering",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "CORSAIR",
+      "list": "(no list)",
+      "name": "CORSAIR",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "CRUSADING",
+      "list": "(no list)",
+      "name": "CRUSADING",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "SKEWERING",
+      "list": "(no list)",
+      "name": "SKEWERING",
+      "reason": "equipmods"
     }
   ],
   "lists": [
     {
-      "dropped": 2079,
+      "dropped": 2085,
       "dropped_by_reason": {
         "duplicate_key": 347,
-        "equipmods": 1732
+        "equipmods": 1738
       },
       "list": "(no list)",
       "shown": 0,
       "shown_with_no_type_tags": 0,
-      "source": 2079
+      "source": 2085
     },
     {
       "dropped": 29,
@@ -18268,27 +18352,27 @@
       "source": 104
     },
     {
-      "dropped": 210,
+      "dropped": 211,
       "dropped_by_reason": {
-        "codex_named_unit": 68,
+        "codex_named_unit": 69,
         "duplicate_key": 140,
         "forget_directive": 2
       },
       "list": "Gear",
       "shown": 2214,
       "shown_with_no_type_tags": 209,
-      "source": 2424
+      "source": 2425
     },
     {
-      "dropped": 84,
+      "dropped": 89,
       "dropped_by_reason": {
-        "codex_named_unit": 19,
+        "codex_named_unit": 24,
         "duplicate_key": 65
       },
       "list": "Magic",
-      "shown": 3831,
+      "shown": 3862,
       "shown_with_no_type_tags": 0,
-      "source": 3915
+      "source": 3951
     },
     {
       "dropped": 7,

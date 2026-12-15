@@ -1,0 +1,86 @@
+mod_row	target	lands_in	landing_file
+aco_abilities_class.lst:55	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	own-book rescue: data/sheet_rules/advanced_class_origins/class_feature/bloodrager_bloodline_tracker.json	-
+aco_abilities_class.lst:56	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/vcd331dfe57fde325.json	changed
+aco_abilities_class.lst:57	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v92e7f594a1668f63.json	added
+aco_abilities_class.lst:58	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v0d0b9844586e6f6f.json	changed
+aco_abilities_class.lst:59	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v788ea723b50e3464.json	changed
+aco_abilities_class.lst:60	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v2980643e08732f74.json	changed
+aco_abilities_class.lst:61	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v4c25fb4138bdee61.json	changed
+aco_abilities_class.lst:62	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v2dd7e93a247ef252.json	changed
+aco_abilities_class.lst:63	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/vd694aaf7151ae486.json	changed
+aco_abilities_class.lst:64	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v6c576e5da4806443.json	changed
+aco_abilities_class.lst:79	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v82c4610d72f0f66b.json	changed
+aco_abilities_class.lst:80	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/va611c260adef874e.json	added
+aco_abilities_class.lst:81	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v99e4f5644c37c026.json	added
+aco_abilities_class.lst:82	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v3bb12a2aaa2ce5e0.json	changed
+aco_abilities_class.lst:112	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v50aeb6c273311bf4.json	added
+aco_abilities_class.lst:113	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v21e08eaecaf29911.json	added
+aco_abilities_class.lst:114	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v336223e05fcb2ae7.json	added
+aco_abilities_class.lst:115	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/vc8395c6b142fb75c.json	changed
+aco_abilities_class.lst:232	CATEGORY=Special Ability|Hunter Animal Focus ~ Bat.MOD	advanced_class_guide/class_feature/hunter_animal_focus_bat.json	changed
+aco_abilities_class.lst:233	CATEGORY=Special Ability|Hunter Animal Focus ~ Bear.MOD	advanced_class_guide/class_feature/hunter_animal_focus_bear.json	changed
+aco_abilities_class.lst:234	CATEGORY=Special Ability|Hunter Animal Focus ~ Frog.MOD	advanced_class_guide/class_feature/hunter_animal_focus_frog.json	changed
+aco_abilities_class.lst:235	CATEGORY=Special Ability|Hunter Animal Focus ~ Monkey.MOD	advanced_class_guide/class_feature/hunter_animal_focus_monkey.json	changed
+aco_abilities_class.lst:236	CATEGORY=Special Ability|Hunter Animal Focus ~ Mouse.MOD	advanced_class_guide/class_feature/hunter_animal_focus_mouse.json	changed
+aco_abilities_class.lst:237	CATEGORY=Special Ability|Hunter Animal Focus ~ Owl.MOD	advanced_class_guide/class_feature/hunter_animal_focus_owl.json	changed
+aco_abilities_class.lst:238	CATEGORY=Special Ability|Hunter Animal Focus ~ Stag.MOD	advanced_class_guide/class_feature/hunter_animal_focus_stag.json	changed
+aco_abilities_class.lst:239	CATEGORY=Special Ability|Hunter Animal Focus ~ Tiger.MOD	advanced_class_guide/class_feature/hunter_animal_focus_tiger.json	changed
+aco_abilities_class.lst:240	CATEGORY=Special Ability|Hunter Animal Focus ~ Wolf.MOD	advanced_class_guide/class_feature/hunter_animal_focus_wolf.json	changed
+aco_abilities_class.lst:300	CATEGORY=Special Ability|Shaman ~ Spirit Animal.MOD	advanced_class_guide/class_feature/shaman_spirit_animal.json	changed
+aco_skills.lst:6	Acrobatics.MOD	core_rulebook/skill/acrobatics.json	changed
+aco_skills.lst:7	Bluff.MOD	core_rulebook/skill/bluff.json	changed
+aco_skills.lst:8	Climb.MOD	core_rulebook/skill/climb.json	changed
+aco_skills.lst:9	Intimidate.MOD	core_rulebook/skill/intimidate.json	changed
+aco_skills.lst:10	Knowledge (geography).MOD	core_rulebook/skill/knowledge_geography.json	changed
+aco_skills.lst:11	Perception.MOD	core_rulebook/skill/perception.json	changed
+aco_skills.lst:12	Perception.MOD	core_rulebook/skill/perception.json	changed
+aco_skills.lst:13	Sense Motive.MOD	core_rulebook/skill/sense_motive.json	changed
+aco_skills.lst:14	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+aco_skills.lst:15	Survival.MOD	core_rulebook/skill/survival.json	changed
+aco_skills.lst:16	Survival.MOD	core_rulebook/skill/survival.json	changed
+aco_skills.lst:17	Survival.MOD	core_rulebook/skill/survival.json	changed
+support/aco_spells_isg.lst:6	Aspect of the Nightingale.MOD	inner_sea_gods/spell/aspect_of_the_nightingale.json	changed
+support/aco_spells_isg.lst:7	Deadeye's Arrow.MOD	inner_sea_gods/spell/deadeye_s_arrow.json	changed
+support/aco_spells_isg.lst:8	Dream Feast.MOD	inner_sea_gods/spell/dream_feast.json	changed
+support/aco_spells_isg.lst:9	Face of the Devourer.MOD	inner_sea_gods/spell/face_of_the_devourer.json	changed
+support/aco_spells_isg.lst:10	Firebelly.MOD	inner_sea_gods/spell/firebelly.json	changed
+support/aco_spells_isg.lst:11	Hairline Fractures.MOD	inner_sea_gods/spell/hairline_fractures.json	changed
+support/aco_spells_isg.lst:12	Haze of Dreams.MOD	inner_sea_gods/spell/haze_of_dreams.json	changed
+support/aco_spells_isg.lst:13	Ice Armor.MOD	inner_sea_gods/spell/ice_armor.json	changed
+support/aco_spells_isg.lst:14	Poisoned Egg.MOD	inner_sea_gods/spell/poisoned_egg.json	changed
+support/aco_spells_isg.lst:15	Read Weather.MOD	inner_sea_gods/spell/read_weather.json	changed
+support/aco_spells_isg.lst:16	Touch of Bloodletting.MOD	inner_sea_gods/spell/touch_of_bloodletting.json	changed
+support/aco_spells_isg.lst:17	Tracking Mark.MOD	inner_sea_gods/spell/tracking_mark.json	changed
+support/aco_spells_isg.lst:19	Gozreh's Trident.MOD	not attached: target name is PI, codex-named key (CODEX-151)	-
+support/aco_spells_isg.lst:20	Rovagug's Fury.MOD	not attached: target name is PI, codex-named key (CODEX-151)	-
+support/aco_spells_isg.lst:21	Secret Speech.MOD	inner_sea_gods/spell/secret_speech.json	changed
+support/aco_spells_isg.lst:22	Shared Sacrifice.MOD	inner_sea_gods/spell/shared_sacrifice.json	changed
+support/aco_spells_isg.lst:23	Touch of Bloodletting.MOD	inner_sea_gods/spell/touch_of_bloodletting.json	changed
+support/aco_spells_isg.lst:25	Blade Snare.MOD	inner_sea_gods/spell/blade_snare.json	changed
+support/aco_spells_isg.lst:26	Channel Vigor.MOD	inner_sea_gods/spell/channel_vigor.json	changed
+support/aco_spells_isg.lst:27	Fractions of Heal and Harm.MOD	inner_sea_gods/spell/fractions_of_heal_and_harm.json	changed
+support/aco_spells_isg.lst:28	Monstrous Extremities.MOD	inner_sea_gods/spell/monstrous_extremities.json	changed
+support/aco_spells_isg.lst:29	Sky Swim.MOD	inner_sea_gods/spell/sky_swim.json	changed
+support/aco_spells_isg.lst:31	Baphomet's Blessing.MOD	inner_sea_gods/spell/baphomet_s_blessing.json	changed
+support/aco_spells_isg.lst:32	Caustic Blood.MOD	inner_sea_gods/spell/caustic_blood.json	changed
+support/aco_spells_isg.lst:33	Sadomasochism.MOD	inner_sea_gods/spell/sadomasochism.json	changed
+support/aco_spells_isg.lst:34	Transplant Visage.MOD	inner_sea_gods/spell/transplant_visage.json	changed
+support/aco_spells_isg.lst:36	Hunter's Blessing.MOD	inner_sea_gods/spell/hunter_s_blessing.json	changed
+support/aco_spells_isg.lst:37	Vengeful Stinger.MOD	inner_sea_gods/spell/vengeful_stinger.json	changed
+support/aco_spells_isg.lst:39	Symbol of Dispelling.MOD	inner_sea_gods/spell/symbol_of_dispelling.json	changed
+support/aco_spells_iswg.lst:6	Gorum's Armor.MOD	not attached: target name is PI, codex-named key (CODEX-151)	-
+support/aco_spells_iswg.lst:7	Infernal Healing.MOD	inner_sea_world_guide/spell/infernal_healing.json	changed
+support/aco_spells_iswg.lst:8	Unbreakable Heart.MOD	inner_sea_world_guide/spell/unbreakable_heart.json	changed
+support/aco_spells_iswg.lst:10	Harrowing.MOD	inner_sea_world_guide/spell/harrowing.json	changed
+support/aco_spells_iswg.lst:11	Lover's Vengeance.MOD	inner_sea_world_guide/spell/lover_s_vengeance.json	changed
+support/aco_spells_iswg.lst:12	Vermin Shape I.MOD	book_of_the_damned_volume_2/spell/vermin_shape_i.json,inner_sea_world_guide/spell/vermin_shape_i.json,ultimate_magic/spell/vermin_shape_i.json	changed,changed,changed
+support/aco_spells_iswg.lst:13	Waters of Lamashtu.MOD	not attached: target name is PI, codex-named key (CODEX-151)	-
+support/aco_spells_iswg.lst:15	Vermin Shape II.MOD	book_of_the_damned_volume_2/spell/vermin_shape_ii.json,inner_sea_world_guide/spell/vermin_shape_ii.json,ultimate_magic/spell/vermin_shape_ii.json	changed,changed,changed
+support/aco_spells_iswg.lst:17	Ancestral Memory.MOD	inner_sea_world_guide/spell/ancestral_memory.json	changed
+support/aco_spells_iswg.lst:19	Vision of Lamashtu.MOD	not attached: target name is PI, codex-named key (CODEX-151)	-
+_pfs/pfs_aco_abilities_class.lst:6	CATEGORY=Archetype|Skald Archetype ~ Bekyar Demon Dancer.MOD	not attached: PCGen PFS overlay, `_pfs/` excluded by rule	-
+_pfs/pfs_aco_abilities_class.lst:7	CATEGORY=Archetype|Slayer Archetype ~ Sczarni Executioner.MOD	not attached: PCGen PFS overlay, `_pfs/` excluded by rule	-
+_pfs/pfs_aco_abilities_class.lst:9	CATEGORY=Archetype|Skald Archetype ~ Belkzen War Drummer.MOD	not attached: PCGen PFS overlay, `_pfs/` excluded by rule	-
+_pfs/pfs_aco_abilities_class.lst:11	CATEGORY=Special Ability|Belkzen War Drummer ~ Weapon Master.MOD	not attached: PCGen PFS overlay, `_pfs/` excluded by rule	-
+_pfs/pfs_aco_abilities_class_iswg.lst:6	Arcanist Exploit ~ Third Eye.MOD	not attached: PCGen PFS overlay, `_pfs/` excluded by rule	-
+_pfs/pfs_aco_equip_arms_armor.lst:6	Daggermark Blade.MOD	not attached: PCGen PFS overlay, `_pfs/` excluded by rule	-

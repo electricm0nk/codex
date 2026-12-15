@@ -776,10 +776,10 @@ mod generic_pool_group_selection_wiring_tests {
         // Every other pool UNCHANGED, re-verified.
         assert!(
             report.contains("Sorcerer Bloodline: 48/52")
-                && report.contains("Bloodrager Bloodline: 11/11")
+                && report.contains("Bloodrager Bloodline: 13/13")
                 && report.contains("Cleric Domain: 47/72")
                 && report.contains("Shaman Spirit: 11/13")
-                && report.contains("Warpriest Blessing: 0/37")
+                && report.contains("Warpriest Blessing: 0/39")
                 && report.contains("Cavalier Order: 1/8"),
             "cycle 22's own re-derived baselines must still reproduce exactly:\n{report}"
         );
@@ -875,10 +875,10 @@ mod generic_pool_group_selection_wiring_tests {
         // own measure, only add a second one alongside it.
         assert!(
             report.contains("Sorcerer Bloodline: bonus_vars=48/52")
-                && report.contains("Bloodrager Bloodline: bonus_vars=11/11")
+                && report.contains("Bloodrager Bloodline: bonus_vars=13/13")
                 && report.contains("Cleric Domain: bonus_vars=47/72")
                 && report.contains("Shaman Spirit: bonus_vars=11/13")
-                && report.contains("Warpriest Blessing: bonus_vars=0/37")
+                && report.contains("Warpriest Blessing: bonus_vars=0/39")
                 && report.contains("Cavalier Order: bonus_vars=1/8"),
             "the bonus_vars-only figures embedded in the combined census must still reproduce \
              pool_group_closure_census_across_all_six_pools's own locked baseline exactly -- a \
@@ -977,10 +977,10 @@ mod generic_pool_group_selection_wiring_tests {
         // un-traced Sorcerer Bloodline work remaining. Every other pool UNCHANGED.
         assert!(
             report.contains("Sorcerer Bloodline: bonus_vars=48/52, combined(bonus_vars OR desc_formula)=49/52")
-                && report.contains("Bloodrager Bloodline: bonus_vars=11/11, combined(bonus_vars OR desc_formula)=11/11")
+                && report.contains("Bloodrager Bloodline: bonus_vars=13/13, combined(bonus_vars OR desc_formula)=13/13")
                 && report.contains("Cleric Domain: bonus_vars=47/72, combined(bonus_vars OR desc_formula)=52/72")
                 && report.contains("Shaman Spirit: bonus_vars=11/13, combined(bonus_vars OR desc_formula)=12/13")
-                && report.contains("Warpriest Blessing: bonus_vars=0/37, combined(bonus_vars OR desc_formula)=8/37")
+                && report.contains("Warpriest Blessing: bonus_vars=0/39, combined(bonus_vars OR desc_formula)=9/39")
                 && report.contains("Cavalier Order: bonus_vars=1/8, combined(bonus_vars OR desc_formula)=2/8"),
             "the honest all-resolver figure this cycle re-derived must reproduce exactly -- a \
              future cycle's corpus/resolver change that moves these numbers must update this \

@@ -723,7 +723,8 @@ mod tests {
         // + 13 with monster_hunters_handbook's 37 gap rows (13 carry category General; its `_FEAT_GAP_ROWS.json`).
         // + 1 with animal_archive's 13 gap rows (Boon Companion; its `_FEAT_GAP_ROWS.json`).
         // + 6 with martial_arts_handbook's 67 gap rows (Change of Heart and the 5 of support/mah_feats_oa.lst).
-        assert_eq!(counts("General"), 891);
+        // + 6 with advanced_class_origins's 14 gap rows (6 carry category General; its `_FEAT_GAP_ROWS.json`).
+        assert_eq!(counts("General"), 897);
         // CRB + APG + ACG + ARG 52 + UI 46 + UW 41 + UC 182 + UM 3 + UPsi 9,
         // and so on.
         // + 2 corpus gap rows + 65 SD31-E6-F8-002 gap rows (Ha 24, Isr 18,
@@ -737,7 +738,8 @@ mod tests {
         // + 1 with technology_guide's 10 gap rows (Technology Adept, the one `TYPE:Combat`).
         // + 24 with monster_hunters_handbook's 37 gap rows (24 carry category Combat).
         // + 60 with martial_arts_handbook's 67 gap rows (60 carry category Combat; its `_FEAT_GAP_ROWS.json`).
-        assert_eq!(counts("Combat"), 806);
+        // + 8 with advanced_class_origins's 14 gap rows (8 carry category Combat; its `_FEAT_GAP_ROWS.json`).
+        assert_eq!(counts("Combat"), 814);
         // Brand-new category, present ONLY as SD-32 T9 onboarding gap rows
         // (card 11): `isc_abilities_feat.lst`'s 2 `TYPE:Monstrous Mount`
         // records (`Monstrous Mount`, `Monstrous Mount Mastery`).

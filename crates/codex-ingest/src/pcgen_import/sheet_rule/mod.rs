@@ -2219,7 +2219,12 @@ mod term_level_refusal_gate {
         // formula names `Occultist`, which no `DEFINE` states; the words print.
         // 349 -> 350: animal_archive's Sure-Footed joins degraded: its `PRELEGSGTEQ` gate has no mapping; the
         // words print.
-        assert_eq!(degraded.len(), 350, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 350 -> 369: advanced_class_origins's 19 records join degraded, the words print: 13 traits whose
+        // `PREREGION` gate has no mapping; 3 records with a malformed formula (Bloodrager Bloodline Feat ~
+        // Iron Will, Shaman Spirit ~ Mammoth, the Greenskin Stalker trait); 2 bloodlines (Black Blood, Kyton)
+        // naming `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells`, which no `DEFINE` states; Skald
+        // Versatile Performance ~ Dance reading `SKILL.<name>.MISC`.
+        assert_eq!(degraded.len(), 369, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

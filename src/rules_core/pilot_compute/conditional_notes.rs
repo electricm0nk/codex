@@ -493,15 +493,21 @@ mod tests {
             // + 1 with adventurers_armory (its Heirloom Weapon trait).
             // + 1 with technology_guide.
             // + 1 with monster_hunters_handbook (`data/sheet_rules/monster_hunters_handbook`; this test's own count).
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1),
+            // + 3 with advanced_class_origins (Scarab Stalker's Ibis, Scorpion and Uraeus animal foci, a
+            // SaveBonus each, on `print: false` rules: `data/sheet_rules/advanced_class_origins/class_feature/
+            // scarab_stalker_animal_focus_{ibis,scorpion,uraeus}.json`).
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
             // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.
-            ("combat maneuver entries", 22 + 10),
+            // + 21 with advanced_class_origins: the Ulfen Beast Wrestler's 21 `beast_training_*` rules, one
+            // combat maneuver entry each (`data/sheet_rules/advanced_class_origins/class_feature/beast_training_*.json`).
+            ("combat maneuver entries", 22 + 10 + 21),
             // SD-40 E2.28: the entries only `render_held_unprinted` reaches (the five ACG Vermin
             // Focus CombatBonus records; eight SaveBonus records), E2.19's receipt "Figures".
             ("combat maneuver entries on print: false rules", 5),
-            ("aspect entries on print: false rules", 17),
+            // + 3 with advanced_class_origins (the three Scarab Stalker foci above).
+            ("aspect entries on print: false rules", 17 + 3),
         ]
         .into_iter()
         .collect();

@@ -265,6 +265,11 @@ mod tests {
                 // Reprint: animal_archive printed it first; ultimate_wilderness reprints it with the same
                 // prerequisites (anar_feats.lst:5 vs uw_feats.lst:21, the same `PREMULT:` line).
                 ("Boon Companion", RuleSetId::Uw, RuleSetId::AnimalArchive),
+                // Reprints: advanced_class_origins reprints both with the same BENEFIT; Fencing Grace with the same
+                // gate in other tokens (ui_feats.lst:44 `PREVARGTEQ:PreStatScore_DEX,13` vs aco_feats.lst:12
+                // `PRESTAT:1,DEX=13`), Dervish Dance with the same `PRE` lines (iswg_feats.lst:16 vs aco_feats.lst:22).
+                ("Fencing Grace", RuleSetId::Ui, RuleSetId::AdvancedClassOrigins),
+                ("Dervish Dance", RuleSetId::Iswg, RuleSetId::AdvancedClassOrigins),
             ]
         );
 

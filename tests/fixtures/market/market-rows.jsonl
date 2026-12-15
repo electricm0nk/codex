@@ -6742,3 +6742,34 @@
 {"category":"General","key":"Tamer's Whip","list":"Magic","types":["Magic","Slotless"]}
 {"category":"General","key":"Infested Bandages","list":"Magic","types":["Magic","Glove"]}
 {"category":"General","key":"Secure Sheath","list":"Magic","types":["Magic","Wondrous","LeastMinor"]}
+{"category":"ArmsArmor","key":"Signifer's Fist","list":"Magic","types":["Magic","Weapon","Resizable","Melee","Light","Finesseable","Simple","Specific","Bludgeoning","Mace","Hammer"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Aberrations)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Animals)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Constructs)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Dragons)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Fey)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Aquatic)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Dwarf)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Elf)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Giant)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Gnoll)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Gnome)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Goblinoid)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Halfling)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Human)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Reptilian)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Orc)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Magical Beasts)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Monstrous Humanoids)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Oozes)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Air)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Chaotic)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Earth)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Evil)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Fire)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Good)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Lawful)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Water)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Plants)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Undead)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Vermin)","list":"Magic","types":["Magic","Wondrous","Glove"]}
