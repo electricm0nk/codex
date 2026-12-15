@@ -96,7 +96,7 @@ font, not its field names; tests included. Tests and the example pack use a smal
 The repo says "Pack A". Mechanism, not a warning: audit 6 of `workflow-instruction.md §6` fails a card whose diff adds any
 other `.pdf` file; the name guard (`scripts/name_term_guard.py`) already scans the pack folders.
 
-**D-18. The 50 MB pack limit stays; the pack carries a smaller copy (lead; question to the operator on CODEX-83).** The
+**D-18. OVERTURNED by D-25 (operator, 2026-12-14): the pack limit is 500 MB and the form ships as it is; CODEX-137 built it. The text below is the record of what was decided before.** ~~The 50 MB pack limit stays; the pack carries a smaller copy (lead; question to the operator on CODEX-83).~~ The
 PDF is 58,079,950 bytes (`ls -l`, 2026-12-11); a pack file may be 50 MB (`docs/packs/safety.md`, "The limits"). A limit
 change is a **major** rules version (`docs/packs/versions.md`: a major "may ... change a limit"), which makes every pack
 maker update. Adding a member type is a minor (1.0 to 1.1: it "only adds"). So E6 adds the PDF member under the same
@@ -175,6 +175,13 @@ later package, E2.2 depends on E6.5 again, and Pack A cannot fill its check boxe
 
 ## D-25. The pack limit is 500 MB; D-18 is overturned (operator, 2026-12-14)
 Todd ruled on 2026-12-11 that the pack limit goes up to 500 MB (the hand-over outside the repo records it). D-18 (written before that line was in the hand-over) and E6.1's pick kept 50 MB. Todd, 2026-12-14: *"the update to 500mb was previously discussed and agreed upon."* Card CODEX-137 builds it. The pack ships its form as it is; no smaller copy is needed.
+
+Built by CODEX-137 (E6-limit receipt). Two choices it made without the operator (`todd-review` on CODEX-137): **the sheet
+form gets a limit of its own, 100 MB** (`MAX_FORM_BYTES`, `ReadError::FormTooLarge`): the form check loads the whole PDF,
+so its size bounds the checker's memory; 100 MB holds the 58,079,950-byte form with room. **The raise stays rules 1.1**
+(no 1.2): a higher limit only accepts more, so by `docs/packs/versions.md` it is a minor-class change, which now says a
+minor may raise a limit and only a lower limit is a major; 1.1 is in no build yet (D-24), so it joins 1.1 as D-24's
+shapes did. An older app refuses a larger pack by its own limit.
 
 ## D-26. Card E6.7 closes without a local full desktop stage (AGENTS.md rule 10, operator test rule 2026-12-14)
 The criterion "`bash scripts/verify.sh --only desktop` passes" on CODEX-133 is waived in its local form. The operator's test

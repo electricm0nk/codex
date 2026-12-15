@@ -30,7 +30,7 @@ date: 2026-12-09
 | A write outside the card's write scope | the path and the reason |
 | E6: what "template" means | fill the PDF (pick), copy the arrangement, or draw it the same? **Open, asked on CODEX-83, 2026-12-11** |
 | E6: the licence | may the PDF travel inside the pack? **Open, asked on CODEX-83** |
-| E6: the PDF is 58 MB, the pack limit is 50 MB | smaller copy in the pack (pick), or raise the limit (a major rules version)? **Open, asked on CODEX-83** |
+| E6: the PDF is 58 MB, the pack limit is 50 MB | smaller copy in the pack (pick), or raise the limit (a major rules version)? **Closed by D-25 (operator, 2026-12-14): the limit is 500 MB, the form ships as it is; built by CODEX-137** |
 | E6: the real form has no usable fields | then "fill" means text at fixed places; E6.2–E6.4 change first |
 | E6: a form sheet cannot carry the pack's foot line | print without it, or add a page? |
 

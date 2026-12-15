@@ -215,7 +215,7 @@ start from were **read, not run**, at `24d1af5c24` on 2026-12-11: `grep -n "fn p
 **Tier:** opus. **Depends on:** E6.1.
 - Test first. `RULES_VERSION` in `crates/codex-pack/src/lib.rs` goes to `(1, 1)`; every schema's `x-rules-version` follows. A minor only adds: **every pack valid under 1.0 is valid under 1.1 unchanged**, and a test loads the example pack as it was before this card to show it.
 - A pack may hold **at most one** PDF form member, at one fixed member path, and a map from a form field name to exactly one of: an engine explanation row, a track (current and maximum), or a list of the records of named kinds. The map is data: it computes nothing (`docs/packs/sheet-layout.md`: "a layout is data, never code").
-- The 50 MB limit and the other limits do not change (`decisions.md` D-18). `ReadError::NotData` lets the one new member type through and still refuses everything else.
+- The 50 MB limit and the other limits do not change (`decisions.md` D-18; **overturned by D-25: card CODEX-137 raised the pack limit to 500 MB and gave the form a 100 MB limit**). `ReadError::NotData` lets the one new member type through and still refuses everything else.
 - The pages `docs/packs/versions.md`, `sheet-layout.md` and `safety.md` say all of this, and say what a pack with **both** a form and a grid layout prints (the form prints; the grid layout still draws the sheet tab on screen).
 - **Done when:** `python3 -m pytest scripts/tests/test_pack_rule_docs.py scripts/tests/test_pack_schema_examples.py scripts/tests/test_pack_sheet_layout.py` passes; a schema example with a form and a map passes; one without passes.
 

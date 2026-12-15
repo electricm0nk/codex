@@ -116,15 +116,15 @@ code; a difference is a `correction`.**
 | Fact today | Command |
 |---|---|
 | A pack member is JSON, PNG, JPEG or the SHA list; anything else is `ReadError::NotData` | `grep -n NotData docs/packs/safety.md` |
-| A pack file is at most 50 MB, one image 5 MB | `sed -n '/## The limits/,/## The rules/p' docs/packs/safety.md` |
+| A pack file is at most 50 MB, one image 5 MB (**changed by D-25, CODEX-137: 500 MB a pack, 100 MB the sheet form, 5 MB an image**) | `sed -n '/## The limits/,/## The rules/p' docs/packs/safety.md` |
 | The printed sheet of a pack is a 12-column grid of 7 piece kinds; no PDF member, no page background, no free placement | `docs/packs/sheet-layout.md`, "The sheet pieces" |
-| The rules are 1.0; a minor only adds, a limit change is a major | `grep -n RULES_VERSION crates/codex-pack/src/lib.rs`; `docs/packs/versions.md` |
+| The rules are 1.0; a minor only adds, a limit change is a major (**since CODEX-137: a minor may raise a limit; a lower limit is a major**) | `grep -n RULES_VERSION crates/codex-pack/src/lib.rs`; `docs/packs/versions.md` |
 | Pack print: `print_document` and `pack_print`, typeset by the shared print frame | `grep -n "fn print_document\|fn pack_print" apps/desktop/src-tauri/src/packs/character.rs` → lines 480, 592 |
 | `lopdf = "0.42"` is a test-only dependency of the desktop crate | `grep -n lopdf apps/desktop/src-tauri/Cargo.toml` → line 59, under `[dev-dependencies]` (line 47) |
 | The pack checks have their own stage | `bash scripts/verify.sh --list \| grep packs-full` |
 | The real form: 4 pages, A4, `Form: AcroForm`, 58,079,950 bytes; **fields not counted** | `pdfinfo <file>`, `ls -l <file>` (the file is outside the repo); E6.1 counts |
 
-**The shape E6 builds (`decisions.md` D-16, D-18).**
+**The shape E6 builds (`decisions.md` D-16, D-18; D-18 overturned by D-25: the form ships as it is under a 500 MB pack limit).**
 
 1. **Pack:** one optional PDF form member, and a field map: form field name → one engine row, one track, or one list of
    kinds. Rules 1.1. The grid layout stays as it is; a pack may have both (the form prints, the grid draws the sheet tab).
