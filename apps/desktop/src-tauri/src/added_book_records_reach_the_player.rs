@@ -6,7 +6,8 @@
 //! Handbook (equipment, feats, spells and class features; it has no armour with an armour bonus,
 //! so no Armor Class test), and Animal Archive (equipment, feats, spells, class features, and its
 //! companion and familiar creatures in the companion catalog; no armour with an armour bonus either), and
-//! Martial Arts Handbook (equipment, feats and class features; no armour bonus). The `.pcg` files are our own
+//! Martial Arts Handbook (equipment, feats and class features; no armour bonus), and Advanced Class
+//! Origins (equipment, feats, spells and class features; no armour bonus). The `.pcg` files are our own
 //! (`crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg`,
 //! `pcg_added_book_powered_armour.pcg`), kept outside the comparison's test set: one Fighter each,
 //! wearing Field Plate or an HEV Suit. They go through the converter the sidecar runs and the app's
@@ -199,6 +200,44 @@ fn a_martial_arts_handbook_item_feat_and_class_feature_are_served() {
         .find(|row| row.book == "martial_arts_handbook" && row.key == "Softstrike Monk ~ Feather Touch")
         .expect("Feather Touch is served from the book");
     assert!(feature.description.contains("nonlethal"), "Feather Touch's own words: {:?}", feature.description);
+}
+
+#[test]
+fn an_advanced_class_origins_item_feat_spell_and_class_feature_are_served() {
+    // No item of the book carries an armour bonus (`grep -c 'BONUS:COMBAT|AC' aco_equip_*.lst` is
+    // 0 for both files), so no Armor Class test. The book's items print no words of their own
+    // (`grep -c DESC: aco_equip_*.lst` is 0), so the item is checked by name, book and price.
+    let equipment = crate::equipment_catalog::build_equipment_catalog();
+    let item = equipment
+        .entries
+        .iter()
+        .find(|entry| entry.book == "ACO" && entry.name == "Beast Wrestler's Gauntlets (Animals)")
+        .expect("Beast Wrestler's Gauntlets (Animals) is served from the book");
+    assert_eq!(item.cost_gp, Some(7500.0), "the gauntlets' price (COST:7500)");
+
+    let feats = crate::feat_catalog::build_feat_catalog();
+    let feat = feats
+        .entries
+        .iter()
+        .find(|entry| entry.source == "AdvancedClassOrigins" && entry.name == "Amplified Hex")
+        .expect("Amplified Hex is served from the book");
+    let words = feat.description.as_deref().unwrap_or_default();
+    assert!(words.contains("hexes"), "Amplified Hex's own words: {words:?}");
+
+    let spells = crate::spell_catalog::build_spell_catalog();
+    let spell = spells
+        .entries
+        .iter()
+        .find(|entry| entry.book == "ACO" && entry.key == "Blood Salvation")
+        .expect("Blood Salvation is served from the book");
+    let words = spell.description.as_deref().unwrap_or_default();
+    assert!(words.contains("bloodrage"), "Blood Salvation's own words: {words:?}");
+
+    let feature = crate::class_feature_descriptions::list_class_feature_descriptions()
+        .into_iter()
+        .find(|row| row.book == "advanced_class_origins" && row.key == "Twilight Sage ~ Necromantic Focus")
+        .expect("Necromantic Focus is served from the book");
+    assert!(feature.description.contains("necromancy spell"), "Necromantic Focus's own words: {:?}", feature.description);
 }
 
 #[test]
