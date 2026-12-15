@@ -1401,4 +1401,18 @@ pub(crate) mod tests {
         assert_eq!(bonus_rows(Some(&own_only)), 1, "a .MOD row the list does not hold still applies");
         assert_eq!(bonus_rows(None), 1);
     }
+
+    /// A record whose name is product identity ships a codex-named placeholder key; another
+    /// book's `.MOD` row names the real spell and must still attach, matched on the name the
+    /// record's own base row declares (as for classes), for every family.
+    #[test]
+    fn a_mod_row_attaches_to_a_record_keyed_by_a_codex_named_placeholder() {
+        let base = "Sea God's Trident\tTYPE:Divine\tCLASSES:Cleric=2";
+        let modr = "Sea God's Trident.MOD\tCLASSES:Bloodrager=2";
+        let tree = tree_from_lines(vec![("isg_spells.lst", vec![base]), ("aco_spells_isg.lst", vec![modr])]);
+        let closure = tree.closure("isg_spells.lst", 1, None, "", "Codex-Named Unit (spell_isg_spells_lst_1)", None);
+        let mods: Vec<&ClosureRow> = closure.rows.iter().filter(|r| r.kind == ClosureRowKind::Mod).collect();
+        assert_eq!(mods.len(), 1, "the .MOD row attaches: {:?}", closure.rows);
+        assert_eq!(mods[0].cite, "aco_spells_isg.lst:1");
+    }
 }
