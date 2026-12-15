@@ -8,7 +8,7 @@ _defects	_defects/undefined-variables.json	index_file_the_converter_rewrites
 _defects	_defects/unresolved-references.json	index_file_the_converter_rewrites
 _refused.json	_refused.json	index_file_the_converter_rewrites
 _report.json	_report.json	index_file_the_converter_rewrites
-_tokens.json	_tokens.json	index_file_the_converter_rewrites+index_file_the_converter_rewrites
+_tokens.json	_tokens.json	index_file_the_converter_rewrites
 _vars	_vars/v004c37fda89b8ef5.json	a_variable_this_book_declares
 _vars	_vars/v01408f0902ba28da.json	names_a_record_of_this_book
 _vars	_vars/v021dfc18502ada3c.json	variable_fed_by_a_mod_row_now_attached

@@ -989,7 +989,7 @@ impl PinnedTree {
         // dropped the class's continuation rows, level lines and `.MOD` rows -- its prerequisites,
         // class skills and `ABILITY:` grants (SD-36 F1c-3; 21 of 189 class records, e.g. Golden
         // Legionnaire's `ABILITY:Internal|AUTOMATIC|Weapon Prof ~ ...`, `ag_classes.lst:140`).
-        // Any other family keyed on that placeholder is found the same way: another book's
+        // Any other family keyed on that codex-named key is found the same way: another book's
         // `.MOD` row names the real record (`Gozreh's Trident.MOD`, `aco_spells_isg.lst:19`).
         let own_name_key = !base_identity.key.is_empty()
             && matches!(base_identity.shape, RowShape::Plain | RowShape::Copy(_))
@@ -1408,11 +1408,11 @@ pub(crate) mod tests {
         assert_eq!(bonus_rows(None), 1);
     }
 
-    /// A record whose name is product identity ships a codex-named placeholder key; another
+    /// A record whose name is product identity ships a codex-named key; another
     /// book's `.MOD` row names the real spell and must still attach, matched on the name the
     /// record's own base row declares (as for classes), for every family.
     #[test]
-    fn a_mod_row_attaches_to_a_record_keyed_by_a_codex_named_placeholder() {
+    fn a_mod_row_attaches_to_a_record_keyed_by_a_codex_named_key() {
         let base = "Sea God's Trident\tTYPE:Divine\tCLASSES:Cleric=2";
         let modr = "Sea God's Trident.MOD\tCLASSES:Bloodrager=2";
         let tree = tree_from_lines(vec![("isg_spells.lst", vec![base]), ("aco_spells_isg.lst", vec![modr])]);
