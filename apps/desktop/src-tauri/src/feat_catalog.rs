@@ -172,6 +172,7 @@ fn corpus_book_dir(rule_set: RuleSetId) -> &'static str {
         RuleSetId::TechnologyGuide => "technology_guide",
         RuleSetId::MonsterHuntersHandbook => "monster_hunters_handbook",
         RuleSetId::AnimalArchive => "animal_archive",
+        RuleSetId::MartialArtsHandbook => "martial_arts_handbook",
     }
 }
 

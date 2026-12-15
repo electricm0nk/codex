@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Ninja Trick ~ Swift Poisoner",
+    "name": "Swift Poisoner",
+    "class": "Ninja Trick",
+    "description": "A ninja with this trick can apply a dose of poison to a weapon as a swift action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ninja Trick ~ Swift Poisoner"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "NinjaClassFeatures.SpecialQuality.Extraordinary.NinjaTrick.NinjaTrickOnly"
+      },
+      {
+        "key": "DESC",
+        "value": "A ninja with this trick can apply a dose of poison to a weapon as a swift action."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 177,
+    "record_key": "Ninja Trick ~ Swift Poisoner"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

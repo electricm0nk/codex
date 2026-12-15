@@ -808,6 +808,7 @@ rules_tables_registry! {
         "equipment_gap_tables/TECHNOLOGY_GUIDE_GAP_ROWS" => of_table(&cat::equipment_gap_tables::TECHNOLOGY_GUIDE_GAP_ROWS);
         "equipment_gap_tables/MONSTER_HUNTERS_HANDBOOK_GAP_ROWS" => of_table(&cat::equipment_gap_tables::MONSTER_HUNTERS_HANDBOOK_GAP_ROWS);
         "equipment_gap_tables/ANIMAL_ARCHIVE_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ANIMAL_ARCHIVE_GAP_ROWS);
+        "equipment_gap_tables/MARTIAL_ARTS_HANDBOOK_GAP_ROWS" => of_table(&cat::equipment_gap_tables::MARTIAL_ARTS_HANDBOOK_GAP_ROWS);
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_RULEBOOK_FEAT_GAP_ROWS);
         "feat_gap_tables/CORE_ESSENTIALS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_ESSENTIALS_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS);
@@ -830,6 +831,7 @@ rules_tables_registry! {
         "feat_gap_tables/TECHNOLOGY_GUIDE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::TECHNOLOGY_GUIDE_FEAT_GAP_ROWS);
         "feat_gap_tables/MONSTER_HUNTERS_HANDBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::MONSTER_HUNTERS_HANDBOOK_FEAT_GAP_ROWS);
         "feat_gap_tables/ANIMAL_ARCHIVE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ANIMAL_ARCHIVE_FEAT_GAP_ROWS);
+        "feat_gap_tables/MARTIAL_ARTS_HANDBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::MARTIAL_ARTS_HANDBOOK_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVENTURERS_ARMORY_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVENTURERS_ARMORY_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_COMBAT_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_COMBAT_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_GODS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_GODS_FEAT_GAP_ROWS);

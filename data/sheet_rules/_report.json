@@ -1,13 +1,13 @@
 {
-  "records": 51299,
-  "converted": 51299,
+  "records": 51608,
+  "converted": 51608,
   "refused": 0,
-  "rules_written": 80725,
-  "var_tables": 6386,
+  "rules_written": 81036,
+  "var_tables": 6390,
   "by_kind": {
     "ability": {
-      "records": 4422,
-      "converted": 4422,
+      "records": 4434,
+      "converted": 4434,
       "refused": 0
     },
     "class": {
@@ -16,8 +16,8 @@
       "refused": 0
     },
     "class_feature": {
-      "records": 18299,
-      "converted": 18299,
+      "records": 18514,
+      "converted": 18514,
       "refused": 0
     },
     "companion": {
@@ -36,18 +36,18 @@
       "refused": 0
     },
     "equipment": {
-      "records": 7257,
-      "converted": 7257,
+      "records": 7270,
+      "converted": 7270,
       "refused": 0
     },
     "equipment_modifier": {
-      "records": 1716,
-      "converted": 1716,
+      "records": 1718,
+      "converted": 1718,
       "refused": 0
     },
     "feat": {
-      "records": 2884,
-      "converted": 2884,
+      "records": 2951,
+      "converted": 2951,
       "refused": 0
     },
     "language": {

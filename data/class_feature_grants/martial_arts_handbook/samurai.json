@@ -1,0 +1,92 @@
+[
+  {
+    "key": "Brawling Blademaster ~ Dual Expertise",
+    "class": "Samurai",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 80
+    }
+  },
+  {
+    "key": "Brawling Blademaster ~ Empty Hand",
+    "class": "Samurai",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 80
+    }
+  },
+  {
+    "key": "Brawling Blademaster ~ Harmonious Flow",
+    "class": "Samurai",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 80
+    }
+  },
+  {
+    "key": "Brawling Blademaster ~ Nimble",
+    "class": "Samurai",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 80
+    }
+  },
+  {
+    "key": "Brawling Blademaster ~ Perfect Clarity",
+    "class": "Samurai",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 80
+    }
+  },
+  {
+    "key": "Brawling Blademaster ~ Superior Focus",
+    "class": "Samurai",
+    "level": 14,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 80
+    }
+  }
+]

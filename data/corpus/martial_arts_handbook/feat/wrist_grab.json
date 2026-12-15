@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Wrist Grab",
+    "category": "Combat",
+    "name": "Wrist Grab",
+    "description": "When an enemy overextends to attack you, you quickly catch its arm and knock its weapon loose. When an opponent's attack misses you by 5 or more, you can attempt a disarm combat maneuver check against that foe as an immediate action.",
+    "prerequisites": [
+      "PREABILITY:4,CATEGORY=FEAT,Combat Expertise,Combat Reflexes,Improved Disarm,Improved Unarmed Strike",
+      "PRETEXT:Dex 13, Int 13",
+      "PREVARGTEQ:PreStatScore_INT,13,PreStatScore_DEX,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 48,
+    "record_key": "Wrist Grab"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Samurai Archetype ~ Brawling Blademaster ",
+    "name": "Brawling Blademaster",
+    "class": "Samurai Archetype",
+    "description": "While some martial arts traditions focus on the strength of the body, most schools of combat and self-defense know the importance of using weapons as well. Brawling blademaster samurai use weapon strikes and unarmed attacks in equal measure -- foes expecting to defend themselves against a dagger or a sword are often caught off guard by a brawling blademaster's brutal kicks or punches.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Samurai Archetype ~ Brawling Blademaster "
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SamuraiArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Samurai=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Samurai Archetype ~ Brawling Blademaster],[!PREFACT:1,ABILITIES,Samurai_Archetype_ArmorProficiency=True,Samurai_Archetype_SamuraiArmorProficiencyHeavy=True,Samurai_Archetype_SamuraiArmorProficiencyMedium=True,Samurai_Archetype_SamuraiShieldProficiency=True,Samurai_Archetype_Mount=True,Samurai_Archetype_WeaponExpertise=True,Samurai_Archetype_MountedArcher=True,Samurai_Archetype_Banner=True,Samurai_Archetype_GreaterBanner=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "While some martial arts traditions focus on the strength of the body, most schools of combat and self-defense know the importance of using weapons as well. Brawling blademaster samurai use weapon strikes and unarmed attacks in equal measure -- foes expecting to defend themselves against a dagger or a sword are often caught off guard by a brawling blademaster's brutal kicks or punches."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Brawling Blademaster ~ Empty Hand|PRECLASS:1,Samurai=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Brawling Blademaster ~ Nimble|PRECLASS:1,Samurai=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Brawling Blademaster ~ Dual Expertise|PRECLASS:1,Samurai=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Brawling Blademaster ~ Harmonious Flow|PRECLASS:1,Samurai=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Brawling Blademaster ~ Perfect Clarity|PRECLASS:1,Samurai=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Brawling Blademaster ~ Superior Focus|PRECLASS:1,Samurai=14"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_ArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_SamuraiArmorProficiencyHeavy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_SamuraiArmorProficiencyMedium|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_SamuraiShieldProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_Mount|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_WeaponExpertise|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_MountedArcher|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_Banner|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_GreaterBanner|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_ArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_SamuraiArmorProficiencyHeavy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_SamuraiArmorProficiencyMedium|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_SamuraiShieldProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_Mount|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_WeaponExpertise|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_MountedArcher|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_Banner|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_GreaterBanner|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 80,
+    "record_key": "Samurai Archetype ~ Brawling Blademaster "
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

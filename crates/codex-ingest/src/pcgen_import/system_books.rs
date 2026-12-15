@@ -102,6 +102,7 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/campaign_setting/inner_sea_taverns",
     "pathfinder/paizo/campaign_setting/inner_sea_temples",
     "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+    "pathfinder/paizo/player_companion/martial_arts_handbook",
     "pathfinder/paizo/player_companion/melee_tactics_toolbox",
     "pathfinder/paizo/roleplaying_game/monster_codex",
     "pathfinder/paizo/player_companion/monster_hunters_handbook",

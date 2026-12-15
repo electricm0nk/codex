@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Octopus Focus",
+    "category": "Combat",
+    "name": "Octopus Focus",
+    "description": "The more enemies that surround you, the more accurate your attacks become. When using this style, you gain a cumulative +1 bonus on melee attacks for each enemy that threatens you, up to a maximum of . In addition, when you attempt to grapple without two free hands, you take only a –2 penalty on your combat maneuver check instead of the usual –4.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Octopus Style,Dodge",
+      "PRETEXT:Dex 13",
+      "PREVARGTEQ:PreStatScore_DEX,13",
+      "PRESKILL:2,Acrobatics=3,Perception=3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 27,
+    "record_key": "Octopus Focus"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

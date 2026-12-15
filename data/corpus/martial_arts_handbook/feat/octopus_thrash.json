@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Octopus Thrash",
+    "category": "Combat",
+    "name": "Octopus Thrash",
+    "description": "Your arms flail about in a confusing pattern of strikes that trips and batters your foes. While using Octopus Style, when you threaten two enemies who are adjacent to each other, you can attempt a trip combat maneuver check against both targets at once in place of a melee attack. You attempt a single combat maneuver check at a –5 penalty and apply the result to both targets.",
+    "prerequisites": [
+      "PREABILITY:4,CATEGORY=FEAT,Octopus Thrash,Octopus Style,Improved Trip,Dodge",
+      "PRETEXT:Dex 13",
+      "PREVARGTEQ:PreStatScore_DEX,13",
+      "PRESKILL:2,Acrobatics=7,Perception=7"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 29,
+    "record_key": "Octopus Thrash"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

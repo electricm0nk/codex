@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Block Upper Chakras",
+    "category": "General",
+    "name": "Block Upper Chakras",
+    "description": "You can block additional chakras. When you use Block Chakras, you can also select from the heart, throat, brow, and crown chakras, as long as you can open the chosen chakra yourself, with the following effects. Heart: The target can't recover hit points from any source for 1 minute. This prevents hit point recovery from fast healing and regeneration but doesn't deactivate regeneration altogether, so it does not allow a creature with regeneration to be killed through hit point damage. On a successful save, the target recovers only half as many hit points for 1 round. Throat: The target can't speak or cast spells with a thought component for 1 round, and for 1 minute, actions that require speaking or thought components have a 20% chance to fail. On a successful save, actions that require speaking or thought components have a 50% chance to fail for 1 round. Brow: The target is blinded for 1 minute. On a successful save, the target loses all special forms of vision (such as low- light vision, see in darkness, and true seeing) for 1 round; this doesn't affect nonvisual senses like blindsight and blindsense. Crown: The target must roll twice and take the lower result on all d20 rolls for 1 round and on its first attack roll or caster level check each round for 1 minute. On a successful save, the target must roll twice and take the lower result on its next d20 roll.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Block Chakras",
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Ki Pool",
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Flurry of Blows,Brawler ~ Brawler's Flurry",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Psychic Sensitivity],[PRECLASS:1,TYPE.Psychic=1]",
+      "PREPCLEVEL:MIN=8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_feats_oa.lst",
+    "sha256": "cd53f48bcd4ee27ebec905688a2dea49d2752ae91aab9b76d65bd890d783a338",
+    "line": 11,
+    "record_key": "Block Upper Chakras"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

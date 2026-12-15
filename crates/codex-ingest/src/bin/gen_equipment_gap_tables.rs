@@ -212,6 +212,8 @@ const EQUIPMENT_BOOK_TG: &str = "TG";
 const EQUIPMENT_BOOK_MHH: &str = "MHH";
 // Animal Archive, a Player Companion book added the same way.
 const EQUIPMENT_BOOK_ANAR: &str = "ANAR";
+// Martial Arts Handbook, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_MAH: &str = "MAH";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -813,6 +815,14 @@ const BOOK_INPUTS: &[BookInput] = &[
         files: &[
             "pathfinder/paizo/player_companion/animal_archive/anar_equipment.lst",
             "pathfinder/paizo/player_companion/animal_archive/anar_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_MAH,
+        slug: "martial_arts_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/martial_arts_handbook/mah_equipment.lst",
+            "pathfinder/paizo/player_companion/martial_arts_handbook/mah_equipmods.lst",
         ],
     },
 ];

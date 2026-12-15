@@ -526,4 +526,7 @@ pub enum RuleSetId {
     /// Animal Archive, a Player Companion book added through the one book table. Its feats come
     /// through `feat_gap_tables`, its spells through `rules_catalog::animal_archive::spell_list`.
     AnimalArchive,
+    /// Martial Arts Handbook, a Player Companion book added through the one book table. Its feats
+    /// come through `feat_gap_tables`; it prints no spells.
+    MartialArtsHandbook,
 }

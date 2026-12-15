@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Brawling Blademaster ~ Nimble",
+    "name": "Nimble",
+    "class": "Samurai",
+    "description": "A brawling blademaster gains a +%1 dodge bonus to AC while wearing light or no armor. Anything that causes her to lose her Dexterity bonus to AC also causes her to lose this dodge bonus.|BlademasterDodgeBonus ",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brawling Blademaster ~ Nimble"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SamuraiClassFeatures.BrawlingBlademasterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlademasterDodgeBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A brawling blademaster gains a +%1 dodge bonus to AC while wearing light or no armor. Anything that causes her to lose her Dexterity bonus to AC also causes her to lose this dodge bonus.|BlademasterDodgeBonus "
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|BlademasterDodgeBonus|TYPE=Dodge|PREVARLT:var(\"COUNT[EQTYPE.ARMOR.IS.MEDIUM]\"),1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlademasterDodgeBonus|(SamuraiLVL+2)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 83,
+    "record_key": "Brawling Blademaster ~ Nimble"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Lifting Hand ~ Savage Toss",
+    "name": "Savage Toss",
+    "class": "Monk",
+    "description": "A lifting hand gains Savage Slam as a bonus feat, even if she doesn't meet the prerequisites.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lifting Hand ~ Savage Toss"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MonkClassFeatures.LiftingHandClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A lifting hand gains Savage Slam as a bonus feat, even if she doesn't meet the prerequisites."
+      },
+      {
+        "key": "DESC",
+        "value": "When the lifting hand succeeds at her grapple combat maneuver check while using the Savage Slam feat and her grapple combat maneuver check result exceeds the opponent's CMD by at least 5, she can throw the opponent into an non-adjacent square. The lifting hand can throw the opponent 10 feet, plus an additional 5 feet for every 5 by which her grapple check exceeds the opponent's CMD. For instance, if the lifting monk exceeds the target's CMD by 15, she can throw the target into a square 20 feet away.|PREVARGTEQ:MonkLVL,4"
+      },
+      {
+        "key": "DESC",
+        "value": "When using Savage Slam, the lifting hand's target no longer receives a bonus to its CMD when the lifting hand attempts to throw it into a dangerous area.|PREVARGTEQ:MonkLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Savage Slam"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23 "
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 141,
+    "record_key": "Lifting Hand ~ Savage Toss"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -884,6 +884,7 @@ fn main() {
             RuleSetId::TechnologyGuide => "technology_guide",
             RuleSetId::MonsterHuntersHandbook => "monster_hunters_handbook",
             RuleSetId::AnimalArchive => "animal_archive",
+            RuleSetId::MartialArtsHandbook => "martial_arts_handbook",
         };
         let records = table.entries.len();
         let wired_here = table

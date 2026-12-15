@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Shikigami Mimicry",
+    "category": "Combat",
+    "name": "Shikigami Mimicry",
+    "description": "Your unique understanding of improvised tools enables you to turn the intrinsic form of all manner of objects to your advantage in combat. While in Shikigami Style, you can take a –2 penalty on attack rolls to treat an improvised weapon as if it had one of the following weapon special qualities until the start of your next turn: Blocking, Brace, Disarm, Distracting, Nonlethal, Performance, or Trip. If the weapon has the Fragile special quality or broken condition, you can treat it as if it had the Jagged special quality.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Shikigami Style],[PREABILITY:1,CATEGORY=FEAT,Catch Off-Guard,Throw Anything]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 37,
+    "record_key": "Shikigami Mimicry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

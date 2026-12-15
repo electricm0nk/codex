@@ -568,6 +568,7 @@ fn main() {
         "technology_guide",
         "monster_hunters_handbook",
         "animal_archive",
+        "martial_arts_handbook",
     ];
 
     let mut total_enriched = 0u32;

@@ -1,0 +1,122 @@
+[
+  {
+    "key": "Okayo Corsair ~ Abundant Step",
+    "class": "Swashbuckler",
+    "level": 15,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 95
+    }
+  },
+  {
+    "key": "Okayo Corsair ~ Bonus Feats",
+    "class": "Swashbuckler",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 95
+    }
+  },
+  {
+    "key": "Okayo Corsair ~ High Jump",
+    "class": "Swashbuckler",
+    "level": 11,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 95
+    }
+  },
+  {
+    "key": "Okayo Corsair ~ Ki Panache",
+    "class": "Swashbuckler",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 95
+    }
+  },
+  {
+    "key": "Okayo Corsair ~ Okayo Finesse",
+    "class": "Swashbuckler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 95
+    }
+  },
+  {
+    "key": "Okayo Corsair ~ Okayo Panache",
+    "class": "Swashbuckler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 95
+    }
+  },
+  {
+    "key": "Okayo Corsair ~ Slow Fall",
+    "class": "Swashbuckler",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 95
+    }
+  },
+  {
+    "key": "Okayo Corsair ~ Weapon Proficiencies",
+    "class": "Swashbuckler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 95
+    }
+  }
+]

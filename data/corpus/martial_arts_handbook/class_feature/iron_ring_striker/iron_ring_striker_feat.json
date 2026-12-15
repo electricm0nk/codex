@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Iron-Ring Striker ~ Bonus Feat 5",
+    "name": "Iron-Ring Striker Feat",
+    "class": "Magus",
+    "description": "At 5th level, an iron-ring striker must select his bonus feat from this list: Improved Bull Rush, Improved Disarm, Improved Sunder, or Improved Trip. He doesn't need to meet the prerequisites normally required for these feats.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Iron-Ring Striker ~ Bonus Feat 5"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MagusClassFeatures.IronRingStrikerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 5th level, an iron-ring striker must select his bonus feat from this list: Improved Bull Rush, Improved Disarm, Improved Sunder, or Improved Trip. He doesn't need to meet the prerequisites normally required for these feats."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Iron-Ring Striker Feat|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 32,
+    "record_key": "Iron-Ring Striker ~ Bonus Feat 5"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

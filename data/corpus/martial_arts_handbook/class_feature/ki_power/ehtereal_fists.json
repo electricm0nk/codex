@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Ki Power ~ Ehtereal Fists",
+    "name": "Ehtereal Fists",
+    "class": "Ki Power",
+    "description": "Spend 1 ki point to use Ehtereal Fists (self-only) as a spell-like ability (caster level %1).|MonkLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ki Power ~ Ehtereal Fists"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.KiPower.SpellLike"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Monk=10"
+      },
+      {
+        "key": "DESC",
+        "value": "Spend 1 ki point to use Ehtereal Fists (self-only) as a spell-like ability (caster level %1).|MonkLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 105,
+    "record_key": "Ki Power ~ Ehtereal Fists"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Spear Fighter ~ Balanced Stride",
+    "name": "Balanced Stride",
+    "class": "Fighter",
+    "description": "The spear fighter gains a +%1 bonus on Acrobatics checks to avoid attacks of opportunity.|BalancedStrideBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spear Fighter ~ Balanced Stride"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Features.SpearFighterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BalancedStrideBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The spear fighter gains a +%1 bonus on Acrobatics checks to avoid attacks of opportunity.|BalancedStrideBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BalancedStrideBonus|(FighterLVL+2)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 116,
+    "record_key": "Spear Fighter ~ Balanced Stride"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,415 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/MARTIAL_ARTS_HANDBOOK_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "One-Inch Punch",
+      "category": "Combat",
+      "name": "One-Inch Punch",
+      "description": "You combine the force of multiple blows into a single strike to potentially send a foe flying. When making a full attack against a corporeal foe, you can forgo multiple attacks to make one unarmed strike at your highest base attack bonus. For each attack you forgo, you can add half your Strength modifier (minimum +0) to your damage roll. If you hit with this attack, you can attempt a bull rush combat maneuver check as a free action, substituting your attack roll result for the combat maneuver check result and adding a bonus equal to half your Strength modifier for each attack you forgo. This bull rush does not provoke an attack of opportunity, and you do not move as a result of the bull rush."
+    },
+    {
+      "key": "Supefying Strike",
+      "category": "Combat",
+      "name": "Supefying Strike",
+      "description": "You batter your foes with such disorienting force that they can't exert their full abilities. When using this feat, in addition to dealing damage normally, you force a foe damaged by your unarmed attack to attempt a Fortitude save (DC ). If it fails, it loses its skill ranks and activated feats, such as Power Attack or Stunning Fist, for 1d4 rounds. You must declare you are using this feat before you make your attack roll; if you miss, the target is unaffected and your attempt is wasted. You can try to use Stupefying Strike times per day, but no more than once per round. Constructs, incorporeal creatures, mindless creatures, plants, undead, and creatures immune to critical hits can't be affected by this ability."
+    },
+    {
+      "key": "Unbalancing Blow",
+      "category": "Combat",
+      "name": "Unbalancing Blow",
+      "description": "With a forceful strike, you throw your foe off-balance. When using this feat, in addition to dealing damage normally, you force a foe damaged by your unarmed attack to attempt a Reflex saving throw (DC = 10 + half your character level + your Wisdom modifier). A creature that fails this saving throw is flat-footed, and if it is larger than Medium size, it loses any special size modifier to its CMD against effects or combat maneuvers that would move it until its next turn. It is also knocked out of any stance associated with a style feat. You must declare that you are using this feat before you make your attack roll; if your attack roll fails, the target is unaffected and your attempt is wasted. You can attempt to use Unbalancing Blow times per day, but no more than once per round. Creatures immune to tripping are immune to this effect."
+    },
+    {
+      "key": "Grab and Go",
+      "category": "Combat",
+      "name": "Grab and Go",
+      "description": "You can snatch up an item to use as a weapon in the blink of an eye. As a free action, you can pick up an unattended item as part of a movement. Picking up the item does not provoke an attack of opportunity. If you have Throw Anything, you can pick up a number of closely gathered items that could be held in one hand (such as dishes from a stack of plates) equal to your Dexterity modifier (minimum 1). You must have a hand free to use this feat."
+    },
+    {
+      "key": "Improvisational Focus",
+      "category": "Combat",
+      "name": "Improvisational Focus",
+      "description": "A makeshift weapon in your hands is as dangerous as any other instrument of violence. You gain a +1 bonus on attack rolls you make using an improvised weapon. You are considered proficient with the improvised weapon and are considered to have Weapon Focus with improvised weapons for the purpose of meeting the prerequisites of feats that specifically select a weapon, such as Weapon Specialization."
+    },
+    {
+      "key": "Improvised Defenses",
+      "category": "Combat",
+      "name": "Improvised Defenses",
+      "description": "You can deftly defend yourself with makeshift weapons. You gain a +1 shield bonus to AC when you are wielding an improvised weapon and have your other hand free."
+    },
+    {
+      "key": "Makeshift Maneuvers",
+      "category": "Combat",
+      "name": "Makeshift Maneuvers",
+      "description": "Your skill with improvised weapons allows you to use them to hamper your opponents. When you wield an improvised weapon, it gains the disarm and trip weapon properties."
+    },
+    {
+      "key": "Dragonfly Flight",
+      "category": "Combat",
+      "name": "Dragonfly Flight",
+      "description": "You can fly short distances through the air. While using Dragonfly Style, you can attempt an Acrobatics check to high jump as a move action, and then immediately Glide as the spell for 1 round. If you have not used your standard action after using Dragonfly Flight to make a high jump and start gliding, you can charge while gliding. This charge follows the rules for charging when you are only able to take a standard action."
+    },
+    {
+      "key": "Dragonfly Style",
+      "category": "Combat",
+      "name": "Dragonfly Style",
+      "description": "You can leap off walls and objects to strike from above. You add your Wisdom modifier to Acrobatics checks in addition to your Dexterity modifier. While using this style, when you are adjacent to a vertical surface or object capable of supporting your weight, such as a wall or a tree, you gain a +1 bonus on melee attack rolls against opponents your size or smaller, as if you were on higher ground."
+    },
+    {
+      "key": "Dragonfly Wings",
+      "category": "Combat",
+      "name": "Dragonfly Wings",
+      "description": "You can jump off willing allies and unwilling opponents to attack creatures from above. While using Dragonfly Style, the bonus on your melee attacks increases to +2 and applies to opponents up to two size categories larger than you. In addition, you can substitute a creature your size or larger in place of a vertical surface. You can freely use a willing creature in such a manner, but using a hostile creature requires a successful Acrobatics check with a DC equal to the creature's CMD. If you fail this check by 5 or more, you provoke an attack of opportunity from the hostile creature."
+    },
+    {
+      "key": "Linnorm Hunter Coordination",
+      "category": "Combat",
+      "name": "Linnorm Hunter Coordination",
+      "description": "You are adept at working with your animal companion to strike the same location and deal increased damage. When you and an ally with this feat are using Linnorm Hunter Style and threatening the same target, you can make a single melee attack at your highest base attack bonus against that target as a full-round action. If your attack is successful, you deal extra damage with this feat equal to the damage of one of your ally's natural attacks. This extra damage is not multiplied on a critical hit."
+    },
+    {
+      "key": "Linnorm Hunter Retreat",
+      "category": "Combat",
+      "name": "Linnorm Hunter Retreat",
+      "description": "You and your animal companion have learned to cover each other in combat. When an ally with this feat uses Linnorm Hunter Style and hits a target with a melee attack, you can move 5 feet as an immediate action without provoking an attack of opportunity from that target."
+    },
+    {
+      "key": "Linnorm Hunter Style",
+      "category": "Combat",
+      "name": "Linnorm Hunter Style",
+      "description": "You and your animal companion work together to make coordinated strikes against your enemies. Once per round while using this style, when an ally with this feat hits a target that you both threaten using a melee attack, you gain a +2 bonus on attacks of opportunity made against that target for 1 round. Enemies that provoke attacks of opportunity from your ally also provoke attacks of opportunity from you so long as you threaten them (even if the situation or an ability would normally deny you the attack of opportunity)."
+    },
+    {
+      "key": "Octopus Focus",
+      "category": "Combat",
+      "name": "Octopus Focus",
+      "description": "The more enemies that surround you, the more accurate your attacks become. When using this style, you gain a cumulative +1 bonus on melee attacks for each enemy that threatens you, up to a maximum of . In addition, when you attempt to grapple without two free hands, you take only a –2 penalty on your combat maneuver check instead of the usual –4."
+    },
+    {
+      "key": "Octopus Style",
+      "category": "Combat",
+      "name": "Octopus Style",
+      "description": "You anticipate the attacks of more than one enemy at once. As a move action when using this style, you can select up to creatures you are aware of. You can't be flanked by the selected creatures until the start of your next turn."
+    },
+    {
+      "key": "Octopus Thrash",
+      "category": "Combat",
+      "name": "Octopus Thrash",
+      "description": "Your arms flail about in a confusing pattern of strikes that trips and batters your foes. While using Octopus Style, when you threaten two enemies who are adjacent to each other, you can attempt a trip combat maneuver check against both targets at once in place of a melee attack. You attempt a single combat maneuver check at a –5 penalty and apply the result to both targets."
+    },
+    {
+      "key": "Shapeshifter Savage",
+      "category": "Combat",
+      "name": "Shapeshifter Savage",
+      "description": "You have enough control over your transformations that you can lash out at an opponent while assuming your alternate form. While you are using Shapeshifter Style, if you use your change shape or wild shape ability as a standard action, you can also make a single melee attack with one of your natural weapons at your highest base attack bonus against one foe within your reach."
+    },
+    {
+      "key": "Shapeshifter Style",
+      "category": "Combat",
+      "name": "Shapeshifter Style",
+      "description": "You can shift your physiology without fully changing your shape, giving you an advantage in battle. You reshape your body, gaining one of the following benefits. You choose the benefit when you enter the style, and while in the style you can change the benefit as a swift action. Brutal Attack: Choose one of your natural attacks. You gain a +1 bonus on damage rolls with that attack when using this style, plus an additional +1 for every feat you have that lists Shapeshifter Style as a prerequisite (maximum +3). Steady Grip: You gain a climb speed of 10 feet. Tensed Sinews: You gain a +1 bonus on Reflex saving throws and a +5 enhancement bonus to your base speed. Toughened Hide: You gain a +1 enhancement bonus to your existing natural armor bonus."
+    },
+    {
+      "key": "Shapeshifter Twist",
+      "category": "Combat",
+      "name": "Shapeshifter Twist",
+      "description": "Your form flexes and contorts in unexpected ways, making it difficult for enemies to move you against your will. While you are using Shapeshifter Style, you gain a +2 bonus to your CMD versus bull rush, drag, grapple, overrun, reposition, and trip combat maneuvers. If you begin your turn with the grappled condition, you can attempt a combat maneuver check or an Escape Artist check as a move action to attempt to break the grapple."
+    },
+    {
+      "key": "Shielded Staff Ambush",
+      "category": "Combat",
+      "name": "Shielded Staff Ambush",
+      "description": "You can hit an enemy unexpectedly with a maneuver. While in Shielded Staff Style, if you hit a target with a shielded staff, you can attempt either a bull rush, disarm, sunder, or trip combat maneuver check as an immediate action. You lose your shield bonus until the start of your next turn if you attempt this combat maneuver."
+    },
+    {
+      "key": "Shielded Staff Master",
+      "category": "Combat",
+      "name": "Shielded Staff Master",
+      "description": "Your staff and shield act as a single item. While using Shielded Staff Style, you add the attached buckler's or shield's enhancement bonus (if any) to the shield bonus you gain from this style. In addition, you do not take the –1 penalty to attacks made with a shielded staff. If both your shield and weapon have an enhancement bonus, use the higher of the two bonuses to determine your shielded staff's enhancement bonus to attack and damage rolls."
+    },
+    {
+      "key": "Shielded Staff Style",
+      "category": "Combat",
+      "name": "Shielded Staff Style",
+      "description": "You can attack and defend effectively with a shield attached to your staff or spear. When you enter this style, you attach your buckler or light shield to your quarterstaff, polearm, or spear, combining them into a weapon known as a shielded staff. While in this style, you can wield the shielded staff normally, but attacks you make with it take a –1 penalty. As long as you wield the shielded staff with two hands, you gain a +2 shield bonus to your AC (regardless of the shield or buckler's enhancement bonus). You can't make shield bash attacks with the attached buckler or shield, and detaching the buckler or shield from the weapon is a move action that provokes attacks of opportunity. The weapon and attached shield count as separate objects for the purposes of abilities or effects that target objects, except for disarm attempts, which treat the shielded staff as a single object. Anyone not in this style who attempts to wield the shielded staff treats it as an improvised weapon that deals bludgeoning damage."
+    },
+    {
+      "key": "Shikigami Manipulation",
+      "category": "Combat",
+      "name": "Shikigami Manipulation",
+      "description": "You channel a magic item's power to enhance its improvised attacks, even though it was never meant to be used as a weapon. While using Shikigami Style, you can treat any magical item you're using as an improvised weapon as if it granted an enhancement bonus on attack and damage rolls equal to the item's caster level divided by 4 (minimum +1), to a maximum bonus of +5."
+    },
+    {
+      "key": "Shikigami Mimicry",
+      "category": "Combat",
+      "name": "Shikigami Mimicry",
+      "description": "Your unique understanding of improvised tools enables you to turn the intrinsic form of all manner of objects to your advantage in combat. While in Shikigami Style, you can take a –2 penalty on attack rolls to treat an improvised weapon as if it had one of the following weapon special qualities until the start of your next turn: Blocking, Brace, Disarm, Distracting, Nonlethal, Performance, or Trip. If the weapon has the Fragile special quality or broken condition, you can treat it as if it had the Jagged special quality."
+    },
+    {
+      "key": "Shikigami Style",
+      "category": "Combat",
+      "name": "Shikigami Style",
+      "description": "Your skill with improvised weapons makes them more dangerous than they would otherwise be. While in this style, you deal damage with improvised weapons as if they were one size category larger. For every style feat you have that lists Shikigami Style as a prerequisite, treat the improvised weapon as an additional size category larger, to a maximum of three sizes larger than its actual size."
+    },
+    {
+      "key": "Stick-Fighting Counter",
+      "category": "Combat",
+      "name": "Stick-Fighting Counter",
+      "description": "Using stick-fighting techniques both defensively and offensively, you can turn your parries into counterattacks. While you are fighting defensively, as a free action you can select an opponent you have attacked on that turn and prepare yourself to counter one of its attacks. Once per round, when that opponent attempts a melee attack against you and the attack misses, the attacker provokes an attack of opportunity from you, provided that it is within your threatened area. You must use a club, quarterstaff, dan bong, sap, or tonfa to perform the attack of opportunity."
+    },
+    {
+      "key": "Stick-Fighting Maneuver",
+      "category": "Combat",
+      "name": "Stick-Fighting Maneuver",
+      "description": "Your attacks with sticks have become blindingly fast, and you can throw in a combat maneuver between your attacks. When making a full attack using only clubs, a quarterstaff, dan bongs, saps, or tonfas, you can perform a combat maneuver as an extra attack using your full base attack bonus."
+    },
+    {
+      "key": "Stick-Fighting Style",
+      "category": "Combat",
+      "name": "Stick-Fighting Style",
+      "description": "You know how to use batons, clubs, and sticks in new ways. When fighting with a club, quarterstaff, dan bong, sap, or tonfa with which you are proficient, you gain a +1 enhancement bonus on attack rolls as though it were a masterwork weapon. If the weapon actually is a masterwork weapon, it instead counts as having the blocking, disarm, distracting, performance, and trip special weapon qualities, even if the weapon normally doesn't have them."
+    },
+    {
+      "key": "Arming Grab",
+      "category": "Combat",
+      "name": "Arming Grab",
+      "description": "Opponents would be foolish to underestimate you, even if you appear unarmed and helpless. You are practiced at turning the tables on armed foes and using their own weapons against them. You take no penalty on your attack roll when attempting to disarm an opponent while you are unarmed. If you succeed at a disarm attempt without using a weapon and choose to pick up the disarmed weapon, you can attack with that weapon as though you were proficient with it until the end of your next turn. If you are already proficient with that type of weapon, you gain a +2 morale bonus to your attack rolls with that weapon until the end of your next turn."
+    },
+    {
+      "key": "Follow-Up Strike",
+      "category": "Combat",
+      "name": "Follow-Up Strike",
+      "description": "You bat away an opponent's weapon, creating an opening for a punch or kick. Whenever you succeed at a combat maneuver check to disarm an opponent, you can spend a swift action to make an unarmed strike attack at your highest base attack bonus against the target you disarmed."
+    },
+    {
+      "key": "Numbing Blow",
+      "category": "Combat",
+      "name": "Numbing Blow",
+      "description": "You strike the weapons of your opponents so forcefully that they are unable to quickly recover or counterattack. Whenever you succeed at a combat maneuver check to disarm an opponent, the opponent must succeed at a Fortitude save (DC ) or be hampered by the pain of the blow. For 1 round, if the target of your disarm combat maneuver failed its save, it can't use the limb or limbs that had been wielding the disarmed weapon to wield a weapon or shield, provide somatic components for spells, or manipulate objects. This is a pain effect."
+    },
+    {
+      "key": "Sweeping Disarm",
+      "category": "Combat",
+      "name": "Sweeping Disarm",
+      "description": "When you knock a weapon from an opponent's grasp, the errant weapon may disarm another foe. Whenever you succeed at a combat maneuver check to disarm an opponent, you can attempt a second disarm at a –5 penalty against an opponent adjacent to the original target. You need not be threatening the second target. You can attempt only one additional disarm combat maneuver check per round with this feat."
+    },
+    {
+      "key": "Wrist Grab",
+      "category": "Combat",
+      "name": "Wrist Grab",
+      "description": "When an enemy overextends to attack you, you quickly catch its arm and knock its weapon loose. When an opponent's attack misses you by 5 or more, you can attempt a disarm combat maneuver check against that foe as an immediate action."
+    },
+    {
+      "key": "Dramatic Slam",
+      "category": "Combat",
+      "name": "Dramatic Slam",
+      "description": "Your brutal maneuvers shock any who would dare to stand against you. While you are using Savage Slam, if you succeed at your grapple combat maneuver check to knock the opponent prone, you can spend a swift action to attempt an Intimidate check to demoralize foes within 30 feet who could see your attack."
+    },
+    {
+      "key": "Overhead Flip",
+      "category": "Combat",
+      "name": "Overhead Flip",
+      "description": "You hoist your opponent above your head before slamming him to the ground, temporarily staggering the foe. While you are using Savage Slam, if you succeed at your grapple combat maneuver check to knock your opponent prone, the opponent must succeed at a Fortitude save (DC ) or be staggered for 1 round. Oozes, incorporeal creatures, and creatures that are immune to critical hits are immune to this effect."
+    },
+    {
+      "key": "Savage Leap",
+      "category": "Combat",
+      "name": "Savage Leap",
+      "description": "You leap into the air while holding your opponent and slam him to the ground. When you use Savage Slam, you can move yourself and your target up to half your speed before releasing the grapple. You provoke attacks of opportunity from this movement, but your target does not. If your target takes damage from Savage Slam, the target is shaken for 1 round. You become flat-footed until the start of your next turn if you move before using Savage Slam in this way."
+    },
+    {
+      "key": "Savage Slam",
+      "category": "Combat",
+      "name": "Savage Slam",
+      "description": "Using your lock on the enemy's body, you forcefully hurl your opponent to the ground. When you begin your turn grappling an opponent, instead of attempting a combat maneuver check to maintain the grapple, you can try to viciously slam your opponent down. As a standard action, you can attempt a grapple combat maneuver check against the opponent. If you succeed, you release your grapple and the opponent falls prone in an unoccupied square of your choice adjacent to you. If you attempt to throw your foe into a hazardous location, such as a wall of fire or a pit, the target receives a +4 bonus to its CMD against your attempt. As long as the opponent lands on solid ground or a solid object, it takes damage equal to your unarmed strike's damage."
+    },
+    {
+      "key": "Whirling Hold",
+      "category": "Combat",
+      "name": "Whirling Hold",
+      "description": "You lift your grappled foe from the ground and violently spin and disorient him. When you succeed at a combat maneuver check to maintain a grapple, instead of choosing to damage, move, pin, or tie up your opponent, you can lift and rapidly spin your opponent. At the end of the spin, you can place the opponent in any square adjacent to you. The opponent is sickened for rounds."
+    },
+    {
+      "key": "Crushing Impact",
+      "category": "Combat",
+      "name": "Crushing Impact",
+      "description": "You slam into your foes with brute strength as unyielding as a wall. Whenever you successfully bull rush an enemy and its movement is stopped by a solid object or barrier, you deal your unarmed strike damage to the foe, as long as it's within your threatened area. If you performed your bull rush as part of a charge, you gain a +2 bonus on your damage roll."
+    },
+    {
+      "key": "Domino Crash",
+      "category": "Combat",
+      "name": "Domino Crash",
+      "description": "You knock your opponents into each other, using one enemy to shove aside another. When you successfully reposition an opponent, if you attempt to reposition it into a square already occupied by another creature, you can attempt a combat maneuver check as an immediate action to reposition that creature. You take a –4 penalty on this check. If you are successful, the second creature is pushed 5 feet in the direction of your original target's movement. You can move the secondary target an additional 5 feet for every 5 by which you exceed the secondary target's CMD. The secondary target does not provoke attacks of opportunity because of this movement unless you have the Greater Reposition feat. If you fail your combat maneuver check, the movement of your original target ends in front of the secondary target."
+    },
+    {
+      "key": "Painful Collision",
+      "category": "Combat",
+      "name": "Painful Collision",
+      "description": "You shove your opponents into each other, causing painful and damaging collisions. When you bull rush an enemy into another creature, both creatures take 1d6 points of bludgeoning damage, plus an additional 1d6 points of bludgeoning damage for every 5 feet your original target has moved as a result of your bull rush. For instance, if you successfully bull rush a goblin 10 feet and it then collides with another goblin, both creatures would take 3d6 points of bludgeoning damage."
+    },
+    {
+      "key": "Reverse Somersault Throw",
+      "category": "Combat",
+      "name": "Reverse Somersault Throw",
+      "description": "You drag your opponent off balance, then use his momentum to fling him over your head. When you succeed at a drag combat maneuver check, at the end of your movement, you can fall prone to launch your target over your head. If you do, you move the target of your drag combat maneuver into the space adjacent to you that is opposite its position at the end of your movement, and the target falls prone in that square or squares. You can't use this ability to move a creature into a square that is occupied by a solid object or obstacle. If there would not be enough room for the creature in its new position, the ability fails and the creature is not moved."
+    },
+    {
+      "key": "Smashing Impact",
+      "category": "Combat",
+      "name": "Smashing Impact",
+      "description": "The force of your assault drives your opponents against, and possibly through, solid barriers. Whenever you successfully bull rush an enemy and its movement is stopped by a solid object or barrier, you can deal your unarmed strike damage to both the foe and the object or barrier, as long as the enemy is within your threatened area. If you performed your bull rush as part of a charge, you gain a +2 bonus on your damage roll. If the damage is enough to destroy the object or barrier, you can continue to push your target the remaining distance allowed by your bull rush combat maneuver."
+    },
+    {
+      "key": "Whipcrack",
+      "category": "Combat",
+      "name": "Whipcrack",
+      "description": "You move an opponent and use his momentum to send him reeling across the battlefield. When you successfully reposition an opponent, its movement need not remain within your reach, though once the opponent leaves your reach, its remaining movement must be in a straight line. This movement doesn't provoke attacks of opportunity unless you have the Greater Reposition feat."
+    },
+    {
+      "key": "Tangled Limbs",
+      "category": "Combat",
+      "name": "Tangled Limbs",
+      "description": "You twist your long weapon among your target's legs, knocking your foe off-balance. When you attempt a trip combat maneuver check with the chosen weapon, your target doesn't receive a bonus to its CMD against your trip attempt for having more than two legs. In addition to the chosen weapon, a character with the weapon training class feature can use Tangled Limbs with any melee weapon from any fighter weapon group that he has selected with weapon training and that has the reach special quality."
+    },
+    {
+      "key": "Titan's Tangle",
+      "category": "Combat",
+      "name": "Titan's Tangle",
+      "description": "Even creatures much bigger than you can lose their balance when you apply the appropriate leverage. When you attempt a trip combat maneuver check with the chosen weapon, you can try to trip creatures that are up to two size categories larger than you. If you have the Greater Weapon Focus feat with the chosen weapon, you can attempt to trip creatures up to three size categories larger than you are. In addition to the chosen weapon, a character with the weapon training class feature can use Titan's Tangle with any melee weapon from any fighter weapon group that he has selected with weapon training and that has the reach special quality."
+    },
+    {
+      "key": "Toppling Pileup",
+      "category": "Combat",
+      "name": "Toppling Pileup",
+      "description": "When you trip one opponent, its fall might take the legs out from under another creature. As a standard action, you can attempt a single trip combat maneuver check at your full base attack bonus against a foe within reach. If you succeed, the target is knocked prone as normal and you can attempt an additional trip combat maneuver check (using your full base attack bonus) against a foe that is adjacent to the first target and also within reach. You can attempt only one additional combat maneuver per round with this feat."
+    },
+    {
+      "key": "Tumbling Upset",
+      "category": "Combat",
+      "name": "Tumbling Upset",
+      "description": "You nimbly dodge beneath your opponent, creating an opportunity to upend your foe. When you succeed at an Acrobatics check to move through an enemy's space, you can spend a swift action to attempt a trip combat maneuver check against the opponent. Even if you fail this check by 10 or more, you do not fall prone."
+    },
+    {
+      "key": "Change of Heart",
+      "category": "General",
+      "name": "Change of Heart",
+      "description": "At the moment of your victory, you can help your foe to see as you do. When your melee attack would reduce an opponent to 0 or fewer hit points or render the opponent unconscious, you can elect to forgo this damage and instead attempt a Diplomacy check to influence the target's attitude. The DC of this check is equal to 20 + the creature's Hit Dice + the creature's Charisma modifier. You gain a bonus equal to half the damage you would have dealt and can use your base attack bonus instead of your ranks in Diplomacy. Unlike with a normal Diplomacy check, you can increase the target's attitude toward you by more than two steps. You can use the benefits of this feat only against enemies who attacked you and whom you did not attack or otherwise provoke first."
+    },
+    {
+      "key": "Merciful Takedown",
+      "category": "Combat",
+      "name": "Merciful Takedown",
+      "description": "You are adept at removing your defeated opponents from the fight while avoiding their deaths. When you perform a coup de grace and deal only nonlethal damage, instead of attempting a Fortitude save to avoid death, the target must instead attempt a Fortitude save to avoid falling unconscious for 1 hour. The DC of this save is the same as that of a lethal coup de grace."
+    },
+    {
+      "key": "Crippling Thrust",
+      "category": "Combat",
+      "name": "Crippling Thrust",
+      "description": "With one precise stab, you hamper movement. As a standard action, make a single attack with your chosen weapon. If the attack hits, the target's movement speed is halved until the start of your next turn. When your base attack bonus reaches +11, the target's movement is so hampered that even a 5-foot step provokes an attack of opportunity. When your base attack bonus reaches +16, the target must also succeed at a Reflex save with a DC equal to 10 + your base attack bonus or become entangled. An entangled creature's movement can be halved only once. You can use this feat's benefits only once per minute."
+    },
+    {
+      "key": "Meteor Swing",
+      "category": "Combat",
+      "name": "Meteor Swing",
+      "description": "The power of your blow leaves your enemies reeling. As a standard action, make a single attack with your chosen weapon. If the attack hits, the target must succeed at a Reflex save with a DC equal to 10 + your base attack bonus or lose its ability to make attacks of opportunity until the beginning of your next turn. When your base attack bonus reaches +11, you can instead cause the target to lose its Dexterity bonus to AC. When your base attack bonus reaches +16, you can instead cause the target to become flat footed. You can use this feat's benefits only once per minute."
+    },
+    {
+      "key": "Pinpoint Jab",
+      "category": "Combat",
+      "name": "Pinpoint Jab",
+      "description": "You strikes land exactly where you mean them to. As a full-round action, you can expend 1 ki point or one daily use of martial flexibility to use a limited version of the Targeted Strike deed, targeting either hands or legs with an unarmed attack. A target who succeeds at a Fortitude save (DC ) can negate the effect. When your base attack bonus reaches +11, you can instead target head or torso, which the target can negate with a Fortitude save. When your BAB reaches +16, you can target two locations; the target must save against each effect separately. A monk can substitute his class level for his base attack bonus for this feat's effects."
+    },
+    {
+      "key": "Storm of Blades",
+      "category": "Combat",
+      "name": "Storm of Blades",
+      "description": "Your technique unleashes a dizzying torrent of cuts. As a standard action, you can make a single attack with your chosen weapon while setting up a vortex of cuts that lasts until the beginning of your next turn. Any creature that begins its turn threatened by this weapon takes damage equal to your Strength or Dexterity bonus, whichever is greater. When your base attack bonus reaches +11, you also add your base weapon damage. When your base attack bonus reaches +16, you gain the distraction universal monster rule for this damage, but a creature that fails its save is only sickened. You can use this feat's benefits only once per minute."
+    },
+    {
+      "key": "Combat Rhythm",
+      "category": "Combat",
+      "name": "Combat Rhythm",
+      "description": "The more your attacks land, the more confident your strikes. When you deal damage with a melee attack to an opponent you have already damaged this round, you can reduce the total of any voluntary penalties to your melee attack rolls imposed by actions or feats (such as the Power Attack feat) by 1 (to a minimum penalty of 0). This reduction in penalties lasts until the beginning of your next turn and stacks with itself."
+    },
+    {
+      "key": "Cracking the Shell",
+      "category": "Combat",
+      "name": "Cracking the Shell",
+      "description": "The tip of your weapon pierces both the body and the spirit. When you deal damage with a melee attack with a piercing weapon to an opponent you have already damaged this round, you can also reduce the value of that target's spell resistance or energy resistances by 1 until the start of your next turn. This reduction stacks with itself."
+    },
+    {
+      "key": "Eroding Strikes",
+      "category": "Combat",
+      "name": "Eroding Strikes",
+      "description": "With careful, repeated blows, you weaken your foe's defenses. When you deal damage with a melee attack with a bludgeoning weapon to an opponent you have already damaged this round, you can also reduce the value of that target's damage reduction by 1 until the beginning of your next turn. This reduction stacks with itself."
+    },
+    {
+      "key": "Finishing Cascade",
+      "category": "Combat",
+      "name": "Finishing Cascade",
+      "description": "Your blows set up your opponents for a devastating finish. The first time in a round you use a combination feat to apply a reduction or penalty to yourself or an enemy, you can double the feat's numerical modifier. For example, you can double the reduction granted by Combat Rhythm to –2. This does not double any other effects of combination feats, such as damage."
+    },
+    {
+      "key": "Practical Kata",
+      "category": "Combat",
+      "name": "Practical Kata",
+      "description": "Your martial meditation extends onto the battlefield. When you hit with a melee attack against an opponent you have already damaged this round, you can forgo dealing damage to instead regain 1 ki point. This feat can restore only 1 ki point every minute, to a maximum or per day."
+    },
+    {
+      "key": "Sculpting the River",
+      "category": "Combat",
+      "name": "Sculpting the River",
+      "description": "Your deft strikes and canny positioning control the flow of combat. When you deal damage with an unarmed attack to an opponent you have already damaged this round, you can impose a –1 penalty on that target's attacks against creatures other than you. The penalties stack and remain until the target misses an attack or the start of your next turn, whichever comes first."
+    },
+    {
+      "key": "Thousand Cuts",
+      "category": "Combat",
+      "name": "Thousand Cuts",
+      "description": "Your attacks are calculated to draw the most blood possible. With every swing, you open persistent, vicious wounds that drain the life from your enemies. When you deal damage with a melee attack with a slashing weapon to an opponent you have already damaged this round, you can also deal 1 point of bleed damage that lasts for 2 rounds. This bleed damage stacks with itself, but only if dealt in the same round."
+    },
+    {
+      "key": "Style Shifter Wildcard",
+      "category": "Style",
+      "name": "Style Shifter Wildcard",
+      "description": "This wildcard slot can be used to take on feats in a style feat chain when the style feat is chosen as part of style shifting."
+    },
+    {
+      "key": "Block Chakras",
+      "category": "General",
+      "name": "Block Chakras",
+      "description": "You've learned how to block the lower chakras of your foes. As a standard action, you can spend 1 ki point to make a single unarmed strike that attempts to block one of the target's chakras. If you hit the target and deal damage, you can select either the root, sacral, or navel chakra, as long as you can open that chakra yourself. The target suffers a specific effect based on the chosen chakra (see below), though it can reduce these effects with a successful Fortitude save (DC = 10 + half your character level + the ability modifier you use to calculate your ki pool). Root: The target's DR is reduced by 10 for 1 minute. If the target has multiple forms of DR, you choose which DR is reduced. On a successful save, the target's DR is instead reduced by 5 for 1 round. Sacral: The target can't use any of its speeds except its land speed (or swim speed for an aquatic creature) for 1 round, and it moves at half speed for 1 minute. If it was flying, the target can attempt a Fly check to fall safely. On a successful save, the target instead moves at half speed for 1 round. Navel: The target takes a –2 penalty on attack rolls and damage rolls, and it reduces the DCs of its spells and abilities by 2 for 1 minute. On a successful save, the penalty and reduction is halved and lasts for 1 round."
+    },
+    {
+      "key": "Block Upper Chakras",
+      "category": "General",
+      "name": "Block Upper Chakras",
+      "description": "You can block additional chakras. When you use Block Chakras, you can also select from the heart, throat, brow, and crown chakras, as long as you can open the chosen chakra yourself, with the following effects. Heart: The target can't recover hit points from any source for 1 minute. This prevents hit point recovery from fast healing and regeneration but doesn't deactivate regeneration altogether, so it does not allow a creature with regeneration to be killed through hit point damage. On a successful save, the target recovers only half as many hit points for 1 round. Throat: The target can't speak or cast spells with a thought component for 1 round, and for 1 minute, actions that require speaking or thought components have a 20% chance to fail. On a successful save, actions that require speaking or thought components have a 50% chance to fail for 1 round. Brow: The target is blinded for 1 minute. On a successful save, the target loses all special forms of vision (such as low- light vision, see in darkness, and true seeing) for 1 round; this doesn't affect nonvisual senses like blindsight and blindsense. Crown: The target must roll twice and take the lower result on all d20 rolls for 1 round and on its first attack roll or caster level check each round for 1 minute. On a successful save, the target must roll twice and take the lower result on its next d20 roll."
+    },
+    {
+      "key": "Elemental Ki",
+      "category": "General",
+      "name": "Elemental Ki",
+      "description": "You can accept burn to gain the benefits of ki. Your burn functions like a ki pool. As long as you have at least 1 point of burn, your unarmed strikes count as magic. You can take 1 point of burn as a swift action to do any two of the following: make an additional attack at your highest bonus during a flurry of blows, increase your speed by 20 feet for 1 round, or gain a +4 dodge bonus to AC for 1 round. You can also accept burn instead of spending ki (or a combination of the two) to activate an ability that costs ki points, with each point of burn you accept counting as 2 ki points. You count as having a ki pool for effects that requires a ki pool."
+    },
+    {
+      "key": "Enduring Might",
+      "category": "General",
+      "name": "Enduring Might",
+      "description": "When you gather your might, it lasts long enough to improve your defenses and attacks of opportunity. When you use Gather Might, the ability score bonuses last until the beginning of your next turn."
+    },
+    {
+      "key": "Gather Might",
+      "category": "General",
+      "name": "Gather Might",
+      "description": "You can feed your body when you gather power. When you gather power, instead of reducing the burn cost of a blast wild talent, you can send elemental energy flowing through your body to gain a +2 alchemical bonus to Strength, Dexterity, and Constitution until the end of your turn for each point of burn reduction your gather power would grant (to a maximum of +10 when spending a full round plus a move action to gather power with the supercharge class feature)."
+    }
+  ]
+}

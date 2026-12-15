@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Finishing Cascade",
+    "category": "Combat",
+    "name": "Finishing Cascade",
+    "description": "Your blows set up your opponents for a devastating finish. The first time in a round you use a combination feat to apply a reduction or penalty to yourself or an enemy, you can double the feat's numerical modifier. For example, you can double the reduction granted by Combat Rhythm to –2. This does not double any other effects of combination feats, such as damage.",
+    "prerequisites": [
+      "PREMULT:1,[PRETOTALAB:11],[PREVARGTEQ:MonkLVL,11]",
+      "PREABILITY:1,CATEGORY=FEAT,TYPE.Combination"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 85,
+    "record_key": "Finishing Cascade"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

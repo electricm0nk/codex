@@ -319,6 +319,14 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "animal_archive",
         files: &["pathfinder/paizo/player_companion/animal_archive/anar_feats.lst"],
     },
+    // Martial Arts Handbook, added the same way.
+    BookInput {
+        rule_set: RuleSetId::MartialArtsHandbook,
+        slug: "martial_arts_handbook",
+        // `support/mah_feats_oa.lst` (5 feats) is loaded behind a PRECAMPAIGN gate on the pcc load line,
+        // like Ultimate Intrigue's `support/ui_feats_oa.lst` above: the book ships them.
+        files: &["pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst", "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_feats_oa.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

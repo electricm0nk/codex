@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Savage Leap",
+    "category": "Combat",
+    "name": "Savage Leap",
+    "description": "You leap into the air while holding your opponent and slam him to the ground. When you use Savage Slam, you can move yourself and your target up to half your speed before releasing the grapple. You provoke attacks of opportunity from this movement, but your target does not. If your target takes damage from Savage Slam, the target is shaken for 1 round. You become flat-footed until the start of your next turn if you move before using Savage Slam in this way.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike,Savage Slam",
+      "PREMULT:1,[PRETOTALAB:12],[PREVARGTEQ:MonkLVL,10]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 53,
+    "record_key": "Savage Leap"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

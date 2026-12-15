@@ -340,6 +340,11 @@ pub fn hand_authored_feat_tables() -> &'static [BookFeatTable] {
                 rule_set: RuleSetId::AnimalArchive,
                 entries: &[],
             },
+            // Martial Arts Handbook, added the same way.
+            BookFeatTable {
+                rule_set: RuleSetId::MartialArtsHandbook,
+                entries: &[],
+            },
         ]
     })
 }

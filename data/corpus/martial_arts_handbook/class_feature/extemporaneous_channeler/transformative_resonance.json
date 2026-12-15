@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Extemporaneous Channeler ~ Transformative Resonance",
+    "name": "Transformative Resonance",
+    "class": "Extemporaneous Channeler",
+    "description": "An extemporaneous channeler can expend 1 point of generic focus as a swift action to allow her generic focus to resonate in her improvised weapons. For 1 minute, the extemporaneous channeler grants any item she uses as an improvised weapon a +1 enhancement bonus on attack and damage rolls for every 3 points of generic focus she has in her body. She can give it a maximum bonus of +%1. The extemporaneous channeler can imbue the item with any one weapon special ability with an equivalent enhancement bonus less than or equal to her maximum bonus by reducing the granted enhancement bonus by the appropriate amount, such as reducing a +2 bonus to a +1 flaming enchantment. She chooses the special ability when she activates this power, but she can spend 1 point of generic focus as a swift action to change it, which also resets the duration of the power. The item must have an enhancement bonus of at least +1 (either on its own or from her imbuing it) to gain a weapon special ability. This ability stacks with any other effect that grants an enhancement bonus to an improvised weapon to a maximum of +5.|TransResonanceMaxBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Extemporaneous Channeler ~ Transformative Resonance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OccultistClassFeatures.ExtemporaneousChannelerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TransResonanceMaxBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "An extemporaneous channeler can expend 1 point of generic focus as a swift action to allow her generic focus to resonate in her improvised weapons. For 1 minute, the extemporaneous channeler grants any item she uses as an improvised weapon a +1 enhancement bonus on attack and damage rolls for every 3 points of generic focus she has in her body. She can give it a maximum bonus of +%1. The extemporaneous channeler can imbue the item with any one weapon special ability with an equivalent enhancement bonus less than or equal to her maximum bonus by reducing the granted enhancement bonus by the appropriate amount, such as reducing a +2 bonus to a +1 flaming enchantment. She chooses the special ability when she activates this power, but she can spend 1 point of generic focus as a swift action to change it, which also resets the duration of the power. The item must have an enhancement bonus of at least +1 (either on its own or from her imbuing it) to gain a weapon special ability. This ability stacks with any other effect that grants an enhancement bonus to an improvised weapon to a maximum of +5.|TransResonanceMaxBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TransResonanceMaxBonus|(OccultistLVL+3)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 78,
+    "record_key": "Extemporaneous Channeler ~ Transformative Resonance"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

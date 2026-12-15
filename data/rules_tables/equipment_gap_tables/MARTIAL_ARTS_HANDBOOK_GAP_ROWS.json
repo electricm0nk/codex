@@ -1,0 +1,176 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/MARTIAL_ARTS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 0,
+        "field": "description"
+      },
+      {
+        "row": 7,
+        "field": "description"
+      },
+      {
+        "row": 11,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "book": "MAH",
+      "key": "Broken-Back Seax",
+      "name": "Broken-Back Seax",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 4.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Double Spear",
+      "name": "Double Spear",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 12.0,
+      "description": "This long, heavy spear has a point at each end, allowing it to be used as a double weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Split-Blade Sword",
+      "name": "Split-Blade Sword",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 8.0,
+      "description": "Patterned after the fiery blades masterfully wielded by Sarenite angels, the split-blade sword is both a holy symbol and a difficult-yet- effective weapon. A split-blade sword resembles a large scimitar whose blade splits into two about two-thirds of the way toward the tip. If your Dexterity score is less than 15, you take a –2 penalty on attacks rolls with a split-blade sword, as you're unable to maneuver its unusual blade.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Traveling Kettle",
+      "name": "Traveling Kettle",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 2.0,
+      "description": "These small tea kettles are made with clamping lids and heavily reinforced handles, allowing them to be swung like a club. A traveling kettle with boiling water inside deals an additional 1 point of fire damage on a hit. Boiling water cools to a nondamaging temperature after 5 minutes.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Belled Catsuit",
+      "name": "Belled Catsuit",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 12.0,
+      "description": "This form-fitting garment is strung all around with dozens of small bells. You can practice your sneaking technique by donning a belled catsuit and then attempting to move without letting any of the bells ring. Old thieves sometimes call a belled catsuit a Billy-Jacket. Training with a belled catsuit requires 1 hour of practice and a DC 25 Stealth check. If you succeed at the check, you gain a +2 circumstance bonus on Stealth checks to hide. This bonus lasts for 24 hours or until you fail a Stealth check.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Billy Ten-Bells",
+      "name": "Billy Ten-Bells",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 6.0,
+      "description": "Bearing a marked resemblance to an anthropomorphic wind chime, this complicated arrangement of strings, sticks, and bells is hung from a ceiling or branch and has a purse or money-pouch deep inside. The trick is to silently steal a coin from Billy Ten-Bells, as the slightest movement will set the bells ringing. Veteran thieves sometimes decorate Billy with scraps of stolen clothing for good luck. Training with Billy Ten-Bells requires 1 hour of practice and a DC 20 Sleight of Hand check. If you succeed at the check, you gain a +2 circumstance bonus on Sleight of Hand checks to pick pockets. This bonus lasts for 24 hours or until you fail a Sleight of Hand check.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Halteres",
+      "name": "Halteres",
+      "category": "General",
+      "cost_gp": 8.0,
+      "weight_lbs": 24.0,
+      "description": "These paired stone or metal weights look like a pair of curved stones with handles. An athlete can take one weight in each hand and swing them back and forth before jumping, using the momentum to gain greater distance when taking off. Training with halteres requires 1 hour of practice and a DC 16 Acrobatics check. If you succeed at the check, you gain a +2 circumstance bonus on Acrobatics checks to make long jumps. This bonus lasts for 24 hours or until you fail an Acrobatics check.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Meels",
+      "name": "Meels",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 30.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Quintain",
+      "name": "Quintain",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 30.0,
+      "description": "At its simplest, a quintain is a swiveling pole with a pair of arms, although permanent quintains are more elaborate and often look like armored mannequins. One arm holds a wooden board shaped like a shield. The other arm has a padded flail attached. In a routine originally used to train knights, a user rides past a quintain and tries to hit the board with a weapon, and then get out of the way before the quintain swings around to strike him with its flail in retaliation. Training with a quintain requires 1 hour of practice and a DC 15 Ride check. If you succeed at the check, you gain a +2 circumstance bonus on Ride checks to stay in the saddle, guide with your knees, and control a combat-trained mount. This bonus lasts for 24 hours or until you fail a Ride check.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Handwraps",
+      "name": "Handwraps",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 0.0,
+      "description": "Many unarmed fighters wrap their hands in cloth to minimize injuries to their fists. Some martial artists also weave small coins or metal bars into their handwraps, adding special material effects as well. Handwraps don’t alter the damage a character’s unarmed attacks deal. However, masterwork handwraps can be enchanted as weapons, providing their benefits on unarmed attacks the character makes with her hands. A character can’t benefit from both handwraps and other items that provide enhancement bonuses or weapon special abilities (such as an amulet of mighty fists) on the same attack.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Infested Bandages",
+      "name": "Infested Bandages",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 0.0,
+      "description": "Originally invented by a wandering Deskaran priest and serial killer, these pale, worn-looking +1 handwraps have become popular among those interested in gruesome yet versatile weapons. As a swift action, the wielder can summon clouds of vermin to land on her hands, covering her fists in living gauntlets of squirming, chitinous insects. The insects do not harm the wielder and can be dismissed with another swift action. While the wielder’s hands are covered in vermin, she gains a +5 competence bonus on Intimidate checks, and her unarmed strikes with her fists deal full damage to swarms, regardless of the swarms’ immunity to weapon damage (if any, although damage reduction applies as normal). In addition, three times per day as an immediate action upon succeeding at an attack with the infested bandages, the wielder can transfer some of the insects from her hands to the target. The target must succeed at a DC 16 Fortitude saving throw or be nauseated for 1 round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Secure Sheath",
+      "name": "Secure Sheath",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 1.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Wandering Punishment",
+      "name": "Wandering Punishment",
+      "category": "General",
+      "cost_gp": 30320.0,
+      "weight_lbs": null,
+      "description": "The oni of Chu Ye grant these +3 tetsubos to loyal human servants, who use them to enforce the oni's will throughout the nation in spite of the Steel Dictate limiting their involvement. The wielder of a wandering punishment can, as a standard action, assume the appearance of an oni of her size as though under the effects of alter self. This transformation does not affect her ability scores and lasts as long as the weapon is held in one or both hands. Once per day, the wielder can also grow in stature as per enlarge person, taking on the form of a larger oni in the process. This growth lasts 10 minutes or until the wielder drops the wandering punishment. Once per day while enlarged, the wielder can deliver anawesome blow. As a standard action, the wielder can attempt a free bull rush combat maneuver check as part of a standard attack with a wandering punishment. She can't move with her target if this combat maneuver succeeds. 1/day as standard action assume appearance of an Oni of wielder's size (as Alter Self); 1/day take on appearance of Oni one size larger (as Enlarge Person) for 10 minutes; 1/day while enlarged as a standard action take free bull rush as part of a standard attack.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Special Quality ~ Seax Strength",
+      "name": "Seax Strength",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MAH",
+      "key": "Special Quality ~ Split-blade Dexterity",
+      "name": "Split-blade Dexterity",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}
