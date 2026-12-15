@@ -7,7 +7,8 @@
 //! so no Armor Class test), and Animal Archive (equipment, feats, spells, class features, and its
 //! companion and familiar creatures in the companion catalog; no armour with an armour bonus either), and
 //! Martial Arts Handbook (equipment, feats and class features; no armour bonus), and Advanced Class
-//! Origins (equipment, feats, spells and class features; no armour bonus). The `.pcg` files are our own
+//! Origins (equipment, feats, spells and class features; no armour bonus), and Occult Origins (the same
+//! four kinds; no armour bonus). The `.pcg` files are our own
 //! (`crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg`,
 //! `pcg_added_book_powered_armour.pcg`), kept outside the comparison's test set: one Fighter each,
 //! wearing Field Plate or an HEV Suit. They go through the converter the sidecar runs and the app's
@@ -238,6 +239,44 @@ fn an_advanced_class_origins_item_feat_spell_and_class_feature_are_served() {
         .find(|row| row.book == "advanced_class_origins" && row.key == "Twilight Sage ~ Necromantic Focus")
         .expect("Necromantic Focus is served from the book");
     assert!(feature.description.contains("necromancy spell"), "Necromantic Focus's own words: {:?}", feature.description);
+}
+
+#[test]
+fn an_occult_origins_item_feat_spell_and_class_feature_are_served() {
+    // The book's one item carries no armour bonus (`grep -c 'BONUS:COMBAT|AC' oo_equip_magic_items.lst`
+    // is 0; its +4 to AC is a conditional SPROP line), so no Armor Class test. The item prints no
+    // DESC of its own, so it is checked by name, book and price.
+    let equipment = crate::equipment_catalog::build_equipment_catalog();
+    let item = equipment
+        .entries
+        .iter()
+        .find(|entry| entry.book == "OO" && entry.name == "Scarab of the Second Throne")
+        .expect("Scarab of the Second Throne is served from the book");
+    assert_eq!(item.cost_gp, Some(250.0), "the scarab's price (COST:250)");
+
+    let feats = crate::feat_catalog::build_feat_catalog();
+    let feat = feats
+        .entries
+        .iter()
+        .find(|entry| entry.source == "OccultOrigins" && entry.name == "Trepanation")
+        .expect("Trepanation is served from the book");
+    let words = feat.description.as_deref().unwrap_or_default();
+    assert!(words.contains("pressure in the brain"), "Trepanation's own words: {words:?}");
+
+    let spells = crate::spell_catalog::build_spell_catalog();
+    let spell = spells
+        .entries
+        .iter()
+        .find(|entry| entry.book == "OO" && entry.key == "Mindshock")
+        .expect("Mindshock is served from the book");
+    let words = spell.description.as_deref().unwrap_or_default();
+    assert!(words.contains("psychic energy"), "Mindshock's own words: {words:?}");
+
+    let feature = crate::class_feature_descriptions::list_class_feature_descriptions()
+        .into_iter()
+        .find(|row| row.book == "occult_origins" && row.key == "Wild Talent ~ Gravity Blast")
+        .expect("Gravity Blast is served from the book");
+    assert!(feature.description.contains("gravity"), "Gravity Blast's own words: {:?}", feature.description);
 }
 
 #[test]
