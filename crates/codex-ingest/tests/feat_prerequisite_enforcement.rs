@@ -239,11 +239,11 @@ fn the_pre_kind_census_is_the_real_one() {
         // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT and
         // PREPROFWITHSHIELD, declared unmodelled in `pre_tokens.rs`).
         ("!PRERACE", 2),
-        ("PREABILITY", 1823),
+        ("PREABILITY", 1830),
         ("PREALIGN", 28),
         ("PRECHECKBASE", 2),
-        ("PRECLASS", 152),
-        ("PREDEITY", 81),
+        ("PRECLASS", 153),
+        ("PREDEITY", 82),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
         ("PREDR", 1),
@@ -263,8 +263,8 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESIZEEQ", 2),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 389),
-        ("PRESPELL", 39),
+        ("PRESKILL", 398),
+        ("PRESPELL", 40),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
         ("PRESPELLSCHOOL", 1),
@@ -272,7 +272,7 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESPELLTYPE", 18),
         ("PRESTAT", 276),
         ("PRETEMPLATE", 34),
-        ("PRETEXT", 371),
+        ("PRETEXT", 372),
         ("PRETOTALAB", 447),
         ("PREVAREQ", 14),
         ("PREVARGT", 14),
@@ -328,13 +328,16 @@ fn the_pre_kind_census_is_the_real_one() {
     // 5791 -> 5835 (modelled 5124 -> 5152): advanced_class_origins's feats, +44 clauses, 28 of them modelled
     // (all but PRETEXT's +13, PREVAREQ's +2 and PREWEAPONPROF's +1): PREABILITY +12, PRECLASS +2, PREMULT +1, PRESKILL +1, PRESTAT +8, PRETEXT +13,
     // PRETOTALAB +2, PREVAREQ +2, PREVARGTEQ +2, PREWEAPONPROF +1.
-    assert_eq!(total, 5835);
+    // 5835 -> 5855 (modelled 5152 -> 5169): occult_origins's feats, +20 clauses, 17 of them modelled
+    // (all but PREDEITY's +1, PRESPELL's +1 and PRETEXT's +1): PREABILITY +7, PRECLASS +1, PREDEITY +1,
+    // PRESKILL +9, PRESPELL +1, PRETEXT +1.
+    assert_eq!(total, 5855);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 5152);
+    assert_eq!(modelled, 5169);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
@@ -378,7 +381,7 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 37 of monster_hunters_handbook's 37 (`feat_gap_prereq_tokens.rs`: every row carries one).
     // + 13 of animal_archive's 13 (`feat_gap_prereq_tokens.rs`: every row carries one).
     // + 66 of martial_arts_handbook's 67 (Merciful Takedown carries none).
-    assert_eq!(with_any, 2212, "of 2418"); // + 14 of advanced_class_origins (every row carries one)
+    assert_eq!(with_any, 2225, "of 2431"); // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
 }
 
 // ---------------------------------------------------------------------------
@@ -587,7 +590,7 @@ fn every_ineligible_feat_states_a_reason_for_every_build() {
         let level = input.chosen.class_levels[0].level;
         let facts = prereq_facts(input);
         let reports = evaluate_every_catalog_feat(&facts);
-        assert_eq!(reports.len(), 2418); // + 14 of advanced_class_origins: 2404 -> 2418; // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
+        assert_eq!(reports.len(), 2431); // + 13 of occult_origins: 2418 -> 2431; // + 14 of advanced_class_origins: 2404 -> 2418; // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
         for report in &reports {
             if report.is_eligible {
                 assert_eq!(report.unavailable_reason(), None);

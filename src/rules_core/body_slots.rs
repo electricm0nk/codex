@@ -781,11 +781,14 @@ mod tests {
         // + advanced_class_origins's 37 equipment rules (37 records, no `#` rows;
         // `data/sheet_rules/advanced_class_origins/equipment`): 8896 -> 8933, tagged 3522 -> 3558,
         // resolved 3440 -> 3476, principals 2446 -> 2482 (this test's own F-12/F-13 print).
-        assert_eq!(rules.len(), 8933);
-        assert_eq!(with_tag, 3558);
+        // + occult_origins's 1 equipment rule (Scarab of the Second Throne, an amulet;
+        // `data/sheet_rules/occult_origins/equipment`): 8933 -> 8934, tagged 3558 -> 3559,
+        // resolved 3476 -> 3477, principals 2482 -> 2483 (this test's own F-12/F-13 print).
+        assert_eq!(rules.len(), 8934);
+        assert_eq!(with_tag, 3559);
         assert_eq!(with_line, 1617);
-        assert_eq!(resolved(&all), 3476);
-        assert_eq!(resolved(&principals), 2482);
+        assert_eq!(resolved(&all), 3477);
+        assert_eq!(resolved(&principals), 2483);
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");
     }

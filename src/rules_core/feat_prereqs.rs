@@ -735,7 +735,8 @@ mod prerequisite_tests {
         // + 13 gap rows of animal_archive: 2324 -> 2337.
         // + 67 gap rows of martial_arts_handbook: 2337 -> 2404.
         // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
-        assert_eq!(reports.len(), 2418);
+        // + 13 gap rows of occult_origins: 2418 -> 2431.
+        assert_eq!(reports.len(), 2431);
         let eligible = reports.iter().filter(|report| report.is_eligible).count();
         // 211 (of the original 690) + all 23 UCA Story Feats: every one of
         // UCA's records carries only a `PRETEXT:` prose prerequisite, which
@@ -937,7 +938,10 @@ mod prerequisite_tests {
         // open to this Fighter, listed by a one-off print of the book's eligible rows in this test, each with one
         // "not verified" note and no unmet clause: Eldritch Aid (spellcasting prerequisites are not modelled),
         // Know Weakness (no roster of the Bardic Knowledge pool) and Mad Magic (no roster of the Bloodrage pool).
-        assert_eq!(eligible, 515, "a starting Fighter's real eligible-feat count");
+        // **515 -> 516** when occult_origins's 13 feat gap rows joined (2418 -> 2431 records): one is open to
+        // this Fighter, listed by a one-off print of the book's eligible rows in this test: Chakra Mandala, with
+        // one "not verified" note (no roster of the Ki Pool) and no unmet clause.
+        assert_eq!(eligible, 516, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

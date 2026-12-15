@@ -521,7 +521,7 @@ mod tests {
         println!("feat rows={total_rows} with_description={with_description}");
         println!("by book: {served_by_book:?}");
 
-        assert_eq!(total_rows, 2418, "the served catalog is the whole aggregate, unchanged");
+        assert_eq!(total_rows, 2431, "the served catalog is the whole aggregate, unchanged");
         assert!(
             with_description >= FEAT_PROSE_FLOOR,
             "served feat descriptions fell to {with_description}, below the pinned floor of \
@@ -618,7 +618,7 @@ mod tests {
                 );
             }
         }
-        assert_eq!(total, 840, "the feat gap lane is 840 rows (14 from advanced_class_origins; 67 from martial_arts_handbook; 13 from animal_archive; 37 from monster_hunters_handbook; 10 from technology_guide; 4 from adventurers_armory; 46 from the two Player Companion books: adventurers_armory_2 15, melee_tactics_toolbox 31; 83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
+        assert_eq!(total, 853, "the feat gap lane is 853 rows (13 from occult_origins; 14 from advanced_class_origins; 67 from martial_arts_handbook; 13 from animal_archive; 37 from monster_hunters_handbook; 10 from technology_guide; 4 from adventurers_armory; 46 from the two Player Companion books: adventurers_armory_2 15, melee_tactics_toolbox 31; 83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
     }
 
     #[test]
@@ -626,8 +626,8 @@ mod tests {
         let response = build_feat_catalog();
         assert_eq!(
             response.entries.len(),
-            2418,
-            "2418 = 2404 + 14 feat gap rows of advanced_class_origins; 2404 = 2337 + 67 feat gap rows of martial_arts_handbook; 2337 = 2324 + 13 feat gap rows of animal_archive; 2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored (185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA \
+            2431,
+            "2431 = 2418 + 13 feat gap rows of occult_origins; 2418 = 2404 + 14 feat gap rows of advanced_class_origins; 2404 = 2337 + 67 feat gap rows of martial_arts_handbook; 2337 = 2324 + 13 feat gap rows of animal_archive; 2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored (185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA \
              + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa \
              + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns \
              + 0 Isc + 0 Isg) \
@@ -700,6 +700,7 @@ mod tests {
         assert_eq!(by_source("AnimalArchive"), 13, "0 + 13");
         assert_eq!(by_source("MartialArtsHandbook"), 67, "0 + 67");
         assert_eq!(by_source("AdvancedClassOrigins"), 14, "0 + 14");
+        assert_eq!(by_source("OccultOrigins"), 13, "0 + 13");
 
         let counts = |category: &str| {
             response.entries.iter().filter(|e| e.category == category).count()
@@ -725,7 +726,8 @@ mod tests {
         // + 1 with animal_archive's 13 gap rows (Boon Companion; its `_FEAT_GAP_ROWS.json`).
         // + 6 with martial_arts_handbook's 67 gap rows (Change of Heart and the 5 of support/mah_feats_oa.lst).
         // + 6 with advanced_class_origins's 14 gap rows (6 carry category General; its `_FEAT_GAP_ROWS.json`).
-        assert_eq!(counts("General"), 897);
+        // + 13 with occult_origins's 13 gap rows (all 13 carry category General; its `_FEAT_GAP_ROWS.json`).
+        assert_eq!(counts("General"), 910);
         // CRB + APG + ACG + ARG 52 + UI 46 + UW 41 + UC 182 + UM 3 + UPsi 9,
         // and so on.
         // + 2 corpus gap rows + 65 SD31-E6-F8-002 gap rows (Ha 24, Isr 18,

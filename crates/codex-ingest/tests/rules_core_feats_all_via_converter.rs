@@ -270,6 +270,9 @@ mod tests {
                 // `PRESTAT:1,DEX=13`), Dervish Dance with the same `PRE` lines (iswg_feats.lst:16 vs aco_feats.lst:22).
                 ("Fencing Grace", RuleSetId::Ui, RuleSetId::AdvancedClassOrigins),
                 ("Dervish Dance", RuleSetId::Iswg, RuleSetId::AdvancedClassOrigins),
+                // Reprint: occult_origins reprints Inner Sea Gods' feat for the phantom ("#Reproduced from ISG to
+                // support phantom", oo_feats.lst:37-38), the same `PRE` lines as isg_abilities_feat.lst:32.
+                ("Deific Obedience", RuleSetId::Isg, RuleSetId::OccultOrigins),
             ]
         );
 

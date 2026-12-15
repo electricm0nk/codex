@@ -2224,7 +2224,9 @@ mod term_level_refusal_gate {
         // Iron Will, Shaman Spirit ~ Mammoth, the Greenskin Stalker trait); 2 bloodlines (Black Blood, Kyton)
         // naming `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells`, which no `DEFINE` states; Skald
         // Versatile Performance ~ Dance reading `SKILL.<name>.MISC`.
-        assert_eq!(degraded.len(), 369, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 369 -> 370: occult_origins's Quell Energy spell joins degraded: its `DESC` formula is refused by the
+        // parser (malformed), the words print.
+        assert_eq!(degraded.len(), 370, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 9393,
+  "catalog_rows": 9394,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -18370,9 +18370,9 @@
         "duplicate_key": 65
       },
       "list": "Magic",
-      "shown": 3862,
+      "shown": 3863,
       "shown_with_no_type_tags": 0,
-      "source": 3951
+      "source": 3952
     },
     {
       "dropped": 7,
