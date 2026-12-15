@@ -706,7 +706,7 @@ def main() -> None:
     total_deltas = 0
     total_excluded = 0
     for book in books:
-        units = units_by_book.get(book, [])
+        units = units_by_book.get(book) or companion_units(book)
         if not units:
             print(f"{book:32} carries no companion units")
             continue
