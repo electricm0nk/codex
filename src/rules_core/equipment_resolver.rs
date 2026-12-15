@@ -158,8 +158,10 @@ pub struct EquipmentLookup {
 
 impl EquipmentLookup {
     fn of(corpus: &SourcePackageContent<'_>) -> Self {
-        let mut lookup = EquipmentLookup::default();
-        lookup.order = (0..corpus.records.len()).filter(|&at| equipment_at(corpus, at).is_some()).collect();
+        let mut lookup = EquipmentLookup {
+            order: (0..corpus.records.len()).filter(|&at| equipment_at(corpus, at).is_some()).collect(),
+            ..Default::default()
+        };
         // A stable sort: records of one provenance keep their insertion order, as in `records_by_kind`.
         lookup.order.sort_by(|&a, &b| {
             let (a, b) = (&corpus.records[a].source_ref, &corpus.records[b].source_ref);
