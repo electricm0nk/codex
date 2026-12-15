@@ -96,6 +96,7 @@ Not launched. 27 work cards, all `Open`, on the board `Codex STC-49`. Check: You
 - 2026-12-14, E6.2 (CODEX-73) attempt 4: CODEX-141. A Psion's Spells tab prints `Level 1` and "highest power level 0", not `Power level 1`. Row `sheet-spells-psion-powers-and-power-level-heading` pins it.
 - 2026-12-14, CODEX-141: CODEX-142. The printed spell page of a manifester prints per-level `Level N ... x of y` known lines from the class record's `KNOWN:` table (`print/blocks/spells.rs`), the twin of the Spells-tab fault CODEX-141 fixed. Found by reading, not run.
 - 2026-12-14, CODEX-139: no found card. Decision without the operator on CODEX-139 (tag `todd-review`): the longer smoke waits stand. Measured (release, guest): the first class roster 183 s (0 equipment resolves), seeding 21 s, one sheet load 3-4 s, the feat list 0.5 s; the equipment resolver was 1-11 % of each and is fixed (`d5f736663a`); the rest is the engine compute, for a later speed card.
+- 2026-12-15, E6.2 (CODEX-73): CODEX-148. `sheet-gear-enter-on-worn-item` is red whenever the long market chain has not run before it (alone, after `sheet-gear-container-nest`, after the gear chain; also at the full-run head `0344d7e6b3`): the click on the worn Longsword's row selects nothing and Enter moves nothing. Green in the full order (full run; a7f at `0994ace5c1`). Also decided without the operator (tag `todd-review`): E6.2 fixed CODEX-139's one clippy error in `equipment_resolver.rs` (`0a0fc943e3`).
 
 ## Open blockers
 (none)
