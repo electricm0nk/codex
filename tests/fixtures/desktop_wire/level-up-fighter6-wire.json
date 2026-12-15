@@ -1826,7 +1826,7 @@
         {
           "condition": null,
           "status": "unmet",
-          "text": "at least 2 of: requires Mutagen, at least 1 of: requires Bite damage die steps, requires Infuse Mutagen"
+          "text": "at least 2 of: requires Mutagen, at least 1 of: requires Feral Mutagen, requires Infuse Mutagen"
         },
         {
           "condition": null,

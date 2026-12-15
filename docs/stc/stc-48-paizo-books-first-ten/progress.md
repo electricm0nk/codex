@@ -81,6 +81,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E1.2 (CODEX-19) | complete (attempt 2: found cards CODEX-127 and 130 tagged `todd-review`, 130 given its decision block, 127/130/136 Submitted -> Open; receipt wording corrected) | see `git log --grep 'E1.2: attempt 2'` on tranche-48 | `artifacts/epic_1/E1.2_cycle_receipt.md`
 - E6-limit (CODEX-137) | complete | see `git log --grep 'E6-limit' origin/tranche-48` | `artifacts/epic_6/E6-limit_cycle_receipt.md` (pack limit 500 MB; sheet form 100 MB, `FormTooLarge`; stays rules 1.1; D-18 marked overturned; `todd-review` on CODEX-137; packs-full PASS 119+64; desktop packs:: 43 passed; checker 1.3-1.5 s / 240 MB on a 58 MB form)
 - E1.3 (CODEX-20) | complete | work `929d197caf`..`b7b57a1551`, receipt `f46ac7fe6d` (see `git log --grep 'E1.3:' origin/tranche-48`) | `artifacts/epic_1/E1.3_cycle_receipt.md` (Monster Hunter's Handbook: 250 corpus records, 261 package rules; kit price parser reads `PRICE` in any case; no found cards)
+- E7.2 (CODEX-91) attempt 2 | partial (95 of 140 closed; `LEFT48 R2` 68 -> 45; count 248 -> 225) | rebased SHA in `git log --grep 'E7.2: a special ability'` on tranche-48 | `artifacts/epic_7/E7.2_cycle_receipt.md` (a special ability's own sheet line carries its name: 1274 labels, 23 rows; remainder: energy resistance 14, picks/traits not held 16, carried weight 7 (CODEX-144, CODEX-145), gear weight 3, class-granted feats 3 (Brew Potion: `_pfs` overlay tokens in the corpus, see CODEX-119), class spells 2)
 
 ## DISCOVERED
 - CODEX-101 (from E0.3): monster, kit and racial-hit-dice classes past the first three (`docs/stc/stc-48-intake.md` item 5); `Feature`, tag `STC-49-intake`, no parent, not on the board.
@@ -103,6 +104,8 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-130 (from E1.2): `pcg_import_stacks::stacks_samples_emit_one_copy_per_line` fails at dc04239e22 (pf_Paladin `power_attack|0|0`); related to CODEX-115; `todd-review` (decided: fix in STC-48, the PR check runs the test). `Task`, Open, on the board.
 - CODEX-136 (from E1.2): the advanced_class_guide gap table ships two `.FORGET` directives as items; the generator fix of E1.2 drops them when that table is regenerated; related to CODEX-105; `todd-review` (decided: fold into CODEX-105). `Task`, Open, on the board.
 - E6.8 (CODEX-134) | complete | `git log --grep 'E6.8: example form'` on tranche-48 | `artifacts/epic_6/E6.8_cycle_receipt.md` (todd-review: example pack gets a derived value `Ready` so the single box gets a 0/1 row; attempt 2: receipt names `0695c025d6`, YouTrack and found-cards rows, changed files with the tests that read them, rerun at `9966e480a3`)
+- CODEX-144 (from E7.2 attempt 2): a spiked gauntlet weighs 0 lb worn with medium or heavy armour (PCGen `WEIGHTADD`); the load counts 1 lb; 5 R2 rows; engine load files, no owner. `Task`, on the board.
+- CODEX-145 (from E7.2 attempt 2): two Alchemist's Kit records (APG 5 lb, UE 24 lb) share one key; the resolver takes APG's; 2 R2 rows; `src/rules_core/equipment_resolver.rs`, no owner. `Task`, on the board.
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
