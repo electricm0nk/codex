@@ -73,8 +73,39 @@ function verifiesNoDuplicateStepOrderIsMalformed(rows: SpecRow[]) {
   }
 }
 
+// `fullyVisible` / `noScroll` name boxes (a data-testid, else a class); a `resize` step names a window size.
+function verifiesLayoutKeysAreWellFormed(rows: SpecRow[]) {
+  for (const row of rows as Array<SpecRow & { fullyVisible?: unknown; noScroll?: unknown }>) {
+    for (const key of ['fullyVisible', 'noScroll'] as const) {
+      const value = row[key];
+      if (value === undefined) continue;
+      assert(Array.isArray(value) && value.length > 0 && value.every((v) => typeof v === 'string' && v.length > 0), `row '${row.id}'.${key} must be a non-empty list of names`);
+    }
+    for (const step of row.steps as Array<{ op?: string; w?: unknown; h?: unknown; by?: unknown }>) {
+      assert(step.by === undefined || step.by === 'label' || step.by === 'testid', `row '${row.id}' has a step with an unknown 'by': ${String(step.by)}`);
+      if (step.op !== 'resize') continue;
+      assert(Number.isInteger(step.w) && Number.isInteger(step.h) && (step.w as number) > 0 && (step.h as number) > 0, `row '${row.id}' has a resize step without whole-pixel w and h`);
+    }
+  }
+}
+
+// `settleMs` raises a row's 12 s settle budget (the runner polls for the marker, no 'Loading', the selects).
+// The rows that first open the Create form and the feat picker need it: both load from the whole corpus.
+function verifiesSettleBudgetsAreWellFormed(rows: SpecRow[]) {
+  for (const row of rows as Array<SpecRow & { settleMs?: unknown }>) {
+    if (row.settleMs === undefined) continue;
+    assert(Number.isInteger(row.settleMs) && (row.settleMs as number) > 12000 && (row.settleMs as number) <= 600000, `row '${row.id}'.settleMs must be whole ms above 12000 and at most 600000`);
+  }
+  for (const id of ['create-character-render', 'sheet-action-add-feat']) {
+    const row = rows.find((r) => r.id === id) as (SpecRow & { settleMs?: unknown }) | undefined;
+    assert(row?.settleMs !== undefined, `row '${id}' first loads from the whole corpus and must declare settleMs`);
+  }
+}
+
 function main() {
   const rows = loadRows();
+  verifiesSettleBudgetsAreWellFormed(rows);
+  verifiesLayoutKeysAreWellFormed(rows);
   assert(rows.length > 0, 'spec.json must declare at least one row');
   verifiesIdsAreUnique(rows);
   verifiesEverySetupRefExists(rows);

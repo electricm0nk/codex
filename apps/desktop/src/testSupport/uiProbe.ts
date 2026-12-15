@@ -53,8 +53,8 @@ export interface UiProbeCommand {
   text?: string;
   key?: string;
   index?: number;
-  /** click/select: match `target` against each control's `labelOf`, not its `nameOf`. */
-  by?: 'label';
+  /** click/select: match `target` against each control's `labelOf` (`label`), or each element's data-testid (`testid`). */
+  by?: 'label' | 'testid';
 }
 
 /** What happened the last time a queued command was executed, echoed back on the next probe report. */
@@ -80,6 +80,10 @@ export interface UiProbeSnapshot {
   dialogs: string[];
   /** Every text area's current value: typed text that `bodyText` (innerText) does not include (SD-40 E3.6). */
   fieldValues: string[];
+  /** Every `data-testid` box and whether it is wholly on screen: inside the window and every box that clips it. */
+  boxes: Array<{ id: string; fullyVisible: boolean }>;
+  /** Each box whose content is taller than it and scrolls (its data-testid, else its first class, else its tag). */
+  scrolling: string[];
   lastCommand?: UiProbeLastCommand;
 }
 
@@ -250,6 +254,45 @@ function deriveMode(headings: string[]): string | undefined {
   return headings.length > 0 ? headings[0] : undefined;
 }
 
+/** True when `rect` has size and lies inside every clip rect (half a pixel of rounding allowed). */
+export function rectInside(rect: UiProbeRect, clips: UiProbeRect[]): boolean {
+  if (rect.w <= 0 || rect.h <= 0) return false;
+  const e = 0.5;
+  return clips.every((c) => rect.x >= c.x - e && rect.y >= c.y - e && rect.x + rect.w <= c.x + c.w + e && rect.y + rect.h <= c.y + c.h + e);
+}
+
+function rectOf(el: Element): UiProbeRect {
+  const r = el.getBoundingClientRect();
+  return { x: r.x, y: r.y, w: r.width, h: r.height };
+}
+
+function clipsOf(el: Element): UiProbeRect[] {
+  const clips: UiProbeRect[] = [{ x: 0, y: 0, w: window.innerWidth, h: window.innerHeight }];
+  for (let a = el.parentElement; a; a = a.parentElement) {
+    const style = window.getComputedStyle(a);
+    if (style.overflowX !== 'visible' || style.overflowY !== 'visible') clips.push(rectOf(a));
+  }
+  return clips;
+}
+
+function collectBoxes(root: Element): UiProbeSnapshot['boxes'] {
+  return Array.from(root.querySelectorAll('[data-testid]'), (el) => ({
+    id: el.getAttribute('data-testid') ?? '',
+    fullyVisible: rectInside(rectOf(el), clipsOf(el)),
+  }));
+}
+
+function collectScrolling(root: Element): string[] {
+  const names: string[] = [];
+  root.querySelectorAll('*').forEach((el) => {
+    if (el.scrollHeight <= el.clientHeight + 1) return;
+    const overflowY = window.getComputedStyle(el).overflowY;
+    if (overflowY !== 'auto' && overflowY !== 'scroll') return;
+    names.push(el.getAttribute('data-testid') || el.classList[0] || el.tagName.toLowerCase());
+  });
+  return names;
+}
+
 function buildSnapshot(root: Element): UiProbeSnapshot {
   const headings = collectHeadings(root);
   return {
@@ -262,6 +305,8 @@ function buildSnapshot(root: Element): UiProbeSnapshot {
     selects: collectSelects(root),
     dialogs: collectDialogs(root),
     fieldValues: Array.from(root.querySelectorAll('textarea'), (el) => el.value),
+    boxes: collectBoxes(root),
+    scrolling: collectScrolling(root),
   };
 }
 
@@ -284,9 +329,10 @@ function labelOf(el: Element): string {
 }
 
 /** Resolves a command's `target`/`index` against the live DOM via `matchCommandTarget`. `null` when nothing matches. */
-function findElementByName(target: string, index: number, by?: 'label'): { el: Element; matchedName: string } | null {
-  const elements = collectInteractiveElements();
-  const names = elements.map(by === 'label' ? labelOf : nameOf);
+function findElementByName(target: string, index: number, by?: 'label' | 'testid'): { el: Element; matchedName: string } | null {
+  // `testid`: any element with a data-testid, e.g. a selectable row that is no control and has no name of its own.
+  const elements = by === 'testid' ? Array.from(document.body.querySelectorAll('[data-testid]')) : collectInteractiveElements();
+  const names = elements.map(by === 'testid' ? (el: Element) => el.getAttribute('data-testid') ?? '' : by === 'label' ? labelOf : nameOf);
   const matchIndex = matchCommandTarget(names, target, index);
   if (matchIndex === -1) {
     return null;
@@ -374,7 +420,8 @@ function executeCommand(cmd: UiProbeCommand): UiProbeLastCommand | Promise<UiPro
         // Focusing explicitly first makes `click` -> `type` behave like the
         // two-step user gesture it stands in for, for every field the runner
         // clicks before typing into.
-        if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement || (el as HTMLElement).isContentEditable) {
+        // A row with tabIndex (found by testid) takes focus too, so a following `key Enter` reaches it.
+        if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement || (el as HTMLElement).isContentEditable || (cmd.by === 'testid' && (el as HTMLElement).tabIndex >= 0)) {
           (el as HTMLElement).focus();
         }
         (el as HTMLElement).click();
@@ -537,6 +584,8 @@ export function installUiProbe(): void {
 
   const observer = new MutationObserver(scheduleReport);
   observer.observe(observedRoot, { attributes: true, characterData: true, childList: true, subtree: true });
+  // A window resize moves boxes without a DOM mutation; the rows' `fullyVisible` / `noScroll` read them after one.
+  window.addEventListener('resize', scheduleReport);
 
   // Initial fire so the very first screen (before any mutation happens) is
   // still captured.

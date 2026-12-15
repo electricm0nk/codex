@@ -3342,6 +3342,10 @@ fn print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point(
     assert_eq!((line.label.as_str(), line.values.clone()), ("Power points per day", vec![points.to_string(), format!("1 of {known}"), highest.to_string()]));
     let printed = spells.rows.iter().find(|row| row.kind == "spell" && row.label == power).unwrap_or_else(|| panic!("{power}'s line: {:?}", spells.rows));
     assert_eq!(printed.values[0], "1", "{power} at power level 1");
+    // The powers known is the one cap (the line above): the class record's per-level known table
+    // (`class_chassis.psion.spells_known.spell_level_N`) is no level line and no `N of M` count.
+    let levels: Vec<(&str, &str)> = spells.rows.iter().filter(|row| row.kind == "level").map(|row| (row.label.as_str(), row.values[2].as_str())).collect();
+    assert_eq!(levels, vec![("Power level 1", "1 / 0")], "one power level line, no per-level known cap: {:?}", spells.rows);
     let fact = look_fact(&document, "spells-look");
     assert_eq!(fact["power-boxes"].as_u64(), Some(u64::try_from(points).expect("points")), "one blank box per power point: {fact}");
     let pdf = render(&root, &request(false, false, false));

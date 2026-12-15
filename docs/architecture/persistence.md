@@ -1,7 +1,8 @@
 # Persistence
 
 > Scope: how saved characters (the built-in systems' and rule-pack characters) and campaigns are typed, stored on disk, and reached from the desktop shell.
-> Last verified: **2026-12-13 against `tranche-47` (`d1284d48a1`, STC-47 E7.3; every added line checked in the code by the claims critic)** for §"STC-47: save shapes the PCGen import package added"; The code is unchanged from there to `3dc9117b4c`, the head merged into `tranche-47` (`git diff --name-only 983a4e832f 3dc9117b4c -- src crates apps` prints 0 lines).
+> Last verified: **2026-12-15 against `tranche-49` (STC-49 E7.4)** for the `campaign.json` row and the Campaigns versioning bullet (the new `showAdventureLogDate` field; `git diff origin/develop...HEAD -- src/campaign/mod.rs`).
+> Earlier: **2026-12-13 against `tranche-47` (`d1284d48a1`, STC-47 E7.3; every added line checked in the code by the claims critic)** for §"STC-47: save shapes the PCGen import package added"; The code is unchanged from there to `3dc9117b4c`, the head merged into `tranche-47` (`git diff --name-only 983a4e832f 3dc9117b4c -- src crates apps` prints 0 lines).
 > Last verified: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)** for §"`pack-characters/`: rule-pack characters" and its versioning bullet.
 > Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for the `custom.json` row (grant targets; the two count switches removed, an older file still loads). Earlier: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the campaign folder (`src/campaign/`: `folder.rs`, `characters.rs`, `migrate.rs`, `adventure_log.rs`, `maps.rs`, `wiki.rs`, `frontmatter.rs`; `campaign_folder.rs`), the `Characters/` backup with `master.json` and the stand-in, `campaigns.json`'s fields, the known-folders file and the `.pcg` import's sets file. Earlier pass: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for `equipment_sets.json`, `campaigns.json`, the campaign write-through and `custom.json`'s Create-item fields. Earlier pass: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the sidecar table (no `hp.json` writer; `bio.json`'s Languages, Biography and Notes). Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)** for the `ledger.json` sidecar. Earlier pass: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the Cyberpunk RED routing note, the
 > store-ownership rule and the six-seed list below (seven seeds since 2026-12-11). Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`)** for the `game_system` routing note below. The rest was last verified
@@ -217,7 +218,7 @@ command reads or writes outside the folder.
 
 ```text
 <campaign folder>/
-  campaign.json            # CampaignFolderSnapshot (schema 2): name, rule set, description, members, dates
+  campaign.json            # CampaignFolderSnapshot (schema 2): name, rule set, description, members, dates, showAdventureLogDate
   .codex/nonce             # the conflict counter
   Party Resources.md       # free Markdown; a starter on request (create_party_resources_starter)
   Adventure Log/*.md       # one file per session per author; frontmatter read by frontmatter::parse
@@ -381,7 +382,7 @@ path only when it is 1 to 64 lowercase letters, digits and dashes; `new_characte
   `schema_version` is refused on load; a save always writes the current version and the stored pack's `PackRef`.
 - **Campaigns**: `campaign.json` is schema 2 (`CAMPAIGN_FOLDER_SCHEMA_VERSION`). Schema 1
   (`CampaignSnapshot`, `CURRENT_CAMPAIGN_SCHEMA_VERSION = 1`, `.config/<name>.json`) is never opened as a
-  campaign: `migrate_campaign` upgrades it into a new folder (above).
+  campaign: `migrate_campaign` upgrades it into a new folder (above). `showAdventureLogDate` (boolean, camelCase, `#[serde(default)]`) is the per-campaign option that shows the Adventure Log's In-game date column; a file saved without it reads false and the schema version stays 2 (`campaign::folder::tests::campaign_date_column_option_defaults_off_and_round_trips`).
 - **Sidecar files** (`bio.json`, `money.json`, `hp.json`, `portrait.png`) carry
   no schema-version field of their own. Each loader treats "file absent" as
   the only backward-compatibility case it needs to handle (see the table

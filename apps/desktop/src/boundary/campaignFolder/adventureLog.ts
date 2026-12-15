@@ -32,3 +32,8 @@ export function newAdventureLogEntry(campaignDir: string, author: string, title:
     'creating an Adventure Log entry'
   );
 }
+
+/** Delete: removes the one entry file at `path` (as `listAdventureLog` gave it); attached pictures stay. */
+export function deleteAdventureLogEntry(campaignDir: string, path: string): Promise<void> {
+  return invokeCampaignFolder('delete_adventure_log_entry', { campaignDir, path }, 'deleting an Adventure Log entry');
+}

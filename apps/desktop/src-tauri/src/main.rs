@@ -70,7 +70,7 @@ mod update;
 use serde::Serialize;
 
 use campaign_folder::{
-    add_known_campaign_folder, add_map, create_campaign_folder, create_party_resources_starter, forget_known_campaign_folder, list_adventure_log, list_campaign_tree,
+    add_known_campaign_folder, add_map, create_campaign_folder, create_party_resources_starter, delete_adventure_log_entry, forget_known_campaign_folder, list_adventure_log, list_campaign_tree,
     list_known_campaigns, list_maps, migrate_campaign, new_adventure_log_entry, open_campaign_folder, read_campaign_file, relocate_campaign_folder, save_attachment, save_campaign_json,
     set_map_pins, stat_campaign_file, write_campaign_file, custom_items_folder,
     add_wiki_folder, delete_wiki_folder, list_wiki_folders, list_wiki_pages, new_wiki_page, rename_wiki_folder, resolve_wiki_link, search_campaign, wiki_backlinks,
@@ -392,6 +392,7 @@ fn main() {
             list_campaign_tree,
             list_adventure_log,
             new_adventure_log_entry,
+            delete_adventure_log_entry,
             list_maps,
             set_map_pins,
             add_map,

@@ -53,6 +53,7 @@ import {
   findTarget,
   pollForFreshProbe,
   readProbeFile,
+  layoutProblems,
   screenContains,
   sleepMs,
 } from './lib/probe.mjs';
@@ -625,8 +626,41 @@ function buildExamplePack(xdgDataHome) {
   console.log(`Example pack built: ${out}`);
 }
 
+// How long the first probe report may take after the window appears (see main()'s note).
+const FIRST_PROBE_DEFAULT_MS = 900000;
+
+// `op: 'resize'` sets the app window to w x h (OS-level, xdotool); `restoreWindowSize` puts it back to the
+// whole display after the row, whatever the row's outcome, so a small-window row never leaks into the next.
+let windowResized = false;
+function windowXdotool(...args) {
+  const env = { ...process.env, DISPLAY: `:${driver.displayNum()}` };
+  return spawnSync('xdotool', args, { encoding: 'utf8', env });
+}
+function appWindowId() {
+  const state = existsSync(driver.stateFilePath()) ? readFileSync(driver.stateFilePath(), 'utf8') : '';
+  const id = /^WINDOW_ID=(\S+)/m.exec(state)?.[1];
+  if (!id) throw new Error('resize: no WINDOW_ID in the driver state file');
+  return id;
+}
+function resizeWindow(w, h) {
+  const result = windowXdotool('windowsize', appWindowId(), String(w), String(h));
+  if (result.status !== 0) throw new Error(`resize: xdotool windowsize failed: ${result.stderr.trim()}`);
+  windowResized = true;
+  sleepMs(1500); // the webview lays out again after the resize
+}
+function restoreWindowSize() {
+  if (!windowResized) return;
+  const [w, h] = windowXdotool('getdisplaygeometry').stdout.trim().split(/\s+/);
+  if (w && h) windowXdotool('windowsize', appWindowId(), w, h);
+  windowResized = false;
+  sleepMs(1500);
+}
+
 function runStep(step) {
   switch (step.op) {
+    case 'resize':
+      resizeWindow(step.w, step.h);
+      break;
     case 'nativeFile':
       if (chooseInNativeFileDialog(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR)).startsWith('Create the campaign folder')) {
         checkCampaignFolderPick();
@@ -754,6 +788,20 @@ function resetToLanding(maxAttempts = 6) {
         sleepMs(300);
       }
       ({ snapshot } = latestSnapshot({ requireFresh: false, timeoutMs: 2000 }));
+      continue;
+    }
+    // Back and Close can go round in a ring (a sheet opened from the sheet's own Open: Close goes to Load, whose
+    // Back goes to the sheet again), so from the fourth attempt the ☰ menu's Main menu is used, as a player would.
+    if (attempt >= 3 && findTarget(snapshot, '☰ Menu')) {
+      try {
+        clickByName('☰ Menu');
+        sleepMs(300);
+        clickByName('Main menu', 0);
+      } catch {
+        // fall through to the next attempt regardless
+      }
+      sleepMs(300);
+      ({ snapshot } = latestSnapshot({ requireFresh: true, timeoutMs: 2000 }));
       continue;
     }
     const clickName = RESET_CLICK_NAMES.find((name) => findTarget(snapshot, name));
@@ -892,6 +940,8 @@ function assertRow(row, snapshot) {
   if (screenContains(snapshot, 'Loading')) {
     problems.push(`'Loading' still present after the row's wait budget`);
   }
+  // `fullyVisible` / `noScroll`: the probe's boxes and scroll state (lib/probe.mjs layoutProblems).
+  problems.push(...layoutProblems(snapshot, row));
   // `headingExact`: one rendered h1-h3 must read exactly this text (trimmed textContent, from the
   // probe's `headings`), so a stray prefix or suffix fails where a substring marker would pass.
   if (row.headingExact !== undefined && !(snapshot?.headings ?? []).includes(row.headingExact)) {
@@ -945,10 +995,18 @@ function runRow(row, spec, outDir) {
 
   const landed = resetToLanding();
   if (!landed) {
+    // What the reset was stuck on: the screen, its dialogs and the click targets it could see.
+    const stuck = latestSnapshot({ requireFresh: false, timeoutMs: 2000 }).snapshot;
+    const stuckPath = join(outDir, `${slug}.BLOCKED.png`);
+    driver.screenshot(stuckPath);
+    writeFileSync(
+      join(outDir, `${slug}.blocked.txt`),
+      `dialogs: ${JSON.stringify(stuck?.dialogs ?? [])}\ntargets: ${JSON.stringify((stuck?.targets ?? []).map((t) => t.name))}\n\n${stuck?.bodyText ?? ''}`,
+    );
     return {
       id: row.id,
       status: 'blocked',
-      screenshot: null,
+      screenshot: existsSync(stuckPath) ? stuckPath : null,
       rendered_excerpt: null,
       reason: 'could not reach the landing screen within 6 reset attempts',
     };
@@ -967,13 +1025,16 @@ function runRow(row, spec, outDir) {
         };
       }
       runSteps(setupRow.steps ?? [], `setup ${setupId}`);
+      // A setup row that declares settleMs waits it out here too: after an app relaunch the first Create visit loads again.
+      if (setupRow.settleMs) waitForRowSettled(setupRow, setupRow.settleMs);
     }
     runSteps(row.steps ?? []);
   } catch (cause) {
     if (cause instanceof TargetNotFoundError) {
-      const stalled = latestSnapshot();
+      const stalled = latestSnapshot().snapshot;
       const failedPath = join(outDir, `${slug}.FAILED.png`);
       driver.screenshot(failedPath);
+      writeFileSync(join(outDir, `${slug}.txt`), stalled?.bodyText ?? '');
       return {
         id: row.id,
         status: 'red',
@@ -985,11 +1046,14 @@ function runRow(row, spec, outDir) {
     throw cause;
   }
 
-  const snapshot = waitForRowSettled(row);
+  const snapshot = waitForRowSettled(row, row.settleMs);
   const problems = assertRow(row, snapshot);
   const renderedExcerpt = (snapshot?.bodyText ?? '').slice(0, 400);
 
   driver.screenshot(shotPath);
+  // The whole screen text beside the screenshot: a red row's expect strings are re-pinned from it.
+  writeFileSync(join(outDir, `${slug}.txt`), snapshot?.bodyText ?? '');
+  writeFileSync(join(outDir, `${slug}.testids.txt`), (snapshot?.boxes ?? []).map((b) => b.id).join('\n'));
 
   if (problems.length > 0) {
     const failedPath = join(outDir, `${slug}.FAILED.png`);
@@ -1151,13 +1215,18 @@ function main() {
     // appeared, on the very first launch of a session. Default here is
     // deliberately generous; override with RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS
     // if a slower box needs more.
-    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || 180000;
+    // The starter seeding runs in the app's setup, before its event loop (main.rs), so on a fresh data root the
+    // window stays black until it is done: 363 s on a 24-core box at load average 45-52 (2026-12-14, CODEX-73),
+    // where 180 s gave "no UI probe report". FIRST_PROBE_DEFAULT_MS covers that.
+    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || FIRST_PROBE_DEFAULT_MS;
     const { snapshot } = pollForFreshProbe(probePath, staleTs, firstProbeTimeoutMs, 250);
     if (!snapshot) {
       console.error(
         `run.mjs: app launched but no UI probe report arrived within ${firstProbeTimeoutMs}ms at ${probePath}. ` +
           `Either main.tsx's installUiProbe() call, ui_probe.rs's registration in generate_handler!, ` +
-          `or CODEX_UI_PROBE_FILE propagation into the tauri dev child process is broken.`,
+          `or CODEX_UI_PROBE_FILE propagation into the tauri dev child process is broken -- or the box is so loaded ` +
+          `that the starter seeding in the app's setup outlasts the wait (a black window; check the load average, ` +
+          `raise RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS).`,
       );
       driver.diagnose();
       if (!args.keep) driver.stop();
@@ -1213,6 +1282,11 @@ function main() {
         reason: `runner exception: ${cause instanceof Error ? cause.message : String(cause)}`,
       };
     }
+    try {
+      restoreWindowSize();
+    } catch (cause) {
+      console.warn(`${row.id}: could not restore the window size: ${cause instanceof Error ? cause.message : String(cause)}`);
+    }
     let cleanup;
     try {
       if (characterIds(isolatedAppDataDir).some((id) => !before.includes(id))) {
@@ -1265,7 +1339,7 @@ function main() {
     driver.stop();
     const staleTs = readProbeFile(probePath)?.ts ?? 0;
     const launchResult = driver.launch(childEnv);
-    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || 180000;
+    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || FIRST_PROBE_DEFAULT_MS;
     const { snapshot } = launchResult.status === 0 ? pollForFreshProbe(probePath, staleTs, firstProbeTimeoutMs, 250) : {};
     const problem = snapshot ? liveIsolationProblem() : 'the app did not relaunch with a fresh probe report';
     if (problem) {
@@ -1299,7 +1373,7 @@ function main() {
       const staleTs = readProbeFile(probePath)?.ts ?? 0;
       const launchResult = driver.launch(childEnv);
       if (launchResult.status === 0) {
-        const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || 180000;
+        const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || FIRST_PROBE_DEFAULT_MS;
         const { snapshot } = pollForFreshProbe(probePath, staleTs, firstProbeTimeoutMs, 250);
         const relaunchIsolationProblem = snapshot ? liveIsolationProblem() : null;
         if (relaunchIsolationProblem) {

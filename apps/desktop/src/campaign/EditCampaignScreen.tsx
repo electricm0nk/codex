@@ -7,7 +7,7 @@ import type { FolderMember, OpenedCampaign } from '../boundary/campaignFolder/ty
 import { addMember, membersForSave, removeMember, renameMember } from './campaignMembersModel';
 import { CampaignHelpButton } from './CampaignHelpScreen';
 import { MarkdownField } from '../editor/MarkdownField';
-import { relocationNotice } from './campaignFolderModel';
+import { relocationNotice, showDateColumn, withDateOption } from './campaignFolderModel';
 
 const LABEL_STYLE: CSSProperties = {
   color: 'var(--color-text-secondary)',
@@ -50,6 +50,7 @@ export function EditCampaignScreen(props: { campaignId: string; onCancel: () => 
   const [name, setName] = useState('');
   const [ruleSetId, setRuleSetId] = useState<string>(RULE_SETS[0].id);
   const [description, setDescription] = useState('');
+  const [showDate, setShowDate] = useState(false);
   const [members, setMembers] = useState<FolderMember[]>([]);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
@@ -63,6 +64,7 @@ export function EditCampaignScreen(props: { campaignId: string; onCancel: () => 
         setName(result.campaign.name);
         setRuleSetId(result.campaign.ruleSetId);
         setDescription(result.campaign.description);
+        setShowDate(showDateColumn(result.campaign));
         setMembers(result.campaign.members);
       })
       .catch((cause: unknown) => setLoadError(cause instanceof Error ? cause.message : String(cause)));
@@ -116,7 +118,7 @@ export function EditCampaignScreen(props: { campaignId: string; onCancel: () => 
     const selectedRuleSet = RULE_SETS.find((ruleSet) => ruleSet.id === ruleSetId) ?? RULE_SETS[0];
     setSaving(true);
     try {
-      const campaign = {
+      const campaign = withDateOption({
         ...opened.campaign,
         name: name.trim(),
         ruleSetId: selectedRuleSet.id,
@@ -124,7 +126,7 @@ export function EditCampaignScreen(props: { campaignId: string; onCancel: () => 
         description: description.trim(),
         members: membersForSave(members, now),
         updatedAt: now,
-      };
+      }, showDate);
       const saved = await saveCampaignJson(opened.campaignDir, campaign, opened.nonce);
       setOpened({ ...opened, campaign, nonce: saved.nonce });
       setMembers(campaign.members);
@@ -205,6 +207,13 @@ export function EditCampaignScreen(props: { campaignId: string; onCancel: () => 
           <div style={FIELD_STYLE}>
             <p style={LABEL_STYLE}>Campaign description</p>
             <MarkdownField label="Campaign description" value={description} onChange={setDescription} />
+          </div>
+
+          <div style={FIELD_STYLE}>
+            <label style={{ ...LABEL_STYLE, alignItems: 'center', display: 'flex', gap: '0.5rem' }} htmlFor="campaign-show-date">
+              <input id="campaign-show-date" type="checkbox" checked={showDate} onChange={(event) => setShowDate(event.target.checked)} />
+              Show the In-game date column in the Adventure Log
+            </label>
           </div>
 
           <div style={FIELD_STYLE}>
