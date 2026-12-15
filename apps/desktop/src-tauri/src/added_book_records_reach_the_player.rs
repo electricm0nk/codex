@@ -8,7 +8,8 @@
 //! companion and familiar creatures in the companion catalog; no armour with an armour bonus either), and
 //! Martial Arts Handbook (equipment, feats and class features; no armour bonus), and Advanced Class
 //! Origins (equipment, feats, spells and class features; no armour bonus), and Occult Origins (the same
-//! four kinds; no armour bonus), and Haunted Heroes Handbook (the same four kinds; no armour bonus).
+//! four kinds; no armour bonus), and Haunted Heroes Handbook (the same four kinds; no armour bonus), and
+//! Heroes of Golarion (equipment, feats and class features; no armour bonus).
 //! The `.pcg` files are our own
 //! (`crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg`,
 //! `pcg_added_book_powered_armour.pcg`), kept outside the comparison's test set: one Fighter each,
@@ -316,6 +317,34 @@ fn a_haunted_heroes_handbook_item_feat_spell_and_class_feature_are_served() {
         .find(|row| row.book == "haunted_heroes_handbook" && row.key == "Skeptic ~ Hauntfinding")
         .expect("Hauntfinding is served from the book");
     assert!(feature.description.contains("knowledge of haunts"), "Hauntfinding's own words: {:?}", feature.description);
+}
+
+#[test]
+fn a_heroes_of_golarion_item_feat_and_class_feature_are_served() {
+    // None of the book's 8 items carries an armour bonus (`grep -c 'BONUS:COMBAT|AC' heog_equip.lst`
+    // is 0), so no Armor Class test; the book has no spells. The item is checked by name, book and price.
+    let equipment = crate::equipment_catalog::build_equipment_catalog();
+    let item = equipment
+        .entries
+        .iter()
+        .find(|entry| entry.book == "HEOG" && entry.name == "Air Repeater")
+        .expect("Air Repeater is served from the book");
+    assert_eq!(item.cost_gp, Some(600.0), "the air repeater's price (COST:600)");
+
+    let feats = crate::feat_catalog::build_feat_catalog();
+    let feat = feats
+        .entries
+        .iter()
+        .find(|entry| entry.source == "HeroesOfGolarion" && entry.name == "Beast Speaker")
+        .expect("Beast Speaker is served from the book");
+    let words = feat.description.as_deref().unwrap_or_default();
+    assert!(words.contains("beast speakers"), "Beast Speaker's own words: {words:?}");
+
+    let feature = crate::class_feature_descriptions::list_class_feature_descriptions()
+        .into_iter()
+        .find(|row| row.book == "heroes_of_golarion" && row.key == "Discovery ~ Explosive Calligraphy")
+        .expect("Explosive Calligraphy is served from the book");
+    assert!(feature.description.contains("volatile pigments"), "Explosive Calligraphy's own words: {:?}", feature.description);
 }
 
 #[test]
