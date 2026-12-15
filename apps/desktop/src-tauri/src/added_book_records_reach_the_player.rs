@@ -8,7 +8,8 @@
 //! companion and familiar creatures in the companion catalog; no armour with an armour bonus either), and
 //! Martial Arts Handbook (equipment, feats and class features; no armour bonus), and Advanced Class
 //! Origins (equipment, feats, spells and class features; no armour bonus), and Occult Origins (the same
-//! four kinds; no armour bonus). The `.pcg` files are our own
+//! four kinds; no armour bonus), and Haunted Heroes Handbook (the same four kinds; no armour bonus).
+//! The `.pcg` files are our own
 //! (`crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg`,
 //! `pcg_added_book_powered_armour.pcg`), kept outside the comparison's test set: one Fighter each,
 //! wearing Field Plate or an HEV Suit. They go through the converter the sidecar runs and the app's
@@ -277,6 +278,44 @@ fn an_occult_origins_item_feat_spell_and_class_feature_are_served() {
         .find(|row| row.book == "occult_origins" && row.key == "Wild Talent ~ Gravity Blast")
         .expect("Gravity Blast is served from the book");
     assert!(feature.description.contains("gravity"), "Gravity Blast's own words: {:?}", feature.description);
+}
+
+#[test]
+fn a_haunted_heroes_handbook_item_feat_spell_and_class_feature_are_served() {
+    // None of the book's 13 items carries an armour bonus (`grep -c 'BONUS:COMBAT|AC'
+    // hhh_equip_*.lst` is 0 for both files), so no Armor Class test. The item prints no DESC of
+    // its own, so it is checked by name, book and price.
+    let equipment = crate::equipment_catalog::build_equipment_catalog();
+    let item = equipment
+        .entries
+        .iter()
+        .find(|entry| entry.book == "HHH" && entry.name == "Haunt Detector")
+        .expect("Haunt Detector is served from the book");
+    assert_eq!(item.cost_gp, Some(25.0), "the detector's price (COST:25)");
+
+    let feats = crate::feat_catalog::build_feat_catalog();
+    let feat = feats
+        .entries
+        .iter()
+        .find(|entry| entry.source == "HauntedHeroesHandbook" && entry.name == "Spiritual Training")
+        .expect("Spiritual Training is served from the book");
+    let words = feat.description.as_deref().unwrap_or_default();
+    assert!(words.contains("possessing spirits"), "Spiritual Training's own words: {words:?}");
+
+    let spells = crate::spell_catalog::build_spell_catalog();
+    let spell = spells
+        .entries
+        .iter()
+        .find(|entry| entry.book == "HHH" && entry.key == "Skin Tag")
+        .expect("Skin Tag is served from the book");
+    let words = spell.description.as_deref().unwrap_or_default();
+    assert!(words.contains("malign spirit"), "Skin Tag's own words: {words:?}");
+
+    let feature = crate::class_feature_descriptions::list_class_feature_descriptions()
+        .into_iter()
+        .find(|row| row.book == "haunted_heroes_handbook" && row.key == "Skeptic ~ Hauntfinding")
+        .expect("Hauntfinding is served from the book");
+    assert!(feature.description.contains("knowledge of haunts"), "Hauntfinding's own words: {:?}", feature.description);
 }
 
 #[test]
