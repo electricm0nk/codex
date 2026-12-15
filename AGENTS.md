@@ -261,9 +261,19 @@ largest incident class of that tranche — 10 of 34 — and nothing caught any o
 
 ### If you are dispatching work to other agents
 
-- **A number in a brief ships with the command that produced it, or it does not ship** — not the value,
-  the invocation. Dispatching briefs were the largest single source of corrected claims in tranche/7:
-  41 of 115, and only 6 were caught before implementation began.
+- **A brief carries the command, not the number.** The agent runs the command at start and works from what
+  it prints; a number may stay beside its command only as "expected about N". Dispatching briefs were the
+  largest single source of corrected claims in tranche/7: 41 of 115, and only 6 were caught before
+  implementation began.
+- **Run `python3 scripts/brief_check.py <brief>` before dispatch and fix every finding.** It flags a repo path
+  that does not exist and a count with no command in its paragraph. False alarms: 7 of 45 hand-checked findings
+  on a held-out sample of 29 package docs
+  (`for f in $(ls docs/stc/*/workflow-instruction.md docs/stc/*/epic-breakdown.md | sort | head -n -24); do python3 scripts/brief_check.py "$f"; done`;
+  the hand-check is in the PR that added the script). It cannot see a command that is stale, a path that
+  exists but is the wrong one, a word used with the wrong meaning, or a wrong figure marked "about" or "~".
+- **Merge a PR with `scripts/merge_pr.sh <n>`.** It deletes the worktree and branches only after GitHub reports
+  MERGED. Never chain cleanup after `gh pr merge` with `;`: a merge that failed on a conflict still ran the
+  cleanup, the remote branch was deleted and GitHub closed the PR.
 - **A ratio ships with its predicate.** "N of M carry X" is meaningless without the definition of X;
   one property on one unchanged tree read 23 → 32 → 46 → 49 → 51 → 52 in a single session, every step
   correctly verified.
