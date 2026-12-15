@@ -29,7 +29,7 @@
     "family": "prereq",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 45371,
+   "carrying": 45372,
    "carrying_non_done": 2399,
    "converted_non_done": 2399,
    "refused_non_done": 0,
@@ -159,7 +159,7 @@
     "family": "bonus",
     "maps_to": "Number(Expr) -- a contribution to a corpus variable, never a sheet line"
    },
-   "carrying": 11575,
+   "carrying": 12019,
    "carrying_non_done": 245,
    "converted_non_done": 245,
    "refused_non_done": 0,
@@ -419,7 +419,7 @@
     "family": "prose",
     "maps_to": "Text"
    },
-   "carrying": 2425,
+   "carrying": 2427,
    "carrying_non_done": 80,
    "converted_non_done": 80,
    "refused_non_done": 0,
@@ -471,7 +471,7 @@
     "family": "prereq",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 4345,
+   "carrying": 4361,
    "carrying_non_done": 70,
    "converted_non_done": 70,
    "refused_non_done": 0,
