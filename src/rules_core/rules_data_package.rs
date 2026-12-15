@@ -850,6 +850,8 @@ rules_tables_registry! {
         "melee_tactics_toolbox/spell_list/SPELL_LIST" => of_table(&cat::melee_tactics_toolbox::spell_list::SPELL_LIST);
         "technology_guide/spell_list/SPELL_LIST" => of_table(&cat::technology_guide::spell_list::SPELL_LIST);
         "monster_hunters_handbook/spell_list/SPELL_LIST" => of_table(&cat::monster_hunters_handbook::spell_list::SPELL_LIST);
+        "animal_archive/companion_data/COMPANIONS" => of_table(&cat::animal_archive::companion_data::COMPANIONS);
+        "animal_archive/companion_data/COMPANION_ABILITIES" => of_table(&cat::animal_archive::companion_data::COMPANION_ABILITIES);
         "animal_archive/spell_list/SPELL_LIST" => of_table(&cat::animal_archive::spell_list::SPELL_LIST);
         "acg/bloodrager_spell_list/BLOODRAGER_SPELL_LIST" => of_table(&cat::acg::bloodrager_spell_list::BLOODRAGER_SPELL_LIST);
         "acg/shaman_spell_list/SHAMAN_SPELL_LIST" => of_table(&cat::acg::shaman_spell_list::SHAMAN_SPELL_LIST);

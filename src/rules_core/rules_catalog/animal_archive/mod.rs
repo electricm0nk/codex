@@ -8,4 +8,5 @@
     clippy::type_complexity
 )]
 
+pub(crate) mod companion_data;
 pub mod spell_list;

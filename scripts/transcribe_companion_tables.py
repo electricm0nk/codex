@@ -44,6 +44,7 @@ import rules_tables_package_out as package_out  # noqa: E402
 from classify_companion_rows import (  # noqa: E402
     bare_species,
     book_dirs,
+    companion_units,
     gated_on_an_uningested_campaign,
     precampaign_gates,
     prerace_owners,
@@ -433,8 +434,7 @@ def parse_class_row(row: list[str]) -> dict:
 
 def transcribe(book: str) -> "Transcription":
     directory = book_dirs()[book]
-    inventory = json.load(open("docs/work-inventory.json", encoding="utf-8"))
-    units = [u for u in inventory["units"] if u["book"] == book and u["kind"] == "companion"]
+    units = companion_units(book)
 
     # A `.lst` the book's pcc loads only under a campaign this repo has not
     # ingested is out of this rule set's scope BY CONSTRUCTION, not by omission

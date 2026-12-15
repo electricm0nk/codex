@@ -1,0 +1,57 @@
+{
+  "completeness": "full",
+  "data": {
+    "corpus_key": "Platypus ~ Electrolocation",
+    "delivery": "Extraordinary",
+    "description": "See text",
+    "description_variables": [],
+    "description_variants": [],
+    "facet": "SpecialQuality",
+    "key": "animal_archive:companion:platypus_electrolocation",
+    "name": "Platypus ~ Electrolocation",
+    "owners": [
+      "animal_archive:companion:platypus"
+    ],
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality"
+      }
+    ],
+    "record_type": "ability",
+    "source_page": "p.30",
+    "stat_adjustments": [],
+    "type_segments": [
+      "Extraordinary",
+      "SpecialQuality"
+    ]
+  },
+  "ingested_at": "2026-12-15T08:54:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 63,
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_race.lst",
+    "record_key": "Platypus ~ Electrolocation",
+    "sha256": "e397386b7506176064bf41fad4af2895eeb143bd8d0c9bd3052dc323a1d8710c"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

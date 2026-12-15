@@ -1,0 +1,62 @@
+{
+  "completeness": "full",
+  "data": {
+    "corpus_key": "Skunk ~ Musk",
+    "delivery": "Extraordinary",
+    "description": "Up to twice per day, a skunk can spray a stream of noxious musk at a single target within 10 feet as a standard action. With a successful ranged touch attack, the creature struck by this spray must make a DC 11 Fortitude save or be nauseated for 1d4 rounds and then sickened for 1d4 minutes by the horrific stench. A successful save reduces the effect to only 1d4 rounds of being sickened. A creature cannot use the scent ability as long as it is affected by this musk. The save DC is Constitution-based, and includes a +2 racial bonus.",
+    "description_variables": [],
+    "description_variants": [],
+    "facet": "SpecialQuality",
+    "key": "animal_archive:companion:skunk_musk",
+    "name": "Musk",
+    "owners": [
+      "animal_archive:companion:skunk"
+    ],
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "Up to twice per day, a skunk can spray a stream of noxious musk at a single target within 10 feet as a standard action. With a successful ranged touch attack, the creature struck by this spray must make a DC 11 Fortitude save or be nauseated for 1d4 rounds and then sickened for 1d4 minutes by the horrific stench. A successful save reduces the effect to only 1d4 rounds of being sickened. A creature cannot use the scent ability as long as it is affected by this musk. The save DC is Constitution-based, and includes a +2 racial bonus."
+      },
+      {
+        "key": "KEY",
+        "value": "Skunk ~ Musk"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.247"
+      },
+      {
+        "key": "TYPE",
+        "value": "SkunkRacialAbility.SpecialQuality.Extraordinary"
+      }
+    ],
+    "record_type": "ability",
+    "source_page": "p.247",
+    "stat_adjustments": [],
+    "type_segments": [
+      "SkunkRacialAbility",
+      "SpecialQuality",
+      "Extraordinary"
+    ]
+  },
+  "ingested_at": "2026-12-15T08:54:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 71,
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_race.lst",
+    "record_key": "Skunk ~ Musk",
+    "sha256": "e397386b7506176064bf41fad4af2895eeb143bd8d0c9bd3052dc323a1d8710c"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

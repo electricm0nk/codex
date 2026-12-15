@@ -105,6 +105,8 @@ fn book_wire_code(corpus_book: &str) -> &'static str {
         "advanced_race_guide" => "ARG",
         "advanced_players_guide" => "APG",
         "book_of_the_damned_volume_1" => "BOTD1",
+        // The code `equipment_catalog` already serves this book's items under.
+        "animal_archive" => "ANAR",
         other => panic!(
             "companion_catalog: no wire code for companion book {other:?}. Add one here and its \
              display label in the frontend's book map before registering the book."

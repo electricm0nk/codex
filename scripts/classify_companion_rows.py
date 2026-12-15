@@ -146,12 +146,46 @@ def book_dirs() -> dict[str, str]:
     for extra in inv.get("additional_book_dirs", []):
         rebased = _rebase_under_pcgen_corpus_root(extra)
         dirs[os.path.basename(rebased)] = rebased
+    # Books added after this inventory carry their folder relative to the corpus root.
+    for book in _added_inventory().get("books", []):
+        dirs[book["id"]] = os.path.join(corpus_root(), book["dir"])
     return dirs
+
+
+ADDED_INVENTORY = "docs/work-inventory.pathfinder-1e-added.json"
+
+# The added-books inventory types a row by its file name, and these books' companion and
+# familiar files are not named `*_companion*`, so their rows arrive there as race, monster
+# and race-trait units. A book named here has these files read as companion files.
+ADDED_BOOK_COMPANION_FILES: dict[str, tuple[str, ...]] = {
+    "animal_archive": ("anar_races.lst", "anar_abilities_race.lst"),
+}
+
+
+def _added_inventory() -> dict:
+    if not os.path.exists(ADDED_INVENTORY):
+        return {}
+    with open(ADDED_INVENTORY, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def companion_units(book: str) -> list[dict]:
+    """The book's `companion` units: from `docs/work-inventory.json`, and for a book in
+    `ADDED_BOOK_COMPANION_FILES`, the added-books inventory's rows of the named files."""
+    with open(INVENTORY, encoding="utf-8") as fh:
+        units = [u for u in json.load(fh)["units"] if u["book"] == book and u["kind"] == "companion"]
+    files = ADDED_BOOK_COMPANION_FILES.get(book, ())
+    units += [
+        dict(u, kind="companion")
+        for u in _added_inventory().get("units", [])
+        if u["book"] == book and u["source_file"] in files
+    ]
+    return units
 
 
 def row_shape(source_file: str) -> str:
     """Which of the three structural shapes a companion `.lst` basename holds."""
-    if "_races_" in source_file:
+    if "_races_" in source_file or source_file.endswith("_races.lst"):
         return "creature"
     if "_classes_" in source_file:
         return "class"

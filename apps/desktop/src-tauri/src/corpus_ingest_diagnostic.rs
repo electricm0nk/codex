@@ -1092,7 +1092,11 @@ pub fn build_corpus_ingest_diagnostic() -> Vec<BookIngestStatus> {
         book_status(
             "animal_archive",
             "data/rules_tables/animal_archive",
-            spell_list_only_counts(anar::spell_list::SPELL_LIST.len()),
+            {
+                let mut counts = spell_list_only_counts(anar::spell_list::SPELL_LIST.len());
+                counts.extend(companion_book_counts("animal_archive"));
+                counts
+            },
             &races,
         ),
     ]

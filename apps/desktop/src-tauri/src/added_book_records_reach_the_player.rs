@@ -4,8 +4,8 @@
 //! The books here are Adventurer's Armory (equipment and feats only), Technology Guide
 //! (equipment, feats, spells, one prestige class and class features) and Monster Hunter's
 //! Handbook (equipment, feats, spells and class features; it has no armour with an armour bonus,
-//! so no Armor Class test), and Animal Archive (equipment, feats, spells and class features; no
-//! armour with an armour bonus either). The `.pcg` files are our own
+//! so no Armor Class test), and Animal Archive (equipment, feats, spells, class features, and its
+//! companion and familiar creatures in the companion catalog; no armour with an armour bonus either). The `.pcg` files are our own
 //! (`crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg`,
 //! `pcg_added_book_powered_armour.pcg`), kept outside the comparison's test set: one Fighter each,
 //! wearing Field Plate or an HEV Suit. They go through the converter the sidecar runs and the app's
@@ -169,6 +169,49 @@ fn an_animal_archive_item_feat_spell_and_class_feature_are_served() {
         .find(|row| row.book == "animal_archive" && row.key == "Huntmaster ~ Bestial Challenge")
         .expect("Bestial Challenge is served from the book");
     assert!(feature.description.contains("hunting pack"), "Bestial Challenge's own words: {:?}", feature.description);
+}
+
+#[test]
+fn the_animal_archive_companions_and_familiars_are_served_as_companions() {
+    // The book's 13 race rows are companion and familiar chassis, served by the companion
+    // catalog, never the race picker. The five `Familiar (...)` rows copy a base creature
+    // whole and add a subtype, so the base creature is the record served.
+    let catalog = crate::companion_catalog::build_companion_catalog();
+    let mut names: Vec<&str> = catalog
+        .entries
+        .iter()
+        .filter(|entry| entry.book == "ANAR")
+        .map(|entry| entry.name.as_str())
+        .collect();
+    names.sort_unstable();
+    assert_eq!(
+        names,
+        [
+            "Armadillo", "Companion (Llama)", "Companion (Moose)", "Companion (Panda)",
+            "Companion (Walrus)", "Llama", "Moose", "Panda", "Platypus", "Rabbit", "Skunk",
+            "Squirrel", "Walrus",
+        ]
+    );
+
+    let llama = catalog
+        .entries
+        .iter()
+        .find(|entry| entry.key == "animal_archive:companion:llama")
+        .expect("the Llama is served");
+    assert_eq!(llama.size.as_deref(), Some("M"), "Llama SIZE:M");
+    let spit = llama
+        .abilities
+        .iter()
+        .find(|ability| ability.name == "Spit")
+        .expect("the Llama's Spit is served under it");
+    let words = spit.description.as_deref().unwrap_or_default();
+    assert!(words.contains("Fortitude"), "Spit's own words: {words:?}");
+
+    let races = crate::race_catalog::build_race_catalog();
+    assert!(
+        !races.entries.iter().any(|race| race.race_id == "Llama"),
+        "a Llama is not offered as a player race"
+    );
 }
 
 fn assert_worn_armour_reaches_the_armor_class(fixture: &str, book: &str, name: &str, bonus: i16) {
