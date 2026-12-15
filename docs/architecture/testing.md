@@ -86,6 +86,7 @@
 
 | You changed... | Run this |
 |---|---|
+| anything, per batch (AGENTS.md rule 10) | `python3 scripts/affected_tests.py`: prints the commands for the tests that name the changed files, the slow tests it leaves to the PR check and the rule per file; exit 3 = FULL (a file most tests read: run the full set once); a file under "no rule" is widened, or use the rows below |
 | `src/**/*.rs` (rules-core) | `cargo test --locked` from repo root |
 | `crates/codex-ingest/**/*.rs` (PCGen converter/oracle) | `cargo test --locked -p codex-ingest` from repo root |
 | `apps/desktop/src-tauri/src/**/*.rs` | `cd apps/desktop/src-tauri && cargo test --locked` |
