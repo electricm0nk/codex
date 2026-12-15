@@ -2253,7 +2253,9 @@ mod term_level_refusal_gate {
         // 489 -> 495: advanced_class_origins's degraded records hold 6 numbered lines: Black Blood and Kyton
         // Bloodline 1 each, Skald Versatile Performance ~ Dance 2 (#bonus0, #bonus1), the Cultist Lineage trait 1,
         // the Scion of the Shory trait 1 (#spell0_message).
-        assert_eq!(numbered_count, 495, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 495 -> 497: haunted_heroes_handbook's two degraded records add 2 numbered lines (this test's own
+        // failing-run output), among them the Possessed Hand feat's #bonus1.
+        assert_eq!(numbered_count, 497, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape
