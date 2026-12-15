@@ -66,7 +66,7 @@ import { cloneCharacter } from '../boundary/cloneCharacter';
 import { recomputeCharacter, type RecomputedCharacterSnapshotDto } from '../boundary/recomputeCharacter';
 import { buildRecomputeCharacterRequest } from './characterHubRuntime';
 import { ActionBanner, CAMPAIGN_MANAGER_ART, type RuleSetId } from './LandingScreen';
-import { blockedMessageFromDiagnostics, toCharacterMutationRefresh } from './characterSheetRefresh';
+import { blockedMessageFromDiagnostics, publishOneRead, toCharacterMutationRefresh } from './characterSheetRefresh';
 import { resolveSpellRouting } from './spellRoutingModel';
 import { getHideUnmetFeats, setHideUnmetFeats } from '../settings/featPickerPreference';
 import {
@@ -3806,7 +3806,11 @@ export function CharacterSheet(props: {
       // The one bio field the rules read: a Cleric's deity decides a favored weapon's attack row.
       if (bio.deity !== sheetDeity.current) {
         sheetDeity.current = bio.deity;
-        props.onDetailRefreshed(await loadSavedCharacterDetail({ characterId: props.row.characterId }));
+        await publishOneRead(
+          () => loadSavedCharacterDetail({ characterId: props.row.characterId }),
+          props.onDetailRefreshed,
+          (loaded) => void refreshEngineRecords(loaded),
+        );
       }
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : 'Could not save the bio fields.');
@@ -3861,9 +3865,9 @@ export function CharacterSheet(props: {
    * the section — the browser preview (no Tauri runtime) takes this path
    * on mount and keeps its seeded sample records.
    */
-  async function refreshEngineRecords() {
+  async function refreshEngineRecords(read?: LoadSavedCharacterResponse) {
     try {
-      const loaded = await loadSavedCharacterDetail({ characterId: props.row.characterId });
+      const loaded = read ?? (await loadSavedCharacterDetail({ characterId: props.row.characterId }));
       setEngineRecords({
         explanations: loaded.explanations,
         weaponDamage: loaded.weaponDamage,
