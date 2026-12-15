@@ -5,7 +5,12 @@ One A4 page of plain boxes and labels in the standard Helvetica font, with one t
 check box, and a row of nine check boxes whose fifth printed box holds two widgets (two fields, one over the other).
 The bytes are the same on every run, so a test can compare a fresh build with the stored file.
 No script, link or embedded file: a pack is data only. Run `python3 scripts/build_example_form.py` to rewrite it.
+
+`--pad-to BYTES --out PATH` writes the same form grown to exactly BYTES by one unused stream of bytes that do not
+compress, to time the pack checker on a form near the size limit (docs/packs/safety.md). It is never stored here.
 """
+import argparse
+import random
 from pathlib import Path
 
 PAGE = (595, 842)
@@ -30,7 +35,7 @@ UNDER = ("Oil 5 under", ROW[4][1], ROW[4][2])
 BOXES = [(SINGLE[0], SINGLE[2], SINGLE[3])] + ROW + [UNDER]
 
 
-def build() -> bytes:
+def build(pad_to: int = 0) -> bytes:
     objs: list[bytes] = []
 
     def add(body: str) -> int:
@@ -67,6 +72,19 @@ def build() -> bytes:
     for name, x, y in BOXES:
         add(f"<< /Type /Annot /Subtype /Widget /FT /Btn /T ({name}) /V /Off /AS /Off /F 4 /P 4 0 R "
             f"/Rect [{x} {y} {x + BOX} {y + BOX}] /AP << /N << /Yes {on_obj} 0 R /Off {on_obj + 1} 0 R >> >> >>")
+    out = assemble(objs)
+    n = pad_to - len(out)
+    while n > 0:
+        # The padding object's frame and the longer xref offset take bytes too: shrink the data by the overshoot.
+        padded = assemble(objs + [f"<< /Length {n:010d} >>\nstream\n".encode() + random.Random(0).randbytes(n)
+                                  + b"\nendstream"])
+        if len(padded) <= pad_to:
+            return padded
+        n -= len(padded) - pad_to
+    return out
+
+
+def assemble(objs: list[bytes]) -> bytes:
     out = bytearray(b"%PDF-1.7\n")
     offsets = []
     for i, body in enumerate(objs, 1):
@@ -81,7 +99,13 @@ def build() -> bytes:
 
 
 if __name__ == "__main__":
-    target = Path(__file__).resolve().parents[1] / "docs" / "packs" / "example" / "form" / "sheet.pdf"
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pad-to", type=int, default=0, help="grow the form to exactly this many bytes")
+    ap.add_argument("--out", type=Path, help="where to write (default: the example pack's form)")
+    args = ap.parse_args()
+    if args.pad_to and not args.out:
+        ap.error("--pad-to needs --out: a padded form is never stored in the example pack")
+    target = args.out or Path(__file__).resolve().parents[1] / "docs" / "packs" / "example" / "form" / "sheet.pdf"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(build())
+    target.write_bytes(build(args.pad_to))
     print(f"wrote {target} ({target.stat().st_size} bytes)")

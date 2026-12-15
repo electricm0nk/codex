@@ -188,7 +188,7 @@ foot of the page, at most 6 points and smaller when the line is wider than the p
 that prints, with its own appearance, so the form's pages and their resources are not changed. It may print over
 the form's own art near the page's lower edge.
 
-The form's limits are the pack's: the whole pack file, the form included, is at most 50 MB ([safety.md](safety.md)).
+The form is at most 100 MB, and the whole pack file, the form included, at most 500 MB ([safety.md](safety.md)).
 
 ## A pack with no layout
 

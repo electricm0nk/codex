@@ -10,11 +10,29 @@ use flate2::read::GzDecoder;
 use sha2::{Digest, Sha256};
 use tar::{Archive, EntryType};
 
-/// D-16: the pack file, and also everything it unpacks to (so a small file
-/// cannot inflate past the limit).
-pub const MAX_PACK_BYTES: u64 = 50 * 1024 * 1024;
+/// The pack file, and also everything it unpacks to (so a small file cannot
+/// inflate past the limit). 500 MB by the operator's ruling of 2026-12-14.
+pub const MAX_PACK_BYTES: u64 = 500 * 1024 * 1024;
 /// D-16: each image member.
 pub const MAX_IMAGE_BYTES: u64 = 5 * 1024 * 1024;
+/// The sheet form at `FORM`: its safety check loads the whole PDF, so it has a
+/// limit of its own under the pack's.
+pub const MAX_FORM_BYTES: u64 = 100 * 1024 * 1024;
+
+/// The size limits `read_within` holds a pack to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Limits {
+    pub pack_bytes: u64,
+    pub image_bytes: u64,
+    pub form_bytes: u64,
+}
+
+/// The rules' limits, the ones `read` uses (`x-limits` in the manifest schema).
+pub const LIMITS: Limits = Limits {
+    pack_bytes: MAX_PACK_BYTES,
+    image_bytes: MAX_IMAGE_BYTES,
+    form_bytes: MAX_FORM_BYTES,
+};
 /// The member holding `<sha256 hex>  <member>` per line, as `sha256sum` writes it.
 pub const SHA_LIST: &str = "SHA256SUMS";
 
@@ -94,6 +112,10 @@ pub enum ReadError {
     FormNotPdf {
         reason: String,
     },
+    /// The sheet form is over `MAX_FORM_BYTES`.
+    FormTooLarge {
+        bytes: u64,
+    },
     /// A PDF member that is not the one sheet form at `FORM`.
     ExtraForm {
         member: String,
@@ -104,6 +126,7 @@ impl std::fmt::Display for ReadError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let mb = MAX_PACK_BYTES / (1024 * 1024);
         let image_mb = MAX_IMAGE_BYTES / (1024 * 1024);
+        let form_mb = MAX_FORM_BYTES / (1024 * 1024);
         match self {
             Self::PackTooLarge { bytes } => write!(
                 f,
@@ -181,6 +204,10 @@ impl std::fmt::Display for ReadError {
                 f,
                 "{FORM}::: the sheet form cannot be read as a PDF ({reason}). Fix: save it again as a plain, unencrypted PDF form."
             ),
+            Self::FormTooLarge { bytes } => write!(
+                f,
+                "{FORM}::: the sheet form is {bytes} bytes, over the limit of {form_mb} MB. Fix: save it smaller."
+            ),
             Self::ExtraForm { member } => write!(
                 f,
                 "{member}::: a pack holds one sheet form, at {FORM}. Fix: keep one form, at {FORM}; remove this one."
@@ -191,18 +218,24 @@ impl std::fmt::Display for ReadError {
 
 /// Reads a `.codexpack` and runs the safety checks; the whole pack is refused on any error.
 pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
-    if bytes.len() as u64 > MAX_PACK_BYTES {
+    read_within(bytes, &LIMITS)
+}
+
+/// `read` held to `limits` instead of the rules' own, so a test can try a limit's edge
+/// without a file of its size. An error's text still names the rules' limit.
+pub fn read_within(bytes: &[u8], limits: &Limits) -> Result<Pack, Vec<ReadError>> {
+    if bytes.len() as u64 > limits.pack_bytes {
         return Err(vec![ReadError::PackTooLarge {
             bytes: bytes.len() as u64,
         }]);
     }
     // One byte past the limit is enough to know it is over.
-    let mut stream = GzDecoder::new(bytes).take(MAX_PACK_BYTES + 1);
+    let mut stream = GzDecoder::new(bytes).take(limits.pack_bytes + 1);
     let mut tarball = Vec::new();
     if let Err(e) = stream.read_to_end(&mut tarball) {
         return Err(vec![ReadError::NotGzipTar(e.to_string())]);
     }
-    if tarball.len() as u64 > MAX_PACK_BYTES {
+    if tarball.len() as u64 > limits.pack_bytes {
         return Err(vec![ReadError::UnpackedTooLarge]);
     }
 
@@ -263,7 +296,7 @@ pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
             "jpg" | "jpeg" => JPEG_MAGIC,
             _ => continue,
         };
-        if data.len() as u64 > MAX_IMAGE_BYTES {
+        if data.len() as u64 > limits.image_bytes {
             errors.push(ReadError::ImageTooLarge {
                 member: member.clone(),
                 bytes: data.len() as u64,
@@ -276,7 +309,13 @@ pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
     }
 
     if let Some(form) = members.get(FORM) {
-        check_form(form, &mut errors);
+        if form.len() as u64 > limits.form_bytes {
+            errors.push(ReadError::FormTooLarge {
+                bytes: form.len() as u64,
+            });
+        } else {
+            check_form(form, &mut errors);
+        }
     }
 
     match members.remove(SHA_LIST) {

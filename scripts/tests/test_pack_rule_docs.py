@@ -71,8 +71,8 @@ class PackRuleDocs(unittest.TestCase):
     def test_limits_are_the_schema_limits(self):
         limits = json.loads((PACKS / "schema" / "manifest.schema.json").read_text())["x-limits"]
         text = (PACKS / "safety.md").read_text()
-        for stated in (f"{limits['pack_bytes'] // 2**20} MB", f"{limits['image_bytes'] // 2**20} MB",
-                       f"{limits['records']:,} records"):
+        for stated in (f"| {limits['pack_bytes'] // 2**20} MB |", f"| {limits['image_bytes'] // 2**20} MB |",
+                       f"| {limits['form_bytes'] // 2**20} MB |", f"{limits['records']:,} records"):
             self.assertIn(stated, text)
 
     def test_every_page_heading_states_the_checker_rules_version(self):

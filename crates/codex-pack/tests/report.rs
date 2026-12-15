@@ -179,6 +179,7 @@ fn report_a_read_refusal_names_its_member_and_a_fix() {
         ReadError::FormNotPdf {
             reason: "its bytes do not start with %PDF-".into(),
         },
+        ReadError::FormTooLarge { bytes: 1 },
         ReadError::ExtraForm {
             member: "sheet.pdf".into(),
         },

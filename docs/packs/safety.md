@@ -14,11 +14,13 @@ check the checker has is named here or in [versions.md](versions.md).
 
 | Limit | Value |
 |---|---|
-| the pack file, and everything it unpacks to | 50 MB |
+| the pack file, and everything it unpacks to | 500 MB |
 | one image | 5 MB |
+| the sheet form `form/sheet.pdf` | 100 MB |
 | all records of the pack together | 20,000 records |
 
-The sheet form has no limit of its own: it counts toward the pack's 50 MB. The limits are the manifest schema's `x-limits` ([schema/manifest.schema.json](schema/manifest.schema.json)). They
+The sheet form also counts toward the pack's 500 MB. Its own limit is lower because the checker loads the whole form
+to read every object of it; 100 MB holds a real form of 58 MB as it is. The limits are the manifest schema's `x-limits` ([schema/manifest.schema.json](schema/manifest.schema.json)). They
 change only with a new rules version ([versions.md](versions.md)).
 
 ## The rules
@@ -28,13 +30,14 @@ between them.
 
 | Rule | Check |
 |---|---|
-| The pack file is at most 50 MB | `ReadError::PackTooLarge` |
-| It unpacks to at most 50 MB (a small file cannot inflate past the limit) | `ReadError::UnpackedTooLarge` |
+| The pack file is at most 500 MB | `ReadError::PackTooLarge` |
+| It unpacks to at most 500 MB (a small file cannot inflate past the limit) | `ReadError::UnpackedTooLarge` |
 | It is a gzip tar (`<pack_id>-<version>.codexpack`) | `ReadError::NotGzipTar` |
 | Every member path stays inside the pack: no leading `/`, no `..`, no `\` and no drive letter | `ReadError::UnsafePath` |
 | No member is a link (symbolic or hard) | `ReadError::Link` |
 | Every member is JSON (`.json`), PNG (`.png`), JPEG (`.jpg`, `.jpeg`), the SHA list or the one sheet form `form/sheet.pdf` (rules 1.1, [sheet-layout.md](sheet-layout.md)); nothing else, no script, no program | `ReadError::NotData` |
 | A pack holds at most one sheet form, at `form/sheet.pdf`: a PDF (`.pdf`) at any other path is a second form | `ReadError::ExtraForm` |
+| The sheet form is at most 100 MB | `ReadError::FormTooLarge` |
 | The sheet form is a PDF by its bytes (it starts with `%PDF-`), a PDF reader opens it, and it is not encrypted | `ReadError::FormNotPdf` |
 | The sheet form holds no script: no `/JS` or `/JavaScript` key, no `JavaScript` or `RichMediaExecute` action, no XFA form (`/XFA`), no PostScript object (`/Subtype /PS`) | `ReadError::FormScript` |
 | The sheet form holds no link or other action that leaves the file or plays media: no `/URI` key, no `URI`, `GoToR`, `GoToE`, `GoToDp`, `SubmitForm`, `ImportData`, `Thread`, `Sound`, `Movie`, `Rendition` or `GoTo3DView` action, no file specification (`/Type /Filespec`) without its file inside. A link to a place in the form itself (`GoTo`, `Named`) passes | `ReadError::FormLink` |

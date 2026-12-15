@@ -73,6 +73,17 @@ class PackExample(unittest.TestCase):
         for active in ("/JS", "/JavaScript", "/URI", "/Launch", "/EmbeddedFile", "/OpenAction", "/XFA"):
             self.assertNotIn(active, text)
 
+    def test_a_padded_build_is_the_same_form_grown_to_the_asked_size_with_bytes_that_do_not_compress(self):
+        import gzip
+        import build_example_form as script
+        size = 300_000
+        padded = script.build(pad_to=size)
+        self.assertEqual(len(padded), size)
+        self.assertTrue(padded.startswith(b"%PDF-") and padded.endswith(b"%%EOF\n"))
+        self.assertEqual(padded, script.build(pad_to=size), "two padded builds differ")
+        self.assertGreater(len(gzip.compress(padded)), size * 9 // 10, "the padding compresses")
+        self.assertEqual(script.build(pad_to=0), script.build())
+
     def test_the_form_map_passes_its_schema_and_names_only_fields_the_form_has(self):
         fmap = json.loads((PACK / "form" / "fields.json").read_text())
         self.assertEqual(self.errors("form.schema.json", fmap), [])

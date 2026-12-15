@@ -43,7 +43,7 @@ The crate is a member of the root workspace (`Cargo.toml` `members = ["crates/*"
 of this repo (`crates/codex-pack/Cargo.toml`). The desktop links it by path (`apps/desktop/src-tauri/Cargo.toml`).
 
 - **`read`** (`crates/codex-pack/src/lib.rs`) refuses the whole pack on any `ReadError`, and reports every one it
-  finds: a file over `MAX_PACK_BYTES` (50 MiB), an unpacked tar over the same limit, a member that is a link, an
+  finds: a file over `MAX_PACK_BYTES` (500 MiB), an unpacked tar over the same limit, a sheet form over `MAX_FORM_BYTES` (100 MiB), a member that is a link, an
   unsafe path, a member that is not JSON, PNG, JPEG or the SHA list, a duplicate member, an image over
   `MAX_IMAGE_BYTES` (5 MiB) or whose bytes are not its type, and every break of the `SHA256SUMS` list (missing,
   malformed, a member not listed, a listed member absent, a hash that does not match). A PDF anywhere but
