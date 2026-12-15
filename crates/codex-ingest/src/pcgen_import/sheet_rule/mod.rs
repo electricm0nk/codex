@@ -1591,6 +1591,32 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
     // SD-36 F4pre (FS-21): every other pick into a child ability category, and every domain
     // count, as a converted choice over the members (`pool_link::link_pool_choices`).
     pool_link::link_pool_choices(&category_views, &mut files);
+    // The always-held global's rows in a book no record of it stands for: one always-held record
+    // per such book, with its declarations, contributions and grants (`always_held.rs`).
+    let global_grants = always_held::global_grants(tree);
+    for gb in always_held::convert_uncovered_global_rows(tree, index, &global_grants) {
+        let id = gb.rule.id.clone();
+        let rel = rule_file_rel(&gb.rule.provenance.book, "ability", &id);
+        if files.contains_key(&rel) {
+            defects.entry("unresolved-references".into()).or_default().push(format!("{id}: a converted global collides with {rel}"));
+            continue;
+        }
+        let c = gb.converted;
+        var_names.extend(c.var_names);
+        for (vid, label) in c.var_labels {
+            var_labels.entry(vid).or_insert(label);
+        }
+        for (vid, name) in c.var_declares {
+            declares.entry(vid).or_insert_with(|| (name, BTreeSet::new())).1.insert(id.clone());
+        }
+        for (vid, name, contrib) in c.var_contribs {
+            contribs.entry(vid).or_insert_with(|| (name, Vec::new())).1.push(contrib);
+        }
+        for (target, grant) in c.grants_out {
+            grants_out.entry(target).or_default().push(grant);
+        }
+        files.insert(rel, vec![gb.rule]);
+    }
     // Attach grant edges to the principal rule of each target.
     for rules in files.values_mut() {
         if let Some(first) = rules.first_mut()
@@ -1620,7 +1646,7 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
     let defective = attest::defective_records(&defects, &grants_out);
     attest::attest_class_closures(&mut files, &defective);
     // D7: the global abilities every character holds unconditionally (`always_held.rs`).
-    let (_, unresolved_globals) = always_held::mark_always_held(tree, &mut files, index, &always_held::global_grants(tree));
+    let (_, unresolved_globals) = always_held::mark_always_held(tree, &mut files, index, &global_grants);
     // SD-37 E7.1: a Starfinder global no population record stands for (`Default`) converts as one
     // always-held record carrying its variable bookkeeping (`always_held::convert_unconverted_globals`).
     // No inventory unit is added: the record count does not move.

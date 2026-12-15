@@ -1869,6 +1869,7 @@
   "pathfinder_unchained\u003arace_trait\u003aunchained_evolution_rend\u003a Special Ability|Unchained Evolution ~ Claws",
   "pathfinder_unchained\u003arace_trait\u003aunchained_evolution_resistance\u003a Internal|Eidolon Base Resistance",
   "pathfinder_unchained\u003arace_trait\u003aunchained_evolution_slam\u003a Internal|Eidolon Damage Support",
+  "ultimate_campaign\u003aability\u003adefault\u003a a converted global collides with ultimate_campaign/ability/default.json",
   "ultimate_campaign\u003atrait\u003atrait_deathtouched\u003a Special Ability|Trait ~ Deathtouched Fortitude",
   "ultimate_combat\u003aclass_feature\u003amagus_arcana_pool_strike_arcing\u003a Special Ability|Pool Strike ~ Magus Arcana",
   "ultimate_combat\u003aclass_feature\u003amagus_arcana_pool_strike_clinging\u003a Special Ability|Pool Strike ~ Magus Arcana",

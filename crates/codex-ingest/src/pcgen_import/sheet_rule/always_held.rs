@@ -265,6 +265,151 @@ pub fn convert_unconverted_globals(
     (out, still)
 }
 
+/// The global's rows a book holds when no record of that book stands for the global.
+///
+/// Pathfinder's `Default` is a record in some books (`core_rulebook:class_feature:default`: the
+/// ingest folds every `.MOD` row of its own book into it) but not in others: Core Essentials holds
+/// the base row and the `.MOD` rows that DEFINE each `<Energy>ResistanceBonus` and grant
+/// `Resistance to <Energy>` once it reaches 1 (`ce_abilities_race.lst:9,41-45`). Those rows were
+/// dropped, so a tiefling's fiendish resistance raised a variable no held record declared and the
+/// resistance was never held. Each such book's threshold-grant rows ([`is_threshold_grant_row`],
+/// outside `_pfs/`, file order) convert, through the one record converter, as one always-held
+/// record `<book>:ability:<name>`: its variable declarations are the base state, as for
+/// [`convert_unconverted_globals`], and its `ABILITY:` grants are kept, each gated as written. The
+/// global's other rows there are not carried. A global no record stands for in any book is
+/// skipped: it is [`convert_unconverted_globals`]'s.
+pub fn convert_uncovered_global_rows(tree: &PinnedTree, index: &CorpusIndex, grants: &[GlobalGrant]) -> Vec<GlobalBookkeeping> {
+    use codex::rules_core::sheet_rule::{Applies, SheetValue};
+    use super::closure::{ClosureRow, ClosureRowKind};
+
+    let mut out = Vec::new();
+    let mut seen = BTreeSet::new();
+    for g in grants {
+        if !seen.insert((g.category.clone(), g.key.clone())) {
+            continue;
+        }
+        let is_global = |text: &str| {
+            let id = row_identity(text);
+            matches!(id.shape, RowShape::Plain | RowShape::Mod) && id.category == g.category && id.key == g.key
+        };
+        let covered: BTreeSet<&str> = index
+            .records
+            .iter()
+            .filter_map(|r| (r.line > 0).then(|| tree.file_index(&r.rel_path)).flatten().map(|fi| (fi, r.line)))
+            .filter(|&(fi, line)| !tree.files[fi].is_pfs && is_global(tree.row_text(RowRef { file: fi, line })))
+            .map(|(fi, _)| tree.files[fi].book.as_str())
+            .collect();
+        if covered.is_empty() {
+            continue; // no record stands for it anywhere: `convert_unconverted_globals`
+        }
+        let mut by_book: BTreeMap<&str, Vec<RowRef>> = BTreeMap::new();
+        for (fi, file) in tree.files.iter().enumerate() {
+            if file.is_pfs || covered.contains(file.book.as_str()) {
+                continue;
+            }
+            for li in 0..file.lines.len() {
+                let row = RowRef { file: fi, line: li + 1 };
+                if is_global(tree.row_text(row)) && is_threshold_grant_row(tree.row_text(row)) {
+                    by_book.entry(file.book.as_str()).or_default().push(row);
+                }
+            }
+        }
+        for (book, mut rows) in by_book {
+            // The base row first (PCGen order: base -> `.MOD`s), then file order.
+            rows.sort_by_key(|r| (row_identity(tree.row_text(*r)).shape != RowShape::Plain, *r));
+            let first = rows[0];
+            let name = global_name(tree.row_text(first));
+            let file = &tree.files[first.file];
+            let record = super::ctx::RecordRef {
+                id: format!("{book}:ability:{}", super::ctx::slug(&name)),
+                book: book.to_string(),
+                kind: "ability".into(),
+                name: name.clone(),
+                key: name.clone(),
+                category: g.category.clone(),
+                type_facet: String::new(),
+                rel_path: file.rel_path.clone(),
+                line: first.line,
+                shipped_tokens: None,
+                prerequisites: Vec::new(),
+                copy_base_key: None,
+                license_pi: false,
+                pi_fields: Vec::new(),
+                description: None,
+                class_name: None,
+                class_selection_of: None,
+                joined: true,
+            };
+            let closure = super::closure::Closure {
+                rows: rows
+                    .iter()
+                    .enumerate()
+                    .map(|(i, r)| ClosureRow {
+                        cite: tree.cite(*r),
+                        row: Some(*r),
+                        tokens: tokenize_row(tree.row_text(*r)).1,
+                        kind: if i == 0 { ClosureRowKind::Base } else { ClosureRowKind::Mod },
+                        level_gate: None,
+                    })
+                    .collect(),
+                own_rows: rows.iter().copied().collect(),
+                overlay: None,
+            };
+            let converted = super::convert::convert_record(tree, index, &record, &closure);
+            let Some(principal) = converted.rules.first() else { continue };
+            let mut rule = principal.clone();
+            rule.id = record.id.clone();
+            rule.label = name;
+            rule.value = SheetValue::Text;
+            rule.also = Vec::new();
+            rule.prose = Vec::new();
+            rule.applies = Applies::Always;
+            rule.target = None;
+            rule.bonus_type = None;
+            rule.print = false;
+            rule.granted_by = Vec::new();
+            rule.offers = None;
+            rule.grants = Vec::new();
+            rule.always_held = true;
+            rule.provenance.closure_rows = closure.rows.iter().map(|r| r.cite.clone()).collect();
+            out.push(GlobalBookkeeping { grant: g.clone(), rule, converted });
+        }
+    }
+    out
+}
+
+/// A row that only DEFINEs variables and grants abilities, each grant gated on a variable the row
+/// itself DEFINEs (`ce_abilities_race.lst:42`: `DEFINE:ColdResistanceBonus|0`, `ABILITY:Special
+/// Ability|AUTOMATIC|Resistance to Cold|PREVARGTEQ:ColdResistanceBonus,1|...`): the ability a counter
+/// hands out once something raises it. Every other row of the global (bookkeeping a record of the
+/// variable's own already declares, grants on a race type, a `TEMPLATE:`) is not carried.
+fn is_threshold_grant_row(text: &str) -> bool {
+    let tokens = tokenize_row(text).1;
+    let defined: BTreeSet<String> = tokens
+        .iter()
+        .filter(|(k, _)| k == "DEFINE")
+        .filter_map(|(_, v)| v.split('|').next())
+        .map(|n| n.trim().to_ascii_uppercase())
+        .collect();
+    let grants: Vec<&String> = tokens.iter().filter(|(k, _)| k == "ABILITY").map(|(_, v)| v).collect();
+    let reads_own = |grant: &str| {
+        grant.split("PREVAR").skip(1).any(|rest| {
+            let name = rest.split_once(':').map(|(_, n)| n).unwrap_or("");
+            defined.contains(&name.split([',', '|', ']']).next().unwrap_or("").trim().to_ascii_uppercase())
+        })
+    };
+    !grants.is_empty() && tokens.iter().all(|(k, _)| k == "DEFINE" || k == "ABILITY") && grants.iter().all(|g| reads_own(g))
+}
+
+/// A global row's object name: the plain row's first field, or the `.MOD` row's target
+/// (`CATEGORY=Internal|Default.MOD` -> `Default`).
+fn global_name(text: &str) -> String {
+    let first = tokenize_row(text).0;
+    let first = first.trim();
+    let target = first.rsplit('|').next().unwrap_or(first);
+    target.strip_suffix(".MOD").unwrap_or(target).trim().to_string()
+}
+
 /// SD-37 E4.2: whether variable `name` is DEFINEd only on always-held global objects that NO
 /// converted record stands for (`unconverted`, the grants [`mark_always_held`] could not mark),
 /// and only at `0`.
@@ -307,5 +452,73 @@ mod tests {
         assert!(unconditional_automatic_targets("Special Ability|VIRTUAL|Darkvision").is_empty());
         assert!(unconditional_automatic_targets("1,CATEGORY=Special Ability,TYPE.Racial Vision").is_empty());
         assert!(unconditional_automatic_targets("Internal|AUTOMATIC|TYPE=Something").is_empty());
+    }
+
+    fn record_at(id: &str, rel_path: &str, line: usize) -> super::super::ctx::RecordRef {
+        super::super::ctx::RecordRef {
+            id: id.into(),
+            book: "test".into(),
+            kind: "class_feature".into(),
+            name: "Default".into(),
+            key: "Default".into(),
+            category: String::new(),
+            type_facet: String::new(),
+            rel_path: rel_path.into(),
+            line,
+            shipped_tokens: None,
+            prerequisites: Vec::new(),
+            copy_base_key: None,
+            license_pi: false,
+            pi_fields: Vec::new(),
+            description: None,
+            class_name: None,
+            class_selection_of: None,
+            joined: true,
+        }
+    }
+
+    /// `ce_abilities_race.lst:42`: the global `Default`'s threshold-grant row in a book no record
+    /// of `Default` stands for converts as one always-held record, whose `ABILITY:` grant hands
+    /// `Resistance to Cold` to whoever's `ColdResistanceBonus` reaches 1, and which declares that
+    /// variable for every character. The base row, a race-type grant and a bookkeeping row are not
+    /// carried; a book with a `Default` record of its own (its rows fold into that record) is not
+    /// converted again.
+    #[test]
+    fn a_global_row_no_record_stands_for_converts_with_its_grants_and_declarations() {
+        use super::super::closure::tests::tree_from_lines;
+        use codex::rules_core::sheet_rule::{Applies, Granter};
+        let mut tree = tree_from_lines(vec![
+            (
+                "x/ce_abilities_race.lst",
+                vec![
+                    "Default\tCATEGORY:Internal\tDEFINE:FastHealingRate|0",
+                    "CATEGORY=Internal|Default.MOD\tDEFINE:ColdResistanceBonus|0\tABILITY:Special Ability|AUTOMATIC|Resistance to Cold|PREVARGTEQ:ColdResistanceBonus,1",
+                    "Resistance to Cold\tCATEGORY:Special Ability",
+                    "CATEGORY=Internal|Default.MOD\tABILITY:Special Ability|AUTOMATIC|Elf Traits|PRERACE:1,RACESUBTYPE=Elf",
+                    "CATEGORY=Internal|Default.MOD\tDEFINE:UseAutoReach|0\tBONUS:VAR|UseAutoReach|1",
+                ],
+            ),
+            ("y/cr_abilities_class.lst", vec!["CATEGORY=Internal|Default.MOD\tDEFINE:Pool_Rage_Power|0"]),
+        ]);
+        tree.files[0].book = "core_essentials".into();
+        tree.files[1].book = "core_rulebook".into();
+        let mut index = CorpusIndex::default();
+        index.by_cat_key.insert(("SPECIAL ABILITY".into(), "RESISTANCE TO COLD".into()), "bestiary:race_trait:resistance_to_cold".into());
+        index.records.push(record_at("core_rulebook:class_feature:default", "y/cr_abilities_class.lst", 1));
+        let grants = vec![GlobalGrant { category: "INTERNAL".into(), key: "DEFAULT".into(), cite: "x/ce__stats.lst:4".into() }];
+
+        let out = convert_uncovered_global_rows(&tree, &index, &grants);
+
+        let ids: Vec<&str> = out.iter().map(|g| g.rule.id.as_str()).collect();
+        assert_eq!(ids, ["core_essentials:ability:default"]);
+        let g = &out[0];
+        assert!(g.rule.always_held && !g.rule.print);
+        assert_eq!(g.rule.provenance.closure_rows, ["x/ce_abilities_race.lst:2"], "only the threshold-grant row");
+        let grants_out: Vec<(&str, &Granter, bool)> =
+            g.converted.grants_out.iter().map(|(t, gr)| (t.as_str(), &gr.by, gr.when == Applies::Always)).collect();
+        assert_eq!(grants_out, [("bestiary:race_trait:resistance_to_cold", &Granter::Rule("core_essentials:ability:default".into()), false)]);
+        let mut declared: Vec<&str> = g.converted.var_declares.iter().map(|(_, n)| n.as_str()).collect();
+        declared.sort();
+        assert_eq!(declared, ["COLDRESISTANCEBONUS"]);
     }
 }
