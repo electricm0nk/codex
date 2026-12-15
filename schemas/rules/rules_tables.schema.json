@@ -6771,6 +6771,42 @@
       "properties": {
         "rows": {
           "items": {
+            "$ref": "#/definitions/CompanionRecord"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "animal_archive/companion_data/COMPANIONS"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/CompanionAbilityRecord"
+          },
+          "type": "array"
+        },
+        "table": {
+          "const": "animal_archive/companion_data/COMPANION_ABILITIES"
+        }
+      },
+      "required": [
+        "table",
+        "rows"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "rows": {
+          "items": {
             "$ref": "#/definitions/animal_archive__spell_list__SpellListEntry"
           },
           "type": "array"
@@ -11396,6 +11432,8 @@
         "melee_tactics_toolbox/spell_list/SPELL_LIST",
         "technology_guide/spell_list/SPELL_LIST",
         "monster_hunters_handbook/spell_list/SPELL_LIST",
+        "animal_archive/companion_data/COMPANIONS",
+        "animal_archive/companion_data/COMPANION_ABILITIES",
         "animal_archive/spell_list/SPELL_LIST",
         "acg/bloodrager_spell_list/BLOODRAGER_SPELL_LIST",
         "acg/shaman_spell_list/SHAMAN_SPELL_LIST",

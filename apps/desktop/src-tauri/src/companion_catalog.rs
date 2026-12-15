@@ -391,7 +391,14 @@ fn serve_ability_description(
     book: &str,
     record: &companion_chassis::CompanionAbilityRecord,
 ) -> Option<String> {
-    crate::converted_prose::description_for(book, "companion", record.key)
+    crate::converted_prose::description_for(book, "companion", record.key).or_else(|| {
+        // A book added through the added-books inventory is converted under the kinds that
+        // inventory gives its rows (`Llama ~ Spit` is a monster ability there): the same book's
+        // record of the same key, under those kinds.
+        ["monster_ability", "race_trait"]
+            .iter()
+            .find_map(|kind| crate::converted_prose::description_in_book(book, kind, record.key))
+    })
 }
 
 

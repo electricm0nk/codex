@@ -517,6 +517,8 @@ const REPLACED: &[&str] = &[
     "melee_tactics_toolbox/spell_list/SPELL_LIST",
     "technology_guide/spell_list/SPELL_LIST",
     "monster_hunters_handbook/spell_list/SPELL_LIST",
+    "animal_archive/companion_data/COMPANIONS",
+    "animal_archive/companion_data/COMPANION_ABILITIES",
     "animal_archive/spell_list/SPELL_LIST",
     "inner_sea_gods/monster_abilities",
     "inner_sea_gods/monster_abilities_static",
