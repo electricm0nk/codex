@@ -15,7 +15,7 @@ use std::sync::OnceLock;
 use codex_ingest::pcgen_import::sheet_rule::closure::{corpus_root, Closure, PinnedTree};
 use codex_ingest::pcgen_import::sheet_rule::convert::{convert_record, Converted};
 use codex_ingest::pcgen_import::sheet_rule::ctx::CorpusIndex;
-use codex_ingest::pcgen_import::sheet_rule::{build_index, check, load_population, read_output, run, shape_violations};
+use codex_ingest::pcgen_import::sheet_rule::{build_index, check, load_population, read_output, run, shape_violations, Run};
 use codex::rules_core::sheet_rule::*;
 
 fn repo() -> PathBuf {
@@ -35,6 +35,16 @@ fn shared() -> &'static Shared {
         let records = load_population(&repo(), &tree).expect("docs/work-inventory.json and data/corpus readable");
         let (index, closures) = build_index(&tree, records);
         Shared { tree, index, closures }
+    })
+}
+
+/// One whole-corpus conversion shared by every reader in this binary (`run()` is a pure function
+/// of the shared index; `conversion_is_deterministic` compares it with one fresh run).
+fn shared_run() -> &'static Run {
+    static R: OnceLock<Run> = OnceLock::new();
+    R.get_or_init(|| {
+        let s = shared();
+        run(&s.tree, &s.index, &s.closures)
     })
 }
 
@@ -287,7 +297,7 @@ fn package_carries_no_source_format_literal() {
 /// the printed sheet. `convert_record` now dedupes a record's own `WeaponSet` grants by
 /// resolved member set (`dedup_weapon_set_grants`, `convert.rs`).
 ///
-/// This gate reads a FRESH in-process conversion (`run(&s.tree, &s.index, &s.closures)`), never
+/// This gate reads a FRESH in-process conversion (`shared_run()`, one `run()` per process), never
 /// `package_files()` -- the tracked `data/sheet_rules` on this branch predates F1
 /// (`package_on_disk_is_fresh_and_clean` fails on it: `grep -rl WeaponSet data/sheet_rules | wc
 /// -l` is 0, so a `package_files()`-backed version of this test would pass vacuously no matter
@@ -300,8 +310,7 @@ fn package_carries_no_source_format_literal() {
 #[test]
 #[ignore = "slow"]
 fn no_rule_carries_two_weapon_set_grants_with_the_same_resolved_member_set() {
-    let s = shared();
-    let r = run(&s.tree, &s.index, &s.closures);
+    let r = shared_run();
     let mut offenders: Vec<String> = Vec::new();
     for (rel, rules) in &r.files {
         for rule in rules {
@@ -340,8 +349,7 @@ fn no_fifth_multi_label_weapon_set_family_appears_silently() {
     use codex::rules_core::level_up_option_filter::describe_prof;
     use std::collections::{BTreeMap, BTreeSet};
 
-    let s = shared();
-    let r = run(&s.tree, &s.index, &s.closures);
+    let r = shared_run();
 
     let mut sets: BTreeMap<Vec<String>, BTreeSet<String>> = BTreeMap::new();
     let mut total_ws_grants = 0usize;
@@ -415,8 +423,7 @@ fn package_prose_carries_no_upstream_editorial_marker() {
 #[test]
 #[ignore = "slow"]
 fn package_on_disk_is_fresh_and_clean() {
-    let s = shared();
-    let r = run(&s.tree, &s.index, &s.closures);
+    let r = shared_run();
     // **49,438 -> 49,450 with SD-35 operator ruling B18** (`decisions.md §21`): the widened
     // `has_classifying_token` admitted 12 units that carry their own rule prose but not the
     // classifying token their kind used to demand. This figure is the inventory's own unit count,
@@ -437,7 +444,7 @@ fn package_on_disk_is_fresh_and_clean() {
 #[ignore = "slow"]
 fn conversion_is_deterministic() {
     let s = shared();
-    let a = codex_ingest::pcgen_import::sheet_rule::render(&run(&s.tree, &s.index, &s.closures));
+    let a = codex_ingest::pcgen_import::sheet_rule::render(shared_run());
     let b = codex_ingest::pcgen_import::sheet_rule::render(&run(&s.tree, &s.index, &s.closures));
     assert_eq!(a.len(), b.len());
     for (k, v) in &a {
@@ -475,8 +482,7 @@ fn token_census_names_the_row_for_every_token_and_the_head_under_each_refusal() 
     assert_eq!(under.iter().collect::<Vec<_>>(), vec!["BONUS:STAT"], "degraded under the BONUS:STAT row");
     // The whole run's census: one entry per record, ids unique, and the refused id set equals
     // `_refused.json`'s -- the sum `token_coverage.py --check` re-checks.
-    let s = shared();
-    let r = run(&s.tree, &s.index, &s.closures);
+    let r = shared_run();
     assert_eq!(r.tokens.entries.len(), r.report.records, "one census entry per record");
     let ids: BTreeSet<&String> = r.tokens.entries.iter().map(|e| &e.id).collect();
     assert_eq!(ids.len(), r.report.records, "no record appears twice in the census");

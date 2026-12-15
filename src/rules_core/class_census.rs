@@ -2595,6 +2595,20 @@ mod tests {
         let results = sweep_non_prestige(&fixture, &entries);
         std::panic::set_hook(previous_hook);
         assert_eq!(results.len(), 63, "non-prestige sweep population moved off 63");
+        // The id-set checks come before the Computed pin, so a status change
+        // cannot hide an id-set break behind the first failure.
+        let expected: BTreeSet<String> =
+            entries.values().filter(|e| !e.is_prestige).map(|e| e.class_id.clone()).collect();
+        let actual: BTreeSet<String> = results.iter().map(|r| r.class_id.clone()).collect();
+        assert_eq!(
+            actual, expected,
+            "sweep_non_prestige must cover exactly the registry's non-prestige ids, no more, no fewer"
+        );
+        assert_eq!(results.len(), expected.len(), "an id was swept more than once");
+        assert!(
+            results.iter().all(|r| r.family != ClassFamily::Prestige),
+            "no prestige row may appear in the non-prestige sweep"
+        );
         let computed = results.iter().filter(|r| r.computed()).count();
         assert_eq!(
             computed, 63,
@@ -2734,32 +2748,6 @@ mod tests {
     // codebase's own established RED shape for a new lib API (see
     // `every_registry_is_swept_once`'s F0a precedent).
     // -----------------------------------------------------------------
-
-    #[test]
-    #[ignore = "slow"]
-    fn sweep_covers_exactly_the_non_prestige_ids() {
-        let entries = census();
-        let expected: BTreeSet<String> =
-            entries.values().filter(|e| !e.is_prestige).map(|e| e.class_id.clone()).collect();
-        // 63 = 138 - Prestige's 75, the same partition
-        // `every_registry_is_swept_once` measures per family
-        // (11+6+10+4=31 tabled + 3 UltimateCombat + 20 UntabledExoticBase +
-        // 7 CrbNpcEx + 2 GenericOnly = 63; the 2 since SD-36 Epic F2a).
-        assert_eq!(expected.len(), 63, "non-prestige count moved off 138-75=63");
-
-        let fixture = load_sweep_fixture().expect("shared deterministic fixture must load cleanly");
-        let results = sweep_non_prestige(&fixture, &entries);
-        let actual: BTreeSet<String> = results.iter().map(|r| r.class_id.clone()).collect();
-        assert_eq!(
-            actual, expected,
-            "sweep_non_prestige must cover exactly the registry's non-prestige ids, no more, no fewer"
-        );
-        assert_eq!(results.len(), expected.len(), "an id was swept more than once");
-        assert!(
-            results.iter().all(|r| r.family != ClassFamily::Prestige),
-            "no prestige row may appear in the non-prestige sweep"
-        );
-    }
 
     #[test]
     fn sheet_dump_text_is_deterministic_across_two_runs() {
@@ -3409,37 +3397,6 @@ mod tests {
 
     #[test]
     #[ignore = "slow"]
-    fn every_prestige_class_alone_is_measured_today() {
-        // Negative-control measurement (§2's second census column,
-        // `alone_status`): every prestige class swept ALONE -- reusing
-        // `sweep_class` exactly as F0b's own base-class sweep does -- so
-        // this batch's commit can quote the real, measured
-        // `BASELINE_CENSUS_PRESTIGE_ALONE_BLOCKED` figure rather than assert
-        // one. Not itself the RED-until-F2 test (below): this one only
-        // proves the sweep runs and records what it finds.
-        let entries = census();
-        let prestige = prestige_entries(&entries);
-        let fixture = load_sweep_fixture().expect("shared deterministic fixture must load cleanly");
-        let results: Vec<ClassSweepResult> =
-            prestige.iter().map(|entry| sweep_class(&fixture, entry)).collect();
-        assert_eq!(results.len(), 75, "an id was swept more than once, or one was skipped");
-        let blocked = results.iter().filter(|r| !r.computed()).count();
-        // Recorded, not forced: today's honest baseline is that every
-        // prestige class alone is Blocked (no chassis population accepts a
-        // bare-Prestige-tagged id per §0.5), matching
-        // `BASELINE_CENSUS_PRESTIGE_ALONE_BLOCKED=74`. If a future corpus
-        // or engine change makes one of these Computed alone, this
-        // assertion goes red and the baseline moves with a logged
-        // `scripts/retro.py correction` -- not a silent widening.
-        assert_eq!(
-            blocked, 75,
-            "prestige-alone Blocked count moved off the measured baseline of 75 -- log a correction \
-             before raising BASELINE_CENSUS_PRESTIGE_ALONE_BLOCKED"
-        );
-    }
-
-    #[test]
-    #[ignore = "slow"]
     fn prestige_alone_is_blocked_with_the_game_rule() {
         // §2: "every prestige class alone must be Blocked with the F2
         // game-rule diagnostic (74 of 74)." Pinned RED until Epic F2b named
@@ -3451,6 +3408,8 @@ mod tests {
 
         let entries = census();
         let prestige = prestige_entries(&entries);
+        // Each entry is swept once below, so this pins the swept population too.
+        assert_eq!(prestige.len(), 75, "measured prestige population moved off 75");
         let fixture = load_sweep_fixture().expect("shared deterministic fixture must load cleanly");
         let mut missing: Vec<String> = Vec::new();
         for entry in &prestige {
