@@ -2229,7 +2229,11 @@ mod term_level_refusal_gate {
         // 370 -> 372: haunted_heroes_handbook's two records join degraded, the words print: the Possessed Hand
         // feat (its `BONUS:COMBAT` formula is refused by the parser, malformed) and Rivethun Spirit Channeler ~
         // Wisdom (its `BONUS:STAT` targets `BASESPELLSTAT;Class` and `BASESPELLKNOWNSTAT;Class` have no mapping).
-        assert_eq!(degraded.len(), 372, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 372 -> 380: heroes_of_golarion's eight records join degraded, the words print: the Medusa and Sphinx
+        // bloodlines (naming `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells`, which no `DEFINE` states), Shaman
+        // Spirit ~ Frost (a malformed formula), three movement records reading `MOVEBASE` (Horse and Lion major
+        // aspects, Monkey's Paws), and Recall Ammunition and Sword's Shadow (an unmapped `PREATT` gate).
+        assert_eq!(degraded.len(), 380, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

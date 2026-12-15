@@ -1788,8 +1788,8 @@ mod tests {
         // 23 + melee_tactics_toolbox, a Player Companion book added through the one book table, and
         // technology_guide, a Campaign Setting book added the same way, and monster_hunters_handbook,
         // a Player Companion book, and animal_archive and martial_arts_handbook, two more, and advanced_class_origins
-        // and occult_origins and haunted_heroes_handbook.
-        assert_eq!(BOOK_PRIMARY_FILES.len(), 31);
+        // and occult_origins and haunted_heroes_handbook and heroes_of_golarion.
+        assert_eq!(BOOK_PRIMARY_FILES.len(), 32);
         // `ultimate_psionics` is back in scope this cycle -- the
         // `book_dir_of` 5-segment-path finding that excluded it went stale
         // once `book_dir_of` gained a 4-segment `dreamscarred_press`

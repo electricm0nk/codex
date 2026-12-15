@@ -1662,10 +1662,11 @@ pub const HAND_ROW_COUNT: usize = 1429;
 /// + 66 of martial_arts_handbook's 67 (Merciful Takedown has none): 703 -> 769;
 /// + 14 of advanced_class_origins's 14: 769 -> 783;
 /// + 13 of occult_origins's 13: 783 -> 796;
-/// + 15 of haunted_heroes_handbook's 20: 796 -> 811).
-pub const GAP_ROW_COUNT: usize = 811;
-/// Both together — the joined catalog's prerequisite-bearing record count.
-pub const JOINED_ROW_COUNT: usize = 2240;
+/// + 15 of haunted_heroes_handbook's 20: 796 -> 811;
+/// + 21 of heroes_of_golarion's 21: 811 -> 832).
+pub const GAP_ROW_COUNT: usize = 832;
+/// Both together — the joined catalog's prerequisite-bearing record count (2240 + 21).
+pub const JOINED_ROW_COUNT: usize = 2261;
 
 #[cfg(test)]
 mod tests {

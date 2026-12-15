@@ -776,7 +776,7 @@ mod generic_pool_group_selection_wiring_tests {
         // Every other pool UNCHANGED, re-verified.
         // haunted_heroes_handbook adds one sorcerer bloodline group (Possessed) and one cleric domain
         // group, each with a resolvable member: 48/52 -> 49/53 and 47/72 -> 48/73 (this test's own report).
-        // heroes_of_golarion adds three sorcerer bloodline groups (Phoenix, Unicorn and one more), two
+        // heroes_of_golarion adds three sorcerer bloodline groups (Phoenix and Unicorn among them), two
         // bloodrager bloodline groups (Medusa, Sphinx) and one shaman spirit group, each with a
         // resolvable member: 49/53 -> 52/56, 13/13 -> 15/15, 11/13 -> 12/14 (this test's own report).
         assert!(
