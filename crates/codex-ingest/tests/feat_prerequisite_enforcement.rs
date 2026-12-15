@@ -236,7 +236,8 @@ fn the_pre_kind_census_is_the_real_one() {
         ("!PREALIGN", 6),
         // martial_arts_handbook's 67 feats add PREABILITY +77, PRECLASS +6, PREMULT +22, PREPCLEVEL +1,
         // PREPROFWITHSHIELD +1, PRERACE +3, PRESKILL +8, PRETEXT +35, PRETOTALAB +34 and PREVARGTEQ +49
-        // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT).
+        // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT and
+        // PREPROFWITHSHIELD, declared unmodelled in `pre_tokens.rs`).
         ("!PRERACE", 2),
         ("PREABILITY", 1811),
         ("PREALIGN", 28),
@@ -322,15 +323,15 @@ fn the_pre_kind_census_is_the_real_one() {
     // them modelled (all but PRESPELL's +1 and PRETEXT's +1).
     // 5518 -> 5555 (modelled 4900 -> 4924): animal_archive's feats, +37 clauses, 24 of them modelled
     // (all but PRELEGSGTEQ's +1 and PRETEXT's +12).
-    // 5555 -> 5791 (modelled 4924 -> 5125): martial_arts_handbook's feats, +236 clauses, 201 of them
-    // modelled (all but PRETEXT's +35).
+    // 5555 -> 5791 (modelled 4924 -> 5124): martial_arts_handbook's feats, +236 clauses, 200 of them
+    // modelled (all but PRETEXT's +35 and PREPROFWITHSHIELD's +1).
     assert_eq!(total, 5791);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 5125);
+    assert_eq!(modelled, 5124);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
