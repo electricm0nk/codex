@@ -3,7 +3,7 @@
 - **Card ID:** CODEX-140 (found by E6.2, CODEX-73). Relates to CODEX-73.
 - **Status:** complete.
 - **Base:** `origin/tranche-49` at `16c1a33344`; branch `stc49/CODEX-140`, worktree `.worktrees/stc49-CODEX-140`.
-- **Commits:** `7c85e4694f` (fix, test, row re-pin, inventory), then this receipt's commit; landed on `tranche-49` by fetch, rebase, push.
+- **Commits:** tested as `7c85e4694f`; landed on `tranche-49` by fetch, rebase, push as `a058cdacbe` (fix, test, row re-pin, inventory) and `f59fdfb54e` (this receipt). The rebase went over CODEX-138/139/141 (Rust, other spec rows, the inventory); no conflict, and `node scripts/ui-smoke/render-inventory.mjs` after it leaves the tree clean (289 rows).
 - **Build scope:** the changed test file, the typecheck and the one smoke row, on guest `test-02` at `7c85e4694f`
   (AGENTS.md rule 10: the PR check runs the frontend suite and the Rust suites). No Rust or data file changed.
 - **YouTrack:** `Done`, read back after the change (see the end step). Comments by this card: 5 (start; cause and
