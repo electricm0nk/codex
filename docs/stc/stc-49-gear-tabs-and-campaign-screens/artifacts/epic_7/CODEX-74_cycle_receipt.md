@@ -25,3 +25,8 @@
 - **Found cards:** CODEX-149 (Task, parent CODEX-53, Open, on sprint 233-4, relates to CODEX-74; read back).
 - **Smoke rows this change breaks or needs:** none.
 - **Does not cover:** rows 1-9 and 13 were not re-run and their test names not re-read one by one; only the receipts' status. The pull request check is the re-run.
+
+## Attempts 2 and 3 (2026-12-15)
+- Attempt 2: CODEX-149 Done; CODEX-101 and CODEX-135 retagged `next-package-intake` (todd-review). `project: CODEX tag: STC-49-intake #Unresolved` is empty. Remainder item 3 above is closed.
+- Attempt 3: `subtask of: CODEX-53 State: -Done` still returns CODEX-148 and CODEX-142 (Open) plus CODEX-75 to 79 (open by design). No fix has landed since, so the scan is still SHORT. No tests run, no product change.
+- Remainder: CODEX-148 and CODEX-142 need fix runs; then run E7.1 again and move CODEX-74 to Done.
