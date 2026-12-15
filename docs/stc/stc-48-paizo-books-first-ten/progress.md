@@ -80,6 +80,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E1.2 (CODEX-19) | complete | rebased SHA in `git log --grep 'E1.2: receipt'` | `artifacts/epic_1/E1.2_cycle_receipt.md` (technology_guide: equipment 215 PCGen / 238 held, feat 12/10, spell 16, class 1, class feature 42; same-file `.MOD` prices and `.FORGET` in the gap generator, kind-aware citations; found CODEX-127, CODEX-130, CODEX-136)
 - E1.2 (CODEX-19) | complete (attempt 2: found cards CODEX-127 and 130 tagged `todd-review`, 130 given its decision block, 127/130/136 Submitted -> Open; receipt wording corrected) | see `git log --grep 'E1.2: attempt 2'` on tranche-48 | `artifacts/epic_1/E1.2_cycle_receipt.md`
 - E6-limit (CODEX-137) | complete | see `git log --grep 'E6-limit' origin/tranche-48` | `artifacts/epic_6/E6-limit_cycle_receipt.md` (pack limit 500 MB; sheet form 100 MB, `FormTooLarge`; stays rules 1.1; D-18 marked overturned; `todd-review` on CODEX-137; packs-full PASS 119+64; desktop packs:: 43 passed; checker 1.3-1.5 s / 240 MB on a 58 MB form)
+- E1.3 (CODEX-20) | complete | work `929d197caf`..`b7b57a1551`, receipt `f46ac7fe6d` (see `git log --grep 'E1.3:' origin/tranche-48`) | `artifacts/epic_1/E1.3_cycle_receipt.md` (Monster Hunter's Handbook: 250 corpus records, 261 package rules; kit price parser reads `PRICE` in any case; no found cards)
 
 ## DISCOVERED
 - CODEX-101 (from E0.3): monster, kit and racial-hit-dice classes past the first three (`docs/stc/stc-48-intake.md` item 5); `Feature`, tag `STC-49-intake`, no parent, not on the board.
