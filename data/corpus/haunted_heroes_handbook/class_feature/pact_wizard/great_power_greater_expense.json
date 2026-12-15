@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Pact Wizard ~ Great Power Greater Expense",
+    "name": "Great Power, Greater Expense",
+    "class": "Wizard",
+    "description": "As a pact wizard grows in power, his choice of patron begins to affect his physical body. At 5th level, the pact wizard chooses one oracle curse, using 1/2 his character level as his effective oracle level when determining the effects of this curse. If an oracle curse would add spells to the oracle’s list of spells known, the pact wizard instead add those spells to the wizard’s spell list as well as to his spellbook. &nl; The pact wizard can invoke his patron’s power to roll twice and take the better result when attempting any caster level check, concentration check, initiative check, or saving throw. He can activate this ability as a free action before attempting the check, even if it isn’t his turn. He can use this ability %1 times per day.|3+INT/2|PRECLASS:1,Wizard=10 &nl; When the pact wizard invokes his patron’s power to roll twice on a check, he adds his Intelligence bonus to the result as an insight bonus. When he applies metamagic feats to any spells he learned via his patron or curse, he treats that spell’s final effective level as 1 lower (to a minimum level equal to the spell’s original level).|PRECLASS:1,Wizard=15 &nl; Whenever the pact wizard invokes his patron’s power to roll twice on a check and his result is a natural 20, he automatically succeeds, regardless of whether or not a check of that type would normally allow an automatic success.|PRECLASS:1,Wizard=20",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact Wizard ~ Great Power Greater Expense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wizard Class Feature.PactWizardClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OracleCurseLVL|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "As a pact wizard grows in power, his choice of patron begins to affect his physical body. At 5th level, the pact wizard chooses one oracle curse, using 1/2 his character level as his effective oracle level when determining the effects of this curse. If an oracle curse would add spells to the oracle’s list of spells known, the pact wizard instead add those spells to the wizard’s spell list as well as to his spellbook."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; The pact wizard can invoke his patron’s power to roll twice and take the better result when attempting any caster level check, concentration check, initiative check, or saving throw. He can activate this ability as a free action before attempting the check, even if it isn’t his turn. He can use this ability %1 times per day.|3+INT/2|PRECLASS:1,Wizard=10"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; When the pact wizard invokes his patron’s power to roll twice on a check, he adds his Intelligence bonus to the result as an insight bonus. When he applies metamagic feats to any spells he learned via his patron or curse, he treats that spell’s final effective level as 1 lower (to a minimum level equal to the spell’s original level).|PRECLASS:1,Wizard=15"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; Whenever the pact wizard invokes his patron’s power to roll twice on a check and his result is a natural 20, he automatically succeeds, regardless of whether or not a check of that type would normally allow an automatic success.|PRECLASS:1,Wizard=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OracleCurseLVL|TL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Oracle Curse|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 239,
+    "record_key": "Pact Wizard ~ Great Power Greater Expense"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

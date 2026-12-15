@@ -110,6 +110,7 @@ use codex::rules_core::rules_catalog::monster_hunters_handbook as mhh;
 use codex::rules_core::rules_catalog::animal_archive as anar;
 use codex::rules_core::rules_catalog::advanced_class_origins as aco;
 use codex::rules_core::rules_catalog::occult_origins as oo;
+use codex::rules_core::rules_catalog::haunted_heroes_handbook as hhh;
 use codex::rules_core::rules_catalog::mythic_adventures as ma;
 use codex::rules_core::rules_catalog::ultimate_magic_wordsofpower as umwop;
 use codex::rules_core::rules_catalog::crb::{
@@ -1113,6 +1114,12 @@ pub fn build_corpus_ingest_diagnostic() -> Vec<BookIngestStatus> {
             spell_list_only_counts(oo::spell_list::SPELL_LIST.len()),
             &races,
         ),
+        book_status(
+            "haunted_heroes_handbook",
+            "data/rules_tables/haunted_heroes_handbook",
+            spell_list_only_counts(hhh::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
     ]
 }
 
@@ -1294,7 +1301,8 @@ mod tests {
                 "monster_hunters_handbook",
                 "animal_archive",
                 "advanced_class_origins",
-                "occult_origins"
+                "occult_origins",
+                "haunted_heroes_handbook"
             ]
         );
     }

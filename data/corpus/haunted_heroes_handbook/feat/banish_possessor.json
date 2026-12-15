@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:37Z",
+  "data": {
+    "key": "Banish Possessor",
+    "category": "General",
+    "name": "Banish Possessor",
+    "description": "You are quite skilled at forcing a possessing creature from its host. Whenever you cast a spell or use a spell-like ability or supernatural ability that allows a creature that is being possessed by another creature to attempt a new saving throw to end the spell or effect (such as protection from evil), the possessed creature can roll the new saving throw twice and take the better of the two results as the actual result.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_feats.lst",
+    "sha256": "844d33423c0440c2d3d7f91260d9735f6d2626da4126485a1d36ef79ae1889e8",
+    "line": 3,
+    "record_key": "Banish Possessor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

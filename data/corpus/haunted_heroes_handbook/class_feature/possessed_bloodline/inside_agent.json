@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Possessed Bloodline ~ Inside Agent",
+    "name": "Inside Agent",
+    "class": "Sorcerer",
+    "description": "You can reroll any Perception check you just attempted by allowing your possessing spirit to take further control. You take a –2 penalty on all other skill checks for the following minute as the spirit interferes with your concentration.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Possessed Bloodline ~ Inside Agent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Possessed Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Possessed"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Possessed_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "You can reroll any Perception check you just attempted by allowing your possessing spirit to take further control. You take a –2 penalty on all other skill checks for the following minute as the spirit interferes with your concentration."
+      },
+      {
+        "key": "DESC",
+        "value": "You can reroll any other skill check, but the penalty for using the ability in this way increases to –4 for the following 10 minutes. You must reroll the check before you learn the result of your original check, and cannot use this power while the skill check penalty associated with inside agent is imposed on you.|PREVARGTEQ:Sorcerer_Possessed_BloodlineProgressionLVL,13"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|PossessedBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 192,
+    "record_key": "Possessed Bloodline ~ Inside Agent"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

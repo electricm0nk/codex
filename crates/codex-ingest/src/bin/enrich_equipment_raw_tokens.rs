@@ -571,6 +571,7 @@ fn main() {
         "martial_arts_handbook",
         "advanced_class_origins",
         "occult_origins",
+        "haunted_heroes_handbook",
     ];
 
     let mut total_enriched = 0u32;

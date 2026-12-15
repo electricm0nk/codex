@@ -442,6 +442,15 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
+    BookInput {
+        id: "haunted_heroes_handbook",
+        display_name: "Haunted Heroes Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_spells.lst",
+        table_id: "haunted_heroes_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
 ]);
 
 /// Referenced so `cargo build`/`clippy` see these modules as used -- their
@@ -1232,6 +1241,7 @@ mod tests {
                 "animal_archive",
                 "advanced_class_origins",
                 "occult_origins",
+                "haunted_heroes_handbook",
             ]
         );
     }

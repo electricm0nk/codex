@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Domain Power ~ Drunken Autonomy",
+    "name": "Drunken Autonomy",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Inquisitor",
+      "Paladin"
+    ],
+    "description": "As a swift action, whenever under the effects of mind-affecting magic, possession, or similar external control, you can channel the unrestricted nature of your god. Instead of acting under the compulsion, you instead act as though you had the confused condition for 1 round. Producing the “act normally” result allows you to act free of mental compulsion for that round. You can use this ability %1 times per day.|DrunkenAutonomyTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Drunken Autonomy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClericClassFeatures.SpecialQuality.Supernatural.DomainPower.Chaos Domain"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrunkenAutonomyTimes|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, whenever under the effects of mind-affecting magic, possession, or similar external control, you can channel the unrestricted nature of your god. Instead of acting under the compulsion, you instead act as though you had the confused condition for 1 round. Producing the “act normally” result allows you to act free of mental compulsion for that round. You can use this ability %1 times per day.|DrunkenAutonomyTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrunkenAutonomyTimes|DomainChaosTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1/day)|DrunkenAutonomyTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DrunkenAutonomyTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 28,
+    "record_key": "Domain Power ~ Drunken Autonomy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

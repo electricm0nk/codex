@@ -1003,7 +1003,8 @@ mod tests {
         // + 15 gap rows of martial_arts_handbook (13 items + 2 modifiers): 9,350.
         // + 43 gap rows of advanced_class_origins (37 items + 6 modifiers): 9,393.
         // + 1 gap row of occult_origins (Scarab of the Second Throne): 9,394.
-        assert_eq!(rows.len(), 9_394);
+        // + 13 gap rows of haunted_heroes_handbook: 9,407.
+        assert_eq!(rows.len(), 9_407);
 
         // CRB first, then the documented chain order -- the property the
         // "CRB behaviour unchanged" guarantee rests on.

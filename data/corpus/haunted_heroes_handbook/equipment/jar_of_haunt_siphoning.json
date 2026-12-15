@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 6250.0,
+    "description": "Can be opened once every 1d4 rounds to deal 3d6 damage to all haunts within 30 ft. Neutralized haunts become violet mist, can be made into a siphoned haunt grenade.",
+    "key": "Jar of Haunt Siphoning",
+    "name": "Jar of Haunt Siphoning",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "6250"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "Can be opened once every 1d4 rounds to deal 3d6 damage to all haunts within 30 ft. Neutralized haunts become violet mist, can be made into a siphoned haunt grenade."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-15T17:53:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 3,
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_equip_magic_items.lst",
+    "record_key": "Jar of Haunt Siphoning",
+    "sha256": "1ab8f81e5fcd347e4c8e99174e13074d53fdbba0ea774f500395087a9113e5e2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

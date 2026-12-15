@@ -1,0 +1,181 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Sorcerer Bloodline ~ Possessed",
+    "name": "Possessed Bloodline",
+    "class": "Sorcerer",
+    "description": "Possessed sorcerers channel their magic potential through a unique bond with a possessing spirit rather than through blood alone. These spirits take numerous forms, but such is their tenaciousness that they bond in a way that prevents their banishment from the host. Instead, both possessor and sorcerer work together, their joint nature allowing the sorcerer to unlock many unnatural abilities.|PREVAREQ:Sorcerer_Possessed_Description,0",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sorcerer Bloodline ~ Possessed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.SpecialQuality.ClassSpecialization.Sorcerer Bloodline"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlineLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlineProgressionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlineArcana1|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlineSpells1|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePowers|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower1|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower3|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower9|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower15|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower20|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower1LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower15LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower1Times|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePower1LVL|Sorcerer_Possessed_BloodlineLVL+BloodlinePower1LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePower3LVL|Sorcerer_Possessed_BloodlineLVL+BloodlinePower3LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePower9LVL|Sorcerer_Possessed_BloodlineLVL+BloodlinePower9LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePower15LVL|Sorcerer_Possessed_BloodlineLVL+BloodlinePower15LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePower20LVL|Sorcerer_Possessed_BloodlineLVL+BloodlinePower20LVLBonus"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlineClassSkill1|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_Description|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "Possessed sorcerers channel their magic potential through a unique bond with a possessing spirit rather than through blood alone. These spirits take numerous forms, but such is their tenaciousness that they bond in a way that prevents their banishment from the host. Instead, both possessor and sorcerer work together, their joint nature allowing the sorcerer to unlock many unnatural abilities.|PREVAREQ:Sorcerer_Possessed_Description,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Class Skill|AUTOMATIC|Knowledge (Religion)|PREVARGTEQ:Sorcerer_Possessed_BloodlineClassSkill1,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Possessed Bloodline ~ Bloodline Arcana|PREVARGTEQ:Sorcerer_Possessed_BloodlineArcana1,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Possessed Bloodline ~ Bonus Spells|PREVARGTEQ:Sorcerer_Possessed_BloodlineSpells1,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Possessed Bloodline ~ Bloodline Powers|PREVARGTEQ:Sorcerer_Possessed_BloodlinePowers,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Possessed Bloodline ~ Power LVL 01|PREVARGTEQ:Sorcerer_Possessed_BloodlinePower1,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Possessed Bloodline ~ Power LVL 03|PREVARGTEQ:Sorcerer_Possessed_BloodlinePower3,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Possessed Bloodline ~ Power LVL 09|PREVARGTEQ:Sorcerer_Possessed_BloodlinePower9,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Possessed Bloodline ~ Power LVL 15|PREVARGTEQ:Sorcerer_Possessed_BloodlinePower15,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Possessed Bloodline ~ Power LVL 20|PREVARGTEQ:Sorcerer_Possessed_BloodlinePower20,1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Bloodline|Possessed"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 180,
+    "record_key": "Sorcerer Bloodline ~ Possessed"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Uda Wendo ~ Wendo Tongue",
+    "name": "Wendo Tongue",
+    "class": "Uda Wendo",
+    "description": "An uda wendo can invoke the wendo to commune with nearby spirits for %1 minutes per day. These minutes don’t need to be used consecutively, but they must be spent in 1-minute increments. The uda wendo can use this ability to speak with corpses (as per speak with dead) at 3rd level, with animals and plants (as per speak with animals or speak with plants) at 5th level, and with humanoids (as per tongues) at 7th level.|MediumLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Uda Wendo ~ Wendo Tongue"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Medium Class Feature.UdaWendoClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "An uda wendo can invoke the wendo to commune with nearby spirits for %1 minutes per day. These minutes don’t need to be used consecutively, but they must be spent in 1-minute increments. The uda wendo can use this ability to speak with corpses (as per speak with dead) at 3rd level, with animals and plants (as per speak with animals or speak with plants) at 5th level, and with humanoids (as per tongues) at 7th level.|MediumLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 92,
+    "record_key": "Uda Wendo ~ Wendo Tongue"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

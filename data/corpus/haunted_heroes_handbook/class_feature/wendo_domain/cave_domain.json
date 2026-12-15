@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wendo Domain ~ Cave",
+    "name": "Cave Domain",
+    "class": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wendo Domain ~ Cave"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WendoDomainChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Cave Domain ~ Cavesight"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainCaveLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainCaveDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainCaveTimes|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainCaveLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainCaveDC|10+(DomainCaveLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainCaveTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Medium=1|Detect Aberration|Medium=2|Stone Call|Medium=3|Deeper Darkness|Medium=4|Echolocation|Medium=5|Wall of Stone|Medium=6|Conjure Black Pudding"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 115,
+    "record_key": "Wendo Domain ~ Cave"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

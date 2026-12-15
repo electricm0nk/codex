@@ -1,0 +1,143 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/HAUNTED_HEROES_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "HHH",
+      "key": "False Ectoplasm",
+      "name": "False Ectoplasm",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Haunt Detector",
+      "name": "Haunt Detector",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 4.0,
+      "description": "+2 Perception checks to notice haunts or the presence of creatures with the cold or fire subtypes.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Mindburn Incense",
+      "name": "Mindburn Incense",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Pump Organ",
+      "name": "Pump Organ",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 100.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Quicksilver Barometer",
+      "name": "Quicksilver Barometer",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": 12.0,
+      "description": "+4 on Survival checks to predict the weather or on Perception checks to notice haunts.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Repellent Salts",
+      "name": "Repellent Salts",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Spirit Compass",
+      "name": "Spirit Compass",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": "Use Survival rather than Perception to notice haunts.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Storm Glass",
+      "name": "Storm Glass",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 5.0,
+      "description": "+2 circumstance bonus on Knowledge (planes) checks to identify outsiders within 60 ft.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Jar of Haunt Siphoning",
+      "name": "Jar of Haunt Siphoning",
+      "category": "MagicItems",
+      "cost_gp": 6250.0,
+      "weight_lbs": 1.0,
+      "description": "Can be opened once every 1d4 rounds to deal 3d6 damage to all haunts within 30 ft. Neutralized haunts become violet mist, can be made into a siphoned haunt grenade.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Papyrus of Eternal Rest",
+      "name": "Papyrus of Eternal Rest",
+      "category": "MagicItems",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": "Grants owner a gaze, range 30 feet, when wielded in one hand and clearly presented. Haunts and incorporeal undead must succeed at a DC 12 Will save or take 1d6 points of damage and become sickened for 1 round. A successful save prevents the sickened condition, reduces the damage by half. Haunts can’t avoid looking at a papyrus of eternal rest, but incorporeal undead can as normal.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Psychic Aurascope",
+      "name": "Psychic Aurascope",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Shawl of the Lingering",
+      "name": "Shawl of the Lingering",
+      "category": "MagicItems",
+      "cost_gp": 3200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HHH",
+      "key": "Siphoned Haunt Grenade",
+      "name": "Siphoned Haunt Grenade",
+      "category": "MagicItems",
+      "cost_gp": null,
+      "weight_lbs": 1.0,
+      "description": "Every creature within 5 feet of the point where the flask hits takes 1 point of negative energy damage from the splash. On the round following a direct hit, the target takes an additional 1d6 points of damage.",
+      "name_pi_citation": null
+    }
+  ]
+}

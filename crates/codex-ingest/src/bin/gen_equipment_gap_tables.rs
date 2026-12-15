@@ -218,6 +218,8 @@ const EQUIPMENT_BOOK_MAH: &str = "MAH";
 const EQUIPMENT_BOOK_ACO: &str = "ACO";
 // Occult Origins, a Player Companion book added the same way.
 const EQUIPMENT_BOOK_OO: &str = "OO";
+// Haunted Heroes Handbook, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_HHH: &str = "HHH";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -843,6 +845,14 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "occult_origins",
         files: &[
             "pathfinder/paizo/player_companion/occult_origins/oo_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_HHH,
+        slug: "haunted_heroes_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_equip_general.lst",
+            "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_equip_magic_items.lst",
         ],
     },
 ];

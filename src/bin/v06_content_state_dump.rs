@@ -887,6 +887,7 @@ fn main() {
             RuleSetId::MartialArtsHandbook => "martial_arts_handbook",
             RuleSetId::AdvancedClassOrigins => "advanced_class_origins",
             RuleSetId::OccultOrigins => "occult_origins",
+            RuleSetId::HauntedHeroesHandbook => "haunted_heroes_handbook",
         };
         let records = table.entries.len();
         let wired_here = table

@@ -1,0 +1,43 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 50.0,
+    "description": null,
+    "key": "Mindburn Incense",
+    "name": "Mindburn Incense",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T17:53:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 5,
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_equip_general.lst",
+    "record_key": "Mindburn Incense",
+    "sha256": "fe7a1c6cac4e31d092204d4d34067220d39eca789f710d4e002165800c49ee40"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

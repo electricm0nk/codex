@@ -206,8 +206,8 @@ mod tests {
         // + 13 gap rows of animal_archive: 2324 -> 2337.
         // + 67 gap rows of martial_arts_handbook: 2337 -> 2404.
         // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
-        // + 13 gap rows of occult_origins: 2418 -> 2431.
-        assert_eq!(checked, 2431, "the whole ingested feat catalog must be checked");
+        // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451.
+        assert_eq!(checked, 2451, "the whole ingested feat catalog must be checked");
     }
 
     /// A longer feat whose name merely begins with a grounded key must not

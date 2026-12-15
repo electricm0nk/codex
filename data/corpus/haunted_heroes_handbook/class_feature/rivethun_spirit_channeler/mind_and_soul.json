@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Rivethun Spirit Channeler ~ Mind and Soul",
+    "name": "Mind and Soul",
+    "class": "Rivethun Spirit Channeler",
+    "description": "A rivethun spirit channeler chooses whether she uses her Wisdom or Charisma score to determine the effects of her medium class abilities (including this archetype’s abilities). This includes (but is not limited to) the minimum ability score needed to learn or cast a medium spell, the save DC of her medium spells, the number of bonus spells (if any) she receives for having a high ability score, the number of times per day she can use her medium abilities, and the effects of her spirit’s abilities. This choice is made at 1st level, and once made, it can’t be changed. A rivethun spirit channeler knows one fewer spell of each spell level that she can cast than is indicated on Table 1–3: Medium Spells Known (Pathfinder RPG Occult Adventures 33). This alters the medium’s spellcasting.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rivethun Spirit Channeler ~ Mind and Soul"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Medium Class Feature.RivethunSpiritChannelerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "A rivethun spirit channeler chooses whether she uses her Wisdom or Charisma score to determine the effects of her medium class abilities (including this archetype’s abilities). This includes (but is not limited to) the minimum ability score needed to learn or cast a medium spell, the save DC of her medium spells, the number of bonus spells (if any) she receives for having a high ability score, the number of times per day she can use her medium abilities, and the effects of her spirit’s abilities. This choice is made at 1st level, and once made, it can’t be changed. A rivethun spirit channeler knows one fewer spell of each spell level that she can cast than is indicated on Table 1–3: Medium Spells Known (Pathfinder RPG Occult Adventures 33). This alters the medium’s spellcasting."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Rivethun Spirit Channeler Ability Choice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Medium;LEVEL=0|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Medium;LEVEL=1|-1|PREVARGTEQ:classlevel(\"Medium\"),4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Medium;LEVEL=2|-1|PREVARGTEQ:classlevel(\"Medium\"),7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Medium;LEVEL=3|-1|PREVARGTEQ:classlevel(\"Medium\"),10"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLKNOWN|CLASS=Medium;LEVEL=4|-1|PREVARGTEQ:classlevel(\"Medium\"),13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 80,
+    "record_key": "Rivethun Spirit Channeler ~ Mind and Soul"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

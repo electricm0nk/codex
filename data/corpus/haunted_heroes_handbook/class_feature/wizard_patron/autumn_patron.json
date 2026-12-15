@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wizard Patron ~ Autumn",
+    "name": "Autumn Patron",
+    "class": "Wizard Patron",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Patron ~ Autumn"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PactWizardPatron.SpecialQuality"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=1|Ray of Enfeeblement|PREVARGTEQ:WizardLVL,2"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=2|Create Pit|PREVARGTEQ:WizardLVL,4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=3|Gentle Repose|PREVARGTEQ:WizardLVL,6"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=4|Vitriolic Mist|PREVARGTEQ:WizardLVL,8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=5|Major Creation|PREVARGTEQ:WizardLVL,10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=6|Acid Fog|PREVARGTEQ:WizardLVL,12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=7|Caustic Eruption|PREVARGTEQ:WizardLVL,14"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=8|Horrid Wilting|PREVARGTEQ:WizardLVL,16"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=9|Wail of the Banshee|PREVARGTEQ:WizardLVL,18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/support/hhh_abilities_class_uw.lst",
+    "sha256": "f438dc7e8c85a8eff60f0ca2796cfb0df096dfa43c3a7a13e65a8fe122a7668a",
+    "line": 4,
+    "record_key": "Wizard Patron ~ Autumn"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

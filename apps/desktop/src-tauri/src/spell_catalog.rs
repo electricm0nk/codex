@@ -75,7 +75,7 @@ use codex::rules_core::derived_evaluator_fixture_check::{
     spell_book_corpus_dir_for_short_code, CasterLevelLinearFormula, SpellRangeFormula,
 };
 use codex::rules_core::rules_catalog::{
-    acg, advanced_class_origins, occult_origins, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
+    acg, advanced_class_origins, occult_origins, haunted_heroes_handbook, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
     book_of_the_damned_volume_1, book_of_the_damned_volume_2, crb, horror_adventures,
     inner_sea_faiths, inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races,
     inner_sea_temples, inner_sea_world_guide, melee_tactics_toolbox, monster_codex, mythic_adventures,
@@ -120,6 +120,8 @@ const BOOK_ANAR: &str = "ANAR";
 const BOOK_ACO: &str = "ACO";
 /// Occult Origins, a Player Companion book added through the one book table.
 const BOOK_OO: &str = "OO";
+/// Haunted Heroes Handbook, a Player Companion book added through the one book table.
+const BOOK_HHH: &str = "HHH";
 /// SD-32 Gate 0 book-onboarding precondition (`gate-0-book-onboarding-
 /// precondition`, AT-32-G0-003): Inner Sea Magic, the fourteenth book --
 /// this book's first record family of any kind.
@@ -324,6 +326,7 @@ fn corpus_book_dir(short_code: &str) -> &'static str {
         "ANAR" => "animal_archive",
         "ACO" => "advanced_class_origins",
         "OO" => "occult_origins",
+        "HHH" => "haunted_heroes_handbook",
         "ISF" => "inner_sea_faiths",
         "ISM" => "inner_sea_magic",
         "ISTEM" => "inner_sea_temples",
@@ -661,6 +664,21 @@ fn map_aco_entry(entry: &advanced_class_origins::spell_list::SpellListEntry) -> 
         duration: duration_for(BOOK_ACO, entry.key),
         range: range_for(BOOK_ACO, entry.key),
         components: components_for(BOOK_ACO, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// haunted_heroes_handbook's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_hhh_entry(entry: &haunted_heroes_handbook::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_HHH.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_HHH, entry.key),
+        duration: duration_for(BOOK_HHH, entry.key),
+        range: range_for(BOOK_HHH, entry.key),
+        components: components_for(BOOK_HHH, entry.key),
         domains: Vec::new(),
     }
 }
@@ -1104,7 +1122,7 @@ mod tests {
         // line in their converted rule.
         // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key); one of them (the MTT masterpiece) states no `Components`.
         // + technology_guide's 16 spells and monster_hunters_handbook's 9, each stating components.
-        assert_eq!((entries.len(), without), (2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17, 36 + 13 + 1)); // + animal_archive's 4 keys no earlier book serves; + advanced_class_origins's 10, each stating components; + occult_origins's 17, each stating components
+        assert_eq!((entries.len(), without), (2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9, 36 + 13 + 1)); // + animal_archive's 4 keys no earlier book serves; + advanced_class_origins's 10, each stating components; + occult_origins's 17, each stating components; + haunted_heroes_handbook's 9, each stating components
     }
 
     #[test]
@@ -1267,6 +1285,7 @@ mod tests {
             .chain(animal_archive::spell_list::SPELL_LIST.iter().map(map_anar_entry))
             .chain(advanced_class_origins::spell_list::SPELL_LIST.iter().map(map_aco_entry))
             .chain(occult_origins::spell_list::SPELL_LIST.iter().map(map_oo_entry))
+            .chain(haunted_heroes_handbook::spell_list::SPELL_LIST.iter().map(map_hhh_entry))
             // `inner_sea_races`'s own table restates "Elemental Mastery" 5
             // times and `bestiary_4`'s own table restates two keys twice
             // each (confirmed real: `grep -oP 'key: "\K[^"]+'` on each
@@ -1344,7 +1363,9 @@ mod tests {
         // + advanced_class_origins's 10 (no key an earlier book serves).
         // + occult_origins's 17 (18 rows; Ancestral Memory, which its table copies from Inner Sea World Guide, is served
         // once, under the earlier book).
-        assert_eq!(response.entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17);
+        // + haunted_heroes_handbook's 9 (no key an earlier book serves).
+        assert_eq!(response.entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9);
+        assert_eq!(book_entries(BOOK_HHH).len(), 9);
         assert_eq!(book_entries(BOOK_AA2).len(), 6);
         assert_eq!(book_entries(BOOK_MTT).len(), 10);
         assert_eq!(book_entries(BOOK_TG).len(), 16);
@@ -1413,7 +1434,7 @@ mod tests {
                     BOOK_ISG, BOOK_UW, BOOK_AG, BOOK_ISF, BOOK_ISM, BOOK_ISTEM, BOOK_HA, BOOK_B1,
                     BOOK_B4, BOOK_BOTD1, BOOK_BOTD2, BOOK_ISI, BOOK_ISR, BOOK_ISWG, BOOK_MC,
                     BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP, BOOK_AA2, BOOK_MTT, BOOK_TG,
-                    BOOK_MHH, BOOK_ANAR, BOOK_ACO, BOOK_OO,
+                    BOOK_MHH, BOOK_ANAR, BOOK_ACO, BOOK_OO, BOOK_HHH,
                 ]
                 .contains(&entry.book.as_str())
             );
@@ -1453,7 +1474,7 @@ mod tests {
         let described = entries.iter().filter(|e| e.description.as_deref().is_some_and(|d| !d.is_empty())).count();
         println!("spell catalog rows served={} with a description={}", entries.len(), described);
         // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key).
-        assert_eq!(entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
+        assert_eq!(entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
         assert!(
             described >= 2410,
             "the converted package served {described} of {} descriptions; the floor \

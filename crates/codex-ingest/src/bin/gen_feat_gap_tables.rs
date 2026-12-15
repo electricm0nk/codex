@@ -339,6 +339,12 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "occult_origins",
         files: &["pathfinder/paizo/player_companion/occult_origins/oo_feats.lst"],
     },
+    // Haunted Heroes Handbook, added the same way.
+    BookInput {
+        rule_set: RuleSetId::HauntedHeroesHandbook,
+        slug: "haunted_heroes_handbook",
+        files: &["pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

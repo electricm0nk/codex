@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:42Z",
+  "data": {
+    "key": "Frigid Souls",
+    "school": "Necromancy",
+    "level": 3,
+    "description": "[redacted PI]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_spells.lst",
+    "sha256": "97da1ab4c1cefe11712c149758c538d8d95e0702835b0176e68bd3ce53d23e9b",
+    "line": 5,
+    "record_key": "Frigid Souls"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

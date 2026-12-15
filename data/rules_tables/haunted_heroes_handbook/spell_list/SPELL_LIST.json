@@ -1,0 +1,89 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "haunted_heroes_handbook/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "haunted_heroes_handbook",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 2,
+        "field": "description"
+      },
+      {
+        "row": 3,
+        "field": "description"
+      },
+      {
+        "row": 8,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "Codex-Named Unit (spell_haunted_heroes_handbook_hhh_spells_lst_3)",
+      "name_pi_line": 3,
+      "school": "Necromancy",
+      "level": 5,
+      "description": "You call upon the restless souls of those who died at sea. This spell can be cast only on an area of deep water. When a creature enters the area, the haunt manifests, automatically grabbing the creature and dragging it under the water on initiative count 10. Each round, the haunt deals 1d6 points of nonlethal damage as it drags its victim down 10 feet; a successful DC 15 Swim check reduces the descent to 5 feet and negates the nonlethal damage. Each round in the haunt’s clutches reduces the duration the victim can hold her breath by 2 rounds (Pathfinder RPG Core Rulebook 445). A victim can make a single move or standard action each round while in the haunt’s grasp if she succeeds at a Will save; on a failed save, she can only struggle helplessly against the haunt. A victim cannot use her actions to swim toward the surface while the haunt is active. If the haunt reaches the bottom of its body of water, it pounds its victim against the bottom, dealing 2d6 points of nonlethal damage per round to the victim and reducing the duration the victim can hold her breath by an additional round. This continues until either the haunt is neutralized (in which case the victim must still swim to the surface) or the victim drowns. &nl; The haunt can grab and attempt to drown multiple creatures in its area on its initiative count. The magic holding the haunt together is unstable and deteriorates while the haunt is active. Each round at the end of its turn, the haunt automatically loses 1d6 hit points per creature it is currently affecting. Furthermore, the spell’s haunt-like manifestation is active throughout the spell’s duration, rendering it vulnerable to effects that damage haunts. When the haunt reaches 0 hit points, the spell ends. [Material Components] a vial of sea water &nl; HAUNT STATISTICS - Notice Perception DC 30 (to detect the smell of brine); (5*CASTERLEVEL) hp; Trigger proximity; Reset none"
+    },
+    {
+      "key": "Crafter's Nightmare",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 1,
+      "description": "You concentrate feelings of competitiveness, envy, and ill will into a poltergeist-like haunt that wreaks havoc on its victim’s long-term endeavors. Every time a creature in the affected area attempts a Craft or Profession check to generate income, create an item, or earn capital (Pathfinder RPG Ultimate Campaign 85), any skill check required for crafting or repairing a magic item, or any skill check required for an occult ritual (Pathfinder RPG Occult Adventures 208), the haunt imposes a –5 penalty on the check. If the creature fails its check by 5 or more, the haunt’s mischief deals 1d6 points of damage to the creature in addition to any other negative effects from such a failure. If the creature attempts to cast a spell with a casting time of 1 minute or longer, the haunt becomes similarly disruptive, requiring the caster to succeed at a concentration check (DC = 15 + spell level) or lose the spell and take 1d6 points of damage from the mischief. Each time the haunt is disruptive, the spell’s haunt-like manifestation occurs during that round. [Material Components] a broken tool &nl; HAUNT STATISTICS - Notice Perception DC 20 (to hear faint, sinister laughter); (2*CASTERLEVEL) hp; Trigger skill check or spell (see text); Reset none"
+    },
+    {
+      "key": "Frigid Souls",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 3,
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Grim Stalker",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 6,
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Horrifying Visage",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 3,
+      "description": "You channel residual feelings of terror into the minds of creatures within the area, causing those fears to manifest when confronted with a specific object. All creatures in the area must succeed at a Will save or acquire a phobia (Pathfinder RPG GameMastery Guide 250) for the spell’s duration. You choose one kind of creature, object, or image within the area of the spell when it is cast that triggers the phobia. The kind of creature, object, or image that triggers the phobia must be named specifically. A creature type or subtype is not specific enough. The phobia can be cured using traditional methods of treating insanity, and spells or effects that prevent possession or mind control suppress the phobia for their duration. Each time the phobia is triggered in an affected creature, the spell’s haunt-like manifestation occurs during that round. [Material Components] a live spider  &nl; HAUNT STATISTICS - Notice Perception DC 25 (to hear a distant cry of fright, or see a horrified ghostly face appear over a victim’s face); (2*CASTERLEVEL) hp; Trigger proximity; Reset none"
+    },
+    {
+      "key": "Mischievous Shadow",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 3,
+      "description": "You direct spirits into the shadows of creatures. The shadows of creatures that fail their Will saving throws appear slightly different for the duration of the spell, bearing small horns, unusually long and slender arms, or other small discrepancies. This spell does not work on creatures that do not cast shadows or reflections. At will as an immediate action (but no more often than once every 10 minutes), a mischievous shadow can interfere with its host’s actions or the actions of adjacent creatures by interacting with their shadows in ways that affect their physical counterparts, such as grabbing the shadow of a crossbow to redirect the physical weapon’s aim. Each disruption either imposes a –8 penalty on a single attack roll, combat maneuver check, or Strength- or Dexterity-based skill check, or requires a spellcaster to succeed at a concentration check (DC = 15 + spell level) or lose a spell being cast. If you are within range of the spell effect, you can decide how these shadows interfere; otherwise, their actions are timed and decided by the GM as needed, typically manifesting during important or crucial roles. Each time a mischievous shadow makes such a disruption, the spell’s haunt-like manifestation occurs during that round. [Material Components] a black candle &nl; HAUNT STATISTICS - Notice Perception DC 25 (to see a target’s shadow act incongruously with its physical motions); (2*CASTERLEVEL) hp/level; Trigger proximity; Reset none"
+    },
+    {
+      "key": "Skin Tag",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 1,
+      "description": "You mix a malign spirit into a piece of food, a drink, or some other item to be consumed (including alchemical items, potions, elixirs, or similar items). The skin tag spell discharges when the item is consumed, affecting the creature that used the item unless it succeeds at a Fortitude save. The spirit embeds itself somewhere in the affected creature’s skin, forming a painless set of wrinkles and tags of skin that looks vaguely like a face when the haunt activates. You are considered to have a body part from the affected creature for the purpose of scrying and similar divination spells. Once per day as a standard action, you can remotely cause the spirit to make the affected creature’s skin crawl, causing the creature to become sickened for min(6,1+CASTERLEVEL/2)d4 rounds unless it succeeds at a Fortitude save. Alternatively, once per day you can remotely use a hex, a mind-affecting spell, or a necromancy spell that causes disease or possession on the affected creature. Each time you use the remote sickening or spell or hex effect, the spell’s haunt-like manifestation occurs during that round. [Material Components] beverage or food item, plus special reagents worth 25 gp &nl; HAUNT STATISTICS - Notice Perception DC 20 (to taste a hint of rot) or DC 25 (if the affected creature is wearing armor or heavy clothing); 5 hp; Trigger conditional (using the item or the spell’s remote effect); Reset none"
+    },
+    {
+      "key": "Unsettling Presence",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 1,
+      "description": "Those in this spell’s area who fail their Will saving throws harbor a faint sense of paranoia and evoke the same feeling in others for the duration of the spell. Domesticated animals (not including familiars and animal companions) don’t willingly approach affected creatures unless the animal’s master succeeds at a DC 25 Handle Animal, Ride, or wild empathy check. Affected creatures take a –4 penalty on Handle Animal, Ride, and wild empathy checks against familiars, animal companions, animal cohorts, and other permanent companions provided by class abilities for the spell’s duration. Anyone an affected creature interacts with must succeed at a Will save or have its initial attitude automatically worsened by one step for the spell’s duration. Every time an affected creature attempts a Sense Motive check to get a hunch or detect a Bluff from another creature (or vice versa), it must succeed at a Will save or automatically assume the other party is lying or otherwise harbors ill will against it. Each time this spell causes an affected creature (or someone interacting with the affected creature) to attempt a Will saving throw, the spell’s hauntlike manifestation occurs. &nl; HAUNT STATISTICS - Notice Perception DC 20 (to feel a sudden sense of dread, or to hear victims’ names whispered behind their backs); (2*CASTERLEVEL) hp; Trigger proximity; Reset none"
+    },
+    {
+      "key": "Codex-Named Unit (spell_haunted_heroes_handbook_hhh_spells_lst_11)",
+      "name_pi_line": 11,
+      "school": "Necromancy",
+      "level": 2,
+      "description": "[redacted PI]"
+    }
+  ]
+}

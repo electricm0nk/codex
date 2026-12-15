@@ -1,0 +1,25 @@
+{
+  "book": "haunted_heroes_handbook",
+  "classified_at": "2026-12-15T17:57:55Z",
+  "license_declaration": {
+    "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _haunted_heroes_handbook.pcc carries ISOGL:YES, a live COPYRIGHT block and a real OGL.txt",
+    "product_identity_note": "Named deities, NPCs and unique places are Product Identity; item, feat, spell and class-feature rules text is Open Game Content.",
+    "product_identity_source": "the book's OGL Section 15 Product Identity section (_haunted_heroes_handbook.pcc COPYRIGHT block)"
+  },
+  "operator_sign_off": {
+    "note": "Set true only after an operator has reviewed this book's classification pass, per docs/governance/ogl-pi-blacklist.md's DRAFT header.",
+    "signed_off": false,
+    "signed_off_at": null
+  },
+  "records_processed": 240,
+  "records_redacted": 19,
+  "redaction_policy": {
+    "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
+    "blacklist_version_reviewed": "2026-07-27",
+    "marker": "[redacted PI]",
+    "pi_field_recorded": true,
+    "schema_preserving": true
+  },
+  "redistribution_posture": "ogl-notice-attached",
+  "screening_method_note": "records_processed 240 = find data/corpus/haunted_heroes_handbook -mindepth 2 -name '*.json' ! -name LICENSE.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l (per kind: class_feature: 198, equipment: 13, feat: 20, spell: 9); records_redacted 19 = the records among them whose pi_marker or pi_field is set or whose license is not OGL (4 spells: 2 renamed under a Codex-generated neutral identity (ingest_spells: 2 renamed), 2 descriptions redacted by the term screen; 15 class features: 10 renamed under a Codex-generated neutral identity (gen_cache_class_feature: 10 renamed), 5 descriptions redacted by the term screen). One feat, Rahadoumi Exorcist, declares NAMEISPI:YES and is not written (gen_feat_gap_tables drops a product-identity-named feat). Every record was written by a generator that screens each field against docs/governance/ogl-pi-blacklist.md's term list and the row's own NAMEISPI:/DESCISPI: declaration (gen_cache_equipment_gap, gen_cache_feat_gap, gen_cache_spell_lane_dump, gen_cache_class_feature). This is NOT an exhaustive human legal review; it is a bounded term scan plus the corpus's own declared-PI tokens. The book's .pcc COPYRIGHT block carries one third-party line (another publisher's monster-book entry for the shadow demon); no record of this book is that creature: the feat Haunt Scavenger (hhh_feats.lst:11) and the archetype Spiritslayer (hhh_abilities_class.lst:142) name it in passing in the book's own text, as held records of other books already do, so no record is left out for a third-party copyright."
+}

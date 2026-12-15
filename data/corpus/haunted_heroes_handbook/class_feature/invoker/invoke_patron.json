@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Invoker ~ Invoke Patron",
+    "name": "Invoke Patron",
+    "class": "Witch",
+    "description": "An invoker can invite spirits associated with her patron’s themes into her body and mind as a swift action. This functions like a hunter’s animal focus (Advanced Class Guide p27), except she emulates facets of her patron, chosen from the list below. The invoker can use this ability for %1 minutes per day; this duration need not be consecutive, but it must be spent in 1-minute increments.|InvokerPatronMinutes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Invoker ~ Invoke Patron"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Feature.InvokerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InvokerPatronMinutes|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "An invoker can invite spirits associated with her patron’s themes into her body and mind as a swift action. This functions like a hunter’s animal focus (Advanced Class Guide p27), except she emulates facets of her patron, chosen from the list below. The invoker can use this ability for %1 minutes per day; this duration need not be consecutive, but it must be spent in 1-minute increments.|InvokerPatronMinutes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvokerPatronMinutes|WitchLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Invoker Patron Ability|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 217,
+    "record_key": "Invoker ~ Invoke Patron"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

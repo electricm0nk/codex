@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Possessed Bloodline ~ One Body Two Minds",
+    "name": "One Body, Two Minds",
+    "class": "Sorcerer",
+    "description": "Once per day, you can improve the effectiveness of a single spell by having your possessing spirit channel that spell. The spell acts as though it were affected by both the Silent Spell and Still Spell metamagic feats. If the spell chosen is a mind-affecting spell, it also benefits from the Extend Spell metamagic feat. This ability does not use up a spell slot higher than the level of the base spell, nor does it increase the level of the base spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Possessed Bloodline ~ One Body Two Minds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Possessed Bloodline ~ Power LVL 15.Sorcerer Bloodline Power.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Possessed"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Possessed_BloodlineProgressionLVL,15"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower15LVL|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can improve the effectiveness of a single spell by having your possessing spirit channel that spell. The spell acts as though it were affected by both the Silent Spell and Still Spell metamagic feats. If the spell chosen is a mind-affecting spell, it also benefits from the Extend Spell metamagic feat. This ability does not use up a spell slot higher than the level of the base spell, nor does it increase the level of the base spell."
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|PossessedBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 193,
+    "record_key": "Possessed Bloodline ~ One Body Two Minds"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

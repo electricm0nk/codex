@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 796 row(s) across 27 book(s).
+         /// 811 row(s) across 28 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -839,4 +839,20 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::OccultOrigins, 10, "Trepanation", &["PRESKILL:2,Heal=5,Knowledge (arcana)=2"]),
     (RuleSetId::OccultOrigins, 11, "Truth in Wine", &["PRESKILL:1,Appraise=3"]),
     (RuleSetId::OccultOrigins, 12, "Deific Obedience", &["PREDEITY:1,Y", "PRESKILL:1,Knowledge (religion)=3", "PRETEXT:Prerequisites: Knowledge (religion) 3 ranks, must worship a deity."]),
+    // haunted_heroes_handbook — 15 of 20 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::HauntedHeroesHandbook, 1, "Channel Spirit", &["PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Medium ~ Spirit],[PREABILITY:1,CATEGORY=FEAT,Spirit Ridden]"]),
+    (RuleSetId::HauntedHeroesHandbook, 2, "Death's Host", &["PREABILITY:1,CATEGORY=FEAT,Spell Focus (necromancy)"]),
+    (RuleSetId::HauntedHeroesHandbook, 3, "Ghostslayer", &["PRESKILL:1,Knowledge (religion)=1", "PRETOTALAB:1"]),
+    (RuleSetId::HauntedHeroesHandbook, 4, "Hand's Autonomy", &["PREABILITY:1,CATEGORY=FEAT,Possessed Hand"]),
+    (RuleSetId::HauntedHeroesHandbook, 5, "Hand's Detachment", &["PREABILITY:2,CATEGORY=FEAT,Hand's Autonomy,Possessed Hand"]),
+    (RuleSetId::HauntedHeroesHandbook, 6, "Hand's Knowledge", &["PREABILITY:1,CATEGORY=FEAT,Possessed Hand"]),
+    (RuleSetId::HauntedHeroesHandbook, 7, "Hand's Sight", &["PREABILITY:1,CATEGORY=FEAT,Possessed Hand"]),
+    (RuleSetId::HauntedHeroesHandbook, 8, "Haunt Scavenger", &["PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,TYPE.ItemCreation],[PRESKILL:1,Craft (alchemy)=3]"]),
+    (RuleSetId::HauntedHeroesHandbook, 9, "Phantom Ally", &["PREABILITY:1,CATEGORY=Special Ability,Spiritualist ~ Phantom"]),
+    (RuleSetId::HauntedHeroesHandbook, 12, "Soulblade", &["PRESKILL:2,Knowledge (religion)=1,Perception=1"]),
+    (RuleSetId::HauntedHeroesHandbook, 13, "Soulwrecking Strike", &["PREABILITY:1,CATEGORY=FEAT,Vital Strike", "PRETOTALAB:6"]),
+    (RuleSetId::HauntedHeroesHandbook, 14, "Spirit Ally", &["PRECLASS:1,SPELLCASTER=8"]),
+    (RuleSetId::HauntedHeroesHandbook, 15, "Spirit Oni Master", &["PRESKILL:1,Knowledge (planes)=4", "PREALIGN:LN,LE,NE"]),
+    (RuleSetId::HauntedHeroesHandbook, 18, "Studied Expertise", &["PREABILITY:1,CATEGORY=Special Ability,Investigator ~ Inspirational Expertise"]),
+    (RuleSetId::HauntedHeroesHandbook, 19, "Subconscious Usurpation", &["PRECHECKBASE:1,Will=2"]),
 ];
