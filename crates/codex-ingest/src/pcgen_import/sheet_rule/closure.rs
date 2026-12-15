@@ -989,9 +989,15 @@ impl PinnedTree {
         // dropped the class's continuation rows, level lines and `.MOD` rows -- its prerequisites,
         // class skills and `ABILITY:` grants (SD-36 F1c-3; 21 of 189 class records, e.g. Golden
         // Legionnaire's `ABILITY:Internal|AUTOMATIC|Weapon Prof ~ ...`, `ag_classes.lst:140`).
-        let key_u = if family == FileFamily::Class
-            && base_row_text.trim_start().to_ascii_uppercase().starts_with("CLASS:")
-            && !base_identity.key.is_empty()
+        // Any other family keyed on that placeholder is found the same way: another book's
+        // `.MOD` row names the real record (`Gozreh's Trident.MOD`, `aco_spells_isg.lst:19`).
+        let own_name_key = !base_identity.key.is_empty()
+            && matches!(base_identity.shape, RowShape::Plain | RowShape::Copy(_))
+            && super::is_codex_placeholder_key(key);
+        let key_u = if own_name_key
+            || (family == FileFamily::Class
+                && base_row_text.trim_start().to_ascii_uppercase().starts_with("CLASS:")
+                && !base_identity.key.is_empty())
         {
             base_identity.key.clone()
         } else {
