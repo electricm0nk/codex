@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Advanced Weapon Training ~ Knockout Training ~ Heavy Blades",
+    "name": "Knockout Training (Blades/Heavy)",
+    "class": "Advanced Weapon Training",
+    "description": "The fighter takes no penalties on attack rolls when attempting to deal nonlethal damage with a weapon from the heavy blades fighter weapon group that normally deals lethal damage. In addition, whenever the fighter deals nonlethal damage with a weapon from the heavy blades fighter weapon group, he doubles his weapon training bonus on the damage roll. This doesn't stack with other advanced weapon training options that allow the fighter to double his weapon training bonus on damage rolls, such as trained grace or trained throw.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Advanced Weapon Training ~ Knockout Training ~ Heavy Blades"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Advanced Weapon Training.SpecialQuality.Extraordinary.WeaponTraining2.WeaponTraining3.WeaponTraining4"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.WeaponTrainingBladesHeavy"
+      },
+      {
+        "key": "DESC",
+        "value": "The fighter takes no penalties on attack rolls when attempting to deal nonlethal damage with a weapon from the heavy blades fighter weapon group that normally deals lethal damage. In addition, whenever the fighter deals nonlethal damage with a weapon from the heavy blades fighter weapon group, he doubles his weapon training bonus on the damage roll. This doesn't stack with other advanced weapon training options that allow the fighter to double his weapon training bonus on damage rolls, such as trained grace or trained throw."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 170,
+    "record_key": "Advanced Weapon Training ~ Knockout Training ~ Heavy Blades"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

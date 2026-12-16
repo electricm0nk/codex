@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Knotted Nets",
+    "category": "Combat",
+    "name": "Knotted Nets",
+    "description": "You are capable of entangling far greater prey with the help of your allies. If you ready an attack with a net to entangle a creature when an ally of your size who also has this feat attempts to entangle that creature with a net, the two of you can entangle the creature as if you were one size category larger. The entangled creature can attempt to escape both nets as though they were a single net, using the lower of the nets' hit points, hardness (if any), and DCs to break or escape. Only you or your ally can attempt to control the entangled creature's movement with an opposed Strength check, but your ally grants you a +1 bonus on the check. If you work with three other allies of the same size who have this feat, you can entangle a creature as if you were two size categories larger. If you work with seven other allies in this way, you can instead entangle a creature as if you were three size categories larger.",
+    "prerequisites": [
+      "PRETEXT:Exotic Weapon Proficiency (net), base attack bonus +1.",
+      "PRETOTALAB:1",
+      "PREWEAPONPROF:1,Net"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 19,
+    "record_key": "Knotted Nets"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

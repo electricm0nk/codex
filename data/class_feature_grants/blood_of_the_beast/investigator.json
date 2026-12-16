@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Scavenger ~ Construct Mastery",
+    "class": "Investigator",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 630
+    }
+  },
+  {
+    "key": "Scavenger ~ Gadgetry",
+    "class": "Investigator",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 630
+    }
+  },
+  {
+    "key": "Scavenger ~ Jury-Rig",
+    "class": "Investigator",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 630
+    }
+  },
+  {
+    "key": "Scavenger ~ Mechanical Inspiration",
+    "class": "Investigator",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 630
+    }
+  }
+]

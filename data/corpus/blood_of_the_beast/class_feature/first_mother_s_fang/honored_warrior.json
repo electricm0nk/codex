@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "First Mother's Fang ~ Honored Warrior",
+    "name": "Honored Warrior",
+    "class": "Cavalier",
+    "description": "A first mother's fang is expected to act as a military leader in wartime and a governor in peace time, and as a result, he must be versed both in the martial and political arts. He gains Combat Expertise as a bonus feat, and if his Intelligence score is less than 13, it counts as 13 for the sole purpose of meeting the prerequisites of combat feats that require Combat Expertise as a prerequisite. At 2nd, 8th, and 15th levels, the first mother's fang gains a vigilante social talent and a bonus combat feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "First Mother's Fang ~ Honored Warrior"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Features.FirstMothersFangClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CombatFeatIntRequirement|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FirstMothersFangBonusFeatCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A first mother's fang is expected to act as a military leader in wartime and a governor in peace time, and as a result, he must be versed both in the martial and political arts. He gains Combat Expertise as a bonus feat, and if his Intelligence score is less than 13, it counts as 13 for the sole purpose of meeting the prerequisites of combat feats that require Combat Expertise as a prerequisite. At 2nd, 8th, and 15th levels, the first mother's fang gains a vigilante social talent and a bonus combat feat."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Combat Expertise"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|First Mothers Fang Bonus Combat Feat|FirstMothersFangBonusFeatCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|First Mothers Fang Social Talent|FirstMothersFangBonusFeatCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CombatFeatIntRequirement|max(13,INTSCORE)|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FirstMothersFangBonusFeatCount|2+(CavalierLVL>=8)+(CavalierLVL>=15)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 299,
+    "record_key": "First Mother's Fang ~ Honored Warrior"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

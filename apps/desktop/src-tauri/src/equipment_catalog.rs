@@ -231,6 +231,7 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         "OO" => "occult_origins",
         "HHH" => "haunted_heroes_handbook",
         "HEOG" => "heroes_of_golarion",
+        "BOTB" => "blood_of_the_beast",
         "MYTHIC" => "mythic_adventures",
         "OA" => "occult_adventures",
         "UW" => "ultimate_wilderness",

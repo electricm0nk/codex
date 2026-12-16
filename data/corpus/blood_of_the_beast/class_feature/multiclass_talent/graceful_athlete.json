@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Multiclass Talent ~ Graceful Athlete",
+    "name": "Graceful Athlete",
+    "class": "Multiclass Talent",
+    "description": "You gain Graceful Athlete as a bonus feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Multiclass Talent ~ Graceful Athlete"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.RogueTalent.InvestigatorTalent.SlayerTalent"
+      },
+      {
+        "key": "PRESIZEGT",
+        "value": "T"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Acrobatics=1,Climb=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Graceful Athlete as a bonus feat."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Graceful Athlete"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 891,
+    "record_key": "Multiclass Talent ~ Graceful Athlete"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

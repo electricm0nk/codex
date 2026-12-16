@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Venomous Stare",
+    "category": "General",
+    "name": "Venomous Stare",
+    "description": "Your stare is toxic to your enemies. When you trigger your painful stare, the target immediately becomes envenomed by the following poison: painful stare-injury; save Fort DC ; frequency 1/round for 6 rounds; effect 1d3 Dex; cure 2 saves. Whether your target succeeds at or fails its save, you can't use Venomous Stare against that particular foe for 24 hours.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Mesmerist ~ Painful Stare",
+      "PRECLASS:1,Mesmerist=11",
+      "PRETEXT:Mesmerist level 11th, painful stare class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 29,
+    "record_key": "Venomous Stare"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

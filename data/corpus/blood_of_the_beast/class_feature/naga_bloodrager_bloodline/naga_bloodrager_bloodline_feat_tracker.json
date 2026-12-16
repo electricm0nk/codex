@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Naga Bloodrager Bloodline ~ Feat Tracker",
+    "name": "Naga Bloodrager Bloodline ~ Feat Tracker",
+    "class": "Bloodrager",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "VAR|Alertness|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Alertness|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlindFight|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CombatCasting|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CombatReflexes|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Dodge|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovedInitiative|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LightningReflexes|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PowerAttack|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Stealthy|1|TYPE=Boolean"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 247,
+    "record_key": "Naga Bloodrager Bloodline ~ Feat Tracker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

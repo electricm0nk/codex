@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Wood Mystery ~ Wood Bond",
+    "name": "Wood Bond",
+    "class": "Inquisitor",
+    "description": "Your mystical bond with wood is such that your weapons become an extension of your body. You gain a +%1 competence bonus on attack rolls when wielding a weapon made of or mostly consisting of wood (such as a bow, club, quarterstaff, or spear).|RavenerHunterWoodBondBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Wood Mystery ~ Wood Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWoodRevelation.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterWoodBondBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your mystical bond with wood is such that your weapons become an extension of your body. You gain a +%1 competence bonus on attack rolls when wielding a weapon made of or mostly consisting of wood (such as a bow, club, quarterstaff, or spear).|RavenerHunterWoodBondBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterWoodBondBonus|1+InquisitorLVL/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Wooden|TOHIT|RavenerHunterWoodBondBonus|TYPE=Competence"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 621,
+    "record_key": "Ravener Hunter ~ Wood Mystery ~ Wood Bond"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

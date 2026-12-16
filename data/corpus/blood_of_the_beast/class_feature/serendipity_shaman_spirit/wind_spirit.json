@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Serendipity Shaman Spirit ~ Wind",
+    "name": "Wind (Spirit)",
+    "class": "Shaman",
+    "description": "Spirit Magic Spells: true strike (1st), aid (2nd), protection from energy (3rd), freedom of movement (4th), break enchantment (5th), mislead (6th), spell turning (7th), moment of prescience (8th), miracle (9th) Spirit Magic Spells: alter winds (1st), gust of wind (2nd), cloak of winds (3rd), river of wind (4th), control winds (5th), sirocco (6th), control weather (7th), whirlwind (8th), winds of vengeance (9th)|PREABILITY:1,CATEGORY=Special Ability,Serendipity Shaman Luck Hex ~ Spirit Magic",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serendipity Shaman Spirit ~ Wind"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SerendipityShamanSpirit.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanWindSpirit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanWindSpiritAnimal|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: true strike (1st), aid (2nd), protection from energy (3rd), freedom of movement (4th), break enchantment (5th), mislead (6th), spell turning (7th), moment of prescience (8th), miracle (9th)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wind Spirit ~ Shocking Touch"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wind Spirit ~ Spark Soul|PREVARGTEQ:ShamanSpiritGreater,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wind Spirit ~ Elemental Form|PREVARGTEQ:ShamanSpiritTrue,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wind Spirit ~ Manifestation|PREVARGTEQ:Shaman Manifestation,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanWindSpirit|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanWindSpiritAnimal|FamiliarIsSpiritAnimal"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: alter winds (1st), gust of wind (2nd), cloak of winds (3rd), river of wind (4th), control winds (5th), sirocco (6th), control weather (7th), whirlwind (8th), winds of vengeance (9th)|PREABILITY:1,CATEGORY=Special Ability,Serendipity Shaman Luck Hex ~ Spirit Magic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 737,
+    "record_key": "Serendipity Shaman Spirit ~ Wind"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

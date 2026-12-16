@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Serendipity Shaman Spirit ~ Waves",
+    "name": "Waves (Spirit)",
+    "class": "Shaman",
+    "description": "Spirit Magic Spells: true strike (1st), aid (2nd), protection from energy (3rd), freedom of movement (4th), break enchantment (5th), mislead (6th), spell turning (7th), moment of prescience (8th), miracle (9th) Spirit Magic Spells: hydraulic push (1st), slipstream (2nd), water breathing (3rd), wall of ice (4th), geyser (5th), fluid form (6th), vortex (7th), seamantle (8th), tsunami (9th)|PREABILITY:1,CATEGORY=Special Ability,Serendipity Shaman Luck Hex ~ Spirit Magic",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serendipity Shaman Spirit ~ Waves"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SerendipityShamanSpirit.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanWavesSpirit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanWavesSpiritAnimal|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: true strike (1st), aid (2nd), protection from energy (3rd), freedom of movement (4th), break enchantment (5th), mislead (6th), spell turning (7th), moment of prescience (8th), miracle (9th)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Waves Spirit ~ Wave Strike"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Waves Spirit ~ Fluid Mastery|PREVARGTEQ:ShamanSpiritGreater,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Waves Spirit ~ Elemental Form|PREVARGTEQ:ShamanSpiritTrue,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Waves Spirit ~ Manifestation|PREVARGTEQ:Shaman Manifestation,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanWavesSpirit|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanWavesSpiritAnimal|FamiliarIsSpiritAnimal"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: hydraulic push (1st), slipstream (2nd), water breathing (3rd), wall of ice (4th), geyser (5th), fluid form (6th), vortex (7th), seamantle (8th), tsunami (9th)|PREABILITY:1,CATEGORY=Special Ability,Serendipity Shaman Luck Hex ~ Spirit Magic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 736,
+    "record_key": "Serendipity Shaman Spirit ~ Waves"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

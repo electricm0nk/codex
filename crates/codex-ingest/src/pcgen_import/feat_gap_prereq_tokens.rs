@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 832 row(s) across 29 book(s).
+         /// 858 row(s) across 30 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -877,4 +877,31 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::Heog, 18, "Piercing Chant", &["PREFACT:1,TEMPLATES,IsGoblin=true"]),
     (RuleSetId::Heog, 19, "Robust Stench", &["PREFACT:1,TEMPLATES,IsGoblin=true"]),
     (RuleSetId::Heog, 20, "Sacred Pyromania", &["PREDEITY:[redacted PI]", "PREFACT:1,TEMPLATES,IsGoblin=true"]),
+    // blood_of_the_beast — 26 of 26 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::BloodOfTheBeast, 0, "Cooperative Swarmer", &["PREABILITY:1,CATEGORY=Special Ability,Ratfolk ~ Swarming", "PRETEXT:Swarming racial trait."]),
+    (RuleSetId::BloodOfTheBeast, 1, "Cunning Killer", &["PRESKILL:1,Knowledge (arcana)=3,Knowledge (dungeoneering)=3,Knowledge (local)=3,Knowledge (nature)=3,Knowledge (planes)=3,Knowledge (religion)=3", "PRETEXT:Base attack bonus +2, Knowledge (arcana, dungeoneering, local, nature, planes, or religion) 3 ranks.", "PRETOTALAB:2"]),
+    (RuleSetId::BloodOfTheBeast, 2, "Empty Threats", &["PRESKILL:1,Bluff=5", "PRETEXT:Bluff 5 ranks."]),
+    (RuleSetId::BloodOfTheBeast, 3, "Entwining Stare", &["PREABILITY:1,CATEGORY=Special Ability,Mesmerist ~ Painful Stare", "PRECLASS:1,Mesmerist=7", "PRETEXT:Mesmerist level 7th, painful stare class feature."]),
+    (RuleSetId::BloodOfTheBeast, 4, "Graceful Athlete", &["PRESIZEGT:T", "PRESKILL:2,Acrobatics=1,Climb=1", "PRETEXT:Acrobatics 1 rank, Climb 1 rank, Swim 1 rank, racial bonus to Dexterity."]),
+    (RuleSetId::BloodOfTheBeast, 5, "Human Guise", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.ChangeShape", "PRERACE:1,RACESUBTYPE=Shapechanger", "PRETEXT:Change shape ability, shapechanger subtype, must be able to change shape into a human or must have a true form that appears human."]),
+    (RuleSetId::BloodOfTheBeast, 6, "Knotted Nets", &["PRETEXT:Exotic Weapon Proficiency (net), base attack bonus +1.", "PRETOTALAB:1", "PREWEAPONPROF:1,Net"]),
+    (RuleSetId::BloodOfTheBeast, 7, "Lovable Scoundrel", &["PREFACT:1,TEMPLATES,IsTengu=true", "PRESKILL:2,Bluff=1,Diplomacy=1", "PRETEXT:Bluff 1 rank, Diplomacy 1 rank, tengu."]),
+    (RuleSetId::BloodOfTheBeast, 8, "Lucky", &["PREABILITY:1,CATEGORY=FEAT,Black Cat,Lucky Halfling", "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Halfling Luck],[PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Adaptable Luck],[PREABILITY:1,CATEGORY=Special Ability,Catfolk ~ Cat's Luck]", "PRETEXT:Black Cat or Lucky Halfling; must have a racial trait with \"luck\" in its name. A character with the Defiant Luck feat can ignore this feat's prerequisites."]),
+    (RuleSetId::BloodOfTheBeast, 9, "Mobile Acrobat", &["PRETEXT:Racial bonus to Dexterity."]),
+    (RuleSetId::BloodOfTheBeast, 10, "Rat Stack", &["PREABILITY:1,CATEGORY=Special Ability,Ratfolk ~ Swarming", "PRETEXT:Dex 13, swarming racial trait.", "PREVARGTEQ:PreStatScore_DEX,13"]),
+    (RuleSetId::BloodOfTheBeast, 11, "Rending Swarm", &["PREABILITY:1,CATEGORY=FEAT,Rat Stack", "PREABILITY:1,CATEGORY=Special Ability,Ratfolk ~ Swarming", "PRETEXT:Dex 15, Rat Stack, swarming racial trait.", "PREVARGTEQ:PreStatScore_DEX,15"]),
+    (RuleSetId::BloodOfTheBeast, 12, "Shapechanging Savage", &["PREMULT:1,[PREMULT:2,[PREABILITY:1,CATEGORY=Special Ability,TYPE.ChangeShape],[PRERACE:1,RACESUBTYPE=Shapechanger]],[PREABILITY:1,CATEGORY=Special Ability,Wild Shape]", "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Improved Feint],[PREABILITY:1,CATEGORY=Special Ability,Vigilante Talent ~ Cunning Feint]", "PRETEXT:Improved Feint or canny feint vigilante talent, change shape ability, shapechanger subtype."]),
+    (RuleSetId::BloodOfTheBeast, 13, "Squirming Pile", &["PREABILITY:1,CATEGORY=Special Ability,Ratfolk ~ Swarming", "PRESKILL:1,Acrobatics=5", "PRETEXT:Acrobatics 5 ranks, swarming racial trait."]),
+    (RuleSetId::BloodOfTheBeast, 14, "Startling Shapechange", &["PREABILITY:1,CATEGORY=FEAT,Dazzling Display", "PREMULT:1,[PREMULT:2,[PREABILITY:1,CATEGORY=Special Ability,TYPE.ChangeShape],[PRERACE:1,RACESUBTYPE=Shapechanger]],[PREABILITY:1,CATEGORY=Special Ability,Wild Shape]", "PRETEXT:Dazzling Display, change shape ability, shapechanger subtype."]),
+    (RuleSetId::BloodOfTheBeast, 15, "Underfoot", &["PREABILITY:1,CATEGORY=Special Ability,Ratfolk ~ Swarming", "PREABILITY:1,CATEGORY=FEAT,Dodge", "PRETEXT:Dodge, swarming racial trait."]),
+    (RuleSetId::BloodOfTheBeast, 16, "Venomous Stare", &["PREABILITY:1,CATEGORY=Special Ability,Mesmerist ~ Painful Stare", "PRECLASS:1,Mesmerist=11", "PRETEXT:Mesmerist level 11th, painful stare class feature."]),
+    (RuleSetId::BloodOfTheBeast, 17, "Demon Hunter", &["PRESKILL:1,Knowledge (Planes)=6"]),
+    (RuleSetId::BloodOfTheBeast, 18, "Combat Stamina", &["PRETEXT:Prerequisite: Base attack bonus +1.", "PRETOTALAB:1"]),
+    (RuleSetId::BloodOfTheBeast, 19, "Extra Stamina", &["PREABILITY:1,CATEGORY=FEAT,Combat Stamina", "!PREABILITY:3,CATEGORY=FEAT,Extra Stamina", "PRETEXT:Prerequisites: Combat Stamina, base attack bonus +5.", "PRETOTALAB:5"]),
+    (RuleSetId::BloodOfTheBeast, 20, "Extended Combat Meditation", &["PREABILITY:2,CATEGORY=FEAT,Combat Meditation,Meditation Master", "PRELEVEL:MIN=9", "PRETEXT:Wis 13, Combat Meditation, Meditation Master, character level 9th.", "PREVARGTEQ:PreStatScore_WIS,13"]),
+    (RuleSetId::BloodOfTheBeast, 21, "Greater Meditation Master", &["PREABILITY:2,CATEGORY=FEAT,Combat Meditation,Meditation Master", "PRELEVEL:MIN=11", "PRETEXT:Wis 15, Combat Meditation, Meditation Master, character level 11th.", "PREVARGTEQ:PreStatScore_WIS,15"]),
+    (RuleSetId::BloodOfTheBeast, 22, "Mindful Meditation", &["PREABILITY:1,CATEGORY=FEAT,Meditation Master", "PRETEXT:Wis 11, Meditation Master.", "PREVARGTEQ:PreStatScore_WIS,11"]),
+    (RuleSetId::BloodOfTheBeast, 23, "Mindfulness Mastery", &["PREABILITY:2,CATEGORY=FEAT,Meditation Master,Mindful Meditation", "PRELEVEL:MIN=13", "PRETEXT:Wis 19, Meditation Master, Mindful Meditation, character level 13th.", "PREVARGTEQ:PreStatScore_WIS,19"]),
+    (RuleSetId::BloodOfTheBeast, 24, "Sensory Control", &["PREABILITY:2,CATEGORY=FEAT,Blind-Fight,Mindful Meditation", "PRETEXT:Wis 15, Blind-Fight, Meditation Master.", "PREVARGTEQ:PreStatScore_WIS,15"]),
+    (RuleSetId::BloodOfTheBeast, 25, "Fox Shape", &["PRERACE:1,Kitsune,RACESUBTYPE=Kitsune", "PRETOTALAB:3", "PREVARGTEQ:PreStatScore_CHA,13"]),
 ];

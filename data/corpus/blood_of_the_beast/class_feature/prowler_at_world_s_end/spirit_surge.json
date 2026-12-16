@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Prowler at World's End ~ Spirit Surge",
+    "name": "Spirit Surge",
+    "class": "Bloodrager",
+    "description": "After failing a d20 roll that was modified by his spirit bonus, a prowler at world's end can allow his spirit to gain 1 additional point of influence over him in order to add 1d6 to the check's result without taking an action. This can cause the check to succeed instead of fail. The prowler at world's end must be conscious and aware to use this ability, and he can use this ability at most once per round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prowler at World's End ~ Spirit Surge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.Prowler at Worlds End Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "After failing a d20 roll that was modified by his spirit bonus, a prowler at world's end can allow his spirit to gain 1 additional point of influence over him in order to add 1d6 to the check's result without taking an action. This can cause the check to succeed instead of fail. The prowler at world's end must be conscious and aware to use this ability, and he can use this ability at most once per round."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 191,
+    "record_key": "Prowler at World's End ~ Spirit Surge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

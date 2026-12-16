@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:22Z",
+  "data": {
+    "key": "Contagious Suggestion",
+    "school": "Enchantment",
+    "level": 4,
+    "description": "This spell functions as per suggestion, except the target can pass on the enchantment to other targets. The target is compelled to communicate your suggestion to another creature, forcing the new target to attempt a saving throw as if it were the initial target. If a secondary target successfully saves, the suggestion effect on the initial target isn't negated. If a secondary target fails, it is placed under the same compulsion as the initial target and can further spread the suggestion. Whenever the standard suggestion the caster places on a creature conflicts with the part of the spell that compels it to seek out other targets to pass on the spell, the standard suggestion prevails. Once a creature successfully passes on the spell, it continues to follow the directions from the suggestion, but it loses the compulsion to pass along the suggestion. This spell can affect a total number of %1 Hit Dice of creatures. Creatures that save against this spell cannot be affected by that particular casting of contagious suggestion for 24 hours."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_spells.lst",
+    "sha256": "c03b35b49ad09a7358129f52cd99fe2d059b27f07a890c3ed0cefcb11ea22854",
+    "line": 14,
+    "record_key": "Contagious Suggestion"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

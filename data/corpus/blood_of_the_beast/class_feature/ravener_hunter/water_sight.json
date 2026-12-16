@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Waves Mystery ~ Water Sight",
+    "name": "Water Sight",
+    "class": "Inquisitor",
+    "description": "You can see through fog and mist without penalty as long as there is enough light to allow you to see normal. You can use any calm pool of water at least 1 foot in diameter as a scrying device, as if using the scry spell.|PREMULT:2,[PRECLASS:1,Inquisitor=7],[!PRECLASS:1,Inquisitor=15] You can use any calm pool of water at least 1 foot in diameter as a scrying device, as if using the greater scrying spell.|PRECLASS:1,Inquisitor=15 You can use the scrying abilities for %1 rounds per day, but these rounds do not need to be consecutive.|RavenerHunterWaterSightDuration|PRECLASS:1,Inquisitor=7",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Waves Mystery ~ Water Sight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWavesRevelation.SpecialQuality.Supernatural.Sense"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterWaterSightDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can see through fog and mist without penalty as long as there is enough light to allow you to see normal."
+      },
+      {
+        "key": "DESC",
+        "value": " You can use any calm pool of water at least 1 foot in diameter as a scrying device, as if using the scry spell.|PREMULT:2,[PRECLASS:1,Inquisitor=7],[!PRECLASS:1,Inquisitor=15]"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use any calm pool of water at least 1 foot in diameter as a scrying device, as if using the greater scrying spell.|PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use the scrying abilities for %1 rounds per day, but these rounds do not need to be consecutive.|RavenerHunterWaterSightDuration|PRECLASS:1,Inquisitor=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterWaterSightDuration|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 591,
+    "record_key": "Ravener Hunter ~ Waves Mystery ~ Water Sight"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

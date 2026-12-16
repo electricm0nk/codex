@@ -1,0 +1,77 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 0.0,
+    "description": null,
+    "key": "Artisan's Tools (Clockwork)",
+    "name": "Clockwork",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SKILL",
+          "Craft (Clockwork)",
+          "2",
+          "TYPE=Circumstance",
+          "PRETYPE:1,Masterwork"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Artisan's Tools (Clockwork)"
+      },
+      {
+        "key": "FORMATCAT",
+        "value": "PARENS"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NORMAL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Artisan.CraftToolsClockwork"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "CraftToolsClockwork"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.161"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Tools,Artisan"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-16T00:51:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_equipmods.lst",
+    "record_key": "Artisan's Tools (Clockwork)",
+    "sha256": "af16e864b99992c06a35b35d2c597ea54a207d2ad046ee3a5a383a3120668f9a"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

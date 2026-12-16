@@ -451,6 +451,15 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
+    BookInput {
+        id: "blood_of_the_beast",
+        display_name: "Blood of the Beast",
+        lst_rel: "pathfinder/paizo/player_companion/blood_of_the_beast/botb_spells.lst",
+        table_id: "blood_of_the_beast/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
 ]);
 
 /// Referenced so `cargo build`/`clippy` see these modules as used -- their
@@ -1242,6 +1251,7 @@ mod tests {
                 "advanced_class_origins",
                 "occult_origins",
                 "haunted_heroes_handbook",
+                "blood_of_the_beast",
             ]
         );
     }

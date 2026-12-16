@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:22Z",
+  "data": {
+    "key": "Metabolic Molting",
+    "school": "Transmutation",
+    "level": 6,
+    "description": "You encase the willing subject in a jeweled shell that has the same hardness and hit points as 5 inches of iron (hardness 10, hp 150). For 7 days, the subject enters a state of suspended animation (as per temporal stasis), during which it heals from even the most grievous wounds. Each day, the subject regains 5 hit points per Hit Die it has as well as recovering from 2 points of ability damage or ability drain from any ability score of its choice. After 7 days, the shell crumbles away and the subject emerges, its body's severed limbs, broken bones, and ruined organs regrown (as per regenerate). If the gemstone you use for the component is worth at least 5,000 gp, metabolic molting can bring a target back to life, as long as it has been dead for no more than 1 hour when the spell is cast. When the spell is used on such a creature, the creature comes back to life after 7 days and stabilizes at 0 hit points. A creature brought back to life through metabolic molting gains 1 permanent negative level, or 2 points of Constitution drain if it is 1st level. Like raise dead, this spell can't save creatures slain by death effects. Material component; a valuable gemstone worth at least 250 gp."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_spells.lst",
+    "sha256": "c03b35b49ad09a7358129f52cd99fe2d059b27f07a890c3ed0cefcb11ea22854",
+    "line": 20,
+    "record_key": "Metabolic Molting"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

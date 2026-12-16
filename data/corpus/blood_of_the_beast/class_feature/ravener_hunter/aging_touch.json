@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Time Mystery ~ Aging Touch",
+    "name": "Aging Touch",
+    "class": "Inquisitor",
+    "description": "Your touch ages living creatures and objects. As a melee touch attack, you can deal %1 points of Strength damage to living creatures. Against objects or constructs, you can deal %2d6 points of damage. If used against an object in another creature's possession, treat this attack as a sunder combat maneuver. You can use this ability %3/day.|RavenerHunterAgingTouchStrDamage|RavenerHunterAgingTouchDamageDice|RavenerHunterAgingTouchTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Time Mystery ~ Aging Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterTimeRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterAgingTouchStrDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterAgingTouchDamageDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterAgingTouchTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your touch ages living creatures and objects. As a melee touch attack, you can deal %1 points of Strength damage to living creatures. Against objects or constructs, you can deal %2d6 points of damage. If used against an object in another creature's possession, treat this attack as a sunder combat maneuver. You can use this ability %3/day.|RavenerHunterAgingTouchStrDamage|RavenerHunterAgingTouchDamageDice|RavenerHunterAgingTouchTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterAgingTouchStrDamage|InquisitorLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterAgingTouchDamageDice|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterAgingTouchTimes|1+(InquisitorLVL/5)"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 551,
+    "record_key": "Ravener Hunter ~ Time Mystery ~ Aging Touch"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

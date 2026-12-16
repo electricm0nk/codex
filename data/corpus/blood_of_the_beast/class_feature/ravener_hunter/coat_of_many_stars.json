@@ -1,0 +1,90 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Heavens Mystery ~ Coat of Many Stars",
+    "name": "Coat of Many Stars",
+    "class": "Inquisitor",
+    "description": "You conjure a coat of starry radiance that grants you a +%1 armor bonus. You can use this coat for %2 hour(s) per day. The duration does not need to be consecutive; it can instead be spent in 1-hour increments.|RavenerHunterCoatofManyStarsACBonus|RavenerHunterCoatofManyStarsDuration This armor also grants you DR 5/slashing.|PRECLASS:1,Inquisitor=13",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Heavens Mystery ~ Coat of Many Stars"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterHeavensRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterCoatofManyStarsACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterCoatofManyStarsDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You conjure a coat of starry radiance that grants you a +%1 armor bonus. You can use this coat for %2 hour(s) per day. The duration does not need to be consecutive; it can instead be spent in 1-hour increments.|RavenerHunterCoatofManyStarsACBonus|RavenerHunterCoatofManyStarsDuration"
+      },
+      {
+        "key": "DESC",
+        "value": " This armor also grants you DR 5/slashing.|PRECLASS:1,Inquisitor=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterCoatofManyStarsACBonus|4+2*max(0,((InquisitorLVL-3)/4))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterCoatofManyStarsDuration|InquisitorLVL"
+      },
+      {
+        "key": "DR",
+        "value": "0/Slashing|!PREDR:1,Slashing=0"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants an armor bonus to AC"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|RavenerHunterCoatofManyStarsACBonus|TYPE=Armor"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|DR|Slashing|5|PRECLASS:1,Inquisitor=13"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 456,
+    "record_key": "Ravener Hunter ~ Heavens Mystery ~ Coat of Many Stars"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

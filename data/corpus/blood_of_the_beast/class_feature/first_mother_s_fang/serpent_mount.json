@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "First Mother's Fang ~ Serpent Mount",
+    "name": "Serpent Mount",
+    "class": "Cavalier",
+    "description": "Instead of the usual choices for a cavalier's mount, first mother's fangs ride on giant riding constrictors.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "First Mother's Fang ~ Serpent Mount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Features.FirstMothersFangClassFeatures.SpecialQuality.Extraordinary.Animal Companion.Mount"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CavalierMountLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionDisable_CavalierMount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionMasterLVL_Cavalier|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Instead of the usual choices for a cavalier's mount, first mother's fangs ride on giant riding constrictors."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Companion ~ Cavalier Mount|PREVAREQ:CompanionDisable_CavalierMount,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CavalierMountLVL|CompanionMasterLVL_Cavalier|PREVAREQ:CompanionDisable_CavalierMount,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CompanionMasterLVL_Cavalier|CavalierLVL"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Cavalier Mount|Companion (Snake (Riding Constrictor))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 298,
+    "record_key": "First Mother's Fang ~ Serpent Mount"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

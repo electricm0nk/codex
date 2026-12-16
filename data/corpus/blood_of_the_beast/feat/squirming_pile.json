@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Squirming Pile",
+    "category": "Combat",
+    "name": "Squirming Pile",
+    "description": "Your body is easily lost in the muddy chaos of fighting as a swarm, making your vital areas difficult to target. While sharing a square with an ally who has this feat, you gain a 25% chance of negating the additional damage from a successful critical hit or sneak attack; if you negate the damage, it is instead rolled normally. This negation chance doesn't stack with similar protection provided by any other source, such as the fortification armor special ability.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Ratfolk ~ Swarming",
+      "PRESKILL:1,Acrobatics=5",
+      "PRETEXT:Acrobatics 5 ranks, swarming racial trait."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 26,
+    "record_key": "Squirming Pile"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

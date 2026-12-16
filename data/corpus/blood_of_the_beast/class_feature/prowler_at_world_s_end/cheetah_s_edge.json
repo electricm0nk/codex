@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Prowler at World's End ~ Cheetah's Edge",
+    "name": "Cheetah's Edge",
+    "class": "Bloodrager",
+    "description": "(Lesser) Choose any two skills. These skills count as class skills for you, and you are treated as if you had an additional number of ranks in those skills equal to your bloodrager level (to a maximum of your character level).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prowler at World's End ~ Cheetah's Edge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "(Lesser) Choose any two skills. These skills count as class skills for you, and you are treated as if you had an additional number of ranks in those skills equal to your bloodrager level (to a maximum of your character level)."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Cheetah Skill Choice|2"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 223,
+    "record_key": "Prowler at World's End ~ Cheetah's Edge"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

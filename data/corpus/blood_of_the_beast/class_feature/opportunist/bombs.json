@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Opportunist ~ Edge ~ Bombs",
+    "name": "Bombs",
+    "class": "Opportunist",
+    "description": "The opportunist can make %1 bombs per day. These bombs act as alchemist's bombs and deal 1d%2 points of fire damage on a direct hit. They also inflict an additional %3d%2 points of fire damage that is not multiplied on a critical hit or by using feats such as Vital Strike. Splash damage from a bomb is always equal to the bomb's minimum damage (%4). Those caught in the splash damage can attempt a DC %5 Reflex save for half damage.|OpportunistBombTimes|OpportunistBombDiceSize|OpportunistBombAdditionalDice|OpportunistBombSplashDamage|OpportunistBombDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Opportunist ~ Edge ~ Bombs"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OpportunistEdge.SpecialAttack.Extraordinary.Bomb"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OpportunistBombTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OpportunistBombLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OpportunistBombDiceSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OpportunistBombAdditionalDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OpportunistBombDamageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OpportunistBombSplashDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OpportunistBombDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OpportunistBombDamage|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The opportunist can make %1 bombs per day. These bombs act as alchemist's bombs and deal 1d%2 points of fire damage on a direct hit. They also inflict an additional %3d%2 points of fire damage that is not multiplied on a critical hit or by using feats such as Vital Strike. Splash damage from a bomb is always equal to the bomb's minimum damage (%4). Those caught in the splash damage can attempt a DC %5 Reflex save for half damage.|OpportunistBombTimes|OpportunistBombDiceSize|OpportunistBombAdditionalDice|OpportunistBombSplashDamage|OpportunistBombDC"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Bomb"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OpportunistBombTimes|MAX(1,INT)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OpportunistBombLVL|FighterLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OpportunistBombDiceSize|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OpportunistBombAdditionalDice|OpportunistBombLVL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OpportunistBombDamageBonus|INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OpportunistBombSplashDamage|1+OpportunistBombAdditionalDice+OpportunistBombDamageBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OpportunistBombDC|10+(OpportunistBombLVL/2)+INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OpportunistBombDamage|(OpportunistBombDiceSize-6)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bomb|DAMAGESIZE|OpportunistBombDamage"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bomb|DAMAGE|OpportunistBombDamageBonus-INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|OpportunistBombTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 359,
+    "record_key": "Opportunist ~ Edge ~ Bombs"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

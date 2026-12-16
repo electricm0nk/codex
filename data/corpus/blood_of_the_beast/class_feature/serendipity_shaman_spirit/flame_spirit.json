@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Serendipity Shaman Spirit ~ Flame",
+    "name": "Flame (Spirit)",
+    "class": "Shaman",
+    "description": "Spirit Magic Spells: true strike (1st), aid (2nd), protection from energy (3rd), freedom of movement (4th), break enchantment (5th), mislead (6th), spell turning (7th), moment of prescience (8th), miracle (9th) Spirit Magic Spells: burning hands (1st), resist energy (2nd), fireball (3rd), wall of fire (4th), summon monster V (fire elementals only, 5th), fire seeds (6th), fire storm (7th), incendiary cloud (8th), fiery body (9th)|PREABILITY:1,CATEGORY=Special Ability,Serendipity Shaman Luck Hex ~ Spirit Magic",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serendipity Shaman Spirit ~ Flame"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SerendipityShamanSpirit.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanFlameSpirit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanFlameSpiritAnimal|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: true strike (1st), aid (2nd), protection from energy (3rd), freedom of movement (4th), break enchantment (5th), mislead (6th), spell turning (7th), moment of prescience (8th), miracle (9th)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Flame Spirit ~ Touch of Flame"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Flame Spirit ~ Fiery Soul|PREVARGTEQ:ShamanSpiritGreater,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Flame Spirit ~ Elemental Form|PREVARGTEQ:ShamanSpiritTrue,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Flame Spirit ~ Manifestation|PREVARGTEQ:Shaman Manifestation,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanFlameSpirit|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanFlameSpiritAnimal|FamiliarIsSpiritAnimal"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: burning hands (1st), resist energy (2nd), fireball (3rd), wall of fire (4th), summon monster V (fire elementals only, 5th), fire seeds (6th), fire storm (7th), incendiary cloud (8th), fiery body (9th)|PREABILITY:1,CATEGORY=Special Ability,Serendipity Shaman Luck Hex ~ Spirit Magic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 730,
+    "record_key": "Serendipity Shaman Spirit ~ Flame"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

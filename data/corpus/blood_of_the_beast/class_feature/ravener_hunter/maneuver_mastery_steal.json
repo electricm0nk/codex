@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Maneuver Mastery ~ Steal",
+    "name": "Maneuver Mastery (Steal)",
+    "class": "Inquisitor",
+    "description": "You use your Inquisitor level as your Base Attack Bonus when determining your Combat Maneuver Bonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Maneuver Mastery ~ Steal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterManeuverMastery.SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "You use your Inquisitor level as your Base Attack Bonus when determining your Combat Maneuver Bonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Steal|PRECLASS:1,Inquisitor=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Greater Steal|PRECLASS:1,Inquisitor=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMB_Steal|InquisitorLVL-BAB"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 426,
+    "record_key": "Ravener Hunter ~ Maneuver Mastery ~ Steal"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

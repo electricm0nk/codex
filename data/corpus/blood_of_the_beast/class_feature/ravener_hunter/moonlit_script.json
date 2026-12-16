@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Lunar Mystery ~ Moonlit Script",
+    "name": "Moonlit Script",
+    "class": "Inquisitor",
+    "description": "Once per night while you sleep, your hands produce mysterious writing that pertains to the future. The prophetic writing manifests as an augury spell with 90%% effectiveness.|!PRECLASS:1,InquisitorLVL=5 The writing takes the form of a divination with 90%% effectiveness.|PRECLASS:1,InquisitorLVL=5|!PRECLASS:1,InquisitorLVL=8 The writing manifests as a casting of commune with no material component required.|PRECLASS:1,InquisitorLVL=8",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Lunar Mystery ~ Moonlit Script"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterLunarRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per night while you sleep, your hands produce mysterious writing that pertains to the future."
+      },
+      {
+        "key": "DESC",
+        "value": " The prophetic writing manifests as an augury spell with 90%% effectiveness.|!PRECLASS:1,InquisitorLVL=5"
+      },
+      {
+        "key": "DESC",
+        "value": " The writing takes the form of a divination with 90%% effectiveness.|PRECLASS:1,InquisitorLVL=5|!PRECLASS:1,InquisitorLVL=8"
+      },
+      {
+        "key": "DESC",
+        "value": " The writing manifests as a casting of commune with no material component required.|PRECLASS:1,InquisitorLVL=8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 493,
+    "record_key": "Ravener Hunter ~ Lunar Mystery ~ Moonlit Script"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

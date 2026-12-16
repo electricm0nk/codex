@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Wind Mystery ~ Lightning Breath",
+    "name": "Lightning Breath",
+    "class": "Inquisitor",
+    "description": "As a standard action, you can breathe a 30-foot line of electricity. This line deals %1d4 points of electricity damage. A Reflex save (DC %2) halves this damage. You can use this ability %3 time(s) per day.|RavenerHunterLightningBreathDice|RavenerHunterRevelationDC|RavenerHunterLightningBreathTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Wind Mystery ~ Lightning Breath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWindRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterLightningBreathTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterLightningBreathDice|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can breathe a 30-foot line of electricity. This line deals %1d4 points of electricity damage. A Reflex save (DC %2) halves this damage. You can use this ability %3 time(s) per day.|RavenerHunterLightningBreathDice|RavenerHunterRevelationDC|RavenerHunterLightningBreathTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterLightningBreathDice|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterLightningBreathTimes|1+(InquisitorLVL/5)"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 602,
+    "record_key": "Ravener Hunter ~ Wind Mystery ~ Lightning Breath"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

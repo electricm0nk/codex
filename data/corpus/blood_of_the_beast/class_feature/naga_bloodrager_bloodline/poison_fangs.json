@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Naga Bloodrager Bloodline ~ Poison Fangs",
+    "name": "Poison Fangs",
+    "class": "Bloodrager",
+    "description": "You gain the poison special attack, tied to your bite attack. Your poison is as follows: bite injury; save Fort DC %1; frequency 1/round for 6 rounds; effect 1d2 Con damage; cure 1 save.|10+(Bloodrager_Naga_BloodlineProgressionLVL/2)+CON",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Naga Bloodrager Bloodline ~ Poison Fangs"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Naga Bloodrager Bloodline ~ Power LVL 12.Bloodrager Bloodline Power.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Naga"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Naga_BloodlineProgressionLVL,12"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Naga_BloodlinePower12LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the poison special attack, tied to your bite attack. Your poison is as follows: bite injury; save Fort DC %1; frequency 1/round for 6 rounds; effect 1d2 Con damage; cure 1 save.|10+(Bloodrager_Naga_BloodlineProgressionLVL/2)+CON"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|NagaBloodragerBloodlinePowers"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 264,
+    "record_key": "Naga Bloodrager Bloodline ~ Poison Fangs"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

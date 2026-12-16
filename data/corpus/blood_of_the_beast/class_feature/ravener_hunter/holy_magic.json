@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Holy Magic",
+    "name": "Holy Magic",
+    "class": "Inquisitor",
+    "description": "A ravener hunter adds all spells of 6th-level and lower on the cleric spell list with the good descriptor to her inquisitor spell list as inquisitor spells of the same level. If a spell appears on both the cleric and inquisitor spell lists, the ravener hunter uses the lower of the two spell levels listed for the spell. She cannot cast spells with the chaotic, evil, or lawful descriptors, even from spell trigger or spell completion items.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Holy Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A ravener hunter adds all spells of 6th-level and lower on the cleric spell list with the good descriptor to her inquisitor spell list as inquisitor spells of the same level. If a spell appears on both the cleric and inquisitor spell lists, the ravener hunter uses the lower of the two spell levels listed for the spell. She cannot cast spells with the chaotic, evil, or lawful descriptors, even from spell trigger or spell completion items."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ProhibitSpell_Alignment_Evil|1|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ProhibitSpell_Alignment_Lawful|1|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ProhibitSpell_Alignment_Chaotic|1|TYPE=Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=1|Blessed Fist,Celestial Healing,Karmic Blessing"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=2|Angelic Aspect (Lesser),Blinding Ray,Burst of Radiance,Martyr's Bargain,Sacred Space,Spear of Purity,Touch of Mercy"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=3|Accept Affliction,Archon's Aura"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=4|Celestial Healing (Greater),Shield of the Dawnflower"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=5|Angelic Aspect,Holy Ice,Hymn of Mercy"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=6|Eaglesoul,Shield of the Dawnflower (Greater)"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=5|Devil Snare"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=6|Bolt of Glory"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 384,
+    "record_key": "Ravener Hunter ~ Holy Magic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

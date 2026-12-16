@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Wood Mystery ~ Wood Sight",
+    "name": "Wood Sight",
+    "class": "Inquisitor",
+    "description": "As a move action, you can alter your vision to see through underbrush and plant growth that would normally grant concealment, up to a range of 60 feet (though darkness and other obstacles still may block your sight). You can use this ability to see through wood or other plant material as easily as if it were transparent glass, penetrating %1 feet of wood.|RavenerHunterWoodSightDistance|PRECLASS:1,Inquisitor=7 You can use this ability %1 rounds per day, but these rounds do not need to be consecutive.|RavenerHunterWoodSightDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Wood Mystery ~ Wood Sight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWoodRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterWoodSightDistance|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterWoodSightDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a move action, you can alter your vision to see through underbrush and plant growth that would normally grant concealment, up to a range of 60 feet (though darkness and other obstacles still may block your sight)."
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability to see through wood or other plant material as easily as if it were transparent glass, penetrating %1 feet of wood.|RavenerHunterWoodSightDistance|PRECLASS:1,Inquisitor=7"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability %1 rounds per day, but these rounds do not need to be consecutive.|RavenerHunterWoodSightDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterWoodSightDistance|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterWoodSightDuration|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 622,
+    "record_key": "Ravener Hunter ~ Wood Mystery ~ Wood Sight"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

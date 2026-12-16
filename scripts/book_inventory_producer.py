@@ -332,6 +332,7 @@ def enumerate_book(corpus, book, rel, corpus_pcs, names):
     monsters, book_pcs = names[book]
     disp = Counter({d: 0 for d in DISPOSITIONS})
     units, mod_targets, categories, unknown, not_enumerated = [], [], {}, [], set()
+    left_out = set()  # (kind, key) of rows that are no unit by rule; a `.MOD` of one must not bring it back
     copy_targets = set()
     if book == "advanced_class_guide":  # the retired producer's one-book `.COPY=` template rule
         for path in files:
@@ -407,9 +408,11 @@ def enumerate_book(corpus, book, rel, corpus_pcs, names):
                 if any(f.lstrip().startswith("TYPE:") and "FavoredClassBonus" in f.lstrip()[5:].split(".")
                        for f in fields):
                     disp["race_favored_class_bonus_row"] += 1
+                    left_out.update(("race_trait", n.lower()) for n in (first, token_value(fields, "KEY:")) if n)
                     continue
                 if any(f.strip() == "CATEGORY:Choice" for f in fields):
                     disp["race_choice_suboption_row"] += 1
+                    left_out.update(("race_trait", n.lower()) for n in (first, token_value(fields, "KEY:")) if n)
                     continue
                 if (not has_token(fields, "TYPE:") and not has_token(fields, "DESC:")
                         and not has_token(fields, "BONUS") and any("AUTOMATIC" in f for f in fields)):
@@ -441,7 +444,7 @@ def enumerate_book(corpus, book, rel, corpus_pcs, names):
             units.append({"book": attributed, "source_book": book, "kind": rk, "key": name if key is None else key,
                           "name": name, "origin": origin, "file": fn, "line": ln,
                           "type_facet": token_value(fields, "TYPE:"), "visible": visible})
-    return {"disp": disp, "units": units, "mod_targets": mod_targets, "categories": categories,
+    return {"disp": disp, "units": units, "mod_targets": mod_targets, "categories": categories, "left_out": left_out,
             "unknown": unknown, "not_enumerated": sorted(not_enumerated)}
 
 
@@ -481,10 +484,15 @@ def enumerate_corpus(corpus: str, book_dirs: dict[str, str]):
     corpus_pcs = set().union(set(), *(pcs for _m, pcs in names.values()))
     en = {b: enumerate_book(corpus, b, book_dirs[b], corpus_pcs, names) for b in sorted(book_dirs)}
     declared = {(u["kind"], s.lower()) for e in en.values() for u in e["units"] for s in (u["name"], u["key"])}
+    left_out = set().union(*(e["left_out"] for e in en.values())) - declared
     for b, e in en.items():
         rescued, e["mod_only_rescue"], e["duplicate_mod_target"], e["duplicate_identity"] = set(), 0, 0, 0
+        e["mod_of_a_row_left_out"] = 0
         for kind, base, fn, ln, resolved in e["mod_targets"]:
             if (kind, base.lower()) in declared or (kind == "ability" and ("trait", base.lower()) in declared):
+                continue
+            if (kind, base.lower()) in left_out:  # the row is no unit by rule; its `.MOD` does not undo that
+                e["mod_of_a_row_left_out"] += 1
                 continue
             if (kind, base.lower()) in rescued:  # a second `.MOD` of one rescued base: no unit
                 e["duplicate_mod_target"] += 1
@@ -581,6 +589,7 @@ def produce(repo: str, corpus: str, sha: str, books: list[str], book_dirs: dict[
                           "dispositions": dict(e["disp"]), "duplicate_identity": e["duplicate_identity"],
                           "duplicate_mod_target": e["duplicate_mod_target"],
                           "mod_only_rescue": e["mod_only_rescue"], "files_not_enumerated": e["not_enumerated"],
+                          **({"mod_of_a_row_left_out": e["mod_of_a_row_left_out"]} if e["mod_of_a_row_left_out"] else {}),
                           **({"third_party_left_out": left_out} if left_out else {})})
         out_units += [{"id": u["id"], "book": b, "kind": u["kind"], "name": u["name"], "corpus_key": u["key"],
                        "origin": u["origin"], "visible": u["visible"], "type_facet": u["type_facet"],

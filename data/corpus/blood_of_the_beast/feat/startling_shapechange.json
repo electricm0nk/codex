@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Startling Shapechange",
+    "category": "General",
+    "name": "Startling Shapechange",
+    "description": "You use your shapechanging abilities in order to demoralize your enemies. You abruptly change shape, startling those who aren't prepared for your reveal. Whenever you use your change shape ability to assume a new form or return to your true form, you can also use Dazzling Display as a free action. Reduce the result of your Intimidate check by 5 against opponents who know that you are a shapechanger. When using Dazzling Display in this manner, you can use the feat without needing a weapon in hand. [Special] A character with the wild shape class feature counts as having the change shape ability and shapechanger subtype for the purpose of meeting this feat's prerequisites. A character with wild shape can use this feat's benefit whenever she uses wild shape to assume a new form or return to her true form.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Dazzling Display",
+      "PREMULT:1,[PREMULT:2,[PREABILITY:1,CATEGORY=Special Ability,TYPE.ChangeShape],[PRERACE:1,RACESUBTYPE=Shapechanger]],[PREABILITY:1,CATEGORY=Special Ability,Wild Shape]",
+      "PRETEXT:Dazzling Display, change shape ability, shapechanger subtype."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 27,
+    "record_key": "Startling Shapechange"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

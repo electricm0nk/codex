@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Nature Mystery ~ Erosion Touch",
+    "name": "Erosion Touch",
+    "class": "Inquisitor",
+    "description": "As a melee touch attack, you can deal %1d6 points of damage to objects or constructs. If used against an object in another creature's possession, treat this attack as a sunder combat maneuver. You can use this ability %2 time(s) per day.|RavenerHunterErosionTouchDamageDice|RavenerHunterErosionTouchTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Nature Mystery ~ Erosion Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterNatureRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterErosionTouchDamageDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterErosionTouchTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a melee touch attack, you can deal %1d6 points of damage to objects or constructs. If used against an object in another creature's possession, treat this attack as a sunder combat maneuver. You can use this ability %2 time(s) per day.|RavenerHunterErosionTouchDamageDice|RavenerHunterErosionTouchTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterErosionTouchDamageDice|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterErosionTouchTimes|1+InquisitorLVL/3"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 504,
+    "record_key": "Ravener Hunter ~ Nature Mystery ~ Erosion Touch"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

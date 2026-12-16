@@ -351,6 +351,17 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "heroes_of_golarion",
         files: &["pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst"],
     },
+    // Blood of the Beast, added the same way.
+    BookInput {
+        rule_set: RuleSetId::BloodOfTheBeast,
+        slug: "blood_of_the_beast",
+        files: &[
+            "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+            // 5 meditation feats, and Fox Shape (loaded when Dragon Empires Primer is not).
+            "pathfinder/paizo/player_companion/blood_of_the_beast/support/botb_feats_fap.lst",
+            "pathfinder/paizo/player_companion/blood_of_the_beast/support/dep_feats_botb.lst",
+        ],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

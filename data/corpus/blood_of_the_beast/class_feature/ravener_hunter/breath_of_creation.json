@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Volcano Mystery ~ Breath of Creation",
+    "name": "Breath of Creation",
+    "class": "Inquisitor",
+    "description": "Volcanic vapors elevate your mind even as they ravage your body. When you take Constitution damage from volcanic gases, you gain a bonus to your Charisma equal to the damage taken. This bonus lasts for 1 hour or until the ability damage is healed. The maximum bonus to your Charisma is +%1.|(1+(InquisitorLVL>=10)+(InquisitorLVL>=15))*2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Volcano Mystery ~ Breath of Creation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterVolcanoRevelation.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Volcanic vapors elevate your mind even as they ravage your body. When you take Constitution damage from volcanic gases, you gain a bonus to your Charisma equal to the damage taken. This bonus lasts for 1 hour or until the ability damage is healed. The maximum bonus to your Charisma is +%1.|(1+(InquisitorLVL>=10)+(InquisitorLVL>=15))*2"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 568,
+    "record_key": "Ravener Hunter ~ Volcano Mystery ~ Breath of Creation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

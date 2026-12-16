@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Nature Mystery ~ Friend to the Animals",
+    "name": "Friend to the Animals",
+    "class": "Inquisitor",
+    "description": "Add all summon nature's ally spells to your spell list. You must still select these spells using your allotment of spells known. Animals within 30 feet of you receive a %1 bonus on all saving throws.|RavenerHunterFriendtotheAnimalsSaveBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Nature Mystery ~ Friend to the Animals"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterNatureRevelation.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterFriendtotheAnimalsSaveBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Add all summon nature's ally spells to your spell list. You must still select these spells using your allotment of spells known. Animals within 30 feet of you receive a %1 bonus on all saving throws.|RavenerHunterFriendtotheAnimalsSaveBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterFriendtotheAnimalsSaveBonus|CHA"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=1|Summon Nature's Ally I|Inquisitor=2|Summon Nature's Ally II|Inquisitor=3|Summon Nature's Ally III|Inquisitor=4|Summon Nature's Ally IV|Inquisitor=5|Summon Nature's Ally V|Inquisitor=6|Summon Nature's Ally VI|Inquisitor=7|Summon Nature's Ally VII|Inquisitor=8|Summon Nature's Ally VIII|Inquisitor=9|Summon Nature's Ally IX"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 505,
+    "record_key": "Ravener Hunter ~ Nature Mystery ~ Friend to the Animals"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

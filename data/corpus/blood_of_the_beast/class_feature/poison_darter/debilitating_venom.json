@@ -1,0 +1,117 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Poison Darter ~ Debilitating Venom",
+    "name": "Debilitating Venom",
+    "class": "Ranger",
+    "description": "Debilitating Venom: A poison darter can concoct potent toxins that he can apply to his weapons. He can use this ability %1 times per day.|RangerLVL/2+WIS He can expend a daily use of his toxic skin racial trait to employ his debilitating venom ability an additional time.|PREABILITY:1,CATEGORY=Special Ability,Grippli ~ Toxic Skin The debilitating venom functions only for the poison darter and becomes inert if not used within 1 hour. Creating a debilitating venom is a standard action, and it can be applied to a weapon as a move action. Debilitating Venom-injury; save Fortitude DC %1; frequency 1/round for %2 rounds; effect 1d%3 Dexterity|10+RangerLVL/2+WIS|PoisonDarterVenomFrequency|PoisonDarterVenomDamage , Strength, or Constitution (selected when the toxin is created)|PRECLASS:1,Ranger=15 damage; cure %1 save.|PoisonDarterVenomCureSaves The toxin also sickens a creature for 1 round every time it fails its saving throw to resist the poison.|PRECLASS:1,Ranger=5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Poison Darter ~ Debilitating Venom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Feature.PoisonDarterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PoisonDarterVenomFrequency|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PoisonDarterVenomDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PoisonDarterVenomCureSaves|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Debilitating Venom: A poison darter can concoct potent toxins that he can apply to his weapons. He can use this ability %1 times per day.|RangerLVL/2+WIS"
+      },
+      {
+        "key": "DESC",
+        "value": " He can expend a daily use of his toxic skin racial trait to employ his debilitating venom ability an additional time.|PREABILITY:1,CATEGORY=Special Ability,Grippli ~ Toxic Skin"
+      },
+      {
+        "key": "DESC",
+        "value": " The debilitating venom functions only for the poison darter and becomes inert if not used within 1 hour. Creating a debilitating venom is a standard action, and it can be applied to a weapon as a move action. Debilitating Venom-injury; save Fortitude DC %1; frequency 1/round for %2 rounds; effect 1d%3 Dexterity|10+RangerLVL/2+WIS|PoisonDarterVenomFrequency|PoisonDarterVenomDamage"
+      },
+      {
+        "key": "DESC",
+        "value": ", Strength, or Constitution (selected when the toxin is created)|PRECLASS:1,Ranger=15"
+      },
+      {
+        "key": "DESC",
+        "value": " damage; cure %1 save.|PoisonDarterVenomCureSaves"
+      },
+      {
+        "key": "DESC",
+        "value": " The toxin also sickens a creature for 1 round every time it fails its saving throw to resist the poison.|PRECLASS:1,Ranger=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonDarterVenomFrequency|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonDarterVenomFrequency|2|PRECLASS:1,Ranger=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonDarterVenomDamage|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonDarterVenomDamage|1|PRECLASS:1,Ranger=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonDarterVenomDamage|2|PRECLASS:1,Ranger=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonDarterVenomCureSaves|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonDarterVenomCureSaves|1|PRECLASS:1,Ranger=10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 690,
+    "record_key": "Poison Darter ~ Debilitating Venom"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}
