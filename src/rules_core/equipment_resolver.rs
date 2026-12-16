@@ -1007,7 +1007,8 @@ mod tests {
         // + 13 gap rows of haunted_heroes_handbook: 9,407.
         // + 8 gap rows of heroes_of_golarion: 9,415.
         // + 1 gap row of blood_of_the_beast (the Clockwork artisan's-tools modifier): 9,416.
-        assert_eq!(rows.len(), 9_416);
+        // - 2 gap rows of advanced_class_guide (the `.FORGET` directive rows, CODEX-136): 9,414.
+        assert_eq!(rows.len(), 9_414);
 
         // CRB first, then the documented chain order -- the property the
         // "CRB behaviour unchanged" guarantee rests on.
