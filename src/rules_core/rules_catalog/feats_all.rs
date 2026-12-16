@@ -586,7 +586,7 @@ mod tests {
     #[test]
     fn spans_every_ingested_book_with_their_real_counts() {
         let books = hand_authored_feat_tables();
-        assert_eq!(books.len(), 34); // + Advanced Class Origins, Occult Origins, Haunted Heroes Handbook, heroes_of_golarion
+        assert_eq!(books.len(), 35); // + Advanced Class Origins, Occult Origins, Haunted Heroes Handbook, heroes_of_golarion, blood_of_the_beast
         assert_eq!(books[0].rule_set, RuleSetId::Crb);
         assert_eq!(books[0].entries.len(), 185);
         assert_eq!(books[1].rule_set, RuleSetId::Apg);

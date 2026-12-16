@@ -953,7 +953,11 @@ mod prerequisite_tests {
         // converted degraded with no gate.
         // **525 -> 524** when Pathfinder `PREATT` converted to a base-attack floor: Recall Ammunition's `PREMULT:3`
         // (Gunslinger grit, base attack +9, Spellcraft 5) is unmet for this Fighter.
-        assert_eq!(eligible, 524, "a starting Fighter's real eligible-feat count");
+        // **524 -> 528** when blood_of_the_beast's 26 feat gap rows joined (2472 -> 2498 records): four more are open
+        // to this Fighter (this test's failing-run count; not printed by name -- by their `PRE` lines the open ones
+        // are among Mobile Acrobat (only a `PRETEXT`), Combat Stamina (base attack +1), Knotted Nets (base attack +1,
+        // `PREWEAPONPROF` unmodelled) and Graceful Athlete (`PRESIZEGT` unmodelled, two skill ranks)).
+        assert_eq!(eligible, 528, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

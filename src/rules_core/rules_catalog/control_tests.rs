@@ -535,6 +535,7 @@ const REPLACED: &[&str] = &[
     "advanced_class_origins/spell_list/SPELL_LIST",
     "occult_origins/spell_list/SPELL_LIST",
     "haunted_heroes_handbook/spell_list/SPELL_LIST",
+    "blood_of_the_beast/spell_list/SPELL_LIST",
     "inner_sea_gods/monster_abilities",
     "inner_sea_gods/monster_abilities_static",
     "inner_sea_gods/monster_data/MONSTERS",
