@@ -189,3 +189,21 @@ rule of 2026-12-14 (AGENTS.md rule 10) says: run only the tests that read the ch
 desktop suite. The desktop stage was run once at `d34a053e8b` (1479 passed, 1 failed; the one failure was CODEX-125, now fixed);
 the E6.7 files have not changed since (`git diff --name-only 19ce74310a d79df07c2f -- apps/desktop/src-tauri/src/packs docs/packs`
 prints nothing); the failing test and `packs::` were re-run green at `d79df07c2f`. Decided without the operator; may be overturned.
+
+## D-27. The package ships as 0.49.<build>; there is no 0.48 (2026-12-16)
+
+STC-49 merged first. `develop` holds `0.49.0` (`git show origin/develop:apps/desktop/src-tauri/tauri.conf.json | grep '"version"'`),
+and this branch holds the same since the merge of `develop`. A version never goes back (STC-47 `decisions.md` D-19). So this
+package changes no version file; the build number tells its builds from STC-49's.
+
+The STC-49 session relayed this as the operator's ruling of 2026-12-16 (comment on CODEX-1, written by that session, not
+first-hand). The repo facts alone give the same result.
+
+What follows:
+- `docs/stc/current-release.json` still moves to this package's release notes at closure (D-19: the last merge sets it).
+- The notes "retire in 0.48" (`grep -n 'retire in' scripts/package_name_guard.py scripts/tests/test_package_name_guard.py`)
+  name a version that will not exist. Card E4.2 removes those values in this package. If E4.2 does not run, closure changes
+  the note to the next version that will exist.
+- Release notes use the headings the validator asks for
+  (`python3 scripts/tranche/validate-tranche-notes.py --release-notes-path <notes>`), checked before the pull request.
+

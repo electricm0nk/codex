@@ -7,7 +7,7 @@ scope: docs/stc/stc-48-paizo-books-first-ten
 artifact_type: release-index
 canonical_branch: tranche-48
 board: YouTrack project CODEX, board "Codex STC-48", epic CODEX-1 (./youtrack.md)
-target_version: 0.48.0
+target_version: 0.49.0
 canonical_source: docs/stc/stc-48-paizo-books-first-ten (this folder)
 date: 2026-12-09
 ---
@@ -58,7 +58,7 @@ Figures are as of `tranche-48` at `354fa5e310` (= `origin/develop`, 2026-12-06).
 | Intake cards | 15 tagged `STC-48-intake`: CODEX-2…13, CODEX-15, CODEX-82 and CODEX-89 (`youtrack.md §2`; YouTrack search `tag: STC-48-intake`, denominator: all CODEX cards with that tag) |
 | Books in scope | 10 of the 119 Paizo book folders held by none of our data (`awk -F'\t' '$1=="paizo"&&$4=="none"{u++} END{print u}' docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_0/book-census.tsv` → `119`; the old census gave 121, the two folders adventurers_armory_2 and melee_tactics_toolbox are mapped since STC-47); the ten are the 10 largest by record count (`decisions.md` D-3). The count of records per book is **measured** by E0.2 (`content-unit-inventory.md`) |
 | Definition of Done | 14 rows, `scope-draft.md §4` (`awk '/^## 4/{f=1;next} /^## 5/{f=0} f && /^[0-9]+\. /{n++} END{print n}' docs/stc/stc-48-paizo-books-first-ten/scope-draft.md`) |
-| Target version | `0.48.0`; the publish stamps `0.48.<run>` |
+| Target version | `0.49.0`, no change of the version files; the publish stamps `0.49.<run>` (D-27) |
 | Dispatch mechanism | `Workflow` script from a live local session, `workflow-instruction.md §2` |
 | Cadence | N/A |
 | Launch gates | operator's go; STC-47 merged to `develop` (the book tools live only on `tranche-47` today) |
