@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 use codex::rules_core::character_input::{
-    AbilityScores, AcquisitionMode, ActiveState, CharacterClassLevel, CharacterInput, ChosenCharacterState, EquipmentSelection,
+    AbilityScores, AbilitySelection, AcquisitionMode, ActiveState, CharacterClassLevel, CharacterInput, ChosenCharacterState, EquipmentSelection,
     SelectedChoice, SkillAllocation, SpellSelection,
 };
 use codex::rules_core::corpus_loader::{BookCorpusRoot, load_book_corpus};
@@ -158,7 +158,20 @@ fn character_input(file: &ImportFile) -> CharacterInput {
                 })
                 .collect(),
             class_ability_activations: Vec::new(),
-            ability_selections: Vec::new(),
+            ability_selections: chosen["abilitySelections"]
+                .as_array()
+                .map(|rows| {
+                    rows.iter()
+                        .map(|row| AbilitySelection {
+                            subtab: text(&row["subtab"]),
+                            pool: text(&row["pool"]),
+                            record_key: text(&row["recordKey"]),
+                            level: row["level"].as_u64().expect("a level") as u8,
+                            target: row["target"].as_str().map(str::to_owned),
+                        })
+                        .collect()
+                })
+                .unwrap_or_default(),
         },
         selection_provenance: Vec::new(),
     }
@@ -606,13 +619,16 @@ fn pcg_import_fixtures_the_unchained_builds_compute_as_their_unchained_class() {
 }
 
 /// A trait line is a selected trait when the engine holds the trait (D-39): `pf_Paladin`'s campaign
-/// trait gives +2 initiative; a trait it does not hold stays a custom feat, as before.
+/// trait gives +2 initiative, and Rich Parents is a trait the Traits sub-tab offers (a converted
+/// `trait` record). A trait with no record (`pf_Rogue`'s Brigand) stays a custom feat, as before.
 #[test]
 fn pcg_import_fixtures_a_trait_the_engine_holds_is_a_selected_trait() {
     let file = oracle_fixture("pf_Paladin.pcg");
-    assert_eq!(file.character_input.chosen.selected_traits, ["trait:trait_chance_savior"]);
-    assert!(!file.custom.feats.iter().any(|record| record.name == "Chance Savior"), "{:?}", file.custom.feats);
-    assert!(file.custom.feats.iter().any(|record| record.name == "Rich Parents ~ Trait"), "a trait the engine does not hold stays a custom feat");
+    assert_eq!(file.character_input.chosen.selected_traits, ["trait:trait_rich_parents", "trait:trait_chance_savior"]);
+    assert!(!file.custom.feats.iter().any(|record| record.name == "Chance Savior" || record.name == "Rich Parents ~ Trait"), "{:?}", file.custom.feats);
+    let rogue = oracle_fixture("pf_Rogue.pcg");
+    assert_eq!(rogue.character_input.chosen.selected_traits, ["trait:trait_natural_born_leader"]);
+    assert!(rogue.custom.feats.iter().any(|record| record.name == "Brigand"), "a trait with no record stays a custom feat: {:?}", rogue.custom.feats);
     let input = character_input(&file);
     let initiative = |input: &CharacterInput| {
         build_pilot_headless_receipt(input).computation.explanations.into_iter().find(|row| row.id == "initiative.total").map(|row| row.value)
@@ -622,6 +638,40 @@ fn pcg_import_fixtures_a_trait_the_engine_holds_is_a_selected_trait() {
     assert_eq!(initiative(&input).zip(initiative(&without)).map(|(with, without)| with - without), Some(2));
 }
 
+
+/// A `CATEGORY:Special Ability` pool pick is the class feature record the character's pools offer, saved
+/// as the app's Class Features pick: `pf_Rogue`'s talents and `pf_Paladin`'s mercies and divine bond
+/// (the keys of an older PCGen data set: `Staggered Mercy`, `Canny Observer ~ Rogue Talent`). The
+/// picks leave the custom feats, the character still computes, and the report maps the lines.
+/// **Does not cover:** a pick that names a target (Guileful Polyglot's languages), a favored class bonus.
+#[test]
+fn pcg_import_fixtures_a_class_feature_pool_pick_is_the_engines_record() {
+    for (sample, expected) in [
+        (
+            "pf_Rogue.pcg",
+            &[
+                "core_rulebook:class_feature:rogue_talent_crippling_strike",
+                "core_rulebook:class_feature:rogue_talent_improved_evasion",
+                "advanced_players_guide:class_feature:rogue_talent_canny_observer",
+                "core_rulebook:class_feature:rogue_talent_trap_spotter",
+            ][..],
+        ),
+        ("pf_Paladin.pcg", &["core_rulebook:class_feature:divine_bond_celestial_spirit", "core_rulebook:class_feature:mercy_staggered", "core_rulebook:class_feature:mercy_sickened"][..]),
+    ] {
+        let file = oracle_fixture(sample);
+        let held: Vec<&str> = file.character_input.chosen.ability_selections.iter().map(|pick| pick.record_key.as_str()).collect();
+        for record in expected {
+            assert!(held.contains(record), "{sample}: {record} in {held:?}");
+            let label = record.rsplit('_').next().unwrap_or(record);
+            assert!(!file.custom.feats.iter().any(|feat| feat.name.to_lowercase().contains(label) && !feat.name.contains('(')), "{sample}: {label} left the custom feats: {:?}", file.custom.feats);
+        }
+        assert!(file.character_input.chosen.ability_selections.iter().all(|pick| pick.subtab == "class_features"), "{sample}");
+        assert!(file.report.lines.iter().filter(|line| line.to.starts_with("abilitySelections ")).count() >= expected.len(), "{sample}: each pick is a mapped line");
+        let ids: Vec<&str> = file.custom.feats.iter().map(|feat| feat.id.as_str()).collect();
+        assert!(ids.iter().enumerate().all(|(at, id)| *id == format!("pcg-feat-{}", at + 1)), "{sample}: custom feats numbered in order: {ids:?}");
+        engine_verdict(&character_input(&file)).unwrap_or_else(|unmet| panic!("{sample}: {unmet:?}"));
+    }
+}
 
 /// A row the file does not hold is added only while the engine refuses the character without it:
 /// an Alchemist whose file records its own extracts is given no default extract.

@@ -201,12 +201,14 @@ fn stacks_samples_emit_one_copy_per_line() {
         assert_eq!(stacked, pieces, "{sample}: pieces conserved");
 
         let set = sets.active_set();
-        let selections = &file.character_input.chosen.equipment_selections;
+        // The Power Attack toggle row is no item: the importer turns it on or off, the set never places
+        // it, and the app keeps no copy of it (`character_hub.rs` `is_owned_copy`).
+        let selections: Vec<_> = file.character_input.chosen.equipment_selections.iter().filter(|row| row.item_id != "power_attack").collect();
         let keys = codex::saved_character::equipment_sets::copy_keys(selections.iter().map(|row| {
             let bonus = (1..=10u8).filter(|n| row.applied_modifiers.iter().any(|m| m.contains(&format!("+{n} ~")))).max().unwrap_or(0);
             (row.item_id.as_str(), bonus)
         }));
-        for (row, key) in selections.iter().zip(&keys) {
+        for (row, key) in selections.into_iter().zip(&keys) {
             let projected = format!("{:?}", project(set, std::slice::from_ref(key))[0]);
             assert_eq!(row.active_state, projected, "{sample}: {}", key.map_key());
         }
