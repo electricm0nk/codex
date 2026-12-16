@@ -1875,7 +1875,8 @@ mod tests {
         assert_eq!(count_by_book_category(&response, "APG", "Equipmods"), 37);
 
         assert_eq!(count_by_book_category(&response, "ACG", "ArmsArmor"), 20);
-        assert_eq!(count_by_book_category(&response, "ACG", "General"), 62);
+        // 62 -> 60: the two `.FORGET` directive rows left the ACG gap table (CODEX-136).
+        assert_eq!(count_by_book_category(&response, "ACG", "General"), 60);
         assert_eq!(count_by_book_category(&response, "ACG", "MagicItems"), 141);
         assert_eq!(count_by_book_category(&response, "ACG", "Equipmods"), 96);
 

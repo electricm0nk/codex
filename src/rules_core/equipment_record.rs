@@ -651,7 +651,9 @@ mod container_tests {
         // + technology_guide's 3 Ammunition records: (91, 80, 245, 41) -> (91, 80, 248, 41).
         // + heroes_of_golarion's 2 firearms (projectile, each naming its cartridge family) and 6 Ammunition
         // records: (91, 80, 248, 41) -> (93, 82, 254, 41) (this test's failing-run output).
-        assert_eq!(a, (93, 82, 254, 41), "uses ammunition, names a family, is ammunition, states BASEQTY");
+        // + the two APG corrosive burst eqmods (`CRRSVE_BRST_M`, `_R`, `TYPE:Weapon.Ammunition`), whose raw tokens the
+        // equipment enricher wrote once (CODEX-105): (93, 82, 254, 41) -> (93, 82, 256, 41).
+        assert_eq!(a, (93, 82, 256, 41), "uses ammunition, names a family, is ammunition, states BASEQTY");
     }
 
     #[test]

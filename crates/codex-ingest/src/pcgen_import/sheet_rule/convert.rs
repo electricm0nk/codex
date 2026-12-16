@@ -1807,6 +1807,11 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         // label for a single-line record, else the first line's), so every join over principal
         // labels resolves exactly as before.
         let principal_label = if lines.len() > 1 { lines[0].label.clone() } else { label.clone() };
+        if !principal_carries_more_than_its_line(&lines, &acc, &out, &record.id) && !lines[0].suffix.as_deref().is_some_and(|s| s.starts_with("spell")) {
+            // A special ability split only for its gate: its one line keeps the words it printed
+            // under before the split (`Gunslinger Initiative`).
+            lines[0].label = label.clone();
+        }
         lines.insert(0, Line { seq: None, suffix: None, label: principal_label, value: SheetValue::Text, also: Vec::new(), target: None, bonus_type: None, applies: Applies::Always, prose: Vec::new() });
     } else if lines[0].suffix.as_deref().is_some_and(|s| s.starts_with("spell")) {
         // A record's principal is the record (an item, a class feature, a racial trait): a spell

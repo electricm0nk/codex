@@ -871,7 +871,8 @@ mod tests {
         // has the full story). 3312 - 3 = 3309; 4 + 3 = 7.
         assert_eq!(count(EQUIPMENT_BOOK_CRB), 3309);
         assert_eq!(count(EQUIPMENT_BOOK_APG), 375);
-        assert_eq!(count(EQUIPMENT_BOOK_ACG), 319);
+        // 319 -> 317: the two ACG `.FORGET` directive rows left the gap table (CODEX-136).
+        assert_eq!(count(EQUIPMENT_BOOK_ACG), 317);
         assert_eq!(count(EQUIPMENT_BOOK_B1), 7);
         assert_eq!(count(EQUIPMENT_BOOK_ARG), 215);
         assert_eq!(count(EQUIPMENT_BOOK_PU), 42);

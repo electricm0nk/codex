@@ -298,10 +298,12 @@ mod tests {
         let mut input = census("gunslinger", 3);
         input.chosen.selected_traits.push("trait:trait_veteran_of_battle".to_owned());
         let notes = notes_for(&input, &[]);
+        // The deed's gated bonus is the record's own line (`#bonus0`): the record itself is held always.
         let deed: Vec<&ConditionalNote> =
-            notes.initiative.iter().filter(|n| n.rule_id == "ultimate_combat:class_feature:gunslinger_gunslinger_initiative").collect();
+            notes.initiative.iter().filter(|n| n.rule_id.starts_with("ultimate_combat:class_feature:gunslinger_gunslinger_initiative")).collect();
         assert_eq!(deed.len(), 1, "{notes:#?}");
         assert_eq!(deed[0].value, "+2");
+        assert_eq!(deed[0].label, "Gunslinger Initiative", "the line keeps the record's words");
         assert_eq!(deed[0].condition, "when active", "the engine's own condition words");
         assert!(notes.initiative.iter().all(|n| n.rule_id != "advanced_players_guide:trait:trait_veteran_of_battle"), "{notes:#?}");
     }
