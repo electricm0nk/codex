@@ -232,14 +232,14 @@ fn the_pre_kind_census_is_the_real_one() {
         // unmodelled in `pre_tokens.rs`), PREMULT +1, PRERACE +9, PRESKILL +3, PRETEXT +12 and PREVARGT +5
         // (this test's own failing-run output; `grep -o 'PRE[A-Z]*:' anar_feats.lst | sort | uniq -c`
         // gives PRERACE 11 = 9 + 2 negated).
-        ("!PREABILITY", 38),
+        ("!PREABILITY", 39),
         ("!PREALIGN", 6),
         // martial_arts_handbook's 67 feats add PREABILITY +77, PRECLASS +6, PREMULT +22, PREPCLEVEL +1,
         // PREPROFWITHSHIELD +1, PRERACE +3, PRESKILL +8, PRETEXT +35, PRETOTALAB +34 and PREVARGTEQ +49
         // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT and
         // PREPROFWITHSHIELD, declared unmodelled in `pre_tokens.rs`).
         ("!PRERACE", 2),
-        ("PREABILITY", 1856),
+        ("PREABILITY", 1883),
         ("PREALIGN", 29),
         // heroes_of_golarion's 21 feats add PREATT +2 (new, modelled as a base-attack floor in `pre_tokens.rs`),
         // PREVARNEQ +1 (new, declared unmodelled), PREABILITY +15, PRECLASS +1, PREDEITY +2, PREFACT +13,
@@ -247,28 +247,32 @@ fn the_pre_kind_census_is_the_real_one() {
         // failing-run output, diffed per kind).
         ("PREATT", 2),
         ("PRECHECKBASE", 3),
-        ("PRECLASS", 155),
+        ("PRECLASS", 157),
         ("PREDEITY", 84),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
         ("PREDR", 1),
-        ("PREFACT", 256),
+        ("PREFACT", 257),
         ("PREHANDSGTEQ", 1),
         ("PREHD", 9),
         ("PRELEGSGTEQ", 1),
-        ("PRELEVEL", 40),
+        ("PRELEVEL", 43),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 493),
+        ("PREMULT", 499),
         ("PREPCLEVEL", 15),
         ("PREPROFWITHARMOR", 7),
         ("PREPROFWITHSHIELD", 10),
-        ("PRERACE", 53),
+        ("PRERACE", 57),
         ("PRERULE", 4),
         ("PRESIZEEQ", 2),
+        // blood_of_the_beast's 26 feats add PRESIZEGT +1 (new, declared unmodelled), !PREABILITY +1, PREABILITY +27,
+        // PRECLASS +2, PREFACT +1, PRELEVEL +3, PREMULT +6, PRERACE +4, PRESKILL +6, PRETEXT +24, PRETOTALAB +5,
+        // PREVARGTEQ +8, PREWEAPONPROF +1 (this test's own failing-run output, diffed per kind): +89 clauses.
+        ("PRESIZEGT", 1),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 407),
+        ("PRESKILL", 413),
         ("PRESPELL", 40),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
@@ -277,16 +281,16 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESPELLTYPE", 18),
         ("PRESTAT", 277),
         ("PRETEMPLATE", 34),
-        ("PRETEXT", 375),
-        ("PRETOTALAB", 449),
+        ("PRETEXT", 399),
+        ("PRETOTALAB", 454),
         ("PREVAREQ", 14),
         ("PREVARGT", 14),
-        ("PREVARGTEQ", 1158),
+        ("PREVARGTEQ", 1166),
         ("PREVARLT", 4),
         ("PREVARLTEQ", 2),
         ("PREVARNEQ", 1),
         ("PREVISION", 2),
-        ("PREWEAPONPROF", 26),
+        ("PREWEAPONPROF", 27),
     ]
     .into_iter()
     .map(|(kind, count)| (kind.to_owned(), count))
@@ -342,13 +346,15 @@ fn the_pre_kind_census_is_the_real_one() {
     // PREMULT +2, PRESKILL +4, PRETOTALAB +2 (this test's own failing-run output, diffed per kind).
     // 5877 -> 5930 (modelled 5189 -> 5234): heroes_of_golarion's feats, +53 clauses, 45 of them modelled
     // (all but PREDEITY's +2, PRETEXT's +3, PREVARNEQ's +1 and PREWEAPONPROF's +2).
-    assert_eq!(total, 5930);
+    // 5930 -> 6019 (modelled 5234 -> 5297): blood_of_the_beast's feats, +89 clauses, 63 of them modelled
+    // (all but PRESIZEGT's +1, PRETEXT's +24 and PREWEAPONPROF's +1).
+    assert_eq!(total, 6019);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 5234);
+    assert_eq!(modelled, 5297);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
