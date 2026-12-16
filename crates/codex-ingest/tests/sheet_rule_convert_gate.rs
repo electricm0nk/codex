@@ -407,7 +407,9 @@ fn no_fifth_multi_label_weapon_set_family_appears_silently() {
     // 63 -> 64: the Pale Stranger racial-traits record (Bestiary 3) grants a Pistol-family set. The two
     // newest books add none: `git grep -l '"WeaponSet"' <rev> -- data/sheet_rules | awk 'END{print NR}'` is 56 at the
     // commit before them and at their head.
-    assert_eq!(total_ws_grants, 64, "WeaponSet grant count moved -- re-derive this test's denominator");
+    // 64 -> 68: martial_arts_handbook's Softstrike monk (Weapon Group Monk.Bludgeoning) and technology_guide's
+    // Exotic Weapon Proficiency (Firearms), (Heavy Weaponry) and Savage Technologist (Firearm) grant a set each.
+    assert_eq!(total_ws_grants, 68, "WeaponSet grant count moved -- re-derive this test's denominator");
     // 27 -> 28: the Pale Stranger grant names a member set no earlier record names (one label, so no new
     // multi-label family; the multi-label count below is unchanged).
     assert_eq!(sets.len(), 28, "distinct WeaponSet member-set count moved -- re-derive this test's denominator");
@@ -465,7 +467,8 @@ fn package_on_disk_is_fresh_and_clean() {
     // **49,450 -> 49,963**: + the 513 units of the two books in
     // `docs/work-inventory.pathfinder-1e-added.json`
     // (`python3 -c "import json;print(len(json.load(open('docs/work-inventory.pathfinder-1e-added.json'))['units']))"`).
-    assert_eq!(r.report.records, 49_963, "records = every docs/work-inventory.json unit + the added books' units");
+    // **49,963 -> 53,490**: the added-books inventory now holds 4,040 units (49,450 + 4,040), same command.
+    assert_eq!(r.report.records, 53_490, "records = every docs/work-inventory.json unit + the added books' units");
     assert_eq!(r.report.converted + r.report.refused, r.report.records);
     if let Err(problems) = check(&repo().join("data/sheet_rules"), &r) {
         panic!("{} problem(s), e.g. {:?}", problems.len(), problems.iter().take(8).collect::<Vec<_>>());

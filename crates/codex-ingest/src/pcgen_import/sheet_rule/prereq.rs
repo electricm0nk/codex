@@ -695,6 +695,7 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
         }
         "PREDR" => situational("requires damage reduction"),
         "PREHANDSGTEQ" | "PREHANDSGT" | "PREHANDSEQ" | "PREHANDSLT" | "PREHANDSLTEQ" => situational(&format!("requires {} hands", body.trim())),
+        "PRELEGSGTEQ" => situational(&format!("requires {} or more legs", body.trim())),
         "PREREACHGTEQ" | "PREREACHGT" | "PREREACHEQ" => situational(&format!("requires reach {} ft. or more", body.trim())),
         "PRETEXT" => pretext(ctx, body),
         "PREITEM" => {
@@ -974,6 +975,23 @@ mod tests {
             class_selection_of: None,
             joined: true,
         }
+    }
+
+    /// The four heads the added books carry with no mapping row (`_tokens.json` census:
+    /// `unmapped:PREATT`, `PRELEGSGTEQ`, `PREREGION`, `PRESIZEGT`) each read under a row now:
+    /// base attack, legs as words, a region as no gate, size as a rank.
+    #[test]
+    fn the_added_books_prerequisite_heads_each_have_a_row() {
+        for head in ["PREATT", "PRELEGSGTEQ", "PREREGION", "PRESIZEGT"] {
+            assert!(super::super::table::row_for_head(head, "").is_some(), "{head} has a mapping row");
+        }
+        let tree = tree_with_parent(&[]);
+        let index = CorpusIndex::default();
+        let record = minimal_record("book:feat:sure_footed");
+        let closure = Closure::default();
+        let mut ctx = RecordCtx::new(&tree, &index, &record, &closure);
+        assert_eq!(convert_pre_token(&mut ctx, "PRELEGSGTEQ:4"), Ok(Applies::Situational { text: "requires 4 or more legs".into() }));
+        assert_eq!(convert_pre_token(&mut ctx, "PREREGION:Varisia"), Ok(Applies::Always));
     }
 
     /// F1 adversarial finding 4, the `resolve_holdable_rule` half: an ambiguous parent-retry

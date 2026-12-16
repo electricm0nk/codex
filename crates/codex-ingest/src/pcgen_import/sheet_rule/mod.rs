@@ -2241,7 +2241,9 @@ mod term_level_refusal_gate {
         // a feat, a companion; by degradation: 56 Expanded Versatility rows reading `SKILL.<name>.MISC`, 10 malformed
         // formulas, 7 traits gated by `PREREGION`, 2 unmapped `PRESIZEGT` gates, 4 identifiers no `DEFINE` states --
         // `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells` (Naga bloodline), `DruidLevel`, `HP` -- and one `BONUS:LOADMULT`).
-        assert_eq!(degraded.len(), 456, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 456 -> 433: the gate heads `PREREGION` (20 records), `PRESIZEGT` (2) and `PRELEGSGTEQ` (Sure-Footed) have
+        // mapping rows (CODEX-160); `jq .degraded_records data/sheet_rules/_report.json`.
+        assert_eq!(degraded.len(), 433, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

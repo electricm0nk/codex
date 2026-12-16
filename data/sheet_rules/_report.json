@@ -102,7 +102,7 @@
     }
   },
   "refused_by_token_type": {},
-  "degraded_records": 456,
+  "degraded_records": 433,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -162,10 +162,7 @@
     "HITDIE (\u0025-step\u003a \u0025+1, \u0025/4)": 8,
     "NATURALATTACKS (die shape)": 7,
     "SIZE (formula)": 1,
-    "SPELLS (PI-redacted token)": 78,
-    "unmapped\u003aPRELEGSGTEQ": 1,
-    "unmapped\u003aPREREGION": 20,
-    "unmapped\u003aPRESIZEGT": 2
+    "SPELLS (PI-redacted token)": 78
   },
   "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6",
   "converter_version": "sheet_rule_convert/0.16.0"

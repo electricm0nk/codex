@@ -13432,6 +13432,138 @@
       "covers_token_heads": [
         "STARTSKILLPTS"
       ]
+    },
+    {
+      "token_type": "PREATT",
+      "family": "prereq",
+      "maps_to": "Applies",
+      "rule": "PREATT:<n> -> Compare{BaseAttack >= Const(n)} (PCGen PreAttackTester).",
+      "expr_shape": "n/a",
+      "applies_shape": "Compare",
+      "prose_effect": "none",
+      "units": {
+        "non_done": null,
+        "of": null,
+        "basis": "added books (docs/work-inventory.pathfinder-1e-added.json); the converter census _tokens.json named the head unmapped",
+        "lane_units": null,
+        "note": null
+      },
+      "examples": [
+        {
+          "raw": "PREATT:<n>"
+        }
+      ],
+      "oracle_check": "sheet-line only",
+      "confidence": "high",
+      "provenance": "lane",
+      "judge": {
+        "refuted": false,
+        "axis": [],
+        "fix": "keep"
+      },
+      "resolved_conflict": [],
+      "covers_token_heads": [
+        "PREATT"
+      ]
+    },
+    {
+      "token_type": "PRELEGSGTEQ",
+      "family": "prereq",
+      "maps_to": "Applies",
+      "rule": "PRELEGSGTEQ:<n> -> Situational('requires <n> or more legs'): the sheet holds no legs total.",
+      "expr_shape": "n/a",
+      "applies_shape": "Words",
+      "prose_effect": "none",
+      "units": {
+        "non_done": null,
+        "of": null,
+        "basis": "added books (docs/work-inventory.pathfinder-1e-added.json); the converter census _tokens.json named the head unmapped",
+        "lane_units": null,
+        "note": null
+      },
+      "examples": [
+        {
+          "raw": "PRELEGSGTEQ:4"
+        }
+      ],
+      "oracle_check": "sheet-line only",
+      "confidence": "high",
+      "provenance": "lane",
+      "judge": {
+        "refuted": false,
+        "axis": [],
+        "fix": "keep"
+      },
+      "resolved_conflict": [],
+      "covers_token_heads": [
+        "PRELEGSGTEQ"
+      ]
+    },
+    {
+      "token_type": "PREREGION",
+      "family": "prereq",
+      "maps_to": "Metadata(ignored-by-sheet)",
+      "rule": "PREREGION:<region> -> Always: a campaign region is not a sheet gate (as PREBIRTHPLACE, PRECITY).",
+      "expr_shape": "n/a",
+      "applies_shape": "Always (metadata)",
+      "prose_effect": "none",
+      "units": {
+        "non_done": null,
+        "of": null,
+        "basis": "added books (docs/work-inventory.pathfinder-1e-added.json); the converter census _tokens.json named the head unmapped",
+        "lane_units": null,
+        "note": null
+      },
+      "examples": [
+        {
+          "raw": "PREREGION:<region>"
+        }
+      ],
+      "oracle_check": "sheet-line only",
+      "confidence": "high",
+      "provenance": "lane",
+      "judge": {
+        "refuted": false,
+        "axis": [],
+        "fix": "keep"
+      },
+      "resolved_conflict": [],
+      "covers_token_heads": [
+        "PREREGION"
+      ]
+    },
+    {
+      "token_type": "PRESIZEGT",
+      "family": "prereq",
+      "maps_to": "Applies",
+      "rule": "PRESIZEGT:<code> -> Compare{Size > Const(rank)}.",
+      "expr_shape": "n/a",
+      "applies_shape": "Compare",
+      "prose_effect": "none",
+      "units": {
+        "non_done": null,
+        "of": null,
+        "basis": "added books (docs/work-inventory.pathfinder-1e-added.json); the converter census _tokens.json named the head unmapped",
+        "lane_units": null,
+        "note": null
+      },
+      "examples": [
+        {
+          "raw": "PRESIZEGT:M"
+        }
+      ],
+      "oracle_check": "sheet-line only",
+      "confidence": "high",
+      "provenance": "lane",
+      "judge": {
+        "refuted": false,
+        "axis": [],
+        "fix": "keep"
+      },
+      "resolved_conflict": [],
+      "covers_token_heads": [
+        "PRESIZEGT"
+      ]
     }
   ],
   "rows_added": [
@@ -13440,6 +13572,12 @@
       "at": "07e29075b4453605f1dcdd06f21ae4b1fd7deef1",
       "count": 24,
       "why": "token-coverage.json listed 25 token types with no mapping row and no named refusal; 24 get a row here and GLOBALVAR:ABILITY is a head alias onto the ABILITY row (table.rs::row_for_head, the PRERACETYPE precedent). None is a Number mapping."
+    },
+    {
+      "by": "E7.2 (CODEX-160)",
+      "at": "tranche-48",
+      "count": 4,
+      "why": "the added books carry four PRE heads with no row (PREATT, PRELEGSGTEQ, PREREGION, PRESIZEGT); the converter census named each unmapped."
     }
   ]
 }
