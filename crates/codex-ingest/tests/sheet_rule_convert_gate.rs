@@ -412,7 +412,10 @@ fn no_fifth_multi_label_weapon_set_family_appears_silently() {
     assert_eq!(total_ws_grants, 68, "WeaponSet grant count moved -- re-derive this test's denominator");
     // 27 -> 28: the Pale Stranger grant names a member set no earlier record names (one label, so no new
     // multi-label family; the multi-label count below is unchanged).
-    assert_eq!(sets.len(), 28, "distinct WeaponSet member-set count moved -- re-derive this test's denominator");
+    // 28 -> 30: the four added-book grants above bring two member sets no earlier record names, each under one
+    // label, so the multi-label count below is unchanged (counted by walking every `WeaponSet` grant of
+    // data/sheet_rules and keying it by its sorted members).
+    assert_eq!(sets.len(), 30, "distinct WeaponSet member-set count moved -- re-derive this test's denominator");
     assert_eq!(
         multi.len(),
         3,
