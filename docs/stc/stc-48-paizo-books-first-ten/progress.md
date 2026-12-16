@@ -121,6 +121,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - found CODEX-163 | complete (3 of 3 R2 rows; `LEFT48 R2` 9 -> 6; count 122 -> 119) | `2126a61ff4` (see `git log --grep 'found CODEX-163'` on tranche-48) | `artifacts/found/CODEX-163_cycle_receipt.md` (a plain `.pcg` line's WT is no override of a record that states a weight: PCGen never reads WT back; pf_Rogue amulet and carried weight closed; pf_Paladin not-carried gauntlet weight ruled under Q-E1.7-6, `todd-review`; desktop failure attributed to CODEX-152)
 
 - found CODEX-162 | complete (1 of 1 R3 row; `LEFT48 R3` 5 -> 4; count 119 -> 118) | see `git log --grep 'found CODEX-162'` on tranche-48 | `artifacts/found/CODEX-162_cycle_receipt.md` (a drone holding Upgraded Power Core gets 1 Resolve per 2 levels, min 1; drone resolve 1 vs 5 ruled under answer 1 §7.11)
+- found CODEX-161 | complete (2 of 2 R3 rows; `LEFT48 R3` 4 -> 2; count 118 -> 116) | see `git log --grep 'found CODEX-161'` on tranche-48 | `artifacts/found/CODEX-161_cycle_receipt.md` (follower key `drone>core:feat:skill_focus`: the engine lays a follower's own picks over the master's, the importer saves the drone's FEAT line under it, the picker offers it; the one desktop failure is CODEX-152's)
 
 ## DISCOVERED
 - CODEX-161 (from E7.3 attempt 6): a drone's own feat target (Skill Focus (Computers)) cannot be saved; the follower shares the master's choice keys and the importer drops the companion's FEAT line; 2 R3 rows.
