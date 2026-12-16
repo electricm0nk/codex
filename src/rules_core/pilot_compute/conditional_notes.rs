@@ -474,7 +474,8 @@ mod tests {
         }
         eprintln!("gatherable rules by list: {by_target:?}");
         let expected: std::collections::BTreeMap<&str, usize> = [
-            ("Hp", 10),
+            // + 1 with blood_of_the_beast (this test's own count, its `gatherable rules by list` print).
+            ("Hp", 10 + 1),
             // + 1 with technology_guide (`data/sheet_rules/technology_guide`).
             ("Initiative", 11),
             // + 1 each to Fortitude, Reflex, Will and Ac with animal_archive (its Shield Companion spell:
@@ -486,10 +487,12 @@ mod tests {
             // Hp, Fortitude, Reflex, Will and Ac fell (15, 52, 58, 77, 178 before) when the converter
             // stopped reading a `.MOD` row twice that the record already holds: 196 duplicate
             // situational rules (spell and mutagen bonuses) left the package.
-            ("Will", 64 + 2),
+            // + 1 with blood_of_the_beast (this test's own count).
+            ("Will", 64 + 2 + 1),
             // + 1 with martial_arts_handbook (Brawling Blademaster ~ Nimble, a situational AC bonus:
             // `data/sheet_rules/martial_arts_handbook/class_feature/brawling_blademaster_nimble.json`).
-            ("Ac", 164 + 2),
+            // + 8 with blood_of_the_beast (this test's own count).
+            ("Ac", 164 + 2 + 8),
             // 9 more aspect entries, all on `print: false` rules (the racial-traits rows of creature
             // races now convert, without a printed line).
             // + 1 with adventurers_armory (its Heirloom Weapon trait).
@@ -498,7 +501,8 @@ mod tests {
             // + 3 with advanced_class_origins (Scarab Stalker's Ibis, Scorpion and Uraeus animal foci, a
             // SaveBonus each, on `print: false` rules: `data/sheet_rules/advanced_class_origins/class_feature/
             // scarab_stalker_animal_focus_{ibis,scorpion,uraeus}.json`).
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9),
+            // + 7 with blood_of_the_beast (this test's own count).
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
             // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.

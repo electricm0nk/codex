@@ -779,11 +779,14 @@ mod generic_pool_group_selection_wiring_tests {
         // heroes_of_golarion adds three sorcerer bloodline groups (Phoenix and Unicorn among them), two
         // bloodrager bloodline groups (Medusa, Sphinx) and one shaman spirit group, each with a
         // resolvable member: 49/53 -> 52/56, 13/13 -> 15/15, 11/13 -> 12/14 (this test's own report).
+        // blood_of_the_beast adds the Naga sorcerer bloodline, the Naga bloodrager bloodline and one shaman spirit
+        // group, each with a resolvable member: 52/56 -> 53/57, 15/15 -> 16/16, 12/14 -> 13/15 (combined 53/56 ->
+        // 54/57, 13/14 -> 14/15) (this test's own report).
         assert!(
-            report.contains("Sorcerer Bloodline: 52/56")
-                && report.contains("Bloodrager Bloodline: 15/15")
+            report.contains("Sorcerer Bloodline: 53/57")
+                && report.contains("Bloodrager Bloodline: 16/16")
                 && report.contains("Cleric Domain: 48/73")
-                && report.contains("Shaman Spirit: 12/14")
+                && report.contains("Shaman Spirit: 13/15")
                 && report.contains("Warpriest Blessing: 0/39")
                 && report.contains("Cavalier Order: 1/8"),
             "cycle 22's own re-derived baselines must still reproduce exactly:\n{report}"
@@ -879,11 +882,14 @@ mod generic_pool_group_selection_wiring_tests {
         // exactly -- proof this pass did not silently change or duplicate the first resolver's
         // own measure, only add a second one alongside it.
         // heroes_of_golarion: 49/53 -> 52/56, 13/13 -> 15/15, 11/13 -> 12/14 (the first census's own pins).
+        // blood_of_the_beast adds the Naga sorcerer bloodline, the Naga bloodrager bloodline and one shaman spirit
+        // group, each with a resolvable member: 52/56 -> 53/57, 15/15 -> 16/16, 12/14 -> 13/15 (combined 53/56 ->
+        // 54/57, 13/14 -> 14/15) (this test's own report).
         assert!(
-            report.contains("Sorcerer Bloodline: bonus_vars=52/56")
-                && report.contains("Bloodrager Bloodline: bonus_vars=15/15")
+            report.contains("Sorcerer Bloodline: bonus_vars=53/57")
+                && report.contains("Bloodrager Bloodline: bonus_vars=16/16")
                 && report.contains("Cleric Domain: bonus_vars=48/73")
-                && report.contains("Shaman Spirit: bonus_vars=12/14")
+                && report.contains("Shaman Spirit: bonus_vars=13/15")
                 && report.contains("Warpriest Blessing: bonus_vars=0/39")
                 && report.contains("Cavalier Order: bonus_vars=1/8"),
             "the bonus_vars-only figures embedded in the combined census must still reproduce \
@@ -983,11 +989,14 @@ mod generic_pool_group_selection_wiring_tests {
         // un-traced Sorcerer Bloodline work remaining. Every other pool UNCHANGED.
         // heroes_of_golarion: Sorcerer 49/53 -> 52/56 (combined 50/53 -> 53/56), Bloodrager 13/13 ->
         // 15/15, Shaman Spirit 11/13 -> 12/14 (combined 12/13 -> 13/14) (this test's own report).
+        // blood_of_the_beast adds the Naga sorcerer bloodline, the Naga bloodrager bloodline and one shaman spirit
+        // group, each with a resolvable member: 52/56 -> 53/57, 15/15 -> 16/16, 12/14 -> 13/15 (combined 53/56 ->
+        // 54/57, 13/14 -> 14/15) (this test's own report).
         assert!(
-            report.contains("Sorcerer Bloodline: bonus_vars=52/56, combined(bonus_vars OR desc_formula)=53/56")
-                && report.contains("Bloodrager Bloodline: bonus_vars=15/15, combined(bonus_vars OR desc_formula)=15/15")
+            report.contains("Sorcerer Bloodline: bonus_vars=53/57, combined(bonus_vars OR desc_formula)=54/57")
+                && report.contains("Bloodrager Bloodline: bonus_vars=16/16, combined(bonus_vars OR desc_formula)=16/16")
                 && report.contains("Cleric Domain: bonus_vars=48/73, combined(bonus_vars OR desc_formula)=53/73")
-                && report.contains("Shaman Spirit: bonus_vars=12/14, combined(bonus_vars OR desc_formula)=13/14")
+                && report.contains("Shaman Spirit: bonus_vars=13/15, combined(bonus_vars OR desc_formula)=14/15")
                 && report.contains("Warpriest Blessing: bonus_vars=0/39, combined(bonus_vars OR desc_formula)=9/39")
                 && report.contains("Cavalier Order: bonus_vars=1/8, combined(bonus_vars OR desc_formula)=2/8"),
             "the honest all-resolver figure this cycle re-derived must reproduce exactly -- a \
