@@ -38,7 +38,7 @@ use codex::rules_core::pilot_compute::sf_abilities::{self, SfAbilityBuild};
 use codex::rules_core::pilot_compute::sf_chassis::{self, SfChassisBuild};
 use codex::rules_core::pilot_compute::sf_defense::{self, SfBuild};
 use codex::rules_core::pilot_compute::sf_loadout::{self, SfLoadout};
-use codex::rules_core::pilot_compute::{sf_attack, sf_skills, sf_spells};
+use codex::rules_core::pilot_compute::{sf_attack, sf_companion, sf_skills, sf_spells};
 use codex::rules_core::sheet_rule::{Ability, BonusTarget, Choice, Effect, Expr, Fact, OptionSet, SheetRule, SheetRulePackage, offer_selects, split_rule_id};
 use codex::rules_core::sheet_rule_package::linked_picks;
 use codex::saved_character::equipment_sets::{
@@ -311,8 +311,50 @@ pub fn convert_onto_master(master_text: &str, master_file: &str, text: &str, sou
         taken.push(key.to_owned());
         file.character_input.chosen.selected_choices.push(pick);
     }
+    for line in lines.iter().filter(|line| line.key() == "ABILITY" && line.get("CATEGORY") == Some("FEAT")) {
+        let key = line.get("KEY").unwrap_or(line.value());
+        let picks = companion_feat_picks(package, &character_input_of(&file), &kind, key, &applied_to(line));
+        if picks.is_empty() {
+            continue;
+        }
+        let to = picks.iter().map(|pick| format!("{} {}", pick.choice_set_id, pick.selection_id)).collect::<Vec<_>>().join(", ");
+        file.report.lines.push(ReportLine { key: line.key().to_owned(), from: format!("{source_file}: {key}"), outcome: Outcome::Mapped, to: format!("selectedChoices {to} ({kind} {name})") });
+        taken.push(key.to_owned());
+        file.character_input.chosen.selected_choices.extend(picks);
+    }
     file.bio.notes.push_str(&format!("\n### {kind} {name} ({source_file})\n- taken onto {master_file}: {}\n", taken.join(", ")));
     Ok(file)
+}
+
+/// A companion's own feat line (`Skill Focus`, `APPLIEDTO:Computers`), as the follower of role `kind`
+/// holds it: the feat as the pick of the follower's held pool line whose member list names it (the
+/// drone feat `Skill Focus`), unless the follower holds it already; each target as the pick of the
+/// feat's own skill offer under the follower's key ([`sf_companion::follower_choice_key`]), so a
+/// master holding the same feat keeps its own. Empty when the follower holds no way to the feat.
+fn companion_feat_picks(package: &SheetRulePackage, master: &CharacterInput, kind: &str, key: &str, targets: &[String]) -> Vec<ChoiceWire> {
+    let Some(feat) = package.find("feat", &slug(key)) else { return Vec::new() };
+    let (build, _) = starfinder_build(package, master);
+    let Ok(held) = sf_defense::held(package, &build) else { return Vec::new() };
+    let Ok(followers) = sf_companion::follower_held(package, &held) else { return Vec::new() };
+    let Some(follower) = followers.iter().find(|f| f.facts.race.as_deref().is_some_and(|race| fold(race) == fold(kind))) else { return Vec::new() };
+    let mut picks = Vec::new();
+    if !follower.held.holds(feat) {
+        let chooser = follower.held.rules.keys().filter(|id| !follower.held.removed.contains(*id)).filter_map(|id| package.rule(id)).find(|rule| {
+            matches!((&rule.offers, &rule.target), (None, Some(BonusTarget::Pool(pool))) if sf_companion::pool_member_ids(package, pool).iter().any(|m| m == feat))
+                && !follower.facts.choices.get(&rule.id).is_some_and(|chosen| !chosen.is_empty())
+        });
+        let Some(chooser) = chooser else { return Vec::new() };
+        picks.push(ChoiceWire { choice_set_id: chooser.id.clone(), selection_id: feat.to_owned() });
+    }
+    let race = follower.facts.race.as_deref().unwrap_or(kind);
+    if let Some(Choice { id, from: OptionSet::Skills(listed), .. }) = package.rule(feat).and_then(|rule| rule.offers.as_ref()) {
+        for skill in targets.iter().map(|target| slug(target)) {
+            if package.find("skill", &skill).is_some() && (listed.is_empty() || listed.iter().any(|named| named == "all" || *named == skill)) {
+                picks.push(ChoiceWire { choice_set_id: sf_companion::follower_choice_key(race, id), selection_id: skill });
+            }
+        }
+    }
+    picks
 }
 
 /// Whether a rule the master holds hands out a follower of role `kind` (`Fact::CompanionSlots`).

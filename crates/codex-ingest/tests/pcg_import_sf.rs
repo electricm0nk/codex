@@ -12,6 +12,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
+use codex::rules_core::pilot_compute::sf_companion::follower_choice_key;
 use codex::saved_character::equipment_sets::{CopyKey, Location, location_of};
 use codex_ingest::pcg_import::catalog::Catalog;
 use codex_ingest::pcg_import::map::{
@@ -164,6 +165,22 @@ fn a_drone_file_imports_onto_its_mechanic() {
         assert!(chosen.contains(pick), "{pick:?} not saved: {chosen:?}");
     }
     assert!(!file.bio.notes.contains("Import Errors"), "{}", file.bio.notes);
+    verdict(&file).expect("the Starfinder engine computes the mechanic with its drone");
+}
+
+/// A drone's own feat line (`Skill Focus`, `APPLIEDTO:Computers`) is saved as the drone's: the feat
+/// as the pick of the drone feat line that offers it, its skill under the follower's key of the
+/// feat's offer. The mechanic's own Skill Focus (Engineering) keeps its key and gains nothing.
+#[test]
+fn a_drone_files_own_feat_and_its_target_are_saved_as_the_drones() {
+    let (Some(master), Some(text)) = (sample("sf_mechanic"), sample("sf_mechanic_drone")) else { return };
+    let file = convert_onto_master(&master, "sf_mechanic.pcg", &text, "sf_mechanic_drone.pcg", catalog()).expect("imports onto the mechanic");
+    let picks = |slot: &str| -> Vec<String> {
+        file.character_input.chosen.selected_choices.iter().filter(|c| c.choice_set_id == slot).map(|c| c.selection_id.clone()).collect()
+    };
+    assert_eq!(picks("core:pool_option:drone_feat_skill_focus"), ["core:feat:skill_focus"]);
+    assert_eq!(picks(&follower_choice_key("drone", "core:feat:skill_focus")), ["computers"]);
+    assert_eq!(picks("core:feat:skill_focus"), ["engineering"], "the mechanic's own pick");
     verdict(&file).expect("the Starfinder engine computes the mechanic with its drone");
 }
 

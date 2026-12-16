@@ -62,6 +62,16 @@ const SRD_SAVES: &str = "SRD Saving Throws (https://www.aonsrd.com/Rules.aspx?ID
 /// The master's picks as the engine's facts read them (`choice -> [(option, option)]`).
 pub type Choices = BTreeMap<RuleId, Vec<(RuleId, String)>>;
 
+/// Between a follower's race and a choosing rule in [`follower_choice_key`]; no rule id holds it.
+const FOLLOWER_KEY: char = '>';
+
+/// The key a follower's own pick of `chooser` is saved under on its master (`drone>core:feat:skill_focus`),
+/// for a choice the master may answer too (a feat both hold): `follower_race` is the follower's race
+/// slug (`CharacterFacts::race`). [`follower_seeds`] lays it over the master's pick of `chooser`.
+pub fn follower_choice_key(follower_race: &str, chooser: &str) -> String {
+    format!("{follower_race}{FOLLOWER_KEY}{chooser}")
+}
+
 /// Every follower the master's held rules hand out: `(the offering rule, its follower race)`.
 fn followers(package: &SheetRulePackage, master: &SfHeld, choices: &Choices) -> Result<Vec<(RuleId, RuleId)>, SfChassisRefusal> {
     let mut out = Vec::new();
@@ -103,19 +113,25 @@ pub fn pool_member_ids(package: &SheetRulePackage, pool: &str) -> Vec<String> {
         .collect()
 }
 
-/// Each follower's held seed and facts: its race, the master's picks and the master link; and,
+/// Each follower's held seed and facts: its race, the master's picks with its own laid over them
+/// ([`follower_choice_key`]) and the master link; and,
 /// held through the seed, each option saved for one of the follower's held pool lines whose pool
 /// lists its members (the combat chassis's initial mods), iterated until the held set settles.
-pub fn follower_seeds(package: &SheetRulePackage, master: &SfHeld, choices: &Choices) -> Result<Vec<(HeldSeed, CharacterFacts)>, SfChassisRefusal> {
-    let followers = followers(package, master, choices)?;
+pub fn follower_seeds(package: &SheetRulePackage, master: &SfHeld, master_choices: &Choices) -> Result<Vec<(HeldSeed, CharacterFacts)>, SfChassisRefusal> {
+    let followers = followers(package, master, master_choices)?;
     if followers.is_empty() {
         return Ok(Vec::new());
     }
     let master_vars = master_vars(package, master);
     let mut out = Vec::new();
     for (_, race) in followers {
+        let slug = race.rsplit(':').next().unwrap_or(&race).to_string();
+        // The master's picks, with the follower's own (`<race>><chooser>`) laid over them; another follower's left out.
+        let own = format!("{slug}{FOLLOWER_KEY}");
+        let mut choices: Choices = master_choices.iter().filter(|(key, _)| !key.contains(FOLLOWER_KEY)).map(|(k, v)| (k.clone(), v.clone())).collect();
+        choices.extend(master_choices.iter().filter_map(|(key, picks)| Some((key.strip_prefix(&own)?.to_owned(), picks.clone()))));
         let facts = CharacterFacts {
-            race: Some(race.rsplit(':').next().unwrap_or(&race).to_string()),
+            race: Some(slug),
             level: companion_level(package, &race, &master_vars),
             choices: choices.clone(),
             master_vars: master_vars.clone(),
@@ -408,6 +424,28 @@ mod tests {
         let t = totals(package, drone).expect("the drone totals");
         assert_eq!(t.level, 10);
         assert_eq!(t.resolve.total, 5, "{:?}", t.resolve);
+    }
+
+    /// A drone's own feat target is its own: the mechanic holds Skill Focus (Engineering), the drone
+    /// Skill Focus (Computers) through its drone feat, saved under the follower's key of the feat's
+    /// offer. Neither holds the other's skill.
+    #[test]
+    fn a_followers_own_pick_of_a_choice_its_master_also_answers_stays_its_own() {
+        let package = package();
+        let s = |x: &str| x.to_string();
+        let mut build = mechanic_1();
+        build.picks.push(s("core:feat:skill_focus"));
+        build.choices.insert(s("core:feat:skill_focus"), vec![s("engineering")]);
+        build.choices.insert(s("core:companion_mod:drone#bonus2"), vec![s("core:pool_option:drone_feat_skill_focus")]);
+        build.choices.insert(s("core:pool_option:drone_feat_skill_focus"), vec![s("core:feat:skill_focus")]);
+        build.choices.insert(follower_choice_key("drone", "core:feat:skill_focus"), vec![s("computers")]);
+        let master = held(package, &build).expect("the mechanic holds");
+        let followers = follower_held(package, &master).expect("the drone holds");
+        let [drone] = followers.as_slice() else { panic!("one follower, got {}", followers.len()) };
+        assert!(drone.held.holds("core:feat:skill_focus"), "the drone holds its Skill Focus");
+        let picked = |held: &SfHeld| held.facts.choices.get("core:feat:skill_focus").map(|c| c.iter().map(|(o, _)| o.clone()).collect::<Vec<_>>());
+        assert_eq!(picked(drone), Some(vec![s("computers")]));
+        assert_eq!(picked(&master), Some(vec![s("engineering")]));
     }
 
     /// A master with no follower-granting pick has no follower.

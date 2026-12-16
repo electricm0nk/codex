@@ -506,12 +506,17 @@ pub(crate) struct Discovery {
 /// `sf_drone_print::follower_held`) beside its own: each keyed by the follower's choosing rule,
 /// its options gated and counted by the follower's own held set. The follower's feats count and
 /// automatic picks stay its own, and its picks never block creation. A follower the save cannot
-/// settle (several races, none chosen) offers nothing here; the sheet names the refusal.
+/// settle (several races, none chosen) offers nothing here; the sheet names the refusal. A feat's
+/// own choice (the drone's Skill Focus skill) is keyed by the follower's key
+/// (`sf_companion::follower_choice_key`): the master may hold the same feat with its own answer.
 pub(crate) fn discover(package: &SheetRulePackage, sf: &SfHeld, pool_counts_from: &BTreeMap<String, i64>) -> Discovery {
     let mut found = discover_held(package, sf, pool_counts_from, false);
     for follower in crate::sf_drone_print::follower_held(package, sf).unwrap_or_default() {
         let own = discover_held(package, &follower, &pool_counts(package, &follower), true);
         for mut slot in own.slots.into_iter().chain(member_list_slots(package, &follower)) {
+            if let (Some(race), true) = (follower.facts.race.as_deref(), package.rule(&slot.slot_id).is_some_and(|r| r.pool == "feat")) {
+                slot.slot_id = codex::rules_core::pilot_compute::sf_companion::follower_choice_key(race, &slot.slot_id);
+            }
             if !found.slots.iter().any(|s| s.slot_id == slot.slot_id) {
                 slot.required = false;
                 found.slots.push(slot);
@@ -1477,6 +1482,34 @@ pub(crate) mod tests {
         assert_eq!(found.auto_picks, master.auto_picks, "the drone's automatic picks are the drone's");
     }
 
+    /// A drone's feat that asks its own choice (the drone feat Skill Focus asks a skill) is offered
+    /// under the follower's key, beside the mechanic's own Skill Focus slot, and the drone's saved
+    /// pick under that key is no refused choice.
+    #[test]
+    fn a_drones_own_feat_choice_is_offered_under_the_followers_key() {
+        let mut input = crate::sf_drone_print::tests::mechanic_1_input();
+        input.chosen.selected_feats.push("core:feat:skill_focus".into());
+        let choices = &mut input.chosen.selected_choices;
+        choices.retain(|c| c.choice_set_id != "core:companion_mod:drone#bonus2");
+        let key = codex::rules_core::pilot_compute::sf_companion::follower_choice_key("drone", "core:feat:skill_focus");
+        for (set, option) in [
+            ("core:feat:skill_focus", "engineering"),
+            ("core:companion_mod:drone#bonus2", "core:pool_option:drone_feat_skill_focus"),
+            ("core:pool_option:drone_feat_skill_focus", "core:feat:skill_focus"),
+            (key.as_str(), "computers"),
+        ] {
+            choices.push(SelectedChoice { choice_set_id: set.into(), selection_id: option.into() });
+        }
+        let found = discover_in(&input);
+        let ids: Vec<&str> = found.slots.iter().map(|s| s.slot_id.as_str()).collect();
+        assert!(ids.contains(&"core:feat:skill_focus"), "the mechanic's own slot: {ids:?}");
+        let drone = found.slots.iter().find(|s| s.slot_id == key).unwrap_or_else(|| panic!("no {key} slot in {ids:?}"));
+        assert_eq!(drone.kind, "skill");
+        let picks = [SfPickDto { slot_id: key.clone(), option_id: "computers".into() }];
+        let refused: Vec<String> = pick_problems(&picks, &found.slots).into_iter().filter(|p| p.id == REFUSED_CHOICE_NOT_OFFERED).map(|p| p.message).collect();
+        assert!(refused.is_empty(), "{refused:?}");
+    }
+
     /// A drone mod the chosen chassis does not allow (the flight system on a combat drone below
     /// 11th level) is not offered, and the save refuses it; an allowed mod is not refused.
     #[test]
@@ -1885,7 +1918,9 @@ pub(crate) mod tests {
             if found.key_ability_slots.iter().any(|(id, _)| id == &rule.id) {
                 return Some(row("key ability", "yes", "n/a", "n/a", "creation fact", "answered by the class's key ability"));
             }
-            if let Some(slot) = found.slots.iter().find(|s| s.slot_id == rule.id) {
+            // A follower's feat choice is offered under the follower's key (`discover`).
+            let follower_key = sf.facts.race.as_deref().map(|race| codex::rules_core::pilot_compute::sf_companion::follower_choice_key(race, &rule.id));
+            if let Some(slot) = found.slots.iter().find(|s| s.slot_id == rule.id || Some(&s.slot_id) == follower_key.as_ref()) {
                 // `discover` offers only the members whose gate (the set's `requires`, the member's own
                 // `applies`) includes this character: a gated set's gate is enforced when every option
                 // the slot offers passes the held set's own option test.

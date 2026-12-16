@@ -9,5 +9,3 @@ pf_goldielocks	gear.natural_primary_wing@equipped	absent	1
 pf_goldielocks	gear.natural_primary_wing@equipped.weight	absent	0
 psion	feat.expandedknowledge.adapt_body	held	absent
 sf_mechanic	credits.spent	2495502	2072840
-sf_mechanic_drone	feat.skillfocus	held	absent
-sf_mechanic_drone	feat.skillfocus.computers	held	absent

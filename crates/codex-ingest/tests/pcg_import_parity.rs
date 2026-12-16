@@ -694,6 +694,15 @@ fn companion_view(kind: &str, file: &ImportFile) -> BTreeMap<String, String> {
             _ => None,
         };
     }
+    // A held feat's chosen skills, read from the follower's own picks (`Skill Focus` -> `computers`).
+    for (choice, options) in &drone.facts.choices {
+        let Some(rule) = package.rule(choice).filter(|rule| rule.pool == "feat" && drone.held.holds(choice)) else { continue };
+        if matches!(&rule.offers, Some(offer) if offer.id == *choice && matches!(offer.from, codex::rules_core::sheet_rule::OptionSet::Skills(_))) {
+            for (option, _) in options {
+                out.insert(format!("feat.{}.{}", id_tail(choice), gear_name(option)), "held".into());
+            }
+        }
+    }
     out.insert("level".into(), totals.level.to_string());
     for (name, score) in ["STR", "DEX", "CON", "INT", "WIS", "CHA"].iter().zip(totals.ability_scores) {
         if let Some(score) = score {
