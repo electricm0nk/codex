@@ -725,6 +725,7 @@ mod tests {
             level_lines: BTreeMap::new(),
             fact_index: BTreeMap::new(),
             pfs_base_keys: BTreeSet::new(),
+            pfs_mod_index: BTreeMap::new(),
             ability_category_parent: pairs.iter().map(|(c, p)| (c.to_string(), p.to_string())).collect(),
             ability_category_type: BTreeMap::new(),
             ability_category_pool: BTreeMap::new(),

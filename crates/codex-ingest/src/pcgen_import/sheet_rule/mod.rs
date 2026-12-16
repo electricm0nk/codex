@@ -262,6 +262,9 @@ fn record_from_json(tree: &PinnedTree, unit: &InventoryUnit, path: &Path) -> Opt
     // Re-joining each chain into the `BONUS:<sub>|<target>|<value>|<extras>` value the mapping
     // table already addresses hands them back. Traversal via the converter's own named reader,
     // never open-coded here (AT-35-E6-002 cycle 4's standing correction).
+    if let Some(tokens) = shipped_tokens.as_mut() {
+        tree.strip_overlay_mod_tokens(&key, tokens);
+    }
     let chains: Vec<(String, String)> = ingest_record::bonus_chain_qualifiers(data)
         .into_iter()
         .filter(|q| !q.is_empty())

@@ -266,6 +266,16 @@ fn kind_gate(kind: &str) {
         assert_eq!(selection.len(), 4, "class-selection principals (Pathfinder Unchained's four): {selection:?}");
         converted.retain(|id| !selection.contains(id));
     }
+    // A book's always-held global record (`always_held::convert_uncovered_global_rows`, e.g.
+    // `core_essentials:ability:default`) stands for PCGen's `Default` rows, no inventory unit.
+    let always_held: BTreeSet<String> = files
+        .iter()
+        .filter(|(rel, _)| rel.split('/').nth(1) == Some(kind))
+        .filter_map(|(_, bytes)| serde_json::from_slice::<Vec<SheetRule>>(bytes).ok()?.into_iter().next())
+        .filter(|r| r.always_held && !units.contains(&r.id))
+        .map(|r| r.id)
+        .collect();
+    converted.retain(|id| !always_held.contains(id));
     let refused: BTreeSet<String> = refused_ids().into_iter().filter(|id| id.split(':').nth(1) == Some(kind)).collect();
     let both: Vec<_> = converted.intersection(&refused).take(5).collect();
     assert!(both.is_empty(), "{kind}: converted AND refused: {both:?}");

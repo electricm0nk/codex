@@ -152,6 +152,9 @@ pub struct PinnedTree {
     pub fact_index: BTreeMap<String, Vec<(String, RowRef)>>,
     /// `_pfs/` files: every `(family, CATEGORY, KEY)` whose BASE row sits in an overlay file.
     pub pfs_base_keys: BTreeSet<(FileFamily, String, String)>,
+    /// `_pfs/` files: KEY-else-name (upper) -> the overlay `.MOD` rows targeting it. A corpus record
+    /// whose shipped tokens absorbed such a row has them taken out again ([`Self::strip_overlay_mod_tokens`]).
+    pub pfs_mod_index: BTreeMap<String, Vec<RowRef>>,
     /// Child `ABILITYCATEGORY` name (upper) -> its declared parent `CATEGORY` (upper), for every
     /// `ABILITYCATEGORY:<name>...CATEGORY:<parent>...` row in the tree whose parent differs from
     /// its own name (a category that names itself under its own `CATEGORY:` token, e.g. `Special
@@ -184,6 +187,20 @@ pub struct PinnedTree {
 
 /// Split a raw row into its name field and `(KEY, VALUE)` tokens, tab-separated. A field with
 /// no `:` is kept as `(field, "")`. Empty fields (runs of tabs) are dropped.
+/// Remove the last contiguous occurrence of `run` (keys and values compared trimmed) from
+/// `tokens`; `false` when `run` is empty or absent.
+pub fn remove_last_run(tokens: &mut Vec<(String, String)>, run: &[(String, String)]) -> bool {
+    let same = |a: &(String, String), b: &(String, String)| a.0.trim() == b.0.trim() && a.1.trim() == b.1.trim();
+    if run.is_empty() || run.len() > tokens.len() {
+        return false;
+    }
+    let Some(at) = (0..=tokens.len() - run.len()).rev().find(|&i| tokens[i..i + run.len()].iter().zip(run).all(|(a, b)| same(a, b))) else {
+        return false;
+    };
+    tokens.drain(at..at + run.len());
+    true
+}
+
 pub fn tokenize_row(row: &str) -> (String, Vec<(String, String)>) {
     let mut fields = row.trim_end_matches('\r').split('\t').filter(|f| !f.trim().is_empty());
     let name = fields.next().unwrap_or("").trim().to_string();
@@ -509,6 +526,7 @@ impl PinnedTree {
             level_lines: BTreeMap::new(),
             fact_index: BTreeMap::new(),
             pfs_base_keys: BTreeSet::new(),
+            pfs_mod_index: BTreeMap::new(),
             ability_category_parent: BTreeMap::new(),
             ability_category_type: BTreeMap::new(),
             ability_category_pool: BTreeMap::new(),
@@ -528,6 +546,7 @@ impl PinnedTree {
         let mut level_lines: BTreeMap<String, Vec<LevelLine>> = BTreeMap::new();
         let mut fact_index: BTreeMap<String, Vec<(String, RowRef)>> = BTreeMap::new();
         let mut pfs_base_keys = BTreeSet::new();
+        let mut pfs_mod_index: BTreeMap<String, Vec<RowRef>> = BTreeMap::new();
         let mut ability_category_parent: BTreeMap<String, String> = BTreeMap::new();
         let mut ability_category_ambiguous: BTreeSet<String> = BTreeSet::new();
         let mut ability_category_type: BTreeMap<String, Vec<String>> = BTreeMap::new();
@@ -565,6 +584,8 @@ impl PinnedTree {
                     RowShape::Mod => {
                         if !file.is_pfs {
                             mod_index.entry((file.family, id.category.clone(), id.key.clone())).or_default().push(row);
+                        } else {
+                            pfs_mod_index.entry(id.key.clone()).or_default().push(row);
                         }
                     }
                     RowShape::Plain | RowShape::Copy(_) => {
@@ -776,9 +797,22 @@ impl PinnedTree {
         self.level_lines = level_lines;
         self.fact_index = fact_index;
         self.pfs_base_keys = pfs_base_keys;
+        self.pfs_mod_index = pfs_mod_index;
         self.ability_category_parent = ability_category_parent;
         self.ability_category_type = ability_category_type;
         self.ability_category_pool = ability_category_pool;
+    }
+
+    /// Take out of a record's shipped tokens every run of tokens an organized-play overlay
+    /// `.MOD` row of `key` contributed. The corpus generator folds `_pfs/` `.MOD` rows into a
+    /// record's `raw_tokens` (`_pfs/pfs_apg_abilities_class.lst`: Brew Potion gains `ABILITY:FEAT|
+    /// AUTOMATIC|Extra Bombs` and `REMOVE:FEAT|Brew Potion`); the closure never reads overlay rows,
+    /// so neither does a record that ships its tokens.
+    pub fn strip_overlay_mod_tokens(&self, key: &str, tokens: &mut Vec<(String, String)>) {
+        for row in self.pfs_mod_index.get(&key.to_ascii_uppercase()).into_iter().flatten() {
+            let (_, run) = tokenize_row(self.row_text(*row));
+            remove_last_run(tokens, &run);
+        }
     }
 
     pub fn row_text(&self, r: RowRef) -> &str {
@@ -1195,6 +1229,7 @@ pub(crate) mod tests {
             level_lines: BTreeMap::new(),
             fact_index: BTreeMap::new(),
             pfs_base_keys: BTreeSet::new(),
+            pfs_mod_index: BTreeMap::new(),
             ability_category_parent: BTreeMap::new(),
             ability_category_type: BTreeMap::new(),
             ability_category_pool: BTreeMap::new(),
@@ -1202,6 +1237,18 @@ pub(crate) mod tests {
         };
         tree.build_indexes();
         tree
+    }
+
+    #[test]
+    fn an_overlay_rows_tokens_leave_only_as_the_whole_run() {
+        let t = |k: &str, v: &str| (k.to_string(), v.to_string());
+        let mut tokens = vec![t("KEY", "Brew"), t("ABILITY", "FEAT|VIRTUAL|Brew Potion"), t("DESC", "x"), t("ABILITY", "FEAT|AUTOMATIC|Extra Bombs"), t("REMOVE", "FEAT|Brew Potion")];
+        let run = vec![t("DESC", "x"), t("ABILITY", "FEAT|AUTOMATIC|Extra Bombs"), t("REMOVE", "FEAT|Brew Potion")];
+        assert!(super::remove_last_run(&mut tokens, &run));
+        assert_eq!(tokens, vec![t("KEY", "Brew"), t("ABILITY", "FEAT|VIRTUAL|Brew Potion")]);
+        // A run the tokens hold only in part is left alone.
+        assert!(!super::remove_last_run(&mut tokens, &[t("KEY", "Brew"), t("DESC", "x")]));
+        assert_eq!(tokens.len(), 2);
     }
 
     /// SD-36 Epic F1-1 -- the closure-indexer silent miss (`epic-f-class-completion.md` §0.3):

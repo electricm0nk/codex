@@ -254,19 +254,21 @@ fn sf_formula_head(system: GameSystem, key: &str) -> bool {
 /// of a tab (`saa_abilities.lst:102`, `BONUS:VAR|DarkvisionRange|60|TYPE=Base BONUS:VAR|...`;
 /// `scom_spells.lst:13`, `SOURCEPAGE: pg. 134 DESC:...`) is read as the two tokens it is. Only the
 /// heads measured glued in the eight converted books are split (`BONUS`, `DESC`; 2 rows), and
-/// never inside a prose token, whose words may contain anything. Pathfinder rows are unchanged.
-fn sf_unglued(system: GameSystem, tokens: &[(String, String)]) -> std::borrow::Cow<'_, [(String, String)]> {
-    const GLUED_HEADS: [&str; 2] = [" BONUS:", " DESC:"];
+/// never inside a prose token, whose words may contain anything. A Pathfinder row splits only a
+/// glued `SPROP:` (`aa_equip_arms_armor.lst:13`, Rosewood: `BONUS:COMBAT|AC|2|TYPE=Armor SPROP: Must
+/// be watered each day.`, whose bonus type otherwise reads `Armor SPROP: ...` and reaches no AC).
+fn unglued(system: GameSystem, tokens: &[(String, String)]) -> std::borrow::Cow<'_, [(String, String)]> {
+    let glued_heads: &[&str] = if system == GameSystem::Pathfinder1e { &[" SPROP:"] } else { &[" BONUS:", " DESC:"] };
     const PROSE_HEADS: [&str; 6] = ["DESC", "BENEFIT", "TEMPDESC", "ASPECT", "SPROP", "INFOTEXT"];
-    let glued = |k: &str, v: &str| !PROSE_HEADS.contains(&k.trim()) && GLUED_HEADS.iter().any(|h| v.contains(h));
-    if system == GameSystem::Pathfinder1e || !tokens.iter().any(|(k, v)| glued(k, v)) {
+    let glued = |k: &str, v: &str| !PROSE_HEADS.contains(&k.trim()) && glued_heads.iter().any(|h| v.contains(h));
+    if !tokens.iter().any(|(k, v)| glued(k, v)) {
         return std::borrow::Cow::Borrowed(tokens);
     }
     let mut out = Vec::with_capacity(tokens.len() + 1);
     for (k, v) in tokens {
         let (mut key, mut rest) = (k.clone(), v.as_str());
         while !PROSE_HEADS.contains(&key.trim())
-            && let Some((at, head)) = GLUED_HEADS.iter().filter_map(|h| rest.find(h).map(|i| (i, *h))).min_by_key(|(i, _)| *i)
+            && let Some((at, head)) = glued_heads.iter().filter_map(|h| rest.find(h).map(|i| (i, *h))).min_by_key(|(i, _)| *i)
         {
             out.push((key, rest[..at].trim_end().to_string()));
             key = head.trim().trim_end_matches(':').to_string();
@@ -1578,8 +1580,8 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     for row in &closure.rows {
         let level_gate = row.level_gate;
         let mut typed = false;
-        let unglued = sf_unglued(ctx.tree.system, &row.tokens);
-        for (key, value) in sf_text_repaired(ctx.tree.system, &unglued).iter() {
+        let split = unglued(ctx.tree.system, &row.tokens);
+        for (key, value) in sf_text_repaired(ctx.tree.system, &split).iter() {
             let key = key.trim();
             let value = value.as_str();
             if row.kind == ClosureRowKind::LevelLine && !matches!(key, "ABILITY" | "BONUS" | "ADD" | "DOMAIN" | "TEMPLATE" | "SPELLS" | "UDAM" | "UMULT" | "DEFINE" | "AUTO" | "CSKILL") {
@@ -3720,6 +3722,7 @@ mod ability_type_selector_tests {
             level_lines: BTreeMap::new(),
             fact_index: BTreeMap::new(),
             pfs_base_keys: BTreeSet::new(),
+            pfs_mod_index: BTreeMap::new(),
             ability_category_parent: BTreeMap::new(),
             ability_category_type: BTreeMap::new(),
             ability_category_pool: BTreeMap::new(),
@@ -4543,6 +4546,24 @@ mod token_lowering_package_tests {
 
     fn targeted<'a>(rules: &'a [SheetRule], target: &BonusTarget) -> Vec<&'a SheetRule> {
         rules.iter().filter(|r| r.target.as_ref() == Some(target)).collect()
+    }
+
+    #[test]
+    fn a_bonus_with_a_glued_special_property_keeps_its_bonus_type() {
+        let rosewood = rules("adventurers_armory/equipment/rosewood.json");
+        let types: Vec<&str> = rosewood.iter().filter_map(|r| r.bonus_type.as_ref()).map(|t| t.name.as_str()).collect();
+        assert_eq!(types, ["Armor"], "Rosewood's +2 is an armour bonus");
+    }
+
+    #[test]
+    fn an_organized_play_mod_row_does_not_reach_the_class_feature_it_modifies() {
+        let brew = rules("advanced_players_guide/class_feature/alchemist_brew_potion.json");
+        assert!(!brew.iter().flat_map(|r| &r.grants).any(|e| matches!(e, Effect::Revokes(_))), "Brew Potion keeps the feat");
+        let bombs = rules("advanced_players_guide/feat/extra_bombs.json");
+        assert!(
+            !bombs.iter().flat_map(|r| &r.granted_by).any(|g| matches!(&g.by, Granter::Rule(id) if id.contains("brew_potion"))),
+            "Extra Bombs is no alchemist grant"
+        );
     }
 
     #[test]
