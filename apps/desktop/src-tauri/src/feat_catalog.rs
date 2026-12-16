@@ -733,7 +733,8 @@ mod tests {
         // + 6 with advanced_class_origins's 14 gap rows (6 carry category General; its `_FEAT_GAP_ROWS.json`).
         // + 13 with occult_origins's 13 gap rows (all 13 carry category General; its `_FEAT_GAP_ROWS.json`).
         // + 16 with haunted_heroes_handbook's 20 gap rows (16 carry category General; its `_FEAT_GAP_ROWS.json`).
-        assert_eq!(counts("General"), 926);
+        // + 11 with heroes_of_golarion's 21 gap rows (11 carry category General; its `_FEAT_GAP_ROWS.json`).
+        assert_eq!(counts("General"), 937);
         // CRB + APG + ACG + ARG 52 + UI 46 + UW 41 + UC 182 + UM 3 + UPsi 9,
         // and so on.
         // + 2 corpus gap rows + 65 SD31-E6-F8-002 gap rows (Ha 24, Isr 18,
@@ -749,7 +750,8 @@ mod tests {
         // + 60 with martial_arts_handbook's 67 gap rows (60 carry category Combat; its `_FEAT_GAP_ROWS.json`).
         // + 8 with advanced_class_origins's 14 gap rows (8 carry category Combat; its `_FEAT_GAP_ROWS.json`).
         // + 3 with haunted_heroes_handbook's 20 gap rows (3 carry category Combat; its `_FEAT_GAP_ROWS.json`).
-        assert_eq!(counts("Combat"), 817);
+        // + 7 with heroes_of_golarion's 21 gap rows (7 carry category Combat).
+        assert_eq!(counts("Combat"), 824);
         // Brand-new category, present ONLY as SD-32 T9 onboarding gap rows
         // (card 11): `isc_abilities_feat.lst`'s 2 `TYPE:Monstrous Mount`
         // records (`Monstrous Mount`, `Monstrous Mount Mastery`).
@@ -761,7 +763,8 @@ mod tests {
         // + 1 corpus gap row (`Craft Construct`, via core_essentials).
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): adventurers_armory_2 1.
         // + 1 with haunted_heroes_handbook's 20 gap rows (Haunt Scavenger; its `_FEAT_GAP_ROWS.json`).
-        assert_eq!(counts("ItemCreation"), 17);
+        // + 1 with heroes_of_golarion's 21 gap rows (1 carries category ItemCreation).
+        assert_eq!(counts("ItemCreation"), 18);
         // + UI 4 + UW 2 + UM 9.
         // + 7 SD31-E6-F8-002 gap rows (Oa 6, Ha 1).
         // +1 with `SD31-E6-F2-007`'s 358 Mythic Adventures rows joined on
@@ -860,6 +863,9 @@ mod tests {
         assert_eq!(counts("SpecialQuality"), 4);
         assert_eq!(counts("Supernatural"), 6);
         assert_eq!(counts("Umbral Scion Spell"), 3);
+        // heroes_of_golarion's two `TYPE:Stare` feats (`jq -r '.. | .category? // empty'
+        // data/rules_tables/feat_gap_tables/HEROES_OF_GOLARION_FEAT_GAP_ROWS.json | sort | uniq -c`).
+        assert_eq!(counts("Stare"), 2);
 
         let categorised: usize = [
             "General",
@@ -913,6 +919,8 @@ mod tests {
             // melee_tactics_toolbox's gap rows: two TYPE lines the generator keeps joined.
             "Combat,Style",
             "Combat,Teamwork",
+            // heroes_of_golarion's gap rows.
+            "Stare",
         ]
         .iter()
         .map(|category| counts(category))

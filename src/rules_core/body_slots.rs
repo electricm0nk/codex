@@ -787,12 +787,13 @@ mod tests {
         // + haunted_heroes_handbook's 13 equipment rules (13 records, no `#` rows;
         // `data/sheet_rules/haunted_heroes_handbook/equipment`): 8934 -> 8947, tagged 3559 -> 3562,
         // resolved 3477 -> 3480, principals 2483 -> 2486 (this test's own F-12/F-13 print).
-        // + heroes_of_golarion's 8 equipment rules (8 records, no `#` rows): 8947 -> 8955.
+        // + heroes_of_golarion's 8 equipment rules (8 records, no `#` rows): 8947 -> 8955, tagged 3562 -> 3564,
+        // resolved 3480 -> 3482, principals 2486 -> 2488 (this test's own F-12/F-13 print).
         assert_eq!(rules.len(), 8955);
-        assert_eq!(with_tag, 3562);
+        assert_eq!(with_tag, 3564);
         assert_eq!(with_line, 1617);
-        assert_eq!(resolved(&all), 3480);
-        assert_eq!(resolved(&principals), 2486);
+        assert_eq!(resolved(&all), 3482);
+        assert_eq!(resolved(&principals), 2488);
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");
     }

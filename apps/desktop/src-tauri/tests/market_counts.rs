@@ -145,11 +145,12 @@ fn market_counts() {
     // product-identity items, kept as `Codex-Named Unit (...)` records and dropped with reason `codex_named_unit`.
     // occult_origins's 1 item (Scarab of the Second Throne): Magic +1 (3862 before; this test's own print).
     // haunted_heroes_handbook's 13 items: Magic +5, Gear +7, Weapons +1 (3863, 2214, 589 before; this test's own print).
-    assert_eq!(shown["Magic"], 3868);
+    // heroes_of_golarion's 8 items: Magic +1, Weapons +7 (3868, 590 before; this test's own print).
+    assert_eq!(shown["Magic"], 3869);
     // adventurers_armory's equipment: Gear +90, Weapons +24, Armor +2 (1740, 529, 68 before).
     // technology_guide's 238 items: Gear +200, Weapons +32, Armor +5, Shields +1 (1830, 553, 70, 34 before).
     assert_eq!(shown["Gear"], 2221);
-    assert_eq!(shown["Weapons"], 590);
+    assert_eq!(shown["Weapons"], 597);
     assert_eq!(shown["Armor"], 75);
     assert_eq!(shown["Shields"], 35);
 

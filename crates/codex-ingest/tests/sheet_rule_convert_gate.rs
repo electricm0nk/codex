@@ -1015,10 +1015,17 @@ fn a_sorcerer_bloodline_pick_row_converts_as_an_option_of_the_bloodline_choice()
     assert!(aq_record.granted_by.iter().any(|g| g.by == Granter::Rule(aquatic.id.clone())), "{:?}", aq_record.granted_by);
     // No `Sorcerer Bloodline|<X> Bloodline` reference stays unresolved, except one whose target
     // no book of the oracle declares: the Kyton raging-blood row's PREMULT names a sorcerer
-    // Kyton Bloodline that no `.lst` holds (`grep -rl 'Kyton Bloodline'` finds only its own file).
+    // Kyton Bloodline that no `.lst` holds (`grep -rl 'Kyton Bloodline'` finds only its own file). The same holds
+    // for heroes_of_golarion's Medusa and Sphinx raging-blood rows (`heog_abilities_class.lst:144-145`): the only
+    // Medusa and Sphinx bloodlines any `.lst` declares are that book's bloodrager ones (`:66`, `:98`,
+    // `CATEGORY:Bloodrager Bloodline`; `grep -rl 'Medusa Bloodline'` finds only that file).
     let unresolved: Vec<String> = serde_json::from_slice(files.get("_defects/unresolved-references.json").expect("defects")).expect("parses");
-    let left: Vec<&String> =
-        unresolved.iter().filter(|u| u.contains(": Sorcerer Bloodline|") && !u.ends_with(": Sorcerer Bloodline|Kyton Bloodline")).collect();
+    let no_sorcerer_bloodline_of_that_name = ["Kyton Bloodline", "Medusa Bloodline", "Sphinx Bloodline"];
+    let left: Vec<&String> = unresolved
+        .iter()
+        .filter(|u| u.contains(": Sorcerer Bloodline|"))
+        .filter(|u| !no_sorcerer_bloodline_of_that_name.iter().any(|name| u.ends_with(&format!(": Sorcerer Bloodline|{name}"))))
+        .collect();
     assert!(left.is_empty(), "{left:?}");
 }
 

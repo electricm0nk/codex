@@ -947,7 +947,11 @@ mod prerequisite_tests {
         // unmet clause: five with no prerequisite (Banish Possessor, Possessed Hand, Respectful Prey, Spirit Ridden,
         // Spiritual Training), Spirit Ally ("not verified": spellcasting prerequisites are not modelled) and
         // Subconscious Usurpation ("not verified": base saving-throw prerequisites are not modelled).
-        assert_eq!(eligible, 523, "a starting Fighter's real eligible-feat count");
+        // **523 -> 525** when heroes_of_golarion's 21 feat gap rows joined (2451 -> 2472 records), listed by a one-off
+        // print of the book's eligible rows in this test: Beast Speaker Mastery (one "not verified" note: no roster of
+        // the pool its `PREMULT` reads) and Recall Ammunition, whose only gate is a `PREMULT` holding `PREATT:9`: the
+        // Pathfinder converter keeps `PREATT` unmapped, so the record converts degraded with no gate (CODEX-155).
+        assert_eq!(eligible, 525, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

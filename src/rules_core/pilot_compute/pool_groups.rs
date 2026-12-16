@@ -878,11 +878,12 @@ mod generic_pool_group_selection_wiring_tests {
         // reproduce `pool_group_closure_census_across_all_six_pools`'s own locked baseline
         // exactly -- proof this pass did not silently change or duplicate the first resolver's
         // own measure, only add a second one alongside it.
+        // heroes_of_golarion: 49/53 -> 52/56, 13/13 -> 15/15, 11/13 -> 12/14 (the first census's own pins).
         assert!(
-            report.contains("Sorcerer Bloodline: bonus_vars=49/53")
-                && report.contains("Bloodrager Bloodline: bonus_vars=13/13")
+            report.contains("Sorcerer Bloodline: bonus_vars=52/56")
+                && report.contains("Bloodrager Bloodline: bonus_vars=15/15")
                 && report.contains("Cleric Domain: bonus_vars=48/73")
-                && report.contains("Shaman Spirit: bonus_vars=11/13")
+                && report.contains("Shaman Spirit: bonus_vars=12/14")
                 && report.contains("Warpriest Blessing: bonus_vars=0/39")
                 && report.contains("Cavalier Order: bonus_vars=1/8"),
             "the bonus_vars-only figures embedded in the combined census must still reproduce \

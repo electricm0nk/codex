@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 9407,
+  "catalog_rows": 9415,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -18370,9 +18370,9 @@
         "duplicate_key": 65
       },
       "list": "Magic",
-      "shown": 3868,
+      "shown": 3869,
       "shown_with_no_type_tags": 0,
-      "source": 3957
+      "source": 3958
     },
     {
       "dropped": 7,
@@ -18392,9 +18392,9 @@
         "template": 45
       },
       "list": "Weapons",
-      "shown": 590,
+      "shown": 597,
       "shown_with_no_type_tags": 0,
-      "source": 787
+      "source": 794
     }
   ],
   "not_drop_reasons": {

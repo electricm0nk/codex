@@ -2259,7 +2259,9 @@ mod term_level_refusal_gate {
         // the Scion of the Shory trait 1 (#spell0_message).
         // 495 -> 497: haunted_heroes_handbook's two degraded records add 2 numbered lines (this test's own
         // failing-run output), among them the Possessed Hand feat's #bonus1.
-        assert_eq!(numbered_count, 497, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 497 -> 501: heroes_of_golarion's degraded records add 4 numbered lines (this test's own failing-run
+        // output): the Medusa and Sphinx bloodlines 1 each, Shifter Aspect ~ Lion (Major) #bonus0, Monkey's Paws 1.
+        assert_eq!(numbered_count, 501, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape

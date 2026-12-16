@@ -588,6 +588,13 @@
 {"category":"General","key":"Split-Blade Sword","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","OneHanded","Slashing","Sword","BladeHeavy","Weapon Group Blades Heavy"]}
 {"category":"General","key":"Traveling Kettle","list":"Weapons","types":["Weapon","Resizable","Melee","Simple","Light","Finesseable","Bludgeoning","Weapon Group Monk"]}
 {"category":"General","key":"Repellent Salts","list":"Weapons","types":["Alchemical","Consumable","Weapon","Ranged","Thrown","Fire","Splash"]}
+{"category":"General","key":"Air Reservoir","list":"Weapons","types":["Ammunition","Resizable","FirearmGear"]}
+{"category":"General","key":"Alchemical Cartridge (Gray Dust)","list":"Weapons","types":["Ammunition","Resizable","FirearmGear","FirearmCartridge"]}
+{"category":"General","key":"Alchemical Cartridge (Gray Dust Shot)","list":"Weapons","types":["Ammunition","Resizable","FirearmGear","FirearmCartridge"]}
+{"category":"General","key":"Alchemical Cartridge (Smoke)","list":"Weapons","types":["Ammunition","Resizable","FirearmGear","FirearmCartridge"]}
+{"category":"General","key":"Bullet (Screaming)","list":"Weapons","types":["Ammunition","Resizable","FirearmGear","FirearmBullet"]}
+{"category":"General","key":"Air Repeater","list":"Weapons","types":["Weapon","Resizable","Exotic","Ranged","Standard","Piercing","Bludgeoning","Container","Projectile","Firearm","Weapon Group Firearms","AirRepeater"]}
+{"category":"General","key":"Breech-Loader","list":"Weapons","types":["Weapon","Resizable","Exotic","Ranged","Standard","Piercing","Bludgeoning","Container","Projectile","Firearm","Weapon Group Firearms","Pistol"]}
 {"category":"ArmsArmor","key":"Padded Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Leather Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Studded Leather (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit"]}
@@ -6787,3 +6794,4 @@
 {"category":"MagicItems","key":"Psychic Aurascope","list":"Magic","types":["Magic","Wondrous"]}
 {"category":"MagicItems","key":"Shawl of the Lingering","list":"Magic","types":["Magic","Wondrous","Headgear"]}
 {"category":"MagicItems","key":"Siphoned Haunt Grenade","list":"Magic","types":["Magic","Wondrous","Consumable","Weapon","Ranged","Thrown","Splash"]}
+{"category":"General","key":"Dispelling Bullet","list":"Magic","types":["Ammunition","Resizable","FirearmGear","FirearmBullet","Magic"]}
