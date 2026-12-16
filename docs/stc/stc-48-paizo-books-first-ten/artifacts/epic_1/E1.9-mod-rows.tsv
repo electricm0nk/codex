@@ -1,0 +1,153 @@
+mod_row	target	lands_in	landing_file
+heog_abilities_class.lst:19	CATEGORY=Special Ability|Investigator ~ Studied Strike.MOD	_vars/v14111a07a375f2be.json	changed
+heog_abilities_class.lst:19	CATEGORY=Special Ability|Investigator ~ Studied Strike.MOD	advanced_class_guide/class_feature/investigator_studied_strike.json	changed
+heog_abilities_class.lst:69	CATEGORY=Internal|Medusa Bloodrager Bloodline ~ Feat Tracker.MOD	heroes_of_golarion/class_feature/medusa_bloodrager_bloodline_feat_tracker.json	own_book
+heog_abilities_class.lst:70	CATEGORY=Internal|Medusa Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/vcd331dfe57fde325.json	changed
+heog_abilities_class.lst:71	CATEGORY=Internal|Medusa Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/v0d0b9844586e6f6f.json	changed
+heog_abilities_class.lst:72	CATEGORY=Internal|Medusa Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/v6c576e5da4806443.json	changed
+heog_abilities_class.lst:73	CATEGORY=Internal|Medusa Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/v91b77107dbca678e.json	changed
+heog_abilities_class.lst:74	CATEGORY=Internal|Medusa Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/v98f300d749039e57.json	changed
+heog_abilities_class.lst:75	CATEGORY=Internal|Medusa Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/v2980643e08732f74.json	changed
+heog_abilities_class.lst:78	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	heroes_of_golarion/class_feature/bloodrager_bloodline_tracker.json	own_book
+heog_abilities_class.lst:79	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v1683845eb6168f7a.json	new
+heog_abilities_class.lst:80	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v2d0c375fed02d83f.json	new
+heog_abilities_class.lst:81	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v4ce5a3f79fd6cc93.json	new
+heog_abilities_class.lst:101	CATEGORY=Internal|Sphinx Bloodrager Bloodline ~ Feat Tracker.MOD	heroes_of_golarion/class_feature/sphinx_bloodrager_bloodline_feat_tracker.json	own_book
+heog_abilities_class.lst:102	CATEGORY=Internal|Sphinx Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/vd844caa32dd260ee.json	changed
+heog_abilities_class.lst:103	CATEGORY=Internal|Sphinx Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/va22f4eae4e419e61.json	new
+heog_abilities_class.lst:104	CATEGORY=Internal|Sphinx Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/v00e24cc18831f00a.json	new
+heog_abilities_class.lst:105	CATEGORY=Internal|Sphinx Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/v788ea723b50e3464.json	changed
+heog_abilities_class.lst:106	CATEGORY=Internal|Sphinx Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/v61a4096b632215c8.json	new
+heog_abilities_class.lst:107	CATEGORY=Internal|Sphinx Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/v20af5f376302dd76.json	new
+heog_abilities_class.lst:108	CATEGORY=Internal|Sphinx Bloodrager Bloodline ~ Feat Tracker.MOD	_vars/ve1f43a75eb401085.json	new
+heog_abilities_class.lst:111	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/va22f4eae4e419e61.json	new
+heog_abilities_class.lst:113	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v00e24cc18831f00a.json	new
+heog_abilities_class.lst:115	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v61a4096b632215c8.json	new
+heog_abilities_class.lst:117	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v20af5f376302dd76.json	new
+heog_abilities_class.lst:119	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/ve1f43a75eb401085.json	new
+heog_abilities_class.lst:123	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/vc55bf6a7d4a53d29.json	new
+heog_abilities_class.lst:124	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v1683845eb6168f7a.json	new
+heog_abilities_class.lst:125	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v2d0c375fed02d83f.json	new
+heog_abilities_class.lst:126	CATEGORY=Internal|Bloodrager ~ Bloodline Tracker.MOD	_vars/v4ce5a3f79fd6cc93.json	new
+heog_abilities_class.lst:219	CATEGORY=Internal|Default.MOD	heroes_of_golarion/class_feature/default.json	own_book
+heog_abilities_class.lst:223	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:224	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:225	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:227	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:228	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:229	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:230	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:231	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:232	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:233	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:234	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:235	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:236	CATEGORY=Special Ability|Oracle Curse ~ God-Meddled.MOD	heroes_of_golarion/class_feature/oracle_curse_god_meddled.json	own_book
+heog_abilities_class.lst:241	CATEGORY=Special Ability|Dual-Cursed Oracle ~ God-Meddled.MOD	heroes_of_golarion/class_feature/dual_cursed_oracle_god_meddled.json	own_book
+heog_abilities_class.lst:242	CATEGORY=Special Ability|Dual-Cursed Oracle ~ God-Meddled.MOD	heroes_of_golarion/class_feature/dual_cursed_oracle_god_meddled.json	own_book
+heog_abilities_class.lst:243	CATEGORY=Special Ability|Dual-Cursed Oracle ~ God-Meddled.MOD	heroes_of_golarion/class_feature/dual_cursed_oracle_god_meddled.json	own_book
+heog_abilities_class.lst:244	CATEGORY=Special Ability|Dual-Cursed Oracle ~ God-Meddled.MOD	heroes_of_golarion/class_feature/dual_cursed_oracle_god_meddled.json	own_book
+heog_abilities_class.lst:245	CATEGORY=Special Ability|Dual-Cursed Oracle ~ God-Meddled.MOD	heroes_of_golarion/class_feature/dual_cursed_oracle_god_meddled.json	own_book
+heog_abilities_class.lst:246	CATEGORY=Special Ability|Dual-Cursed Oracle ~ God-Meddled.MOD	heroes_of_golarion/class_feature/dual_cursed_oracle_god_meddled.json	own_book
+heog_abilities_class.lst:247	CATEGORY=Special Ability|Dual-Cursed Oracle ~ God-Meddled.MOD	heroes_of_golarion/class_feature/dual_cursed_oracle_god_meddled.json	own_book
+heog_abilities_class.lst:248	CATEGORY=Special Ability|Dual-Cursed Oracle ~ God-Meddled.MOD	heroes_of_golarion/class_feature/dual_cursed_oracle_god_meddled.json	own_book
+heog_abilities_class.lst:249	CATEGORY=Special Ability|Dual-Cursed Oracle ~ God-Meddled.MOD	heroes_of_golarion/class_feature/dual_cursed_oracle_god_meddled.json	own_book
+heog_abilities_class.lst:250	CATEGORY=Special Ability|Dual-Cursed Oracle ~ God-Meddled.MOD	heroes_of_golarion/class_feature/dual_cursed_oracle_god_meddled.json	own_book
+heog_abilities_class.lst:386	CATEGORY=Internal|Bloodline Tracker.MOD	heroes_of_golarion/class_feature/bloodline_tracker.json	own_book
+heog_abilities_class.lst:388	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/v46e4eb626e5ccb12.json	new
+heog_abilities_class.lst:390	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/v790a6a37c7603d95.json	new
+heog_abilities_class.lst:392	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/v72fb3b38c5c008e5.json	new
+heog_abilities_class.lst:430	CATEGORY=Special Ability|Vigilante Talent ~ One with the Wilds.MOD	heroes_of_golarion/class_feature/vigilante_talent_one_with_the_wilds.json	own_book
+heog_abilities_class.lst:431	CATEGORY=Special Ability|Vigilante Talent ~ One with the Wilds.MOD	heroes_of_golarion/class_feature/vigilante_talent_one_with_the_wilds.json	own_book
+heog_abilities_class.lst:432	CATEGORY=Special Ability|Vigilante Talent ~ One with the Wilds.MOD	heroes_of_golarion/class_feature/vigilante_talent_one_with_the_wilds.json	own_book
+heog_abilities_class.lst:433	CATEGORY=Special Ability|Vigilante Talent ~ One with the Wilds.MOD	heroes_of_golarion/class_feature/vigilante_talent_one_with_the_wilds.json	own_book
+heog_abilities_class.lst:434	CATEGORY=Special Ability|Vigilante Talent ~ One with the Wilds.MOD	heroes_of_golarion/class_feature/vigilante_talent_one_with_the_wilds.json	own_book
+heog_abilities_class.lst:435	CATEGORY=Special Ability|Vigilante Talent ~ One with the Wilds.MOD	heroes_of_golarion/class_feature/vigilante_talent_one_with_the_wilds.json	own_book
+heog_abilities_class.lst:436	CATEGORY=Special Ability|Vigilante Talent ~ One with the Wilds.MOD	heroes_of_golarion/class_feature/vigilante_talent_one_with_the_wilds.json	own_book
+heog_abilities_class.lst:437	CATEGORY=Special Ability|Vigilante Talent ~ One with the Wilds.MOD	heroes_of_golarion/class_feature/vigilante_talent_one_with_the_wilds.json	own_book
+heog_abilities_class.lst:438	CATEGORY=Special Ability|Vigilante Talent ~ One with the Wilds.MOD	heroes_of_golarion/class_feature/vigilante_talent_one_with_the_wilds.json	own_book
+heog_abilities_class.lst:439	CATEGORY=Special Ability|Vigilante Talent ~ One with the Wilds.MOD	heroes_of_golarion/class_feature/vigilante_talent_one_with_the_wilds.json	own_book
+heog_abilities_class.lst:440	CATEGORY=Special Ability|Vigilante Talent ~ One with the Wilds.MOD	heroes_of_golarion/class_feature/vigilante_talent_one_with_the_wilds.json	own_book
+heog_abilities_race.lst:11	CATEGORY=Internal|Default.MOD	_vars/v509d38807b61382a.json	new
+heog_skills.lst:6	Acrobatics.MOD	core_rulebook/skill/acrobatics.json	changed
+heog_skills.lst:7	Bluff.MOD	core_rulebook/skill/bluff.json	changed
+heog_skills.lst:8	Knowledge (Nature).MOD	core_rulebook/skill/knowledge_nature.json	changed
+heog_skills.lst:9	Sleight of Hand.MOD	core_rulebook/skill/sleight_of_hand.json	changed
+heog_skills.lst:10	Spellcraft.MOD	core_rulebook/skill/spellcraft.json	changed
+heog_skills.lst:11	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:15	Perception.MOD	core_rulebook/skill/perception.json	changed
+heog_skills.lst:16	Perception.MOD	core_rulebook/skill/perception.json	changed
+heog_skills.lst:17	Perception.MOD	core_rulebook/skill/perception.json	changed
+heog_skills.lst:18	Perception.MOD	core_rulebook/skill/perception.json	changed
+heog_skills.lst:19	Perception.MOD	core_rulebook/skill/perception.json	changed
+heog_skills.lst:20	Perception.MOD	core_rulebook/skill/perception.json	changed
+heog_skills.lst:21	Perception.MOD	core_rulebook/skill/perception.json	changed
+heog_skills.lst:22	Perception.MOD	core_rulebook/skill/perception.json	changed
+heog_skills.lst:23	Perception.MOD	core_rulebook/skill/perception.json	changed
+heog_skills.lst:24	Perception.MOD	core_rulebook/skill/perception.json	changed
+heog_skills.lst:25	Perception.MOD	core_rulebook/skill/perception.json	changed
+heog_skills.lst:27	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:28	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:29	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:30	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:31	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:32	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:33	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:34	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:35	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:36	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:37	Stealth.MOD	core_rulebook/skill/stealth.json	changed
+heog_skills.lst:38	Survival.MOD	core_rulebook/skill/survival.json	changed
+heog_skills.lst:40	Survival.MOD	core_rulebook/skill/survival.json	changed
+heog_skills.lst:41	Survival.MOD	core_rulebook/skill/survival.json	changed
+heog_skills.lst:42	Survival.MOD	core_rulebook/skill/survival.json	changed
+heog_skills.lst:43	Survival.MOD	core_rulebook/skill/survival.json	changed
+heog_skills.lst:44	Survival.MOD	core_rulebook/skill/survival.json	changed
+heog_skills.lst:45	Survival.MOD	core_rulebook/skill/survival.json	changed
+heog_skills.lst:46	Survival.MOD	core_rulebook/skill/survival.json	changed
+heog_skills.lst:47	Survival.MOD	core_rulebook/skill/survival.json	changed
+heog_skills.lst:48	Survival.MOD	core_rulebook/skill/survival.json	changed
+heog_skills.lst:49	Survival.MOD	core_rulebook/skill/survival.json	changed
+support/heog_abilities_am.lst:7	CATEGORY=Special Ability|Mythic Path Ability ~ Returning Flasks.MOD	heroes_of_golarion/ability/mythic_path_ability_returning_flasks.json	own_book
+support/heog_abilities_am.lst:8	CATEGORY=Special Ability|Mythic Path Ability ~ Splash Back.MOD	heroes_of_golarion/ability/mythic_path_ability_splash_back.json	own_book
+support/heog_abilities_cac.lst:7	CATEGORY=Special Ability|Mythic Path Ability ~ Binding Ritual.MOD	heroes_of_golarion/ability/mythic_path_ability_binding_ritual.json	own_book
+support/heog_abilities_cac.lst:8	CATEGORY=Special Ability|Mythic Path Ability ~ Interplanar Prestige.MOD	heroes_of_golarion/ability/mythic_path_ability_interplanar_prestige.json	own_book
+support/heog_abilities_class_oa.lst:26	CATEGORY=Special Ability|Spiritualist ~ Phantom.MOD	_vars/v73afa7d493c1d8d0.json	changed
+support/heog_abilities_class_oa.lst:26	CATEGORY=Special Ability|Spiritualist ~ Phantom.MOD	occult_adventures/class_feature/spiritualist_phantom.json	changed
+support/heog_abilities_ma.lst:8	CATEGORY=Special Ability|Mythic Tier 01.MOD	mythic_adventures/ability/mythic_tier_01.json	changed
+support/heog_abilities_ma.lst:12	CATEGORY=Special Ability|Mythic Tier 01.MOD	mythic_adventures/ability/mythic_tier_01.json	changed
+support/heog_abilities_ma.lst:16	CATEGORY=Mythic Feat|Dual Path.MOD	heroes_of_golarion/ability/dual_path.json	own_book
+support/heog_abilities_ma.lst:54	CATEGORY=Special Ability|Mythic Path Ability ~ Commune with Power.MOD	mythic_adventures/ability/mythic_path_ability_commune_with_power.json	changed
+support/heog_abilities_ma.lst:55	CATEGORY=Special Ability|Mythic Path Ability ~ Display of Charisma.MOD	mythic_adventures/ability/mythic_path_ability_display_of_charisma.json	changed
+support/heog_abilities_ma.lst:56	CATEGORY=Special Ability|Mythic Path Ability ~ Display of Constitution.MOD	mythic_adventures/ability/mythic_path_ability_display_of_constitution.json	changed
+support/heog_abilities_ma.lst:57	CATEGORY=Special Ability|Mythic Path Ability ~ Display of Dexterity.MOD	mythic_adventures/ability/mythic_path_ability_display_of_dexterity.json	changed
+support/heog_abilities_ma.lst:58	CATEGORY=Special Ability|Mythic Path Ability ~ Display of Intelligence.MOD	mythic_adventures/ability/mythic_path_ability_display_of_intelligence.json	changed
+support/heog_abilities_ma.lst:59	CATEGORY=Special Ability|Mythic Path Ability ~ Display of Strength.MOD	mythic_adventures/ability/mythic_path_ability_display_of_strength.json	changed
+support/heog_abilities_ma.lst:60	CATEGORY=Special Ability|Mythic Path Ability ~ Display of Wisdom.MOD	mythic_adventures/ability/mythic_path_ability_display_of_wisdom.json	changed
+support/heog_abilities_ma.lst:61	CATEGORY=Special Ability|Mythic Path Ability ~ Extra Mythic Feat.MOD	mythic_adventures/ability/mythic_path_ability_extra_mythic_feat.json	changed
+support/heog_abilities_ma.lst:62	CATEGORY=Special Ability|Mythic Path Ability ~ Extra Mythic Power.MOD	mythic_adventures/ability/mythic_path_ability_extra_mythic_power.json	changed
+support/heog_abilities_ma.lst:63	CATEGORY=Special Ability|Mythic Path Ability ~ Legendary Item.MOD	mythic_adventures/ability/mythic_path_ability_legendary_item.json	changed
+support/heog_abilities_ma.lst:64	CATEGORY=Special Ability|Mythic Path Ability ~ Longevity.MOD	mythic_adventures/ability/mythic_path_ability_longevity.json	changed
+support/heog_abilities_ma.lst:65	CATEGORY=Special Ability|Mythic Path Ability ~ Mythic Craft.MOD	mythic_adventures/ability/mythic_path_ability_mythic_craft.json	changed
+support/heog_abilities_ma.lst:66	CATEGORY=Special Ability|Mythic Path Ability ~ Mythic Spellcasting.MOD	mythic_adventures/ability/mythic_path_ability_mythic_spellcasting.json	changed
+support/heog_abilities_ma.lst:67	CATEGORY=Special Ability|Mythic Path Ability ~ Mythic Sustenance.MOD	mythic_adventures/ability/mythic_path_ability_mythic_sustenance.json	changed
+support/heog_abilities_ma.lst:68	CATEGORY=Special Ability|Mythic Path Ability ~ Pierce the Darkness.MOD	mythic_adventures/ability/mythic_path_ability_pierce_the_darkness.json	changed
+support/heog_abilities_ma.lst:70	CATEGORY=Special Ability|Mythic Path Ability ~ Beyond Morality.MOD	mythic_adventures/ability/mythic_path_ability_beyond_morality.json	changed
+support/heog_abilities_ma.lst:71	CATEGORY=Special Ability|Mythic Path Ability ~ Divine Source.MOD	mythic_adventures/ability/mythic_path_ability_divine_source.json	changed
+support/heog_abilities_ma.lst:72	CATEGORY=Special Ability|Mythic Path Ability ~ Enhanced Ability.MOD	mythic_adventures/ability/mythic_path_ability_enhanced_ability.json	changed
+support/heog_abilities_ma.lst:73	CATEGORY=Special Ability|Mythic Path Ability ~ Fearless.MOD	mythic_adventures/ability/mythic_path_ability_fearless.json	changed
+support/heog_abilities_ma.lst:74	CATEGORY=Special Ability|Mythic Path Ability ~ Pure Body.MOD	mythic_adventures/ability/mythic_path_ability_pure_body.json	changed
+support/heog_abilities_ma.lst:75	CATEGORY=Special Ability|Mythic Path Ability ~ Pure Destiny.MOD	mythic_adventures/ability/mythic_path_ability_pure_destiny.json	changed
+support/heog_abilities_ma.lst:76	CATEGORY=Special Ability|Mythic Path Ability ~ Pure Senses.MOD	mythic_adventures/ability/mythic_path_ability_pure_senses.json	changed
+support/heog_abilities_ma.lst:77	CATEGORY=Special Ability|Mythic Path Ability ~ Sleepless.MOD	mythic_adventures/ability/mythic_path_ability_sleepless.json	changed
+support/heog_abilities_ma.lst:78	CATEGORY=Special Ability|Mythic Path Ability ~ Ultimate Versatility.MOD	mythic_adventures/ability/mythic_path_ability_ultimate_versatility.json	changed
+support/heog_abilities_ma.lst:79	CATEGORY=Special Ability|Mythic Path Ability ~ Unchanging.MOD	mythic_adventures/ability/mythic_path_ability_unchanging.json	changed
+support/heog_abilities_ma.lst:81	CATEGORY=Special Ability|Mythic Path Ability ~ Farwalker.MOD	mythic_adventures/ability/mythic_path_ability_farwalker.json	changed
+support/heog_abilities_ma.lst:82	CATEGORY=Special Ability|Mythic Path Ability ~ Mythic Presence.MOD	mythic_adventures/ability/mythic_path_ability_mythic_presence.json	changed
+support/heog_abilities_ma.lst:83	CATEGORY=Special Ability|Mythic Path Ability ~ Mythic Sight.MOD	mythic_adventures/ability/mythic_path_ability_mythic_sight.json	changed
+support/heog_abilities_ma.lst:84	CATEGORY=Special Ability|Mythic Path Ability ~ Tongues.MOD	mythic_adventures/ability/mythic_path_ability_tongues.json	changed
+support/heog_abilities_race_isr.lst:13	CATEGORY=Special Ability|Wyrwood ~ Experimental Body.MOD	NONE	-
+support/heog_abilities_race_isr.lst:15	CATEGORY=Special Ability|Wyrwood ~ Experimental Body.MOD	NONE	-
+support/heog_abilities_race_isr.lst:17	CATEGORY=Special Ability|Wyrwood ~ Experimental Body.MOD	NONE	-
+support/heog_abilities_race_isr.lst:19	CATEGORY=Special Ability|Wyrwood ~ Experimental Body.MOD	NONE	-
+support/heog_abilities_race_isr.lst:20	CATEGORY=Special Ability|Wyrwood ~ Experimental Body.MOD	NONE	-
