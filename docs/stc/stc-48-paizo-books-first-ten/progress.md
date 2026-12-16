@@ -157,3 +157,4 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
+- found CODEX-166 | complete | see `git log --grep 'found CODEX-166'` on tranche-48 | `artifacts/found/CODEX-166_cycle_receipt.md` (ruled_rows.py gained a `builds` column; 4 R2 carried.weight rows ruled, count 130 -> 126, `LEFT48 R2` 17 -> 13)

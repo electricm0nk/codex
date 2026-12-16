@@ -1,5 +1,4 @@
 build	field	pcgen	codex
-bloodrager	carried.weight	50.5	51.5
 investigator	carried.weight	55.5	36.5
 pf_Cleric	ability.auraofgood	held	absent
 pf_Cleric	ability.channelpositiveenergy	held	absent
@@ -108,6 +107,3 @@ pf_goldielocks	weapon.natural_primary_wing.crit	20	absent
 pf_goldielocks	weapon.natural_primary_wing.damage	2d8+8	absent
 pf_goldielocks	weapon.natural_primary_wing.mult	2	absent
 pf_goldielocks	weapon.natural_primary_wing.range	0	absent
-shifter	carried.weight	48.5	49.5
-slayer	carried.weight	49.5	50.5
-unchained_barbarian	carried.weight	54.5	55.5

@@ -83,6 +83,13 @@ class RuledRows(unittest.TestCase):
         self.assertEqual([(c[1], c[5]) for c in ruled_rows.ledger_rows(table, decisions)["sheet"]],
                          [("weapon.gauntlet.damage", "answer 1, §7.11 (CRB off-hand)"), ("weapon.x_thrown.damage", "answer 1, §7.11 (CRB thrown)")])
 
+    def test_a_builds_pattern_rules_only_the_builds_it_matches(self):
+        decisions = ruled_rows.ruled_mechanisms([
+            {"mechanism": "m", "status": "ruled", "decision": "answer 1, §7.11 (CRB x)", "fields": r"carried\.weight", "builds": "a|b", "codex": "9"},
+        ])
+        table = [{"character": c, "value": "carried.weight", "pcgen": "1", "codex": "2", "mechanism": "m", "list": "sheet"} for c in ("a", "b", "c")]
+        self.assertEqual([(r[0], r[3]) for r in ruled_rows.ledger_rows(table, decisions)["sheet"]], [("a", "9"), ("b", "9")])
+
     def test_a_ruling_may_name_the_value_the_engine_reads_now_where_it_moved_after_the_table_was_made(self):
         decisions = ruled_rows.ruled_mechanisms([
             {"mechanism": "m", "status": "ruled", "decision": "answer 1, §7.11 (SF Armory x)", "fields": r"gear\.a@carried\.weight", "codex": "0.1"},

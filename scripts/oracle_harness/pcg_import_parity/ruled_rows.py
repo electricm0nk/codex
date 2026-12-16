@@ -36,7 +36,7 @@ def read_tsv(path):
 
 
 def ruled_mechanisms(rulings):
-    """mechanism -> [(decision, fields)], for the rows marked `ruled`; anything else is refused.
+    """mechanism -> [(decision, fields, codex, builds)], for the rows marked `ruled`; anything else is refused.
 
     `fields` is an optional column: a regex a row's field must match in full, so a ruling covers
     one part of a mechanism (empty: every row of it). A mechanism may have several rulings, one per
@@ -51,7 +51,7 @@ def ruled_mechanisms(rulings):
                 raise SystemExit(f"{row['mechanism']}: a ruled row names the section of the ruling (a §)")
             if "answer 1" in row["decision"] and "(" not in row["decision"]:
                 raise SystemExit(f"{row['mechanism']}: an answer-1 ruling cites the rule text (book and rule) in brackets")
-            out.setdefault(row["mechanism"], []).append((row["decision"], re.compile(row.get("fields") or ".*"), row.get("codex") or None))
+            out.setdefault(row["mechanism"], []).append((row["decision"], re.compile(row.get("fields") or ".*"), row.get("codex") or None, re.compile(row.get("builds") or ".*")))
     return out
 
 
@@ -68,9 +68,9 @@ def ledger_rows(table, decisions):
     """list name -> the sorted ledger rows (as cells) for the ruled mechanisms."""
     rows = {name: set() for name in LEDGERS}
     for t in table:
-        ruling = next((r for r in decisions.get(t["mechanism"], []) if r[1].fullmatch(t["value"])), None)
+        ruling = next((r for r in decisions.get(t["mechanism"], []) if r[1].fullmatch(t["value"]) and r[3].fullmatch(t["character"])), None)
         if ruling is not None:
-            decision, _, codex = ruling
+            decision, _, codex, _ = ruling
             if t["list"] not in rows:
                 raise SystemExit(f"{t['character']} {t['value']}: unknown list {t['list']!r}")
             rows[t["list"]].add((t["character"], t["value"], t["pcgen"], codex or t["codex"], "ruled", decision))
