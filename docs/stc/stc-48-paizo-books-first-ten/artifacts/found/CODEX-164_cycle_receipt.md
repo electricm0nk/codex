@@ -1,7 +1,7 @@
 # CODEX-164 cycle receipt
 
 Card ID: CODEX-164 (found in E7.2, CODEX-91). Status: complete.
-YouTrack: CODEX-164 State Done (set at landing, read back); tag `todd-review`, decision block at the top of the description; comments: 3 (start, decision, close).
+YouTrack: CODEX-164 State Done (set at landing, read back); tag `todd-review`, decision block at the top of the description; comments: 4 (start, decision, close, found-card pointer; read back by get_issue, totalComments 4).
 Found cards: CODEX-168 (`Task`, parent CODEX-1, sprint 233-3, read back on the board; relates to CODEX-164): the hunter's Summon Nature's Ally I-VI known-spell lines are held by Codex, and PCGen's export lists no hunter spell.
 Work commits: 1d81c91278, 982addb236 (rebased SHAs in `git log --grep 'found CODEX-164'` on tranche-48). Base: origin/tranche-48 132d255b3d.
 Write scope used: `crates/codex-ingest/tests/pcg_import_parity.rs`, `scripts/oracle_harness/pcg_import_parity/{ruled_rows.tsv,explained.tsv}`, `tests/fixtures/pcg_characters/{differences-import.tsv,difference-count.txt}`, this receipt, `progress.md`, the retro event file.
