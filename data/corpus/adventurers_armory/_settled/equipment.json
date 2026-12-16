@@ -9257,7 +9257,7 @@
     "rosewood.json": {
       "record": {
         "ability_score_bonus": null,
-        "armor_class_bonus_type": "Armor SPROP: Must be watered each day.",
+        "armor_class_bonus_type": "Armor",
         "armor_class_chain_bonus": 2,
         "base_damage_dice": null,
         "base_item": null,

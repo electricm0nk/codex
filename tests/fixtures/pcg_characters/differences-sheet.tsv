@@ -112,7 +112,6 @@ pf_goldielocks	weapon.natural_primary_wing.crit	20	absent
 pf_goldielocks	weapon.natural_primary_wing.damage	2d8+8	absent
 pf_goldielocks	weapon.natural_primary_wing.mult	2	absent
 pf_goldielocks	weapon.natural_primary_wing.range	0	absent
-psion	spell.knownspells.0.detectpsionics.casterlevel	15	absent
 shifter	carried.weight	48.5	49.5
 slayer	carried.weight	49.5	50.5
 unchained_barbarian	carried.weight	54.5	55.5

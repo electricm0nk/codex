@@ -55,6 +55,13 @@ fn an_adventurers_armory_armour_worn_reaches_the_armor_class() {
     assert_worn_armour_reaches_the_armor_class("pcg_added_book_armour.pcg", "AA", "Field Plate", 7);
 }
 
+/// Rosewood's `BONUS:COMBAT|AC|2|TYPE=Armor` carries a glued `SPROP:` (`aa_equip_arms_armor.lst:13`); the
+/// bonus is still an armour bonus.
+#[test]
+fn rosewood_worn_reaches_the_armor_class() {
+    assert_worn_armour_reaches_the_armor_class("pcg_added_book_rosewood.pcg", "AA", "Rosewood", 2);
+}
+
 #[test]
 fn a_technology_guide_item_feat_spell_class_and_class_feature_are_served() {
     let equipment = crate::equipment_catalog::build_equipment_catalog();

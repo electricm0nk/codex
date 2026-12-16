@@ -841,6 +841,8 @@ fn bonus_type_word(raw: &str) -> Option<String> {
     if raw.to_ascii_uppercase().ends_with(".STACK") {
         return None;
     }
+    // A type is one word; a token glued on with a space (`TYPE=Armor SPROP: ...`) is not part of it.
+    let raw = raw.split_whitespace().next().unwrap_or("");
     let word = WORDS.iter().find(|word| word.eq_ignore_ascii_case(raw)).map_or(raw, |word| word);
     (!word.is_empty()).then(|| word.to_string())
 }
@@ -2332,6 +2334,13 @@ mod tests {
             is_record_start: true,
             diagnostics: Vec::new(),
         }
+    }
+
+    #[test]
+    fn a_bonus_type_with_a_glued_special_property_is_its_first_word() {
+        let q = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        // aa_equip_arms_armor.lst:13, Rosewood: a space, not a tab, before SPROP.
+        assert_eq!(chain_bonus_type(&q(&["COMBAT", "AC", "2", "TYPE=Armor SPROP: Must be watered each day."])), Some("Armor".to_string()));
     }
 
     #[test]

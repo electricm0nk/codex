@@ -195,7 +195,8 @@ fn worn_item_applies_a_derived_record_reads_what_it_does_not_state() {
 
     let carried = [selection("Mithral Shirt", ActiveState::SelectedInactive), selection("Flame Tongue", ActiveState::SelectedInactive)];
     let load = compute_encumbrance(&carried, &corpus, 10, SizeCategory::Medium, &[], &[]);
-    assert_eq!(load.total_carried_weight_lbs, 24.0, "Mithral Shirt's own 20, Flame Tongue reads Longsword's 4");
+    // CRB, Mithral Shirt: 10 lb (the corpus settles mithral at half the chain shirt's 20).
+    assert_eq!(load.total_carried_weight_lbs, 14.0, "Mithral Shirt's own 10, Flame Tongue reads Longsword's 4");
     assert!(load.unresolved_item_ids.is_empty(), "{:?}", load.unresolved_item_ids);
 }
 
