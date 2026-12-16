@@ -362,10 +362,10 @@ fn sf_text_repaired(system: GameSystem, tokens: &[(String, String)]) -> std::bor
 
 /// SD-37 E3.5: the prerequisite heads the seven wide books carry that the transcribed Pathfinder
 /// table (`table.rs`, SD-35's JSON) has no row for. They convert through
-/// [`super::prereq::convert_pre_token`] for Starfinder only; Pathfinder's 16 `PREATT` rows keep
-/// their `unmapped:PREATT` reading, so its package is unmoved.
+/// [`super::prereq::convert_pre_token`]: `PREATT` (a base-attack floor) in both systems,
+/// `PREHANDS` and `PREREACH` for Starfinder only.
 fn sf_prereq_head(system: GameSystem, key: &str) -> bool {
-    system != GameSystem::Pathfinder1e && matches!(key, "PREATT" | "PREHANDS" | "PREREACH")
+    key == "PREATT" || (system != GameSystem::Pathfinder1e && matches!(key, "PREHANDS" | "PREREACH"))
 }
 
 /// SD-37 E3.4: one Starfinder formula-system token, by its variable's sheet role

@@ -2233,7 +2233,8 @@ mod term_level_refusal_gate {
         // bloodlines (naming `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells`, which no `DEFINE` states), Shaman
         // Spirit ~ Frost (a malformed formula), three movement records reading `MOVEBASE` (Horse and Lion major
         // aspects, Monkey's Paws), and Recall Ammunition and Sword's Shadow (an unmapped `PREATT` gate).
-        assert_eq!(degraded.len(), 380, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 380 -> 378: Recall Ammunition and Sword's Shadow leave: Pathfinder `PREATT` converts to a base-attack floor.
+        assert_eq!(degraded.len(), 378, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

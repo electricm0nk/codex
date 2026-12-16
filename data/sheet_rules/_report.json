@@ -2,7 +2,7 @@
   "records": 52759,
   "converted": 52759,
   "refused": 0,
-  "rules_written": 82409,
+  "rules_written": 82411,
   "var_tables": 6580,
   "by_kind": {
     "ability": {
@@ -102,7 +102,7 @@
     }
   },
   "refused_by_token_type": {},
-  "degraded_records": 380,
+  "degraded_records": 378,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -162,7 +162,6 @@
     "NATURALATTACKS (die shape)": 7,
     "SIZE (formula)": 1,
     "SPELLS (PI-redacted token)": 78,
-    "unmapped\u003aPREATT": 2,
     "unmapped\u003aPRELEGSGTEQ": 1,
     "unmapped\u003aPREREGION": 13
   },

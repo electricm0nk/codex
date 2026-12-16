@@ -1043,7 +1043,10 @@ impl PinnedTree {
             FileFamily::Companion => FileFamily::Ability,
             other => other,
         };
-        for r in self.mods_for(mod_family, &cat_u, &key_u) {
+        // A record with no category (no corpus record, e.g. a race trait) is keyed by the
+        // `CATEGORY:` its own plain row states, the category its `.MOD` rows name.
+        let mod_cat = if cat_u.is_empty() && matches!(base_identity.shape, RowShape::Plain | RowShape::Copy(_)) { &base_identity.category } else { &cat_u };
+        for r in self.mods_for(mod_family, mod_cat, &key_u) {
             let (_, mut tokens) = tokenize_row(self.row_text(*r));
             if already_folded(&tokens) {
                 tokens.clear(); // still cited; its tokens are the record's own

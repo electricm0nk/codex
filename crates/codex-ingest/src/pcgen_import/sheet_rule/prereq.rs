@@ -415,11 +415,10 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
             at_least(n, of)
         }
         "PRETOTALAB" => Applies::Compare { lhs: Expr::BaseAttack, op: Cmp::Gte, rhs: Expr::Const(body.trim().parse().unwrap_or(0)) },
-        // Starfinder only (Pathfinder's 16 `PREATT` rows keep their reading, so its package is
-        // unmoved). PCGen `PreAttackTester`: base attack bonus >= n. `PreHandsTester` /
-        // `PreReachTester`: the character's hands / reach >= n -- the sheet holds neither as a
-        // total, so they print as words.
-        "PREATT" | "PREHANDS" | "PREREACH" if ctx.tree.system != GameSystem::Pathfinder1e => {
+        // PCGen `PreAttackTester`: base attack bonus >= n, in both systems. `PreHandsTester` /
+        // `PreReachTester` (Starfinder only): the character's hands / reach >= n -- the sheet
+        // holds neither as a total, so they print as words.
+        "PREATT" | "PREHANDS" | "PREREACH" if kind == "PREATT" || ctx.tree.system != GameSystem::Pathfinder1e => {
             let n: i32 = body.trim().parse().map_err(|_| format!("{kind} (operand {body} is not an integer)"))?;
             match kind {
                 "PREATT" => Applies::Compare { lhs: Expr::BaseAttack, op: Cmp::Gte, rhs: Expr::Const(n) },
