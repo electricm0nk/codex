@@ -576,7 +576,7 @@
     "family": "prose",
     "maps_to": "Text"
    },
-   "carrying": 2432,
+   "carrying": 2433,
    "carrying_non_done": 85,
    "converted_non_done": 85,
    "refused_non_done": 0,
@@ -654,7 +654,7 @@
     "family": "prose",
     "maps_to": "Text"
    },
-   "carrying": 2381,
+   "carrying": 2382,
    "carrying_non_done": 70,
    "converted_non_done": 70,
    "refused_non_done": 0,
@@ -914,9 +914,9 @@
     "family": "formula",
     "maps_to": "Number(Expr)"
    },
-   "carrying": 1488,
-   "carrying_non_done": 25,
-   "converted_non_done": 25,
+   "carrying": 1489,
+   "carrying_non_done": 26,
+   "converted_non_done": 26,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -1569,6 +1569,19 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
+  "BONUS:SLOTS": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 21,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
   "BONUS:SPELLCAST": {
    "mapping_row": {
     "family": "bonus",
@@ -2060,19 +2073,6 @@
     "maps_to": "Number(Expr)"
    },
    "carrying": 4,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:SLOTS": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 20,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -3057,7 +3057,7 @@
   },
   "token-less": {
    "mapping_row": null,
-   "carrying": 10,
+   "carrying": 9,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
