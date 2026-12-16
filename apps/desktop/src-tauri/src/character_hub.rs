@@ -13500,7 +13500,7 @@ mod tests {
         for race in &monsters {
             let row = monster_race_row(&race.race_id).expect("table row");
             let key = race.race_id.strip_prefix("race:").expect("race: id");
-            let record = package.find("monster", &slug(key)).or_else(|| package.find("race", &slug(key)));
+            let record = package.race_record(&slug(key));
             let Some(record) = record else {
                 disagreements.push(format!("{}: no converted record of its slug", race.race_id));
                 continue;

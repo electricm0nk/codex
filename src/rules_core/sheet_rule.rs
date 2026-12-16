@@ -1425,6 +1425,23 @@ impl SheetRulePackage {
         std::iter::once(id).chain(self.siblings_of(id).into_iter().map(String::as_str)).any(|rule| self.rule(rule).is_some_and(|r| r.target.is_some()))
     }
 
+    /// The converted records of a race slug, its `race` record before its `monster` record.
+    pub fn race_records<'a>(&'a self, slug: &'a str) -> impl Iterator<Item = &'a RuleId> + 'a {
+        ["race", "monster"].into_iter().filter_map(move |kind| self.race_record_of_kind(kind, slug))
+    }
+
+    /// The first of [`Self::race_records`]: the record a race seed is held through.
+    pub fn race_record(&self, slug: &str) -> Option<&RuleId> {
+        ["race", "monster"].into_iter().find_map(|kind| self.race_record_of_kind(kind, slug))
+    }
+
+    /// A slug two books share names two creatures (a bestiary monster race and an Animal Archive
+    /// companion), so a monster race's record is first sought in the book of its monster-table row.
+    fn race_record_of_kind(&self, kind: &str, slug: &str) -> Option<&RuleId> {
+        let book = crate::rules_core::race_resolver::monster_race_row(slug).map(|row| row.data_book);
+        book.and_then(|book| self.find_all(kind, slug).iter().find(|id| split_rule_id(id).0 == book)).or_else(|| self.find(kind, slug))
+    }
+
     /// Every rule of `kind` with this slug, one per book that carries it (empty when none).
     pub fn find_all(&self, kind: &str, slug: &str) -> &[RuleId] {
         self.by_kind_slug.get(kind).and_then(|m| m.get(slug)).map_or(&[], Vec::as_slice)
@@ -2655,7 +2672,7 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
     // 1. The seed. A creature race with no race record is held through its creature record
     // (`<book>:monster:<race>`), as the race resolver reads a monster's size and abilities.
     if let Some(race) = &seed.race
-        && let Some(id) = package.find("race", race).or_else(|| package.find("monster", race))
+        && let Some(id) = package.race_record(race)
     {
         add(&mut held, id, HeldRule::default());
     }

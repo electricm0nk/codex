@@ -485,7 +485,7 @@ pub fn racial_hit_dice(race_id: &str) -> Option<(String, u8)> {
     let package = crate::rules_core::sheet_rule_package::package().as_ref().ok()?;
     let name = race_id.trim();
     let slug = crate::rules_core::sheet_rule::slug(name.strip_prefix("race:").unwrap_or(name));
-    ["race", "monster"].iter().filter_map(|kind| package.find(kind, &slug)).find_map(|id| {
+    package.race_records(&slug).find_map(|id| {
         package.rule(id)?.grants.iter().find_map(|effect| match effect {
             Effect::FactDeclare { name, value } if name == RACIAL_HIT_DICE_FACT => {
                 let (class, n) = value.rsplit_once(':')?;
@@ -660,6 +660,21 @@ pub fn record(book: &str, slug: &str) -> Option<&'static ClassChassis> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A slug two books share names two creatures: the walrus is a Bestiary 4 monster race (4
+    /// racial hit dice) and an Animal Archive companion (5). The monster race reads the record of
+    /// the book its monster-table row comes from, for its hit dice and for the rules it holds.
+    #[test]
+    fn a_monster_race_reads_the_record_of_its_own_book_when_another_book_shares_its_slug() {
+        use crate::rules_core::sheet_rule::{held_set, HeldSeed};
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("package");
+        assert_eq!(package.race_record("walrus").map(String::as_str), Some("bestiary_4:monster:walrus"));
+        assert_eq!(racial_hit_dice("race:walrus"), Some(("bestiary:class:animal".to_string(), 4)));
+        let seed = HeldSeed { race: Some("walrus".into()), ..HeldSeed::default() };
+        let held = held_set(package, &seed, &CharacterFacts::default());
+        assert!(held.rules.contains_key("bestiary_4:monster:walrus"), "the Bestiary 4 record is held");
+        assert!(!held.rules.contains_key("animal_archive:monster:walrus"), "the companion record is not held");
+    }
 
     #[test]
     fn warrior_full_bab_and_the_crb_save_progressions_come_off_the_converted_record() {
