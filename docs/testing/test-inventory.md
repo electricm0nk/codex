@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1439 units.
+1440 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -785,6 +785,7 @@ earlier path, `-` if it kept its name.
 | src/rules_core/pilot_compute/sf_abilities.rs | rust-src | Starfinder ability scores from race, theme, point buy and level increases (17 rule) and worn upgrades match the seed builds. | KEEP | Inline unit tests of live production code; behaviour: Starfinder ability scores from race, theme, point buy and level increases (17 rule) and worn upgrades match the seed builds. | default | 23.9 | - |
 | src/rules_core/pilot_compute/sf_attack.rs | rust-src | Starfinder attack totals use the right ability per weapon and take -4 without proficiency. | KEEP | Inline unit tests of live production code; behaviour: Starfinder attack totals use the right ability per weapon and take -4 without proficiency. | default | 5.3 | - |
 | src/rules_core/pilot_compute/sf_chassis.rs | rust-src | Starfinder class chassis totals (BAB, saves, stamina, resolve, key ability) match SRD hand values for every core class. | KEEP | Inline unit tests of live production code; behaviour: Starfinder class chassis totals (BAB, saves, stamina, resolve, key ability) match SRD hand values for every core class. | default | 2.2 | - |
+| src/rules_core/pilot_compute/sf_companion.rs | rust-src | Checks that a Starfinder mechanic's drone is held from its master's picks and totals its SRD values (hover drone at 1st level: HP, base attack, saves, scores, skill-unit ranks, attacks), and that a master with no drone has no follower. | KEEP | 2 tests: a hover drone at 1st level totals its SRD values; a mechanic without a drone has no follower. 0.4 s. | default | 0.4 | - |
 | src/rules_core/pilot_compute/sf_defense.rs | rust-src | Starfinder EAC, KAC and initiative match SRD values, armour caps Dex, and a non-armour record is refused. | KEEP | Inline unit tests of live production code; behaviour: Starfinder EAC, KAC and initiative match SRD values, armour caps Dex, and a non-armour record is refused. | default | 1.8 | - |
 | src/rules_core/pilot_compute/sf_loadout.rs | rust-src | Starfinder credits, bulk, bulk limits and encumbrance from the loadout match SRD hand values and unresolvable items are refused by name. | KEEP | Inline unit tests of live production code; behaviour: Starfinder credits, bulk, bulk limits and encumbrance from the loadout match SRD hand values and unresolvable items are refused by name. | default | 0.0 | - |
 | src/rules_core/pilot_compute/sf_skills.rs | rust-src | Starfinder skill totals match SRD hand values, name their terms, and trained-only skills require a rank. | KEEP | Inline unit tests of live production code; behaviour: Starfinder skill totals match SRD hand values, name their terms, and trained-only skills require a rank. | default | 1.7 | - |
