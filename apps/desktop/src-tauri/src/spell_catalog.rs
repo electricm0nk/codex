@@ -1140,7 +1140,7 @@ mod tests {
         // line in their converted rule.
         // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key); one of them (the MTT masterpiece) states no `Components`.
         // + technology_guide's 16 spells and monster_hunters_handbook's 9, each stating components.
-        assert_eq!((entries.len(), without), (2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9, 36 + 13 + 1)); // + animal_archive's 4 keys no earlier book serves; + advanced_class_origins's 10, each stating components; + occult_origins's 17, each stating components; + haunted_heroes_handbook's 9, each stating components
+        assert_eq!((entries.len(), without), (2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9 + 14, 36 + 13 + 1)); // + animal_archive's 4 keys no earlier book serves; + advanced_class_origins's 10, each stating components; + occult_origins's 17, each stating components; + haunted_heroes_handbook's 9, each stating components; + blood_of_the_beast's 14 (15 spells; Pouncing Fury is already served by the APG and ACG lists), each stating components
     }
 
     #[test]
@@ -1383,7 +1383,7 @@ mod tests {
         // + occult_origins's 17 (18 rows; Ancestral Memory, which its table copies from Inner Sea World Guide, is served
         // once, under the earlier book).
         // + haunted_heroes_handbook's 9 (no key an earlier book serves).
-        assert_eq!(response.entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9);
+        assert_eq!(response.entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9 + 14);
         assert_eq!(book_entries(BOOK_HHH).len(), 9);
         assert_eq!(book_entries(BOOK_AA2).len(), 6);
         assert_eq!(book_entries(BOOK_MTT).len(), 10);
@@ -1493,7 +1493,7 @@ mod tests {
         let described = entries.iter().filter(|e| e.description.as_deref().is_some_and(|d| !d.is_empty())).count();
         println!("spell catalog rows served={} with a description={}", entries.len(), described);
         // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key).
-        assert_eq!(entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
+        assert_eq!(entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9 + 14, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
         assert!(
             described >= 2410,
             "the converted package served {described} of {} descriptions; the floor \
