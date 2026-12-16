@@ -2273,7 +2273,9 @@ mod term_level_refusal_gate {
         // output): the Medusa and Sphinx bloodlines 1 each, Shifter Aspect ~ Lion (Major) #bonus0, Monkey's Paws 1.
         // 501 -> 573: blood_of_the_beast's 78 degraded records hold 72 numbered lines (class features 57, the
         // companion 8, feats 4, traits 3; the loop above over `data/sheet_rules/blood_of_the_beast`).
-        assert_eq!(numbered_count, 573, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 573 -> 564: the 23 records that left the degraded count (CODEX-160's mapping rows) take their 9 numbered
+        // lines with them (this test's own failing-run output).
+        assert_eq!(numbered_count, 564, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape
