@@ -9,7 +9,8 @@
 //! Martial Arts Handbook (equipment, feats and class features; no armour bonus), and Advanced Class
 //! Origins (equipment, feats, spells and class features; no armour bonus), and Occult Origins (the same
 //! four kinds; no armour bonus), and Haunted Heroes Handbook (the same four kinds; no armour bonus), and
-//! Heroes of Golarion (equipment, feats and class features; no armour bonus).
+//! Heroes of Golarion (equipment, feats and class features; no armour bonus), and Blood of the Beast
+//! (feats, spells and class features; no items).
 //! The `.pcg` files are our own
 //! (`crates/codex-ingest/tests/fixtures/pcg_added_book_armour.pcg`,
 //! `pcg_added_book_powered_armour.pcg`), kept outside the comparison's test set: one Fighter each,
@@ -345,6 +346,39 @@ fn a_heroes_of_golarion_item_feat_and_class_feature_are_served() {
         .find(|row| row.book == "heroes_of_golarion" && row.key == "Discovery ~ Explosive Calligraphy")
         .expect("Explosive Calligraphy is served from the book");
     assert!(feature.description.contains("volatile pigments"), "Explosive Calligraphy's own words: {:?}", feature.description);
+}
+
+#[test]
+fn a_blood_of_the_beast_feat_spell_and_class_feature_are_served() {
+    // The book has no items (its one equipment modifier is not a census kind), so no item and no
+    // Armor Class test.
+    let feats = crate::feat_catalog::build_feat_catalog();
+    let feat = feats
+        .entries
+        .iter()
+        .find(|entry| entry.source == "BloodOfTheBeast" && entry.name == "Rat Stack")
+        .expect("Rat Stack is served from the book");
+    let words = feat.description.as_deref().unwrap_or_default();
+    assert!(words.contains("tight spaces"), "Rat Stack's own words: {words:?}");
+
+    let spells = crate::spell_catalog::build_spell_catalog();
+    let spell = spells
+        .entries
+        .iter()
+        .find(|entry| entry.book == "BOTB" && entry.key == "Depilate")
+        .expect("Depilate is served from the book");
+    let words = spell.description.as_deref().unwrap_or_default();
+    assert!(words.contains("hair or fur"), "Depilate's own words: {words:?}");
+
+    let feature = crate::class_feature_descriptions::list_class_feature_descriptions()
+        .into_iter()
+        .find(|row| row.book == "blood_of_the_beast" && row.key == "Expanded Versatility ~ Act")
+        .expect("Expanded Versatility (Act) is served from the book");
+    assert!(
+        feature.description.contains("versatile performance"),
+        "Expanded Versatility (Act)'s own words: {:?}",
+        feature.description
+    );
 }
 
 #[test]
