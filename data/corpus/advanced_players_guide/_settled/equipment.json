@@ -5499,6 +5499,10 @@
     "equipmods/crrsve_brst_m.json": {
       "record": {
         "ability_score_bonus": null,
+        "ammunition_kinds": [
+          "Weapon",
+          "Ammunition"
+        ],
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
@@ -5508,11 +5512,14 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "CRRSVE_BRST_M",
+        "identity": "Special Ability ~ Corrosive Burst ~ Weapon",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 2
+        },
         "name": "CRRSVE_BRST_M",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -5538,6 +5545,10 @@
     "equipmods/crrsve_brst_r.json": {
       "record": {
         "ability_score_bonus": null,
+        "ammunition_kinds": [
+          "Weapon",
+          "Ammunition"
+        ],
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
@@ -5547,11 +5558,14 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "CRRSVE_BRST_R",
+        "identity": "Special Ability ~ Corrosive Burst ~ Weapon",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 2
+        },
         "name": "CRRSVE_BRST_R",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,

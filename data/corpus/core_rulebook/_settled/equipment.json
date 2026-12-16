@@ -23540,11 +23540,16 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "Intelligent Item Purpose (Slay All)",
+        "identity": "Intelligent Item ~ Purpose / Slay All",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "grants": [
+            "DedicatedPurpose"
+          ]
+        },
         "name": "Intelligent Item Purpose (Slay All)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -23556,7 +23561,12 @@
         },
         "stated_bonuses": [],
         "states_base_damage": false,
-        "var_bonuses": [],
+        "var_bonuses": [
+          {
+            "bonus": 2,
+            "name": "IntelligentItemEgo"
+          }
+        ],
         "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": null,
@@ -23775,11 +23785,16 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "Intelligent Item Purpose (Slay Creature Type)",
+        "identity": "Intelligent Item ~ Purpose / Slay Creature Type",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "grants": [
+            "DedicatedPurpose"
+          ]
+        },
         "name": "Intelligent Item Purpose (Slay Creature Type)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -23791,7 +23806,12 @@
         },
         "stated_bonuses": [],
         "states_base_damage": false,
-        "var_bonuses": [],
+        "var_bonuses": [
+          {
+            "bonus": 2,
+            "name": "IntelligentItemEgo"
+          }
+        ],
         "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": null,

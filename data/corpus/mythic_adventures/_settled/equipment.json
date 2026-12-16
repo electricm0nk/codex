@@ -1304,7 +1304,9 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Wood"
+        ],
         "identity": "Codex-Named Unit (equipment_mythic_adventures_ma_equip_lst_12)",
         "intelligent_item": null,
         "is_modifier": false,

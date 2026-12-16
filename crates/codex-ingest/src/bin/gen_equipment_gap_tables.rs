@@ -1382,7 +1382,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let package = package_dir();
-    for (id, rows) in &tables {
+    for (id, rows) in &mut tables {
+        let settled = settled_prices(&std::fs::read_to_string(package.join(format!("{id}.json"))).unwrap_or_default());
+        rows.iter_mut().for_each(|row| keep_settled_price(row, &settled));
         write_table(&package, id, rows)?;
     }
     println!("wrote {} package tables under {}/equipment_gap_tables/: {total} rows", tables.len(), package.display());
@@ -1401,6 +1403,53 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
          {blacklist_description_redacted} description(s) redacted to {REDACTED_PI_MARKER:?}"
     );
     Ok(())
+}
+
+/// The prices `settle_equipment_prices` wrote into table `id`'s committed file: key -> positive
+/// `cost_gp`. A regeneration keeps them where the corpus gives no price, so the generator alone
+/// does not undo the settle step (a positive price is never replaced, as in the settle step).
+fn settled_prices(committed: &str) -> std::collections::HashMap<String, f64> {
+    let Ok(table) = serde_json::from_str::<serde_json::Value>(committed) else { return Default::default() };
+    table["rows"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|row| Some((row["key"].as_str()?.to_string(), row["cost_gp"].as_f64().filter(|gp| *gp > 0.0)?)))
+        .collect()
+}
+
+fn keep_settled_price(row: &mut EquipmentGapRow, settled: &std::collections::HashMap<String, f64>) {
+    if row.cost_gp.is_none_or(|gp| gp <= 0.0)
+        && let Some(gp) = settled.get(row.key)
+    {
+        row.cost_gp = Some(*gp);
+    }
+}
+
+#[cfg(test)]
+mod settled_price_tests {
+    use super::*;
+
+    fn row(key: &'static str, cost_gp: Option<f64>) -> EquipmentGapRow {
+        EquipmentGapRow { book: "B2", key, name: key, category: "ArmsArmor", cost_gp, weight_lbs: None, description: None, name_pi_citation: None }
+    }
+
+    /// `BESTIARY_2_GAP_ROWS`: the corpus prices Leprechaun Shillelagh at nothing, the settle step
+    /// wrote 2300; a regeneration lost it (CODEX-105).
+    #[test]
+    fn a_regenerated_row_keeps_the_price_the_settle_step_wrote() {
+        let committed = r#"{"rows":[{"key":"Leprechaun Shillelagh","cost_gp":2300.0},{"key":"Club","cost_gp":0.0}]}"#;
+        let settled = settled_prices(committed);
+        let mut lost = row("Leprechaun Shillelagh", None);
+        keep_settled_price(&mut lost, &settled);
+        assert_eq!(lost.cost_gp, Some(2300.0));
+        let mut own = row("Leprechaun Shillelagh", Some(10.0));
+        keep_settled_price(&mut own, &settled);
+        assert_eq!(own.cost_gp, Some(10.0), "a price the corpus gives wins");
+        let mut zero = row("Club", Some(0.0));
+        keep_settled_price(&mut zero, &settled);
+        assert_eq!(zero.cost_gp, Some(0.0), "no positive price was settled");
+    }
 }
 
 #[cfg(test)]
