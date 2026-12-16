@@ -4319,6 +4319,7 @@
           "die_size": 3
         },
         "base_item": null,
+        "comes_with_a_suit": true,
         "cost_gp": 2.0,
         "critical_multiplier": 2,
         "critical_threat_range": [
@@ -11609,6 +11610,7 @@
           "die_size": 4
         },
         "base_item": null,
+        "comes_with_a_suit": true,
         "cost_gp": 5.0,
         "critical_multiplier": 2,
         "critical_threat_range": [

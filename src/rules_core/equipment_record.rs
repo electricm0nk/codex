@@ -191,6 +191,12 @@ pub struct CorpusEquipmentRecord {
     /// host item's weight -- Darkleaf Cloth's `2`. `None` for an item that
     /// states none.
     pub weight_divisor: Option<f32>,
+    /// Whether the item comes with a worn suit of medium or heavy armour other than a breastplate,
+    /// so it weighs nothing beside one (CRB Gauntlet: "Medium and heavy armors (except breastplate)
+    /// come with a gauntlet"; its weight cancelled under `PREEQUIP:1,TYPE.Medium,TYPE.Heavy`).
+    /// Omitted from the settled bundle when `false`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub comes_with_a_suit: bool,
     /// Whether this item is one of PF1's natural attacks. The scope signal a
     /// `natural_attack_only` weapon enhancement (the Amulet of Mighty Fists
     /// family) is checked against before it may reach an ordinary weapon's

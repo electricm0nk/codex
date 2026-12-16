@@ -486,6 +486,7 @@ pub fn compute_encumbrance_sized(
     let mut total_carried_weight_lbs = 0.0_f64;
     let mut total_carried_cost_gp = 0.0_f64;
     let keys = copy_keys(equipment_selections.iter().map(|selection| (selection.item_id.as_str(), copy_bonus(selection))));
+    let suit_worn = wears_a_suit_with_gauntlets(equipment_selections, corpus);
 
     for (selection, key) in equipment_selections.iter().zip(&keys) {
         if selection.active_state == ActiveState::Absent {
@@ -511,6 +512,8 @@ pub fn compute_encumbrance_sized(
             unresolved_item_ids.push(selection.item_id.clone());
             continue;
         };
+        let part_of_the_suit = suit_worn && (record.comes_with_a_suit || stand_in.is_some_and(|base| base.comes_with_a_suit));
+        let weight_lbs = if part_of_the_suit { 0.0 } else { weight_lbs };
         let cost_gp = cost.map(|cost| cost * bundles * copy_size_multipliers(key, item_sizes).0);
 
         total_carried_weight_lbs += weight_lbs * weight_factors.iter().find(|(copy, _)| copy == key).map_or(1.0, |(_, factor)| *factor);
@@ -537,6 +540,28 @@ pub fn compute_encumbrance_sized(
         load_max_dex_cap: level.max_dex_cap(),
         load_armor_check_penalty: level.armor_check_penalty(),
     }
+}
+
+/// Whether a worn suit comes with gauntlets (CRB Gauntlet: "Medium and heavy armors (except
+/// breastplate) come with a gauntlet"): an equipped item typed `Armor` and `Medium` or `Heavy`, as
+/// PCGen's `PREEQUIP:1,TYPE.Medium,TYPE.Heavy` reads its types, that is not a breastplate. The types
+/// are the item's own, else its record's, else its base item's.
+fn wears_a_suit_with_gauntlets(equipment_selections: &[EquipmentSelection], corpus: &SourcePackageContent) -> bool {
+    let Ok(types) = crate::rules_core::equipment_types::equipment_types() else { return false };
+    let tags = |name: &str| {
+        let key = name.strip_prefix("item:").unwrap_or(name);
+        types.get(key).or_else(|| types.get(&format!("{key} (Base)")))
+    };
+    equipment_selections.iter().filter(|selection| selection.active_state == ActiveState::EquippedActive).any(|selection| {
+        let record = equipment_converted_resolve(&selection.item_id, corpus);
+        let names: Vec<&str> = std::iter::once(selection.item_id.as_str())
+            .chain(record.map(|record| record.identity.as_str()))
+            .chain(record.and_then(|record| record.base_item.as_deref()))
+            .collect();
+        let breastplate = names.iter().any(|name| name.strip_suffix(" (Base)").unwrap_or(name).eq_ignore_ascii_case("Breastplate"));
+        let suit = names.iter().filter_map(|name| tags(name)).find(|tags| tags.iter().any(|tag| tag == "Armor"));
+        !breastplate && suit.is_some_and(|tags| tags.iter().any(|tag| tag == "Medium" || tag == "Heavy"))
+    })
 }
 
 /// What a copy's own `applied_modifiers` divide its weight by (`BONUS:EQM|WEIGHTDIV`: mithral
@@ -942,6 +967,26 @@ mod tests {
         assert_eq!(copy_listed_copper(Some(1.0), Some(300), 10, 20), Some(150), "half a bundle");
         assert_eq!(copy_listed_copper(Some(1.0), Some(0), 1, 1), Some(0), "stated free");
         assert_eq!(copy_listed_copper(None, None, 1, 1), None, "unpriced");
+    }
+
+    /// CRB Gauntlet: "Medium and heavy armors (except breastplate) come with a gauntlet." A carried
+    /// spiked gauntlet weighs nothing beside a worn medium or heavy suit that is not a breastplate
+    /// (PCGen `BONUS:EQM|WEIGHTADD|-1*...|PREMULT:3,[PREEQUIP:1,TYPE.Armor],[PREEQUIP:1,TYPE.Medium,TYPE.Heavy],[!PREEQUIP:1,Breastplate]`).
+    #[test]
+    fn a_gauntlet_weighs_nothing_beside_a_worn_medium_or_heavy_suit_but_a_breastplate() {
+        let corpus = core_rulebook();
+        let carried = |item: &str| EquipmentSelection { active_state: ActiveState::SelectedInactive, equipped_or_active: false, ..held(item) };
+        let gauntlet = |others: &[EquipmentSelection]| {
+            let selections: Vec<EquipmentSelection> = others.iter().cloned().chain([carried("Gauntlet (Spiked)")]).collect();
+            let load = compute_encumbrance(&selections, &corpus, 16, SizeCategory::Medium, &[], &[]);
+            load.per_item.iter().find(|item| item.item_id == "Gauntlet (Spiked)").map(|item| item.weight_lbs)
+        };
+        assert_eq!(gauntlet(&[]), Some(1.0), "no armour");
+        assert_eq!(gauntlet(&[held("Full Plate")]), Some(0.0), "heavy");
+        assert_eq!(gauntlet(&[held("Chainmail")]), Some(0.0), "medium");
+        assert_eq!(gauntlet(&[held("Breastplate")]), Some(1.0), "a breastplate comes without");
+        assert_eq!(gauntlet(&[held("Chain Shirt (Base)")]), Some(1.0), "light");
+        assert_eq!(gauntlet(&[carried("Full Plate")]), Some(1.0), "a suit carried, not worn");
     }
 
     #[test]

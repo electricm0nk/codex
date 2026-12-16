@@ -520,6 +520,7 @@ pub fn equipment_record_to_corpus(record: &EquipmentRecord) -> CorpusEquipmentRe
         critical_multiplier: critical_multiplier_of(record),
         damage_size_steps: damage_size_steps_of(record),
         weight_divisor: weight_divisor_of(record),
+        comes_with_a_suit: comes_with_a_suit_of(record),
         is_natural_attack: is_natural_attack_of(record),
         is_shield: is_shield_of(record),
         is_modifier: matches!(record.kind, EquipmentRecordKind::EquipMod),
@@ -1082,6 +1083,20 @@ fn weight_divisor_of(record: &EquipmentRecord) -> Option<f32> {
         } else {
             None
         }
+    })
+}
+
+/// Whether the item's weight is cancelled while a medium or heavy suit is worn: a
+/// `BONUS:EQM|WEIGHTADD|-<its weight>` chain under `PREEQUIP:1,TYPE.Medium,TYPE.Heavy` (CRB Gauntlet
+/// and Spiked Gauntlet, `cr_equip_arms_armor.lst`).
+fn comes_with_a_suit_of(record: &EquipmentRecord) -> bool {
+    record.bonus_chains.iter().any(|bonus| {
+        let qualifiers = &bonus.qualifiers;
+        qualifiers.len() >= 4
+            && qualifiers[0] == "EQM"
+            && qualifiers[1] == "WEIGHTADD"
+            && qualifiers[2].starts_with('-')
+            && qualifiers[3..].iter().any(|pre| pre.contains("PREEQUIP:1,TYPE.Medium,TYPE.Heavy"))
     })
 }
 
