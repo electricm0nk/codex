@@ -606,11 +606,21 @@ pub fn threat_range_doubled_by(
     applied_modifiers: &[String],
     corpus: &SourcePackageContent,
 ) -> Option<&'static str> {
-    let names = weapon_names(record);
+    let names = weapon_and_proficiency_names(record);
     let feats = crate::rules_core::pilot_compute::effective_character_feats(character);
-    let improved = crate::rules_core::feat_effects::improved_critical_targets_from_choices(&feats, &character.chosen.selected_choices)
-        .iter()
-        .any(|target| names.contains(&normalize_weapon_identity(target)));
+    // The feat chosen with its weapon, or granted with its targets (a worn item's, a class's).
+    let granted = || {
+        crate::rules_core::corpus_loader::live_sheet_rules().map_or_else(Vec::new, |package| {
+            crate::rules_core::pilot_compute::granted_feats(character, package, &[])
+                .into_iter()
+                .filter(|grant| grant.feat == "improved_critical")
+                .flat_map(|grant| grant.targets)
+                .collect()
+        })
+    };
+    let reaches = |targets: Vec<String>| targets.iter().any(|target| names.contains(&normalize_weapon_identity(target)));
+    let improved = reaches(crate::rules_core::feat_effects::improved_critical_targets_from_choices(&feats, &character.chosen.selected_choices))
+        || reaches(granted());
     let keen = applied_modifiers.iter().chain(&record.eqmod_references).any(|modifier| is_keen(modifier, corpus));
     let wield = record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category);
     if improved {
@@ -1555,6 +1565,21 @@ pub const DAMAGE_ABILITY_RULES: &[DamageAbilityRule] = &[
 /// The class the Swashbuckler Weapon Training term reads its level from.
 const SWASHBUCKLER_CLASS_ID: &str = "class:swashbuckler";
 
+/// [`weapon_names`] and the weapon its proficiency names (normalized), so a rule naming the longbow
+/// reaches the composite longbow (`PROFICIENCY:WEAPON|Longbow`).
+fn weapon_and_proficiency_names(record: &CorpusEquipmentRecord) -> Vec<String> {
+    use crate::rules_core::pilot_compute::equipped_weapon_stat_block;
+    let mut names = weapon_names(record);
+    names.extend(
+        [Some(record.identity.as_str()), record.base_item.as_deref()]
+            .into_iter()
+            .flatten()
+            .filter_map(|name| equipped_weapon_stat_block(name)?.proficiency_name)
+            .map(normalize_weapon_identity),
+    );
+    names
+}
+
 /// The weapon's names a rule may name it by (normalized): its record's, and its base item's.
 fn weapon_names(record: &CorpusEquipmentRecord) -> Vec<String> {
     std::iter::once(record.identity.as_str()).chain(record.base_item.as_deref()).map(normalize_weapon_identity).collect()
@@ -2065,15 +2090,7 @@ fn worn_item_named_damage(character: &CharacterInput) -> Vec<WornDamageLine> {
 /// proficiency names, so a longbow's line covers the composite longbow); one bonus of a type counts,
 /// the higher.
 fn worn_damage_reaching(lines: &[WornDamageLine], record: &CorpusEquipmentRecord) -> Vec<DamageRollFeatEffect> {
-    use crate::rules_core::pilot_compute::equipped_weapon_stat_block;
-    let mut names = weapon_names(record);
-    names.extend(
-        [Some(record.identity.as_str()), record.base_item.as_deref()]
-            .into_iter()
-            .flatten()
-            .filter_map(|name| equipped_weapon_stat_block(name)?.proficiency_name)
-            .map(normalize_weapon_identity),
-    );
+    let names = weapon_and_proficiency_names(record);
     let mut best: Vec<&WornDamageLine> = Vec::new();
     for line in lines.iter().filter(|line| names.contains(&normalize_weapon_identity(&line.0))) {
         match best.iter_mut().find(|held| held.3.is_some() && held.3 == line.3) {
@@ -3699,6 +3716,28 @@ mod damage_ability_rule_tests {
         assert_eq!(critical(&sword), (Some((17, 20)), Some(2)));
         let scimitar = character(FIGHTER, &["Improved Critical"], &IMPROVED_CRITICAL_LONGSWORD, "Scimitar (Base)", &[]);
         assert_eq!(critical(&scimitar), (Some((18, 20)), Some(2)), "not the chosen weapon");
+    }
+
+    /// Improved Critical (Longbow) reaches the composite longbow, whose proficiency is the longbow
+    /// (PCGen `Composite Longbow (Base)` `PROFICIENCY:WEAPON|Longbow`); worn Bracers of Falcon's Aim
+    /// grant Improved Critical with the light crossbow among its targets (APG Aspect of the Falcon),
+    /// stowed ones nothing.
+    #[test]
+    fn improved_critical_reaches_a_weapon_by_its_proficiency_and_by_a_worn_items_grant() {
+        let longbow = [("choice:improved_critical_target", "weapon:Longbow")];
+        let composite = character(FIGHTER, &["Improved Critical"], &longbow, "Longbow (Composite)", &[]);
+        assert_eq!(critical(&composite).0, Some((19, 20)), "the composite longbow is a longbow");
+        let mut crossbow = character(FIGHTER, &[], &[], "Crossbow (Light)", &[]);
+        assert_eq!(critical(&crossbow).0, Some((19, 20)), "no feat, no bracers");
+        crossbow.chosen.equipment_selections.push(EquipmentSelection {
+            item_id: "item:bracers_of_falcon_s_aim".to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: Vec::new(),
+        });
+        assert_eq!(critical(&crossbow).0, Some((17, 20)), "the worn bracers' Improved Critical");
+        crossbow.chosen.equipment_selections[1].active_state = ActiveState::SelectedInactive;
+        assert_eq!(critical(&crossbow).0, Some((19, 20)), "stowed bracers grant nothing");
     }
 
     /// Keen doubles the threat range; with Improved Critical as well it is still doubled once.
