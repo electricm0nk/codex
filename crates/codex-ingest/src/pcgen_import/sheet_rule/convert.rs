@@ -744,7 +744,14 @@ fn known_spell_lines(ctx: &mut RecordCtx, closure: &Closure, class: &str, label:
             ctx.pi_term_hits.push("spell known".into());
             continue;
         }
-        let records: Vec<RecordRef> = ctx.index.records.iter().filter(|r| r.kind == "spell" && r.name.eq_ignore_ascii_case(spell)).cloned().collect();
+        let mut records: Vec<RecordRef> = ctx.index.records.iter().filter(|r| r.kind == "spell" && r.name.eq_ignore_ascii_case(spell)).cloned().collect();
+        // A psionic class knows a power the same way (`up_classes.lst` psion `KNOWNSPELLS:Detect
+        // Psionics`); PCGen lists it without counting it against the class's known table
+        // (`psion.values.txt` `SPELLLISTKNOWN.1.0=4`), so its line adds 0 to the count.
+        let power = records.is_empty();
+        if power {
+            records = ctx.index.records.iter().filter(|r| r.kind == "power" && r.name.eq_ignore_ascii_case(spell)).cloned().collect();
+        }
         let level = records
             .iter()
             .flat_map(|r| spell_classes(ctx.tree, r))
@@ -769,7 +776,7 @@ fn known_spell_lines(ctx: &mut RecordCtx, closure: &Closure, class: &str, label:
             seq: None,
             suffix: Some(format!("known_spell_{}", slug(spell))),
             label: format!("{label}: {spell} (level {level} spell known)"),
-            value: SheetValue::Number(Expr::Const(1)),
+            value: SheetValue::Number(Expr::Const(i32::from(!power))),
             also: Vec::new(),
             target: Some(BonusTarget::SpellsKnown { class: class.to_string(), level }),
             bonus_type: None,
@@ -4546,6 +4553,14 @@ mod token_lowering_package_tests {
 
     fn targeted<'a>(rules: &'a [SheetRule], target: &BonusTarget) -> Vec<&'a SheetRule> {
         rules.iter().filter(|r| r.target.as_ref() == Some(target)).collect()
+    }
+
+    #[test]
+    fn a_class_knows_its_automatic_power_without_counting_it() {
+        let psion = rules("ultimate_psionics/class/psion.json");
+        let line = psion.iter().find(|r| r.id.ends_with("#known_spell_detect_psionics")).expect("the psion knows Detect Psionics");
+        assert_eq!(line.target, Some(BonusTarget::SpellsKnown { class: "psion".into(), level: 0 }));
+        assert_eq!(line.value, SheetValue::Number(Expr::Const(0)), "it adds nothing to the known count");
     }
 
     #[test]
