@@ -101,6 +101,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E1.9 attempt 2 (CODEX-26): partial; 6bb7701fa0; docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_1/E1.9_cycle_receipt.md
 - E1.9 attempt 3 (CODEX-26): complete; 8f316d9043; docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_1/E1.9_cycle_receipt.md (remainder runs green; token-coverage ledger rewritten)
 - E1.9 receipt-fix (CODEX-26): complete; paper only (comment count 6, CODEX-153 and CODEX-155 Done, read 2026-12-16 00:37 UTC); docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_1/E1.9_cycle_receipt.md
+- E7.4 (CODEX-93) attempt 4 | complete (paper only: receipt YouTrack row now states state, tag and comment count of CODEX-93 and CODEX-124, read 2026-12-16T00:38Z; attempt-2 desktop gate run id `20261214T110024Z-2652582`, sha 023966b0d9 dirty, exit 0, from the run_tests results folder) | rebased SHA in `git log --grep "E7.4: attempt 4"` | `artifacts/epic_7/E7.4_cycle_receipt.md`
 
 ## DISCOVERED
 - CODEX-146 (from E1.4): Animal Archive's 13 companion and familiar race rows have no companion-lane corpus record; tag todd-review.
