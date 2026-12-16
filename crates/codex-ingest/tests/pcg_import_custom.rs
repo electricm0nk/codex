@@ -1,6 +1,6 @@
 //! Custom PCGen items keep their name and every property (SD-42 `decisions.md §6`, SD-e).
 //!
-//! The synthetic `fixtures/pcg_custom.pcg` holds a plain Longsword and six customised lines written
+//! The synthetic `fixtures/pcg_custom.pcg` holds a plain Longsword (its `WT:4.02` is not the record's 4 lb) and six customised lines written
 //! by hand in the samples' syntax (no operator line): "Mourn" (a Longsword with a name, the short masterwork
 //! code, `_DAMAGE|2d4` and two `SPROP` lines), a Darkwood Buckler (the long material key newer
 //! PCGen writes), a Small dagger, a traveler's outfit whose `COSTMOD` brings its `COST` to 0, a
@@ -105,6 +105,8 @@ fn custom_size_cost_weight_overrides() {
     let mourn = named("Mourn");
     assert_eq!((mourn.cost_override_copper, mourn.weight_override_lbs), (Some(31_500), None), "masterwork 315 gp; the record's 4 lb");
     let plain = facts("Longsword");
+    // PCGen reads no `WT` back from a `.pcg` line (it weighs the record and the line's eqmods), so a
+    // plain line's stray `WT:4.02` is no override.
     assert_eq!((plain.size, plain.cost_override_copper, plain.weight_override_lbs), (None, None, None), "an uncustomised line writes no override");
 }
 

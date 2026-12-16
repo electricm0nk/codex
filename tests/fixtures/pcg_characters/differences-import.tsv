@@ -1,6 +1,4 @@
 build	field	pcgen	codex
-pf_Paladin	gear.gauntlet@notcarried.weight	absent	0
-pf_Rogue	gear.2_amulet_armor_natural_of@equipped.weight	0	0.02
 pf_goldielocks	gear.bite_natural_primary@equipped	absent	1
 pf_goldielocks	gear.bite_natural_primary@equipped.weight	absent	0
 pf_goldielocks	gear.claws_natural_primary@equipped	absent	1

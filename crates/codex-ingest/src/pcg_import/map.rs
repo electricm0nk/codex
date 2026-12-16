@@ -240,7 +240,7 @@ pub const CUSTOM_PROPERTIES: &[(&str, &str)] = &[
     ("SIZE", "CopyFacts.size (Medium is no size)"),
     ("SPROP", "CopyFacts.properties, one line per '; '-separated part"),
     ("COST (line)", "CopyFacts.cost_override_copper, when it differs from the record's price; COSTMOD is already in it"),
-    ("WT (line)", "CopyFacts.weight_override_lbs, when it differs from the record's weight"),
+    ("WT (line)", "CopyFacts.weight_override_lbs, when it differs from the record's weight and the line is customised or the record states none"),
     ("KEY", "a lookup candidate for the record"),
 ];
 
@@ -1398,7 +1398,11 @@ impl<'a> Importer<'a> {
         // A record the converter cannot resolve states nothing to differ from.
         if let Some((weight, cost)) = record_weight_and_cost(item_key) {
             let differs = |line_value: f64, record: Option<f64>| record.is_none_or(|record| (record - line_value).abs() > 1e-6);
-            if let Some(wt) = line.get("WT").and_then(|wt| wt.trim().parse::<f64>().ok()).filter(|wt| differs(*wt, weight)) {
+            // PCGen never reads `WT` back: it weighs the record and the line's eqmods. A plain line
+            // whose record states a weight is that record (`Amulet of Natural Armor +2|WT:0.02`, record
+            // 0, is a stale save); its `WT` fills only a record that states none.
+            let customised = line.tags.iter().any(|tag| tag.key == "CUSTOMIZATION");
+            if let Some(wt) = line.get("WT").and_then(|wt| wt.trim().parse::<f64>().ok()).filter(|wt| (customised || weight.is_none()) && differs(*wt, weight)) {
                 out.facts.weight_override_lbs = Some(wt);
             }
             if let Some(gp) = line.get("COST").and_then(|gp| gp.trim().parse::<f64>().ok()).filter(|gp| differs(*gp, cost)) {

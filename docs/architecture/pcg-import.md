@@ -240,5 +240,5 @@ word for word under the same test. `PCGEN_SLOTS` there maps every location word 
 | `SIZE` | CopyFacts.size (Medium is no size) |
 | `SPROP` | CopyFacts.properties, one line per '; '-separated part |
 | `COST (line)` | CopyFacts.cost_override_copper, when it differs from the record's price; COSTMOD is already in it |
-| `WT (line)` | CopyFacts.weight_override_lbs, when it differs from the record's weight |
+| `WT (line)` | CopyFacts.weight_override_lbs, when it differs from the record's weight and the line is customised or the record states none |
 | `KEY` | a lookup candidate for the record |
