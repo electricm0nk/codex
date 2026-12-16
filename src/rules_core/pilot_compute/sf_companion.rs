@@ -20,7 +20,7 @@
 //! | Total | Terms |
 //! |---|---|
 //! | ability scores | the chassis's `Base ability scores` row, plus every held `Ability` row (the drone's ability increases) |
-//! | Hit Points, Stamina, Resolve | every held `Hp` / `Stamina` / `Resolve` row (the drone class's `10 x Drone LVL`) |
+//! | Hit Points, Stamina, Resolve | every held `Hp` / `Stamina` / `Resolve` row (the drone class's `10 x Drone LVL`); Resolve adds Upgraded Power Core's ½ level (minimum 1) when held |
 //! | base attack, base saves | the drone class's `BaseAttack` / `BaseSave` rows |
 //! | saves | base save, the ability modifier (Fortitude none: a drone has no Constitution), every held `Save` row |
 //! | EAC, KAC, initiative | [`super::sf_defense::compute_with`] over the follower (no armour) |
@@ -52,6 +52,10 @@ const BASE_SCORES: &str = "Base ability scores";
 
 /// The prefix of a skill unit's ranks target (`Other("ranks in computers")`).
 const RANKS_IN: &str = "ranks in ";
+
+/// The drone special ability that gives a drone Resolve Points (SF CRB p.76; PCGen's record,
+/// `scr_abilities.lst:1408`, states it in its description only).
+const UPGRADED_POWER_CORE: &str = "upgraded_power_core";
 
 const SRD_SAVES: &str = "SRD Saving Throws (https://www.aonsrd.com/Rules.aspx?ID=105)";
 
@@ -258,6 +262,15 @@ fn sum(terms: Vec<SfTerm>) -> SfTotal {
     SfTotal { total: terms.iter().map(|t| t.value).sum(), terms }
 }
 
+/// The follower's held `Resolve` rows, plus Upgraded Power Core's pool when it holds that ability:
+/// 1 per 2 levels (minimum 1), the record's own words (its PCGen record carries no bonus).
+fn resolve_terms(sf: &SfHeld, level: i64, mut terms: Vec<SfTerm>) -> Vec<SfTerm> {
+    if let Some(id) = sf.held.rules.keys().find(|id| !sf.held.removed.contains(*id) && split_rule_id(id).2 == UPGRADED_POWER_CORE) {
+        terms.push(SfTerm { label: "Upgraded Power Core: 1 per 2 levels (minimum 1)".into(), value: (level / 2).max(1), source: id.to_string() });
+    }
+    terms
+}
+
 /// The sheet totals of one follower (module doc), off its held set from [`follower_held`].
 pub fn totals(package: &SheetRulePackage, follower: &SfHeld) -> Result<SfCompanionTotals, SfChassisRefusal> {
     let mut not_folded = Vec::new();
@@ -316,7 +329,7 @@ pub fn totals(package: &SheetRulePackage, follower: &SfHeld) -> Result<SfCompani
         ability_scores: scores,
         hit_points: sum(rows(&sf, BonusTarget::Hp, &mut not_folded)),
         stamina: sum(rows(&sf, BonusTarget::Stamina, &mut not_folded)),
-        resolve: sum(rows(&sf, BonusTarget::Resolve, &mut not_folded)),
+        resolve: sum(resolve_terms(&sf, level, rows(&sf, BonusTarget::Resolve, &mut not_folded))),
         base_attack_bonus,
         fortitude,
         reflex,
@@ -377,6 +390,24 @@ mod tests {
         assert_eq!(t.melee.total, 1 - 2, "base attack +1, Str 6 -2: {:?}", t.melee);
         assert_eq!(t.ranged.total, 1 + 3, "base attack +1, Dex 16 +3: {:?}", t.ranged);
         assert_eq!(t.armor_check_penalty, 0);
+        assert_eq!(t.resolve.total, 0, "no Resolve Points before Upgraded Power Core: {:?}", t.resolve);
+    }
+
+    /// SF CRB p.76, Upgraded Power Core (Drone Special Ability, drone level 10): "Your drone gains a
+    /// pool of Resolve Points equal to 1 per 2 levels it has (minimum 1)". A mechanic 10's drone is
+    /// level 10 and holds it: 5 Resolve Points.
+    #[test]
+    fn a_10th_level_drone_with_upgraded_power_core_has_half_its_level_in_resolve() {
+        let package = package();
+        let mut build = mechanic_1();
+        build.chassis.classes = vec![("core:class:mechanic".to_string(), 10)];
+        let master = held(package, &build).expect("the mechanic holds");
+        let followers = follower_held(package, &master).expect("the drone holds");
+        let [drone] = followers.as_slice() else { panic!("one follower, got {}", followers.len()) };
+        assert!(drone.held.rules.keys().any(|id| split_rule_id(id).2 == UPGRADED_POWER_CORE), "the drone holds Upgraded Power Core");
+        let t = totals(package, drone).expect("the drone totals");
+        assert_eq!(t.level, 10);
+        assert_eq!(t.resolve.total, 5, "{:?}", t.resolve);
     }
 
     /// A master with no follower-granting pick has no follower.
