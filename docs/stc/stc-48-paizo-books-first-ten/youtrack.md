@@ -47,7 +47,7 @@ earlier list. Work cards do not match intake cards one to one: a work card links
 other; `tag: STC-49-intake` returns CODEX-14 (the other 111 books), CODEX-135 (marks drawn at page positions where a pack's sheet form has no field; filed by the E6.6 design step, 2026-12-14, no parent, not on the board) and CODEX-101 (monster, kit and racial-hit-dice classes past the first three; `docs/stc/stc-48-intake.md` item 5, filed by E0.3, no parent, not on the board) among the other packages' cards. E0.1 re-reads both searches and compares them with this
 table. A card the operator moved is a card this table must follow, and a new tagged card needs a work card (§1).
 
-## 3. Work cards — 43
+## 3. Work cards — 44
 
 | Card | YouTrack | Tier | Depends on | Serves intake |
 |---|---|---|---|---|
@@ -69,7 +69,7 @@ table. A card the operator moved is a card this table must follow, and a new tag
 | E3.1 License sort | CODEX-30 | opus | E0.1 | CODEX-15 |
 | E4.1 Retire the release-notes label | CODEX-31 | opus | E2.2 | CODEX-12 |
 | E4.2 Retire the other legacy values | CODEX-32 | opus | E4.1 | CODEX-13 |
-| E5.1 Closure scan | CODEX-33 | sonnet | E2.2, E3.1, E4.2, E6.6–E6.8, E7.1–E7.11 | all |
+| E5.1 Closure scan | CODEX-33 | sonnet | E2.2, E3.1, E4.2, E6.6–E6.8, E7.1–E7.11, E8.1 | all |
 | E5.2 Retrospective | CODEX-34 | opus | E5.1 | — |
 | E5.3 Sweep | CODEX-35 | haiku | E5.2 | — |
 | E5.4 Architecture docs and release notes | CODEX-36 | sonnet | E5.3 | — |
@@ -83,6 +83,7 @@ table. A card the operator moved is a card this table must follow, and a new tag
 | E6.6 Rules 1.1 extended: one widget, check-box groups; checker | CODEX-132 | opus | E6.5 | CODEX-82 |
 | E6.7 Print fills one widget, check boxes, groups | CODEX-133 | opus | E6.6 | CODEX-82 |
 | E6.8 Example pack: one check box, one group; docs | CODEX-134 | sonnet | E6.7 | CODEX-82 |
+| E8.1 Linux AppImage starts on a Wayland host; menu entry keeps a launch setting (late, operator, 2026-12-16) | CODEX-171 | opus | — | — (operator, direct) |
 | E7.1 R1 weapon and armour numbers (39 rows) | CODEX-90 | opus | E7.11 | CODEX-89 |
 | E7.2 R2 converter grants, gear weights, load (140 rows) | CODEX-91 | opus | E7.11, E1.10 | CODEX-89 |
 | E7.3 R3 the importer: drone, feat and spell choices (84 rows) | CODEX-92 | opus | E7.11 | CODEX-89 |

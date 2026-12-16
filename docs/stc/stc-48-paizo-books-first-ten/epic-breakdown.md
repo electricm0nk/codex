@@ -22,6 +22,7 @@ date: 2026-12-09
 | E2.2 | no | sonnet | After E2.1 and every card it raised, **and after E6.8 and E7.1–E7.11**. Runs the full gate. |
 | E3.1 | **yes-always** (beside E0.2–E2.2) | opus | Reads the PCGen data, writes one file under `artifacts/epic_3/`. Own worktree. |
 | E4.1 → E4.2 | no | opus | After E2.2. Waits on the testers' version; a question stops only these two and E5. |
+| E8.1 | **yes-always** (beside any card) | opus | Late card (operator, 2026-12-16), §6. Writes the Linux install and packaging files only; no other card writes them. `Done` before E5. |
 | E5.1 → E5.2 → … → E5.6 | no | sonnet / opus / haiku | Closure. E5.1 can stop it all. |
 | E6.1 | **yes-after-E0.1** (beside E0.2–E1.10) | opus (read-only on the repo) | Gate of E6: counts the form, holds three operator questions. A waiting question stops E6.2–E6.5, then E2.2 and E5; the book cards go on. |
 | E6.2 → E6.3 → E6.4 → E6.5 | no within E6; **yes** beside the book cards | opus, opus, opus, sonnet | Pack and print files only (`decisions.md` D-20). Must be `Done` before E2.2. Numbered last, not run last (`decisions.md` D-19). |
@@ -551,3 +552,54 @@ a line there means STC-49 changed it, and the card rebases on it rather than ove
   recorded ruling.
 - **Does not cover:** the create, clone and import responses and the draft preview's load named in T-1's scenario, unless
   the card's test reaches them (it says which); T-3 (E7.8).
+
+## 6. Epic E8: the Linux AppImage start (late card, operator, 2026-12-16)
+
+The operator's full text is the description of CODEX-171. This section holds the package rules for it.
+
+### E8.1 — The Linux AppImage starts on a Wayland host; the menu entry keeps a launch setting (CODEX-171)
+**Tier:** opus. **Depends on:** nothing. **Receipt:** `artifacts/epic_8/E8.1_cycle_receipt.md`.
+
+**Seen** (operator's machine: CachyOS/Arch, Niri): the AppImage stops with `Could not create surfaceless EGL display:
+EGL_BAD_ALLOC`. It starts when the host's own Wayland client library is loaded first (`LD_PRELOAD` of the host's
+`libwayland-client.so.0`, for this app only). Software drawing then works; hardware drawing does not.
+
+**Why the manual fix does not stay:** `apps/desktop/src-tauri/src/update/self_install.rs`: `desktop_entry_text` writes an
+`Exec` line that starts the AppImage directly, `ensure_desktop_integration` writes the entry again whenever it differs,
+and every start calls `integrate`. One good start removes the user's change (`grep -n 'fn desktop_entry_text\|fn
+ensure_desktop_integration\|fn integrate\|fn write_if_different' apps/desktop/src-tauri/src/update/self_install.rs`).
+
+**Work:**
+1. Find the cause in the shipped artifact, not from the report alone: which Wayland client library the AppImage holds,
+   and why it fails with the host's EGL. Download the current release AppImage and look inside it. Write the cause in
+   the receipt with the commands.
+2. Fix the packaging or the start of the AppImage, so that the shipped app starts with no user change. Not allowed: a
+   fixed `/usr/lib` path as the fix for all Linux, the sandbox turned off, a global `LD_PRELOAD`.
+3. The menu entry: say which fields the app owns and which the user may change, and keep a supported user change
+   across a start and across an update. The move of the install path and the repair of a stale entry stay.
+4. Every way the app starts: the menu entry, the AppImage run directly, the start after self-install, the start after
+   an update. A fix of the menu entry alone is not enough.
+5. Tests first: a start repeated twice leaves a supported user change in place; a stale path is still repaired; the
+   existing tests that ask for "every different entry is written again" change with the rule. Tests are named by
+   function. Each new test file gets its row in `docs/testing/test-inventory.tsv`.
+
+**Done when:**
+- The unit tests of `update::self_install` pass (`python3 scripts/affected_tests.py --base origin/tranche-48` names the
+  commands), and the picker's other commands for the changed files pass.
+- A packaged AppImage is built from the card's commit and looked at: the receipt shows which Wayland library it holds
+  or loads, with the command. This build is the one long run of the card (AGENTS.md rule 10: once, with this reason).
+- The receipt holds one table of the operator's acceptance lines: each line `proved` (with the command and what was
+  seen) or `not proved here` (with the reason). A process that stays alive, an exit code 0 or an empty window is not
+  "a drawn screen". Hardware drawing and software drawing are two rows.
+- The agent has no CachyOS machine. It tries to make the fault on a test guest or a container with a newer Wayland
+  library than the AppImage holds, and says in the receipt what it tried. Every line it cannot prove goes, word for
+  word, into `artifacts/epic_8/E8.1_release_handoff.md` with the exact steps for the operator's machine, and into a
+  TODD REVIEW block at the top of CODEX-171 (tag `todd-review`). The card then closes on what is proved here.
+- `artifacts/epic_8/E8.1_release_handoff.md` holds: the cause, the fix, the tests, the result of the packaged build,
+  the lines not proved. Card E5.4 copies it into the release notes.
+- User data (campaigns, characters, preferences, the installed-state file) is not written by the change: the receipt
+  names the files the change writes at start.
+
+**Does not cover:** hardware drawing on the operator's machine (reported, not fixed here); Windows and macOS; a host
+with no Wayland.
+
