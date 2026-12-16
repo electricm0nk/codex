@@ -1789,7 +1789,7 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     let mut lines: Vec<Line> = std::mem::take(&mut acc.lines).into_iter().filter(|l| l.applies != Applies::Never).collect();
     if lines.is_empty() {
         lines.push(Line { seq: None, suffix: None, label: label.clone(), value: SheetValue::Text, also: Vec::new(), target: None, bonus_type: None, applies: Applies::Always, prose: Vec::new() });
-    } else if lines[0].applies != Applies::Always && principal_carries_more_than_its_line(&lines, &acc, &out, &record.id) {
+    } else if lines[0].applies != Applies::Always && (pool == "special_ability" || principal_carries_more_than_its_line(&lines, &acc, &out, &record.id)) {
         // SD-36 Epic F1c-2 (defect D2): a line's own condition gates only that line. The
         // principal rule (index 0, `id == record.id`) is the RECORD: the held-set fixpoint admits
         // it by its `applies`, every outgoing `Granter::Rule(record.id)` edge hangs off it, its
@@ -1800,7 +1800,9 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         // fighter closure at levels 1-19. The record gets its own principal line carrying only
         // the record's gates, and the gated line becomes a sibling carrying its own condition.
         // A record that IS its one line (no sibling, grant, offer or outgoing edge) keeps the
-        // line as its principal (CONV-02): there is nothing else for the condition to shut.
+        // line as its principal (CONV-02): there is nothing else for the condition to shut --
+        // except a special ability, which the character holds by name whatever its bonus's gate
+        // (`Domains.MOD`'s cleric-only `BONUS:ABILITYPOOL` hid the inquisitor's Domains).
         // The principal keeps the label it carried before the split (CONV-02: the record's own
         // label for a single-line record, else the first line's), so every join over principal
         // labels resolves exactly as before.
@@ -4561,6 +4563,18 @@ mod token_lowering_package_tests {
         let line = psion.iter().find(|r| r.id.ends_with("#known_spell_detect_psionics")).expect("the psion knows Detect Psionics");
         assert_eq!(line.target, Some(BonusTarget::SpellsKnown { class: "psion".into(), level: 0 }));
         assert_eq!(line.value, SheetValue::Number(Expr::Const(0)), "it adds nothing to the known count");
+    }
+
+    /// `um_abilities_class.lst:8`: `Domains.MOD` adds `BONUS:ABILITYPOOL|Domain Alternative ~ Inquisition|...|PRECLASS:1,Cleric=1`.
+    /// That gate is the pool line's; the inquisitor holds Domains without a cleric level.
+    #[test]
+    fn a_special_ability_is_held_without_its_one_bonus_lines_gate() {
+        let domains = rules("core_rulebook/class_feature/domains.json");
+        assert_eq!(domains[0].applies, codex::rules_core::sheet_rule::Applies::Always, "the principal is the ability: {:?}", domains[0].applies);
+        let pool = targeted(&domains, &BonusTarget::Pool("domain_alternative_inquisition".into()));
+        assert_eq!(pool.len(), 1, "{domains:?}");
+        assert!(pool[0].id.starts_with("core_rulebook:class_feature:domains#"), "the gated pool line is a sibling: {}", pool[0].id);
+        assert!(format!("{:?}", pool[0].applies).contains("ClassLevel(\"cleric\")"), "the pool line keeps its gate: {:?}", pool[0].applies);
     }
 
     #[test]
