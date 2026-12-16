@@ -696,13 +696,16 @@ run_name_terms() {
 # run nothing for it. Python + git grep, no cargo: in BOTH stage sets. Its
 # self-test (a fixture tree holding an unlisted slow test must fail) is in
 # scripts/tests/test_slow_tier.py and runs first, with the test picker's tests
-# (scripts/tests/test_affected_tests.py, Python and git only).
+# (scripts/tests/test_affected_tests.py, Python and git only), the brief checker's and the merge script's
+# (scripts/tests/test_brief_check.py, test_merge_pr.py: fake trees and fake gh/git, no network).
 # ---------------------------------------------------------------------------
 
 run_slow_list_check() {
     stage_start "slow-list-check — python3 scripts/slow_tier.py check"
     local log="$LOG_DIR/slow-list-check.log"
-    ( cd "$REPO_ROOT" && python3 -m unittest scripts/tests/test_slow_tier.py scripts/tests/test_affected_tests.py && python3 scripts/slow_tier.py check ) >"$log" 2>&1
+    ( cd "$REPO_ROOT" && python3 -m unittest scripts/tests/test_slow_tier.py scripts/tests/test_affected_tests.py \
+        scripts/tests/test_brief_check.py \
+        scripts/tests/test_merge_pr.py && python3 scripts/slow_tier.py check ) >"$log" 2>&1
     local status=$?
     if (( status != 0 )); then
         stage_fail slow-list-check "exit $status; $(grep -vE '^(\.|-|Ran|OK|$)' "$log" | head -1) — $log"
