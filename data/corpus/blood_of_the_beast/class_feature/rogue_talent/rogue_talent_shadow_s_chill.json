@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Rogue Talent ~ Shadow's Chill",
+    "name": "Rogue Talent ~ Shadow's Chill",
+    "class": "Rogue",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "PoisonDarterTalentChoice"
+      },
+      {
+        "key": "TYPE",
+        "value": "PoisonDarterTalentChoice"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/support/botb_abilities_class_bos.lst",
+    "sha256": "7f902cfb81c68b2865e8ac266dca5547d6c903b0e0a9c07f2b693e97bf0bd79e",
+    "line": 13,
+    "record_key": "Rogue Talent ~ Shadow's Chill"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

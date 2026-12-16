@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Poison Darter ~ Poison Style",
+    "name": "Poison Style",
+    "class": "Ranger",
+    "description": "In place of a combat style feat, a poison darter can select any rogue talent that modifies sneak attacks or any alchemist discovery that modifies poisons he creates and applies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Poison Darter ~ Poison Style"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Feature.PoisonDarterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PoisonDarterPoisonStyleLevel|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerDefaultCombatStyle|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PoisonDarterStyleCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "In place of a combat style feat, a poison darter can select any rogue talent that modifies sneak attacks or any alchemist discovery that modifies poisons he creates and applies."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Combat Style|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Poison Darter Poison Style Choice|PoisonDarterPoisonStyleLevel"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerDefaultCombatStyle|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonDarterPoisonStyleLevel|(RangerLVL+2)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 692,
+    "record_key": "Poison Darter ~ Poison Style"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Nature Mystery ~ Speak with Animals",
+    "name": "Speak with Animals",
+    "class": "Inquisitor",
+    "description": "Choose a specific kind of animal (eagle, fox, dog, and so on). You gain the ability to converse with that type of animal as if you were under the effects of speak with animal. You gain the ability to communicate with an additional kind of animal for every 3 inquisitor levels you have attained.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Nature Mystery ~ Speak with Animals"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterNatureRevelation.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose a specific kind of animal (eagle, fox, dog, and so on). You gain the ability to converse with that type of animal as if you were under the effects of speak with animal. You gain the ability to communicate with an additional kind of animal for every 3 inquisitor levels you have attained."
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 509,
+    "record_key": "Ravener Hunter ~ Nature Mystery ~ Speak with Animals"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -573,6 +573,7 @@ fn main() {
         "occult_origins",
         "haunted_heroes_handbook",
         "heroes_of_golarion",
+        "blood_of_the_beast",
     ];
 
     let mut total_enriched = 0u32;

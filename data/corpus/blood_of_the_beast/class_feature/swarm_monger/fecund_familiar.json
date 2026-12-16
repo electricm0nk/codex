@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Swarm Monger ~ Fecund Familiar",
+    "name": "Fecund Familiar",
+    "class": "Druid",
+    "description": "A swarm monger bonds with an urban familiar, treating her druid level as her wizard level for the purposes of determining her familiar's abilities. The fecund familiar gains the benefits of its master's child of pollution, shadowy opportunist, and venom immunity class abilities. As a standard action, a swarm monger can cause her familiar to burst forth into a full swarm of identical creatures, filling four contiguous 5-foot squares and gaining %1 temporary hit points. While in swarm form, the familiar loses the improved evasion, share spells, deliver touch attack, and scry on familiar special abilities. It uses its normal AC, saving throws, and skill bonuses, and it gains the swarm subtype and the ability to make swarm attacks (dealing 1d6 points of damage at 1st level and using the swarm monger's druid level as the swarm's Hit Dice to determine damage increases as per the swarm subtype). The swarm monger is immune to her own familiar's swarm attack.|HP/2 Any creature damaged by a fecund familiar's swarm attack must succeed at a Fortitude saving throw (DC %1) or be sickened for 1d6 rounds.|DruidLevel/2+10+WIS|PRECLASS:1,Druid=5|!PRECLASS:1,Druid=12 Any creature damaged by a fecund familiar's swarm attack must succeed at a Fortitude saving throw (DC %1) or be nauseated for 1d6 rounds.|DruidLevel/2+10+WIS|PRECLASS:1,Druid=12 A swarm monger can transform her familiar into a swarm %1/day, and the transformation lasts for %2 minutes, or until the swarm monger reverts her familiar back to a singular form as a standard action. A fecund familiar cannot be reduced in size to Diminutive or smaller when in swarm form.|MAX(1,WIS)|DruidLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Swarm Monger ~ Fecund Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.SwarmMongerClassFeatures.SpecialQuality.Extraordinary.Familiar"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FamiliarMasterLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A swarm monger bonds with an urban familiar, treating her druid level as her wizard level for the purposes of determining her familiar's abilities. The fecund familiar gains the benefits of its master's child of pollution, shadowy opportunist, and venom immunity class abilities. As a standard action, a swarm monger can cause her familiar to burst forth into a full swarm of identical creatures, filling four contiguous 5-foot squares and gaining %1 temporary hit points. While in swarm form, the familiar loses the improved evasion, share spells, deliver touch attack, and scry on familiar special abilities. It uses its normal AC, saving throws, and skill bonuses, and it gains the swarm subtype and the ability to make swarm attacks (dealing 1d6 points of damage at 1st level and using the swarm monger's druid level as the swarm's Hit Dice to determine damage increases as per the swarm subtype). The swarm monger is immune to her own familiar's swarm attack.|HP/2"
+      },
+      {
+        "key": "DESC",
+        "value": " Any creature damaged by a fecund familiar's swarm attack must succeed at a Fortitude saving throw (DC %1) or be sickened for 1d6 rounds.|DruidLevel/2+10+WIS|PRECLASS:1,Druid=5|!PRECLASS:1,Druid=12"
+      },
+      {
+        "key": "DESC",
+        "value": " Any creature damaged by a fecund familiar's swarm attack must succeed at a Fortitude saving throw (DC %1) or be nauseated for 1d6 rounds.|DruidLevel/2+10+WIS|PRECLASS:1,Druid=12"
+      },
+      {
+        "key": "DESC",
+        "value": " A swarm monger can transform her familiar into a swarm %1/day, and the transformation lasts for %2 minutes, or until the swarm monger reverts her familiar back to a singular form as a standard action. A fecund familiar cannot be reduced in size to Diminutive or smaller when in swarm form.|MAX(1,WIS)|DruidLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FamiliarMasterLVL|DruidLVL"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Familiar|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Cat,Familiar (Centipede (House)),Rat,Raven,Familiar (Spider (Scarlet))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 340,
+    "record_key": "Swarm Monger ~ Fecund Familiar"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

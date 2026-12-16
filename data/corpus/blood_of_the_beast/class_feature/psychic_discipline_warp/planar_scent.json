@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Psychic Discipline Warp ~ Planar Scent",
+    "name": "Planar Scent",
+    "class": "Psychic Discipline Warp",
+    "description": "You can intuitively sense disruptions in the cosmos. This ability functions as a constant detect magic, but only for effects of the conjuration (calling), conjuration (summoning), conjuration (teleport), and illusion (shadow) subschools. You gain a +2 insight bonus on Spellcraft checks to identify such effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Warp ~ Planar Scent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can intuitively sense disruptions in the cosmos. This ability functions as a constant detect magic, but only for effects of the conjuration (calling), conjuration (summoning), conjuration (teleport), and illusion (shadow) subschools. You gain a +2 insight bonus on Spellcraft checks to identify such effects."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 667,
+    "record_key": "Psychic Discipline Warp ~ Planar Scent"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Nature Mystery ~ Natural Divination",
+    "name": "Natural Divination",
+    "class": "Inquisitor",
+    "description": "You can read the entrails of a freshly killed animal or humanoid to gain a %1 insight bonus on one saving throw. Alternatively, by observing and interpreting the flights of birds, you may apply a +10 competence bonus on any one skill check. Finally, by charting marks in dirt or stone, or observing the behavior of sand when thrown into the wind, you gain a +4 insight bonus on one initiative check. These bonuses must be used during the next 24 hours and you must declare you are using the bonus before the check or save is made. Making a natural divination takes 10 minutes. You may use natural divination (in any combination) %2 time(s) per day.|RavenerHunterNaturalDivinationBonus|RavenerHunterNaturalDivinationTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Nature Mystery ~ Natural Divination"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterNatureRevelation.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterNaturalDivinationBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterNaturalDivinationTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can read the entrails of a freshly killed animal or humanoid to gain a %1 insight bonus on one saving throw. Alternatively, by observing and interpreting the flights of birds, you may apply a +10 competence bonus on any one skill check. Finally, by charting marks in dirt or stone, or observing the behavior of sand when thrown into the wind, you gain a +4 insight bonus on one initiative check. These bonuses must be used during the next 24 hours and you must declare you are using the bonus before the check or save is made. Making a natural divination takes 10 minutes. You may use natural divination (in any combination) %2 time(s) per day.|RavenerHunterNaturalDivinationBonus|RavenerHunterNaturalDivinationTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterNaturalDivinationBonus|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterNaturalDivinationTimes|1+InquisitorLVL/4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 507,
+    "record_key": "Ravener Hunter ~ Nature Mystery ~ Natural Divination"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

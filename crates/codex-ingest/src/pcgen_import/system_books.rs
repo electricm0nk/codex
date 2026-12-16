@@ -87,6 +87,7 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/roleplaying_game/bestiary_4",
     "pathfinder/paizo/roleplaying_game/bestiary_5",
     "pathfinder/paizo/roleplaying_game/bestiary_6",
+    "pathfinder/paizo/player_companion/blood_of_the_beast",
     "pathfinder/paizo/roleplaying_game/bonus_bestiary",
     "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1",
     "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2",

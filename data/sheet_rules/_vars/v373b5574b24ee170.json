@@ -1,0 +1,1 @@
+{"var":"v373b5574b24ee170","label":"Nine Tail Heir Extra Tail Count","declared_by":["blood_of_the_beast:class_feature:nine_tailed_heir_magical_tail"],"contributions":[{"rule_id":"blood_of_the_beast:class_feature:nine_tailed_heir_extra_tail_tracker","expr":{"Max":[{"Const":0},{"Sum":[{"Var":"vf35ee8882ccaff1b"},{"Const":-8}]}]},"when":"Always"}],"provenance":{}}

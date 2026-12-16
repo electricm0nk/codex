@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Combat Stamina",
+    "category": "Combat",
+    "name": "Combat Stamina",
+    "description": "You stop at nothing to drive your attack home. You gain a stamina pool. After you make an attack roll with a manufactured weapon, unarmed strike, or natural weapon attack with which you are proficient, but before the results are revealed, you can spend up to 5 stamina points. If you do, you gain a competence bonus on the attack roll equal to the number of stamina points you spent. If you miss with the attack, the stamina points you spent are still lost. Special: Since you have a stamina pool, you can spend your stamina points to use any combat tricks associated with combat feats you possess. [Stamina Pool = ]",
+    "prerequisites": [
+      "PRETEXT:Prerequisite: Base attack bonus +1.",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 95,
+    "record_key": "Combat Stamina"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

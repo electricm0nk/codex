@@ -28,7 +28,7 @@ use crate::rules_core::pilot_compute_corpus::TableCellRef;
 use crate::rules_core::rules_catalog::crb::spell_list::SPELL_LIST;
 use crate::rules_core::rules_catalog::RuleSetId;
 use crate::rules_core::rules_catalog::{
-    acg, advanced_class_origins, occult_origins, haunted_heroes_handbook, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
+    acg, advanced_class_origins, occult_origins, haunted_heroes_handbook, blood_of_the_beast, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
     bestiary_6, book_of_the_damned_volume_1, book_of_the_damned_volume_2, crb, horror_adventures,
     inner_sea_faiths, inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races,
     inner_sea_temples, inner_sea_world_guide, melee_tactics_toolbox, monster_codex, monster_hunters_handbook, mythic_adventures, technology_guide, animal_archive,
@@ -143,6 +143,8 @@ pub const SPELL_BOOK_ACO: &str = "ACO";
 pub const SPELL_BOOK_OO: &str = "OO";
 /// Haunted Heroes Handbook, a Player Companion book added through the one book table.
 pub const SPELL_BOOK_HHH: &str = "HHH";
+/// Blood of the Beast, a Player Companion book added through the one book table.
+pub const SPELL_BOOK_BOTB: &str = "BOTB";
 
 /// One ingested spell record, normalized across every book's own
 /// `spell_list` table.
@@ -512,6 +514,14 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             description: entry.description,
             domains: &[],
         });
+        let botb_rows = blood_of_the_beast::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogRow {
+            book: SPELL_BOOK_BOTB,
+            key: entry.key,
+            school: entry.school.map(|school| format!("{school:?}")),
+            level: entry.level,
+            description: entry.description,
+            domains: &[],
+        });
         let chained: Vec<SpellCatalogRow> = crb_rows
             .chain(apg_rows)
             .chain(acg_rows)
@@ -547,6 +557,7 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             .chain(aco_rows)
             .chain(oo_rows)
             .chain(hhh_rows)
+            .chain(botb_rows)
             .collect();
         // SD-31 wave-24 (integration cycle, W24-INTEGRATE): a later-chained
         // book can genuinely reprint an earlier book's spell verbatim (e.g.

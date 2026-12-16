@@ -529,14 +529,6 @@
     ],
     "rules": []
   },
-  "brawler_bonus_feat": {
-    "member_pool": "feat",
-    "any_tags": [
-      "Combat",
-      "Meditation"
-    ],
-    "rules": []
-  },
   "broken_soul_stat_bonus": {
     "member_pool": "internal",
     "any_tags": [

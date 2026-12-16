@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Volcano Mystery ~ Lava Walk",
+    "name": "Lava Walk",
+    "class": "Inquisitor",
+    "description": "You can walk across lava, magma, and similarly heated stone at your normal movement speed. You are immune to any fire damage caused by the surface while you walk above it, even if it radiates damage at a distance. While using lava walk, you never slip or fall from poor or slippery footing. You can use lava walk for %1 minutes per day. This duration doesn't need to be consecutive, but it must be spent in 1-minute increments.|InquisitorLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Volcano Mystery ~ Lava Walk"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterVolcanoRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can walk across lava, magma, and similarly heated stone at your normal movement speed. You are immune to any fire damage caused by the surface while you walk above it, even if it radiates damage at a distance. While using lava walk, you never slip or fall from poor or slippery footing. You can use lava walk for %1 minutes per day. This duration doesn't need to be consecutive, but it must be spent in 1-minute increments.|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 573,
+    "record_key": "Ravener Hunter ~ Volcano Mystery ~ Lava Walk"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

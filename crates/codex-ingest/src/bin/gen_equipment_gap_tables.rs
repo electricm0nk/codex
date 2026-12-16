@@ -222,6 +222,8 @@ const EQUIPMENT_BOOK_OO: &str = "OO";
 const EQUIPMENT_BOOK_HHH: &str = "HHH";
 // heroes_of_golarion, a Player Companion book added the same way.
 const EQUIPMENT_BOOK_HEOG: &str = "HEOG";
+// Blood of the Beast, a Player Companion book added the same way (one equipment modifier, no items).
+const EQUIPMENT_BOOK_BOTB: &str = "BOTB";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -861,6 +863,11 @@ const BOOK_INPUTS: &[BookInput] = &[
         code: EQUIPMENT_BOOK_HEOG,
         slug: "heroes_of_golarion",
         files: &["pathfinder/paizo/player_companion/heroes_of_golarion/heog_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_BOTB,
+        slug: "blood_of_the_beast",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_beast/botb_equipmods.lst"],
     },
 ];
 

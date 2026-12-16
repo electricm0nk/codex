@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Wildsoul ~ Feline Natural Course",
+    "name": "Feline Natural Course",
+    "class": "Wildsoul",
+    "description": "Feline wildsouls have the blood of great cats running through their veins.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wildsoul ~ Feline Natural Course"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.WildsoulNaturalCourse"
+      },
+      {
+        "key": "DESC",
+        "value": "Feline wildsouls have the blood of great cats running through their veins."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Feline Natural Course ~ Feline Attributes|PRECLASS:1,Vigilante=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Feline Natural Course ~ Feline Grace|PRECLASS:1,Vigilante=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Feline Natural Course ~ Feline Pounce|PRECLASS:1,Vigilante=12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Feline Natural Course ~ Nine Lives|PRECLASS:1,Vigilante=18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 870,
+    "record_key": "Wildsoul ~ Feline Natural Course"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

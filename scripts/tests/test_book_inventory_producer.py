@@ -114,6 +114,23 @@ class ProducerTest(unittest.TestCase):
                          ("template", "Ghostly", "declared", 1)} <= got, got)
         self.assertFalse({k for k in got if k[1] in ("1", "Hunter Bonus", "Lvl")})
 
+    def test_a_mod_row_of_a_row_left_out_on_purpose_makes_no_unit(self):
+        # The favored-class-bonus row is no unit by rule; its `.MOD` rows (here one in the society overlay,
+        # which only marks it legal there) must not bring it back as a `.MOD`-only unit.
+        _touch(os.path.join(self.nb, "nb_abilities_race.lst"),
+               "Hunter Bonus\tKEY:Favored Class Bonus ~ Hunter ~ Folk\tTYPE:SpecialQuality.FavoredClassBonus\n"
+               "Pick\tKEY:Folk Choice ~ Pick\tCATEGORY:Choice\n")
+        _touch(os.path.join(self.nb, "_pfs", "pfs_nb_abilities_race.lst"),
+               "CATEGORY=Special Ability|Favored Class Bonus ~ Hunter ~ Folk.MOD\tTYPE:PFSLegal\n"
+               "CATEGORY=Special Ability|Folk Choice ~ Pick.MOD\tTYPE:PFSLegal\n")
+        inv = self.produce(["newbook"])
+        keys = {u["corpus_key"] for u in inv["units"]}
+        self.assertFalse({"Favored Class Bonus ~ Hunter ~ Folk", "Folk Choice ~ Pick"} & keys, keys)
+        book = inv["books"][0]
+        self.assertEqual(book["mod_of_a_row_left_out"], 2)
+        self.assertEqual(book["units"], book["dispositions"]["unit_row"] + book["mod_only_rescue"]
+                         - book["duplicate_identity"])
+
     def test_every_kind_is_proven(self):
         self.assertEqual(BIP.KINDS_PROVEN, frozenset(BIP.KINDS))
 

@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Fiend Keeper ~ Dark Communion ~ Natural Attacks",
+    "name": "Natural Attacks",
+    "class": "Fiend Keeper",
+    "description": "The fiend keeper gains two claw attacks and a bite attack. These are primary attacks that each deal %1d%2 points of damage.|DarkCommunionNaturalAttackDieCount|DarkCommunionNaturalAttackDieSize",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fiend Keeper ~ Dark Communion ~ Natural Attacks"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FiendKeeper.DarkCommunionPower"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarkCommunionNaturalAttackDieSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarkCommunionNaturalAttackDieCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The fiend keeper gains two claw attacks and a bite attack. These are primary attacks that each deal %1d%2 points of damage.|DarkCommunionNaturalAttackDieCount|DarkCommunionNaturalAttackDieSize"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkCommunionNaturalAttackDieSize|4|PRESIZEEQ:S"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkCommunionNaturalAttackDieSize|6|PRESIZEEQ:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkCommunionNaturalAttackDieSize|8|PRESIZEEQ:L"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkCommunionNaturalAttackDieSize|2|PREMULT:2,[PRESIZELT:L],[PRECLASS:1,Medium=13]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkCommunionNaturalAttackDieSize|-2|PREMULT:2,[PRESIZEEQ:L],[PRECLASS:1,Medium=13]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkCommunionNaturalAttackDieCount|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkCommunionNaturalAttackDieCount|1|PREMULT:2,[PRESIZEEQ:L],[PRECLASS:1,Medium=13]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 648,
+    "record_key": "Fiend Keeper ~ Dark Communion ~ Natural Attacks"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

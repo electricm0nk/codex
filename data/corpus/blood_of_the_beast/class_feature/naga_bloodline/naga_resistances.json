@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Naga Bloodline ~ Naga Resistances",
+    "name": "Naga Resistances",
+    "class": "Sorcerer",
+    "description": "At 3rd level, you gain a +2 bonus on saving throws against mind-affecting effects and poison effects. At 9th level, this bonus increases to +4.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Naga Bloodline ~ Naga Resistances"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Naga Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Naga"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Naga_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Naga_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Naga_NagaResistances_SaveBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, you gain a +2 bonus on saving throws against mind-affecting effects and poison effects. At 9th level, this bonus increases to +4."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Naga_NagaResistances_SaveBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Naga_NagaResistances_SaveBonus|2|PREVARGTEQ:Sorcerer_Naga_BloodlinePower3LVL,9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|NagaBloodlinePowers"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 vs. mind-affecting and poison|Sorcerer_Naga_NagaResistances_SaveBonus"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 829,
+    "record_key": "Naga Bloodline ~ Naga Resistances"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

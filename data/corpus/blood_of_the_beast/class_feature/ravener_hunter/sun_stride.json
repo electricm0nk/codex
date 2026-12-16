@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Solar Mystery ~ Sun Stride",
+    "name": "Sun Stride",
+    "class": "Inquisitor",
+    "description": "You can travel between areas of natural sunlight as if by means of a dimension door spell. This ability does not function in areas of less than bright light, though it does work within the area of a daylight spell. You can sun stride up to 40 feet per day.|!PRECLASS:1,Inquisitor=9 You can sun stride up to 80 feet per day.|PRECLASS:1,Inquisitor=9|!PRECLASS:1,Inquisitor=13 You can sun stride up to 160 feet per day.|PRECLASS:1,Inquisitor=13|!PRECLASS:1,Inquisitor=17 You can sun stride up to 320 feet per day.|PRECLASS:1,Inquisitor=17 This amount can be split among many strides, but each one, no matter how small, counts as a 10-foot increment.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Solar Mystery ~ Sun Stride"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterSolarRevelation.SpecialQuality"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can travel between areas of natural sunlight as if by means of a dimension door spell. This ability does not function in areas of less than bright light, though it does work within the area of a daylight spell."
+      },
+      {
+        "key": "DESC",
+        "value": " You can sun stride up to 40 feet per day.|!PRECLASS:1,Inquisitor=9"
+      },
+      {
+        "key": "DESC",
+        "value": " You can sun stride up to 80 feet per day.|PRECLASS:1,Inquisitor=9|!PRECLASS:1,Inquisitor=13"
+      },
+      {
+        "key": "DESC",
+        "value": " You can sun stride up to 160 feet per day.|PRECLASS:1,Inquisitor=13|!PRECLASS:1,Inquisitor=17"
+      },
+      {
+        "key": "DESC",
+        "value": " You can sun stride up to 320 feet per day.|PRECLASS:1,Inquisitor=17"
+      },
+      {
+        "key": "DESC",
+        "value": " This amount can be split among many strides, but each one, no matter how small, counts as a 10-foot increment."
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 526,
+    "record_key": "Ravener Hunter ~ Solar Mystery ~ Sun Stride"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

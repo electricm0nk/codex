@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Flame Mystery ~ Heat Aura",
+    "name": "Heat Aura",
+    "class": "Inquisitor",
+    "description": "As a swift action, you can cause waves of heat to radiate from your body. This heat deals %1d4 points of fire damage to all creatures within 10 feet. A Reflex save halves this damage. In addition, your form wavers and blurs, granting you 20%% concealment until your next turn. You can use this ability %2 times per day|max(1,InquisitorLVL/2)|1+(InquisitorLVL/5)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Flame Mystery ~ Heat Aura"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterFlameRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you can cause waves of heat to radiate from your body. This heat deals %1d4 points of fire damage to all creatures within 10 feet. A Reflex save halves this damage. In addition, your form wavers and blurs, granting you 20%% concealment until your next turn. You can use this ability %2 times per day|max(1,InquisitorLVL/2)|1+(InquisitorLVL/5)"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 445,
+    "record_key": "Ravener Hunter ~ Flame Mystery ~ Heat Aura"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

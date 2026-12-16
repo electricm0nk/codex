@@ -1,13 +1,13 @@
 {
-  "records": 52759,
-  "converted": 52759,
+  "records": 53490,
+  "converted": 53490,
   "refused": 0,
-  "rules_written": 82411,
-  "var_tables": 6580,
+  "rules_written": 83230,
+  "var_tables": 6612,
   "by_kind": {
     "ability": {
-      "records": 4470,
-      "converted": 4470,
+      "records": 4476,
+      "converted": 4476,
       "refused": 0
     },
     "class": {
@@ -16,13 +16,13 @@
       "refused": 0
     },
     "class_feature": {
-      "records": 19393,
-      "converted": 19393,
+      "records": 19953,
+      "converted": 19953,
       "refused": 0
     },
     "companion": {
-      "records": 1710,
-      "converted": 1710,
+      "records": 1712,
+      "converted": 1712,
       "refused": 0
     },
     "deity": {
@@ -41,18 +41,18 @@
       "refused": 0
     },
     "equipment_modifier": {
-      "records": 1724,
-      "converted": 1724,
+      "records": 1725,
+      "converted": 1725,
       "refused": 0
     },
     "feat": {
-      "records": 3021,
-      "converted": 3021,
+      "records": 3059,
+      "converted": 3059,
       "refused": 0
     },
     "language": {
-      "records": 137,
-      "converted": 137,
+      "records": 158,
+      "converted": 158,
       "refused": 0
     },
     "monster": {
@@ -61,8 +61,8 @@
       "refused": 0
     },
     "monster_ability": {
-      "records": 3818,
-      "converted": 3818,
+      "records": 3824,
+      "converted": 3824,
       "refused": 0
     },
     "power": {
@@ -76,38 +76,38 @@
       "refused": 0
     },
     "race_trait": {
-      "records": 2618,
-      "converted": 2618,
+      "records": 2635,
+      "converted": 2635,
       "refused": 0
     },
     "skill": {
-      "records": 150,
-      "converted": 150,
+      "records": 207,
+      "converted": 207,
       "refused": 0
     },
     "spell": {
-      "records": 2934,
-      "converted": 2934,
+      "records": 2949,
+      "converted": 2949,
       "refused": 0
     },
     "template": {
-      "records": 2280,
-      "converted": 2280,
+      "records": 2281,
+      "converted": 2281,
       "refused": 0
     },
     "trait": {
-      "records": 533,
-      "converted": 533,
+      "records": 540,
+      "converted": 540,
       "refused": 0
     }
   },
   "refused_by_token_type": {},
-  "degraded_records": 378,
+  "degraded_records": 456,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
     "BONUS (shape)": 3,
-    "BONUS\u003aLOADMULT": 5,
+    "BONUS\u003aLOADMULT": 6,
     "BONUS\u003aSITUATION (target shape)": 15,
     "BONUS\u003aSPELLCAST (target shape)": 2,
     "BONUS\u003aSTAT (target )": 1,
@@ -121,14 +121,15 @@
     "FORMULA\u003aMOVE[WALK]": 2,
     "FORMULA\u003aidentifier DEFINEd nowhere (ARMORACCHECK inside a function or under * /)": 2,
     "FORMULA\u003aidentifier DEFINEd nowhere (BeastmophLVL inside a function or under * /)": 1,
-    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlinePowers inside a function or under * /)": 16,
-    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlineSpells inside a function or under * /)": 15,
+    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlinePowers inside a function or under * /)": 17,
+    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlineSpells inside a function or under * /)": 16,
     "FORMULA\u003aidentifier DEFINEd nowhere (Cavalier inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (CharmLVL inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (ClecricLVL inside a function or under * /)": 1,
+    "FORMULA\u003aidentifier DEFINEd nowhere (DruidLevel inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (FigherLVL inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (Gunslinger inside a function or under * /)": 1,
-    "FORMULA\u003aidentifier DEFINEd nowhere (HP inside a function or under * /)": 8,
+    "FORMULA\u003aidentifier DEFINEd nowhere (HP inside a function or under * /)": 9,
     "FORMULA\u003aidentifier DEFINEd nowhere (Inquisitor inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (MarskmanStyleLVL inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (MonateryFame inside a function or under * /)": 1,
@@ -140,7 +141,7 @@
     "FORMULA\u003aidentifier DEFINEd nowhere (SightedSeekeerPLStatScore inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (SneakAttack inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (Sorcerer inside a function or under * /)": 1,
-    "FORMULA\u003amalformed (parser refusals)": 98,
+    "FORMULA\u003amalformed (parser refusals)": 108,
     "FORMULA\u003amalformed (parser refusals) (empty)": 2,
     "FORMULA\u003avar(<export token>) (ACCHECK\u003a equipment/encumbrance state)": 8,
     "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 2,
@@ -153,7 +154,7 @@
     "FORMULA\u003avar(HD)": 1,
     "FORMULA\u003avar(HP)": 1,
     "FORMULA\u003avar(MOVE)": 2,
-    "FORMULA\u003avar(SKILL.<name>.MISC)": 21,
+    "FORMULA\u003avar(SKILL.<name>.MISC)": 77,
     "FORMULA\u003avar(SKILLRANK)": 1,
     "FORMULA\u003avar(SPELLFAILURE)": 5,
     "FORMULA\u003avar(STAT)": 8,
@@ -163,7 +164,8 @@
     "SIZE (formula)": 1,
     "SPELLS (PI-redacted token)": 78,
     "unmapped\u003aPRELEGSGTEQ": 1,
-    "unmapped\u003aPREREGION": 13
+    "unmapped\u003aPREREGION": 20,
+    "unmapped\u003aPRESIZEGT": 2
   },
   "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6",
   "converter_version": "sheet_rule_convert/0.16.0"

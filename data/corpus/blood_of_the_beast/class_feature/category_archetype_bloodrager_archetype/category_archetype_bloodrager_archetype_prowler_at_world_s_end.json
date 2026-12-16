@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "CATEGORY=Archetype,Bloodrager Archetype ~ Prowler at World's End",
+    "name": "CATEGORY=Archetype,Bloodrager Archetype ~ Prowler at World's End",
+    "class": "CATEGORY=Archetype,Bloodrager Archetype",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsCatfolk=true"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsCatfolk=true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/_pfs/pfs_botb_abilities_class.lst",
+    "sha256": "2f210b067173d6770cc1db8d438f4d5c7e9132a0173a0b4b958afd2b11e58b94",
+    "line": 188,
+    "record_key": "CATEGORY=Archetype,Bloodrager Archetype ~ Prowler at World's End"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

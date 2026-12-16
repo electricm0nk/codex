@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Expanded Versatility ~ Keyboard Instruments ~ Use Magic Device",
+    "name": "Use Magic Device (Perform (Keyboard Instruments))",
+    "class": "Expanded Versatility",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Expanded Versatility ~ Keyboard Instruments ~ Use Magic Device"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ExpandedVersatilityKeyboardSkills"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Use Magic Device (Perform (Keyboard Instruments))|var(\"SKILL.Perform (Keyboard Instruments).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Use Magic Device (Perform (Keyboard Instruments))|skillinfo(\"TOTALRANK\", \"Perform (Keyboard Instruments)\")|TYPE=SkillGranted|PREABILITY:1,CATEGORY=Special Ability,Expanded Versatility ~ Keyboard Instruments"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 51,
+    "record_key": "Expanded Versatility ~ Keyboard Instruments ~ Use Magic Device"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

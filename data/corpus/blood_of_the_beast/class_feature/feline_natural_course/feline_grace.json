@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Feline Natural Course ~ Feline Grace",
+    "name": "Feline Grace",
+    "class": "Feline Natural Course",
+    "description": "A feline wildsoul gains uncanny dodge, using his vigilante level as his effective rogue level. He also gains improved uncanny dodge.|PRECLASS:1,Vigilante=12",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feline Natural Course ~ Feline Grace"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A feline wildsoul gains uncanny dodge, using his vigilante level as his effective rogue level."
+      },
+      {
+        "key": "DESC",
+        "value": " He also gains improved uncanny dodge.|PRECLASS:1,Vigilante=12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Uncanny Dodge ~ Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncannyDodgeLVL|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncannyDodgeLVL|1|PRECLASS:1,Vigilante=12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 873,
+    "record_key": "Feline Natural Course ~ Feline Grace"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

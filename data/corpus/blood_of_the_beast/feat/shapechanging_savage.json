@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Shapechanging Savage",
+    "category": "General",
+    "name": "Shapechanging Savage",
+    "description": "You catch foes off guard when changing your shape. Whenever you use your change shape ability to assume a new form or to return to your true form, you can attempt a Bluff check as a swift action to feint one opponent within 30 feet who witnessed your transformation. You take a -4 penalty on Bluff checks to feint an opponent who is aware that you are a shapechanger. You don't take the usual penalties for feinting a creature of a different type or a creature with an Intelligence score of 1 or 2 when feinting in this manner. [Special] A character with the wild shape class feature counts as having the change shape ability and shapechanger subtype for the purpose of meeting this feat's prerequisites. A character with wild shape can use this feat's benefit whenever she uses wild shape to assume a new form or return to her true form.",
+    "prerequisites": [
+      "PREMULT:1,[PREMULT:2,[PREABILITY:1,CATEGORY=Special Ability,TYPE.ChangeShape],[PRERACE:1,RACESUBTYPE=Shapechanger]],[PREABILITY:1,CATEGORY=Special Ability,Wild Shape]",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Improved Feint],[PREABILITY:1,CATEGORY=Special Ability,Vigilante Talent ~ Cunning Feint]",
+      "PRETEXT:Improved Feint or canny feint vigilante talent, change shape ability, shapechanger subtype."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 25,
+    "record_key": "Shapechanging Savage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

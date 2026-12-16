@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Cunning Killer",
+    "category": "General",
+    "name": "Cunning Killer",
+    "description": "You mercilessly dispatch those creatures that you outwit. When you succeed at a Knowledge check to identify a creature with an Intelligence score of 2 or less, you gain a insight bonus on attack and damage rolls against that creature for rounds.",
+    "prerequisites": [
+      "PRESKILL:1,Knowledge (arcana)=3,Knowledge (dungeoneering)=3,Knowledge (local)=3,Knowledge (nature)=3,Knowledge (planes)=3,Knowledge (religion)=3",
+      "PRETEXT:Base attack bonus +2, Knowledge (arcana, dungeoneering, local, nature, planes, or religion) 3 ranks.",
+      "PRETOTALAB:2"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 14,
+    "record_key": "Cunning Killer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

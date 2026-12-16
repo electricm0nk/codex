@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Serendipity Shaman Luck Hex ~ Tweak the Odds",
+    "name": "Tweak the Odds",
+    "class": "Serendipity Shaman Luck Hex",
+    "description": "Whenever the serendipity shaman or one of her allies within 30 feet rolls an ability check, attack roll, saving throw, or skill check, the shaman can use this ability as an immediate action to tweak the odds in her favor, increasing the result of the die roll or check by 1. This can turn a normal hit into a critical threat, but it cannot make an attack roll an automatic hit (this bonus does not stack with effects that increase a weapon's critical threat range, such as Improved Critical or keen edge). The shaman can use this ability %1 times per day.|ShamanLVL The shaman can spend additional uses of this ability to further increase the die result of the target's roll. Up to %1 uses of this power may be used at one time to increase the roll by 1 per use expended.|(ShamanLVL/4)+1|PRECLASS:1,Shaman=4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serendipity Shaman Luck Hex ~ Tweak the Odds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanHex.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Serendipity Shaman ~ Luck Hexes"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever the serendipity shaman or one of her allies within 30 feet rolls an ability check, attack roll, saving throw, or skill check, the shaman can use this ability as an immediate action to tweak the odds in her favor, increasing the result of the die roll or check by 1. This can turn a normal hit into a critical threat, but it cannot make an attack roll an automatic hit (this bonus does not stack with effects that increase a weapon's critical threat range, such as Improved Critical or keen edge). The shaman can use this ability %1 times per day.|ShamanLVL"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman can spend additional uses of this ability to further increase the die result of the target's roll. Up to %1 uses of this power may be used at one time to increase the roll by 1 per use expended.|(ShamanLVL/4)+1|PRECLASS:1,Shaman=4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanBattleHex.ShamanBonesHex.ShamanFlameHex.ShamanHeavensHex.ShamanLifeHex.ShamanLoreHex.ShamanNatureHex.ShamanStoneHex.ShamanWavesHex.ShamanWindHex.ShamanWoodHex"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 744,
+    "record_key": "Serendipity Shaman Luck Hex ~ Tweak the Odds"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Battle Mystery ~ Battlecry",
+    "name": "Battlecry",
+    "class": "Inquisitor",
+    "description": "As a standard action, you can unleash an inspiring battlecry. All allies within 100 feet who hear your cry gain a +%1 morale bonus on attack rolls, skill checks, and saving throws for %2 round(s). You can use this ability %3 time(s) per day.|RavenerHunterBattlecryBonus|RavenerHunterBattlecryDuration|RavenerHunterBattlecryTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Battle Mystery ~ Battlecry"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterBattleRevelation.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterBattlecryBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterBattlecryDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterBattlecryTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can unleash an inspiring battlecry. All allies within 100 feet who hear your cry gain a +%1 morale bonus on attack rolls, skill checks, and saving throws for %2 round(s). You can use this ability %3 time(s) per day.|RavenerHunterBattlecryBonus|RavenerHunterBattlecryDuration|RavenerHunterBattlecryTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterBattlecryBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterBattlecryBonus|1|PRECLASS:1,Inquisitor=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterBattlecryDuration|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterBattlecryTimes|1+InquisitorLVL/5"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 407,
+    "record_key": "Ravener Hunter ~ Battle Mystery ~ Battlecry"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Fiend Keeper ~ Evil SpiritFiend Keeper",
+    "name": "Fiend Keeper ~ Evil SpiritFiend Keeper",
+    "class": "Fiend Keeper",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/_pfs/pfs_botb_abilities_class.lst",
+    "sha256": "2f210b067173d6770cc1db8d438f4d5c7e9132a0173a0b4b958afd2b11e58b94",
+    "line": 626,
+    "record_key": "Fiend Keeper ~ Evil SpiritFiend Keeper"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

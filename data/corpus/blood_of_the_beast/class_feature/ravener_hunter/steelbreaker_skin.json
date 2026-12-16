@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Stone Mystery ~ Steelbreaker Skin",
+    "name": "Steelbreaker Skin",
+    "class": "Inquisitor",
+    "description": "As a standard action, you can harden your flesh so that weapons that strike you are damaged or destroyed. Anytime a melee or ranged weapon strikes you, the weapon takes %1 damage. This ability does not prevent the weapon from harming you unless the damage destroys the weapon attacking you. You can use this ability once per day, but the duration is %2 minutes.|RavenerHunterSteelbreakerSkinDamage|RavenerHunterSteelbreakerSkinDuration The damage from this ability ignores up to 10 points of hardness.|PRECLASS:1,Inquisitor=15",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Stone Mystery ~ Steelbreaker Skin"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterStoneRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterSteelbreakerSkinDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterSteelbreakerSkinDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can harden your flesh so that weapons that strike you are damaged or destroyed. Anytime a melee or ranged weapon strikes you, the weapon takes %1 damage. This ability does not prevent the weapon from harming you unless the damage destroys the weapon attacking you. You can use this ability once per day, but the duration is %2 minutes.|RavenerHunterSteelbreakerSkinDamage|RavenerHunterSteelbreakerSkinDuration"
+      },
+      {
+        "key": "DESC",
+        "value": " The damage from this ability ignores up to 10 points of hardness.|PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterSteelbreakerSkinDamage|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterSteelbreakerSkinDuration|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 542,
+    "record_key": "Ravener Hunter ~ Stone Mystery ~ Steelbreaker Skin"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -75,7 +75,7 @@ use codex::rules_core::derived_evaluator_fixture_check::{
     spell_book_corpus_dir_for_short_code, CasterLevelLinearFormula, SpellRangeFormula,
 };
 use codex::rules_core::rules_catalog::{
-    acg, advanced_class_origins, occult_origins, haunted_heroes_handbook, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
+    acg, advanced_class_origins, occult_origins, haunted_heroes_handbook, blood_of_the_beast, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
     book_of_the_damned_volume_1, book_of_the_damned_volume_2, crb, horror_adventures,
     inner_sea_faiths, inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races,
     inner_sea_temples, inner_sea_world_guide, melee_tactics_toolbox, monster_codex, mythic_adventures,
@@ -122,6 +122,8 @@ const BOOK_ACO: &str = "ACO";
 const BOOK_OO: &str = "OO";
 /// Haunted Heroes Handbook, a Player Companion book added through the one book table.
 const BOOK_HHH: &str = "HHH";
+/// Blood of the Beast, a Player Companion book added through the one book table.
+const BOOK_BOTB: &str = "BOTB";
 /// SD-32 Gate 0 book-onboarding precondition (`gate-0-book-onboarding-
 /// precondition`, AT-32-G0-003): Inner Sea Magic, the fourteenth book --
 /// this book's first record family of any kind.
@@ -327,6 +329,7 @@ fn corpus_book_dir(short_code: &str) -> &'static str {
         "ACO" => "advanced_class_origins",
         "OO" => "occult_origins",
         "HHH" => "haunted_heroes_handbook",
+        "BOTB" => "blood_of_the_beast",
         "ISF" => "inner_sea_faiths",
         "ISM" => "inner_sea_magic",
         "ISTEM" => "inner_sea_temples",
@@ -679,6 +682,21 @@ fn map_hhh_entry(entry: &haunted_heroes_handbook::spell_list::SpellListEntry) ->
         duration: duration_for(BOOK_HHH, entry.key),
         range: range_for(BOOK_HHH, entry.key),
         components: components_for(BOOK_HHH, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// blood_of_the_beast's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_botb_entry(entry: &blood_of_the_beast::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_BOTB.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_BOTB, entry.key),
+        duration: duration_for(BOOK_BOTB, entry.key),
+        range: range_for(BOOK_BOTB, entry.key),
+        components: components_for(BOOK_BOTB, entry.key),
         domains: Vec::new(),
     }
 }
@@ -1286,6 +1304,7 @@ mod tests {
             .chain(advanced_class_origins::spell_list::SPELL_LIST.iter().map(map_aco_entry))
             .chain(occult_origins::spell_list::SPELL_LIST.iter().map(map_oo_entry))
             .chain(haunted_heroes_handbook::spell_list::SPELL_LIST.iter().map(map_hhh_entry))
+            .chain(blood_of_the_beast::spell_list::SPELL_LIST.iter().map(map_botb_entry))
             // `inner_sea_races`'s own table restates "Elemental Mastery" 5
             // times and `bestiary_4`'s own table restates two keys twice
             // each (confirmed real: `grep -oP 'key: "\K[^"]+'` on each
@@ -1434,7 +1453,7 @@ mod tests {
                     BOOK_ISG, BOOK_UW, BOOK_AG, BOOK_ISF, BOOK_ISM, BOOK_ISTEM, BOOK_HA, BOOK_B1,
                     BOOK_B4, BOOK_BOTD1, BOOK_BOTD2, BOOK_ISI, BOOK_ISR, BOOK_ISWG, BOOK_MC,
                     BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP, BOOK_AA2, BOOK_MTT, BOOK_TG,
-                    BOOK_MHH, BOOK_ANAR, BOOK_ACO, BOOK_OO, BOOK_HHH,
+                    BOOK_MHH, BOOK_ANAR, BOOK_ACO, BOOK_OO, BOOK_HHH, BOOK_BOTB,
                 ]
                 .contains(&entry.book.as_str())
             );

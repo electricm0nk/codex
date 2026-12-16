@@ -813,6 +813,7 @@ rules_tables_registry! {
         "equipment_gap_tables/OCCULT_ORIGINS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::OCCULT_ORIGINS_GAP_ROWS);
         "equipment_gap_tables/HAUNTED_HEROES_HANDBOOK_GAP_ROWS" => of_table(&cat::equipment_gap_tables::HAUNTED_HEROES_HANDBOOK_GAP_ROWS);
         "equipment_gap_tables/HEROES_OF_GOLARION_GAP_ROWS" => of_table(&cat::equipment_gap_tables::HEROES_OF_GOLARION_GAP_ROWS);
+        "equipment_gap_tables/BLOOD_OF_THE_BEAST_GAP_ROWS" => of_table(&cat::equipment_gap_tables::BLOOD_OF_THE_BEAST_GAP_ROWS);
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_RULEBOOK_FEAT_GAP_ROWS);
         "feat_gap_tables/CORE_ESSENTIALS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_ESSENTIALS_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS);
@@ -840,6 +841,7 @@ rules_tables_registry! {
         "feat_gap_tables/OCCULT_ORIGINS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::OCCULT_ORIGINS_FEAT_GAP_ROWS);
         "feat_gap_tables/HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS);
         "feat_gap_tables/HEROES_OF_GOLARION_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::HEROES_OF_GOLARION_FEAT_GAP_ROWS);
+        "feat_gap_tables/BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVENTURERS_ARMORY_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVENTURERS_ARMORY_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_COMBAT_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_COMBAT_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_GODS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_GODS_FEAT_GAP_ROWS);
@@ -866,6 +868,7 @@ rules_tables_registry! {
         "advanced_class_origins/spell_list/SPELL_LIST" => of_table(&cat::advanced_class_origins::spell_list::SPELL_LIST);
         "occult_origins/spell_list/SPELL_LIST" => of_table(&cat::occult_origins::spell_list::SPELL_LIST);
         "haunted_heroes_handbook/spell_list/SPELL_LIST" => of_table(&cat::haunted_heroes_handbook::spell_list::SPELL_LIST);
+        "blood_of_the_beast/spell_list/SPELL_LIST" => of_table(&cat::blood_of_the_beast::spell_list::SPELL_LIST);
         "acg/bloodrager_spell_list/BLOODRAGER_SPELL_LIST" => of_table(&cat::acg::bloodrager_spell_list::BLOODRAGER_SPELL_LIST);
         "acg/shaman_spell_list/SHAMAN_SPELL_LIST" => of_table(&cat::acg::shaman_spell_list::SHAMAN_SPELL_LIST);
         "acg/shaman_spell_list/SHAMAN_SPELLS_NOT_INGESTED" => of_table(&cat::acg::shaman_spell_list::SHAMAN_SPELLS_NOT_INGESTED);

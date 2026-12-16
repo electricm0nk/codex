@@ -26,6 +26,7 @@
   "bestiary_4\u003atemplate\u003azombie_lord\u003a BASE.Reflex",
   "bestiary_4\u003atemplate\u003azombie_lord\u003a BASEAB",
   "bestiary_5\u003amonster_ability\u003atraits_output_sahkil\u003a SR",
+  "blood_of_the_beast\u003atrait\u003atrait_caravan_nomad\u003a TYPE.Perform",
   "core_rulebook\u003aability\u003anatural_attack_shield_bash\u003a REACH.VAL",
   "core_rulebook\u003aability\u003aunarmed_flaming_burst\u003a CRITMULT",
   "core_rulebook\u003aability\u003aunarmed_icy_burst\u003a CRITMULT",

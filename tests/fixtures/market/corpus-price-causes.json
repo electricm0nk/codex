@@ -299,6 +299,7 @@
   "Artisan's Tools (Bows)": {"cause":"cost_literal_zero","corpus":["data/corpus/core_rulebook/equipment/equipmods/artisan_s_tools_bows.json"],"cost_token":["0"],"eqmod_cost_kinds":{},"eqmods":[]},
   "Artisan's Tools (Calligraphy)": {"cause":"cost_literal_zero","corpus":["data/corpus/core_rulebook/equipment/equipmods/artisan_s_tools_calligraphy.json"],"cost_token":["0"],"eqmod_cost_kinds":{},"eqmods":[]},
   "Artisan's Tools (Carpentry)": {"cause":"cost_literal_zero","corpus":["data/corpus/core_rulebook/equipment/equipmods/artisan_s_tools_carpentry.json"],"cost_token":["0"],"eqmod_cost_kinds":{},"eqmods":[]},
+  "Artisan's Tools (Clockwork)": {"cause":"cost_literal_zero","corpus":["data/corpus/blood_of_the_beast/equipment/equipmods/artisan_s_tools_clockwork.json"],"cost_token":["0"],"eqmod_cost_kinds":{},"eqmods":[]},
   "Artisan's Tools (Cloth)": {"cause":"cost_literal_zero","corpus":["data/corpus/core_rulebook/equipment/equipmods/artisan_s_tools_cloth.json"],"cost_token":["0"],"eqmod_cost_kinds":{},"eqmods":[]},
   "Artisan's Tools (Clothing)": {"cause":"cost_literal_zero","corpus":["data/corpus/core_rulebook/equipment/equipmods/artisan_s_tools_clothing.json"],"cost_token":["0"],"eqmod_cost_kinds":{},"eqmods":[]},
   "Artisan's Tools (Gemcutting)": {"cause":"cost_literal_zero","corpus":["data/corpus/core_rulebook/equipment/equipmods/artisan_s_tools_gemcutting.json"],"cost_token":["0"],"eqmod_cost_kinds":{},"eqmods":[]},

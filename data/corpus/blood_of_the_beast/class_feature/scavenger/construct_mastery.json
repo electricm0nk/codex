@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Scavenger ~ Construct Mastery",
+    "name": "Construct Mastery",
+    "class": "Investigator",
+    "description": "Construct Mastery (Ex): A scavenger gains a +%1 bonus on all Craft checks to modify or repair creatures of the construct type, as well as a +%1 bonus on all weapon damage rolls against constructs.|ConstructMasteryBonus The scavenger gains Craft Construct as a bonus feat, even if he does not meet the prerequisites.|PRECLASS:1,Investigator=11",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scavenger ~ Construct Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Feature.ScavengerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ConstructMasteryBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Construct Mastery (Ex): A scavenger gains a +%1 bonus on all Craft checks to modify or repair creatures of the construct type, as well as a +%1 bonus on all weapon damage rolls against constructs.|ConstructMasteryBonus"
+      },
+      {
+        "key": "DESC",
+        "value": " The scavenger gains Craft Construct as a bonus feat, even if he does not meet the prerequisites.|PRECLASS:1,Investigator=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Craft Construct"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ConstructMasteryBonus|(1+(InvestigatorLVL>=5)+(InvestigatorLVL>=8))*2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Combat Bonus|+%1 on all weapon damage rolls vs. constructs|ConstructMasteryBonus"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 635,
+    "record_key": "Scavenger ~ Construct Mastery"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

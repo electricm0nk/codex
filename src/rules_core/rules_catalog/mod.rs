@@ -152,6 +152,7 @@ pub mod acg;
 pub mod advanced_class_origins;
 pub mod occult_origins;
 pub mod haunted_heroes_handbook;
+pub mod blood_of_the_beast;
 pub mod advanced_race_guide;
 pub mod adventurers_armory_2;
 pub mod adventurers_guide;
@@ -548,4 +549,7 @@ pub enum RuleSetId {
     /// table; named by its book code because its title holds a Product Identity term. Its feats come
     /// through `feat_gap_tables`; it has no spells.
     Heog,
+    /// Blood of the Beast, a Player Companion book added through the one book table. Its feats come
+    /// through `feat_gap_tables`, its spells through `rules_catalog::blood_of_the_beast::spell_list`.
+    BloodOfTheBeast,
 }
