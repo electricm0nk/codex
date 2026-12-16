@@ -1,7 +1,58 @@
 # CODEX-147 cycle receipt
 
+## Attempt 3 (2026-12-16) -- status: partial
+
+Card ID: CODEX-147. Status: **partial**. YouTrack: CODEX-147 State **In Progress** (was Done), tag `todd-review`, new decision block at the top of the description; CODEX-169 and CODEX-170 linked as its subtasks. No code change in this attempt.
+
+### What the checker found, and what this attempt did
+1. **`complete` with a remainder.** Right. The card's description lists 16 rows (8 + 5 + 3; its summary says 15). All 16 were in its Definition of Done. Attempts 1-2 closed 11 (10 by E7.3, Sun's Blessing by this card) and moved 5 to CODEX-169/170 on a `todd-review` block written by the agent, with no operator ruling. That cut is withdrawn: the card is In Progress and owns the 5 rows; CODEX-169 and CODEX-170 are its sub-steps.
+   Re-derived at `origin/tranche-48` `190ea30fcc` (`E=docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_7; D0=$E/stc47-table.tsv`):
+   `awk -F'\t' 'NR==FNR{k[$1"\t"$2]=1;next} FNR>1&&(($1"\t"$2) in k)' <(awk -v P=R2 -f $E/part.awk $D0) tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}'` -> **5** (second counter: the same rows counted by python, `len([r for r in rows if r.strip()])` -> 5). Denominator: the 16 rows the card lists; 11 closed, 5 left.
+2. **Test evidence gap.** Closed. The whole "run now" list of the picker was run to the end on guest machines at `190ea30fcc` (same code as `0ae2af2ec0`: `git diff --name-only 0ae2af2ec0 origin/tranche-48` lists only the receipt, `progress.md` and the retro file). Results below.
+
+### Remainder, by sub-cause (5 rows; none is an importer change, so `crates/codex-ingest/src/pcg_import/**`, this card's scope, cannot close it)
+- **Deity alignment never decided, 2 rows** (pf_Cleric `ability.auraofgood`, `ability.channelpositiveenergy`): sub-step CODEX-169. Needs the converter to carry PCGen's deity `ALIGN` as a fact on the deity record and one regeneration of `data/sheet_rules/**` (E7.2's files, `crates/codex-ingest/src/pcgen_import/sheet_rule/**`), and `fn holds` / `fn undecided_leaf` in `src/rules_core/sheet_rule.rs` to decide `Holdable::DeityAlignment` from the held deity (today `grep -n 'Holdable::DeityAlignment(_) => false' src/rules_core/sheet_rule.rs` -> line 2223). The importer already saves the Channel Energy pick with the value `Channel Positive Energy`.
+- **No engine record: race-alternate favored class bonus, 1 row** (pf_Paladin `ability.bonusenergyresistance2x`): sub-step CODEX-170 item 1. Needs the converter to read the race-alternate favored class rows (`grep -rl 'FavoredClassPaladin' data/sheet_rules` prints nothing), then the Favored Class sub-tab and the importer.
+- **Book not in the corpus, 1 row** (pf_Rogue `ability.brigand`, a campaign trait of the Kingmaker Player's Guide): sub-step CODEX-170 item 2. `ls data/sheet_rules | grep -i king` prints nothing. Recommended (decision block on CODEX-147): convert that book's trait file through the corpus generator; not a ruled row, because a ruled row needs the oracle to depart from the printed rule and here it does not.
+- **Pick target not printed, 1 row** (pf_Rogue `ability.guilefulpolyglotaklogianthallitvarisian`): sub-step CODEX-170 item 3. The record offers a language choice (`jq -c '.[0].offers' data/sheet_rules/advanced_players_guide/class_feature/guileful_polyglot_language_selection.json` -> count 1, from Languages); the file line holds `APPLIEDTO:Aklo,Hallit,Giant,Varisian` (pf_Rogue.pcg:140). Needs the pick to take the four languages and the sheet line to print them in its label (engine + desktop print), then the importer to save them.
+- **Write scope asked of the lead:** the files above belong to E7.2 (converter, regeneration), the engine and the desktop print. This card does not write them.
+
+### Picker (`python3 scripts/affected_tests.py --base 7f736b0bf6`, the card's start; it reads the card's two code commits and the list change)
+```
+run now:
+  rust unit tests:
+    cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- added_book_records_reach_the_player:: authoring_workbench:: character_hub:: import_writes_equipment_sets:: pcg_import_parity_desktop:: pcg_sample_dir_import::
+    cargo test -p codex --lib -- saved_character::equipment_sets::
+    cargo test -p codex-ingest --lib -- pcg_import::fixtures_tests:: pcg_import::map::
+  rust integration test targets:
+    cargo test -p codex-ingest --test equipment_sets_pcg_population --test pcg_import_custom --test pcg_import_monster_race --test pcg_import_notes --test pcg_import_operator_file --test pcg_import_parity --test pcg_import_sf --test pcg_import_stacks --test pcg_import_unmapped
+  python script tests:
+    python3 -m unittest scripts/tests/test_check_difference_table.py
+
+left to the PR check (slow tier, never per batch; 92; names in --json):
+  desktop unittests src/main.rs [codex_desktop]: 92 tests
+```
+(With `--base origin/tranche-48` the picker sees no code change in this attempt: only docs.)
+
+### Runs (all at `190ea30fcc`, through `scripts/run_tests.sh`)
+- Guest test-02, result `20261216T220439Z-292417`, exit 0, 1262 s: `cargo test --locked -p codex-ingest --lib -- pcg_import::fixtures_tests:: pcg_import::map::` -> `ok. 35 passed; 0 failed`; the 9 integration targets -> 1 + 7 + 5 + 7 + 1 + 21 + 8 + 9 + 6 = 65 passed, 0 failed; `cargo test --locked -p codex --lib -- saved_character::equipment_sets::` -> `ok. 13 passed; 0 failed`; `python3 -m unittest scripts/tests/test_check_difference_table.py` -> `Ran 7 tests ... OK`.
+- Guest test-01, result `20261216T220432Z-292124`, exit 101, 3122 s: the desktop line above -> `test result: FAILED. 630 passed; 1 failed; 93 ignored; 0 measured; 1007 filtered out; finished in 3099.01s`. The one failure, attributed: `character_hub::tests::every_offered_monster_race_agrees_with_its_converted_record` -> `4 of 1095` (skunk, platypus: row of bestiary_3/4, record of animal_archive; walrus 4 vs 5 hit dice and the same book split). That is CODEX-152 (Open), the same 4 rows, attributed by E1.6 attempt 3 at `78fcd3ae25`, before this card (`progress.md`, E1.6 attempt 3 line). This card changed no race record and no race code (`git diff --name-only 7f736b0bf6 0ae2af2ec0` -> `map.rs`, `fixtures_tests.rs`, the two list files). The slow tests (93 ignored) are the PR check's; the slow `pcg_import_parity_desktop` tests that read the list were run by name in attempt 1 (below).
+
+### Audits (section 6)
+No code, record or data file changed in this attempt (`git diff --name-only origin/tranche-48...HEAD` lists the receipt, `progress.md` and the retro events file), so the bundle-tag, no-stub, name-guard, PI and wired-integration checks of attempt 1 (below) stand for the code. Name guard on this attempt's diff: `git diff origin/tranche-48 | python3 scripts/name_term_guard.py --scan-stdin` -> `name-terms: stdin 74 lines, 0 hits`, exit 0.
+
+### YouTrack (read back after the writes)
+`yt -g "$B/issues/CODEX-147?fields=customFields(name,value(name)),comments(id),tags(name)"` -> State `In Progress`, tag `todd-review`; links: `Subtask` outward CODEX-169, CODEX-170 (read back from `links(direction,linkType(name),issues(idReadable))`). Comment count after the attempt-3 comment: 7 (`n` of the same read: `{"s":["In Progress"],"n":7,"t":["todd-review"]}`).
+
+### Retro
+`RETRO_ACTOR=stc48-found-CODEX-147`: one `correction` (receipt claimed complete; LEFT48 R2 -> 5) and one `rework` (closure redone), in `docs/retro/events/stc48-found-codex-147.jsonl`.
+
+---
+
+## Attempts 1-2 (kept as written; their status line is withdrawn above)
+
 Card ID: CODEX-147
-Status: complete (importer criterion; the 5 rows with no importer cause moved to CODEX-169 and CODEX-170, decision tagged `todd-review`)
+Status (attempts 1-2, withdrawn by attempt 3): complete (importer criterion; the 5 rows moved to CODEX-169 and CODEX-170). Wrong: see Attempt 3.
 YouTrack: CODEX-147 Done, 6 comments (5 read back in the last section; the 6th is the attempt-2 note on the SHA mapping).
 Found cards: CODEX-169, CODEX-170 (both `Task`, parent CODEX-1, on sprint 233-3, `relates to` CODEX-147).
 Does not cover: the languages Guileful Polyglot's line names (the pick takes no target); whether the cleric's Channel Energy pick holds `Channel Positive Energy` (it cannot until CODEX-169: the record's `applies` reads `DeityAlignment`, which the evaluator never holds); a second domain the `domain` pool does not offer (stays a custom feat, as before); a domain-pool second domain for a class other than the cleric (no sample holds one).
