@@ -39,6 +39,22 @@
 # "shadow" key which machine the broker would have granted, beside the host the lock files chose. It never leases, and
 # nothing it finds changes the run; with TEST_BROKER_URL unset nothing happens. A caller that sets RUN_TESTS_GUESTS
 # empty gets "forced_empty": true in its result and a count in --usage.
+#
+# Wide-run gate (AGENTS.md rule 10): before any guest lock is taken, the door classifies the command. WIDE is:
+#   - `slow_tier.py run ...` (any part of the slow tier),
+#   - `verify.sh --release`, and `verify.sh` with none of --only, --quick, --plan, --list, -h, --help (the full set;
+#     `scripts/verify.sh` with no --local reaches the door as `bash scripts/verify.sh --local ...`),
+#   - `cargo test` with no package or target narrowing (-p, --package, --test, --bin, --lib, --doc, --example,
+#     --bench) and no test-name filter (a word that is not a flag or the value of a known value flag, before or
+#     after `--`): e.g. `cargo test --workspace`, `cargo test --manifest-path <desktop>/Cargo.toml`.
+# The words are matched anywhere in the command by file name (`env X=1 cargo test` and `python3 -u .../slow_tier.py
+# run` count); a command inside one string (`bash -c "cargo test"`) is not parsed and stays narrow. Any shape this
+# rule does not name is narrow: the picker misses tests, so a run added by hand must never be stopped.
+# A wide run goes on when (a) `scripts/affected_tests.py` in the tree exits 3 (FULL), (b) RUN_TESTS_WIDE_REASON is
+# set non-empty, or (c) CI=true or GITHUB_ACTIONS=true; the result file's "wide" key says which ("picker: FULL",
+# "reason: <text>", "ci"; null for a narrow run). Otherwise it exits 77 and runs nothing. A picker that is missing
+# (an old branch) or fails (exit 2) refuses a wide run the same way; a reason still passes. A narrow run never
+# calls the picker. The picker's own widened commands (`cargo test --workspace`) are wide: pass that as the reason.
 
 set -uo pipefail
 
@@ -174,7 +190,7 @@ PY
 write_result() {  # host guest exit reason
     [[ -n "$SHADOW_PID" ]] && { wait "$SHADOW_PID" 2>/dev/null; SHADOW_PID=""; }
     RT_HOST=$1 RT_GUEST=$2 RT_EXIT=$3 RT_REASON=$4 RT_ID=$RUN_ID RT_TREE=$TREE RT_SHA=$SHA RT_DIRTY=$DIRTY \
-    RT_PUSHED=$PUSHED RT_FORCED_EMPTY=$FORCED_EMPTY RT_SHADOW=$SHADOW_OUT RT_START=$START_ISO RT_SECONDS=$(( $(date +%s) - START_S )) RT_LOG=$LOG RT_CLEAN=$CLEAN \
+    RT_PUSHED=$PUSHED RT_FORCED_EMPTY=$FORCED_EMPTY RT_SHADOW=$SHADOW_OUT RT_START=$START_ISO RT_SECONDS=$(( $(date +%s) - START_S )) RT_LOG=$LOG RT_CLEAN=$CLEAN RT_WIDE=$WIDE \
     RT_GUESTS="$(for g in "${ORDER[@]}"; do [[ -n "${STATES[$g]:-}" ]] && printf '%s=%s\n' "$g" "${STATES[$g]}"; done)" \
     python3 -I - "$STATE/results/$RUN_ID.json" "${CMD[@]}" <<'PY'
 import json, os, sys
@@ -186,6 +202,7 @@ row = {
     "start": e["RT_START"], "reason": e["RT_REASON"], "clean": e["RT_CLEAN"] == "1", "log": e["RT_LOG"],
     "guests": dict(l.split("=", 1) for l in e["RT_GUESTS"].splitlines() if l),
     "forced_empty": e["RT_FORCED_EMPTY"] == "true",
+    "wide": e["RT_WIDE"] or None,
 }
 # shadow: the broker's answer beside the lock files' (host, guest, guests above); the door never reads it back
 try:
@@ -200,6 +217,58 @@ PY
 }
 
 CMD=("$@")
+
+# The wide-run gate (header). Prints why a wide run may go ("" for a narrow run); exits 77 when it may not.
+wide_gate() {
+    local rc
+    python3 -I - "${CMD[@]}" <<'PY'
+import os, sys
+a = [os.path.basename(x) for x in sys.argv[1:]]
+VALUE = {"--manifest-path", "-j", "--jobs", "-F", "--features", "--target", "--target-dir", "--profile", "--color",
+         "--message-format", "-Z", "--config", "--exclude", "--lockfile-path", "--test-threads", "--format", "--skip"}
+NARROW = {"-p", "--package", "--test", "--bin", "--lib", "--doc", "--example", "--bench"}
+def cargo_wide(rest):
+    skip = False
+    for w in rest:
+        if skip:
+            skip = False
+        elif w in NARROW or w.split("=", 1)[0] in NARROW or (w.startswith("-p") and len(w) > 2):
+            return False
+        elif w in VALUE:
+            skip = True
+        elif w != "--" and not w.startswith("-"):
+            return False  # a test-name filter
+    return True
+def wide():
+    for i, w in enumerate(a):
+        nxt = a[i + 1] if i + 1 < len(a) else ""
+        if w == "slow_tier.py" and nxt == "run":
+            return True
+        if w == "verify.sh":
+            rest = set(a[i + 1:])
+            return "--release" in rest or not rest & {"--only", "--quick", "--plan", "--list", "-h", "--help"}
+        if w == "cargo" and nxt == "test":
+            return cargo_wide(a[i + 2:])
+    return False
+sys.exit(3 if wide() else 0)
+PY
+    rc=$?
+    (( rc == 3 )) || return 0   # narrow, or the classifier itself failed: never stop a narrow run
+    rc=2
+    [[ -f "$TREE/scripts/affected_tests.py" ]] && { ( cd "$TREE" && python3 scripts/affected_tests.py >/dev/null 2>&1 ); rc=$?; }
+    if [[ -n "${RUN_TESTS_WIDE_REASON:-}" ]]; then WIDE="reason: $RUN_TESTS_WIDE_REASON"
+    elif [[ "${CI:-}" == true || "${GITHUB_ACTIONS:-}" == true ]]; then WIDE="ci"
+    elif (( rc == 3 )); then WIDE="picker: FULL"
+    else
+        say "refused: a wide run (${CMD[*]}). Run the tests the picker names for your change instead:"
+        say "  python3 scripts/affected_tests.py --base <ref>"
+        say "It exits 3 (FULL) when a file most tests read changed; then this run goes on by itself. To run it anyway,"
+        say "  RUN_TESTS_WIDE_REASON='<why>' scripts/run_tests.sh ... (the reason goes into the result file). Nothing was run."
+        exit 77
+    fi
+}
+WIDE=""
+wide_gate
 
 if [[ -n "${TEST_BROKER_URL:-}" ]]; then
     SHADOW_OUT=$(mktemp "$STATE/shadow.XXXXXX") && { shadow_probe & SHADOW_PID=$!; } || SHADOW_OUT=""
