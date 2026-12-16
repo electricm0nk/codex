@@ -411,58 +411,77 @@ fn scan_internal_pool_members(
             }
         }
     }
-    // `(pool slug, upper-cased TYPE tags)` of every Internal-parented category a record picks from.
-    let pools: Vec<(String, Vec<String>)> = views
-        .iter()
-        .filter(|(pool, (parent, tags))| parent == "internal" && !tags.is_empty() && picked.contains(*pool))
-        .map(|(pool, (_, tags))| (pool.clone(), tags.iter().map(|t| t.trim().to_ascii_uppercase()).collect()))
-        .collect();
-    if pools.is_empty() {
-        return;
-    }
-    for (fi, file) in tree.files.iter().enumerate() {
-        if file.family != FileFamily::Ability || file.is_pfs {
-            continue;
+    // A pool option's own row can add a pool (Control Net's `Add Another AI` adds `Mechanic AI Level
+    // Divestment`), so the option rows declared so far are read too, until no new pool appears.
+    let mut scanned: BTreeSet<String> = BTreeSet::new();
+    let mut read_options = 0;
+    loop {
+        for d in &s.options[read_options..] {
+            let (_, tokens) = tokenize_row(&tree.files[d.row.file].lines[d.row.line - 1]);
+            for (k, v) in &tokens {
+                if k == "BONUS"
+                    && let Some(rest) = v.strip_prefix("ABILITYPOOL|")
+                    && let Some(name) = rest.split('|').next()
+                {
+                    picked.insert(slug(name));
+                }
+            }
         }
-        for (li, raw) in file.lines.iter().enumerate() {
-            let row = RowRef { file: fi, line: li + 1 };
-            let ident = row_identity(raw);
-            if !matches!(ident.shape, RowShape::Plain | RowShape::Copy(_)) || ident.category != "INTERNAL" {
+        read_options = s.options.len();
+        // `(pool slug, upper-cased TYPE tags)` of every Internal-parented category a record picks from.
+        let pools: Vec<(String, Vec<String>)> = views
+            .iter()
+            .filter(|(pool, (parent, tags))| parent == "internal" && !tags.is_empty() && picked.contains(*pool) && !scanned.contains(*pool))
+            .map(|(pool, (_, tags))| (pool.clone(), tags.iter().map(|t| t.trim().to_ascii_uppercase()).collect()))
+            .collect();
+        if pools.is_empty() {
+            return;
+        }
+        scanned.extend(pools.iter().map(|(pool, _)| pool.clone()));
+        for (fi, file) in tree.files.iter().enumerate() {
+            if file.family != FileFamily::Ability || file.is_pfs {
                 continue;
             }
-            let (head, tokens) = tokenize_row(raw);
-            // The category declaration itself (`ABILITYCATEGORY:<C> ... CATEGORY:Internal TYPE:<t>`)
-            // is not a member row.
-            if head.trim_start().to_ascii_uppercase().starts_with("ABILITYCATEGORY:") {
-                continue;
-            }
-            let name = head.split(".COPY=").next().unwrap_or(&head).trim().to_string();
-            let name_u = name.to_ascii_uppercase();
-            if owned(row) || answered(&ident.category, &ident.key) || answered(&ident.category, &name_u) {
-                continue;
-            }
-            let type_facet = tokens.iter().filter(|(k, _)| k == "TYPE").map(|(_, v)| v.clone()).next_back().unwrap_or_default();
-            let types: BTreeSet<String> = type_facet.split('.').map(|t| t.trim().to_ascii_uppercase()).filter(|t| !t.is_empty()).collect();
-            for (pool, _) in pools.iter().filter(|(_, tags)| tags.iter().all(|t| types.contains(t))) {
-                let id = option_id(&file.book, pool, &name);
-                if let Some(first) = seen_ids.get(&id) {
-                    s.defects.entry("pool-option-id-collision".into()).or_default().push(format!("{id}: {} (first {first})", tree.cite(row)));
+            for (li, raw) in file.lines.iter().enumerate() {
+                let row = RowRef { file: fi, line: li + 1 };
+                let ident = row_identity(raw);
+                if !matches!(ident.shape, RowShape::Plain | RowShape::Copy(_)) || ident.category != "INTERNAL" {
                     continue;
                 }
-                seen_ids.insert(id.clone(), tree.cite(row));
-                s.options.push(PoolOptionDecl {
-                    id,
-                    row,
-                    book: file.book.clone(),
-                    rel_path: file.rel_path.clone(),
-                    category: ident.category.clone(),
-                    key: ident.key.clone(),
-                    name: name.clone(),
-                    type_facet: type_facet.clone(),
-                    pool: pool.clone(),
-                    choosers: Vec::new(),
-                    via_pool: true,
-                });
+                let (head, tokens) = tokenize_row(raw);
+                // The category declaration itself (`ABILITYCATEGORY:<C> ... CATEGORY:Internal TYPE:<t>`)
+                // is not a member row.
+                if head.trim_start().to_ascii_uppercase().starts_with("ABILITYCATEGORY:") {
+                    continue;
+                }
+                let name = head.split(".COPY=").next().unwrap_or(&head).trim().to_string();
+                let name_u = name.to_ascii_uppercase();
+                if owned(row) || answered(&ident.category, &ident.key) || answered(&ident.category, &name_u) {
+                    continue;
+                }
+                let type_facet = tokens.iter().filter(|(k, _)| k == "TYPE").map(|(_, v)| v.clone()).next_back().unwrap_or_default();
+                let types: BTreeSet<String> = type_facet.split('.').map(|t| t.trim().to_ascii_uppercase()).filter(|t| !t.is_empty()).collect();
+                for (pool, _) in pools.iter().filter(|(_, tags)| tags.iter().all(|t| types.contains(t))) {
+                    let id = option_id(&file.book, pool, &name);
+                    if let Some(first) = seen_ids.get(&id) {
+                        s.defects.entry("pool-option-id-collision".into()).or_default().push(format!("{id}: {} (first {first})", tree.cite(row)));
+                        continue;
+                    }
+                    seen_ids.insert(id.clone(), tree.cite(row));
+                    s.options.push(PoolOptionDecl {
+                        id,
+                        row,
+                        book: file.book.clone(),
+                        rel_path: file.rel_path.clone(),
+                        category: ident.category.clone(),
+                        key: ident.key.clone(),
+                        name: name.clone(),
+                        type_facet: type_facet.clone(),
+                        pool: pool.clone(),
+                        choosers: Vec::new(),
+                        via_pool: true,
+                    });
+                }
             }
         }
     }
@@ -560,6 +579,27 @@ mod tests {
 
     fn s(v: &[&str]) -> Vec<String> {
         v.iter().map(|x| x.to_string()).collect()
+    }
+
+    /// A pool option can itself add a pool: the mechanic's Control Net `Add Another AI`
+    /// (`scr_abilities.lst:1372`, a member of `Mechanic Control Net Selection`) carries
+    /// `BONUS:ABILITYPOOL|Mechanic AI Level Divestment|...`. That pool's members (`:1376-1379`,
+    /// `+1/+4 Increase to Drone/Exocortex Level`, each a `BONUS:VAR`) are declared too, so the
+    /// committed Starfinder package holds them (`sheet_rule_convert --system starfinder-1e --check`
+    /// ties the committed files to this scan).
+    #[test]
+    fn a_pool_option_that_adds_a_pool_declares_that_pools_members() {
+        let package = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/starfinder-1e/sheet_rules");
+        // Each member's `BONUS:VAR` is a contribution of the variable it names, by the member's id.
+        let mut contributors = String::new();
+        for entry in std::fs::read_dir(package.join("_vars")).expect("the variables folder").flatten() {
+            contributors.push_str(&std::fs::read_to_string(entry.path()).expect("a variable file"));
+        }
+        for name in ["1_increase_to_drone_level", "1_increase_to_exocortex_level", "4_increase_to_drone_level", "4_increase_to_exocortex_level"] {
+            let id = format!("core:pool_option:mechanic_ai_level_divestment_{name}");
+            assert!(package.join(format!("core/pool_option/mechanic_ai_level_divestment_{name}.json")).is_file(), "{id}: no record");
+            assert!(contributors.contains(&format!("\"rule_id\":\"{id}\"")) || contributors.contains(&format!("\"rule_id\": \"{id}\"")), "{id}: its BONUS:VAR is no contribution");
+        }
     }
 
     #[test]
