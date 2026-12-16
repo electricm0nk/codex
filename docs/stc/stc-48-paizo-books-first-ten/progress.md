@@ -158,3 +158,4 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
+- 2026-12-16 lead GRANT for CODEX-145 (two parts, both on the card): (1) way (b): `src/rules_core/corpus_loader.rs`, `src/rules_core/equipment_resolver.rs`, `fn book_source_date` in `src/rules_core/sheet_rule.rs` made `pub(crate)`; no settled bundle is rewritten. (2) `apps/desktop/src-tauri/src/corpus_fixtures.rs`, function `add_what_a_character_can_hold` only: newest dated printing wins in the desktop sheet corpus. Decision block on the card, tag `todd-review`.
