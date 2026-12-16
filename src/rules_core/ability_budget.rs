@@ -1359,7 +1359,7 @@ pub(crate) fn pool_members(pool: &str) -> Option<&'static PoolMembers> {
 }
 
 /// [`pool_members`] of `system`'s package: each converted package ships its own `_pool_members.json`.
-fn pool_members_in(system: GameSystem, pool: &str) -> Option<&'static PoolMembers> {
+pub(crate) fn pool_members_in(system: GameSystem, pool: &str) -> Option<&'static PoolMembers> {
     static MEMBERS: [OnceLock<BTreeMap<String, PoolMembers>>; 2] = [const { OnceLock::new() }; 2];
     let (slot, text) = match system {
         GameSystem::Pathfinder1e => (0, include_str!("../../data/sheet_rules/_pool_members.json")),
