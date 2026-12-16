@@ -98,6 +98,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E1.8 (CODEX-25) | complete | rebased SHA in `git log --grep 'E1.8: cycle receipt'` on tranche-48 | `artifacts/epic_1/E1.8_cycle_receipt.md` (Haunted Heroes Handbook: equipment 13, feats 20 of 21 (1 NAMEISPI), spells 9, class features 198 of 200 (2 typed ability); 22 .MOD rows land; 370 other-book files each with a cause; shadow-demon line decided keep, `todd-review`; no found cards)
 - E1.9 (CODEX-26) | complete | 39dcb3a3e3 (work; landed unchanged on tranche-48, `git log --grep 'E1.9: receipt'`) | `artifacts/epic_1/E1.9_cycle_receipt.md` (Heroes of Golarion: equipment 8, feats 21, class features 236 of 245 census rows (14 duplicate keys, 5 `.MOD` rescues); 3 death-worm units left out under D-5; `PREATT` modelled, `PREVARNEQ` named; found CODEX-153, CODEX-155)
 - E1.9 attempt 2 (CODEX-26): partial; 6bb7701fa0; docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_1/E1.9_cycle_receipt.md
+- E1.9 attempt 3 (CODEX-26): complete; 8f316d9043; docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_1/E1.9_cycle_receipt.md (remainder runs green; token-coverage ledger rewritten)
 
 ## DISCOVERED
 - CODEX-146 (from E1.4): Animal Archive's 13 companion and familiar race rows have no companion-lane corpus record; tag todd-review.
