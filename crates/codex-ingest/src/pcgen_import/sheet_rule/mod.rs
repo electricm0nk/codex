@@ -2266,7 +2266,9 @@ mod term_level_refusal_gate {
         // failing-run output), among them the Possessed Hand feat's #bonus1.
         // 497 -> 501: heroes_of_golarion's degraded records add 4 numbered lines (this test's own failing-run
         // output): the Medusa and Sphinx bloodlines 1 each, Shifter Aspect ~ Lion (Major) #bonus0, Monkey's Paws 1.
-        assert_eq!(numbered_count, 501, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 501 -> 573: blood_of_the_beast's 78 degraded records hold 72 numbered lines (class features 57, the
+        // companion 8, feats 4, traits 3; the loop above over `data/sheet_rules/blood_of_the_beast`).
+        assert_eq!(numbered_count, 573, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape
