@@ -811,21 +811,24 @@ impl<'a> Importer<'a> {
     fn take_the_pool_picks(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
         let Ok(package) = codex::rules_core::sheet_rule_package::package().as_ref() else { return };
         let level = class_levels.iter().map(|class| class.level).sum::<u8>();
-        let pick_of = |option: &AbilityOption| AbilitySelectionWire {
+        let pick_with = |option: &AbilityOption, target: Option<String>| AbilitySelectionWire {
             subtab: SubTab::ClassFeatures.id().to_owned(),
             pool: option.pool.clone(),
             record_key: option.id.strip_prefix(&format!("{}:", option.pool)).unwrap_or(&option.id).to_owned(),
             level,
-            target: None,
+            target,
         };
+        let pick_of = |option: &AbilityOption| pick_with(option, None);
+        // The picks made before this step (a second domain) stay.
+        let before = self.selections.len();
         // Each pick, with the line it maps (`None`: an opener the file holds no line for).
         let mut taken: Vec<(Option<usize>, AbilitySelectionWire)> = Vec::new();
         loop {
             let options = self.class_feature_options(package, race_id, class_levels, scores);
             let matched = self.match_pool_lines(&options, &taken);
             if !matched.is_empty() {
-                for (at, option) in matched {
-                    let pick = pick_of(option);
+                for (at, option, target) in matched {
+                    let pick = pick_with(option, target);
                     self.selections.push(pick.clone());
                     taken.push((Some(at), pick));
                 }
@@ -852,7 +855,7 @@ impl<'a> Importer<'a> {
                 self.selections.push(pick_of(opener));
                 let behind = self.class_feature_options(package, race_id, class_levels, scores);
                 let matched: Vec<(usize, AbilitySelectionWire)> =
-                    self.match_pool_lines(&behind, &taken).into_iter().filter(|(_, option)| option.pool != opener.pool).map(|(at, option)| (at, pick_of(option))).collect();
+                    self.match_pool_lines(&behind, &taken).into_iter().filter(|(_, option, _)| option.pool != opener.pool).map(|(at, option, target)| (at, pick_with(option, target))).collect();
                 if let Some((at, pick)) = matched.into_iter().next() {
                     taken.push((None, self.selections.last().expect("the opener").clone()));
                     self.selections.push(pick.clone());
@@ -868,7 +871,7 @@ impl<'a> Importer<'a> {
         }
         // Undo each pick the engine refuses the character with (an opener goes with the pick it opened).
         let reasons = |this: &Self| blocking_reasons(&engine_input(&this.chosen_so_far(race_id, class_levels, scores)));
-        self.selections.clear();
+        self.selections.truncate(before);
         let mut kept: Vec<(usize, AbilitySelectionWire)> = Vec::new();
         let mut without = reasons(self);
         let mut opener: Option<AbilitySelectionWire> = None;
@@ -913,22 +916,33 @@ impl<'a> Importer<'a> {
     }
 
     /// Each pool line not yet taken whose name is an offered pick's label (`Staggered Mercy` is
-    /// `Mercy (Staggered)`; `Canny Observer ~ Rogue Talent` is `Canny Observer`), with that offer.
-    fn match_pool_lines<'o>(&self, options: &'o [AbilityOption], taken: &[(Option<usize>, AbilitySelectionWire)]) -> Vec<(usize, &'o AbilityOption)> {
-        let mut out: Vec<(usize, &AbilityOption)> = Vec::new();
+    /// `Mercy (Staggered)`; `Canny Observer ~ Rogue Talent` is `Canny Observer`) or its record's own
+    /// name (`Guileful Polyglot Language Selection`), with that offer; or one of the values a pick
+    /// asks for (`Channel Positive Energy ~ Cleric`), with that offer and the value as its target.
+    fn match_pool_lines<'o>(&self, options: &'o [AbilityOption], taken: &[(Option<usize>, AbilitySelectionWire)]) -> Vec<(usize, &'o AbilityOption, Option<String>)> {
+        let mut out: Vec<(usize, &AbilityOption, Option<String>)> = Vec::new();
         for (at, (key, _, _)) in self.pool_lines.iter().enumerate() {
             if taken.iter().any(|(line, _)| *line == Some(at)) {
                 continue;
             }
             let names = [name_words(key), name_words(key.split(" ~ ").next().unwrap_or(key))];
-            let found = options.iter().find(|option| {
-                option.parameter.is_none()
-                    && names.contains(&name_words(&option.label))
-                    && !self.selections.iter().any(|pick| option.id == format!("{}:{}", pick.pool, pick.record_key))
-                    && !out.iter().any(|(_, other)| other.id == option.id)
-            });
-            if let Some(option) = found {
-                out.push((at, option));
+            let open = |option: &AbilityOption| {
+                !self.selections.iter().any(|pick| option.id == format!("{}:{}", pick.pool, pick.record_key)) && !out.iter().any(|(_, other, _)| other.id == option.id)
+            };
+            let found = options
+                .iter()
+                .find(|option| {
+                    option.parameter.is_none() && (names.contains(&name_words(&option.label)) || names.contains(&name_words(option.id.rsplit(':').next().unwrap_or_default()))) && open(option)
+                })
+                .map(|option| (option, None))
+                .or_else(|| {
+                    options.iter().filter(|option| open(option)).find_map(|option| {
+                        let value = option.parameter.as_ref()?.values.iter().find(|value| names.contains(&name_words(value)))?;
+                        Some((option, Some(value.clone())))
+                    })
+                });
+            if let Some((option, target)) = found {
+                out.push((at, option, target));
             }
         }
         out
@@ -952,12 +966,35 @@ impl<'a> Importer<'a> {
                 self.choices.push(pick);
                 continue;
             }
+            // The class's one domain choice holds one domain; a second (the cleric's) is the `domain` pool's pick.
+            if let Some(second) = self.domain_pool_pick(line.value().trim(), race_id, class_levels, scores) {
+                let without = reasons(self, None);
+                self.selections.push(second.clone());
+                if reasons(self, None).is_subset(&without) {
+                    self.report.lines[report_line].to = format!("abilitySelections {} {}", second.pool, second.record_key);
+                    continue;
+                }
+                self.selections.pop();
+            }
             self.custom_feat(&line, DOMAIN_NOT_PICKED);
             // The custom feat wrote a new report line; it replaces the pick's own.
             let written = self.report.lines.pop().expect("the custom feat's report line");
             self.report.lines[report_line] = written;
             self.report.warnings.push(format!("{}: the engine does not compute this domain's powers, so it is a custom feat", line.value().trim()));
         }
+    }
+
+    /// The Class Features sub-tab's `domain` pool pick labelled `name`, taken at the character's level, when offered.
+    fn domain_pool_pick(&self, name: &str, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) -> Option<AbilitySelectionWire> {
+        let package = codex::rules_core::sheet_rule_package::package().as_ref().ok()?;
+        let option = self.class_feature_options(package, race_id, class_levels, scores).into_iter().find(|option| option.pool == "domain" && option.qualified && option.label == name)?;
+        Some(AbilitySelectionWire {
+            subtab: SubTab::ClassFeatures.id().to_owned(),
+            record_key: option.id.strip_prefix("domain:").unwrap_or(&option.id).to_owned(),
+            pool: option.pool,
+            level: class_levels.iter().map(|class| class.level).sum(),
+            target: None,
+        })
     }
 
     /// Whether the package links `pick` to an option a chooser of the file's race and classes offers.

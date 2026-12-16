@@ -395,17 +395,21 @@ fn pcg_import_fixtures_cleric_hit_points_and_favored_class_bonus() {
 
 /// `pf_Cleric.pcg`'s two `DOMAIN` lines (Glory, Sun; `SOURCE:[TYPE:PCClass|NAME:Cleric|…]`): Glory,
 /// whose powers the engine computes, is the cleric's domain pick in place of the default one. The
-/// engine refuses Sun's powers (`class_feature.cleric.domain_powers.unsupported`), so Sun stays a
-/// custom feat, with a Notes line and a warning, and the character still computes.
+/// class's one domain choice refuses Sun (`class_feature.cleric.domain_powers.unsupported`), so Sun is
+/// the Class Features sub-tab's `domain` pool pick (the cleric's second domain), the DOMAIN line is
+/// mapped to it, and the character still computes.
+/// **Does not cover:** a second domain the `domain` pool does not offer (it stays a custom feat, with a
+/// Notes line and a warning).
 #[test]
 fn pcg_import_fixtures_a_clerics_domain_lines_are_its_domain_picks() {
     let file = oracle_fixture("pf_Cleric.pcg");
     let domains: Vec<&str> = file.character_input.chosen.selected_choices.iter().filter(|c| c.choice_set_id == "choice:cleric_domain").map(|c| c.selection_id.as_str()).collect();
     assert_eq!(domains, ["domain:glory"]);
-    let custom: Vec<&str> = file.custom.feats.iter().map(|record| record.name.as_str()).filter(|name| ["Glory", "Sun"].contains(name)).collect();
-    assert_eq!(custom, ["Sun"]);
-    assert!(file.bio.notes.contains("- Sun (DOMAIN)"), "{}", file.bio.notes);
-    assert!(file.report.warnings.iter().any(|warning| warning.starts_with("Sun: the engine does not compute")), "{:?}", file.report.warnings);
+    let picks: Vec<(&str, &str)> = file.character_input.chosen.ability_selections.iter().map(|pick| (pick.pool.as_str(), pick.record_key.as_str())).collect();
+    assert!(picks.contains(&("domain", "core_rulebook:domain:sun")), "{picks:?}");
+    assert!(!file.custom.feats.iter().any(|record| ["Glory", "Sun"].contains(&record.name.as_str())), "{:?}", file.custom.feats);
+    assert!(!file.report.warnings.iter().any(|warning| warning.starts_with("Sun:")), "{:?}", file.report.warnings);
+    assert!(file.report.lines.iter().any(|line| line.to == "abilitySelections domain core_rulebook:domain:sun"), "the DOMAIN line is mapped to the pick");
     assert_eq!(engine_verdict(&character_input(&file)), Ok(()));
 }
 
@@ -880,3 +884,22 @@ fn pcg_import_fixtures_a_power_attack_temporary_bonus_turns_the_toggle_on() {
     assert!(!super::map::power_attack_bonus("FEAT=Deadly Aim") && !super::map::power_attack_bonus("SPELL=Bless"));
 }
 
+/// A `CATEGORY:Special Ability` line is also an offered pick when its key is the record's own name
+/// (`Guileful Polyglot Language Selection`, the record `guileful_polyglot_language_selection`, whose
+/// label is `Guileful Polyglot`) or one of the values the pick asks for (`Channel Positive Energy ~
+/// Cleric` is the cleric's `Channel Energy` pick with the value `Channel Positive Energy`).
+/// **Does not cover:** the languages Guileful Polyglot's line names (the pick takes no target).
+#[test]
+fn pcg_import_fixtures_a_pick_named_by_its_record_or_by_its_value_is_the_engines_record() {
+    for (sample, pool, record, target, line_key) in [
+        ("pf_Rogue.pcg", "guileful_polyglot_additional_language", "advanced_players_guide:class_feature:guileful_polyglot_language_selection", None, "Guileful Polyglot Language Selection"),
+        ("pf_Cleric.pcg", "cleric_channel_energy_choice", "core_rulebook:class_feature:cleric_channel_energy", Some("Channel Positive Energy"), "Channel Positive Energy ~ Cleric"),
+    ] {
+        let file = oracle_fixture(sample);
+        let picks: Vec<(&str, &str, Option<&str>)> =
+            file.character_input.chosen.ability_selections.iter().map(|pick| (pick.pool.as_str(), pick.record_key.as_str(), pick.target.as_deref())).collect();
+        assert!(picks.contains(&(pool, record, target)), "{sample}: {picks:?}");
+        assert!(!file.custom.feats.iter().any(|feat| feat.name == line_key), "{sample}: {:?}", file.custom.feats);
+        engine_verdict(&character_input(&file)).unwrap_or_else(|unmet| panic!("{sample}: {unmet:?}"));
+    }
+}
