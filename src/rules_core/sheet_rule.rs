@@ -2622,6 +2622,24 @@ fn replaced_joins(package: &SheetRulePackage, seed: &HeldSeed, facts: &Character
     replaced
 }
 
+/// Whether the record a class-feature explanation joins to is granted by `class` only at levels the character has
+/// not reached: the chassis also explains a feature it says is absent (Bloodrager Eschew Materials at 3, granted
+/// at 4), and that explanation must not hold the record or what it grants. A record `class` does not grant by
+/// level is never below it.
+fn below_its_class_level(package: &SheetRulePackage, id: &RuleId, class: &str, seed_classes: &[(ClassId, i64)]) -> bool {
+    let level: i64 = seed_classes.iter().filter(|(held, _)| held == class).map(|(_, l)| *l).sum();
+    let mut at_levels = package
+        .rule(id)
+        .map_or(&[][..], |rule| rule.granted_by.as_slice())
+        .iter()
+        .filter_map(|grant| match &grant.by {
+            Granter::Class { id: c, at_level } if c == class => Some(i64::from(*at_level)),
+            _ => None,
+        })
+        .peekable();
+    at_levels.peek().is_some() && at_levels.all(|at| level < at)
+}
+
 /// [`held_set`], with the class-feature joins in `skip` left out of the seed.
 fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &CharacterFacts, skip: &BTreeSet<RuleId>) -> HeldSet {
     let mut held = HeldSet::default();
@@ -2671,6 +2689,7 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
         if let crate::rules_core::sheet_line_join::JoinResult::Matched(id) =
             crate::rules_core::sheet_line_join::rule_for_explanation(package, class, explanation_id)
             && !skip.contains(&id)
+            && !below_its_class_level(package, &id, class, &seed_classes)
         {
             add(&mut held, &id, HeldRule { holder_class: Some(class.clone()), ..Default::default() });
         }
@@ -4061,6 +4080,37 @@ mod evaluate_tests {
         let lines = render_sheet(&package, &seed, &facts);
         let ids: Vec<&str> = lines.iter().map(|l| l.id.as_str()).collect();
         assert_eq!(ids, vec!["advanced_class_guide:class_feature:brawler_knockout"], "joins to the specific rule, not the principal, and prints once");
+    }
+
+    /// A chassis explanation for a feature the class has not reached yet (Bloodrager Eschew
+    /// Materials at bloodrager 3, "correctly absent") joins to a record the class grants at 4: the
+    /// record is not held, so neither it nor the bonus feat it grants is. At 4 both are.
+    #[test]
+    fn a_joined_class_feature_below_its_class_level_is_not_held() {
+        let mut package = SheetRulePackage::new();
+        let mut feature = rule_with_value(SheetValue::Text);
+        feature.id = "advanced_class_guide:class_feature:bloodrager_eschew_materials".into();
+        feature.granted_by = vec![Grant { by: Granter::Class { id: "bloodrager".into(), at_level: 4 }, when: Applies::Always }];
+        let mut feat = rule_with_value(SheetValue::Text);
+        feat.id = "core_rulebook:feat:eschew_materials".into();
+        feat.granted_by = vec![Grant { by: Granter::Rule(feature.id.clone()), when: Applies::Always }];
+        for r in [feature, feat] {
+            package.insert_rule(r);
+        }
+        package.finish();
+        let held_at = |level: i64| {
+            let seed = HeldSeed {
+                classes: vec![("bloodrager".into(), level)],
+                class_features: vec![("bloodrager".into(), "class_feature.acg.bloodrager.eschew_materials".into())],
+                ..Default::default()
+            };
+            held_set(&package, &seed, &CharacterFacts::default())
+        };
+        let at_3 = held_at(3);
+        assert!(!at_3.holds("advanced_class_guide:class_feature:bloodrager_eschew_materials"), "level 3: the feature is not held");
+        assert!(!at_3.holds("core_rulebook:feat:eschew_materials"), "level 3: the bonus feat is not held");
+        let at_4 = held_at(4);
+        assert!(at_4.holds("core_rulebook:feat:eschew_materials"), "level 4: the bonus feat is held");
     }
 
     /// The `Var` fold: two Racial +2s to one variable stack (4), two Enhancement bonuses take
