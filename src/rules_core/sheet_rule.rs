@@ -1173,7 +1173,7 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
 ];
 
 /// `book`'s printing date from [`BOOK_SOURCE_DATES`]; `None` for an undated or unknown book.
-fn book_source_date(book: &str) -> Option<&'static str> {
+pub(crate) fn book_source_date(book: &str) -> Option<&'static str> {
     BOOK_SOURCE_DATES.iter().find(|(b, _)| *b == book).map(|(_, d)| *d)
 }
 

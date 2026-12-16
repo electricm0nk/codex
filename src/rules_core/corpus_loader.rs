@@ -115,7 +115,9 @@ pub fn load_equipment_corpus<'a>(roots: &[BookCorpusRoot<'_>]) -> SourcePackageC
             let mut record = entry.record.clone();
             record.name = crate::rules_core::display_name::display_name(&record.identity, &record.name);
             let record: &'static CorpusEquipmentRecord = Box::leak(Box::new(record));
-            package.push(SourceContentRecord::equipment(entry.source_ref.clone(), record));
+            // The book that printed it, so the resolver can rank two books' printings of one item.
+            let source_ref = SourceRef { source_path: root.book_id.to_owned(), ..entry.source_ref.clone() };
+            package.push(SourceContentRecord::equipment(source_ref, record));
         }
     }
     package
@@ -485,6 +487,17 @@ mod tests {
             equipment_id_resolve("Dogslicer", RuleSetId::Crb, &package).expect("Dogslicer must resolve");
         assert_eq!(record.weight_lbs, Some(1.0), "Dogslicer's real weight from the enriched corpus");
         assert_eq!(record.cost_gp, Some(8.0), "Dogslicer's real price from the enriched corpus");
+    }
+
+    /// Each equipment record says which book printed it, so a resolver can rank two printings.
+    #[test]
+    fn an_equipment_record_carries_the_book_that_printed_it() {
+        let roots = [BookCorpusRoot { book_id: "advanced_race_guide", dir: Path::new("data/corpus/advanced_race_guide") }];
+        let package = load_equipment_corpus(&roots);
+        assert!(!package.records.is_empty());
+        for record in &package.records {
+            assert_eq!(record.source_ref.source_path, "advanced_race_guide");
+        }
     }
 
     /// `AT-34-E3-003` (bucket `M`, EQUIPMENT sub-causes, cycle 6): a real,
