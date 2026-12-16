@@ -119,6 +119,9 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - found CODEX-164 | complete (2 of 2 R2 rows; `LEFT48 R2` 11 -> 9; count 124 -> 122) | rebased SHAs in `git log --grep 'found CODEX-164'` on tranche-48 | `artifacts/found/CODEX-164_cycle_receipt.md` (psion: the comparison reads a class's known power as the engine holds it; goldielocks Heal: engine refusal, 4 known at 6th for 3 because Antimagic Field sits at its lower level, ruled under answer 1, `todd-review`; found CODEX-168)
 
 - found CODEX-163 | complete (3 of 3 R2 rows; `LEFT48 R2` 9 -> 6; count 122 -> 119) | `2126a61ff4` (see `git log --grep 'found CODEX-163'` on tranche-48) | `artifacts/found/CODEX-163_cycle_receipt.md` (a plain `.pcg` line's WT is no override of a record that states a weight: PCGen never reads WT back; pf_Rogue amulet and carried weight closed; pf_Paladin not-carried gauntlet weight ruled under Q-E1.7-6, `todd-review`; desktop failure attributed to CODEX-152)
+
+- found CODEX-162 | complete (1 of 1 R3 row; `LEFT48 R3` 5 -> 4; count 119 -> 118) | see `git log --grep 'found CODEX-162'` on tranche-48 | `artifacts/found/CODEX-162_cycle_receipt.md` (a drone holding Upgraded Power Core gets 1 Resolve per 2 levels, min 1; drone resolve 1 vs 5 ruled under answer 1 §7.11)
+
 ## DISCOVERED
 - CODEX-161 (from E7.3 attempt 6): a drone's own feat target (Skill Focus (Computers)) cannot be saved; the follower shares the master's choice keys and the importer drops the companion's FEAT line; 2 R3 rows.
 - CODEX-162 (from E7.3 attempt 6): no engine term and no rule text found for a drone's Resolve Points (PCGen 1, Codex 0); 1 R3 row.
