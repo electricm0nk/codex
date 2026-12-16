@@ -460,6 +460,9 @@ fn codex_view(file: &ImportFile, books: &BTreeSet<String>) -> BTreeMap<String, S
         for spell in &chosen.spells_selected {
             out.insert(format!("spell.{}", id_tail(&spell.spell_id)), "held".into());
         }
+        for field in class_known_spell_fields(&input, package) {
+            out.entry(field).or_insert_with(|| "held".into());
+        }
         for field in wizard_cantrip_fields(chosen.class_levels.iter().map(|class| class.class_id.as_str()), books) {
             out.entry(field).or_insert_with(|| "held".into());
         }
@@ -631,6 +634,19 @@ fn spell_in_books(key: &str, books: &BTreeSet<String>) -> bool {
     });
     let known_books = printed_in.values().flatten().filter(|book| books.contains(*book)).count() > 0;
     !known_books || printed_in.get(&fold(key)).is_none_or(|printed| printed.iter().any(|book| books.contains(book)))
+}
+
+/// The spells a class knows automatically (`KNOWNSPELLS`), as the engine holds them: the class record's
+/// held `#known_spell_<spell>` lines (the psion's Detect Psionics), keyed as [`codex_view`] keys a chosen
+/// spell. The file saves no line for them.
+fn class_known_spell_fields(input: &CharacterInput, package: &SheetRulePackage) -> Vec<String> {
+    use codex::rules_core::sheet_rule::{CharacterFacts, HeldSeed, render_held_unprinted, render_sheet};
+    let (seed, facts) = (HeldSeed::from_record(input), CharacterFacts::from_record(input));
+    render_sheet(package, &seed, &facts)
+        .into_iter()
+        .chain(render_held_unprinted(package, &seed, &facts))
+        .filter_map(|line| Some(format!("spell.{}", fold(line.id.split_once("#known_spell_")?.1))))
+        .collect()
 }
 
 fn wizard_cantrip_fields<'a>(class_ids: impl IntoIterator<Item = &'a str>, books: &BTreeSet<String>) -> Vec<String> {
@@ -1152,6 +1168,20 @@ fn pcg_import_parity_a_wizard_holds_every_cantrip_of_its_list() {
     assert!(!fields.contains(&"spell.hauntedfeyaspect".to_owned()) && !fields.contains(&"spell.oathofanonymity".to_owned()), "{fields:?}");
     let more = file_books("CAMPAIGN:Core Rulebook\nCAMPAIGN:Ultimate Combat\n");
     assert!(wizard_cantrip_fields(["class:wizard"], &more).contains(&"spell.hauntedfeyaspect".to_owned()));
+}
+
+/// A class's automatically known spell (`KNOWNSPELLS`: the psion's Detect Psionics) is held as the
+/// engine holds it, the class record's `#known_spell_` line, though the file saves no line for it.
+#[test]
+fn pcg_import_parity_a_class_known_spell_is_held() {
+    let pcg = std::fs::read_to_string(repo_root().join(CHARACTERS).join("psion/psion.pcg")).expect("the psion file");
+    let file = import_file(&pcg, "psion.pcg", &repo_root().join(CHARACTERS).join("psion")).expect("the psion imports");
+    let package = codex::rules_core::sheet_rule_package::package().as_ref().expect("the converted package loads");
+    let mut input = character_input_of(&file);
+    assert_eq!(class_known_spell_fields(&input, package), ["spell.detectpsionics"]);
+    assert_eq!(codex_view(&file, &file_books(&pcg)).get("spell.detectpsionics").map(String::as_str), Some("held"));
+    input.chosen.class_levels.retain(|class| class.class_id != "class:psion");
+    assert!(class_known_spell_fields(&input, package).is_empty(), "no psion level, no known power");
 }
 
 /// A companion file is read through its master: the master's file beside it is the base, and the

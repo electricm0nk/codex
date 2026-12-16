@@ -9,9 +9,7 @@ pf_goldielocks	gear.natural_primary_slap_tail@equipped	absent	1
 pf_goldielocks	gear.natural_primary_slap_tail@equipped.weight	absent	0
 pf_goldielocks	gear.natural_primary_wing@equipped	absent	1
 pf_goldielocks	gear.natural_primary_wing@equipped.weight	absent	0
-pf_goldielocks	spell.heal	held	absent
 psion	feat.expandedknowledge.adapt_body	held	absent
-psion	spell.detectpsionics	held	absent
 sf_mechanic	credits.spent	2495502	2072840
 sf_mechanic_drone	feat.skillfocus	held	absent
 sf_mechanic_drone	feat.skillfocus.computers	held	absent
