@@ -136,6 +136,29 @@ fn a_feature_reads_the_level_counter_its_renamed_class_declares_under_the_neutra
     assert!(undeclared.is_empty(), "variables the feature reads that its class does not declare: {undeclared:?}");
 }
 
+/// A record with no corpus record (a race trait, not a census kind) still reads the `.MOD` rows
+/// keyed on its own row's `CATEGORY:` (`CATEGORY=Special Ability|Wyrwood ~ Experimental Body.MOD`,
+/// `heog_abilities_race_isr.lst` 13, 15, 17, 19, 20, the sub-choices' words and innate spells).
+#[test]
+fn a_record_without_a_corpus_record_reads_the_mod_rows_keyed_on_its_rows_category() {
+    let c = convert_unit("heroes_of_golarion:race_trait:wyrwood_experimental_body");
+    let cited: BTreeSet<&String> = c.rules.iter().flat_map(|r| r.provenance.closure_rows.iter()).collect();
+    for line in [13, 15, 17, 19, 20] {
+        let row = format!("support/heog_abilities_race_isr.lst:{line}");
+        assert!(cited.iter().any(|c| c.ends_with(&row)), "{row} is read: {cited:?}");
+    }
+}
+
+/// Pathfinder `PREATT:n` is a base-attack floor (PCGen `PreAttackTester`), as in Starfinder:
+/// Recall Ammunition's `PREMULT:3,[...],[PREATT:9],[PRESKILL:1,Spellcraft=5]` keeps its gate.
+#[test]
+fn a_pathfinder_preatt_gate_converts_to_a_base_attack_floor() {
+    let c = convert_unit("heroes_of_golarion:feat:recall_ammunition");
+    assert!(c.degradations.is_empty(), "degradations: {:?}", c.degradations);
+    let text = serde_json::to_string(&c.rules).unwrap();
+    assert!(text.contains(r#"{"Compare":{"lhs":"BaseAttack","op":"Gte","rhs":{"Const":9}}}"#), "PREATT:9 -> BAB >= 9: {text}");
+}
+
 /// A record whose name is product identity is named, inside another record's shipped reference,
 /// by its neutral key where its source name stood (`Special Ability|AUTOMATIC|Codex-Named Unit
 /// (<coordinates of the archetype>) ~ <feature>`). The reference resolves to the record the source
