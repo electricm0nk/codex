@@ -97,7 +97,8 @@ states (census-only by ruling). Each class not offered carries a `roster_reason`
 ## Closure
 
 The state a bundle (or one of its epics) reaches when every acceptance criterion is done, its
-architecture docs are refreshed, graphify has run against the final tree, its PR is open and
+architecture docs are refreshed, graphify has run against the final tree (only when the package's
+`decisions.md` asks for the graph refresh; the default is no), its PR is open and
 merged, and its worktree/branches are swept — a fixed, sequential pipeline, never a partial
 subset. See `docs/stc/<bundle>/workflow-instruction.md §11` for the exact steps a given
 bundle runs, and [README.md](./README.md) §Maintenance contract for what architecture-docs closure
