@@ -74,6 +74,16 @@ def drop(appdir: Path) -> list[Path]:
     return found
 
 
+def open_modes(appdir: Path) -> None:
+    """Let everyone read the tree and enter or run what its owner may: an unpack under a strict umask
+    (the build container's) leaves modes appimagetool refuses, and other users could not start the app."""
+    for path in [appdir, *appdir.rglob("*")]:
+        if path.is_symlink():
+            continue
+        mode = path.stat().st_mode & 0o7777
+        path.chmod(mode | 0o444 | (0o111 if path.is_dir() or mode & 0o100 else 0))
+
+
 def extract(appimage: Path, into: Path) -> Path:
     """Unpack `appimage` into `into`/squashfs-root by running it with --appimage-extract (no FUSE needed)."""
     if not appimage.is_file():
@@ -107,6 +117,7 @@ def repack(appimage: Path, appimagetool: Path | None) -> list[Path]:
         dropped = [path.relative_to(root) for path in drop(root)]
         if not dropped:
             return []
+        open_modes(root)
         if appimagetool is None:
             (work / "tool").mkdir()
             appimagetool = cache_appimagetool(work / "tool")

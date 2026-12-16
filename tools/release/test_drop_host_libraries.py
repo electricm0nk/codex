@@ -102,6 +102,7 @@ def fake_appimagetool(path: Path, packed: Path) -> Path:
         "#!/bin/sh\n"
         f'echo "ARCH=$ARCH $*" > "{packed}.args"\n'
         f'cp "$3" "{packed}.runtime"\n'
+        f'stat -c %a "$4/AppRun" "$4/usr/lib" > "{packed}.modes"\n'
         f'cp -a "$4" "{packed}"\n'
         'echo repacked > "$5"\n'
     )
@@ -126,11 +127,16 @@ def test_repack_drops_the_library_keeps_the_runtime_and_replaces_the_file(monkey
         runtime = elf_head(0, 32, 2)  # the runtime ends at byte 64: the head is the whole runtime
         image.write_bytes(runtime + b"squashfs image")
         packed = tmp / "packed"
-        extract_from(monkeypatch, appdir(tmp / "tree", ["libwayland-client.so.0", "libgtk-3.so.0"]), packed)
+        tree = appdir(tmp / "tree", ["libwayland-client.so.0", "libgtk-3.so.0"])
+        # Unpacked under a umask of 077, as in the build container: appimagetool refuses such modes.
+        (tree / "AppRun").chmod(0o700)
+        (tree / "usr/lib").chmod(0o700)
+        extract_from(monkeypatch, tree, packed)
         assert tool.main([str(image), "--appimagetool", str(fake_appimagetool(tmp / "appimagetool", packed))]) == 0
         assert "dropped usr/lib/libwayland-client.so.0" in capsys.readouterr().out
         assert Path(f"{packed}.args").read_text().startswith("ARCH=x86_64 --no-appstream --runtime-file "), "args"
         assert Path(f"{packed}.runtime").read_bytes() == runtime, "the AppImage's own runtime is reused"
+        assert Path(f"{packed}.modes").read_text().split() == ["755", "755"], "everyone may read and run the tree"
         assert sorted(p.name for p in (packed / "usr/lib").iterdir()) == ["libgtk-3.so.0"]
         assert image.read_text() == "repacked\n" and os.access(image, os.X_OK)
 
