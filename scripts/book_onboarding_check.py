@@ -85,6 +85,15 @@ PLACES = (
           r"\b{book}::spell_list::SPELL_LIST\b", None, "spell", "the spell resolver reads the book's compiled spell list"),
     Place("race_trait_sources", "registration", "block", "crates/codex-ingest/src/bin/ingest_race_traits.rs",
           "const BOOK_SOURCES: &[BookSource] = &[", r"^\];", "race", "race traits are ingested from these books"),
+    Place("catalog_replaced_spell_list", "registration", "line", "src/rules_core/rules_catalog/control_tests.rs",
+          r'^\s*"{book}/spell_list/SPELL_LIST",', None, "spell",
+          "the catalog replacement list names the book's spell list table"),
+    Place("catalog_replaced_equipment_gap", "registration", "line", "src/rules_core/rules_catalog/control_tests.rs",
+          r'^\s*"equipment_gap_tables/{BOOK}_GAP_ROWS",', None, "equipment",
+          "the catalog replacement list names the book's equipment gap table"),
+    Place("catalog_replaced_feat_gap", "registration", "line", "src/rules_core/rules_catalog/control_tests.rs",
+          r'^\s*"feat_gap_tables/{BOOK}_FEAT_GAP_ROWS",', None, "feat",
+          "the catalog replacement list names the book's feat gap table"),
     Place("book_table_count", "count", "line", "crates/codex-ingest/src/pcgen_import/sheet_rule/closure.rs",
           r"assert_eq!\(table\.len\(\), \d+\);", None, "always", "the book table's row count"),
     Place("feat_gap_total", "count", "line", "apps/desktop/src-tauri/src/feat_catalog.rs",
@@ -152,7 +161,8 @@ def holds(repo: str, place: Place, book: str, inv_books) -> bool:
     if place.find == "block":
         return bool(_word(book).search(_block(text, place)))
     if place.find == "line":
-        return bool(re.search(place.anchor.replace("{book}", re.escape(book)), text, re.M))
+        return bool(re.search(place.anchor.replace("{book}", re.escape(book)).replace("{BOOK}", re.escape(book.upper())),
+                               text, re.M))
     raise Unusable(f"{place.id}: unknown find {place.find}")
 
 
@@ -165,7 +175,7 @@ def anchor_resolves(repo: str, place: Place) -> None:
     text = _read(repo, place.path)
     if place.find == "block":
         _block(text, place)
-    elif "{book}" not in place.anchor and not re.search(place.anchor, text, re.M):
+    elif "{book}" not in place.anchor and "{BOOK}" not in place.anchor and not re.search(place.anchor, text, re.M):
         raise Unusable(f"{place.id}: anchor {place.anchor!r} not found in {place.path}")
 
 

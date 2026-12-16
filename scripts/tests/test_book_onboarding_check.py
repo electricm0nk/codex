@@ -26,6 +26,9 @@ LINE_TEXT = {
     "equipment_catalog_book": '        "X" => "{book}",',
     "spell_catalog_book": '        "X" => "{book}",',
     "spell_resolver_list": "    {book}::spell_list::SPELL_LIST.iter()",
+    "catalog_replaced_spell_list": '    "{book}/spell_list/SPELL_LIST",',
+    "catalog_replaced_equipment_gap": '    "equipment_gap_tables/{BOOK}_GAP_ROWS",',
+    "catalog_replaced_feat_gap": '    "feat_gap_tables/{BOOK}_FEAT_GAP_ROWS",',
 }
 END_TEXT = {r"^\]\);": "]);", r"^\];": "];", r"^\}": "}", r"^    \];": "    ];"}
 KIND_FILES = {"class": ("nb_classes.lst", "CLASS:Hero\tHD:8\n1\tBONUS:VAR|X|1\n"), "race": ("nb_races.lst", "Elf\tSIZE:M\n"), "feat": ("nb_feats.lst", "Dodge\tTYPE:General\n"),
@@ -47,8 +50,8 @@ def fake_repo(root, book=None):
             _touch(os.path.join(root, p.path), f"// head\n{p.anchor}\n{body}{END_TEXT[p.end]}\n")
         elif p.find == "line":
             text = LINE_TEXT[p.id]
-            if "{book}" in text:
-                text = text.format(book=book or "otherbook")
+            if "{book}" in text or "{BOOK}" in text:
+                text = text.format(book=book or "otherbook", BOOK=(book or "otherbook").upper())
             _touch(os.path.join(root, p.path), text + "\n")
         elif p.find == "path" and book:
             path = os.path.join(root, p.path.format(book=book))
@@ -177,6 +180,12 @@ class AnchorLengthTest(unittest.TestCase):
 
 
 class RealTreeTest(unittest.TestCase):
+    def test_the_catalog_replacement_list_is_a_place_per_table_kind(self):
+        ids = {p.id: p.applies for p in C.PLACES}
+        self.assertEqual({k: v for k, v in ids.items() if k.startswith("catalog_replaced_")},
+                         {"catalog_replaced_spell_list": "spell", "catalog_replaced_equipment_gap": "equipment",
+                          "catalog_replaced_feat_gap": "feat"})
+
     def test_every_place_file_and_anchor_resolves_in_the_tree(self):
         for p in C.PLACES:
             with self.subTest(place=p.id):

@@ -168,3 +168,4 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
+- found CODEX-159 | complete | see `git log --grep CODEX-159` on tranche-48 | `artifacts/found/CODEX-159_cycle_receipt.md` (checker names the catalog REPLACED list: spell list, equipment gap, feat gap; 11 tests green)
