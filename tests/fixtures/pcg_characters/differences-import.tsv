@@ -1,5 +1,4 @@
 build	field	pcgen	codex
-bloodrager	feat.eschewmaterials	absent	held
 investigator	gear.alchemist_kit_s@backpack.weight	24	5
 pf_Paladin	gear.gauntlet@notcarried.weight	absent	0
 pf_Rogue	gear.2_amulet_armor_natural_of@equipped.weight	0	0.02
