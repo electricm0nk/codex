@@ -124,6 +124,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 
 - found CODEX-162 | complete (1 of 1 R3 row; `LEFT48 R3` 5 -> 4; count 119 -> 118) | see `git log --grep 'found CODEX-162'` on tranche-48 | `artifacts/found/CODEX-162_cycle_receipt.md` (a drone holding Upgraded Power Core gets 1 Resolve per 2 levels, min 1; drone resolve 1 vs 5 ruled under answer 1 §7.11)
 - found CODEX-161 | complete (2 of 2 R3 rows; `LEFT48 R3` 4 -> 2; count 118 -> 116) | see `git log --grep 'found CODEX-161'` on tranche-48 | `artifacts/found/CODEX-161_cycle_receipt.md` (follower key `drone>core:feat:skill_focus`: the engine lays a follower's own picks over the master's, the importer saves the drone's FEAT line under it, the picker offers it; the one desktop failure is CODEX-152's)
+- found CODEX-147 | complete (importer criterion: Sun as the cleric's second domain = `domain` pool pick, row sunsblessing closed; Channel Positive Energy and Guileful Polyglot Language Selection saved as the engine's picks; `LEFT48 R2` 6 -> 5; count 116 -> 115; 5 rows with no importer cause moved to CODEX-169 (2) and CODEX-170 (3), `todd-review`) | see `git log --grep 'found CODEX-147'` on tranche-48 | `artifacts/found/CODEX-147_cycle_receipt.md`
 
 ## DISCOVERED
 - CODEX-161 (from E7.3 attempt 6): a drone's own feat target (Skill Focus (Computers)) cannot be saved; the follower shares the master's choice keys and the importer drops the companion's FEAT line; 2 R3 rows.
@@ -167,6 +168,8 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-166 (from E7.2 attempt 6): four builds wear a named `+N breastplate`; PCGen's `!PREEQUIP:1,Breastplate` name test cancels the carried gauntlet's weight, which the CRB Gauntlet text does not; the rows need a per-build ruling, and `ruled_rows.py` rules only by mechanism and field; 4 R2 rows; `scripts/oracle_harness/pcg_import_parity/ruled_rows.py`, no owner. `Task`, on the board.
 - CODEX-167 (from found CODEX-145): `golden_tests::every_catalog_table_view_and_lookup_matches_its_golden_digest` red at `c6c6581d73`: 5 gap-table digests moved by E7.2's regeneration `b2745f217f` and not re-pinned in `src/rules_core/rules_catalog/golden_digests.txt`. `Task`, on the board.
 - CODEX-168 (from found CODEX-164): the hunter's Summon Nature's Ally I-VI `#known_spell_` lines are held by Codex (each adds 1 to spells known); PCGen's hunter export lists no spell (`grep -c SPELLMEM tests/fixtures/pcg_characters/hunter/hunter.values.txt` -> 0); reading them in the import comparison measured 5 new rows. `Task`, on the board.
+- CODEX-169 (from found CODEX-147): the sheet-rule evaluator never holds `DeityAlignment` and deity records carry no alignment: pf_Cleric Aura of Good and Channel Positive Energy, 2 R2 rows; converter + evaluator. `Task`, on the board.
+- CODEX-170 (from found CODEX-147): no engine record or no printed target: pf_Paladin race-alternate favored class bonus, pf_Rogue Kingmaker trait Brigand, pf_Rogue Guileful Polyglot's languages, 3 R2 rows. `Task`, on the board.
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
