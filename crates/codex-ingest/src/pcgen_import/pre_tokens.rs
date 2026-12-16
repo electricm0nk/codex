@@ -355,6 +355,9 @@ pub const UNMODELLED_KINDS: &[(&str, &str)] = &[
     // own bounded change, TDD'd against the evaluator's own test suite, not
     // an incidental side effect of an ingest lane discovering a new token.
     ("PRESIZEEQ", "exact-size prerequisites are not modelled"),
+    // Arrived with blood_of_the_beast's Graceful Athlete (`PRESIZEGT:M`, botb_feats.lst:17): a strict
+    // size floor, left unmodelled on the cycle that only widened the catalog, as `PRESIZEEQ` above.
+    ("PRESIZEGT", "strictly-larger-size prerequisites are not modelled"),
     // A maximum-LEVEL ceiling, the inverse shape of the already-modelled
     // `PRELEVEL` floor -- a different comparison direction this evaluator
     // does not implement.

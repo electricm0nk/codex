@@ -315,6 +315,15 @@ fn cross_book_feat_key_repeats_are_exactly_the_known_set() {
             // Reprint: occult_origins reprints Inner Sea Gods' feat for the phantom ("#Reproduced from ISG to
             // support phantom", oo_feats.lst:37-38), the same `PRE` lines as isg_abilities_feat.lst:32.
             ("Deific Obedience", RuleSetId::Isg, RuleSetId::OccultOrigins),
+            // blood_of_the_beast: Underfoot is a DIFFERENT feat under the same name (botb_feats.lst:28, the ratfolk
+            // swarming feat, vs apg_feats.lst:206, the small-size dodge feat); the other three are restated for
+            // players without the first book loaded ("#Support for ... who do not have ISWG loaded", "... don't
+            // have Pathfinder Unchained loaded", botb_feats.lst:92-96), the same `PRE` lines as iswg_feats.lst:15 and
+            // pu_feats.lst:18-19.
+            ("Underfoot", RuleSetId::Apg, RuleSetId::BloodOfTheBeast),
+            ("Demon Hunter", RuleSetId::Iswg, RuleSetId::BloodOfTheBeast),
+            ("Combat Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
+            ("Extra Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
         ]
     );
 
@@ -334,8 +343,8 @@ fn the_aggregate_catalog_spans_every_ingested_book() {
     // 23 + the three Player Companion books (AdventurersArmory2, MeleeTacticsToolbox, AdventurersArmory)
     // + TechnologyGuide + MonsterHuntersHandbook + AnimalArchive + MartialArtsHandbook
     // + AdvancedClassOrigins.
-    // + OccultOrigins, HauntedHeroesHandbook, Heog (heroes_of_golarion).
-    assert_eq!(books.len(), 34);
+    // + OccultOrigins, HauntedHeroesHandbook, Heog (heroes_of_golarion), BloodOfTheBeast.
+    assert_eq!(books.len(), 35);
 
     let entries_for = |rule_set: RuleSetId| {
         books

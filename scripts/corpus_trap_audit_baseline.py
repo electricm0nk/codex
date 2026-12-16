@@ -52,7 +52,10 @@ import sys
 #         print(collections.Counter(f['trap'] for f in json.load(sys.stdin)['findings'] \
 #               if f['severity']=='DEFECT'))"
 REGISTERED_DEFECT_BASELINE: dict[str, int] = {
-    "mod-record": 2117,
+    # + 7 (2117 -> 2124): blood_of_the_beast's society-overlay `Ancestor` race traits
+    # (`_pfs/support/pfs_botb_abilities_race_pu.lst` 15, 17-22), the same shape as the 48 overlay
+    # records held books already ship (`/_pfs/` in the finding's detail: 55 of 2124 after the move).
+    "mod-record": 2124,
     "key-differs-from-name": 650,
     "shared-name-distinct-records": 249,
     "disabled-line": 165,

@@ -2234,7 +2234,11 @@ mod term_level_refusal_gate {
         // Spirit ~ Frost (a malformed formula), three movement records reading `MOVEBASE` (Horse and Lion major
         // aspects, Monkey's Paws), and Recall Ammunition and Sword's Shadow (an unmapped `PREATT` gate).
         // 380 -> 378: Recall Ammunition and Sword's Shadow leave: Pathfinder `PREATT` converts to a base-attack floor.
-        assert_eq!(degraded.len(), 378, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 378 -> 456: blood_of_the_beast's 78 records join degraded, the words print (69 class features, 7 traits,
+        // a feat, a companion; by degradation: 56 Expanded Versatility rows reading `SKILL.<name>.MISC`, 10 malformed
+        // formulas, 7 traits gated by `PREREGION`, 2 unmapped `PRESIZEGT` gates, 4 identifiers no `DEFINE` states --
+        // `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells` (Naga bloodline), `DruidLevel`, `HP` -- and one `BONUS:LOADMULT`).
+        assert_eq!(degraded.len(), 456, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

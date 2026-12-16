@@ -273,6 +273,13 @@ mod tests {
                 // Reprint: occult_origins reprints Inner Sea Gods' feat for the phantom ("#Reproduced from ISG to
                 // support phantom", oo_feats.lst:37-38), the same `PRE` lines as isg_abilities_feat.lst:32.
                 ("Deific Obedience", RuleSetId::Isg, RuleSetId::OccultOrigins),
+                // blood_of_the_beast: Underfoot is a different feat under the same name (botb_feats.lst:28 vs
+                // apg_feats.lst:206); the other three are restated for players without the first book loaded
+                // (botb_feats.lst:92-96), the same `PRE` lines as iswg_feats.lst:15 and pu_feats.lst:18-19.
+                ("Underfoot", RuleSetId::Apg, RuleSetId::BloodOfTheBeast),
+                ("Demon Hunter", RuleSetId::Iswg, RuleSetId::BloodOfTheBeast),
+                ("Combat Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
+                ("Extra Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
             ]
         );
 

@@ -1461,16 +1461,18 @@ pub fn accumulated_facets(record: &RecordRef, closure: &Closure) -> (String, Vec
     let mut category = record.category.clone();
     let mut tags = tags_of(&record.type_facet);
     for row in &closure.rows {
+        let mut typed = false; // a second `TYPE` of one row adds, as the converted rule's tags do
         for (k, v) in &row.tokens {
             let v = v.trim();
             match k.as_str() {
                 "CATEGORY" => category = v.to_string(),
                 "TYPE" => {
+                    let added = std::mem::replace(&mut typed, true);
                     if v == ".CLEAR" {
                         tags.clear();
                     } else if let Some(rest) = v.strip_prefix(".CLEAR.") {
                         tags = tags_of(rest);
-                    } else if row.kind == ClosureRowKind::Mod {
+                    } else if row.kind == ClosureRowKind::Mod || added {
                         for t in tags_of(v) {
                             if !tags.contains(&t) {
                                 tags.push(t);
@@ -3853,6 +3855,21 @@ mod ability_type_selector_tests {
         assert_eq!(accumulated_facets(&r, &closure), ("Special Ability".to_string(), vec!["RacialTraits".to_string(), "SpecialQuality".to_string(), "Skinwalker Change Shape Default".to_string()]));
         let cleared = Closure { rows: vec![row(ClosureRowKind::Mod, vec![("TYPE", ".CLEAR.Only")])], ..Closure::default() };
         assert_eq!(accumulated_facets(&r, &cleared).1, vec!["Only".to_string()]);
+    }
+
+    /// One row stating `TYPE` twice (a corpus record whose shipped tokens carry its society-overlay
+    /// `.MOD`'s `TYPE:PFSLegal` after its own `TYPE`, blood_of_the_beast `Naga Bloodline ~ Vanishing`)
+    /// adds the second to the first, as the converted rule's tags do -- it does not replace it, or a
+    /// `TYPE=<power level>` grant finds no record.
+    #[test]
+    fn a_second_type_in_one_row_adds_to_the_first() {
+        let r = record("book:class_feature:x", "X", "", "Base");
+        let row = |kind, tokens: Vec<(&str, &str)>| ClosureRow { cite: String::new(), row: None, tokens: tokens.into_iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), kind, level_gate: None };
+        let closure = Closure {
+            rows: vec![row(ClosureRowKind::Base, vec![("CATEGORY", "Special Ability"), ("TYPE", "Naga Bloodline ~ Power LVL 01.SpellLike"), ("TYPE", "PFSLegal")])],
+            ..Closure::default()
+        };
+        assert_eq!(accumulated_facets(&r, &closure).1, vec!["Naga Bloodline ~ Power LVL 01".to_string(), "SpellLike".to_string(), "PFSLegal".to_string()]);
     }
 
     /// A selector no record of the category carries (or a real tag under the wrong category)
