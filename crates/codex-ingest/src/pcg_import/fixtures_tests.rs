@@ -747,6 +747,27 @@ fn pcg_import_fixtures_a_second_pick_of_a_full_slot_goes_under_the_next_slot_tha
     assert_eq!(sf_verdict(&file), Ok(()));
 }
 
+/// With a second AI, a mechanic's AI levels come from the file's "Mechanic AI Level Divestment"
+/// lines, each a repeatable pick whose `APPLIEDTO` lists one entry per time it was taken: the
+/// oracle's level-20 mechanic took `+1` and `+4` twice each for the drone and for the exocortex
+/// (`sf_mechanic.pcg:155-158`), so each AI is level 10 (2 x 1 + 2 x 4). The party run of the oracle
+/// prints the same drone level (`tests/fixtures/starfinder/oracle-builds/sf_mechanic_drone.oracle.txt`:
+/// `master.var.drone_companion_lvl=10`).
+#[test]
+fn pcg_import_fixtures_a_divested_mechanic_holds_each_ai_at_the_level_its_picks_give() {
+    use codex::rules_core::pilot_compute::sf_defense;
+    use codex::rules_core::sheet_rule::{EvalContext, Expr, evaluate_expr};
+    let file = oracle_fixture("sf_mechanic.pcg");
+    let package = catalog().for_game_mode("Starfinder").expect("the Starfinder catalog").starfinder_package().expect("its package");
+    let (build, _) = super::map::starfinder_build(package, &character_input_of(&file));
+    let held = sf_defense::held(package, &build).expect("held");
+    for label in ["Drone Companion LVL", "Exocortex Companion LVL"] {
+        let var = package.vars.values().find(|v| v.label == label).unwrap_or_else(|| panic!("{label}: no variable")).var.clone();
+        let level = evaluate_expr(&Expr::Var(var), &held.held, package, &held.facts, EvalContext::default()).trunc();
+        assert_eq!(level, 10, "{label}");
+    }
+}
+
 /// The oracle's level-20 mechanic chose ten mechanic tricks; the import holds every one of them,
 /// so the Starfinder engine prints each as a class feature.
 #[test]

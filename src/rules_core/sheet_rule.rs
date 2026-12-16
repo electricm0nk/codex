@@ -2782,6 +2782,19 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
         for (id, e) in additions {
             add(&mut held, &id, e);
         }
+        // A repeatable option chosen n times under the choice it is held through is held n times.
+        for (choice_id, picks) in &facts.choices {
+            let mut times: BTreeMap<&RuleId, i64> = BTreeMap::new();
+            for (option, _) in picks {
+                if held.rules.get(option).is_some_and(|h| h.via.as_ref() == Some(choice_id)) && package.rule(option).is_some_and(|rule| rule.repeatable) {
+                    *times.entry(option).or_insert(0) += 1;
+                }
+            }
+            for (option, n) in times.into_iter().filter(|(_, n)| *n > 1) {
+                let copies = held.copies.entry(option.clone()).or_insert(1);
+                *copies = (*copies).max(n);
+            }
+        }
         // 3. Effects of everything held.
         let ids: Vec<RuleId> = held.rules.keys().cloned().collect();
         for id in ids {
@@ -3944,6 +3957,46 @@ mod evaluate_tests {
         assert_eq!(value("focus"), Some(SheetLineValue::Resolved(3)), "three copies fold +1 each");
         assert_eq!(value("single"), Some(SheetLineValue::Resolved(1)), "a record that is not repeatable counts once");
         assert_eq!(value("gated"), Some(SheetLineValue::Resolved(1)), "three copies meet a gate counting three");
+    }
+
+    /// A repeatable option chosen twice under one offer (a mechanic's `+4 Increase to Drone Level`, PCGen
+    /// `MULT:YES`, `APPLIEDTO:,`) is held twice: its variable contribution folds once per copy, as a
+    /// repeatable record seeded twice does.
+    #[test]
+    fn a_repeatable_option_chosen_twice_under_one_offer_counts_twice() {
+        let mut package = SheetRulePackage::new();
+        let mut slot = rule_with_value(SheetValue::Text);
+        slot.id = "core:pool_option:slot".into();
+        slot.label = "Slot".into();
+        slot.offers = Some(Choice {
+            id: slot.id.clone(),
+            count: Expr::Const(4),
+            from: OptionSet::Rules { pool: "internal".into(), tags: vec!["Divestment".into()], requires: Applies::Always },
+        });
+        let mut step = rule_with_value(SheetValue::Number(Expr::Var("vlevel".into())));
+        step.id = "core:pool_option:step".into();
+        step.label = "Step".into();
+        step.pool = "internal".into();
+        step.tags = vec!["Divestment".into()];
+        step.repeatable = true;
+        for r in [slot, step] {
+            package.insert_rule(r);
+        }
+        package.insert_var(VarTable {
+            var: "vlevel".into(),
+            label: String::new(),
+            declared_by: vec!["core:pool_option:step".into()],
+            contributions: vec![VarContribution { rule_id: "core:pool_option:step".into(), expr: Expr::Const(4), bonus_type: None, when: Applies::Always }],
+            provenance: VarProvenance::default(),
+        });
+        package.finish();
+        let seed = HeldSeed { rule_ids: vec!["core:pool_option:slot".into()], ..Default::default() };
+        let pick = ("core:pool_option:step".to_string(), "Step".to_string());
+        let mut facts = CharacterFacts { level: 5, ..Default::default() };
+        facts.choices.insert("core:pool_option:slot".into(), vec![pick.clone(), pick]);
+        let held = held_set(&package, &seed, &facts);
+        assert_eq!(held.copies("core:pool_option:step"), 2, "{:?}", held.rules.keys().collect::<Vec<_>>());
+        assert_eq!(evaluate_expr(&Expr::Var("vlevel".into()), &held, &package, &facts, EvalContext::default()).trunc(), 8, "4 per copy");
     }
 
     /// SD-36 Epic F1c merge-readiness blocker 2 (found by the 249-build render): a rule held

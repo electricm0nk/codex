@@ -1122,9 +1122,17 @@ impl<'a> Importer<'a> {
     fn read_starfinder_pick(&mut self, line: &Line, key: &str) -> bool {
         let Some(package) = self.catalog.starfinder_package() else { return false };
         let Some(pick) = starfinder_pick(package, &[slug(key), slug(&format!("{} {key}", line.value()))], &self.choices) else { return false };
-        self.mapped(line, &format!("selectedChoices {} {}", pick.choice_set_id, pick.selection_id));
-        self.picks.push((pick.clone(), line.clone(), self.report.lines.len() - 1));
-        self.choices.push(pick);
+        // A repeatable pick (`MULT:YES`) taken n times is one line whose `APPLIEDTO` holds n entries
+        // (`APPLIEDTO:,` is two): the save lists the option once per time it was taken.
+        let times = match line.get("APPLIEDTO") {
+            Some(entries) if package.rule(&pick.selection_id).is_some_and(|rule| rule.repeatable) => entries.split(',').count(),
+            _ => 1,
+        };
+        self.mapped(line, &format!("selectedChoices {} {}{}", pick.choice_set_id, pick.selection_id, if times > 1 { format!(" x{times}") } else { String::new() }));
+        for _ in 0..times {
+            self.picks.push((pick.clone(), line.clone(), self.report.lines.len() - 1));
+            self.choices.push(pick.clone());
+        }
         true
     }
 

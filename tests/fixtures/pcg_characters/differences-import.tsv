@@ -18,13 +18,7 @@ pf_goldielocks	gear.natural_primary_wing@equipped.weight	absent	0
 pf_goldielocks	spell.heal	held	absent
 psion	feat.expandedknowledge.adapt_body	held	absent
 psion	spell.detectpsionics	held	absent
-sf_mechanic	class_feature.combattracking	held	absent
-sf_mechanic	class_feature.exocortexmods	held	absent
-sf_mechanic	class_feature.memorymodule	held	absent
-sf_mechanic	class_feature.twintracking	held	absent
-sf_mechanic	class_feature.wirelesshack	held	absent
 sf_mechanic	credits.spent	2495502	2072840
-sf_mechanic	feat.skillfocus.engineering	held	absent
 sf_mechanic_drone	acp	0	absent
 sf_mechanic_drone	attack.melee	1	absent
 sf_mechanic_drone	attack.ranged	2	absent

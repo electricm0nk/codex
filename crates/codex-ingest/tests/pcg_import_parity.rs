@@ -536,6 +536,16 @@ fn starfinder_totals(input: &CharacterInput, named: &BTreeMap<String, String>, o
             _ => None,
         };
     }
+    // A held feat's chosen skills (`Skill Focus` -> `engineering`), the feat's own offer, keyed as
+    // [`feat_fields`] keys PCGen's.
+    for (choice, options) in &build.choices {
+        let Some(rule) = package.rule(choice).filter(|rule| rule.pool == "feat" && held.held.holds(choice)) else { continue };
+        if matches!(&rule.offers, Some(offer) if offer.id == *choice && matches!(offer.from, codex::rules_core::sheet_rule::OptionSet::Skills(_))) {
+            for option in options {
+                out.insert(format!("feat.{}.{}", id_tail(choice), gear_name(option)), "held".into());
+            }
+        }
+    }
     for (name, score) in ["STR", "DEX", "CON", "INT", "WIS", "CHA"].iter().zip(build.chassis.ability_scores) {
         out.insert(format!("stat.{name}"), score.to_string());
     }
