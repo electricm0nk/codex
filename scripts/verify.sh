@@ -238,6 +238,8 @@ if (( RELEASE )); then
                 || refuse "could not create the release tree $RELEASE_TREE"
         fi
         # fd 9 (the lock) stays open across exec; the commit's own verify.sh runs the check.
+        # Its retro events go to the caller's tree: one written in the release tree dirties it and the next check refuses.
+        export RETRO_EVENTS_DIR=${RETRO_EVENTS_DIR:-$HERE/docs/retro/events}
         exec bash "$RELEASE_TREE/scripts/verify.sh" "${ARGS[@]}"
     fi
 fi
@@ -2055,6 +2057,8 @@ run_slow() {
     local status=$?
     local summary; summary=$(grep -E '^slow tier (root|desktop):' "$log" | tr '\n' ';')
     if (( status != 0 )); then
+        # Name each failed test here: through the door the log stays in the guest's /tmp.
+        grep -E '^  (FAILED|listed but did not run:) ' "$log" | while IFS= read -r line; do say "    $line"; done
         stage_fail slow "exit $status; ${summary:-no tally} — $log"
         return
     fi

@@ -104,6 +104,20 @@ class ReleaseCheck(unittest.TestCase):
         self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
         self.assertIn("another release check", r.stderr)
 
+    def test_retro_event_lands_in_the_callers_tree_and_leaves_the_release_tree_clean(self):
+        # retro.py and its schema are part of the commit, as in the real repo
+        (self.repo / "docs/retro").mkdir(parents=True)
+        shutil.copy(ROOT / "scripts/retro.py", self.repo / "scripts/retro.py")
+        shutil.copy(ROOT / "docs/retro/schema.json", self.repo / "docs/retro/schema.json")
+        self.commit("with retro")
+        r = run(self.repo / "scripts/verify.sh", "--release", RETRO_DISABLE="", RETRO_ACTOR="release-selftest",
+                **self.env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(git(self.tree, "status", "--porcelain"), "")
+        shards = list((self.repo / "docs/retro/events").glob("*.jsonl"))
+        self.assertEqual(len(shards), 1, shards)
+        self.assertIn('"verification"', shards[0].read_text())
+
 
 if __name__ == "__main__":
     unittest.main()

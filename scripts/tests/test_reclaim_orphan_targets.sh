@@ -58,7 +58,8 @@ run_reclaim() {
   local ws="$1" tmp="$2"; shift 2
   RETRO_DISABLE=1 bash "$RECLAIM" --only cargo-target \
     --scratchpad-root /nonexistent-scratch --cache-root /nonexistent-cache \
-    --workspace-root "$ws" --orphan-tmp-root "$tmp" "$@" 2>&1
+    --workspace-root "$ws" --orphan-tmp-root "$tmp" \
+    --cargo-target-root "${CT_ROOT:-/nonexistent-cargo-target}" "$@" 2>&1
 }
 
 fresh_roots() {
@@ -174,6 +175,25 @@ out=$(run_reclaim "$WS" "$TMPROOT")
 if echo "$out" | grep -q "considered 2 codex-target-\* candidate(s)"; then pass "considered-count reports all name-matched candidates"; else fail "considered-count reports all name-matched candidates"; fi
 if echo "$out" | grep -q "not a cargo target dir"; then pass "non-cargo candidate gets an explicit disposition line"; else fail "non-cargo candidate gets an explicit disposition line"; fi
 rm -rf "$WS" "$TMPROOT"
+
+# --- 12. ~/cargo-target: the build folder of a merged (removed) tree is ----
+# listed; the folder of a tree that still exists and the permanent release
+# folder are not.
+fresh_roots
+CT_ROOT=$(mktemp -d)
+gone=$(make_target "$CT_ROOT" stc-merged-card 24)
+echo "$WS/removed-worktree" > "$gone/.source-tree"
+live=$(make_target "$CT_ROOT" stc-live-card 24)
+echo "$WS" > "$live/.source-tree"
+old=$(date -d '-24 hours' +%Y%m%d%H%M); find "$gone" "$live" -exec touch -t "$old" {} +   # the records above must not make them young
+rel=$(make_target "$CT_ROOT" release-check 24)
+out=$(run_reclaim "$WS" "$TMPROOT")
+if echo "$out" | grep -q "WOULD REMOVE  $gone"; then pass "cargo-target root: merged tree's build folder listed"; else fail "cargo-target root: merged tree's build folder listed"; fi
+if ! echo "$out" | grep -q "WOULD REMOVE  $live"; then pass "cargo-target root: a live tree's build folder kept"; else fail "cargo-target root: a live tree's build folder kept"; fi
+if ! echo "$out" | grep -q "WOULD REMOVE  $rel"; then pass "cargo-target root: release-check folder never listed"; else fail "cargo-target root: release-check folder never listed"; fi
+out=$(run_reclaim "$WS" "$TMPROOT" --apply)
+if [ ! -d "$gone" ] && [ -d "$live" ] && [ -d "$rel" ]; then pass "cargo-target root: --apply removes only the merged tree's folder"; else fail "cargo-target root: --apply removes only the merged tree's folder"; fi
+rm -rf "$WS" "$TMPROOT" "$CT_ROOT"; unset CT_ROOT
 
 echo "---------------------------------------------------------------"
 echo "passed: $PASSED  failed: $FAILED"
