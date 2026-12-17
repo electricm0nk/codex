@@ -494,7 +494,9 @@ mod tests {
             // + 1 with martial_arts_handbook (Brawling Blademaster ~ Nimble, a situational AC bonus:
             // `data/sheet_rules/martial_arts_handbook/class_feature/brawling_blademaster_nimble.json`).
             // + 8 with blood_of_the_beast (this test's own count).
-            ("Ac", 164 + 2 + 8),
+            // + 1 with the race alternate favored class bonuses (`advanced_race_guide/race_trait/
+            // favored_class_bonus_mutagen_natural_armor.json` #bonus0).
+            ("Ac", 164 + 2 + 8 + 1),
             // 9 more aspect entries, all on `print: false` rules (the racial-traits rows of creature
             // races now convert, without a printed line).
             // + 1 with adventurers_armory (its Heirloom Weapon trait).
@@ -504,13 +506,18 @@ mod tests {
             // SaveBonus each, on `print: false` rules: `data/sheet_rules/advanced_class_origins/class_feature/
             // scarab_stalker_animal_focus_{ibis,scorpion,uraeus}.json`).
             // + 7 with blood_of_the_beast (this test's own count).
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7),
+            // + 4 with the race alternate favored class bonuses, a SaveBonus each: advanced_race_guide
+            // `favored_class_bonus_monk_samsaran`, ultimate_psionics `forgeborn_paladin_fc_option`,
+            // `xeph_cryptic_fc_option`, `xeph_rogue_fc_option` (race_trait).
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
             // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.
             // + 21 with advanced_class_origins: the Ulfen Beast Wrestler's 21 `beast_training_*` rules, one
             // combat maneuver entry each (`data/sheet_rules/advanced_class_origins/class_feature/beast_training_*.json`).
-            ("combat maneuver entries", 22 + 10 + 21),
+            // + 1 with the race alternate favored class bonuses (`horror_adventures/race_trait/
+            // fcb_gnome_kineticist_ha.json`, combat maneuver checks in a substance infusion).
+            ("combat maneuver entries", 22 + 10 + 21 + 1),
             // SD-40 E2.28: the entries only `render_held_unprinted` reaches (the five ACG Vermin
             // Focus CombatBonus records; eight SaveBonus records), E2.19's receipt "Figures".
             ("combat maneuver entries on print: false rules", 5),
