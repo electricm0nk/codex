@@ -20,7 +20,7 @@ use codex::rules_core::source_content::SourcePackageContent;
 use super::catalog::Catalog;
 use super::map::{CUSTOM_PROPERTIES, KeyRule, MAPPING, SF_SOURCE_PACKAGE_ID, character_input_of, convert, starfinder_verdict};
 use super::parse::parse;
-use super::wire::{ImportFile, Outcome};
+use super::wire::{CustomRecord, ImportFile, Outcome};
 
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -624,15 +624,20 @@ fn pcg_import_fixtures_the_unchained_builds_compute_as_their_unchained_class() {
 
 /// A trait line is a selected trait when the engine holds the trait (D-39): `pf_Paladin`'s campaign
 /// trait gives +2 initiative, and Rich Parents is a trait the Traits sub-tab offers (a converted
-/// `trait` record). A trait with no record (`pf_Rogue`'s Brigand) stays a custom feat, as before.
+/// `trait` record). `pf_Rogue`'s campaign trait Brigand is held by the engine's trait table (its
+/// four situational skill bonuses), so it is a selected trait too, not a custom feat.
 #[test]
 fn pcg_import_fixtures_a_trait_the_engine_holds_is_a_selected_trait() {
     let file = oracle_fixture("pf_Paladin.pcg");
     assert_eq!(file.character_input.chosen.selected_traits, ["trait:trait_rich_parents", "trait:trait_chance_savior"]);
     assert!(!file.custom.feats.iter().any(|record| record.name == "Chance Savior" || record.name == "Rich Parents ~ Trait"), "{:?}", file.custom.feats);
     let rogue = oracle_fixture("pf_Rogue.pcg");
-    assert_eq!(rogue.character_input.chosen.selected_traits, ["trait:trait_natural_born_leader"]);
-    assert!(rogue.custom.feats.iter().any(|record| record.name == "Brigand"), "a trait with no record stays a custom feat: {:?}", rogue.custom.feats);
+    let mut rogue_traits = rogue.character_input.chosen.selected_traits.clone();
+    rogue_traits.sort();
+    assert_eq!(rogue_traits, ["trait:trait_brigand", "trait:trait_natural_born_leader"]);
+    // The file's `KIT:Brigand` line (the trait's starting kit) stays its own custom record.
+    let ability_line = |record: &&CustomRecord| record.stats.iter().any(|stat| stat.label == "PCGen key" && stat.value == "ABILITY");
+    assert!(!rogue.custom.feats.iter().filter(ability_line).any(|record| record.name == "Brigand"), "{:?}", rogue.custom.feats);
     let input = character_input(&file);
     let initiative = |input: &CharacterInput| {
         build_pilot_headless_receipt(input).computation.explanations.into_iter().find(|row| row.id == "initiative.total").map(|row| row.value)
@@ -888,7 +893,7 @@ fn pcg_import_fixtures_a_power_attack_temporary_bonus_turns_the_toggle_on() {
 /// (`Guileful Polyglot Language Selection`, the record `guileful_polyglot_language_selection`, whose
 /// label is `Guileful Polyglot`) or one of the values the pick asks for (`Channel Positive Energy ~
 /// Cleric` is the cleric's `Channel Energy` pick with the value `Channel Positive Energy`).
-/// **Does not cover:** the languages Guileful Polyglot's line names (the pick takes no target).
+/// The languages Guileful Polyglot's line names are [`pcg_import_fixtures_a_picks_applied_to_entries_are_its_parameter_picks`]'s.
 #[test]
 fn pcg_import_fixtures_a_pick_named_by_its_record_or_by_its_value_is_the_engines_record() {
     for (sample, pool, record, target, line_key) in [
@@ -902,4 +907,21 @@ fn pcg_import_fixtures_a_pick_named_by_its_record_or_by_its_value_is_the_engines
         assert!(!file.custom.feats.iter().any(|feat| feat.name == line_key), "{sample}: {:?}", file.custom.feats);
         engine_verdict(&character_input(&file)).unwrap_or_else(|unmet| panic!("{sample}: {unmet:?}"));
     }
+}
+
+/// A pool pick whose record asks for a value (`CHOOSE:LANG`) and whose line names n entries
+/// (`APPLIEDTO:Aklo,Hallit,Giant,Varisian`) is n copies of the pick, each with its own parameter pick
+/// naming one entry, so the record is held n times and the sheet line names what was chosen.
+/// **Does not cover:** a line whose entries the engine refuses (the base pick alone is kept then).
+#[test]
+fn pcg_import_fixtures_a_picks_applied_to_entries_are_its_parameter_picks() {
+    let record = "advanced_players_guide:class_feature:guileful_polyglot_language_selection";
+    let file = oracle_fixture("pf_Rogue.pcg");
+    let picks = &file.character_input.chosen.ability_selections;
+    let copies = picks.iter().filter(|pick| pick.record_key == record && pick.pool == "guileful_polyglot_additional_language").count();
+    let mut targets: Vec<&str> =
+        picks.iter().filter(|pick| pick.record_key == record && pick.pool == "guileful_polyglot_language_selection_choice").filter_map(|pick| pick.target.as_deref()).collect();
+    targets.sort_unstable();
+    assert_eq!((copies, targets), (4, vec!["Aklo", "Giant", "Hallit", "Varisian"]), "{picks:?}");
+    engine_verdict(&character_input(&file)).unwrap_or_else(|unmet| panic!("pf_Rogue: {unmet:?}"));
 }

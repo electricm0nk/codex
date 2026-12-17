@@ -15,7 +15,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
 use codex::rules_core::body_slots::{BodySlot, Enhanceable};
-use codex::rules_core::ability_budget::{AbilityOption, SubTab, ability_options};
+use codex::rules_core::ability_budget::{AbilityOption, SubTab, ability_options, parameter_choice, parameter_pool};
 use codex::rules_core::class_seeds::canonical_seeds_for;
 use codex::rules_core::corpus_loader::{BookCorpusRoot, load_equipment_corpus};
 use codex::rules_core::equipment_effects::stand_in_record;
@@ -531,8 +531,8 @@ struct Importer<'a> {
     traits: Vec<String>,
     /// Pathfinder `CATEGORY:Special Ability` lines kept as custom feats until
     /// [`Self::take_the_pool_picks`] finds the class feature pick each is: its key, its report line
-    /// and its custom feat's index.
-    pool_lines: Vec<(String, usize, usize)>,
+    /// its custom feat's index and its `APPLIEDTO` entries.
+    pool_lines: Vec<(String, usize, usize, Vec<String>)>,
     /// The Abilities tab picks the file holds (a rogue talent, a mercy).
     selections: Vec<AbilitySelectionWire>,
     /// The rows the file does not hold, added for the engine, and the default spells still to add.
@@ -836,7 +836,7 @@ impl<'a> Importer<'a> {
             }
             // Only a line some class feature record is named for can be behind an opener.
             let named: BTreeSet<Vec<String>> = package.rules.values().filter(|rule| rule.print && split_rule_id(&rule.id).1 == "class_feature").map(|rule| name_words(&rule.label)).collect();
-            let behind_one = self.pool_lines.iter().enumerate().any(|(at, (key, _, _))| {
+            let behind_one = self.pool_lines.iter().enumerate().any(|(at, (key, _, _, _))| {
                 !taken.iter().any(|(line, _)| *line == Some(at)) && (named.contains(&name_words(key)) || named.contains(&name_words(key.split(" ~ ").next().unwrap_or(key))))
             });
             if !behind_one {
@@ -893,7 +893,7 @@ impl<'a> Importer<'a> {
         // Each kept pick's line is mapped; its custom feat and Notes line go, and the custom feats are numbered again.
         let mut gone: Vec<usize> = Vec::new();
         for (at, pick) in &kept {
-            let (_, report_line, feat) = self.pool_lines[*at];
+            let (_, report_line, feat, _) = self.pool_lines[*at];
             self.report.lines[report_line].outcome = Outcome::Mapped;
             self.report.lines[report_line].to = format!("abilitySelections {} {}", pick.pool, pick.record_key);
             self.notes.retain(|(kind, line, _)| !(*kind == NoteKind::CustomFeat && *line == report_line));
@@ -905,6 +905,25 @@ impl<'a> Importer<'a> {
         }
         for (index, record) in self.custom.feats.iter_mut().enumerate() {
             record.id = format!("pcg-feat-{}", index + 1);
+        }
+        // A kept pick whose record asks for a value (`CHOOSE:LANG`) is one copy per `APPLIEDTO` entry of its
+        // line, each copy with its parameter pick naming the entry; the engine must take them all, else none.
+        for (at, pick) in &kept {
+            let entries = self.pool_lines[*at].3.clone();
+            let Some(rule) = package.rule(&pick.record_key).filter(|rule| parameter_choice(package, rule).is_some()) else { continue };
+            if entries.is_empty() || (entries.len() > 1 && !rule.repeatable) {
+                continue;
+            }
+            let (before, without) = (self.selections.len(), reasons(self));
+            for (n, entry) in entries.iter().enumerate() {
+                if n > 0 {
+                    self.selections.push(pick.clone());
+                }
+                self.selections.push(AbilitySelectionWire { pool: parameter_pool(rule), target: Some(entry.clone()), ..pick.clone() });
+            }
+            if !reasons(self).is_subset(&without) {
+                self.selections.truncate(before);
+            }
         }
         self.pool_lines.clear();
     }
@@ -921,7 +940,7 @@ impl<'a> Importer<'a> {
     /// asks for (`Channel Positive Energy ~ Cleric`), with that offer and the value as its target.
     fn match_pool_lines<'o>(&self, options: &'o [AbilityOption], taken: &[(Option<usize>, AbilitySelectionWire)]) -> Vec<(usize, &'o AbilityOption, Option<String>)> {
         let mut out: Vec<(usize, &AbilityOption, Option<String>)> = Vec::new();
-        for (at, (key, _, _)) in self.pool_lines.iter().enumerate() {
+        for (at, (key, _, _, _)) in self.pool_lines.iter().enumerate() {
             if taken.iter().any(|(line, _)| *line == Some(at)) {
                 continue;
             }
@@ -1161,7 +1180,7 @@ impl<'a> Importer<'a> {
         let (report_line, feat) = (self.report.lines.len(), self.custom.feats.len());
         self.custom_named_feat(line, &name, &description);
         if category == "Special Ability" && self.catalog.starfinder_package().is_none() && self.custom.feats.len() > feat {
-            self.pool_lines.push((name, report_line, feat));
+            self.pool_lines.push((name, report_line, feat, applied_to(line)));
         }
     }
 

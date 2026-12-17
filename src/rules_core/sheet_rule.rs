@@ -2517,6 +2517,20 @@ impl<'a> Evaluator<'a> {
         self.line_gated(rule, &rule.applies)
     }
 
+    /// A record whose own offer is a list of languages (`CHOOSE:LANG`) names the languages its picks
+    /// chose after its label, sorted: `Guileful Polyglot (Aklo, Hallit)`. Any other record is its label.
+    fn label_with_languages(&self, rule: &SheetRule) -> String {
+        let label = display_label(rule);
+        let asks_languages = matches!(&rule.offers, Some(Choice { id, from: OptionSet::Languages(_), .. }) if *id == rule.id);
+        let mut languages: Vec<&str> = match self.facts.choices.get(&rule.id) {
+            Some(picks) if asks_languages => picks.iter().map(|(_, name)| name.as_str()).collect(),
+            _ => return label,
+        };
+        languages.sort_unstable();
+        languages.dedup();
+        format!("{label} ({})", languages.join(", "))
+    }
+
     /// [`Evaluator::line`] with the condition read from `gate` rather than `rule.applies` --
     /// `render_sheet` passes a sibling's own line gate ([`line_gate`]).
     fn line_gated(&self, rule: &SheetRule, gate: &Applies) -> SheetLine {
@@ -2554,7 +2568,7 @@ impl<'a> Evaluator<'a> {
         SheetLine {
             id: rule.id.clone(),
             kind: kind.to_string(),
-            label: display_label(rule),
+            label: self.label_with_languages(rule),
             value,
             printed,
             also,
@@ -4012,6 +4026,24 @@ mod evaluate_tests {
         assert_eq!(held_of("sarenrae", "NG", "Channel Positive Energy"), [true, false], "a good cleric of Sarenrae channels positive energy");
         assert_eq!(held_of("asmodeus", "LE", "Channel Positive Energy"), [false, false], "an evil cleric cannot channel positive energy");
         assert_eq!(held_of("asmodeus", "LE", "Channel Negative Energy"), [false, true], "the other member is named by its own words");
+    }
+
+    /// A held record whose own offer is a list of languages (Guileful Polyglot, `CHOOSE:LANG`) prints the
+    /// languages its picks name after its label, sorted, as the sheet names the choice; with no pick, the label alone.
+    #[test]
+    fn a_language_choice_line_prints_the_languages_picked() {
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("real data/sheet_rules loads");
+        let record = "advanced_players_guide:class_feature:guileful_polyglot_language_selection";
+        let seed = HeldSeed { classes: vec![("rogue".into(), 6)], rule_ids: vec![record.into(), record.into()], ..HeldSeed::default() };
+        let label_of = |picks: &[&str]| {
+            let mut facts = CharacterFacts { level: 6, class_levels: vec![("rogue".into(), 6)], ..CharacterFacts::default() };
+            for language in picks {
+                facts.record_pick(record, language);
+            }
+            render_sheet(package, &seed, &facts).into_iter().find(|line| line.id == record).map(|line| line.label)
+        };
+        assert_eq!(label_of(&["Hallit", "Aklo"]).as_deref(), Some("Guileful Polyglot (Aklo, Hallit)"));
+        assert_eq!(label_of(&[]).as_deref(), Some("Guileful Polyglot"));
     }
 
     /// The character's alignment is a row of the record (`character.alignment`, its two-letter
