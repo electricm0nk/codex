@@ -141,6 +141,13 @@ class ProducerTest(unittest.TestCase):
             rows = [line.rstrip("\n").split("\t") for line in fh][1:]
         self.assertEqual(rows, [["skill", "1", "1", "1", "0", "0", "0"]])
 
+    def test_asked_books_are_added_to_the_books_already_in_the_file_unless_replace(self):
+        out = os.path.join(self._tmp.name, "added.json")
+        self.assertEqual(BIP.books_to_write(out, ["a"], False), ["a"])  # no file yet
+        _touch(out, json.dumps({"books": [{"id": "b"}, {"id": "a"}]}))
+        self.assertEqual(BIP.books_to_write(out, ["c", "a"], False), ["b", "a", "c"])
+        self.assertEqual(BIP.books_to_write(out, ["c"], True), ["c"])
+
     def test_a_book_with_frozen_units_or_not_in_the_table_is_refused(self):
         with self.assertRaisesRegex(BIP.Refused, "frozen"):
             self.produce(["held"])

@@ -54,7 +54,7 @@ A book card is `complete` only when all nine hold for **its** book. `<id>` is th
 Commands run from the repo root, inside the card's worktree, through the test door `scripts/run_tests.sh` where it runs tests.
 
 - **B1. Table and inventory.** `<id>` is a row in `BOOK_DIRS` (`crates/codex-ingest/src/pcgen_import/system_books.rs`), in sorted
-  order. `python3 scripts/book_inventory_producer.py --out docs/work-inventory.pathfinder-1e-added.json --book <id>` ran, and
+  order. `python3 scripts/book_inventory_producer.py --out docs/work-inventory.pathfinder-1e-added.json --book <id>` ran (it adds `<id>` to the books already in the file), and
   the same command with `--check` exits 0.
 - **B2. Registrations.** `python3 scripts/book_onboarding_check.py <id>` exits 0. The checker's list is a **floor**: a red build
   after it passes names one more registration. Fix it in this card, and raise a card (tag `STC-49-intake`) to teach the checker.

@@ -5,7 +5,8 @@ The frozen inventory holds the books it was made with and is never edited. A boo
 gets its units here, in `docs/work-inventory.pathfinder-1e-added.json`, which the sheet-rule converter
 reads after the frozen file (`read_inventory`, `crates/codex-ingest/src/pcgen_import/sheet_rule/mod.rs`).
 
-Which books are "added" is the explicit list of `--book` arguments, kept in the output's `books`; it is
+Which books are "added" is the output's `books`: the books already in the file plus the `--book` arguments
+(`--replace`: only the `--book` arguments); it is
 never "the table minus the frozen file". A `--book` must be a row of the one book table
 (`BOOK_DIRS` in `crates/codex-ingest/src/pcgen_import/system_books.rs`), must have no unit in the
 frozen file, and is never the shared library.
@@ -27,7 +28,7 @@ A `.lst` file the census classifier cannot name, or one that is not UTF-8, refus
 (`UNCLASSIFIED_FILES`); the retired producer skipped such a file without a word.
 
 Usage:
-  book_inventory_producer.py --out FILE [--book ID ...]      write the file
+  book_inventory_producer.py --out FILE [--book ID ...] [--replace]   add the books to the file
   book_inventory_producer.py --check --out FILE               make it again for its books; exit 1 on a difference
   book_inventory_producer.py --agreement TSV                  per-kind agreement with the frozen books
 Exit: 0 ok; 1 refused (off pin, unknown file family, unproven kind, frozen book, difference); 2 usage/IO.
@@ -659,11 +660,21 @@ def agreement(repo: str, corpus: str, book_dirs: dict[str, str], tsv: str) -> in
     return 0
 
 
+def books_to_write(out: str, asked: list[str], replace: bool) -> list[str]:
+    """The books the written file holds: those already in it plus the asked ones (only the asked, with --replace)."""
+    have = []
+    if not replace and os.path.exists(out):
+        with open(out, encoding="utf-8") as fh:
+            have = [b["id"] for b in json.load(fh)["books"]]
+    return list(dict.fromkeys(have + asked))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out")
     ap.add_argument("--book", action="append", default=[])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--replace", action="store_true", help="the file holds only the --book arguments")
     ap.add_argument("--agreement")
     ap.add_argument("--repo", default=REPO)
     a = ap.parse_args(argv)
@@ -687,7 +698,7 @@ def main(argv=None) -> int:
                 return 1
             print(f"OK {a.out} books={len(books)}")
             return 0
-        inv = produce(a.repo, corpus, sha, a.book, book_dirs)
+        inv = produce(a.repo, corpus, sha, books_to_write(out, a.book, a.replace), book_dirs)
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(render(inv))
         print(f"wrote {a.out} books={inv['totals']['books']} units={inv['totals']['units']}")
