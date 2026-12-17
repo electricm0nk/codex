@@ -68,6 +68,38 @@ fn keep_deity_row_equal_to_the_bio(root: &Path, input: &mut CharacterInput) {
     }
 }
 
+/// The bio's alignment as the rules' gates name it (`Neutral Good` -> `NG`), written as the
+/// input's one alignment row on every load, as the deity row is. Words that name none of the nine
+/// alignments state none.
+fn keep_alignment_row_equal_to_the_bio(root: &Path, input: &mut CharacterInput) {
+    use crate::rules_core::pilot_compute::CHARACTER_ALIGNMENT_CHOICE_ID;
+    input.chosen.selected_choices.retain(|choice| choice.choice_set_id != CHARACTER_ALIGNMENT_CHOICE_ID);
+    let code = fs::read_to_string(root.join("bio.json"))
+        .ok()
+        .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
+        .and_then(|bio| {
+            let words = bio.get("alignment")?.as_str()?.trim().to_ascii_lowercase();
+            Some(match words.as_str() {
+                "lawful good" => "LG",
+                "neutral good" => "NG",
+                "chaotic good" => "CG",
+                "lawful neutral" => "LN",
+                "true neutral" | "neutral" => "TN",
+                "chaotic neutral" => "CN",
+                "lawful evil" => "LE",
+                "neutral evil" => "NE",
+                "chaotic evil" => "CE",
+                _ => return None,
+            })
+        });
+    if let Some(code) = code {
+        input.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: CHARACTER_ALIGNMENT_CHOICE_ID.to_owned(),
+            selection_id: format!("alignment:{code}"),
+        });
+    }
+}
+
 pub struct SavedCharacterStore;
 
 impl SavedCharacterStore {
@@ -171,6 +203,7 @@ impl SavedCharacterStore {
         let mut character_input = parse_character_input(&character_input_text)?;
         if metadata.game_system == PATHFINDER_GAME_SYSTEM {
             keep_deity_row_equal_to_the_bio(root, &mut character_input);
+            keep_alignment_row_equal_to_the_bio(root, &mut character_input);
             // An old save's family ranks (`skill:perform`) read on one specialty, on every load path.
             crate::rules_core::skill_allocation::family_ranks_to_one_specialty(&mut character_input);
         }
@@ -1076,6 +1109,27 @@ mod tests {
 
         assert!(reloaded.character_input.chosen.selected_traits.is_empty());
 
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn the_alignment_row_follows_the_bio_on_every_load() {
+        use crate::rules_core::pilot_compute::CHARACTER_ALIGNMENT_CHOICE_ID;
+        let row = |root: &Path| -> Vec<String> {
+            let input = SavedCharacterStore::load(root).unwrap().character_input;
+            input.chosen.selected_choices.iter().filter(|c| c.choice_set_id == CHARACTER_ALIGNMENT_CHOICE_ID).map(|c| c.selection_id.clone()).collect()
+        };
+        let root = tempdir("alignment-row");
+        SavedCharacterStore::save(&envelope_with(Vec::new()), &root).unwrap();
+        assert!(row(&root).is_empty(), "no bio");
+        for (written, code) in [("Neutral Good", "NG"), ("True Neutral", "TN"), ("Neutral", "TN"), ("chaotic evil", "CE")] {
+            fs::write(root.join("bio.json"), format!("{{\"alignment\":\"{written}\"}}")).unwrap();
+            assert_eq!(row(&root), [format!("alignment:{code}")], "{written}");
+        }
+        SavedCharacterStore::save(&SavedCharacterStore::load(&root).unwrap(), &root).unwrap();
+        assert_eq!(row(&root).len(), 1, "saved with the row and loaded again, there is still one");
+        fs::write(root.join("bio.json"), r#"{"alignment":"Unaligned"}"#).unwrap();
+        assert!(row(&root).is_empty(), "words that name no alignment state none");
         fs::remove_dir_all(&root).ok();
     }
 

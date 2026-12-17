@@ -3688,6 +3688,10 @@ pub const RACE_ALTERNATE_TRAIT_CHOICE_ID: &str = "choice:race_alternate_trait";
 /// player types; `SavedCharacterStore::load` keeps this row equal to it.
 pub const CHARACTER_DEITY_CHOICE_ID: &str = "character.deity";
 
+/// The row carrying the character's written-down alignment as its two-letter code (`alignment:NG`),
+/// for the rules' alignment gates. `SavedCharacterStore::load` keeps it equal to the bio.
+pub const CHARACTER_ALIGNMENT_CHOICE_ID: &str = "character.alignment";
+
 /// The choice-set id under which a real character-creation-time companion/
 /// mount species pick is persisted on `ChosenCharacterState::selected_
 /// choices` — SD-32 T12 `epic-10-reference-library-residual-reach` row 20

@@ -635,6 +635,9 @@ pub enum Fact {
 /// `Effect::FactDeclare` name on a deity's record: one weapon it favors.
 pub const DEITY_FAVORED_WEAPON_FACT: &str = "DeityFavoredWeapon";
 
+/// `Effect::FactDeclare` name on a deity's record: its alignment's two-letter code (`NG`).
+pub const DEITY_ALIGNMENT_FACT: &str = "DeityAlignment";
+
 /// `Effect::FactDeclare` name on a rule that grants a feat with a target (`ABILITY:FEAT|AUTOMATIC|
 /// Improved Critical(Longbow)`): `<granted rule id>|<target as the source writes it>`. The grant
 /// edge itself names only the feat; this is where the target lives (the row-id
@@ -1547,6 +1550,16 @@ pub struct CharacterFacts {
 /// catalog picker's `"Weapon Focus (Longbow)"`), and a selected choice whose selection id is
 /// `feat:<base>:<kind>:<option>` (`feat:weapon_focus:weapon:longsword`). A feat recorded without
 /// one contributes nothing.
+/// The alignment the record's `character.alignment` row states (`alignment:NG` -> `NG`).
+fn recorded_alignment(chosen: &crate::rules_core::character_input::ChosenCharacterState) -> Option<String> {
+    chosen
+        .selected_choices
+        .iter()
+        .find(|c| c.choice_set_id == crate::rules_core::pilot_compute::CHARACTER_ALIGNMENT_CHOICE_ID)
+        .and_then(|c| c.selection_id.strip_prefix("alignment:"))
+        .map(str::to_owned)
+}
+
 pub fn feat_sub_choices(chosen: &crate::rules_core::character_input::ChosenCharacterState) -> Vec<(String, String)> {
     let mut out: Vec<(String, String)> = Vec::new();
     for feat in &chosen.selected_feats {
@@ -1626,9 +1639,10 @@ impl CharacterFacts {
     /// The facts `compute_pilot_base_chassis`'s input and output already carry. Size comes from
     /// the CRB race table for the seven CRB races (`race_tables::race_size`) and is Medium
     /// otherwise; walk speed is read from the chassis' own `race.<slug>.trait_bundle.speed`
-    /// record when it emitted one. Alignment, deity, gender, age category, languages, class
-    /// skills and proficiencies are facts the character record does not yet carry: a gate over
-    /// them evaluates Exclude (`technical-design.md` §2), never a guessed value.
+    /// record when it emitted one. Alignment is the record's `character.alignment` row when it
+    /// has one. Deity (as `deity`), gender, age category, languages, class skills and
+    /// proficiencies are facts the character record does not yet carry: a gate over them
+    /// evaluates Exclude (`technical-design.md` §2), never a guessed value.
     pub fn from_character(
         input: &crate::rules_core::character_input::CharacterInput,
         computation: &crate::rules_core::pilot_compute::PilotBaseChassisComputation,
@@ -1707,6 +1721,7 @@ impl CharacterFacts {
             choices: picks.choices,
             pick_namespaces: picks.pick_namespaces,
             race,
+            alignment: recorded_alignment(chosen),
             feat_sub_choices: feat_sub_choices(chosen),
             ..CharacterFacts::default()
         }
@@ -1740,6 +1755,7 @@ impl CharacterFacts {
             choices: picks.choices,
             pick_namespaces: picks.pick_namespaces,
             race: Some(id_slug(&chosen.race_id)),
+            alignment: recorded_alignment(chosen),
             feat_sub_choices: feat_sub_choices(chosen),
             ..CharacterFacts::default()
         }
@@ -1998,8 +2014,8 @@ impl<'a> Evaluator<'a> {
     /// A `Holds` leaf this character's facts cannot decide: the fact it reads is one
     /// `CharacterFacts::from_character` documents the character record as not carrying and
     /// the facts in hand leave empty (alignment, deity, gender, age category, languages, class
-    /// skills), or one this evaluator never decides at all (a deity's pantheon, domains or
-    /// alignment, alignment-matches-deity). One rule
+    /// skills; a deity's alignment when no deity the rules hold is recorded), or one this
+    /// evaluator never decides at all (a deity's pantheon or domains, alignment-matches-deity). One rule
     /// over the fact, never over the record naming it; once a caller fills the fact the leaf
     /// is decided again.
     fn undecided_leaf(&self, what: &Holdable) -> bool {
@@ -2013,10 +2029,8 @@ impl<'a> Evaluator<'a> {
                     || !["race", "monster"].iter().any(|kind| self.package.rules_of_kind(kind).any(|r| r.id == *id || split_rule_id(&r.id).2 == id.as_str()))
             }
             Holdable::Deity(_) => f.deity.is_none(),
-            Holdable::AlignmentMatchesDeity
-            | Holdable::DeityInPantheon(_)
-            | Holdable::DeityGrantsDomain(_)
-            | Holdable::DeityAlignment(_) => true,
+            Holdable::DeityAlignment(_) => self.deity_alignment().is_none(),
+            Holdable::AlignmentMatchesDeity | Holdable::DeityInPantheon(_) | Holdable::DeityGrantsDomain(_) => true,
             Holdable::ClassSkill(_) => f.class_skills.is_empty(),
             Holdable::Language(_) => f.languages.is_empty(),
             Holdable::Gender(_) => f.gender.is_none(),
@@ -2227,6 +2241,17 @@ impl<'a> Evaluator<'a> {
         }
     }
 
+    /// The alignment the recorded deity's record declares (`CHARACTER_DEITY_CHOICE_ID`, the
+    /// deity's `DeityAlignment` fact), or none when no deity the rules hold is recorded.
+    fn deity_alignment(&self) -> Option<&'a str> {
+        let (deity, _) = self.facts.choices.get(crate::rules_core::pilot_compute::CHARACTER_DEITY_CHOICE_ID)?.first()?;
+        let rule = self.package.rule(self.package.find("deity", deity)?)?;
+        rule.grants.iter().find_map(|effect| match effect {
+            Effect::FactDeclare { name, value } if name == DEITY_ALIGNMENT_FACT => Some(value.as_str()),
+            _ => None,
+        })
+    }
+
     fn holds(&self, what: &Holdable, count: u8) -> bool {
         let count = i64::from(count.max(1));
         match what {
@@ -2240,7 +2265,8 @@ impl<'a> Evaluator<'a> {
             Holdable::AlignmentMatchesDeity => false,
             Holdable::Deity(DeityRef::Any) => self.facts.deity.is_some(),
             Holdable::Deity(DeityRef::Named(id)) => self.facts.deity.as_ref() == Some(id),
-            Holdable::DeityInPantheon(_) | Holdable::DeityGrantsDomain(_) | Holdable::DeityAlignment(_) => false,
+            Holdable::DeityAlignment(list) => self.deity_alignment().is_some_and(|a| list.iter().any(|l| l == a)),
+            Holdable::DeityInPantheon(_) | Holdable::DeityGrantsDomain(_) => false,
             Holdable::ClassSkill(s) => self.facts.class_skills.contains(s),
             Holdable::Proficiency(p) => match p {
                 ProfRef::Weapon(w) => self.facts.proficiencies.contains(w),
@@ -3901,6 +3927,85 @@ mod evaluate_tests {
         assert_eq!(line("core_rulebook:skill:climb#bonus0").map(|l| l.condition.clone()), Some(None));
         assert!(line("core_rulebook:class:paladin#bonus0").is_none(), "CG is decided: not LG");
         assert_eq!(line("core_rulebook:class:paladin#bonus1").map(|l| l.condition.clone()), Some(None));
+    }
+
+    /// A deity-alignment gate (a cleric's aura grants Aura of Good on `Holds DeityAlignment
+    /// [LG,NG,CG]`) reads the alignment the recorded deity's record declares: a good deity's
+    /// cleric holds the granted rule, an evil deity's does not. With no deity recorded the leaf
+    /// stays undecided on a printed line.
+    #[test]
+    fn a_deity_alignment_gate_reads_the_recorded_deitys_declared_alignment() {
+        let mut package = SheetRulePackage::new();
+        let deity = |id: &str, alignment: &str| {
+            let mut r = rule_with_value(SheetValue::Text);
+            r.id = id.into();
+            r.label = "Deity".into();
+            r.print = false;
+            r.grants = vec![Effect::FactDeclare { name: DEITY_ALIGNMENT_FACT.into(), value: alignment.into() }];
+            r
+        };
+        let good_deity = Applies::Holds { what: Holdable::DeityAlignment(vec!["LG".into(), "NG".into(), "CG".into()]), count: 1 };
+        let mut source = rule_with_value(SheetValue::Text);
+        source.id = "core_rulebook:class_feature:probe_aura".into();
+        let mut aura = rule_with_value(SheetValue::Text);
+        aura.id = "core_rulebook:class_feature:probe_aura_of_good".into();
+        aura.granted_by = vec![Grant { by: Granter::Rule(source.id.clone()), when: good_deity.clone() }];
+        let mut line = rule_with_value(SheetValue::Number(Expr::Const(1)));
+        line.id = "core_rulebook:class_feature:probe_aura#bonus0".into();
+        line.applies = good_deity;
+        for r in [deity("core_rulebook:deity:sarenrae", "NG"), deity("core_rulebook:deity:asmodeus", "LE"), source, aura, line] {
+            package.insert_rule(r);
+        }
+        package.finish();
+        let seed = HeldSeed { rule_ids: vec!["core_rulebook:class_feature:probe_aura".into(), "core_rulebook:class_feature:probe_aura#bonus0".into()], ..Default::default() };
+        let facts_of = |deity: Option<&str>| {
+            let mut facts = CharacterFacts { level: 1, ..Default::default() };
+            if let Some(deity) = deity {
+                facts.record_pick(crate::rules_core::pilot_compute::CHARACTER_DEITY_CHOICE_ID, &format!("deity:{deity}"));
+            }
+            facts
+        };
+        let holds = |deity| held_set(&package, &seed, &facts_of(deity)).holds("core_rulebook:class_feature:probe_aura_of_good");
+        assert!(holds(Some("sarenrae")), "Sarenrae's record declares NG: the grant holds");
+        assert!(!holds(Some("asmodeus")), "Asmodeus's record declares LE: it does not");
+        assert!(!holds(None), "no deity recorded: not held");
+        let printed = |deity| render_sheet(&package, &seed, &facts_of(deity)).into_iter().find(|l| l.id == "core_rulebook:class_feature:probe_aura#bonus0");
+        assert_eq!(printed(Some("sarenrae")).map(|l| l.condition), Some(None), "decided: no condition");
+        assert!(printed(Some("asmodeus")).is_none(), "decided against: the line drops");
+        assert!(printed(None).expect("undecided: the line prints").condition.is_some());
+    }
+
+    /// A good cleric of a good deity holds the converted Aura of Good: the cleric's aura grants
+    /// it on `Holds DeityAlignment [LG,NG,CG]`, and the deity's record declares its alignment
+    /// (PCGen's `ALIGN:` on the deity row). A cleric of an evil deity does not hold it.
+    #[test]
+    fn a_good_cleric_of_a_good_deity_holds_aura_of_good() {
+        use crate::rules_core::pilot_compute::CHARACTER_DEITY_CHOICE_ID;
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("real data/sheet_rules loads");
+        let seed = HeldSeed { classes: vec![("cleric".into(), 1)], ..HeldSeed::default() };
+        let held_of = |deity: &str, alignment: &str| {
+            let mut facts = CharacterFacts { level: 1, class_levels: vec![("cleric".into(), 1)], alignment: Some(alignment.into()), ..CharacterFacts::default() };
+            facts.record_pick(CHARACTER_DEITY_CHOICE_ID, &format!("deity:{deity}"));
+            held_set(package, &seed, &facts).holds("core_rulebook:class_feature:aura_of_good")
+        };
+        assert!(held_of("sarenrae", "NG"), "Sarenrae is NG: her cleric holds Aura of Good");
+        assert!(!held_of("asmodeus", "LE"), "Asmodeus is LE: his cleric does not");
+    }
+
+    /// The character's alignment is a row of the record (`character.alignment`, its two-letter
+    /// code, kept equal to the bio by the store): the facts carry it, so an alignment gate decides.
+    #[test]
+    fn the_recorded_alignment_row_is_the_characters_alignment_fact() {
+        use crate::rules_core::character_input::{load_character_input_fixture, SelectedChoice};
+        let mut input = load_character_input_fixture(include_str!("../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("valid fixture");
+        assert_eq!(CharacterFacts::from_record(&input).alignment, None);
+        input.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: crate::rules_core::pilot_compute::CHARACTER_ALIGNMENT_CHOICE_ID.to_owned(),
+            selection_id: "alignment:NG".to_owned(),
+        });
+        assert_eq!(CharacterFacts::from_record(&input).alignment.as_deref(), Some("NG"));
     }
 
     /// SD-36 Epic F1c merge-readiness blocker 1, second half: the converter's line split (D2)

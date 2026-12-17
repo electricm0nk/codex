@@ -2260,6 +2260,11 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 acc.grants.push(Effect::FactDeclare { name: DEITY_FAVORED_WEAPON_FACT.to_string(), value: tag_word(weapon) });
             }
         }
+        // A deity's alignment (`ALIGN:NG`), for the gates that read it (`Holdable::DeityAlignment`: a
+        // cleric's aura, channel energy). Declared on the deity's record, as its favored weapon is.
+        "ALIGN" if ctx.tree.system == GameSystem::Pathfinder1e && ctx.record.kind == "deity" && !v.trim().is_empty() => {
+            acc.grants.push(Effect::FactDeclare { name: DEITY_ALIGNMENT_FACT.to_string(), value: v.trim().to_string() });
+        }
         // A race's familiarity, `TYPE.Elven=Martial`: those weapons are Martial for its holder, so
         // proficiency still turns on the Martial tier. Membership resolves here, as every `TYPE`
         // selector does. Only the Martial rows reach a sheet: `Shieldbash=Simple` names no weapon.
