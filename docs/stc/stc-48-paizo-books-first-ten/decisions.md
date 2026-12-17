@@ -207,3 +207,22 @@ What follows:
 - Release notes use the headings the validator asks for
   (`python3 scripts/tranche/validate-tranche-notes.py --release-notes-path <notes>`), checked before the pull request.
 
+
+## D-28. An item's spell is read at its level on the class lists of the item's date (R4-5, card E7.9, 2026-12-17)
+CRB Magic Items, "Saving Throws Against Magic Item Powers": an item spell's DC is 10 + the spell's level + the modifier of
+the minimum score that casts that level. The rule does not say which class list gives the level. Codex took the lowest
+level on any list (`lowest_spell_level`), so a later book that prints a spell lower moved an older item's DC: the Core
+Rulebook's Helm of Telepathy read Detect Thoughts at 1st (the Psychic's list, Occult Adventures, 2015-07) and DC 11.
+**Ruling:** the level is the spell's lowest on the lists of the classes printed by the item's book's date
+(`book_source_date`; a list's table is named by its class's book; the Advanced Race Guide additions count from 2012-06). A
+book with no date, or a spell no list of that date holds, keeps the lowest level on any list. The helm reads 2nd on every
+Core Rulebook list: DC 10 + 2 + 1 = 13. Code: `item_spell_level` in
+`src/rules_core/pilot_compute/spellcasting/spell_use.rs`; tests
+`an_item_spell_is_read_at_its_level_on_the_class_lists_of_the_items_date` and
+`an_item_spell_that_states_no_dc_takes_ten_plus_its_level_plus_the_lowest_casting_scores_modifier`.
+The 4 ruled helm rows (druid, mesmerist, paladin, psion; PCGen 10) are re-ruled at Codex 13 in `explained_desktop.tsv`
+(`awk -F'\t' '$2=="spell.helmoftelepathy.0.detectthoughts.dc"{print $1,$3,$4}' scripts/oracle_harness/pcg_import_parity/explained_desktop.tsv`
+-> 4 lines, `10 13`), and `ruled_rows.tsv` carries the same ruling for that field.
+Other options: (b) keep the lowest on any list (today; DC 11); (c) the Sorcerer/Wizard list first (DC 13 here, but an
+item with only a divine spell has no answer). Decided without the operator (away rule); may be overturned. If overturned
+to (b), `item_spell_level` goes back to `lowest_spell_level` and the 4 rows go back to Codex 11.
