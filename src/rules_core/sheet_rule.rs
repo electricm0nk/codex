@@ -2787,7 +2787,9 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
                     Granter::Deity(d) => (facts.deity.as_ref() == Some(d), None),
                     Granter::Choice(c) => {
                         let (_, _, my_slug) = split_rule_id(&id);
-                        (facts.choices.get(c).is_some_and(|v| v.iter().any(|(o, _)| o == my_slug || o == &id)), None)
+                        // A pick saved as the member's words (`Channel Positive Energy`) names it by its label.
+                        let my_label = slug(&rule.label);
+                        (facts.choices.get(c).is_some_and(|v| v.iter().any(|(o, _)| o == my_slug || o == &id || *o == my_label)), None)
                     }
                 };
                 if !satisfied {
@@ -3990,6 +3992,26 @@ mod evaluate_tests {
         };
         assert!(held_of("sarenrae", "NG"), "Sarenrae is NG: her cleric holds Aura of Good");
         assert!(!held_of("asmodeus", "LE"), "Asmodeus is LE: his cleric does not");
+    }
+
+    /// The cleric's Channel Energy pick saved with its value in words (`Channel Positive Energy`,
+    /// as an imported or a parameter pick records it) holds the member the words name, once the
+    /// member's own gate (a non-evil cleric of a non-evil deity) decides.
+    #[test]
+    fn a_channel_energy_pick_named_in_words_holds_the_member_it_names() {
+        use crate::rules_core::pilot_compute::CHARACTER_DEITY_CHOICE_ID;
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("real data/sheet_rules loads");
+        let seed = HeldSeed { classes: vec![("cleric".into(), 1)], ..HeldSeed::default() };
+        let held_of = |deity: &str, alignment: &str, value: &str| {
+            let mut facts = CharacterFacts { level: 1, class_levels: vec![("cleric".into(), 1)], alignment: Some(alignment.into()), ..CharacterFacts::default() };
+            facts.record_pick(CHARACTER_DEITY_CHOICE_ID, &format!("deity:{deity}"));
+            facts.record_pick("core_rulebook:class_feature:cleric_channel_energy", value);
+            let held = held_set(package, &seed, &facts);
+            ["positive", "negative"].map(|kind| held.holds(&format!("core_rulebook:class_feature:cleric_channel_{kind}_energy")))
+        };
+        assert_eq!(held_of("sarenrae", "NG", "Channel Positive Energy"), [true, false], "a good cleric of Sarenrae channels positive energy");
+        assert_eq!(held_of("asmodeus", "LE", "Channel Positive Energy"), [false, false], "an evil cleric cannot channel positive energy");
+        assert_eq!(held_of("asmodeus", "LE", "Channel Negative Energy"), [false, true], "the other member is named by its own words");
     }
 
     /// The character's alignment is a row of the record (`character.alignment`, its two-letter

@@ -1,6 +1,4 @@
 build	field	pcgen	codex
-pf_Cleric	ability.auraofgood	held	absent
-pf_Cleric	ability.channelpositiveenergy	held	absent
 pf_Paladin	ability.bonusenergyresistance2x	held	absent
 pf_Rogue	ability.brigand	held	absent
 pf_Rogue	ability.guilefulpolyglotaklogianthallitvarisian	held	absent
