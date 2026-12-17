@@ -147,6 +147,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E7.7 (CODEX-96) attempt 2 (run 3) | partial (0 of 108; `LEFT48 R7` -> 108 at `a205f97777`, no change since attempt 1; CODEX-181 to CODEX-187 all still Open, none run yet; same remainder by cause; no code change) | receipt commit in `git log --grep 'E7.7: attempt 2'` | `artifacts/epic_7/E7.7_cycle_receipt.md`
 - E7.9 (CODEX-98) attempt 1 (run 3) | partial (3 of 4 findings: R4-5 ruled D-28, todd-review, 4 helm rows re-ruled at Codex 13; R4-10 load migration + old-save test; R4-12 pinned 10; remainder R4-11, CODEX-188; desktop picker run not finished at landing) | code `08d0954001`, receipt commit in `git log --grep "E7.9: receipt"` | `artifacts/epic_7/E7.9_cycle_receipt.md`
 - E7.9 (CODEX-98) attempt 2 (run 3) | complete (4 of 4: R4-11 closed with CODEX-188, every-attack lines reach melee, ranged and thrown lines once; R4-10 desktop test read ok; picker runs root 4772 passed 0 failed, desktop 906 passed 0 failed) | code `194d7d23ca` (pre-rebase SHA; landed SHA in `git log --grep "E7.9 attempt 2: an item"`) | `artifacts/epic_7/E7.9_cycle_receipt.md`
+- E7.10 (CODEX-99) (run 3) | complete (8 of 8 items: door passes over a guest with no Xvfb for ui-smoke, 3 rows 3/3 green on test-01, fresh root holds 7; samples on the box, census sample_files=38, cargo sample test 38 of 38 converted; reclaim scans ~/cargo-target; slow stage names failed tests; release check retro event to the caller's tree; lock heartbeat already in fdc22f10a3; guest parity 62 of 62 compared, operator file skips there) | see `git log --grep E7.10` on tranche-48 | `artifacts/epic_7/E7.10_cycle_receipt.md`
 
 ## DISCOVERED
 - CODEX-121 (from E7.5 attempt 1): the converter did not resolve a class's automatically known power (psion Detect Psionics, `KNOWNSPELLS`); 1 R5 row; converter half in E7.2's files (a621304389), engine half E7.5 attempt 2; Done.
@@ -211,6 +212,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-186 (from E7.7 attempt 1): Fly lacks the size modifier, Swim the +8 racial bonus of a swim speed; 4 R7 rows.
 - CODEX-187 (from E7.7 attempt 1): a true dragon's sorcerer casting is not on the sheet (known spells, innate Foresight); 42 R7 rows; importer + spell rows.
 - CODEX-188 (from E7.9 attempt 1): an item's every-attack line reaches ranged lines only (R4-11); the fix needs pilot_compute_corpus.rs and damage_total.rs (E7.1) beside feat_skill_bonus_sheet_rules.rs; Open.
+- CODEX-189 (from E7.10): four script unit modules red on tranche-48 (race-trait roster reads a removed src/bin file; equipment census last gap table; fast-linker sees mold in pack-tests; ACG race-trait remediation dry run 134 changes); none reads a file E7.10 changed; Open.
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
