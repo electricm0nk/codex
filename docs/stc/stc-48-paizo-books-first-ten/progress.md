@@ -133,6 +133,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 
 - found CODEX-127 | complete | see `git log --grep CODEX-127` on tranche-48 | `artifacts/found/CODEX-127_cycle_receipt.md` (inventory producer adds to the file's books, `--replace` for the old meaning; 12 tests green)
 - found CODEX-127 attempt 2 | complete | see `git log --grep CODEX-127` on tranche-48 | `artifacts/found/CODEX-127_cycle_receipt.md` (corrupt `--out` file refused with exit 1; receipt carries the section 7 rows, audits, picker output)
+- found CODEX-127 attempt 3 | complete | see `git log --grep CODEX-127` on tranche-48 | `artifacts/found/CODEX-127_cycle_receipt.md` (B1 `--check` on the 12 added books ran with the pinned oracle: `OK ... books=12`; single-book run kept 12, byte-identical)
 ## DISCOVERED
 - CODEX-161 (from E7.3 attempt 6): a drone's own feat target (Skill Focus (Computers)) cannot be saved; the follower shares the master's choice keys and the importer drops the companion's FEAT line; 2 R3 rows.
 - CODEX-162 (from E7.3 attempt 6): no engine term and no rule text found for a drone's Resolve Points (PCGen 1, Codex 0); 1 R3 row.
