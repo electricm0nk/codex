@@ -138,6 +138,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E2.1 (CODEX-28) | partial (report done; 5 raised Task cards open: CODEX-173, 174, 175, 176, 177; CODEX-178 intake) | see `git log --grep "E2.1:"` on tranche-48 | `artifacts/epic_2/E2.1_cycle_receipt.md`, report `artifacts/epic_2/E2.1-independent-check.md`
 - E2.1 (CODEX-28) attempt 2 | partial (raised cards CODEX-173..177 moved Submitted -> Open, read back; fixes not done: read-only checker, each needs its own found-card agent; CODEX-28 stays In Progress) | see `git log --grep "E2.1: attempt 2"` on tranche-48 | `artifacts/epic_2/E2.1_cycle_receipt.md` section "Attempt 2"
 - E2.1 (CODEX-28) attempt 3 | partial (no change since attempt 2: CODEX-173..177 still Open, 0 comments, no branch or commit names them; this card stays read-only and does not fix them; the lead must dispatch one found-card agent per card before E2.1 is dispatched again) | no code commit | `artifacts/epic_2/E2.1_cycle_receipt.md` section "Attempt 2" (state unchanged)
+- E7.3 (CODEX-92) attempt 7 (run 3) | partial | receipt only, see `git log --grep 'E7.3 attempt 7'` on tranche-48 | `artifacts/epic_7/E7.3_cycle_receipt.md` section "Attempt 7" (`LEFT48 R3` -> 2 of 84, no code change; psion Expanded Knowledge target 1 -> found CODEX-179 (engine feat pick), sf_mechanic credits.spent 1 -> found CODEX-180 (SF custom item price); both outside `pcg_import/**`, for the full-scope step)
 
 ## DISCOVERED
 - CODEX-161 (from E7.3 attempt 6): a drone's own feat target (Skill Focus (Computers)) cannot be saved; the follower shares the master's choice keys and the importer drops the companion's FEAT line; 2 R3 rows.
@@ -190,6 +191,8 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-176 (from E2.1): 10 rule references of Heroes of Golarion (4) and Blood of the Beast (6) name held records and do not resolve; 7 of 10 receipts silent on the 143 unresolved references the books added. `Task`, on the board.
 - CODEX-177 (from E2.1): `scripts/tests/test_equipment_name_census.py` still pins 30 gap tables ending at Melee Tactics Toolbox; now 40 ending at Blood of the Beast. `Task`, on the board.
 - CODEX-178 (from E2.1): the python script tests run in no gate; 7 of 1441 fail, 5 predate this package. `Feature`, `STC-49-intake`, `todd-review` (decided: later package).
+- CODEX-179 (from E7.3 run 3): a PF feat whose offer is a spell or power list (psion Expanded Knowledge, Adapt Body) has no engine pick or picker to hold its target (`feat_effects.rs` contracts, `ability_budget::parameter_offer`); 1 R3 row. `Task`, on the board.
+- CODEX-180 (from E7.3 run 3): SF credits spent leaves out an imported item with no record (custom Computer) and the Credit/Cred Stick lines (`sf_loadout.rs`, `character_input`); sf_mechanic 1 R3 row. `Task`, on the board.
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
