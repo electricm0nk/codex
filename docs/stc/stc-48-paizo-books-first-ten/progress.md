@@ -134,6 +134,8 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - found CODEX-127 | complete | see `git log --grep CODEX-127` on tranche-48 | `artifacts/found/CODEX-127_cycle_receipt.md` (inventory producer adds to the file's books, `--replace` for the old meaning; 12 tests green)
 - found CODEX-127 attempt 2 | complete | see `git log --grep CODEX-127` on tranche-48 | `artifacts/found/CODEX-127_cycle_receipt.md` (corrupt `--out` file refused with exit 1; receipt carries the section 7 rows, audits, picker output)
 - found CODEX-127 attempt 3 | complete | see `git log --grep CODEX-127` on tranche-48 | `artifacts/found/CODEX-127_cycle_receipt.md` (B1 `--check` on the 12 added books ran with the pinned oracle: `OK ... books=12`; single-book run kept 12, byte-identical)
+- E2.1 (CODEX-28) | partial (report done; 5 raised Task cards open: CODEX-173, 174, 175, 176, 177; CODEX-178 intake) | see `git log --grep "E2.1:"` on tranche-48 | `artifacts/epic_2/E2.1_cycle_receipt.md`, report `artifacts/epic_2/E2.1-independent-check.md`
+
 ## DISCOVERED
 - CODEX-161 (from E7.3 attempt 6): a drone's own feat target (Skill Focus (Computers)) cannot be saved; the follower shares the master's choice keys and the importer drops the companion's FEAT line; 2 R3 rows.
 - CODEX-162 (from E7.3 attempt 6): no engine term and no rule text found for a drone's Resolve Points (PCGen 1, Codex 0); 1 R3 row.
@@ -179,6 +181,12 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-169 (from found CODEX-147): the sheet-rule evaluator never holds `DeityAlignment` and deity records carry no alignment: pf_Cleric Aura of Good and Channel Positive Energy, 2 R2 rows; converter + evaluator. `Task`, on the board.
 - CODEX-170 (from found CODEX-147): no engine record or no printed target: pf_Paladin race-alternate favored class bonus, pf_Rogue Kingmaker trait Brigand, pf_Rogue Guileful Polyglot's languages, 3 R2 rows. `Task`, on the board.
 - CODEX-172 (from E8.1): `python3 -m unittest scripts/tests/test_fast_linker.py` fails at `origin/tranche-48` `fdc4afe571`: `pack-key-tests.yml` job `pack-tests` installs `mold`, which the test forbids for that job. `Task`, on the board, no owner.
+- CODEX-173 (from E2.1): shipped sheet rules keep the PCGen name of `NAMEISPI:YES` rows in id, label and file name: advanced_class_origins 14, haunted_heroes_handbook 3, blood_of_the_beast 19 (20 more in 6 older books). `Task`, on the board.
+- CODEX-174 (from E2.1): the inventory producer makes 13 records from `.MOD` rows it should not (3 PCGen typo targets in Blood of the Beast; 10 whose `Internal` base the same book declares, Heroes of Golarion 2, Blood of the Beast 8). `Task`, on the board.
+- CODEX-175 (from E2.1): the census skips a `.COPY=` row with no tab (Technology Guide equipment 215, should be 239; 585 such rows in the PF data). `Task`, on the board.
+- CODEX-176 (from E2.1): 10 rule references of Heroes of Golarion (4) and Blood of the Beast (6) name held records and do not resolve; 7 of 10 receipts silent on the 143 unresolved references the books added. `Task`, on the board.
+- CODEX-177 (from E2.1): `scripts/tests/test_equipment_name_census.py` still pins 30 gap tables ending at Melee Tactics Toolbox; now 40 ending at Blood of the Beast. `Task`, on the board.
+- CODEX-178 (from E2.1): the python script tests run in no gate; 7 of 1441 fail, 5 predate this package. `Feature`, `STC-49-intake`, `todd-review` (decided: later package).
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
