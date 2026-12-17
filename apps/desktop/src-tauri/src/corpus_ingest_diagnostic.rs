@@ -1551,7 +1551,10 @@ mod tests {
             // compiled `rules_tables` module for ARG), `2207 - 506 = 1701`. The +2 is
             // more T12 census/class-feature-lane corpus growth landing between the two
             // re-derivations, not a new defect.
-            ("advanced_race_guide", "advanced_race_guide", 1701u32),
+            // 1701 -> 1992: the race alternate favored class bonus rows (`TYPE:...FavoredClassBonus`) are
+            // now corpus-only race_trait_generic records; this book holds 291 of them
+            // (`python3 scripts/ingest_race_trait_generic.py --favored-class-bonus`). Live walk 2498 - 506 = 1992.
+            ("advanced_race_guide", "advanced_race_guide", 1992u32),
             // 0 -> 69 by `decisions.md §20` no_record-to-zero round 4 (2026-08-23):
             // `gen_pathfinder_unchained()` extended to also call `gen_monster_book`, adding
             // this book's 69 owner-less `monster_ability` records (72 orphan candidates, 3
