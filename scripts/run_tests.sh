@@ -40,6 +40,9 @@
 # nothing it finds changes the run; with TEST_BROKER_URL unset nothing happens. A caller that sets RUN_TESTS_GUESTS
 # empty gets "forced_empty": true in its result and a count in --usage.
 #
+# Screen runs: a command with a word naming `ui-smoke` needs a virtual display. A free guest is asked
+# `command -v Xvfb` first and passed over (state "no Xvfb") when it has none; with no such guest it runs here.
+#
 # Wide-run gate (AGENTS.md rule 10): before any guest lock is taken, the door classifies the command. WIDE is:
 #   - `slow_tier.py run ...` (any part of the slow tier),
 #   - `verify.sh --release`, and `verify.sh` with none of --only, --quick, --plan, --list, -h, --help (the full set;
@@ -275,6 +278,8 @@ if [[ -n "${TEST_BROKER_URL:-}" ]]; then
 fi
 
 # --- pick a guest: the first whose lock is free and that answers; never wait for one ---
+NEEDS_DISPLAY=""
+for w in "${CMD[@]}"; do [[ "$w" == *ui-smoke* ]] && NEEDS_DISPLAY=1; done
 for spec in $GUESTS; do
     g=${spec%%=*}; rest=${spec#*=}
     SPEC_TARGET[$g]=${rest%%:*}; rest=${rest#*:}; SPEC_PORT[$g]=${rest%%:*}; SPEC_FIELD[$g]=${rest#*:}
@@ -291,6 +296,10 @@ for spec in $GUESTS; do
     printf 'pid %s on %s\ntree %s\ncommand %s\n' "$$" "$(hostname)" "$TREE" "${CMD[*]}" >"$lock/holder"
     date +%s >"$lock/start"
     if probe=$(timeout 25 ssh -p "${SPEC_PORT[$g]}" "${SSH_OPTS[@]}" "${SPEC_TARGET[$g]}" true </dev/null 2>&1); then
+        # A screen run (ui-smoke) needs a virtual display; a guest without Xvfb is passed over.
+        if [[ -n "$NEEDS_DISPLAY" ]] && ! timeout 25 ssh -p "${SPEC_PORT[$g]}" "${SSH_OPTS[@]}" "${SPEC_TARGET[$g]}" "command -v Xvfb" </dev/null >/dev/null 2>&1; then
+            STATES[$g]="no Xvfb"; rm -rf -- "$lock"; continue
+        fi
         STATES[$g]=free; CHOSEN=$g; break
     fi
     STATES[$g]=down
