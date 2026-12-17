@@ -17,7 +17,8 @@ NEEDS = ("verify.sh", "verify-baselines.env", "pcgen-oracle-pin.env", "compile-c
 
 def run(verify, *args, **env):
     full = {**os.environ, "RETRO_DISABLE": "1", **env}
-    return subprocess.run(["bash", str(verify), *args, "--only", "preflight-disk"],
+    # --local: without it verify.sh hands the run to the test door, which may send it to a guest
+    return subprocess.run(["bash", str(verify), "--local", *args, "--only", "preflight-disk"],
                           env=full, capture_output=True, text=True)
 
 
