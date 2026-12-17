@@ -623,6 +623,25 @@ fn push_candidates(map: &mut BTreeMap<(String, String), Vec<RuleId>>, pair: &(St
     }
 }
 
+/// Per record: the plain row its closure starts from instead of its own row. A record converted
+/// from a `.MOD` row ([`PinnedTree::mod_target`]) whose plain row no record holds is that row as
+/// modified, as PCGen reads it: its closure reads the plain row first, then every `.MOD` row of
+/// the key. Only when it is the one such record of that plain row: two records each holding
+/// the whole object would count its bonuses twice (the global `Default` ability, which many
+/// books' `.MOD` rows extend).
+fn plain_targets_of_mod_records(tree: &PinnedTree, records: &[RecordRef]) -> Vec<Option<RowRef>> {
+    let record_rows: BTreeSet<(&str, usize)> = records.iter().map(|r| (r.rel_path.as_str(), r.line)).collect();
+    let targets: Vec<Option<RowRef>> = records
+        .iter()
+        .map(|r| tree.mod_target(&r.rel_path, r.line, &r.key).filter(|t| !record_rows.contains(&(tree.files[t.file].rel_path.as_str(), t.line))))
+        .collect();
+    let mut claims: BTreeMap<RowRef, usize> = BTreeMap::new();
+    for t in targets.iter().flatten() {
+        *claims.entry(*t).or_default() += 1;
+    }
+    targets.into_iter().map(|t| t.filter(|t| claims[t] == 1)).collect()
+}
+
 /// Build the corpus-wide index and every record's closure.
 pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, Vec<Closure>) {
     let mut index = CorpusIndex::default();
@@ -631,11 +650,8 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     let mut placeholder_declared_name: Vec<((String, String), RuleId)> = Vec::new();
     let mut row_declared_category: Vec<((String, String), RuleId, bool)> = Vec::new();
     let mut codex_id_declared: Vec<((String, String), RuleId)> = Vec::new();
-    let record_rows: BTreeSet<(&str, usize)> = records.iter().map(|r| (r.rel_path.as_str(), r.line)).collect();
-    for r in &records {
-        // A record converted from a `.MOD` row whose plain row no record holds is that row as
-        // modified: its closure reads the plain row first, then every `.MOD` row of the key.
-        let plain_target = tree.mod_target(&r.rel_path, r.line).filter(|t| !record_rows.contains(&(tree.files[t.file].rel_path.as_str(), t.line)));
+    let plain_targets = plain_targets_of_mod_records(tree, &records);
+    for (r, plain_target) in records.iter().zip(plain_targets) {
         let closure = if r.rel_path.is_empty() {
             Closure::default()
         } else if let Some(t) = plain_target {
@@ -2581,5 +2597,60 @@ mod codex_id_row_key_tests {
         let json = serde_json::to_string(&converted.rules).expect("rules serialize");
         assert!(!json.contains("\"name\":\"Xeph ~ Burst\""), "Xeph ~ Burst is still a MissingRule: {json}");
         assert!(json.contains("\"Rule\":\"ultimate_psionics:monster_ability:xeph_burst\""), "the gate names xeph_burst: {json}");
+    }
+}
+
+#[cfg(test)]
+mod plain_target_tests {
+    use super::*;
+
+    fn record_at(id: &str, key: &str, rel_path: &str, line: usize) -> RecordRef {
+        RecordRef {
+            id: id.into(),
+            book: "test".into(),
+            kind: "ability".into(),
+            name: key.into(),
+            key: key.into(),
+            category: String::new(),
+            type_facet: String::new(),
+            rel_path: rel_path.into(),
+            line,
+            shipped_tokens: None,
+            prerequisites: Vec::new(),
+            copy_base_key: None,
+            license_pi: false,
+            pi_fields: Vec::new(),
+            description: None,
+            class_name: None,
+            class_selection_of: None,
+            joined: true,
+        }
+    }
+
+    /// A record converted from a `.MOD` row starts from the plain row it modifies only when no
+    /// record holds that row and no other record is converted from a `.MOD` row of it.
+    #[test]
+    fn a_mod_record_starts_from_its_plain_row_only_as_its_one_claimant() {
+        let tree = closure::tests::tree_from_lines(vec![
+            ("x_abilities_race.lst", vec!["Racial Traits ~ Human\tCATEGORY:Internal\tTEMPLATE:Race ~ Human", "Default\tCATEGORY:Internal", "Held\tCATEGORY:Internal"]),
+            (
+                "x_abilities_globalvar.lst",
+                vec![
+                    "CATEGORY=Internal|Racial Traits ~ Human.MOD\tDEFINE:A|0",
+                    "CATEGORY=Internal|Default.MOD\tDEFINE:B|0",
+                    "CATEGORY=Internal|Default.MOD\tDEFINE:C|0",
+                    "CATEGORY=Internal|Held.MOD\tDEFINE:D|0",
+                ],
+            ),
+        ]);
+        let records = vec![
+            record_at("t:ability:racial_traits_human", "Racial Traits ~ Human", "x_abilities_globalvar.lst", 1),
+            record_at("t:ability:default", "Default", "x_abilities_globalvar.lst", 2),
+            record_at("u:ability:default", "Default", "x_abilities_globalvar.lst", 3),
+            record_at("t:ability:held_mod", "Held", "x_abilities_globalvar.lst", 4),
+            record_at("t:ability:held", "Held", "x_abilities_race.lst", 3),
+        ];
+        let cites: Vec<Option<String>> = plain_targets_of_mod_records(&tree, &records).into_iter().map(|t| t.map(|t| tree.cite(t))).collect();
+        assert_eq!(cites, [Some("x_abilities_race.lst:1".to_string()), None, None, None, None]);
     }
 }

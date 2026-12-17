@@ -911,14 +911,6 @@
       "ultimate_psionics\u003afeat\u003aexpanded_knowledge"
     ]
   },
-  "familiar_alertness_choice": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Familiar Alertness Choice",
-      "FamiliarAlertnessChoice"
-    ],
-    "rules": []
-  },
   "fated_guide_manifestation_replacement": {
     "member_pool": "internal",
     "any_tags": [
