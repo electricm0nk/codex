@@ -135,6 +135,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - found CODEX-127 attempt 2 | complete | see `git log --grep CODEX-127` on tranche-48 | `artifacts/found/CODEX-127_cycle_receipt.md` (corrupt `--out` file refused with exit 1; receipt carries the section 7 rows, audits, picker output)
 - found CODEX-127 attempt 3 | complete | see `git log --grep CODEX-127` on tranche-48 | `artifacts/found/CODEX-127_cycle_receipt.md` (B1 `--check` on the 12 added books ran with the pinned oracle: `OK ... books=12`; single-book run kept 12, byte-identical)
 - E2.1 (CODEX-28) | partial (report done; 5 raised Task cards open: CODEX-173, 174, 175, 176, 177; CODEX-178 intake) | see `git log --grep "E2.1:"` on tranche-48 | `artifacts/epic_2/E2.1_cycle_receipt.md`, report `artifacts/epic_2/E2.1-independent-check.md`
+- E2.1 (CODEX-28) attempt 2 | partial (raised cards CODEX-173..177 moved Submitted -> Open, read back; fixes not done: read-only checker, each needs its own found-card agent; CODEX-28 stays In Progress) | see `git log --grep "E2.1: attempt 2"` on tranche-48 | `artifacts/epic_2/E2.1_cycle_receipt.md` section "Attempt 2"
 
 ## DISCOVERED
 - CODEX-161 (from E7.3 attempt 6): a drone's own feat target (Skill Focus (Computers)) cannot be saved; the follower shares the master's choice keys and the importer drops the companion's FEAT line; 2 R3 rows.
