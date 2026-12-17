@@ -3705,13 +3705,51 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             let (fields, gates) = split_gates(v);
             let _when = gates_of(ctx, &gates, level_gate)?;
             let role = fields.first().cloned().unwrap_or_default();
-            let races: Vec<RuleId> = fields.iter().skip(1).flat_map(|f| f.split(',')).filter(|s| !s.starts_with("FOLLOWERADJUSTMENT")).map(|n| ctx.resolve_kind("race", n.trim()).or_else(|| ctx.resolve_kind("monster", n.trim())).unwrap_or_else(|| slug(n.trim()))).collect();
+            // Each entry names a race record (a companion race is a `companion` record) or a race type
+            // (`RACETYPE=Companion`, `RACESUBTYPE=PlantCompanion`): the offer names full rule ids, never a bare name.
+            // `ANY` adds no id: an empty race list offers every race.
+            let mut races: Vec<RuleId> = Vec::new();
+            for n in fields.iter().skip(1).flat_map(|f| f.split(',')).map(str::trim).filter(|s| !s.is_empty() && *s != "ANY" && !s.starts_with("FOLLOWERADJUSTMENT")) {
+                let found: Vec<RuleId> = match n.strip_prefix("RACETYPE=").map(|t| ("RACETYPE", t)).or_else(|| n.strip_prefix("RACESUBTYPE=").map(|t| ("RACESUBTYPE", t))) {
+                    Some((token, t)) => races_of_type(ctx.tree, ctx.index, token, t),
+                    // A record whose corpus key is a variant (`Demon (Quasit)` held as `Demon, Quasit (Dex)`) is found by its id slug.
+                    None => ["race", "monster", "companion"].iter().find_map(|k| ctx.resolve_kind(k, n)).or_else(|| race_records(ctx.index).into_iter().find(|id| id.rsplit(':').next() == Some(slug(n).as_str())).cloned()).into_iter().collect(),
+                };
+                if found.is_empty() {
+                    ctx.defect("companion-list-unresolved", format!("{}: {n}", ctx.record.id));
+                }
+                for id in found {
+                    if !races.contains(&id) {
+                        races.push(id);
+                    }
+                }
+            }
             acc.offers.get_or_insert(Choice { id: ctx.record.id.clone(), count: Expr::Const(1), from: OptionSet::Races(races) });
             let _ = role;
         }
         other => return Err(format!("unmapped:{other}")),
     }
     Ok(())
+}
+
+/// The race, monster and companion records whose own rows state `<token>:<type>` (`RACETYPE:Companion`;
+/// `RACESUBTYPE:` lists several, `|`-separated), sorted by id.
+fn races_of_type(tree: &PinnedTree, index: &CorpusIndex, token: &str, ty: &str) -> Vec<RuleId> {
+    use super::closure::tokenize_row;
+    race_records(index)
+        .into_iter()
+        .filter(|id| {
+            index.own_rows.get(*id).is_some_and(|rows| {
+                rows.iter().any(|r| tokenize_row(tree.row_text(*r)).1.iter().any(|(k, v)| k.trim() == token && v.split('|').any(|t| t.trim().eq_ignore_ascii_case(ty))))
+            })
+        })
+        .cloned()
+        .collect()
+}
+
+/// Every race, monster and companion record id, sorted.
+fn race_records(index: &CorpusIndex) -> BTreeSet<&RuleId> {
+    index.by_kind_name.iter().filter(|((k, _), _)| matches!(k.as_str(), "race" | "monster" | "companion")).map(|(_, id)| id).collect()
 }
 
 #[cfg(test)]
