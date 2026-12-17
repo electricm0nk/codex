@@ -544,9 +544,18 @@ mod tests {
         PACKAGE.get_or_init(|| load_sheet_rules(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("data/sheet_rules")).package)
     }
 
+    /// A dwarf when no racial trait is named: a human's race grants its bonus feat (`Human ~ Bonus Feat`,
+    /// through `Racial Traits ~ Human`) whatever the trait list says, and a dwarf's grants none.
+    fn without_a_racial_feat(input: &mut crate::rules_core::character_input::CharacterInput) {
+        input.chosen.race_id = "race:dwarf".to_owned();
+    }
+
     fn budget_of(class: &str, level: u8, race_traits: &[&str], feats: &[&str]) -> FeatBudget {
         let fixture = load_sweep_fixture().expect("census fixture");
         let mut input = input_for(&fixture, class, level);
+        if race_traits.is_empty() {
+            without_a_racial_feat(&mut input);
+        }
         input.chosen.selected_feats = feats.iter().map(|f| (*f).to_owned()).collect();
         let base = compute_pilot_base_chassis(&input);
         let traits: Vec<String> = race_traits.iter().map(|t| (*t).to_owned()).collect();
@@ -587,6 +596,15 @@ mod tests {
         let saved = ["feat:weapon_focus", "feat:toughness", "feat:endurance"];
         assert_eq!(slot_levels("rogue", 3, &[], &saved), [Some(1), Some(1), Some(3)]);
         assert_eq!(feat_slot_levels(&["feat:toughness".to_owned()], &[]), [None], "a character with no level has no slot");
+    }
+
+    /// CRB p.21: a human's race grants its bonus feat through its racial traits record, with no trait list named.
+    #[test]
+    fn feat_budget_a_humans_race_grants_its_bonus_feat() {
+        let input = input_for(&load_sweep_fixture().expect("census fixture"), "rogue", 1);
+        assert_eq!(input.chosen.race_id, "race:human");
+        let budget = feat_budget(package(), &input, &compute_pilot_base_chassis(&input), &[]);
+        assert_eq!(budget.pool("racial").map(|p| p.granted), Some(1), "{:?}", budget.pools());
     }
 
     /// CRB p.55 (Fighter), p.21 (Human), p.112 (a feat at every odd level).
@@ -775,6 +793,7 @@ mod tests {
     fn budget_holding(class: &str, level: u8, rule_ids: &[&str]) -> FeatBudget {
         let fixture = load_sweep_fixture().expect("census fixture");
         let mut input = input_for(&fixture, class, level);
+        without_a_racial_feat(&mut input);
         input.chosen.selected_feats = Vec::new();
         let base = compute_pilot_base_chassis(&input);
         let mut seed = HeldSeed::from_character(&input, &base);

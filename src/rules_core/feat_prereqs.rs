@@ -957,7 +957,10 @@ mod prerequisite_tests {
         // to this Fighter (this test's failing-run count; not printed by name -- by their `PRE` lines the open ones
         // are among Mobile Acrobat (only a `PRETEXT`), Combat Stamina (base attack +1), Knotted Nets (base attack +1,
         // `PREWEAPONPROF` unmodelled) and Graceful Athlete (`PRESIZEGT` unmodelled, two skill ranks)).
-        assert_eq!(eligible, 528, "a starting Fighter's real eligible-feat count");
+        // **528 -> 531** when a race's `Racial Traits ~ <race>` record converted from its plain row too (its race
+        // template held, `template:ishuman`): three feats gated on a human are open to this human Fighter, listed by a
+        // one-off print of the eligible rows before and after: Barrage of Styles, Defiant Luck and Surge of Success.
+        assert_eq!(eligible, 531, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine
