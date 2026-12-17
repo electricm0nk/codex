@@ -148,6 +148,16 @@ class ProducerTest(unittest.TestCase):
         self.assertEqual(BIP.books_to_write(out, ["c", "a"], False), ["b", "a", "c"])
         self.assertEqual(BIP.books_to_write(out, ["c"], True), ["c"])
 
+    def test_a_file_that_is_not_an_inventory_is_refused_not_a_traceback(self):
+        out = os.path.join(self._tmp.name, "bad.json")
+        for text in ("{not json", json.dumps({"x": 1}), json.dumps({"books": [{"name": "a"}]})):
+            _touch(out, text)
+            with self.assertRaisesRegex(BIP.Refused, "not a book inventory"):
+                BIP.books_in_file(out)
+            with self.assertRaisesRegex(BIP.Refused, "not a book inventory"):
+                BIP.books_to_write(out, ["a"], False)
+        self.assertEqual(BIP.books_to_write(out, ["a"], True), ["a"])  # --replace never reads it
+
     def test_a_book_with_frozen_units_or_not_in_the_table_is_refused(self):
         with self.assertRaisesRegex(BIP.Refused, "frozen"):
             self.produce(["held"])

@@ -660,12 +660,19 @@ def agreement(repo: str, corpus: str, book_dirs: dict[str, str], tsv: str) -> in
     return 0
 
 
+def books_in_file(out: str) -> list[str]:
+    """The book ids of an inventory file; a file that is not one is refused (exit 1), not a traceback."""
+    with open(out, encoding="utf-8") as fh:
+        text = fh.read()
+    try:
+        return [b["id"] for b in json.loads(text)["books"]]
+    except (ValueError, KeyError, TypeError) as e:
+        raise Refused(f"{out}: not a book inventory ({type(e).__name__}: {e})")
+
+
 def books_to_write(out: str, asked: list[str], replace: bool) -> list[str]:
     """The books the written file holds: those already in it plus the asked ones (only the asked, with --replace)."""
-    have = []
-    if not replace and os.path.exists(out):
-        with open(out, encoding="utf-8") as fh:
-            have = [b["id"] for b in json.load(fh)["books"]]
+    have = [] if replace or not os.path.exists(out) else books_in_file(out)
     return list(dict.fromkeys(have + asked))
 
 
@@ -691,7 +698,7 @@ def main(argv=None) -> int:
         if a.check:
             with open(out, encoding="utf-8") as fh:
                 have = fh.read()
-            books = [b["id"] for b in json.loads(have)["books"]]
+            books = books_in_file(out)
             if render(produce(a.repo, corpus, sha, books, book_dirs)) != have:
                 print(f"DIFFERS {a.out}: run book_inventory_producer.py --out {a.out}"
                       + "".join(f" --book {b}" for b in books), file=sys.stderr)
