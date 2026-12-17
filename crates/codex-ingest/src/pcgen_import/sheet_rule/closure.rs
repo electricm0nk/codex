@@ -827,6 +827,21 @@ impl PinnedTree {
         self.files.iter().position(|f| f.rel_path == rel_path)
     }
 
+    /// The plain row the `.MOD` row at `rel_path:line` modifies (same family, the category and key
+    /// it names, `_pfs/` excluded), or `None` when that row is not a `.MOD` row or no such plain row
+    /// exists. PCGen applies a `.MOD` row to that row, so a record converted from a `.MOD` row
+    /// reads it first (a race's `Racial Traits ~ <race>`, whose plain row holds the race's template).
+    pub fn mod_target(&self, rel_path: &str, line: usize) -> Option<RowRef> {
+        let file = self.file_index(rel_path)?;
+        let row = RowRef { file, line };
+        let id = row_identity(self.files[file].lines.get(line.checked_sub(1)?)?);
+        if id.shape != RowShape::Mod {
+            return None;
+        }
+        let target = *self.keyed_index.get(&(self.files[file].family, id.category, id.key))?;
+        (target != row && !self.files[target.file].is_pfs).then_some(target)
+    }
+
     /// The `.MOD` rows targeting `(family, category, key)`, corpus-wide, tree order.
     pub fn mods_for(&self, family: FileFamily, category: &str, key: &str) -> &[RowRef] {
         self.mod_index
@@ -1457,6 +1472,24 @@ pub(crate) mod tests {
         let own_only: Vec<(String, String)> = [("EQMOD", "Special Ability ~ +1 ~ Armor"), ("VISIBLE", "YES")].iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
         assert_eq!(bonus_rows(Some(&own_only)), 1, "a .MOD row the list does not hold still applies");
         assert_eq!(bonus_rows(None), 1);
+    }
+
+    /// A record whose own row is a `.MOD` row reads the plain row it modifies first, as PCGen does:
+    /// a race's `Racial Traits ~ <race>` record is converted from its `.MOD` row, and the plain row
+    /// holds the race's identity template. Every `.MOD` row of the key attaches, the record's own once.
+    #[test]
+    fn a_mod_rows_plain_target_is_read_first() {
+        let plain = "Racial Traits ~ Human\tCATEGORY:Internal\tTEMPLATE:Race ~ Human";
+        let own = "CATEGORY=Internal|Racial Traits ~ Human.MOD\tDEFINE:Human_ReplaceSize|0";
+        let other = "CATEGORY=Internal|Racial Traits ~ Human.MOD\tBONUS:VAR|Human_ReplaceSize|1";
+        let tree = tree_from_lines(vec![("human_abilities_race.lst", vec![plain]), ("human_abilities_globalvar.lst", vec![own, other])]);
+        let target = tree.mod_target("human_abilities_globalvar.lst", 1).expect("the plain row");
+        assert_eq!(tree.cite(target), "human_abilities_race.lst:1");
+        let closure = tree.closure("human_abilities_race.lst", 1, None, "", "Racial Traits ~ Human", None);
+        let cites: Vec<&str> = closure.rows.iter().map(|r| r.cite.as_str()).collect();
+        assert_eq!(cites, ["human_abilities_race.lst:1", "human_abilities_globalvar.lst:1", "human_abilities_globalvar.lst:2"]);
+        assert!(closure.rows[0].tokens.iter().any(|(k, v)| k == "TEMPLATE" && v == "Race ~ Human"));
+        assert!(tree.mod_target("human_abilities_race.lst", 1).is_none(), "a plain row modifies nothing");
     }
 
     /// A record whose name is product identity ships a codex-named key; another

@@ -631,9 +631,15 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     let mut placeholder_declared_name: Vec<((String, String), RuleId)> = Vec::new();
     let mut row_declared_category: Vec<((String, String), RuleId, bool)> = Vec::new();
     let mut codex_id_declared: Vec<((String, String), RuleId)> = Vec::new();
+    let record_rows: BTreeSet<(&str, usize)> = records.iter().map(|r| (r.rel_path.as_str(), r.line)).collect();
     for r in &records {
+        // A record converted from a `.MOD` row whose plain row no record holds is that row as
+        // modified: its closure reads the plain row first, then every `.MOD` row of the key.
+        let plain_target = tree.mod_target(&r.rel_path, r.line).filter(|t| !record_rows.contains(&(tree.files[t.file].rel_path.as_str(), t.line)));
         let closure = if r.rel_path.is_empty() {
             Closure::default()
+        } else if let Some(t) = plain_target {
+            tree.closure(&tree.files[t.file].rel_path, t.line, None, "", &r.key, None)
         } else {
             tree.closure(&r.rel_path, r.line, r.shipped_tokens.as_deref(), &r.category, &r.key, r.copy_base_key.as_deref())
         };

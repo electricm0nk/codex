@@ -1829,6 +1829,7 @@ mod tests {
         let options = offered(&input);
         let human = options.iter().find(|o| o.id == HUMAN_PALADIN).expect("the Human paladin alternate");
         assert!(!human.unmet.iter().any(|why| why == "requires Paladin"), "the favored class is held: {:?}", human.unmet);
+        assert!(human.qualified, "a human holds the human identity template the alternate is gated on: {:?}", human.unmet);
         let class_features = ability_options(package(), &input, &compute_pilot_base_chassis(&input), SubTab::ClassFeatures);
         assert!(!class_features.iter().any(|o| o.pool == FAVORED_BONUS_POOL), "the favored class bonus is the Favored Class sub-tab's pool only");
         assert_eq!((human.label.as_str(), human.pool.as_str()), ("Bonus Energy Resistance", FAVORED_BONUS_POOL));
