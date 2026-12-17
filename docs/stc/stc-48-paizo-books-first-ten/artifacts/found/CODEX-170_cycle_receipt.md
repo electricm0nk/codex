@@ -1,0 +1,187 @@
+# CODEX-170 cycle receipt
+
+Card ID: CODEX-170 (found in CODEX-147; CODEX-147 waits on it). Status: partial.
+YouTrack: CODEX-170 State In Progress (read back by REST after the last write); tag `todd-review` (the Brigand decision block at the top of the description); comments: 4 (E7.2 note, start, Brigand decision, this attempt's partial note; read back).
+Found cards: CODEX-190 (new, Open, subtask of CODEX-1, relates to CODEX-170, on sprint 233-3, read back).
+Commits on `stc48/found-CODEX-170` (rebased onto origin/tranche-48 at landing; `git log --grep 'found CODEX-170'`): attempt 1 `eca29bd243` (Guileful Polyglot languages, Brigand); this attempt `71ef5d5a1e`, `0322698e5b`, `f8d5cdf265`, `ec184dc968`, `2c57bb91a4`, `30ebb4bc78`, `1130687d55`, plus this receipt. Base: origin/tranche-48 `2c255295b4` (attempt 1), `91170935a4` at landing.
+
+## Criterion
+"Add engine records or printed targets for: the race-alternate favored class bonus (pf_Paladin `ability.bonusenergyresistance2x`), the Kingmaker campaign trait Brigand, and Guileful Polyglot's languages." Rows of `tests/fixtures/pcg_characters/differences-sheet.tsv`, all three deleted (`git diff origin/tranche-48... -- tests/fixtures/pcg_characters/differences-sheet.tsv | grep '^-[^-]'`):
+- `pf_Paladin ability.bonusenergyresistance2x held absent` (this attempt)
+- `pf_Rogue ability.brigand held absent` (attempt 1)
+- `pf_Rogue ability.guilefulpolyglotaklogianthallitvarisian held absent` (attempt 1)
+
+`difference-count.txt` 113 -> 110 (`cat tests/fixtures/pcg_characters/difference-count.txt`); sheet rows 100 (`awk 'NR>1&&NF' tests/fixtures/pcg_characters/differences-sheet.tsv | wc -l`).
+
+## What remains (why partial)
+One sub-cause, 1 of 1: the race gate of the Favored Class sub-tab's race alternates. Every race alternate is offered with the right class gate, but its race gate (`Holds core_rulebook:template:ishuman` and the like) is never met, because no race identity template is held: a race's `Racial Traits ~ <race>` record converts from its `.MOD` row only and drops the plain row's `TEMPLATE:` (CODEX-190). The importer path and the printed sheet are closed (the pf_Paladin row is gone and the gate passes); adding a race alternate by hand in the Favored Class sub-tab shows it unqualified ("requires IsHuman"). Measurement: `grep -rl 'template:is[a-z]*"' data/sheet_rules | wc -l` -> 1239 files carry such a gate; `python3 -I <script below>` -> 925 records whose own row is a `.MOD`, 179 of them with no record for the plain row they modify (class_feature 67, ability 61, feat 48, spell 2, race_trait 1). The fix is a converter closure change with a 179-record ripple; it is CODEX-190's.
+
+## Files (lead grant)
+Code:
+- `scripts/ingest_race_trait_generic.py`: `--favored-class-bonus` writes every live `*_abilities_race*.lst` row whose TYPE has the segment `FavoredClassBonus` (books with a corpus dir; held rows skipped), no ledger needed.
+- `crates/codex-ingest/src/pcgen_import/sheet_rule/mod.rs`: `favored_class_bonus_records` adds those corpus entries to the converter population as `race_trait` units (the work inventory leaves them out by design).
+- `src/rules_core/sheet_rule.rs`: `HeldSeed::from_character` takes Favored Class picks (not the hit point and skill rank records); `held_set_skipping` holds the favored class's FavoredClass record, as its class's (`holder_class`, so Paladin's Detect Evil stays the class's spell rows); `label_with_languages` prints `(Nx)` for a favored class bonus taken N times; `find` lets a race trait printing that states words only yield to one stating a number (as equipment already did).
+- `src/rules_core/ability_budget.rs`: the Favored Class sub-tab offers the favored class's race alternates (gated by `ability_prereqs::unmet`), one printing per name (`find`'s); the gap entry `race_alternates` is gone; Class Features shows no favored class bonus pool.
+- `crates/codex-ingest/src/pcg_import/map.rs`: a race alternate FCB line (`TYPE:...FavoredClass<X>`) maps to its record, as Favored Class picks at the class's levels after the HP and skill rank bonuses; saves the favored class when the file has none.
+- Attempt 1: `apps/desktop/src-tauri/src/trait_picker.rs`, `src/rules_core/trait_effects.rs` (Brigand), `sheet_rule.rs` `label_with_languages` (Guileful Polyglot).
+
+Data:
+- `data/corpus/**/race_trait_generic/*.json`: 754 new records (`git diff --name-only --diff-filter=A origin/tranche-48... -- data/corpus | wc -l`): advanced_class_guide 70, advanced_players_guide 54, advanced_race_guide 291, blood_of_the_beast 67, heroes_of_golarion 10, horror_adventures 22, occult_adventures 41, ultimate_intrigue 7, ultimate_psionics 124, ultimate_wilderness 68; all `license` OGL, 0 redacted (`... | xargs grep -l 'redacted PI' | wc -l` -> 0). 493 of them restamped to the audit's wiring class by `cargo run -p codex-ingest --bin restamp_wiring_class -- <the ten books>` (all `static -> computed`; no other file moved).
+- `data/corpus/<9 books>/LICENSE.json`: `records_processed` restated to the on-disk count with a dated note (advanced_class_guide states none).
+- `data/sheet_rules`: 807 new files (754 race_trait + 53 `_vars`), 221 modified (granted_by back-links and the like), by `cargo run -q --locked -p codex-ingest --bin sheet_rule_convert -- --write`; refused 0; race_trait 2635 -> 3389. A second converter run after the restamp moved nothing. `scripts/oracle_harness/var_names.json` +54 lines.
+
+Tests and pins:
+- `src/rules_core/sheet_rule.rs` test `a_favored_class_race_alternate_is_held_per_level_and_prints_its_count`.
+- `src/rules_core/ability_budget.rs` tests `ability_budget_favored_class_offers_the_favored_class_race_alternates`, `ability_budget_favored_class_offers_one_printing_of_a_race_alternate`; updated `..._counts_only_levels_of_the_favored_class` and the census test.
+- `crates/codex-ingest/src/pcg_import/fixtures_tests.rs`: `pcg_import_fixtures_a_race_alternate_favored_class_bonus_is_its_record`; the pool-pick test accepts subtab `favored_class`.
+- `scripts/tests/test_ingest_race_trait_generic.py`: `FavoredClassBonusRowTests` (4).
+- Re-pinned with the reason in place: `apps/desktop/src-tauri/src/corpus_ingest_diagnostic.rs` (advanced_race_guide corpus-only 1701 -> 1992 = live 2498 - 506), `src/rules_core/pilot_compute/conditional_notes.rs` (Ac +1, aspect entries +4, combat maneuver entries +1, each record named), `crates/codex-ingest/tests/sheet_rule_convert_gate.rs` (the 754 records outside the inventory, counted), `tests/corpus_catalogs/sheet_rule_book_collision_census.rs` (5 race_trait names two books print), `docs/governance/corpus-trap-baseline.tsv` + `scripts/corpus_trap_audit_baseline.py` + `scripts/tests/test_corpus_trap_audit_baseline.sh` (shared name 249 -> 251: `acg_abilities_race.lst` 55/59 and 183/201 print one KEY twice).
+- `tests/fixtures/pcg_characters/differences-sheet.tsv`, `difference-count.txt`.
+- No new test file, so no inventory row; `python3 scripts/test_inventory.py check` -> `ok: 1443 units = 1443 inventory rows`. Version files untouched (D-27).
+
+## Tests (TDD)
+Red first: `ability_budget_favored_class_offers_one_printing_of_a_race_alternate` on test-01 before its change -> `left: [advanced_players_guide..., advanced_race_guide...] right: [advanced_race_guide...]`, 1 failed. The other new tests of this attempt were written before their code but first run after it: no red run is on record for them.
+Rework: holding the FavoredClass record without its class dropped Paladin's Detect Evil spell rows (3 new parity differences, slow run at `71ef5d5a1e`); fixed in `0322698e5b` (retro `rework`).
+
+Runs (all through `scripts/run_tests.sh`; S = scratchpad logs):
+| head | what | host | result |
+|---|---|---|---|
+| 71ef5d5a1e | engine: `cargo test --locked --lib -- rules_core::ability_budget::tests::ability_budget_favored_class rules_core::sheet_rule::evaluate_tests::a_favored_class rules_core::sheet_rule::evaluate_tests::a_language_choice` | test-01 | 5 passed, 0 failed |
+| 71ef5d5a1e | importer: `cargo test --locked -p codex-ingest --lib -- pcg_import::fixtures_tests:: pcg_import::map::` | test-02 | 37 passed, 0 failed |
+| 71ef5d5a1e | picker lane B (16 commands) | here | 14 exit 0; python unittest 1 failure = CODEX-189 cause 4 (ACG remediation dry run; 0 of its 1107 changed paths were new records); frontend 0/3 for want of `node_modules` in the tree, then locally with one linked in: `3/3 test files passed` |
+| 71ef5d5a1e | picker lane A cmd 1, desktop bin | test-02 | 1502 passed, 1 failed (ARG corpus-only count; re-pinned in f8d5cdf265) |
+| 0322698e5b | `cargo test ... codex-desktop --bin codex-desktop -- --include-ignored pcg_import_parity_desktop abilities::tests::abilities_favored_class` | test-01 | `39 passed; 0 failed` (pf_Paladin green, its row deleted and not measured) |
+| 0322698e5b | lane A: codex lib picker list | test-02 | 1716 passed, 1 failed (situational census; re-pinned in ec184dc968, then 8 of 8 `conditional_notes::`) |
+| ec184dc968 | lane A: corpus_catalogs; ingest targets; verify trap stage | test-02 | 3 failures, each fixed and re-run below (LICENSE counts; 5 book collisions; trap: 493 wiring-class mismatches, all new records, and 2 shared KEYs) |
+| 2c57bb91a4 | lane C: codex lib list; corpus_catalogs; ingest targets `--no-fail-fast`; ingest lib list; desktop `corpus_ingest_diagnostic:: pcg_import_parity_desktop abilities:: trait_picker` | test-01 | 1718 passed 0 failed; 38/0; 262 passed 1 failed (`gate_race_trait`, fixed in 30ebb4bc78: `sheet_rule_convert_gate` 32 passed 0 failed); 599/0; 100/0 |
+| 1130687d55 | `scripts/verify.sh --local --only corpus-trap-audit --only corpus-trap-audit-selftest --only shape-coverage-standing-gate` | test-01 | PASS, PASS, PASS (`wiring-class-mismatch=0 ... shared-name-distinct-records=251`, all at registered counts) |
+| 1130687d55 | lane D: the run-now commands the picker added after `find` changed (11) | test-01 | 11 of 11 exit 0, every `test result:` 0 failed: codex lib list 2236 passed; codex-ingest lib list 640; character_records 53; class_features 591; class_level_progression_11_to_20 352; class_level_progression_2_to_10 1136; class_levels 224; corpus_catalogs 117; race_rules 183; source_audits 12; codex-ingest targets `--no-fail-fast` 317 over 46 result lines |
+
+Slow tier and whole-workspace runs: left to the PR check (AGENTS.md rule 10). The parity gate's slow tests ran once at `0322698e5b`; the commits after it change pins, corpus metadata (`wiring_class`, `LICENSE.json`) and `find` for five race_trait names no committed character holds, which the non-slow parity tests at `2c57bb91a4` read.
+
+## affected_tests.py
+`python3 scripts/affected_tests.py --base origin/tranche-48` at `1130687d55`:
+```
+1811 changed files; 605 test files picked
+note: a search by name; a test that reads the changed code only through another function or module is not picked, and its slow tests are not listed; the PR check is the gate (back-test: python3 scripts/affected_tests.py backtest --commits 300)
+
+run now:
+  rust unit tests:
+    cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop
+    cargo test -p codex --bin class_census
+    cargo test -p codex --lib -- rules_core::ability_budget:: rules_core::ability_prereqs:: rules_core::body_slots:: rules_core::character_input:: rules_core::class_census:: rules_core::class_feature_pool_catalog:: rules_core::composed_input:: rules_core::converted_prose:: rules_core::corpus_loader:: rules_core::cpr::armor:: rules_core::cpr::critical:: rules_core::cpr::cyberware:: rules_core::cpr:
+    cargo test -p codex-ingest --bin corpus_literal_sweep
+    cargo test -p codex-ingest --bin declared_pi_shipping_audit
+    cargo test -p codex-ingest --bin enrich_companion_raw_tokens
+    cargo test -p codex-ingest --bin enrich_equipment_raw_tokens
+    cargo test -p codex-ingest --bin enrich_monster_ability_raw_tokens
+    cargo test -p codex-ingest --bin enrich_monster_raw_tokens
+    cargo test -p codex-ingest --bin enrich_spell_raw_tokens
+    cargo test -p codex-ingest --bin gen_book_cache
+    cargo test -p codex-ingest --bin gen_equipment_gap_tables
+    cargo test -p codex-ingest --bin ingest_pu_classes
+    cargo test -p codex-ingest --bin ingest_race_traits
+    cargo test -p codex-ingest --bin ingest_races
+    cargo test -p codex-ingest --bin neutral_name_token_map
+    cargo test -p codex-ingest --bin reconcile_description_pi_stamps
+    cargo test -p codex-ingest --bin repair_spell_citations
+    cargo test -p codex-ingest --bin restamp_wiring_class
+    cargo test -p codex-ingest --bin settle_equipment_prices
+    cargo test -p codex-ingest --bin sheet_rule_convert
+    cargo test -p codex-ingest --bin v06_corpus_trap_report
+    cargo test -p codex-ingest --lib -- oracle_validation::race_trait_formula_bar_check:: oracle_validation::selected_parity_dimensions:: pcg_import::fixtures_tests:: pcg_import::map:: pcgen_import::cache_gen::acg:: pcgen_import::cache_gen::class_feature:: pcgen_import::cache_gen::class_feature_grants:: pcgen_import::cache_gen::equipment_copy_citation_repair:: pcgen_import::cache_gen::equipment_ga
+  rust integration test targets:
+    cargo test -p codex --test character_records -- animal_companion_reaches_view_model:: barbarian_damage_reduction_reaches_snapshot:: flat_footed_armor_class_excludes_dodge:: hybrid_diagnostic_grounded_contradiction:: pilot_ability_modifiers_and_base_chassis:: pilot_baseline_attack_and_armor_class:: pilot_headless_receipt:: pilot_receipt_preserves_chassis_and_diagnostics:: pilot_selected_skill_m
+    cargo test -p codex --test class_features -- barbarian_level11_greater_rage:: barbarian_level1_chassis:: barbarian_rage_power_slots:: bard_base_attack_and_saves:: bard_base_spells_per_day:: bard_bonus_spells:: bard_fascinate_dc:: bard_level1_class_features_and_spell_blockers:: bard_spell_level_access_ladder:: bard_spell_save_dcs:: bard_spells_known_counts:: bard_total_spells_per_day:: bard_ver
+    cargo test -p codex --test class_level_progression_11_to_20 -- druid_level11:: druid_level12:: druid_level13:: druid_level14:: druid_level15:: paladin_level13:: paladin_level14:: paladin_level15:: paladin_level16:: paladin_level17:: paladin_level18:: paladin_level19:: paladin_level20:: ranger_level12:: ranger_level13:: ranger_level14:: ranger_level15:: ranger_level18:: ranger_level19:: ranger_
+    cargo test -p codex --test class_level_progression_2_to_10 -- barbarian_level10:: barbarian_level2:: barbarian_level3:: barbarian_level4:: barbarian_level5:: barbarian_level6:: barbarian_level7:: barbarian_level8:: barbarian_level9:: bard_level10:: bard_level2:: bard_level3:: bard_level4:: bard_level5:: bard_level6:: bard_level7:: bard_level8:: bard_level9:: cleric_level10:: cleric_level2:: cl
+    cargo test -p codex --test class_levels -- barbarian_level_up_grants_every_new_explanation:: bard_level_up_grants_every_new_explanation:: caster_level_per_casting_class:: casting_rows_for_tabled_casters:: choice_pick_links_within_its_namespace:: class_chassis_and_hit_points_pin:: class_skill_bonus_follows_class_record:: cleric_level_up_grants_every_new_explanation:: domain_and_spirit_picks_hol
+    cargo test -p codex --test corpus_catalogs -- acg_class_coverage_report:: apg_class_coverage_report:: class_feature_corpus_keys_unique:: core_rulebook_corpus_cache_shape:: corpus_license_counts_match_records_on_disk:: corpus_records_carry_valid_license_fields:: cpr_corpus_manifest:: derived_evaluator_fixture_check_class_feature:: derived_evaluator_fixture_check_class_feature_consumer_quantity:
+    cargo test -p codex --test race_rules -- advanced_race_guide_corpus_cache_shape:: alternate_racial_traits_are_never_inert:: alternate_racial_traits_change_computed_values:: apostrophes_do_not_split_explanation_ids:: dwarf_defensive_training:: dwarf_greed:: dwarf_hardy:: dwarf_race_traits:: dwarf_stability:: dwarf_stonecunning:: elf_elven_immunities:: elf_elven_magic:: elf_keen_senses:: elf_rac
+    cargo test -p codex --test source_audits -- deferral_text_matches_existing_total_engines:: generator_name_key_screening_static_audit:: rendered_prose_has_no_ingest_vocabulary:: shipping_source_has_no_bundle_tag_identifiers::
+    cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --test packaged_resources
+    cargo test -p codex-ingest --test ability_pool_picks --test class_proficiency_line_gate --test class_records_and_closure_attestation --test class_weapon_proficiency_grant_by_type --test class_weapon_proficiency_via_converter --test corpus_cache_advanced_class_guide --test corpus_cache_advanced_players_guide --test corpus_compose_to_pilot_compute --test corpus_trap_report_matches_baseline --tes
+  python script tests:
+    python3 -m unittest docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/structural_diff_test.py scripts/tests/test_book_onboarding_check.py scripts/tests/test_census_prestige_class_entry_requirements.py scripts/tests/test_check_difference_table.py scripts/tests/test_derive_spell_caster_level_duration_fixtures.py scripts/tests/test_derive_spell_range_fixtures.py scripts/tests/test_ingest_cla
+  shell script tests:
+    bash scripts/tests/test_corpus_literal_sweep.sh
+    bash scripts/tests/test_corpus_trap_audit_baseline.sh
+  frontend tests:
+    (cd apps/desktop && npm test -- src/characterHub/raceCreationCoverage.test.ts src/characterHub/rosterErrorMessage.test.ts src/characterHub/rulesAndFeaturesSection.test.ts)
+  verify.sh stages:
+    bash scripts/verify.sh --local --only corpus-trap-audit --only corpus-trap-audit-selftest --only declared-pi-audit --only shape-coverage-standing-gate
+
+left to the PR check (slow tier, never per batch; 328; names in --json):
+  desktop tests/packaged_resources.rs [packaged_resources]: 1 tests
+  desktop unittests src/main.rs [codex_desktop]: 231 tests
+  root tests/ability_pool_picks.rs [ability_pool_picks]: 2 tests
+  root tests/class_levels/main.rs [class_levels]: 6 tests
+  root tests/class_proficiency_line_gate.rs [class_proficiency_line_gate]: 3 tests
+  root tests/class_weapon_proficiency_via_converter.rs [class_weapon_proficiency_via_converter]: 1 tests
+  root tests/race_rules/main.rs [race_rules]: 1 tests
+  root tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]: 21 tests
+  root tests/sheet_rule_gated_fact_grants.rs [sheet_rule_gated_fact_grants]: 2 tests
+  root tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]: 4 tests
+  root tests/sheet_rule_natural_attack_suffix_collision.rs [sheet_rule_natural_attack_suffix_collision]: 2 tests
+  root tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]: 6 tests
+  root unittests src/lib.rs [codex]: 47 tests
+  root unittests src/lib.rs [codex_ingest]: 1 tests
+```
+(Long command lines are cut at 400 characters and the rule-per-file list, 1750+ lines, is left out; the command re-derives both.)
+
+## Audits (diff `origin/tranche-48...HEAD`)
+1. Bundle-tag leaks: no output.
+2. No-stub tokens (case-insensitive, crates src apps scripts): no output.
+3. Name guard: `git diff origin/tranche-48... | python3 scripts/name_term_guard.py --scan-stdin` -> `name-terms: stdin 73300 lines, 0 hits`, exit 0. No third-party game name in added code, test or file-name lines (`grep -inE 'kingmaker|golarion|paizo|tranche|stc-?48'` on the added lines: none).
+4. PI: `scripts/verify.sh --local --only pi-sweep` -> `PASS pi-sweep`; `cargo run --locked -p codex-ingest --bin declared_pi_shipping_audit` -> `declared-pi-audit: CLEAN` (the stage's first run failed on a guest out of disk; `run_tests.sh` reset the guest and the rerun was clean). New records: 754 of 754 OGL, 0 PI skipped, 0 unresolved.
+5. Wired integration (four checks): `OK_NO_TOKENS`, `OK_NO_NOOP_HANDLERS`, `OK_NO_MOCK_LEAKS`, `OK_NO_WOULD_STRINGS`.
+
+## Does not cover
+- The race gate (CODEX-190): no race alternate is qualified in the Favored Class sub-tab for any race; a player can add one only with the override.
+- The importer matches a race alternate by its KEY slug, else by its label; two candidates with one label and no slug match import nothing (a warning names the line). Only the committed pf_Paladin build exercises the path end to end.
+- `(Nx)` printing is proven for one record (human paladin energy resistance, 1 and 2 copies).
+- `find`'s numeric preference for race traits is proven for the druid energy resistance printing; the four other names on the collision list were checked by hand (`jq '[.[]|select(.target!=null)]|length'`: 0 for the earlier printing, 1 or 2 for the later).
+- The ingest script still stamps `static`/`display`; a rerun of it would need `restamp_wiring_class` again (the shape CODEX-189 cause 4 records; its dry run now reports 1600, 1107 before, comment on CODEX-189).
+- The slow tier and full sets outside the picked lists.
+
+## The `.MOD` measurement script
+Run from the repo root with `python3 -I`; reads `$PCGEN_CORPUS_ROOT` (default the pinned checkout's data dir).
+```python
+import json,os,glob,collections
+root=os.environ.get('PCGEN_CORPUS_ROOT',os.path.expanduser('~/workspace/repos/pcgen/data')).rstrip('/')+'/'
+cache={}
+def lines(p):
+    if p not in cache:
+        try: cache[p]=open(root+p,encoding='utf-8',errors='replace').read().split('\n')
+        except OSError: cache[p]=[]
+    return cache[p]
+recrows=set(); modrecs=[]
+for f in glob.glob('data/sheet_rules/*/*/*.json'):
+    try: d=json.load(open(f))
+    except ValueError: continue
+    for r in d if isinstance(d,list) else []:
+        cr=(r.get('provenance') or {}).get('closure_rows') or []
+        if not cr or '#' in r['id']: continue
+        p,n=cr[0].rsplit(':',1); recrows.add((p,int(n)))
+        L=lines(p); first=L[int(n)-1].split('\t')[0] if int(n)<=len(L) else ''
+        if first.endswith('.MOD'): modrecs.append((r['id'],p,first))
+idx=collections.defaultdict(list)
+for p in glob.glob(root+'pathfinder/**/*.lst',recursive=True):
+    rel=p[len(root):]
+    if '/_pfs/' in rel: continue
+    for i,l in enumerate(lines(rel),1):
+        if not l or l.startswith('#'): continue
+        f=l.split('\t'); name=f[0].strip()
+        if name.endswith('.MOD') or '.COPY=' in name or not name: continue
+        key=next((x[4:] for x in f if x.startswith('KEY:')),name)
+        cat=next((x[9:] for x in f if x.startswith('CATEGORY:')),'')
+        idx[key.upper()].append((rel,i,cat.upper()))
+aff=collections.Counter()
+for rid,p,first in modrecs:
+    nm=first[:-4]; cat=''
+    if nm.startswith('CATEGORY=') and '|' in nm: cat,nm=nm[9:].split('|',1)
+    cands=[c for c in idx.get(nm.upper(),[]) if (not cat or c[2]==cat.upper())]
+    if cands and not any((c[0],c[1]) in recrows for c in cands): aff[rid.split(':')[1]]+=1
+print('records whose own row is a .MOD:',len(modrecs))
+print('of them, plain target row has no record:',sum(aff.values()),dict(aff))
+```
