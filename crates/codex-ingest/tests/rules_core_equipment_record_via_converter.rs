@@ -193,6 +193,10 @@ mod tests {
 
         let mut examined = 0usize;
         let mut disagreements: Vec<String> = Vec::new();
+        // Typed `WEAPONPROF=` roll chains the enhancement check below skips; pinned so a new one is seen.
+        // 10: the lesser and greater archery bracers' Proficiency and Competence chains. Second count:
+        // `git ls-files 'data/corpus/*/equipment/**' | grep '\.json$' | xargs jq -c '.. | objects | .raw_bonus_chains? // empty | .[] | .qualifiers | select(.[0]|startswith("WEAPONPROF=")) | select(.[0]|startswith("WEAPONPROF=TYPE.")|not) | select(.[1]|test("^(TOHIT|DAMAGE|DAMAGE,TOHIT|TOHIT,DAMAGE)$")) | select(any(.[]; startswith("TYPE=") and (ascii_downcase != "type=enhancement")))' | awk 'END{print NR}'`
+        let mut skipped_typed_chains: Vec<String> = Vec::new();
         for (row, converted) in every_live_corpus_equipment_pair() {
             let (row, converted) = (&row, &converted);
             examined += 1;
@@ -403,6 +407,9 @@ mod tests {
                 // A chain typed other than Enhancement (the archery bracers' "as if proficient"
                 // Proficiency chain and their Competence chain) is the item's own typed bonus.
                 let other_type = q.iter().filter_map(|x| x.strip_prefix("TYPE=")).any(|t| !t.eq_ignore_ascii_case("Enhancement"));
+                if other_type && is_roll_shape && subject.and_then(|s| s.strip_prefix("WEAPONPROF=")).is_some_and(|name| !name.starts_with("TYPE.")) {
+                    skipped_typed_chains.push(format!("{id}: {}", q.join("|")));
+                }
                 if let Some(name) = subject.and_then(|s| s.strip_prefix("WEAPONPROF="))
                     && !name.starts_with("TYPE.")
                     && !other_type
@@ -457,6 +464,7 @@ mod tests {
             }
         }
 
+        assert_eq!(skipped_typed_chains.len(), 10, "typed WEAPONPROF= chains skipped: {skipped_typed_chains:#?}");
         assert!(examined > 3000, "expected the live equipment corpus, examined {examined}");
         assert!(
             disagreements.is_empty(),

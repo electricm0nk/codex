@@ -198,7 +198,7 @@ fn explain_held_spell_lines(input: &CharacterInput, package: &SheetRulePackage, 
         // An item that states no DC of its own: CRB "Saving Throws Against Magic Item Powers", 10 + the
         // spell's level + the modifier of the lowest ability score that casts a spell of that level.
         let states_dc = rule.also.iter().any(|(role, _)| *role == ValueRole::SaveDc);
-        if kind == "equipment" && !states_dc && allows_save(package, label) && let Some(level) = lowest_spell_level(label) {
+        if kind == "equipment" && !states_dc && allows_save(package, label) && let Some(level) = item_spell_level(label, split_rule_id(&line.id).0) {
             let modifier = level / 2;
             let dc = 10 + level + modifier;
             push(
@@ -221,6 +221,36 @@ fn explain_held_spell_lines(input: &CharacterInput, package: &SheetRulePackage, 
 }
 
 /// The lowest level the spell has on any class's list.
+/// The level an item's spell is read at for its DC (`decisions.md` D-28): its lowest level on the
+/// lists of the classes printed by the item's book's date (a list's table is named by its class's
+/// book; the Advanced Race Guide's additions count from that book's date), so a later book that
+/// prints the spell lower does not move an older item's DC. A book with no date, or a spell no list
+/// of that date holds, reads its lowest level on any list.
+fn item_spell_level(spell: &str, item_book: &str) -> Option<i16> {
+    use crate::rules_core::rules_catalog::advanced_race_guide::class_spell_levels::ARG_CLASS_SPELL_LEVELS;
+    use crate::rules_core::rules_catalog::rows;
+    use crate::rules_core::rules_data_package::ClassSpellListIndexRow;
+    use crate::rules_core::sheet_rule::book_source_date;
+    let item_date = book_source_date(item_book);
+    let in_print = |book: &str| item_date.zip(book_source_date(book)).is_some_and(|(item, list)| list <= item);
+    let class_book = |table: &'static str| match table.split('/').next().unwrap_or_default() {
+        "crb" => "core_rulebook",
+        "apg" => "advanced_players_guide",
+        "acg" => "advanced_class_guide",
+        book => book,
+    };
+    let lists = rows::<ClassSpellListIndexRow>("class_spell_levels/STATIC_CLASS_SPELL_LISTS")
+        .iter()
+        .filter(|row| in_print(class_book(row.list)))
+        .map(|row| rows::<(&'static str, u8)>(row.list));
+    let additions = ARG_CLASS_SPELL_LEVELS.iter().filter(|_| in_print("advanced_race_guide")).map(|(_, list)| *list);
+    lists
+        .chain(additions)
+        .filter_map(|list| list.iter().find(|(key, _)| *key == spell).map(|(_, level)| i16::from(*level)))
+        .min()
+        .or_else(|| lowest_spell_level(spell))
+}
+
 fn lowest_spell_level(spell: &str) -> Option<i16> {
     use crate::rules_core::rules_catalog::class_spell_levels::{class_spell_level, classes_with_spell_lists};
     classes_with_spell_lists().into_iter().filter_map(|class| class_spell_level(class, spell)).min().map(i16::from)
@@ -373,13 +403,14 @@ mod tests {
 
     /// CRB "Saving Throws Against Magic Item Powers": an item spell's DC is 10 + the spell's level + the
     /// modifier of the lowest score that casts a spell of that level, at the spell's lowest level on
-    /// any class list. Feather Fall (1st) 11, Detect Thoughts (1st on an occult class list) 11, Fly (3rd) 14,
-    /// Freedom of Movement (4th) 16. The winged boots' line keeps its
+    /// the class lists printed by the item's book's date (`decisions.md` D-28). Feather Fall (1st) 11,
+    /// Detect Thoughts 13 (2nd on the Core Rulebook's lists; the later Psychic's 1st does not move a
+    /// Core Rulebook helm), Fly (3rd) 14, Freedom of Movement (4th) 16. The winged boots' line keeps its
     /// own numbers: caster level 8, 3 uses a day. A DC the record states wins (Celestial Armor's Fly,
     /// 14); a spell that allows no save (Mage Hand) has no DC.
     #[test]
     fn an_item_spell_that_states_no_dc_takes_ten_plus_its_level_plus_the_lowest_casting_scores_modifier() {
-        for (item, spell, dc) in [("ring_of_feather_falling", "featherfall", 11), ("helm_of_telepathy", "detectthoughts", 11), ("boots_winged", "fly", 14), ("ring_of_freedom_of_movement", "freedomofmovement", 16), ("celestial_armor", "fly", 14)] {
+        for (item, spell, dc) in [("ring_of_feather_falling", "featherfall", 11), ("helm_of_telepathy", "detectthoughts", 13), ("boots_winged", "fly", 14), ("ring_of_freedom_of_movement", "freedomofmovement", 16), ("celestial_armor", "fly", 14)] {
             let rows = rows(&wearing(item));
             let dc_row = row(&rows, &format!("spell_use.item.{item}.0.{spell}.save_dc"));
             assert_eq!(dc_row.map(|r| r.value), Some(dc), "{item}: {dc_row:?}");
@@ -389,6 +420,20 @@ mod tests {
         assert_eq!(row(&boots, "spell_use.item.boots_winged.0.fly.times").map(|r| r.value), Some(3));
         assert!(row(&boots, "spell_use.item.boots_winged.0.fly.time_unit").is_some_and(|r| r.detail.starts_with("Day:")), "{boots:?}");
         assert!(row(&rows(&wearing("hand_of_the_mage")), "spell_use.item.hand_of_the_mage.0.magehand.save_dc").is_none(), "Mage Hand allows no save");
+    }
+
+    /// The level an item's spell is read at (`decisions.md` D-28): its lowest on the lists of the
+    /// classes printed by the item's book's date. Detect Thoughts is 2nd for every Core Rulebook class
+    /// and 1st for the Psychic (Occult Adventures, 2015-07): a Core Rulebook item reads 2, an Occult
+    /// Adventures item 1; a book with no date reads the lowest on any list, as does a spell no list
+    /// of its date holds.
+    #[test]
+    fn an_item_spell_is_read_at_its_level_on_the_class_lists_of_the_items_date() {
+        assert_eq!(super::item_spell_level("Detect Thoughts", "core_rulebook"), Some(2));
+        assert_eq!(super::item_spell_level("Detect Thoughts", "occult_adventures"), Some(1));
+        assert_eq!(super::item_spell_level("Detect Thoughts", "no_such_book"), Some(1));
+        assert_eq!(super::item_spell_level("Feather Fall", "core_rulebook"), Some(1));
+        assert_eq!(super::item_spell_level("No Such Spell", "core_rulebook"), None);
     }
 
     /// A class feature's spell-like abilities are lines beside its record (`<record>#spell<n>_<spell>`),

@@ -2012,16 +2012,7 @@ fn build_create_input(
             levels.insert(0, CharacterClassLevel { class_id, level: hit_dice });
         }
     }
-    // A creature race with no Create record carries its record's ability adjustments on the saved
-    // scores, as an import of it does; a Create race's come from its chassis.
-    if crate::race_catalog::race_corpus().as_ref().is_ok_and(|corpus| corpus.resolve_key(&request.race_id).is_none()) {
-        let adjustments = codex::rules_core::pilot_compute::creature_ability_adjustments(&character_input);
-        let scores = &mut character_input.chosen.ability_scores;
-        let fields = [&mut scores.strength, &mut scores.dexterity, &mut scores.constitution, &mut scores.intelligence, &mut scores.wisdom, &mut scores.charisma];
-        for (score, adjustment) in fields.into_iter().zip(adjustments) {
-            *score += adjustment;
-        }
-    }
+    add_creature_ability_adjustments(&mut character_input);
     match resolve_alternate_trait_choices(&request.race_id, &request.selected_alternate_trait_keys) {
         Ok(choices) => character_input.chosen.selected_choices.extend(choices),
         Err(diagnostics) => return Err(diagnostics),
@@ -3089,6 +3080,43 @@ fn sheet_skill_trait_modifier_rows(input: &CharacterInput) -> Vec<ExplanationDto
         .collect()
 }
 
+/// A creature race with no Create record carries its record's ability adjustments on the saved
+/// scores, as an import of it does; a Create race's come from its chassis. `false` when nothing changed.
+fn add_creature_ability_adjustments(input: &mut CharacterInput) -> bool {
+    if !crate::race_catalog::race_corpus().as_ref().is_ok_and(|corpus| corpus.resolve_key(&input.chosen.race_id).is_none()) {
+        return false;
+    }
+    let adjustments = codex::rules_core::pilot_compute::creature_ability_adjustments(input);
+    let scores = &mut input.chosen.ability_scores;
+    let fields = [&mut scores.strength, &mut scores.dexterity, &mut scores.constitution, &mut scores.intelligence, &mut scores.wisdom, &mut scores.charisma];
+    for (score, adjustment) in fields.into_iter().zip(adjustments) {
+        *score += adjustment;
+    }
+    adjustments != [0; 6]
+}
+
+/// The first build whose Create and Import add a creature race's ability adjustments to the saved
+/// scores (release `alpha-v0.46.188`; Create from `dfb17bea87`, Import from `36aef3f407`).
+const FIRST_BUILD_WITH_CREATURE_SCORES: u32 = 188;
+/// Appended to a save's app version once its first load added the adjustments.
+const CREATURE_SCORES_MARK: &str = "+creature-scores";
+
+/// A save written by a released build before [`FIRST_BUILD_WITH_CREATURE_SCORES`] holds a creature's
+/// scores as the player set them: add the adjustments once, mark the version, and save. A version with
+/// no build number (a development build, `0.49.0`, `codex-dev`) is not known to be old and is left alone.
+fn migrate_old_creature_scores(root: &Path, envelope: &mut SavedCharacterEnvelope) -> Result<(), String> {
+    let version = &envelope.app_or_runtime_version;
+    let build = version.split('.').nth(2).and_then(|build| build.parse::<u32>().ok()).unwrap_or(0);
+    if version.ends_with(CREATURE_SCORES_MARK) || !(1..FIRST_BUILD_WITH_CREATURE_SCORES).contains(&build) {
+        return Ok(());
+    }
+    if add_creature_ability_adjustments(&mut envelope.character_input) {
+        envelope.app_or_runtime_version.push_str(CREATURE_SCORES_MARK);
+        save_and_mirror(envelope, root)?;
+    }
+    Ok(())
+}
+
 pub(crate) fn load_saved_character_at_root(
     root: &Path,
 ) -> Result<LoadSavedCharacterResponse, String> {
@@ -3162,6 +3190,7 @@ pub(crate) fn sheet_load_at_root(root: &Path, input: &CharacterInput) -> Result<
 fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
     // The store's load already moves an old save's family ranks to one specialty (`decisions.md §2.2`).
     let mut envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
+    migrate_old_creature_scores(root, &mut envelope)?;
     build_character_ledger_on_first_load(root, &envelope.character_input);
     // Before anything computes: an old save gets its Default set and its bundle pieces (§8, §30).
     let held_rows = held_copy_rows(root, &envelope.character_input)?;
@@ -13366,6 +13395,60 @@ mod tests {
         let imported = (imported.strength, imported.dexterity, imported.constitution, imported.intelligence, imported.wisdom, imported.charisma);
         assert_eq!(created, imported, "Create and Import of one creature from one base");
         assert_ne!(created.0, base.strength, "the couatl's record states a Strength adjustment");
+    }
+
+    /// A creature saved by a build before 188 (the first whose Create and Import add a creature race's
+    /// ability adjustments) holds its base scores. Its first load adds the adjustments once, saves them,
+    /// and marks the save so a second load adds nothing. A human of the same build, and a creature
+    /// of a build with no build number (a development build, `0.49.0`), keep their scores.
+    #[test]
+    fn an_old_save_of_a_creature_gets_its_ability_adjustments_once_at_load() {
+        let request = request_for_class("race:couatl", "class:couatl_outsider", 12);
+        let base = request.ability_scores.clone();
+        let base = (base.strength, base.dexterity, base.constitution, base.intelligence, base.wisdom, base.charisma);
+        let scores = |root: &Path| {
+            let s = SavedCharacterStore::load(root).expect("reload").character_input.chosen.ability_scores;
+            (s.strength, s.dexterity, s.constitution, s.intelligence, s.wisdom, s.charisma)
+        };
+        let old_save = |label: &str, request: &CreateCharacterRequest, version: &str| {
+            let root = tempdir(label);
+            let response = create_character_at_root(&root, request, version.to_owned()).expect("create call should not error");
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+            // The shape a build before 188 saved: the scores as the player set them.
+            let mut envelope = SavedCharacterStore::load(&root).expect("reload");
+            let s = &mut envelope.character_input.chosen.ability_scores;
+            (s.strength, s.dexterity, s.constitution, s.intelligence, s.wisdom, s.charisma) = (request.ability_scores.strength, request.ability_scores.dexterity, request.ability_scores.constitution, request.ability_scores.intelligence, request.ability_scores.wisdom, request.ability_scores.charisma);
+            SavedCharacterStore::save(&envelope, &root).expect("save the old shape");
+            root
+        };
+        let created = {
+            let root = tempdir("creature-scores-now");
+            create_character_at_root(&root, &request, "0.49.200".to_owned()).expect("create call should not error");
+            let created = scores(&root);
+            std::fs::remove_dir_all(&root).ok();
+            created
+        };
+        assert_ne!(created, base, "the couatl's record states adjustments");
+
+        let root = old_save("creature-scores-old", &request, "0.46.187");
+        assert_eq!(scores(&root), base, "the old shape");
+        load_saved_character_at_root(&root).expect("loads");
+        assert_eq!(scores(&root), created, "the first load adds the adjustments and saves them");
+        load_saved_character_at_root(&root).expect("loads again");
+        assert_eq!(scores(&root), created, "a second load adds nothing");
+        std::fs::remove_dir_all(&root).ok();
+
+        let root = old_save("creature-scores-dev", &request, "0.49.0");
+        load_saved_character_at_root(&root).expect("loads");
+        assert_eq!(scores(&root), base, "a development build's save is not known to be old");
+        std::fs::remove_dir_all(&root).ok();
+
+        let human = request_for_class("race:human", "class:fighter", 1);
+        let root = old_save("human-scores-old", &human, "0.46.187");
+        let before = scores(&root);
+        load_saved_character_at_root(&root).expect("loads");
+        assert_eq!(scores(&root), before, "a Create race's adjustments come from its chassis");
+        std::fs::remove_dir_all(&root).ok();
     }
 
     /// A monster race is a race: its converted record states its racial hit dice as levels of a
