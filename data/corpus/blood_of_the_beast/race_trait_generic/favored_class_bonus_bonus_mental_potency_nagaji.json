@@ -1,11 +1,9 @@
 {
-  "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-17T14:40:10Z",
   "data": {
+    "description": "Add 1/5 to the Hit-Die limit and the total number of Hit Die affected with each enchantment or illusion spell the mesmerist casts. This bonus stacks with the mesmerist's mental potency class feature and is applicable under the same conditions as that ability.",
     "key": "Favored Class Bonus ~ Bonus Mental Potency ~ Nagaji",
     "name": "Bonus Mental Potency",
-    "description": "Add 1/5 to the Hit-Die limit and the total number of Hit Die affected with each enchantment or illusion spell the mesmerist casts. This bonus stacks with the mesmerist's mental potency class feature and is applicable under the same conditions as that ability.",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -61,18 +59,21 @@
       }
     ]
   },
-  "source": {
-    "kind": "lst_token",
-    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_race.lst",
-    "sha256": "fb610484bfc5ca8519276ba64fc264a6255432b6587a6e0f8bc70b7cb35a6630",
-    "line": 114,
-    "record_key": "Favored Class Bonus ~ Bonus Mental Potency ~ Nagaji"
-  },
-  "wiring_class": "static",
-  "wiring_class_signals": [
-    "static:has_magnitude_token"
-  ],
+  "ingested_at": "2026-12-17T14:40:10Z",
   "license": "OGL",
   "pi_field": null,
-  "pi_marker": null
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 114,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Bonus Mental Potency ~ Nagaji",
+    "sha256": "fb610484bfc5ca8519276ba64fc264a6255432b6587a6e0f8bc70b7cb35a6630"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
 }

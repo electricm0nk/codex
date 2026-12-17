@@ -1,11 +1,9 @@
 {
-  "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-17T14:40:10Z",
   "data": {
+    "description": "Vigilante: Gain +1/2 on Bluff checks when attempting to tell a lie that would be true from the point of view of the vigilante's current identity.",
     "key": "Favored Class Bonus ~ Vigilante ~ Gnome",
     "name": "Other Identity Bluff Bonus",
-    "description": "Vigilante: Gain +1/2 on Bluff checks when attempting to tell a lie that would be true from the point of view of the vigilante's current identity.",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -65,18 +63,21 @@
       }
     ]
   },
-  "source": {
-    "kind": "lst_token",
-    "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue/ui_abilities_race.lst",
-    "sha256": "fe47a997c4a59e218e55a3a23216056556ef2804609a008fa815a916270a9988",
-    "line": 14,
-    "record_key": "Favored Class Bonus ~ Vigilante ~ Gnome"
-  },
-  "wiring_class": "static",
-  "wiring_class_signals": [
-    "static:has_magnitude_token"
-  ],
+  "ingested_at": "2026-12-17T14:40:10Z",
   "license": "OGL",
   "pi_field": null,
-  "pi_marker": null
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue/ui_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Vigilante ~ Gnome",
+    "sha256": "fe47a997c4a59e218e55a3a23216056556ef2804609a008fa815a916270a9988"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
 }

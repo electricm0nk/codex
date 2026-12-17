@@ -1,11 +1,9 @@
 {
-  "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-17T14:40:10Z",
   "data": {
+    "description": "Summoner: Add a +1/4 natural armor bonus to the AC of the summoner's eidolon.",
     "key": "Favored Class Bonus ~ Eidolon Natural Armor",
     "name": "Bonus Eidolon Natural Armor",
-    "description": "Summoner: Add a +1/4 natural armor bonus to the AC of the summoner's eidolon.",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -69,18 +67,21 @@
       }
     ]
   },
-  "source": {
-    "kind": "lst_token",
-    "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide/arg_abilities_race.lst",
-    "sha256": "ea475d7c207e2c4b182019997689ca48a090019620250e43bc4e85b0ff77c3a3",
-    "line": 1404,
-    "record_key": "Favored Class Bonus ~ Eidolon Natural Armor"
-  },
-  "wiring_class": "static",
-  "wiring_class_signals": [
-    "static:has_magnitude_token"
-  ],
+  "ingested_at": "2026-12-17T14:40:10Z",
   "license": "OGL",
   "pi_field": null,
-  "pi_marker": null
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 1404,
+    "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide/arg_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Eidolon Natural Armor",
+    "sha256": "ea475d7c207e2c4b182019997689ca48a090019620250e43bc4e85b0ff77c3a3"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
 }

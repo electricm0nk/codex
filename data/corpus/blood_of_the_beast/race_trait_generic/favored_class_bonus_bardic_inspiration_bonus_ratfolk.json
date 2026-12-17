@@ -1,11 +1,9 @@
 {
-  "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-17T14:40:10Z",
   "data": {
+    "description": "Increase the bonus provided by the bard's inspire competence performance by 1/6, and add 1/6 to the number of allies the bard can affect with his inspire greatness performance.",
     "key": "Favored Class Bonus ~ Bardic Inspiration Bonus ~ Ratfolk",
     "name": "Bardic Inspiration Bonus",
-    "description": "Increase the bonus provided by the bard's inspire competence performance by 1/6, and add 1/6 to the number of allies the bard can affect with his inspire greatness performance.",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -57,18 +55,21 @@
       }
     ]
   },
-  "source": {
-    "kind": "lst_token",
-    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_race.lst",
-    "sha256": "fb610484bfc5ca8519276ba64fc264a6255432b6587a6e0f8bc70b7cb35a6630",
-    "line": 133,
-    "record_key": "Favored Class Bonus ~ Bardic Inspiration Bonus ~ Ratfolk"
-  },
-  "wiring_class": "static",
-  "wiring_class_signals": [
-    "static:has_magnitude_token"
-  ],
+  "ingested_at": "2026-12-17T14:40:10Z",
   "license": "OGL",
   "pi_field": null,
-  "pi_marker": null
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 133,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Bardic Inspiration Bonus ~ Ratfolk",
+    "sha256": "fb610484bfc5ca8519276ba64fc264a6255432b6587a6e0f8bc70b7cb35a6630"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
 }

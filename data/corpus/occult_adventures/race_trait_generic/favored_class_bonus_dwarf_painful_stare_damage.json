@@ -1,11 +1,9 @@
 {
-  "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-17T14:40:10Z",
   "data": {
+    "description": "Increase painful stare's damage by 1/4 point.",
     "key": "Favored Class Bonus ~ Dwarf ~ Painful Stare Damage",
     "name": "Bonus Painful Stare Damage",
-    "description": "Increase painful stare's damage by 1/4 point.",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -61,18 +59,21 @@
       }
     ]
   },
-  "source": {
-    "kind": "lst_token",
-    "path": "pathfinder/paizo/roleplaying_game/occult_adventures/oa_abilities_race.lst",
-    "sha256": "215b785952533770f80f1be0ec5a6ee3c085c5c0dcba86f537434c44c06d166d",
-    "line": 127,
-    "record_key": "Favored Class Bonus ~ Dwarf ~ Painful Stare Damage"
-  },
-  "wiring_class": "static",
-  "wiring_class_signals": [
-    "static:has_magnitude_token"
-  ],
+  "ingested_at": "2026-12-17T14:40:10Z",
   "license": "OGL",
   "pi_field": null,
-  "pi_marker": null
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 127,
+    "path": "pathfinder/paizo/roleplaying_game/occult_adventures/oa_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Dwarf ~ Painful Stare Damage",
+    "sha256": "215b785952533770f80f1be0ec5a6ee3c085c5c0dcba86f537434c44c06d166d"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
 }

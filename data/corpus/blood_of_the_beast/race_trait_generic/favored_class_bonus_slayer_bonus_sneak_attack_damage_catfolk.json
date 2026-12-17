@@ -1,11 +1,9 @@
 {
-  "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-17T14:40:10Z",
   "data": {
+    "description": "Add 1/3 to the result of any sneak attack damage that the slayer deals after all sneak attack damage dice have been totaled.",
     "key": "Favored Class Bonus ~ Slayer Bonus Sneak Attack Damage ~ Catfolk",
     "name": "Bonus Sneak Attack Damage",
-    "description": "Add 1/3 to the result of any sneak attack damage that the slayer deals after all sneak attack damage dice have been totaled.",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -61,18 +59,21 @@
       }
     ]
   },
-  "source": {
-    "kind": "lst_token",
-    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_race.lst",
-    "sha256": "fb610484bfc5ca8519276ba64fc264a6255432b6587a6e0f8bc70b7cb35a6630",
-    "line": 63,
-    "record_key": "Favored Class Bonus ~ Slayer Bonus Sneak Attack Damage ~ Catfolk"
-  },
-  "wiring_class": "static",
-  "wiring_class_signals": [
-    "static:has_magnitude_token"
-  ],
+  "ingested_at": "2026-12-17T14:40:10Z",
   "license": "OGL",
   "pi_field": null,
-  "pi_marker": null
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 63,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Slayer Bonus Sneak Attack Damage ~ Catfolk",
+    "sha256": "fb610484bfc5ca8519276ba64fc264a6255432b6587a6e0f8bc70b7cb35a6630"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
 }

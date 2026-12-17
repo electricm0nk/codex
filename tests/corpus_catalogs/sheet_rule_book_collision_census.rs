@@ -101,6 +101,14 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("feat", "sociable"),
     ("feat", "voice_of_the_sibyl"),
     ("feat", "warrior_priest"),
+    // Race alternate favored class bonuses the Advanced Player's Guide printed first as words only; the Advanced
+    // Race Guide reprint states the bonus (a pool or skill situation number). `find()` takes a race trait
+    // printing that states a number over one that states words only, so all five take the reprint.
+    ("race_trait", "favored_class_bonus_energy_resistance_druid"),
+    ("race_trait", "favored_class_bonus_skills_creature_attitude"),
+    ("race_trait", "favored_class_bonus_skills_feint_gather_information"),
+    ("race_trait", "favored_class_bonus_skills_intimidate_identify_creatures"),
+    ("race_trait", "favored_class_bonus_skills_social"),
 ];
 
 const HELD_KINDS: &[&str] = &["feat", "trait", "equipment", "spell", "skill", "race_trait", "class_feature"];

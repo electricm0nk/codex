@@ -1,11 +1,9 @@
 {
-  "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-17T14:40:10Z",
   "data": {
+    "description": "Gain 1/6 of a bonus feat. This feat must be an item creation feat, a metamagic feat, or Spell Mastery.",
     "key": "Favored Class Bonus ~ Bonus Wizard Feat ~ Vanara",
     "name": "Bonus Wizard Feat",
-    "description": "Gain 1/6 of a bonus feat. This feat must be an item creation feat, a metamagic feat, or Spell Mastery.",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -57,18 +55,21 @@
       }
     ]
   },
-  "source": {
-    "kind": "lst_token",
-    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_race.lst",
-    "sha256": "fb610484bfc5ca8519276ba64fc264a6255432b6587a6e0f8bc70b7cb35a6630",
-    "line": 199,
-    "record_key": "Favored Class Bonus ~ Bonus Wizard Feat ~ Vanara"
-  },
-  "wiring_class": "static",
-  "wiring_class_signals": [
-    "static:has_magnitude_token"
-  ],
+  "ingested_at": "2026-12-17T14:40:10Z",
   "license": "OGL",
   "pi_field": null,
-  "pi_marker": null
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 199,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Bonus Wizard Feat ~ Vanara",
+    "sha256": "fb610484bfc5ca8519276ba64fc264a6255432b6587a6e0f8bc70b7cb35a6630"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
 }

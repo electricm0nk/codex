@@ -1729,6 +1729,11 @@ fn favored_class_options(package: &SheetRulePackage, input: &CharacterInput, bas
             .rules
             .values()
             .filter(|rule| !rule.id.contains('#') && race_alternate_for(rule, class))
+            // A name two books print is one option, the printing `find` takes.
+            .filter(|rule| {
+                let (_, kind, slug) = split_rule_id(&rule.id);
+                package.find(kind, slug).is_some_and(|id| *id == rule.id)
+            })
             .map(|rule| {
                 let unmet = ability_prereqs::unmet(package, &held, &facts, &rule.applies);
                 AbilityOption {
@@ -1831,6 +1836,19 @@ mod tests {
         assert!(!aasimar.qualified && !aasimar.unmet.is_empty(), "{:?}", aasimar.unmet);
         let other_class = |o: &&AbilityOption| o.id.contains(":race_trait:") && !package().rule(&o.id[FAVORED_BONUS_POOL.len() + 1..]).is_some_and(|r| r.tags.iter().any(|t| t == "FavoredClassPaladin"));
         assert!(!options.iter().any(|o| other_class(&o)), "only the paladin's alternates are offered");
+    }
+
+    /// An alternate two books print under one name is offered once, as the printing that states its bonus as a
+    /// number: the druid's energy resistance (the Advanced Player's Guide's printing states words only, the
+    /// Advanced Race Guide's a `druid_energy_resistance` pool bonus).
+    #[test]
+    fn ability_budget_favored_class_offers_one_printing_of_a_race_alternate() {
+        use crate::rules_core::character_input::SelectedChoice;
+        let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "druid", 4);
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: FAVORED_CLASS_CHOICE_ID.to_owned(), selection_id: "class:druid".to_owned() });
+        let options = favored_class_options(package(), &input, &compute_pilot_base_chassis(&input));
+        let printings: Vec<&str> = options.iter().map(|o| o.id.as_str()).filter(|id| id.ends_with(":race_trait:favored_class_bonus_energy_resistance_druid")).collect();
+        assert_eq!(printings, ["favored_class_bonus:advanced_race_guide:race_trait:favored_class_bonus_energy_resistance_druid"]);
     }
 
     /// E0.1's mapping (`artifacts/epic_0/abilities-census.json` `subtabs.<tab>.pcgen_categories_player_editable`):

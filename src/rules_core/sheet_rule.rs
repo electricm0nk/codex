@@ -1409,9 +1409,9 @@ impl SheetRulePackage {
             return Some(core);
         }
         let first = ids.iter().min()?;
-        // An equipment printing whose data states words only yields to one stating the bonus as
-        // a number (an earlier book's data often carries the rule as prose only).
-        if kind == "equipment" && ids.len() > 1 && !self.states_a_number(first) {
+        // An equipment or race trait printing whose data states words only yields to one stating the
+        // bonus as a number (an earlier book's data often carries the rule as prose only).
+        if matches!(kind, "equipment" | "race_trait") && ids.len() > 1 && !self.states_a_number(first) {
             if let Some(numeric) = ids.iter().filter(|id| self.states_a_number(id)).min() {
                 return Some(numeric);
             }

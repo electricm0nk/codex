@@ -1,11 +1,9 @@
 {
-  "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-17T14:40:10Z",
   "data": {
+    "description": "The psychic gains 1/6 of a phrenic amplification.",
     "key": "Favored Class Bonus ~ Psychic ~ Wyrwood",
     "name": "Bonus Phrenic Amplification",
-    "description": "The psychic gains 1/6 of a phrenic amplification.",
     "raw_tokens": [
       {
         "key": "KEY",
@@ -65,18 +63,22 @@
       }
     ]
   },
-  "source": {
-    "kind": "lst_token",
-    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_race_oa.lst",
-    "sha256": "99a6163273015f64c9c1e12feb3edcec038222dde281e07e2324e81331348ce3",
-    "line": 8,
-    "record_key": "Favored Class Bonus ~ Psychic ~ Wyrwood"
-  },
-  "wiring_class": "static",
-  "wiring_class_signals": [
-    "static:has_magnitude_token"
-  ],
+  "ingested_at": "2026-12-17T14:40:10Z",
   "license": "OGL",
   "pi_field": null,
-  "pi_marker": null
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_race_oa.lst",
+    "record_key": "Favored Class Bonus ~ Psychic ~ Wyrwood",
+    "sha256": "99a6163273015f64c9c1e12feb3edcec038222dde281e07e2324e81331348ce3"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
 }
