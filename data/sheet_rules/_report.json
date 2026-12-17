@@ -2,8 +2,8 @@
   "records": 54244,
   "converted": 54244,
   "refused": 0,
-  "rules_written": 84229,
-  "var_tables": 6676,
+  "rules_written": 85400,
+  "var_tables": 7056,
   "by_kind": {
     "ability": {
       "records": 4476,
@@ -102,7 +102,7 @@
     }
   },
   "refused_by_token_type": {},
-  "degraded_records": 433,
+  "degraded_records": 451,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -115,7 +115,7 @@
     "BONUS\u003aSTAT (target BASESPELLSTAT)": 2,
     "BONUS\u003aSTAT (target BASESPELLSTAT;CLASS)": 2,
     "BONUS\u003aSTAT (target BASESPELLSTAT;Class)": 8,
-    "BONUS\u003a[redacted PI]": 4,
+    "BONUS\u003a[redacted PI]": 2,
     "FORMULA\u003aCL-no-owner": 16,
     "FORMULA\u003aCOUNT[FEATNAME]": 2,
     "FORMULA\u003aMOVE[WALK]": 2,
@@ -145,10 +145,10 @@
     "FORMULA\u003amalformed (parser refusals) (empty)": 2,
     "FORMULA\u003avar(<export token>) (ACCHECK\u003a equipment/encumbrance state)": 8,
     "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 2,
-    "FORMULA\u003avar(<export token>) (ENCUMBRANCE\u003a equipment/encumbrance state)": 3,
+    "FORMULA\u003avar(<export token>) (ENCUMBRANCE\u003a equipment/encumbrance state)": 21,
     "FORMULA\u003avar(<export token>) (MOVEBASE\u003a equipment/encumbrance state)": 9,
-    "FORMULA\u003avar(<export token>) (SPELLFAILURE\u003a equipment/encumbrance state)": 1,
-    "FORMULA\u003avar(AC)": 11,
+    "FORMULA\u003avar(<export token>) (SPELLFAILURE\u003a equipment/encumbrance state)": 19,
+    "FORMULA\u003avar(AC)": 12,
     "FORMULA\u003avar(ARMOR)": 2,
     "FORMULA\u003avar(COUNT)": 3,
     "FORMULA\u003avar(HD)": 1,

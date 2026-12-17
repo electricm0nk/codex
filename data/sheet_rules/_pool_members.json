@@ -847,6 +847,15 @@
     ],
     "rules": []
   },
+  "dwarf_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Dwarf Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
+  },
   "eldritch_heritage_selection": {
     "member_pool": "eldritch_heritage_bloodline",
     "any_tags": [
@@ -867,6 +876,15 @@
       "Elf Elemental Resistance"
     ],
     "rules": []
+  },
+  "elf_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Elf Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
   },
   "emissary_bonus_feat": {
     "member_pool": "feat",
@@ -892,6 +910,14 @@
     "rules": [
       "ultimate_psionics\u003afeat\u003aexpanded_knowledge"
     ]
+  },
+  "familiar_alertness_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Familiar Alertness Choice",
+      "FamiliarAlertnessChoice"
+    ],
+    "rules": []
   },
   "fated_guide_manifestation_replacement": {
     "member_pool": "internal",
@@ -988,6 +1014,15 @@
     ],
     "rules": []
   },
+  "gnome_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Gnome Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
+  },
   "guided_hand_selection": {
     "member_pool": "internal",
     "any_tags": [
@@ -1023,12 +1058,39 @@
     ],
     "rules": []
   },
+  "half_elf_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Half-Elf Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
+  },
   "half_fiend_ability_bonus": {
     "member_pool": "special_ability",
     "any_tags": [
       "TemplateAbilityBonus"
     ],
     "rules": []
+  },
+  "half_orc_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Half-Orc Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
+  },
+  "halfling_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Halfling Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
   },
   "harrowed_trumps": {
     "member_pool": "special_ability",
@@ -1088,6 +1150,15 @@
       "HouseOfPerfectionFeat"
     ],
     "rules": []
+  },
+  "human_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Human Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
   },
   "id_rager_anger_feat": {
     "member_pool": "feat",
@@ -1535,48 +1606,6 @@
       "advanced_players_guide\u003aability\u003aracial_heritage_choice"
     ]
   },
-  "racial_heritage_racial_trait_android": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Android MA Racial Trait"
-    ],
-    "rules": []
-  },
-  "racial_heritage_racial_trait_aquatic_elf": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Aquatic Elf MA Racial Trait"
-    ],
-    "rules": []
-  },
-  "racial_heritage_racial_trait_lashunta": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Lashunta MA Racial Trait"
-    ],
-    "rules": []
-  },
-  "racial_heritage_racial_trait_monkey_goblin": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Monkey Goblin MA Racial Trait"
-    ],
-    "rules": []
-  },
-  "racial_heritage_racial_trait_syrinx": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Syrinx MA Racial Trait"
-    ],
-    "rules": []
-  },
-  "racial_heritage_racial_trait_triaxian": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Triaxian MA Racial Trait"
-    ],
-    "rules": []
-  },
   "ranger_combat_style_feat": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -1619,6 +1648,13 @@
     "any_tags": [],
     "rules": [
       "bestiary_3\u003amonster_ability\u003agraveknight_ruinous_revivification"
+    ]
+  },
+  "samsaran_shards_of_the_past_skills": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "bestiary_4\u003arace_trait\u003asamsaran_shards_of_the_past"
     ]
   },
   "samurai_expertise": {
