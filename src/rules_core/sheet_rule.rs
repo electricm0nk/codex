@@ -1693,7 +1693,8 @@ impl CharacterFacts {
                 .map(i64::from),
             size,
             base_size: size,
-            hit_dice: 0,
+            // PCGen's `HD`: one hit die per class level, the racial class's included.
+            hit_dice: level,
             base_attack: i64::from(computation.base_attack_bonus),
             base_saves: [computation.base_saves.fortitude, computation.base_saves.reflex, computation.base_saves.will]
                 .map(i64::from),
@@ -1729,8 +1730,10 @@ impl CharacterFacts {
                 picks.record_pick(&pick.record_key, target);
             }
         }
+        let level = class_levels.iter().map(|(_, l)| *l).sum();
         CharacterFacts {
-            level: class_levels.iter().map(|(_, l)| *l).sum(),
+            level,
+            hit_dice: level,
             class_levels,
             ability_scores,
             ability_mods: ability_scores.map(|score| (score - 10).div_euclid(2)),

@@ -134,6 +134,27 @@ mod tests {
         assert_eq!(character_size(&human), Some(SizeCategory::Medium));
     }
 
+    /// A character's hit dice are its total class levels, its racial class included (PCGen's `HD`;
+    /// the export's 30 Dragon levels), on both fact builders; so the templates a great wyrm's record
+    /// grants by hit-dice band (`HD:<lo>-<hi>:TEMPLATE:`) are held: its Colossal natural attacks,
+    /// its Colossal reach and the great wyrm template.
+    #[test]
+    fn a_creatures_hit_dice_hold_its_hit_dice_banded_templates() {
+        use crate::rules_core::pilot_compute::compute_pilot_base_chassis;
+        use crate::rules_core::sheet_rule::{held_set, CharacterFacts, HeldSeed};
+        let input = gold_dragon_great_wyrm();
+        let hit_dice: i64 = exported("CLASS.1.LEVEL").parse().unwrap();
+        let from_character = CharacterFacts::from_character(&input, &compute_pilot_base_chassis(&input));
+        assert_eq!(from_character.hit_dice, hit_dice, "from_character");
+        let facts = CharacterFacts::from_record(&input);
+        assert_eq!(facts.hit_dice, hit_dice, "from_record");
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the package loads");
+        let held = held_set(package, &HeldSeed::from_record(&input), &facts);
+        for id in ["bestiary:template:dragon_attacks_colossal", "bestiary:template:dragon_colossal", "bestiary:template:great_wyrm"] {
+            assert!(held.rules.contains_key(id) && !held.removed.contains(id), "{id} is held");
+        }
+    }
+
     /// The great wyrm's fly speed is what its held Dragon Fly Speed row states (Fly 100) plus the
     /// three +50 steps its Colossal size reaches, as PCGen's export moves it; a mode the creature's
     /// own row states (walk, swim) is not repeated here.
