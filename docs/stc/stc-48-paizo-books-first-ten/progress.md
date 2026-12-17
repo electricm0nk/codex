@@ -150,6 +150,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E7.9 (CODEX-98) attempt 2 (run 3) | complete (4 of 4: R4-11 closed with CODEX-188, every-attack lines reach melee, ranged and thrown lines once; R4-10 desktop test read ok; picker runs root 4772 passed 0 failed, desktop 906 passed 0 failed) | code `194d7d23ca` (pre-rebase SHA; landed SHA in `git log --grep "E7.9 attempt 2: an item"`) | `artifacts/epic_7/E7.9_cycle_receipt.md`
 - E7.10 (CODEX-99) (run 3) | complete (8 of 8 items: door passes over a guest with no Xvfb for ui-smoke, 3 rows 3/3 green on test-01, fresh root holds 7; samples on the box, census sample_files=38, cargo sample test 38 of 38 converted; reclaim scans ~/cargo-target; slow stage names failed tests; release check retro event to the caller's tree; lock heartbeat already in fdc22f10a3; guest parity 62 of 62 compared, operator file skips there) | see `git log --grep E7.10` on tranche-48 | `artifacts/epic_7/E7.10_cycle_receipt.md`
 - found CODEX-181 (run 3) | complete (hit dice = total class levels in both fact builders; great wyrm holds dragon_attacks_colossal, dragon_colossal, great_wyrm; picked tests green, parity lists unchanged) | see `git log --grep 'found CODEX-181'` on tranche-48 | `artifacts/found/CODEX-181_cycle_receipt.md`
+- found CODEX-170 (run 3) | partial (3 of 3 criterion rows gone, difference-count 113 -> 110; race alternate favored class bonuses: 754 converted records, offered, imported, printed; parity gate 39 of 39; remainder 1 sub-cause: race gate never met, CODEX-190; card In Progress, todd-review) | see `git log --grep 'found CODEX-170'` on tranche-48 | `artifacts/found/CODEX-170_cycle_receipt.md`
 
 ## DISCOVERED
 - CODEX-121 (from E7.5 attempt 1): the converter did not resolve a class's automatically known power (psion Detect Psionics, `KNOWNSPELLS`); 1 R5 row; converter half in E7.2's files (a621304389), engine half E7.5 attempt 2; Done.
@@ -215,6 +216,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-187 (from E7.7 attempt 1): a true dragon's sorcerer casting is not on the sheet (known spells, innate Foresight); 42 R7 rows; importer + spell rows.
 - CODEX-188 (from E7.9 attempt 1): an item's every-attack line reaches ranged lines only (R4-11); the fix needs pilot_compute_corpus.rs and damage_total.rs (E7.1) beside feat_skill_bonus_sheet_rules.rs; Open.
 - CODEX-189 (from E7.10): four script unit modules red on tranche-48 (race-trait roster reads a removed src/bin file; equipment census last gap table; fast-linker sees mold in pack-tests; ACG race-trait remediation dry run 134 changes); none reads a file E7.10 changed; Open.
+- CODEX-190 (from CODEX-170): no race identity template is held (a race's Racial Traits record converts from its .MOD row only), so race-gated records never qualify (1239 sheet_rule files gate on one; 179 records lose a plain row); converter closure `PinnedTree::closure` + regenerate; Open.
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
