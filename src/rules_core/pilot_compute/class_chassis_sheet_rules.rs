@@ -674,6 +674,9 @@ mod tests {
         let held = held_set(package, &seed, &CharacterFacts::default());
         assert!(held.rules.contains_key("bestiary_4:monster:walrus"), "the Bestiary 4 record is held");
         assert!(!held.rules.contains_key("animal_archive:monster:walrus"), "the companion record is not held");
+        // The book is found by record slug, so a key that is not its own slug is found too.
+        let donkey_rat = crate::rules_core::sheet_rule::slug("rat (donkey)");
+        assert!(crate::rules_core::race_resolver::monster_race_book(&donkey_rat).is_some(), "{donkey_rat}");
     }
 
     #[test]

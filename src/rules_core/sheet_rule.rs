@@ -1437,8 +1437,8 @@ impl SheetRulePackage {
 
     /// A slug two books share names two creatures (a bestiary monster race and an Animal Archive
     /// companion), so a monster race's record is first sought in the book of its monster-table row.
-    fn race_record_of_kind(&self, kind: &str, slug: &str) -> Option<&RuleId> {
-        let book = crate::rules_core::race_resolver::monster_race_row(slug).map(|row| row.data_book);
+    pub fn race_record_of_kind(&self, kind: &str, slug: &str) -> Option<&RuleId> {
+        let book = crate::rules_core::race_resolver::monster_race_book(slug);
         book.and_then(|book| self.find_all(kind, slug).iter().find(|id| split_rule_id(id).0 == book)).or_else(|| self.find(kind, slug))
     }
 
