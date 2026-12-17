@@ -2780,7 +2780,8 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
             if let Some(id) = package.find(kind, class)
                 && package.rule(id).is_some_and(|rule| rule.tags.iter().any(|tag| tag == "FavoredClass"))
             {
-                add(&mut held, id, HeldRule::default());
+                // The class holds it, so what it grants (Paladin's Detect Evil) is still the class's.
+                add(&mut held, id, HeldRule { holder_class: Some(class.clone()), ..Default::default() });
                 break;
             }
         }
