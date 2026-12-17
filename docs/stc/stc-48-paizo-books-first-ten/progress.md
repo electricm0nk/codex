@@ -143,6 +143,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E7.5 (CODEX-94) attempt 4 (run 3) | complete (16 of 16; `LEFT48 R5` -> 0, `R5_OK`; last row closed by E7.2 attempt 4, CODEX-121 converter half a621304389, row deleted 49650837f3; no code change, no run, AGENTS.md rule 10) | receipt commit in `git log --grep "E7.5: attempt 4"` | `artifacts/epic_7/E7.5_cycle_receipt.md` section "Attempt 4"
 - E7.5 (CODEX-94) attempt 5 (run 3) | complete (receipt repair, docs only: header Status/YouTrack fixed, attempt 4 Found cards and YouTrack rows, audits, evidence run 659fbf836d named; CODEX-121 and CODEX-123 in DISCOVERED; `LEFT48 R5` -> 0, `R5_OK`) | see `git log --grep 'E7.5: attempt 5'` on tranche-48 | `artifacts/epic_7/E7.5_cycle_receipt.md` section "Attempt 5"
 - E7.6 (CODEX-95) attempt 4 (run 3) | complete (14 of 14; `LEFT48 R6` -> 0, `R6_OK`; last row closed by E7.2, Celestial Armor settled at 20 lb, row deleted 0a604de65b; no code change, no run, AGENTS.md rule 10) | receipt commit in `git log --grep "E7.6: attempt 4"` | `artifacts/epic_7/E7.6_cycle_receipt.md` section "Attempt 4"
+- E7.7 (CODEX-96) attempt 1 (run 3) | partial (0 of 108; `LEFT48 R7` -> 108; no code change; remainder by cause: dragon abilities, DR, SR 21 (CODEX-182) + natural attack lines 30 (CODEX-183 after CODEX-181) + natural attacks as gear 8 (CODEX-184) + quadruped load 3 (CODEX-185) + Fly/Swim parts 4 (CODEX-186) + dragon casting 42 (CODEX-187); none in E7.7's files) | receipt commit in `git log --grep 'E7.7: attempt 1'` | `artifacts/epic_7/E7.7_cycle_receipt.md`
 
 ## DISCOVERED
 - CODEX-121 (from E7.5 attempt 1): the converter did not resolve a class's automatically known power (psion Detect Psionics, `KNOWNSPELLS`); 1 R5 row; converter half in E7.2's files (a621304389), engine half E7.5 attempt 2; Done.
@@ -199,6 +200,13 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-178 (from E2.1): the python script tests run in no gate; 7 of 1441 fail, 5 predate this package. `Feature`, `STC-49-intake`, `todd-review` (decided: later package).
 - CODEX-179 (from E7.3 run 3): a PF feat whose offer is a spell or power list (psion Expanded Knowledge, Adapt Body) has no engine pick or picker to hold its target (`feat_effects.rs` contracts, `ability_budget::parameter_offer`); 1 R3 row. `Task`, on the board.
 - CODEX-180 (from E7.3 run 3): SF credits spent leaves out an imported item with no record (custom Computer) and the Credit/Cred Stick lines (`sf_loadout.rs`, `character_input`); sf_mechanic 1 R3 row. `Task`, on the board.
+- CODEX-181 (from E7.7 attempt 1): the engine never sets `CharacterFacts.hit_dice` (always 0), so no HD-banded template grant is held (pf_goldielocks' Colossal attack, size and age templates); prerequisite of CODEX-183; `sheet_rule.rs`.
+- CODEX-182 (from E7.7 attempt 1): the converter leaves the true dragon's special abilities unresolved (`Dragon ~ Bite` ... `Dragon ~ Spell Resistance`); 21 R7 rows; E7.2's files.
+- CODEX-183 (from E7.7 attempt 1): a held template's natural attacks are not attack lines on the sheet; 30 R7 rows; `damage_total.rs`, `pilot_compute_corpus.rs` + E7.7's creature path; after CODEX-181.
+- CODEX-184 (from E7.7 attempt 1): the importer saves a creature's natural attacks as gear lines; 8 R7 rows; E7.3's files.
+- CODEX-185 (from E7.7 attempt 1): no quadruped LOADMULT by size in the load; 3 R7 rows; `encumbrance.rs`.
+- CODEX-186 (from E7.7 attempt 1): Fly lacks the size modifier, Swim the +8 racial bonus of a swim speed; 4 R7 rows.
+- CODEX-187 (from E7.7 attempt 1): a true dragon's sorcerer casting is not on the sheet (known spells, innate Foresight); 42 R7 rows; importer + spell rows.
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
