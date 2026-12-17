@@ -1518,6 +1518,22 @@ fn hit_dice_band(band: &str) -> Applies {
     ])
 }
 
+/// The closure's rows as cited, the record's own source row first: every reader joins a corpus
+/// record to its rules on `closure_rows[0]`. A record converted from a `.MOD` row reads the plain
+/// row it modifies first (`plain_targets_of_mod_records`), so its own row moves to the front of
+/// the citation; the order the tokens are read in does not change.
+fn cited_rows(closure: &Closure, record: &RecordRef) -> Vec<String> {
+    let own = format!("{}:{}", record.rel_path, record.line);
+    let mut rows: Vec<String> = closure.rows.iter().map(|r| r.cite.clone()).collect();
+    if rows.first() != Some(&own)
+        && let Some(i) = closure.rows.iter().position(|r| r.cite == own && r.kind == ClosureRowKind::Mod)
+    {
+        let own = rows.remove(i);
+        rows.insert(0, own);
+    }
+    rows
+}
+
 pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef, closure: &Closure) -> Converted {
     let mut ctx = RecordCtx::new(tree, index, record, closure);
     let mut out = Converted::default();
@@ -1749,7 +1765,7 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     let provenance = Provenance {
         book: record.book.clone(),
         kind: record.kind.clone(),
-        closure_rows: closure.rows.iter().map(|r| r.cite.clone()).collect(),
+        closure_rows: cited_rows(closure, record),
         oracle_pin: super::oracle_pin(),
         converter_version: CONVERTER_VERSION.into(),
         pi: PiStamp { declared: dedup(ctx.pi_declared.clone()), term_hits: dedup(ctx.pi_term_hits.clone()) },
@@ -4715,5 +4731,32 @@ mod hit_dice_band_tests {
     fn a_closed_hit_dice_band_keeps_both_bounds() {
         let want = Applies::all(vec![at_least(1), Applies::Compare { lhs: Expr::HitDice, op: Cmp::Lte, rhs: Expr::Const(3) }]);
         assert_eq!(hit_dice_band("1-3"), want);
+    }
+}
+
+#[cfg(test)]
+mod cited_rows_tests {
+    use super::super::closure::ClosureRow;
+    use super::*;
+
+    fn row(cite: &str, kind: ClosureRowKind) -> ClosureRow {
+        ClosureRow { cite: cite.into(), row: None, tokens: Vec::new(), kind, level_gate: None }
+    }
+
+    /// A record converted from a `.MOD` row reads its plain row first, but is cited by its own row
+    /// first: readers join a corpus record to its rules on `closure_rows[0]`.
+    #[test]
+    fn a_record_is_cited_by_its_own_row_first() {
+        let mut record = ability_type_selector_tests::record("b:ability:racial_traits_goblin", "Racial Traits ~ Goblin", "", "");
+        record.rel_path = "goblin_abilities_globalvar.lst".into();
+        record.line = 10;
+        let closure = Closure {
+            rows: vec![row("goblin_abilities_race.lst:10", ClosureRowKind::Base), row("goblin_abilities_globalvar.lst:10", ClosureRowKind::Mod), row("goblin_abilities_globalvar.lst:11", ClosureRowKind::Mod)],
+            ..Closure::default()
+        };
+        assert_eq!(cited_rows(&closure, &record), ["goblin_abilities_globalvar.lst:10", "goblin_abilities_race.lst:10", "goblin_abilities_globalvar.lst:11"]);
+        // A record cited by its own row already keeps its order, its own row repeated as a `.MOD` row too.
+        let own_first = Closure { rows: vec![row("goblin_abilities_globalvar.lst:10", ClosureRowKind::Base), row("goblin_abilities_globalvar.lst:10", ClosureRowKind::Mod)], ..Closure::default() };
+        assert_eq!(cited_rows(&own_first, &record), ["goblin_abilities_globalvar.lst:10", "goblin_abilities_globalvar.lst:10"]);
     }
 }
