@@ -276,6 +276,20 @@ fn kind_gate(kind: &str) {
         .map(|r| r.id)
         .collect();
     converted.retain(|id| !always_held.contains(id));
+    // A race alternate favored class bonus (`TYPE:...FavoredClassBonus`) is a corpus record the work inventory
+    // leaves out by design (its producer drops favored class bonus rows); the converter adds each one
+    // (`favored_class_bonus_records`), 754 in all (`python3 scripts/ingest_race_trait_generic.py --favored-class-bonus`).
+    if kind == "race_trait" {
+        let favored: BTreeSet<String> = files
+            .iter()
+            .filter(|(rel, _)| rel.split('/').nth(1) == Some("race_trait"))
+            .filter_map(|(_, bytes)| serde_json::from_slice::<Vec<SheetRule>>(bytes).ok()?.into_iter().next())
+            .filter(|r| r.tags.iter().any(|t| t == "FavoredClassBonus") && !units.contains(&r.id))
+            .map(|r| r.id)
+            .collect();
+        assert_eq!(favored.len(), 754, "race alternate favored class bonus records outside the inventory");
+        converted.retain(|id| !favored.contains(id));
+    }
     let refused: BTreeSet<String> = refused_ids().into_iter().filter(|id| id.split(':').nth(1) == Some(kind)).collect();
     let both: Vec<_> = converted.intersection(&refused).take(5).collect();
     assert!(both.is_empty(), "{kind}: converted AND refused: {both:?}");
