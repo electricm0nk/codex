@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Favored Class Bonus ~ Barbarian AC Bonus ~ Grippli",
+    "name": "Bonus Barbarian AC",
+    "description": "Add 1/5 to the armor bonus granted by hide armor or bone armor the barbarian wears (maximum +3).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Barbarian AC Bonus ~ Grippli"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassBarbarian"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Barbarian=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsGrippli=true"
+      },
+      {
+        "key": "DESC",
+        "value": "Add 1/5 to the armor bonus granted by hide armor or bone armor the barbarian wears (maximum +3)."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=15|NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Blood of the Beast Favored Class Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GrippliBarbarianArmorFavClassBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+%1 AC when wearing hide or bone armor|GrippliArmorBonus|PREVARGTEQ:GrippliArmorBonus,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_race.lst",
+    "sha256": "fb610484bfc5ca8519276ba64fc264a6255432b6587a6e0f8bc70b7cb35a6630",
+    "line": 68,
+    "record_key": "Favored Class Bonus ~ Barbarian AC Bonus ~ Grippli"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Half-elf ~ Favored Class Bonus ~ Bluff and Diplomacy",
+    "name": "Bonus Bluff and Diplomacy",
+    "description": "Gain a +1/2 bonus on Bluff checks to feint and Diplomacy checks to gain information.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-elf ~ Favored Class Bonus ~ Bluff and Diplomacy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassSlayer"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Slayer"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Slayer=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsHalfElf=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalfElfSlayerFavClassBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain a +1/2 bonus on Bluff checks to feint and Diplomacy checks to gain information."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Half-elf ~ Slayer ~ Bluff and Diplomacy|PREVARGTEQ:HalfElfSlayerFavClassBonus,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalfElfSlayerFavClassBonus|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst",
+    "sha256": "f57e4d6123c356c9af9b493e691f7224a98998d8cb76dddf894009af4c84820d",
+    "line": 163,
+    "record_key": "Half-elf ~ Favored Class Bonus ~ Bluff and Diplomacy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

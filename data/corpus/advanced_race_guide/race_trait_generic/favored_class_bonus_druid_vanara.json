@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Favored Class Bonus ~ Druid ~ Vanara",
+    "name": "Bonus Druid Wild Empathy and Handle Animal",
+    "description": "Druid: Add a +1/2 bonus on wild empathy checks and a +1/2 bonus on Handle Animal skill checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Druid ~ Vanara"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassDruid"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Druid=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsVanara=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bonus_Druid_Skill_Varana|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Druid: Add a +1/2 bonus on wild empathy checks and a +1/2 bonus on Handle Animal skill checks."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.206"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|ARG FCB Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bonus_Druid_Skill_Varana|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide/arg_abilities_race.lst",
+    "sha256": "ea475d7c207e2c4b182019997689ca48a090019620250e43bc4e85b0ff77c3a3",
+    "line": 1823,
+    "record_key": "Favored Class Bonus ~ Druid ~ Vanara"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

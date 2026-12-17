@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "FCB ~ Halfling ~ Cavalier ~ HA",
+    "name": "Mount Save Bonus",
+    "description": "The cavalier's mount gains a +1/2 bonus on saving throws against fear effects. If the cavalier ever replaces his mount, the new mount gains this bonus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FCB ~ Halfling ~ Cavalier ~ HA"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassCavalier"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cavalier=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsHalfling=true"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier's mount gains a +1/2 bonus on saving throws against fear effects. If the cavalier ever replaces his mount, the new mount gains this bonus."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalflingCavalierFCBCountHA|1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|The cavalier's mount gains a +%1 bonus on saving throws against fear effects.|HalflingCavalierFCBBonusHA"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Horror Adventures Favored Class Tracker"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst",
+    "sha256": "63d4d7024f3fea15adb5b626c17f3f1dc4c40e4fc4bef4616a1d36be77a9fe00",
+    "line": 143,
+    "record_key": "FCB ~ Halfling ~ Cavalier ~ HA"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

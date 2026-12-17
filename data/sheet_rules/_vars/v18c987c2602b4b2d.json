@@ -1,1 +1,1 @@
-{"var":"v18c987c2602b4b2d","label":"Half Orc Arcanist Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:218"]}}
+{"var":"v18c987c2602b4b2d","label":"Half Orc Arcanist Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:half_orc_favored_class_bonus_concentration"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:half_orc_favored_class_bonus_concentration","expr":{"Const":1},"when":"Always"}],"provenance":{}}

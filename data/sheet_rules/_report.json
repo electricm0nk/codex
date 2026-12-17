@@ -1,9 +1,9 @@
 {
-  "records": 53490,
-  "converted": 53490,
+  "records": 54244,
+  "converted": 54244,
   "refused": 0,
-  "rules_written": 83447,
-  "var_tables": 6623,
+  "rules_written": 84229,
+  "var_tables": 6676,
   "by_kind": {
     "ability": {
       "records": 4476,
@@ -76,8 +76,8 @@
       "refused": 0
     },
     "race_trait": {
-      "records": 2635,
-      "converted": 2635,
+      "records": 3389,
+      "converted": 3389,
       "refused": 0
     },
     "skill": {

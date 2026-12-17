@@ -1,0 +1,90 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Favored Class Bonus ~ Paladin ~ Wyrwood",
+    "name": "Bonus Spell per day",
+    "description": "The paladin gains 1/4 of a bonus spell per day of the highest-level spell that the paladin can cast.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Paladin ~ Wyrwood"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassPaladin"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Paladin=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsWyrwood=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BonusPaladinSpellPerDayWyrwood|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WyrwoodPaladinFCBSpellLevel|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The paladin gains 1/4 of a bonus spell per day of the highest-level spell that the paladin can cast."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Paladin;LEVEL=WyrwoodPaladinFCBSpellLevel|BonusPaladinSpellPerDayWyrwood/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BonusPaladinSpellPerDayWyrwood|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WyrwoodPaladinFCBSpellLevel|min(4,ceil((Caster_Level_Paladin/3)-1))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_race.lst",
+    "sha256": "46f5496c86fe747ac122dded8fe41fe78981cb5634371765866426bf1869fedf",
+    "line": 28,
+    "record_key": "Favored Class Bonus ~ Paladin ~ Wyrwood"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

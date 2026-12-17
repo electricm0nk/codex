@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Noral Dread FC Option",
+    "name": "Bonus to Terror Uses",
+    "description": "Add +1/2 to the daily uses of terrors.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Noral Dread FC Option"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassDread"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Dread"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Dread=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Noral"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NoralDreadFCCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Add +1/2 to the daily uses of terrors."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Noral Dread FC Handler"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NoralDreadFCCount|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.334"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/dreamscarred_press/ultimate_psionics/up_abilities_race.lst",
+    "sha256": "3368f2a5e87f65a202fb5dce31ecbe9bf6a0b8d0b715abc99d8233796131d9c7",
+    "line": 501,
+    "record_key": "Noral Dread FC Option"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

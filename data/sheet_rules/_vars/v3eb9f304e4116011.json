@@ -1,1 +1,1 @@
-{"var":"v3eb9f304e4116011","label":"Dwarf Arcanist Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:8"]}}
+{"var":"v3eb9f304e4116011","label":"Dwarf Arcanist Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:dwarf_favored_class_bonus_arcane_barrier_and_weapon"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:dwarf_favored_class_bonus_arcane_barrier_and_weapon","expr":{"Const":1},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,90 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Xeph Rogue FC Option",
+    "name": "Bonus to Saves and AC against Traps",
+    "description": "Add +1 to your saving throws and AC against traps.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Xeph Rogue FC Option"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassRogue"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rogue"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Rogue=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Xeph"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TrapSaveACBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Add +1 to your saving throws and AC against traps."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapSaveACBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.340"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|+%1|TrapSaveACBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 Reflex to avoid traps|TrapSaveACBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/dreamscarred_press/ultimate_psionics/up_abilities_race.lst",
+    "sha256": "3368f2a5e87f65a202fb5dce31ecbe9bf6a0b8d0b715abc99d8233796131d9c7",
+    "line": 545,
+    "record_key": "Xeph Rogue FC Option"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

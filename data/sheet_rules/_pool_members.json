@@ -812,6 +812,13 @@
     ],
     "rules": []
   },
+  "druid_energy_resistance": {
+    "member_pool": "internal",
+    "any_tags": [
+      "DruidFavoredEnergyResistance"
+    ],
+    "rules": []
+  },
   "druid_lion_shaman_feat": {
     "member_pool": "feat",
     "any_tags": [
@@ -1472,6 +1479,13 @@
     ],
     "rules": []
   },
+  "paladin_energy_resistance": {
+    "member_pool": "internal",
+    "any_tags": [
+      "PaladinFavoredEnergyResistance"
+    ],
+    "rules": []
+  },
   "phantom_size": {
     "member_pool": "internal",
     "any_tags": [
@@ -1739,6 +1753,13 @@
       "core_rulebook\u003aclass_feature\u003aweapon_training_3_thrown"
     ]
   },
+  "sorcerer_energy_resistance": {
+    "member_pool": "internal",
+    "any_tags": [
+      "SorcererFavoredEnergyResistance"
+    ],
+    "rules": []
+  },
   "spell_focus": {
     "member_pool": "feat",
     "any_tags": [],
@@ -1965,6 +1986,16 @@
       "WyrwoodExperimentalBody"
     ],
     "rules": []
+  },
+  "wyrwood_wizard_bonus_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "ItemCreation",
+      "Metamagic"
+    ],
+    "rules": [
+      "core_rulebook\u003afeat\u003aspell_mastery"
+    ]
   },
   "zen_archer_point_blank_master": {
     "member_pool": "special_ability",

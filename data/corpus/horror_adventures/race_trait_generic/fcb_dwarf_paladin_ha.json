@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "FCB ~ Dwarf ~ Paladin ~ HA",
+    "name": "Favored Enemy Bonus",
+    "description": "Choose a creature type (and subtype, if necessary) from the ranger's favored enemies list. Add a +1/2 bonus on Knowledge checks to identify creatures of that type. You can choose the same creature type up to six times; if you choose the same creature type six times, add 1 point of damage when smiting creatures of that type.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FCB ~ Dwarf ~ Paladin ~ HA"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassPaladin"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Paladin=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsDwarf=true"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose a creature type (and subtype, if necessary) from the ranger's favored enemies list. Add a +1/2 bonus on Knowledge checks to identify creatures of that type. You can choose the same creature type up to six times; if you choose the same creature type six times, add 1 point of damage when smiting creatures of that type."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfPaladinFCBCountHA|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dwarf Paladin FCB Favored Enemy|DwarfPaladinFCBCountHA"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Horror Adventures Favored Class Tracker"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst",
+    "sha256": "63d4d7024f3fea15adb5b626c17f3f1dc4c40e4fc4bef4616a1d36be77a9fe00",
+    "line": 116,
+    "record_key": "FCB ~ Dwarf ~ Paladin ~ HA"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

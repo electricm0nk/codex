@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Dromite Cryptic FC Option",
+    "name": "Bonus to Disable Device against Traps",
+    "description": "Add +1/2 to Disable Device checks you make against traps.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dromite Cryptic FC Option"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassCryptic"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Cryptic"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cryptic=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Dromite"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DromiteCrypticFCCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Add +1/2 to Disable Device checks you make against traps."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Dromite Cryptic FC handler"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DromiteCrypticFCCount|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.314"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/dreamscarred_press/ultimate_psionics/up_abilities_race.lst",
+    "sha256": "3368f2a5e87f65a202fb5dce31ecbe9bf6a0b8d0b715abc99d8233796131d9c7",
+    "line": 394,
+    "record_key": "Dromite Cryptic FC Option"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

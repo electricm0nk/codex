@@ -71,6 +71,8 @@ alias) is honoured on the WRITE side too, via the identical
 30-unit near-miss that table's own comment documents.
 
 Run: `python3 scripts/ingest_race_trait_generic.py [--dry-run] [--out <report.json>]`
+`--favored-class-bonus` instead transcribes the race-alternate favored class bonus rows of every
+onboarded book (no ledger: the inventory leaves those rows out), the same way.
 `PCGEN_CORPUS_ROOT` must point at a pinned PCGen `data/` checkout.
 """
 from __future__ import annotations
@@ -432,6 +434,64 @@ def remediate(root: str, book_filter: str | None, dry_run: bool, out_path: str |
     return 0
 
 
+def held_source_rows(book_dir: str) -> set[tuple[str, int]]:
+    """`(oracle path, line)` of every record `data/corpus/<book>/` already holds, any kind."""
+    held: set[tuple[str, int]] = set()
+    for dirpath, _dirnames, filenames in os.walk(book_dir):
+        for filename in filenames:
+            if not filename.endswith(".json"):
+                continue
+            try:
+                with open(os.path.join(dirpath, filename), encoding="utf-8") as fh:
+                    doc = json.load(fh)
+            except (OSError, ValueError):
+                continue
+            for record in doc if isinstance(doc, list) else [doc]:
+                source = record.get("source") if isinstance(record, dict) else None
+                if isinstance(source, dict) and isinstance(source.get("line"), int):
+                    held.add((source.get("path", ""), source["line"]))
+    return held
+
+
+def is_favored_class_bonus_row(line: str) -> bool:
+    """A live row whose `TYPE:` names `FavoredClassBonus` as one of its dot-separated types."""
+    if not line.strip() or line.lstrip().startswith("#"):
+        return False
+    return any(t["key"] == "TYPE" and "FavoredClassBonus" in t["value"].split(".") for t in row_tokens(line))
+
+
+def favored_class_bonus_units(root: str) -> list[dict]:
+    """The race-alternate favored class bonus rows (`TYPE:...FavoredClassBonus...` in a book's
+    `*_abilities_race*.lst`) of every book `data/corpus/` already onboards, with no record yet.
+    The work inventory leaves these rows out (`book_inventory_producer.py`'s
+    `race_favored_class_bonus_row`), so they are read from the pinned oracle files directly."""
+    units: list[dict] = []
+    for dirpath, _dirnames, filenames in sorted(os.walk(root)):
+        for filename in sorted(filenames):
+            if "_abilities_race" not in filename or not filename.endswith(".lst"):
+                continue
+            book_dir = dirpath[:-len("/support")] if dirpath.endswith("/support") else dirpath
+            book = os.path.basename(book_dir)
+            corpus_book = os.path.join(REPO_ROOT, "data/corpus", CORPUS_WRITE_DIR_ALIASES.get(book, book))
+            if not os.path.isdir(corpus_book):
+                continue
+            path = os.path.join(dirpath, filename)
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                lines = fh.read().split("\n")
+            rows = [(n, line) for n, line in enumerate(lines, start=1) if is_favored_class_bonus_row(line)]
+            if not rows:
+                continue
+            held = held_source_rows(corpus_book)
+            rel_path = os.path.relpath(path, root)
+            for n, line in rows:
+                if (rel_path, n) in held:
+                    continue
+                name = line.split("\t", 1)[0].strip()
+                key = next((t["value"] for t in row_tokens(line) if t["key"] == "KEY"), name)
+                units.append({"book": book, "source_file": filename, "source_line": n, "name": name, "key": key})
+    return units
+
+
 def main() -> int:
     dry_run = "--dry-run" in sys.argv
     out_path = None
@@ -453,18 +513,20 @@ def main() -> int:
             book_filter = sys.argv[sys.argv.index("--book") + 1]
         return remediate(root, book_filter, dry_run, out_path)
 
+    favored = "--favored-class-bonus" in sys.argv
     ledger_path = os.path.join(REPO_ROOT, "docs/work-inventory.json")
-    if "--ledger" in sys.argv:
+    if favored:
+        pass
+    elif "--ledger" in sys.argv:
         ledger_path = sys.argv[sys.argv.index("--ledger") + 1]
     else:
         ledger_path = None
 
-    if ledger_path is None:
+    if ledger_path is None and not favored:
         print("--ledger <shape_ledger_output.json> is required", file=sys.stderr)
         return 1
 
-    no_record_ids = load_no_record_ids(ledger_path)
-    units = load_units(no_record_ids)
+    units = favored_class_bonus_units(root) if favored else load_units(load_no_record_ids(ledger_path))
     dir_index = build_dir_index(root)
 
     report = {
@@ -478,6 +540,12 @@ def main() -> int:
 
     file_cache: dict[tuple[str, str], list[str]] = {}
     used_by_book: dict[str, set[str]] = defaultdict(set)
+    if favored:
+        # A slug already on disk is taken: a favored class bonus record never overwrites another record.
+        for unit in units:
+            book_dir = os.path.join(REPO_ROOT, "data/corpus", CORPUS_WRITE_DIR_ALIASES.get(unit["book"], unit["book"]), "race_trait_generic")
+            if os.path.isdir(book_dir):
+                used_by_book[unit["book"]].update(f[:-5] for f in os.listdir(book_dir) if f.endswith(".json"))
     ingested_at = ingested_at_now()
 
     for unit in units:

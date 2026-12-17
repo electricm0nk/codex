@@ -488,6 +488,42 @@ pub fn load_population(repo: &Path, tree: &PinnedTree) -> Result<Vec<RecordRef>,
         }));
     }
     mark_class_selections(&entries, &joined_entries, &mut out);
+    out.extend(favored_class_bonus_records(tree, &entries, &joined_entries, &inv.units)?);
+    Ok(out)
+}
+
+/// The race-alternate favored class bonus records (`TYPE:...FavoredClassBonus...`), which the work
+/// inventory leaves out of its units and `scripts/ingest_race_trait_generic.py --favored-class-bonus`
+/// writes under `race_trait_generic/`: each corpus entry no unit joined converts as a `race_trait`
+/// record of its book, id `<book>:race_trait:<file stem>`. A clash with a unit's id is an error.
+fn favored_class_bonus_records(tree: &PinnedTree, entries: &[CorpusEntry], joined: &BTreeSet<usize>, units: &[InventoryUnit]) -> Result<Vec<RecordRef>, String> {
+    let ids: BTreeSet<&str> = units.iter().map(|u| u.id.as_str()).collect();
+    let mut out = Vec::new();
+    for (i, e) in entries.iter().enumerate() {
+        if e.kind != "race_trait_generic" || joined.contains(&i) {
+            continue;
+        }
+        let Some(rec) = std::fs::read_to_string(&e.path).ok().and_then(|t| serde_json::from_str::<CorpusRecord>(&t).ok()) else { continue };
+        let tokens = rec.data.get("raw_tokens").and_then(|v| v.as_array()).cloned().unwrap_or_default();
+        let favored = tokens.iter().any(|t| t.get("key").and_then(|k| k.as_str()) == Some("TYPE") && t.get("value").and_then(|v| v.as_str()).is_some_and(|v| v.split('.').any(|ty| ty == "FavoredClassBonus")));
+        if !favored {
+            continue;
+        }
+        let unit = InventoryUnit {
+            id: format!("{}:race_trait:{}", e.book, e.slug),
+            book: e.book.clone(),
+            kind: "race_trait".to_string(),
+            name: rec.data.get("name").and_then(|v| v.as_str()).unwrap_or(&e.slug).to_string(),
+            corpus_key: rec.data.get("key").and_then(|v| v.as_str()).map(str::to_string),
+            source_file: Some(e.basename.clone()),
+            source_line: e.line,
+            type_facet: None,
+        };
+        if ids.contains(unit.id.as_str()) {
+            return Err(format!("{}: favored class bonus record id {} is already a work inventory unit", e.path.display(), unit.id));
+        }
+        out.extend(record_from_json(tree, &unit, &e.path));
+    }
     Ok(out)
 }
 

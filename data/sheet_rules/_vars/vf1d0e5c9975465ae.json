@@ -1,1 +1,1 @@
-{"var":"vf1d0e5c9975465ae","label":"Elf Warpriest Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:86"]}}
+{"var":"vf1d0e5c9975465ae","label":"Elf Warpriest Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:elf_favored_class_bonus_blessings"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:elf_favored_class_bonus_blessings","expr":{"Const":1},"when":"Always"}],"provenance":{}}

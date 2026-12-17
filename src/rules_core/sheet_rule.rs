@@ -1860,11 +1860,16 @@ impl HeldSeed {
             // resolves to its record (E3.16).
             // A record's parameter pick (its own `<slug>_choice` pool: Minor Magic's spell) names the copy its pool
             // pick already holds, so it seeds the record only when no pool pick does: a repeatable record counts
-            // once per copy.
+            // once per copy. A Favored Class bonus other than the Core Rulebook's two (whose +1s the totals add,
+            // `favored_class_bonus_taken`) is a race alternate record, held once per level spent on it.
             rule_ids: chosen
                 .ability_selections
                 .iter()
-                .filter(|pick| ["class_features", "background", "misc"].contains(&pick.subtab.as_str()))
+                .filter(|pick| {
+                    ["class_features", "background", "misc"].contains(&pick.subtab.as_str())
+                        || (pick.subtab == "favored_class"
+                            && ![crate::rules_core::ability_budget::FAVORED_HIT_POINT, crate::rules_core::ability_budget::FAVORED_SKILL_RANK].contains(&pick.record_key.as_str()))
+                })
                 .filter(|pick| {
                     let parameter_pool = format!("{}_choice", split_rule_id(&pick.record_key).2);
                     pick.pool != parameter_pool
@@ -2518,9 +2523,15 @@ impl<'a> Evaluator<'a> {
     }
 
     /// A record whose own offer is a list of languages (`CHOOSE:LANG`) names the languages its picks
-    /// chose after its label, sorted: `Guileful Polyglot (Aklo, Hallit)`. Any other record is its label.
+    /// chose after its label, sorted: `Guileful Polyglot (Aklo, Hallit)`; a favored class bonus record held
+    /// n > 1 times names the count: `Bonus Energy Resistance (2x)`. Any other record is its label.
     fn label_with_languages(&self, rule: &SheetRule) -> String {
         let label = display_label(rule);
+        // A race alternate favored class bonus taken at n levels names its count, as PCGen prints a stacking ability.
+        let copies = self.held.copies(&rule.id);
+        if copies > 1 && rule.tags.iter().any(|tag| tag == "FavoredClassBonus") {
+            return format!("{label} ({copies}x)");
+        }
         let asks_languages = matches!(&rule.offers, Some(Choice { id, from: OptionSet::Languages(_), .. }) if *id == rule.id);
         let mut languages: Vec<&str> = match self.facts.choices.get(&rule.id) {
             Some(picks) if asks_languages => picks.iter().map(|(_, name)| name.as_str()).collect(),
@@ -2758,6 +2769,20 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
     for id in &seed.rule_ids {
         if let Some(rule) = crate::rules_core::ability_budget::archetype_record(package, id) {
             add(&mut held, &rule.id, HeldRule::default());
+        }
+    }
+
+    // The favored class (`choice:favored_class`, Core Rulebook p.31) holds PCGen's record of it: the
+    // `FavoredClass` ability named for the class (`core_rulebook:class_feature:paladin`), which the class's
+    // race alternate bonuses require (`PREABILITY:1,CATEGORY=Special Ability,Paladin`).
+    for (class, _) in facts.choices.get(crate::rules_core::ability_budget::FAVORED_CLASS_CHOICE_ID).into_iter().flatten() {
+        for kind in ["class_feature", "race_trait", "ability"] {
+            if let Some(id) = package.find(kind, class)
+                && package.rule(id).is_some_and(|rule| rule.tags.iter().any(|tag| tag == "FavoredClass"))
+            {
+                add(&mut held, id, HeldRule::default());
+                break;
+            }
         }
     }
 
@@ -4044,6 +4069,34 @@ mod evaluate_tests {
         };
         assert_eq!(label_of(&["Hallit", "Aklo"]).as_deref(), Some("Guileful Polyglot (Aklo, Hallit)"));
         assert_eq!(label_of(&[]).as_deref(), Some("Guileful Polyglot"));
+    }
+
+    /// A race alternate favored class bonus taken on the Favored Class sub-tab is held, once per level spent
+    /// on it, and its sheet line names how many times (`Bonus Energy Resistance (2x)`), as PCGen prints a
+    /// stacking ability; the Core Rulebook's +1 hit point and +1 skill rank picks are counted by the sheet's
+    /// totals (`favored_class_bonus_taken`), not held as records.
+    #[test]
+    fn a_favored_class_race_alternate_is_held_per_level_and_prints_its_count() {
+        use crate::rules_core::ability_budget::{FAVORED_BONUS_POOL, FAVORED_CLASS_CHOICE_ID, FAVORED_HIT_POINT};
+        use crate::rules_core::character_input::{AbilitySelection, SelectedChoice};
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("real data/sheet_rules loads");
+        let record = "advanced_players_guide:race_trait:favored_class_bonus_energy_resistance_paladin";
+        let mut input = crate::rules_core::class_seeds::input_for(&crate::rules_core::class_census::load_sweep_fixture().expect("census fixture"), "paladin", 6);
+        input.chosen.race_id = "race:human".to_owned();
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: FAVORED_CLASS_CHOICE_ID.to_owned(), selection_id: "class:paladin".to_owned() });
+        let pick = |record_key: &str, level: u8| AbilitySelection { subtab: "favored_class".to_owned(), pool: FAVORED_BONUS_POOL.to_owned(), record_key: record_key.to_owned(), level, target: None };
+        let label_with = |picks: Vec<AbilitySelection>| {
+            let mut input = input.clone();
+            input.chosen.ability_selections = picks;
+            let base = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
+            let seed = HeldSeed::from_character(&input, &base);
+            assert!(!seed.rule_ids.iter().any(|id| id == FAVORED_HIT_POINT), "{:?}", seed.rule_ids);
+            render_sheet(package, &seed, &CharacterFacts::from_character(&input, &base)).into_iter().find(|line| line.id == record).map(|line| line.label)
+        };
+        assert_eq!(package.rule(record).map(|rule| rule.pool.as_str()), Some("special_ability"), "PCGen lists it among the special abilities");
+        assert_eq!(label_with(vec![pick(FAVORED_HIT_POINT, 1)]), None, "not taken, not printed");
+        assert_eq!(label_with(vec![pick(record, 1)]).as_deref(), Some("Bonus Energy Resistance"));
+        assert_eq!(label_with(vec![pick(FAVORED_HIT_POINT, 1), pick(record, 2), pick(record, 3)]).as_deref(), Some("Bonus Energy Resistance (2x)"));
     }
 
     /// The character's alignment is a row of the record (`character.alignment`, its two-letter

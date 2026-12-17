@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Favored Class Bonus ~ Psychic ~ Wyrwood",
+    "name": "Bonus Phrenic Amplification",
+    "description": "The psychic gains 1/6 of a phrenic amplification.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Psychic ~ Wyrwood"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassPsychic"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Psychic=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsWyrwood=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BonusPsychicPAmpWyrwood|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The psychic gains 1/6 of a phrenic amplification."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Phrenic Amplification|BonusPsychicPAmpWyrwood/6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BonusPsychicPAmpWyrwood|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_race_oa.lst",
+    "sha256": "99a6163273015f64c9c1e12feb3edcec038222dde281e07e2324e81331348ce3",
+    "line": 8,
+    "record_key": "Favored Class Bonus ~ Psychic ~ Wyrwood"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

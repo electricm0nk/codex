@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Forgeborn Aegis FC Option",
+    "name": "Bonus to Customization Points",
+    "description": "Add +1/4 to customization points.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Forgeborn Aegis FC Option"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassAegis"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Aegis"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Aegis=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Forgeborn"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ForgebornAegisFCCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Add +1/4 to customization points."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Forgeborn Aegis FC handler"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ForgebornAegisFCCount|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.324"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/dreamscarred_press/ultimate_psionics/up_abilities_race.lst",
+    "sha256": "3368f2a5e87f65a202fb5dce31ecbe9bf6a0b8d0b715abc99d8233796131d9c7",
+    "line": 446,
+    "record_key": "Forgeborn Aegis FC Option"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

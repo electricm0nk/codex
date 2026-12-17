@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Gnome ~ Favored Class Bonus ~ Concentration",
+    "name": "Bonus Concentration",
+    "description": "Add a +1 bonus on concentration checks when casting skald spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome ~ Favored Class Bonus ~ Concentration"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassSkald"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Skald"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Skald=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsGnome=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GnomeSkaldFavClassBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Add a +1 bonus on concentration checks when casting skald spells."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Gnome ~ Skald ~ Concentration|PREVARGTEQ:GnomeSkaldFavClassBonus,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GnomeSkaldFavClassBonus|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst",
+    "sha256": "f57e4d6123c356c9af9b493e691f7224a98998d8cb76dddf894009af4c84820d",
+    "line": 119,
+    "record_key": "Gnome ~ Favored Class Bonus ~ Concentration"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

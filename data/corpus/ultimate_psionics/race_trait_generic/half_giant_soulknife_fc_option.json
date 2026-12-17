@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Half-Giant Soulknife FC Option",
+    "name": "Bonus to Sunder and Overrun",
+    "description": "+1/2 to sunder and overrun CMD.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Giant Soulknife FC Option"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassSoulknife"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Soulknife"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Soulknife=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Half-Giant"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalfGiantSoulknifeFCCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+1/2 to sunder and overrun CMD."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Half-Giant Soulknife FC handler"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalfGiantSoulknifeFCCount|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.328"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/dreamscarred_press/ultimate_psionics/up_abilities_race.lst",
+    "sha256": "3368f2a5e87f65a202fb5dce31ecbe9bf6a0b8d0b715abc99d8233796131d9c7",
+    "line": 477,
+    "record_key": "Half-Giant Soulknife FC Option"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

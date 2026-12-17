@@ -460,7 +460,8 @@ fn pool_grants_in(
         let Some(rule) = package.rule(id) else { continue };
         let (Some(pool), SheetValue::Number(amount)) = (granted_pool(package, rule), &rule.value) else { continue };
         let grants = match subtab {
-            SubTab::ClassFeatures => is_class_feature_grant(rule) || pool == DOMAIN_POOL,
+            // The favored class record (`Paladin`, held by the favored class choice) grants the Favored Class sub-tab's pool.
+            SubTab::ClassFeatures => (is_class_feature_grant(rule) || pool == DOMAIN_POOL) && pool != FAVORED_BONUS_POOL,
             _ => rule.subject == Subject::Character && ability_category(pool).is_some_and(|category| category.subtab == subtab.id()),
         };
         if !grants {
@@ -1150,7 +1151,7 @@ pub fn ability_options(
         SubTab::Traits => trait_options(package, input, base),
         SubTab::ClassFeatures => unrefused(class_feature_options(GameSystem::Pathfinder1e, package, input, Some(base))),
         SubTab::Archetype => archetype_options(package, input, base),
-        SubTab::FavoredClass => favored_class_options(package, input),
+        SubTab::FavoredClass => favored_class_options(package, input, base),
         SubTab::Background | SubTab::Misc => category_options(package, input, base, subtab),
     }
 }
@@ -1558,11 +1559,17 @@ pub const FAVORED_HIT_POINT: &str = "core_rulebook:class_feature:favored_class_b
 pub const FAVORED_SKILL_RANK: &str = "core_rulebook:class_feature:favored_class_bonus_skill_rank";
 /// A held bonus's option id is its pool and record, then `@` and the character level it was taken at.
 const PICK_LEVEL_SEPARATOR: char = '@';
-/// The race alternates the corpus lacks (`artifacts/epic_3/E3.8/figures.py`: the oracle types 703
-/// favored class bonus options, the package converts the 2 core ones).
-const RACE_ALTERNATES_GAP: &str = "The corpus holds none of the race alternate favored class options (PCGen's Advanced Player's \
-     Guide / Advanced Race Guide lists name 703 favored class bonus options; the converted books carry only the Core Rulebook's \
-     +1 hit point and +1 skill rank), so only those two can be taken.";
+/// The tag every race alternate favored class bonus record carries (PCGen `TYPE:...FavoredClassBonus...`),
+/// beside `FavoredClass<Class>` naming the class it is for.
+const FAVORED_BONUS_TAG: &str = "FavoredClassBonus";
+
+/// Whether `rule` is a race alternate favored class bonus for the class `class_id` (`class:paladin` and
+/// the tag `FavoredClassPaladin`; words and case folded, so `class:unchained_rogue` is not `Rogue`'s).
+fn race_alternate_for(rule: &SheetRule, class_id: &str) -> bool {
+    let class = class_id.strip_prefix("class:").unwrap_or(class_id).replace('_', "");
+    rule.tags.iter().any(|tag| tag == FAVORED_BONUS_TAG)
+        && rule.tags.iter().any(|tag| tag.strip_prefix("FavoredClass").is_some_and(|named| !named.is_empty() && named.eq_ignore_ascii_case(&class)))
+}
 
 /// The class id `input` saves as its favored class (Core Rulebook p.31: one, chosen at 1st level).
 pub fn favored_class(input: &CharacterInput) -> Option<&str> {
@@ -1659,8 +1666,9 @@ pub fn favored_pick_of(option_id: &str) -> Option<(&str, u8)> {
 }
 
 /// The favored class choices: each held class, the two core bonuses, each held bonus (its own id, so
-/// the Selected list names it with its level), and the race alternates the corpus lacks, as a sentence.
-fn favored_class_options(package: &SheetRulePackage, input: &CharacterInput) -> Vec<AbilityOption> {
+/// the Selected list names it with its level), and the race alternates of the favored class, each
+/// qualified when its gate (race, class) is met.
+fn favored_class_options(package: &SheetRulePackage, input: &CharacterInput, base: &PilotBaseChassisComputation) -> Vec<AbilityOption> {
     let favored = favored_class(input);
     let mut options: Vec<AbilityOption> = input
         .chosen
@@ -1714,16 +1722,30 @@ fn favored_class_options(package: &SheetRulePackage, input: &CharacterInput) -> 
             description: None,
         });
     }
-    options.push(AbilityOption {
-        id: format!("{FAVORED_BONUS_POOL}:race_alternates"),
-        label: "Race alternate options".to_owned(),
-        pool: FAVORED_BONUS_POOL.to_owned(),
-        category: Some("not in the corpus".to_owned()),
-        qualified: false,
-        unmet: vec![RACE_ALTERNATES_GAP.to_owned()],
-        parameter: None,
-        description: Some(RACE_ALTERNATES_GAP.to_owned()),
-    });
+    if let Some(class) = favored {
+        let facts = CharacterFacts::from_character(input, base);
+        let held = held_set(package, &HeldSeed::from_character(input, base), &facts);
+        let mut alternates: Vec<AbilityOption> = package
+            .rules
+            .values()
+            .filter(|rule| !rule.id.contains('#') && race_alternate_for(rule, class))
+            .map(|rule| {
+                let unmet = ability_prereqs::unmet(package, &held, &facts, &rule.applies);
+                AbilityOption {
+                    id: format!("{FAVORED_BONUS_POOL}:{}", rule.id),
+                    label: display_label(rule),
+                    pool: FAVORED_BONUS_POOL.to_owned(),
+                    category: Some("race alternate".to_owned()),
+                    qualified: unmet.is_empty(),
+                    unmet,
+                    parameter: None,
+                    description: None,
+                }
+            })
+            .collect();
+        alternates.sort_by(|a, b| (!a.qualified, &a.label, &a.id).cmp(&(!b.qualified, &b.label, &b.id)));
+        options.extend(alternates);
+    }
     options
 }
 
@@ -1757,7 +1779,7 @@ mod tests {
     }
 
     /// A Wizard 1 / Fighter 2 favoring Fighter: its bonuses open at character levels 2 and 3; a bonus
-    /// saved at level 1 (a Wizard level) counts for nothing, and the race alternates are a sentence.
+    /// saved at level 1 (a Wizard level) counts for nothing; no gap sentence stands for the race alternates.
     #[test]
     fn ability_budget_favored_class_counts_only_levels_of_the_favored_class() {
         use crate::rules_core::character_input::{AbilitySelection, SelectedChoice};
@@ -1775,11 +1797,40 @@ mod tests {
         assert_eq!(row(&budget, "abilities.budget.favored_class.favored_class_bonus.granted"), 2);
         assert_eq!(favored_next_level(&input, 0), None);
         assert_eq!(favored_pick_of("favored_class_bonus:core_rulebook:class_feature:favored_class_bonus_hit_point@2"), Some((FAVORED_HIT_POINT, 2)));
-        let options = favored_class_options(package(), &input);
-        let gap = options.iter().find(|o| o.id == "favored_class_bonus:race_alternates").expect("the gap sentence");
-        assert!(!gap.qualified && gap.unmet[0].contains("703"), "{:?}", gap.unmet);
+        let options = favored_class_options(package(), &input, &compute_pilot_base_chassis(&input));
+        assert!(!options.iter().any(|o| o.id == "favored_class_bonus:race_alternates"), "the race alternates are records now");
         let wizard = options.iter().find(|o| o.id == "favored_class:class:wizard").expect("wizard offered");
         assert!(!wizard.qualified && wizard.unmet[0].contains("Fighter"), "{:?}", wizard.unmet);
+    }
+
+    /// A Human Paladin 6 favoring Paladin is offered the paladin's race alternate bonuses (the Human one, the
+    /// Advanced Player's Guide's +1 energy resistance, among them), each gated as its record is: the favored
+    /// class is held (PCGen's `Paladin` favored class ability, so no "requires Paladin"), another race's
+    /// alternate is not qualified; no other class's alternate is offered, none before a favored class is
+    /// chosen, and the Class Features sub-tab gains no favored class pool.
+    /// **Does not cover:** the race gate (`requires IsHuman`): no race's identity template (`Race ~ Human` ->
+    /// `IsHuman`) is held, because the race's `Racial Traits ~ <race>` record converts from its `.MOD` row
+    /// only (`human_abilities_globalvar.lst:10`) and drops its plain row's `TEMPLATE:` -- found card CODEX-190.
+    #[test]
+    fn ability_budget_favored_class_offers_the_favored_class_race_alternates() {
+        use crate::rules_core::character_input::SelectedChoice;
+        const HUMAN_PALADIN: &str = "favored_class_bonus:advanced_players_guide:race_trait:favored_class_bonus_energy_resistance_paladin";
+        const AASIMAR_PALADIN: &str = "favored_class_bonus:advanced_race_guide:race_trait:favored_class_bonus_paladin_aasimar";
+        let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "paladin", 6);
+        input.chosen.race_id = "race:human".to_owned();
+        let offered = |input: &CharacterInput| favored_class_options(package(), input, &compute_pilot_base_chassis(input));
+        assert!(!offered(&input).iter().any(|o| o.id == HUMAN_PALADIN), "no favored class chosen yet");
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: FAVORED_CLASS_CHOICE_ID.to_owned(), selection_id: "class:paladin".to_owned() });
+        let options = offered(&input);
+        let human = options.iter().find(|o| o.id == HUMAN_PALADIN).expect("the Human paladin alternate");
+        assert!(!human.unmet.iter().any(|why| why == "requires Paladin"), "the favored class is held: {:?}", human.unmet);
+        let class_features = ability_options(package(), &input, &compute_pilot_base_chassis(&input), SubTab::ClassFeatures);
+        assert!(!class_features.iter().any(|o| o.pool == FAVORED_BONUS_POOL), "the favored class bonus is the Favored Class sub-tab's pool only");
+        assert_eq!((human.label.as_str(), human.pool.as_str()), ("Bonus Energy Resistance", FAVORED_BONUS_POOL));
+        let aasimar = options.iter().find(|o| o.id == AASIMAR_PALADIN).expect("another race's paladin alternate");
+        assert!(!aasimar.qualified && !aasimar.unmet.is_empty(), "{:?}", aasimar.unmet);
+        let other_class = |o: &&AbilityOption| o.id.contains(":race_trait:") && !package().rule(&o.id[FAVORED_BONUS_POOL.len() + 1..]).is_some_and(|r| r.tags.iter().any(|t| t == "FavoredClassPaladin"));
+        assert!(!options.iter().any(|o| other_class(&o)), "only the paladin's alternates are offered");
     }
 
     /// E0.1's mapping (`artifacts/epic_0/abilities-census.json` `subtabs.<tab>.pcgen_categories_player_editable`):
@@ -2285,8 +2336,9 @@ mod tests {
         let census = census();
         let all = census["data_gap_list"].as_array().expect("gap list");
         assert_eq!(all.len(), 4, "E0.1 lists three class-feature pool gaps and the Favored Class race alternates");
-        let favored = all.iter().find(|g| g["subtab"] == "Favored Class").expect("the Favored Class gap");
-        assert_eq!(favored["sentence"].as_str(), Some(RACE_ALTERNATES_GAP), "the Favored Class notice is E0.1's sentence");
+        // The Favored Class gap of E0.1's list is closed: the race alternates are converted records
+        // (`ability_budget_favored_class_offers_the_favored_class_race_alternates`).
+        assert!(all.iter().any(|g| g["subtab"] == "Favored Class"), "E0.1's census still names the Favored Class gap");
         let gaps: Vec<(&str, &str)> = all
             .iter()
             .filter(|g| g["subtab"] == "Class Features")

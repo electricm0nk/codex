@@ -1,1 +1,1 @@
-{"var":"ve93caca97ea41de4","label":"Gnome Swashbuckler Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:125"]}}
+{"var":"ve93caca97ea41de4","label":"Gnome Swashbuckler Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:gnome_favored_class_bonus_charmed_life"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:gnome_favored_class_bonus_charmed_life","expr":{"Const":1},"when":"Always"}],"provenance":{}}

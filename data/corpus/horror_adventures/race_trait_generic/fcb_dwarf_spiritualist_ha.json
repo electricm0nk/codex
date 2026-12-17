@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "FCB ~ Dwarf ~ Spiritualist ~ HA",
+    "name": "Bonus Ectoplasmic Damage",
+    "description": "Add a +1/4 bonus on weapon damage rolls with the slam attacks from ectoplasmic bonded manifestation.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FCB ~ Dwarf ~ Spiritualist ~ HA"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassSpiritualist"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Spiritualist=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsDwarf=true"
+      },
+      {
+        "key": "DESC",
+        "value": "Add a +1/4 bonus on weapon damage rolls with the slam attacks from ectoplasmic bonded manifestation."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfSpiritualistFCBCountHA|1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+%1 point of damage on slam attacks from ectoplasmic bonded manifestation.|DwarfSpiritualistFCBBonusHA|PREVARGTEQ:DwarfSpiritualistFCBCountHA,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Horror Adventures Favored Class Tracker"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst",
+    "sha256": "63d4d7024f3fea15adb5b626c17f3f1dc4c40e4fc4bef4616a1d36be77a9fe00",
+    "line": 117,
+    "record_key": "FCB ~ Dwarf ~ Spiritualist ~ HA"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

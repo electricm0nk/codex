@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Xeph Psion FC Option",
+    "name": "Bonus to Save vs. Psychoportation",
+    "description": "Add +1/2 to save vs. psychoportation powers.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Xeph Psion FC Option"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassPsion"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Psion"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Psion=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Xeph"
+      },
+      {
+        "key": "DEFINE",
+        "value": "XephPsionFCCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Add +1/2 to save vs. psychoportation powers."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Xeph Psion FC handler"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|XephPsionFCCount|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.340"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/dreamscarred_press/ultimate_psionics/up_abilities_race.lst",
+    "sha256": "3368f2a5e87f65a202fb5dce31ecbe9bf6a0b8d0b715abc99d8233796131d9c7",
+    "line": 543,
+    "record_key": "Xeph Psion FC Option"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "Human ~ Favored Class Bonus ~ Resisting Maneuvers",
+    "name": "Bonus Resisting Maneuvers",
+    "description": "Gain a +1 bonus to the brawler's CMD when resisting two combat maneuvers of the brawler's choice.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Human ~ Favored Class Bonus ~ Resisting Maneuvers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassBrawler"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Brawler"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Brawler=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsHuman=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BonusCMDCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain a +1 bonus to the brawler's CMD when resisting two combat maneuvers of the brawler's choice."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Bonus CMD Choice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BonusCMDCount|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst",
+    "sha256": "f57e4d6123c356c9af9b493e691f7224a98998d8cb76dddf894009af4c84820d",
+    "line": 263,
+    "record_key": "Human ~ Favored Class Bonus ~ Resisting Maneuvers"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -652,7 +652,8 @@ fn pcg_import_fixtures_a_trait_the_engine_holds_is_a_selected_trait() {
 /// as the app's Class Features pick: `pf_Rogue`'s talents and `pf_Paladin`'s mercies and divine bond
 /// (the keys of an older PCGen data set: `Staggered Mercy`, `Canny Observer ~ Rogue Talent`). The
 /// picks leave the custom feats, the character still computes, and the report maps the lines.
-/// **Does not cover:** a pick that names a target (Guileful Polyglot's languages), a favored class bonus.
+/// **Does not cover:** a pick that names a target (Guileful Polyglot's languages), a favored class bonus
+/// (`pcg_import_fixtures_a_race_alternate_favored_class_bonus_is_its_record`).
 #[test]
 fn pcg_import_fixtures_a_class_feature_pool_pick_is_the_engines_record() {
     for (sample, expected) in [
@@ -674,7 +675,8 @@ fn pcg_import_fixtures_a_class_feature_pool_pick_is_the_engines_record() {
             let label = record.rsplit('_').next().unwrap_or(record);
             assert!(!file.custom.feats.iter().any(|feat| feat.name.to_lowercase().contains(label) && !feat.name.contains('(')), "{sample}: {label} left the custom feats: {:?}", file.custom.feats);
         }
-        assert!(file.character_input.chosen.ability_selections.iter().all(|pick| pick.subtab == "class_features"), "{sample}");
+        // A race alternate favored class bonus is the Favored Class sub-tab's pick (`…_race_alternate_favored_class_bonus_is_its_record`).
+        assert!(file.character_input.chosen.ability_selections.iter().all(|pick| ["class_features", "favored_class"].contains(&pick.subtab.as_str())), "{sample}");
         assert!(file.report.lines.iter().filter(|line| line.to.starts_with("abilitySelections ")).count() >= expected.len(), "{sample}: each pick is a mapped line");
         let ids: Vec<&str> = file.custom.feats.iter().map(|feat| feat.id.as_str()).collect();
         assert!(ids.iter().enumerate().all(|(at, id)| *id == format!("pcg-feat-{}", at + 1)), "{sample}: custom feats numbered in order: {ids:?}");
@@ -924,4 +926,22 @@ fn pcg_import_fixtures_a_picks_applied_to_entries_are_its_parameter_picks() {
     targets.sort_unstable();
     assert_eq!((copies, targets), (4, vec!["Aklo", "Giant", "Hallit", "Varisian"]), "{picks:?}");
     engine_verdict(&character_input(&file)).unwrap_or_else(|unmet| panic!("pf_Rogue: {unmet:?}"));
+}
+
+/// A race alternate favored class bonus line (`pf_Paladin`'s `KEY:Bonus Energy Resistance|APPLIEDTO:,|
+/// TYPE:…FavoredClassPaladin`) is that converted record taken on the Favored Class sub-tab, once per
+/// `APPLIEDTO` entry, at the favored class's levels left after the +1 skill rank lines (4 ranks: levels
+/// 1-4), and the file's favored class (`ABILITY:Favored Class|…|KEY:Paladin`) is saved; no custom feat stays.
+/// **Does not cover:** a file whose alternate names no converted record (it stays a custom feat).
+#[test]
+fn pcg_import_fixtures_a_race_alternate_favored_class_bonus_is_its_record() {
+    let record = "advanced_players_guide:race_trait:favored_class_bonus_energy_resistance_paladin";
+    let file = oracle_fixture("pf_Paladin.pcg");
+    let chosen = &file.character_input.chosen;
+    assert!(chosen.selected_choices.iter().any(|c| c.choice_set_id == "choice:favored_class" && c.selection_id == "class:paladin"), "{:?}", chosen.selected_choices);
+    let levels: Vec<u8> =
+        chosen.ability_selections.iter().filter(|p| p.subtab == "favored_class" && p.pool == "favored_class_bonus" && p.record_key == record).map(|p| p.level).collect();
+    assert_eq!(levels, [5, 6], "{:?}", chosen.ability_selections);
+    assert!(!file.custom.feats.iter().any(|r| r.name == "Bonus Energy Resistance"), "{:?}", file.custom.feats);
+    engine_verdict(&character_input(&file)).unwrap_or_else(|unmet| panic!("pf_Paladin: {unmet:?}"));
 }

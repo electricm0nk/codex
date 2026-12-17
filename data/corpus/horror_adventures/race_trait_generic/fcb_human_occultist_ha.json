@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "data": {
+    "key": "FCB ~ Human ~ Occultist ~ HA",
+    "name": "Ritual Skill Bonus",
+    "description": "Add a +1/3 bonus on any skill check attempted as a part of an occult ritual (Occult Adventures 208).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FCB ~ Human ~ Occultist ~ HA"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassOccultist"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Occultist=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsHuman=true"
+      },
+      {
+        "key": "DESC",
+        "value": "Add a +1/3 bonus on any skill check attempted as a part of an occult ritual (Occult Adventures 208)."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HumanOccultistFCBCountHA|1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|+%1 on any skill check attempted as a part of an occult ritual.|HumanOccultistFCBBonusHA|PREVARGTEQ:HumanOccultistFCBCountHA,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Horror Adventures Favored Class Tracker"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst",
+    "sha256": "63d4d7024f3fea15adb5b626c17f3f1dc4c40e4fc4bef4616a1d36be77a9fe00",
+    "line": 148,
+    "record_key": "FCB ~ Human ~ Occultist ~ HA"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

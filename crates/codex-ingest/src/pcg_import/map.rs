@@ -15,7 +15,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
 use codex::rules_core::body_slots::{BodySlot, Enhanceable};
-use codex::rules_core::ability_budget::{AbilityOption, SubTab, ability_options, parameter_choice, parameter_pool};
+use codex::rules_core::ability_budget::{
+    AbilityOption, FAVORED_BONUS_POOL, FAVORED_CLASS_CHOICE_ID, SubTab, ability_options, parameter_choice, parameter_pool,
+};
 use codex::rules_core::class_seeds::canonical_seeds_for;
 use codex::rules_core::corpus_loader::{BookCorpusRoot, load_equipment_corpus};
 use codex::rules_core::equipment_effects::stand_in_record;
@@ -39,7 +41,9 @@ use codex::rules_core::pilot_compute::sf_chassis::{self, SfChassisBuild};
 use codex::rules_core::pilot_compute::sf_defense::{self, SfBuild};
 use codex::rules_core::pilot_compute::sf_loadout::{self, SfLoadout};
 use codex::rules_core::pilot_compute::{sf_attack, sf_companion, sf_skills, sf_spells};
-use codex::rules_core::sheet_rule::{Ability, BonusTarget, Choice, Effect, Expr, Fact, OptionSet, SheetRule, SheetRulePackage, offer_selects, split_rule_id};
+use codex::rules_core::sheet_rule::{
+    Ability, BonusTarget, Choice, Effect, Expr, Fact, OptionSet, SheetRule, SheetRulePackage, display_label, offer_selects, split_rule_id,
+};
 use codex::rules_core::sheet_rule_package::linked_picks;
 use codex::saved_character::equipment_sets::{
     CopyFacts, CopyKey, DEFAULT_SET_NAME, EquipmentSet, EquipmentSets, Location, SetEntry, copy_keys, eqmod_option_key, project,
@@ -525,6 +529,9 @@ struct Importer<'a> {
     favored_hit_points: i32,
     /// The favored class bonus taken as skill ranks: one skill name per rank.
     favored_skill_ranks: Vec<String>,
+    /// The race alternate favored class bonuses: the class id each is for, its converted record and how
+    /// many levels were spent on it (its line's `APPLIEDTO` entries).
+    favored_alternates: Vec<(String, String, usize)>,
     /// A core class the file holds as its unchained class: (core id, unchained id).
     unchained: Vec<(String, String)>,
     /// The traits the engine holds, as `selected_traits` names them.
@@ -574,6 +581,7 @@ impl<'a> Importer<'a> {
             level_hit_points: Vec::new(),
             favored_hit_points: 0,
             favored_skill_ranks: Vec::new(),
+            favored_alternates: Vec::new(),
             unchained: Vec::new(),
             traits: Vec::new(),
             pool_lines: Vec::new(),
@@ -1110,7 +1118,8 @@ impl<'a> Importer<'a> {
     /// `ABILITY:Favored Class Bonus|…|KEY:Bonus Hit Point|APPLIEDTO:,,` (one entry per level spent
     /// so) or `KEY:Bonus Skill Point|APPLIEDTO:Diplomacy,Diplomacy` (one skill per rank), PCGen's
     /// `BONUS:HP|CURRENTMAX|1` and `BONUS:SKILLRANK|LIST|1` per entry. True when
-    /// the line is one of the two; any other favored class bonus is a custom feat, as before.
+    /// the line is one of the two, or a race alternate the engine holds a record of
+    /// ([`Self::race_alternate_record`]); any other favored class bonus is a custom feat, as before.
     fn read_favored_class_bonus(&mut self, line: &Line, name: &str) -> bool {
         if line.value() != "Favored Class Bonus" {
             return false;
@@ -1132,7 +1141,79 @@ impl<'a> Importer<'a> {
                 self.mapped(line, &to);
                 true
             }
-            _ => false,
+            _ => {
+                let Some((class_id, record)) = self.race_alternate_record(line, name) else { return false };
+                let copies = entries.len().max(1);
+                self.mapped(line, &format!("abilitySelections {FAVORED_BONUS_POOL} {record} x{copies} (race alternate favored class bonus)"));
+                self.favored_alternates.push((class_id, record, copies));
+                true
+            }
+        }
+    }
+
+    /// The class (`class:paladin`) and the converted race alternate record a favored class bonus line names:
+    /// its `TYPE:` names the class (`FavoredClassPaladin`), its `KEY:` the record, by the record's slug
+    /// (`Favored Class Bonus ~ Energy Resistance Paladin`) or, in older saves, by its label (`Bonus Energy
+    /// Resistance`). None when no record, or more than one, answers.
+    fn race_alternate_record(&self, line: &Line, name: &str) -> Option<(String, String)> {
+        let class = line
+            .tags
+            .iter()
+            .filter(|tag| tag.key == "TYPE")
+            .flat_map(|tag| tag.value.split('.'))
+            .find_map(|ty| ty.strip_prefix("FavoredClass").filter(|class| !class.is_empty() && *class != "Bonus"))?;
+        let class_id = self.catalog.class_id(class)?.to_owned();
+        let package = codex::rules_core::sheet_rule_package::package().as_ref().ok()?;
+        let tag = format!("FavoredClass{class}");
+        let candidates: Vec<&SheetRule> =
+            package.rules.values().filter(|rule| !rule.id.contains('#') && rule.tags.iter().any(|t| t == "FavoredClassBonus") && rule.tags.contains(&tag)).collect();
+        let by_slug: BTreeSet<&str> = candidates.iter().map(|rule| split_rule_id(&rule.id).2).filter(|s| *s == slug(name)).collect();
+        let slugs = if by_slug.is_empty() {
+            candidates.iter().filter(|rule| display_label(rule).eq_ignore_ascii_case(name)).map(|rule| split_rule_id(&rule.id).2).collect()
+        } else {
+            by_slug
+        };
+        // One record printed by two books is one record (`SheetRulePackage::find`).
+        let [only] = slugs.into_iter().collect::<Vec<_>>()[..] else { return None };
+        Some((class_id, package.find("race_trait", only)?.clone()))
+    }
+
+    /// The race alternate favored class bonuses are Favored Class picks: one per level spent, at the levels of
+    /// their class left after the +1 hit point and +1 skill rank bonuses (`imported`, kept as Custom grants,
+    /// the earliest levels), and that class is saved as the favored class when the file saves none. A bonus
+    /// past the class's last level is charged to that level and named in a warning.
+    fn take_favored_alternates(&mut self, class_levels: &[ClassLevelWire], imported: usize) {
+        let alternates = std::mem::take(&mut self.favored_alternates);
+        let Some(favored) = alternates.first().map(|(class, _, _)| class.clone()) else { return };
+        if !self.choices.iter().any(|choice| choice.choice_set_id == FAVORED_CLASS_CHOICE_ID) {
+            self.choices.push(ChoiceWire { choice_set_id: FAVORED_CLASS_CHOICE_ID.to_owned(), selection_id: favored.clone() });
+        }
+        let mut before = 0u8;
+        let mut levels: Vec<u8> = Vec::new();
+        for class in class_levels {
+            if class.class_id == favored {
+                levels.extend((1..=class.level).map(|n| before.saturating_add(n)));
+            }
+            before = before.saturating_add(class.level);
+        }
+        let mut open = levels.iter().copied().skip(imported);
+        for (class_id, record, copies) in alternates {
+            for _ in 0..copies {
+                let level = match open.next() {
+                    Some(level) if class_id == favored => level,
+                    _ => {
+                        self.report.warnings.push(format!("favored class bonus {record}: no level of the favored class is left for it; charged to the last"));
+                        levels.last().copied().unwrap_or(1)
+                    }
+                };
+                self.selections.push(AbilitySelectionWire {
+                    subtab: SubTab::FavoredClass.id().to_owned(),
+                    pool: FAVORED_BONUS_POOL.to_owned(),
+                    record_key: record.clone(),
+                    level,
+                    target: None,
+                });
+            }
         }
     }
 
@@ -1748,7 +1829,8 @@ impl<'a> Importer<'a> {
                 (SF_SOURCE_PACKAGE_ID, SF_SOURCE_PACKAGE_ID)
             }
             None => {
-                self.add_favored_class_bonus();
+                let imported = self.add_favored_class_bonus();
+                self.take_favored_alternates(&class_levels, imported);
                 self.keep_the_domains_the_engine_takes(&race_id, &class_levels, &ability_scores);
                 self.take_the_pool_picks(&race_id, &class_levels, &ability_scores);
                 self.add_engine_rows(&class_levels, &race_id);
@@ -1821,8 +1903,8 @@ impl<'a> Importer<'a> {
     /// The favored class bonus (Pathfinder CRB Chapter 2): each level's +1 hit point is a
     /// `hit_points` grant, each +1 skill rank is the rank (added to the skill) and a `skill_points`
     /// grant that pays for it, so the skill point pool still balances. A grant holds at most 12
-    /// (`custom.json`'s limit), so a larger bonus is several grants.
-    fn add_favored_class_bonus(&mut self) {
+    /// (`custom.json`'s limit), so a larger bonus is several grants. Returns the levels so spent.
+    fn add_favored_class_bonus(&mut self) -> usize {
         let ranks = std::mem::take(&mut self.favored_skill_ranks);
         let mut paid = 0;
         for name in &ranks {
@@ -1856,6 +1938,7 @@ impl<'a> Importer<'a> {
                 });
             }
         }
+        usize::try_from(self.favored_hit_points.max(0) + paid).unwrap_or(0)
     }
 
     /// PCGen saves the score before the race's adjustment; Codex saves it after, as Create does.

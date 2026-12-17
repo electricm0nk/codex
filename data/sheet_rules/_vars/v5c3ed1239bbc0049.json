@@ -1,1 +1,1 @@
-{"var":"v5c3ed1239bbc0049","label":"Half Orc Hunter Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:229"]}}
+{"var":"v5c3ed1239bbc0049","label":"Half Orc Hunter Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:half_orc_favored_class_bonus_animal_companion_hit_points"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:half_orc_favored_class_bonus_animal_companion_hit_points","expr":{"Const":1},"when":"Always"}],"provenance":{}}
