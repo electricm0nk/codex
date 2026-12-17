@@ -2614,7 +2614,8 @@ pub fn thrown_line_rows(
         id: format!("{prefix}{line_slug}"),
         ..row.clone()
     });
-    // A thrown attack is a ranged attack: what worn items add to ranged attacks is in it.
+    // A thrown attack is a ranged attack: it adds what worn items add to ranged attacks beyond the
+    // every-attack lines the melee line already holds.
     let (worn_ranged, worn_ranged_words) = crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::worn_item_ranged_attack_term(character);
     for ((suffix, label), ability_name, ability, why) in lines {
         let line = weapon_line_name(name, label);

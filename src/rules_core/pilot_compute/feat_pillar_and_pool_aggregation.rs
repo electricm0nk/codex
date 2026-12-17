@@ -3129,7 +3129,7 @@ pub(super) fn ground_per_weapon_combat_totals(
         };
         let proficiency_detail = format!("{proficiency_detail}{}", full_verdict.printed_detail());
 
-        // What worn items add to every ranged attack, and to attacks with this weapon by name.
+        // What worn items add to every attack, to every ranged attack, and to attacks with this weapon by name.
         let (ranged_bonus, worn_words) = worn_terms.for_weapon(&[weapon.key, weapon.proficiency_name.unwrap_or_default()], !weapon.is_melee);
         if ranged_bonus != 0 {
             let on = if weapon.is_melee { "attacks with it" } else { "ranged attacks" };

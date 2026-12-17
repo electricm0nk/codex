@@ -50,7 +50,7 @@ use crate::rules_core::pilot_compute::{
     is_weapon_focus_on_a_weapon,
     WEAPON_NONPROFICIENCY_ATTACK_PENALTY, WIZARD_CLASS_ID,
 };
-use crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{worn_item_attack_terms, worn_item_ranged_attack_term};
+use crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::worn_item_attack_terms;
 use crate::rules_core::rules_catalog::crb::spell_list::Pf1SchoolId;
 use crate::rules_core::rules_catalog::RuleSetId;
 use crate::rules_core::source_content::SourcePackageContent;
@@ -934,7 +934,7 @@ pub fn corpus_weapon_attack_rows(
             Some(true) => (0, ""),
             None => (0, " Whether this character is proficient with it is not known, so no penalty is applied."),
         };
-        // What worn items add to every ranged attack, and to attacks with this weapon by name.
+        // What worn items add to every attack, to every ranged attack, and to attacks with this weapon by name.
         let is_ranged = weapon.as_ref().is_some_and(|weapon| !weapon.is_melee);
         let names = [key, weapon.as_ref().map_or("", |weapon| weapon.key), weapon.as_ref().and_then(|weapon| weapon.proficiency_name).unwrap_or_default()];
         let (ranged, worn_words) = worn_terms.for_weapon(&names, is_ranged);
@@ -1026,11 +1026,12 @@ pub fn baseline_attack_rows(base: &PilotBaseChassisComputation, input: &Characte
     let worn_term = if worn_value == 0 { String::new() } else { format!(" + worn items ({worn_value:+}: {worn_words})") };
     let bab = base.base_attack_bonus;
     let mods = &base.ability_modifiers;
-    let (ranged_value, ranged_words) = worn_item_ranged_attack_term(input);
-    let ranged_term = if ranged_value == 0 { String::new() } else { format!(" + worn items on ranged attacks ({ranged_value:+}: {ranged_words})") };
+    let terms = worn_item_attack_terms(input);
     let mut rows = Vec::new();
     for (kind, ability_name, ability) in [("melee", "Strength", mods.strength), ("ranged", "Dexterity", mods.dexterity)] {
-        let (extra, extra_term) = if kind == "ranged" { (ranged_value, ranged_term.as_str()) } else { (0, "") };
+        // What the abilities worn items grant add to every attack, and to ranged attacks too.
+        let (extra, extra_words) = terms.for_weapon(&[], kind == "ranged");
+        let extra_term = if extra == 0 { String::new() } else { format!(" + worn items on {kind} attacks ({extra:+}: {extra_words})") };
         let value = bab + ability + size + worn_value + extra;
         let count = (1 + (bab - 1).max(0) / 5).min(4);
         let printed: Vec<String> = (0..count).map(|step| format!("{:+}", value - 5 * step)).collect();
@@ -2165,6 +2166,28 @@ mod worn_ranged_attack_tests {
             "combat.weapon_attack_bonus.longsword",
         ] {
             assert_eq!(moved(id), 0, "{id}");
+        }
+    }
+
+    /// A line a worn item's ability states on every attack reaches every attack line once: the
+    /// Book of Infinite Spells (CRB) gives a non-spellcaster who holds it one negative level, -1 on
+    /// all attack rolls. Melee and ranged baselines, a melee weapon, a bow, a dagger and its thrown
+    /// line each move by exactly -1.
+    #[test]
+    fn a_worn_items_every_attack_line_reaches_melee_ranged_and_thrown_lines_once() {
+        let weapons = ["Longbow (Base)", "Dagger (Base)", "Longsword (Base)"];
+        let plain = rows_with(&weapons, &[]);
+        let held = rows_with(&weapons, &[("item:book_of_infinite_spells", ActiveState::EquippedActive)]);
+        let moved = |id: &str| held.get(id).zip(plain.get(id)).map(|(after, before)| after - before).unwrap_or_else(|| panic!("no {id} row"));
+        for id in [
+            "combat.baseline_melee_attack_bonus",
+            "combat.baseline_ranged_attack_bonus",
+            "combat.weapon_attack_bonus.longsword",
+            "combat.weapon_attack_bonus.longbow",
+            "combat.weapon_attack_bonus.dagger",
+            "combat.weapon_attack_bonus.daggerthrown",
+        ] {
+            assert_eq!(moved(id), -1, "{id}");
         }
     }
 
