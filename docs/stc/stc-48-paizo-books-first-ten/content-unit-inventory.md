@@ -25,15 +25,17 @@ Held now = the sum of columns 13-18 = 0 for every book, and column 4 (`mapped`) 
 | Card | Book (folder) | Equip | Feat | Spell | Class | Race | Class feature | Total | `.MOD` rows | Held now |
 |---|---|---|---|---|---|---|---|---|---|---|
 | E1.1 | adventurers_armory | 293 | 4 | 0 | 0 | 0 | 0 | 297 | 65 | 0 |
-| E1.2 | technology_guide | 215 | 12 | 16 | 1 | 0 | 42 | 286 | 32 | 0 |
+| E1.2 | technology_guide | 239 | 12 | 16 | 1 | 0 | 42 | 310 | 32 | 0 |
 | E1.3 | monster_hunters_handbook | 140 | 37 | 9 | 0 | 0 | 64 | 250 | 10 | 0 |
-| E1.4 | animal_archive | 133 | 13 | 10 | 0 | 13 | 123 | 292 | 69 | 0 |
+| E1.4 | animal_archive | 133 | 13 | 10 | 0 | 18 | 123 | 297 | 69 | 0 |
 | E1.5 | martial_arts_handbook | 13 | 67 | 0 | 0 | 0 | 214 | 294 | 19 | 0 |
 | E1.6 | advanced_class_origins | 37 | 15 | 10 | 0 | 0 | 230 | 292 | 85 | 0 |
 | E1.7 | occult_origins | 1 | 13 | 18 | 0 | 0 | 217 | 249 | 31 | 0 |
 | E1.8 | haunted_heroes_handbook | 13 | 21 | 9 | 0 | 0 | 200 | 243 | 22 | 0 |
 | E1.9 | heroes_of_golarion | 8 | 21 | 0 | 0 | 0 | 245 | 274 | 150 | 0 |
-| E1.10 | blood_of_the_beast | 0 | 26 | 15 | 0 | 0 | 546 | 587 | 832 | 0 |
+| E1.10 | blood_of_the_beast | 0 | 26 | 15 | 0 | 0 | 546 | 587 | 833 | 0 |
+
+Re-derived 2026-12-18 (CODEX-175): the census now counts a `.COPY=` row with no tab as a unit (a no-tab `.FORGET`/`.MOD` stays a directive). Three cells of the table moved: technology_guide Equip 215 -> 239 (Total 286 -> 310), animal_archive Race 13 -> 18 (Total 292 -> 297), blood_of_the_beast `.MOD` rows 832 -> 833; command: `awk -F'\t' -v b=<folder> '$1=="paizo"&&$3==b' artifacts/epic_0/book-census.tsv`. The "Held now" column and the size order are the E0.2 snapshot: the ten books are mapped now, so the `$4=="none"` command above no longer lists them.
 
 The order of the cards is `decisions.md` D-7, not the size order above. The "Done means" figures per kind are the Total columns above and are checked by E5.1.
 

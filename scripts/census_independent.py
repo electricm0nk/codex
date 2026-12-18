@@ -65,7 +65,9 @@ the seam is present and reusable for a second reader later.
      plain count.
    * Comment lines (`#...`), blank lines, and pure-directive lines (first
      field contains `:` before any tab -- e.g. `SOURCELONG:...`) are not
-     rows and are skipped.
+     rows and are skipped. A line with no tab is a row only when it is a
+     bare `X.COPY=Y`, `X.FORGET` or `X.MOD` (PCGen writes a copy with no
+     tag that way); any other no-tab line is skipped.
    * Kind is assigned by filename per `_classify_kind_by_filename()`. Ten
      kinds are counted (`feat`, `class`, `spell`, `monster`,
      `monster_ability`, `equipment`, `equipment_modifier`, `companion`,
@@ -645,9 +647,14 @@ def _parse_lst_rows(path: str):
                     continue
                 if line.lstrip().startswith("#"):
                     continue
-                if "\t" not in line:
-                    continue
-                identity = line.split("\t", 1)[0]
+                if "\t" in line:
+                    identity = line.split("\t", 1)[0]
+                else:
+                    # A no-tab line is a row only as a bare `X.COPY=Y`, `X.FORGET` or `X.MOD`.
+                    identity = line.strip()
+                    up = identity.upper()
+                    if ".COPY=" not in up and not up.endswith((".FORGET", ".MOD")):
+                        continue
                 if ":" in identity:
                     continue  # directive line, e.g. SOURCELONG:...
                 yield identity, line
