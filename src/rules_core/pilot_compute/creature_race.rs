@@ -287,7 +287,7 @@ mod tests {
     /// The great wyrm stands on four legs (`b1_races.lst:136`, `LEGS:4`), so its Colossal carrying
     /// capacity is x24 (`ce__sizes.lst`, `BONUS:LOADMULT|TYPE=Size|8|PRELEGSGTEQ:4`): the three load
     /// limits PCGen's export prints (`WEIGHT.LIGHT/MEDIUM/HEAVY`). A centaur's row states four legs
-    /// too; a human's states none.
+    /// too; a human's states two (`human_races.lst`, `LEGS:2`), which adds nothing.
     #[test]
     fn a_four_legged_creatures_load_limits_are_its_quadruped_ones() {
         use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
@@ -302,7 +302,7 @@ mod tests {
         other.chosen.race_id = "race:centaur".to_owned();
         assert_eq!(character_legs(&other), Some(4));
         other.chosen.race_id = "race:human".to_owned();
-        assert_eq!(character_legs(&other), None);
+        assert_eq!(character_legs(&other), Some(2));
     }
 
     /// The great wyrm's fly speed is what its held Dragon Fly Speed row states (Fly 100) plus the

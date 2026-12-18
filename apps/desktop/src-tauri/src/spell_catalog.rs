@@ -1129,9 +1129,10 @@ mod tests {
     }
 
     /// Every served row whose converted rule (own record, the description join, a neutral-name key's
-    /// source row, or a `.COPY` variant's base) states a `Components` line serves it. The 36 that do
+    /// source row, or a `.COPY` variant's base) states a `Components` line serves it. The 35 that do
     /// not are rows whose PCGen line holds no `COMPS:` at all (or that have no PCGen line), named
-    /// with their line in the Spells-tab card's `served-rows-without-components.tsv`.
+    /// with their line in the Spells-tab card's `served-rows-without-components.tsv`, less Fester
+    /// (Mass): its record now reads its plain row (`apg_spells.lst:111`, `COMPS:V, S, M`).
     #[test]
     fn every_row_whose_rule_states_components_serves_them() {
         let entries = build_spell_catalog().entries;
@@ -1140,7 +1141,7 @@ mod tests {
         // line in their converted rule.
         // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key); one of them (the MTT masterpiece) states no `Components`.
         // + technology_guide's 16 spells and monster_hunters_handbook's 9, each stating components.
-        assert_eq!((entries.len(), without), (2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9 + 14, 36 + 13 + 1)); // + animal_archive's 4 keys no earlier book serves; + advanced_class_origins's 10, each stating components; + occult_origins's 17, each stating components; + haunted_heroes_handbook's 9, each stating components; + blood_of_the_beast's 14 (15 spells; Pouncing Fury is already served by the APG and ACG lists), each stating components
+        assert_eq!((entries.len(), without), (2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9 + 14, 35 + 13 + 1)); // + animal_archive's 4 keys no earlier book serves; + advanced_class_origins's 10, each stating components; + occult_origins's 17, each stating components; + haunted_heroes_handbook's 9, each stating components; + blood_of_the_beast's 14 (15 spells; Pouncing Fury is already served by the APG and ACG lists), each stating components
     }
 
     #[test]
