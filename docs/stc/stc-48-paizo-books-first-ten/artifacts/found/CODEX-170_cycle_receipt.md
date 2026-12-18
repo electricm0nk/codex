@@ -1,6 +1,6 @@
 # CODEX-170 cycle receipt
 
-Card ID: CODEX-170 (found in CODEX-147; CODEX-147 waits on it). Status: partial.
+Card ID: CODEX-170 (found in CODEX-147; CODEX-147 waits on it). Status: complete (attempt 3, below; attempt 2 was partial).
 YouTrack: CODEX-170 State In Progress (read back by REST after the last write); tag `todd-review` (the Brigand decision block at the top of the description); comments: 4 (E7.2 note, start, Brigand decision, this attempt's partial note; read back).
 Found cards: CODEX-190 (new, Open, subtask of CODEX-1, relates to CODEX-170, on sprint 233-3, read back).
 Commits on `stc48/found-CODEX-170` (rebased onto origin/tranche-48 at landing; `git log --grep 'found CODEX-170'`): attempt 1 `eca29bd243` (Guileful Polyglot languages, Brigand); this attempt `71ef5d5a1e`, `0322698e5b`, `f8d5cdf265`, `ec184dc968`, `2c57bb91a4`, `30ebb4bc78`, `1130687d55`, plus this receipt. Base: origin/tranche-48 `2c255295b4` (attempt 1), `91170935a4` at landing.
@@ -185,3 +185,135 @@ for rid,p,first in modrecs:
 print('records whose own row is a .MOD:',len(modrecs))
 print('of them, plain target row has no record:',sum(aff.values()),dict(aff))
 ```
+
+
+# Attempt 3 (2026-12-17): the remainder, CODEX-190, closed
+
+Status: complete. CODEX-170 is Done and CODEX-190 is Done; both were read back by REST. Found card: CODEX-191 (Open, a subtask of CODEX-1, relates to CODEX-190, on sprint 233-3; read back).
+Base: origin/tranche-48 `b3613e2173`. Commits: `git log --grep 'found CODEX-170' origin/tranche-48` after landing (code `ef2a6427c8`; the first data regeneration `8ff3d890bd` was replaced; guards and data `a9f6eafcea`; tests `71a6eeea99`; own-row citation `5f1170c89a` (code plus data); then this receipt). The hashes are from before the rebase.
+
+## Cause and fix
+A race's `Racial Traits ~ <race>` record is converted from its `.MOD` row. `core_rulebook:ability:racial_traits_human` cites `human_abilities_globalvar.lst:10`, and its corpus record has no category, so `mods_for` matched nothing and the plain row `human_abilities_race.lst:10` (`TEMPLATE:Race ~ Human`) was never read. The chain race -> Racial Traits -> Race ~ Human -> IsHuman stopped at its first link.
+Fix (`crates/codex-ingest/src/pcgen_import/sheet_rule/closure.rs` `PinnedTree::mod_target`; `crates/codex-ingest/src/pcgen_import/sheet_rule/mod.rs` `plain_targets_of_mod_records`, used by `build_index`): some records are converted from a `.MOD` row of their own key, outside a `_pfs/` overlay, where no record holds the plain row the `.MOD` row modifies. Such a record now starts its closure from that plain row, then reads every `.MOD` row of the key, which is the order PCGen uses. This applies only when the record is the one such claimant of that plain row. The global `Default` ability is extended by many books' `.MOD` records, and each of them would otherwise hold the whole object and count its bonuses again.
+The record is still cited by its own row first (`convert.rs` `cited_rows`), because readers join a corpus record to its rules on `closure_rows[0]` (`reference_library_catalog.rs`, `intelligent_item_catalog.rs`). Tokens are still read plain row first.
+Result: `jq -c '.[0].provenance.closure_rows[0:2]' data/sheet_rules/core_rulebook/ability/racial_traits_human.json` -> `human_abilities_globalvar.lst:10`, `human_abilities_race.lst:10`. `core_rulebook:template:race_human` is granted by `racial_traits_human`, `_half_elf` and `_half_orc`, and it grants `template:ishuman`.
+
+## Figures (each with its command)
+- Records that now read their plain row: 101 (ability 44, feat 36, class_feature 20, spell 1). Records whose own row is no longer first: 0. Command: `python3 -I plain_read.py origin/tranche-48 HEAD` (script below). Before `cited_rows`, the same 101 showed as a moved first row (`first_row.py`), and `lost_own.py` printed nothing.
+- The third regeneration changed only the citation order, in 128 rules (records and their `#` sub-rules) over 101 files. Checked by a one-off comparison at `5f1170c89a`: no other field moved.
+- Records whose own row is a `.MOD`: 925 -> 776. Those whose plain row has no record, by the looser match of attempt 2's script: 179 -> 29. Command: the receipt's `.MOD` measurement script, `python3 -I`. All 29 have their plain row in one of 10 books with no `data/sheet_rules/<book>` folder (`ls -d data/sheet_rules/<book>` -> nothing for each). That is a different cause, a book-scope question with no race gate in it, so it is found card CODEX-191.
+- `data/sheet_rules`: 1002 files changed against origin/tranche-48 (`git diff --shortstat origin/tranche-48 HEAD -- data/sheet_rules`). Converter: `cargo run -q --locked -p codex-ingest --bin sheet_rule_convert -- --write` -> `records=54244 converted=54244 refused=0 rules=84234`. `scripts/oracle_harness/var_names.json` moved with it. `data/corpus` is untouched.
+
+## Rework
+The first regeneration (`8ff3d890bd`) had no key check, no overlay check and no single-claimant check. It moved 149 records, including `_pfs/` overlay records, `apg fiery_body` (its corpus line had drifted onto `Fester (Mass).MOD`) and every book's `Default` record. Summoner's `StandardSummonerAllowed` then read N, not 1, and 2 seven-kind records lost their own row. Retro event `rework` (`docs/retro/events/stc48-found-codex-170.jsonl`).
+
+## Behaviour changes, each pinned
+- A human's race now grants its bonus feat through `Racial Traits ~ Human` (CRB p.21): new test `feat_budget_a_humans_race_grants_its_bonus_feat`. The feat-budget tests that mean "no racial feat" now take a dwarf (`without_a_racial_feat`), where before they took a human whose chain was broken.
+- A starting human Fighter has 528 -> 531 eligible feats: Barrage of Styles, Defiant Luck and Surge of Success are gated on a human. I found them by printing the eligible rows once at origin/tranche-48 and once at HEAD and diffing (temporary `eprintln!`, not committed). The pin and its reason are in `src/rules_core/feat_prereqs.rs`.
+- In the Favored Class sub-tab, a human paladin's race alternate is qualified: `assert!(human.qualified)` in `ability_budget_favored_class_offers_the_favored_class_race_alternates`. The aasimar alternate stays unqualified for a human.
+
+## Tests (TDD)
+- Red: `ability_budget_favored_class_offers_the_favored_class_race_alternates` with the new `qualified` assertion, at `ef2a6427c8` (code, data not regenerated), on test-01 -> `a human holds the human identity template the alternate is gated on: ["requires IsHuman"]`, 1 failed. Green after regeneration (in the codex lib list below).
+- Red: `closure::tests::a_mod_rows_plain_target_is_read_first` -> compile error, `mod_target` not found; then green.
+- `plain_target_tests::a_mod_record_starts_from_its_plain_row_only_as_its_one_claimant` was written after its code. There is no red run on record for it.
+- New tests are in existing files, so there are no new inventory rows.
+
+Runs, all through `scripts/run_tests.sh`:
+| head | what | host | result |
+|---|---|---|---|
+| ef2a6427c8 | `cargo test --locked -p codex-ingest --lib -- pcgen_import::sheet_rule::closure::` | guest | 20 passed (then 21 with the claimant test) |
+| a9f6eafcea | picker cmds 2, 3, 9, 10 (class_census; codex lib list; corpus_catalogs collision census; source_audits) | test-01 | 1 ok; 617 passed 9 failed (8 feat_budget, 1 feat_prereqs, fixed in `71a6eeea99`); 1 ok; 1 ok |
+| a9f6eafcea | picker cmds 4-8, 12, 13 (codex-ingest bins, lib list, 24 integration targets, python unittest) | test-02 | every `test result:` ok (24 lines); lib 219 passed; python `Ran 82 tests ... OK` |
+| a9f6eafcea + test edits | `cargo test --locked -p codex --lib -- --include-ignored rules_core::feat_budget:: rules_core::feat_prereqs:: rules_core::ability_budget::tests::ability_budget_favored_class` | test-01 | 59 passed, 0 failed |
+| a9f6eafcea | `cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- --include-ignored pcg_import_parity_desktop` (the parity gate's slow tests, once for this code state) | here (both guests held) | `36 passed; 0 failed` in 7243.82 s, committed characters included |
+| a9f6eafcea | picker cmd 1 (desktop bin list) | here | `731 passed; 1 failed` in 6887.95 s: `reference_library_catalog::tests::every_record_joins_a_converted_rule_on_its_own_source_row` (Racial Traits ~ Goblin and others no longer cited by their own row first; fixed by `cited_rows`) |
+| a9f6eafcea | picker cmd 11 (packaged_resources) | here | `2 passed; 0 failed` |
+| 5f1170c89a | desktop `reference_library_catalog:: intelligent_item_catalog::`; codex lib `rules_core::rules_catalog:: rules_core::ability_budget::tests::ability_budget_favored_class`; codex-ingest bins `enrich_pu_class_feature_mod_closure`, `enrich_class_raw_tokens` (every reader of `closure_rows[0]`, by `grep -rln 'closure_rows.first()\|closure_rows\[0\]'`) | test-01 | 26 passed 0 failed; 668 passed 1 failed; 0 tests. The 1 failure is `golden_tests::every_catalog_table_view_and_lookup_matches_its_golden_digest` with 5 equipment gap digests. It fails the same way at origin/tranche-48 `b3613e2173` (same 5 ids, run on test-01); it is CODEX-167's, not this change's |
+| 5f1170c89a | `cargo test --locked -p codex-ingest --lib -- ...convert::cited_rows_tests ...closure:: ...plain_target_tests` | test-01 | red first (`cited_rows` not found), then 22 passed |
+| 71a6eeea99 | `scripts/verify.sh --local --only pi-sweep --only declared-pi-audit --only corpus-trap-audit` | test-01 | PASS, PASS (clean), PASS (all defect kinds at their registered counts) |
+| 71a6eeea99 | frontend `npm test -- src/characterHub/raceCreationCoverage.test.ts src/characterHub/rulesAndFeaturesSection.test.ts` (node_modules linked from another tree) | here | `2/2 test files passed` |
+The collision census's `bloodrager_bloodline_tracker` failed after the first regeneration and passed after the second. Nothing was unlisted.
+
+Slow tier and whole-workspace runs: left to the PR check (AGENTS.md rule 10).
+
+## affected_tests.py
+`python3 scripts/affected_tests.py --base origin/tranche-48` at `a9f6eafcea`. Commands are cut at 400 characters and the per-file rule list is left out; the command re-derives both.
+```
+1007 changed files; 105 test files picked
+note: a search by name; a test that reads the changed code only through another function or module is not picked, and its slow tests are not listed; the PR check is the gate (back-test: python3 scripts/affected_tests.py backtest --commits 300)
+
+run now:
+  rust unit tests:
+    cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- abilities:: character_hub:: character_ledger:: class_catalog:: class_catalog_generic:: class_feature_descriptions:: class_feature_feat_bridge:: class_spell_levels:: companion_pool_catalog:: equipment_catalog:: reference_library_catalog:: sf_creation::
+    cargo test -p codex --bin class_census
+    cargo test -p codex --lib -- rules_core::ability_budget:: rules_core::ability_prereqs:: rules_core::body_slots:: rules_core::character_input:: rules_core::class_census:: rules_core::converted_prose:: rules_core::corpus_loader:: rules_core::damage_total:: rules_core::desc_template:: rules_core::display_name:: rules_core::equipment_record:: rules_core::feat_budget:: rules_core::feat_prereqs:: ru
+    cargo test -p codex-ingest --bin corpus_literal_sweep
+    cargo test -p codex-ingest --bin ingest_races
+    cargo test -p codex-ingest --bin sheet_rule_convert
+    cargo test -p codex-ingest --bin v06_corpus_trap_report
+    cargo test -p codex-ingest --lib -- pcg_import::fixtures_tests:: pcg_import::map:: pcgen_import::class_feature_vars:: pcgen_import::feat_prereq_tokens:: pcgen_import::race_trait_tokens:: pcgen_import::sf_corpus:: pcgen_import::sheet_rule:: pcgen_import::sheet_rule::always_held:: pcgen_import::sheet_rule::attest:: pcgen_import::sheet_rule::closure:: pcgen_import::sheet_rule::convert:: pcgen_imp
+  rust integration test targets:
+    cargo test -p codex --test corpus_catalogs -- sheet_rule_book_collision_census::
+    cargo test -p codex --test source_audits -- rendered_prose_has_no_ingest_vocabulary::
+    cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --test packaged_resources
+    cargo test -p codex-ingest --test ability_pool_picks --test class_proficiency_line_gate --test class_records_and_closure_attestation --test class_weapon_proficiency_grant_by_type --test class_weapon_proficiency_via_converter --test feat_prerequisite_enforcement --test granted_by_rules_exist --test pcg_import_parity --test racial_trait_prose_from_converted_package --test sf_core_proof --test sf
+  python script tests:
+    python3 -m unittest docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/structural_diff_test.py scripts/tests/test_oracle_harness.py scripts/tests/test_token_coverage.py
+  frontend tests:
+    (cd apps/desktop && npm test -- src/characterHub/raceCreationCoverage.test.ts src/characterHub/rulesAndFeaturesSection.test.ts)
+
+left to the PR check (slow tier, never per batch; 208; names in --json):
+left to the PR check (slow tier, never per batch; 208; names in --json):
+  desktop tests/packaged_resources.rs [packaged_resources]: 1 tests
+  desktop unittests src/main.rs [codex_desktop]: 124 tests
+  root tests/ability_pool_picks.rs [ability_pool_picks]: 2 tests
+  root tests/class_proficiency_line_gate.rs [class_proficiency_line_gate]: 3 tests
+  root tests/class_weapon_proficiency_via_converter.rs [class_weapon_proficiency_via_converter]: 1 tests
+  root tests/sheet_rule_convert_gate.rs [sheet_rule_convert_gate]: 21 tests
+  root tests/sheet_rule_gated_fact_grants.rs [sheet_rule_gated_fact_grants]: 2 tests
+  root tests/sheet_rule_link_repair.rs [sheet_rule_link_repair]: 4 tests
+  root tests/sheet_rule_natural_attack_suffix_collision.rs [sheet_rule_natural_attack_suffix_collision]: 2 tests
+  root tests/sheet_rule_weapon_selectors.rs [sheet_rule_weapon_selectors]: 6 tests
+  root unittests src/lib.rs [codex]: 41 tests
+  root unittests src/lib.rs [codex_ingest]: 1 tests
+
+why (rule per changed file):
+  crates/codex-ingest/src/pcgen_import/sheet_rule/closure.rs: rule 2 rust source: lib codex-ingest of codex-ingest, module pcgen_import::sheet_rule::closure
+  crates/codex-ingest/src/pcgen_import/sheet_rule/mod.rs: rule 2 rust source: lib codex-ingest of codex-ingest, module pcgen_import::sheet_rule
+  data/sheet_rules/_defects/inline-formula-in-prose.json: rule 3 data: named by 60 tests, 0 stages
+  data/sheet_rules/_defects/undeclared-in-pinned-tree.json: rule 3 data: named by 60 tests, 0 stages
+  data/sheet_rules/_defects/unresolved-references.json: rule 3 data: named by 61 tests, 0 stages
+```
+
+## Audits (diff `origin/tranche-48...HEAD`)
+1-4. Wired integration (the four checks): `OK_NO_TOKENS`, `OK_NO_NOOP_HANDLERS`, `OK_NO_MOCK_LEAKS`, `OK_NO_WOULD_STRINGS`.
+5. `git diff origin/tranche-48...HEAD | python3 scripts/name_term_guard.py --scan-stdin` -> `name-terms: stdin 10411 lines, 0 hits`. Added code lines match no package, tranche or third-party game name (`grep -inE 'kingmaker|golarion|paizo|tranche|stc-?48|sd-?[0-9]'` on `^+` lines of crates, src, apps and scripts gives no output).
+6. PI: `pi-sweep` PASS, `declared-pi-audit` clean (table above). The re-pointed closures read the unscreened plain row, the same way every `.MOD` row from another book is already read.
+
+## Does not cover
+- `character_hub::tests::no_offered_race_trips_the_unknown_size_diagnostic_and_an_unoffered_one_does` takes about 1 s per race in a debug build: more than 1,100 races, timed with a temporary `eprintln!`, about the same at origin (dwarf 3.48 s, elf 1.11 s) as at this head (dwarf 2.59 s, elf 0.84 s). It passed inside the cmd 1 run above.
+- The 29 records whose plain row is in an unconverted book (CODEX-191).
+- Records converted from a `.MOD` row whose plain row two or more such records claim, like `Default`. They read only their own row, as before.
+- A record whose corpus line drifted onto a row of another key (`apg fiery_body`). It keeps its old closure. The drift itself is not measured.
+- Race qualification is proven for human (engine test) and by grant chain for half-elf and half-orc (`race_human.json` granted_by). The other 39 `racial_traits_*` records each now start from their plain row (`for f in data/sheet_rules/*/ability/racial_traits_*.json; do jq -r '.[0].provenance.closure_rows[0]' $f; done`: none is a `globalvar` row), but no test for each race checks its identity template.
+- A human who replaced Bonus Feat with an alternate trait depends on that alternate's record setting `Human_ReplaceBonusFeat`. No test reads that path.
+
+## Scripts
+`first_row.py` (records whose first closure row changed between two refs):
+```python
+import json,subprocess,sys,collections
+a,b=sys.argv[1],sys.argv[2]
+files=subprocess.run(['git','diff','--name-only','--diff-filter=M',a,b,'--','data/sheet_rules'],capture_output=True,text=True).stdout.split()
+def first(ref,f):
+    try: d=json.loads(subprocess.run(['git','show',f'{ref}:{f}'],capture_output=True,text=True).stdout)
+    except ValueError: return {}
+    return {r['id']:(r.get('provenance') or {}).get('closure_rows',[None])[:1] for r in d if isinstance(r,dict) and 'id' in r and '#' not in r['id']} if isinstance(d,list) else {}
+c=collections.Counter()
+for f in files:
+    x,y=first(a,f),first(b,f)
+    for i in y:
+        if i in x and x[i]!=y[i]: c[i.split(':')[1]]+=1
+print(sum(c.values()),dict(c))
+```
+`lost_own.py` is the same walk. It prints every id whose old `closure_rows[0]` is not in its new `closure_rows`.
+`plain_read.py` is the same walk. It counts ids whose `closure_rows[0]` is unchanged and whose `closure_rows[1]` is a row the old list did not hold, and counts ids whose first row changed.
