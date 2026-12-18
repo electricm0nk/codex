@@ -265,23 +265,9 @@ pub fn convert_unconverted_globals(
     (out, still)
 }
 
-/// The global's rows a book holds when no record of that book stands for the global.
-///
-/// Pathfinder's `Default` is a record in some books (`core_rulebook:class_feature:default`: the
-/// ingest folds every `.MOD` row of its own book into it) but not in others: Core Essentials holds
-/// the base row and the `.MOD` rows that DEFINE each `<Energy>ResistanceBonus` and grant
-/// `Resistance to <Energy>` once it reaches 1 (`ce_abilities_race.lst:9,41-45`). Those rows were
-/// dropped, so a tiefling's fiendish resistance raised a variable no held record declared and the
-/// resistance was never held. Each such book's threshold-grant rows ([`is_threshold_grant_row`],
-/// outside `_pfs/`, file order) convert, through the one record converter, as one always-held
-/// record `<book>:ability:<name>`: its variable declarations are the base state, as for
-/// [`convert_unconverted_globals`], and its `ABILITY:` grants are kept, each gated as written. The
-/// global's other rows there are not carried. A global no record stands for in any book is
-/// skipped: it is [`convert_unconverted_globals`]'s.
-pub fn convert_uncovered_global_rows(tree: &PinnedTree, index: &CorpusIndex, grants: &[GlobalGrant]) -> Vec<GlobalBookkeeping> {
-    use codex::rules_core::sheet_rule::{Applies, SheetValue};
-    use super::closure::{ClosureRow, ClosureRowKind};
-
+/// Each always-held global's carried rows ([`carried_rows`]) in each book no record of it stands
+/// for (`records`: the population), as `(grant, book, rows)`.
+fn uncovered_global_rows<'t>(tree: &'t PinnedTree, records: &[super::ctx::RecordRef], grants: &[GlobalGrant]) -> Vec<(GlobalGrant, &'t str, Vec<(RowRef, Vec<(String, String)>)>)> {
     let mut out = Vec::new();
     let mut seen = BTreeSet::new();
     for g in grants {
@@ -292,8 +278,7 @@ pub fn convert_uncovered_global_rows(tree: &PinnedTree, index: &CorpusIndex, gra
             let id = row_identity(text);
             matches!(id.shape, RowShape::Plain | RowShape::Mod) && id.category == g.category && id.key == g.key
         };
-        let covered: BTreeSet<&str> = index
-            .records
+        let covered: BTreeSet<&str> = records
             .iter()
             .filter_map(|r| (r.line > 0).then(|| tree.file_index(&r.rel_path)).flatten().map(|fi| (fi, r.line)))
             .filter(|&(fi, line)| !tree.files[fi].is_pfs && is_global(tree.row_text(RowRef { file: fi, line })))
@@ -309,15 +294,64 @@ pub fn convert_uncovered_global_rows(tree: &PinnedTree, index: &CorpusIndex, gra
             }
             for li in 0..file.lines.len() {
                 let row = RowRef { file: fi, line: li + 1 };
-                if is_global(tree.row_text(row)) && is_threshold_grant_row(tree.row_text(row)) {
+                if is_global(tree.row_text(row)) {
                     by_book.entry(file.book.as_str()).or_default().push(row);
                 }
             }
         }
-        for (book, mut rows) in by_book {
+        for (book, global_rows) in by_book {
+            let rows = carried_rows(tree, &global_rows);
+            if !rows.is_empty() {
+                out.push((g.clone(), book, rows));
+            }
+        }
+    }
+    out
+}
+
+/// The `(CATEGORY, KEY)` pairs (upper) the carried global rows grant (`Darkvision`, `Fire Traits`):
+/// abilities every character may be handed, which convert even when no inventory unit stands for
+/// them (`internal_flag::scan`).
+pub fn uncovered_global_grant_targets(tree: &PinnedTree, records: &[super::ctx::RecordRef], grants: &[GlobalGrant]) -> BTreeSet<(String, String)> {
+    let mut out = BTreeSet::new();
+    for (_, _, rows) in uncovered_global_rows(tree, records, grants) {
+        for (k, v) in rows.iter().flat_map(|(_, tokens)| tokens) {
+            if k != "ABILITY" {
+                continue;
+            }
+            let (fields, _) = super::ctx::split_gates(v);
+            if fields.len() >= 3 && fields[1].trim().eq_ignore_ascii_case("AUTOMATIC") {
+                let category = fields[0].trim().to_ascii_uppercase();
+                out.extend(fields.iter().skip(2).map(|t| t.trim().to_ascii_uppercase()).filter(|t| !t.is_empty()).map(|t| (category.clone(), t)));
+            }
+        }
+    }
+    out
+}
+
+/// The global's rows a book holds when no record of that book stands for the global.
+///
+/// Pathfinder's `Default` is a record in some books (`core_rulebook:class_feature:default`: the
+/// ingest folds every `.MOD` row of its own book into it) but not in others: Core Essentials holds
+/// the base row and the `.MOD` rows that DEFINE each `<Energy>ResistanceBonus` and grant
+/// `Resistance to <Energy>` once it reaches 1 (`ce_abilities_race.lst:9,41-45`). Those rows were
+/// dropped, so a tiefling's fiendish resistance raised a variable no held record declared and the
+/// resistance was never held. Each such book's grant rows and the variables they read ([`carried_rows`],
+/// outside `_pfs/`, file order) convert, through the one record converter, as one always-held
+/// record `<book>:ability:<name>`: its variable declarations are the base state, as for
+/// [`convert_unconverted_globals`], and its `ABILITY:` grants are kept, each gated as written. The
+/// global's other rows there are not carried. A global no record stands for in any book is
+/// skipped: it is [`convert_unconverted_globals`]'s.
+pub fn convert_uncovered_global_rows(tree: &PinnedTree, index: &CorpusIndex, grants: &[GlobalGrant]) -> Vec<GlobalBookkeeping> {
+    use codex::rules_core::sheet_rule::{Applies, SheetValue};
+    use super::closure::{ClosureRow, ClosureRowKind};
+
+    let mut out = Vec::new();
+    for (g, book, mut rows) in uncovered_global_rows(tree, &index.records, grants) {
+        {
             // The base row first (PCGen order: base -> `.MOD`s), then file order.
-            rows.sort_by_key(|r| (row_identity(tree.row_text(*r)).shape != RowShape::Plain, *r));
-            let first = rows[0];
+            rows.sort_by_key(|(r, _)| (row_identity(tree.row_text(*r)).shape != RowShape::Plain, *r));
+            let first = rows[0].0;
             let name = global_name(tree.row_text(first));
             let file = &tree.files[first.file];
             let record = super::ctx::RecordRef {
@@ -344,15 +378,15 @@ pub fn convert_uncovered_global_rows(tree: &PinnedTree, index: &CorpusIndex, gra
                 rows: rows
                     .iter()
                     .enumerate()
-                    .map(|(i, r)| ClosureRow {
+                    .map(|(i, (r, tokens))| ClosureRow {
                         cite: tree.cite(*r),
                         row: Some(*r),
-                        tokens: tokenize_row(tree.row_text(*r)).1,
+                        tokens: tokens.clone(),
                         kind: if i == 0 { ClosureRowKind::Base } else { ClosureRowKind::Mod },
                         level_gate: None,
                     })
                     .collect(),
-                own_rows: rows.iter().copied().collect(),
+                own_rows: rows.iter().map(|(r, _)| *r).collect(),
                 overlay: None,
             };
             let converted = super::convert::convert_record(tree, index, &record, &closure);
@@ -378,27 +412,51 @@ pub fn convert_uncovered_global_rows(tree: &PinnedTree, index: &CorpusIndex, gra
     out
 }
 
-/// A row that only DEFINEs variables and grants abilities, each grant gated on a variable the row
-/// itself DEFINEs (`ce_abilities_race.lst:42`: `DEFINE:ColdResistanceBonus|0`, `ABILITY:Special
-/// Ability|AUTOMATIC|Resistance to Cold|PREVARGTEQ:ColdResistanceBonus,1|...`): the ability a counter
-/// hands out once something raises it. Every other row of the global (bookkeeping a record of the
-/// variable's own already declares, grants on a race type, a `TEMPLATE:`) is not carried.
-fn is_threshold_grant_row(text: &str) -> bool {
-    let tokens = tokenize_row(text).1;
-    let defined: BTreeSet<String> = tokens
-        .iter()
-        .filter(|(k, _)| k == "DEFINE")
-        .filter_map(|(_, v)| v.split('|').next())
-        .map(|n| n.trim().to_ascii_uppercase())
-        .collect();
-    let grants: Vec<&String> = tokens.iter().filter(|(k, _)| k == "ABILITY").map(|(_, v)| v).collect();
-    let reads_own = |grant: &str| {
-        grant.split("PREVAR").skip(1).any(|rest| {
-            let name = rest.split_once(':').map(|(_, n)| n).unwrap_or("");
-            defined.contains(&name.split([',', '|', ']']).next().unwrap_or("").trim().to_ascii_uppercase())
-        })
+/// The rows of one book's global that convert, each with the tokens it carries. A **grant row**
+/// holds only `DEFINE` and `ABILITY` tokens, and each grant is gated on a variable the global
+/// DEFINEs in this book (`ce_abilities_race.lst:42`: `DEFINE:ColdResistanceBonus|0`, `ABILITY:Special
+/// Ability|AUTOMATIC|Resistance to Cold|PREVARGTEQ:ColdResistanceBonus,1`; `:32`, `Darkvision` once
+/// `DarkvisionRange`, DEFINEd on `:59`, reaches 1) or on the race (`:1660`, `Fire Traits` for the
+/// `Fire` subtype): the ability a counter or the creature hands out. Any other row carries only its
+/// `DEFINE`s of the variables a grant row reads that no grant row DEFINEs (`:59` also DEFINEs
+/// `PoisonSaveDC`, which no grant reads, and raises it by a `BONUS:VAR`; neither is carried). Every other row (bookkeeping a record of the variable's own already declares,
+/// an ungated grant, a `TEMPLATE:`) is not carried.
+fn carried_rows(tree: &PinnedTree, rows: &[RowRef]) -> Vec<(RowRef, Vec<(String, String)>)> {
+    let tokens_of = |r: &RowRef| tokenize_row(tree.row_text(*r)).1;
+    let define_name = |v: &str| v.split('|').next().unwrap_or("").trim().to_ascii_uppercase();
+    let defined: BTreeSet<String> =
+        rows.iter().flat_map(|r| tokens_of(r)).filter(|(k, _)| k == "DEFINE").map(|(_, v)| define_name(&v)).collect();
+    let read_vars = |grant: &str| -> Vec<String> {
+        grant
+            .split("PREVAR")
+            .skip(1)
+            .map(|rest| rest.split_once(':').map(|(_, n)| n).unwrap_or("").split([',', '|', ']']).next().unwrap_or("").trim().to_ascii_uppercase())
+            .collect()
     };
-    !grants.is_empty() && tokens.iter().all(|(k, _)| k == "DEFINE" || k == "ABILITY") && grants.iter().all(|g| reads_own(g))
+    let gated = |grant: &str| grant.contains("|PRERACE:") || read_vars(grant).iter().any(|v| defined.contains(v));
+    let mut out = Vec::new();
+    let mut read: BTreeSet<String> = BTreeSet::new();
+    let mut grant_defines: BTreeSet<String> = BTreeSet::new();
+    for r in rows {
+        let tokens = tokens_of(r);
+        let grants: Vec<&String> = tokens.iter().filter(|(k, _)| k == "ABILITY").map(|(_, v)| v).collect();
+        if !grants.is_empty() && tokens.iter().all(|(k, _)| k == "DEFINE" || k == "ABILITY") && grants.iter().all(|g| gated(g)) {
+            read.extend(grants.iter().flat_map(|g| read_vars(g)));
+            grant_defines.extend(tokens.iter().filter(|(k, _)| k == "DEFINE").map(|(_, v)| define_name(v)));
+            out.push((*r, tokens));
+        }
+    }
+    for r in rows {
+        let tokens = tokens_of(r);
+        let kept: Vec<(String, String)> = tokens
+            .into_iter()
+            .filter(|(k, v)| k == "DEFINE" && read.contains(&define_name(v)) && !grant_defines.contains(&define_name(v)))
+            .collect();
+        if !kept.is_empty() {
+            out.push((*r, kept));
+        }
+    }
+    out
 }
 
 /// A global row's object name: the plain row's first field, or the `.MOD` row's target
@@ -480,9 +538,9 @@ mod tests {
     /// `ce_abilities_race.lst:42`: the global `Default`'s threshold-grant row in a book no record
     /// of `Default` stands for converts as one always-held record, whose `ABILITY:` grant hands
     /// `Resistance to Cold` to whoever's `ColdResistanceBonus` reaches 1, and which declares that
-    /// variable for every character. The base row, a race-type grant and a bookkeeping row are not
-    /// carried; a book with a `Default` record of its own (its rows fold into that record) is not
-    /// converted again.
+    /// variable for every character. A race-subtype grant is carried too (its own test below); the
+    /// base row and a bookkeeping row are not; a book with a `Default` record of its own (its rows
+    /// fold into that record) is not converted again.
     #[test]
     fn a_global_row_no_record_stands_for_converts_with_its_grants_and_declarations() {
         use super::super::closure::tests::tree_from_lines;
@@ -513,12 +571,62 @@ mod tests {
         assert_eq!(ids, ["core_essentials:ability:default"]);
         let g = &out[0];
         assert!(g.rule.always_held && !g.rule.print);
-        assert_eq!(g.rule.provenance.closure_rows, ["x/ce_abilities_race.lst:2"], "only the threshold-grant row");
+        assert_eq!(g.rule.provenance.closure_rows, ["x/ce_abilities_race.lst:2", "x/ce_abilities_race.lst:4"], "the threshold-grant row and the subtype grant");
         let grants_out: Vec<(&str, &Granter, bool)> =
             g.converted.grants_out.iter().map(|(t, gr)| (t.as_str(), &gr.by, gr.when == Applies::Always)).collect();
         assert_eq!(grants_out, [("bestiary:race_trait:resistance_to_cold", &Granter::Rule("core_essentials:ability:default".into()), false)]);
         let mut declared: Vec<&str> = g.converted.var_declares.iter().map(|(_, n)| n.as_str()).collect();
         declared.sort();
         assert_eq!(declared, ["COLDRESISTANCEBONUS"]);
+    }
+
+    /// `ce_abilities_race.lst:32` and `:1660`: a grant on a variable another row of the global
+    /// DEFINEs (`:59`, `DEFINE:DarkvisionRange|0`, beside variables no grant reads and a `BONUS:VAR`) and
+    /// a grant on a race subtype are carried; of `:59` only the variable a carried grant reads is.
+    /// A bookkeeping row (`DEFINE` with `BONUS:VAR`) and an ungated grant are not carried.
+    #[test]
+    fn a_global_grant_on_another_rows_variable_or_on_a_race_subtype_is_carried() {
+        use super::super::closure::tests::tree_from_lines;
+        use codex::rules_core::sheet_rule::{Applies, Granter, Holdable};
+        let mut tree = tree_from_lines(vec![
+            (
+            "x/ce_abilities_race.lst",
+            vec![
+                "Default\tCATEGORY:Internal",
+                "CATEGORY=Internal|Default.MOD\tABILITY:Special Ability|AUTOMATIC|Darkvision|PREVARGTEQ:DarkvisionRange,1",
+                "CATEGORY=Internal|Default.MOD\tDEFINE:PoisonSaveDC|0\tDEFINE:DarkvisionRange|0\tBONUS:VAR|PoisonSaveDC|10+CON",
+                "CATEGORY=Internal|Default.MOD\tABILITY:Special Ability|AUTOMATIC|Fire Traits|PRERACE:1,RACESUBTYPE=Fire|PRECHARACTERTYPE:1,NPC,Monster",
+                "CATEGORY=Internal|Default.MOD\tDEFINE:UseAutoReach|0\tBONUS:VAR|UseAutoReach|1",
+                "CATEGORY=Internal|Default.MOD\tABILITY:Special Ability|AUTOMATIC|Darkvision",
+                "Darkvision\tCATEGORY:Special Ability\tDEFINE:DarkvisionRange|0",
+                "Fire Traits\tCATEGORY:Special Ability\tVISIBLE:NO",
+            ],
+            ),
+            ("y/cr_abilities_class.lst", vec!["CATEGORY=Internal|Default.MOD\tDEFINE:Pool_Rage_Power|0"]),
+        ]);
+        tree.files[0].book = "core_essentials".into();
+        tree.files[1].book = "core_rulebook".into();
+        let mut index = CorpusIndex::default();
+        index.by_cat_key.insert(("SPECIAL ABILITY".into(), "DARKVISION".into()), "core_essentials:internal_flag:darkvision".into());
+        index.by_cat_key.insert(("SPECIAL ABILITY".into(), "FIRE TRAITS".into()), "core_essentials:internal_flag:fire_traits".into());
+        index.records.push(record_at("core_rulebook:class_feature:default", "y/cr_abilities_class.lst", 1));
+        let grants = vec![GlobalGrant { category: "INTERNAL".into(), key: "DEFAULT".into(), cite: "x/ce__stats.lst:4".into() }];
+
+        let out = convert_uncovered_global_rows(&tree, &index, &grants);
+
+        let g = &out[0];
+        assert_eq!(
+            g.rule.provenance.closure_rows,
+            ["x/ce_abilities_race.lst:2", "x/ce_abilities_race.lst:3", "x/ce_abilities_race.lst:4"],
+            "the two gated grants and the row that DEFINEs the variable one reads"
+        );
+        let grants_out: Vec<(&str, &Granter, &Applies)> = g.converted.grants_out.iter().map(|(t, gr)| (t.as_str(), &gr.by, &gr.when)).collect();
+        let by = Granter::Rule("core_essentials:ability:default".into());
+        assert_eq!(grants_out.len(), 2, "{grants_out:?}");
+        assert_eq!((grants_out[0].0, grants_out[0].1), ("core_essentials:internal_flag:darkvision", &by));
+        assert_eq!(grants_out[1], ("core_essentials:internal_flag:fire_traits", &by, &Applies::Holds { what: Holdable::RaceSubtype("Fire".into()), count: 1 }));
+        let mut declared: Vec<&str> = g.converted.var_declares.iter().map(|(_, n)| n.as_str()).collect();
+        declared.sort();
+        assert_eq!(declared, ["DARKVISIONRANGE"], "only the variable a carried grant reads");
     }
 }

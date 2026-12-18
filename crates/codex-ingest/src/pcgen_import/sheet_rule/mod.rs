@@ -1006,7 +1006,12 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
             index.by_cat_key.contains_key(&pair) || index.by_cat_name.contains_key(&pair) || index.natural_attack_helpers.contains_key(&pair)
         };
         let owned = |row: RowRef| index.row_owner.contains_key(&row);
-        internal_flag::scan(tree, &owned, &answered)
+        let handed_out = always_held::uncovered_global_grant_targets(tree, &records, &always_held::global_grants(tree));
+        let answered_by_key = |cat: &str, key: &str| {
+            let pair = (cat.to_string(), key.to_string());
+            index.by_cat_key.contains_key(&pair) || index.natural_attack_helpers.contains_key(&pair)
+        };
+        internal_flag::scan(tree, &owned, &answered, &answered_by_key, &handed_out)
     };
     // Only a book the inventory converts gets a flag rule: a flag of another book no converted record names.
     let books: BTreeSet<&str> = records.iter().map(|r| r.book.as_str()).collect();

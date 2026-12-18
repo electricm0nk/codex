@@ -2,8 +2,8 @@
   "records": 54244,
   "converted": 54244,
   "refused": 0,
-  "rules_written": 84343,
-  "var_tables": 7055,
+  "rules_written": 84383,
+  "var_tables": 7061,
   "by_kind": {
     "ability": {
       "records": 4476,
