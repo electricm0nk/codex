@@ -1008,6 +1008,10 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     for d in &flags {
         let category = d.category.to_ascii_uppercase();
         for pair in [(category.clone(), d.key.clone()), (category, d.name.to_ascii_uppercase())] {
+            // The bare name of a keyed row a unit already answers stays that unit's (`internal_flag.rs`).
+            if pair.1 != d.key && index.by_cat_name.contains_key(&pair) {
+                continue;
+            }
             match index.by_cat_key.get(&pair) {
                 None => {
                     index.by_cat_key.insert(pair, d.id.clone());

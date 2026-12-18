@@ -195,7 +195,10 @@ pub fn scan(tree: &PinnedTree, owned: &dyn Fn(RowRef) -> bool, answered: &dyn Fn
             if !named.contains(&ident.key) && !named.contains(&upper) && !in_racial {
                 continue;
             }
-            if owned(row) || answered(&ident.category, &ident.key) || answered(&ident.category, &upper) {
+            // A racial-grant row with its own `KEY:` is named by that key alone: a unit of its bare name
+            // (`Bite`) is another creature's, not this row (`ce_abilities_race.lst:1239`, `Dragon ~ Bite`).
+            let named_by_key_only = in_racial && ident.key != upper;
+            if owned(row) || answered(&ident.category, &ident.key) || (!named_by_key_only && answered(&ident.category, &upper)) {
                 continue;
             }
             let category = tokens.iter().find(|(k, _)| k.trim() == "CATEGORY").map(|(_, v)| v.trim().to_string()).unwrap_or_else(|| "Internal".into());
@@ -217,7 +220,7 @@ pub fn scan(tree: &PinnedTree, owned: &dyn Fn(RowRef) -> bool, answered: &dyn Fn
             }
             seen.insert(id.clone(), cite);
             let closure = tree.closure(&file.rel_path, row.line, None, "", "", None);
-            out.push(InternalFlagDecl { id, row, book: file.book.clone(), rel_path: file.rel_path.clone(), key: ident.key.clone(), name, category, racial: in_racial && !racial_named.contains(&upper), closure });
+            out.push(InternalFlagDecl { id, row, book: file.book.clone(), rel_path: file.rel_path.clone(), key: ident.key.clone(), name, category, racial: in_racial && !(ident.category == INTERNAL && racial_named.contains(&upper)), closure });
         }
     }
     (out, defects)
@@ -281,5 +284,31 @@ mod tests {
             [("Racial Traits ~ Gold Dragon", "Internal"), ("True Dragon Defaults", "Internal"), ("Dragon Age Category", "Special Ability"), ("Dragon Age (2)", "Internal")],
             "{defects:?}"
         );
+    }
+
+    /// A racial-grant row with its own `KEY:` is named by that key alone: a unit that answers its
+    /// bare name (`Special Ability|Bite`, some other creature's bite) does not stand for it
+    /// (`ce_abilities_race.lst:1239`, `Bite <tab> KEY:Dragon ~ Bite`, which True Dragon Defaults
+    /// grants as `Dragon ~ Bite`). A row with no key of its own still yields to a unit of its name.
+    #[test]
+    fn a_racial_row_with_its_own_key_converts_though_a_unit_answers_its_name() {
+        let tree = tree_from_lines(vec![
+            ("x/b1_races.lst", vec!["Dragon (Gold)\tABILITY:Internal|AUTOMATIC|True Dragon Defaults", "Wolf\tABILITY:Internal|AUTOMATIC|Bite"]),
+            (
+                "x/ce_abilities_race.lst",
+                vec![
+                    "True Dragon Defaults\tCATEGORY:Internal\tABILITY:Special Ability|AUTOMATIC|Dragon ~ Bite|Claw",
+                    "Bite\tKEY:Dragon ~ Bite\tCATEGORY:Special Ability\tBONUS:WEAPONPROF=Bite|DAMAGE|max(0,STR/2)",
+                    "Claw\tCATEGORY:Special Ability\tBONUS:VAR|X|1",
+                ],
+            ),
+        ]);
+        let answered = |cat: &str, key: &str| cat == "SPECIAL ABILITY" && (key == "BITE" || key == "CLAW");
+        let (flags, defects) = scan(&tree, &|_| false, &answered);
+        let names: Vec<(&str, &str)> = flags.iter().map(|d| (d.name.as_str(), d.key.as_str())).collect();
+        assert_eq!(names, [("True Dragon Defaults", "TRUE DRAGON DEFAULTS"), ("Bite", "DRAGON ~ BITE")], "{defects:?}");
+        // Reached through the racial grants, it converts in its own file's book even though a race row
+        // names an `Internal|Bite` of the same name (`mod.rs` keeps a flag only of a converted book or racial).
+        assert!(flags[1].racial, "the keyed special ability is a racial-grant row");
     }
 }
