@@ -78,15 +78,16 @@ fn push(explanations: &mut Vec<ComputationExplanation>, id: String, value: i16, 
     }
 }
 
-/// Whether the spell's record states a saving throw other than "None" (`Will negates (harmless)`
-/// allows one). A spell with no record, or a record with no saving-throw line, is not known to
-/// allow one: no DC row.
+/// Whether the spell's record states a saving throw other than "None" alone (`Will negates
+/// (harmless)` allows one; so do `None and Will negates (object)` and `None, see text`, a save in some
+/// use). A spell with no record, or a record with no saving-throw line, is not known to allow one:
+/// no DC row.
 fn allows_save(package: &SheetRulePackage, spell: &str) -> bool {
     let Some(rule) = package.find("spell", &slug(spell)).and_then(|id| package.rule(id)) else { return false };
     rule.prose.iter().filter(|segment| matches!(&segment.family, ProseFamily::StatBlock(label) if label == "Saving throw")).any(|segment| {
         let text: String = segment.pieces.iter().filter_map(|piece| if let ProsePiece::Text(text) = piece { Some(text.as_str()) } else { None }).collect();
         let text = text.trim();
-        !text.is_empty() && !text.to_ascii_lowercase().starts_with("none")
+        !text.is_empty() && !text.eq_ignore_ascii_case("none") && !text.eq_ignore_ascii_case("no")
     })
 }
 
@@ -165,14 +166,18 @@ fn explain_held_spell_lines(input: &CharacterInput, package: &SheetRulePackage, 
             _ => continue,
         };
         // A spell line is labelled with the spell's key (`Summoner Summon Monster II`); the spell's
-        // own record, named by the line's `#spell<n>_<spell>` suffix, carries its name.
-        let label = line
-            .id
-            .split_once("#spell")
-            .and_then(|(_, rest)| rest.split_once('_'))
-            .and_then(|(_, spell)| package.find("spell", spell))
+        // own record, named by the line's `#spell<n>_<spell>` suffix, carries its name. A record whose
+        // first line is a bonus carries that bonus's qualifier ("Foresight (AC)"): when the words
+        // without it are the suffix's spell, they are the name.
+        let spell_slug = line.id.split_once("#spell").and_then(|(_, rest)| rest.split_once('_')).map(|(_, spell)| spell);
+        let label = spell_slug
+            .and_then(|spell| package.find("spell", spell))
             .and_then(|id| package.rule(id))
             .map_or_else(|| line.label.clone(), |rule| rule.label.clone());
+        let label = match (spell_slug, label.strip_suffix(')').and_then(|rest| rest.rsplit_once(" ("))) {
+            (Some(spell), Some((name, _))) if fold(&label) != fold(spell) && fold(name) == fold(spell) => name.to_owned(),
+            _ => label,
+        };
         // shortcut: a converted label that repeats its name ("Fly (Fly)", "Heal (Heal)") reads as the
         // name; drop this once the converter writes the plain name.
         let label = match label.strip_suffix(')').and_then(|rest| rest.split_once(" (")) {
@@ -536,5 +541,35 @@ mod tests {
         assert_eq!(row(&rows, "spell_use.race.dragon_gold.0.bless.caster_level").map(|r| r.value), Some(30));
         let unit = row(&rows, "spell_use.race.dragon_gold.0.bless.time_unit").expect("the time unit");
         assert!(unit.detail.starts_with("At Will:"), "{unit:?}");
+    }
+
+    /// A great wyrm gold dragon (age category 12) casts Foresight at will (Bestiary, Gold Dragon:
+    /// "12 foresight"), DC 19 + Charisma. The spell's record carries the label of its first bonus
+    /// ("Foresight (AC)"); the rows are keyed by the spell's name, as the printed spell page names it.
+    #[test]
+    fn a_creature_races_spell_is_keyed_by_the_spells_name_not_its_first_bonus() {
+        let rows = rows(&character("race:dragon_gold", &[("dragon", 30)], ("cha", 26)));
+        let prefix = "spell_use.race.dragon_gold.0.foresight";
+        assert_eq!(row(&rows, &format!("{prefix}.caster_level")).map(|r| r.value), Some(30), "{:?}", rows.iter().filter(|r| r.id.contains("foresight")).collect::<Vec<_>>());
+        assert_eq!(row(&rows, &format!("{prefix}.save_dc")).map(|r| r.value), Some(27));
+        assert!(row(&rows, &format!("{prefix}.time_unit")).is_some_and(|r| r.detail.starts_with("At Will:")));
+        assert!(!rows.iter().any(|r| r.id.contains("foresightac")), "the bonus's qualifier is no part of the name");
+    }
+
+    /// A spell whose saving-throw line names a save after "None" (Teleport, Greater: "None and Will
+    /// negates (object)"; Wish: "None, see text") allows a save in some use: it has a DC. Only a line
+    /// that is "None" alone (Acid Splash) has none. A wizard 17 with Intelligence 20: 10 + 7 + 5 = 22,
+    /// 10 + 9 + 5 = 24.
+    #[test]
+    fn a_spell_whose_save_line_names_a_save_after_none_has_a_dc() {
+        let mut input = character("race:human", &[("wizard", 17)], ("int", 20));
+        input.chosen.spells_selected = ["Teleport (Greater)", "Wish", "Acid Splash"]
+            .iter()
+            .map(|spell| SpellSelection { spell_id: (*spell).to_owned(), source_class_id: "class:wizard".to_owned(), acquisition_mode: AcquisitionMode::Known })
+            .collect();
+        let rows = rows(&input);
+        assert_eq!(row(&rows, "spell_use.class.wizard.7.teleportgreater.save_dc").map(|r| r.value), Some(22), "{rows:?}");
+        assert_eq!(row(&rows, "spell_use.class.wizard.9.wish.save_dc").map(|r| r.value), Some(24));
+        assert!(row(&rows, "spell_use.class.wizard.0.acidsplash.save_dc").is_none(), "Acid Splash allows no save");
     }
 }
