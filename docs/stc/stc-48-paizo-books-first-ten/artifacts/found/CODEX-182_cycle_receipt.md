@@ -2,7 +2,7 @@
 
 Card ID: CODEX-182 (found in E7.7, CODEX-96). Status: partial (15 of the card's 21 pf_goldielocks rows closed; 6 left
 by 3 sub-causes, below).
-YouTrack: CODEX-182 State In Progress (read back by REST after each write); comments: 3 (start, data written, partial).
+YouTrack: CODEX-182 State In Progress (read back by REST after each write); comments: 5 (2 from CODEX-183 before this card, then 3 by this card: start, data written, partial).
 Found cards: none. The 6 rows left are this card's own criterion, so they stay on it.
 Base: origin/tranche-48 `d4a6ad7509`. Commits (find them with `git log --grep 'found CODEX-182'`): the keyed-row
 converter fix and regenerated data, the flag-variable and unprinted-DR/SR fix and regenerated data, the difference
