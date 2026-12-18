@@ -226,9 +226,8 @@ mod tests {
     /// PCGen's export prints them (`WEAPON.<n>.NAME`, `ATTACK.<n>`, `BASEDAMAGE`, `DAMAGE`): each
     /// attack's count and die, its attack row (base attack +30, Strength +16, size -8, the Wing's and
     /// Tail Slap's template -5, Multiattack +3 on those two secondary attacks), and its damage terms
-    /// (Strength, the Wing's -(STR/2), the Tail Slap's +(STR/2)). The Bite's further half Strength is
-    /// the true dragon's own Bite ability, not this template's, so it is not counted here. A human
-    /// holds none.
+    /// (Strength, the Wing's -(STR/2), the Tail Slap's +(STR/2), and the Bite's further +(STR/2) from
+    /// the true dragon's own Bite ability, `ce_abilities_race.lst:1239`). A human holds none.
     #[test]
     fn a_creatures_held_template_natural_attacks_are_attack_lines() {
         use crate::rules_core::damage_total::class_feature_attacks;
@@ -248,8 +247,6 @@ mod tests {
             .map(|(name, _)| {
                 let n = weapon(name);
                 let damage: i16 = exported(&format!("WEAPON.{n}.DAMAGE")).split_once('+').unwrap().1.parse().unwrap();
-                // The Bite's half Strength comes from the true dragon's Bite ability.
-                let damage = if name == "Bite" { damage - strength / 2 } else { damage };
                 (name, exported(&format!("WEAPON.{n}.ATTACK.COUNT")).parse().unwrap(), exported(&format!("WEAPON.{n}.BASEDAMAGE")), damage)
             })
             .collect();
