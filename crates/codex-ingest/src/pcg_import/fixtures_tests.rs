@@ -945,3 +945,17 @@ fn pcg_import_fixtures_a_race_alternate_favored_class_bonus_is_its_record() {
     assert!(!file.custom.feats.iter().any(|r| r.name == "Bonus Energy Resistance"), "{:?}", file.custom.feats);
     engine_verdict(&character_input(&file)).unwrap_or_else(|unmet| panic!("pf_Paladin: {unmet:?}"));
 }
+
+/// A natural weapon (`EQUIPNAME:Bite (Natural/Primary)` in a `Natural-Primary` set entry) is the
+/// race's or template's attack, not a carried item: no gear line, and its report line says why.
+#[test]
+fn pcg_import_fixtures_a_natural_weapon_is_no_gear_line() {
+    let file = oracle_fixture("pf_goldielocks.pcg");
+    let natural = ["Bite (Natural/Primary)", "Claws (Natural/Primary)", "Tail Slap (Natural/Primary)", "Wing (Natural/Primary)"];
+    let gear: Vec<&str> = file.custom.equipment.iter().map(|record| record.name.as_str()).chain(file.character_input.chosen.equipment_selections.iter().map(|row| row.item_id.as_str())).collect();
+    assert!(!gear.iter().any(|name| ["bite", "claw", "slap", "wing"].iter().any(|word| name.to_lowercase().contains(word))), "{gear:?}");
+    for name in natural {
+        let line = file.report.lines.iter().find(|line| line.key == "EQUIPNAME" && line.from == name).unwrap_or_else(|| panic!("{name}: no report line"));
+        assert_eq!((line.outcome, line.to.as_str()), (Outcome::Derived, "not held: a natural attack of the race or template"), "{name}");
+    }
+}

@@ -1480,6 +1480,13 @@ impl<'a> Importer<'a> {
             self.mapped(line, "not held: 0 copies in the file");
             return;
         }
+        let places = self.placements.get(index).map_or(&[][..], Vec::as_slice);
+        // PCGen's NATURALATTACKS make an item (`Bite (Natural/Primary)`, set in a `Natural-*` entry):
+        // the attack is the race's or template's, which the rules hold, not a carried item.
+        if name.contains("(Natural/") || places.iter().any(|place| place.word.starts_with("Natural-")) {
+            self.note(line, Outcome::Derived, "not held: a natural attack of the race or template");
+            return;
+        }
         let (base_item, data) = customization(line);
         // Worn: a top-level place that is neither Carried nor Not Carried.
         let places = self.placements.get(index).map_or(&[][..], Vec::as_slice);
