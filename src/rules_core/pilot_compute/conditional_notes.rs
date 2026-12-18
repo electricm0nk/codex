@@ -509,7 +509,9 @@ mod tests {
             // + 4 with the race alternate favored class bonuses, a SaveBonus each: advanced_race_guide
             // `favored_class_bonus_monk_samsaran`, ultimate_psionics `forgeborn_paladin_fc_option`,
             // `xeph_cryptic_fc_option`, `xeph_rogue_fc_option` (race_trait).
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4),
+            // + 3 SaveBonus entries once a record converted from a `.MOD` row holds its plain race-ability
+            // row: mythic_adventures feat `android_constructed`, `syrinx_pride`, `aquatic_elf_elven_immunities`.
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4 + 3),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
             // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.
