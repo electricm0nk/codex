@@ -143,7 +143,7 @@ grants, was skipped twice by `internal_flag::scan`:
 | fix 1 only, test extended with the race row naming `Internal|Bite` | same | local | red on `assert!(flags[1].racial)`; with fix 2: 3 passed |
 | f724e64715 | desktop `pcg_import_parity_desktop_pf_goldielocks --include-ignored` | test-01 | the expected failure: `a listed difference is no longer measured: pf_goldielocks weapon.bite_natural_primary.damage 4d8+24 4d8+16`; fields 345, equal 275, differences 70 |
 | ddc42ca247 | desktop `pcg_import_parity_desktop_pf_goldielocks pcg_import_parity_desktop_the_lists_hold --include-ignored` | test-01 | 2 passed, 0 failed |
-| ddc42ca247 | the 12 non-desktop-unit run-now commands of the picker, plus `verify.sh --local --only sheet-rules-check` (one script) | test-02 | 11 `CMD_EXIT=0`, 1 `CMD_EXIT=101`. The one failure was `a_creatures_held_template_natural_attacks_are_attack_lines`, which pinned the bite at 16 and now reads 24, as PCGen does. `sheet-rules-check` `RESULT: PASS` |
+| ddc42ca247 | the 11 non-desktop-unit run-now commands of the picker plus `verify.sh --local --only sheet-rules-check`, 12 in one script | test-02 | 11 `CMD_EXIT=0`, 1 `CMD_EXIT=101`. The one failure was `a_creatures_held_template_natural_attacks_are_attack_lines`, which pinned the bite at 16 and now reads 24, as PCGen does. `sheet-rules-check` `RESULT: PASS` |
 | f9172a6177 | `cargo test --locked -p codex --lib -- rules_core::pilot_compute::creature_race:: rules_core::pilot_compute::conditional_notes::` | test-01 | 13 passed, 0 failed |
 | ddc42ca247 | `scripts/verify.sh --local --only pi-sweep`; `--only declared-pi-audit` | local | `RESULT: PASS` for both |
 
