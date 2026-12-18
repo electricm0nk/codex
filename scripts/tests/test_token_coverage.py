@@ -442,6 +442,25 @@ class SfFormulaMode(unittest.TestCase):
         self.assertEqual(len(base["units"]), 1, "the main inventory is not changed in place")
         self.assertEqual(tc.with_added_units(base, {})["units"], base["units"])
 
+    def test_the_converters_favored_class_bonus_records_join_the_population(self):
+        # The converter turns each corpus `race_trait_generic` record typed `FavoredClassBonus` that no unit
+        # holds into `<book>:race_trait:<file stem>` (`favored_class_bonus_records`); the census holds them.
+        with tempfile.TemporaryDirectory() as corpus:
+            def rec(book, stem, type_value):
+                d = os.path.join(corpus, book, "race_trait_generic")
+                os.makedirs(d, exist_ok=True)
+                with open(os.path.join(d, stem + ".json"), "w", encoding="utf-8") as fh:
+                    json.dump({"data": {"name": stem, "raw_tokens": [{"key": "TYPE", "value": type_value}]}}, fh)
+            rec("bk", "elf_bonus", "SpecialQuality.FavoredClassBonus")
+            rec("bk", "held_bonus", "FavoredClassBonus")
+            rec("bk", "keen_senses", "RacialTrait")
+            os.makedirs(os.path.join(corpus, "bk", "_settled", "race_trait_generic"))
+            base = {"units": [{"id": "bk:race_trait:held_bonus"}]}
+            got = tc.with_favored_class_bonus_units(base, corpus)
+        self.assertEqual([u["id"] for u in got["units"]], ["bk:race_trait:held_bonus", "bk:race_trait:elf_bonus"])
+        self.assertEqual(got["units"][1]["kind"], "race_trait")
+        self.assertEqual(len(base["units"]), 1, "the main inventory is not changed in place")
+
 
 if __name__ == "__main__":
     unittest.main()
