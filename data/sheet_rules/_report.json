@@ -1,8 +1,8 @@
 {
-  "records": 54244,
-  "converted": 54244,
+  "records": 54241,
+  "converted": 54241,
   "refused": 0,
-  "rules_written": 84383,
+  "rules_written": 84380,
   "var_tables": 7061,
   "by_kind": {
     "ability": {
@@ -16,8 +16,8 @@
       "refused": 0
     },
     "class_feature": {
-      "records": 19953,
-      "converted": 19953,
+      "records": 19950,
+      "converted": 19950,
       "refused": 0
     },
     "companion": {

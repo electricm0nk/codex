@@ -133,7 +133,7 @@
     "directive_line": 97,
     "engine_config_file": 0,
     "forget_directive": 0,
-    "internal_namespace": 16,
+    "internal_namespace": 8,
     "missing_classifying_token": 0,
     "mod_record": 826,
     "not_enumerated_file": 15,
@@ -142,19 +142,25 @@
     "race_favored_class_bonus_row": 67,
     "race_trait_class_level_adjustment_row": 0,
     "race_trait_pure_ability_pointer_row": 1,
-    "unit_row": 697
+    "unit_row": 705
    },
    "duplicate_identity": 7,
-   "duplicate_mod_target": 12,
+   "duplicate_mod_target": 4,
    "files_not_enumerated": [
     "botb_kits_companion.lst",
     "pfs_botb_kits_companion.lst"
    ],
    "id": "blood_of_the_beast",
+   "internal_rows_held_for_their_mod": 8,
    "mod_of_a_row_left_out": 77,
-   "mod_only_rescue": 41,
+   "mod_only_rescue": 30,
+   "mod_typo_targets": {
+    "pfs_botb_abilities_class.lst:188": "CATEGORY=Archetype,Bloodrager Archetype ~ Prowler at World's End -> Bloodrager Archetype ~ Prowler at World's End",
+    "pfs_botb_abilities_class.lst:626": "Fiend Keeper ~ Evil SpiritFiend Keeper -> Fiend Keeper ~ Evil Spirit",
+    "pfs_botb_abilities_class.lst:627": "Fiend Keeper ~ Dark CommunionFiend Keeper -> Fiend Keeper ~ Dark Communion"
+   },
    "rows": 2504,
-   "units": 731
+   "units": 728
   },
   {
    "dir": "pathfinder/paizo/player_companion/haunted_heroes_handbook",
@@ -195,7 +201,7 @@
     "directive_line": 26,
     "engine_config_file": 7,
     "forget_directive": 0,
-    "internal_namespace": 7,
+    "internal_namespace": 5,
     "missing_classifying_token": 4,
     "mod_record": 149,
     "not_enumerated_file": 40,
@@ -204,17 +210,18 @@
     "race_favored_class_bonus_row": 10,
     "race_trait_class_level_adjustment_row": 0,
     "race_trait_pure_ability_pointer_row": 0,
-    "unit_row": 325
+    "unit_row": 327
    },
    "duplicate_identity": 14,
-   "duplicate_mod_target": 28,
+   "duplicate_mod_target": 15,
    "files_not_enumerated": [
     "heog_companionmods.lst",
     "heog_kits.lst",
     "heog_profs_weapon.lst"
    ],
    "id": "heroes_of_golarion",
-   "mod_only_rescue": 10,
+   "internal_rows_held_for_their_mod": 2,
+   "mod_only_rescue": 8,
    "rows": 859,
    "third_party_left_out": {
     "heroes_of_golarion:ability:beast_speaker_companion_death_worm": "the Death Worm: a third-party monster-book `COPYRIGHT:` line of _heroes_of_golarion.pcc",
@@ -407,7 +414,7 @@
   "by_kind": {
    "ability": 139,
    "class": 1,
-   "class_feature": 1910,
+   "class_feature": 1907,
    "companion": 16,
    "domain": 6,
    "equipment": 1106,
@@ -423,7 +430,7 @@
    "template": 33,
    "trait": 53
   },
-  "units": 4040
+  "units": 4037
  },
  "units": [
   {
@@ -17243,9 +17250,9 @@
    "corpus_key": "Advanced Weapon Training ~ Fighter's Stamina ~ Combat Stamina",
    "id": "blood_of_the_beast:class_feature:advanced_weapon_training_fighter_s_stamina_combat_stamina",
    "kind": "class_feature",
-   "name": "Advanced Weapon Training ~ Fighter's Stamina ~ Combat Stamina",
-   "origin": "mod_only",
-   "source_file": "pfs_botb_abilities_class.lst",
+   "name": "Fighter's Combat Stamina",
+   "origin": "declared",
+   "source_file": "botb_abilities_class.lst",
    "source_line": 166,
    "type_facet": null,
    "visible": true
@@ -17255,9 +17262,9 @@
    "corpus_key": "Advanced Weapon Training ~ Fighter's Stamina ~ Extra Stamina",
    "id": "blood_of_the_beast:class_feature:advanced_weapon_training_fighter_s_stamina_extra_stamina",
    "kind": "class_feature",
-   "name": "Advanced Weapon Training ~ Fighter's Stamina ~ Extra Stamina",
-   "origin": "mod_only",
-   "source_file": "pfs_botb_abilities_class.lst",
+   "name": "Fighter's Extra Stamina",
+   "origin": "declared",
+   "source_file": "botb_abilities_class.lst",
    "source_line": 167,
    "type_facet": null,
    "visible": true
@@ -17535,18 +17542,6 @@
    "origin": "mod_only",
    "source_file": "botb_abilities_class.lst",
    "source_line": 275,
-   "type_facet": null,
-   "visible": true
-  },
-  {
-   "book": "blood_of_the_beast",
-   "corpus_key": "CATEGORY=Archetype,Bloodrager Archetype ~ Prowler at World's End",
-   "id": "blood_of_the_beast:class_feature:category_archetype_bloodrager_archetype_prowler_at_world_s_end",
-   "kind": "class_feature",
-   "name": "CATEGORY=Archetype,Bloodrager Archetype ~ Prowler at World's End",
-   "origin": "mod_only",
-   "source_file": "pfs_botb_abilities_class.lst",
-   "source_line": 188,
    "type_facet": null,
    "visible": true
   },
@@ -18596,18 +18591,6 @@
   },
   {
    "book": "blood_of_the_beast",
-   "corpus_key": "Fiend Keeper ~ Dark CommunionFiend Keeper",
-   "id": "blood_of_the_beast:class_feature:fiend_keeper_dark_communionfiend_keeper",
-   "kind": "class_feature",
-   "name": "Fiend Keeper ~ Dark CommunionFiend Keeper",
-   "origin": "mod_only",
-   "source_file": "pfs_botb_abilities_class.lst",
-   "source_line": 627,
-   "type_facet": null,
-   "visible": true
-  },
-  {
-   "book": "blood_of_the_beast",
    "corpus_key": "Fiend Keeper ~ Evil Spirit",
    "id": "blood_of_the_beast:class_feature:fiend_keeper_evil_spirit",
    "kind": "class_feature",
@@ -18616,18 +18599,6 @@
    "source_file": "botb_abilities_class.lst",
    "source_line": 643,
    "type_facet": "Medium Class Feature.FiendKeeperClassFeatures.SpecialQuality.Supernatural",
-   "visible": true
-  },
-  {
-   "book": "blood_of_the_beast",
-   "corpus_key": "Fiend Keeper ~ Evil SpiritFiend Keeper",
-   "id": "blood_of_the_beast:class_feature:fiend_keeper_evil_spiritfiend_keeper",
-   "kind": "class_feature",
-   "name": "Fiend Keeper ~ Evil SpiritFiend Keeper",
-   "origin": "mod_only",
-   "source_file": "pfs_botb_abilities_class.lst",
-   "source_line": 626,
-   "type_facet": null,
    "visible": true
   },
   {
@@ -19956,9 +19927,9 @@
    "id": "blood_of_the_beast:class_feature:naga_bloodrager_bloodline_feat_tracker",
    "kind": "class_feature",
    "name": "Naga Bloodrager Bloodline ~ Feat Tracker",
-   "origin": "mod_only",
+   "origin": "declared",
    "source_file": "botb_abilities_class.lst",
-   "source_line": 247,
+   "source_line": 246,
    "type_facet": null,
    "visible": true
   },
@@ -20051,11 +20022,11 @@
    "corpus_key": "Nine-Tailed Heir ~ Fifth Tail",
    "id": "blood_of_the_beast:class_feature:nine_tailed_heir_fifth_tail",
    "kind": "class_feature",
-   "name": "Nine-Tailed Heir ~ Fifth Tail",
-   "origin": "mod_only",
-   "source_file": "pfs_botb_abilities_class.lst",
-   "source_line": 751,
-   "type_facet": null,
+   "name": "Nine-Tailed Heir Tail Five",
+   "origin": "declared",
+   "source_file": "botb_abilities_class.lst",
+   "source_line": 799,
+   "type_facet": "SpecialQuality",
    "visible": true
   },
   {
@@ -20063,11 +20034,11 @@
    "corpus_key": "Nine-Tailed Heir ~ First Tail",
    "id": "blood_of_the_beast:class_feature:nine_tailed_heir_first_tail",
    "kind": "class_feature",
-   "name": "Nine-Tailed Heir ~ First Tail",
-   "origin": "mod_only",
-   "source_file": "pfs_botb_abilities_class.lst",
-   "source_line": 747,
-   "type_facet": null,
+   "name": "Nine-Tailed Heir Tail One",
+   "origin": "declared",
+   "source_file": "botb_abilities_class.lst",
+   "source_line": 795,
+   "type_facet": "SpecialQuality",
    "visible": true
   },
   {
@@ -20075,11 +20046,11 @@
    "corpus_key": "Nine-Tailed Heir ~ Fourth Tail",
    "id": "blood_of_the_beast:class_feature:nine_tailed_heir_fourth_tail",
    "kind": "class_feature",
-   "name": "Nine-Tailed Heir ~ Fourth Tail",
-   "origin": "mod_only",
-   "source_file": "pfs_botb_abilities_class.lst",
-   "source_line": 750,
-   "type_facet": null,
+   "name": "Nine-Tailed Heir Tail Four",
+   "origin": "declared",
+   "source_file": "botb_abilities_class.lst",
+   "source_line": 798,
+   "type_facet": "SpecialQuality",
    "visible": true
   },
   {
@@ -20099,11 +20070,11 @@
    "corpus_key": "Nine-Tailed Heir ~ Second Tail",
    "id": "blood_of_the_beast:class_feature:nine_tailed_heir_second_tail",
    "kind": "class_feature",
-   "name": "Nine-Tailed Heir ~ Second Tail",
-   "origin": "mod_only",
-   "source_file": "pfs_botb_abilities_class.lst",
-   "source_line": 748,
-   "type_facet": null,
+   "name": "Nine-Tailed Heir Tail Two",
+   "origin": "declared",
+   "source_file": "botb_abilities_class.lst",
+   "source_line": 796,
+   "type_facet": "SpecialQuality",
    "visible": true
   },
   {
@@ -20111,11 +20082,11 @@
    "corpus_key": "Nine-Tailed Heir ~ Third Tail",
    "id": "blood_of_the_beast:class_feature:nine_tailed_heir_third_tail",
    "kind": "class_feature",
-   "name": "Nine-Tailed Heir ~ Third Tail",
-   "origin": "mod_only",
-   "source_file": "pfs_botb_abilities_class.lst",
-   "source_line": 749,
-   "type_facet": null,
+   "name": "Nine-Tailed Heir Tail Three",
+   "origin": "declared",
+   "source_file": "botb_abilities_class.lst",
+   "source_line": 797,
+   "type_facet": "SpecialQuality",
    "visible": true
   },
   {
@@ -29880,9 +29851,9 @@
    "id": "heroes_of_golarion:class_feature:medusa_bloodrager_bloodline_feat_tracker",
    "kind": "class_feature",
    "name": "Medusa Bloodrager Bloodline ~ Feat Tracker",
-   "origin": "mod_only",
+   "origin": "declared",
    "source_file": "heog_abilities_class.lst",
-   "source_line": 69,
+   "source_line": 68,
    "type_facet": null,
    "visible": true
   },
@@ -31080,9 +31051,9 @@
    "id": "heroes_of_golarion:class_feature:sphinx_bloodrager_bloodline_feat_tracker",
    "kind": "class_feature",
    "name": "Sphinx Bloodrager Bloodline ~ Feat Tracker",
-   "origin": "mod_only",
+   "origin": "declared",
    "source_file": "heog_abilities_class.lst",
-   "source_line": 101,
+   "source_line": 100,
    "type_facet": null,
    "visible": true
   },

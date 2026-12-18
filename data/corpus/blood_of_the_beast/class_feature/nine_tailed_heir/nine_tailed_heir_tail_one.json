@@ -1,20 +1,28 @@
 {
   "population": "in_scope",
   "completeness": "chassis_only",
-  "ingested_at": "2026-12-16T00:51:41Z",
+  "ingested_at": "2026-12-18T19:40:53Z",
   "data": {
     "key": "Nine-Tailed Heir ~ First Tail",
-    "name": "Nine-Tailed Heir ~ First Tail",
-    "class": "Nine-Tailed Heir",
+    "name": "Nine-Tailed Heir Tail One",
+    "class": "Sorcerer",
     "description": null,
     "raw_tokens": [
       {
-        "key": "TYPE",
-        "value": "PFSLegal"
+        "key": "KEY",
+        "value": "Nine-Tailed Heir ~ First Tail"
       },
       {
-        "key": "PRETYPE",
-        "value": "1,PFSLegal"
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Magical Tail|PREVARLT:KitsuneTails,8"
       },
       {
         "key": "TYPE",
@@ -28,9 +36,9 @@
   },
   "source": {
     "kind": "lst_token",
-    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/_pfs/pfs_botb_abilities_class.lst",
-    "sha256": "2f210b067173d6770cc1db8d438f4d5c7e9132a0173a0b4b958afd2b11e58b94",
-    "line": 747,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 795,
     "record_key": "Nine-Tailed Heir ~ First Tail"
   },
   "wiring_class": "display",

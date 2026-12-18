@@ -1,7 +1,7 @@
 {
   "population": "in_scope",
   "completeness": "chassis_only",
-  "ingested_at": "2026-12-15T20:51:08Z",
+  "ingested_at": "2026-12-18T19:40:53Z",
   "data": {
     "key": "Medusa Bloodrager Bloodline ~ Feat Tracker",
     "name": "Medusa Bloodrager Bloodline ~ Feat Tracker",
@@ -9,8 +9,8 @@
     "description": null,
     "raw_tokens": [
       {
-        "key": "BONUS",
-        "value": "VAR|Bloodrager_BloodlineFeat_Alertness|1"
+        "key": "CATEGORY",
+        "value": "Internal"
       },
       {
         "key": "BONUS",
@@ -46,7 +46,7 @@
     "kind": "lst_token",
     "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
     "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
-    "line": 69,
+    "line": 68,
     "record_key": "Medusa Bloodrager Bloodline ~ Feat Tracker"
   },
   "wiring_class": "static",

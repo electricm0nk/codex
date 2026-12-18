@@ -131,6 +131,52 @@ class ProducerTest(unittest.TestCase):
         self.assertEqual(book["units"], book["dispositions"]["unit_row"] + book["mod_only_rescue"]
                          - book["duplicate_identity"])
 
+    def test_a_mod_row_of_an_internal_row_of_its_own_book_is_no_rescue_the_declaring_row_is_the_unit(self):
+        # The book declares the key as a bare `CATEGORY:Internal` row and changes it with its own `.MOD` rows (in its
+        # own files or its society overlay). The `.MOD` is never a rescue: the unit is the declaring row, once, cited
+        # at its own line. An Internal row of another book is not this rule's: that `.MOD` stays a rescue.
+        _touch(os.path.join(self.nb, "nb_abilities_class.lst"),
+               "Tail One\tKEY:Heir ~ First Tail\tCATEGORY:Internal\tTYPE:SpecialQuality\n"
+               "Heir ~ Feat Tracker\tCATEGORY:Internal\n"
+               "CATEGORY=Internal|Heir ~ Feat Tracker.MOD\tBONUS:VAR|X|1\n"
+               "CATEGORY=Special Ability|Elder ~ Marker.MOD\tTYPE:PFSLegal\n")
+        _touch(os.path.join(self.nb, "_pfs", "pfs_nb_abilities_class.lst"),
+               "CATEGORY=Special Ability|Heir ~ First Tail.MOD\tTYPE:PFSLegal\n")
+        _touch(os.path.join(self.corpus, BOOK_DIRS["held"], "h_abilities_class.lst"),
+               "Elder ~ Marker\tCATEGORY:Internal\n")
+        inv = self.produce(["newbook"])
+        got = {(u["corpus_key"], u["name"], u["origin"], u["source_file"], u["source_line"])
+               for u in inv["units"] if u["kind"] == "class_feature"}
+        self.assertEqual(got, {("Heir ~ First Tail", "Tail One", "declared", "nb_abilities_class.lst", 1),
+                               ("Heir ~ Feat Tracker", "Heir ~ Feat Tracker", "declared", "nb_abilities_class.lst", 2),
+                               ("Elder ~ Marker", "Elder ~ Marker", "mod_only", "nb_abilities_class.lst", 4)})
+        book = inv["books"][0]
+        self.assertEqual(book["internal_rows_held_for_their_mod"], 2)
+        self.assertEqual(book["dispositions"]["internal_namespace"], 0)
+        self.assertEqual(book["units"], book["dispositions"]["unit_row"] + book["mod_only_rescue"]
+                         - book["duplicate_identity"])
+
+    def test_a_mod_row_whose_target_is_a_typo_of_a_declared_key_is_listed_not_a_unit(self):
+        # PCGen typos: a comma for the pipe after `CATEGORY=`, and the key's own head written again at its end.
+        # No row declares the typed key; the corrected key is declared, so the row is listed, never a unit.
+        _touch(os.path.join(self.nb, "nb_abilities_class.lst"),
+               "Heir ~ Evil Spirit\tCATEGORY:Special Ability\tTYPE:X\n"
+               "Rager Archetype ~ Prowl\tCATEGORY:Archetype\tTYPE:X\n")
+        _touch(os.path.join(self.nb, "_pfs", "pfs_nb_abilities_class.lst"),
+               "CATEGORY=Special Ability|Heir ~ Evil SpiritHeir.MOD\tTYPE:PFSLegal\n"
+               "CATEGORY=Archetype,Rager Archetype ~ Prowl.MOD\tTYPE:PFSLegal\n"
+               "CATEGORY=Special Ability|Heir ~ Lost GiftHeir.MOD\tTYPE:PFSLegal\n")
+        inv = self.produce(["newbook"])
+        keys = {u["corpus_key"] for u in inv["units"] if u["kind"] == "class_feature"}
+        # the third row's corrected key is declared nowhere: not a typo by this rule, so it stays a rescue
+        self.assertEqual(keys, {"Heir ~ Evil Spirit", "Rager Archetype ~ Prowl", "Heir ~ Lost GiftHeir"})
+        book = inv["books"][0]
+        self.assertEqual(book["mod_typo_targets"], {
+            "pfs_nb_abilities_class.lst:1": "Heir ~ Evil SpiritHeir -> Heir ~ Evil Spirit",
+            "pfs_nb_abilities_class.lst:2": "CATEGORY=Archetype,Rager Archetype ~ Prowl -> Rager Archetype ~ Prowl"})
+        self.assertEqual(book["units"], book["dispositions"]["unit_row"] + book["mod_only_rescue"]
+                         - book["duplicate_identity"])
+
     def test_every_kind_is_proven(self):
         self.assertEqual(BIP.KINDS_PROVEN, frozenset(BIP.KINDS))
 
