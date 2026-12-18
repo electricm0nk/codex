@@ -2261,6 +2261,15 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 None => ctx.defect("unresolved-references", format!("{}: MONSTERCLASS|{v}", ctx.record.id)),
             }
         }
+        // How many legs a Pathfinder creature stands on (`LEGS:4`), declared on its record for the
+        // carrying capacity of four legs or more. A later row restates it; a value that is not a
+        // whole number declares nothing.
+        "LEGS" if ctx.tree.system == GameSystem::Pathfinder1e => {
+            acc.grants.retain(|e| !matches!(e, Effect::FactDeclare { name, .. } if name == LEGS_FACT));
+            if let Ok(legs) = v.trim().parse::<u16>() {
+                acc.grants.push(Effect::FactDeclare { name: LEGS_FACT.to_string(), value: legs.to_string() });
+            }
+        }
         // SD-37 E4.5: a Starfinder item's `COST:` is its price in credits, a term of the
         // credits-spent sheet total (`decisions.md §5`), so it prints as the item's
         // `StatBlock "Price"` row -- the stat-block shape the engine already reads for an
@@ -4403,6 +4412,27 @@ mod token_lowering_tests {
         assert!(c.rules[0].grants.contains(&Effect::FactDeclare { name: SPELL_STAT_FACT.into(), value: "Wis".into() }), "{:?}", c.rules[0].grants);
         let c = convert(&empty_tree(), &index, "book:class:cleric", vec![row(&[("SPELLSTAT", "OTHER")], ClosureRowKind::Base, None)]);
         assert!(!c.rules[0].grants.iter().any(|e| matches!(e, Effect::FactDeclare { name, .. } if name == SPELL_STAT_FACT)), "{:?}", c.rules[0].grants);
+    }
+
+    /// `LEGS:4` on a creature (`b1_races.lst:136`, Dragon (Gold)) is how many legs it stands on,
+    /// which a four-legged creature's carrying capacity reads: declared on the record, not dropped
+    /// as metadata. A later row restates it. `LEGS:` with no whole number declares nothing.
+    #[test]
+    fn a_creature_declares_its_legs() {
+        let index = index_of(vec![of_kind(record("book:monster:dragon_gold", "Dragon (Gold)", "", ""), "monster")]);
+        let legs = |rows: Vec<ClosureRow>| -> Vec<String> {
+            convert(&empty_tree(), &index, "book:monster:dragon_gold", rows).rules[0]
+                .grants
+                .iter()
+                .filter_map(|e| match e {
+                    Effect::FactDeclare { name, value } if name == LEGS_FACT => Some(value.clone()),
+                    _ => None,
+                })
+                .collect()
+        };
+        assert_eq!(legs(vec![row(&[("LEGS", "4")], ClosureRowKind::Base, None)]), ["4"]);
+        assert_eq!(legs(vec![row(&[("LEGS", "2")], ClosureRowKind::Base, None), row(&[("LEGS", "4")], ClosureRowKind::Mod, None)]), ["4"]);
+        assert!(legs(vec![row(&[("LEGS", "many")], ClosureRowKind::Base, None)]).is_empty());
     }
 
     /// A Pathfinder class's level lines (`1 CAST:3,1 KNOWN:4,2`) lower to the same `SpellCell` /

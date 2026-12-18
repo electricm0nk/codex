@@ -11,6 +11,23 @@ pub fn character_size(input: &CharacterInput) -> Option<SizeCategory> {
     creature_size(input).or_else(|| race_size_for_race_token(&input.chosen.race_id))
 }
 
+/// How many legs the character's race stands on, as its converted record states them
+/// ([`LEGS_FACT`](crate::rules_core::sheet_rule::LEGS_FACT)): its race record, else its monster
+/// record. `None` when neither states a number (PCGen's two legs).
+// shortcut: a template's `LEGS:` (4 rows in the PF data) is not read; upgrade when a held template changes a creature's legs.
+pub fn character_legs(input: &CharacterInput) -> Option<i32> {
+    use crate::rules_core::sheet_rule::{Effect, LEGS_FACT};
+    let package = crate::rules_core::sheet_rule_package::package().as_ref().ok()?;
+    let name = input.chosen.race_id.trim();
+    let slug = crate::rules_core::sheet_rule::slug(name.strip_prefix("race:").unwrap_or(name));
+    package.race_records(&slug).find_map(|id| {
+        package.rule(id)?.grants.iter().find_map(|effect| match effect {
+            Effect::FactDeclare { name, value } if name == LEGS_FACT => value.parse().ok(),
+            _ => None,
+        })
+    })
+}
+
 /// The size category a held template's `SIZE:` line sets, for a creature race (a race with a
 /// monster row); `None` for any other race, or a creature no template resizes. Two templates
 /// setting a size give the larger.
@@ -152,7 +169,7 @@ pub fn held_natural_attacks(input: &CharacterInput, str_modifier: i16) -> Vec<cr
 
 #[cfg(test)]
 mod tests {
-    use super::{character_size, creature_speed_rows};
+    use super::{character_legs, character_size, creature_speed_rows};
     use crate::rules_core::character_input::{load_character_input_fixture, CharacterClassLevel, CharacterInput};
     use crate::rules_core::size::SizeCategory;
 
@@ -265,6 +282,27 @@ mod tests {
         let mut human = input;
         human.chosen.race_id = "race:human".to_owned();
         assert!(class_feature_attacks(&human, strength).is_empty());
+    }
+
+    /// The great wyrm stands on four legs (`b1_races.lst:136`, `LEGS:4`), so its Colossal carrying
+    /// capacity is x24 (`ce__sizes.lst`, `BONUS:LOADMULT|TYPE=Size|8|PRELEGSGTEQ:4`): the three load
+    /// limits PCGen's export prints (`WEIGHT.LIGHT/MEDIUM/HEAVY`). A centaur's row states four legs
+    /// too; a human's states none.
+    #[test]
+    fn a_four_legged_creatures_load_limits_are_its_quadruped_ones() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let input = gold_dragon_great_wyrm();
+        assert_eq!(character_legs(&input), Some(4));
+        let core = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("data/corpus/core_rulebook");
+        let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: &core }]);
+        let t = crate::rules_core::pilot_compute_corpus::compute_pilot_with_corpus(&input, &corpus).corpus_derived.encumbrance.thresholds;
+        let limit = |key: &str| exported(key).parse::<f64>().unwrap();
+        assert_eq!((t.light_max_lbs, t.medium_max_lbs, t.heavy_max_lbs), (limit("WEIGHT.LIGHT"), limit("WEIGHT.MEDIUM"), limit("WEIGHT.HEAVY")));
+        let mut other = input;
+        other.chosen.race_id = "race:centaur".to_owned();
+        assert_eq!(character_legs(&other), Some(4));
+        other.chosen.race_id = "race:human".to_owned();
+        assert_eq!(character_legs(&other), None);
     }
 
     /// The great wyrm's fly speed is what its held Dragon Fly Speed row states (Fly 100) plus the

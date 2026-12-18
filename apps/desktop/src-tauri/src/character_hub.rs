@@ -6950,7 +6950,7 @@ fn carried_load(
 ) -> codex::rules_core::encumbrance::EncumbranceComputation {
     let strength = apply_human_ability_bonus(input, &mut Vec::new()).strength;
     let (size, _) = codex::rules_core::contract::encumbrance_size(input);
-    codex::rules_core::encumbrance::compute_encumbrance_sized(&input.chosen.equipment_selections, corpus_fixture_bundle(), strength, size, extra, quantities, item_sizes, weight_overrides, weight_factors)
+    codex::rules_core::encumbrance::compute_encumbrance_sized(&input.chosen.equipment_selections, corpus_fixture_bundle(), strength, size, extra, quantities, item_sizes, weight_overrides, weight_factors, codex::rules_core::pilot_compute::character_legs(input))
 }
 
 /// The rows with each copy's location, custom name and pieces from the active set. A copy whose

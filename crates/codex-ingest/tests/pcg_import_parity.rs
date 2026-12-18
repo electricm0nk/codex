@@ -390,7 +390,7 @@ fn copy_weights(selections: &[EquipmentSelection], sets: &EquipmentSets, corpus:
     let overrides: Vec<_> = keys.iter().filter_map(|key| Some((key.clone(), facts(key)?.weight_override_lbs?))).collect();
     // An absent copy is weighed too: its line holds a weight whether or not it is carried.
     let weighed: Vec<EquipmentSelection> = selections.iter().cloned().map(|selection| EquipmentSelection { active_state: ActiveState::SelectedInactive, ..selection }).collect();
-    let load = compute_encumbrance_sized(&weighed, corpus, 10, codex::rules_core::size::SizeCategory::Medium, &[], &quantities, &sizes, &overrides, &[]);
+    let load = compute_encumbrance_sized(&weighed, corpus, 10, codex::rules_core::size::SizeCategory::Medium, &[], &quantities, &sizes, &overrides, &[], None);
     // `per_item` holds one row for each copy the corpus resolves and weighs, in order.
     let mut rows = load.per_item.iter();
     let mut out = BTreeMap::new();

@@ -26,7 +26,7 @@ use std::collections::BTreeMap;
 
 use crate::rules_core::character_input::{ActiveState, CharacterInput, EquipmentSelection};
 use crate::rules_core::damage_total::{resolve_base_damage_dice, resolve_critical_multiplier, weapon_critical_threat_range};
-use crate::rules_core::encumbrance::{compute_encumbrance, EncumbranceComputation, EncumbranceLevel};
+use crate::rules_core::encumbrance::{compute_encumbrance_sized, EncumbranceComputation, EncumbranceLevel};
 use crate::rules_core::contract::encumbrance_size;
 use crate::rules_core::equipment_effects::{compute_equipment_effects, stand_in_record, EquipmentEffects};
 use crate::rules_core::equipment_resolver::{equipment_converted_resolve, equipment_id_resolve};
@@ -308,13 +308,17 @@ pub fn compute_pilot_with_corpus(
     // computing at Medium.
     let (size, size_diagnostic) = encumbrance_size(input);
     base.diagnostics.extend(size_diagnostic);
-    let encumbrance = compute_encumbrance(
+    let encumbrance = compute_encumbrance_sized(
         &input.chosen.equipment_selections,
         corpus,
         effective_ability_scores.strength,
         size,
         &[],
         &[],
+        &[],
+        &[],
+        &[],
+        crate::rules_core::pilot_compute::character_legs(input),
     );
 
     CorpusPilotReceipt {
@@ -1228,7 +1232,7 @@ pub fn carried_load(input: &CharacterInput, corpus: &SourcePackageContent) -> En
     }
     let strength = apply_human_ability_bonus(input, &mut Vec::new()).strength;
     let (size, _) = encumbrance_size(input);
-    compute_encumbrance(&input.chosen.equipment_selections, corpus, strength, size, &[], &[]).level
+    compute_encumbrance_sized(&input.chosen.equipment_selections, corpus, strength, size, &[], &[], &[], &[], &[], crate::rules_core::pilot_compute::character_legs(input)).level
 }
 
 /// The maximum Dexterity bonus to Armor Class: the worn armor's and shield's cap raised by a

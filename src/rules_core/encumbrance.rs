@@ -162,19 +162,37 @@ fn tiers_for_heavy_load(heavy_load: i64, size: SizeCategory) -> CarryingCapacity
 }
 
 /// `added` on the size's multiplier: the pinned oracle's `LoadFacet.getLoadMultForSize`, which adds
-/// `BONUS:LOADMULT|TYPE=SIZE` to it. The tiers follow from the heavy load, truncated.
-fn thresholds_with_size_multiplier(thresholds: CarryingCapacityThresholds, size: SizeCategory, added: i16) -> CarryingCapacityThresholds {
-    if added == 0 {
-        return thresholds;
+/// `BONUS:LOADMULT|TYPE=SIZE` to it. Each tier is the exact load times its share, truncated
+/// (`getMaxLoad(mult).intValue()`), so a fractional size is not rescaled from a truncated pound.
+fn thresholds_with_size_multiplier(strength_score: i16, size: SizeCategory, added: f64) -> CarryingCapacityThresholds {
+    if added == 0.0 {
+        return carrying_capacity_thresholds(strength_score, size);
     }
-    let (numerator, denominator) = size.load_capacity_ratio();
-    let heavy = (thresholds.heavy_max_lbs * (numerator + i64::from(added) * denominator) as f64 / numerator as f64).floor();
+    let heavy = exact_heavy_load_lbs(strength_score, size, added);
     CarryingCapacityThresholds {
         // ENCUMBRANCE:Light|1/3
         light_max_lbs: (heavy / 3.0).floor(),
         // ENCUMBRANCE:Medium|2/3
         medium_max_lbs: (heavy * 2.0 / 3.0).floor(),
-        heavy_max_lbs: heavy,
+        heavy_max_lbs: heavy.floor(),
+    }
+}
+
+/// What four legs or more add to the size's load multiplier (`ce__sizes.lst`,
+/// `BONUS:LOADMULT|TYPE=Size|<n>|PRELEGSGTEQ:4`; CRB "Bigger and Smaller Creatures", quadrupeds):
+/// 0 on fewer legs, or none stated (PCGen's two).
+pub fn quadruped_load_multiplier(size: SizeCategory, legs: Option<i32>) -> f64 {
+    if !legs.is_some_and(|legs| legs >= 4) {
+        return 0.0;
+    }
+    match size {
+        SizeCategory::Fine => 0.125,
+        SizeCategory::Diminutive | SizeCategory::Tiny | SizeCategory::Small => 0.25,
+        SizeCategory::Medium => 0.5,
+        SizeCategory::Large => 1.0,
+        SizeCategory::Huge => 2.0,
+        SizeCategory::Gargantuan => 4.0,
+        SizeCategory::Colossal => 8.0,
     }
 }
 
@@ -326,7 +344,7 @@ pub fn sheet_load() -> Option<EncumbranceLevel> {
 
 /// The heavy load before any truncation: the `load.lst` value (extrapolated past Strength 29 as
 /// [`carrying_capacity_thresholds`] does) times the size's multiplier with `added` on it.
-fn exact_heavy_load_lbs(strength_score: i16, size: SizeCategory, added: i16) -> f64 {
+fn exact_heavy_load_lbs(strength_score: i16, size: SizeCategory, added: f64) -> f64 {
     let clamped = strength_score.max(1);
     let (row, scale) = if clamped <= 29 {
         (clamped, 1.0)
@@ -335,7 +353,7 @@ fn exact_heavy_load_lbs(strength_score: i16, size: SizeCategory, added: i16) -> 
         (base, 4.0_f64.powf(f64::from((clamped - base) / 10)))
     };
     let (numerator, denominator) = size.load_capacity_ratio();
-    PCGEN_LOAD_LST_HEAVY_BY_STRENGTH[(row - 1) as usize] as f64 * scale * (numerator + i64::from(added) * denominator) as f64 / denominator as f64
+    PCGEN_LOAD_LST_HEAVY_BY_STRENGTH[(row - 1) as usize] as f64 * scale * (numerator as f64 + added * denominator as f64) / denominator as f64
 }
 
 /// The load against the exact tiers (PCGen divides the weight by the exact maximum load); the
@@ -460,7 +478,7 @@ pub fn compute_encumbrance(
     extra: &[WeighedCopy],
     quantities: &[(CopyKey, u32)],
 ) -> EncumbranceComputation {
-    compute_encumbrance_sized(equipment_selections, corpus, strength_score, size, extra, quantities, &[], &[], &[])
+    compute_encumbrance_sized(equipment_selections, corpus, strength_score, size, extra, quantities, &[], &[], &[], None)
 }
 
 /// [`compute_encumbrance`] with `item_sizes`, the copies made for another size than Medium (SD-41
@@ -469,6 +487,7 @@ pub fn compute_encumbrance(
 /// ([`copy_weight_lbs`]). `weight_factors` (SD-42 E4.7) are what each copy's pounds count toward
 /// the carried total, from [`crate::rules_core::containers::contents_weight_factors`] (0 inside a
 /// Bag of Holding); a copy with no entry counts in full, and its `per_item` row keeps its own weight.
+/// `legs` are the wearer's ([`quadruped_load_multiplier`]); `None` is two.
 #[allow(clippy::too_many_arguments)]
 pub fn compute_encumbrance_sized(
     equipment_selections: &[EquipmentSelection],
@@ -480,6 +499,7 @@ pub fn compute_encumbrance_sized(
     item_sizes: &[(CopyKey, SizeCategory)],
     weight_overrides: &[(CopyKey, f64)],
     weight_factors: &[(CopyKey, f64)],
+    legs: Option<i32>,
 ) -> EncumbranceComputation {
     let mut per_item = Vec::new();
     let mut unresolved_item_ids = Vec::new();
@@ -527,8 +547,10 @@ pub fn compute_encumbrance_sized(
     }
 
     let worn = worn_item_stated_bonuses(equipment_selections, corpus);
-    let thresholds = thresholds_with_size_multiplier(carrying_capacity_thresholds(strength_score + worn.load_score(), size), size, worn.load_multiplier());
-    let level = classify_encumbrance(total_carried_weight_lbs, exact_heavy_load_lbs(strength_score + worn.load_score(), size, worn.load_multiplier()));
+    // Both are Size bonuses, which do not stack (`miscinfo.lst` BONUSSTACKS): the larger counts.
+    let added = f64::from(worn.load_multiplier()).max(quadruped_load_multiplier(size, legs));
+    let thresholds = thresholds_with_size_multiplier(strength_score + worn.load_score(), size, added);
+    let level = classify_encumbrance(total_carried_weight_lbs, exact_heavy_load_lbs(strength_score + worn.load_score(), size, added));
 
     EncumbranceComputation {
         per_item,
@@ -897,6 +919,25 @@ mod tests {
         assert_eq!(load.level, EncumbranceLevel::Medium, "{load:#?}");
         let load = compute_encumbrance(&[], &core_rulebook(), 10, SizeCategory::Medium, &[carried(200.0)], &[]);
         assert_eq!(load.level, EncumbranceLevel::OverHeavyCapacity, "heavy 100 lb");
+    }
+
+    /// A creature on four or more legs carries more for its size (CRB "Bigger and Smaller
+    /// Creatures"; `ce__sizes.lst` `BONUS:LOADMULT|TYPE=Size|<n>|PRELEGSGTEQ:4`): a Colossal one
+    /// x24, not x16, so a great wyrm with Strength 42 holds PCGen's 66560 / 133120 / 199680; a
+    /// Medium one x1.5; a Fine one x1/4 from the exact load (25 lb at Strength 10, not 12 x 2).
+    /// Two legs, or none stated, keep the size's multiplier. A worn Size bonus does not stack with it.
+    #[test]
+    fn a_four_legged_creature_carries_its_sizes_quadruped_load() {
+        let tiers = |strength: i16, size: SizeCategory, legs: Option<i32>| {
+            let t = compute_encumbrance_sized(&[], &core_rulebook(), strength, size, &[], &[], &[], &[], &[], legs).thresholds;
+            (t.light_max_lbs, t.medium_max_lbs, t.heavy_max_lbs)
+        };
+        assert_eq!(tiers(42, SizeCategory::Colossal, Some(4)), (66560.0, 133120.0, 199680.0));
+        assert_eq!(tiers(42, SizeCategory::Colossal, Some(2)), (44368.0, 88736.0, 133120.0));
+        assert_eq!(tiers(42, SizeCategory::Colossal, None), tiers(42, SizeCategory::Colossal, Some(2)));
+        assert_eq!(tiers(10, SizeCategory::Medium, Some(4)), (50.0, 100.0, 150.0));
+        assert_eq!(tiers(10, SizeCategory::Large, Some(6)), (100.0, 200.0, 300.0));
+        assert_eq!(tiers(10, SizeCategory::Fine, Some(4)), (8.0, 16.0, 25.0));
     }
 
     /// SD-41 E1.7 (`decisions.md §25`): a created item with no corpus record ("Food", 5 lb) weighs
