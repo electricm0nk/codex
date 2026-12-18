@@ -1725,6 +1725,20 @@ impl CharacterFacts {
             feat_sub_choices: feat_sub_choices(chosen),
             ..CharacterFacts::default()
         }
+        .with_creature_race(&chosen.race_id)
+    }
+
+    /// A creature race's type, subtypes and challenge rating, from its creature row
+    /// (`b1_races.lst:136`: `RACETYPE:Dragon`, `RACESUBTYPE:Fire`, `CR:7`); a race with no creature
+    /// row keeps none. shortcut: a fractional `CR:` (`1/2`) reads 0; parse it when a rule reads a CR below 1.
+    fn with_creature_race(mut self, race_id: &str) -> CharacterFacts {
+        if let Some(creature) = crate::rules_core::race_resolver::monster_race(race_id) {
+            let tags = |of: Option<&str>| of.into_iter().flat_map(|t| t.split('|')).map(str::trim).filter(|t| !t.is_empty()).map(str::to_owned).collect();
+            self.race_types = tags(creature.race_type);
+            self.race_subtypes = tags(creature.race_subtype);
+            self.challenge_rating = creature.challenge_rating.and_then(|cr| cr.trim().parse().ok()).unwrap_or(0);
+        }
+        self
     }
 
     /// The facts the character record gives with no computation, for a reader the computation itself
@@ -1759,6 +1773,7 @@ impl CharacterFacts {
             feat_sub_choices: feat_sub_choices(chosen),
             ..CharacterFacts::default()
         }
+        .with_creature_race(&chosen.race_id)
     }
 
     /// Record one selected choice `choice_set_id -> selection_id` (`choice:cleric_domain ->
@@ -2062,6 +2077,21 @@ impl<'a> Evaluator<'a> {
         self.held.holds_itself(id) || self.evaluating_self.as_deref().is_some_and(|s| s == id)
     }
 
+    /// What the held rules add to the challenge rating (`BONUS:MISC|CR|2`, `ce_abilities_race.lst:1234`,
+    /// converted to the target `cr`), each under its own gate.
+    fn held_challenge_rating_bonus(&self) -> Rat {
+        let mut total = Rat::ZERO;
+        for (id, rule) in self.held.rules.keys().filter(|id| !self.held.removed.contains(*id)).filter_map(|id| self.package.rule(id).map(|rule| (id, rule))) {
+            if let (Some(BonusTarget::Other(target)), SheetValue::Number(expr)) = (&rule.target, &rule.value)
+                && target == "cr"
+                && self.applies(&rule.applies).includes()
+            {
+                total = total.add(self.expr(expr).mul(Rat::int(self.held.copies(id))));
+            }
+        }
+        total
+    }
+
     fn class_level(&self, class: &str) -> i64 {
         self.facts
             .class_levels
@@ -2093,7 +2123,7 @@ impl<'a> Evaluator<'a> {
             Expr::SkillRanks(s) => Rat::int(self.facts.skill_ranks.get(s).copied().unwrap_or(0)),
             Expr::SkillTotal(s) => Rat::int(self.facts.skill_totals.get(s).copied().unwrap_or(0)),
             Expr::HeldCount { pool, filter } => Rat::int(self.held_count(pool, filter)),
-            Expr::ChallengeRating => Rat::int(self.facts.challenge_rating),
+            Expr::ChallengeRating => Rat::int(self.facts.challenge_rating).add(self.held_challenge_rating_bonus()),
             Expr::Speed(mode) => Rat::int(self.facts.speeds.get(mode).copied().unwrap_or(0)),
             Expr::HighestSpellLevel(_) => Rat::int(self.facts.highest_spell_level),
             Expr::KeyAbilityMod => match self.facts.key_ability {
@@ -4939,6 +4969,27 @@ mod tests {
             held.holds("bestiary:monster_ability:gold_dragon_luck")
         };
         assert_eq!((held_luck(30), held_luck(8)), (true, false));
+    }
+
+    /// A creature race's facts come from its creature row (`b1_races.lst:136`, Dragon (Gold):
+    /// `RACETYPE:Dragon`, `RACESUBTYPE:Fire`, `CR:7`), and its challenge rating adds every held
+    /// `BONUS:MISC|CR`: a great wyrm (Dragon 30, age category 12) holds the age rows 2 to 12
+    /// (`ce_abilities_race.lst:1224-1234`, +16), so CR 23, and its `SR: CR+11` is 34, as PCGen prints.
+    #[test]
+    fn a_creature_races_type_subtype_and_challenge_rating_are_facts() {
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the converted package loads");
+        let fixture = "case_id=gold-dragon\nsource_package_id=pf1.core_rulebook\nrace_id=race:dragon (gold)\nclass_level=class:dragon:30\n\
+            ability=strength:10\nability=dexterity:10\nability=constitution:10\nability=intelligence:10\nability=wisdom:10\nability=charisma:10\n";
+        let input = crate::rules_core::character_input::load_character_input_fixture(fixture).character_input.expect("the fixture loads");
+        let computation = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
+        for facts in [CharacterFacts::from_record(&input), CharacterFacts::from_character(&input, &computation)] {
+            assert_eq!((facts.race_types.iter().map(String::as_str).collect::<Vec<_>>(), facts.race_subtypes.iter().map(String::as_str).collect::<Vec<_>>(), facts.challenge_rating), (vec!["Dragon"], vec!["Fire"], 7));
+        }
+        let facts = CharacterFacts::from_record(&input);
+        let held = held_set(package, &HeldSeed::from_record(&input), &facts);
+        assert_eq!(evaluate_expr(&Expr::ChallengeRating, &held, package, &facts, EvalContext::default()).trunc(), 23);
+        let human = CharacterFacts::from_record(&crate::rules_core::character_input::load_character_input_fixture(&fixture.replace("dragon (gold)", "human")).character_input.unwrap());
+        assert_eq!((human.race_types.len(), human.race_subtypes.len(), human.challenge_rating), (0, 0, 0), "a race with no creature row states none");
     }
 }
 
