@@ -1,9 +1,4 @@
 build	field	pcgen	codex
-pf_goldielocks	ability.blindsense	held	absent
-pf_goldielocks	ability.darkvision	held	absent
-pf_goldielocks	ability.immunitytofire	held	absent
-pf_goldielocks	ability.lowlightvision	held	absent
-pf_goldielocks	ability.vulnerabilitytocold	held	absent
 pf_goldielocks	load.heavy	199680	133120
 pf_goldielocks	load.light	66560	44368
 pf_goldielocks	load.medium	133120	88736
@@ -53,4 +48,3 @@ pf_goldielocks	spell.knownspells.8.shoutgreater.times	1	absent
 pf_goldielocks	spell.knownspells.9.teleportationcircle.times	1	absent
 pf_goldielocks	spell.knownspells.9.wish.dc	27	absent
 pf_goldielocks	spell.knownspells.9.wish.times	1	absent
-pf_goldielocks	sr	34	11
