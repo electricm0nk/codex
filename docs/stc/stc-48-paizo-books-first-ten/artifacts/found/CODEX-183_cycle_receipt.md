@@ -1,6 +1,6 @@
 # CODEX-183 cycle receipt
 
-Card ID: CODEX-183 (found in E7.7, CODEX-96). Status: partial (29 of 30 rows closed; the 30th waits on CODEX-182).
+Card ID: CODEX-183 (found in E7.7, CODEX-96). Status: complete (attempt 2: 30 of 30 rows closed; attempt 1 closed 29).
 YouTrack: CODEX-183 State In Progress (read back by REST after each write); comments: 3 (start, data written, partial).
 Found cards: none new. The open row belongs to CODEX-182 (Open), linked `relates to`, with a comment on CODEX-182.
 Commits on `stc48/found-CODEX-183` (rebased onto origin/tranche-48 at landing; find them with `git log --grep 'found CODEX-183'`):
@@ -73,7 +73,7 @@ they hold their plain race-ability row: `android_constructed`, `syrinx_pride`, `
 count of `Aspect` prose segments per rule over `git diff --name-only 197b0be5a6 origin/tranche-48 -- data/sheet_rules`,
 7 rules up, 4 of them the favored-class bonuses the pin already counts). Re-pinned with a comment naming them.
 
-## Remainder (1 row, one sub-cause)
+## Attempt 1 remainder (closed by attempt 2, below)
 - `pf_goldielocks weapon.bite_natural_primary.damage` PCGen `4d8+24`, Codex `4d8+16`. The missing `+8` is the true
   dragon's Bite ability (`Dragon ~ Bite`, `ce_abilities_race.lst:1239`, `BONUS:WEAPONPROF=Bite|DAMAGE|max(0,STR/2)`),
   which is in neither `data/corpus` nor `data/sheet_rules` (`grep -rl 'ce_abilities_race.lst:1239' data` prints nothing;
@@ -100,3 +100,75 @@ count of `Aspect` prose segments per rule over `git diff --name-only 197b0be5a6 
   gap is not changed.
 - Reach (`DragonBiteReach`) and any natural attack's special property (`SPROP`) are not on the line.
 - One character (pf_goldielocks) proves the line; no other committed sample holds a template natural attack.
+
+## Attempt 2 (2026-12-17, after the server reboot)
+Base: origin/tranche-48 `2a1eb977f2`. Commits (find them with `git log --grep 'found CODEX-183'`): the converter fix and
+regenerated data, the difference-list re-pin, the unit-test update, then this receipt.
+
+### Cause of the last row
+Attempt 1 said the row waited on CODEX-182. That was wrong: the cause was a converter fault this card could fix
+(retro correction logged). `Bite <tab> KEY:Dragon ~ Bite` (`ce_abilities_race.lst:1239`), which True Dragon Defaults
+grants, was skipped twice by `internal_flag::scan`:
+1. A unit answers `(Special Ability, BITE)`, the bare name, so the row was taken as already answered. But PCGen names a
+   row with its own `KEY:` by that key alone. Fix: a racial-grant row whose key is not its name is checked only by key.
+   In `mod.rs`, its bare-name pair is not registered when a unit already answers that name, so other creatures'
+   `Special Ability|Bite` references still resolve to their unit.
+2. A race row names an `Internal|Bite` helper, so `racial` came out false and the flag was dropped (`core_essentials`
+   is not a converted book). Fix: only an `Internal` row named by a race row counts as "named directly".
+
+### Files
+- `crates/codex-ingest/src/pcgen_import/sheet_rule/internal_flag.rs`: the two fixes. New test
+  `a_racial_row_with_its_own_key_converts_though_a_unit_answers_its_name`.
+- `crates/codex-ingest/src/pcgen_import/sheet_rule/mod.rs`: the name-pair registration guard.
+- `data/sheet_rules/**`, `scripts/oracle_harness/var_names.json`: regenerated once with
+  `cargo run --locked --release -p codex-ingest --bin sheet_rule_convert -- --write` (5 min 8 s, local).
+  `git diff --stat origin/tranche-48...HEAD -- data | tail -1` counts the files. New rules under
+  `core_essentials/internal_flag/`: bite, claw, wing, tail_slap, damage_reduction, frightful_presence, immunities,
+  spell_like_abilities, spell_resistance, spells. Also new: `occult_adventures/internal_flag/slam`
+  (`Slam KEY:Phantom Companion ~ Slam Damage`, which the same rule now reaches). `_report.json` rules_written goes from
+  84234 to 84246. In `unresolved-references.json`, 3001 entries become 2976: 30 removed and 5 added. The 5 added are
+  the slam rule's own grants of `Internal|Slam Damage / <die>`; before, the whole slam grant was 1 unresolved entry.
+  Derived with a python set diff against `git show origin/tranche-48:data/sheet_rules/_defects/unresolved-references.json`.
+  `internal-flag-id-collision.json` gains 1 entry: `core_essentials:internal_flag:breath_weapon` collides with
+  `ce_abilities.lst:62`, and that row stays unconverted (CODEX-182's).
+- `tests/fixtures/pcg_characters/differences-sheet.tsv`: the bite damage row is deleted. `difference-count.txt` goes
+  from 81 to 80 (`awk 'NR>1&&NF' tests/fixtures/pcg_characters/differences-sheet.tsv | wc -l`: 71 -> 70).
+- `src/rules_core/pilot_compute/creature_race.rs`: the natural-attack-lines test compares PCGen's exported damage
+  whole. Attempt 1's subtraction of the dragon's half Strength is removed.
+
+### Tests
+| head | command (all through `scripts/run_tests.sh`) | host | result |
+|---|---|---|---|
+| base + new test | `cargo test --locked -p codex-ingest --lib sheet_rule::internal_flag` | local | red: `left: [True Dragon Defaults]`, `right: [.., ("Bite", "DRAGON ~ BITE")]`, 2 passed 1 failed |
+| fix 1 only, test extended with the race row naming `Internal|Bite` | same | local | red on `assert!(flags[1].racial)`; with fix 2: 3 passed |
+| f724e64715 | desktop `pcg_import_parity_desktop_pf_goldielocks --include-ignored` | test-01 | the expected failure: `a listed difference is no longer measured: pf_goldielocks weapon.bite_natural_primary.damage 4d8+24 4d8+16`; fields 345, equal 275, differences 70 |
+| ddc42ca247 | desktop `pcg_import_parity_desktop_pf_goldielocks pcg_import_parity_desktop_the_lists_hold --include-ignored` | test-01 | 2 passed, 0 failed |
+| ddc42ca247 | the 12 non-desktop-unit run-now commands of the picker, plus `verify.sh --local --only sheet-rules-check` (one script) | test-02 | 11 `CMD_EXIT=0`, 1 `CMD_EXIT=101`. The one failure was `a_creatures_held_template_natural_attacks_are_attack_lines`, which pinned the bite at 16 and now reads 24, as PCGen does. `sheet-rules-check` `RESULT: PASS` |
+| f9172a6177 | `cargo test --locked -p codex --lib -- rules_core::pilot_compute::creature_race:: rules_core::pilot_compute::conditional_notes::` | test-01 | 13 passed, 0 failed |
+| ddc42ca247 | `scripts/verify.sh --local --only pi-sweep`; `--only declared-pi-audit` | local | `RESULT: PASS` for both |
+
+The desktop unit set of the picker (`character_hub:: class_catalog:: ...`) was started on test-01 at ddc42ca247. It was
+stopped after 609 tests passed and 0 failed (`grep -c ' ok$'` on the log), because the set would have run for hours.
+It is left to the PR check (AGENTS.md rule 10), as are the slow tier and the 199 slow tests the picker names.
+
+### affected_tests.py
+`python3 scripts/affected_tests.py --base origin/tranche-48` at f724e64715 printed `21 changed files; 94 test files
+picked`. The run-now commands are the ones in the table above. 199 slow tests are left to the PR check. Rules: rule 2
+for the two Rust files (module `pcgen_import::sheet_rule[::internal_flag]`), rule 3 for the data files.
+
+### Audits (on `origin/tranche-48...HEAD`)
+1. Bundle-tag leaks (data excluded): printed nothing (rc=1). 2. No-stub: printed nothing (rc=1).
+3. Name guard: `name-terms: stdin 322 lines, 0 hits`, rc=0. 4. PI: `pi-sweep` and `declared-pi-audit` PASS. The new
+rules carry the rows' DESC text, as every other converted internal flag does. 5. Four-check: `OK_NO_TOKENS`,
+`OK_NO_NOOP_HANDLERS`, `OK_NO_MOCK_LEAKS`, `OK_NO_WOULD_STRINGS`. 6. PDF: not applicable.
+
+### Does not cover
+- The fix reaches only racial-grant rows that carry their own key. A non-racial `Internal` flag whose name a unit
+  answers is unchanged.
+- The newly converted dragon abilities move no other parity row: pf_goldielocks shows 70 differences, and the
+  `ability.*`, `dr` and `sr` rows still differ. Those stay CODEX-182's (comment added there), as do the unconverted
+  `Dragon ~ Breath Weapon` (id collision), `Crush` and `Tail Sweep`.
+- Bite reach (`BONUS:WEAPONPROF=Bite|REACH|DragonBiteReach`) converts to a `weapon reach` rule, but the attack line
+  does not show it.
+
+YouTrack (attempt 2): CODEX-183 State Done. Comments: 5 (attempt 1's 3, attempt-2 start, close). Found cards: none.
