@@ -1,10 +1,18 @@
 # CODEX-175 cycle receipt
 
 Card ID: CODEX-175 (found in E2.1, CODEX-28, report `artifacts/epic_2/E2.1-independent-check.md` §"Finding 3"). Status: complete.
-YouTrack: CODEX-175 State Done, set after landing and read back; comments: 2 (start, done).
+YouTrack: CODEX-175 State Done, set after landing and read back; comments: 3 (start, done, attempt-2 head SHA note).
 Found cards: none.
 Commits on `stc48/found-CODEX-175` (`git log --grep 'found CODEX-175'` on tranche-48): the code, test and data commit (`0f9c4cc36c` before the rebase), and this receipt with the cycle-log line and the retro events.
 Base: `origin/tranche-48` `d9dc391170`.
+
+## Build scope with SHA
+- Code commit: `0f9c4cc36c` (scripts, tests, census TSV, inventory note). After it only docs changed: `git diff --name-only 0f9c4cc36c a5d2bfb70c` -> the receipt, `progress.md`, `docs/retro/events/stc48-found-codex-175.jsonl`.
+- Attempt 1 ran its figures on the working tree that became `0f9c4cc36c`; it did not record the head per run. Attempt 2 re-ran every run below **at HEAD `a5d2bfb70c`** (`git rev-parse --short=10 HEAD` in `.worktrees/stc48-found-CODEX-175`, 2026-12-18), with the same results:
+  - the 10-file unittest set of "Picker and runs" -> `Ran 137 tests ... OK (skipped=1)`, exit 0 (local);
+  - `python3 scripts/book_census.py --check --output docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_0/book-census.tsv` -> `rows=186 pcc_total=339 ... our_folders=50 mapped_rows=50`, exit 0;
+  - the card's own command (Acceptance, first line) -> `264 24`.
+- Scope: Python scripts and data only; no Rust file changed, so no cargo build or test (`git diff --name-only d9dc391170 0f9c4cc36c | grep -c '\.rs$'` -> 0).
 
 ## Criterion (the card's description)
 "Test first in `scripts/tests/test_book_census.py` (and the census_independent test if there is one): a no-tab `.COPY=` row is a unit, a no-tab `.FORGET` is a directive. The census TSV (`artifacts/epic_0/book-census.tsv`) and every figure that reads it are re-derived; each moved figure is named with old and new value; `book_census.py --check` exits 0. Any gate or test that pins the census figures moves in the same commit."
