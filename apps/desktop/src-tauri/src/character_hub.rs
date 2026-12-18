@@ -947,6 +947,18 @@ pub(crate) fn sheet_lines_for(
     }
 }
 
+/// The lines of the held rules that print none (`PilotBaseChassisComputation::held_unprinted_lines`), over the
+/// same package and racial traits as [`sheet_lines_for`]: read only for their DR and SR entries. An item's
+/// rules are left out: a worn item's DR and SR are read off the item (`resistances_for`).
+fn held_unprinted_lines_for(input: &CharacterInput, base: &PilotBaseChassisComputation) -> Vec<SheetLineDto> {
+    use codex::rules_core::sheet_rule::Subject;
+    let Ok(package) = sheet_rule_package() else { return Vec::new() };
+    let race_traits: Vec<String> = resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
+    let lines = base.held_unprinted_lines(input, package, &race_traits);
+    let of_character: Vec<_> = lines.into_iter().filter(|line| package.rule(&line.id).is_some_and(|rule| rule.subject != Subject::Item)).collect();
+    map_sheet_lines_dto(&of_character)
+}
+
 /// The character's feat pools, read through the same package and racial traits as its sheet lines, with the
 /// Custom tab's `feat_budget` grants (`custom`; a draft has none).
 pub(crate) fn feat_budget_for(
@@ -3379,6 +3391,8 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         .map(|(copy, selection)| (copy_display_name(&sets, copy, &selection.item_id), selection.applied_modifiers.clone()))
         .collect();
     sheet.resistances = resistances_for(&envelope.character_input, &sheet, &worn_copies);
+    let unprinted = held_unprinted_lines_for(&sheet_input, &corpus_receipt.base);
+    sheet.resistances.add_held_unprinted(unprinted.iter().map(|line| (line.id.as_str(), line.label.as_str(), line.prose.as_str())));
     sheet.explanations.extend(map_explanations_dto(&codex::rules_core::pilot_compute::resistances::damage_reduction_rows(&sheet.resistances)));
     push_level_and_spell_resistance_rows(&envelope.character_input, &mut sheet);
     push_armor_and_shield_rows(&sheet_input, &corpus_receipt.corpus_derived.equipment_effects, &copy_keys, &sets, &mut sheet.explanations);

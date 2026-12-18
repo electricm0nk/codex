@@ -643,6 +643,38 @@ fn plain_targets_of_mod_records(tree: &PinnedTree, records: &[RecordRef]) -> Vec
 }
 
 /// Build the corpus-wide index and every record's closure.
+/// A record's own row's `DEFINE`s and `BONUS:VAR` contributions, which a formula naming a variable of its
+/// own rows only folds in place (`RecordCtx::resolve_variable`).
+fn index_own_variables(index: &mut CorpusIndex, id: &RuleId, row: &closure::ClosureRow, owning_class: &Option<ClassId>) {
+    for (k, v) in &row.tokens {
+        match k.as_str() {
+            "DEFINE" => {
+                if let Some((n, _)) = v.split_once('|') {
+                    index.own_defines.entry(id.clone()).or_default().insert(n.trim().to_ascii_uppercase());
+                }
+            }
+            "BONUS" => {
+                if let Some(rest) = v.strip_prefix("VAR|") {
+                    let (fields, gates) = ctx::split_gates(rest);
+                    if fields.len() >= 2 {
+                        let bonus_type = fields.iter().skip(2).find_map(|f| ctx::parse_bonus_type(f));
+                        for n in fields[0].split(',') {
+                            index.own_var_contribs.entry(id.clone()).or_default().entry(n.trim().to_ascii_uppercase()).or_default().push(OwnContribution {
+                                formula: fields[1].clone(),
+                                bonus_type: bonus_type.clone(),
+                                gates: gates.clone(),
+                                level_gate: row.level_gate,
+                                owning_class: owning_class.clone(),
+                            });
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
 pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, Vec<Closure>) {
     let mut index = CorpusIndex::default();
     let mut closures: Vec<Closure> = Vec::with_capacity(records.len());
@@ -792,30 +824,9 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
             if !own {
                 continue;
             }
+            index_own_variables(&mut index, &r.id, row, &owning_class);
             for (k, v) in &row.tokens {
                 match k.as_str() {
-                    "DEFINE" => {
-                        if let Some((n, _)) = v.split_once('|') {
-                            index.own_defines.entry(r.id.clone()).or_default().insert(n.trim().to_ascii_uppercase());
-                        }
-                    }
-                    "BONUS" => {
-                        if let Some(rest) = v.strip_prefix("VAR|") {
-                            let (fields, gates) = ctx::split_gates(rest);
-                            if fields.len() >= 2 {
-                                let bonus_type = fields.iter().skip(2).find_map(|f| ctx::parse_bonus_type(f));
-                                for n in fields[0].split(',') {
-                                    index.own_var_contribs.entry(r.id.clone()).or_default().entry(n.trim().to_ascii_uppercase()).or_default().push(OwnContribution {
-                                        formula: fields[1].clone(),
-                                        bonus_type: bonus_type.clone(),
-                                        gates: gates.clone(),
-                                        level_gate: row.level_gate,
-                                        owning_class: owning_class.clone(),
-                                    });
-                                }
-                            }
-                        }
-                    }
                     "FACT" => {
                         if let Some((n, val)) = v.split_once('|') {
                             index.fact_declarers.entry((n.trim().to_ascii_uppercase(), val.trim().to_ascii_uppercase())).or_default().push(r.id.clone());
@@ -1027,6 +1038,13 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     index.internal_flags = flags;
     index.records = records;
     index.filled_pools = pool_pick::filled_pools(tree, &index);
+    // A flag row's own variables fold as a record's do (`Damage Reduction / Magic`'s `DragonDR`). Read after
+    // the filled pools: a flag fills no variable pool here (its rule keeps the pool offer it had).
+    for d in &index.internal_flags.clone() {
+        for row in d.closure.rows.iter().filter(|row| row.row.is_some_and(|rr| d.closure.own_rows.contains(&rr))) {
+            index_own_variables(&mut index, &d.id, row, &None);
+        }
+    }
     (index, closures)
 }
 
@@ -2659,5 +2677,40 @@ mod plain_target_tests {
         ];
         let cites: Vec<Option<String>> = plain_targets_of_mod_records(&tree, &records).into_iter().map(|t| t.map(|t| tree.cite(t))).collect();
         assert_eq!(cites, [Some("x_abilities_race.lst:1".to_string()), None, None, None, None]);
+    }
+}
+
+#[cfg(test)]
+mod internal_flag_variable_tests {
+    use super::*;
+    use codex::rules_core::sheet_rule::{Expr, ProseFamily, ProsePiece};
+
+    /// A flag row's own variable is read off its own rows, as a record's is (`ce_abilities_race.lst:1256`,
+    /// `Damage Reduction / Magic`: `DEFINE:DragonDR|0`, `BONUS:VAR|DragonDR|5*...`, `DR:DragonDR`): the DR
+    /// line's number is the row's bonus, not the `DEFINE`'s seed of 0.
+    #[test]
+    fn a_flag_rows_own_variable_is_its_own_bonus_not_its_seed() {
+        let tree = closure::tests::tree_from_lines(vec![
+            ("x/b1_races.lst", vec!["Dragon (Gold)\tABILITY:Internal|AUTOMATIC|True Dragon Defaults"]),
+            (
+                "x/ce_abilities_race.lst",
+                vec![
+                    "True Dragon Defaults\tCATEGORY:Internal\tABILITY:Internal|AUTOMATIC|Damage Reduction / Magic",
+                    "Damage Reduction / Magic\tCATEGORY:Internal\tDEFINE:DragonDR|0\tBONUS:VAR|DragonDR|20\tDR:DragonDR/Magic",
+                ],
+            ),
+        ]);
+        let (index, _) = build_index(&tree, Vec::new());
+        let flag = index.internal_flags.iter().find(|d| d.name == "Damage Reduction / Magic").unwrap_or_else(|| panic!("the flag row is scanned: {:?} {:?}", index.internal_flags.iter().map(|d| &d.name).collect::<Vec<_>>(), index.index_defects));
+        let converted = convert::convert_record(&tree, &index, &flag.record(), &flag.closure);
+        let slots: Vec<&Expr> = converted
+            .rules
+            .iter()
+            .flat_map(|rule| &rule.prose)
+            .filter(|segment| segment.family == ProseFamily::StatBlock("DR".into()))
+            .flat_map(|segment| &segment.pieces)
+            .filter_map(|piece| if let ProsePiece::Slot(expr) = piece { Some(expr) } else { None })
+            .collect();
+        assert_eq!(slots, [&Expr::Const(20)], "{:?}", converted.rules);
     }
 }
