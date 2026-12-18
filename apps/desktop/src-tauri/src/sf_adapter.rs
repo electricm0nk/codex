@@ -21,7 +21,7 @@
 //! | `selected_feats` | held records: the one whose package `pool` is `theme` is the theme; every other is a pick (feat, connection, racial pick) |
 //! | `equipment_selections` | the one equipped record tagged `ARMOR` is the worn armour; every other selection not `Absent` is carried, one per selection; an equipped one is also held (its bonuses reach the totals); `applied_modifiers` are the upgrades and fusions on that selection (printed, E5.3) |
 //! | `skill_allocations` | package skill id -> ranks |
-//! | `selected_choices` | a choice whose set is one of the character's class ids is that class's key-ability choice (`STR`); every other is a rule choice (set = the choosing rule's id) |
+//! | `selected_choices` | a choice whose set is one of the character's class ids is that class's key-ability choice (`STR`); `market.credits_adjustment` is the Market's credits; each `market.priced_item` (`<credits>|<label>`) is credits spent on what no record prices; every other is a rule choice (set = the choosing rule's id) |
 //!
 //! # The totals
 //!
@@ -1360,6 +1360,28 @@ pub(crate) mod tests {
         let (mut defense, mut skills) = (sheet.defense.clone(), sheet.skills.clone());
         apply_bulk_condition(&mut defense, &mut skills, BulkCondition::Unencumbered);
         assert_eq!((defense, skills), (sheet.defense.clone(), sheet.skills.clone()));
+    }
+
+    /// A saved price with no record (`market.priced_item`, `<credits>|<label>`: an imported own item)
+    /// is read by `build_from_input`, moves Credits spent and remaining, and prints by its label on
+    /// the `sf.credits.spent` row; a row whose credits are no number is refused by name.
+    #[test]
+    fn a_saved_price_with_no_record_reaches_the_credits_rows() {
+        let package = package().expect("the Starfinder package loads");
+        let base = crate::rule_system_adapter::tests::sf_soldier_3_input();
+        let before = compute_sheet(package, &base).expect("computes").carried;
+        let mut input = base.clone();
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: sf_loadout::PRICED_ITEM_CHOICE.to_owned(), selection_id: "40|Comm unit, own".to_owned() });
+        let (_, loadout) = build_from_input(package, &input).expect("maps");
+        assert_eq!(loadout.priced, [("Comm unit, own".to_owned(), 40)]);
+        let sheet = compute_sheet(package, &input).unwrap_or_else(|r| panic!("computes: {r:?}"));
+        assert_eq!(sheet.carried.credits_spent.total, before.credits_spent.total + 40);
+        assert_eq!(sheet.carried.credits_remaining.total, before.credits_remaining.total - 40);
+        let spent = sheet.explanations().into_iter().find(|row| row.id == "sf.credits.spent").expect("the spent row");
+        assert!(spent.detail.contains("Comm unit, own +40"), "{}", spent.detail);
+        let mut bad = base.clone();
+        bad.chosen.selected_choices.push(SelectedChoice { choice_set_id: sf_loadout::PRICED_ITEM_CHOICE.to_owned(), selection_id: "forty|Comm unit".to_owned() });
+        assert_eq!(build_from_input(package, &bad).unwrap_err().id, sf_loadout::REFUSED_PRICED_ITEM);
     }
 
     /// E5.3 (`decisions.md §20`): an upgrade installed in the worn armour and a fusion on the

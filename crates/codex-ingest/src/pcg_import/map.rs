@@ -2240,9 +2240,12 @@ pub fn starfinder_build(package: &SheetRulePackage, input: &CharacterInput) -> (
     let mut key_ability_choice = None;
     let mut choices: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let mut credits_adjustment = 0_i64;
+    let mut priced = Vec::new();
     for choice in &chosen.selected_choices {
         if choice.choice_set_id == SF_CREDITS_CHOICE {
             credits_adjustment += choice.selection_id.parse::<i64>().unwrap_or(0);
+        } else if choice.choice_set_id == sf_loadout::PRICED_ITEM_CHOICE {
+            priced.extend(sf_loadout::parse_priced(&choice.selection_id));
         } else if classes.iter().any(|(class, _)| *class == choice.choice_set_id) {
             key_ability_choice = match choice.selection_id.as_str() {
                 "STR" => Some(Ability::Str),
@@ -2286,7 +2289,7 @@ pub fn starfinder_build(package: &SheetRulePackage, input: &CharacterInput) -> (
         skill_ranks: chosen.skill_allocations.iter().map(|skill| (skill.skill_id.clone(), i64::from(skill.ranks))).collect(),
         choices,
     };
-    (build, SfLoadout { starting_credits: None, carried, applied, credits_adjustment })
+    (build, SfLoadout { starting_credits: None, carried, applied, credits_adjustment, priced })
 }
 
 /// The Starfinder engine's verdict on `input`: every total the app's Starfinder sheet computes
@@ -2311,6 +2314,7 @@ pub fn starfinder_verdict(package: &SheetRulePackage, input: &CharacterInput) ->
 /// wealth less the gear's prices (`sf_loadout`): the difference is the app's credits row, the one
 /// the Market writes ([`SF_CREDITS_CHOICE`]).
 fn hold_the_files_credits(package: &SheetRulePackage, file: &mut ImportFile) {
+    price_what_no_record_prices(package, file);
     let left = i64::try_from(file.money.total_copper / 100).unwrap_or(i64::MAX);
     let (build, mut loadout) = starfinder_build(package, &character_input_of(file));
     // Any amount that clears the budget check; the row is then what makes the remainder `left`.
@@ -2324,6 +2328,42 @@ fn hold_the_files_credits(package: &SheetRulePackage, file: &mut ImportFile) {
             from: format!("the file's {left} credits left"),
             outcome: Outcome::Added,
             to: format!("selectedChoices {SF_CREDITS_CHOICE} {adjustment}"),
+        });
+    }
+}
+
+/// What the file's gear cost that no held record prices, as the app's credits spent rows
+/// ([`sf_loadout::PRICED_ITEM_CHOICE`]): a Create item's own price (`COST`) times its pieces, and a
+/// record's price for each piece of a stack past the one its selection counts.
+// shortcut: the rows hold the import's credits and do not follow a later edit of the item or stack in the app; upgrade when the SF engine reads Create items and stack pieces itself.
+fn price_what_no_record_prices(package: &SheetRulePackage, file: &mut ImportFile) {
+    let chosen = &file.character_input.chosen;
+    let keys = copy_keys(chosen.equipment_selections.iter().map(|row| (row.item_id.as_str(), copy_bonus(&row.applied_modifiers))));
+    let pieces = |key: &CopyKey| file.equipment_sets.copies.get(&key.map_key()).and_then(|facts| facts.quantity).unwrap_or(1);
+    let mut rows: Vec<(String, f64)> = Vec::new();
+    for (row, key) in chosen.equipment_selections.iter().zip(&keys) {
+        let more = pieces(key).saturating_sub(1);
+        let Some(rule) = package.rule(&row.item_id).filter(|_| more > 0 && row.active_state != "Absent") else { continue };
+        let Ok(each) = sf_loadout::price(rule) else { continue };
+        rows.push((format!("{} × {more} more", rule.label), each as f64 * f64::from(more)));
+    }
+    for (map_key, facts) in &file.equipment_sets.copies {
+        let Some(id) = map_key.split('|').next().and_then(|item| item.strip_prefix("custom:")) else { continue };
+        let Some(record) = file.custom.equipment.iter().find(|record| record.id == id) else { continue };
+        let (Some(each), count) = (record.price_gp, facts.quantity.unwrap_or(1)) else { continue };
+        rows.push((format!("{} × {count}", record.name), each * f64::from(count)));
+    }
+    for (label, credits) in rows {
+        let credits = credits.round() as i64;
+        if credits == 0 {
+            continue;
+        }
+        file.character_input.chosen.selected_choices.push(ChoiceWire { choice_set_id: sf_loadout::PRICED_ITEM_CHOICE.to_owned(), selection_id: format!("{credits}|{label}") });
+        file.report.lines.push(ReportLine {
+            key: String::new(),
+            from: format!("{label}: {credits} credits no record prices"),
+            outcome: Outcome::Added,
+            to: format!("selectedChoices {} {credits}", sf_loadout::PRICED_ITEM_CHOICE),
         });
     }
 }

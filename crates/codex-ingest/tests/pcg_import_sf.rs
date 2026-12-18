@@ -105,6 +105,26 @@ fn sf_mechanic_imports_with_its_gear() {
     assert!(file.equipment_sets.active_set().locations.iter().all(|entry| entry.location == Location::Equipped), "no Pathfinder body slot");
 }
 
+/// The mechanic's gear costs what its lines say (`COST` × `QUANTITY`, summed): an item no record
+/// prices (the configured Computer, the Credit and Cred Stick lines: a Create item each) costs its
+/// own price, and a stack's pieces past its one row (2 Adaptive Serums) cost theirs. The file's
+/// credits left stay the engine's credits remaining.
+#[test]
+fn sf_mechanic_spends_what_its_gear_lines_cost() {
+    let Some(text) = sample("sf_mechanic") else { return };
+    let file = convert(&text, "sf_mechanic.pcg", catalog()).expect("converts");
+    let lines = parse(&text);
+    let number = |line: &codex_ingest::pcg_import::parse::Line, key: &str| line.get(key).and_then(|v| v.trim().parse::<f64>().ok()).unwrap_or(0.0);
+    let cost: f64 = lines.iter().filter(|line| line.key() == "EQUIPNAME").map(|line| number(line, "COST") * number(line, "QUANTITY")).sum();
+    let package = catalog().for_game_mode("Starfinder").unwrap().starfinder_package().unwrap();
+    let (build, loadout) = starfinder_build(package, &character_input_of(&file));
+    let carried = codex::rules_core::pilot_compute::sf_loadout::compute(package, &build, &loadout).expect("the loadout computes");
+    assert_eq!(carried.credits_spent.total, cost.round() as i64, "{:?}", carried.credits_spent);
+    assert!(carried.credits_spent.terms.iter().any(|t| t.label.starts_with("Computer (") && t.value == 321_111), "{:?}", carried.credits_spent);
+    assert_eq!(carried.credits_remaining.total, 1000);
+    verdict(&file).expect("the Starfinder engine computes the mechanic");
+}
+
 /// A Starfinder selection line (`PRIMARY FIGHTING STYLE ~ Blitz`; `Opening Volley Choice` keyed
 /// `Choose Combat Feat`) is the pick the app's choices dialog makes -- the option record the line's key
 /// names, under the rule that offers it -- so the engine holds what the pick grants: Blitz's Rapid
