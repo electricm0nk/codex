@@ -1,5 +1,31 @@
 # CODEX-147 cycle receipt
 
+## Attempt 4 (2026-12-17, after the server reboot) -- status: complete
+
+Card ID: CODEX-147. Status: **complete**. YouTrack: CODEX-147 State **Done** (read back after the write); comments 10 (attempt-4 start and done notes added). Found cards: none. No code, data or test file changed in this attempt: the 5 rows attempt 3 left were closed by its subtasks CODEX-169 (Done) and CODEX-170 (Done); this attempt proves the whole criterion at the head and closes the card.
+
+### Criterion and denominator
+The card's description lists 16 rows (8 pf_Rogue, 5 pf_Paladin, 3 pf_Cleric). At origin/tranche-48 `76b7d4f7b2`:
+- `git show origin/tranche-48:tests/fixtures/pcg_characters/differences-sheet.tsv | grep -c -E 'brigand|cannyobserver|cripplingstrike|guilefulpolyglot|improvedevasion|naturalbornleader|trapspotter|celestialspirit|mercysickened|mercystaggered|richparents|bonusenergyresistance|channelpositive|auraofgood|sunsblessing'` -> **0** of 16 (second counter: the same pattern in python over `differences-sheet.tsv` and `differences-import.tsv` -> 0).
+- `LEFT48 R2` (attempt 3's command: `E=docs/stc/stc-48-paizo-books-first-ten/artifacts/epic_7; D0=$E/stc47-table.tsv; awk -F'\t' 'NR==FNR{k[$1"\t"$2]=1;next} FNR>1&&(($1"\t"$2) in k)' <(awk -v P=R2 -f $E/part.awk $D0) tests/fixtures/pcg_characters/differences-sheet.tsv tests/fixtures/pcg_characters/differences-import.tsv | awk 'END{print NR}'`) -> **0** (was 5 at `190ea30fcc`).
+- Closed by: E7.3 / CODEX-92 (10 rows), this card attempt 1 (sunsblessing), CODEX-169 (auraofgood, channelpositiveenergy), CODEX-170 (bonusenergyresistance2x, brigand, guilefulpolyglotaklogianthallitvarisian). 10 + 1 + 2 + 3 = 16.
+
+### Proof at the head (the tests that read the rows)
+A row deleted from the list passes only if the gate measures it equal: the gate fails on "a listed difference is no longer measured" and on any unlisted difference. The last parity run before this one was CODEX-170's at `a9f6eafcea`; `71a6eeea99` (code) and `5f1170c89a` (regenerated `data/sheet_rules`) came after it, so the three characters were run again at this head.
+- `scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- --include-ignored pcg_import_parity_desktop_pf_cleric pcg_import_parity_desktop_pf_paladin pcg_import_parity_desktop_pf_rogue pcg_import_parity_desktop_the_lists_hold_the_committed_number_and_name_known_builds`
+  guest test-01, SHA `76b7d4f7b2`, result file `20261218T001731Z-2731357` -> `test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1733 filtered out; finished in 56.71s`, exit 0.
+
+### Picker
+`python3 scripts/affected_tests.py --base origin/tranche-48` -> `0 changed files; 0 test files picked` / `run now: nothing (no test or stage names a changed file)`. The slow tier and the other parity characters are the PR check's (AGENTS.md rule 10).
+
+### Audits (section 6)
+This attempt's diff is this receipt and one `progress.md` line; the code audits of attempt 1 stand. Name guard: `git diff origin/tranche-48 | python3 scripts/name_term_guard.py --scan-stdin` -> `name-terms: stdin 36 lines, 0 hits`, exit 0.
+
+### Does not cover
+Only the three sample characters that hold these lines (pf_Cleric, pf_Paladin, pf_Rogue). A Special Ability pick of a pool no sample file holds is not proved; the other 32 of the 36 `pcg_import_parity_desktop` tests (36 by CODEX-170's run at `a9f6eafcea`) were not run at this head (PR check).
+
+---
+
 ## Attempt 3 (2026-12-16) -- status: partial
 
 Card ID: CODEX-147. Status: **partial**. YouTrack: CODEX-147 State **In Progress** (was Done), tag `todd-review`, new decision block at the top of the description; CODEX-169 and CODEX-170 linked as its subtasks. No code change in this attempt.
