@@ -959,3 +959,13 @@ fn pcg_import_fixtures_a_natural_weapon_is_no_gear_line() {
         assert_eq!((line.outcome, line.to.as_str()), (Outcome::Derived, "not held: a natural attack of the race or template"), "{name}");
     }
 }
+
+/// A feat that adds a power (`Expanded Knowledge|APPLIEDTO:Adapt Body`) saves the power as its pick,
+/// with no "no place to go" warning.
+#[test]
+fn pcg_import_fixtures_expanded_knowledge_saves_its_power() {
+    let file = converted(&repo_root().join("tests/fixtures/pcg_characters/psion/psion.pcg"));
+    let chosen = &file.character_input.chosen;
+    assert!(chosen.selected_choices.iter().any(|c| c.choice_set_id == "choice:expanded_knowledge_target" && c.selection_id == "power:Adapt Body"), "{:?}", chosen.selected_choices);
+    assert!(!file.report.warnings.iter().any(|w| w.contains("Expanded Knowledge")), "{:?}", file.report.warnings);
+}

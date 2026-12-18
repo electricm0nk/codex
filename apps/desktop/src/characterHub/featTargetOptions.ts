@@ -1,4 +1,5 @@
 import type { WeaponTargetDto } from '../boundary/listWeaponTargets';
+import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { ItemPickerEntry } from './ItemPickerModal';
 import { SKILLS } from './skillsModel';
 
@@ -46,6 +47,13 @@ export function spellSchoolTargetOptions(): ItemPickerEntry[] {
   return SPELL_SCHOOLS.map((school) => ({ key: school, name: school, detail: 'School of magic' }));
 }
 
+/** The powers of the spell catalog (book `UP`), the targets of a feat that adds a power (Expanded Knowledge). */
+export function powerTargetOptions(entries: SpellCatalogEntryDto[]): ItemPickerEntry[] {
+  return entries
+    .filter((entry) => entry.book === 'UP')
+    .map((entry) => ({ key: entry.key, name: entry.key, detail: entry.school ?? 'Power' }));
+}
+
 /**
  * A human-readable prompt naming both the feat and what it needs, so the
  * second picker step never reads as an unexplained second dialog.
@@ -58,6 +66,8 @@ export function featTargetPickerTitle(featName: string, targetKind: string): str
       return `${featName} — choose a skill`;
     case 'SpellSchool':
       return `${featName} — choose a school`;
+    case 'Power':
+      return `${featName} — choose a power`;
     default:
       return `${featName} — choose a target`;
   }

@@ -123,6 +123,7 @@ import { listWeaponTargets } from '../boundary/listWeaponTargets';
 import type { AdmittedRecordDto, ChosenFeatTargetsDto } from '../boundary/loadSavedCharacterDetail';
 import {
   featTargetPickerTitle,
+  powerTargetOptions,
   skillTargetOptions,
   spellSchoolTargetOptions,
   weaponTargetOptions,
@@ -4149,6 +4150,9 @@ export function CharacterSheet(props: {
       }
       if (kind === 'SpellSchool') {
         return Promise.resolve(spellSchoolTargetOptions());
+      }
+      if (kind === 'Power') {
+        return listSpells({ nameContains: null, school: null }).then((response) => powerTargetOptions(response.entries));
       }
       return Promise.resolve([]);
     },

@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1443 units.
+1444 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -1461,3 +1461,4 @@ earlier path, `-` if it kept its name.
 | apps/desktop/src-tauri/src/added_book_records_reach_the_player.rs | rust-src | Checks that a record of each kind of an added book reaches the catalog the player reads and that its worn armour reaches the Armor Class | KEEP | An added book's item, feat, spell, class and class feature are served with their own words (the class with its levels), and our own .pcg files (Field Plate, HEV Suit worn) import with no Create item and the AC armour part is the armour's bonus | default | - | - |
 | apps/desktop/src/characterHub/hubNavigation.test.ts | frontend | Checks Cancel on the Load screen goes back to the open character sheet when Load was opened from it, to the main screen when it was opened from there or the open character was deleted, and that Open keeps the sheet return target. | KEEP | KEEP: asserts loadCancelTarget over the four cases and that all three sheet kinds mark Load as entered from a sheet without resetting the return target | default | - | - |
 | apps/desktop/src/characterHub/statLine.test.ts | frontend | Checks the sheet stat block collapses to one line (HP, Initiative, AC, Encumbrance) that shows the same values as the open block from one source, no condition, a triangle button with aria-expanded that remembers its state, the name box size, and no triangle on Create. | KEEP | Only test of STAT_LINE/statLineEntries/StatLine/StatBlockToggle and the sheet wiring of one StatSources to both the open block and the line | default | - | - |
+| apps/desktop/src/characterHub/featTargetOptions.test.ts | frontend | A feat whose pick is a power (Expanded Knowledge) is offered the catalog's powers only, each with its discipline, under a picker title that names a power. | KEEP | Only test of powerTargetOptions and the Power case of featTargetPickerTitle. | default | - | - |
