@@ -179,7 +179,8 @@ fn stacks_samples_emit_one_copy_per_line() {
         let lines = parse(&text);
         let quantities: Vec<u64> = lines
             .iter()
-            .filter(|line| line.key() == "EQUIPNAME")
+            // A natural weapon (`Bite (Natural/Primary)`) is the race's attack, not a held item.
+            .filter(|line| line.key() == "EQUIPNAME" && !line.value().contains("(Natural/"))
             .map(|line| line.get("QUANTITY").and_then(|q| q.trim().parse::<f64>().ok()).map_or(1, |q| q.round() as u64))
             .collect();
         let held_lines = quantities.iter().filter(|q| **q > 0).count();
