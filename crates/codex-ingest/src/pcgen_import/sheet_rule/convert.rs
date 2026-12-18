@@ -143,6 +143,9 @@ struct Acc {
     firearm_capacity: Option<u32>,
     /// A firearm's `FUMBLERANGE:` value (`FUMBLERANGE:1-2` -> `1-2`): its misfire where no `SPROP` states one.
     firearm_fumble_range: Option<String>,
+    /// The suffixes of the natural-attack lines PCGen types `NaturalSecondary`; each such rule
+    /// carries that tag, so the sheet knows a secondary natural attack (Multiattack reads it).
+    natural_secondary: Vec<String>,
 }
 
 /// A die literal with an optional flat modifier: `"1d8"` -> `("1d8", None)`, `"1d8+2"` ->
@@ -1575,6 +1578,7 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         firearm_misfire: None,
         firearm_capacity: None,
         firearm_fumble_range: None,
+        natural_secondary: Vec::new(),
     };
     // The choice id is the record's own id when it carries a CHOOSE (pre-scan so %CHOICE
     // markers before the CHOOSE token still bind).
@@ -1949,7 +1953,11 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
             bonus_type: line.bonus_type,
             print: acc.print,
             pool: pool.clone(),
-            tags: acc.tags.clone(),
+            tags: if line.suffix.as_ref().is_some_and(|suffix| acc.natural_secondary.contains(suffix)) {
+                acc.tags.iter().cloned().chain(["NaturalSecondary".to_owned()]).collect()
+            } else {
+                acc.tags.clone()
+            },
             subject: acc.subject,
             repeatable: acc.repeatable,
             granted_by: if i == 0 { acc.granted_by.clone() } else { Vec::new() },
@@ -2723,6 +2731,10 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                     continue;
                 }
                 let count: u32 = parts[2].trim_start_matches('*').parse().unwrap_or(1);
+                // Each entry from here pushes exactly one line, numbered `natural<lines.len()>`.
+                if parts[1].split('.').any(|tag| tag.trim().eq_ignore_ascii_case("NaturalSecondary")) {
+                    acc.natural_secondary.push(format!("natural{}", acc.lines.len()));
+                }
                 let (dice, modifier) = match dice_literal(parts[3]) {
                     Some(d) => d,
                     None if parts[3].trim().parse::<i32>().is_ok_and(|n| n > 0) => {
@@ -4240,6 +4252,29 @@ mod token_lowering_tests {
         // A feat granted whole declares no target.
         let c = convert(&empty_tree(), &index, "book:ability:aspect", vec![row(&[("ABILITY", "FEAT|AUTOMATIC|Weapon Focus")], ClosureRowKind::Base, None)]);
         assert!(!c.rules[0].grants.iter().any(|e| matches!(e, Effect::FactDeclare { name, .. } if name == GRANTED_RULE_OPTION_FACT)), "{:?}", c.rules[0].grants);
+    }
+
+    /// A natural attack PCGen types `NaturalSecondary` (Dragon Attacks (Colossal)'s Wing,
+    /// `ce_templates.lst:1009`) carries that tag on its rule; a primary one (the Bite) does not.
+    #[test]
+    fn a_secondary_natural_attack_carries_the_natural_secondary_tag() {
+        let index = index_of(vec![of_kind(record("book:template:attacks", "Attacks", "", ""), "template")]);
+        let c = convert(
+            &empty_tree(),
+            &index,
+            "book:template:attacks",
+            vec![row(
+                &[
+                    ("NATURALATTACKS", "Bite,Weapon.Natural.NaturalPrimary.Weapon Group Natural.Melee,*1,4d8"),
+                    ("NATURALATTACKS", "Wing,Weapon.Natural.NaturalSecondary.Weapon Group Natural.Melee,*2,2d8"),
+                ],
+                ClosureRowKind::Base,
+                None,
+            )],
+        );
+        let secondary = |label: &str| c.rules.iter().find(|r| r.label == label).map(|r| r.tags.iter().any(|t| t == "NaturalSecondary"));
+        assert_eq!(secondary("Bite"), Some(false), "{:?}", c.rules);
+        assert_eq!(secondary("2 Wing"), Some(true), "{:?}", c.rules);
     }
 
     fn tree_with(files: Vec<(&str, Vec<&str>)>) -> PinnedTree {

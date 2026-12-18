@@ -1105,6 +1105,8 @@ pub struct ClassFeatureAttack {
     pub attack_ability: &'static str,
     /// A secondary natural attack's `-5`; `0` otherwise.
     pub attack_penalty: i16,
+    /// Further named terms of the attack roll (a template's `Wing attack` `-5`, Multiattack's `+3`).
+    pub attack_terms: Vec<(String, i16)>,
     /// What the damage roll adds, each named (the Strength a natural attack adds is one of them).
     pub damage: Vec<DamageRollFeatEffect>,
 }
@@ -1128,6 +1130,8 @@ const PREHENSILE_HAIR_PICK: &str = "ultimate_magic:class_feature:witch_hex_prehe
 /// * **Hair** (the Prehensile Hair hex): a secondary natural attack, `1d3` (`1d2` Small), Intelligence
 ///   to hit in place of Strength (`TOHIT|WitchHexStat-STR`), half Intelligence to damage and no
 ///   Strength (`DAMAGE|-STR`, `HairDamageBonus = WitchHexStat/2`).
+/// * A creature's natural attacks from its held templates
+///   ([`crate::rules_core::pilot_compute::held_natural_attacks`]).
 pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> Vec<ClassFeatureAttack> {
     use crate::rules_core::pilot_compute::{ability_modifier, apply_human_ability_bonus};
     use crate::rules_core::size::SizeCategory;
@@ -1159,6 +1163,7 @@ pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> V
             critical_multiplier: 2,
             attack_ability: "Dexterity",
             attack_penalty: 0,
+            attack_terms: Vec::new(),
             damage: vec![
                 entry(RuleSetId::Oa, "KB Selector", format!("Kinetic Blast: +1 per die ({:+})", tier), i16::from(tier)),
                 entry(book, source, format!("{source}: {ability} {value:+}"), value),
@@ -1174,6 +1179,7 @@ pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> V
             critical_multiplier: 2,
             attack_ability: "Strength",
             attack_penalty: 0,
+            attack_terms: Vec::new(),
             damage: vec![strength(), entry(RuleSetId::Crb, "Dragon Bite", format!("Dragon Bite: half Strength {half:+}"), half)],
         });
     }
@@ -1190,6 +1196,7 @@ pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> V
             critical_multiplier: if shifter >= 17 { 3 } else { 2 },
             attack_ability: "Strength",
             attack_penalty: 0,
+            attack_terms: Vec::new(),
             damage: vec![strength()],
         });
     }
@@ -1202,9 +1209,11 @@ pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> V
             critical_multiplier: 2,
             attack_ability: "Intelligence",
             attack_penalty: -5,
+            attack_terms: Vec::new(),
             damage: vec![entry(RuleSetId::Um, "Prehensile Hair", format!("Prehensile Hair: half Intelligence {half:+}"), half)],
         });
     }
+    attacks.extend(crate::rules_core::pilot_compute::held_natural_attacks(character, str_modifier));
     attacks
 }
 

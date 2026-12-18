@@ -1176,9 +1176,13 @@ pub fn granted_attack_combat_rows(
             "Intelligence" => mods.intelligence,
             _ => mods.strength,
         };
-        let value = base.base_attack_bonus + ability + attack.attack_penalty + size;
+        let terms: i16 = attack.attack_terms.iter().map(|(_, value)| value).sum();
+        let value = base.base_attack_bonus + ability + attack.attack_penalty + terms + size;
         let count = if attack.attacks > 1 { format!(" ({} attacks)", attack.attacks) } else { String::new() };
-        let secondary = if attack.attack_penalty == 0 { String::new() } else { format!(" + secondary natural attack ({:+})", attack.attack_penalty) };
+        let mut secondary = if attack.attack_penalty == 0 { String::new() } else { format!(" + secondary natural attack ({:+})", attack.attack_penalty) };
+        for (name, term) in &attack.attack_terms {
+            secondary.push_str(&format!(" + {name} ({term:+})"));
+        }
         // A blast is no natural attack; the claws, the bite and the hair are, as a Natural weapon line reads.
         if attack.name != "Kinetic Blast" {
             rows.push(ComputationExplanation {
