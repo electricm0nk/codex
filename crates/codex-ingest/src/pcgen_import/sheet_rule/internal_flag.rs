@@ -59,6 +59,19 @@ pub struct InternalFlagDecl {
 }
 
 impl InternalFlagDecl {
+    /// Whether the converted rule is held without a line of its own: an `Internal` row is
+    /// (`ABILITYCATEGORY:Internal VISIBLE:NO`); a special ability a creature's racial traits grant
+    /// prints as its row's `VISIBLE` says (PCGen lists the gold dragon's `Bite`, `Claw` ... `Spells`).
+    pub fn holds_silently(&self) -> bool {
+        self.category.eq_ignore_ascii_case(INTERNAL)
+    }
+
+    /// A racial-grant row with its own `KEY:` (`Bite <tab> KEY:Dragon ~ Bite`): PCGen names it by
+    /// that key alone, never by its bare name.
+    pub fn named_by_key_only(&self) -> bool {
+        self.racial && self.key != self.name.to_ascii_uppercase()
+    }
+
     /// The record the row converts as (`convert_record`'s input).
     pub fn record(&self) -> RecordRef {
         RecordRef {
@@ -209,11 +222,18 @@ pub fn scan(tree: &PinnedTree, owned: &dyn Fn(RowRef) -> bool, answered: &dyn Fn
                 continue;
             }
             let cite = tree.cite(row);
-            if internal_names.range(format!("{upper} (")..).next().is_some_and(|n| n.starts_with(&format!("{upper} ("))) {
+            // A row named by its key is never reached as `X` with option `Y` (`Crush (Huge)` beside
+            // `Crush <tab> KEY:Dragon ~ Crush`).
+            if !named_by_key_only && internal_names.range(format!("{upper} (")..).next().is_some_and(|n| n.starts_with(&format!("{upper} ("))) {
                 defects.entry("internal-flag-extended-by-another-row".into()).or_default().push(format!("{name} ({cite})"));
                 continue;
             }
-            let id = format!("{}:{INTERNAL_FLAG_KIND}:{}", file.book, slug(&name));
+            let mut id = format!("{}:{INTERNAL_FLAG_KIND}:{}", file.book, slug(&name));
+            // A keyed row whose name's id is taken takes its key's (`Dragon ~ Breath Weapon` beside the
+            // bare `Breath Weapon` of `ce_abilities.lst:62`).
+            if named_by_key_only && seen.contains_key(&id) {
+                id = format!("{}:{INTERNAL_FLAG_KIND}:{}", file.book, slug(&ident.key));
+            }
             if let Some(first) = seen.get(&id) {
                 defects.entry("internal-flag-id-collision".into()).or_default().push(format!("{id}: {cite} (first {first})"));
                 continue;
@@ -310,5 +330,40 @@ mod tests {
         // Reached through the racial grants, it converts in its own file's book even though a race row
         // names an `Internal|Bite` of the same name (`mod.rs` keeps a flag only of a converted book or racial).
         assert!(flags[1].racial, "the keyed special ability is a racial-grant row");
+    }
+
+    /// A keyed racial-grant row is named by its key, so neither a same-named `Internal` row `X (Y)`
+    /// nor an earlier flag of the same name stops it (`ce_abilities_race.lst:1243-1245`: `Crush`,
+    /// `Tail Sweep` and `Breath Weapon`, keyed `Dragon ~ <name>`, beside the size rows `Crush (Huge)`
+    /// ... and the bare `Breath Weapon` of `ce_abilities.lst:62`): it converts, under its key's id
+    /// when its name's id is taken. A special ability prints its line; an `Internal` row does not.
+    #[test]
+    fn a_keyed_racial_row_converts_beside_a_size_row_and_a_flag_of_its_name() {
+        let tree = tree_from_lines(vec![
+            ("x/b1_races.lst", vec!["Dragon (Gold)\tABILITY:Internal|AUTOMATIC|True Dragon Defaults"]),
+            ("x/cr_classes.lst", vec!["CLASS:Monk\tABILITY:Internal|AUTOMATIC|Breath Weapon"]),
+            ("x/ce_abilities.lst", vec!["Breath Weapon\tCATEGORY:Internal"]),
+            (
+                "x/ce_abilities_race.lst",
+                vec![
+                    "True Dragon Defaults\tCATEGORY:Internal\tABILITY:Special Ability|AUTOMATIC|Dragon ~ Crush|Dragon ~ Breath Weapon",
+                    "Crush (Huge)\tCATEGORY:Internal\tTYPE:NaturalAttack",
+                    "Crush\tKEY:Dragon ~ Crush\tCATEGORY:Special Ability\tDEFINE:CrushDC|0",
+                    "Breath Weapon\tKEY:Dragon ~ Breath Weapon\tCATEGORY:Special Ability\tDEFINE:BreathWeaponLine|0",
+                ],
+            ),
+        ]);
+        let (flags, defects) = scan(&tree, &|_| false, &|_, _| false);
+        let ids: Vec<(&str, bool)> = flags.iter().map(|d| (d.id.as_str(), d.holds_silently())).collect();
+        assert_eq!(
+            ids,
+            [
+                ("test:internal_flag:breath_weapon", true),
+                ("test:internal_flag:true_dragon_defaults", true),
+                ("test:internal_flag:crush", false),
+                ("test:internal_flag:dragon_breath_weapon", false),
+            ],
+            "{defects:?}"
+        );
     }
 }

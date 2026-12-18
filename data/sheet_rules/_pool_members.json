@@ -1214,6 +1214,13 @@
     ],
     "rules": []
   },
+  "imp_consular_choice": {
+    "member_pool": "internal",
+    "any_tags": [
+      "Imp Consular Choice"
+    ],
+    "rules": []
+  },
   "insightful_deed": {
     "member_pool": "special_ability",
     "any_tags": [

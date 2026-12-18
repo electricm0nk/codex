@@ -1008,8 +1008,9 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     for d in &flags {
         let category = d.category.to_ascii_uppercase();
         for pair in [(category.clone(), d.key.clone()), (category, d.name.to_ascii_uppercase())] {
-            // The bare name of a keyed row a unit already answers stays that unit's (`internal_flag.rs`).
-            if pair.1 != d.key && index.by_cat_name.contains_key(&pair) {
+            // A keyed racial row answers to its key alone (`internal_flag.rs`): its bare name stays another
+            // row's (`Special Ability|Crush` is `ce_abilities_race.lst:2344`, not the dragon's crush).
+            if pair.1 != d.key && (d.named_by_key_only() || index.by_cat_name.contains_key(&pair)) {
                 continue;
             }
             match index.by_cat_key.get(&pair) {
@@ -1628,8 +1629,10 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
             automatic_grants.entry(target).or_default().push(grant);
         }
         option_rows.extend(d.closure.own_rows.iter().copied());
-        // `ABILITYCATEGORY:Internal VISIBLE:NO`: a flag is held silently, never printed.
-        files.insert(rel, c.rules.into_iter().map(|rule| SheetRule { print: false, ..rule }).collect());
+        // `ABILITYCATEGORY:Internal VISIBLE:NO`: a flag is held silently, never printed; a racial
+        // special ability prints as its row says (`InternalFlagDecl::holds_silently`).
+        let silent = d.holds_silently();
+        files.insert(rel, c.rules.into_iter().map(|rule| SheetRule { print: rule.print && !silent, ..rule }).collect());
     }
     // D3: every class-selection record gets the class principal it stands for.
     for r in &index.records {
