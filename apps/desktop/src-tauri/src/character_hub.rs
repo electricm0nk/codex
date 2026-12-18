@@ -938,8 +938,8 @@ pub(crate) fn sheet_lines_for(
             let race_traits: Vec<String> =
                 resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
             let computed = base.clone().with_sheet_rules(input, package, &race_traits);
-            let bonuses = feat_skill_bonuses(package, &computed.sheet_lines);
             let unprinted = computed.held_unprinted_lines(input, package, &race_traits);
+            let bonuses = feat_skill_bonuses(package, &computed.sheet_lines, &unprinted);
             let notes = conditional_notes(package, &computed.sheet_lines, &unprinted);
             (map_sheet_lines_dto(&computed.sheet_lines), None, bonuses, notes)
         }
@@ -3848,6 +3848,7 @@ fn push_skill_total_rows(
         });
         let trait_row = format!("skill.trait_modifier.{skill}");
         let trait_modifier = sheet.explanations.iter().find(|row| row.id == trait_row).map_or(0, |row| row.value);
+        let swim_speed = if skill == "swim" { swim_speed_racial_bonus(sheet) } else { 0 };
         let mut detail = match engine_total {
             Some(total) => format!("{total:+} the engine's total (skill.selected_modifier.{skill})"),
             None => {
@@ -3873,10 +3874,13 @@ fn push_skill_total_rows(
         if trait_modifier != 0 {
             detail.push_str(&format!("; {trait_row} {trait_modifier:+}"));
         }
+        if swim_speed != 0 {
+            detail.push_str(&format!("; swim speed {swim_speed:+} racial"));
+        }
         if let Some((_, item)) = item_ranks {
             detail.push_str(&format!("; {item} grants {hit_dice} ranks (the Hit Dice) in place of {bought} bought"));
         }
-        let value = engine_total.unwrap_or_else(|| skill_total(terms)) + trait_modifier + size + focus;
+        let value = engine_total.unwrap_or_else(|| skill_total(terms)) + trait_modifier + size + focus + swim_speed;
         rows.push(ExplanationDto { id: format!("skill.total.{skill}"), value, detail });
         // The total's parts, each a row; misc is the rest, PCGen's own definition.
         let misc = value - ranks - ability_modifier;
@@ -3908,6 +3912,20 @@ fn push_skill_total_rows(
     }
     rows.extend(untrained_knowledge_rows(&rows, &sheet.explanations));
     sheet.explanations.extend(rows);
+}
+
+/// CRB Swim: "A creature with a swim speed ... gains a +8 racial bonus on Swim checks." What the
+/// sheet adds for it when the character has a `speed.swim` row: the +8 less a racial Swim bonus its
+/// racial traits already add (two racial bonuses do not stack; the higher counts). 0 without a swim speed.
+fn swim_speed_racial_bonus(sheet: &LoadSavedCharacterResponse) -> i16 {
+    const SWIM_SPEED_RACIAL_BONUS: i32 = 8;
+    if !sheet.explanations.iter().any(|row| row.id == "speed.swim" && row.value > 0) {
+        return 0;
+    }
+    let held = sheet.feat_skill_bonuses.racial_and_class.as_ref().map_or(0, |folded| {
+        folded.contributions.iter().filter(|c| c.skill == "swim" && !c.group && c.bonus_type.as_deref() == Some("Racial")).map(|c| c.value).max().unwrap_or(0)
+    });
+    i16::try_from((SWIM_SPEED_RACIAL_BONUS - held.max(0)).max(0)).unwrap_or(0)
 }
 
 /// The untrained Knowledge line (`skill.*.knowledge`) of a character whose Bardic Knowledge lets every

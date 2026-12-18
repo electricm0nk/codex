@@ -1588,3 +1588,19 @@ fn pcg_import_parity_desktop_a_wizard_knows_the_cantrips_of_the_books_the_file_l
     assert!(!wizard_cantrips_in_books(&wizard, &books).iter().any(|key| fold(key) == "hauntedfeyaspect"));
     assert!(wizard_known_cantrips(&BTreeSet::from(["class:fighter".to_owned()]), &books).is_empty());
 }
+
+/// A creature's Fly total takes its size's Fly modifier (CRB Fly: Colossal -8), and a swim speed gives
+/// a +8 racial bonus on Swim (CRB Swim): the gold dragon great wyrm's totals are PCGen's (Fly 19, Swim 24).
+#[test]
+fn pcg_import_parity_desktop_a_creatures_fly_takes_its_size_and_a_swim_speed_adds_8_to_swim() {
+    let pcg = oracle_dir().join("code/testsuite/PCGfiles/pf_goldielocks.pcg");
+    if !pcg.is_file() {
+        println!("SKIPPED: the oracle's pf_goldielocks.pcg is absent at {}", pcg.display());
+        return;
+    }
+    let sheet = sheet_of(&pcg, "pf_goldielocks_fly_swim").expect("the great wyrm imports");
+    let row = |id: &str| sheet.explanations.iter().find(|row| row.id == id).map(|row| (row.value, row.detail.clone()));
+    let total = |skill: &str| row(&format!("skill.total.{skill}")).map(|(value, _)| value);
+    assert_eq!((total("fly"), total("swim")), (Some(19), Some(24)), "fly {:?}; swim {:?}", row("skill.total.fly"), row("skill.total.swim"));
+    assert!(row("skill.total.swim").is_some_and(|(_, detail)| detail.contains("swim speed +8 racial")), "{:?}", row("skill.total.swim"));
+}

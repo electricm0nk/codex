@@ -4686,7 +4686,7 @@ mod evaluate_tests {
         input.chosen.selected_feats.push("feat:aquatic_combatant".into());
         input.chosen.skill_allocations.push(crate::rules_core::character_input::SkillAllocation { skill_id: "skill:swim".into(), ranks: 1 });
         let lines = compute_pilot_base_chassis(&input).with_sheet_rules(&input, package, &[]).sheet_lines;
-        let bonuses = crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::feat_skill_bonuses(package, &lines);
+        let bonuses = crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::feat_skill_bonuses(package, &lines, &[]);
         assert_eq!(bonuses.skills.get("swim"), Some(&2), "{bonuses:#?}");
     }
 

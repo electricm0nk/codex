@@ -284,6 +284,23 @@ mod tests {
         assert!(creature_speed_rows(&human).is_empty());
     }
 
+    /// The great wyrm's held Flight Maneuverability grants Maneuverability (Clumsy) (its Dragon Fly
+    /// Speed's Maneuverability 3, less 1 at Large and 1 at Gargantuan or larger), a racial trait that
+    /// prints no line; its -8 on Fly is in the racial-trait fold all the same, as PCGen's Fly misc
+    /// holds it (`ce_abilities_race.lst:1258`, `:1376`). Without the unprinted lines it is not.
+    #[test]
+    fn a_grown_creatures_clumsy_flight_is_its_fly_racial_trait_term() {
+        use crate::rules_core::pilot_compute::compute_pilot_base_chassis;
+        use crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::feat_skill_bonuses;
+        let input = gold_dragon_great_wyrm();
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the package loads");
+        let computed = compute_pilot_base_chassis(&input).with_sheet_rules(&input, package, &[]);
+        let unprinted = computed.held_unprinted_lines(&input, package, &[]);
+        let fly = |unprinted: &[crate::rules_core::sheet_rule::SheetLine]| feat_skill_bonuses(package, &computed.sheet_lines, unprinted).racial_and_class.expect("the racial fold").skills.get("fly").copied();
+        assert_eq!(fly(&unprinted), Some(-8), "{unprinted:#?}");
+        assert_eq!(fly(&[]), None, "the printed lines alone hold no Fly term");
+    }
+
     /// The corpus path (the sheet's combat numbers; the headless baseline refuses a creature's racial
     /// class) reads the grown size: the Armor Class size part, the melee attack, CMB and CMD are
     /// PCGen's export's for the Colossal great wyrm (CMB and CMD take the special size modifier, and

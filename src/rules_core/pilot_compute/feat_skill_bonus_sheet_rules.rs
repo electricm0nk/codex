@@ -110,10 +110,13 @@ fn fold(contributions: &[&FeatSkillContribution]) -> i32 {
 }
 
 /// The feat skill-bonus fold over a character's rendered `lines`, and beside it
-/// ([`FeatSkillBonuses::racial_and_class`]) the same fold over its racial traits and class features.
-pub fn feat_skill_bonuses(package: &SheetRulePackage, lines: &[SheetLine]) -> FeatSkillBonuses {
-    let mut out = skill_bonuses_of(package, lines, |line| line.kind == "feat");
-    out.racial_and_class = Some(Box::new(skill_bonuses_of(package, lines, |line| {
+/// ([`FeatSkillBonuses::racial_and_class`]) the same fold over its racial traits and class features,
+/// printed or not: `unprinted` are the held rules that print no line
+/// (`PilotBaseChassisComputation::held_unprinted_lines`), such as a flier's Maneuverability (Clumsy),
+/// whose -8 on Fly counts all the same.
+pub fn feat_skill_bonuses(package: &SheetRulePackage, lines: &[SheetLine], unprinted: &[SheetLine]) -> FeatSkillBonuses {
+    let mut out = skill_bonuses_of(package, lines.iter(), |line| line.kind == "feat");
+    out.racial_and_class = Some(Box::new(skill_bonuses_of(package, lines.iter().chain(unprinted), |line| {
         matches!(line.kind.as_str(), "race_trait" | "class_feature") || is_item_granted_ability(package, line)
     })));
     out
@@ -252,9 +255,9 @@ pub fn worn_item_attack_terms(input: &crate::rules_core::character_input::Charac
 }
 
 /// The skill-bonus fold over the `lines` the filter keeps.
-fn skill_bonuses_of(package: &SheetRulePackage, lines: &[SheetLine], keep: impl Fn(&SheetLine) -> bool) -> FeatSkillBonuses {
+fn skill_bonuses_of<'a>(package: &SheetRulePackage, lines: impl Iterator<Item = &'a SheetLine>, keep: impl Fn(&SheetLine) -> bool) -> FeatSkillBonuses {
     let mut out = FeatSkillBonuses::default();
-    for line in lines.iter().filter(|l| keep(l)) {
+    for line in lines.filter(|l| keep(l)) {
         let Some(rule) = package.rule(&line.id) else { continue };
         let Some((skill, group)) = skill_target(rule.target.as_ref()) else { continue };
         if let Some(condition) = &line.condition {
@@ -330,7 +333,7 @@ mod tests {
 
     fn fold_for(input: &CharacterInput) -> FeatSkillBonuses {
         let computed = crate::rules_core::pilot_compute::compute_pilot_base_chassis(input).with_sheet_rules(input, package(), &[]);
-        feat_skill_bonuses(package(), &computed.sheet_lines)
+        feat_skill_bonuses(package(), &computed.sheet_lines, &[])
     }
 
     /// CRB p.117, Alertness: "You get a +2 bonus on Perception and Sense Motive skill checks. If

@@ -2,7 +2,3 @@ build	field	pcgen	codex
 pf_goldielocks	load.heavy	199680	133120
 pf_goldielocks	load.light	66560	44368
 pf_goldielocks	load.medium	133120	88736
-pf_goldielocks	skill.fly	19	27
-pf_goldielocks	skill.fly.misc	-9	-1
-pf_goldielocks	skill.swim	24	16
-pf_goldielocks	skill.swim.misc	8	0
