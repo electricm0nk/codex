@@ -913,7 +913,9 @@ fn a_key_declared_twice_or_patched_by_a_mod_row_resolves_to_the_held_record() {
         let id = format!("heroes_of_golarion:class_feature:witch_hex_{hex}");
         let c = convert_unit(&id);
         assert!(c.defects.get("unresolved-references").is_none_or(|l| l.is_empty()), "{id}: {:?}", c.defects);
-        assert!(c.grants_out.iter().any(|(t, _)| *t == id), "{id}: the grant lands on the record itself: {:?}", c.grants_out);
+        let option = format!("heroes_of_golarion:pool_option:ability_focus_witch_hex_{hex}");
+        assert!(c.grants_out.iter().any(|(t, _)| *t == option), "{id}: the grant lands on the folded row's option {option}: {:?}", c.grants_out);
+        assert!(!c.grants_out.iter().any(|(t, _)| *t == id), "{id}: no edge to itself: {:?}", c.grants_out);
     }
     let c = convert_unit("blood_of_the_beast:race_trait:eidolon_subtype_ancestor");
     assert!(c.defects.get("unresolved-references").is_none_or(|l| l.is_empty()), "{:?}", c.defects);
@@ -1055,6 +1057,48 @@ fn a_wizard_school_subclass_converts_through_the_same_rule() {
         evoker.grants_out
     );
     assert!(out.superseded.iter().any(|l| l.contains("inner_sea_magic:subclass:wizard_envy")), "{:?}", out.superseded);
+}
+
+/// A minor witch hex declares its key twice in one file: `CATEGORY:Special Ability` (the hex,
+/// `heog_abilities_class.lst:449`, `KEY:Witch Hex ~ Combat Hypnosis`) and `CATEGORY:Ability Focus`
+/// (`:463`, the object the Ability Focus feat chooses, `CHOOSE:ABILITY|Ability Focus|PC,TYPE=Ability
+/// Focus`, `ce_feats.lst:9`). The inventory folds the second row into the hex's record, so that row
+/// is written as an option rule of pool `ability_focus`, granted by the hex (its own
+/// `ABILITY:Ability Focus|AUTOMATIC|<key>`): the feat's choice offers it, as it offers a major
+/// hex's `Ability Focus` row (a record of its own, `apg_abilities_class.lst:931`).
+#[test]
+fn a_folded_ability_focus_row_of_a_minor_hex_is_offered_by_the_ability_focus_feat() {
+    let files = package_files();
+    let rules: Vec<SheetRule> = files
+        .iter()
+        .filter(|(rel, _)| rel.ends_with(".json") && !rel.starts_with('_') && rel.matches('/').count() == 2)
+        .flat_map(|(rel, bytes)| serde_json::from_slice::<Vec<SheetRule>>(bytes).unwrap_or_else(|e| panic!("{rel}: {e}")))
+        .collect();
+    let by_id: BTreeMap<&str, &SheetRule> = rules.iter().map(|r| (r.id.as_str(), r)).collect();
+    let feat = by_id["bestiary:feat:ability_focus"];
+    let offer = feat.offers.as_ref().expect("the feat offers a choice");
+    // Offered options granted by a minor hex (a `special_ability` witch hex record).
+    let mut by_minor_hex: BTreeSet<&str> = BTreeSet::new();
+    for r in rules.iter().filter(|r| offer_selects(offer, r)) {
+        for g in &r.granted_by {
+            if let Granter::Rule(by) = &g.by
+                && by.contains(":class_feature:witch_hex_")
+                && by_id.get(by.as_str()).is_some_and(|h| h.pool == "special_ability")
+            {
+                assert!(r.id.contains(":pool_option:ability_focus_witch_hex_"), "{}: {by}", r.id);
+                by_minor_hex.insert(by.as_str());
+            }
+        }
+    }
+    // 34 = the `Ability Focus|Witch Hex ~ ...` lines found CODEX-176 took out of the register
+    // (`git diff 35bca374a6~1 35bca374a6 -- data/sheet_rules/_defects/unresolved-references.json |
+    // awk '/^-  "/ && /Ability Focus\|Witch Hex/{n++} END{print n}'`).
+    assert_eq!(by_minor_hex.len(), 34, "{by_minor_hex:?}");
+    for hex in ["combat_hypnosis", "dark_apothecary", "minor_prophecy", "swine"] {
+        let id = format!("heroes_of_golarion:class_feature:witch_hex_{hex}");
+        assert!(by_minor_hex.contains(id.as_str()), "{id}");
+        assert!(!by_id[id.as_str()].granted_by.iter().any(|g| g.by == Granter::Rule(id.clone())), "{id}: an edge to itself");
+    }
 }
 
 /// SD-36 Epic F3c4b: an ability-category pick row converts as an option of the choice that picks
