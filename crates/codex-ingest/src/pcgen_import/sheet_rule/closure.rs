@@ -1639,15 +1639,15 @@ pub(crate) mod tests {
     /// line of its own or on an include line; a negated clause requires nothing.
     #[test]
     fn a_pcc_names_the_campaigns_it_requires() {
-        let pcc = "CAMPAIGN:Blood of the Beast\nPRECAMPAIGN:1,INCLUDES=Core Rulebook\n\
-                   ABILITY:support/botb_feats_bog.lst|PRECAMPAIGN:1,INCLUDES=Bastards of Golarion\n\
-                   ABILITY:support/x.lst|PRECAMPAIGN:2,INCLUDES=Cohorts and Companions,INCLUDES=Mythic Adventures\n\
+        let pcc = "CAMPAIGN:Book A\nPRECAMPAIGN:1,INCLUDES=Core Book\n\
+                   ABILITY:support/botb_feats_bog.lst|PRECAMPAIGN:1,INCLUDES=Book B\n\
+                   ABILITY:support/x.lst|PRECAMPAIGN:2,INCLUDES=Book C,INCLUDES=Book D\n\
                    ABILITY:support/y.lst|!PRECAMPAIGN:1,INCLUDES=Not Read";
         assert_eq!(
             required_campaigns(pcc),
-            ["Core Rulebook", "Bastards of Golarion", "Cohorts and Companions", "Mythic Adventures"].map(String::from).to_vec()
+            ["Core Book", "Book B", "Book C", "Book D"].map(String::from).to_vec()
         );
-        assert_eq!(campaign_name("SOURCELONG:x\nCAMPAIGN:Bastards of Golarion\tRANK:5\n"), Some("Bastards of Golarion".to_string()));
+        assert_eq!(campaign_name("SOURCELONG:x\nCAMPAIGN:Book B\tRANK:5\n"), Some("Book B".to_string()));
     }
 
     /// A record whose name is product identity ships a codex-named key; another
