@@ -4088,6 +4088,25 @@ mod evaluate_tests {
         assert_eq!(held_of("asmodeus", "LE", "Channel Negative Energy"), [false, true], "the other member is named by its own words");
     }
 
+    /// A witch who holds the minor hex Evil Eye holds its `Ability Focus` option (the hex grants
+    /// it), so the Ability Focus feat's own prerequisite (hold an `Ability Focus` ability) and its
+    /// choice both take the hex; a witch without the hex does not hold the option.
+    #[test]
+    fn a_witch_holding_a_minor_hex_may_take_ability_focus_on_it() {
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("real data/sheet_rules loads");
+        let hex = "advanced_players_guide:class_feature:witch_hex_evil_eye";
+        let option = "advanced_players_guide:pool_option:ability_focus_witch_hex_evil_eye";
+        let feat = package.rule("bestiary:feat:ability_focus").expect("the feat is in the package");
+        let facts = CharacterFacts { level: 1, class_levels: vec![("witch".into(), 1)], ..CharacterFacts::default() };
+        let held_with = |rule_ids: Vec<RuleId>| held_set(package, &HeldSeed { classes: vec![("witch".into(), 1)], rule_ids, ..HeldSeed::default() }, &facts);
+        let held = held_with(vec![hex.into()]);
+        assert!(held.holds(option), "the hex grants its Ability Focus option");
+        let ev = Evaluator::new(package, &held, &facts, EvalContext::default()).evaluating(&feat.id);
+        assert!(ev.applies(&feat.applies).includes(), "the feat's prerequisite is met by the hex's option");
+        assert!(offer_option_includes(package, &held, &facts, feat, package.rule(option).expect("the option is a rule")), "the feat's choice takes the hex");
+        assert!(!held_with(Vec::new()).holds(option), "no hex, no option");
+    }
+
     /// A held record whose own offer is a list of languages (Guileful Polyglot, `CHOOSE:LANG`) prints the
     /// languages its picks name after its label, sorted, as the sheet names the choice; with no pick, the label alone.
     #[test]

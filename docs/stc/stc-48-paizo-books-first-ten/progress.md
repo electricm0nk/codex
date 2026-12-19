@@ -233,6 +233,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-193 (from CODEX-174): 22 frozen-book class features are `.MOD` rescues of their own book's `CATEGORY:Internal` rows, the shape CODEX-174 fixes for added books; the frozen inventory is never edited, so the rule applies to added books only; Feature, tag `next-package-intake`, `todd-review` (decided: a later package), no board.
 - CODEX-194 (from CODEX-173): shipped sheet rules keep the Product Identity name in id and file name (1,228 principal rules whose name is PI, all books); a rename needs an old-to-new id alias that saved characters load through; Task, subtask of CODEX-1, on the board, Open.
 - CODEX-195 (from CODEX-176): the Ability Focus feat's choice cannot name 34 minor witch hexes, their `Ability Focus` row is folded into the hex record (duplicate identity); Task, subtask of CODEX-1, on the board, Open, `todd-review` (do it here).
+- CODEX-196 (from CODEX-195 attempt 2): a `CHOOSE:ABILITY` `PC` criterion (only abilities the character holds) converts as any, 8 of 54 rows; the Ability Focus feat offers options of abilities not held; Task, subtask of CODEX-1, on the board, Open, `todd-review` (do it here).
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
@@ -251,3 +252,4 @@ Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a g
 - found CODEX-189 | complete | see `git log --grep "found CODEX-189"` on tranche-48 | `artifacts/found/CODEX-189_cycle_receipt.md` (four stale script modules green; full script unit set 1453 tests OK; remediate dry run 0 of 2639 changed)
 - found CODEX-172 | complete | see `git log --grep "found CODEX-172"` on tranche-48 | `artifacts/found/CODEX-172_cycle_receipt.md` (already fixed by CODEX-189 d62f0e56b8; test_fast_linker 4 tests OK; no code change); receipt amended in attempt 2 (section 7 rows, SHA scope, option taken)
 - found CODEX-195 | complete | see `git log --grep "found CODEX-195"` on tranche-48 | `artifacts/found/CODEX-195_cycle_receipt.md` (folded Ability Focus row of a minor hex -> pool option granted by the hex: 34 options, the feat offers 34 of 34; rules 84380 -> 84414; sheet-rules-check PASS)
+- found CODEX-195 attempt 2 | complete | see `git log --grep "found CODEX-195"` on tranche-48 | `artifacts/found/CODEX-195_cycle_receipt.md` (register figure corrected to 0 and 0; held-set test of a witch with Evil Eye red on base, green; slow test red on base; found CODEX-196)
