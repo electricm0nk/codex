@@ -208,8 +208,22 @@ fn package_files() -> BTreeMap<String, Vec<u8>> {
     out
 }
 
-/// The frozen inventory's units and the added books' (the converter reads both).
+/// The frozen inventory's units and the added books' (the converter reads both), each under the
+/// id its rule carries: a unit whose name is product identity is renamed through the package's
+/// `_id_aliases.json` (the inventory keeps the old id).
 fn inventory_ids_by_kind() -> BTreeMap<String, BTreeSet<String>> {
+    let aliases: BTreeMap<String, String> = std::fs::read_to_string(repo().join("data/sheet_rules").join(codex::rules_core::sheet_rule::RENAMED_IDS_FILE))
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default();
+    let renamed = |id: &str| -> String {
+        let mut parts = id.splitn(3, ':');
+        let (Some(book), Some(kind), Some(slug)) = (parts.next(), parts.next(), parts.next()) else { return id.to_string() };
+        match aliases.get(&codex::rules_core::sheet_rule::renamed_id_key(kind, slug)) {
+            Some(new) => format!("{book}:{kind}:{new}"),
+            None => id.to_string(),
+        }
+    };
     let added = codex_ingest::pcgen_import::sheet_rule::ADDED_WORK_INVENTORY
         .books(codex::rules_core::game_system::GameSystem::Pathfinder1e);
     let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
@@ -217,7 +231,7 @@ fn inventory_ids_by_kind() -> BTreeMap<String, BTreeSet<String>> {
         let text = std::fs::read_to_string(repo().join(rel)).unwrap();
         let json: serde_json::Value = serde_json::from_str(&text).unwrap();
         for u in json["units"].as_array().unwrap() {
-            out.entry(u["kind"].as_str().unwrap().to_string()).or_default().insert(u["id"].as_str().unwrap().to_string());
+            out.entry(u["kind"].as_str().unwrap().to_string()).or_default().insert(renamed(u["id"].as_str().unwrap()));
         }
     }
     out
@@ -654,6 +668,7 @@ fn a_converted_record_never_drops_the_description_its_corpus_row_states() {
     let mut examined = 0usize;
     let mut with_description = 0usize;
     let mut dropped: Vec<String> = Vec::new();
+    let mut name_withheld = 0usize;
     for (rel, bytes) in &pkg {
         let Some((book, rest)) = rel.split_once('/') else { continue };
         let Some((kind, file)) = rest.split_once('/') else { continue };
@@ -677,6 +692,12 @@ fn a_converted_record_never_drops_the_description_its_corpus_row_states() {
         }
         with_description += 1;
         let has_prose = rules.iter().any(|r| r["prose"].as_array().is_some_and(|p| !p.is_empty()));
+        // A record whose name is product identity prints no description: its words name what the
+        // sheet withholds (the record's file carries the neutral name, so its corpus row is found).
+        if !has_prose && json["license"].as_str() == Some("PI-REDACTED") && json["pi_field"].as_str().is_some_and(|fields| fields.split(',').any(|f| f == "name")) {
+            name_withheld += 1;
+            continue;
+        }
         if !has_prose {
             if rules.iter().any(|r| r["id"].as_str().is_some_and(|id| decided_never.contains(id))) {
                 withheld.push(format!("{book}:{kind}:{file}"));
@@ -689,10 +710,11 @@ fn a_converted_record_never_drops_the_description_its_corpus_row_states() {
     assert!(with_description > 100, "corpus walk collapsed: only {with_description} record(s) state a description");
     eprintln!(
         "converted rule files={examined} whose corpus record states a description={with_description} dropping it={} \
-         withheld because every stated prose line is decided never (F7b)={} {withheld:?}",
+         withheld because every stated prose line is decided never (F7b)={} {withheld:?} withheld because the name is product identity={name_withheld}",
         dropped.len(),
         withheld.len()
     );
+    assert_eq!(name_withheld, 86, "records whose name is product identity print no description");
     assert!(
         dropped.is_empty(),
         "{} converted record(s) of {with_description} drop the description their corpus row states, e.g. {:?}",
