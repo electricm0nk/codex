@@ -161,6 +161,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - found CODEX-179 (run 3) | complete (1 of 1 psion row: Expanded Knowledge holds its chosen power, `ChooserTargetKind::Power`; importer saves APPLIEDTO; app offers the catalog powers; difference-count 2 -> 1) | see `git log --grep "found CODEX-179"` on tranche-48 | `artifacts/found/CODEX-179_cycle_receipt.md`
 - found CODEX-174 | complete | see `git log --grep "found CODEX-174"` on tranche-48 | `artifacts/found/CODEX-174_cycle_receipt.md` (13 producer records: 3 `.MOD` typo targets listed, not units; 10 `.MOD` rescues of the book's own Internal rows now the declaring rows; 7 `Internal|` unresolved references resolve; token-coverage red since CODEX-170 fixed (754 favored class bonus records counted); found CODEX-193, `next-package-intake`, `todd-review`)
 - found CODEX-173 | complete | see `git log --grep "found CODEX-173"` on tranche-48 | `artifacts/found/CODEX-173_cycle_receipt.md` (a rule whose name is declared PI is labelled by its neutral name; 59 sheet-rule files regenerated; pilabels 0 in the ten books (was 36) and the six older ones (was 20); `todd-review`: id and file name moved to CODEX-194)
+- found CODEX-176 | complete | see `git log --grep "found CODEX-176"` on tranche-48 | `artifacts/found/CODEX-176_cycle_receipt.md` (a key declared twice in one file resolves to the held record; one plain row plus its `.MOD` rows is one object; 40 unresolved references gone (the 10 of the card, 30 witch hexes of 3 older books), 0 added; sheet-rules-check and corpus-trap-audit PASS; found CODEX-195)
 
 ## DISCOVERED
 - CODEX-121 (from E7.5 attempt 1): the converter did not resolve a class's automatically known power (psion Detect Psionics, `KNOWNSPELLS`); 1 R5 row; converter half in E7.2's files (a621304389), engine half E7.5 attempt 2; Done.
@@ -231,6 +232,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-192 (from CODEX-186): a climb speed's +8 racial bonus on Climb is not on the sheet (CRB Climb; `cr_skills.lst` Climb `PREMOVE:1,Climb=1`); no committed parity row moves; Open, on the board.
 - CODEX-193 (from CODEX-174): 22 frozen-book class features are `.MOD` rescues of their own book's `CATEGORY:Internal` rows, the shape CODEX-174 fixes for added books; the frozen inventory is never edited, so the rule applies to added books only; Feature, tag `next-package-intake`, `todd-review` (decided: a later package), no board.
 - CODEX-194 (from CODEX-173): shipped sheet rules keep the Product Identity name in id and file name (1,228 principal rules whose name is PI, all books); a rename needs an old-to-new id alias that saved characters load through; Task, subtask of CODEX-1, on the board, Open.
+- CODEX-195 (from CODEX-176): the Ability Focus feat's choice cannot name 34 minor witch hexes, their `Ability Focus` row is folded into the hex record (duplicate identity); Task, subtask of CODEX-1, on the board, Open, `todd-review` (do it here).
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.
