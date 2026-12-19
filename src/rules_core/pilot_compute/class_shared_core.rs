@@ -1070,7 +1070,7 @@ pub(super) const LOREMASTER_CLASS_ID: &str = "class:loremaster";
 /// Shadowdancer above (confirmed directly: zero hits for
 /// `"Pathfinder Delver"`/`"PathfinderDelver"` anywhere in this file before
 /// this wave).
-pub(super) const PATHFINDER_DELVER_CLASS_ID: &str = "class:pathfinder_delver";
+pub(super) const PATHFINDER_DELVER_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_279";
 
 /// SD-34 wave 45 (`decisions.md §22`'s WAVE 45 UPDATE, sub-mechanism-5's
 /// "registered prestige class, magnitude-only" remainder): Phrenic Slayer's
@@ -1101,7 +1101,7 @@ pub(super) const HOLY_VINDICATOR_CLASS_ID: &str = "class:holy_vindicator";
 
 pub(super) const STALWART_DEFENDER_CLASS_ID: &str = "class:stalwart_defender";
 
-pub(super) const GOLDEN_LEGIONNAIRE_CLASS_ID: &str = "class:golden_legionnaire";
+pub(super) const GOLDEN_LEGIONNAIRE_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_136";
 
 /// SD-34 wave 48: Twilight Talon's Enhanced Tattoo grants one spell-like
 /// ability per tier reached (2nd/4th/6th/8th/10th level) -- each tier a
@@ -1131,7 +1131,7 @@ pub(super) const TWILIGHT_TALON_TATTOO_LEVEL_10_CHOICE_ID: &str = "choice:twilig
 /// matched against `CharacterClassLevel::class_id` exactly like every
 /// other class in this family. Matches `tests/fixtures/rules_core/
 /// prestige-class-entry-requirements.json`'s own entries exactly.
-pub(super) const CYPHERMAGE_CLASS_ID: &str = "class:cyphermage";
+pub(super) const CYPHERMAGE_CLASS_ID: &str = "class:codex_named_unit_class_inner_sea_magic_ism_classes_lst_62";
 
 pub(super) const PSYCHIC_FIST_CLASS_ID: &str = "class:psychic_fist";
 
@@ -1141,7 +1141,7 @@ pub(super) const METAMORPH_CLASS_ID: &str = "class:metamorph";
 
 pub(super) const WAR_MIND_CLASS_ID: &str = "class:war_mind";
 
-pub(super) const HELLKNIGHT_CLASS_ID: &str = "class:hellknight";
+pub(super) const HELLKNIGHT_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_170";
 
 pub(super) const ADAPTIVE_WARRIOR_CLASS_ID: &str = "class:adaptive_warrior";
 
@@ -1149,23 +1149,23 @@ pub(super) const SANGUINE_ANGEL_CLASS_ID: &str = "class:sanguine_angel";
 
 pub(super) const BODY_SNATCHER_CLASS_ID: &str = "class:body_snatcher";
 
-pub(super) const STEEL_FALCON_CLASS_ID: &str = "class:steel_falcon";
+pub(super) const STEEL_FALCON_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_397";
 
-pub(super) const LANTERN_BEARER_CLASS_ID: &str = "class:lantern_bearer";
+pub(super) const LANTERN_BEARER_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_213";
 
-pub(super) const STORM_KINDLER_CLASS_ID: &str = "class:storm_kindler";
+pub(super) const STORM_KINDLER_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_413";
 
-pub(super) const WESTCROWN_DEVIL_CLASS_ID: &str = "class:westcrown_devil";
+pub(super) const WESTCROWN_DEVIL_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_474";
 
 pub(super) const PYROKINETICIST_CLASS_ID: &str = "class:pyrokineticist";
 
-pub(super) const ASPIS_AGENT_CLASS_ID: &str = "class:aspis_agent";
+pub(super) const ASPIS_AGENT_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_61";
 
 pub(super) const GRAY_CORSAIR_CLASS_ID: &str = "class:gray_corsair";
 
-pub(super) const PATHFINDER_SAVANT_CLASS_ID: &str = "class:pathfinder_savant";
+pub(super) const PATHFINDER_SAVANT_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_297";
 
-pub(super) const RIVETHUN_EMISSARY_CLASS_ID: &str = "class:rivethun_emissary";
+pub(super) const RIVETHUN_EMISSARY_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_360";
 
 pub(super) const STUDENT_OF_WAR_CLASS_ID: &str = "class:student_of_war";
 
@@ -1173,9 +1173,9 @@ pub(super) const DIABOLIST_CLASS_ID: &str = "class:diabolist";
 
 pub(super) const LION_BLADE_CLASS_ID: &str = "class:lion_blade";
 
-pub(super) const BELLFLOWER_TILLER_CLASS_ID: &str = "class:bellflower_tiller";
+pub(super) const BELLFLOWER_TILLER_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_76";
 
-pub(super) const HELLKNIGHT_SIGNIFER_CLASS_ID: &str = "class:hellknight_signifer";
+pub(super) const HELLKNIGHT_SIGNIFER_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_186";
 
 pub(super) const MYSTIC_ARCHER_CLASS_ID: &str = "class:mystic_archer";
 

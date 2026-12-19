@@ -22,11 +22,11 @@ fn static_class_spell_lists_from_package()
     rows::<ClassSpellListIndexRow>("class_spell_levels/STATIC_CLASS_SPELL_LISTS")
         .iter()
         .map(|row| {
-            (
-                row.class_id,
-                rows::<(&'static str, u8)>(row.list),
-                row.corpus_class_id,
-            )
+            // The table names a class by the slug of its source name; one renamed since (its name is
+            // product identity) is keyed by its new id, as the character record names it. Built once.
+            let current = crate::rules_core::sheet_rule_package::current_class_id(row.class_id);
+            let class_id: &'static str = if current == row.class_id { row.class_id } else { Box::leak(current.into_boxed_str()) };
+            (class_id, rows::<(&'static str, u8)>(row.list), row.corpus_class_id)
         })
         .collect()
 }
@@ -400,7 +400,7 @@ mod tests {
     #[test]
     fn a_class_with_prohibited_schools_lists_no_spell_of_them() {
         const PROHIBITED: [&str; 6] = ["Abjuration", "Conjuration", "Divination", "Enchantment", "Evocation", "Necromancy"];
-        let class_id = "class:red_mantis_assassin";
+        let class_id = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_325";
         assert_eq!(class_spell_level(class_id, "Fireball"), None);
         assert_eq!(class_spell_level(class_id, "Invisibility"), Some(2));
         assert_eq!(class_spell_level(class_id, "Haste"), Some(3));

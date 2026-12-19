@@ -404,7 +404,7 @@ mod tests {
     /// honest answer is `NonCaster`, not `ClassNotInCorpus`.
     #[test]
     fn a_class_whose_only_label_is_a_placeholder_is_still_indexed_under_its_real_id() {
-        assert_eq!(status_of("class:hellknight"), (SpellcastingStatus::NonCaster, None));
+        assert_eq!(status_of("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_170"), (SpellcastingStatus::NonCaster, None));
     }
 
     /// The corpus token and the engine's own transcribed-list set agree:

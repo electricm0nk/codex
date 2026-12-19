@@ -206,6 +206,7 @@ impl SavedCharacterStore {
             keep_alignment_row_equal_to_the_bio(root, &mut character_input);
             // An old save's family ranks (`skill:perform`) read on one specialty, on every load path.
             crate::rules_core::skill_allocation::family_ranks_to_one_specialty(&mut character_input);
+            crate::rules_core::sheet_rule_package::renamed_classes_to_current(&mut character_input);
         }
 
         Ok(SavedCharacterEnvelope {
@@ -1183,9 +1184,10 @@ mod tests {
         let input = SavedCharacterStore::load(&root).unwrap().character_input;
         fs::remove_dir_all(&root).ok();
 
+        let class = "codex_named_unit_class_adventurers_guide_ag_classes_lst_170";
+        assert_eq!(input.chosen.class_levels[0].class_id, format!("class:{class}"), "the saved class id is the new one");
         let facts = CharacterFacts::from_record(&input);
         let seed = HeldSeed::from_record(&input);
-        let class = "codex_named_unit_class_adventurers_guide_ag_classes_lst_170";
         assert_eq!(facts.class_levels, [(class.to_string(), 1)]);
         assert_eq!(seed.classes, [(class.to_string(), 1)]);
         let class_rule = package.rule(package.find("class", class).expect("the class reads under its new slug")).unwrap();

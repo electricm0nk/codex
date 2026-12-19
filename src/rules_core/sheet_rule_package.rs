@@ -84,18 +84,46 @@ pub fn package() -> &'static Result<SheetRulePackage, String> {
 /// This checkout's (or the packaged app's) renamed-id table, `data/sheet_rules/_id_aliases.json`
 /// ([`crate::rules_core::sheet_rule::SheetRulePackage::renamed_slug`]), read alone and once: the
 /// character-record readers that hold no package use it. Empty when the file is absent.
-fn renamed_table() -> &'static std::collections::BTreeMap<String, String> {
-    static RENAMED: OnceLock<std::collections::BTreeMap<String, String>> = OnceLock::new();
+fn renamed_table() -> &'static std::collections::BTreeMap<u64, String> {
+    static RENAMED: OnceLock<std::collections::BTreeMap<u64, String>> = OnceLock::new();
     RENAMED.get_or_init(|| {
         let path = repo_root().join("data/sheet_rules").join(crate::rules_core::sheet_rule::RENAMED_IDS_FILE);
-        std::fs::read_to_string(path).ok().and_then(|text| serde_json::from_str(&text).ok()).unwrap_or_default()
+        let written = std::fs::read_to_string(path).ok().and_then(|text| serde_json::from_str(&text).ok()).unwrap_or_default();
+        crate::rules_core::sheet_rule::renamed_table_of(written)
     })
 }
 
 /// The slug a character record's `kind` slug names now: the neutral slug of a record renamed
 /// because its name is product identity, else `slug` itself. An old save loads through it.
 pub fn current_slug(kind: &str, slug: &str) -> String {
-    renamed_table().get(&crate::rules_core::sheet_rule::renamed_id_key(kind, slug)).cloned().unwrap_or_else(|| slug.to_string())
+    renamed_table().get(&crate::rules_core::sheet_rule::renamed_id_hash(kind, slug)).cloned().unwrap_or_else(|| slug.to_string())
+}
+
+/// A `"class:<slug>"` id as it names the class now ([`current_slug`]); any other string as it is.
+pub fn current_class_id(class_id: &str) -> String {
+    match class_id.strip_prefix("class:") {
+        Some(slug) => format!("class:{}", current_slug("class", slug)),
+        None => class_id.to_string(),
+    }
+}
+
+/// A saved character's class ids as they name the classes now: an old save's class renamed since
+/// (its name is product identity) by its new `"class:<slug>"` id, on every load path (the
+/// prestige class features compare the id itself).
+pub fn renamed_classes_to_current(input: &mut crate::rules_core::character_input::CharacterInput) {
+    let current = |class_id: &mut String| {
+        let old = crate::rules_core::sheet_rule::id_slug(class_id);
+        let new = current_slug("class", &old);
+        if new != old {
+            *class_id = format!("class:{new}");
+        }
+    };
+    for class_level in &mut input.chosen.class_levels {
+        current(&mut class_level.class_id);
+    }
+    for spell in &mut input.chosen.spells_selected {
+        current(&mut spell.source_class_id);
+    }
 }
 
 /// The rule id a character record's `book:kind:slug[#suffix]` names now ([`current_slug`]).

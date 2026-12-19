@@ -515,7 +515,7 @@ mod tests {
         assert!(!is_prestige("loremaster"));
         assert!(is_prestige("class:battle_herald"));
         // A prestige class from the original 14 books.
-        assert!(is_prestige("class:hellknight"));
+        assert!(is_prestige("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_170"));
         // Base classes -- the tag is `Base`, never `Prestige`.
         assert!(!is_prestige("class:ninja"));
         assert!(!is_prestige("class:kineticist"));

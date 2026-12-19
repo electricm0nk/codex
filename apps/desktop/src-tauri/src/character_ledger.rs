@@ -989,7 +989,7 @@ mod tests {
         // are not built yet, so the slots read nothing for them. A discovered card builds them.
         assert_eq!(
             silent,
-            vec!["class:couatl_outsider", "class:daughter_of_urgathoa", "class:red_mantis_assassin"],
+            vec!["class:codex_named_unit_class_adventurers_guide_ag_classes_lst_325", "class:codex_named_unit_class_inner_sea_world_guide_iswg_classes_race_lst_6", "class:couatl_outsider"],
             "classes that state no 1st-level casting at 20"
         );
     }

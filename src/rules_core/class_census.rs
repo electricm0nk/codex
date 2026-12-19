@@ -3079,7 +3079,7 @@ mod tests {
             // sorcerer carries it (never the wizard the F0-check finding refused).
             ("class:dragon_disciple", Some(vec![PrestigeCarrier::Named("sorcerer")])),
             ("class:evangelist", Some(vec![PrestigeCarrier::Fighter])),
-            ("class:harrower", Some(vec![PrestigeCarrier::Wizard])),
+            ("class:codex_named_unit_class_inner_sea_world_guide_iswg_classes_lst_5", Some(vec![PrestigeCarrier::Wizard])),
             ("class:dark_tempest", Some(vec![PrestigeCarrier::Wizard])),
         ] {
             let entry = entries.get(class_id).unwrap_or_else(|| panic!("{class_id} must be in the census"));
@@ -3471,7 +3471,7 @@ mod tests {
         let row = |id: &str| build_prestige_row(&fixture, entries.get(id).unwrap_or_else(|| panic!("{id}")));
 
         // An `AtLeast` of Arcane-or-Divine: branch 1 (Arcane) in oracle order.
-        let harrower = row("class:harrower");
+        let harrower = row("class:codex_named_unit_class_inner_sea_world_guide_iswg_classes_lst_5");
         assert_eq!(harrower.status, "computed", "{:?}", harrower.mixes.iter().map(|m| &m.0.blocking).collect::<Vec<_>>());
         assert_eq!(harrower.carriers, vec![PrestigeCarrier::Wizard]);
         let reason = harrower.carrier_reason.as_deref().expect("a named carrier carries its reason");
@@ -3479,7 +3479,7 @@ mod tests {
 
         // A mandatory `HighestSpellLevel(Any) >= 2`, plus an at-least-4-of-4 skill clause
         // whose 6-rank terms lift the carrier to level 6.
-        let storm_kindler = row("class:storm_kindler");
+        let storm_kindler = row("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_413");
         assert_eq!(storm_kindler.status, "computed");
         assert_eq!(storm_kindler.mixes[0].1.carrier_level, 6);
         assert!(storm_kindler.carrier_reason.as_deref().unwrap_or("").contains("HighestSpellLevel(Any)"));

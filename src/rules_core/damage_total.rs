@@ -1753,14 +1753,14 @@ pub const ATTACK_ABILITY_RULES: &[AttackAbilityRule] = &[
     AttackAbilityRule {
         source: "Classically Trained",
         book: RuleSetId::AdventurersGuide,
-        holder: DamageAbilityHolder::ClassFeature { class_id: "class:westcrown_devil", from_level: 1, replaced_by: None },
+        holder: DamageAbilityHolder::ClassFeature { class_id: "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_474", from_level: 1, replaced_by: None },
         weapon: DamageAbilityWeapon::Named("Longsword"),
         ability: AttackAbility::Dexterity,
     },
     AttackAbilityRule {
         source: "Sabre Fighting",
         book: RuleSetId::AdventurersGuide,
-        holder: DamageAbilityHolder::ClassFeature { class_id: "class:red_mantis_assassin", from_level: 1, replaced_by: None },
+        holder: DamageAbilityHolder::ClassFeature { class_id: "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_325", from_level: 1, replaced_by: None },
         weapon: DamageAbilityWeapon::Named("Sawtooth Sabre"),
         ability: AttackAbility::Dexterity,
     },
@@ -3938,16 +3938,16 @@ mod attack_ability_rule_tests {
     /// Classically Trained (Westcrown Devil): Dexterity on a longsword's attack.
     #[test]
     fn classically_trained_puts_dexterity_on_a_longswords_attack() {
-        let devil = character("class:westcrown_devil:1", "Longsword (Base)");
+        let devil = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_474:1", "Longsword (Base)");
         assert_eq!(share(&devil, dexterity, 22), 6, "{}", attack(&devil).detail);
         assert!(attack(&devil).detail.contains("Classically Trained"));
-        assert_eq!(share(&character("class:westcrown_devil:1", "Scimitar (Base)"), dexterity, 22), 0);
+        assert_eq!(share(&character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_474:1", "Scimitar (Base)"), dexterity, 22), 0);
     }
 
     /// Sabre Fighting (Red Mantis Assassin): Dexterity on a sawtooth sabre's attack.
     #[test]
     fn sabre_fighting_puts_dexterity_on_a_sawtooth_sabres_attack() {
-        let mantis = character("class:red_mantis_assassin:1", "Sawtooth Sabre");
+        let mantis = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_325:1", "Sawtooth Sabre");
         assert_eq!(share(&mantis, dexterity, 22), 6, "{}", attack(&mantis).detail);
         assert!(attack(&mantis).detail.contains("Sabre Fighting"));
         assert_eq!(share(&character("class:fighter:1", "Sawtooth Sabre"), dexterity, 22), 0);

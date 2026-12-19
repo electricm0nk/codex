@@ -661,14 +661,6 @@
       "skillRanksPerLevel": 2
     },
     {
-      "classId": "class:aldori_swordlord",
-      "hitDie": 10,
-      "hitPointsDie": 10,
-      "label": "Aldori Swordlord",
-      "reason": "prestige",
-      "skillRanksPerLevel": 2
-    },
-    {
       "classId": "class:arcane_archer",
       "hitDie": 10,
       "hitPointsDie": 10,
@@ -701,14 +693,6 @@
       "skillRanksPerLevel": 4
     },
     {
-      "classId": "class:aspis_agent",
-      "hitDie": 8,
-      "hitPointsDie": 8,
-      "label": "Aspis Agent",
-      "reason": "prestige",
-      "skillRanksPerLevel": 4
-    },
-    {
       "classId": "class:assassin",
       "hitDie": 8,
       "hitPointsDie": 8,
@@ -723,14 +707,6 @@
       "label": "Battle Herald",
       "reason": "prestige",
       "skillRanksPerLevel": 4
-    },
-    {
-      "classId": "class:bellflower_tiller",
-      "hitDie": 8,
-      "hitPointsDie": 8,
-      "label": "Bellflower Tiller",
-      "reason": "prestige",
-      "skillRanksPerLevel": 6
     },
     {
       "classId": "class:body_snatcher",
@@ -749,12 +725,148 @@
       "skillRanksPerLevel": 2
     },
     {
-      "classId": "class:cyphermage",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_136",
+      "hitDie": 10,
+      "hitPointsDie": 10,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 136",
+      "reason": "prestige",
+      "skillRanksPerLevel": 2
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_170",
+      "hitDie": 10,
+      "hitPointsDie": 10,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 170",
+      "reason": "prestige",
+      "skillRanksPerLevel": 2
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_186",
+      "hitDie": 8,
+      "hitPointsDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 186",
+      "reason": "prestige",
+      "skillRanksPerLevel": 2
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_213",
+      "hitDie": 10,
+      "hitPointsDie": 10,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 213",
+      "reason": "prestige",
+      "skillRanksPerLevel": 4
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_231",
+      "hitDie": 6,
+      "hitPointsDie": 6,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 231",
+      "reason": "prestige",
+      "skillRanksPerLevel": 2
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_279",
+      "hitDie": 8,
+      "hitPointsDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 279",
+      "reason": "prestige",
+      "skillRanksPerLevel": 8
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_297",
+      "hitDie": 6,
+      "hitPointsDie": 6,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 297",
+      "reason": "prestige",
+      "skillRanksPerLevel": 2
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_3",
+      "hitDie": 10,
+      "hitPointsDie": 10,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 3",
+      "reason": "prestige",
+      "skillRanksPerLevel": 2
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_325",
+      "hitDie": 8,
+      "hitPointsDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 325",
+      "reason": "prestige",
+      "skillRanksPerLevel": 6
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_360",
+      "hitDie": 8,
+      "hitPointsDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 360",
+      "reason": "prestige",
+      "skillRanksPerLevel": 4
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_397",
+      "hitDie": 10,
+      "hitPointsDie": 10,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 397",
+      "reason": "prestige",
+      "skillRanksPerLevel": 4
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_413",
+      "hitDie": 8,
+      "hitPointsDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 413",
+      "reason": "prestige",
+      "skillRanksPerLevel": 4
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_460",
+      "hitDie": 8,
+      "hitPointsDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 460",
+      "reason": "prestige",
+      "skillRanksPerLevel": 6
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_474",
+      "hitDie": 8,
+      "hitPointsDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 474",
+      "reason": "prestige",
+      "skillRanksPerLevel": 6
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_61",
+      "hitDie": 8,
+      "hitPointsDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 61",
+      "reason": "prestige",
+      "skillRanksPerLevel": 4
+    },
+    {
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_76",
+      "hitDie": 8,
+      "hitPointsDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 76",
+      "reason": "prestige",
+      "skillRanksPerLevel": 6
+    },
+    {
+      "classId": "class:codex_named_unit_class_inner_sea_magic_ism_classes_lst_62",
       "hitDie": 6,
       "hitPointsDie": 6,
       "label": "Cyphermage",
       "reason": "prestige",
       "skillRanksPerLevel": 4
+    },
+    {
+      "classId": "class:codex_named_unit_class_inner_sea_world_guide_iswg_classes_lst_5",
+      "hitDie": 6,
+      "hitPointsDie": 6,
+      "label": "Codex Named Unit Class Inner Sea World Guide Iswg Classes Lst 5",
+      "reason": "prestige",
+      "skillRanksPerLevel": 2
     },
     {
       "classId": "class:dark_tempest",
@@ -885,44 +997,12 @@
       "skillRanksPerLevel": 2
     },
     {
-      "classId": "class:golden_legionnaire",
-      "hitDie": 10,
-      "hitPointsDie": 10,
-      "label": "Golden Legionnaire",
-      "reason": "prestige",
-      "skillRanksPerLevel": 2
-    },
-    {
       "classId": "class:gray_corsair",
       "hitDie": 8,
       "hitPointsDie": 8,
       "label": "Gray Corsair",
       "reason": "prestige",
       "skillRanksPerLevel": 4
-    },
-    {
-      "classId": "class:harrower",
-      "hitDie": 6,
-      "hitPointsDie": 6,
-      "label": "Harrower",
-      "reason": "prestige",
-      "skillRanksPerLevel": 2
-    },
-    {
-      "classId": "class:hellknight",
-      "hitDie": 10,
-      "hitPointsDie": 10,
-      "label": "Hellknight",
-      "reason": "prestige",
-      "skillRanksPerLevel": 2
-    },
-    {
-      "classId": "class:hellknight_signifer",
-      "hitDie": 8,
-      "hitPointsDie": 8,
-      "label": "Hellknight Signifer",
-      "reason": "prestige",
-      "skillRanksPerLevel": 2
     },
     {
       "classId": "class:holy_vindicator",
@@ -939,14 +1019,6 @@
       "label": "Horizon Walker",
       "reason": "prestige",
       "skillRanksPerLevel": 6
-    },
-    {
-      "classId": "class:lantern_bearer",
-      "hitDie": 10,
-      "hitPointsDie": 10,
-      "label": "Lantern Bearer",
-      "reason": "prestige",
-      "skillRanksPerLevel": 4
     },
     {
       "classId": "class:lion_blade",
@@ -969,14 +1041,6 @@
       "hitDie": 10,
       "hitPointsDie": 10,
       "label": "Low Templar",
-      "reason": "prestige",
-      "skillRanksPerLevel": 2
-    },
-    {
-      "classId": "class:magaambyan_arcanist",
-      "hitDie": 6,
-      "hitPointsDie": 6,
-      "label": "Magaambyan Arcanist",
       "reason": "prestige",
       "skillRanksPerLevel": 2
     },
@@ -1061,22 +1125,6 @@
       "skillRanksPerLevel": 8
     },
     {
-      "classId": "class:pathfinder_delver",
-      "hitDie": 8,
-      "hitPointsDie": 8,
-      "label": "Pathfinder Delver",
-      "reason": "prestige",
-      "skillRanksPerLevel": 8
-    },
-    {
-      "classId": "class:pathfinder_savant",
-      "hitDie": 6,
-      "hitPointsDie": 6,
-      "label": "Pathfinder Savant",
-      "reason": "prestige",
-      "skillRanksPerLevel": 2
-    },
-    {
       "classId": "class:phrenic_slayer",
       "hitDie": 10,
       "hitPointsDie": 10,
@@ -1133,22 +1181,6 @@
       "skillRanksPerLevel": 4
     },
     {
-      "classId": "class:red_mantis_assassin",
-      "hitDie": 8,
-      "hitPointsDie": 8,
-      "label": "Red Mantis Assassin",
-      "reason": "prestige",
-      "skillRanksPerLevel": 6
-    },
-    {
-      "classId": "class:rivethun_emissary",
-      "hitDie": 8,
-      "hitPointsDie": 8,
-      "label": "Rivethun Emissary",
-      "reason": "prestige",
-      "skillRanksPerLevel": 4
-    },
-    {
       "classId": "class:sanguine_angel",
       "hitDie": 10,
       "hitPointsDie": 10,
@@ -1197,22 +1229,6 @@
       "skillRanksPerLevel": 2
     },
     {
-      "classId": "class:steel_falcon",
-      "hitDie": 10,
-      "hitPointsDie": 10,
-      "label": "Steel Falcon",
-      "reason": "prestige",
-      "skillRanksPerLevel": 4
-    },
-    {
-      "classId": "class:storm_kindler",
-      "hitDie": 8,
-      "hitPointsDie": 8,
-      "label": "Storm Kindler",
-      "reason": "prestige",
-      "skillRanksPerLevel": 4
-    },
-    {
       "classId": "class:student_of_perfection",
       "hitDie": 10,
       "hitPointsDie": 10,
@@ -1253,14 +1269,6 @@
       "skillRanksPerLevel": 2
     },
     {
-      "classId": "class:twilight_talon",
-      "hitDie": 8,
-      "hitPointsDie": 8,
-      "label": "Twilight Talon",
-      "reason": "prestige",
-      "skillRanksPerLevel": 6
-    },
-    {
       "classId": "class:ulfen_guard",
       "hitDie": 10,
       "hitPointsDie": 10,
@@ -1275,14 +1283,6 @@
       "label": "War Mind",
       "reason": "prestige",
       "skillRanksPerLevel": 2
-    },
-    {
-      "classId": "class:westcrown_devil",
-      "hitDie": 8,
-      "hitPointsDie": 8,
-      "label": "Westcrown Devil",
-      "reason": "prestige",
-      "skillRanksPerLevel": 6
     }
   ]
 }

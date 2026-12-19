@@ -167,8 +167,7 @@ pub(crate) fn resolve_printings(printings: Vec<ClassChassis>) -> Option<ClassCha
 /// class-family population first (its book precedence), then any other book.
 pub(crate) fn chassis_record(class_id: &str) -> Option<&'static ClassChassis> {
     // An old save's class renamed since (its name is product identity) reads under its new slug.
-    let current = class_id.strip_prefix("class:").map(|slug| format!("class:{}", crate::rules_core::sheet_rule_package::current_slug("class", slug)));
-    let class_id = current.as_deref().unwrap_or(class_id);
+    let class_id = &crate::rules_core::sheet_rule_package::current_class_id(class_id);
     generic_class_chassis::record(class_id)
         .or_else(|| all_book_records().get(class_id.strip_prefix("class:")?))
         .or_else(|| generic_class_chassis::monster_record(class_id))

@@ -1126,7 +1126,7 @@ pub struct SheetRulePackage {
     /// A record whose name is product identity ships under a neutral slug: its old `kind:slug`,
     /// by [`renamed_id_key`] -> the slug it carries now (`_id_aliases.json`). An old id or slug a
     /// saved character holds reads the record through it.
-    renamed: BTreeMap<String, String>,
+    renamed: BTreeMap<u64, String>,
 }
 
 /// Each converted book's `.pcc` `SOURCEDATE:` (`YYYY-MM`), read as the converter's
@@ -1215,12 +1215,23 @@ pub const RENAMED_IDS_FILE: &str = "_id_aliases.json";
 /// renamed record's old `kind` and `slug` under: FNV-1a (64-bit) of `kind:slug`, in hex. Only the
 /// hash ships, never the old name; the converter and the package compute it the same way.
 pub fn renamed_id_key(kind: &str, slug: &str) -> String {
+    format!("{:016x}", renamed_id_hash(kind, slug))
+}
+
+/// [`renamed_id_key`] as the number it writes.
+pub fn renamed_id_hash(kind: &str, slug: &str) -> u64 {
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
     for byte in kind.bytes().chain([b':']).chain(slug.bytes()) {
         hash ^= u64::from(byte);
         hash = hash.wrapping_mul(0x0100_0000_01b3);
     }
-    format!("{hash:016x}")
+    hash
+}
+
+/// A renamed table as written (`_id_aliases.json`: hex key -> new slug), keyed by the number; a
+/// key that is not hex is dropped.
+pub fn renamed_table_of(written: BTreeMap<String, String>) -> BTreeMap<u64, String> {
+    written.into_iter().filter_map(|(key, slug)| Some((u64::from_str_radix(&key, 16).ok()?, slug))).collect()
 }
 
 /// `"<book>:<kind>:<slug>"` -> `(book, kind, slug)`; a `#suffix` sibling keeps its parent's slug.
@@ -1373,7 +1384,7 @@ impl SheetRulePackage {
 
     /// Install the renamed table (`_id_aliases.json`: [`renamed_id_key`] -> new slug).
     pub fn set_renamed(&mut self, renamed: BTreeMap<String, String>) {
-        self.renamed = renamed;
+        self.renamed = renamed_table_of(renamed);
     }
 
     /// The slug a record renamed from `kind:slug` carries now, if it was renamed.
@@ -1381,7 +1392,7 @@ impl SheetRulePackage {
         if self.renamed.is_empty() {
             return None;
         }
-        self.renamed.get(&renamed_id_key(kind, slug)).map(String::as_str)
+        self.renamed.get(&renamed_id_hash(kind, slug)).map(String::as_str)
     }
 
     /// The id a renamed record's old id (`book:kind:old#suffix`) names now.

@@ -132,7 +132,9 @@ pub fn prestige_class_entry_requirements() -> &'static [PrestigeClassEntryRequir
                 .entries
                 .into_iter()
                 .map(|e| PrestigeClassEntryRequirement {
-                    class_id: e.class_id,
+                    // The fixture names a class by the slug of its source name; one renamed since
+                    // (its name is product identity) is read under its new slug.
+                    class_id: crate::rules_core::sheet_rule_package::current_class_id(&e.class_id),
                     display_name: e.display_name,
                     source_book: e.source_book,
                     source_file: e.source_file,
@@ -143,9 +145,10 @@ pub fn prestige_class_entry_requirements() -> &'static [PrestigeClassEntryRequir
 }
 
 fn find_by_class_id(class_id_str: &str) -> Option<&'static PrestigeClassEntryRequirement> {
+    let class_id = crate::rules_core::sheet_rule_package::current_class_id(class_id_str);
     prestige_class_entry_requirements()
         .iter()
-        .find(|entry| entry.class_id == class_id_str)
+        .find(|entry| entry.class_id == class_id)
 }
 
 /// True iff `class_id_str` names a prestige class this registry census'd --

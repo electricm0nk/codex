@@ -71,7 +71,7 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("equipment", "corset_of_the_vishkanya"),
     ("equipment", "dawnflower_sash"),
     ("equipment", "dogslicer"),
-    ("equipment", "elysian_shield"),
+    ("equipment", "codex_named_unit_equipment_ultimate_equipment_ue_equip_arms_armor_lst_129"),
     ("equipment", "fuse_grenade"),
     ("equipment", "halo_of_inner_calm"),
     ("equipment", "horsechopper"),
@@ -88,7 +88,7 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     // "requirement withheld" before, so they looked the same): the Inner Sea World Guide printing
     // carries a +2 line the Adventurer's Guide reprint states as words. `find()` picks
     // `adventurers_guide`, the newer printing.
-    ("feat", "aldori_dueling_mastery"),
+    ("feat", "codex_named_unit_feat_adventurers_guide_ag_feats_lst_15"),
     // melee_tactics_toolbox first printed it; the ultimate_wilderness reprint words the same rule
     // differently. `find()` picks `ultimate_wilderness`, the newer printing.
     ("feat", "aquatic_combatant"),

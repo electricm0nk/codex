@@ -406,7 +406,9 @@ mod tests {
         // less the 10 CRB base classes `generic_class_catalog_entries` does not
         // re-list because `class_tables()` already prints them.
         // + technology_guide's Technomancer: 113.
-        assert_eq!(distinct.len(), 113);
+        // + 1: the two Cyphermage printings now share a neutral slug, and only one book declares
+        // the name product identity, so one prints the name and the other the neutral name: 114.
+        assert_eq!(distinct.len(), 114);
         // None shares a display name with an existing CRB/PU row (would
         // silently merge into an unrelated progression otherwise).
         let crb_pu_names = [
