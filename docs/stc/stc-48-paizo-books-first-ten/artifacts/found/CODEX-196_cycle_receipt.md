@@ -3,7 +3,7 @@
 Card ID: CODEX-196 (found card, parent CODEX-1). Status: complete.
 YouTrack: CODEX-196 State Done (read back by REST after the write); tag `todd-review` and its decision block at the top of the description were set by the lead on 2026-12-18 (found task done in this package) and stand; comments: 4 (start, data written, found CODEX-198, closing).
 Found cards: CODEX-198 (`!PC`, the negated criterion, still converts as any; 17 rows).
-Code commit on `stc48/found-CODEX-196` (rebased onto origin/tranche-48 at landing; `git log --grep 'found CODEX-196'`): the engine, converter, data and schema change, then this receipt. Base: origin/tranche-48 `ccbd8f6b21`.
+Code commit `8516b06310` (landed on origin/tranche-48 as is; `git log --grep 'found CODEX-196'`): the engine, converter, data and schema change, then this receipt. Base: origin/tranche-48 `ccbd8f6b21`.
 Write scope: the lead grant (any code, data or test file the fix needs). No version file changed (D-27).
 
 ## Criterion
@@ -30,6 +30,11 @@ A `CHOOSE:ABILITY` row's `PC` term (choose among abilities the character already
 
 ## Commands run (AGENTS.md rule 10: only the tests that read the change)
 Picker: `python3 scripts/affected_tests.py --base origin/tranche-48` -> `29 changed files; 145 test files picked`, exit 0 (no FULL file). Run now: root lib modules, `class_census` bin, `codex-ingest` lib modules, three ingest bins, the root integration filters, the desktop modules, `verify.sh --only rules-schema-check`. Left to the PR check: the slow tier (220 tests), which includes every `codex-ingest --test` integration target the picker named and the slow desktop tests.
+Heads of the runs (from `run_tests.sh`'s own result files, `for f in ~/.local/state/codex-run-tests/results/20261219T1{80152,81252,82238,82950,84452}Z-*.json ~/.local/state/codex-run-tests/results/20261219T201747Z-*.json; do jq -r '[.sha[0:10], .exit, .dirty]|@tsv' $f; done` prints sha, exit, dirty per run):
+- The red run of `a_witch_holding_a_minor_hex_may_take_ability_focus_on_it` (rc 101) and the three `codex-ingest --lib` runs of the two new converter tests (rc 0) ran at HEAD `ccbd8f6b21` with the change not yet committed (dirty `true`; `20261219T180152Z`, `181252Z`, `182238Z`, `182950Z`).
+- Every green run below ran at HEAD `8516b06310`, the committed code, on a clean tree (dirty `false`): the root lib, `codex-ingest` lib, `sheet_rule_convert` and `class_census` runs in one call (`20261219T184452Z`, rc 0); the root integration filters, `rules-schema-check` and the desktop run in one call (`20261219T201747Z`, rc 0).
+- `8516b06310` landed on origin/tranche-48 unchanged (its parent is `ccbd8f6b21`, no rebase rewrote it: `git merge-base --is-ancestor 8516b06310 origin/tranche-48 && echo ancestor` -> `ancestor`). The commit after it, `5afadfab86`, changes only this receipt, `progress.md` and the retro events (`git diff --stat 8516b06310 5afadfab86` -> 3 files, docs only), so no run was repeated (AGENTS.md rule 10).
+
 Both guests refused ssh after the server reboot (`connect to host 10.0.0.8 port 2222/2223: Connection refused`), so every run below is local (`run_tests.sh: running here (test-01 down, test-02 down)`):
 - `cargo test -p codex --lib -- <the picker's 63 module filters>` -> `ok. 1162 passed; 0 failed; 48 ignored` (245 s).
 - `cargo test -p codex-ingest --lib -- <the picker's 18 module filters>` -> `ok. 219 passed; 0 failed; 1 ignored` (4779 s; an earlier local run of the same filters took 4570 s, `~/.local/state/codex-run-tests/results`).
