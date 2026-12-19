@@ -882,18 +882,24 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     // applies every `.MOD` row to the object its key names, so a grant of the object holds each
     // fragment (`CorpusIndex::mod_fragments`). Any other shared pair is left out (never guessed)
     // and named.
-    let mut declared_claims: BTreeMap<(String, String), (BTreeSet<RuleId>, bool)> = BTreeMap::new();
+    // A pair one plain row declares and only `.MOD` rows claim besides is that row's object (PCGen
+    // applies each `.MOD` row to it: `botb_abilities_race_pu.lst:16`, patched by
+    // `_pfs/support/pfs_botb_abilities_race_pu.lst:17`): it resolves to the plain row's record.
+    let mut declared_claims: BTreeMap<(String, String), (BTreeSet<RuleId>, BTreeSet<RuleId>)> = BTreeMap::new();
     for (pair, id, is_mod) in row_declared_category {
-        let e = declared_claims.entry(pair).or_insert_with(|| (BTreeSet::new(), true));
+        let e = declared_claims.entry(pair).or_default();
+        if !is_mod {
+            e.1.insert(id.clone());
+        }
         e.0.insert(id);
-        e.1 &= is_mod;
     }
-    for (pair, (ids, all_mod)) in declared_claims {
+    for (pair, (ids, plain)) in declared_claims {
         if index.by_cat_key.contains_key(&pair) || index.by_cat_name.contains_key(&pair) {
             continue;
         }
-        if ids.len() == 1 {
-            index.by_cat_key.insert(pair, ids.into_iter().next().unwrap_or_default());
+        let all_mod = plain.is_empty();
+        if ids.len() == 1 || plain.len() == 1 {
+            index.by_cat_key.insert(pair, plain.into_iter().chain(ids).next().unwrap_or_default());
         } else if all_mod {
             index.mod_fragments.insert(pair, ids.into_iter().collect());
         } else {

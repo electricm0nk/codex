@@ -898,6 +898,35 @@ fn a_placeholder_keyed_record_is_found_by_the_key_its_row_declares() {
     assert_eq!(s.index.by_cat_key.get(&feint).map(String::as_str), Some("inner_sea_combat:feat:unblinking_flame_feint"));
 }
 
+/// A key the book declares twice, under two ability categories, is held by one record. A witch
+/// hex (`heog_abilities_class.lst:449`, `CATEGORY:Special Ability`, `KEY:Witch Hex ~ Combat
+/// Hypnosis`) grants `Ability Focus|AUTOMATIC|<its own key>`, the same key declared again at
+/// `:463` under `CATEGORY:Ability Focus`, which the inventory leaves out as a duplicate identity:
+/// the reference is the record itself (an edge to itself, a shape shipped rules already carry). An object
+/// declared once (`botb_abilities_race_pu.lst:16`, `Ancestor ~ Unchained Eidolon LVL01`) and
+/// patched by a `.MOD` row (`_pfs/support/pfs_botb_abilities_race_pu.lst:17`) is one object: the
+/// eidolon subtype's grant (`:12`) lands on the declared row's record.
+#[test]
+#[ignore = "slow"]
+fn a_key_declared_twice_or_patched_by_a_mod_row_resolves_to_the_held_record() {
+    for hex in ["combat_hypnosis", "dark_apothecary", "minor_prophecy", "swine"] {
+        let id = format!("heroes_of_golarion:class_feature:witch_hex_{hex}");
+        let c = convert_unit(&id);
+        assert!(c.defects.get("unresolved-references").is_none_or(|l| l.is_empty()), "{id}: {:?}", c.defects);
+        assert!(c.grants_out.iter().any(|(t, _)| *t == id), "{id}: the grant lands on the record itself: {:?}", c.grants_out);
+    }
+    let c = convert_unit("blood_of_the_beast:race_trait:eidolon_subtype_ancestor");
+    assert!(c.defects.get("unresolved-references").is_none_or(|l| l.is_empty()), "{:?}", c.defects);
+    for level in ["01", "04", "08", "12", "16", "20"] {
+        let target = format!("blood_of_the_beast:monster_ability:ancestor_unchained_eidolon_lvl{level}");
+        assert!(c.grants_out.iter().any(|(t, _)| *t == target), "{target} not granted: {:?}", c.grants_out.iter().map(|(t, _)| t).collect::<Vec<_>>());
+    }
+    // A `.MOD` row's record naming its key under `Internal` (`uw_abilities_class.lst:1401`, `:1403`)
+    // names another object: it does not resolve to itself.
+    let c = convert_unit("ultimate_wilderness:class_feature:exotic_heritage");
+    assert!(!c.grants_out.iter().any(|(t, _)| t == "ultimate_wilderness:class_feature:exotic_heritage"), "{:?}", c.grants_out);
+}
+
 /// SD-36 Epic F3b2b (1), mechanism H. A variable no row of the pinned tree declares, and that is
 /// not a PCGen built-in term, evaluates as 0 in the oracle (`VariableProcessor.java:394-402`,
 /// see `oracle_terms.rs`). The converter reads it as `Const(0)` with a provenance note, and the

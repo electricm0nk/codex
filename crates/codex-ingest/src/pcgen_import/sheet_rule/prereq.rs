@@ -858,7 +858,19 @@ fn names_own_row(ctx: &RecordCtx, category: &str, name: &str) -> bool {
         return false;
     };
     let own = super::closure::row_identity(ctx.tree.row_text(super::closure::RowRef { file, line: ctx.record.line }));
-    !own.key.is_empty() && own.key == name.trim().to_ascii_uppercase() && own.category == category.trim().to_ascii_uppercase()
+    let (category, name) = (category.trim().to_ascii_uppercase(), name.trim().to_ascii_uppercase());
+    if own.key.is_empty() || own.key != name {
+        return false;
+    }
+    // The same key declared again in the record's own file under another category
+    // (`heog_abilities_class.lst:449` and `:463`, `Special Ability` and `Ability Focus`): the
+    // inventory files the two rows as one record (`duplicate_identity`), so that record is it.
+    // Only between two declared rows: a `.MOD` row's record, or an `Internal` row (left out by
+    // its own rule, `uw_abilities_class.lst:1401` and `:1403`), is a different object.
+    own.category == category
+        || (own.shape == super::closure::RowShape::Plain
+            && category != "INTERNAL"
+            && ctx.tree.keyed_index.get(&(ctx.tree.files[file].family, category, name)).is_some_and(|row| row.file == file))
 }
 
 /// [`resolve_holdable_rule`], plus the `(base, option)` a parameterised `<Base> (<Option>)` name
