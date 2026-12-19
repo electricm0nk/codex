@@ -1077,13 +1077,14 @@ fn a_folded_ability_focus_row_of_a_minor_hex_is_offered_by_the_ability_focus_fea
     let by_id: BTreeMap<&str, &SheetRule> = rules.iter().map(|r| (r.id.as_str(), r)).collect();
     let feat = by_id["bestiary:feat:ability_focus"];
     let offer = feat.offers.as_ref().expect("the feat offers a choice");
-    // Offered options granted by a minor hex (a `special_ability` witch hex record).
+    // Offered options granted by a minor hex (a witch hex record outside the pool; `Hair` is in
+    // `natural_attack`).
     let mut by_minor_hex: BTreeSet<&str> = BTreeSet::new();
     for r in rules.iter().filter(|r| offer_selects(offer, r)) {
         for g in &r.granted_by {
             if let Granter::Rule(by) = &g.by
                 && by.contains(":class_feature:witch_hex_")
-                && by_id.get(by.as_str()).is_some_and(|h| h.pool == "special_ability")
+                && by_id.get(by.as_str()).is_some_and(|h| h.pool != "ability_focus")
             {
                 assert!(r.id.contains(":pool_option:ability_focus_witch_hex_"), "{}: {by}", r.id);
                 by_minor_hex.insert(by.as_str());
