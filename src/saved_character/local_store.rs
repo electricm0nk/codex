@@ -48,6 +48,14 @@ fn atomic_write_prepare(path: &Path, contents: &[u8]) -> std::io::Result<std::pa
 
 const PATHFINDER_GAME_SYSTEM: &str = "pf1";
 
+/// The game system a saved envelope's `game_system` names: `pf1` (Pathfinder's saved id) or a wire id.
+fn saved_game_system(game_system: &str) -> Option<crate::rules_core::game_system::GameSystem> {
+    if game_system == PATHFINDER_GAME_SYSTEM {
+        return Some(crate::rules_core::game_system::GameSystem::Pathfinder1e);
+    }
+    crate::rules_core::game_system::GameSystem::from_id(game_system).ok()
+}
+
 /// The deity is the player's words in the `bio.json` sidecar, and the engine reads only the
 /// character input. So every load writes the input's one deity row from the bio, whatever was
 /// saved: a save from before the row existed, a bio edited since, a deity cleared. An unreadable
@@ -206,7 +214,9 @@ impl SavedCharacterStore {
             keep_alignment_row_equal_to_the_bio(root, &mut character_input);
             // An old save's family ranks (`skill:perform`) read on one specialty, on every load path.
             crate::rules_core::skill_allocation::family_ranks_to_one_specialty(&mut character_input);
-            crate::rules_core::sheet_rule_package::renamed_classes_to_current(&mut character_input);
+        }
+        if let Some(system) = saved_game_system(&metadata.game_system) {
+            crate::rules_core::sheet_rule_package::renamed_ids_to_current(system, &mut character_input);
         }
 
         Ok(SavedCharacterEnvelope {
@@ -1210,5 +1220,36 @@ mod tests {
         assert_eq!(deity_rule.id, "core_rulebook:deity:codex_named_unit_deity_core_rulebook_cr_deities_lst_21");
         assert_eq!(deity_rule.provenance.closure_rows.first().map(String::as_str), Some("pathfinder/paizo/roleplaying_game/core_rulebook/cr_deities.lst:21"));
         assert_eq!(package.rule("core_rulebook:deity:asmodeus").map(|r| r.id.as_str()), Some(deity_rule.id.as_str()), "the old id reads it too");
+    }
+
+    /// A Starfinder record whose name is product identity ships under a neutral id too. A Starfinder save made
+    /// before holds its old ids (a feat, a carried item): loaded, it holds the same records under their new ids,
+    /// read from the Starfinder package's own renamed table.
+    #[test]
+    fn a_starfinder_saved_character_holding_an_old_id_loads_the_same_pick_under_the_new_id() {
+        use crate::rules_core::game_system::GameSystem;
+        let package = crate::rules_core::corpus_loader::live_sheet_rules_for(GameSystem::Starfinder1e).expect("the Starfinder package loads");
+        let root = tempdir("sf-renamed-ids");
+        let mut envelope = envelope_with(vec![EquipmentSelection {
+            item_id: "armory:equipment:starfinder_backpack".to_owned(),
+            equipped_or_active: false,
+            active_state: ActiveState::SelectedInactive,
+            applied_modifiers: Vec::new(),
+        }]);
+        envelope.game_system = GameSystem::Starfinder1e.id().to_owned();
+        envelope.character_input.chosen.selected_feats = vec!["pact_worlds:feat:divine_blessing_of_abadar".to_owned(), "core:feat:toughness".to_owned()];
+        SavedCharacterStore::save(&envelope, &root).unwrap();
+        let input = SavedCharacterStore::load(&root).unwrap().character_input;
+        fs::remove_dir_all(&root).ok();
+
+        let feat = "pact_worlds:feat:codex_named_unit_feat_pact_worlds_spw_feats_lst_8";
+        let item = "armory:equipment:codex_named_unit_equipment_armory_sa_equip_magic_lst_9";
+        assert_eq!(input.chosen.selected_feats, [feat, "core:feat:toughness"], "the renamed feat loads under its new id; the other stays");
+        assert_eq!(input.chosen.equipment_selections[0].item_id, item);
+        let row = |id: &str| package.rule(id).and_then(|r| r.provenance.closure_rows.first().cloned());
+        assert_eq!(package.rule(feat).map(|r| r.id.as_str()), Some(feat), "the new id is the record's own");
+        assert_eq!(row(feat).as_deref(), Some("starfinder/paizo/pact_worlds/spw_feats.lst:8"), "the same feat row");
+        assert_eq!(row(item).as_deref(), Some("starfinder/paizo/armory/sa_equip_magic.lst:9"), "the same item row");
+        assert_eq!(package.rule("pact_worlds:feat:divine_blessing_of_abadar").map(|r| r.id.as_str()), Some(feat), "the old id reads it too");
     }
 }

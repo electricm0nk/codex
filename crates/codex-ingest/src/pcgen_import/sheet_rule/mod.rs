@@ -754,9 +754,7 @@ pub fn build_index(tree: &PinnedTree, mut records: Vec<RecordRef>) -> (CorpusInd
             }
         })
         .collect();
-    // shortcut: Pathfinder only. A Starfinder save's picks do not read the renamed table yet
-    // (`sheet_rule_package::current_slug` reads the Pathfinder package's); rename there with it.
-    let renamed = if tree.system == GameSystem::Pathfinder1e { rename_declared_pi_names(&mut records, &record_closures) } else { Renamed::default() };
+    let renamed = rename_declared_pi_names(&mut records, &record_closures);
     index.id_aliases = renamed.aliases;
     index.renamed_from = renamed.from;
     for (r, closure) in records.iter().zip(record_closures) {

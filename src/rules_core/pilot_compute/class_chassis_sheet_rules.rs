@@ -645,7 +645,7 @@ pub fn record(book: &str, slug: &str) -> Option<&'static ClassChassis> {
     static CACHE: OnceLock<RecordCache> = OnceLock::new();
     let cache = CACHE.get_or_init(|| std::sync::Mutex::new(BTreeMap::new()));
     // An old slug of a class renamed since (its name is product identity) reads the class.
-    let key = (book.to_string(), crate::rules_core::sheet_rule_package::current_slug("class", slug));
+    let key = (book.to_string(), crate::rules_core::sheet_rule_package::current_slug(crate::rules_core::game_system::GameSystem::Pathfinder1e, "class", slug));
     let mut guard = cache.lock().expect("class chassis cache");
     if let Some(hit) = guard.get(&key) {
         return *hit;

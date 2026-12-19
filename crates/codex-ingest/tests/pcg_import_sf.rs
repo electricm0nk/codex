@@ -100,7 +100,7 @@ fn sf_mechanic_imports_with_its_gear() {
 
     // Worn is Equipped, armour included; Carried stays Carried.
     let state = |id: &str| rows.iter().find(|row| row.item_id == id).map(|row| row.active_state.as_str());
-    assert_eq!(state("core:equipment:abadarcorp_travel_suit_silver"), Some("EquippedActive"));
+    assert_eq!(state("core:equipment:codex_named_unit_equipment_core_scr_equip_lst_416"), Some("EquippedActive"));
     assert_eq!(state("armory:equipment:travel_treads_mk_2"), Some("SelectedInactive"));
     assert!(file.equipment_sets.active_set().locations.iter().all(|entry| entry.location == Location::Equipped), "no Pathfinder body slot");
 }

@@ -966,7 +966,15 @@ impl SheetRule {
 // toward zero exactly once, at the `SheetValue` boundary.
 // ===========================================================================
 
-use crate::rules_core::sheet_rule_package::{current_rule_id, current_slug};
+// The character-record readers here read a Pathfinder record (a Starfinder save's ids are made current
+// at load, `sheet_rule_package::renamed_ids_to_current`).
+fn current_rule_id(id: &str) -> String {
+    crate::rules_core::sheet_rule_package::current_rule_id(GameSystem::Pathfinder1e, id)
+}
+
+fn current_slug(kind: &str, slug: &str) -> String {
+    crate::rules_core::sheet_rule_package::current_slug(GameSystem::Pathfinder1e, kind, slug)
+}
 use std::collections::{BTreeMap, BTreeSet};
 use std::ops::{Add, Div, Mul};
 use std::sync::OnceLock;

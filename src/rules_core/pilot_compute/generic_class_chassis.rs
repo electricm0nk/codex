@@ -188,7 +188,7 @@ pub(crate) fn record(class_id_str: &str) -> Option<&'static ClassChassis> {
 /// The slug of a `"class:<slug>"` id; an old slug of a class renamed since (its name is product
 /// identity) as its new slug.
 fn bare_class_slug(class_id_str: &str) -> Option<String> {
-    class_id_str.strip_prefix("class:").map(|slug| crate::rules_core::sheet_rule_package::current_slug("class", slug))
+    class_id_str.strip_prefix("class:").map(|slug| crate::rules_core::sheet_rule_package::current_slug(crate::rules_core::game_system::GameSystem::Pathfinder1e, "class", slug))
 }
 
 /// Every Monster-typed class record in every book with a `class/` folder, keyed by slug

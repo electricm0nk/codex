@@ -1328,7 +1328,7 @@ pub(crate) mod tests {
         let languages = open.slots.iter().find(|s| s.slot_id == "core:race:human").expect("the human's bonus-language slot");
         assert_eq!((languages.kind.as_str(), languages.count, languages.required), ("language", 2, false));
         let ids: Vec<&str> = languages.options.iter().map(|o| o.id.as_str()).collect();
-        assert!(ids.contains(&"core:language:azlanti"), "a Spoken language is offered: {ids:?}");
+        assert!(ids.contains(&"core:language:codex_named_unit_language_core_scr_languages_lst_24"), "a Spoken language is offered: {ids:?}");
         assert!(!ids.contains(&"core:language:understand_ignan"), "an Understand-only language is not");
         assert!(!open.chosen_on_the_sheet.iter().any(|l| l.contains("(languages)")), "{:?}", open.chosen_on_the_sheet);
 
@@ -1338,11 +1338,11 @@ pub(crate) mod tests {
             c
         };
         let refused = |p: &SfCreationPreviewDto| p.problems.iter().any(|x| x.id == REFUSED_CHOICE_NOT_OFFERED);
-        let (over, _) = preview(package(), &with(&["core:language:azlanti", "core:language:auran", "core:language:brethedan"]));
+        let (over, _) = preview(package(), &with(&["core:language:codex_named_unit_language_core_scr_languages_lst_24", "core:language:auran", "core:language:codex_named_unit_language_core_scr_languages_lst_8"]));
         assert!(refused(&over), "three picks over a count of two are refused");
         let (off, _) = preview(package(), &with(&["core:language:understand_ignan"]));
         assert!(refused(&off), "a language the offer's tag leaves out is refused");
-        let (two, input) = preview(package(), &with(&["core:language:azlanti", "core:language:auran"]));
+        let (two, input) = preview(package(), &with(&["core:language:codex_named_unit_language_core_scr_languages_lst_24", "core:language:auran"]));
         assert!(!refused(&two), "{:?}", two.problems);
 
         // The sheet dialog offers the same slot with the saved picks, and refuses a third.
@@ -1355,7 +1355,7 @@ pub(crate) mod tests {
         let mut changed = dialog.chosen.clone();
         let picks = changed.class_picks.get_or_insert_with(Vec::new);
         picks.retain(|p| p.slot_id != "core:race:human");
-        picks.extend(["core:language:azlanti", "core:language:brethedan", "core:language:auran"].map(|l| pick("core:race:human", l)));
+        picks.extend(["core:language:codex_named_unit_language_core_scr_languages_lst_24", "core:language:codex_named_unit_language_core_scr_languages_lst_8", "core:language:auran"].map(|l| pick("core:race:human", l)));
         let after = crate::sf_choices::preview(package(), &crate::sf_choices::apply(&input, &changed));
         assert!(after.problems.iter().any(|x| x.id == REFUSED_CHOICE_NOT_OFFERED), "the dialog refuses a third language: {:?}", after.problems);
     }
