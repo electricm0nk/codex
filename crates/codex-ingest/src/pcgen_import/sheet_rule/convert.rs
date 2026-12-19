@@ -720,11 +720,14 @@ fn spell_classes(tree: &PinnedTree, spell: &RecordRef) -> Vec<String> {
 }
 
 /// A class's `KNOWNSPELLS:<name>` spells (`acg_classes.lst:114`, the Hunter: "all the Summon
-/// Nature's Ally spells are automatically known in addition"): one more spell known per spell, at
-/// its level on the class's lists (the class's own and its `SPELLLIST` classes, read from the
+/// Nature's Ally spells are automatically known in addition"): a known spell per spell, at its
+/// level on the class's lists (the class's own and its `SPELLLIST` classes, read from the
 /// spell's `CLASSES`), from the first class level whose `CAST:`/`KNOWN:` cell of that spell level
-/// is not 0 (class level 1 for a class with no such table). A spell the corpus does not hold, or
-/// whose level no list of the class states, is a defect, never a guessed level.
+/// is not 0 (class level 1 for a class with no such table). Its line adds 0 to the count: the
+/// class's `KNOWN:` table already counts it (the Hunter's is the Bard's plus one at every spell level
+/// it casts from 1st, `acg_classes.lst` and `cr_classes.lst`), and a psionic class's power is listed
+/// without counting it (`psion.values.txt` `SPELLLISTKNOWN.1.0=4`). A spell the corpus does not hold,
+/// or whose level no list of the class states, is a defect, never a guessed level.
 fn known_spell_lines(ctx: &mut RecordCtx, closure: &Closure, class: &str, label: &str, known: &[String], spell_lists: &[String]) -> Vec<Line> {
     let lists: Vec<String> = std::iter::once(ctx.record.name.clone()).chain(spell_lists.iter().cloned()).map(|c| c.to_ascii_uppercase()).collect();
     let mut first_cast: BTreeMap<u8, u8> = BTreeMap::new();
@@ -748,11 +751,8 @@ fn known_spell_lines(ctx: &mut RecordCtx, closure: &Closure, class: &str, label:
             continue;
         }
         let mut records: Vec<RecordRef> = ctx.index.records.iter().filter(|r| r.kind == "spell" && r.name.eq_ignore_ascii_case(spell)).cloned().collect();
-        // A psionic class knows a power the same way (`up_classes.lst` psion `KNOWNSPELLS:Detect
-        // Psionics`); PCGen lists it without counting it against the class's known table
-        // (`psion.values.txt` `SPELLLISTKNOWN.1.0=4`), so its line adds 0 to the count.
-        let power = records.is_empty();
-        if power {
+        // A psionic class knows a power the same way (`up_classes.lst` psion `KNOWNSPELLS:Detect Psionics`).
+        if records.is_empty() {
             records = ctx.index.records.iter().filter(|r| r.kind == "power" && r.name.eq_ignore_ascii_case(spell)).cloned().collect();
         }
         let level = records
@@ -779,7 +779,7 @@ fn known_spell_lines(ctx: &mut RecordCtx, closure: &Closure, class: &str, label:
             seq: None,
             suffix: Some(format!("known_spell_{}", slug(spell))),
             label: format!("{label}: {spell} (level {level} spell known)"),
-            value: SheetValue::Number(Expr::Const(i32::from(!power))),
+            value: SheetValue::Number(Expr::Const(0)),
             also: Vec::new(),
             target: Some(BonusTarget::SpellsKnown { class: class.to_string(), level }),
             bonus_type: None,
@@ -4638,11 +4638,13 @@ mod token_lowering_tests {
 
     /// `KNOWNSPELLS:Summon Nature's Ally I|Summon Nature's Ally II` on the Hunter's class line
     /// (`acg_classes.lst:114`, "all the Summon Nature's Ally spells are automatically known in
-    /// addition"): each named spell is one more spell known of its level on the class's lists (its
-    /// own and its `SPELLLIST` classes, read from the spell's `CLASSES`), from the class level its
-    /// spell level is first cast at. `KNOWNSPELLS:LEVEL=n` (the whole list) stays metadata.
+    /// addition"): each named spell is a known spell of its level on the class's lists (its own and
+    /// its `SPELLLIST` classes, read from the spell's `CLASSES`), from the class level its spell
+    /// level is first cast at. It adds 0 to the count: the class's `KNOWN:` table already counts it
+    /// (the Hunter's is the Bard's plus one at every spell level from 1st). `KNOWNSPELLS:LEVEL=n`
+    /// (the whole list) stays metadata.
     #[test]
-    fn a_class_that_knows_named_spells_knows_one_more_of_each_level() {
+    fn a_class_that_knows_named_spells_holds_each_without_adding_to_its_count() {
         let mut sna1 = of_kind(record("book:spell:sna1", "Summon Nature's Ally I", "", ""), "spell");
         sna1.shipped_tokens = Some(vec![("CLASSES".into(), "Druid,Ranger=1".into())]);
         let mut sna2 = of_kind(record("book:spell:sna2", "Summon Nature's Ally II", "", ""), "spell");
@@ -4661,8 +4663,8 @@ mod token_lowering_tests {
         assert_eq!(
             known,
             [
-                (&BonusTarget::SpellsKnown { class: "hunter".into(), level: 1 }, &SheetValue::Number(Expr::Const(1)), &gate(1)),
-                (&BonusTarget::SpellsKnown { class: "hunter".into(), level: 2 }, &SheetValue::Number(Expr::Const(1)), &gate(4)),
+                (&BonusTarget::SpellsKnown { class: "hunter".into(), level: 1 }, &SheetValue::Number(Expr::Const(0)), &gate(1)),
+                (&BonusTarget::SpellsKnown { class: "hunter".into(), level: 2 }, &SheetValue::Number(Expr::Const(0)), &gate(4)),
             ],
             "{:?}",
             c.rules.iter().map(|r| &r.id).collect::<Vec<_>>()

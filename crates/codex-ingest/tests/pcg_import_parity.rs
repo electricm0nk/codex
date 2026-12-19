@@ -636,18 +636,16 @@ fn spell_in_books(key: &str, books: &BTreeSet<String>) -> bool {
     !known_books || printed_in.get(&fold(key)).is_none_or(|printed| printed.iter().any(|book| books.contains(book)))
 }
 
-/// The powers a class knows automatically (`KNOWNSPELLS`), as the engine holds them: the class record's
-/// held `#known_spell_<spell>` lines that add 0 to the known count (the psion's Detect Psionics), keyed
-/// as [`codex_view`] keys a chosen spell. The file saves no line for them; PCGen's export lists them.
-/// shortcut: a known spell that adds 1 to the count (the hunter's Summon Nature's Ally) is not read,
-/// since PCGen's export lists none of them (CODEX-168); read it once that difference is settled.
+/// The spells and powers a class knows automatically (`KNOWNSPELLS`: the psion's Detect Psionics, the
+/// hunter's Summon Nature's Ally), as the engine holds them: the class record's held
+/// `#known_spell_<spell>` lines, keyed as [`codex_view`] keys a chosen spell. The file saves no line
+/// for them.
 fn class_known_spell_fields(input: &CharacterInput, package: &SheetRulePackage) -> Vec<String> {
-    use codex::rules_core::sheet_rule::{CharacterFacts, HeldSeed, SheetLineValue, render_held_unprinted, render_sheet};
+    use codex::rules_core::sheet_rule::{CharacterFacts, HeldSeed, render_held_unprinted, render_sheet};
     let (seed, facts) = (HeldSeed::from_record(input), CharacterFacts::from_record(input));
     render_sheet(package, &seed, &facts)
         .into_iter()
         .chain(render_held_unprinted(package, &seed, &facts))
-        .filter(|line| matches!(line.value, SheetLineValue::Resolved(0)))
         .filter_map(|line| Some(format!("spell.{}", fold(line.id.split_once("#known_spell_")?.1))))
         .collect()
 }
@@ -1194,10 +1192,12 @@ fn pcg_import_parity_a_class_known_spell_is_held() {
     assert_eq!(codex_view(&file, &file_books(&pcg)).get("spell.detectpsionics").map(String::as_str), Some("held"));
     input.chosen.class_levels.retain(|class| class.class_id != "class:psion");
     assert!(class_known_spell_fields(&input, package).is_empty(), "no psion level, no known power");
-    // The hunter's Summon Nature's Ally lines add 1 to the known count; PCGen's export lists none (CODEX-168).
+    // The hunter 14 knows Summon Nature's Ally I to V (VI is first cast at hunter 16).
     let pcg = std::fs::read_to_string(repo_root().join(CHARACTERS).join("hunter/hunter.pcg")).expect("the hunter file");
     let file = import_file(&pcg, "hunter.pcg", &repo_root().join(CHARACTERS).join("hunter")).expect("the hunter imports");
-    assert!(class_known_spell_fields(&character_input_of(&file), package).is_empty());
+    let mut fields = class_known_spell_fields(&character_input_of(&file), package);
+    fields.sort();
+    assert_eq!(fields, ["i", "ii", "iii", "iv", "v"].map(|n| format!("spell.summonnaturesally{n}")));
 }
 
 /// A companion file is read through its master: the master's file beside it is the base, and the

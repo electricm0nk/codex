@@ -1526,10 +1526,12 @@ pub(super) const HUNTER_AUTOMATIC_KNOWN_SPELLS: [(&str, u8); 6] = [
 /// 1st level, unlike Bloodrager's own level-4-gated posture). Mirrors
 /// `oracle_spells_known_table`'s/`sorcerer_spells_known_table`'s own
 /// shape: the cap on distinct spells KNOWN (permanent), not a per-day
-/// consumable resource. This is the cap on FREELY CHOSEN known spells
-/// only -- the six automatic Summon Nature's Ally grants above are on top
-/// of these counts, not counted against them (see
-/// `unmet_hunter_known_spell_conditions`'s own doc comment).
+/// consumable resource. PCGen's table is the book's plus one at every
+/// spell level from 1st ("The KNOWN are 1 higher than in the book for
+/// levels 1+ because all the Summon Nature's Ally spells are automatically
+/// known in addition", `acg_classes.lst:143`), so each opened level from
+/// 1st counts its automatic Summon Nature's Ally and the cap on FREELY
+/// CHOSEN known spells is one less (`unmet_hunter_known_spell_conditions`).
 ///
 /// This bounded slice grounds the KNOWN column only, mirroring Oracle's
 /// own narrower shape exactly (`ground_oracle_known_spells` grounds no
@@ -1760,7 +1762,8 @@ pub(super) fn ground_hunter_spellcasting_chassis_and_nature_training(
 /// spells is always valid, same reasoning as Sorcerer's/Oracle's own
 /// posture -- this check only inspects `AcquisitionMode::Known` freely
 /// chosen selections. The six automatic Summon Nature's Ally grants are
-/// never subject to this cap check at all: they are unconditional on
+/// not selections; each takes one slot of the table at its level, and
+/// they are unconditional on
 /// class ownership and level alone (see `ground_hunter_known_spells`),
 /// exactly mirroring how Wild Empathy and Animal Focus are ungated by
 /// `spells_selected`.
@@ -1800,7 +1803,10 @@ pub(super) fn unmet_hunter_known_spell_conditions(input: &CharacterInput, hunter
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0) + granted_spells_known(input, HUNTER_CLASS_ID, index);
+        // The table counts the Summon Nature's Ally of each level it opens from 1st (`acg_classes.lst`:
+        // "The KNOWN are 1 higher than in the book for levels 1+"); that spell is not freely chosen.
+        let automatic = i16::from(index > 0 && known_table[index].is_some());
+        let cap = known_table[index].unwrap_or(0) - automatic + granted_spells_known(input, HUNTER_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \
@@ -3191,12 +3197,22 @@ mod hunter_dispatch_widening_safety_tests {
     /// A Hunter recording more freely chosen known spells at a level than
     /// the Hunter Spells Known table allows for that level is a genuine
     /// posture violation and must claim-block (v0.6 alpha swarm, task
-    /// #44). Level 1 cap for 1st-level spells is 3; record a 4th distinct
-    /// 1st-level spell.
+    /// #44). The table's 3 at level 1 counts Summon Nature's Ally I
+    /// (`acg_classes.lst`: "The KNOWN are 1 higher than in the book for
+    /// levels 1+"), so 2 are freely chosen: 2 are allowed, a 3rd blocks.
     #[test]
     fn single_class_hunter_over_known_at_a_spell_level_stays_blocked_on_known_spells() {
         let mut input = human_hunter_input(1);
-        for spell_id in ["Ant Haul", "Charm Animal", "Calm Animals", "Bristle"] {
+        let over_known = |input: &CharacterInput| super::unmet_hunter_known_spell_conditions(input, 1).iter().any(|u| u.contains("over-known"));
+        for spell_id in ["Ant Haul", "Charm Animal"] {
+            input.chosen.spells_selected.push(SpellSelection {
+                spell_id: spell_id.to_owned(),
+                source_class_id: HUNTER_CLASS_ID.to_owned(),
+                acquisition_mode: AcquisitionMode::Known,
+            });
+        }
+        assert!(!over_known(&input), "the book's 2 chosen 1st-level spells");
+        for spell_id in ["Calm Animals"] {
             input.chosen.spells_selected.push(SpellSelection {
                 spell_id: spell_id.to_owned(),
                 source_class_id: HUNTER_CLASS_ID.to_owned(),

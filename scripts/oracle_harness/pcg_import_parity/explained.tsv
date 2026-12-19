@@ -1,6 +1,7 @@
 build	field	pcgen	codex	why	decision
 bloodrager	gear.gauntlet_spiked@carried.weight	0	1	ruled	answer 1, decisions.md §7.11 (CRB Table 6-4 Weapons: a spiked gauntlet weighs 1 lb; PCGen prints 0)
 fighter	gear.gauntlet_spiked@carried.weight	0	1	ruled	answer 1, decisions.md §7.11 (CRB Table 6-4 Weapons: a spiked gauntlet weighs 1 lb; PCGen prints 0)
+hunter	spell.summonnaturesally*	absent	held	ruled	answer 1, decisions.md §7.11 (ACG Hunter, Spells: all the Summon Nature's Ally spells are automatically known in addition, each as soon as the hunter can cast it; PCGen's own data counts them, its KNOWN table is 1 higher than the book from 1st level (acg_classes.lst:143), and its export of the hunter 14 knows 7, 7, 6, 5, 4 spells of 1st to 5th level (SPELLLISTKNOWN.0.1..5) but lists no spell at all (0 SPELLMEM lines; the file saves no SPELLLIST choice of the Druid and Ranger lists, whose CLASSES name the spells). Codex holds Summon Nature's Ally I to V; VI is first cast at hunter 16)
 pf_Paladin	gear.1_flail_heavy@equipped	2	1	ruled	Q-E1.7-10, decisions.md §2.9
 pf_Paladin	gear.gauntlet@notcarried	absent	3	ruled	Q-E1.7-6, decisions.md §2.8
 pf_Paladin	gear.gauntlet@notcarried.weight	absent	0	ruled	Q-E1.7-6, decisions.md §2.8
