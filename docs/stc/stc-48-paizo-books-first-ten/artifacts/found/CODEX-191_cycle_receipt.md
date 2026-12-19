@@ -1,7 +1,7 @@
 # CODEX-191 cycle receipt
 
 Card ID: CODEX-191 (found in CODEX-170). Status: complete.
-YouTrack: see the closing line at the end of this receipt.
+YouTrack: CODEX-191 State Done (read back by REST after the write); comments: 3 (start, decision, closing); tag `todd-review` with the decision block at the top of the description (read back).
 Found cards: none.
 Commits on `stc48/found-CODEX-191` (`git log --grep 'found CODEX-191' origin/tranche-48` after landing): code, data regeneration, test text, this receipt. Base: origin/tranche-48 `2e1bbe0d4b`.
 Write scope (lead grant 2026-12-17, the run 3 serial steps): the six files under Change and `data/sheet_rules/**`. No version file changes (D-27). `data/corpus` is not regenerated: no PF corpus generator reads `PinnedTree` (`grep -rln 'PinnedTree::load\|build_index(' --include=*.rs crates src apps` names only sheet-rule code, its tests, and `bin/sf_corpus.rs`, which is the SF corpus).
