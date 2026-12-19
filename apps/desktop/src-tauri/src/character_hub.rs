@@ -3848,7 +3848,7 @@ fn push_skill_total_rows(
         });
         let trait_row = format!("skill.trait_modifier.{skill}");
         let trait_modifier = sheet.explanations.iter().find(|row| row.id == trait_row).map_or(0, |row| row.value);
-        let swim_speed = if skill == "swim" { swim_speed_racial_bonus(sheet) } else { 0 };
+        let speed_bonus = movement_speed_racial_bonus(sheet, skill);
         let mut detail = match engine_total {
             Some(total) => format!("{total:+} the engine's total (skill.selected_modifier.{skill})"),
             None => {
@@ -3874,13 +3874,13 @@ fn push_skill_total_rows(
         if trait_modifier != 0 {
             detail.push_str(&format!("; {trait_row} {trait_modifier:+}"));
         }
-        if swim_speed != 0 {
-            detail.push_str(&format!("; swim speed {swim_speed:+} racial"));
+        if speed_bonus != 0 {
+            detail.push_str(&format!("; {skill} speed {speed_bonus:+} racial"));
         }
         if let Some((_, item)) = item_ranks {
             detail.push_str(&format!("; {item} grants {hit_dice} ranks (the Hit Dice) in place of {bought} bought"));
         }
-        let value = engine_total.unwrap_or_else(|| skill_total(terms)) + trait_modifier + size + focus + swim_speed;
+        let value = engine_total.unwrap_or_else(|| skill_total(terms)) + trait_modifier + size + focus + speed_bonus;
         rows.push(ExplanationDto { id: format!("skill.total.{skill}"), value, detail });
         // The total's parts, each a row; misc is the rest, PCGen's own definition.
         let misc = value - ranks - ability_modifier;
@@ -3914,18 +3914,19 @@ fn push_skill_total_rows(
     sheet.explanations.extend(rows);
 }
 
-/// CRB Swim: "A creature with a swim speed ... gains a +8 racial bonus on Swim checks." What the
-/// sheet adds for it when the character has a `speed.swim` row: the +8 less a racial Swim bonus its
-/// racial traits already add (two racial bonuses do not stack; the higher counts). 0 without a swim speed.
-fn swim_speed_racial_bonus(sheet: &LoadSavedCharacterResponse) -> i16 {
-    const SWIM_SPEED_RACIAL_BONUS: i32 = 8;
-    if !sheet.explanations.iter().any(|row| row.id == "speed.swim" && row.value > 0) {
+/// CRB Swim and Climb: a creature with a swim (climb) speed "gains a +8 racial bonus on" Swim (Climb)
+/// checks. What the sheet adds for it when the character has a `speed.swim` (`speed.climb`) row: the +8
+/// less a racial bonus on that skill its racial traits already add (two racial bonuses do not stack;
+/// the higher counts). 0 for any other skill, or without the speed.
+fn movement_speed_racial_bonus(sheet: &LoadSavedCharacterResponse, skill: &str) -> i16 {
+    const SPEED_RACIAL_BONUS: i32 = 8;
+    if !matches!(skill, "swim" | "climb") || !sheet.explanations.iter().any(|row| row.id == format!("speed.{skill}") && row.value > 0) {
         return 0;
     }
     let held = sheet.feat_skill_bonuses.racial_and_class.as_ref().map_or(0, |folded| {
-        folded.contributions.iter().filter(|c| c.skill == "swim" && !c.group && c.bonus_type.as_deref() == Some("Racial")).map(|c| c.value).max().unwrap_or(0)
+        folded.contributions.iter().filter(|c| c.skill == skill && !c.group && c.bonus_type.as_deref() == Some("Racial")).map(|c| c.value).max().unwrap_or(0)
     });
-    i16::try_from((SWIM_SPEED_RACIAL_BONUS - held.max(0)).max(0)).unwrap_or(0)
+    i16::try_from((SPEED_RACIAL_BONUS - held.max(0)).max(0)).unwrap_or(0)
 }
 
 /// The untrained Knowledge line (`skill.*.knowledge`) of a character whose Bardic Knowledge lets every
@@ -27564,6 +27565,22 @@ mod starter_seed_tests {
         let aldric = serde_json::to_value(load_saved_character_at_root(&character_root(&app_data_dir, DEFAULT_CHARACTER_ID)).expect("load")).expect("json");
         std::fs::remove_dir_all(&app_data_dir).ok();
         assert_eq!(row(&aldric, "speed.climb"), None);
+    }
+
+    /// CRB Climb: a creature with a climb speed gains a +8 racial bonus on Climb checks. The Vanara
+    /// (climb speed 20, no racial Climb bonus in its traits) reads the engine's Climb plus 8; the
+    /// non-stacking rule (a racial Climb bonus already held lowers the +8) is the swim rule's code.
+    #[test]
+    fn a_climb_speed_adds_8_racial_on_climb() {
+        let input = compose_character_input(&super::tests::request_for_class("race:vanara", "class:fighter", 1));
+        let vanara = load_saved_character_at_root(&super::tests::saved_root_for("climb-speed-racial-vanara", input)).expect("load");
+        let row = |id: &str| vanara.explanations.iter().find(|row| row.id == id).cloned();
+        let engine = row("skill.selected_modifier.climb").expect("the engine's Climb").value;
+        let total = row("skill.total.climb").expect("the Climb total");
+        assert_eq!(row("skill.trait_modifier.climb").map(|row| row.value), None, "the vanara has no racial Climb bonus of its own");
+        assert_eq!(total.value, engine + 8, "{}", total.detail);
+        assert!(total.detail.contains("climb speed +8 racial"), "{}", total.detail);
+        assert!(!row("skill.total.swim").expect("the Swim total").detail.contains("speed +8"), "no swim speed, no +8 on Swim");
     }
 
     /// SD-40 E2.21: the load response carries `resistances` (energy, damage reduction, spell
