@@ -264,7 +264,7 @@ fn holdable_unverifiable_reason(what: &Holdable) -> Option<&'static str> {
         // about the character, so it reports rather than refuses.
         Holdable::MissingRule { .. } => Some("names a record the corpus does not carry"),
         Holdable::Template(_) => Some("the character record carries no applied templates"),
-        Holdable::Rule(_) | Holdable::Spell(_) | Holdable::Race(_) | Holdable::Fact { .. } => {
+        Holdable::Rule(_) | Holdable::Spell(_) | Holdable::Race(_) | Holdable::Fact { .. } | Holdable::Offered => {
             None
         }
     }

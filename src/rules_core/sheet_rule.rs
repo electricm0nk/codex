@@ -494,6 +494,10 @@ pub enum Holdable {
     AgeCategory(Tag),
     /// A named fact declared by a `FactDeclare` effect on some held rule.
     Fact { name: String, value: String },
+    /// The option a choice is offered is one the character already holds other than through that
+    /// choice (PCGen's `PC` criterion, `CHOOSE:ABILITY|Ability Focus|PC,...`): read only by
+    /// [`offer_option_includes`]; false everywhere else.
+    Offered,
 }
 
 #[cfg_attr(test, derive(schemars::JsonSchema))]
@@ -2109,11 +2113,14 @@ struct Evaluator<'a> {
     /// The held-set fixpoint, the var fold and every other consumer of a gate keep the
     /// two-valued reading, so no total moves.
     print_undecided: bool,
+    /// Set only by [`offer_option_includes`]: the candidate option is held before the pick, other than
+    /// through the chooser itself ([`Holdable::Offered`]).
+    candidate_held: bool,
 }
 
 impl<'a> Evaluator<'a> {
     fn new(package: &'a SheetRulePackage, held: &'a HeldSet, facts: &'a CharacterFacts, ctx: EvalContext) -> Self {
-        Evaluator { package, held, facts, ctx, unresolved: std::cell::Cell::new(false), visiting: std::cell::RefCell::new(Vec::new()), evaluating_self: None, print_undecided: false }
+        Evaluator { package, held, facts, ctx, unresolved: std::cell::Cell::new(false), visiting: std::cell::RefCell::new(Vec::new()), evaluating_self: None, print_undecided: false, candidate_held: false }
     }
 
     /// See [`Evaluator::print_undecided`].
@@ -2384,6 +2391,7 @@ impl<'a> Evaluator<'a> {
             Holdable::Rule(id) | Holdable::Template(id) | Holdable::Spell(id) => self.held.holds(id),
             Holdable::RuleTag { pool, tag } => self.held_count(pool, &HeldFilter::Tag(tag.clone())) >= count,
             Holdable::MissingRule { .. } => false,
+            Holdable::Offered => self.candidate_held,
             Holdable::Race(id) => self.facts.race.as_deref() == Some(slug(id).as_str()) || self.facts.race.as_deref() == Some(id.as_str()),
             Holdable::RaceType(t) => self.facts.race_types.contains(t),
             Holdable::RaceSubtype(t) => self.facts.race_subtypes.contains(t),
@@ -3090,6 +3098,8 @@ pub fn offer_option_includes(package: &SheetRulePackage, held: &HeldSet, facts: 
     let Some(offer) = chooser.offers.as_ref() else { return false };
     let via = held.rules.get(&chooser.id).cloned().unwrap_or_default();
     let ctx = EvalContext { holder_class: via.holder_class, spell_level: via.spell_level.unwrap_or(0), item_tags: Vec::new() };
+    // Held through something else (the witch's hex grants its option), never through this choice's own pick.
+    let candidate_held = held.holds_itself(&option.id) && held.rules.get(&option.id).is_some_and(|h| h.via.as_ref() != Some(&chooser.id));
     let before_pick;
     let held = if held.rules.contains_key(&option.id) {
         let mut h = held.clone();
@@ -3099,7 +3109,8 @@ pub fn offer_option_includes(package: &SheetRulePackage, held: &HeldSet, facts: 
     } else {
         held
     };
-    let self_ev = Evaluator::new(package, held, facts, ctx).evaluating(&option.id);
+    let mut self_ev = Evaluator::new(package, held, facts, ctx).evaluating(&option.id);
+    self_ev.candidate_held = candidate_held;
     offer_selects(offer, option) && self_ev.applies(&offer_requires(offer)).includes() && self_ev.applies(&option.applies).includes()
 }
 
@@ -4193,6 +4204,8 @@ mod evaluate_tests {
         let ev = Evaluator::new(package, &held, &facts, EvalContext::default()).evaluating(&feat.id);
         assert!(ev.applies(&feat.applies).includes(), "the feat's prerequisite is met by the hex's option");
         assert!(offer_option_includes(package, &held, &facts, feat, package.rule(option).expect("the option is a rule")), "the feat's choice takes the hex");
+        let lacked = package.rule("advanced_players_guide:pool_option:ability_focus_witch_hex_misfortune").expect("another hex's option is a rule");
+        assert!(!offer_option_includes(package, &held, &facts, feat, lacked), "the feat's choice (PC: held abilities only) leaves out a hex she lacks");
         assert!(!held_with(Vec::new()).holds(option), "no hex, no option");
     }
 

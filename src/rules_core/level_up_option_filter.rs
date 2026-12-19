@@ -240,6 +240,7 @@ fn describe_holdable(package: &SheetRulePackage, what: &Holdable, count: u8) -> 
         Holdable::Gender(tag) => format!("requires a {} character", pretty(tag)),
         Holdable::AgeCategory(tag) => format!("requires a {} character", pretty(tag)),
         Holdable::Fact { name, value } => format!("requires {} to be {value}", pretty(name)),
+        Holdable::Offered => "requires an ability the character already has".to_owned(),
     }
 }
 

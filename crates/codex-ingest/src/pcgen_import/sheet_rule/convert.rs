@@ -3691,7 +3691,25 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 }
                 "ABILITYSELECTION" | "ABILITY" => {
                     let pool = slug(args.first().map(|s| s.as_str()).unwrap_or(""));
-                    let tags: Vec<String> = args.iter().skip(1).filter_map(|a| a.strip_prefix("TYPE=").or_else(|| a.strip_prefix("TYPE.")).map(|t| t.to_string())).collect();
+                    // `PC,TYPE=x` / `PC[TYPE=x]`: the `PC` term is held-only, the rest of the alternative its tags.
+                    let held_only = super::pool_option::parse_criteria(args.get(1..).unwrap_or(&[])).held_only();
+                    let unwrap_pc = |a: &str| a.strip_prefix("PC[").and_then(|r| r.strip_suffix(']')).map(str::to_string).unwrap_or_else(|| a.to_string());
+                    let parts: Vec<String> = args
+                        .iter()
+                        .skip(1)
+                        .flat_map(|a| if held_only { unwrap_pc(a.trim()).split(',').map(|p| p.trim().to_string()).filter(|p| !p.eq_ignore_ascii_case("PC")).collect() } else { vec![a.clone()] })
+                        .collect();
+                    let mut tags: Vec<String> = parts.iter().filter_map(|a| a.strip_prefix("TYPE=").or_else(|| a.strip_prefix("TYPE.")).map(|t| t.to_string())).collect();
+                    if held_only {
+                        // shortcut: an offer's tags are an OR, so `TYPE=A.B` (all of A and B) offers every held A; exact when the offer can AND tags.
+                        tags = tags.iter().map(|t| t.split('.').next().unwrap_or(t).to_string()).collect();
+                        tags.dedup();
+                    }
+                    let requires = match (held_only, requires) {
+                        (false, r) => r,
+                        (true, Applies::Always) => Applies::Holds { what: Holdable::Offered, count: 1 },
+                        (true, r) => Applies::All(vec![r, Applies::Holds { what: Holdable::Offered, count: 1 }]),
+                    };
                     OptionSet::Rules { pool, tags, requires }
                 }
                 "SKILL" | "SKILLBONUS" => OptionSet::Skills(args.iter().filter(|a| !a.starts_with("TYPE") && !a.contains('%')).map(|a| ctx.skill_id(a)).collect()),
@@ -4279,6 +4297,28 @@ mod token_lowering_tests {
         // A feat granted whole declares no target.
         let c = convert(&empty_tree(), &index, "book:ability:aspect", vec![row(&[("ABILITY", "FEAT|AUTOMATIC|Weapon Focus")], ClosureRowKind::Base, None)]);
         assert!(!c.rules[0].grants.iter().any(|e| matches!(e, Effect::FactDeclare { name, .. } if name == GRANTED_RULE_OPTION_FACT)), "{:?}", c.rules[0].grants);
+    }
+
+    /// `CHOOSE:ABILITY|Ability Focus|PC,TYPE=Ability Focus` (`ce_feats.lst:9`): the `PC` term offers only an
+    /// ability the character already holds, and the `TYPE=` beside it is the offer's tag; a row with no `PC`
+    /// term offers any member.
+    #[test]
+    fn a_pc_term_of_an_ability_choice_offers_only_held_abilities() {
+        let index = index_of(vec![of_kind(record("book:feat:focus", "Focus", "FEAT", "General"), "feat")]);
+        let from_of = |choose: &str| {
+            let c = convert(&empty_tree(), &index, "book:feat:focus", vec![row(&[("CHOOSE", choose)], ClosureRowKind::Base, None)]);
+            c.rules[0].offers.as_ref().expect("the feat offers a choice").from.clone()
+        };
+        let held = Applies::Holds { what: Holdable::Offered, count: 1 };
+        assert_eq!(from_of("ABILITY|Ability Focus|PC,TYPE=Ability Focus"), OptionSet::Rules { pool: "ability_focus".into(), tags: vec!["Ability Focus".into()], requires: held.clone() });
+        // `PC[!TYPE=MasterfulDisplay,TYPE=Performance]` (`uc_feats.lst:210`): the wrapper is held-only, its type the tag.
+        assert_eq!(from_of("ABILITY|FEAT|PC[!TYPE=MasterfulDisplay,TYPE=Performance]"), OptionSet::Rules { pool: "feat".into(), tags: vec!["Performance".into()], requires: held.clone() });
+        // `PC[TYPE=NaturalAttack.Primary]|PC[TYPE=NaturalAttack.Secondary]` (`apg_abilities_companion.lst:92`): the first type.
+        assert_eq!(
+            from_of("ABILITY|Internal|PC[TYPE=NaturalAttack.Primary]|PC[TYPE=NaturalAttack.Secondary]"),
+            OptionSet::Rules { pool: "internal".into(), tags: vec!["NaturalAttack".into()], requires: held.clone() }
+        );
+        assert_eq!(from_of("ABILITY|Ability Focus|TYPE=Ability Focus"), OptionSet::Rules { pool: "ability_focus".into(), tags: vec!["Ability Focus".into()], requires: Applies::Always });
     }
 
     /// A natural attack PCGen types `NaturalSecondary` (Dragon Attacks (Colossal)'s Wing,
