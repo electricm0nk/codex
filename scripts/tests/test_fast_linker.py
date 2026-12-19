@@ -61,6 +61,10 @@ class FastLinker(unittest.TestCase):
         for wf, name, job, runs in cargo_jobs():
             if "ubuntu" in str(job.get("runs-on")):
                 continue
+            # A step guarded by `runner.os == 'Linux'` never runs on macOS or Windows.
+            runs = "\n".join(
+                s.get("run", "") for s in job.get("steps", []) if "runner.os == 'Linux'" not in str(s.get("if"))
+            )
             with self.subTest(workflow=wf, job=name):
                 self.assertNotIn("mold", runs)
                 self.assertNotIn("RUSTFLAGS", job.get("env") or {})

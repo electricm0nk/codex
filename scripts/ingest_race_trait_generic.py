@@ -369,6 +369,11 @@ def remediate(root: str, book_filter: str | None, dry_run: bool, out_path: str |
         wiring_signals = (
             ["static:has_magnitude_token"] if has_formula_token else ["display:no_magnitude_token"]
         )
+        # This mode remediates PI leaks only. The corpus-trap audit restamps wiring class to a
+        # richer class (computed/derived) than this heuristic knows, so a shipped stamp is kept.
+        if rec.get("wiring_class") and rec.get("wiring_class_signals"):
+            wiring_class = rec["wiring_class"]
+            wiring_signals = rec["wiring_class_signals"]
 
         # `decisions.md §17` gap-close, mirroring `ingest_generic_kind.py`'s
         # own `--remediate` widening: a record whose bare name/description
@@ -411,6 +416,17 @@ def remediate(root: str, book_filter: str | None, dry_run: bool, out_path: str |
             "pi_field": ",".join(fields_redacted) if fields_redacted else None,
             "pi_marker": PI_MARKER_REDACTED if fields_redacted else None,
         }
+
+        # Fields later passes added to the shipped record (member_types, ...) are not this
+        # mode's to drop: it owns only the PI-scrubbed fields written above.
+        new_record = {**rec, **new_record, "data": {**rec["data"], **new_record["data"]}}
+        # A redaction already on disk (a later PI sweep) is never undone by a re-derivation that
+        # the current blacklist does not flag; the shipped redacted fields stand.
+        if rec.get("license") == "PI-REDACTED" and new_record["license"] != "PI-REDACTED":
+            for k in ("license", "pi_field", "pi_marker", "completeness"):
+                new_record[k] = rec[k]
+            new_record["data"] = {**new_record["data"], "description": rec["data"]["description"],
+                                  "raw_tokens": rec["data"]["raw_tokens"]}
 
         old_compare = {k: v for k, v in rec.items() if k != "ingested_at"}
         new_compare = {k: v for k, v in new_record.items() if k != "ingested_at"}

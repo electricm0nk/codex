@@ -76,7 +76,7 @@ def read_in_scope_races(repo_root=REPO_ROOT):
     which is the safe direction for an instrument other cards size their
     workload from.
     """
-    path = os.path.join(repo_root, "src", "bin", "ingest_race_traits.rs")
+    path = os.path.join(repo_root, "crates", "codex-ingest", "src", "bin", "ingest_race_traits.rs")
     try:
         with open(path, encoding="utf-8") as handle:
             src = handle.read()

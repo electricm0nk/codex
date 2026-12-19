@@ -17,7 +17,7 @@ import sys
 import unittest
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-INGEST_RACE_TRAITS_RS = os.path.join(REPO_ROOT, "src", "bin", "ingest_race_traits.rs")
+INGEST_RACE_TRAITS_RS = os.path.join(REPO_ROOT, "crates", "codex-ingest", "src", "bin", "ingest_race_traits.rs")
 
 sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
 import classify_race_trait_rows as classify_rows  # noqa: E402
