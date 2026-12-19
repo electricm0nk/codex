@@ -1508,6 +1508,18 @@ fn declared_pi(record: &RecordRef) -> (bool, bool) {
     (name, desc)
 }
 
+/// The neutral name of a record whose name is product identity: the corpus's own (its name, else
+/// its key), else the same name built from the record's own row (`codex_neutral_name`), which is
+/// what the corpus generators write.
+fn neutral_label(record: &RecordRef) -> String {
+    let prefix = codex::rules_core::codex_neutral_name::NAME_PREFIX;
+    [&record.name, &record.key]
+        .into_iter()
+        .find(|s| s.starts_with(prefix))
+        .cloned()
+        .unwrap_or_else(|| codex::rules_core::codex_neutral_name::neutral_name(&record.kind, &record.book, &record.rel_path, record.line as u32))
+}
+
 /// The hit-dice gate of a template band (`HD:<lo>-<hi>:TEMPLATE:<name>`); `<lo>+` has no upper bound.
 fn hit_dice_band(band: &str) -> Applies {
     let at_least = |lo: &str| Applies::Compare { lhs: Expr::HitDice, op: Cmp::Gte, rhs: Expr::Const(lo.trim().parse().unwrap_or(0)) };
@@ -1724,10 +1736,15 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     // SD-36 F1c-5 (D8): a record that raises a variable pool offers the pick (`pool_pick.rs`).
     offer_pool_pick(&mut ctx, &mut acc, &mut out);
     // ---- assemble -------------------------------------------------------------------------
-    let label = {
+    // A name PCGen declares product identity (`NAMEISPI:YES` on any row of the object) or the
+    // corpus redacted (`pi_field`) never ships: the rule takes the corpus's neutral name.
+    let name_is_pi = record.pi_fields.iter().any(|f| f == "name") || ctx.pi_declared.iter().any(|f| f == "name");
+    let label = if name_is_pi {
+        neutral_label(record)
+    } else {
         let base = record.name.clone();
         match &acc.output_name {
-            Some(on) if !record.pi_fields.iter().any(|f| f == "name") => {
+            Some(on) => {
                 let expanded = expand_output_name(on, &base);
                 if pi_hit(ctx.tree.system, &expanded).is_some() {
                     ctx.pi_term_hits.push("output_name".into());
@@ -4823,5 +4840,73 @@ mod cited_rows_tests {
         // A record cited by its own row already keeps its order, its own row repeated as a `.MOD` row too.
         let own_first = Closure { rows: vec![row("goblin_abilities_globalvar.lst:10", ClosureRowKind::Base), row("goblin_abilities_globalvar.lst:10", ClosureRowKind::Mod)], ..Closure::default() };
         assert_eq!(cited_rows(&own_first, &record), ["goblin_abilities_globalvar.lst:10", "goblin_abilities_globalvar.lst:10"]);
+    }
+}
+
+/// A record whose own row declares its name Product Identity (`NAMEISPI:YES`) ships under its
+/// neutral name: the label is the corpus's neutral key where the record has one, else the same
+/// name built from the row's coordinates; never the PCGen name, and never its `OUTPUTNAME`.
+/// Its own row's `NAMEISPI` and the corpus's `pi_field` both count.
+#[cfg(test)]
+mod declared_pi_name_label_tests {
+    use super::ability_type_selector_tests::{empty_tree, index_of, record};
+    use super::super::closure::ClosureRow;
+    use super::*;
+
+    fn convert_own_row(r: RecordRef, tokens: &[(&str, &str)], kind: ClosureRowKind) -> SheetRule {
+        let index = index_of(vec![r.clone()]);
+        let closure = Closure {
+            rows: vec![ClosureRow {
+                cite: format!("{}:{}", r.rel_path, r.line),
+                row: None,
+                tokens: tokens.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(),
+                kind,
+                level_gate: None,
+            }],
+            ..Closure::default()
+        };
+        convert_record(&empty_tree(), &index, &r, &closure).rules.into_iter().next().expect("principal rule")
+    }
+
+    fn spell(name: &str, key: &str) -> RecordRef {
+        let mut r = record("haunted_heroes_handbook:spell:x", name, "", "");
+        r.book = "haunted_heroes_handbook".into();
+        r.kind = "spell".into();
+        r.key = key.into();
+        r.rel_path = "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_spells.lst".into();
+        r.line = 11;
+        r
+    }
+
+    const NEUTRAL: &str = "Codex-Named Unit (spell_haunted_heroes_handbook_hhh_spells_lst_11)";
+
+    #[test]
+    fn a_name_declared_product_identity_on_the_own_row_labels_the_rule_by_its_neutral_name() {
+        // No corpus record: the inventory's name is the PCGen name.
+        let rule = convert_own_row(spell("Source Name", "Source Name"), &[("NAMEISPI", "YES")], ClosureRowKind::Base);
+        assert_eq!(rule.label, NEUTRAL);
+        // A corpus record that ships the neutral key but no `data.name`.
+        let rule = convert_own_row(spell("Source Name", NEUTRAL), &[("NAMEISPI", "YES")], ClosureRowKind::Base);
+        assert_eq!(rule.label, NEUTRAL);
+        // The corpus says the name is product identity even when the shipped tokens do not.
+        let mut r = spell("Source Name", "Source Name");
+        r.pi_fields = vec!["name".into()];
+        assert_eq!(convert_own_row(r, &[], ClosureRowKind::Base).label, NEUTRAL);
+        // `OUTPUTNAME` does not bring a printed name back.
+        let rule = convert_own_row(spell("Source Name", "Source Name"), &[("NAMEISPI", "YES"), ("OUTPUTNAME", "Other Name")], ClosureRowKind::Base);
+        assert_eq!(rule.label, NEUTRAL);
+    }
+
+    #[test]
+    fn a_name_not_declared_product_identity_keeps_its_name() {
+        assert_eq!(convert_own_row(spell("Source Name", "Source Name"), &[("NAMEISPI", "NO")], ClosureRowKind::Base).label, "Source Name");
+        assert_eq!(convert_own_row(spell("Source Name", "Source Name"), &[], ClosureRowKind::Base).label, "Source Name");
+    }
+
+    /// A `.MOD` row that declares the name (`Legendsbane.MOD ... NAMEISPI:YES`, `ma_equip.lst:151`)
+    /// makes it product identity as PCGen reads the object.
+    #[test]
+    fn a_mod_row_declaring_the_name_product_identity_renames_the_record() {
+        assert_eq!(convert_own_row(spell("Source Name", "Source Name"), &[("NAMEISPI", "YES")], ClosureRowKind::Mod).label, NEUTRAL);
     }
 }
