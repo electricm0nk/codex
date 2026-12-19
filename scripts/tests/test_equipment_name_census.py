@@ -3,6 +3,7 @@
 
 import io
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -217,10 +218,15 @@ class MainTest(unittest.TestCase):
     def test_the_real_catalog_reads_every_table_the_resolver_chains(self):
         tables = ENC.catalog_table_ids(REPO_ROOT)
         self.assertEqual(tables[0], "crb/equipment_data/arms_armor/ARMS_ARMOR_TABLE")
-        self.assertEqual(tables[-1], "equipment_gap_tables/BLOOD_OF_THE_BEAST_GAP_ROWS")
+        # Derived, not pinned: the last name the Rust chain lists, and one table file per gap table.
+        with open(os.path.join(REPO_ROOT, ENC.GAP_RS), encoding="utf-8") as fh:
+            chain = re.findall(r"&\*([A-Z0-9_]+_GAP_ROWS)", fh.read())
+        self.assertEqual(tables[-1], "equipment_gap_tables/" + chain[-1])
+        gap_dir = os.path.join(REPO_ROOT, "data/rules_tables/equipment_gap_tables")
+        files = [f for f in os.listdir(gap_dir) if f.endswith("_GAP_ROWS.json")]
         for table in tables:
             self.assertTrue(os.path.isfile(os.path.join(REPO_ROOT, "data/rules_tables", table + ".json")), table)
-        self.assertEqual(sum(table.startswith("equipment_gap_tables/") for table in tables), 40)
+        self.assertEqual(sum(table.startswith("equipment_gap_tables/") for table in tables), len(files))
         self.assertEqual(len(set(tables)), len(tables))
 
 
