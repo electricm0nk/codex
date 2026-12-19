@@ -644,7 +644,8 @@ pub fn records(books: &[&str]) -> BTreeMap<(String, String), ClassChassis> {
 pub fn record(book: &str, slug: &str) -> Option<&'static ClassChassis> {
     static CACHE: OnceLock<RecordCache> = OnceLock::new();
     let cache = CACHE.get_or_init(|| std::sync::Mutex::new(BTreeMap::new()));
-    let key = (book.to_string(), slug.to_string());
+    // An old slug of a class renamed since (its name is product identity) reads the class.
+    let key = (book.to_string(), crate::rules_core::sheet_rule_package::current_slug("class", slug));
     let mut guard = cache.lock().expect("class chassis cache");
     if let Some(hit) = guard.get(&key) {
         return *hit;
@@ -712,7 +713,7 @@ mod tests {
 
     #[test]
     fn a_prestige_class_carries_its_own_ten_level_ceiling() {
-        let delver = record("adventurers_guide", "pathfinder_delver")
+        let delver = record("adventurers_guide", "codex_named_unit_class_adventurers_guide_ag_classes_lst_279")
             .expect("Adventurer's Guide carries this prestige class");
         assert_eq!(delver.max_level, 10);
         assert!(delver.row_at(11).is_none());
@@ -732,7 +733,7 @@ mod tests {
         // 10 is 7, and the three saves (`(level+1)/2` Reflex, `(level+1)/3`
         // Fortitude and Will) are 5, 3 and 3.
         let delver =
-            record("adventurers_guide", "pathfinder_delver").expect("the record is present");
+            record("adventurers_guide", "codex_named_unit_class_adventurers_guide_ag_classes_lst_279").expect("the record is present");
         assert_eq!(delver.level_var, delver.slug, "the class is keyed by its unit slug since F1c-3");
         let row = delver.row_at(10).expect("level 10 resolves");
         assert_ne!(row.base_attack_bonus, 0, "a zero here is the wrong-binding failure");

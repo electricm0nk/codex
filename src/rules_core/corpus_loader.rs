@@ -339,6 +339,14 @@ pub fn load_sheet_rules_filtered(dir: &Path, keep: &dyn Fn(&str, &str) -> bool) 
             Err((path, message)) => diagnostics.push(load_diagnostic(&path, message)),
         }
     }
+    // The renamed records' old ids (`SheetRulePackage::renamed_slug`); absent when nothing was renamed.
+    let renamed_path = dir.join(crate::rules_core::sheet_rule::RENAMED_IDS_FILE);
+    if let Ok(text) = fs::read_to_string(&renamed_path) {
+        match serde_json::from_str(&text) {
+            Ok(renamed) => package.set_renamed(renamed),
+            Err(_) => diagnostics.push(load_diagnostic(&renamed_path, "failed to parse the renamed-id table")),
+        }
+    }
     package.finish();
     SheetRuleLoad { package, diagnostics, rule_files, var_files }
 }

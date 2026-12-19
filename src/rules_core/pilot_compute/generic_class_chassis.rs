@@ -169,11 +169,11 @@ fn generic_class_records() -> &'static BTreeMap<String, ClassChassis> {
 /// excludes exactly these, since a prestige class cannot be a character's
 /// only class.
 pub(crate) fn is_prestige(class_id_str: &str) -> bool {
-    let Some(bare) = class_id_str.strip_prefix("class:") else {
+    let Some(bare) = bare_class_slug(class_id_str) else {
         return false;
     };
     generic_class_records()
-        .get(bare)
+        .get(&bare)
         .is_some_and(|record| record.tags.iter().any(|t| t == "Prestige"))
 }
 
@@ -182,7 +182,13 @@ pub(crate) fn is_prestige(class_id_str: &str) -> bool {
 /// population does not carry. SD-36 F3b: the multiclass fold reads a class's
 /// save shapes, exact save values and hit die off this record.
 pub(crate) fn record(class_id_str: &str) -> Option<&'static ClassChassis> {
-    generic_class_records().get(class_id_str.strip_prefix("class:")?)
+    generic_class_records().get(&bare_class_slug(class_id_str)?)
+}
+
+/// The slug of a `"class:<slug>"` id; an old slug of a class renamed since (its name is product
+/// identity) as its new slug.
+fn bare_class_slug(class_id_str: &str) -> Option<String> {
+    class_id_str.strip_prefix("class:").map(|slug| crate::rules_core::sheet_rule_package::current_slug("class", slug))
 }
 
 /// Every Monster-typed class record in every book with a `class/` folder, keyed by slug
@@ -208,7 +214,7 @@ fn monster_class_records() -> &'static BTreeMap<String, ClassChassis> {
 
 /// The Monster-typed class record behind `class_id_str` (`"class:<slug>"`), or `None`.
 pub(crate) fn monster_record(class_id_str: &str) -> Option<&'static ClassChassis> {
-    monster_class_records().get(class_id_str.strip_prefix("class:")?)
+    monster_class_records().get(&bare_class_slug(class_id_str)?)
 }
 
 /// The rule id of the one race a Monster-typed class's record admits (its `applies` holds that
@@ -480,9 +486,9 @@ mod tests {
             }
         }
         let expected: Vec<(String, String, String)> = [
-            ("cyphermage", "adventurers_guide", "inner_sea_magic"),
-            ("hellknight", "adventurers_guide", "inner_sea_world_guide"),
-            ("red_mantis_assassin", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", "adventurers_guide", "inner_sea_magic"),
         ]
         .iter()
         .map(|(s, a, b)| (s.to_string(), a.to_string(), b.to_string()))

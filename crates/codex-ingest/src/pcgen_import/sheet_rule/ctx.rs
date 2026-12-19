@@ -145,6 +145,11 @@ pub struct CorpusIndex {
     /// ` ~ ` segments. Another record's shipped reference or pool name spells one of them with the
     /// neutral key (`Codex-Named Unit (<coordinates>) ~ <feature>`).
     pub renamed_spellings: BTreeMap<String, Vec<String>>,
+    /// A record whose name is product identity converts under a neutral id (`super::rename_declared_pi_names`):
+    /// its old `kind:slug` key (`renamed_id_key`) -> the slug it carries now, written as `_id_aliases.json`.
+    pub id_aliases: BTreeMap<String, String>,
+    /// New id -> the inventory unit id it was renamed from.
+    pub renamed_from: BTreeMap<RuleId, RuleId>,
     /// SD-37 E5.4: every Starfinder `FOLLOWER:` companion modifier whose role a record offers
     /// (`companion_mod.rs`), converted after the records.
     pub companion_mods: Vec<super::companion_mod::CompanionModDecl>,

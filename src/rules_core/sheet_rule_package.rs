@@ -81,6 +81,39 @@ pub fn package() -> &'static Result<SheetRulePackage, String> {
     PACKAGE.get_or_init(|| load_package_from(&repo_root()))
 }
 
+/// This checkout's (or the packaged app's) renamed-id table, `data/sheet_rules/_id_aliases.json`
+/// ([`crate::rules_core::sheet_rule::SheetRulePackage::renamed_slug`]), read alone and once: the
+/// character-record readers that hold no package use it. Empty when the file is absent.
+fn renamed_table() -> &'static std::collections::BTreeMap<String, String> {
+    static RENAMED: OnceLock<std::collections::BTreeMap<String, String>> = OnceLock::new();
+    RENAMED.get_or_init(|| {
+        let path = repo_root().join("data/sheet_rules").join(crate::rules_core::sheet_rule::RENAMED_IDS_FILE);
+        std::fs::read_to_string(path).ok().and_then(|text| serde_json::from_str(&text).ok()).unwrap_or_default()
+    })
+}
+
+/// The slug a character record's `kind` slug names now: the neutral slug of a record renamed
+/// because its name is product identity, else `slug` itself. An old save loads through it.
+pub fn current_slug(kind: &str, slug: &str) -> String {
+    renamed_table().get(&crate::rules_core::sheet_rule::renamed_id_key(kind, slug)).cloned().unwrap_or_else(|| slug.to_string())
+}
+
+/// The rule id a character record's `book:kind:slug[#suffix]` names now ([`current_slug`]).
+pub fn current_rule_id(id: &str) -> String {
+    let (book, kind, old) = crate::rules_core::sheet_rule::split_rule_id(id);
+    if kind.is_empty() || old.is_empty() {
+        return id.to_string();
+    }
+    let new = current_slug(kind, old);
+    if new == old {
+        return id.to_string();
+    }
+    match id.split_once('#') {
+        Some((_, suffix)) => format!("{book}:{kind}:{new}#{suffix}"),
+        None => format!("{book}:{kind}:{new}"),
+    }
+}
+
 /// SD-36 F3c4: the character's legacy Path-A picks (`choice:<pool> -> <ns>:<member>`) linked to
 /// the converted options its held choosers offer for them
 /// ([`crate::rules_core::sheet_rule::link_path_a_picks`], one rule), over the process-wide

@@ -305,7 +305,7 @@ mod tests {
         assert_eq!(deed[0].value, "+2");
         assert_eq!(deed[0].label, "Gunslinger Initiative", "the line keeps the record's words");
         assert_eq!(deed[0].condition, "when active", "the engine's own condition words");
-        assert!(notes.initiative.iter().all(|n| n.rule_id != "advanced_players_guide:trait:trait_veteran_of_battle"), "{notes:#?}");
+        assert!(notes.initiative.iter().all(|n| n.rule_id != "advanced_players_guide:trait:codex_named_unit_trait_advanced_players_guide_apg_abilities_lst_235"), "{notes:#?}");
     }
 
     /// A Human Fighter 3 (Aldric's build on the census fixture): CRB p.55, Bravery "Starting at

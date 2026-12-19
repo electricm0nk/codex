@@ -263,9 +263,9 @@ mod tests {
         }
         shadowed.sort();
         let expected: Vec<(String, String, String)> = [
-            ("cyphermage", "adventurers_guide", "inner_sea_magic"),
-            ("hellknight", "adventurers_guide", "inner_sea_world_guide"),
-            ("red_mantis_assassin", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", "adventurers_guide", "inner_sea_magic"),
         ]
         .iter()
         .map(|(s, a, b)| (s.to_string(), a.to_string(), b.to_string()))

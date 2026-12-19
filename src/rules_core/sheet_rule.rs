@@ -962,6 +962,7 @@ impl SheetRule {
 // toward zero exactly once, at the `SheetValue` boundary.
 // ===========================================================================
 
+use crate::rules_core::sheet_rule_package::{current_rule_id, current_slug};
 use std::collections::{BTreeMap, BTreeSet};
 use std::ops::{Add, Div, Mul};
 use std::sync::OnceLock;
@@ -1122,6 +1123,10 @@ pub struct SheetRulePackage {
     /// The game system this package's rules belong to; it picks the stacking types the
     /// `Var` fold uses ([`stacking_types`]).
     system: GameSystem,
+    /// A record whose name is product identity ships under a neutral slug: its old `kind:slug`,
+    /// by [`renamed_id_key`] -> the slug it carries now (`_id_aliases.json`). An old id or slug a
+    /// saved character holds reads the record through it.
+    renamed: BTreeMap<String, String>,
 }
 
 /// Each converted book's `.pcc` `SOURCEDATE:` (`YYYY-MM`), read as the converter's
@@ -1203,6 +1208,21 @@ pub fn slug(name: &str) -> String {
     out
 }
 
+/// The renamed table's file in a sheet-rules directory (old `kind:slug` key -> new slug).
+pub const RENAMED_IDS_FILE: &str = "_id_aliases.json";
+
+/// The key the renamed table (`_id_aliases.json`, [`SheetRulePackage::renamed_slug`]) files a
+/// renamed record's old `kind` and `slug` under: FNV-1a (64-bit) of `kind:slug`, in hex. Only the
+/// hash ships, never the old name; the converter and the package compute it the same way.
+pub fn renamed_id_key(kind: &str, slug: &str) -> String {
+    let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
+    for byte in kind.bytes().chain([b':']).chain(slug.bytes()) {
+        hash ^= u64::from(byte);
+        hash = hash.wrapping_mul(0x0100_0000_01b3);
+    }
+    format!("{hash:016x}")
+}
+
 /// `"<book>:<kind>:<slug>"` -> `(book, kind, slug)`; a `#suffix` sibling keeps its parent's slug.
 pub fn split_rule_id(id: &str) -> (&str, &str, &str) {
     let mut parts = id.splitn(3, ':');
@@ -1278,6 +1298,7 @@ impl SheetRulePackage {
             taken_on_class: BTreeMap::new(),
             always_held: BTreeSet::new(),
             system,
+            renamed: BTreeMap::new(),
         }
     }
 
@@ -1347,7 +1368,36 @@ impl SheetRulePackage {
     }
 
     pub fn rule(&self, id: &str) -> Option<&SheetRule> {
-        self.rules.get(id)
+        self.rules.get(id).or_else(|| self.rules.get(&self.renamed_id(id)?))
+    }
+
+    /// Install the renamed table (`_id_aliases.json`: [`renamed_id_key`] -> new slug).
+    pub fn set_renamed(&mut self, renamed: BTreeMap<String, String>) {
+        self.renamed = renamed;
+    }
+
+    /// The slug a record renamed from `kind:slug` carries now, if it was renamed.
+    pub fn renamed_slug(&self, kind: &str, slug: &str) -> Option<&str> {
+        if self.renamed.is_empty() {
+            return None;
+        }
+        self.renamed.get(&renamed_id_key(kind, slug)).map(String::as_str)
+    }
+
+    /// The id a renamed record's old id (`book:kind:old#suffix`) names now.
+    pub fn renamed_id(&self, id: &str) -> Option<RuleId> {
+        let (book, kind, old) = split_rule_id(id);
+        let new = self.renamed_slug(kind, old)?;
+        Some(match id.split_once('#') {
+            Some((_, suffix)) => format!("{book}:{kind}:{new}#{suffix}"),
+            None => format!("{book}:{kind}:{new}"),
+        })
+    }
+
+    /// The ids filed under `kind` and `slug`, or under the slug a renamed `slug` carries now.
+    fn ids_of(&self, kind: &str, slug: &str) -> Option<&Vec<RuleId>> {
+        let of_kind = self.by_kind_slug.get(kind)?;
+        of_kind.get(slug).or_else(|| of_kind.get(self.renamed_slug(kind, slug)?))
     }
 
     /// Whether `id` (a principal or one of its `#suffix` siblings) belongs to a record every
@@ -1408,7 +1458,7 @@ impl SheetRulePackage {
     /// words only; else the lexicographically first book id -- one line per record, never one
     /// per printing.
     pub fn find(&self, kind: &str, slug: &str) -> Option<&RuleId> {
-        let ids = self.by_kind_slug.get(kind)?.get(slug)?;
+        let ids = self.ids_of(kind, slug)?;
         if let Some(core) = ids.iter().find(|id| id.starts_with("core_rulebook:")) {
             return Some(core);
         }
@@ -1451,7 +1501,7 @@ impl SheetRulePackage {
 
     /// Every rule of `kind` with this slug, one per book that carries it (empty when none).
     pub fn find_all(&self, kind: &str, slug: &str) -> &[RuleId] {
-        self.by_kind_slug.get(kind).and_then(|m| m.get(slug)).map_or(&[], Vec::as_slice)
+        self.ids_of(kind, slug).map_or(&[], Vec::as_slice)
     }
 
     /// The rule with this slug in every kind that carries it (SD-36 F4pre), one per kind: the
@@ -1609,6 +1659,29 @@ pub fn id_slug(id: &str) -> String {
     slug(id.rsplit(':').next().unwrap_or(id))
 }
 
+/// A character record's selection id (`domain:air`, `book:kind:slug`) as the rules name it now: a
+/// record renamed because its name is product identity by its new id or slug.
+fn current_selection(selection_id: &str) -> String {
+    let renamed = current_rule_id(selection_id);
+    if renamed != selection_id {
+        return renamed;
+    }
+    let Some((head, member)) = selection_id.rsplit_once(':') else { return selection_id.to_string() };
+    let namespace = slug(head.rsplit(':').next().unwrap_or(head));
+    let new = current_slug(&namespace, &slug(member));
+    if new == slug(member) {
+        selection_id.to_string()
+    } else {
+        format!("{head}:{new}")
+    }
+}
+
+/// A character record's class id as the rules name the class: [`id_slug`], then the neutral slug
+/// of a class renamed because its name is product identity (an old save's `hellknight`).
+fn class_slug(class_id: &str) -> ClassId {
+    current_slug("class", &id_slug(class_id))
+}
+
 /// Size ordinal (Fine = 0 .. Colossal = 8) of the size modifier table row.
 pub fn size_ordinal(size: crate::rules_core::size::SizeCategory) -> i64 {
     use crate::rules_core::size::SizeCategory as S;
@@ -1653,8 +1726,7 @@ impl CharacterFacts {
     ) -> CharacterFacts {
         use crate::rules_core::rules_catalog::crb::race_tables::{race_id_from_token, race_size};
         let chosen = &input.chosen;
-        let class_levels: Vec<(ClassId, i64)> =
-            chosen.class_levels.iter().map(|c| (id_slug(&c.class_id), i64::from(c.level))).collect();
+        let class_levels: Vec<(ClassId, i64)> = chosen.class_levels.iter().map(|c| (class_slug(&c.class_id), i64::from(c.level))).collect();
         let level = class_levels.iter().map(|(_, l)| *l).sum();
         let s = &chosen.ability_scores;
         let m = &computation.ability_modifiers;
@@ -1693,12 +1765,12 @@ impl CharacterFacts {
             .collect();
         let mut picks = CharacterFacts::default();
         for c in &chosen.selected_choices {
-            picks.record_pick(&c.choice_set_id, &c.selection_id);
+            picks.record_saved_pick(&c.choice_set_id, &c.selection_id);
         }
         // A pick that names a parameter (E3.26: a class feature's weapon, spell, skill) records it under the record's own choice.
         for pick in &chosen.ability_selections {
             if let Some(target) = &pick.target {
-                picks.record_pick(&pick.record_key, target);
+                picks.record_saved_pick(&pick.record_key, target);
             }
         }
         CharacterFacts {
@@ -1749,18 +1821,17 @@ impl CharacterFacts {
     /// calls (the weapon proficiency verdict). Base attack, saves, totals and speed are not here.
     pub fn from_record(input: &crate::rules_core::character_input::CharacterInput) -> CharacterFacts {
         let chosen = &input.chosen;
-        let class_levels: Vec<(ClassId, i64)> =
-            chosen.class_levels.iter().map(|c| (id_slug(&c.class_id), i64::from(c.level))).collect();
+        let class_levels: Vec<(ClassId, i64)> = chosen.class_levels.iter().map(|c| (class_slug(&c.class_id), i64::from(c.level))).collect();
         let s = &chosen.ability_scores;
         let ability_scores = [s.strength, s.dexterity, s.constitution, s.intelligence, s.wisdom, s.charisma].map(i64::from);
         let mut picks = CharacterFacts::default();
         for c in &chosen.selected_choices {
-            picks.record_pick(&c.choice_set_id, &c.selection_id);
+            picks.record_saved_pick(&c.choice_set_id, &c.selection_id);
         }
         // A pick that names a parameter (E3.26: a class feature's weapon, spell, skill) records it under the record's own choice.
         for pick in &chosen.ability_selections {
             if let Some(target) = &pick.target {
-                picks.record_pick(&pick.record_key, target);
+                picks.record_saved_pick(&pick.record_key, target);
             }
         }
         let level = class_levels.iter().map(|(_, l)| *l).sum();
@@ -1794,6 +1865,12 @@ impl CharacterFacts {
         if let Some(namespace) = selection_id.rsplit(':').nth(1) {
             self.pick_namespaces.entry(choice_set_id.to_owned()).or_default().insert(member, slug(namespace));
         }
+    }
+
+    /// [`CharacterFacts::record_pick`] for a pick the character record holds: an old save's pick
+    /// of a record renamed since (its name is product identity) names it by its new id and slug.
+    fn record_saved_pick(&mut self, choice_set_id: &str, selection_id: &str) {
+        self.record_pick(&current_rule_id(choice_set_id), &current_selection(selection_id));
     }
 }
 
@@ -1851,8 +1928,7 @@ impl HeldSeed {
     /// features: for a reader the computation itself calls.
     pub fn from_record(input: &crate::rules_core::character_input::CharacterInput) -> HeldSeed {
         let chosen = &input.chosen;
-        let classes: Vec<(String, i64)> =
-            chosen.class_levels.iter().map(|c| (id_slug(&c.class_id), i64::from(c.level))).collect();
+        let classes: Vec<(String, i64)> = chosen.class_levels.iter().map(|c| (class_slug(&c.class_id), i64::from(c.level))).collect();
         // A feat recorded with its sub-choice (`"Weapon Focus (Longbow)"`) names the same converted
         // record as `weapon_focus`: the seed carries both shapes, so the feat is held either way
         // (SD-36 F3p; was local to `feat_prereqs::PrereqFacts::new`).
@@ -1870,7 +1946,7 @@ impl HeldSeed {
             equipment: chosen.equipment_selections.iter().map(|e| id_slug(&e.item_id)).collect(),
             spells: chosen.spells_selected.iter().map(|s| id_slug(&s.spell_id)).collect(),
             // shortcut: a spell chosen through two classes reads the first one's caster level; no seed holds one.
-            spell_classes: chosen.spells_selected.iter().rev().map(|s| (id_slug(&s.spell_id), id_slug(&s.source_class_id))).collect(),
+            spell_classes: chosen.spells_selected.iter().rev().map(|s| (id_slug(&s.spell_id), class_slug(&s.source_class_id))).collect(),
             skills: chosen.skill_allocations.iter().filter(|a| a.ranks > 0).map(|a| id_slug(&a.skill_id)).collect(),
             race_traits: Vec::new(),
             class_features: Vec::new(),
@@ -1894,13 +1970,13 @@ impl HeldSeed {
                     pick.pool != parameter_pool
                         || !chosen.ability_selections.iter().any(|other| other.record_key == pick.record_key && other.pool != parameter_pool)
                 })
-                .map(|pick| pick.record_key.clone())
+                .map(|pick| current_rule_id(&pick.record_key))
                 .chain(
                     chosen
                         .selected_choices
                         .iter()
                         .filter(|choice| choice.choice_set_id == crate::rules_core::archetype_resolver::ARCHETYPE_CHOICE_ID)
-                        .map(|choice| choice.selection_id.clone()),
+                        .map(|choice| current_rule_id(&choice.selection_id)),
                 )
                 .collect(),
         }
@@ -3628,8 +3704,9 @@ mod evaluate_tests {
     /// SD-36 Epic E engine-P1-4: a record with no recoverable corpus name (most commonly a
     /// PI-redacted NAME field) must never print the ingest pipeline's own internal placeholder
     /// on a real character's sheet -- `render_sheet()`/the desktop DTO both read `SheetLine.label`,
-    /// which is the only thing under test here. `inner_sea_world_guide:class_feature:order_of_
-    /// the_rack` (a real Hellknight Order feature, PI-redacted name) is the finding's own example.
+    /// which is the only thing under test here. The finding's own example, an Order feature of
+    /// Inner Sea World Guide whose name is product identity, read by its old id: its id is neutral
+    /// now, so the name its id spells is neutral too, never the name the record withholds.
     #[test]
     fn a_placeholder_labelled_record_prints_its_source_derived_name_not_the_ingest_identifier() {
         let package = package();
@@ -3639,7 +3716,8 @@ mod evaluate_tests {
         assert!(rule.label.starts_with("Codex-Named Unit ("), "fixture assumption: this record's raw label is still the ingest-pipeline stand-in");
         let line = evaluate(rule, &held, package, &facts, EvalContext::default());
         assert!(!line.label.starts_with("Codex-Named Unit ("), "the ingest-pipeline stand-in must never reach SheetLine.label: {:?}", line.label);
-        assert_eq!(line.label, "Order Of The Rack");
+        assert_eq!(line.label, title_case_slug(split_rule_id(&rule.id).2));
+        assert!(line.label.starts_with("Codex Named Unit Class Feature") && !line.label.contains("Rack"), "{:?}", line.label);
     }
 
     /// The per-kind gate: every rule of every kind in the live package evaluates for a probe
@@ -4760,7 +4838,9 @@ mod evaluate_tests {
             ("skill", "craft_tattoos", "inner_sea_magic"),
             ("trait", "trait_child_of_nature", "advanced_players_guide"),
         ] {
-            assert_eq!(package.find(kind, slug).map(String::as_str), Some(format!("{book}:{kind}:{slug}").as_str()));
+            // A record renamed since (its name is product identity) is found by its old slug, in the same book.
+            let found = package.find(kind, slug).map(|id| split_rule_id(id).0);
+            assert_eq!(found, Some(book), "{kind} {slug}");
         }
     }
 
@@ -4793,6 +4873,30 @@ mod evaluate_tests {
             .filter(|b| !b.starts_with('_') && book_source_date(b).is_none() && !UNDATED_BOOKS.contains(&b.as_str()))
             .collect();
         assert!(missing.is_empty(), "books with no printing date: {missing:?}");
+    }
+
+    /// A record whose name is product identity ships under a neutral id; the old id and the old
+    /// slug a saved character holds still read it, through the package's renamed table, which
+    /// files the old `kind:slug` by its hash only.
+    #[test]
+    fn an_old_id_and_an_old_slug_read_the_renamed_record() {
+        let mut package = SheetRulePackage::new();
+        for id in ["book_a:class:codex_named_unit_class_book_a_x_lst_3", "book_a:class:codex_named_unit_class_book_a_x_lst_3#bonus0", "book_a:class:fighter"] {
+            let mut r = rule_with_value(SheetValue::Text);
+            r.id = id.into();
+            package.insert_rule(r);
+        }
+        package.set_renamed(BTreeMap::from([(renamed_id_key("class", "old_name"), "codex_named_unit_class_book_a_x_lst_3".to_string())]));
+        package.finish();
+        let new = "book_a:class:codex_named_unit_class_book_a_x_lst_3";
+        assert_eq!(package.rule("book_a:class:old_name").map(|r| r.id.as_str()), Some(new));
+        assert_eq!(package.rule("book_a:class:old_name#bonus0").map(|r| r.id.as_str()), Some("book_a:class:codex_named_unit_class_book_a_x_lst_3#bonus0"));
+        assert!(package.rule("book_b:class:old_name").is_none(), "another book's old id names nothing");
+        assert_eq!(package.find("class", "old_name").map(String::as_str), Some(new));
+        assert_eq!(package.find_all("class", "old_name"), [new.to_string()]);
+        assert_eq!(package.find("class", "fighter").map(String::as_str), Some("book_a:class:fighter"));
+        assert!(package.find("class", "other").is_none());
+        assert!(!renamed_id_key("class", "old_name").contains("old"), "the key does not carry the name");
     }
 }
 

@@ -4511,7 +4511,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_600)",
 "rules": [
-"adventurers_guide:class_feature:magaambyan_initiate_halcyon_spell_lore"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_600"
 ]
 },
 {
@@ -4652,7 +4652,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_18)",
 "rules": [
-"adventurers_guide:class_feature:aldori_swordlord_quick_draw_combat_feat"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_18"
 ]
 },
 {
@@ -4662,7 +4662,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_603)",
 "rules": [
-"adventurers_guide:class_feature:magaambyan_initiate_druid_spell"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_603"
 ]
 },
 {
@@ -4672,7 +4672,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_604)",
 "rules": [
-"adventurers_guide:class_feature:magaambyan_initiate_good_cleric_spell"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_604"
 ]
 },
 {
@@ -4876,7 +4876,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_846)",
 "rules": [
-"adventurers_guide:class_feature:armiger_hellknight_order"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_846"
 ]
 },
 {
@@ -5271,7 +5271,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1168)",
 "rules": [
-"adventurers_guide:class_feature:medium_the_twice_damned_prince_spirit"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1168"
 ]
 },
 {
@@ -5504,7 +5504,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1041)",
 "rules": [
-"adventurers_guide:class_feature:name_keeper_pathfinders_past"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1041"
 ]
 },
 {
@@ -5683,7 +5683,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_891)",
 "rules": [
-"adventurers_guide:class_feature:magic_warrior_magaambya_spell_access_lvl_0"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_891"
 ]
 },
 {
@@ -5693,7 +5693,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_892)",
 "rules": [
-"adventurers_guide:class_feature:magic_warrior_magaambya_spell_access_lvl_1"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_892"
 ]
 },
 {
@@ -5703,7 +5703,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_893)",
 "rules": [
-"adventurers_guide:class_feature:magic_warrior_magaambya_spell_access_lvl_2"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_893"
 ]
 },
 {
@@ -5713,7 +5713,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_894)",
 "rules": [
-"adventurers_guide:class_feature:magic_warrior_magaambya_spell_access_lvl_3"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_894"
 ]
 },
 {
@@ -5723,7 +5723,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_895)",
 "rules": [
-"adventurers_guide:class_feature:magic_warrior_magaambya_spell_access_lvl_4"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_895"
 ]
 },
 {
@@ -5733,7 +5733,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_896)",
 "rules": [
-"adventurers_guide:class_feature:magic_warrior_magaambya_spell_access_lvl_5"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_896"
 ]
 },
 {
@@ -5743,7 +5743,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_897)",
 "rules": [
-"adventurers_guide:class_feature:magic_warrior_magaambya_spell_access_lvl_6"
+"adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_897"
 ]
 },
 {
@@ -7359,7 +7359,7 @@
 "grantor": "archetype",
 "owner": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_160)",
 "rules": [
-"inner_sea_magic:class_feature:bard_archetype_chelish_diva"
+"inner_sea_magic:class_feature:codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_160"
 ]
 },
 {
@@ -7380,7 +7380,7 @@
 "grantor": "archetype",
 "owner": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_187)",
 "rules": [
-"inner_sea_magic:class_feature:cleric_archetype_varisian_pilgrim"
+"inner_sea_magic:class_feature:codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_187"
 ]
 },
 {
@@ -7390,8 +7390,8 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_224)",
 "rules": [
-"inner_sea_magic:class_feature:varisian_pilgrim_domain_exploration_subdomain",
-"inner_sea_magic:class_feature:varisian_pilgrim_domain_exploration_subdomain#bonus1"
+"inner_sea_magic:class_feature:codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_224",
+"inner_sea_magic:class_feature:codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_224#bonus1"
 ]
 },
 {
@@ -7401,7 +7401,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_225)",
 "rules": [
-"inner_sea_magic:class_feature:varisian_pilgrim_domain_fate_subdomain"
+"inner_sea_magic:class_feature:codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_225"
 ]
 },
 {
@@ -7411,7 +7411,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_226)",
 "rules": [
-"inner_sea_magic:class_feature:varisian_pilgrim_domain_freedom_subdomain"
+"inner_sea_magic:class_feature:codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_226"
 ]
 },
 {
@@ -7421,7 +7421,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_227)",
 "rules": [
-"inner_sea_magic:class_feature:varisian_pilgrim_domain_seasons_subdomain"
+"inner_sea_magic:class_feature:codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_227"
 ]
 },
 {
@@ -7431,8 +7431,8 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_228)",
 "rules": [
-"inner_sea_magic:class_feature:varisian_pilgrim_domain_trade_subdomain",
-"inner_sea_magic:class_feature:varisian_pilgrim_domain_trade_subdomain#bonus1"
+"inner_sea_magic:class_feature:codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_228",
+"inner_sea_magic:class_feature:codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_228#bonus1"
 ]
 },
 {
@@ -7442,7 +7442,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_213)",
 "rules": [
-"inner_sea_magic:class_feature:varisian_pilgrim_blessing_of_the_harrow"
+"inner_sea_magic:class_feature:codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_213"
 ]
 },
 {
@@ -7643,7 +7643,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_inner_sea_world_guide_iswg_abilities_class_lst_177)",
 "rules": [
-"inner_sea_world_guide:class_feature:hermean_blood_strength"
+"inner_sea_world_guide:class_feature:codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_177"
 ]
 },
 {
@@ -7653,7 +7653,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_inner_sea_world_guide_iswg_abilities_class_lst_178)",
 "rules": [
-"inner_sea_world_guide:class_feature:hermean_blood_dexterity"
+"inner_sea_world_guide:class_feature:codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_178"
 ]
 },
 {
@@ -7663,7 +7663,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_inner_sea_world_guide_iswg_abilities_class_lst_179)",
 "rules": [
-"inner_sea_world_guide:class_feature:hermean_blood_intelligence"
+"inner_sea_world_guide:class_feature:codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_179"
 ]
 },
 {
@@ -7673,7 +7673,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_inner_sea_world_guide_iswg_abilities_class_lst_180)",
 "rules": [
-"inner_sea_world_guide:class_feature:hermean_blood_wisdom"
+"inner_sea_world_guide:class_feature:codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_180"
 ]
 },
 {
@@ -7683,7 +7683,7 @@
 "grantor": "other",
 "owner": "Codex-Named Unit (class_feature_inner_sea_world_guide_iswg_abilities_class_lst_181)",
 "rules": [
-"inner_sea_world_guide:class_feature:hermean_blood_charisma"
+"inner_sea_world_guide:class_feature:codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_181"
 ]
 },
 {

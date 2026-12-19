@@ -1165,4 +1165,48 @@ mod tests {
         assert!(row(&root).is_empty(), "another system's input stays as it was saved");
         fs::remove_dir_all(&root).ok();
     }
+
+    /// A record whose name is product identity ships under a neutral id. A save made before holds
+    /// its old id: the class `hellknight`, the deity the bio names. Loaded, it holds the same
+    /// records under their new ids: the class is the same oracle row, its level-1 class features
+    /// are held, and the deity pick reads the same deity record.
+    #[test]
+    fn a_saved_character_holding_an_old_id_loads_the_same_pick_under_the_new_id() {
+        use crate::rules_core::pilot_compute::CHARACTER_DEITY_CHOICE_ID;
+        use crate::rules_core::sheet_rule::{held_set, CharacterFacts, Granter, HeldSeed};
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("real data/sheet_rules loads");
+        let root = tempdir("renamed-ids");
+        let mut envelope = envelope_with(Vec::new());
+        envelope.character_input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:hellknight".to_owned(), level: 1 }];
+        SavedCharacterStore::save(&envelope, &root).unwrap();
+        fs::write(root.join("bio.json"), r#"{"deity":"Asmodeus"}"#).unwrap();
+        let input = SavedCharacterStore::load(&root).unwrap().character_input;
+        fs::remove_dir_all(&root).ok();
+
+        let facts = CharacterFacts::from_record(&input);
+        let seed = HeldSeed::from_record(&input);
+        let class = "codex_named_unit_class_adventurers_guide_ag_classes_lst_170";
+        assert_eq!(facts.class_levels, [(class.to_string(), 1)]);
+        assert_eq!(seed.classes, [(class.to_string(), 1)]);
+        let class_rule = package.rule(package.find("class", class).expect("the class reads under its new slug")).unwrap();
+        assert_eq!(class_rule.id, format!("adventurers_guide:class:{class}"));
+        assert_eq!(class_rule.provenance.closure_rows.first().map(String::as_str), Some("pathfinder/paizo/roleplaying_game/adventurers_guide/ag_classes.lst:170"));
+        let first_level: Vec<&str> = package
+            .rules
+            .values()
+            .filter(|rule| rule.granted_by.iter().any(|g| matches!(&g.by, Granter::Class { id, at_level: 1 } if id == class)))
+            .map(|rule| rule.id.as_str())
+            .collect();
+        assert!(!first_level.is_empty(), "the class grants features at level 1");
+        let held = held_set(package, &seed, &facts);
+        for id in &first_level {
+            assert!(held.holds(id), "{id} is held at class level 1");
+        }
+
+        let (deity, _) = facts.choices[CHARACTER_DEITY_CHOICE_ID].first().expect("the deity pick").clone();
+        let deity_rule = package.rule(package.find("deity", &deity).expect("the deity pick reads")).unwrap();
+        assert_eq!(deity_rule.id, "core_rulebook:deity:codex_named_unit_deity_core_rulebook_cr_deities_lst_21");
+        assert_eq!(deity_rule.provenance.closure_rows.first().map(String::as_str), Some("pathfinder/paizo/roleplaying_game/core_rulebook/cr_deities.lst:21"));
+        assert_eq!(package.rule("core_rulebook:deity:asmodeus").map(|r| r.id.as_str()), Some(deity_rule.id.as_str()), "the old id reads it too");
+    }
 }

@@ -613,6 +613,64 @@ fn renamed_by_joined_name(index: &ctx::CorpusIndex) -> BTreeMap<String, String> 
     by_name.into_iter().filter_map(|(name, identifier)| identifier.map(|identifier| (name, identifier))).collect()
 }
 
+/// Whether a record's name is product identity as the converter reads it for the label: the corpus
+/// redacted it (`pi_field`), or a row of the object says `NAMEISPI:YES`.
+fn name_is_declared_pi(record: &RecordRef, closure: &Closure) -> bool {
+    record.pi_fields.iter().any(|f| f == "name")
+        || closure.rows.iter().any(|row| row.tokens.iter().any(|(k, v)| k == "NAMEISPI" && v.trim().eq_ignore_ascii_case("YES")))
+}
+
+/// What [`rename_declared_pi_names`] renamed.
+#[derive(Debug, Default)]
+pub struct Renamed {
+    /// Old `kind:slug` key ([`renamed_id_key`]) -> the slug it carries now.
+    pub aliases: BTreeMap<String, String>,
+    /// New id -> old id.
+    pub from: BTreeMap<RuleId, RuleId>,
+}
+
+/// A record whose name is product identity converts under a neutral id and file name: its slug is
+/// the slug of its neutral name (`codex_named_unit_<kind>_<book>_<file>_<line>`, the corpus file's
+/// own name). Every printing of the same `kind:slug` takes one slug, as before, so a pick still
+/// names the object, not a printing: the slug of the printing [`SheetRulePackage::find`] reads
+/// (`core_rulebook`, else the first book id) among those whose name is declared. The old
+/// `kind:slug`, and each other printing's own neutral slug, map to it ([`Renamed::aliases`]).
+/// A new slug another record already holds is left unrenamed (never two records under one id).
+pub fn rename_declared_pi_names(records: &mut [RecordRef], closures: &[Closure]) -> Renamed {
+    let old_slug = |id: &str| id.splitn(3, ':').nth(2).unwrap_or("").to_string();
+    let mut groups: BTreeMap<(String, String), Vec<usize>> = BTreeMap::new();
+    for (i, r) in records.iter().enumerate() {
+        groups.entry((r.kind.clone(), old_slug(&r.id))).or_default().push(i);
+    }
+    let taken: BTreeSet<String> = records.iter().map(|r| r.id.clone()).collect();
+    let mut renamed = Renamed::default();
+    let mut new_slugs: BTreeSet<(String, String)> = BTreeSet::new();
+    for ((kind, old), members) in &groups {
+        let declared: Vec<usize> = members.iter().copied().filter(|&i| closures.get(i).is_some_and(|c| name_is_declared_pi(&records[i], c))).collect();
+        let Some(&rep) = declared.iter().find(|&&i| records[i].book == "core_rulebook").or_else(|| declared.iter().min_by(|&&a, &&b| records[a].id.cmp(&records[b].id))) else {
+            continue;
+        };
+        let new = slug(&convert::neutral_label(&records[rep]));
+        let clash = new.is_empty()
+            || new == *old
+            || !new_slugs.insert((kind.clone(), new.clone()))
+            || members.iter().any(|&i| taken.contains(&format!("{}:{kind}:{new}", records[i].book)));
+        if clash {
+            continue;
+        }
+        renamed.aliases.insert(renamed_id_key(kind, old), new.clone());
+        for &i in members {
+            let own = slug(&convert::neutral_label(&records[i]));
+            if declared.contains(&i) && own != new {
+                renamed.aliases.insert(renamed_id_key(kind, &own), new.clone());
+            }
+            let id = format!("{}:{kind}:{new}", records[i].book);
+            renamed.from.insert(id.clone(), std::mem::replace(&mut records[i].id, id));
+        }
+    }
+    renamed
+}
+
 /// Record both ids of a newly seen ambiguous pair (the first-indexed one once).
 fn push_candidates(map: &mut BTreeMap<(String, String), Vec<RuleId>>, pair: &(String, String), existing: &RuleId, id: &RuleId) {
     let list = map.entry(pair.clone()).or_default();
@@ -675,7 +733,7 @@ fn index_own_variables(index: &mut CorpusIndex, id: &RuleId, row: &closure::Clos
     }
 }
 
-pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, Vec<Closure>) {
+pub fn build_index(tree: &PinnedTree, mut records: Vec<RecordRef>) -> (CorpusIndex, Vec<Closure>) {
     let mut index = CorpusIndex::default();
     let mut closures: Vec<Closure> = Vec::with_capacity(records.len());
     let mut placeholder_declared: Vec<((String, String), RuleId)> = Vec::new();
@@ -683,14 +741,25 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     let mut row_declared_category: Vec<((String, String), RuleId, bool)> = Vec::new();
     let mut codex_id_declared: Vec<((String, String), RuleId)> = Vec::new();
     let plain_targets = plain_targets_of_mod_records(tree, &records);
-    for (r, plain_target) in records.iter().zip(plain_targets) {
-        let closure = if r.rel_path.is_empty() {
-            Closure::default()
-        } else if let Some((path, line)) = plain_target {
-            tree.closure(&path, line, None, "", &r.key, None)
-        } else {
-            tree.closure(&r.rel_path, r.line, r.shipped_tokens.as_deref(), &r.category, &r.key, r.copy_base_key.as_deref())
-        };
+    let record_closures: Vec<Closure> = records
+        .iter()
+        .zip(plain_targets)
+        .map(|(r, plain_target)| {
+            if r.rel_path.is_empty() {
+                Closure::default()
+            } else if let Some((path, line)) = plain_target {
+                tree.closure(&path, line, None, "", &r.key, None)
+            } else {
+                tree.closure(&r.rel_path, r.line, r.shipped_tokens.as_deref(), &r.category, &r.key, r.copy_base_key.as_deref())
+            }
+        })
+        .collect();
+    // shortcut: Pathfinder only. A Starfinder save's picks do not read the renamed table yet
+    // (`sheet_rule_package::current_slug` reads the Pathfinder package's); rename there with it.
+    let renamed = if tree.system == GameSystem::Pathfinder1e { rename_declared_pi_names(&mut records, &record_closures) } else { Renamed::default() };
+    index.id_aliases = renamed.aliases;
+    index.renamed_from = renamed.from;
+    for (r, closure) in records.iter().zip(record_closures) {
         let cat_u = r.category.to_ascii_uppercase();
         let key_u = r.key.to_ascii_uppercase();
         let name_u = r.name.to_ascii_uppercase();
@@ -749,7 +818,7 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
         // (`ultimate_psionics:monster_ability:xeph_burst`) is named by others by its row's own
         // CATEGORY + KEY (`Special Ability|Xeph ~ Burst`, `up_abilities_race.lst:337`). Indexed
         // last (below), only where nothing else answers the pair.
-        if is_own_codex_id(&r.key, &r.id)
+        if is_own_codex_id(&r.key, index.renamed_from.get(&r.id).unwrap_or(&r.id))
             && let Some(declared) = declared_row_key(tree, r)
             && declared != key_u
         {
@@ -1106,6 +1175,8 @@ pub struct Run {
     /// SD-43 E3.14: pool -> member filter, for the granted pools whose grants carry no `offers`
     /// (`pool_link::pool_member_filters`); written as `_pool_members.json` when not empty.
     pub pool_members: BTreeMap<String, pool_link::PoolMembers>,
+    /// The renamed records' old ids ([`CorpusIndex::id_aliases`]), written as `_id_aliases.json` when not empty.
+    pub id_aliases: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -1835,7 +1906,7 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
     let ability_rows = tree.files.iter().filter(|f| !f.is_pfs && f.family == closure::FileFamily::Ability).flat_map(|f| f.lines.iter().map(String::as_str));
     pool_link::read_internal_choosers_through(ability_rows, &mut decls, &files);
     let pool_members = pool_link::pool_member_filters(&decls, |parent, key| ctx::resolve_rule_in(tree, index, parent, key), &files);
-    Run { files, vars, var_names, refused, tokens: census, defects, report, pool_members }
+    Run { files, vars, var_names, refused, tokens: census, defects, report, pool_members, id_aliases: index.id_aliases.clone() }
 }
 
 // ---- output -----------------------------------------------------------------------------------
@@ -1911,6 +1982,9 @@ pub fn render(run: &Run) -> BTreeMap<String, Vec<u8>> {
     out.insert("_report.json".into(), json_colon_escaped(&run.report));
     if !run.pool_members.is_empty() {
         out.insert("_pool_members.json".into(), json_colon_escaped(&run.pool_members));
+    }
+    if !run.id_aliases.is_empty() {
+        out.insert(RENAMED_IDS_FILE.into(), json_colon_escaped(&run.id_aliases));
     }
     out
 }
@@ -2155,6 +2229,7 @@ mod check_tests {
             defects: BTreeMap::new(),
             report: Report::default(),
             pool_members: BTreeMap::new(),
+            id_aliases: BTreeMap::new(),
         };
         // Never created, never written to -- `read_output` treats a missing directory as empty,
         // exactly like a fresh checkout before the first `sheet_rule_convert` run.
@@ -2188,7 +2263,11 @@ pub fn convert_one_for(repo: &Path, system: GameSystem, unit_id: &str) -> Result
     let tree = PinnedTree::load_for(system, &closure::corpus_root())?;
     let records = load_population(repo, &tree)?;
     let (index, closures) = build_index(&tree, records);
-    let pos = index.records.iter().position(|r| r.id == unit_id).ok_or_else(|| format!("no unit {unit_id}"))?;
+    let pos = index
+        .records
+        .iter()
+        .position(|r| r.id == unit_id || index.renamed_from.get(&r.id).is_some_and(|old| old == unit_id))
+        .ok_or_else(|| format!("no unit {unit_id}"))?;
     let mut c = convert::convert_record(&tree, &index, &index.records[pos], &closures[pos]);
     // D3: a class-selection record also yields its class principal (printed with the rules).
     if let Some(selection) = c.rules.first().cloned()
@@ -2688,6 +2767,59 @@ mod plain_target_tests {
         ];
         let cites: Vec<Option<String>> = plain_targets_of_mod_records(&tree, &records).into_iter().map(|t| t.map(|(p, l)| format!("{p}:{l}"))).collect();
         assert_eq!(cites, [Some("x_abilities_race.lst:1".to_string()), None, None, None, None]);
+    }
+}
+
+/// A record whose own row declares its name product identity (`NAMEISPI:YES`) converts under a
+/// neutral id and file name, the slug of its neutral name; another printing of the same object
+/// takes the same slug, and the old `kind:slug` maps to it. A record whose name is not declared
+/// keeps its id.
+#[cfg(test)]
+mod renamed_id_tests {
+    use super::*;
+
+    fn record(id: &str, book: &str, name: &str, rel_path: &str, line: usize) -> RecordRef {
+        RecordRef {
+            id: id.into(),
+            book: book.into(),
+            kind: "deity".into(),
+            name: name.into(),
+            key: name.into(),
+            category: String::new(),
+            type_facet: String::new(),
+            rel_path: rel_path.into(),
+            line,
+            shipped_tokens: None,
+            prerequisites: Vec::new(),
+            copy_base_key: None,
+            license_pi: false,
+            pi_fields: Vec::new(),
+            description: None,
+            class_name: None,
+            class_selection_of: None,
+            joined: true,
+        }
+    }
+
+    #[test]
+    fn a_rule_from_a_nameispi_row_has_a_neutral_id_and_file_name() {
+        let tree = closure::tests::tree_from_lines(vec![
+            ("x_deities.lst", vec!["Source God\tNAMEISPI:YES\tALIGN:LE", "Plain God\tALIGN:NG"]),
+            ("y_deities.lst", vec!["Source God\tALIGN:LE"]),
+        ]);
+        let records = vec![
+            record("book_a:deity:source_god", "book_a", "Source God", "x_deities.lst", 1),
+            record("book_a:deity:plain_god", "book_a", "Plain God", "x_deities.lst", 2),
+            record("book_b:deity:source_god", "book_b", "Source God", "y_deities.lst", 1),
+        ];
+        let (index, _) = build_index(&tree, records);
+        let ids: Vec<&str> = index.records.iter().map(|r| r.id.as_str()).collect();
+        let new = "codex_named_unit_deity_book_a_x_deities_lst_1";
+        assert_eq!(ids, [format!("book_a:deity:{new}").as_str(), "book_a:deity:plain_god", format!("book_b:deity:{new}").as_str()]);
+        assert_eq!(rule_file_rel("book_a", "deity", ids[0]), format!("book_a/deity/{new}.json"));
+        assert_eq!(index.id_aliases.get(&renamed_id_key("deity", "source_god")).map(String::as_str), Some(new));
+        assert_eq!(index.renamed_from.get(ids[2]).map(String::as_str), Some("book_b:deity:source_god"));
+        assert!(index.id_aliases.values().all(|slug| !slug.contains("source")), "{:?}", index.id_aliases);
     }
 }
 

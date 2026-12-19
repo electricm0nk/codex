@@ -1511,7 +1511,7 @@ fn declared_pi(record: &RecordRef) -> (bool, bool) {
 /// The neutral name of a record whose name is product identity: the corpus's own (its name, else
 /// its key), else the same name built from the record's own row (`codex_neutral_name`), which is
 /// what the corpus generators write.
-fn neutral_label(record: &RecordRef) -> String {
+pub(super) fn neutral_label(record: &RecordRef) -> String {
     let prefix = codex::rules_core::codex_neutral_name::NAME_PREFIX;
     [&record.name, &record.key]
         .into_iter()

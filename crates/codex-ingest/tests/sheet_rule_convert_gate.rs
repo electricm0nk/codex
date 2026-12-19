@@ -127,7 +127,7 @@ fn choice_trait_converts_to_text_with_the_choice_bound() {
 /// feature `adventurers_guide:class_feature:golden_legionnaire_legion_feats`.
 #[test]
 fn a_feature_reads_the_level_counter_its_renamed_class_declares_under_the_neutral_name() {
-    let class = convert_unit("adventurers_guide:class:golden_legionnaire");
+    let class = convert_unit("adventurers_guide:class:codex_named_unit_class_adventurers_guide_ag_classes_lst_136");
     let declared: BTreeSet<&String> = class.var_declares.iter().map(|(id, _)| id).collect();
     let feature = convert_unit("adventurers_guide:class_feature:golden_legionnaire_legion_feats");
     let read: BTreeSet<VarId> = feature.rules.iter().flat_map(|rule| rule.var_ids()).collect();
@@ -166,10 +166,10 @@ fn a_pathfinder_preatt_gate_converts_to_a_base_attack_floor() {
 /// `:600`.
 #[test]
 fn a_reference_spelled_with_a_renamed_records_neutral_key_reaches_the_record_its_source_names() {
-    let archetype = convert_unit("adventurers_guide:class_feature:arcanist_archetype_magaambyan_initiate");
+    let archetype = convert_unit("adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_597");
     let targets: BTreeSet<&str> = archetype.grants_out.iter().map(|(target, _)| target.as_str()).collect();
     assert!(
-        targets.contains("adventurers_guide:class_feature:magaambyan_initiate_halcyon_spell_lore"),
+        targets.contains("adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_600"),
         "the archetype's grant of its feature resolves; it grants {targets:?}, unresolved {:?}",
         archetype.defects.get("unresolved-references")
     );
@@ -184,7 +184,7 @@ fn a_reference_spelled_with_a_terms_neutral_key_reaches_the_record_its_source_na
     let archetype = convert_unit("adventurers_guide:class_feature:magus_archetype_magic_warrior");
     let targets: BTreeSet<&str> = archetype.grants_out.iter().map(|(target, _)| target.as_str()).collect();
     assert!(
-        targets.contains("adventurers_guide:class_feature:magic_warrior_magaambya_spell_access"),
+        targets.contains("adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_889"),
         "the archetype's grant of its feature resolves; it grants {targets:?}, unresolved {:?}",
         archetype.defects.get("unresolved-references")
     );
@@ -885,17 +885,17 @@ fn a_class_principal_states_its_skill_ranks_per_level() {
 #[ignore = "slow"]
 fn a_placeholder_keyed_record_is_found_by_the_key_its_row_declares() {
     let s = shared();
-    let r = s.index.records.iter().find(|r| r.id == "adventurers_guide:class_feature:aldori_swordlord_adaptive_tactics").expect("unit in inventory");
+    let r = s.index.records.iter().find(|r| r.id == "adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_9").expect("unit in inventory");
     assert!(r.key.starts_with("Codex-Named Unit ("), "the shipped corpus key is the placeholder: {}", r.key);
     assert_eq!(r.category, "Special Ability", "the oracle row's own CATEGORY");
     let pair = ("SPECIAL ABILITY".to_string(), "ALDORI SWORDLORD ~ ADAPTIVE TACTICS".to_string());
     assert_eq!(s.index.by_cat_key.get(&pair).map(String::as_str), Some(r.id.as_str()));
-    let c = convert_unit("adventurers_guide:class:aldori_swordlord");
+    let c = convert_unit("adventurers_guide:class:codex_named_unit_class_adventurers_guide_ag_classes_lst_3");
     assert!(c.defects.get("unresolved-references").is_none_or(|l| l.is_empty()), "{:?}", c.defects);
     // A reprint's real corpus key keeps its target: `Unblinking Flame Feint` resolves to the
     // record that ships that key, not to the adventurers_guide placeholder twin that declares it.
     let feint = ("FEAT".to_string(), "UNBLINKING FLAME FEINT".to_string());
-    assert_eq!(s.index.by_cat_key.get(&feint).map(String::as_str), Some("inner_sea_combat:feat:unblinking_flame_feint"));
+    assert_eq!(s.index.by_cat_key.get(&feint).map(String::as_str), Some("inner_sea_combat:feat:codex_named_unit_feat_adventurers_guide_ag_feats_lst_77"));
 }
 
 /// A key the book declares twice, under two ability categories, is held by one record. A witch
@@ -970,7 +970,7 @@ fn a_same_object_reprint_resolves_to_the_newest_printing() {
     assert_eq!(s.tree.source_dates.get("inner_sea_magic").map(String::as_str), Some("2011-07"));
     assert_eq!(s.tree.source_dates.get("adventurers_guide").map(String::as_str), Some("2017-06"));
     assert_eq!(s.tree.ability_category_parent.get("CYPHERMAGE CLASS FEATURE").map(String::as_str), Some("SPECIAL ABILITY"));
-    let c = convert_unit("inner_sea_magic:class:cyphermage");
+    let c = convert_unit("inner_sea_magic:class:codex_named_unit_class_inner_sea_magic_ism_classes_lst_62");
     for kind in ["unresolved-references", "ambiguous-parent-category-target"] {
         assert!(c.defects.get(kind).is_none_or(|l| l.is_empty()), "{kind}: {:?}", c.defects);
     }
