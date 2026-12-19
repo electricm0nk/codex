@@ -3838,6 +3838,7 @@ mod ability_type_selector_tests {
             ability_category_type: BTreeMap::new(),
             ability_category_pool: BTreeMap::new(),
             armor_class_split: BTreeMap::new(),
+            foreign: Default::default(),
         }
     }
 

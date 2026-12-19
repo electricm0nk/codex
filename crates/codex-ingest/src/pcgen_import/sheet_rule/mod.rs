@@ -629,15 +629,15 @@ fn push_candidates(map: &mut BTreeMap<(String, String), Vec<RuleId>>, pair: &(St
 /// the key. Only when it is the one such record of that plain row: two records each holding
 /// the whole object would count its bonuses twice (the global `Default` ability, which many
 /// books' `.MOD` rows extend).
-fn plain_targets_of_mod_records(tree: &PinnedTree, records: &[RecordRef]) -> Vec<Option<RowRef>> {
+fn plain_targets_of_mod_records(tree: &PinnedTree, records: &[RecordRef]) -> Vec<Option<(String, usize)>> {
     let record_rows: BTreeSet<(&str, usize)> = records.iter().map(|r| (r.rel_path.as_str(), r.line)).collect();
-    let targets: Vec<Option<RowRef>> = records
+    let targets: Vec<Option<(String, usize)>> = records
         .iter()
-        .map(|r| tree.mod_target(&r.rel_path, r.line, &r.key).filter(|t| !record_rows.contains(&(tree.files[t.file].rel_path.as_str(), t.line))))
+        .map(|r| tree.mod_target_cite(&r.rel_path, r.line, &r.key).filter(|(p, l)| !record_rows.contains(&(p.as_str(), *l))))
         .collect();
-    let mut claims: BTreeMap<RowRef, usize> = BTreeMap::new();
+    let mut claims: BTreeMap<(String, usize), usize> = BTreeMap::new();
     for t in targets.iter().flatten() {
-        *claims.entry(*t).or_default() += 1;
+        *claims.entry(t.clone()).or_default() += 1;
     }
     targets.into_iter().map(|t| t.filter(|t| claims[t] == 1)).collect()
 }
@@ -686,8 +686,8 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     for (r, plain_target) in records.iter().zip(plain_targets) {
         let closure = if r.rel_path.is_empty() {
             Closure::default()
-        } else if let Some(t) = plain_target {
-            tree.closure(&tree.files[t.file].rel_path, t.line, None, "", &r.key, None)
+        } else if let Some((path, line)) = plain_target {
+            tree.closure(&path, line, None, "", &r.key, None)
         } else {
             tree.closure(&r.rel_path, r.line, r.shipped_tokens.as_deref(), &r.category, &r.key, r.copy_base_key.as_deref())
         };
@@ -2686,7 +2686,7 @@ mod plain_target_tests {
             record_at("t:ability:held_mod", "Held", "x_abilities_globalvar.lst", 4),
             record_at("t:ability:held", "Held", "x_abilities_race.lst", 3),
         ];
-        let cites: Vec<Option<String>> = plain_targets_of_mod_records(&tree, &records).into_iter().map(|t| t.map(|t| tree.cite(t))).collect();
+        let cites: Vec<Option<String>> = plain_targets_of_mod_records(&tree, &records).into_iter().map(|t| t.map(|(p, l)| format!("{p}:{l}"))).collect();
         assert_eq!(cites, [Some("x_abilities_race.lst:1".to_string()), None, None, None, None]);
     }
 }
