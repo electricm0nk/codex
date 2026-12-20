@@ -14,7 +14,7 @@ Checks (all failures are reported, not just the first):
   4. linux_appimage and windows_nsis (when present): the staged file matches the manifest's sha256
      and size (self-update refuses a mismatch), and windows_nsis.name contains the version.
   5. release_notes_hash equals the sha256 of the notes file the release pointer names, and that file
-     is not a closure placeholder. (The manifest's release_notes_path is a fixed legacy label that
+     is not a closure placeholder. (The manifest no longer carries the release_notes_path label, which
      nothing reads; decisions.md section 20.)
   6. with --fetch-notes: the bytes served at release_notes_url hash to release_notes_hash, which is
      what the desktop app checks before showing notes.

@@ -50,10 +50,9 @@ COUNTED_CLASSES = (FILE_NAME, FUNCTION, IDENTIFIER, STRING, PATH_READ)
 RELEASE_POINTER = "docs/stc/current-release.json"
 
 # Wire values installed apps or published evidence still carry, listed by name, never counted (DEF-5):
-# the update file's old-form notes label (decisions.md section 20), its release id (section 21 D-16), and
-# the promotion-evidence id and GitHub labels (section 21 D-20).
+# the update file's release id (decisions.md section 21 D-16), and the promotion-evidence id and GitHub
+# labels (section 21 D-20).
 LEGACY_WIRE_VALUES = {
-    "docs/release/SD-16/release-notes.md": "retire in 0.48",
     "STC-CODEX-SD-16": "retire in 0.48",
     "codex-tranche-2-5": "retire in 0.48",
     "tranche-2-5": "retire in 0.48",

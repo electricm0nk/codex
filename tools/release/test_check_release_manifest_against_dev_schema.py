@@ -30,8 +30,8 @@ MANIFEST_SCHEMA = REPO_ROOT / "schemas" / "update" / "update-manifest.schema.jso
 RESOLVER = REPO_ROOT / "tools" / "release" / "resolve_release_notes.py"
 # The notes the coherence check reads come from the release pointer, never from the update file's label.
 NOTES_REL = "notes/example/release-notes.md"
-# The fixed old-form label 0.44 and 0.45 write (decisions.md section 20); nothing reads it.
-LEGACY_LABEL = "docs/release/SD-16/release-notes.md"
+# The label update files published before 0.49 carry (decisions.md section 20); nothing reads it.
+LEGACY_LABEL = "notes/release-notes.md"
 
 REQUIRED_NOTES_SECTIONS = [
     "Summary",

@@ -325,23 +325,15 @@ class WholeRepo(unittest.TestCase):
         proc = self.ratchet("src/added.rs", "// @N@ and @p@x/y.json\nfn plain() {}\n")
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
-    def test_a_legacy_wire_value_is_listed_with_its_retirement_not_counted(self):
-        # decisions.md section 20: the update file keeps one old-form notes label until 0.48.
-        legacy = next(v for v in guard.LEGACY_WIRE_VALUES if v.startswith("docs/"))
-        retire = guard.LEGACY_WIRE_VALUES[legacy]
-        self.assertEqual(retire, "retire in 0.48")
+    def test_an_old_notes_label_path_is_counted_as_a_package_path_read(self):
+        # The update file no longer carries a notes label, so no package path is a listed wire value.
+        self.assertFalse([v for v in guard.LEGACY_WIRE_VALUES if v.startswith("docs/")])
         before = guard.summarize(guard.scan_repo(self.root))
         p = self.root / "scripts" / "label.py"
-        p.write_text(f"LABEL = '{legacy}'\nOTHER = '{fill('@p@x/release-notes.md')}'\n")
+        p.write_text(f"LABEL = '{fill('@p@x/release-notes.md')}'\n")
         git(self.root, "add", ".")
-        hits = guard.scan_repo(self.root)
-        after = guard.summarize(hits)
-        self.assertEqual(after["by_class"][PR], before["by_class"][PR] + 1)  # OTHER only
-        self.assertEqual([lv for lv in after["legacy_wire_values"] if lv["value"] == legacy],
-                         [{"value": legacy, "retire": retire, "hits": ["scripts/label.py:1"]}])
-        proc = subprocess.run([sys.executable, str(HERE.parent / "package_name_guard.py"),
-                               "--root", str(self.root)], capture_output=True, text=True)
-        self.assertIn(f"{legacy}  retire in 0.48  (1: scripts/label.py:1)", proc.stdout)
+        after = guard.summarize(guard.scan_repo(self.root))
+        self.assertEqual(after["by_class"][PR], before["by_class"][PR] + 1)
 
     def test_legacy_wire_names_are_listed_not_counted(self):
         # decisions.md section 21 (D-16, D-20): ids and labels installed apps and published evidence carry.

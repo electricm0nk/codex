@@ -26,9 +26,9 @@ GATE = REPO_ROOT / "tools" / "release" / "verify_release_consistency.py"
 
 VERSION = "0.16.141"
 # The notes the gate hashes are the ones the release pointer names; the manifest's label is the
-# fixed legacy string (decisions.md section 20), which names no file in these fixtures.
+# label files published before 0.49 carry (decisions.md section 20), which names no file in these fixtures.
 NOTES_REL = "notes/example/release-notes.md"
-LEGACY_LABEL = "docs/release/SD-16/release-notes.md"
+LEGACY_LABEL = "notes/release-notes.md"
 NOTES = b"## Summary\n\nreal notes\n"
 HAVE_DPKG = shutil.which("dpkg-deb") is not None
 

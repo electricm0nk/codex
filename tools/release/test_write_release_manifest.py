@@ -24,10 +24,9 @@ import jsonschema
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WRITER = REPO_ROOT / "scripts" / "release" / "write_release_manifest.py"
 SCHEMA = json.loads((REPO_ROOT / "schemas" / "update" / "update-manifest.schema.json").read_text())
-# The update-file schema compiled into installed 0.43 apps: the label required, in the old form.
-# Pinned to the last commit before the label became optional (decisions.md section 20); it equals
-# origin/develop's schema at that time. Needs full history (release-tooling-tests.yml fetch-depth 0).
-INSTALLED_SCHEMA_COMMIT = "9a79fa331f9121deaa74e114387d6635b6beadee"
+# The update-file schema compiled into the oldest app testers run (0.45, operator 2026-12-20): pinned
+# to the alpha-v0.45.177 build commit. Needs full history (release-tooling-tests.yml fetch-depth 0).
+INSTALLED_SCHEMA_COMMIT = "d1b09d89f4f22c96812f33f9bd47a335a67ebc0d"
 NOTES_REL = "notes/release-notes.md"
 
 DEB_BYTES = b"deb-bytes-for-test"
@@ -95,22 +94,22 @@ def _nsis_flags(staging: Path) -> list[str]:
 
 
 class NotesLabelTests(unittest.TestCase):
-    """0.44 and 0.45 write the old-form label as one fixed string so installed apps accept the file;
-    the notes themselves come from the path the caller gives (the release pointer's), never the label."""
+    """The writer writes no notes label; the notes come from the path the caller gives (the release
+    pointer's), and the file carries only their URL and hash."""
 
-    def test_the_label_is_the_fixed_legacy_string_whatever_the_notes_path(self) -> None:
+    def test_the_writer_writes_no_notes_label(self) -> None:
         root, staging = _stage()
         result = _run(root, staging)
         self.assertEqual(result.returncode, 0, result.stderr)
         manifest = json.loads((staging / "update-manifest.json").read_text())
-        self.assertEqual(manifest["release_notes_path"], "docs/release/SD-16/release-notes.md")
+        self.assertNotIn("release_notes_path", manifest)
         self.assertEqual(manifest["release_notes_hash"], hashlib.sha256((root / NOTES_REL).read_bytes()).hexdigest())
 
     def test_the_written_file_passes_the_schema_of_installed_apps_and_the_new_one(self) -> None:
         installed = json.loads(subprocess.run(
             ["git", "-C", str(REPO_ROOT), "show", f"{INSTALLED_SCHEMA_COMMIT}:schemas/update/update-manifest.schema.json"],
             capture_output=True, text=True, check=True).stdout)
-        self.assertIn("release_notes_path", installed["required"])
+        self.assertNotIn("release_notes_path", installed["required"])
         root, staging = _stage()
         for extra in ([], _deb_flags(staging), [*_deb_flags(staging), *_nsis_flags(staging)]):
             with self.subTest(extra=len(extra)):
