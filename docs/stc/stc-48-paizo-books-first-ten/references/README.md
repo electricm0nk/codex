@@ -17,4 +17,4 @@
 | `../../stc-45-abilities-feedback/artifacts/epic_0/book-census.tsv` | the old census |
 | Skills `stc-bundle-authoring`, `stc-codex-overlay` | chassis and binding; overlay section 1 has the YouTrack rule |
 | YouTrack `https://trantor.youtrack.cloud`, project `CODEX`, epic `CODEX-1` | the board |
-| `../../../retro/paizo-books-first-ten-retrospective.md` | written by E5.2; cited here then |
+| `../../../retro/paizo-books-first-ten-retrospective.md` | the retrospective (E5.2): raw tally, what worked, what did not, "How the YouTrack process worked and did not", named changes |
