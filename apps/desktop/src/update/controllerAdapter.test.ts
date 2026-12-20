@@ -39,8 +39,6 @@ const VALID_MANIFEST_WIRE = {
   tranche_id: 'STC-CODEX-SD-16',
   source_branch: 'develop',
   source_commit: SHA40,
-  release_notes_path:
-    'notes/release-notes.md',
   release_notes_url: 'https://github.com/electricm0nk/codex/releases/tag/alpha-v0.1.0-abc12345',
   release_notes_hash: SHA64,
   linux_appimage: {

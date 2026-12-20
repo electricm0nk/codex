@@ -30,7 +30,7 @@ MANIFEST_SCHEMA = REPO_ROOT / "schemas" / "update" / "update-manifest.schema.jso
 RESOLVER = REPO_ROOT / "tools" / "release" / "resolve_release_notes.py"
 # The notes the coherence check reads come from the release pointer, never from the update file's label.
 NOTES_REL = "notes/example/release-notes.md"
-# The label update files published before 0.49 carry (decisions.md section 20); nothing reads it.
+# The label update files published before 0.49 carry (decisions.md section 20); the schema refuses it now.
 LEGACY_LABEL = "notes/release-notes.md"
 
 REQUIRED_NOTES_SECTIONS = [
@@ -161,7 +161,7 @@ class TmpRepo(unittest.TestCase):
 
 
 class CheckReleaseManifestAgainstDevSchemaTests(TmpRepo):
-    def test_dev_schema_manifest_passes(self):
+    def test_a_manifest_with_the_old_label_is_refused(self):
         notes_path = self.workdir / NOTES_REL
         self._write(notes_path, _valid_release_notes())
 
@@ -172,8 +172,7 @@ class CheckReleaseManifestAgainstDevSchemaTests(TmpRepo):
         self._commit(notes_path, manifest_path)
 
         res = self._run_shim(manifest_path)
-        self.assertEqual(res.returncode, 0, msg=res.stderr or res.stdout)
-        self.assertIn("PASS", res.stdout)
+        self.assertNotEqual(res.returncode, 0, msg=res.stderr or res.stdout)
 
     def test_a_manifest_without_the_label_passes(self):
         notes_path = self.workdir / NOTES_REL
@@ -190,7 +189,7 @@ class CheckReleaseManifestAgainstDevSchemaTests(TmpRepo):
         # itself is never written or committed.
         (self.workdir / NOTES_REL).parent.mkdir(parents=True, exist_ok=True)
 
-        manifest_payload = _dev_manifest(LEGACY_LABEL)
+        manifest_payload = _dev_manifest(None)
         manifest_path = self.workdir / "update-manifest.json"
         self._write(manifest_path, json.dumps(manifest_payload))
         self._commit(manifest_path)

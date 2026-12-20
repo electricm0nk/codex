@@ -9,10 +9,10 @@
 // AV-SCH coverage provided here:
 //   - AV-SCH-2: update-manifest schema exists and is used by shell tests.
 //   - AV-SCH-3: signature reserved, null allowed (positive manifest fixture).
-//   - AV-SCH-5: manifest locks `tranche_id` and `release_notes_path`.
-//   - Notes label (decisions.md §20, DEF-5): `release_notes_path` is optional with no pattern; an
-//     update file with a label (published before 0.49) and one without it both parse. AV-SCH-6 (the label's
-//     regex) is retired: the app reads the notes from `release_notes_url`, never from the label.
+//   - AV-SCH-5: manifest locks `tranche_id`.
+//   - Old notes label (decisions.md §20, DEF-5): `release_notes_path` is not in the schema. An update
+//     file published before 0.49 still carries it; the parser drops it, so that file and one without it
+//     both parse. The app reads the notes from `release_notes_url`.
 //   - AV-SCH-8: manifest_url regex; sanity asserted post-parse (channel-index side).
 
 import { assert, assertEqual } from '../testSupport/asserts';
@@ -146,11 +146,6 @@ export function test_av_sch_5_manifest_tranche_id_and_path_locked_at_parse(): vo
       'STC-CODEX-SD-16',
       `tranche_id must be STC-CODEX-SD-16 (got ${result.data.tranche_id})`,
     );
-    assertEqual(
-      result.data.release_notes_path,
-      'notes/release-notes.md',
-      `release_notes_path must be canonical (got ${result.data.release_notes_path})`,
-    );
   }
 }
 
@@ -165,7 +160,7 @@ export function test_update_file_with_the_old_form_notes_label_parses(): void {
   const result = parseUpdateManifest(UPDATE_MANIFEST_JSON);
   assert(result.ok, `update file with the old-form label must parse: ${JSON.stringify(result.ok ? null : result.errors)}`);
   if (result.ok) {
-    assertEqual(result.data.release_notes_path, 'notes/release-notes.md', 'label round-trips');
+    assert(!('release_notes_path' in result.data), 'the old label is dropped');
   }
 }
 
@@ -174,7 +169,7 @@ export function test_update_file_without_the_notes_label_parses(): void {
   const result = parseUpdateManifest(WITHOUT_NOTES_LABEL_JSON);
   assert(result.ok, `update file without the label must parse: ${JSON.stringify(result.ok ? null : result.errors)}`);
   if (result.ok) {
-    assertEqual(result.data.release_notes_path, undefined, 'absent label stays absent');
+    assert(!('release_notes_path' in result.data), 'absent label stays absent');
   }
 }
 
