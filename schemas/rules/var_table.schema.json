@@ -1056,7 +1056,7 @@
           "additionalProperties": false
         },
         {
-          "description": "The option a choice is offered is one the character already holds other than through that choice (PCGen's `PC` criterion, `CHOOSE:ABILITY|Ability Focus|PC,...`): read only by [`offer_option_includes`]; false everywhere else.",
+          "description": "The option a choice is offered is one the character already holds other than through that choice (PCGen's `PC` criterion, `CHOOSE:ABILITY|Ability Focus|PC,...`; `!PC` is its `Not`): read only by [`offer_option_includes`]; false everywhere else.",
           "type": "string",
           "enum": [
             "Offered"
