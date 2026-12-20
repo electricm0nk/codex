@@ -3692,7 +3692,8 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 "ABILITYSELECTION" | "ABILITY" => {
                     let pool = slug(args.first().map(|s| s.as_str()).unwrap_or(""));
                     // `PC,TYPE=x` / `PC[TYPE=x]`: the `PC` term is held-only, the rest of the alternative its tags.
-                    let held_only = super::pool_option::parse_criteria(args.get(1..).unwrap_or(&[])).held_only();
+                    let criteria = super::pool_option::parse_criteria(args.get(1..).unwrap_or(&[]));
+                    let held_only = criteria.held_only();
                     let unwrap_pc = |a: &str| a.strip_prefix("PC[").and_then(|r| r.strip_suffix(']')).map(str::to_string).unwrap_or_else(|| a.to_string());
                     let parts: Vec<String> = args
                         .iter()
@@ -3705,10 +3706,18 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                         tags = tags.iter().map(|t| t.split('.').next().unwrap_or(t).to_string()).collect();
                         tags.dedup();
                     }
-                    let requires = match (held_only, requires) {
-                        (false, r) => r,
-                        (true, Applies::Always) => Applies::Holds { what: Holdable::Offered, count: 1 },
-                        (true, r) => Applies::All(vec![r, Applies::Holds { what: Holdable::Offered, count: 1 }]),
+                    let offered = Applies::Holds { what: Holdable::Offered, count: 1 };
+                    let pick_time = if held_only {
+                        Some(offered)
+                    } else if criteria.not_held_only() {
+                        Some(Applies::Not(Box::new(offered)))
+                    } else {
+                        None
+                    };
+                    let requires = match (pick_time, requires) {
+                        (None, r) => r,
+                        (Some(p), Applies::Always) => p,
+                        (Some(p), r) => Applies::All(vec![r, p]),
                     };
                     OptionSet::Rules { pool, tags, requires }
                 }
@@ -4319,6 +4328,21 @@ mod token_lowering_tests {
             OptionSet::Rules { pool: "internal".into(), tags: vec!["NaturalAttack".into()], requires: held.clone() }
         );
         assert_eq!(from_of("ABILITY|Ability Focus|TYPE=Ability Focus"), OptionSet::Rules { pool: "ability_focus".into(), tags: vec!["Ability Focus".into()], requires: Applies::Always });
+    }
+
+    /// A `!PC` term (`CHOOSE:ABILITYSELECTION|Sorcerer Bloodline|!PC,QUALIFIED[TYPE=SorcererBloodlineChoice]`,
+    /// `cr_abilities_class.lst:2329`) offers only abilities the character does not already hold.
+    #[test]
+    fn a_not_pc_term_of_an_ability_choice_offers_only_abilities_not_held() {
+        let index = index_of(vec![of_kind(record("book:class_feature:bloodline", "Bloodline", "Sorcerer Bloodline", ""), "class_feature")]);
+        let from_of = |choose: &str| {
+            let c = convert(&empty_tree(), &index, "book:class_feature:bloodline", vec![row(&[("CHOOSE", choose)], ClosureRowKind::Base, None)]);
+            c.rules[0].offers.as_ref().expect("the record offers a choice").from.clone()
+        };
+        let not_held = Applies::Not(Box::new(Applies::Holds { what: Holdable::Offered, count: 1 }));
+        assert_eq!(from_of("ABILITYSELECTION|Sorcerer Bloodline|!PC,QUALIFIED[TYPE=SorcererBloodlineChoice]"), OptionSet::Rules { pool: "sorcerer_bloodline".into(), tags: vec![], requires: not_held.clone() });
+        // `kog_feats.lst:18`: `!PC` alone.
+        assert_eq!(from_of("ABILITYSELECTION|Kobold Scale Color|!PC"), OptionSet::Rules { pool: "kobold_scale_color".into(), tags: vec![], requires: not_held });
     }
 
     /// A natural attack PCGen types `NaturalSecondary` (Dragon Attacks (Colossal)'s Wing,

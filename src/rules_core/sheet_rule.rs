@@ -495,8 +495,8 @@ pub enum Holdable {
     /// A named fact declared by a `FactDeclare` effect on some held rule.
     Fact { name: String, value: String },
     /// The option a choice is offered is one the character already holds other than through that
-    /// choice (PCGen's `PC` criterion, `CHOOSE:ABILITY|Ability Focus|PC,...`): read only by
-    /// [`offer_option_includes`]; false everywhere else.
+    /// choice (PCGen's `PC` criterion, `CHOOSE:ABILITY|Ability Focus|PC,...`; `!PC` is its `Not`):
+    /// read only by [`offer_option_includes`]; false everywhere else.
     Offered,
 }
 
@@ -2962,12 +2962,7 @@ fn held_set_skipping(package: &SheetRulePackage, seed: &HeldSeed, facts: &Charac
                     Granter::ClassSpellList { .. } => (false, None),
                     Granter::Race(r) => (facts.race.as_deref() == Some(slug(r).as_str()), None),
                     Granter::Deity(d) => (facts.deity.as_ref() == Some(d), None),
-                    Granter::Choice(c) => {
-                        let (_, _, my_slug) = split_rule_id(&id);
-                        // A pick saved as the member's words (`Channel Positive Energy`) names it by its label.
-                        let my_label = slug(&rule.label);
-                        (facts.choices.get(c).is_some_and(|v| v.iter().any(|(o, _)| o == my_slug || o == &id || *o == my_label)), None)
-                    }
+                    Granter::Choice(c) => (choice_names(facts, c, rule), None),
                 };
                 if !satisfied {
                     continue;
@@ -3107,7 +3102,7 @@ pub fn offer_option_includes(package: &SheetRulePackage, held: &HeldSet, facts: 
     let via = held.rules.get(&chooser.id).cloned().unwrap_or_default();
     let ctx = EvalContext { holder_class: via.holder_class, spell_level: via.spell_level.unwrap_or(0), item_tags: Vec::new() };
     // Held through something else (the witch's hex grants its option), never through this choice's own pick.
-    let candidate_held = held.holds_itself(&option.id) && held.rules.get(&option.id).is_some_and(|h| h.via.as_ref() != Some(&chooser.id));
+    let candidate_held = held.holds_itself(&option.id) && held_other_than_through(held, facts, chooser, option);
     let before_pick;
     let held = if held.rules.contains_key(&option.id) {
         let mut h = held.clone();
@@ -3120,6 +3115,34 @@ pub fn offer_option_includes(package: &SheetRulePackage, held: &HeldSet, facts: 
     let mut self_ev = Evaluator::new(package, held, facts, ctx).evaluating(&option.id);
     self_ev.candidate_held = candidate_held;
     offer_selects(offer, option) && self_ev.applies(&offer_requires(offer)).includes() && self_ev.applies(&option.applies).includes()
+}
+
+/// Whether a held `option` is held other than through `chooser`'s own recorded pick of it
+/// ([`Holdable::Offered`]): it is not recorded under the chooser, or a rule other than the chooser
+/// grants it, or another of its grant edges holds (a class level, the race, the deity, another
+/// choice's pick). A pick held through its `Granter::Choice` edge has `HeldRule.via = None`, so
+/// `via` alone cannot tell it from a class or race grant.
+fn held_other_than_through(held: &HeldSet, facts: &CharacterFacts, chooser: &SheetRule, option: &SheetRule) -> bool {
+    if !choice_names(facts, &chooser.id, option) || held.rules.get(&option.id).and_then(|h| h.via.as_ref()).is_some_and(|via| via != &chooser.id) {
+        return true;
+    }
+    // shortcut: an edge's own `when` is not re-read here (the option is held, so its gate held); read it if a `!PC` offer ever keeps a pick a gated grant lost.
+    option.granted_by.iter().any(|grant| match &grant.by {
+        Granter::Rule(g) => g != &chooser.id && held.holds(g),
+        Granter::Class { id, at_level } => facts.class_levels.iter().filter(|(c, _)| c == id).map(|(_, l)| *l).sum::<i64>() >= i64::from(*at_level),
+        Granter::ClassSpellList { .. } => false,
+        Granter::Race(r) => facts.race.as_deref() == Some(slug(r).as_str()),
+        Granter::Deity(d) => facts.deity.as_ref() == Some(d),
+        Granter::Choice(c) => c != &chooser.id && choice_names(facts, c, option),
+    })
+}
+
+/// Whether the character's picks under `choice` name `rule` (its id, its slug, or -- a pick saved as
+/// the member's words, `Channel Positive Energy` -- its label).
+fn choice_names(facts: &CharacterFacts, choice: &str, rule: &SheetRule) -> bool {
+    let (_, _, my_slug) = split_rule_id(&rule.id);
+    let my_label = slug(&rule.label);
+    facts.choices.get(choice).is_some_and(|v| v.iter().any(|(o, _)| o == my_slug || o == &rule.id || *o == my_label))
 }
 
 /// The condition an offered option must meet besides membership (`OptionSet::Rules.requires`;
@@ -4215,6 +4238,31 @@ mod evaluate_tests {
         let lacked = package.rule("advanced_players_guide:pool_option:ability_focus_witch_hex_misfortune").expect("another hex's option is a rule");
         assert!(!offer_option_includes(package, &held, &facts, feat, lacked), "the feat's choice (PC: held abilities only) leaves out a hex she lacks");
         assert!(!held_with(Vec::new()).holds(option), "no hex, no option");
+    }
+
+    /// The sorcerer's bloodline choice (`!PC`: only a bloodline the character does not hold) keeps
+    /// the character's own recorded pick and leaves out a bloodline she holds through another grant.
+    #[test]
+    fn a_bloodline_choice_leaves_out_a_bloodline_held_elsewhere_and_keeps_its_own_pick() {
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("real data/sheet_rules loads");
+        let chooser = package.rule("core_rulebook:class_feature:sorcerer_standard_bloodline_selection").expect("the chooser is in the package");
+        let arcane = "core_rulebook:pool_option:sorcerer_bloodline_arcane_bloodline";
+        let abyssal = package.rule("core_rulebook:pool_option:sorcerer_bloodline_abyssal_bloodline").expect("another bloodline is a rule");
+        let mut facts = CharacterFacts { level: 1, class_levels: vec![("sorcerer".into(), 1)], ..CharacterFacts::default() };
+        facts.record_pick(&chooser.id, arcane);
+        let held_with = |extra: &[&str]| {
+            let mut rule_ids: Vec<RuleId> = vec!["core_rulebook:class_feature:sorcerer_standard_bloodline".into(), chooser.id.clone()];
+            rule_ids.extend(extra.iter().map(|id| id.to_string()));
+            held_set(package, &HeldSeed { classes: vec![("sorcerer".into(), 1)], rule_ids, ..HeldSeed::default() }, &facts)
+        };
+        let held = held_with(&[]);
+        assert!(held.holds(arcane), "the recorded pick is held through the choice");
+        assert!(offer_option_includes(package, &held, &facts, chooser, package.rule(arcane).expect("the pick is a rule")), "the choice keeps its own pick");
+        assert!(offer_option_includes(package, &held, &facts, chooser, abyssal), "a bloodline she does not hold is offered");
+        let held = held_with(&[&abyssal.id]);
+        assert!(held.holds(&abyssal.id));
+        assert!(!offer_option_includes(package, &held, &facts, chooser, abyssal), "a bloodline held through another grant is left out");
+        assert!(offer_option_includes(package, &held, &facts, chooser, package.rule(arcane).expect("the pick is a rule")), "the own pick stays offered");
     }
 
     /// A held record whose own offer is a list of languages (Guileful Polyglot, `CHOOSE:LANG`) prints the

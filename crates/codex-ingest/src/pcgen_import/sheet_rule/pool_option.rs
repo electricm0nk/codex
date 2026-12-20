@@ -72,12 +72,15 @@ pub const POOL_OPTION_KIND: &str = "pool_option";
 /// One criterion primitive (an AND term).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Term {
-    /// `ANY` / `ALL` / `QUALIFIED` / `!PC`: no membership constraint (`QUALIFIED` is the row's own
-    /// gate, which the option carries; `!PC` is held-state at pick time).
+    /// `ANY` / `ALL` / `QUALIFIED`: no membership constraint (`QUALIFIED` is the row's own gate,
+    /// which the option carries).
     Any,
     /// `PC`: only an ability the character already holds. Not a membership constraint either: the
     /// offer reads it at pick time (`Holdable::Offered`).
     Held,
+    /// `!PC`: only an ability the character does not already hold (other than through this pick); read
+    /// at pick time like `PC` (`Not(Holdable::Offered)`).
+    NotHeld,
     /// `TYPE=a.b`: the row carries every type.
     Types(Vec<String>),
     /// `!TYPE=a.b`: the row carries not all of them.
@@ -145,7 +148,10 @@ fn parse_term(raw: &str) -> Option<Term> {
     if upper == "PC" {
         return Some(Term::Held);
     }
-    if matches!(upper.as_str(), "ANY" | "ALL" | "QUALIFIED" | "!PC") {
+    if upper == "!PC" {
+        return Some(Term::NotHeld);
+    }
+    if matches!(upper.as_str(), "ANY" | "ALL" | "QUALIFIED") {
         return Some(Term::Any);
     }
     let types = |s: &str| s.split('.').map(|x| x.trim().to_ascii_uppercase()).filter(|x| !x.is_empty()).collect::<Vec<_>>();
@@ -206,7 +212,7 @@ pub fn parse_criteria(args: &[String]) -> Criteria {
                 let inner = &p[open + 1..p.len() - 1];
                 match parse_term(q) {
                     Some(Term::Any) => {}
-                    Some(Term::Held) => terms.push(Term::Held),
+                    Some(t @ (Term::Held | Term::NotHeld)) => terms.push(t),
                     _ => {
                         ok = false;
                         break;
@@ -240,11 +246,16 @@ impl Criteria {
         !self.alternatives.is_empty() && self.unread.is_empty() && self.alternatives.iter().all(|alt| alt.contains(&Term::Held))
     }
 
+    /// Whether every alternative asks for an ability the character does not hold (`!PC`).
+    pub fn not_held_only(&self) -> bool {
+        !self.alternatives.is_empty() && self.unread.is_empty() && self.alternatives.iter().all(|alt| alt.contains(&Term::NotHeld))
+    }
+
     /// Whether the criteria select a row with this key, name and types (upper).
     pub fn selects(&self, key: &str, name: &str, types: &BTreeSet<String>) -> bool {
         self.alternatives.iter().any(|alt| {
             alt.iter().all(|t| match t {
-                Term::Any | Term::Held => true,
+                Term::Any | Term::Held | Term::NotHeld => true,
                 Term::Types(ts) => ts.iter().all(|x| types.contains(x)),
                 Term::NotTypes(ts) => !ts.iter().all(|x| types.contains(x)),
                 Term::Named(n) => n == key || n == name,
@@ -703,6 +714,8 @@ mod tests {
         assert!(c.selects("DRACONIC BLOODLINE", "DRACONIC BLOODLINE", &types(&["SORCERERBLOODLINECHOICE"])));
         assert!(!c.selects("X", "X", &types(&["BLOODRAGERBLOODLINECHOICE"])));
         assert!(!c.held_only(), "`!PC` is not held-only");
+        assert!(c.not_held_only(), "`!PC`: only abilities the character does not hold");
+        assert!(!parse_criteria(&s(&["PC,TYPE=Ability Focus"])).not_held_only());
         // `PC,TYPE=Ability Focus` (ce_feats.lst:9): held-only, the type still selects.
         let c = parse_criteria(&s(&["PC,TYPE=Ability Focus"]));
         assert!(c.held_only() && c.selects("K", "K", &types(&["ABILITY FOCUS"])) && !c.selects("K", "K", &types(&[])));
