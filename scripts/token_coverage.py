@@ -538,6 +538,25 @@ def with_favored_class_bonus_units(inventory, corpus_dir):
     return dict(inventory, units=(inventory.get("units") or []) + extra)
 
 
+def renamed_id_key(kind, slug):
+    """`renamed_id_key` of `src/rules_core/sheet_rule.rs`: FNV-1a 64 of `kind:slug`, 16 hex digits."""
+    h = 0xCBF29CE484222325
+    for b in f"{kind}:{slug}".encode("utf-8"):
+        h = ((h ^ b) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return f"{h:016x}"
+
+
+def with_renamed_ids(inventory, aliases):
+    """The inventory with each unit under the id its rule carries. The converter ships a unit whose name is
+    product identity under a neutral slug and writes `_id_aliases.json` (old key -> new slug); the inventory
+    keeps the old id (as `inventory_ids_by_kind` in `crates/codex-ingest/tests/sheet_rule_convert_gate.rs`)."""
+    def renamed(unit):
+        parts = unit["id"].split(":", 2)
+        new = aliases.get(renamed_id_key(parts[1], parts[2])) if len(parts) == 3 else None
+        return dict(unit, id=f"{parts[0]}:{parts[1]}:{new}") if new else unit
+    return dict(inventory, units=[renamed(u) for u in inventory.get("units") or []])
+
+
 def _render(ledger):
     return (json.dumps(ledger, indent=1, ensure_ascii=False, sort_keys=False) + "\n").encode("utf-8")
 
@@ -567,6 +586,9 @@ def main(argv=None):
         corpus_dir = args.corpus or (CORPUS_DIR if args.inventory == INVENTORY_PATH else None)
         if corpus_dir:
             inventory = with_favored_class_bonus_units(inventory, corpus_dir)
+        aliases_path = os.path.join(args.package, "_id_aliases.json")
+        if os.path.exists(aliases_path):
+            inventory = with_renamed_ids(inventory, _load_json(aliases_path, "renamed ids"))
         census = _load_json(os.path.join(args.package, "_tokens.json"), "token census")
         refused = _load_json(os.path.join(args.package, "_refused.json"), "refusal report")
         report = _load_json(os.path.join(args.package, "_report.json"), "converter report")

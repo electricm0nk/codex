@@ -344,6 +344,30 @@ class RuleFilesGate(_Fixture):
         self.assertEqual(code, 0, out)
         self.assertTrue(last.endswith("verdict=PASS"), last)
 
+    def test_a_renamed_units_rule_file_is_found_under_its_new_id(self):
+        # The converter ships a unit whose name is product identity under a neutral slug and writes
+        # `_id_aliases.json` (renamed_id_key(kind, old slug) -> new slug); the inventory keeps the old id.
+        old, new = "b2:trait:u6", "b2:trait:neutral_u6"
+        self.census = [dict(c, id=new) if c["id"] == old else c for c in self.census]
+        self._write_all()
+        os.remove(os.path.join(self.package, tc._rule_file_rel("b2", "trait", old)))
+        path = os.path.join(self.package, tc._rule_file_rel("b2", "trait", new))
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump([{"id": new, "label": new, "value": "Text"}], fh)
+        with open(os.path.join(self.package, "_id_aliases.json"), "w", encoding="utf-8") as fh:
+            json.dump({tc.renamed_id_key("trait", "u6"): "neutral_u6"}, fh)
+        self._run()
+        code, out, last = self._run("--check")
+        self.assertEqual(code, 0, out)
+        self.assertTrue(last.endswith("verdict=PASS"), last)
+
+    def test_renamed_id_key_is_the_converters_fnv1a_of_kind_colon_slug(self):
+        # FNV-1a 64 of "kind:slug" as 16 hex digits (`renamed_id_key`, src/rules_core/sheet_rule.rs).
+        h = 0xcbf29ce484222325
+        for b in b"feat:x":
+            h = ((h ^ b) * 0x100000001b3) % (1 << 64)
+        self.assertEqual(tc.renamed_id_key("feat", "x"), f"{h:016x}")
+
     def test_a_refused_units_missing_rule_file_is_not_flagged(self):
         # b1:feat:u3 is refused -- it is never expected to have a rule file at all.
         path = os.path.join(self.package, "b1", "feat", "u3.json")
