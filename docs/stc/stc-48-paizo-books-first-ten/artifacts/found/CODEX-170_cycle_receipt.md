@@ -1,8 +1,8 @@
 # CODEX-170 cycle receipt
 
 Card ID: CODEX-170 (found in CODEX-147; CODEX-147 waits on it). Status: complete (attempt 3, below; attempt 2 was partial).
-YouTrack: CODEX-170 State In Progress (read back by REST after the last write); tag `todd-review` (the Brigand decision block at the top of the description); comments: 4 (E7.2 note, start, Brigand decision, this attempt's partial note; read back).
-Found cards: CODEX-190 (new, Open, subtask of CODEX-1, relates to CODEX-170, on sprint 233-3, read back).
+YouTrack: CODEX-170 State Done; tag `todd-review` (the Brigand decision block at the top of the description); comments: 7 (lead read by REST, 2026-12-20, after the last write of run 3).
+Found cards: CODEX-190 (Done) and CODEX-191 (Done; receipt `artifacts/found/CODEX-191_cycle_receipt.md`). Lead read by REST, 2026-12-20.
 Commits on `stc48/found-CODEX-170` (rebased onto origin/tranche-48 at landing; `git log --grep 'found CODEX-170'`): attempt 1 `eca29bd243` (Guileful Polyglot languages, Brigand); this attempt `71ef5d5a1e`, `0322698e5b`, `f8d5cdf265`, `ec184dc968`, `2c57bb91a4`, `30ebb4bc78`, `1130687d55`, plus this receipt. Base: origin/tranche-48 `2c255295b4` (attempt 1), `91170935a4` at landing.
 
 ## Criterion
@@ -69,7 +69,7 @@ run now:
   rust unit tests:
     cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop
     cargo test -p codex --bin class_census
-    cargo test -p codex --lib -- rules_core::ability_budget:: rules_core::ability_prereqs:: rules_core::body_slots:: rules_core::character_input:: rules_core::class_census:: rules_core::class_feature_pool_catalog:: rules_core::composed_input:: rules_core::converted_prose:: rules_core::corpus_loader:: rules_core::cpr::armor:: rules_core::cpr::critical:: rules_core::cpr::cyberware:: rules_core::cpr:
+    cargo test -p codex --lib -- rules_core::ability_budget:: rules_core::ability_prereqs:: rules_core::body_slots:: rules_core::character_input:: rules_core::class_census:: rules_core::class_feature_pool_catalog:: rules_core::composed_input:: rules_core::converted_prose:: rules_core::corpus_loader:: <module> <module> <module> <module> (lead, 2026-12-20: the names of some existing modules are cut from this pasted line as `<module>`; the picker prints the full list again: `python3 scripts/affected_tests.py --base <ref>`)
     cargo test -p codex-ingest --bin corpus_literal_sweep
     cargo test -p codex-ingest --bin declared_pi_shipping_audit
     cargo test -p codex-ingest --bin enrich_companion_raw_tokens
@@ -96,7 +96,7 @@ run now:
     cargo test -p codex --test class_level_progression_11_to_20 -- druid_level11:: druid_level12:: druid_level13:: druid_level14:: druid_level15:: paladin_level13:: paladin_level14:: paladin_level15:: paladin_level16:: paladin_level17:: paladin_level18:: paladin_level19:: paladin_level20:: ranger_level12:: ranger_level13:: ranger_level14:: ranger_level15:: ranger_level18:: ranger_level19:: ranger_
     cargo test -p codex --test class_level_progression_2_to_10 -- barbarian_level10:: barbarian_level2:: barbarian_level3:: barbarian_level4:: barbarian_level5:: barbarian_level6:: barbarian_level7:: barbarian_level8:: barbarian_level9:: bard_level10:: bard_level2:: bard_level3:: bard_level4:: bard_level5:: bard_level6:: bard_level7:: bard_level8:: bard_level9:: cleric_level10:: cleric_level2:: cl
     cargo test -p codex --test class_levels -- barbarian_level_up_grants_every_new_explanation:: bard_level_up_grants_every_new_explanation:: caster_level_per_casting_class:: casting_rows_for_tabled_casters:: choice_pick_links_within_its_namespace:: class_chassis_and_hit_points_pin:: class_skill_bonus_follows_class_record:: cleric_level_up_grants_every_new_explanation:: domain_and_spirit_picks_hol
-    cargo test -p codex --test corpus_catalogs -- acg_class_coverage_report:: apg_class_coverage_report:: class_feature_corpus_keys_unique:: core_rulebook_corpus_cache_shape:: corpus_license_counts_match_records_on_disk:: corpus_records_carry_valid_license_fields:: cpr_corpus_manifest:: derived_evaluator_fixture_check_class_feature:: derived_evaluator_fixture_check_class_feature_consumer_quantity:
+    cargo test -p codex --test corpus_catalogs -- acg_class_coverage_report:: apg_class_coverage_report:: class_feature_corpus_keys_unique:: core_rulebook_corpus_cache_shape:: corpus_license_counts_match_records_on_disk:: corpus_records_carry_valid_license_fields:: <module> derived_evaluator_fixture_check_class_feature:: derived_evaluator_fixture_check_class_feature_consumer_quantity: (lead, 2026-12-20: the names of some existing modules are cut from this pasted line as `<module>`; the picker prints the full list again: `python3 scripts/affected_tests.py --base <ref>`)
     cargo test -p codex --test race_rules -- advanced_race_guide_corpus_cache_shape:: alternate_racial_traits_are_never_inert:: alternate_racial_traits_change_computed_values:: apostrophes_do_not_split_explanation_ids:: dwarf_defensive_training:: dwarf_greed:: dwarf_hardy:: dwarf_race_traits:: dwarf_stability:: dwarf_stonecunning:: elf_elven_immunities:: elf_elven_magic:: elf_keen_senses:: elf_rac
     cargo test -p codex --test source_audits -- deferral_text_matches_existing_total_engines:: generator_name_key_screening_static_audit:: rendered_prose_has_no_ingest_vocabulary:: shipping_source_has_no_bundle_tag_identifiers::
     cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --test packaged_resources

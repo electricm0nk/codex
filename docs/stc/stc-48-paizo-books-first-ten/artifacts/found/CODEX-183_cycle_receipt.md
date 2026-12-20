@@ -1,8 +1,8 @@
 # CODEX-183 cycle receipt
 
 Card ID: CODEX-183 (found in E7.7, CODEX-96). Status: complete (attempt 2: 30 of 30 rows closed; attempt 1 closed 29).
-YouTrack: CODEX-183 State In Progress (read back by REST after each write); comments: 3 (start, data written, partial).
-Found cards: none new. The open row belongs to CODEX-182 (Open), linked `relates to`, with a comment on CODEX-182.
+YouTrack: CODEX-183 State Done; comments: 5 (attempt 1's 3, attempt-2 start, close; lead read by REST, 2026-12-20).
+Found cards: none new. The row that attempt 1 left open went to CODEX-182; CODEX-182 is Done (receipt `artifacts/found/CODEX-182_cycle_receipt.md`).
 Commits on `stc48/found-CODEX-183` (rebased onto origin/tranche-48 at landing; find them with `git log --grep 'found CODEX-183'`):
 `f62ed74bfa` (converter, engine, regenerated data), `69ae6f0f7a` (difference list), then the census re-pin and this receipt.
 Base: origin/tranche-48 `53fc3d6051`.
