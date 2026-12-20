@@ -3,7 +3,7 @@
   "channel": "alpha",
   "version": "0.0.0",
   "tag": "alpha/v0.0.0-deadbeef",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "source_branch": "develop",
   "source_commit": "0000000000000000000000000000000000000000",
   "release_notes_url": "https://github.com/electricm0nk/codex/releases/tag/alpha/v0.0.0-deadbeef",

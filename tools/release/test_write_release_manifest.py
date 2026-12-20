@@ -119,8 +119,8 @@ class NotesLabelTests(unittest.TestCase):
                 jsonschema.validate(manifest, installed)
                 jsonschema.validate(manifest, SCHEMA)
 
-    def test_the_release_id_is_any_string_in_the_schemas_and_the_writer_keeps_the_legacy_one(self) -> None:
-        # decisions.md section 21 D-16: 0.44 drops the const; 0.44 and 0.45 still write the legacy id.
+    def test_the_release_id_is_any_string_in_the_schemas_and_the_writer_writes_the_release_line(self) -> None:
+        # 0.44 drops the const; with installed apps on 0.45 or newer the writer writes the release line.
         channel = json.loads((REPO_ROOT / "schemas" / "update" / "channel-index.schema.json").read_text())
         for schema in (SCHEMA, channel):
             self.assertEqual(schema["properties"]["tranche_id"], {
@@ -129,7 +129,7 @@ class NotesLabelTests(unittest.TestCase):
         result = _run(root, staging)
         self.assertEqual(result.returncode, 0, result.stderr)
         manifest = json.loads((staging / "update-manifest.json").read_text())
-        self.assertEqual(manifest["tranche_id"], "STC-CODEX-SD-16")
+        self.assertEqual(manifest["tranche_id"], "codex-desktop")
         jsonschema.validate({**manifest, "tranche_id": "any-release"}, SCHEMA)
 
     def test_a_missing_notes_file_is_refused(self) -> None:

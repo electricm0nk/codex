@@ -146,8 +146,8 @@ def _coherence_check(
     else:
         errors.extend(_check_notes(notes_text, manifest_path))
 
-    if not (tranche_id.startswith("tranche-") or tranche_id == "STC-CODEX-SD-16"):
-        errors.append(f"{manifest_path}: tranche_id must start with 'tranche-'")
+    if not tranche_id:
+        errors.append(f"{manifest_path}: tranche_id is empty")
 
     return errors
 

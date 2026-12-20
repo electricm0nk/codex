@@ -84,7 +84,7 @@ const VALID_CHANNEL_WIRE = {
   release_url: 'https://github.com/electricm0nk/codex/releases/tag/alpha-v0.1.0-abc12345',
   manifest_url: MANIFEST_URL,
   publication_timestamp: '2026-07-03T12:00:00Z',
-  tranche_id: 'STC-CODEX-SD-16',
+  tranche_id: 'codex-desktop',
   signature: null,
 };
 
@@ -93,7 +93,7 @@ const VALID_MANIFEST_WIRE = {
   channel: 'alpha' as const,
   version: '0.1.0',
   tag: 'alpha/v0.1.0-abc12345',
-  tranche_id: 'STC-CODEX-SD-16',
+  tranche_id: 'codex-desktop',
   source_branch: 'develop',
   source_commit: SHA40,
   release_notes_url:
@@ -157,7 +157,7 @@ function verifiesValidChannelIndexShapeAccepted() {
   assertEqual(value.channel, 'alpha', 'channel preserved');
   assertEqual(value.tag, 'alpha/v0.1.0-abc12345', 'tag preserved');
   assertEqual(value.manifest_url, MANIFEST_URL, 'manifest_url preserved');
-  assertEqual(value.tranche_id, 'STC-CODEX-SD-16', 'tranche_id preserved');
+  assertEqual(value.tranche_id, 'codex-desktop', 'tranche_id preserved');
   assertEqual(value.version, '0.1.0', 'version preserved');
 }
 
@@ -181,7 +181,7 @@ function verifiesChannelIndexRejectsLegacyNestedShape() {
       tag: 'alpha-v0.1.0-abc12345',
       published_at: '2026-07-03T12:00:00Z',
       manifest_url: MANIFEST_URL,
-      tranche_id: 'codex-tranche-2-5',
+      tranche_id: 'codex-desktop',
     },
     signature: null,
   });
@@ -270,7 +270,7 @@ async function verifiesFetcherSucceedsOnValidChannel() {
   });
   const value = expectOk(result, 'channel fetcher should succeed');
   assertEqual(value.channel, 'alpha', 'channel in result');
-  assertEqual(value.tranche_id, 'STC-CODEX-SD-16', 'tranche_id in result');
+  assertEqual(value.tranche_id, 'codex-desktop', 'tranche_id in result');
 }
 
 async function verifiesFetcherRejectsHttpError() {

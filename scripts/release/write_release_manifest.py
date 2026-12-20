@@ -27,8 +27,8 @@ Doctrine reminders (per the update-manifest contract's §AV rows):
               self-validate (single responsibility, schema guard owns
               the check).
   - AV-SCH-5  manifest-validator cross-check. The schema enforces
-              `tranche_id == 'STC-CODEX-SD-16'`; this writer emits
-              exactly that value.
+              `tranche_id` as any string; this writer emits the
+              release line, `codex-desktop`.
   - Notes label (decisions.md section 20, DEF-5; AV-SCH-6 retired).
               --release-notes-path names the notes file the caller
               resolved from the release pointer; the writer hashes it.
@@ -58,8 +58,8 @@ SCHEMA_VERSION = "1.1.0"
 SCHEMA_VERSION_WITH_DEB = "1.2.0"
 # Admits windows_nsis + eligibility.windows_install; used only when a Windows NSIS installer is staged.
 SCHEMA_VERSION_WITH_NSIS = "1.3.0"
-# Retire in 0.48 (DEF-5): installed apps check this id; the schemas accept any string since 0.44.
-TRANCHE_ID = "STC-CODEX-SD-16"
+# The release line; installed apps (0.44 and newer) accept any string here.
+TRANCHE_ID = "codex-desktop"
 ALLOWED_CHANNELS = ("alpha", "beta", "stable")
 SOURCE_COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
 TAG_PATTERN = re.compile(r"^(alpha|beta|stable)/.+$")

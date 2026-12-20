@@ -20,7 +20,7 @@ Two independent systems live under `.github/workflows/`:
 1. **Publish** (`publish-tester-release.yml`): turns a push to `develop` or `main` into a multi-platform GitHub Release with a schema-validated update manifest, and (conditionally) advances the `update-index` branch's channel pointer.
 2. **Promotion**: a chain of branch-source guards and an evidence gate control which branch may open a PR into which downstream branch (`develop` → `test` → `main`), independent of the publish workflow.
 
-Systems 1 and 2 share doctrine constants (tranche id, required notes sections) but are enforced by separate code paths kept in sync by hand — see [The pinned-SD-16 quirk](#the-pinned-sd-16-quirk) below.
+Systems 1 and 2 share doctrine constants (tranche id, required notes sections) but are enforced by separate code paths kept in sync by hand — see [The release-line and promotion ids](#the-release-line-and-promotion-ids) below.
 
 ```mermaid
 flowchart LR
@@ -104,7 +104,7 @@ Guard tests that keep the three files and the fixtures honest:
 
 ### Manifest generation + dual validation
 
-`scripts/release/write_release_manifest.py` builds `update-manifest.json` against `schemas/update/update-manifest.schema.json`. It hard-codes `TRANCHE_ID = "STC-CODEX-SD-16"` and `SCHEMA_VERSION = "1.1.0"` (`SCHEMA_VERSION_WITH_DEB = "1.2.0"`, used whenever a `.deb` is staged; `SCHEMA_VERSION_WITH_NSIS = "1.3.0"`, used whenever the Windows NSIS installer is staged, which also sets `eligibility.windows_install`), computes the AppImage's sha256/size from the file on disk (`_appimage_identity`), and accepts complete-triple-or-nothing `--linux-deb-*` / `--windows-msi-*` / `--macos-dmg-*` flag sets (`_optional_platform_block`) so a partial platform block can never be emitted. A staged `.deb` produces the `linux_deb` block and sets `eligibility.deb_install: true`; the workflow passes `--required-install-kind any` because both the AppImage and the `.deb` can self-update. Manifest schema 1.2.0 is purely additive: 1.0.0 and 1.1.0 manifests still validate.
+`scripts/release/write_release_manifest.py` builds `update-manifest.json` against `schemas/update/update-manifest.schema.json`. It hard-codes `TRANCHE_ID = "codex-desktop"` (the release line) and `SCHEMA_VERSION = "1.1.0"` (`SCHEMA_VERSION_WITH_DEB = "1.2.0"`, used whenever a `.deb` is staged; `SCHEMA_VERSION_WITH_NSIS = "1.3.0"`, used whenever the Windows NSIS installer is staged, which also sets `eligibility.windows_install`), computes the AppImage's sha256/size from the file on disk (`_appimage_identity`), and accepts complete-triple-or-nothing `--linux-deb-*` / `--windows-msi-*` / `--macos-dmg-*` flag sets (`_optional_platform_block`) so a partial platform block can never be emitted. A staged `.deb` produces the `linux_deb` block and sets `eligibility.deb_install: true`; the workflow passes `--required-install-kind any` because both the AppImage and the `.deb` can self-update. Manifest schema 1.2.0 is purely additive: 1.0.0 and 1.1.0 manifests still validate.
 
 Each publish job's manifest is checked twice, by two different scripts:
 1. `scripts/release/validate_manifest.py --manifest update-manifest.json --schema schemas/update/update-manifest.schema.json` — pure `jsonschema.Draft202012Validator` check against the wire schema.
@@ -206,14 +206,12 @@ REQUIRED_NOTES_SECTIONS = [
 
 The same seven headers (as literal `## `-prefixed strings, order-checked) are independently re-declared in `scripts/release/check_promotion_evidence.py`'s `REQUIRED_NOTE_SECTIONS` and `scripts/release/_lib-gates.sh`'s `REQUIRED_NOTE_SECTIONS` bash array — three separate lists kept in sync by convention, not shared import (the Python promotion-gate checker is deliberately stdlib-only).
 
-## The pinned-SD-16 quirk
+## The release-line and promotion ids
 
-Two pipeline surfaces still carry frozen SD-16-era identifiers regardless of which bundle ships. They are legacy wire values: installed apps and published evidence carry them, so they stay through 0.47 and retire in 0.48 (`DEF-5`; STC-44 `decisions.md` §21 D-16, D-20). `scripts/package_name_guard.py` lists each by name with its retirement version.
+Both ids are named by function. Installed apps are on 0.45 or newer, whose schemas accept any `tranche_id` string, so no old id is kept for them.
 
-1. **`tranche_id` is written as `"STC-CODEX-SD-16"`.** Since 0.44 the schemas (`schemas/update/update-manifest.schema.json`, `schemas/update/channel-index.schema.json`) accept any string; `scripts/release/write_release_manifest.py`'s `TRANCHE_ID` still emits that constant so installed 0.43 apps, whose schema has the old `const`, accept the file.
-2. **`codex-tranche-2-5` is a separate pinned constant inside the promotion-gate surface** (distinct from the manifest's `STC-CODEX-SD-16`): `scripts/release/check_promotion_evidence.py`'s `TRANCHE_ID` and `scripts/release/_lib-gates.sh`'s `TRANCHE_ID` both gate the promotion-evidence PR-body and manifest checks against this literal string, independent of the update-manifest schema's pin.
-
-These two pins are consistent with each other only in the sense that they both point at old identifiers; they are not the *same* identifier, and nothing in the codebase currently derives one from another. A future contract bump that changes either needs to touch every file listed above plus its corresponding test fixtures (`scripts/release/test-promotion-gates.test.sh`, `scripts/release/__tests__/fixtures/`, `scripts/release/check_promotion_evidence.py`'s embedded `_t_*` self-tests).
+1. **`tranche_id` is written as `"codex-desktop"`**: `scripts/release/write_release_manifest.py`'s `TRANCHE_ID`; the channel index copies it from the update file (`tools/release/emit_channel_index.py`).
+2. **The promotion-evidence id is `codex-promotion`**: `scripts/release/check_promotion_evidence.py`'s `TRANCHE_ID` and `scripts/release/_lib-gates.sh`'s `TRANCHE_ID` write and check it in the promotion PR body. A change to it touches both files, `scripts/release/test-promotion-gates.test.sh` and the checker's embedded `_t_*` self-tests.
 
 ## Installer contents and size
 
@@ -282,7 +280,7 @@ All Python validators that call `jsonschema.validate`/`Draft202012Validator` nee
 
 ## Pitfalls
 
-- **The SD-16 pins are not stale references to fix** — see "The pinned-SD-16 quirk" above. Two separate literal identifiers (`STC-CODEX-SD-16` and `codex-tranche-2-5`) are deliberately frozen contract values; changing one without the other and their fixtures breaks the pipeline. The release-notes path is *not* one of them any more: it comes from `docs/stc/current-release.json`.
+- **The release-line and promotion ids are two separate values** — see "The release-line and promotion ids" above; changing one does not change the other.
 - **A `paths:` filter that names a moved directory silently stops firing** — `check-release-manifest.yml`'s `sd16/**`/`sd17/**` globs are the live example: they resolve to nothing today, so a change under the app's real `feedback/`/`update/` directories that should trigger this gate does not, unless it also happens to touch one of the filter's still-live globs. Whenever a directory this filter names gets renamed, update the filter in the same commit.
 - **Line-number citations in this doc rot fast.** `publish-tester-release.yml` is 1,000+ lines and grows every bundle; this pass deliberately cites step/job names instead of line ranges for exactly that reason. Do not reintroduce line-number citations without expecting them to be wrong again within a tranche or two.
 - **`GITHUB_RUN_NUMBER` is monotonic repo-wide, not per-branch** — a build number is never reused across channels, but it also never resets, so "build 42" on its own says nothing about which tranche it came from; always read it alongside the `major.tranche` prefix.

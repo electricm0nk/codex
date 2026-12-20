@@ -335,19 +335,13 @@ class WholeRepo(unittest.TestCase):
         after = guard.summarize(guard.scan_repo(self.root))
         self.assertEqual(after["by_class"][PR], before["by_class"][PR] + 1)
 
-    def test_legacy_wire_names_are_listed_not_counted(self):
-        # decisions.md section 21 (D-16, D-20): ids and labels installed apps and published evidence carry.
-        names = [v for v in guard.LEGACY_WIRE_VALUES if not v.startswith("docs/")]
-        self.assertTrue(names)
-        before = guard.summarize(guard.scan_repo(self.root))
-        p = self.root / "scripts" / "ids.py"
-        p.write_text("".join(f"V{k} = '{v}'\n" for k, v in enumerate(names)))
-        git(self.root, "add", ".")
-        after = guard.summarize(guard.scan_repo(self.root))
-        self.assertEqual(after["by_class"], before["by_class"])
-        listed = {lv["value"]: lv["hits"] for lv in after["legacy_wire_values"]}
-        for k, v in enumerate(names):
-            self.assertEqual(listed[v], [f"scripts/ids.py:{k + 1}"], v)
+    def test_retired_wire_values_count_as_package_names(self):
+        # Installed apps are on 0.45 or newer: no id or label is listed as a legacy wire value any more.
+        self.assertEqual(guard.LEGACY_WIRE_VALUES, {})
+        for v in ("STC-CODEX-S" + "D-16", "codex-tran" + "che-2-5", "tran" + "che-2-5", "tran" + "che-2.5",
+                  "s" + "d-16-e8"):
+            hits = guard.scan_text("scripts/ids.py", f"V = '{v}'\n")
+            self.assertIn(ST, [h.cls for h in hits], v)
 
     def test_a_listed_detector_input_file_is_skipped_and_the_same_text_elsewhere_counts(self):
         # decisions.md section 21 (D-18): files whose test inputs are package names by design.

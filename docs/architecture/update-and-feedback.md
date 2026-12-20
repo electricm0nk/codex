@@ -97,9 +97,8 @@ tester conditions — it must include the controlled tag, actual/declared SHA-25
 reason, and relaunch-prompt/hash-check text, and must exclude secrets, tokens, and raw full logs; it
 throws if a forbidden token slips into the assembled payload. `feedback/docCommentHygiene.test.ts`
 pins that these two files (and their siblings `submissionState.ts`/`submissionUiState.ts`) describe
-their behavior in prose rather than pointing at external tranche/audit-id tags, with one named
-exception: the literal `sd-16-e8` GitHub issue *label* string is real external taxonomy (an actual
-label applied to filed issues), not a doc-comment tag, and is deliberately excluded from the sweep.
+their behavior in prose rather than pointing at external tranche/audit-id tags. The issue labels are
+named by function: `area:shell-update` and `controlled-defect`.
 
 ## Feedback / defect-report
 

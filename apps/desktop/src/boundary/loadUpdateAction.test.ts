@@ -73,7 +73,7 @@ const VALID_CHANNEL_WIRE_JSON = JSON.stringify({
   release_url: 'https://github.com/electricm0nk/codex/releases/tag/alpha-v0.1.0-abc12345',
   manifest_url: MANIFEST_URL,
   publication_timestamp: '2026-07-03T12:00:00Z',
-  tranche_id: 'STC-CODEX-SD-16',
+  tranche_id: 'codex-desktop',
   signature: null,
 });
 
@@ -82,7 +82,7 @@ const VALID_MANIFEST_WIRE = {
   channel: 'alpha',
   version: '0.1.0',
   tag: 'alpha/v0.1.0-abc12345',
-  tranche_id: 'STC-CODEX-SD-16',
+  tranche_id: 'codex-desktop',
   source_branch: 'develop',
   source_commit: SHA40,
   release_notes_url:

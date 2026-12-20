@@ -8,7 +8,7 @@ check_release_manifest.py's `_coherence_check` (tranche_id / release-notes
 binding) against the same manifest. It exists because
 `_coherence_check`'s `tranche_id.startswith("tranche-")` rule does not
 apply to the dev schema, which locks `tranche_id` to the const
-"STC-CODEX-SD-16".
+"codex-desktop".
 
 Run: python3 -m pytest tools/release/test_check_release_manifest_against_dev_schema.py -v
 """
@@ -55,7 +55,7 @@ def _dev_manifest(release_notes_path: str | None) -> dict:
         "channel": "alpha",
         "version": "0.0.0",
         "tag": "alpha/v0.0.0-abcdef12",
-        "tranche_id": "STC-CODEX-SD-16",
+        "tranche_id": "codex-desktop",
         "source_branch": "develop",
         "source_commit": "a" * 40,
         "release_notes_path": release_notes_path,

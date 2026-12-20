@@ -23,7 +23,7 @@ const UPDATE_MANIFEST_JSON = `{
   "channel": "alpha",
   "version": "0.0.0-alpha.20260704.1",
   "tag": "alpha/0.0.0-alpha.20260704.1",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
   "release_notes_path": "notes/release-notes.md",
@@ -62,7 +62,7 @@ const BAD_PATH_JSON = `{
   "channel": "alpha",
   "version": "0.0.0-alpha.20260704.1",
   "tag": "alpha/0.0.0-alpha.20260704.1",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
   "release_notes_path": "some/other/path/release-notes.md",
@@ -101,7 +101,7 @@ export function test_av_sch_2_update_manifest_positive(): void {
     `update-manifest fixture must parse: ${JSON.stringify(result.ok ? null : result.errors)}`,
   );
   if (result.ok) {
-    assertEqual(result.data.tranche_id, 'STC-CODEX-SD-16', 'AV-SCH-5: tranche_id must be canonical');
+    assertEqual(result.data.tranche_id, 'codex-desktop', 'AV-SCH-5: tranche_id must be canonical');
     assert(result.data.linux_appimage.size_bytes >= 1, 'linux_appimage.size_bytes must be >= 1');
     assertEqual(
       result.data.workflow_provenance.run_attempt,
@@ -143,8 +143,8 @@ export function test_av_sch_5_manifest_tranche_id_and_path_locked_at_parse(): vo
   if (result.ok) {
     assertEqual(
       result.data.tranche_id,
-      'STC-CODEX-SD-16',
-      `tranche_id must be STC-CODEX-SD-16 (got ${result.data.tranche_id})`,
+      'codex-desktop',
+      `tranche_id must be codex-desktop (got ${result.data.tranche_id})`,
     );
   }
 }
@@ -195,7 +195,7 @@ const WINDOWS_MSI_MANIFEST_JSON = `{
   "channel": "alpha",
   "version": "0.0.0-alpha.20260711.1",
   "tag": "alpha/0.0.0-alpha.20260711.1",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
   "release_notes_path": "notes/release-notes.md",
@@ -236,7 +236,7 @@ const MACOS_DMG_MANIFEST_JSON = `{
   "channel": "alpha",
   "version": "0.0.0-alpha.20260711.1",
   "tag": "alpha/0.0.0-alpha.20260711.1",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
   "release_notes_path": "notes/release-notes.md",

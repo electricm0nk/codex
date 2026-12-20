@@ -244,7 +244,7 @@ def _validate(manifest_arg: Optional[str], notes_arg: Optional[str]) -> int:
             report["tranche_id"] = normalized_id
             if not TRANCHE_ID_RE.match(normalized_id):
                 errors.append(
-                    f"tranche_id '{raw_tranche_id}' is malformed; expected e.g. 'tranche-2.5' or '2.5'"
+                    f"tranche_id '{raw_tranche_id}' is malformed; expected a dotted version such as '2.5'"
                 )
 
         # channel.
