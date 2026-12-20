@@ -159,7 +159,19 @@ impl Catalog {
     }
 
     pub fn theme_id(&self, name: &str) -> Option<&str> {
-        self.themes.get(&fold(name)).map(String::as_str)
+        self.named(&self.themes, "ability", name).map(String::as_str)
+    }
+
+    /// `map`'s entry for `name`: by its folded name, else by the neutral slug of a record renamed
+    /// because its name is product identity, whose old slug is the name's (an old file names it so).
+    fn named<'a, T>(&'a self, map: &'a BTreeMap<String, T>, kind: &str, name: &str) -> Option<&'a T> {
+        map.get(&fold(name)).or_else(|| {
+            let new = match &self.starfinder_package {
+                Some(package) => package.renamed_slug(kind, &slug(name))?.to_owned(),
+                None => codex::rules_core::sheet_rule_package::current_slug(GameSystem::Pathfinder1e, kind, &slug(name)),
+            };
+            map.get(&fold(&new))
+        })
     }
 
     fn load_races(&mut self, corpus_root: &Path) {
@@ -186,19 +198,19 @@ impl Catalog {
     }
 
     pub fn class_id(&self, name: &str) -> Option<&str> {
-        self.classes.get(&fold(name)).map(String::as_str)
+        self.named(&self.classes, "class", name).map(String::as_str)
     }
 
     pub fn race(&self, name: &str) -> Option<&RaceEntry> {
-        self.races.get(&fold(name))
+        self.named(&self.races, "race", name)
     }
 
     pub fn feat_key(&self, name: &str) -> Option<&str> {
-        self.feats.get(&fold(name)).map(String::as_str)
+        self.named(&self.feats, "feat", name).map(String::as_str)
     }
 
     pub fn equipment_key(&self, name: &str) -> Option<&str> {
-        self.equipment.get(&fold(name)).map(String::as_str)
+        self.named(&self.equipment, "equipment", name).map(String::as_str)
     }
 
     pub fn holds_spell(&self, name: &str) -> bool {
