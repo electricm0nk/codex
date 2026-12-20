@@ -1,7 +1,8 @@
 # Corpus Ingest
 
 > Scope: the crate wall between the PCGen converter/oracle and the live engine, and how real PCGen corpus files (`.pcc`/`.lst` data files) are parsed and projected into the canonical source-IR and the sheet-rule packages (Pathfinder 1e and Starfinder 1e; Cyberpunk RED has none, see §"The Cyberpunk RED corpus") the rules engine consumes.
-> Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for §"Converter mechanisms added by STC-45" (new: internal flag rows, neutral names in identifier tokens); the report figures below were not re-read this pass.
+> Last verified: **2026-12-20 against `tranche-48` (STC-48 E5.4)** for §"How to onboard a book" only (the report figures elsewhere were not re-read this pass).
+> Earlier: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for §"Converter mechanisms added by STC-45" (new: internal flag rows, neutral names in identifier tokens); the report figures below were not re-read this pass.
 > Earlier: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for §"The Cyberpunk RED corpus" (new) and the
 > converter's refusal of a system with no PCGen data. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`, SD-37 closure truth-up)** for §"The Starfinder 1e
 > converter" (new), §"The sheet-rule converter" (the Pathfinder report figures below were re-read from
@@ -807,53 +808,39 @@ through. See
 [testing.md](./testing.md) for the corpus-gated test conventions beyond
 the graceful-skip pattern shown above.
 
-## How to onboard a book (historical process; PF1e ingestion is closed)
+## How to onboard a book
 
-**PF1e ingestion is closed.** `docs/governance/book-ingestion-playbook.md`, the procedure this
-section summarizes, is itself marked RETIRED as of SD-36 Epic B (operator ruling D3, 2026-09-15):
-`docs/work-inventory.json` reached 49,450 of 49,450 units and is now a frozen snapshot
-(`docs/work-inventory.FROZEN.md`); the two tools the playbook was built around
-(the `v06_work_inventory` binary and the desktop crate's former reach_gate.rs) are both deleted, and none of its
-commands run any more. It stays as the historical record of how this repo's 38 tracked books were
-actually onboarded — `data/corpus/` holds 39 directories (`ls -d data/corpus/*/ | wc -l`), one more
-than the tracked-book count because `beastiary/` and `bestiary/` are Bestiary 1's chassis half and
-hand-modelled half served under one `RuleSetId::Bestiary1`/one display name, not two books (see
-`apps/desktop/src-tauri/src/monster_catalog.rs:222-231`); the compiled `RuleSetId` enum has 37
-variants (`awk '/pub enum RuleSetId/,/^}/' src/rules_core/rules_catalog/mod.rs | grep -cE "^\s+[A-Z][A-Za-z0-9_]*,\s*$"`),
-one of which (`Ce`, `core_essentials`) is folded into other books' race data rather than tracked as
-its own book in `docs/work-inventory.json`'s `totals.by_book` (37 keys there, not 38: it has
-Beginner Box, 19 units, but not `core_essentials` — `python3 -c "import json;print(len(json.load(open('docs/work-inventory.json'))['totals']['by_book']))"`
-→ 37); so tracked books = `RuleSetId` (37) − `core_essentials` (1) + Beginner Box (1) = 38 — see
-[rules-data-tables.md](./rules-data-tables.md)'s module map for the per-book table. All three figures
-(37/38/39) are correct for what each one denominates; they are not in tension with each other once
-each is read against its own denominator. These counts are Pathfinder's; Starfinder 1e has its own
-book registry (`system_books.rs`, eight converted books, see §"The Starfinder 1e converter") and a future
-system would adapt that path rather than redesign it.
+PF1e book onboarding is open work. Ten books were added by STC-48 along this path; the path is in
+`docs/stc/stc-48-paizo-books-first-ten/technical-design.md` §1 to §5. The old procedure
+`docs/governance/book-ingestion-playbook.md` is retired and is history only. The `v06_work_inventory` binary it used is gone.
+The frozen inventory `docs/work-inventory.json` is never edited; added books go in `docs/work-inventory.pathfinder-1e-added.json`.
 
-**The per-file count-pinning tax, the one lesson worth carrying forward regardless of tooling.**
-Every real book-onboarding cycle in this project's history found that **the cost is per file, not
-per record** — a book with 3,000 equipment records and one with 30 cost roughly the same amount of
-onboarding labor, because the tax is touching each of ~7 places that pin a *count*, not transcribing
-each record by hand:
+The path for one book:
 
-1. The `rules_catalog/<book>/` (or shared cross-book table's) resolver, its package files under `data/rules_tables/<book>/`, and its acceptance test.
-2. The corpus-cache generator/enrichment binary and its round-trip test.
-3. Every hand-pinned count assertion anywhere in `tests/` that names the book (spell counts, feat
-   counts, description-population percentages — `docs/governance/book-ingestion-playbook.md §6`'s own
-   table of "claimed vs. actual" corrections exists because every one of these was wrong on a first
-   pass).
-4. `RuleSetId` and whatever cross-book registry the new content family joins (`feats_all.rs`,
-   `monster_chassis::MONSTER_BOOKS`, `class_spell_levels.rs`) — see
-   [rules-data-tables.md](./rules-data-tables.md).
-5. The PI-screening/`wiring_class` stamping path, if the book introduces a genuinely new record
-   shape the shared blacklist (`PI_BLACKLIST_TERMS`, 61 terms as of this pass — see
-   [rules-data-tables.md](./rules-data-tables.md) §"PI screening" for the re-derive command) or the
-   wiring-class determinator hasn't seen before.
+1. Set the oracle: `scripts/fetch-pcgen-oracle.sh` (the pin is `scripts/pcgen-oracle-pin.env`).
+2. Add the book id to `BOOK_DIRS` in `crates/codex-ingest/src/pcgen_import/system_books.rs`, sorted.
+3. Make the added inventory: `python3 scripts/book_inventory_producer.py --out docs/work-inventory.pathfinder-1e-added.json --book <id>`
+   (`--check --out <file>` exits 1 on a difference). Name every added book in one run; a single `--book` drops the others.
+4. List the missing registrations: `python3 scripts/book_onboarding_check.py <id>` (exit 0 clean, 1 faults, 2 cannot answer). It is a floor:
+   a book can pass it and still leave a red build.
+5. Write the data with the generators, in the order of `technical-design.md` §3 (`sheet_rule_convert --dump` to scratch, never `--write`;
+   `gen_settled_corpus`, the gap-table generators, `ingest_spells`, `gen_cache_class_feature`, `ingest_races`,
+   `ingest_race_traits`, then `rules_tables_package --write` and `--check`, then the `enrich_*_raw_tokens` post-steps).
+6. Write `data/corpus/<id>/LICENSE.json` and a row in `docs/governance/license-matrix.md`
+   (`docs/governance/ogl-pi-blacklist.md` §5). A record that carries another publisher's copyright line is left out.
+7. Move the pinned counts (`technical-design.md` §4), then run the gates of `scripts/verify.sh` (`technical-design.md` §5).
+   The pull request check is the gate for the wide runs (`AGENTS.md` rule 10).
 
-The playbook's own §6 rule is the one to keep regardless of which tool enforces it in a future
-ingestion effort: **derive every count mechanically, cite the command that produced it, and re-derive
-at time of use rather than quoting a remembered figure** — a shared checkout's inventory decays
-silently, and a number without a reproducing command is a number nobody can re-check.
+**The per-file count-pinning tax.** The cost of a book is per file, not per record. The tax is touching each place that pins a count:
+the book's `rules_catalog/<book>/` resolver and its test; the generators and their round-trip tests; every count assertion in
+`tests/`, `src/` and `apps/` that names the book; `RuleSetId` and the cross-book registries (`feats_all.rs`,
+`monster_chassis::MONSTER_BOOKS`, `class_spell_levels.rs`); and the Product Identity screening path if the book brings a record shape the
+blacklist has not seen. Derive every count with a command, cite it, and re-derive at time of use.
+Before a commit that adds or removes records, `grep` for the old and new counts across `tests/`, `src/`, `apps/`.
+
+Book counts: use one denominator per figure and name it. `ls -d data/corpus/*/ | wc -l` counts corpus folders;
+`awk '/pub enum RuleSetId/,/^}/' src/rules_core/rules_catalog/mod.rs | grep -cE "^\s+[A-Z][A-Za-z0-9_]*,\s*$"` counts `RuleSetId` variants.
+Starfinder 1e has its own book registry (`system_books.rs`, see §"The Starfinder 1e converter").
 
 ## How to extend
 
