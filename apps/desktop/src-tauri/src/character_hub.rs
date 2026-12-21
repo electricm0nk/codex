@@ -11667,7 +11667,10 @@ mod tests {
         // `class_catalog_generic`'s own pin). Every CRB/APG prestige class now
         // reaches its converted chassis row here too, rather than
         // `class_chassis.unsupported`.
-        assert_eq!(names.len(), 125, "must cover all 125, not a partial sweep");
+        //
+        // 125 -> 126: `technology_guide` joined `CLASS_FAMILY_BOOKS` with its Technomancer (the same
+        // `load_generic_class_progressions` count `class_catalog_generic`'s own test pins at 126).
+        assert_eq!(names.len(), 126, "must cover all 126, not a partial sweep");
 
         let mut checked = 0usize;
         for (name, slug) in &names {
@@ -11682,8 +11685,8 @@ mod tests {
             checked += 1;
         }
         assert_eq!(
-            checked, 125,
-            "must have exercised all 125 conventional class records, not a partial sweep"
+            checked, 126,
+            "must have exercised all 126 conventional class records, not a partial sweep"
         );
     }
 
@@ -15767,9 +15770,11 @@ mod tests {
         assert_eq!(bare.armor_class, 12, "the shirt stowed");
         assert_eq!(mithral.armor_class, bare.armor_class + 4, "Mithral Shirt reads Chain Shirt's +4");
         assert_eq!(mithral.touch, bare.touch, "and it is armor");
-        assert_eq!(mithral_weight, bare_weight + 20.0, "its own stated weight stands");
+        // E7.2 (`cf81acf658`): the corpus weighs an item as PCGen does -- Mithral Shirt 10 lb (the mithral
+        // eqmod's `WEIGHTDIV` of the chain shirt's 20), Celestial Armor 20 lb (UE's `.MOD` `WT`).
+        assert_eq!(mithral_weight, bare_weight + 10.0, "its settled weight stands");
         assert_eq!(celestial.armor_class, bare.armor_class + 9, "Celestial Armor reads Chainmail's +6 and adds its own +3 enhancement");
-        assert_eq!(celestial_weight, mithral_weight + 40.0, "and Chainmail's 40 lb");
+        assert_eq!(celestial_weight, mithral_weight + 20.0, "and its settled 20 lb, not Chainmail's 40");
         assert_eq!(tongue_weight, celestial_weight + 4.0, "Flame Tongue reads Longsword's 4 lb");
         for item in ["Mithral Shirt", "Celestial Armor", "Flame Tongue"] {
             assert!(!unresolved.iter().any(|id| id == item), "{item} in {unresolved:?}");
@@ -16735,7 +16740,9 @@ mod tests {
         };
         let (weapons, others): (Vec<_>, Vec<_>) = rows.iter().partition(|row| row.entry.types.iter().any(|t| t == "Weapon"));
         // 480 -> 529 market weapons: the two newest player companion books' weapons (1766d2d0c5).
-        assert_eq!((rows.len(), weapons.len(), others.len()), (529, 464, 65));
+        // (529, 464, 65) -> (597, 525, 72): the weapon and ammunition gap rows of the books added to the book
+        // table since (E1.x), re-derived from this assertion's own `left` (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none`).
+        assert_eq!((rows.len(), weapons.len(), others.len()), (597, 525, 72));
         let (dir, root) = enhancement_rows_aldric("nrg-shelf");
         let keys: Vec<&str> = rows.iter().map(|row| row.entry.key.as_str()).collect();
         let loaded = no_required_gear_hold_alone(&root, &keys);
@@ -18552,7 +18559,9 @@ mod tests {
         // passes empty.
         // 1894 -> 2014: the two newest player companion books' 98 + 22 Equipmods rows (1766d2d0c5).
         // 2014 -> 2032: adventurers_armory's 18 Equipmods rows.
-        assert_eq!(offered.len(), 2032, "the picker's real offered-row count");
+        // 2032 -> 2086: the other added books' Equipmods rows, re-derived from this assertion's own `left`
+        // (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate`).
+        assert_eq!(offered.len(), 2086, "the picker's real offered-row count");
 
         let refused: Vec<&str> = offered
             .iter()
@@ -18646,8 +18655,10 @@ mod tests {
         );
         // 258 -> 356: the two newest player companion books' Equipmods rows with a cost above 0
         // (94 + 4, `cost_gp` in data/corpus/<book>/equipment/equipmods/*.json; 1766d2d0c5).
+        // 356 -> 417: the added books' priced Equipmods rows; the divergence set above is unchanged. Re-derived
+        // from this assertion's own `left` (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::every_offered_modifier_row_charges_the_price_the_picker_displayed`).
         assert_eq!(
-            priced_non_crb, 356,
+            priced_non_crb, 417,
             "RAISED 181 -> 258, 2026-08-17: 5 further already-compiled books \
              extended into the corpus gap lane, re-derived fresh from the built picker, not \
              adjusted by delta. The divergence-set assertion above is unchanged (still exactly \

@@ -19,6 +19,9 @@
 //! never replaced. `gen_settled_corpus` then carries the price into `_settled/equipment.json`
 //! (`corpus_equipment_json` reads the settled `cost_gp` over a non-positive `COST` literal).
 //!
+//! A settled weight (below) reaches the same tables' `weight_lbs` (template rows too; eqmod rows stay), so the
+//! catalog and the encumbrance tab read one weight.
+//!
 //! It also writes the Market price census's record side (`artifacts/epic_1/E1.8/corpus-price-causes.json`
 //! in the SD-41 package): per key, the converter cause and eqmod cost kinds, so the desktop census
 //! (`apps/desktop/src-tauri/tests/market_price_census.rs`) reads no ingest token (E1.15).
@@ -112,13 +115,14 @@ fn set_record_field(text: &str, doc: &Value, field: &str, value: f64, path: &Pat
     out
 }
 
-/// `text` (a `codex.rules_tables/1` table) with the `cost_gp` of each row whose key is in `costs` set;
-/// the parsed result must differ from `doc` in those rows' `cost_gp` alone.
-fn set_table_costs(text: &str, doc: &Value, costs: &BTreeMap<usize, f64>, path: &Path) -> String {
+/// `text` (a `codex.rules_tables/1` table) with the `field` (`cost_gp`, `weight_lbs`) of each row whose
+/// index is in `values` set; the parsed result must differ from `doc` in those rows' `field` alone.
+fn set_table_field(text: &str, doc: &Value, field: &str, values: &BTreeMap<usize, f64>, path: &Path) -> String {
     let mut expected = doc.clone();
-    for (index, cost) in costs {
-        expected["rows"][*index]["cost_gp"] = Value::from(*cost);
+    for (index, value) in values {
+        expected["rows"][*index][field] = Value::from(*value);
     }
+    let opener = format!("\"{field}\":");
     let mut out = String::with_capacity(text.len() + 64);
     let mut row: Option<usize> = None;
     for line in text.split_inclusive('\n') {
@@ -127,17 +131,17 @@ fn set_table_costs(text: &str, doc: &Value, costs: &BTreeMap<usize, f64>, path: 
         if indent == 4 && trimmed.starts_with('{') {
             row = Some(row.map_or(0, |r| r + 1));
         }
-        match row.and_then(|r| costs.get(&r)) {
-            Some(cost) if indent == 6 && trimmed.starts_with("\"cost_gp\":") => {
+        match row.and_then(|r| values.get(&r)) {
+            Some(value) if indent == 6 && trimmed.starts_with(&opener) => {
                 let comma = if line.trim_end().ends_with(',') { "," } else { "" };
                 let newline = if line.ends_with('\n') { "\n" } else { "" };
-                out.push_str(&format!("{}\"cost_gp\": {}{comma}{newline}", &line[..indent], number(*cost)));
+                out.push_str(&format!("{}{opener} {}{comma}{newline}", &line[..indent], number(*value)));
             }
             _ => out.push_str(line),
         }
     }
     let parsed: Value = serde_json::from_str(&out).unwrap_or_else(|e| panic!("{}: edit broke the JSON: {e}", path.display()));
-    assert_eq!(parsed, expected, "{}: the edit moved more than the named rows' cost_gp", path.display());
+    assert_eq!(parsed, expected, "{}: the edit moved more than the named rows' {field}", path.display());
     out
 }
 
@@ -347,6 +351,13 @@ fn main() {
         record.text = text;
     }
     println!("settle_equipment_prices: weights settled {weights}");
+    // The settled weights reach the Market tables as the prices do (the catalog and the encumbrance tab
+    // read one weight): every record's settled `weight_lbs`, by book and key.
+    let settled_weights: BTreeMap<(String, String), f64> = equipment
+        .iter()
+        .filter(|r| !r.is_eqmod())
+        .filter_map(|r| Some(((r.book.clone(), r.key().to_string()), r.data()["weight_lbs"].as_f64()?)))
+        .collect();
 
     // Records already settled by an earlier run: the tables read their price too.
     for record in equipment.iter().filter(|r| !r.is_eqmod()) {
@@ -358,6 +369,7 @@ fn main() {
     let mut tables = Vec::new();
     json_files(Path::new("data/rules_tables"), &mut tables);
     let mut table_rows = 0usize;
+    let mut table_weights = 0usize;
     for path in tables {
         let text = std::fs::read_to_string(&path).unwrap();
         let doc: Value = serde_json::from_str(&text).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
@@ -365,6 +377,7 @@ fn main() {
         let rel = path.strip_prefix("data/rules_tables").unwrap().to_path_buf();
         let Some(book) = table_book(&rel) else { continue };
         let mut costs = BTreeMap::new();
+        let mut weights = BTreeMap::new();
         for (index, row) in rows.iter().enumerate() {
             let (Some(key), Some(fields)) = (row["key"].as_str(), row.as_object()) else { continue };
             if !fields.contains_key("cost_gp") {
@@ -377,6 +390,14 @@ fn main() {
             // An eqmod row is not an item (its price is Buy Custom's, `decisions.md §30` Q6), even
             // when an item shares its key (UE `Masterwork Tool`).
             let eqmod = row["category"].as_str().is_some_and(|c| c.eq_ignore_ascii_case("equipmods"));
+            // A template's own record weighs what PCGen weighs too (CRB `Spiked Armor`, 5 lb); only its price stays.
+            if !eqmod
+                && fields.contains_key("weight_lbs")
+                && let Some(weight) = settled_weights.get(&(book.clone(), key.to_string()))
+                && row["weight_lbs"].as_f64() != Some(*weight)
+            {
+                weights.insert(index, *weight);
+            }
             if template || eqmod {
                 continue;
             }
@@ -386,12 +407,19 @@ fn main() {
                 costs.insert(index, *price);
             }
         }
-        if costs.is_empty() {
+        if costs.is_empty() && weights.is_empty() {
             continue;
         }
         table_rows += costs.len();
+        table_weights += weights.len();
         writes += 1;
-        let out = set_table_costs(&text, &doc, &costs, &path);
+        let out = set_table_field(&text, &doc, "cost_gp", &costs, &path);
+        let out = if weights.is_empty() {
+            out
+        } else {
+            let priced: Value = serde_json::from_str(&out).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+            set_table_field(&out, &priced, "weight_lbs", &weights, &path)
+        };
         if !check {
             std::fs::write(&path, out).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
         }
@@ -407,7 +435,7 @@ fn main() {
 
     println!("settle_equipment_prices: records {:?}", report.by_outcome);
     println!("settle_equipment_prices: not evaluated by the converter {:?}", report.unpriced);
-    println!("settle_equipment_prices: table rows priced {table_rows}; files {}", writes);
+    println!("settle_equipment_prices: table rows priced {table_rows}; table rows weighed {table_weights}; files {}", writes);
     if check && writes > 0 {
         eprintln!("settle_equipment_prices --check: {writes} file(s) would change");
         std::process::exit(1);
@@ -459,5 +487,14 @@ mod tests {
         assert_eq!(out, text.replace("\"cost_gp\": null", "\"cost_gp\": 10200.0"));
         let out = set_record_field(text, &doc, "weight", 0.0, Path::new("x.json"));
         assert_eq!(out, text.replace("\"key\": \"X\",\n", "\"key\": \"X\",\n    \"weight\": 0.0,\n"), "a missing field is added after the key");
+    }
+    /// A settled weight reaches the Market table row as a settled price does: the named rows'
+    /// `weight_lbs` alone moves (a missing one is written), every other row and field stays.
+    #[test]
+    fn the_table_edit_moves_the_named_rows_weight_alone() {
+        let text = "{\n  \"rows\": [\n    {\n      \"key\": \"A\",\n      \"cost_gp\": 5.0,\n      \"weight_lbs\": null\n    },\n    {\n      \"key\": \"B\",\n      \"cost_gp\": null,\n      \"weight_lbs\": 20.0\n    }\n  ]\n}\n";
+        let doc: Value = serde_json::from_str(text).unwrap();
+        let out = set_table_field(text, &doc, "weight_lbs", &BTreeMap::from([(0, 20.0), (1, 10.0)]), Path::new("t.json"));
+        assert_eq!(out, text.replace("\"weight_lbs\": null", "\"weight_lbs\": 20.0").replace("\"weight_lbs\": 20.0\n    }\n  ]", "\"weight_lbs\": 10.0\n    }\n  ]"));
     }
 }

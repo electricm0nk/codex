@@ -167,7 +167,7 @@ G sub-mechanisms (F3b2 re-trace against the pinned oracle, `7f818006e3`):
   *option-carrying reference needs an option-carrying `Holdable`*; package-wide 203 of 7,119
   `unresolved-references` rows carry a nested parameter (`forward-scope-register.md` FS-14, with
   the re-derive command). Closes in: an option-carrying `Holdable` (schema).
-- **G-K, a key no record declares** (rivethun_emissary): `FEAT|Spirit Beacon` in the class's
+- **G-K, a key no record declares** (the `ag_classes.lst:360` prestige class, id `codex_named_unit_class_adventurers_guide_ag_classes_lst_360` since its name is product identity): `FEAT|Spirit Beacon` in the class's
   `PREABILITY` (`ag_classes.lst:362`). The oracle declares only `Spirit Beacon (Fey)`,
   `(Undead)`, `(Outsiders)` (`ag_feats.lst:60-62`), and PCGen's own `PREABILITY` test compares the
   exact key (`PrerequisiteUtilities.passesAbilityTest`), so the oracle's prerequisite can never pass
@@ -199,4 +199,4 @@ None of the remainder is closed by a per-class special case in live code or a ne
 | class | family | mechanism | evidence |
 |---|---|---|---|
 | class:diabolist | prestige | G-U: target declared nowhere in the pinned tree | `unresolved-references`: `diabolist_imp_companion` names `Special Ability\|Hunter's Bond ~ Companion` |
-| class:rivethun_emissary | prestige | G-K: a key no record declares | `unresolved-references`: `FEAT\|Spirit Beacon` on the class record (`ag_classes.lst:362`) |
+| class:codex_named_unit_class_adventurers_guide_ag_classes_lst_360 | prestige | G-K: a key no record declares | `unresolved-references`: `FEAT\|Spirit Beacon` on the class record (`ag_classes.lst:362`) |

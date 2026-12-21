@@ -2358,7 +2358,7 @@ fn price_what_no_record_prices(package: &SheetRulePackage, file: &mut ImportFile
         if credits == 0 {
             continue;
         }
-        file.character_input.chosen.selected_choices.push(ChoiceWire { choice_set_id: sf_loadout::PRICED_ITEM_CHOICE.to_owned(), selection_id: format!("{credits}|{label}") });
+        file.character_input.chosen.selected_choices.push(ChoiceWire { choice_set_id: sf_loadout::PRICED_ITEM_CHOICE.to_owned(), selection_id: format!("{credits}{}{label}", sf_loadout::PRICED_ITEM_SEPARATOR) });
         file.report.lines.push(ReportLine {
             key: String::new(),
             from: format!("{label}: {credits} credits no record prices"),

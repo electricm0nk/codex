@@ -2102,6 +2102,17 @@ mod tests {
                     .max_by_key(|class| class.len())
                     .map(|class| (*class).to_owned())
             })
+            // A class whose name is product identity ships under a neutral slug (`_id_aliases.json`), but its
+            // features keep the old class name as their slug prefix: the longest prefix the renamed table maps to a class.
+            .or_else(|| {
+                slug.match_indices('_')
+                    .map(|(at, _)| &slug[..at])
+                    .chain(std::iter::once(slug))
+                    .filter_map(|old| package().renamed_slug("class", old))
+                    .filter(|new| classes.contains(new))
+                    .last()
+                    .map(str::to_owned)
+            })
     }
 
     /// The rules declaring a variable a grant line's own gate reads (a kineticist's `Element Tracker Air`
@@ -2170,6 +2181,7 @@ mod tests {
         };
         let mut rows = 0;
         let mut feat_pools = 0;
+        let mut favored_pools = 0;
         let mut listed = 0;
         let mut through_a_choice: Vec<(String, String, Vec<String>)> = Vec::new();
         let mut unexplained: Vec<String> = Vec::new();
@@ -2183,6 +2195,9 @@ mod tests {
                 rows += 1;
             } else if slug == FEAT_POOL_ID || rules.iter().any(|rule| feat_pool_of(rule).is_some()) {
                 feat_pools += 1;
+            } else if slug == FAVORED_BONUS_POOL {
+                // CODEX-170: the favored class bonus is the Favored Class sub-tab's pool, not a Class Features grant.
+                favored_pools += 1;
             } else if gaps.contains(&name.as_str()) {
                 listed += 1;
             } else {
@@ -2203,7 +2218,7 @@ mod tests {
         });
         let not_proved: Vec<String> = proved.iter().filter(|(_, ok)| !ok).map(|(slug, _)| slug.clone()).collect();
         eprintln!(
-            "census: {} classes; class-owned pools: grant row on a class seed {rows}, grant row through a choice {}, Feats sub-tab {feat_pools}, data gap {listed}; not proved {not_proved:?}; unexplained {unexplained:?}",
+            "census: {} classes; class-owned pools: grant row on a class seed {rows}, grant row through a choice {}, Feats sub-tab {feat_pools}, Favored Class sub-tab {favored_pools}, data gap {listed}; not proved {not_proved:?}; unexplained {unexplained:?}",
             classes.len(),
             proved.len() - not_proved.len(),
         );
@@ -2994,6 +3009,19 @@ mod tests {
         // A left-out site's proof still holds: no converted record grants or offers its record, and a superseded
         // printing's newest printing is granted and is a site of the population.
         for left in &left_out {
+            // A pool line only an organized-play `_pfs/` `.MOD` row adds is not shipped (E7.2: the converter takes
+            // those tokens back out): no converted line of the record grants the pool.
+            if let Some(pool) = left["organized_play_pool"].as_str() {
+                let bases: BTreeSet<&str> =
+                    left["site"]["rules"].as_array().expect("left-out rules").iter().filter_map(|id| id.as_str()?.split('#').next()).collect();
+                let lines: Vec<&SheetRule> =
+                    package().rules.values().filter(|rule| bases.contains(rule.id.split('#').next().unwrap_or(&rule.id))).collect();
+                assert!(!lines.is_empty(), "left-out record {bases:?} is converted");
+                for rule in lines {
+                    assert_ne!(granted_pool(package(), rule), Some(pool), "{} grants {pool} now: return the site to the population", rule.id);
+                }
+                continue;
+            }
             for id in left["site"]["rules"].as_array().expect("left-out rules").iter().filter_map(|id| id.as_str()) {
                 let rule = package().rule(id).unwrap_or_else(|| panic!("left-out record {id} is converted"));
                 assert!(rule.granted_by.is_empty() && !offered_by().contains_key(id), "{id} is granted or offered now: return it to the population");
@@ -3113,7 +3141,14 @@ mod tests {
                     .map(|(_, rule)| archetype_class(rule).to_owned())
                     .filter(|class| classes.contains(&class.as_str()))
                     .or_else(|| rules.iter().find_map(|rule| class_of(rule, &classes)))
-                    .or_else(|| classes.contains(&owner.as_str()).then_some(owner.clone()));
+                    .or_else(|| classes.contains(&owner.as_str()).then_some(owner.clone()))
+                    // A record renamed for product identity keeps its class only in its corpus folder
+                    // (`class_feature/<class>/`), the class itself perhaps renamed too (`_id_aliases.json`).
+                    .or_else(|| {
+                        let folder = site["path"].as_str()?.rsplit('/').nth(1)?;
+                        let class = package().renamed_slug("class", folder).unwrap_or(folder);
+                        classes.contains(&class).then(|| class.to_owned())
+                    });
                 type Seed<'a> = (String, Option<&'a (String, &'a SheetRule)>, Vec<String>);
                 let mut seeds: Vec<Seed> = Vec::new();
                 if let Some(class) = class {

@@ -255,7 +255,7 @@
       "name": "Wizard's Mail",
       "category": "ArmsArmor",
       "cost_gp": 100.0,
-      "weight_lbs": 15.0,
+      "weight_lbs": 7.5,
       "description": "Greater slick",
       "name_pi_citation": null
     },

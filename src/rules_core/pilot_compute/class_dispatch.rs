@@ -2405,13 +2405,10 @@ mod apg_canonical_choice_path_a_tests {
     #[ignore = "slow"]
     fn without_the_canonical_choice_every_original_blocker_still_fires() {
         for (class_id, want) in [
-            (
-                CAVALIER_CLASS_ID,
-                vec![
-                    "class_feature.apg.cavalier.order_powers.unsupported",
-                    "class_feature.apg.cavalier.other_features_deferred.unsupported",
-                ],
-            ),
+            // E7.3 (`1b1b72b812`): a blank Order slot is a sheet with no Order printed, not a
+            // refusal, so a Cavalier without its canonical choice has no claim-blocking row
+            // (`apg_class_chassis_dispatch_tests` pins the same: it computes).
+            (CAVALIER_CLASS_ID, vec![]),
             (
                 INQUISITOR_CLASS_ID,
                 vec![

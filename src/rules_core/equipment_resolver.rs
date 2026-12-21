@@ -1254,6 +1254,11 @@ mod tests {
         // Adaptation/...)` rows -- the same shape: a variant `KEY:` the
         // free-form matcher resolves to its base row. A caller holding a
         // catalog key resolves by that key (the remedy in this test's doc).
+        // GREW 31 -> 42: the ten books added to the book table bring the same shape --
+        // `Arrow (Whistling/20)`, `Bullet (Screaming)`, `Artisan's Tools (Clockwork)`, the cheap and
+        // expensive `Hat`/`Mask`/`Vest` rows, `Ram` and `Figurine of Wondrous Power (Glass Walrus)`:
+        // a variant or same-named `KEY:` the free-form matcher resolves to another real row. Re-derived
+        // from `cargo test -p codex --lib -- --include-ignored the_two_lookups_agree_on_every_catalog_key`.
         assert_eq!(
             disagreements,
             vec![
@@ -1261,6 +1266,8 @@ mod tests {
                 "Adamantine (Light Armor)",
                 "Adamantine (Medium Armor)",
                 "Adamantine (Weapon)",
+                "Arrow (Whistling/20)",
+                "Artisan's Tools (Clockwork)",
                 "Backpack (Carrier)",
                 "Backpack (Hydration)",
                 "Backpack (Weaponrack)",
@@ -1268,6 +1275,7 @@ mod tests {
                 "Bolt (Alchemical Fire)",
                 "Bolt (Liquid Ice)",
                 "Bolt (Poison)",
+                "Bullet (Screaming)",
                 "Bullet (Sling/Alchemical)",
                 "Chest (Huge Treasure)",
                 "Chest (Large Treasure)",
@@ -1276,17 +1284,25 @@ mod tests {
                 "Feather Token (Catapult)",
                 "Feather Token (Ram)",
                 "Feather Token (Siege Tower)",
+                "Figurine of Wondrous Power (Glass Walrus)",
                 "Greatclub (Brutally Weighted)",
+                "Hat (Cheap/Light)",
+                "Hat (Expensive/Heavy)",
                 "Incense (10 sticks)",
+                "Mask (Cheap)",
+                "Mask (Expensive)",
                 "Mithral (Heavy Armor)",
                 "Mithral (Item)",
                 "Mithral (Medium Armor)",
                 "OBSIDIAN",
                 "REACH",
                 "ROPE",
+                "Ram",
                 "Rod (Storm Kindler's)",
                 "Scroll (Planar Adaptation/Arcane)",
                 "Scroll (Planar Adaptation/Divine)",
+                "Vest (cheap)",
+                "Vest (expensive)",
                 "Wooden",
             ],
             "a cross-book identity collision outside this pinned set means a newly ambiguous id \

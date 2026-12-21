@@ -438,7 +438,7 @@
       "category": "General",
       "name": "Chicken",
       "cost_gp": 0.02,
-      "weight_lbs": null,
+      "weight_lbs": 6.0,
       "description": null
     },
     {
@@ -478,7 +478,7 @@
       "category": "General",
       "name": "Goat",
       "cost_gp": 1.0,
-      "weight_lbs": null,
+      "weight_lbs": 50.0,
       "description": null
     },
     {
@@ -502,7 +502,7 @@
       "category": "General",
       "name": "Sheep",
       "cost_gp": 2.0,
-      "weight_lbs": null,
+      "weight_lbs": 150.0,
       "description": null
     },
     {
@@ -510,7 +510,7 @@
       "category": "General",
       "name": "Pig",
       "cost_gp": 3.0,
-      "weight_lbs": null,
+      "weight_lbs": 100.0,
       "description": null
     },
     {
@@ -542,7 +542,7 @@
       "category": "General",
       "name": "Square Yard of Silk",
       "cost_gp": 10.0,
-      "weight_lbs": 0.5,
+      "weight_lbs": 1.0,
       "description": null
     },
     {
@@ -550,7 +550,7 @@
       "category": "General",
       "name": "Cow",
       "cost_gp": 10.0,
-      "weight_lbs": null,
+      "weight_lbs": 1500.0,
       "description": null
     },
     {
@@ -574,7 +574,7 @@
       "category": "General",
       "name": "Ox",
       "cost_gp": 15.0,
-      "weight_lbs": null,
+      "weight_lbs": 1500.0,
       "description": null
     },
     {
@@ -798,7 +798,7 @@
       "category": "General",
       "name": "Hourglass",
       "cost_gp": 25.0,
-      "weight_lbs": 1.0,
+      "weight_lbs": 0.5,
       "description": null
     },
     {
@@ -1158,7 +1158,7 @@
       "category": "General",
       "name": "Soap",
       "cost_gp": 0.5,
-      "weight_lbs": 1.0,
+      "weight_lbs": 0.5,
       "description": null
     },
     {
@@ -1902,7 +1902,7 @@
       "category": "General",
       "name": "Donkey",
       "cost_gp": 8.0,
-      "weight_lbs": null,
+      "weight_lbs": 600.0,
       "description": "Donkeys and mules are stolid in the face of danger, hardy, surefooted, and capable of carrying heavy loads over vast distances. Unlike a horse, a donkey or a mule is willing (though not eager) to enter dungeons and other strange or threatening places."
     },
     {
@@ -1910,7 +1910,7 @@
       "category": "General",
       "name": "Mule",
       "cost_gp": 8.0,
-      "weight_lbs": null,
+      "weight_lbs": 800.0,
       "description": "Donkeys and mules are stolid in the face of danger, hardy, surefooted, and capable of carrying heavy loads over vast distances. Unlike a horse, a donkey or a mule is willing (though not eager) to enter dungeons and other strange or threatening places."
     },
     {
@@ -1958,7 +1958,7 @@
       "category": "General",
       "name": "Pony",
       "cost_gp": 30.0,
-      "weight_lbs": null,
+      "weight_lbs": 800.0,
       "description": "A horse is suitable as a mount for a human, dwarf, elf, half-elf, or half-orc. A pony is smaller than a horse and is a suitable mount for a gnome or halfling. A war-trained horse can be ridden into combat without danger. See the Handle Animal skill for a list of tricks known by horses and ponies with combat training."
     },
     {
@@ -1966,7 +1966,7 @@
       "category": "General",
       "name": "Pony (Combat Trained)",
       "cost_gp": 45.0,
-      "weight_lbs": null,
+      "weight_lbs": 900.0,
       "description": "A horse is suitable as a mount for a human, dwarf, elf, half-elf, or half-orc. A pony is smaller than a horse and is a suitable mount for a gnome or halfling. A war-trained horse can be ridden into combat without danger. See the Handle Animal skill for a list of tricks known by horses and ponies with combat training."
     },
     {

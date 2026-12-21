@@ -70,8 +70,11 @@ pub const REFUSED_ITEM_BULK: &str = "sf_loadout.item_bulk";
 pub const REFUSED_NO_WEALTH_ROW: &str = "sf_loadout.no_wealth_row";
 pub const REFUSED_OVER_BUDGET: &str = "sf_loadout.over_budget";
 pub const REFUSED_PRICED_ITEM: &str = "sf_adapter.priced_item";
-/// The `selected_choices` set holding one [`SfLoadout::priced`] term, as `<credits>|<label>`.
+/// The `selected_choices` set holding one [`SfLoadout::priced`] term, as `<credits>;<label>`.
 pub const PRICED_ITEM_CHOICE: &str = "market.priced_item";
+/// Between a [`PRICED_ITEM_CHOICE`] row's credits and label. Not `|`: a saved choice is written on a
+/// `rule_choice=<set>|<selection>` line, which a `|` in the selection would break.
+pub const PRICED_ITEM_SEPARATOR: char = ';';
 /// The source a [`SfLoadout::priced`] term prints.
 pub const PRICED_SOURCE: &str = "the item's own price (no record prices it)";
 
@@ -282,7 +285,7 @@ pub fn build_from_input(
             })?;
         } else if choice.choice_set_id == PRICED_ITEM_CHOICE {
             priced.push(parse_priced(&choice.selection_id).ok_or_else(|| {
-                refuse(REFUSED_PRICED_ITEM, format!("{PRICED_ITEM_CHOICE}: {:?} is not <credits>|<label>", choice.selection_id))
+                refuse(REFUSED_PRICED_ITEM, format!("{PRICED_ITEM_CHOICE}: {:?} is not <credits>;<label>", choice.selection_id))
             })?);
         } else if classes.iter().any(|(class, _)| *class == choice.choice_set_id) {
             let ability = parse_ability(&choice.selection_id).ok_or_else(|| {
@@ -369,9 +372,9 @@ pub fn build_from_input(
     Ok((build, SfLoadout { starting_credits: None, carried, applied, credits_adjustment, priced }))
 }
 
-/// A [`PRICED_ITEM_CHOICE`] row's `<credits>|<label>` -> `(label, credits)`.
+/// A [`PRICED_ITEM_CHOICE`] row's `<credits>;<label>` -> `(label, credits)`.
 pub fn parse_priced(selection: &str) -> Option<(String, i64)> {
-    let (credits, label) = selection.split_once('|')?;
+    let (credits, label) = selection.split_once(PRICED_ITEM_SEPARATOR)?;
     Some((label.to_owned(), credits.trim().parse().ok()?))
 }
 

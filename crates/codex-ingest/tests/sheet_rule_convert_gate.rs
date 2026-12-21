@@ -499,7 +499,13 @@ fn package_on_disk_is_fresh_and_clean() {
     // `docs/work-inventory.pathfinder-1e-added.json`
     // (`python3 -c "import json;print(len(json.load(open('docs/work-inventory.pathfinder-1e-added.json'))['units']))"`).
     // **49,963 -> 53,490**: the added-books inventory now holds 4,040 units (49,450 + 4,040), same command.
-    assert_eq!(r.report.records, 53_490, "records = every docs/work-inventory.json unit + the added books' units");
+    // **53,490 -> 54,241**: CODEX-174 left 4,037 added-books units (same command), and CODEX-170 adds the 754
+    // race-alternate favored class bonus records the inventory leaves out (`load_population`'s
+    // `favored_class_bonus_records`; count: every `data/corpus/*/race_trait_generic/*.json` whose `raw_tokens`
+    // TYPE holds `FavoredClassBonus`:
+    // `python3 -c "import json,glob;print(sum(any(t.get('key')=='TYPE' and 'FavoredClassBonus' in str(t.get('value','')).split('.') for t in json.load(open(p)).get('data',{}).get('raw_tokens',[])) for p in glob.glob('data/corpus/*/race_trait_generic/*.json')))"`).
+    // 49,450 + 4,037 + 754 = 54,241.
+    assert_eq!(r.report.records, 54_241, "records = every docs/work-inventory.json unit + the added books' units + the favored class bonus records");
     assert_eq!(r.report.converted + r.report.refused, r.report.records);
     if let Err(problems) = check(&repo().join("data/sheet_rules"), &r) {
         panic!("{} problem(s), e.g. {:?}", problems.len(), problems.iter().take(8).collect::<Vec<_>>());

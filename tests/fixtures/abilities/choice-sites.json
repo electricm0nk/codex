@@ -1853,17 +1853,6 @@
 ]
 },
 {
-"path": "data/corpus/advanced_class_guide/class_feature/shaman_hex/fetish.json",
-"mechanism": "abilitypool",
-"target": "Spell Focus",
-"grantor": "other",
-"owner": "Shaman Hex",
-"rules": [
-"advanced_class_guide:class_feature:shaman_hex_fetish",
-"advanced_class_guide:class_feature:shaman_hex_fetish#bonus1"
-]
-},
-{
 "path": "data/corpus/advanced_class_guide/class_feature/shaman_hex/secret.json",
 "mechanism": "abilitypool",
 "target": "Shaman Secret",
@@ -10762,16 +10751,6 @@
 "owner": "Animal Speaker",
 "rules": [
 "ultimate_magic:class_feature:animal_speaker_animal_friend"
-]
-},
-{
-"path": "data/corpus/ultimate_magic/class_feature/bard_archetype/geisha.json",
-"mechanism": "abilitypool",
-"target": "Spell Focus",
-"grantor": "archetype",
-"owner": "Bard Archetype",
-"rules": [
-"ultimate_magic:class_feature:bard_archetype_geisha"
 ]
 },
 {

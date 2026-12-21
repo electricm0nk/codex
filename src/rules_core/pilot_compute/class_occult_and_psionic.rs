@@ -4652,7 +4652,8 @@ mod prestige_alone_tests {
             }
             checked += 1;
         }
-        assert_eq!(checked, 74, "census prestige ids (denominator)");
+        // 74 -> 75: the Technomancer joined the prestige family (`class_census` pins its prestige set at 75).
+        assert_eq!(checked, 75, "census prestige ids (denominator)");
         assert!(failures.is_empty(), "{} failure(s):\n{}", failures.len(), failures.join("\n"));
     }
 

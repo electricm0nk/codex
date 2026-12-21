@@ -474,7 +474,11 @@ mod tests {
         assert!(folds.iter().any(|f| f == "alertness"));
         assert_eq!(
             (feats.len(), folds.len(), situational.len(), unknown.len(), not_rendered.len()),
-            (43, 40, 2, 0, 1),
+            // 43 -> 52 slugs: the added books' feats and race-trait feats (`aquatic_elf_keen_senses`,
+            // `android_vision`, ...) and the product-identity renames (seven neutral `codex_named_unit_feat_*` slugs
+            // replace seven named ones). `android_vision` joins `sociable` with no line: its rule is a race
+            // default's (`print: false`), printed by the race, not by the feat alone on the fixture.
+            (52, 46, 4, 0, 2),
             "pin the measured counts (feat slugs; fold; situational only; Unknown; no line on the fixture)"
         );
     }

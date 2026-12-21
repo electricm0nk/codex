@@ -1502,7 +1502,7 @@
       "category": "General",
       "name": "Surgeon's Tools (Small)",
       "cost_gp": 20.0,
-      "weight_lbs": null,
+      "weight_lbs": 1.25,
       "description": null
     },
     {
@@ -1510,7 +1510,7 @@
       "category": "General",
       "name": "Thieves' Tools (Masterwork)",
       "cost_gp": 30.0,
-      "weight_lbs": null,
+      "weight_lbs": 2.0,
       "description": null
     },
     {
@@ -3750,7 +3750,7 @@
       "category": "ArmsArmor",
       "name": "Breastplate of Vanishing",
       "cost_gp": 10200.0,
-      "weight_lbs": 15.0,
+      "weight_lbs": 7.5,
       "description": null
     },
     {
@@ -3966,7 +3966,7 @@
       "category": "ArmsArmor",
       "name": "Force Tower",
       "cost_gp": 9030.0,
-      "weight_lbs": 22.0,
+      "weight_lbs": 11.0,
       "description": null
     },
     {
@@ -4214,7 +4214,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Haramaki/Large)",
       "cost_gp": 6.0,
-      "weight_lbs": null,
+      "weight_lbs": 2.0,
       "description": null
     },
     {
@@ -4222,7 +4222,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Quilted Cloth/Large)",
       "cost_gp": 200.0,
-      "weight_lbs": null,
+      "weight_lbs": 30.0,
       "description": null
     },
     {
@@ -4230,7 +4230,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Silken Ceremonial/Large)",
       "cost_gp": 60.0,
-      "weight_lbs": null,
+      "weight_lbs": 8.0,
       "description": null
     },
     {
@@ -4238,7 +4238,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Lamellar Cuirass/Large)",
       "cost_gp": 30.0,
-      "weight_lbs": null,
+      "weight_lbs": 16.0,
       "description": null
     },
     {
@@ -4246,7 +4246,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Parade/Large)",
       "cost_gp": 50.0,
-      "weight_lbs": null,
+      "weight_lbs": 40.0,
       "description": null
     },
     {
@@ -4254,7 +4254,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Wooden/Large)",
       "cost_gp": 40.0,
-      "weight_lbs": null,
+      "weight_lbs": 50.0,
       "description": null
     },
     {
@@ -4262,7 +4262,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Lamellar/Leather/Large)",
       "cost_gp": 120.0,
-      "weight_lbs": null,
+      "weight_lbs": 50.0,
       "description": null
     },
     {
@@ -4270,7 +4270,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Armored Coat/Large)",
       "cost_gp": 100.0,
-      "weight_lbs": null,
+      "weight_lbs": 40.0,
       "description": null
     },
     {
@@ -4278,7 +4278,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Do-maru/Large)",
       "cost_gp": 400.0,
-      "weight_lbs": null,
+      "weight_lbs": 60.0,
       "description": null
     },
     {
@@ -4286,7 +4286,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Kikko/Large)",
       "cost_gp": 60.0,
-      "weight_lbs": null,
+      "weight_lbs": 50.0,
       "description": null
     },
     {
@@ -4294,7 +4294,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Lemellar/Horn/Large)",
       "cost_gp": 100.0,
-      "weight_lbs": null,
+      "weight_lbs": 60.0,
       "description": null
     },
     {
@@ -4302,7 +4302,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Agile Breastplate/Large)",
       "cost_gp": 800.0,
-      "weight_lbs": null,
+      "weight_lbs": 50.0,
       "description": null
     },
     {
@@ -4310,7 +4310,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Four-mirror/Large)",
       "cost_gp": 90.0,
-      "weight_lbs": null,
+      "weight_lbs": 90.0,
       "description": null
     },
     {
@@ -4318,7 +4318,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Lamellar/Steel/Large)",
       "cost_gp": 300.0,
-      "weight_lbs": null,
+      "weight_lbs": 70.0,
       "description": null
     },
     {
@@ -4326,7 +4326,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Mountain Pattern/Large)",
       "cost_gp": 500.0,
-      "weight_lbs": null,
+      "weight_lbs": 80.0,
       "description": null
     },
     {
@@ -4334,7 +4334,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Kusari Gusoku/Large)",
       "cost_gp": 700.0,
-      "weight_lbs": null,
+      "weight_lbs": 90.0,
       "description": null
     },
     {
@@ -4342,7 +4342,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Lamellar/Iron/Large)",
       "cost_gp": 400.0,
-      "weight_lbs": null,
+      "weight_lbs": 80.0,
       "description": null
     },
     {
@@ -4350,7 +4350,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Tatami-do/Large)",
       "cost_gp": 2000.0,
-      "weight_lbs": null,
+      "weight_lbs": 90.0,
       "description": null
     },
     {
@@ -4358,7 +4358,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Agile Half-Plate/Large)",
       "cost_gp": 1700.0,
-      "weight_lbs": null,
+      "weight_lbs": 110.0,
       "description": null
     },
     {
@@ -4366,7 +4366,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Lamellar/Stone/Large)",
       "cost_gp": 1000.0,
-      "weight_lbs": null,
+      "weight_lbs": 90.0,
       "description": null
     },
     {
@@ -4374,7 +4374,7 @@
       "category": "ArmsArmor",
       "name": "Barding (O-yoroi/Large)",
       "cost_gp": 3400.0,
-      "weight_lbs": null,
+      "weight_lbs": 90.0,
       "description": null
     },
     {
@@ -4382,7 +4382,7 @@
       "category": "ArmsArmor",
       "name": "Barding (Stone Plate/Large)",
       "cost_gp": 3600.0,
-      "weight_lbs": null,
+      "weight_lbs": 150.0,
       "description": null
     },
     {
@@ -4550,7 +4550,7 @@
       "category": "ArmsArmor",
       "name": "Arrow, Hushing",
       "cost_gp": 0.05,
-      "weight_lbs": null,
+      "weight_lbs": 0.05,
       "description": null
     },
     {
@@ -4558,7 +4558,7 @@
       "category": "ArmsArmor",
       "name": "Arrow, Greater Hushing",
       "cost_gp": 0.05,
-      "weight_lbs": null,
+      "weight_lbs": 0.05,
       "description": null
     },
     {

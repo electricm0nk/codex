@@ -2529,7 +2529,8 @@ mod tests {
             "prestige id SET moved off 75 (the published 74 + the Technomancer)"
         );
         // The SET-level check the count-only test does not make: summing
-        // each family's own de-duplicated SET size must still reach 135 --
+        // each family's own de-duplicated SET size must still reach the 138
+        // the census holds (`entries.len()` above; 137 -> 138 with the Technomancer) --
         // a duplicate class id inside one family's `BTreeSet` would
         // silently undercount only THAT family's own set without this
         // line, while `every_registry_is_swept_once`'s literal per-family
@@ -2537,8 +2538,8 @@ mod tests {
         // either, since both would still read off the same underlying map.
         let union_of_family_sets: usize = by_family.values().map(BTreeSet::len).sum();
         assert_eq!(
-            union_of_family_sets, 137,
-            "family id sets do not partition the full 137 -- {by_family:?}"
+            union_of_family_sets, 138,
+            "family id sets do not partition the full 138 -- {by_family:?}"
         );
 
         // The real, engine-derived half of review finding 12d's pin:

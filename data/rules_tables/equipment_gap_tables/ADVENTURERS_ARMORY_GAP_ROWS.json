@@ -62,7 +62,7 @@
       "name": "Blanket",
       "category": "General",
       "cost_gp": 0.2,
-      "weight_lbs": 1.0,
+      "weight_lbs": 3.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -355,7 +355,7 @@
       "name": "Manacles (Mithral)",
       "category": "General",
       "cost_gp": 1000.0,
-      "weight_lbs": 2.0,
+      "weight_lbs": 1.0,
       "description": "hardness 15, 30 hit points, and a break DC of 30",
       "name_pi_citation": null
     },
@@ -595,7 +595,7 @@
       "name": "Tent (Medium)",
       "category": "General",
       "cost_gp": 15.0,
-      "weight_lbs": 20.0,
+      "weight_lbs": 30.0,
       "description": "Setup time of 30 min.",
       "name_pi_citation": null
     },
@@ -1028,7 +1028,7 @@
       "name": "Anvil (Blacksmith)",
       "category": "General",
       "cost_gp": 5.0,
-      "weight_lbs": 40.0,
+      "weight_lbs": 100.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -1038,7 +1038,7 @@
       "name": "Anvil (Farrier)",
       "category": "General",
       "cost_gp": 5.0,
-      "weight_lbs": 40.0,
+      "weight_lbs": 50.0,
       "description": null,
       "name_pi_citation": null
     },
