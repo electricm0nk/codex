@@ -895,6 +895,8 @@ pub fn corpus_weapon_attack_rows(
     // a kind's n-th further copy is `<slug>.<n>`.
     let mut kinds: Vec<String> = Vec::new();
     let mut cursor = 0;
+    // Read once for every line: it computes the chassis.
+    let granted_targets = std::cell::OnceCell::new();
     for item in compute_equipment_effects(&equipped, corpus).per_item {
         let Some(at) = equipped[cursor..].iter().position(|selection| selection.item_id == item.item_id) else { continue };
         let selection = &equipped[cursor + at];
@@ -977,7 +979,13 @@ pub fn corpus_weapon_attack_rows(
         });
         // Its threat range row, as a table weapon has (`ground_per_weapon_combat_totals`).
         let modifiers = selection.applied_modifiers.as_slice();
-        if let Some((range, doubled_by)) = weapon_critical_threat_range(input, &item.item_id, modifiers, corpus) {
+        if let Some((range, doubled_by)) = weapon_critical_threat_range(
+            input,
+            &item.item_id,
+            modifiers,
+            corpus,
+            granted_targets.get_or_init(|| crate::rules_core::damage_total::granted_improved_critical_targets(input)),
+        ) {
             let (low, high) = range.critical_threat_range;
             let multiplier = resolve_critical_multiplier(&item.item_id, corpus).map_or(String::new(), |m| format!("/x{}", m.critical_multiplier));
             let doubling = doubled_by.map_or_else(

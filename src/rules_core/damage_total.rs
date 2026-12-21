@@ -599,28 +599,21 @@ fn is_keen(modifier: &str, corpus: &SourcePackageContent) -> bool {
 /// `BONUS:WEAPONPROF=...|CRITRANGEDOUBLE|1`), else keen on the copy (`applied_modifiers`) or on the
 /// record itself (its own `EQMOD:`). PF1 allows one doubling: keen "doesn't stack with any other
 /// effects that expand the threat range of a weapon (such as ... the Improved Critical feat)", so
-/// one source is named and the range is doubled once.
+/// one source is named and the range is doubled once. `granted_targets` is
+/// [`granted_improved_critical_targets`] of `character`.
 pub fn threat_range_doubled_by(
     character: &CharacterInput,
     record: &CorpusEquipmentRecord,
     applied_modifiers: &[String],
     corpus: &SourcePackageContent,
+    granted_targets: &[String],
 ) -> Option<&'static str> {
     let names = weapon_and_proficiency_names(record);
     let feats = crate::rules_core::pilot_compute::effective_character_feats(character);
     // The feat chosen with its weapon, or granted with its targets (a worn item's, a class's).
-    let granted = || {
-        crate::rules_core::corpus_loader::live_sheet_rules().map_or_else(Vec::new, |package| {
-            crate::rules_core::pilot_compute::granted_feats(character, package, &[])
-                .into_iter()
-                .filter(|grant| grant.feat == "improved_critical")
-                .flat_map(|grant| grant.targets)
-                .collect()
-        })
-    };
-    let reaches = |targets: Vec<String>| targets.iter().any(|target| names.contains(&normalize_weapon_identity(target)));
-    let improved = reaches(crate::rules_core::feat_effects::improved_critical_targets_from_choices(&feats, &character.chosen.selected_choices))
-        || reaches(granted());
+    let reaches = |targets: &[String]| targets.iter().any(|target| names.contains(&normalize_weapon_identity(target)));
+    let improved = reaches(&crate::rules_core::feat_effects::improved_critical_targets_from_choices(&feats, &character.chosen.selected_choices))
+        || reaches(granted_targets);
     let keen = applied_modifiers.iter().chain(&record.eqmod_references).any(|modifier| is_keen(modifier, corpus));
     let wield = record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category);
     if improved {
@@ -632,6 +625,19 @@ pub fn threat_range_doubled_by(
     } else {
         None
     }
+}
+
+/// The weapons a held record grants Improved Critical with (a worn item's, a class's), by the names
+/// the grants write. It computes the character's chassis, so a caller reads it once per character,
+/// not once per weapon.
+pub fn granted_improved_critical_targets(character: &CharacterInput) -> Vec<String> {
+    crate::rules_core::corpus_loader::live_sheet_rules().map_or_else(Vec::new, |package| {
+        crate::rules_core::pilot_compute::granted_feats(character, package, &[])
+            .into_iter()
+            .filter(|grant| grant.feat == "improved_critical")
+            .flat_map(|grant| grant.targets)
+            .collect()
+    })
 }
 
 /// Whether Swashbuckler Weapon Training gives a weapon of the CRB table (no corpus record at hand)
@@ -652,16 +658,18 @@ pub fn doubled_threat_range((low, high): (u8, u8)) -> (u8, u8) {
 }
 
 /// The threat range a weapon copy shows: its record's ([`resolve_critical_threat_range`]), doubled
-/// once when [`threat_range_doubled_by`] names a source, and that source.
+/// once when [`threat_range_doubled_by`] names a source, and that source. `granted_targets` is
+/// [`granted_improved_critical_targets`] of `character`.
 pub fn weapon_critical_threat_range(
     character: &CharacterInput,
     weapon_item_id: &str,
     applied_modifiers: &[String],
     corpus: &SourcePackageContent,
+    granted_targets: &[String],
 ) -> Option<(DamageRollCriticalThreatRange, Option<&'static str>)> {
     let mut range = resolve_critical_threat_range(weapon_item_id, corpus)?;
     let doubled_by = equipment_converted_resolve(weapon_item_id, corpus)
-        .and_then(|record| threat_range_doubled_by(character, record, applied_modifiers, corpus));
+        .and_then(|record| threat_range_doubled_by(character, record, applied_modifiers, corpus, granted_targets));
     if doubled_by.is_some() {
         range.critical_threat_range = doubled_threat_range(range.critical_threat_range);
     }
@@ -2147,6 +2155,8 @@ fn weapon_rows(
         .then(|| power_attack_step(character, crate::rules_core::pilot_compute::compute_pilot_base_chassis(character).base_attack_bonus))
         .flatten();
 
+    // Read once for every weapon row: it computes the chassis.
+    let granted_targets = std::cell::OnceCell::new();
     let selections = &character.chosen.equipment_selections;
     let keys = copy_keys(selections.iter().map(|selection| (selection.item_id.as_str(), copy_bonus(selection))));
     selections
@@ -2214,8 +2224,14 @@ fn weapon_rows(
                     }
                     enhancement
                 }),
-                critical_threat_range: weapon_critical_threat_range(character, weapon_item_id, &selection.applied_modifiers, corpus)
-                    .map(|(range, _)| range),
+                critical_threat_range: weapon_critical_threat_range(
+                    character,
+                    weapon_item_id,
+                    &selection.applied_modifiers,
+                    corpus,
+                    granted_targets.get_or_init(|| granted_improved_critical_targets(character)),
+                )
+                .map(|(range, _)| range),
                 critical_multiplier: resolve_critical_multiplier(weapon_item_id, corpus),
                 feat_effects,
                 in_hand: state == ActiveState::EquippedActive,
