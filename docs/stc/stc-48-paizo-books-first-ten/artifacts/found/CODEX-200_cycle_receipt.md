@@ -71,3 +71,20 @@ changes feeds the class census (equipment weights, Starfinder feats, tests). A f
 `no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none`: with its count pin right the test now
 reaches its per-weapon loop (597 rows), which the PR check never reached (it failed at the count). It was still
 running after 4 h here; the PR check is its evidence.
+
+## Golden digests after the weight rows
+
+Test `rules_core::rules_catalog::golden_tests::every_catalog_table_view_and_lookup_matches_its_golden_digest` was the last red in the PR 459 check (head 3b7d56c66b). Cause: `1a05990d0b` wrote settled weights into the market tables and did not re-pin.
+
+Moved digests: 11 (all in `src/rules_core/rules_catalog/golden_digests.txt`):
+- `crb/equipment_data/{arms_armor/ARMS_ARMOR_TABLE, general/GENERAL_TABLE, magic_items/MAGIC_ITEMS_TABLE}`: all three table files are in `git show --stat 1a05990d0b`.
+- `equipment_gap_tables/{ULTIMATE_EQUIPMENT, INNER_SEA_RACES, BESTIARY_2, BESTIARY_3, ADVENTURERS_GUIDE}_GAP_ROWS`: all five `*_GAP_ROWS.json` files are in the same stat.
+- `ultimate_equipment/equipment_tables/equipment_tables`: its json is in the stat.
+- `crb/equipment_tables/equipment_tables`: no json of its own; it reads the three crb equipment_data tables (`src/rules_core/rules_catalog/crb/equipment_tables.rs:152-154`).
+- `lookup:equipment_gap_rows`: aggregates the gap tables.
+No table outside the changed set moved. Not covered: this proves the moves come from the changed tables, not that the new weights are right (that is CODEX-200's own tests).
+
+Commands (own tree, `CARGO_TARGET_DIR=$HOME/cargo-target/stc48-golden`):
+- Before: `scripts/run_tests.sh -- cargo test --locked --lib rules_core::rules_catalog::golden_tests` -> 0 passed; 1 failed; the 11 ids equal the CI log's list (`diff` empty).
+- After re-pin: same command -> 1 passed; 0 failed; 3535 filtered out (the module holds one test).
+- `bash scripts/verify.sh --local --only test-inventory --only name-terms --only package-name-guard` -> PASS (3 of 3).
