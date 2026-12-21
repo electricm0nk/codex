@@ -1,0 +1,3 @@
+# A checkout must not rewrite the bytes of a pack file: the PDF reader and the pack hashes read them exactly.
+*.pdf binary
+docs/packs/example/** -text
