@@ -199,6 +199,7 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - E5.2 (CODEX-34) | complete | see `git log --grep E5.2` on tranche-48 | `artifacts/epic_5/E5.2_cycle_receipt.md` (retrospective with the YouTrack section; 19 cycle-log lines moved out of "Open blockers")
 - E5.4 (CODEX-36) | complete | see `git log --grep E5.4` on tranche-48 | `artifacts/epic_5/E5.4_cycle_receipt.md` (architecture docs, truth-up block, release notes, current-release.json; validator ok, doc-links PASS, name guard 0 hits)
 - found CODEX-199 | complete | `101cdd9639` | `artifacts/found/CODEX-199_cycle_receipt.md` (token-coverage stage red since `1a37574b0d`: the ledger read renamed units under their old ids; it now reads `_id_aliases.json`; `python3 scripts/token_coverage.py --check` -> `uncovered=0 ... verdict=PASS`)
+- found CODEX-200 | in progress (Done when the PR check is green) | `1a05990d0b` | `artifacts/found/CODEX-200_cycle_receipt.md` (PR 459 Linux reds: 10 cause groups; settled weights reach the Market tables; a priced-item selection is `<credits>;<label>`; census helpers read renamed classes; pins re-derived with their commands)
 
 ## DISCOVERED
 - CODEX-121 (from E7.5 attempt 1): the converter did not resolve a class's automatically known power (psion Detect Psionics, `KNOWNSPELLS`); 1 R5 row; converter half in E7.2's files (a621304389), engine half E7.5 attempt 2; Done.
