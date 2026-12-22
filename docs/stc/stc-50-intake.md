@@ -62,6 +62,32 @@ operator has a usage quota that ends on Friday 2026-12-25 and wants to use as mu
 - The host has 24 cores and 122 GiB (`nproc`, `free -g`); cargo is capped at 6 jobs and 3 lanes. The operator plans
   to shrink the host's memory after STC-48. The test broker owns the two test machines since 2026-12-20.
 
+## Scout facts (read-only agent, 2026-12-22, develop at the intake branch base)
+
+Each figure is the scout's, with its command; the package build re-derives them.
+
+- **Untouched: 109 folders** (`comm -23` of `find "$PCGEN_REPO_DIR/data/pathfinder/paizo" -mindepth 2 -maxdepth 2 -type d`
+  against the paths in `BOOK_DIRS`): 71 player_companion, 17 campaign_setting, 20 adventure_path, 1 gamemastery_cards.
+  The 20 adventure paths keep their books one level down (46 `.pcc` files); the card deck is not a rule book. Sizes
+  run from about 30 to 1307 `.lst` lines per folder (`cat <folder>/*.lst | wc -l`).
+- **One book of STC-48 changed 1683 files outside its own corpus folder** (`git show --name-only` over the card's
+  commits): 756 in its own folders under other roots (`data/sheet_rules/<book>`, grants, tables, catalog code);
+  23 hand-edited registration lists (`BOOK_DIRS`, the `RuleSetId` variant, `pub mod` lines, catalog chain lists,
+  generator bins); 17 files with pinned counts; 871 generated shared outputs (674 sheet-rule files of 33 other
+  books, 190 `data/sheet_rules/_*`, 7 aggregate files); 16 other.
+- **The sheet-rule converter has no per-book mode.** It loads every book as one tree and rewrites all of
+  `data/sheet_rules`. A book's `.MOD` rows change other books' files. Some generators take one book
+  (`ingest_spells <id>`, `ingest_race_traits <id>`, the two `gen_cache_*` with `--coordinates`,
+  `book_inventory_producer.py --book <id>`); the gap-table and settle generators run the whole corpus.
+- **How the app finds books:** sheet rules by a folder scan at run time; feats, spells, gap tables and rules tables
+  through Rust code per book (enum variant, table statics, chain lists).
+- **No command prints the books a book needs.** The code that reads it is private (`closure.rs`, `required_campaigns`).
+- **No PF core-versus-pack branch exists in `rules_core` today.** Packs live only under the desktop `packs/` folder.
+- 7 of the 51 held book folders have no `LICENSE.json`.
+
+Biggest obstacles to "one agent per book, no shared file", in order: the whole-tree converter; the per-book Rust
+registration; the pinned counts and aggregate generated files.
+
 ## Proposed shape (lead; not yet accepted)
 
 - **Step 0, one lane, short.** Build the lane tool: one command that converts and checks one book and writes only that
