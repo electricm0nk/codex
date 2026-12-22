@@ -275,6 +275,8 @@ Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Che
 - CODEX-196 (from CODEX-195 attempt 2): a `CHOOSE:ABILITY` `PC` criterion (only abilities the character holds) converts as any, 8 of 54 rows; the Ability Focus feat offers options of abilities not held; Task, subtask of CODEX-1, on the board, Open, `todd-review` (do it here).
 - CODEX-197 (from CODEX-194): the Starfinder sheet rules whose name is product identity keep it in id and file name; the rename is gated to Pathfinder because the Starfinder saved-pick readers do not read the renamed table (`sheet_rule_convert --check` SF problems=460 with the rename on); Task, subtask of CODEX-1, sprint 233-3.
 - CODEX-198 (from CODEX-196): a `!PC` criterion of a `CHOOSE:ABILITY` / `ABILITYSELECTION` row (only abilities the character does not hold) still converts as any; 17 oracle rows, 16 cited by a converted rule; Task, subtask of CODEX-1, sprint 233-3, `todd-review`.
+- CODEX-200 root job, last round | complete | one `--no-fail-fast` root run: 213 suites, 0 failed; the one failure (CRB weight pin) fixed in the test, ruling (b) | `artifacts/found/CODEX-200_cycle_receipt.md` §Root job, last round
+
 
 ## Open blockers
 Launch gate: STC-47 is not merged to `develop` (`decisions.md` D-6). This is a gate, not a blocker entry; E0.1 checks it.

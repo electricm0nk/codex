@@ -88,3 +88,19 @@ Commands (own tree, `CARGO_TARGET_DIR=$HOME/cargo-target/stc48-golden`):
 - Before: `scripts/run_tests.sh -- cargo test --locked --lib rules_core::rules_catalog::golden_tests` -> 0 passed; 1 failed; the 11 ids equal the CI log's list (`diff` empty).
 - After re-pin: same command -> 1 passed; 0 failed; 3535 filtered out (the module holds one test).
 - `bash scripts/verify.sh --local --only test-inventory --only name-terms --only package-name-guard` -> PASS (3 of 3).
+
+## Root job, last round
+
+The PR root job (`cargo test --locked --workspace`) stops at the first failed binary. One local run with `--no-fail-fast` listed every failure at once.
+
+Failure 1 (the only one): `-p codex --test corpus_catalogs`, `crb_equipment_and_spell_field_completion::equipment_weight_and_description_are_populated_to_the_corpus_honest_ceiling`: `has_weight` 2089, pin 2011 (`379 + 137 + 1495`, the rows with a `WT:` token).
+- Cause: `1a05990d0b` writes each settled weight into the Market tables (group F). 78 CRB rows got a weight from the settle step, not from a `WT:` token of their own.
+- Ruling: (b). The settled weight is true corpus data. Its source: `settle_equipment_prices` asks PCGen's own rules for the weight (`PriceContext::converter_weight`: a `.COPY=` or `BASEITEM` template's weight, an eqmod's `WEIGHTDIV`, a held book's `.MOD` `WT`) and writes it into the item's `data/corpus/core_rulebook/equipment` record. The table row only copies it. Undoing the writer would bring back the 86 rows where the shop and the carried-weight tab disagree.
+- Fix (test only; no writer change, so the 11 golden digests stay): the test reads every `data/corpus/core_rulebook/equipment` record. Each table row must carry exactly its record's `weight_lbs`, and `has_weight` must equal the count of rows whose record has a weight. No literal number.
+- The new check fails on the old data: against the three CRB tables at `1a05990d0b~1`, 86 of 2977 rows carry a weight that is not their record's (`git show 1a05990d0b~1:data/rules_tables/crb/equipment_data/<table>.json`, compared to the records by key in a short python script). At the current tables: 2977 rows, 2089 with a weight, 0 mismatches (same script on the work tree).
+- Not covered: the check proves table = record. It does not prove a record's settled weight is the printed weight; that is the settle step's own tests.
+
+Wide run: `RUN_TESTS_WIDE_REASON="PR 459: list every remaining root workspace failure in one run; the PR root job stops at the first failed binary" scripts/run_tests.sh -- cargo test --locked --workspace --no-fail-fast`, with the PR job's env (`CARGO_PROFILE_TEST_OPT_LEVEL=1`, `CARGO_PROFILE_TEST_DEBUG=0`, `CARGO_PROFILE_DEV_DEBUG=0`, `PCGEN_REPO_DIR`, `PCGEN_CORPUS_ROOT` at the pin `7f818006e3`), this server, `CARGO_TARGET_DIR=$HOME/cargo-target/stc48-root-final`. Code: `8039309686` plus the test change above (it is in the binary: the `corpus_catalogs` binary was built after the edit and holds its new message). Result: exit 0, 17755 s; 213 suites (209 `Running` + 4 `Doc-tests`), 213 `test result:` lines, all ok; 9348 passed, 0 failed, 168 ignored (`awk '/^test result:/{p+=$4; f+=$6; i+=$8} END{print p,f,i}' <log>`). Log: `~/.local/state/codex-run-tests/logs/20261221T190451Z-2713986.log`.
+
+Not run here: the root job's later steps (`scripts/verify.sh --local --only packs-full`, `scripts/slow_tier.py run root`); the PR check runs them. Desktop: the change is one root test file; no desktop file reads it.
+Quick stages: `bash scripts/verify.sh --local --only token-coverage --only test-inventory --only package-name-guard --only name-terms --only doc-links` -> PASS (5 of 5).

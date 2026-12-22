@@ -68,14 +68,27 @@ use codex::rules_core::rules_catalog::crb::{equipment_tables, spell_list};
 fn equipment_weight_and_description_are_populated_to_the_corpus_honest_ceiling() {
     let report = equipment_tables::field_coverage_report();
     assert_eq!(report.total_records, 2977);
-    // Real corpus WT: token counts (post-merge-dedup), independently
-    // verified against `~/workspace/repos/pcgen/.../core_rulebook/` this
-    // cycle: general 379 + arms_armor 137 + magic_items 1495 + equipmods 0.
-    // Unchanged by SD-25 criterion 7.N (weight_lbs was not touched).
+    // A row's weight has two corpus sources, both written into its `data/corpus` record: the row's
+    // own `WT:` token (the ingest) and the weight PCGen computes for it (`settle_equipment_prices`:
+    // a `.COPY=` or `BASEITEM` template's weight, an eqmod's `WEIGHTDIV`). The table row carries
+    // exactly its record's weight, so the shop and the carried-weight tab read one number.
+    let records = crb_equipment_record_weights();
+    let mut expected_weighted = 0u32;
+    for entry in equipment_tables::equipment_tables() {
+        let weights = records
+            .get(entry.key)
+            .unwrap_or_else(|| panic!("{}: no data/corpus/core_rulebook record", entry.key));
+        assert!(
+            weights.contains(&entry.weight_lbs.map(f64::to_bits)),
+            "{}: table weight {:?} is not its corpus record's ({weights:?})",
+            entry.key,
+            entry.weight_lbs
+        );
+        expected_weighted += u32::from(weights.iter().any(Option::is_some));
+    }
     assert_eq!(
-        report.has_weight,
-        (379 + 137 + 1495),
-        "weight_lbs should be populated for exactly the records whose corpus row carries a WT: token"
+        report.has_weight, expected_weighted,
+        "weight_lbs should be populated for exactly the records whose corpus record carries a weight (its WT: token or PCGen's settled weight)"
     );
     // SD-24 baseline (corpus DESC: token, first-token-only): general 116 +
     // arms_armor 147 + magic_items 1556 + equipmods 2 = 1821.
@@ -98,6 +111,25 @@ fn equipment_weight_and_description_are_populated_to_the_corpus_honest_ceiling()
     // have no independent physical weight in the real corpus).
     assert!(report.has_weight < report.total_records);
     assert!(report.has_description < report.total_records);
+}
+
+/// Every `data/corpus/core_rulebook/equipment` record's `weight_lbs` (as bits; `None` = no weight), by key.
+fn crb_equipment_record_weights() -> std::collections::HashMap<String, Vec<Option<u64>>> {
+    fn walk(dir: &std::path::Path, out: &mut std::collections::HashMap<String, Vec<Option<u64>>>) {
+        for entry in std::fs::read_dir(dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display())) {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                walk(&path, out);
+            } else if path.extension().is_some_and(|x| x == "json") {
+                let doc: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+                let Some(key) = doc["data"]["key"].as_str() else { continue };
+                out.entry(key.to_string()).or_default().push(doc["data"]["weight_lbs"].as_f64().map(f64::to_bits));
+            }
+        }
+    }
+    let mut out = std::collections::HashMap::new();
+    walk(&crate::paths::corpus_root().join("core_rulebook/equipment"), &mut out);
+    out
 }
 
 /// Spot-check one real, known-good record end to end (not just the
