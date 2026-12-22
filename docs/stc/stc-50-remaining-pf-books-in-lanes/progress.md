@@ -20,6 +20,7 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 ## Cycle log
 
 - 2026-12-22 package built (`tranche-50`). No card started.
+- 2026-12-22 B4 (CODEX-207) Done: root sweep `--no-fail-fast` in `pr-tests.yml`; `concurrency` with `cancel-in-progress: true` keyed per PR on the 7 pull request workflows that lacked it; test `scripts/tests/test_pr_tests_workflow.py` (class `Concurrency`).
 
 ## Batches
 
