@@ -49,6 +49,15 @@ operator has a usage quota that ends on Friday 2026-12-25 and wants to use as mu
    - The different treatment that STC-49 gave packs is not fixed here. It is STC-51 work. STC-50 only does not add
      to it.
 
+7. **Each part of an adventure path is one book (operator, 2026-12-22).** *"Each part is one book. I want to, as much
+   as possible, make them able to be independently able to be worked upon."* An adventure path folder holds one
+   sub-folder per part, each with its own `.pcc` file (46 parts in 20 folders, scout count). Each part gets its own
+   lane and its own folder. Adventure paths run after the player and setting books.
+8. **Independence is the design rule (operator, same message).** Where a choice exists, take the one that lets a
+   book be worked on alone: its own folder, its own list file, its own check, its own todo entries.
+9. **The card deck folder is out (lead, 2026-12-22; the operator did not answer this one).** `gamemastery_cards/critical_fumble_deck`
+   is not a rule book. If the operator wants it, it is one more lane.
+
 ## Facts looked up at intake (2026-12-22)
 
 - Paizo book folders in the pinned PCGen data: `find "$PCGEN_REPO_DIR/data/pathfinder/paizo" -mindepth 2 -maxdepth 2 -type d | wc -l`
@@ -88,7 +97,21 @@ Each figure is the scout's, with its command; the package build re-derives them.
 Biggest obstacles to "one agent per book, no shared file", in order: the whole-tree converter; the per-book Rust
 registration; the pinned counts and aggregate generated files.
 
-## Proposed shape (lead; not yet accepted)
+## Proposed shape (lead; shown to the operator 2026-12-22)
+
+Three tracks, after the scout facts:
+
+- **Track A, wide.** One agent per book (88 player and setting books, then 46 adventure path parts). A lane writes
+  only the book's own data folder: records, license sort, counts against PCGen, the list of books it needs, its
+  list file, its todo entries. No shared file.
+- **Track B, one lane, beside track A.** The hand-edited registration lists are generated from the book folders'
+  list files; the 51 held books get the same list file, so old and new books are read the same way. Pinned counts
+  are produced by one command.
+- **Track C, batches, one at a time.** Join about 10 books: generate the lists, run the converter once for the whole
+  tree, run the count command once, one pull request check. Leftovers go on the todo list.
+
+The first proposal, kept for the record:
+
 
 - **Step 0, one lane, short.** Build the lane tool: one command that converts and checks one book and writes only that
   book's folder. Build the converter once and share the built tool, so a lane starts no compiler. Prove it on two
