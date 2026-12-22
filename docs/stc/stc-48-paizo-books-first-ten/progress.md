@@ -48,6 +48,7 @@ Card state lives in YouTrack (`youtrack.md`). This file holds the log, the opera
 - 2026-12-17 lead: the server rebooted at 09:19 EST during run 3. The run is resumed at the card that was in work (found CODEX-170); its local commit `eca29bd243` is kept in its tree. No landed work was lost.
 - 2026-12-20 (lead): run 3 ended. Every book, E6, E7, E8 and found card is Done; E2.1 is Done. The lead closed three receipt-only remainders (E7.9 audit 3, CODEX-170 and CODEX-183 header rows; commit `5c9fd63361`). Run 4 runs E2.2 only. E4.1 and E4.2 wait for the operator (testers on 0.45 or newer? question on CODEX-31, tag `needs-todd`; scope-draft row 8). Closure E5 waits for that answer.
 - 2026-12-20 (OPERATOR): testers' version, for E4.1 and E4.2: "they should be on .45 or newer by now." The precondition of D-10 is met; both cards run (comments on CODEX-31 and CODEX-32). The operator wants the merge soon: closure follows at once.
+- 2026-12-22 (lead): CLOSED. Pull request 459 merged into `develop` as `9f49c7fb01`; pull request check 13 of 13 green at `2f00dec724`; build `alpha-v0.49.199-9f49c7fb` green (Linux, macOS). Fix cards of the close: CODEX-199, CODEX-200. E2.2 closed by the pull request check (CODEX-29, `todd-review`). The graph refresh (E5.6) was not run: it is optional and nobody asked for it. Close record: `docs/retro/paizo-books-first-ten-retrospective.md` section 6.
 
 ## Status matrix
 Launched 2026-12-13. 28 work cards, all `Open`, on the board `Codex STC-48`. Check: YouTrack search `subtask of: CODEX-1 State: -Open` returns nothing.
