@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Porter",
+    "name": "Porter",
+    "description": "Porter (5 PP): You procure the services of a strong porter to help you carry heavy or bulky spoils from your many explorations. A porter can generally be used to carry up to 100 pounds of gear without slowing down, or up to 300 pounds of gear at encumbered speed. The porter may not assist with any other Strength-based checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Porter"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Porter (5 PP): You procure the services of a strong porter to help you carry heavy or bulky spoils from your many explorations. A porter can generally be used to carry up to 100 pounds of gear without slowing down, or up to 300 pounds of gear at encumbered speed. The porter may not assist with any other Strength-based checks."
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 143,
+    "record_key": "Prestige Award ~ Porter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

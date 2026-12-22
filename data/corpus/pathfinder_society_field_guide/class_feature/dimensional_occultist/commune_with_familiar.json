@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:41:03Z",
+  "data": {
+    "key": "Dimensional Occultist ~ Commune with Familiar",
+    "name": "Commune with Familiar",
+    "class": "Dimensional Occultist",
+    "description": "At 8th level, a dimensional occultist can use her familiar as a link between herself and strange, otherworldly intelligences on other planes. Once per week, she may use this link to cast contact other plane as a spell-like ability, at a caster level equal to her witch level. The entity contacted replies to the witch via her familiar (which speaks in a strange disembodied voice), via telepathic contact, or by some similarly disconcerting method of communication. When a witch uses this method to contact other planes, she gains a +4 bonus on the Intelligence check to avoid the decrease to Intelligence and Charisma. If she still fails the save, the Intelligence/Charisma decrease lasts only 24 hours rather than a number of weeks. This ability replaces the witch's hex gained at 8th level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dimensional Occultist ~ Commune with Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, a dimensional occultist can use her familiar as a link between herself and strange, otherworldly intelligences on other planes. Once per week, she may use this link to cast contact other plane as a spell-like ability, at a caster level equal to her witch level. The entity contacted replies to the witch via her familiar (which speaks in a strange disembodied voice), via telepathic contact, or by some similarly disconcerting method of communication. When a witch uses this method to contact other planes, she gains a +4 bonus on the Intelligence check to avoid the decrease to Intelligence and Charisma. If she still fails the save, the Intelligence/Charisma decrease lasts only 24 hours rather than a number of weeks. This ability replaces the witch's hex gained at 8th level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+    "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+    "line": 141,
+    "record_key": "Dimensional Occultist ~ Commune with Familiar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

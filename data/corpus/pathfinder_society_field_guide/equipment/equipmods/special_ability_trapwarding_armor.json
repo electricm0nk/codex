@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "luck bonus on all saves against traps equal to the armor's enhancement bonus",
+    "key": "Special Ability ~ Trapwarding ~ Armor",
+    "name": "Trapwarding",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Trapwarding ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "SPROP",
+        "value": "luck bonus on all saves against traps equal to the armor's enhancement bonus"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-22T23:40:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equipmods.lst",
+    "record_key": "Special Ability ~ Trapwarding ~ Armor",
+    "sha256": "c25f2c5f90d50495de20572248f655725ca3634bebc493e418511db016ce5440"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

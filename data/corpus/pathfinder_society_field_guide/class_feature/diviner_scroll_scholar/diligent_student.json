@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:41:03Z",
+  "data": {
+    "key": "Diviner Scroll Scholar ~ Diligent Student",
+    "name": "Diligent Student",
+    "class": "Diviner Scroll Scholar",
+    "description": "At 1st level, a scroll scholar chooses one Knowledge skill. This becomes a class skill if it is not already one. The scroll scholar adds half her class level to all Knowledge checks of this type (minimum 1). At 5th level and every five levels thereafter, a scroll scholar chooses 1 additional Knowledge skill to receive this bonus. For clerics, this ability replaces one of the 1st-level granted powers from her domains-the character gets to choose which of her two 1st-level granted powers it replaces. For wizards, this ability replaces diviner's fortune (if a diviner) or hand of the apprentice (if a universalist).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Diviner Scroll Scholar ~ Diligent Student"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DSSDiligentStudentBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a scroll scholar chooses one Knowledge skill. This becomes a class skill if it is not already one. The scroll scholar adds half her class level to all Knowledge checks of this type (minimum 1). At 5th level and every five levels thereafter, a scroll scholar chooses 1 additional Knowledge skill to receive this bonus. For clerics, this ability replaces one of the 1st-level granted powers from her domains-the character gets to choose which of her two 1st-level granted powers it replaces. For wizards, this ability replaces diviner's fortune (if a diviner) or hand of the apprentice (if a universalist)."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Diviner Scroll Scholar Skill|MAX(1,WizardLvl/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DSSDiligentStudentBonus|MAX(WizardLvl/2,1)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+    "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+    "line": 45,
+    "record_key": "Diviner Scroll Scholar ~ Diligent Student"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

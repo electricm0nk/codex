@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Riftwardens",
+    "name": "Riftwardens",
+    "description": "Riftwardens (6 PP): Your experience dealing with the denizens of other planes as a Pathfinder has opened doors for you with the secretive Riftwardens, a group whose members seek to close extraplanar portals and keep balance within the Great Beyond. As a free action, you can gain a +4 circumstance bonus on a single Knowledge (planes) check once per game session. Additionally, you receive a +1 morale bonus on all attack and damage rolls against members of the Blackfire Adepts.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Riftwardens"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Riftwardens (6 PP): Your experience dealing with the denizens of other planes as a Pathfinder has opened doors for you with the secretive Riftwardens, a group whose members seek to close extraplanar portals and keep balance within the Great Beyond. As a free action, you can gain a +4 circumstance bonus on a single Knowledge (planes) check once per game session. Additionally, you receive a +1 morale bonus on all attack and damage rolls against members of the Blackfire Adepts."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 155,
+    "record_key": "Prestige Award ~ Riftwardens"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

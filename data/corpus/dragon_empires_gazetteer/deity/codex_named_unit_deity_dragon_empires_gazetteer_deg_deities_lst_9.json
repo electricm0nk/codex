@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:31:43Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_dragon_empires_gazetteer_deg_deities_lst_9)",
+    "name": "Codex-Named Unit (deity_dragon_empires_gazetteer_deg_deities_lst_9)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Charm,Good,Luck,Travel,Azata Subdomain (Good),Azata Subdomain (Chaos),Exploration Subdomain,Fate Subdomain,Love Subdomain,Lust Subdomain,Trade Subdomain|PREALIGN:CG,NG,CN"
+      },
+      {
+        "key": "DESC",
+        "value": "God of abundancy, discovery, happiness and prosperity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|String of seven coins"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|The Laughing God"
+      },
+      {
+        "key": "FACT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Pathfinder Chronicles"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Bo staff"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer/deg_deities.lst",
+    "sha256": "f27359ca86eb023732cf439312685075c7fcd30d63a663d088eef602a22cf895",
+    "line": 9,
+    "record_key": "Codex-Named Unit (deity_dragon_empires_gazetteer_deg_deities_lst_9)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dragon_empires_gazetteer:deg_deities.lst:9"
+  }
+}

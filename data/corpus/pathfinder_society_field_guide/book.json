@@ -1,0 +1,39 @@
+{
+  "held_records_by_dir": {
+    "ability": 387,
+    "class_feature": 49,
+    "equipment": 68,
+    "feat": 1,
+    "spell": 13
+  },
+  "id": "pathfinder_society_field_guide",
+  "kind": "setting",
+  "license": {
+    "file": "LICENSE.json",
+    "non_ogl": 43,
+    "records_processed": 518,
+    "records_redacted": 43
+  },
+  "needs": [
+    "advanced_players_guide",
+    "ultimate_combat",
+    "inner_sea_world_guide"
+  ],
+  "pcgen_path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide",
+  "pcgen_units_by_kind": {
+    "ability": 387,
+    "class_feature": 49,
+    "equipment": 54,
+    "equipment_modifier": 14,
+    "feat": 1,
+    "spell": 13
+  },
+  "third_party_left_out": {},
+  "todo": [
+    {
+      "command": "python3 scripts/book_inventory_producer.py --out /dev/stdout --book pathfinder_society_field_guide | grep files_not_enumerated",
+      "what": "pfsfg_kits.lst (135 lines, kits) is a file the inventory producer does not enumerate: no kit kind, no corpus record",
+      "where": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_kits.lst"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-22T23:31:43Z",
+  "data": {
+    "key": "Moon Subdomain",
+    "name": "Moon Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Moon Subdomain],[PREVARLT:DarknessDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Blind-Fight"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Touch of Darkness|PREVARGTEQ:DomainDarknessAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Moonfire|PREVARGTEQ:DomainDarknessAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarknessDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDarknessLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDarknessDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDarknessTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDarknessAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarknessDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDarknessLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDarknessDC|10+(DomainDarknessLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDarknessTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDarknessAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Moon Subdomain=1|Faerie Fire|Moon Subdomain=2|Blindness/Deafness (Blindness Only)|Moon Subdomain=3|Deeper Darkness|Moon Subdomain=4|Moonstruck|Moon Subdomain=5|Summon Monster V (1d3 Shadows)|Moon Subdomain=6|Dream|Moon Subdomain=7|Power Word Blind|Moon Subdomain=8|Shadow Evocation (Greater)|Moon Subdomain=9|Shades"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer/deg_domains.lst",
+    "sha256": "c0f50564b287ab712275d364429dd96aca04bdc1c6fbd4dd75db093d3f7e6f6c",
+    "line": 6,
+    "record_key": "Moon Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

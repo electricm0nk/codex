@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 4000.0,
+    "description": "+5 competance bonus to Disable Device. +1 luck bonus to all saving throws versus traps.",
+    "key": "Trapspringer's Gloves",
+    "name": "Trapspringer's Gloves",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Hands"
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      },
+      {
+        "key": "SPROP",
+        "value": "+5 competance bonus to Disable Device. +1 luck bonus to all saving throws versus traps."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-22T23:40:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 70,
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equip.lst",
+    "record_key": "Trapspringer's Gloves",
+    "sha256": "06bf5211ee4cdc736a025c59384118134eb144b80b3b2770c5d4c7fd264f098b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:41:03Z",
+  "data": {
+    "key": "Dimensional Occultist ~ Dimensional Waypoints",
+    "name": "Dimensional Waypoints",
+    "class": "Dimensional Occultist",
+    "description": "At 12th level, a dimensional occultist can create a dimensional waypoint by spending 2d4 minutes inscribing a number of equations on a solid surface (such as a wall, tree, stone floor, or structure) with a writing instrument. The exact configuration of these equations is unique to each witch. From that point on, when she uses dimensional travel to travel to that location, she does so without any chance of mishap. Teleport always sends the witch to this spot, and even plane shift, if used to travel to that site, is precisely accurate. Once a dimensional waypoint is set, it remains active for that witch despite the condition of the inscription or even that of the surface upon which it was inscribed it is the act of inscribing the waypoint, not the waypoint itself, that matters. At 12th level, and then again every two witch levels thereafter, the dimensional occultist can maintain an additional waypoint. She can replace a waypoint she's already set by simply using that waypoint's unique equation at a new site. This ability replaces the witch's hex gained at 12th level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dimensional Occultist ~ Dimensional Waypoints"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 12th level, a dimensional occultist can create a dimensional waypoint by spending 2d4 minutes inscribing a number of equations on a solid surface (such as a wall, tree, stone floor, or structure) with a writing instrument. The exact configuration of these equations is unique to each witch. From that point on, when she uses dimensional travel to travel to that location, she does so without any chance of mishap. Teleport always sends the witch to this spot, and even plane shift, if used to travel to that site, is precisely accurate. Once a dimensional waypoint is set, it remains active for that witch despite the condition of the inscription or even that of the surface upon which it was inscribed it is the act of inscribing the waypoint, not the waypoint itself, that matters. At 12th level, and then again every two witch levels thereafter, the dimensional occultist can maintain an additional waypoint. She can replace a waypoint she's already set by simply using that waypoint's unique equation at a new site. This ability replaces the witch's hex gained at 12th level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+    "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+    "line": 142,
+    "record_key": "Dimensional Occultist ~ Dimensional Waypoints"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

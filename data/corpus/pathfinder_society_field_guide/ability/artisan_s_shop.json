@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Artisan's Shop",
+    "name": "Artisan's Shop",
+    "description": "Artisan's Shop (5 PP): Your craft is your livelihood when you aren't excavating musty tombs or exploring uncharted lands. You sell your wares through an unassuming storefront in a well-trafficked mercantile district. If you use ranks in any Craft skill to calculate your bonus on Day Job checks, having an artisan's shop grants you a +1 circumstance bonus on all such checks. Additionally, you receive a 5%% discount on all nonmagical merchandise in your area of expertise when purchasing it in the same city as your shop, rounded to the nearest gold piece.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Artisan's Shop"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Artisan's Shop (5 PP): Your craft is your livelihood when you aren't excavating musty tombs or exploring uncharted lands. You sell your wares through an unassuming storefront in a well-trafficked mercantile district. If you use ranks in any Craft skill to calculate your bonus on Day Job checks, having an artisan's shop grants you a +1 circumstance bonus on all such checks. Additionally, you receive a 5%% discount on all nonmagical merchandise in your area of expertise when purchasing it in the same city as your shop, rounded to the nearest gold piece."
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 127,
+    "record_key": "Prestige Award ~ Artisan's Shop"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

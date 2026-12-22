@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:31:43Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_dragon_empires_gazetteer_deg_deities_lst_12)",
+    "name": "Codex-Named Unit (deity_dragon_empires_gazetteer_deg_deities_lst_12)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Charm,Magic,Nobility,Rune,Scalykind,Arcane Subdomain,Divine Subdomain,Leadership Subdomain,Love Subdomain,Lust Subdomain,Wards Subdomain|PREALIGN:NG,TN,LN,CN,NE"
+      },
+      {
+        "key": "DESC",
+        "value": "Goddess of fertility, nagaji, snakes, and sorcery"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Snake coiled in a lotus flower"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|The Serpent's Kiss"
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Sorcerers, Nagas, Smitten Lovers, Snake cults"
+      },
+      {
+        "key": "FACT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Pathfinder Chronicles"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Race|Nagaji"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Urumi"
+      },
+      {
+        "key": "ALIGN",
+        "value": "TN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer/deg_deities.lst",
+    "sha256": "f27359ca86eb023732cf439312685075c7fcd30d63a663d088eef602a22cf895",
+    "line": 12,
+    "record_key": "Codex-Named Unit (deity_dragon_empires_gazetteer_deg_deities_lst_12)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dragon_empires_gazetteer:deg_deities.lst:12"
+  }
+}

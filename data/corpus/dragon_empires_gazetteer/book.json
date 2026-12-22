@@ -1,0 +1,34 @@
+{
+  "held_records_by_dir": {
+    "ability": 8,
+    "deity": 14,
+    "domain": 1,
+    "language": 6,
+    "race_trait_generic": 5,
+    "template": 8
+  },
+  "id": "dragon_empires_gazetteer",
+  "kind": "setting",
+  "license": {
+    "file": "LICENSE.json",
+    "non_ogl": 28,
+    "records_processed": 42,
+    "records_redacted": 28
+  },
+  "needs": [
+    "advanced_players_guide",
+    "inner_sea_world_guide",
+    "ultimate_combat"
+  ],
+  "pcgen_path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
+  "pcgen_units_by_kind": {
+    "ability": 8,
+    "deity": 14,
+    "domain": 1,
+    "language": 6,
+    "race_trait": 5,
+    "template": 8
+  },
+  "third_party_left_out": {},
+  "todo": []
+}

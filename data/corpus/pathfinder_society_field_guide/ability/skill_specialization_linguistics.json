@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Skill Specialization (Linguistics)",
+    "name": "Skill Specialization (Linguistics)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SkillSpecialization"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Skill Specialization (Linguistics) Choice|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_skillspecialization.lst",
+    "sha256": "f5abf5bd6b53fb2d66413620ea63a34cf1247772749ffbbb2f37568505b61c24",
+    "line": 69,
+    "record_key": "Skill Specialization (Linguistics)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

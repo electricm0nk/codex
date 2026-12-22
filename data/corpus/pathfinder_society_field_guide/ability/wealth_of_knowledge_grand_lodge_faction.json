@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Wealth of Knowledge",
+    "name": "Wealth of Knowledge (Grand Lodge Faction)",
+    "description": "Wealth of Knowledge (Grand Lodge, 5 PP) Your varied experiences in the field have given you insight into areas of study that would normally be closed to you. Select one Knowledge skill; you may make untrained checks in this skill up to a maximum of DC 20 instead of the normal limit of DC 10. You may gain this benefit multiple times, each time selecting a different Knowledge skill.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Wealth of Knowledge"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Faction Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Background,Grand Lodge Faction"
+      },
+      {
+        "key": "DESC",
+        "value": "Wealth of Knowledge (Grand Lodge, 5 PP) Your varied experiences in the field have given you insight into areas of study that would normally be closed to you. Select one Knowledge skill; you may make untrained checks in this skill up to a maximum of DC 20 instead of the normal limit of DC 10. You may gain this benefit multiple times, each time selecting a different Knowledge skill."
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 69,
+    "record_key": "Prestige Award ~ Wealth of Knowledge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

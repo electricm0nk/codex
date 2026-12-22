@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:41:03Z",
+  "data": {
+    "key": "Lore Warden ~ Maneuver Mastery",
+    "name": "Maneuver Mastery",
+    "class": "Lore Warden",
+    "description": "At 3rd level, a lore warden gains a +2 bonus on all CMB checks and to his CMD. This bonus increases to +4 at 7th level, +6 at 11th level, and +8 at 15th level. This ability replaces armor training 1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lore Warden ~ Maneuver Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.FighterClassFeatures"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ManeuverMasteryBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, a lore warden gains a +2 bonus on all CMB checks and to his CMD. This bonus increases to +4 at 7th level, +6 at 11th level, and +8 at 15th level. This ability replaces armor training 1."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMD,CMB|ManeuverMasteryBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManeuverMasteryBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManeuverMasteryBonus|2|PRECLASS:1,Fighter=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManeuverMasteryBonus|2|PRECLASS:1,Fighter=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManeuverMasteryBonus|2|PRECLASS:1,Fighter=15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+    "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+    "line": 260,
+    "record_key": "Lore Warden ~ Maneuver Mastery"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

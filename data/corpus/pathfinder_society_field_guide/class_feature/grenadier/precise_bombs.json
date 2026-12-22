@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:41:03Z",
+  "data": {
+    "key": "Grenadier ~ Precise Bombs",
+    "name": "Precise Bombs",
+    "class": "Grenadier",
+    "description": "At 2nd level, a grenadier gains the precise bombs alchemist discovery as a bonus discovery.  This ability replaces poison use.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Grenadier ~ Precise Bombs"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.ClassFeatures.AlchemistClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a grenadier gains the precise bombs alchemist discovery as a bonus discovery.  This ability replaces poison use."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Discovery ~ Precise Bombs"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+    "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+    "line": 220,
+    "record_key": "Grenadier ~ Precise Bombs"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

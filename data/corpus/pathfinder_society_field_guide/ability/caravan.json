@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Caravan",
+    "name": "Caravan",
+    "description": "You own a controlling share in a caravan that makes regular trips through the Inner Sea region. You aren't required to maintain a presence in the caravan, and thus do not need to accompany the caravan as it makes its journeys, but you do shoulder some of the responsibility of ownership. For the most part, this means handling things like representing the caravan's interests to important merchants, politicians, and aristocrats. When you first purchase your caravan, you must decide how you wish to represent the caravan's interests - this decides what additional skill you can use to make Day Job checks. If you wish to represent the caravan as an upstanding citizen and above-the-board merchant, you can use Diplomacy to make Day Job rolls. If, on the other hand, you want to skirt the laws, focus on smuggling, and otherwise use deception to maintain the caravan's success, you can use Bluff to make Day Job rolls. Finally, if you want to have your caravan be especially well guarded and use blatant shows of force to get what you need, you can use Intimidate to make Day Job rolls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Caravan"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award.Property Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "You own a controlling share in a caravan that makes regular trips through the Inner Sea region. You aren't required to maintain a presence in the caravan, and thus do not need to accompany the caravan as it makes its journeys, but you do shoulder some of the responsibility of ownership. For the most part, this means handling things like representing the caravan's interests to important merchants, politicians, and aristocrats. When you first purchase your caravan, you must decide how you wish to represent the caravan's interests - this decides what additional skill you can use to make Day Job checks. If you wish to represent the caravan as an upstanding citizen and above-the-board merchant, you can use Diplomacy to make Day Job rolls. If, on the other hand, you want to skirt the laws, focus on smuggling, and otherwise use deception to maintain the caravan's success, you can use Bluff to make Day Job rolls. Finally, if you want to have your caravan be especially well guarded and use blatant shows of force to get what you need, you can use Intimidate to make Day Job rolls."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|Bluff|Diplomacy|Intimidate"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 163,
+    "record_key": "Prestige Award ~ Caravan"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

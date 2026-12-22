@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Skill Specialization - Craft - Carpentry - Competence Bonus",
+    "name": "Skill Specialization (Craft (Carpentry)) (Competence Bonus)",
+    "description": "You are specialized in Craft (Carpentry); you gain a +1 competence bonus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skill Specialization - Craft - Carpentry - Competence Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You are specialized in Craft (Carpentry); you gain a +1 competence bonus."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Carpentry)|1|TYPE=Competence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_skillspecialization.lst",
+    "sha256": "f5abf5bd6b53fb2d66413620ea63a34cf1247772749ffbbb2f37568505b61c24",
+    "line": 328,
+    "record_key": "Skill Specialization - Craft - Carpentry - Competence Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
