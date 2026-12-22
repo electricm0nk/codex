@@ -138,3 +138,49 @@ a tagged card. The operator could read what waited and what was decided.
 
 This retrospective does not cover: the quality of the ten books' data (the receipts and the pull request check do), the STC-49 session's own process, and any event
 that was never logged (agents log what they notice; `incidents.silent` prints 0, which counts only logged incidents).
+
+## 6. The close, 2026-12-20 to 2026-12-22 (added after the merge)
+
+Raw record first. Pull request 459 merged into `develop` as `9f49c7fb01` on 2026-12-22; build `alpha-v0.49.199-9f49c7fb`
+(`gh release list -L 1`); Linux and macOS jobs green, Windows skipped on `develop` as designed
+(`gh run view 50964976608 --json jobs`).
+
+What the close cost: four full runs of the pull request check, about 3 to 4 hours each, and three fix rounds.
+
+1. **The long local run (E2.2).** Its agent ran `verify.sh --local` for about 7 hours at `dc8e796196`. That repeats the
+   pull request check (AGENTS.md rule 10). The lead's instruction said "read rule 10 and decide"; that was too soft. The
+   lead stopped the run. Before that, its log showed one fault that GitHub does not run: the quick stage `token-coverage`
+   was red on the branch and green on `develop` (1603 records with no rule file under their old id; CODEX-199). Lesson:
+   run the quick stages that no workflow runs (seconds); never the hours that a workflow runs. The card text and the run
+   script of the next package hold the fixed list, so no agent chooses.
+2. **`verify.sh --quick` is not quick when data changed.** The lead's one "quick" run took 32,921 s (its own printed time).
+   Do not use it as a pre-push check; name the stages with `--only`.
+3. **58 failed tests on the first full check** (`wc -l` of the failed-test list the lead took from the job logs). Each
+   card had run only the tests near its change (the picker), which is the rule; the wide set ran once, at the end. Most
+   were pins, census lists and generated files that later cards did not bring along. Two were real product defects: a
+   saved choice id with a `|` broke the save line; settled item weights never reached the market tables (CODEX-200).
+   One was a real slowdown: an earlier card made each weapon compute the whole chassis again; one test went from about
+   8 minutes to more than 4 hours, and a load with 40 items equipped took about 45 s in a debug build. Fixed by reading
+   the granted targets once per load.
+4. **The root job stops at the first failed test binary.** Three pushes showed one new failure each. The fix was one
+   local `cargo test --locked --workspace --no-fail-fast` (213 suites, 9348 passed, 0 failed, CODEX-200 receipt). Change
+   for the next package: add `--no-fail-fast` to the root job in `.github/workflows/pr-tests.yml`.
+5. **Windows.** The repo had no `.gitattributes`; Windows changed the line ends of the example pack's test form and 24
+   pack tests failed there. Fixed with `*.pdf binary` and `docs/packs/example/** -text`.
+6. **The picker blocked an agent**: `scripts/affected_tests.py` ran for more than 9 minutes on the last fix. Not diagnosed.
+7. **Stale time.** `scripts/slow-tier.tsv` gives the market weapon test 461 s; it now takes most of 880 s (two tests
+   together, the fix agent's run). No check reads that column.
+8. **E2.2 closed by the pull request check**, not by a full local run; the count floors were not raised (no floor went
+   down). Decision block on CODEX-29, tag `todd-review`.
+9. **GitHub Actions budget** (operator, 2026-12-20). The repo is public (`gh api /repos/electricm0nk/codex --jq .private`
+   prints `false`) and uses only standard runners (`grep -rhn 'runs-on' .github/workflows`). Whether its runs are
+   billed is for the operator to read on the billing page. 9 of 12 workflow files have no `cancel-in-progress`
+   (`grep -L cancel-in-progress .github/workflows/*.yml | wc -l`). The lead cancelled superseded runs by hand and kept
+   to one push per fix round.
+10. **Test broker** (source: the test-broker session; the lead ran the proof runs). On 2026-12-20 the two test machines
+    left direct ssh; the door's machine list on the host was set empty. Proof runs with the broker client: first a link
+    failure (the image had no `mold`), then a reset that left no login keys, then green: 64 tests on a leased machine
+    in 55 s. On 2026-12-21 both machines moved to this repo's own test image (user `tester`, warm build, pinned PCGen
+    data); the lead has not run a large suite there. The owner's plan (2026-12-20): one thin self-hosted runner pod per
+    repo that calls the broker; this repo is not on that list yet. `scripts/run_tests.sh` cannot lease; that is work
+    for the next package.
