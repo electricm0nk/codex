@@ -31,6 +31,24 @@ operator has a usage quota that ends on Friday 2026-12-25 and wants to use as mu
    - Receipts are short: what was converted, the counts with their commands, the check result, the todo entries.
      No second checker per lane; one sampled check per batch.
 
+5. **All of them (operator, 2026-12-22: "Which books. All of them.").** Every Paizo book folder in the pinned PCGen
+   data that is not held yet. Batches are fine. *"We can remove unstarted batches from scope after the reset"*: a batch
+   that has not started when the quota window ends leaves the scope by the operator's word, then.
+6. **A book is a pack, and every pack is core (operator, 2026-12-22).** *"These are packs but I want them to be core.
+   Each pack should be able to be worked on independently/simultaneously. I don't like the way other packs were
+   treated differently from core in stc-49. We need them to all act as indistinguishable from each other. Do not try
+   to fix the stc-49 stuff right now - we will get to that in stc-51. Just treat them right the first time."*
+   The lead's reading, to be confirmed in the package's decisions:
+   - One shape and one code path. A new book's folder has the same data shape as a book held today, and the app
+     reads it through the same path. No "is this a pack" branch anywhere for these books: not in the engine, not in
+     the screens, not in the print path.
+   - Independent. Everything a book needs to be found and read lives in its own folder (its list file). The join
+     must not need a hand edit of a shared list per book; the core finds a book by its folder.
+   - "Pack" here means the unit of independent work and of later packing. It does not mean the pack file format of
+     the first rule pack, and it does not move these books onto that loader (ruling 3 stands).
+   - The different treatment that STC-49 gave packs is not fixed here. It is STC-51 work. STC-50 only does not add
+     to it.
+
 ## Facts looked up at intake (2026-12-22)
 
 - Paizo book folders in the pinned PCGen data: `find "$PCGEN_REPO_DIR/data/pathfinder/paizo" -mindepth 2 -maxdepth 2 -type d | wc -l`
@@ -55,7 +73,7 @@ operator has a usage quota that ends on Friday 2026-12-25 and wants to use as mu
 
 ## Open questions
 
-- **OPEN Q1. Which books first?** Lead's pick: the main rules line first, then the rest.
+- **Q1. Which books?** Answered by ruling 5: all. Order inside the run: the lead batches by what books need from each other.
 - **Q2. What is "done" for a lane?** Answered by ruling 4: bulk. Data in, counted, licensed, the lane's own check green; everything else is a todo entry.
 - **OPEN Q3. Where do lanes run: this host, the cloud, or both?** Lead's pick: this host first with one shared built
   tool; measure two books; move overflow lanes to the cloud only if the measured load says so.
