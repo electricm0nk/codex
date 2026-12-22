@@ -19,6 +19,18 @@ operator has a usage quota that ends on Friday 2026-12-25 and wants to use as mu
 3. **Books as real packs that the app loads is a later package (operator, 2026-12-22: "Perhaps we can tackle meaning 2
    after the wide run").** Not in STC-50.
 
+4. **This is a race, not a precision operation (operator, 2026-12-22).** *"We need to be much better about trying to run
+   full test suites after every little thing. This is a race, not a precision operation. We want to move bulk and keep
+   todo lists for anything that might exceed our time budget."* What follows from it, as the lead reads it:
+   - A lane runs only its own book's cheap check. No full suite, no slow tier, no wide `verify.sh` run in a lane.
+   - A wide check runs once per joined batch, on GitHub, never per book and never per small fix.
+   - Each lane has a time box (set after the two-book measure of step 0). A problem that does not yield inside the box
+     becomes one line in the package todo list (what, where, the command that shows it), and the lane moves on.
+   - The todo list is one file in the package plus one YouTrack card per entry. It is planned work for later, named
+     at launch. It is not a hidden skip: every entry carries its evidence.
+   - Receipts are short: what was converted, the counts with their commands, the check result, the todo entries.
+     No second checker per lane; one sampled check per batch.
+
 ## Facts looked up at intake (2026-12-22)
 
 - Paizo book folders in the pinned PCGen data: `find "$PCGEN_REPO_DIR/data/pathfinder/paizo" -mindepth 2 -maxdepth 2 -type d | wc -l`
@@ -44,7 +56,7 @@ operator has a usage quota that ends on Friday 2026-12-25 and wants to use as mu
 ## Open questions
 
 - **OPEN Q1. Which books first?** Lead's pick: the main rules line first, then the rest.
-- **OPEN Q2. What is "done" for a lane?** Lead's pick: data in, counted, licensed, checked; sheet wiring gaps become cards.
+- **Q2. What is "done" for a lane?** Answered by ruling 4: bulk. Data in, counted, licensed, the lane's own check green; everything else is a todo entry.
 - **OPEN Q3. Where do lanes run: this host, the cloud, or both?** Lead's pick: this host first with one shared built
   tool; measure two books; move overflow lanes to the cloud only if the measured load says so.
 - **OPEN Q4.** Can the converter run for one book without rewriting the shared `data/sheet_rules/_*` files? Not
