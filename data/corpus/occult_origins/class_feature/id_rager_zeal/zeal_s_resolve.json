@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Zeal ~ Zeal's Resolve",
+    "name": "Zeal's Resolve",
+    "class": "Id Rager / Zeal",
+    "description": "While the id rager is raging, three times per day as a free action, when the he misses with an attack roll or fails a saving throw, he can reroll the failed attack or saving throw. He must take the new result, even if that result is worse.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Zeal ~ Zeal's Resolve"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2g"
+      },
+      {
+        "key": "DESC",
+        "value": "While the id rager is raging, three times per day as a free action, when the he misses with an attack roll or fails a saving throw, he can reroll the failed attack or saving throw. He must take the new result, even if that result is worse."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 336,
+    "record_key": "Id Rager / Zeal ~ Zeal's Resolve"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

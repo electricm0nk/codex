@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Scarab Stalker ~ Desert Walker",
+    "name": "Desert Walker",
+    "class": "Hunter",
+    "description": "A scarab stalker and her animal companion can move through desert terrain at normal speed without taking damage or suffering any other impairments unless that terrain has been enchanted or magically manipulated.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scarab Stalker ~ Desert Walker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hunter Class Features.ScarabStalkerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A scarab stalker and her animal companion can move through desert terrain at normal speed without taking damage or suffering any other impairments unless that terrain has been enchanted or magically manipulated."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 215,
+    "record_key": "Scarab Stalker ~ Desert Walker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

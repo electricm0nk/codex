@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 75.0,
+    "description": null,
+    "key": "Crossbow (Launching)",
+    "name": "Crossbow (Launching)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Crossbow, [NAME]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Crossbow (Launching)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Exotic.Ranged.Standard.Container.Projectile.Crossbow"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Potion"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Wood"
+      },
+      {
+        "key": "RANGE",
+        "value": "30"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "back cover"
+      },
+      {
+        "key": "TYPE",
+        "value": "Crossbow.Weapon Group Crossbows"
+      }
+    ],
+    "weight_lbs": 8.0
+  },
+  "ingested_at": "2026-12-14T03:09:25Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 107,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory/aa_equip_arms_armor.lst",
+    "record_key": "Crossbow (Launching)",
+    "sha256": "5daa8e98ff45adbe2ef6b56cdd9782086986251fdd448540fa21e0066f75b0d7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

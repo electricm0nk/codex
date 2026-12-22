@@ -1,1 +1,1 @@
-{"var":"vef6096e1e47ea5a0","label":"Dwarf Slayer Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:35"]}}
+{"var":"vef6096e1e47ea5a0","label":"Dwarf Slayer Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:dwarf_favored_class_bonus_slayer_underground"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:dwarf_favored_class_bonus_slayer_underground","expr":{"Const":1},"when":"Always"}],"provenance":{}}

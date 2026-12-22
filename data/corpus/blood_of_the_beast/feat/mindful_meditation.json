@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Mindful Meditation",
+    "category": "Meditation",
+    "name": "Mindful Meditation",
+    "description": "You clear your mind of stress and emotion by focusing on calming breathing exercises. For 24 hours after you meditate, you gain a bonus on Will saving throws against charm, compulsion, emotion, and fear effects, and increase the Bluff DC to feint you and the Intimidate DC to demoralize you by .",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Meditation Master",
+      "PRETEXT:Wis 11, Meditation Master.",
+      "PREVARGTEQ:PreStatScore_WIS,11"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/support/botb_feats_fap.lst",
+    "sha256": "acf862fd348ce16d257c258b90076fb050f3809b49c1cdcb1f4d42af4b19b52a",
+    "line": 14,
+    "record_key": "Mindful Meditation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

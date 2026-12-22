@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Raging Blood Bloodline ~ Sphinx",
+    "name": "Sphinx Bloodline",
+    "class": "Sorcerer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Raging Blood Bloodline ~ Sphinx"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Raging Blood Feat Bloodline"
+      },
+      {
+        "key": "TYPE",
+        "value": "Raging Blood Feat Bloodline"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Eldritch Heritage Bloodline,Sphinx Bloodline],[PREABILITY:1,CATEGORY=Sorcerer Bloodline,Sphinx Bloodline]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodrager Bloodline ~ Sphinx"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Sphinx_BloodlineLVL|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Sphinx_BloodlineProgressionLVL|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Sphinx_BloodlinePower1Times|BloodragerBloodlinePowerTimes+BloodragerBloodlinePower1TimesBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Sphinx_BloodlinePower1|if(Bloodrager_CF_BloodlinePower1==0,1,0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 145,
+    "record_key": "Raging Blood Bloodline ~ Sphinx"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

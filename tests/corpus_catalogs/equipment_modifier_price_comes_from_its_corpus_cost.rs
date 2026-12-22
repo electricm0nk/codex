@@ -89,11 +89,14 @@ fn load_records(book_dir: &str) -> Vec<CorpusRecord> {
             .get("raw_tokens")
             .and_then(serde_json::Value::as_array)
             .and_then(|tokens| {
+                // The last COST wins: a same-file `.MOD` row's COST follows the base row's
+                // (Rending Claw Blades: `COST:305`, then `.MOD COST:10305`), as PCGen applies it.
                 tokens
                     .iter()
-                    .find(|token| {
+                    .filter(|token| {
                         token.get("key").and_then(serde_json::Value::as_str) == Some("COST")
                     })
+                    .last()
                     .and_then(|token| token.get("value").and_then(serde_json::Value::as_str))
                     .map(str::to_string)
             });

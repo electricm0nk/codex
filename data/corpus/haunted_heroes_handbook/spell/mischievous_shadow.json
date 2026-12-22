@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:42Z",
+  "data": {
+    "key": "Mischievous Shadow",
+    "school": "Necromancy",
+    "level": 3,
+    "description": "You direct spirits into the shadows of creatures. The shadows of creatures that fail their Will saving throws appear slightly different for the duration of the spell, bearing small horns, unusually long and slender arms, or other small discrepancies. This spell does not work on creatures that do not cast shadows or reflections. At will as an immediate action (but no more often than once every 10 minutes), a mischievous shadow can interfere with its host’s actions or the actions of adjacent creatures by interacting with their shadows in ways that affect their physical counterparts, such as grabbing the shadow of a crossbow to redirect the physical weapon’s aim. Each disruption either imposes a –8 penalty on a single attack roll, combat maneuver check, or Strength- or Dexterity-based skill check, or requires a spellcaster to succeed at a concentration check (DC = 15 + spell level) or lose a spell being cast. If you are within range of the spell effect, you can decide how these shadows interfere; otherwise, their actions are timed and decided by the GM as needed, typically manifesting during important or crucial roles. Each time a mischievous shadow makes such a disruption, the spell’s haunt-like manifestation occurs during that round. [Material Components] a black candle &nl; HAUNT STATISTICS - Notice Perception DC 25 (to see a target’s shadow act incongruously with its physical motions); (2*CASTERLEVEL) hp/level; Trigger proximity; Reset none"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_spells.lst",
+    "sha256": "97da1ab4c1cefe11712c149758c538d8d95e0702835b0176e68bd3ce53d23e9b",
+    "line": 8,
+    "record_key": "Mischievous Shadow"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

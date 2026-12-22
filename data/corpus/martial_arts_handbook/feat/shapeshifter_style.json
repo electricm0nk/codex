@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Shapeshifter Style",
+    "category": "Combat",
+    "name": "Shapeshifter Style",
+    "description": "You can shift your physiology without fully changing your shape, giving you an advantage in battle. You reshape your body, gaining one of the following benefits. You choose the benefit when you enter the style, and while in the style you can change the benefit as a swift action. Brutal Attack: Choose one of your natural attacks. You gain a +1 bonus on damage rolls with that attack when using this style, plus an additional +1 for every feat you have that lists Shapeshifter Style as a prerequisite (maximum +3). Steady Grip: You gain a climb speed of 10 feet. Tensed Sinews: You gain a +1 bonus on Reflex saving throws and a +5 enhancement bonus to your base speed. Toughened Hide: You gain a +1 enhancement bonus to your existing natural armor bonus.",
+    "prerequisites": [
+      "PRETOTALAB:3",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Wild Shape],[PRERACE:1,RACESUBTYPE=Shapechanger]",
+      "PRETEXT:Change Shape ability (or wild shape)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 31,
+    "record_key": "Shapeshifter Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

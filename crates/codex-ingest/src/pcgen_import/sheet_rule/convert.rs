@@ -143,6 +143,9 @@ struct Acc {
     firearm_capacity: Option<u32>,
     /// A firearm's `FUMBLERANGE:` value (`FUMBLERANGE:1-2` -> `1-2`): its misfire where no `SPROP` states one.
     firearm_fumble_range: Option<String>,
+    /// The suffixes of the natural-attack lines PCGen types `NaturalSecondary`; each such rule
+    /// carries that tag, so the sheet knows a secondary natural attack (Multiattack reads it).
+    natural_secondary: Vec<String>,
 }
 
 /// A die literal with an optional flat modifier: `"1d8"` -> `("1d8", None)`, `"1d8+2"` ->
@@ -254,19 +257,21 @@ fn sf_formula_head(system: GameSystem, key: &str) -> bool {
 /// of a tab (`saa_abilities.lst:102`, `BONUS:VAR|DarkvisionRange|60|TYPE=Base BONUS:VAR|...`;
 /// `scom_spells.lst:13`, `SOURCEPAGE: pg. 134 DESC:...`) is read as the two tokens it is. Only the
 /// heads measured glued in the eight converted books are split (`BONUS`, `DESC`; 2 rows), and
-/// never inside a prose token, whose words may contain anything. Pathfinder rows are unchanged.
-fn sf_unglued(system: GameSystem, tokens: &[(String, String)]) -> std::borrow::Cow<'_, [(String, String)]> {
-    const GLUED_HEADS: [&str; 2] = [" BONUS:", " DESC:"];
+/// never inside a prose token, whose words may contain anything. A Pathfinder row splits only a
+/// glued `SPROP:` (`aa_equip_arms_armor.lst:13`, Rosewood: `BONUS:COMBAT|AC|2|TYPE=Armor SPROP: Must
+/// be watered each day.`, whose bonus type otherwise reads `Armor SPROP: ...` and reaches no AC).
+fn unglued(system: GameSystem, tokens: &[(String, String)]) -> std::borrow::Cow<'_, [(String, String)]> {
+    let glued_heads: &[&str] = if system == GameSystem::Pathfinder1e { &[" SPROP:"] } else { &[" BONUS:", " DESC:"] };
     const PROSE_HEADS: [&str; 6] = ["DESC", "BENEFIT", "TEMPDESC", "ASPECT", "SPROP", "INFOTEXT"];
-    let glued = |k: &str, v: &str| !PROSE_HEADS.contains(&k.trim()) && GLUED_HEADS.iter().any(|h| v.contains(h));
-    if system == GameSystem::Pathfinder1e || !tokens.iter().any(|(k, v)| glued(k, v)) {
+    let glued = |k: &str, v: &str| !PROSE_HEADS.contains(&k.trim()) && glued_heads.iter().any(|h| v.contains(h));
+    if !tokens.iter().any(|(k, v)| glued(k, v)) {
         return std::borrow::Cow::Borrowed(tokens);
     }
     let mut out = Vec::with_capacity(tokens.len() + 1);
     for (k, v) in tokens {
         let (mut key, mut rest) = (k.clone(), v.as_str());
         while !PROSE_HEADS.contains(&key.trim())
-            && let Some((at, head)) = GLUED_HEADS.iter().filter_map(|h| rest.find(h).map(|i| (i, *h))).min_by_key(|(i, _)| *i)
+            && let Some((at, head)) = glued_heads.iter().filter_map(|h| rest.find(h).map(|i| (i, *h))).min_by_key(|(i, _)| *i)
         {
             out.push((key, rest[..at].trim_end().to_string()));
             key = head.trim().trim_end_matches(':').to_string();
@@ -362,10 +367,10 @@ fn sf_text_repaired(system: GameSystem, tokens: &[(String, String)]) -> std::bor
 
 /// SD-37 E3.5: the prerequisite heads the seven wide books carry that the transcribed Pathfinder
 /// table (`table.rs`, SD-35's JSON) has no row for. They convert through
-/// [`super::prereq::convert_pre_token`] for Starfinder only; Pathfinder's 16 `PREATT` rows keep
-/// their `unmapped:PREATT` reading, so its package is unmoved.
+/// [`super::prereq::convert_pre_token`]: `PREATT` (a base-attack floor) in both systems,
+/// `PREHANDS` and `PREREACH` for Starfinder only.
 fn sf_prereq_head(system: GameSystem, key: &str) -> bool {
-    system != GameSystem::Pathfinder1e && matches!(key, "PREATT" | "PREHANDS" | "PREREACH")
+    key == "PREATT" || (system != GameSystem::Pathfinder1e && matches!(key, "PREHANDS" | "PREREACH"))
 }
 
 /// SD-37 E3.4: one Starfinder formula-system token, by its variable's sheet role
@@ -715,11 +720,14 @@ fn spell_classes(tree: &PinnedTree, spell: &RecordRef) -> Vec<String> {
 }
 
 /// A class's `KNOWNSPELLS:<name>` spells (`acg_classes.lst:114`, the Hunter: "all the Summon
-/// Nature's Ally spells are automatically known in addition"): one more spell known per spell, at
-/// its level on the class's lists (the class's own and its `SPELLLIST` classes, read from the
+/// Nature's Ally spells are automatically known in addition"): a known spell per spell, at its
+/// level on the class's lists (the class's own and its `SPELLLIST` classes, read from the
 /// spell's `CLASSES`), from the first class level whose `CAST:`/`KNOWN:` cell of that spell level
-/// is not 0 (class level 1 for a class with no such table). A spell the corpus does not hold, or
-/// whose level no list of the class states, is a defect, never a guessed level.
+/// is not 0 (class level 1 for a class with no such table). Its line adds 0 to the count: the
+/// class's `KNOWN:` table already counts it (the Hunter's is the Bard's plus one at every spell level
+/// it casts from 1st, `acg_classes.lst` and `cr_classes.lst`), and a psionic class's power is listed
+/// without counting it (`psion.values.txt` `SPELLLISTKNOWN.1.0=4`). A spell the corpus does not hold,
+/// or whose level no list of the class states, is a defect, never a guessed level.
 fn known_spell_lines(ctx: &mut RecordCtx, closure: &Closure, class: &str, label: &str, known: &[String], spell_lists: &[String]) -> Vec<Line> {
     let lists: Vec<String> = std::iter::once(ctx.record.name.clone()).chain(spell_lists.iter().cloned()).map(|c| c.to_ascii_uppercase()).collect();
     let mut first_cast: BTreeMap<u8, u8> = BTreeMap::new();
@@ -742,7 +750,11 @@ fn known_spell_lines(ctx: &mut RecordCtx, closure: &Closure, class: &str, label:
             ctx.pi_term_hits.push("spell known".into());
             continue;
         }
-        let records: Vec<RecordRef> = ctx.index.records.iter().filter(|r| r.kind == "spell" && r.name.eq_ignore_ascii_case(spell)).cloned().collect();
+        let mut records: Vec<RecordRef> = ctx.index.records.iter().filter(|r| r.kind == "spell" && r.name.eq_ignore_ascii_case(spell)).cloned().collect();
+        // A psionic class knows a power the same way (`up_classes.lst` psion `KNOWNSPELLS:Detect Psionics`).
+        if records.is_empty() {
+            records = ctx.index.records.iter().filter(|r| r.kind == "power" && r.name.eq_ignore_ascii_case(spell)).cloned().collect();
+        }
         let level = records
             .iter()
             .flat_map(|r| spell_classes(ctx.tree, r))
@@ -767,7 +779,7 @@ fn known_spell_lines(ctx: &mut RecordCtx, closure: &Closure, class: &str, label:
             seq: None,
             suffix: Some(format!("known_spell_{}", slug(spell))),
             label: format!("{label}: {spell} (level {level} spell known)"),
-            value: SheetValue::Number(Expr::Const(1)),
+            value: SheetValue::Number(Expr::Const(0)),
             also: Vec::new(),
             target: Some(BonusTarget::SpellsKnown { class: class.to_string(), level }),
             bonus_type: None,
@@ -1461,16 +1473,18 @@ pub fn accumulated_facets(record: &RecordRef, closure: &Closure) -> (String, Vec
     let mut category = record.category.clone();
     let mut tags = tags_of(&record.type_facet);
     for row in &closure.rows {
+        let mut typed = false; // a second `TYPE` of one row adds, as the converted rule's tags do
         for (k, v) in &row.tokens {
             let v = v.trim();
             match k.as_str() {
                 "CATEGORY" => category = v.to_string(),
                 "TYPE" => {
+                    let added = std::mem::replace(&mut typed, true);
                     if v == ".CLEAR" {
                         tags.clear();
                     } else if let Some(rest) = v.strip_prefix(".CLEAR.") {
                         tags = tags_of(rest);
-                    } else if row.kind == ClosureRowKind::Mod {
+                    } else if row.kind == ClosureRowKind::Mod || added {
                         for t in tags_of(v) {
                             if !tags.contains(&t) {
                                 tags.push(t);
@@ -1494,6 +1508,18 @@ fn declared_pi(record: &RecordRef) -> (bool, bool) {
     (name, desc)
 }
 
+/// The neutral name of a record whose name is product identity: the corpus's own (its name, else
+/// its key), else the same name built from the record's own row (`codex_neutral_name`), which is
+/// what the corpus generators write.
+pub(super) fn neutral_label(record: &RecordRef) -> String {
+    let prefix = codex::rules_core::codex_neutral_name::NAME_PREFIX;
+    [&record.name, &record.key]
+        .into_iter()
+        .find(|s| s.starts_with(prefix))
+        .cloned()
+        .unwrap_or_else(|| codex::rules_core::codex_neutral_name::neutral_name(&record.kind, &record.book, &record.rel_path, record.line as u32))
+}
+
 /// The hit-dice gate of a template band (`HD:<lo>-<hi>:TEMPLATE:<name>`); `<lo>+` has no upper bound.
 fn hit_dice_band(band: &str) -> Applies {
     let at_least = |lo: &str| Applies::Compare { lhs: Expr::HitDice, op: Cmp::Gte, rhs: Expr::Const(lo.trim().parse().unwrap_or(0)) };
@@ -1505,6 +1531,22 @@ fn hit_dice_band(band: &str) -> Applies {
         at_least(lo),
         Applies::Compare { lhs: Expr::HitDice, op: Cmp::Lte, rhs: Expr::Const(hi.trim().parse().unwrap_or(99)) },
     ])
+}
+
+/// The closure's rows as cited, the record's own source row first: every reader joins a corpus
+/// record to its rules on `closure_rows[0]`. A record converted from a `.MOD` row reads the plain
+/// row it modifies first (`plain_targets_of_mod_records`), so its own row moves to the front of
+/// the citation; the order the tokens are read in does not change.
+fn cited_rows(closure: &Closure, record: &RecordRef) -> Vec<String> {
+    let own = format!("{}:{}", record.rel_path, record.line);
+    let mut rows: Vec<String> = closure.rows.iter().map(|r| r.cite.clone()).collect();
+    if rows.first() != Some(&own)
+        && let Some(i) = closure.rows.iter().position(|r| r.cite == own && r.kind == ClosureRowKind::Mod)
+    {
+        let own = rows.remove(i);
+        rows.insert(0, own);
+    }
+    rows
 }
 
 pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef, closure: &Closure) -> Converted {
@@ -1548,6 +1590,7 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         firearm_misfire: None,
         firearm_capacity: None,
         firearm_fumble_range: None,
+        natural_secondary: Vec::new(),
     };
     // The choice id is the record's own id when it carries a CHOOSE (pre-scan so %CHOICE
     // markers before the CHOOSE token still bind).
@@ -1576,8 +1619,8 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     for row in &closure.rows {
         let level_gate = row.level_gate;
         let mut typed = false;
-        let unglued = sf_unglued(ctx.tree.system, &row.tokens);
-        for (key, value) in sf_text_repaired(ctx.tree.system, &unglued).iter() {
+        let split = unglued(ctx.tree.system, &row.tokens);
+        for (key, value) in sf_text_repaired(ctx.tree.system, &split).iter() {
             let key = key.trim();
             let value = value.as_str();
             if row.kind == ClosureRowKind::LevelLine && !matches!(key, "ABILITY" | "BONUS" | "ADD" | "DOMAIN" | "TEMPLATE" | "SPELLS" | "UDAM" | "UMULT" | "DEFINE" | "AUTO" | "CSKILL") {
@@ -1693,10 +1736,15 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     // SD-36 F1c-5 (D8): a record that raises a variable pool offers the pick (`pool_pick.rs`).
     offer_pool_pick(&mut ctx, &mut acc, &mut out);
     // ---- assemble -------------------------------------------------------------------------
-    let label = {
+    // A name PCGen declares product identity (`NAMEISPI:YES` on any row of the object) or the
+    // corpus redacted (`pi_field`) never ships: the rule takes the corpus's neutral name.
+    let name_is_pi = record.pi_fields.iter().any(|f| f == "name") || ctx.pi_declared.iter().any(|f| f == "name");
+    let label = if name_is_pi {
+        neutral_label(record)
+    } else {
         let base = record.name.clone();
         match &acc.output_name {
-            Some(on) if !record.pi_fields.iter().any(|f| f == "name") => {
+            Some(on) => {
                 let expanded = expand_output_name(on, &base);
                 if pi_hit(ctx.tree.system, &expanded).is_some() {
                     ctx.pi_term_hits.push("output_name".into());
@@ -1738,7 +1786,7 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     let provenance = Provenance {
         book: record.book.clone(),
         kind: record.kind.clone(),
-        closure_rows: closure.rows.iter().map(|r| r.cite.clone()).collect(),
+        closure_rows: cited_rows(closure, record),
         oracle_pin: super::oracle_pin(),
         converter_version: CONVERTER_VERSION.into(),
         pi: PiStamp { declared: dedup(ctx.pi_declared.clone()), term_hits: dedup(ctx.pi_term_hits.clone()) },
@@ -1778,7 +1826,7 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     let mut lines: Vec<Line> = std::mem::take(&mut acc.lines).into_iter().filter(|l| l.applies != Applies::Never).collect();
     if lines.is_empty() {
         lines.push(Line { seq: None, suffix: None, label: label.clone(), value: SheetValue::Text, also: Vec::new(), target: None, bonus_type: None, applies: Applies::Always, prose: Vec::new() });
-    } else if lines[0].applies != Applies::Always && principal_carries_more_than_its_line(&lines, &acc, &out, &record.id) {
+    } else if lines[0].applies != Applies::Always && (pool == "special_ability" || principal_carries_more_than_its_line(&lines, &acc, &out, &record.id)) {
         // SD-36 Epic F1c-2 (defect D2): a line's own condition gates only that line. The
         // principal rule (index 0, `id == record.id`) is the RECORD: the held-set fixpoint admits
         // it by its `applies`, every outgoing `Granter::Rule(record.id)` edge hangs off it, its
@@ -1789,11 +1837,18 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         // fighter closure at levels 1-19. The record gets its own principal line carrying only
         // the record's gates, and the gated line becomes a sibling carrying its own condition.
         // A record that IS its one line (no sibling, grant, offer or outgoing edge) keeps the
-        // line as its principal (CONV-02): there is nothing else for the condition to shut.
+        // line as its principal (CONV-02): there is nothing else for the condition to shut --
+        // except a special ability, which the character holds by name whatever its bonus's gate
+        // (`Domains.MOD`'s cleric-only `BONUS:ABILITYPOOL` hid the inquisitor's Domains).
         // The principal keeps the label it carried before the split (CONV-02: the record's own
         // label for a single-line record, else the first line's), so every join over principal
         // labels resolves exactly as before.
         let principal_label = if lines.len() > 1 { lines[0].label.clone() } else { label.clone() };
+        if !principal_carries_more_than_its_line(&lines, &acc, &out, &record.id) && !lines[0].suffix.as_deref().is_some_and(|s| s.starts_with("spell")) {
+            // A special ability split only for its gate: its one line keeps the words it printed
+            // under before the split (`Gunslinger Initiative`).
+            lines[0].label = label.clone();
+        }
         lines.insert(0, Line { seq: None, suffix: None, label: principal_label, value: SheetValue::Text, also: Vec::new(), target: None, bonus_type: None, applies: Applies::Always, prose: Vec::new() });
     } else if lines[0].suffix.as_deref().is_some_and(|s| s.starts_with("spell")) {
         // A record's principal is the record (an item, a class feature, a racial trait): a spell
@@ -1904,7 +1959,9 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
             // "Wolf" only because it happened to be the first BONUS row the closure walk
             // reached, while its 6 sibling ability-score lines (never first) always kept their
             // own labels correctly.
-            label: strip_editorial_not_implemented_markers(&if i == 0 && (!is_multi_line || matches!(record.kind.as_str(), "equipment" | "class")) { label.clone() } else { line.label }),
+            // A special ability's principal is the ability as PCGen lists it (`Rage`, `Skilled`),
+            // not its first bonus (`Rage (Will save)`): the bonus lines keep their own words.
+            label: strip_editorial_not_implemented_markers(&if i == 0 && (!is_multi_line || matches!(record.kind.as_str(), "equipment" | "class") || pool == "special_ability") { label.clone() } else { line.label }),
             value: line.value,
             also,
             prose: line_prose,
@@ -1913,7 +1970,11 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
             bonus_type: line.bonus_type,
             print: acc.print,
             pool: pool.clone(),
-            tags: acc.tags.clone(),
+            tags: if line.suffix.as_ref().is_some_and(|suffix| acc.natural_secondary.contains(suffix)) {
+                acc.tags.iter().cloned().chain(["NaturalSecondary".to_owned()]).collect()
+            } else {
+                acc.tags.clone()
+            },
             subject: acc.subject,
             repeatable: acc.repeatable,
             granted_by: if i == 0 { acc.granted_by.clone() } else { Vec::new() },
@@ -2217,6 +2278,15 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 None => ctx.defect("unresolved-references", format!("{}: MONSTERCLASS|{v}", ctx.record.id)),
             }
         }
+        // How many legs a Pathfinder creature stands on (`LEGS:4`), declared on its record for the
+        // carrying capacity of four legs or more. A later row restates it; a value that is not a
+        // whole number declares nothing.
+        "LEGS" if ctx.tree.system == GameSystem::Pathfinder1e => {
+            acc.grants.retain(|e| !matches!(e, Effect::FactDeclare { name, .. } if name == LEGS_FACT));
+            if let Ok(legs) = v.trim().parse::<u16>() {
+                acc.grants.push(Effect::FactDeclare { name: LEGS_FACT.to_string(), value: legs.to_string() });
+            }
+        }
         // SD-37 E4.5: a Starfinder item's `COST:` is its price in credits, a term of the
         // credits-spent sheet total (`decisions.md §5`), so it prints as the item's
         // `StatBlock "Price"` row -- the stat-block shape the engine already reads for an
@@ -2239,6 +2309,11 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             for weapon in v.split('|').map(str::trim).filter(|w| !w.is_empty()) {
                 acc.grants.push(Effect::FactDeclare { name: DEITY_FAVORED_WEAPON_FACT.to_string(), value: tag_word(weapon) });
             }
+        }
+        // A deity's alignment (`ALIGN:NG`), for the gates that read it (`Holdable::DeityAlignment`: a
+        // cleric's aura, channel energy). Declared on the deity's record, as its favored weapon is.
+        "ALIGN" if ctx.tree.system == GameSystem::Pathfinder1e && ctx.record.kind == "deity" && !v.trim().is_empty() => {
+            acc.grants.push(Effect::FactDeclare { name: DEITY_ALIGNMENT_FACT.to_string(), value: v.trim().to_string() });
         }
         // A race's familiarity, `TYPE.Elven=Martial`: those weapons are Martial for its holder, so
         // proficiency still turns on the Martial tier. Membership resolves here, as every `TYPE`
@@ -2682,6 +2757,10 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                     continue;
                 }
                 let count: u32 = parts[2].trim_start_matches('*').parse().unwrap_or(1);
+                // Each entry from here pushes exactly one line, numbered `natural<lines.len()>`.
+                if parts[1].split('.').any(|tag| tag.trim().eq_ignore_ascii_case("NaturalSecondary")) {
+                    acc.natural_secondary.push(format!("natural{}", acc.lines.len()));
+                }
                 let (dice, modifier) = match dice_literal(parts[3]) {
                     Some(d) => d,
                     None if parts[3].trim().parse::<i32>().is_ok_and(|n| n > 0) => {
@@ -3612,7 +3691,34 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 }
                 "ABILITYSELECTION" | "ABILITY" => {
                     let pool = slug(args.first().map(|s| s.as_str()).unwrap_or(""));
-                    let tags: Vec<String> = args.iter().skip(1).filter_map(|a| a.strip_prefix("TYPE=").or_else(|| a.strip_prefix("TYPE.")).map(|t| t.to_string())).collect();
+                    // `PC,TYPE=x` / `PC[TYPE=x]`: the `PC` term is held-only, the rest of the alternative its tags.
+                    let criteria = super::pool_option::parse_criteria(args.get(1..).unwrap_or(&[]));
+                    let held_only = criteria.held_only();
+                    let unwrap_pc = |a: &str| a.strip_prefix("PC[").and_then(|r| r.strip_suffix(']')).map(str::to_string).unwrap_or_else(|| a.to_string());
+                    let parts: Vec<String> = args
+                        .iter()
+                        .skip(1)
+                        .flat_map(|a| if held_only { unwrap_pc(a.trim()).split(',').map(|p| p.trim().to_string()).filter(|p| !p.eq_ignore_ascii_case("PC")).collect() } else { vec![a.clone()] })
+                        .collect();
+                    let mut tags: Vec<String> = parts.iter().filter_map(|a| a.strip_prefix("TYPE=").or_else(|| a.strip_prefix("TYPE.")).map(|t| t.to_string())).collect();
+                    if held_only {
+                        // shortcut: an offer's tags are an OR, so `TYPE=A.B` (all of A and B) offers every held A; exact when the offer can AND tags.
+                        tags = tags.iter().map(|t| t.split('.').next().unwrap_or(t).to_string()).collect();
+                        tags.dedup();
+                    }
+                    let offered = Applies::Holds { what: Holdable::Offered, count: 1 };
+                    let pick_time = if held_only {
+                        Some(offered)
+                    } else if criteria.not_held_only() {
+                        Some(Applies::Not(Box::new(offered)))
+                    } else {
+                        None
+                    };
+                    let requires = match (pick_time, requires) {
+                        (None, r) => r,
+                        (Some(p), Applies::Always) => p,
+                        (Some(p), r) => Applies::All(vec![r, p]),
+                    };
                     OptionSet::Rules { pool, tags, requires }
                 }
                 "SKILL" | "SKILLBONUS" => OptionSet::Skills(args.iter().filter(|a| !a.starts_with("TYPE") && !a.contains('%')).map(|a| ctx.skill_id(a)).collect()),
@@ -3685,13 +3791,51 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
             let (fields, gates) = split_gates(v);
             let _when = gates_of(ctx, &gates, level_gate)?;
             let role = fields.first().cloned().unwrap_or_default();
-            let races: Vec<RuleId> = fields.iter().skip(1).flat_map(|f| f.split(',')).filter(|s| !s.starts_with("FOLLOWERADJUSTMENT")).map(|n| ctx.resolve_kind("race", n.trim()).or_else(|| ctx.resolve_kind("monster", n.trim())).unwrap_or_else(|| slug(n.trim()))).collect();
+            // Each entry names a race record (a companion race is a `companion` record) or a race type
+            // (`RACETYPE=Companion`, `RACESUBTYPE=PlantCompanion`): the offer names full rule ids, never a bare name.
+            // `ANY` adds no id: an empty race list offers every race.
+            let mut races: Vec<RuleId> = Vec::new();
+            for n in fields.iter().skip(1).flat_map(|f| f.split(',')).map(str::trim).filter(|s| !s.is_empty() && *s != "ANY" && !s.starts_with("FOLLOWERADJUSTMENT")) {
+                let found: Vec<RuleId> = match n.strip_prefix("RACETYPE=").map(|t| ("RACETYPE", t)).or_else(|| n.strip_prefix("RACESUBTYPE=").map(|t| ("RACESUBTYPE", t))) {
+                    Some((token, t)) => races_of_type(ctx.tree, ctx.index, token, t),
+                    // A record whose corpus key is a variant (`Demon (Quasit)` held as `Demon, Quasit (Dex)`) is found by its id slug.
+                    None => ["race", "monster", "companion"].iter().find_map(|k| ctx.resolve_kind(k, n)).or_else(|| race_records(ctx.index).into_iter().find(|id| id.rsplit(':').next() == Some(slug(n).as_str())).cloned()).into_iter().collect(),
+                };
+                if found.is_empty() {
+                    ctx.defect("companion-list-unresolved", format!("{}: {n}", ctx.record.id));
+                }
+                for id in found {
+                    if !races.contains(&id) {
+                        races.push(id);
+                    }
+                }
+            }
             acc.offers.get_or_insert(Choice { id: ctx.record.id.clone(), count: Expr::Const(1), from: OptionSet::Races(races) });
             let _ = role;
         }
         other => return Err(format!("unmapped:{other}")),
     }
     Ok(())
+}
+
+/// The race, monster and companion records whose own rows state `<token>:<type>` (`RACETYPE:Companion`;
+/// `RACESUBTYPE:` lists several, `|`-separated), sorted by id.
+fn races_of_type(tree: &PinnedTree, index: &CorpusIndex, token: &str, ty: &str) -> Vec<RuleId> {
+    use super::closure::tokenize_row;
+    race_records(index)
+        .into_iter()
+        .filter(|id| {
+            index.own_rows.get(*id).is_some_and(|rows| {
+                rows.iter().any(|r| tokenize_row(tree.row_text(*r)).1.iter().any(|(k, v)| k.trim() == token && v.split('|').any(|t| t.trim().eq_ignore_ascii_case(ty))))
+            })
+        })
+        .cloned()
+        .collect()
+}
+
+/// Every race, monster and companion record id, sorted.
+fn race_records(index: &CorpusIndex) -> BTreeSet<&RuleId> {
+    index.by_kind_name.iter().filter(|((k, _), _)| matches!(k.as_str(), "race" | "monster" | "companion")).map(|(_, id)| id).collect()
 }
 
 #[cfg(test)]
@@ -3716,10 +3860,12 @@ mod ability_type_selector_tests {
             level_lines: BTreeMap::new(),
             fact_index: BTreeMap::new(),
             pfs_base_keys: BTreeSet::new(),
+            pfs_mod_index: BTreeMap::new(),
             ability_category_parent: BTreeMap::new(),
             ability_category_type: BTreeMap::new(),
             ability_category_pool: BTreeMap::new(),
             armor_class_split: BTreeMap::new(),
+            foreign: Default::default(),
         }
     }
 
@@ -3851,6 +3997,21 @@ mod ability_type_selector_tests {
         assert_eq!(accumulated_facets(&r, &closure), ("Special Ability".to_string(), vec!["RacialTraits".to_string(), "SpecialQuality".to_string(), "Skinwalker Change Shape Default".to_string()]));
         let cleared = Closure { rows: vec![row(ClosureRowKind::Mod, vec![("TYPE", ".CLEAR.Only")])], ..Closure::default() };
         assert_eq!(accumulated_facets(&r, &cleared).1, vec!["Only".to_string()]);
+    }
+
+    /// One row stating `TYPE` twice (a corpus record whose shipped tokens carry its society-overlay
+    /// `.MOD`'s `TYPE:PFSLegal` after its own `TYPE`, blood_of_the_beast `Naga Bloodline ~ Vanishing`)
+    /// adds the second to the first, as the converted rule's tags do -- it does not replace it, or a
+    /// `TYPE=<power level>` grant finds no record.
+    #[test]
+    fn a_second_type_in_one_row_adds_to_the_first() {
+        let r = record("book:class_feature:x", "X", "", "Base");
+        let row = |kind, tokens: Vec<(&str, &str)>| ClosureRow { cite: String::new(), row: None, tokens: tokens.into_iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), kind, level_gate: None };
+        let closure = Closure {
+            rows: vec![row(ClosureRowKind::Base, vec![("CATEGORY", "Special Ability"), ("TYPE", "Naga Bloodline ~ Power LVL 01.SpellLike"), ("TYPE", "PFSLegal")])],
+            ..Closure::default()
+        };
+        assert_eq!(accumulated_facets(&r, &closure).1, vec!["Naga Bloodline ~ Power LVL 01".to_string(), "SpellLike".to_string(), "PFSLegal".to_string()]);
     }
 
     /// A selector no record of the category carries (or a real tag under the wrong category)
@@ -4147,6 +4308,66 @@ mod token_lowering_tests {
         assert!(!c.rules[0].grants.iter().any(|e| matches!(e, Effect::FactDeclare { name, .. } if name == GRANTED_RULE_OPTION_FACT)), "{:?}", c.rules[0].grants);
     }
 
+    /// `CHOOSE:ABILITY|Ability Focus|PC,TYPE=Ability Focus` (`ce_feats.lst:9`): the `PC` term offers only an
+    /// ability the character already holds, and the `TYPE=` beside it is the offer's tag; a row with no `PC`
+    /// term offers any member.
+    #[test]
+    fn a_pc_term_of_an_ability_choice_offers_only_held_abilities() {
+        let index = index_of(vec![of_kind(record("book:feat:focus", "Focus", "FEAT", "General"), "feat")]);
+        let from_of = |choose: &str| {
+            let c = convert(&empty_tree(), &index, "book:feat:focus", vec![row(&[("CHOOSE", choose)], ClosureRowKind::Base, None)]);
+            c.rules[0].offers.as_ref().expect("the feat offers a choice").from.clone()
+        };
+        let held = Applies::Holds { what: Holdable::Offered, count: 1 };
+        assert_eq!(from_of("ABILITY|Ability Focus|PC,TYPE=Ability Focus"), OptionSet::Rules { pool: "ability_focus".into(), tags: vec!["Ability Focus".into()], requires: held.clone() });
+        // `PC[!TYPE=MasterfulDisplay,TYPE=Performance]` (`uc_feats.lst:210`): the wrapper is held-only, its type the tag.
+        assert_eq!(from_of("ABILITY|FEAT|PC[!TYPE=MasterfulDisplay,TYPE=Performance]"), OptionSet::Rules { pool: "feat".into(), tags: vec!["Performance".into()], requires: held.clone() });
+        // `PC[TYPE=NaturalAttack.Primary]|PC[TYPE=NaturalAttack.Secondary]` (`apg_abilities_companion.lst:92`): the first type.
+        assert_eq!(
+            from_of("ABILITY|Internal|PC[TYPE=NaturalAttack.Primary]|PC[TYPE=NaturalAttack.Secondary]"),
+            OptionSet::Rules { pool: "internal".into(), tags: vec!["NaturalAttack".into()], requires: held.clone() }
+        );
+        assert_eq!(from_of("ABILITY|Ability Focus|TYPE=Ability Focus"), OptionSet::Rules { pool: "ability_focus".into(), tags: vec!["Ability Focus".into()], requires: Applies::Always });
+    }
+
+    /// A `!PC` term (`CHOOSE:ABILITYSELECTION|Sorcerer Bloodline|!PC,QUALIFIED[TYPE=SorcererBloodlineChoice]`,
+    /// `cr_abilities_class.lst:2329`) offers only abilities the character does not already hold.
+    #[test]
+    fn a_not_pc_term_of_an_ability_choice_offers_only_abilities_not_held() {
+        let index = index_of(vec![of_kind(record("book:class_feature:bloodline", "Bloodline", "Sorcerer Bloodline", ""), "class_feature")]);
+        let from_of = |choose: &str| {
+            let c = convert(&empty_tree(), &index, "book:class_feature:bloodline", vec![row(&[("CHOOSE", choose)], ClosureRowKind::Base, None)]);
+            c.rules[0].offers.as_ref().expect("the record offers a choice").from.clone()
+        };
+        let not_held = Applies::Not(Box::new(Applies::Holds { what: Holdable::Offered, count: 1 }));
+        assert_eq!(from_of("ABILITYSELECTION|Sorcerer Bloodline|!PC,QUALIFIED[TYPE=SorcererBloodlineChoice]"), OptionSet::Rules { pool: "sorcerer_bloodline".into(), tags: vec![], requires: not_held.clone() });
+        // `kog_feats.lst:18`: `!PC` alone.
+        assert_eq!(from_of("ABILITYSELECTION|Kobold Scale Color|!PC"), OptionSet::Rules { pool: "kobold_scale_color".into(), tags: vec![], requires: not_held });
+    }
+
+    /// A natural attack PCGen types `NaturalSecondary` (Dragon Attacks (Colossal)'s Wing,
+    /// `ce_templates.lst:1009`) carries that tag on its rule; a primary one (the Bite) does not.
+    #[test]
+    fn a_secondary_natural_attack_carries_the_natural_secondary_tag() {
+        let index = index_of(vec![of_kind(record("book:template:attacks", "Attacks", "", ""), "template")]);
+        let c = convert(
+            &empty_tree(),
+            &index,
+            "book:template:attacks",
+            vec![row(
+                &[
+                    ("NATURALATTACKS", "Bite,Weapon.Natural.NaturalPrimary.Weapon Group Natural.Melee,*1,4d8"),
+                    ("NATURALATTACKS", "Wing,Weapon.Natural.NaturalSecondary.Weapon Group Natural.Melee,*2,2d8"),
+                ],
+                ClosureRowKind::Base,
+                None,
+            )],
+        );
+        let secondary = |label: &str| c.rules.iter().find(|r| r.label == label).map(|r| r.tags.iter().any(|t| t == "NaturalSecondary"));
+        assert_eq!(secondary("Bite"), Some(false), "{:?}", c.rules);
+        assert_eq!(secondary("2 Wing"), Some(true), "{:?}", c.rules);
+    }
+
     fn tree_with(files: Vec<(&str, Vec<&str>)>) -> PinnedTree {
         let mut tree = empty_tree();
         tree.files = files
@@ -4273,6 +4494,27 @@ mod token_lowering_tests {
         assert!(c.rules[0].grants.contains(&Effect::FactDeclare { name: SPELL_STAT_FACT.into(), value: "Wis".into() }), "{:?}", c.rules[0].grants);
         let c = convert(&empty_tree(), &index, "book:class:cleric", vec![row(&[("SPELLSTAT", "OTHER")], ClosureRowKind::Base, None)]);
         assert!(!c.rules[0].grants.iter().any(|e| matches!(e, Effect::FactDeclare { name, .. } if name == SPELL_STAT_FACT)), "{:?}", c.rules[0].grants);
+    }
+
+    /// `LEGS:4` on a creature (`b1_races.lst:136`, Dragon (Gold)) is how many legs it stands on,
+    /// which a four-legged creature's carrying capacity reads: declared on the record, not dropped
+    /// as metadata. A later row restates it. `LEGS:` with no whole number declares nothing.
+    #[test]
+    fn a_creature_declares_its_legs() {
+        let index = index_of(vec![of_kind(record("book:monster:dragon_gold", "Dragon (Gold)", "", ""), "monster")]);
+        let legs = |rows: Vec<ClosureRow>| -> Vec<String> {
+            convert(&empty_tree(), &index, "book:monster:dragon_gold", rows).rules[0]
+                .grants
+                .iter()
+                .filter_map(|e| match e {
+                    Effect::FactDeclare { name, value } if name == LEGS_FACT => Some(value.clone()),
+                    _ => None,
+                })
+                .collect()
+        };
+        assert_eq!(legs(vec![row(&[("LEGS", "4")], ClosureRowKind::Base, None)]), ["4"]);
+        assert_eq!(legs(vec![row(&[("LEGS", "2")], ClosureRowKind::Base, None), row(&[("LEGS", "4")], ClosureRowKind::Mod, None)]), ["4"]);
+        assert!(legs(vec![row(&[("LEGS", "many")], ClosureRowKind::Base, None)]).is_empty());
     }
 
     /// A Pathfinder class's level lines (`1 CAST:3,1 KNOWN:4,2`) lower to the same `SpellCell` /
@@ -4461,11 +4703,13 @@ mod token_lowering_tests {
 
     /// `KNOWNSPELLS:Summon Nature's Ally I|Summon Nature's Ally II` on the Hunter's class line
     /// (`acg_classes.lst:114`, "all the Summon Nature's Ally spells are automatically known in
-    /// addition"): each named spell is one more spell known of its level on the class's lists (its
-    /// own and its `SPELLLIST` classes, read from the spell's `CLASSES`), from the class level its
-    /// spell level is first cast at. `KNOWNSPELLS:LEVEL=n` (the whole list) stays metadata.
+    /// addition"): each named spell is a known spell of its level on the class's lists (its own and
+    /// its `SPELLLIST` classes, read from the spell's `CLASSES`), from the class level its spell
+    /// level is first cast at. It adds 0 to the count: the class's `KNOWN:` table already counts it
+    /// (the Hunter's is the Bard's plus one at every spell level from 1st). `KNOWNSPELLS:LEVEL=n`
+    /// (the whole list) stays metadata.
     #[test]
-    fn a_class_that_knows_named_spells_knows_one_more_of_each_level() {
+    fn a_class_that_knows_named_spells_holds_each_without_adding_to_its_count() {
         let mut sna1 = of_kind(record("book:spell:sna1", "Summon Nature's Ally I", "", ""), "spell");
         sna1.shipped_tokens = Some(vec![("CLASSES".into(), "Druid,Ranger=1".into())]);
         let mut sna2 = of_kind(record("book:spell:sna2", "Summon Nature's Ally II", "", ""), "spell");
@@ -4484,14 +4728,28 @@ mod token_lowering_tests {
         assert_eq!(
             known,
             [
-                (&BonusTarget::SpellsKnown { class: "hunter".into(), level: 1 }, &SheetValue::Number(Expr::Const(1)), &gate(1)),
-                (&BonusTarget::SpellsKnown { class: "hunter".into(), level: 2 }, &SheetValue::Number(Expr::Const(1)), &gate(4)),
+                (&BonusTarget::SpellsKnown { class: "hunter".into(), level: 1 }, &SheetValue::Number(Expr::Const(0)), &gate(1)),
+                (&BonusTarget::SpellsKnown { class: "hunter".into(), level: 2 }, &SheetValue::Number(Expr::Const(0)), &gate(4)),
             ],
             "{:?}",
             c.rules.iter().map(|r| &r.id).collect::<Vec<_>>()
         );
         let whole = convert(&empty_tree(), &index, "book:class:hunter", vec![row(&[("CLASS", "Hunter"), ("KNOWNSPELLS", "LEVEL=0|LEVEL=1")], ClosureRowKind::Base, None)]);
         assert!(!whole.rules.iter().any(|r| r.id.contains("#known_spell_")), "a whole-list KNOWNSPELLS adds no line");
+    }
+
+    /// A special ability's own line carries its name (`Skilled`, `Rage`), as PCGen lists it; each
+    /// further bonus keeps its words (`Skilled (Stealth)`). A record of another pool (a creature)
+    /// keeps its first bonus's words on its first line.
+    #[test]
+    fn a_special_abilitys_own_line_carries_its_name_and_its_other_lines_their_words() {
+        let bonuses = || vec![row(&[("BONUS", "SKILL|Bluff|2|TYPE=Racial"), ("BONUS", "SKILL|Stealth|2|TYPE=Racial")], ClosureRowKind::Base, None)];
+        let index = index_of(vec![record("book:race_trait:skilled", "Skilled", "Special Ability", ""), record("book:monster:wolf", "Wolf", "", "")]);
+        let labels = |c: &Converted| c.rules.iter().map(|r| r.label.clone()).collect::<Vec<_>>();
+        let skilled = convert(&empty_tree(), &index, "book:race_trait:skilled", bonuses());
+        assert_eq!(labels(&skilled), ["Skilled", "Skilled (Stealth)"]);
+        let wolf = convert(&empty_tree(), &index, "book:monster:wolf", bonuses());
+        assert_eq!(labels(&wolf), ["Wolf (Bluff)", "Wolf (Stealth)"]);
     }
 }
 
@@ -4510,6 +4768,44 @@ mod token_lowering_package_tests {
 
     fn targeted<'a>(rules: &'a [SheetRule], target: &BonusTarget) -> Vec<&'a SheetRule> {
         rules.iter().filter(|r| r.target.as_ref() == Some(target)).collect()
+    }
+
+    #[test]
+    fn a_class_knows_its_automatic_power_without_counting_it() {
+        let psion = rules("ultimate_psionics/class/psion.json");
+        let line = psion.iter().find(|r| r.id.ends_with("#known_spell_detect_psionics")).expect("the psion knows Detect Psionics");
+        assert_eq!(line.target, Some(BonusTarget::SpellsKnown { class: "psion".into(), level: 0 }));
+        assert_eq!(line.value, SheetValue::Number(Expr::Const(0)), "it adds nothing to the known count");
+    }
+
+    /// `um_abilities_class.lst:8`: `Domains.MOD` adds `BONUS:ABILITYPOOL|Domain Alternative ~ Inquisition|...|PRECLASS:1,Cleric=1`.
+    /// That gate is the pool line's; the inquisitor holds Domains without a cleric level.
+    #[test]
+    fn a_special_ability_is_held_without_its_one_bonus_lines_gate() {
+        let domains = rules("core_rulebook/class_feature/domains.json");
+        assert_eq!(domains[0].applies, codex::rules_core::sheet_rule::Applies::Always, "the principal is the ability: {:?}", domains[0].applies);
+        let pool = targeted(&domains, &BonusTarget::Pool("domain_alternative_inquisition".into()));
+        assert_eq!(pool.len(), 1, "{domains:?}");
+        assert!(pool[0].id.starts_with("core_rulebook:class_feature:domains#"), "the gated pool line is a sibling: {}", pool[0].id);
+        assert!(format!("{:?}", pool[0].applies).contains("ClassLevel(\"cleric\")"), "the pool line keeps its gate: {:?}", pool[0].applies);
+    }
+
+    #[test]
+    fn a_bonus_with_a_glued_special_property_keeps_its_bonus_type() {
+        let rosewood = rules("adventurers_armory/equipment/rosewood.json");
+        let types: Vec<&str> = rosewood.iter().filter_map(|r| r.bonus_type.as_ref()).map(|t| t.name.as_str()).collect();
+        assert_eq!(types, ["Armor"], "Rosewood's +2 is an armour bonus");
+    }
+
+    #[test]
+    fn an_organized_play_mod_row_does_not_reach_the_class_feature_it_modifies() {
+        let brew = rules("advanced_players_guide/class_feature/alchemist_brew_potion.json");
+        assert!(!brew.iter().flat_map(|r| &r.grants).any(|e| matches!(e, Effect::Revokes(_))), "Brew Potion keeps the feat");
+        let bombs = rules("advanced_players_guide/feat/extra_bombs.json");
+        assert!(
+            !bombs.iter().flat_map(|r| &r.granted_by).any(|g| matches!(&g.by, Granter::Rule(id) if id.contains("brew_potion"))),
+            "Extra Bombs is no alchemist grant"
+        );
     }
 
     #[test]
@@ -4584,5 +4880,100 @@ mod hit_dice_band_tests {
     fn a_closed_hit_dice_band_keeps_both_bounds() {
         let want = Applies::all(vec![at_least(1), Applies::Compare { lhs: Expr::HitDice, op: Cmp::Lte, rhs: Expr::Const(3) }]);
         assert_eq!(hit_dice_band("1-3"), want);
+    }
+}
+
+#[cfg(test)]
+mod cited_rows_tests {
+    use super::super::closure::ClosureRow;
+    use super::*;
+
+    fn row(cite: &str, kind: ClosureRowKind) -> ClosureRow {
+        ClosureRow { cite: cite.into(), row: None, tokens: Vec::new(), kind, level_gate: None }
+    }
+
+    /// A record converted from a `.MOD` row reads its plain row first, but is cited by its own row
+    /// first: readers join a corpus record to its rules on `closure_rows[0]`.
+    #[test]
+    fn a_record_is_cited_by_its_own_row_first() {
+        let mut record = ability_type_selector_tests::record("b:ability:racial_traits_goblin", "Racial Traits ~ Goblin", "", "");
+        record.rel_path = "goblin_abilities_globalvar.lst".into();
+        record.line = 10;
+        let closure = Closure {
+            rows: vec![row("goblin_abilities_race.lst:10", ClosureRowKind::Base), row("goblin_abilities_globalvar.lst:10", ClosureRowKind::Mod), row("goblin_abilities_globalvar.lst:11", ClosureRowKind::Mod)],
+            ..Closure::default()
+        };
+        assert_eq!(cited_rows(&closure, &record), ["goblin_abilities_globalvar.lst:10", "goblin_abilities_race.lst:10", "goblin_abilities_globalvar.lst:11"]);
+        // A record cited by its own row already keeps its order, its own row repeated as a `.MOD` row too.
+        let own_first = Closure { rows: vec![row("goblin_abilities_globalvar.lst:10", ClosureRowKind::Base), row("goblin_abilities_globalvar.lst:10", ClosureRowKind::Mod)], ..Closure::default() };
+        assert_eq!(cited_rows(&own_first, &record), ["goblin_abilities_globalvar.lst:10", "goblin_abilities_globalvar.lst:10"]);
+    }
+}
+
+/// A record whose own row declares its name Product Identity (`NAMEISPI:YES`) ships under its
+/// neutral name: the label is the corpus's neutral key where the record has one, else the same
+/// name built from the row's coordinates; never the PCGen name, and never its `OUTPUTNAME`.
+/// Its own row's `NAMEISPI` and the corpus's `pi_field` both count.
+#[cfg(test)]
+mod declared_pi_name_label_tests {
+    use super::ability_type_selector_tests::{empty_tree, index_of, record};
+    use super::super::closure::ClosureRow;
+    use super::*;
+
+    fn convert_own_row(r: RecordRef, tokens: &[(&str, &str)], kind: ClosureRowKind) -> SheetRule {
+        let index = index_of(vec![r.clone()]);
+        let closure = Closure {
+            rows: vec![ClosureRow {
+                cite: format!("{}:{}", r.rel_path, r.line),
+                row: None,
+                tokens: tokens.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(),
+                kind,
+                level_gate: None,
+            }],
+            ..Closure::default()
+        };
+        convert_record(&empty_tree(), &index, &r, &closure).rules.into_iter().next().expect("principal rule")
+    }
+
+    fn spell(name: &str, key: &str) -> RecordRef {
+        let mut r = record("haunted_heroes_handbook:spell:x", name, "", "");
+        r.book = "haunted_heroes_handbook".into();
+        r.kind = "spell".into();
+        r.key = key.into();
+        r.rel_path = "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_spells.lst".into();
+        r.line = 11;
+        r
+    }
+
+    const NEUTRAL: &str = "Codex-Named Unit (spell_haunted_heroes_handbook_hhh_spells_lst_11)";
+
+    #[test]
+    fn a_name_declared_product_identity_on_the_own_row_labels_the_rule_by_its_neutral_name() {
+        // No corpus record: the inventory's name is the PCGen name.
+        let rule = convert_own_row(spell("Source Name", "Source Name"), &[("NAMEISPI", "YES")], ClosureRowKind::Base);
+        assert_eq!(rule.label, NEUTRAL);
+        // A corpus record that ships the neutral key but no `data.name`.
+        let rule = convert_own_row(spell("Source Name", NEUTRAL), &[("NAMEISPI", "YES")], ClosureRowKind::Base);
+        assert_eq!(rule.label, NEUTRAL);
+        // The corpus says the name is product identity even when the shipped tokens do not.
+        let mut r = spell("Source Name", "Source Name");
+        r.pi_fields = vec!["name".into()];
+        assert_eq!(convert_own_row(r, &[], ClosureRowKind::Base).label, NEUTRAL);
+        // `OUTPUTNAME` does not bring a printed name back.
+        let rule = convert_own_row(spell("Source Name", "Source Name"), &[("NAMEISPI", "YES"), ("OUTPUTNAME", "Other Name")], ClosureRowKind::Base);
+        assert_eq!(rule.label, NEUTRAL);
+    }
+
+    #[test]
+    fn a_name_not_declared_product_identity_keeps_its_name() {
+        assert_eq!(convert_own_row(spell("Source Name", "Source Name"), &[("NAMEISPI", "NO")], ClosureRowKind::Base).label, "Source Name");
+        assert_eq!(convert_own_row(spell("Source Name", "Source Name"), &[], ClosureRowKind::Base).label, "Source Name");
+    }
+
+    /// A `.MOD` row that declares the name (`Legendsbane.MOD ... NAMEISPI:YES`, `ma_equip.lst:151`)
+    /// makes it product identity as PCGen reads the object.
+    #[test]
+    fn a_mod_row_declaring_the_name_product_identity_renames_the_record() {
+        assert_eq!(convert_own_row(spell("Source Name", "Source Name"), &[("NAMEISPI", "YES")], ClosureRowKind::Mod).label, NEUTRAL);
     }
 }

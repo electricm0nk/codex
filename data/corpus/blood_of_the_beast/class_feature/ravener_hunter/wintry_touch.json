@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Waves Mystery ~ Wintry Touch",
+    "name": "Wintry Touch",
+    "class": "Inquisitor",
+    "description": "As a standard action, you can perform a melee touch attack that deals 1d6+%1 points of cold damage. You can use the wintry touch ability %2 times per day.|RavenerHunterWintryTouchDamageBonus|RavenerHunterWintryTouchTimes Any weapon that you wield is treated as a frost weapon.|PRECLASS:1,Inquisitor=11",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Waves Mystery ~ Wintry Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWavesRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterWintryTouchDamageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterWintryTouchTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can perform a melee touch attack that deals 1d6+%1 points of cold damage. You can use the wintry touch ability %2 times per day.|RavenerHunterWintryTouchDamageBonus|RavenerHunterWintryTouchTimes"
+      },
+      {
+        "key": "DESC",
+        "value": " Any weapon that you wield is treated as a frost weapon.|PRECLASS:1,Inquisitor=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterWintryTouchDamageBonus|InquisitorLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterWintryTouchTimes|3+CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 592,
+    "record_key": "Ravener Hunter ~ Waves Mystery ~ Wintry Touch"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

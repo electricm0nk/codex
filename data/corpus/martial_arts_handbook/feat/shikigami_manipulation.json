@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Shikigami Manipulation",
+    "category": "Combat",
+    "name": "Shikigami Manipulation",
+    "description": "You channel a magic item's power to enhance its improvised attacks, even though it was never meant to be used as a weapon. While using Shikigami Style, you can treat any magical item you're using as an improvised weapon as if it granted an enhancement bonus on attack and damage rolls equal to the item's caster level divided by 4 (minimum +1), to a maximum bonus of +5.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:2,CATEGORY=FEAT,Shikigami Mimicry,Shikigami Style],[PREABILITY:1,CATEGORY=FEAT,Catch Off-Guard,Throw Anything]",
+      "PRESKILL:1,Use Magic Device=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 36,
+    "record_key": "Shikigami Manipulation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

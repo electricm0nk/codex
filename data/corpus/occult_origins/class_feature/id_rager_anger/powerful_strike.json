@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Anger ~ Powerful Strike",
+    "name": "Powerful Strike",
+    "class": "Id Rager / Anger",
+    "description": "An id rager with this focus deals more damage with his unarmed strikes when he rages. He deals damage as a creature one size category larger than its current size. The id rager also gains Power Attack as a bonus feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Anger ~ Powerful Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2d"
+      },
+      {
+        "key": "DESC",
+        "value": "An id rager with this focus deals more damage with his unarmed strikes when he rages. He deals damage as a creature one size category larger than its current size. The id rager also gains Power Attack as a bonus feat."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Power Attack|PREVAREQ:Raging,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Unarmed Strike|DAMAGESIZE|1|PREVAREQ:Raging,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 285,
+    "record_key": "Id Rager / Anger ~ Powerful Strike"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

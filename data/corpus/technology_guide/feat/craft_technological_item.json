@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:43:21Z",
+  "data": {
+    "key": "Craft Technological Item",
+    "category": "General",
+    "name": "Craft Technological Item",
+    "description": "You can craft technological gear and items. You can create technological gear. Creating a piece of technological gear takes 1 day for every l,ooo gp in the item's price. To create the object, you must use up raw materials costing half of this total price. See Crafting HighTech Items on page 16 for more information. You can also repair a broken technological item ifit is one that you could make. Doing so costs half the raw materials and half the time it would take to craft that item from scratch.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_feat.lst",
+    "sha256": "b1d78f38cdb3d6e90a324ddb548ca9e7b9700c57a4a1314d13ddce480135ef82",
+    "line": 8,
+    "record_key": "Craft Technological Item"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

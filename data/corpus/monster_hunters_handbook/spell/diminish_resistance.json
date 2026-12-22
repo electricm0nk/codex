@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:41Z",
+  "data": {
+    "key": "Diminish Resistance",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "You weaken a creature's resistance against one energy type you select: acid, cold, electricity, fire, or sonic. The creature's resistance to that energy type decreases by min(20,5*((CASTERLEVEL+2)/5)) (minimum 0)."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_spells.lst",
+    "sha256": "86f7bcc7c44625f0fe5a978c1a453e71c52d5bfd8b11564dbe42c292d75d4d67",
+    "line": 3,
+    "record_key": "Diminish Resistance"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

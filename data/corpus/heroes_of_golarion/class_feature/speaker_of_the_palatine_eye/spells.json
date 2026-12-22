@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Speaker of the Palatine Eye ~ Spells",
+    "name": "Spells",
+    "class": "Bard",
+    "description": "[Not Implemented] A speaker of the Palatine Eye draws his powers from the mysterious rites of the Esoteric Order of the Palatine Eye. He casts psychic spells from the mesmerist list instead of arcane spells from the bard spell list. He otherwise casts spells, learns spells, and determines his spell allotment and spell DCs as a bard. This alters spells.|!PREABILITY:1,CATEGORY=Archetype,Bard Archetype ~ Speaker of the Palatine Eye",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Speaker of the Palatine Eye ~ Spells"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] A speaker of the Palatine Eye draws his powers from the mysterious rites of the Esoteric Order of the Palatine Eye. He casts psychic spells from the mesmerist list instead of arcane spells from the bard spell list. He otherwise casts spells, learns spells, and determines his spell allotment and spell DCs as a bard."
+      },
+      {
+        "key": "DESC",
+        "value": "This alters spells.|!PREABILITY:1,CATEGORY=Archetype,Bard Archetype ~ Speaker of the Palatine Eye"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 25,
+    "record_key": "Speaker of the Palatine Eye ~ Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

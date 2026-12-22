@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Sorcerer Archetype ~ Nine-Tailed Heir",
+    "name": "Nine-Tailed Heir",
+    "class": "Sorcerer Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sorcerer Archetype ~ Nine-Tailed Heir"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.Sorcerer Archetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Sorcerer=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Sorcerer Archetype ~ Nine-Tailed Heir],[!PREFACT:1,ABILITIES,Sorcerer_Archetype_BloodlineSpells=True]"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Kitsune,RACESUBTYPE=Kitsune"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Nine-Tailed Heir ~ Magical Tail|PRECLASS:1,Sorcerer=3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_BloodlineSpells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_BloodlineSpells|true"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsKitsune=true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 791,
+    "record_key": "Sorcerer Archetype ~ Nine-Tailed Heir"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Defender of the True World ~ Fey Stalker",
+    "name": "Fey Stalker",
+    "class": "Druid",
+    "description": "The defender of the true world's animal companion and any creatures she summons with summon nature's ally gain a +%1 morale bonus on attack and damage rolls against fey creatures.|FeyStalkerBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Defender of the True World ~ Fey Stalker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Feature.DefenderOfTheTrueWorldClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FeyStalkerBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "DESC",
+        "value": "The defender of the true world's animal companion and any creatures she summons with summon nature's ally gain a +%1 morale bonus on attack and damage rolls against fey creatures.|FeyStalkerBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FeyStalkerBonus|(DruidLVL+2)/5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+%1 on attacks and damage vs. fey creatures|FeyStalkerBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 76,
+    "record_key": "Defender of the True World ~ Fey Stalker"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

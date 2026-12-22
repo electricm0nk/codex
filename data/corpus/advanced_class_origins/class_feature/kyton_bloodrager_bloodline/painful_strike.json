@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Kyton Bloodrager Bloodline ~ Painful Strike",
+    "name": "Painful Strike",
+    "class": "Bloodrager",
+    "description": "When you confirm a critical hit, the target is sickened for %1 rounds. During this time, the creature must succeed at a concentration check (DC = 15 + the spell's level) in order to cast a spell.|max(1,BloodragerLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kyton Bloodrager Bloodline ~ Painful Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Kyton Bloodrager Bloodline ~ Power LVL 01.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Kyton"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Kyton_BloodlineProgressionLVL,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Kyton_BloodlinePower1LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Kyton_BloodlinePower1Times|0"
+      },
+      {
+        "key": "DESC",
+        "value": "When you confirm a critical hit, the target is sickened for %1 rounds. During this time, the creature must succeed at a concentration check (DC = 15 + the spell's level) in order to cast a spell.|max(1,BloodragerLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Bloodrager_Kyton_BloodlinePower1Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|KytonBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 102,
+    "record_key": "Kyton Bloodrager Bloodline ~ Painful Strike"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

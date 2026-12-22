@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Lepidstadt Inspector ~ Interrogation",
+    "class": "Investigator",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 256
+    }
+  },
+  {
+    "key": "Lepidstadt Inspector ~ Keen Mind",
+    "class": "Investigator",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 256
+    }
+  },
+  {
+    "key": "Lepidstadt Inspector ~ Perceptive Tracking",
+    "class": "Investigator",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 256
+    }
+  },
+  {
+    "key": "Lepidstadt Inspector ~ Relentless Pursuit",
+    "class": "Investigator",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 256
+    }
+  }
+]

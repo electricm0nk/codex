@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Whirling Hold",
+    "category": "Combat",
+    "name": "Whirling Hold",
+    "description": "You lift your grappled foe from the ground and violently spin and disorient him. When you succeed at a combat maneuver check to maintain a grapple, instead of choosing to damage, move, pin, or tie up your opponent, you can lift and rapidly spin your opponent. At the end of the spin, you can place the opponent in any square adjacent to you. The opponent is sickened for rounds.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 55,
+    "record_key": "Whirling Hold"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

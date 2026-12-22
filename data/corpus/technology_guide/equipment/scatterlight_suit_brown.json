@@ -1,0 +1,95 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 100.0,
+    "description": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks.",
+    "key": "Scatterlight Suit (Brown)",
+    "name": "Scatterlight Suit (Brown)",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "1",
+          "TYPE=Armor"
+        ]
+      },
+      {
+        "qualifiers": [
+          "VAR",
+          "ArmorCheckPenalty",
+          "1"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Scatterlight Suit"
+      },
+      {
+        "key": "TYPE",
+        "value": "Light.Technological.ArmorProfLight.Slot_Armor"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-1"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "5"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Capacity|24"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Usage|1 charge/hour"
+      },
+      {
+        "key": "SPROP",
+        "value": "Activating a scatterlight suit is a standard action; once activated, the suit diffuses and blurs light reflected from its surface, making the wearer appear hazy and indistinct. While active, a scatterlight suit increases the wearer's touch AC by a variable amount-this bonus is an armor bonus, but does not increase the wearer's normal or flatfooted AC beyond the scatterlight suit's baseline armor bonus of +1. This bonus to touch AC only applies to attacks made by beam weapons and rays-it does not provide additional protection to other touch attacks."
+      },
+      {
+        "key": "COST",
+        "value": "100"
+      },
+      {
+        "key": "SPROP",
+        "value": "Touch AC Bonus +1"
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-14T17:36:23Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 50,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equip.lst",
+    "record_key": "Scatterlight Suit (Brown)",
+    "sha256": "35116313758e99884225a61c845e333d10e82abe2a902ee2d43acdd8ccaabc26"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

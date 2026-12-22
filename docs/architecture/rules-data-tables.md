@@ -1,7 +1,7 @@
 # Rules Data Tables
 
 > Scope: the per-book Pathfinder 1e rule-data tables (class chassis, race traits, feats, spells, equipment, monster stat blocks) as a bundled JSON **data package** (`data/rules_tables/`), and the package-backed Rust catalog (`src/rules_core/rules_catalog/`) every importer reads them through.
-> Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for the package figures (288 files, 28,270 rows, the licence stamps), the per-class spell-list tables, `class_spell_levels.rs`'s roster and power lists, and the spell-list `domains` field. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`)**. The compiled `rules_tables` Rust module no longer exists: its rows live only in the package and its row types, resolvers and pure functions live in the catalog. Figures below carry the command that re-derives them.
+> Last verified: **2026-12-20 against `tranche-48` (STC-48 E5.4)** for §"Adding a new book" only (the package figures were not re-read this pass). Earlier: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for the package figures (288 files, 28,270 rows, the licence stamps), the per-class spell-list tables, `class_spell_levels.rs`'s roster and power lists, and the spell-list `domains` field. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`)**. The compiled `rules_tables` Rust module no longer exists: its rows live only in the package and its row types, resolvers and pure functions live in the catalog. Figures below carry the command that re-derives them.
 > Maintenance: updated at SD closure — see [README.md](./README.md) §Maintenance contract
 
 ## Purpose
@@ -436,7 +436,10 @@ that module sits behind a `#[tauri::command]` in a different cargo workspace.
 
 ## Adding a new book
 
-Adding book `<xyz>` to the package-backed catalog means:
+Adding book `<xyz>` starts with the book path in [corpus-ingest.md](./corpus-ingest.md) §"How to onboard a book": the oracle, the book
+table (`BOOK_DIRS`), the added inventory (`scripts/book_inventory_producer.py`), the checker (`scripts/book_onboarding_check.py <id>`),
+the generators, the licence file and the count pins. The catalog steps below are the part of that path that touches
+`src/rules_core/rules_catalog/` and `data/rules_tables/`. Adding book `<xyz>` to the package-backed catalog means:
 
 1. Add a `RuleSetId::<Xyz>` variant in `src/rules_core/rules_catalog/mod.rs` and declare
    `pub mod <xyz>;` there, with `src/rules_core/rules_catalog/<xyz>/mod.rs` holding the book-local row types,

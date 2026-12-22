@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Wild Talent ~ Spark of Innovation",
+    "name": "Spark of Innovation",
+    "class": "Wild Talent",
+    "description": "Element earth; Type utility (Sp); Level 5; Burn 0; &nl; You shape metal into a clockwork creature, as spark of life except you summon a clockwork earth elemental. The elementalâ€™s type is changed to construct (clockwork) and it gains construct traits and clockwork traits instead of elemental traits. The creature loses any spell-like abilities or supernatural abilities it normally has. If you have the greater elemental whispers utility wild talent, you can take a clockwork familiar as an improved familiar with that ability instead of an earth elemental.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Spark of Innovation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent.Utility Wild Talent Earth.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Composite Blast ~ Metal Blast"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Earth,5"
+      },
+      {
+        "key": "DESC",
+        "value": "Element earth; Type utility (Sp); Level 5; Burn 0;"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; You shape metal into a clockwork creature, as spark of life except you summon a clockwork earth elemental. The elementalâ€™s type is changed to construct (clockwork) and it gains construct traits and clockwork traits instead of elemental traits. The creature loses any spell-like abilities or supernatural abilities it normally has. If you have the greater elemental whispers utility wild talent, you can take a clockwork familiar as an improved familiar with that ability instead of an earth elemental."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 175,
+    "record_key": "Wild Talent ~ Spark of Innovation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

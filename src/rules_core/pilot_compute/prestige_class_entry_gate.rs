@@ -132,7 +132,9 @@ pub fn prestige_class_entry_requirements() -> &'static [PrestigeClassEntryRequir
                 .entries
                 .into_iter()
                 .map(|e| PrestigeClassEntryRequirement {
-                    class_id: e.class_id,
+                    // The fixture names a class by the slug of its source name; one renamed since
+                    // (its name is product identity) is read under its new slug.
+                    class_id: crate::rules_core::sheet_rule_package::current_class_id(&e.class_id),
                     display_name: e.display_name,
                     source_book: e.source_book,
                     source_file: e.source_file,
@@ -143,9 +145,10 @@ pub fn prestige_class_entry_requirements() -> &'static [PrestigeClassEntryRequir
 }
 
 fn find_by_class_id(class_id_str: &str) -> Option<&'static PrestigeClassEntryRequirement> {
+    let class_id = crate::rules_core::sheet_rule_package::current_class_id(class_id_str);
     prestige_class_entry_requirements()
         .iter()
-        .find(|entry| entry.class_id == class_id_str)
+        .find(|entry| entry.class_id == class_id)
 }
 
 /// True iff `class_id_str` names a prestige class this registry census'd --
@@ -355,7 +358,8 @@ mod prestige_class_entry_gate_tests {
         // this file's own module doc comment ("62 -> 74, a REAL script-bug
         // fix") for the ingested-book-collision bug the script's own
         // extract() function had, and its fix.
-        assert_eq!(entries.len(), 74, "population drifted from the fixture the script wrote");
+        // 74 -> 75: technology_guide's Technomancer.
+        assert_eq!(entries.len(), 75, "population drifted from the fixture the script wrote");
         assert!(entries.iter().all(|e| e.class_id.starts_with("class:")));
         // SD-35 `AT-35-E6-001`: the gate decides the CONVERTED record, so a registry row
         // whose record the package does not carry is a row this gate silently stops

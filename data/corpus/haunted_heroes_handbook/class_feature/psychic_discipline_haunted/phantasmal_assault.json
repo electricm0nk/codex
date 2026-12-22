@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Psychic Discipline Haunted ~ Phantasmal Assault",
+    "name": "Phantasmal Assault",
+    "class": "Psychic Discipline Haunted",
+    "description": "You learn to harness your psychic force against all forms of haunts and undead creatures. Your mind-affecting spells that deal damage can now be used against haunts and undead normally immune to mind-affecting effects (including mindless undead). These spells are treated as though they dealt positive energy damage. This affects only spells that deal purely psychic-based damage (such as psychic crush, mind thrust, or synapse overload); effects based on physical effects (such as telekinetic projectile or telekinetic storm) don’t benefit from this ability. Additional non-damaging effects from such spells don’t affect the haunt, unless it would be normally affected. When you use a mind-affecting effect that deals damage against a possessed creature, the possessing entity takes a –4 penalty on the saving throw against the mind-affecting attack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Haunted ~ Phantasmal Assault"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "You learn to harness your psychic force against all forms of haunts and undead creatures. Your mind-affecting spells that deal damage can now be used against haunts and undead normally immune to mind-affecting effects (including mindless undead). These spells are treated as though they dealt positive energy damage. This affects only spells that deal purely psychic-based damage (such as psychic crush, mind thrust, or synapse overload); effects based on physical effects (such as telekinetic projectile or telekinetic storm) don’t benefit from this ability. Additional non-damaging effects from such spells don’t affect the haunt, unless it would be normally affected. When you use a mind-affecting effect that deals damage against a possessed creature, the possessing entity takes a –4 penalty on the saving throw against the mind-affecting attack."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 136,
+    "record_key": "Psychic Discipline Haunted ~ Phantasmal Assault"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

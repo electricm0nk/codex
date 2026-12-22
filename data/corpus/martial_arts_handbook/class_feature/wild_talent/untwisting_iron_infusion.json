@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Wild Talent ~ Untwisting Iron Infusion",
+    "name": "Untwisting Iron Infusion",
+    "class": "Wild Talent",
+    "description": "Element earth; Type form infusion; Level 5; Burn 3 Associated Blasts earth, metal Saving Throw none Each time you hit a foe with an unarmed strike with your infused blast, increase your DR/adamantine from flesh of stone by 1 until the start of your next turn. You can use this infusion only while also using the kinetic fist form infusion.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Untwisting Iron Infusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Infusion Wild Talent.Infusion Wild Talent Earth"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Earth,5"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Wild Talent ~ Kinetic Fist,Elemental Defense ~ Flesh Of Stone"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Member of the Monastery of Untwisting Iron"
+      },
+      {
+        "key": "DESC",
+        "value": "Element earth; Type form infusion; Level 5; Burn 3 Associated Blasts earth, metal Saving Throw none Each time you hit a foe with an unarmed strike with your infused blast, increase your DR/adamantine from flesh of stone by 1 until the start of your next turn. You can use this infusion only while also using the kinetic fist form infusion."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 137,
+    "record_key": "Wild Talent ~ Untwisting Iron Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

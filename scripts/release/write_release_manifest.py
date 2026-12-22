@@ -27,15 +27,13 @@ Doctrine reminders (per the update-manifest contract's §AV rows):
               self-validate (single responsibility, schema guard owns
               the check).
   - AV-SCH-5  manifest-validator cross-check. The schema enforces
-              `tranche_id == 'STC-CODEX-SD-16'`; this writer emits
-              exactly that value.
+              `tranche_id` as any string; this writer emits the
+              release line, `codex-desktop`.
   - Notes label (decisions.md section 20, DEF-5; AV-SCH-6 retired).
               --release-notes-path names the notes file the caller
               resolved from the release pointer; the writer hashes it.
-              The manifest's `release_notes_path` is a label nothing
-              reads: 0.44 to 0.47 write LEGACY_NOTES_LABEL so installed
-              0.43 apps, whose schema requires the old form, accept the
-              file. 0.48 stops writing it.
+              The manifest carries no notes label: the app reads the
+              notes from release_notes_url and checks release_notes_hash.
 
 Exit codes:
   0   manifest written and JSON-serialised
@@ -60,11 +58,9 @@ SCHEMA_VERSION = "1.1.0"
 SCHEMA_VERSION_WITH_DEB = "1.2.0"
 # Admits windows_nsis + eligibility.windows_install; used only when a Windows NSIS installer is staged.
 SCHEMA_VERSION_WITH_NSIS = "1.3.0"
-# Retire in 0.48 (DEF-5): installed apps check this id; the schemas accept any string since 0.44.
-TRANCHE_ID = "STC-CODEX-SD-16"
+# The release line; installed apps (0.44 and newer) accept any string here.
+TRANCHE_ID = "codex-desktop"
 ALLOWED_CHANNELS = ("alpha", "beta", "stable")
-# Retire in 0.48 (DEF-5): then the writer omits the label. The package-name guard lists this string.
-LEGACY_NOTES_LABEL = "docs/release/SD-16/release-notes.md"
 SOURCE_COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
 TAG_PATTERN = re.compile(r"^(alpha|beta|stable)/.+$")
 LINUX_DEB_OPTIONALS = ("linux_deb_name", "linux_deb_path", "linux_deb_url")
@@ -253,7 +249,6 @@ def _build_manifest(args: argparse.Namespace) -> dict[str, Any]:
         "tranche_id": TRANCHE_ID,
         "source_branch": args.source_branch,
         "source_commit": args.source_commit,
-        "release_notes_path": LEGACY_NOTES_LABEL,
         "release_notes_url": args.release_notes_url,
         "release_notes_hash": notes_hash,
         "linux_appimage": {

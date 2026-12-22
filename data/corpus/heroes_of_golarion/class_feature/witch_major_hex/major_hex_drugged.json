@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Witch Major Hex ~ Drugged",
+    "name": "Major Hex - Drugged",
+    "class": "Witch Major Hex",
+    "description": "DC %1 |WitchHexDC_Drugged The witch can combine her magic with her poisons to weaken her enemiesâ€™ minds. When the witch creates a poison, she can require the target of the poison to attempt a Will save rather than a Fortitude save. The witch must use this hex when she crafts the poison, and once used, the hex canâ€™t be undone without remaking the poison.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Major Hex ~ Drugged"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "P.16"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.MajorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMajorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,10]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_Drugged|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_Drugged"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can combine her magic with her poisons to weaken her enemiesâ€™ minds. When the witch creates a poison, she can require the target of the poison to attempt a Will save rather than a Fortitude save. The witch must use this hex when she crafts the poison, and once used, the hex canâ€™t be undone without remaking the poison."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Drugged"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Drugged|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Drugged|2|PREABILITY:1,CATEGORY=FEAT|Ability Focus(Witch Hex ~ Drugged)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 455,
+    "record_key": "Witch Major Hex ~ Drugged"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:03Z",
+  "data": {
+    "key": "Implanted Projection",
+    "school": "Enchantment",
+    "level": 3,
+    "description": "This spell functions as telempathic projection, except its mood-altering effects remain dormant in the target’s mind. Upon casting this spell, the caster designates a command word or phrase, of which the target retains no memory. The next creature to speak the command word or phrase to the target triggers the implanted telempathic projection, treating the speaker as the original spellcaster."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_spells.lst",
+    "sha256": "d2ec77f40339092d904eb8ea23e79d71c7346e0a0b4dae80e9644bf02ac02a84",
+    "line": 7,
+    "record_key": "Implanted Projection"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

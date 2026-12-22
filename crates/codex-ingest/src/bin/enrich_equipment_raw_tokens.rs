@@ -563,7 +563,17 @@ fn main() {
         // The two Player Companion books added through the one book table: their records come from
         // the gap lane, so they need the same pass.
         "adventurers_armory_2",
+        "adventurers_armory",
         "melee_tactics_toolbox",
+        "technology_guide",
+        "monster_hunters_handbook",
+        "animal_archive",
+        "martial_arts_handbook",
+        "advanced_class_origins",
+        "occult_origins",
+        "haunted_heroes_handbook",
+        "heroes_of_golarion",
+        "blood_of_the_beast",
     ];
 
     let mut total_enriched = 0u32;

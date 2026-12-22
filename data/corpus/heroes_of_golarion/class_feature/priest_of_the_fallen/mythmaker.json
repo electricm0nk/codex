@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Priest of the Fallen ~ Mythmaker",
+    "name": "Mythmaker",
+    "class": "Priest of the Fallen",
+    "description": "A priest of the fallen can channel many different hero-god phantoms, though only one at a time. These spirits will not suffer being confined in a mortal’s consciousness and must be manifested in ectoplasmic or incorporeal form or they return to the Ethereal Plane. They each have an emotional focus depending on their personality and retain some of their hero-god powers, determined by their mythic archetype. A priest of the fallen can channel a hero-god phantom with a ritual that takes 1 minute to perform. A priest of the fallen can channel only one hero-god phantom per 24 hours, but once channeled, a hero-god phantom remains until a new one is channeled. &nl; This alters phantom and replaces shared consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Priest of the Fallen",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Priest of the Fallen ~ Mythmaker"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MythmakerArchmage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MythmakerChampion|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MythmakerGuardian|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MythmakerHierophant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MythmakerMarshal|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MythmakerTrickster|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A priest of the fallen can channel many different hero-god phantoms, though only one at a time. These spirits will not suffer being confined in a mortal’s consciousness and must be manifested in ectoplasmic or incorporeal form or they return to the Ethereal Plane. They each have an emotional focus depending on their personality and retain some of their hero-god powers, determined by their mythic archetype. A priest of the fallen can channel a hero-god phantom with a ritual that takes 1 minute to perform. A priest of the fallen can channel only one hero-god phantom per 24 hours, but once channeled, a hero-god phantom remains until a new one is channeled."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; This alters phantom and replaces shared consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Priest of the Fallen"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Mythmaker Hero-God|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 30,
+    "record_key": "Priest of the Fallen ~ Mythmaker"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

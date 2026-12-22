@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Black Powder Vaulter ~ Daring Vault",
+    "name": "Daring Vault",
+    "class": "Gunslinger",
+    "description": "A black powder vaulter can spend 1 grit point as a swift action to increase her land speed by 20 feet (gaining the appropriate bonus on Acrobatics checks to jump) until the end of her turn. If the black powder vaulter jumps while affected by this deed, she can make a second jump while midair if she is adjacent to a wall, column, or other solid, permanent structure. The second jump counts as having a running start even if the direction is different from the first jump.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Black Powder Vaulter ~ Daring Vault"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GunslingerClassFeatures.BlackPowderVaulterClassFeatures.DeedsLVL1.DeedHasCost.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A black powder vaulter can spend 1 grit point as a swift action to increase her land speed by 20 feet (gaining the appropriate bonus on Acrobatics checks to jump) until the end of her turn. If the black powder vaulter jumps while affected by this deed, she can make a second jump while midair if she is adjacent to a wall, column, or other solid, permanent structure. The second jump counts as having a running start even if the direction is different from the first jump."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 69,
+    "record_key": "Black Powder Vaulter ~ Daring Vault"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

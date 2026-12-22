@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:43:21Z",
+  "data": {
+    "key": "Wrest Charge",
+    "category": "General",
+    "name": "Wrest Charge",
+    "description": "You can extract a charge from otherwise depleted technology. With a successful DC 20 Disable Device check, you can jury-rig a depleted (but not destroyed) battery so it provides 1 more charge. Using this charge or failing your check by 5 or more permanently depletes the battery. You can attempt the same check to add 1 last charge to a discharged piece of timeworn technology. Regardless of the outcome, no other attempts can be made, even by another person. Using this feat takes 1 minute. You can attempt to wrest a charge as a move action by taking a -10 penalty on your check. This feat does not stack with the charge cycling deed.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_feat.lst",
+    "sha256": "b1d78f38cdb3d6e90a324ddb548ca9e7b9700c57a4a1314d13ddce480135ef82",
+    "line": 14,
+    "record_key": "Wrest Charge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

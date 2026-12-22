@@ -1,0 +1,79 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Ancestor Mystery ~ Spirit of the Warrior",
+    "name": "Spirit of the Warrior",
+    "class": "Inquisitor",
+    "description": "You can summon the spirit of a great warrior ancestor and allow it to possess you, becoming a mighty warrior yourself. You gain a +4 enhancement bonus to Strength, Dexterity, and Constitution, and a +4 natural armor bonus to AC. Your base attack bonus while possessed equals your inquisitor level (which may give you additional attacks), and you gain the Improved Critical feat with a weapon of your choice. You can use this ability for %1 rounds. This duration does not need to be consecutive, but it must be spent in 1-round increments.|RavenerHunterSpiritOfTheWarriorDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Ancestor Mystery ~ Spirit of the Warrior"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterAncestorRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=11"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterSpiritOfTheWarriorDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can summon the spirit of a great warrior ancestor and allow it to possess you, becoming a mighty warrior yourself. You gain a +4 enhancement bonus to Strength, Dexterity, and Constitution, and a +4 natural armor bonus to AC. Your base attack bonus while possessed equals your inquisitor level (which may give you additional attacks), and you gain the Improved Critical feat with a weapon of your choice. You can use this ability for %1 rounds. This duration does not need to be consecutive, but it must be spent in 1-round increments.|RavenerHunterSpiritOfTheWarriorDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterSpiritOfTheWarriorDuration|InquisitorLVL/2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|4|TYPE=NaturalArmor"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|BASEAB|InquisitorLVL-(3*InquisitorLVL/4)|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR,DEX,CON|4|TYPE=Enhancement"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 396,
+    "record_key": "Ravener Hunter ~ Ancestor Mystery ~ Spirit of the Warrior"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:bonus",
+    "derived:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

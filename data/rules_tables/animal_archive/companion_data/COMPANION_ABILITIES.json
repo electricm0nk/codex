@@ -1,0 +1,291 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "animal_archive/companion_data/COMPANION_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "animal_archive",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Companion Advancement ~ Llama",
+      "name": "Companion Advancement (Llama)",
+      "facet": "CompanionAdvancement",
+      "delivery": null,
+      "type_segments": [
+        "CompanionAdvancement"
+      ],
+      "description": null,
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": null,
+      "owners": [
+        "Companion (Llama)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 37
+    },
+    {
+      "key": "Companion Advancement ~ Moose",
+      "name": "Companion Advancement (Moose)",
+      "facet": "CompanionAdvancement",
+      "delivery": null,
+      "type_segments": [
+        "CompanionAdvancement"
+      ],
+      "description": null,
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        }
+      ],
+      "source_page": null,
+      "owners": [
+        "Companion (Moose)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 39
+    },
+    {
+      "key": "Companion Advancement ~ Panda",
+      "name": "Companion Advancement (Panda)",
+      "facet": "CompanionAdvancement",
+      "delivery": null,
+      "type_segments": [
+        "CompanionAdvancement"
+      ],
+      "description": null,
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": null,
+      "owners": [
+        "Companion (Panda)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 40
+    },
+    {
+      "key": "Companion Advancement ~ Walrus",
+      "name": "Companion Advancement (Walrus)",
+      "facet": "CompanionAdvancement",
+      "delivery": null,
+      "type_segments": [
+        "CompanionAdvancement"
+      ],
+      "description": null,
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": null,
+      "owners": [
+        "Companion (Walrus)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 41
+    },
+    {
+      "key": "Llama ~ Spit",
+      "name": "Spit",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "Extraordinary",
+        "SpecialAttack"
+      ],
+      "description": "Once per hour, a llama can regurgitate the contents of its stomach, spitting the foul material at a single target within 10 feet. The target must succeed at a DC 12 Fortitude save or be sickened for 1d4 rounds. The save DC is Constitution-based.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.28",
+      "owners": [
+        "Llama",
+        "Companion (Llama)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 57
+    },
+    {
+      "key": "Panda ~ Powerful Bite",
+      "name": "Powerful Bite",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "Extraordinary",
+        "SpecialQuality"
+      ],
+      "description": "A panda applies twice its Strength bonus to bite damage.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.29",
+      "owners": [
+        "Panda",
+        "Companion (Panda)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 58
+    },
+    {
+      "key": "Walrus ~ Fatal Gore",
+      "name": "Fatal Gore",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "Extraordinary",
+        "SpecialQuality"
+      ],
+      "description": "A walrus threatens a critical hit with gore attacks on a roll of 19 or 20.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.29",
+      "owners": [
+        "Walrus",
+        "Companion (Walrus)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 59
+    },
+    {
+      "key": "Armadillo ~ Natural Diver",
+      "name": "Natural Diver",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "Extraordinary",
+        "SpecialQuality"
+      ],
+      "description": "Armadillos can hold their breath underwater for up to 6 minutes. Their dense armor naturally causes them to sink; they can inflate their stomachs to counter this, accounting for their racial bonus on Swim checks.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.30",
+      "owners": [
+        "Armadillo"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 60
+    },
+    {
+      "key": "Armadillo ~ Protective Ball",
+      "name": "Protective Ball",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "Extraordinary",
+        "SpecialQuality"
+      ],
+      "description": "Some armadillos can roll up into a ball, increasing their natural armor bonus to +3 but decreasing their speed to 0.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.30",
+      "owners": [
+        "Armadillo"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 61
+    },
+    {
+      "key": "Platypus ~ Electrolocation",
+      "name": "Platypus ~ Electrolocation",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "Extraordinary",
+        "SpecialQuality"
+      ],
+      "description": "See text",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.30",
+      "owners": [
+        "Platypus"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 63
+    },
+    {
+      "key": "Platypus ~ Poison",
+      "name": "Platypus ~ Poison",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "Extraordinary",
+        "SpecialQuality"
+      ],
+      "description": "See text",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.30",
+      "owners": [
+        "Platypus"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 64
+    },
+    {
+      "key": "Platypus ~ Semiaquatic",
+      "name": "Platypus ~ Semiaquatic",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "Extraordinary",
+        "SpecialQuality"
+      ],
+      "description": "See text",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.30",
+      "owners": [
+        "Platypus"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 65
+    },
+    {
+      "key": "Skunk ~ Musk",
+      "name": "Musk",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "SkunkRacialAbility",
+        "SpecialQuality",
+        "Extraordinary"
+      ],
+      "description": "Up to twice per day, a skunk can spray a stream of noxious musk at a single target within 10 feet as a standard action. With a successful ranged touch attack, the creature struck by this spray must make a DC 11 Fortitude save or be nauseated for 1d4 rounds and then sickened for 1d4 minutes by the horrific stench. A successful save reduces the effect to only 1d4 rounds of being sickened. A creature cannot use the scent ability as long as it is affected by this musk. The save DC is Constitution-based, and includes a +2 racial bonus.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.247",
+      "owners": [
+        "Skunk"
+      ],
+      "cross_book_owners": [],
+      "source_file": "anar_abilities_race",
+      "source_line": 71
+    }
+  ]
+}

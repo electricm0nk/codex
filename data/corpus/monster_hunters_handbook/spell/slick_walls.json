@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:41Z",
+  "data": {
+    "key": "Slick Walls",
+    "school": "Conjuration",
+    "level": 2,
+    "description": "You coat all walls and ceilings within the spell's area with a slick substance. The DC of all Climb checks for the affected surfaces increases by twice your caster level (maximum +20). Creatures cannot take 10 on Climb checks while scaling the affected surfaces, even if they have a climb speed or other ability that would normally allow taking 10. This spell has no effect on magical walls or surfaces, such as the sides of a hole created with create pit APG ."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_spells.lst",
+    "sha256": "86f7bcc7c44625f0fe5a978c1a453e71c52d5bfd8b11564dbe42c292d75d4d67",
+    "line": 9,
+    "record_key": "Slick Walls"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

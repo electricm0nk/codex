@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Aspect ~ Horse",
+    "name": "Aspect of the Horse",
+    "class": "Shifter Aspect",
+    "description": "The aspect of the horse grants speed and maneuverability. A horseâ€™s alternate attack is hoof (B).",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Aspect_of_the_Horse_1"
+      },
+      {
+        "key": "KEY",
+        "value": "Shifter Aspect ~ Horse"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shifter Aspect.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShifterHorseAspectLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The aspect of the horse grants speed and maneuverability. A horseâ€™s alternate attack is hoof (B)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shifter Aspect ~ Horse ~ Minor|PREVARLT:ReplaceMinorShifterAspect,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shifter Aspect ~ Horse ~ Major|PREVARGTEQ:ShifterAspectLVL,4|PREVARLT:ReplaceMajorShifterAspect,1|PREVARGTEQ:ShifterWildShape,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShifterHorseAspectLVL|ShifterAspectLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 303,
+    "record_key": "Shifter Aspect ~ Horse"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Monstrous Masquerade",
+    "category": "General",
+    "name": "Monstrous Masquerade",
+    "description": "When you disguise yourself as a monstrous humanoid, you can gain some of its qualities. When you use the Monstrous Disguise feat to assume the shape of a monstrous humanoid, you can gain a rudimentary version of one of that creature's abilities selected from the following list: climb 10 feet, fly 20 feet (clumsy maneuverability), swim 20 feet, damage reduction 3/magic, or resistance 5 to one energy type. Preparing a disguise in this way takes 1 additional hour and costs an extra 500 gp. The bonus ability granted by this feat has a 25% chance to cease functioning every hour after you apply the disguise. This disguise automatically falls apart after 8 hours.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Monstrous Disguise",
+      "PRESKILL:2,Disguise=9,Knowledge (nature)=9"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 33,
+    "record_key": "Monstrous Masquerade"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

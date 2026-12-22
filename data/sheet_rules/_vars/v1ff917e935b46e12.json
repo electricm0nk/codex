@@ -1,0 +1,1 @@
+{"var":"v1ff917e935b46e12","label":"Human Psychic FCBCount HA","declared_by":[],"contributions":[{"rule_id":"horror_adventures:race_trait:fcb_human_psychic_ha","expr":{"Const":1},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst:114"]}}

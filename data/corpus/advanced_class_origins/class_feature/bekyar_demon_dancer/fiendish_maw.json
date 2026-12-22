@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Bekyar Demon Dancer ~ Fiendish Maw",
+    "name": "Fiendish Maw",
+    "class": "Skald",
+    "description": "Whenever a Bekyar demon dancer inspires rage, all who accept his rage gain a bite attack dealing %1d%2 points of damage (for Medium allies; %3d%4 points of damage if Small). This effectively treats the affected creatures as though their sizes had increased by one size category, and so doesn't stack with any similar damage increases (such as the increase from the strong jaw spell) other than those due to an actual increase in size. If used as part of a full attack action, the bite attack is made at the creature's full base attack bonus E5.|BekyarDemonDancerMawMediumDiceCount|BekyarDemonDancerMawMediumDiceSize|BekyarDemonDancerMawSmallDiceCount|BekyarDemonDancerMawSmallDiceSize",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bekyar Demon Dancer ~ Fiendish Maw"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.BekyarDemonDancerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BekyarDemonDancerMawMediumDiceCount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BekyarDemonDancerMawMediumDiceSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BekyarDemonDancerMawSmallDiceCount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BekyarDemonDancerMawSmallDiceSize|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a Bekyar demon dancer inspires rage, all who accept his rage gain a bite attack dealing %1d%2 points of damage (for Medium allies; %3d%4 points of damage if Small). This effectively treats the affected creatures as though their sizes had increased by one size category, and so doesn't stack with any similar damage increases (such as the increase from the strong jaw spell) other than those due to an actual increase in size. If used as part of a full attack action, the bite attack is made at the creature's full base attack bonus E5.|BekyarDemonDancerMawMediumDiceCount|BekyarDemonDancerMawMediumDiceSize|BekyarDemonDancerMawSmallDiceCount|BekyarDemonDancerMawSmallDiceSize"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BekyarDemonDancerMawMediumDiceCount|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BekyarDemonDancerMawMediumDiceCount|1|PRECLASS:1,Skald=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BekyarDemonDancerMawMediumDiceCount|1|PRECLASS:1,Skald=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BekyarDemonDancerMawMediumDiceSize|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BekyarDemonDancerMawMediumDiceSize|2|PREMULT:2,[PRECLASS:1,Skald=7],[!PRECLASS:1,Skald=12]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BekyarDemonDancerMawSmallDiceCount|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BekyarDemonDancerMawSmallDiceCount|1|PRECLASS:1,Skald=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BekyarDemonDancerMawSmallDiceSize|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BekyarDemonDancerMawSmallDiceSize|2|PRECLASS:1,Skald=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BekyarDemonDancerMawSmallDiceSize|2|PREMULT:2,[PRECLASS:1,Skald=12],[!PRECLASS:1,Skald=17]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 310,
+    "record_key": "Bekyar Demon Dancer ~ Fiendish Maw"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

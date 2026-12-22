@@ -1,0 +1,95 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 100.0,
+    "description": "-2 penalty on attack and damage rolls with critical of 20/x2, ignores armor and shield bonuses granted by iron or steel armor or shields.",
+    "key": "Material ~ Inubrix ~ Ammunition",
+    "name": "Inubrix",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "EQMWEAPON",
+          "DAMAGESIZE",
+          "-1"
+        ]
+      },
+      {
+        "qualifiers": [
+          "ITEMCOST",
+          "TYPE.Ammunition",
+          "-BASECOST*.25"
+        ]
+      },
+      {
+        "qualifiers": [
+          "WEAPON",
+          "TOHIT,DAMAGE",
+          "-2",
+          "TYPE=CONDITION"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Material ~ Inubrix ~ Ammunition"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.Ammunition"
+      },
+      {
+        "key": "COST",
+        "value": "100"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Inubrix"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Metal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Ammunition"
+      },
+      {
+        "key": "SPROP",
+        "value": "-2 penalty on attack and damage rolls with critical of 20/x2, ignores armor and shield bonuses granted by iron or steel armor or shields."
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "YES"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equipmods.lst",
+    "record_key": "Material ~ Inubrix ~ Ammunition",
+    "sha256": "d5a2ec9e9d5db1b2d2bb2d16b7230298b0960976b2b81df59171b6d94d870508"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

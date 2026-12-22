@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Heavens Mystery ~ Interstellar Void",
+    "name": "Interstellar Void",
+    "class": "Inquisitor",
+    "description": "You call upon the frigid depths of outer space to bring a terrible chill to your enemies. As a standard action, one target within 30 feet is cloaked in the void and takes %1d6 points of cold damage. A successful Fortitude save (DC %2) halves this damage.|InquisitorLVL|RavenerHunterRevelationDC The interstellar void is so extreme that enemies who fail their saving throw are fatigued.|PRECLASS:1,Inquisitor=10|!PRECLASS:1,Inquisitor=15 Creatures who fail their save are exhausted and stunned for 1 round.|PRECLASS:1,Inquisitor=15 You can use this ability once per day.|!PRECLASS:1,Inquisitor=10 You can use this ability twice per day.|PRECLASS:1,Inquisitor=10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Heavens Mystery ~ Interstellar Void"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterHeavensRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You call upon the frigid depths of outer space to bring a terrible chill to your enemies. As a standard action, one target within 30 feet is cloaked in the void and takes %1d6 points of cold damage. A successful Fortitude save (DC %2) halves this damage.|InquisitorLVL|RavenerHunterRevelationDC"
+      },
+      {
+        "key": "DESC",
+        "value": " The interstellar void is so extreme that enemies who fail their saving throw are fatigued.|PRECLASS:1,Inquisitor=10|!PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "DESC",
+        "value": " Creatures who fail their save are exhausted and stunned for 1 round.|PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability once per day.|!PRECLASS:1,Inquisitor=10"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability twice per day.|PRECLASS:1,Inquisitor=10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 459,
+    "record_key": "Ravener Hunter ~ Heavens Mystery ~ Interstellar Void"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

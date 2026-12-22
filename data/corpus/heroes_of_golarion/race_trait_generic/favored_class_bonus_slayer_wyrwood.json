@@ -1,0 +1,84 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "The slayer gains 1/6 of a slayer talent.",
+    "key": "Favored Class Bonus ~ Slayer ~ Wyrwood",
+    "name": "Bonus Slayer Talent",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Slayer ~ Wyrwood"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassSlayer"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Slayer=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsWyrwood=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BonusSlayerTalentWyrwood|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The slayer gains 1/6 of a slayer talent."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Slayer Talent|BonusSlayerTalentWyrwood/6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BonusSlayerTalentWyrwood|1"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 32,
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Slayer ~ Wyrwood",
+    "sha256": "46f5496c86fe747ac122dded8fe41fe78981cb5634371765866426bf1869fedf"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

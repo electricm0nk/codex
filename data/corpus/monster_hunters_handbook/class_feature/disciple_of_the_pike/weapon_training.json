@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Disciple of the Pike ~ Weapon Training",
+    "name": "Weapon Training",
+    "class": "Cavalier",
+    "description": "A disciple of the pike gains weapon training, just like a fighter. He must select polearms or spears as his weapon group, and never gains another weapon group. His bonuses with the selected group otherwise progress as though his fighter level were equal to his cavalier level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Disciple of the Pike ~ Weapon Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.DiscipleOfThePikeClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "A disciple of the pike gains weapon training, just like a fighter. He must select polearms or spears as his weapon group, and never gains another weapon group. His bonuses with the selected group otherwise progress as though his fighter level were equal to his cavalier level."
+      },
+      {
+        "key": "DEFINE",
+        "value": "DiscipleOfThePikeTrainingBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DiscipleOfThePikeTrainingBonus|1+(CavalierLVL>=9)+(CavalierLVL>=13)+(CavalierLVL>=17)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Disciple of the Pike Training|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 45,
+    "record_key": "Disciple of the Pike ~ Weapon Training"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

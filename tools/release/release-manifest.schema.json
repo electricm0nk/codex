@@ -14,8 +14,8 @@
     },
     "tranche_id": {
       "type": "string",
-      "description": "Identifier of the governing tranche (e.g. 'tranche-2.5'). Names the governing tranche.",
-      "pattern": "^tranche-[0-9]+(\\.[0-9]+)+$"
+      "description": "Identifier of the release line that produced this release (e.g. 'codex-desktop').",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
     },
     "release_notes_path": {
       "type": "string",

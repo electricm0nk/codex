@@ -599,18 +599,21 @@ fn is_keen(modifier: &str, corpus: &SourcePackageContent) -> bool {
 /// `BONUS:WEAPONPROF=...|CRITRANGEDOUBLE|1`), else keen on the copy (`applied_modifiers`) or on the
 /// record itself (its own `EQMOD:`). PF1 allows one doubling: keen "doesn't stack with any other
 /// effects that expand the threat range of a weapon (such as ... the Improved Critical feat)", so
-/// one source is named and the range is doubled once.
+/// one source is named and the range is doubled once. `granted_targets` is
+/// [`granted_improved_critical_targets`] of `character`.
 pub fn threat_range_doubled_by(
     character: &CharacterInput,
     record: &CorpusEquipmentRecord,
     applied_modifiers: &[String],
     corpus: &SourcePackageContent,
+    granted_targets: &[String],
 ) -> Option<&'static str> {
-    let names = weapon_names(record);
+    let names = weapon_and_proficiency_names(record);
     let feats = crate::rules_core::pilot_compute::effective_character_feats(character);
-    let improved = crate::rules_core::feat_effects::improved_critical_targets_from_choices(&feats, &character.chosen.selected_choices)
-        .iter()
-        .any(|target| names.contains(&normalize_weapon_identity(target)));
+    // The feat chosen with its weapon, or granted with its targets (a worn item's, a class's).
+    let reaches = |targets: &[String]| targets.iter().any(|target| names.contains(&normalize_weapon_identity(target)));
+    let improved = reaches(&crate::rules_core::feat_effects::improved_critical_targets_from_choices(&feats, &character.chosen.selected_choices))
+        || reaches(granted_targets);
     let keen = applied_modifiers.iter().chain(&record.eqmod_references).any(|modifier| is_keen(modifier, corpus));
     let wield = record.wield_category.or_else(|| base_item_record(record, corpus)?.wield_category);
     if improved {
@@ -622,6 +625,19 @@ pub fn threat_range_doubled_by(
     } else {
         None
     }
+}
+
+/// The weapons a held record grants Improved Critical with (a worn item's, a class's), by the names
+/// the grants write. It computes the character's chassis, so a caller reads it once per character,
+/// not once per weapon.
+pub fn granted_improved_critical_targets(character: &CharacterInput) -> Vec<String> {
+    crate::rules_core::corpus_loader::live_sheet_rules().map_or_else(Vec::new, |package| {
+        crate::rules_core::pilot_compute::granted_feats(character, package, &[])
+            .into_iter()
+            .filter(|grant| grant.feat == "improved_critical")
+            .flat_map(|grant| grant.targets)
+            .collect()
+    })
 }
 
 /// Whether Swashbuckler Weapon Training gives a weapon of the CRB table (no corpus record at hand)
@@ -642,16 +658,18 @@ pub fn doubled_threat_range((low, high): (u8, u8)) -> (u8, u8) {
 }
 
 /// The threat range a weapon copy shows: its record's ([`resolve_critical_threat_range`]), doubled
-/// once when [`threat_range_doubled_by`] names a source, and that source.
+/// once when [`threat_range_doubled_by`] names a source, and that source. `granted_targets` is
+/// [`granted_improved_critical_targets`] of `character`.
 pub fn weapon_critical_threat_range(
     character: &CharacterInput,
     weapon_item_id: &str,
     applied_modifiers: &[String],
     corpus: &SourcePackageContent,
+    granted_targets: &[String],
 ) -> Option<(DamageRollCriticalThreatRange, Option<&'static str>)> {
     let mut range = resolve_critical_threat_range(weapon_item_id, corpus)?;
     let doubled_by = equipment_converted_resolve(weapon_item_id, corpus)
-        .and_then(|record| threat_range_doubled_by(character, record, applied_modifiers, corpus));
+        .and_then(|record| threat_range_doubled_by(character, record, applied_modifiers, corpus, granted_targets));
     if doubled_by.is_some() {
         range.critical_threat_range = doubled_threat_range(range.critical_threat_range);
     }
@@ -1095,6 +1113,8 @@ pub struct ClassFeatureAttack {
     pub attack_ability: &'static str,
     /// A secondary natural attack's `-5`; `0` otherwise.
     pub attack_penalty: i16,
+    /// Further named terms of the attack roll (a template's `Wing attack` `-5`, Multiattack's `+3`).
+    pub attack_terms: Vec<(String, i16)>,
     /// What the damage roll adds, each named (the Strength a natural attack adds is one of them).
     pub damage: Vec<DamageRollFeatEffect>,
 }
@@ -1118,6 +1138,8 @@ const PREHENSILE_HAIR_PICK: &str = "ultimate_magic:class_feature:witch_hex_prehe
 /// * **Hair** (the Prehensile Hair hex): a secondary natural attack, `1d3` (`1d2` Small), Intelligence
 ///   to hit in place of Strength (`TOHIT|WitchHexStat-STR`), half Intelligence to damage and no
 ///   Strength (`DAMAGE|-STR`, `HairDamageBonus = WitchHexStat/2`).
+/// * A creature's natural attacks from its held templates
+///   ([`crate::rules_core::pilot_compute::held_natural_attacks`]).
 pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> Vec<ClassFeatureAttack> {
     use crate::rules_core::pilot_compute::{ability_modifier, apply_human_ability_bonus};
     use crate::rules_core::size::SizeCategory;
@@ -1149,6 +1171,7 @@ pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> V
             critical_multiplier: 2,
             attack_ability: "Dexterity",
             attack_penalty: 0,
+            attack_terms: Vec::new(),
             damage: vec![
                 entry(RuleSetId::Oa, "KB Selector", format!("Kinetic Blast: +1 per die ({:+})", tier), i16::from(tier)),
                 entry(book, source, format!("{source}: {ability} {value:+}"), value),
@@ -1164,6 +1187,7 @@ pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> V
             critical_multiplier: 2,
             attack_ability: "Strength",
             attack_penalty: 0,
+            attack_terms: Vec::new(),
             damage: vec![strength(), entry(RuleSetId::Crb, "Dragon Bite", format!("Dragon Bite: half Strength {half:+}"), half)],
         });
     }
@@ -1180,6 +1204,7 @@ pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> V
             critical_multiplier: if shifter >= 17 { 3 } else { 2 },
             attack_ability: "Strength",
             attack_penalty: 0,
+            attack_terms: Vec::new(),
             damage: vec![strength()],
         });
     }
@@ -1192,9 +1217,11 @@ pub fn class_feature_attacks(character: &CharacterInput, str_modifier: i16) -> V
             critical_multiplier: 2,
             attack_ability: "Intelligence",
             attack_penalty: -5,
+            attack_terms: Vec::new(),
             damage: vec![entry(RuleSetId::Um, "Prehensile Hair", format!("Prehensile Hair: half Intelligence {half:+}"), half)],
         });
     }
+    attacks.extend(crate::rules_core::pilot_compute::held_natural_attacks(character, str_modifier));
     attacks
 }
 
@@ -1555,6 +1582,21 @@ pub const DAMAGE_ABILITY_RULES: &[DamageAbilityRule] = &[
 /// The class the Swashbuckler Weapon Training term reads its level from.
 const SWASHBUCKLER_CLASS_ID: &str = "class:swashbuckler";
 
+/// [`weapon_names`] and the weapon its proficiency names (normalized), so a rule naming the longbow
+/// reaches the composite longbow (`PROFICIENCY:WEAPON|Longbow`).
+fn weapon_and_proficiency_names(record: &CorpusEquipmentRecord) -> Vec<String> {
+    use crate::rules_core::pilot_compute::equipped_weapon_stat_block;
+    let mut names = weapon_names(record);
+    names.extend(
+        [Some(record.identity.as_str()), record.base_item.as_deref()]
+            .into_iter()
+            .flatten()
+            .filter_map(|name| equipped_weapon_stat_block(name)?.proficiency_name)
+            .map(normalize_weapon_identity),
+    );
+    names
+}
+
 /// The weapon's names a rule may name it by (normalized): its record's, and its base item's.
 fn weapon_names(record: &CorpusEquipmentRecord) -> Vec<String> {
     std::iter::once(record.identity.as_str()).chain(record.base_item.as_deref()).map(normalize_weapon_identity).collect()
@@ -1719,14 +1761,14 @@ pub const ATTACK_ABILITY_RULES: &[AttackAbilityRule] = &[
     AttackAbilityRule {
         source: "Classically Trained",
         book: RuleSetId::AdventurersGuide,
-        holder: DamageAbilityHolder::ClassFeature { class_id: "class:westcrown_devil", from_level: 1, replaced_by: None },
+        holder: DamageAbilityHolder::ClassFeature { class_id: "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_474", from_level: 1, replaced_by: None },
         weapon: DamageAbilityWeapon::Named("Longsword"),
         ability: AttackAbility::Dexterity,
     },
     AttackAbilityRule {
         source: "Sabre Fighting",
         book: RuleSetId::AdventurersGuide,
-        holder: DamageAbilityHolder::ClassFeature { class_id: "class:red_mantis_assassin", from_level: 1, replaced_by: None },
+        holder: DamageAbilityHolder::ClassFeature { class_id: "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_325", from_level: 1, replaced_by: None },
         weapon: DamageAbilityWeapon::Named("Sawtooth Sabre"),
         ability: AttackAbility::Dexterity,
     },
@@ -1816,6 +1858,44 @@ pub fn attack_ability_rule(
         })
         .filter(|(value, _)| *value > governing)
         .max_by_key(|(value, _)| *value)
+}
+
+/// Throw Anything's attack half (CRB feat: "a +1 circumstance bonus on attack rolls made with thrown
+/// splash weapons", `BONUS:WEAPONPROF=TYPE.Splash|TOHIT|1`): 1 for a splash weapon when the character
+/// holds the feat or the alchemist's 1st-level grant of it (the holder of the damage half), else 0.
+pub fn throw_anything_attack(character: &CharacterInput, record: &CorpusEquipmentRecord) -> i16 {
+    let reaches = |holder| ability_rule_reaches(character, ("Throw Anything", holder, DamageAbilityWeapon::Typed("Splash")), record, &[], None);
+    let granted = DAMAGE_ABILITY_RULES.iter().any(|rule| rule.source == "Throw Anything" && reaches(rule.holder));
+    i16::from(granted || reaches(DamageAbilityHolder::Feat("Throw Anything")))
+}
+
+/// Power Attack's step while the character takes it (CRB feat: "a -1 penalty on all melee attack
+/// rolls ... to gain a +2 bonus on all melee damage rolls ... When your base attack bonus reaches +4,
+/// and every 4 points thereafter, the penalty increases by -1 and the bonus to damage increases by
+/// +2"): `1 + BAB / 4` when the character holds the feat and its toggle row (`power_attack`) is on
+/// (`EquippedActive`); `None` otherwise. The step is the attack penalty; [`power_attack_damage`] the damage.
+pub fn power_attack_step(character: &CharacterInput, base_attack_bonus: i16) -> Option<i16> {
+    use crate::rules_core::pilot_compute::{effective_character_feats, POWER_ATTACK_ITEM_ID};
+    let on = character.chosen.equipment_selections.iter().any(|selection| selection.item_id == POWER_ATTACK_ITEM_ID && selection.active_state == ActiveState::EquippedActive);
+    (on && crate::rules_core::feat_identity::holds(&effective_character_feats(character), "Power Attack")).then(|| 1 + base_attack_bonus.max(0) / 4)
+}
+
+/// The `feat_key` of Power Attack's damage effect on a melee weapon line ([`power_attack_damage`]).
+pub const POWER_ATTACK_EFFECT: &str = "Power Attack";
+
+/// Power Attack's damage bonus at `step` (CRB feat: +2 a step; "increased by half (+50%)" with a
+/// two-handed weapon; "halved" with an off-hand weapon).
+pub fn power_attack_damage(step: i16, wield: WieldCategory, hand: WeaponHandSlot) -> i16 {
+    match (wield, hand) {
+        (WieldCategory::TwoHanded, _) => step * 3,
+        (_, WeaponHandSlot::OffHand) => step,
+        _ => step * 2,
+    }
+}
+
+/// The words a weapon line's attack detail prints for Power Attack at `step`; empty with none.
+pub fn power_attack_attack_term(step: Option<i16>) -> String {
+    step.map_or_else(String::new, |step| format!(" + Power Attack ({:+})", -step))
 }
 
 /// Swashbuckler Weapon Training's attack half (`(level - 1) / 4` on attack rolls with the weapons
@@ -1958,6 +2038,93 @@ fn swashbuckler_weapon_training_reaching(
     (training > 0 && piercing_melee(character, record, applied_modifiers, wield)).then_some(training)
 }
 
+/// Alchemical silver (CRB p.155, "Alchemical Silver"): "a silvered slashing or piercing weapon
+/// takes a -1 penalty on damage rolls" (`BONUS:WEAPON|DAMAGE|-1|PRETYPE:1,PIERCING,SLASHING`); the
+/// material is a modifier on the copy. `None` for any other copy.
+fn silver_damage_penalty(record: &CorpusEquipmentRecord, applied_modifiers: &[String], corpus: &SourcePackageContent) -> Option<DamageRollFeatEffect> {
+    let silver = applied_modifiers
+        .iter()
+        .filter_map(|id| equipment_converted_resolve(id, corpus))
+        .find(|modifier| modifier.identity == "Material ~ Alchemical Silver" || modifier.identity == "ALCHM")?;
+    let tags = weapon_type_tags(record);
+    tags.iter().any(|tag| tag == "Piercing" || tag == "Slashing").then(|| DamageRollFeatEffect {
+        feat_key: "Alchemical Silver: -1 on damage with a silvered piercing or slashing weapon".to_owned(),
+        damage_bonus: -1,
+        table_cell: TableCellRef { rule_set: RuleSetId::Crb, table: "equipmods".to_owned(), row_key: silver.identity.clone(), column_key: String::new() },
+    })
+}
+
+/// A worn item's damage line for a weapon it names (Greater Bracers of Archery: "+1 competence
+/// bonus on damage rolls" with a longbow or shortbow the wearer is proficient with): the weapon, the
+/// value, the line's label and its bonus type.
+type WornDamageLine = (String, i16, String, Option<String>);
+
+/// The [`WornDamageLine`]s the worn (`EquippedActive`) items state, rendered once per character from
+/// the live rule package, as the attack half is (`worn_item_attack_terms`). Empty when no worn record
+/// states a weapon line, or no package loads.
+fn worn_item_named_damage(character: &CharacterInput) -> Vec<WornDamageLine> {
+    use crate::rules_core::pilot_compute::{character_is_proficient_with, equipped_weapon_stat_block};
+    use crate::rules_core::sheet_rule::{render_sheet, BonusTarget, CharacterFacts, HeldSeed, SheetLineValue, WeaponRef};
+    let Some(package) = crate::rules_core::corpus_loader::live_sheet_rules() else { return Vec::new() };
+    let damage_weapon = |id: &str| match package.rule(id).and_then(|rule| rule.target.as_ref()) {
+        Some(BonusTarget::Damage(WeaponRef::Named(weapon))) => Some(weapon.clone()),
+        _ => None,
+    };
+    let mut worn = character.clone();
+    worn.chosen.equipment_selections.retain(|selection| selection.active_state == ActiveState::EquippedActive);
+    let records: Vec<&str> = worn
+        .chosen
+        .equipment_selections
+        .iter()
+        .filter_map(|selection| package.find("equipment", &slug(selection.item_id.strip_prefix("item:").unwrap_or(&selection.item_id))).map(String::as_str))
+        .collect();
+    let weapons: Vec<String> =
+        records.iter().flat_map(|id| (0..).map_while(move |n| package.rule(&format!("{id}#weapon{n}")).map(|_| format!("{id}#weapon{n}")))).filter_map(|id| damage_weapon(&id)).collect();
+    if weapons.is_empty() {
+        return Vec::new();
+    }
+    // The line gates on proficiency with the weapon it names; the record carries none, so the facts
+    // take the engine's own verdict, as the attack half does.
+    let mut facts = CharacterFacts::from_record(&worn);
+    for weapon in weapons {
+        if equipped_weapon_stat_block(&weapon).and_then(|entry| character_is_proficient_with(character, entry)) == Some(true) {
+            facts.proficiencies.insert(weapon);
+        }
+    }
+    render_sheet(package, &HeldSeed::from_record(&worn), &facts)
+        .iter()
+        .filter(|line| line.condition.is_none() && records.contains(&line.id.split('#').next().unwrap_or(&line.id)))
+        .filter_map(|line| {
+            let SheetLineValue::Resolved(value) = line.value else { return None };
+            let weapon = damage_weapon(&line.id)?;
+            let bonus_type = package.rule(&line.id)?.bonus_type.as_ref().map(|t| t.name.clone());
+            Some((weapon, i16::try_from(value).ok()?, line.label.clone(), bonus_type))
+        })
+        .collect()
+}
+
+/// The [`WornDamageLine`]s that name this weapon (its record's or base item's name, or the weapon its
+/// proficiency names, so a longbow's line covers the composite longbow); one bonus of a type counts,
+/// the higher.
+fn worn_damage_reaching(lines: &[WornDamageLine], record: &CorpusEquipmentRecord) -> Vec<DamageRollFeatEffect> {
+    let names = weapon_and_proficiency_names(record);
+    let mut best: Vec<&WornDamageLine> = Vec::new();
+    for line in lines.iter().filter(|line| names.contains(&normalize_weapon_identity(&line.0))) {
+        match best.iter_mut().find(|held| held.3.is_some() && held.3 == line.3) {
+            Some(held) if held.1 < line.1 => *held = line,
+            Some(_) => {}
+            None => best.push(line),
+        }
+    }
+    best.into_iter()
+        .map(|(_, value, label, _)| DamageRollFeatEffect {
+            feat_key: format!("{label} (worn)"),
+            damage_bonus: *value,
+            table_cell: TableCellRef { rule_set: RuleSetId::Crb, table: "equipment".to_owned(), row_key: label.clone(), column_key: String::new() },
+        })
+        .collect()
+}
+
 /// What the equipment-sets file states per copy, as [`weapon_rows`] reads it.
 struct CopyFactsIn<'a> {
     quantities: &'a [(CopyKey, u32)],
@@ -1983,7 +2150,13 @@ fn weapon_rows(
         .iter()
         .filter_map(|feat_key| resolve_feat_damage_effect(feat_key))
         .collect();
+    let worn_damage = worn_item_named_damage(character);
+    let power_attack = (state == ActiveState::EquippedActive)
+        .then(|| power_attack_step(character, crate::rules_core::pilot_compute::compute_pilot_base_chassis(character).base_attack_bonus))
+        .flatten();
 
+    // Read once for every weapon row: it computes the chassis.
+    let granted_targets = std::cell::OnceCell::new();
     let selections = &character.chosen.equipment_selections;
     let keys = copy_keys(selections.iter().map(|selection| (selection.item_id.as_str(), copy_bonus(selection))));
     selections
@@ -2019,6 +2192,15 @@ fn weapon_rows(
                 let wield = strength.as_ref().map(|part| part.wield_category);
                 let bow_rating = bow_ratings.iter().find(|(copy, _)| *copy == key).map(|(_, rating)| *rating);
                 feat_effects.extend(damage_rule_effects(character, record, &selection.applied_modifiers, wield, str_modifier, bow_rating));
+                feat_effects.extend(silver_damage_penalty(record, &selection.applied_modifiers, corpus));
+                feat_effects.extend(worn_damage_reaching(&worn_damage, record));
+                if let (Some(step), Some(part)) = (power_attack, strength.as_ref().filter(|_| weapon_type_tags(record).iter().any(|tag| tag == "Melee"))) {
+                    feat_effects.push(DamageRollFeatEffect {
+                        feat_key: POWER_ATTACK_EFFECT.to_owned(),
+                        damage_bonus: power_attack_damage(step, part.wield_category, hand),
+                        table_cell: TableCellRef { rule_set: RuleSetId::Crb, table: "feats".to_owned(), row_key: "Power Attack".to_owned(), column_key: String::new() },
+                    });
+                }
             }
 
             Some(WeaponDamageBreakdown {
@@ -2042,8 +2224,14 @@ fn weapon_rows(
                     }
                     enhancement
                 }),
-                critical_threat_range: weapon_critical_threat_range(character, weapon_item_id, &selection.applied_modifiers, corpus)
-                    .map(|(range, _)| range),
+                critical_threat_range: weapon_critical_threat_range(
+                    character,
+                    weapon_item_id,
+                    &selection.applied_modifiers,
+                    corpus,
+                    granted_targets.get_or_init(|| granted_improved_critical_targets(character)),
+                )
+                .map(|(range, _)| range),
                 critical_multiplier: resolve_critical_multiplier(weapon_item_id, corpus),
                 feat_effects,
                 in_hand: state == ActiveState::EquippedActive,
@@ -2451,20 +2639,24 @@ pub fn thrown_line_rows(
         id: format!("{prefix}{line_slug}"),
         ..row.clone()
     });
-    // A thrown attack is a ranged attack: what worn items add to ranged attacks is in it.
+    // A thrown attack is a ranged attack: it adds what worn items add to ranged attacks beyond the
+    // every-attack lines the melee line already holds.
     let (worn_ranged, worn_ranged_words) = crate::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::worn_item_ranged_attack_term(character);
     for ((suffix, label), ability_name, ability, why) in lines {
         let line = weapon_line_name(name, label);
         let line_slug = weapon_copy_line(&format!("{kind}{suffix}"), nth);
         let ranged = if suffix == THROWN_LINE.0 { worn_ranged } else { 0 };
         let ranged_term = if ranged == 0 { String::new() } else { format!(" + worn items on ranged attacks ({ranged:+}: {worn_ranged_words})") };
-        let value = attack - melee_ability + ability + ranged;
+        // The melee line's Power Attack penalty is not on this line: it is not a melee attack.
+        let power_attack = power_attack_step(character, base_attack_bonus).unwrap_or(0);
+        let power_attack_term = if power_attack == 0 { String::new() } else { format!(" less its Power Attack ({:+})", -power_attack) };
+        let value = attack - melee_ability + ability + ranged + power_attack;
         let mut added = vec![ComputationExplanation {
             id: format!("combat.weapon_attack_bonus.{line_slug}"),
             value,
             detail: format!(
                 "Attack bonus with the equipped {line}: the {name}'s attack ({attack:+}) with {ability_name} ({ability:+}) in place of \
-                 its melee ability ({melee_ability:+}){ranged_term} = {value}: {why}; its damage adds Strength."
+                 its melee ability ({melee_ability:+}){power_attack_term}{ranged_term} = {value}: {why}; its damage adds Strength."
             ),
         }];
         added.extend(named(rows, "combat.weapon_threat_range_low.", &line_slug));
@@ -2932,7 +3124,7 @@ mod carried_weapon_tests {
         let corpus = load_equipment_corpus(&[BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") }]);
         let elsewhere = CopyKey { item_id: "Dagger (Base)".to_owned(), bonus: 0, ordinal: 3 };
         let plain = compute_encumbrance(&loadout(), &corpus, 12, SizeCategory::Medium, &[], &[]);
-        let named_elsewhere = compute_encumbrance_sized(&loadout(), &corpus, 12, SizeCategory::Medium, &[], &[], &[], &[(elsewhere, 0.25)], &[]);
+        let named_elsewhere = compute_encumbrance_sized(&loadout(), &corpus, 12, SizeCategory::Medium, &[], &[], &[], &[(elsewhere, 0.25)], &[], None);
         assert_eq!(named_elsewhere, plain);
         assert_eq!(copy_listed_copper(Some(15.0), None, 1, 1), Some(crate::rules_core::money::gp_to_copper(15.0)));
     }
@@ -3552,6 +3744,28 @@ mod damage_ability_rule_tests {
         assert_eq!(critical(&scimitar), (Some((18, 20)), Some(2)), "not the chosen weapon");
     }
 
+    /// Improved Critical (Longbow) reaches the composite longbow, whose proficiency is the longbow
+    /// (PCGen `Composite Longbow (Base)` `PROFICIENCY:WEAPON|Longbow`); worn Bracers of Falcon's Aim
+    /// grant Improved Critical with the light crossbow among its targets (APG Aspect of the Falcon),
+    /// stowed ones nothing.
+    #[test]
+    fn improved_critical_reaches_a_weapon_by_its_proficiency_and_by_a_worn_items_grant() {
+        let longbow = [("choice:improved_critical_target", "weapon:Longbow")];
+        let composite = character(FIGHTER, &["Improved Critical"], &longbow, "Longbow (Composite)", &[]);
+        assert_eq!(critical(&composite).0, Some((19, 20)), "the composite longbow is a longbow");
+        let mut crossbow = character(FIGHTER, &[], &[], "Crossbow (Light)", &[]);
+        assert_eq!(critical(&crossbow).0, Some((19, 20)), "no feat, no bracers");
+        crossbow.chosen.equipment_selections.push(EquipmentSelection {
+            item_id: "item:bracers_of_falcon_s_aim".to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: Vec::new(),
+        });
+        assert_eq!(critical(&crossbow).0, Some((17, 20)), "the worn bracers' Improved Critical");
+        crossbow.chosen.equipment_selections[1].active_state = ActiveState::SelectedInactive;
+        assert_eq!(critical(&crossbow).0, Some((19, 20)), "stowed bracers grant nothing");
+    }
+
     /// Keen doubles the threat range; with Improved Critical as well it is still doubled once.
     #[test]
     fn keen_doubles_the_threat_range_and_never_stacks_with_improved_critical() {
@@ -3740,16 +3954,16 @@ mod attack_ability_rule_tests {
     /// Classically Trained (Westcrown Devil): Dexterity on a longsword's attack.
     #[test]
     fn classically_trained_puts_dexterity_on_a_longswords_attack() {
-        let devil = character("class:westcrown_devil:1", "Longsword (Base)");
+        let devil = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_474:1", "Longsword (Base)");
         assert_eq!(share(&devil, dexterity, 22), 6, "{}", attack(&devil).detail);
         assert!(attack(&devil).detail.contains("Classically Trained"));
-        assert_eq!(share(&character("class:westcrown_devil:1", "Scimitar (Base)"), dexterity, 22), 0);
+        assert_eq!(share(&character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_474:1", "Scimitar (Base)"), dexterity, 22), 0);
     }
 
     /// Sabre Fighting (Red Mantis Assassin): Dexterity on a sawtooth sabre's attack.
     #[test]
     fn sabre_fighting_puts_dexterity_on_a_sawtooth_sabres_attack() {
-        let mantis = character("class:red_mantis_assassin:1", "Sawtooth Sabre");
+        let mantis = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_325:1", "Sawtooth Sabre");
         assert_eq!(share(&mantis, dexterity, 22), 6, "{}", attack(&mantis).detail);
         assert!(attack(&mantis).detail.contains("Sabre Fighting"));
         assert_eq!(share(&character("class:fighter:1", "Sawtooth Sabre"), dexterity, 22), 0);
@@ -3985,15 +4199,15 @@ mod granted_attack_tests {
         assert!(intelligence_entries(&acid("class:fighter:1")).is_empty());
     }
 
-    /// The Bomb row's attack row: base attack (+3 at alchemist 5) + Dexterity (+6) + size (+0) = 9,
-    /// a thrown ranged attack.
+    /// The Bomb row's attack row: base attack (+3 at alchemist 5) + Dexterity (+6) + size (+0) +
+    /// Throw Anything (+1, a thrown splash weapon) = 10, a thrown ranged attack.
     #[test]
     fn the_bomb_row_has_an_attack_row_of_base_attack_and_dexterity() {
         let input = character("class:alchemist:5", &[]);
         let corpus = corpus();
         let combat = crate::rules_core::pilot_compute_corpus::granted_attack_combat_rows(&compute_pilot_base_chassis(&input), &input, &corpus);
         let attack = combat.iter().find(|row| row.id == "combat.weapon_attack_bonus.bomb").expect("the bomb's attack row");
-        assert_eq!(attack.value, 9, "{}", attack.detail);
+        assert_eq!(attack.value, 10, "{}", attack.detail);
         assert!(granted_attack_selections(&character("class:fighter:5", &[])).is_empty());
     }
 
@@ -4097,6 +4311,32 @@ mod granted_attack_tests {
         assert_eq!(blast.value, 9, "{}", blast.detail);
         let hair = attack(&with_prehensile_hair(character("class:witch:1", &[])), "combat.weapon_attack_bonus.hair");
         assert_eq!(hair.value, -1, "{}", hair.detail);
+    }
+
+    /// A natural class-feature attack (the shifter's claws) prints its category row as the sheet words it,
+    /// `Natural-Melee`; a kinetic blast is no natural attack and prints none.
+    #[test]
+    fn a_natural_class_feature_attack_prints_its_category_row() {
+        let corpus = corpus();
+        let category = |class: &str, id: &str| {
+            let input = character(class, &[]);
+            crate::rules_core::pilot_compute_corpus::granted_attack_combat_rows(&compute_pilot_base_chassis(&input), &input, &corpus)
+                .into_iter()
+                .find(|row| row.id == id)
+                .map(|row| row.detail)
+        };
+        let claw = category("class:shifter:1", "combat.weapon_category.shifterclaw").expect("a claw category row");
+        assert!(claw.starts_with("Natural-Melee:"), "{claw}");
+        assert!(category("class:kineticist:5", "combat.weapon_category.kineticblast").is_none());
+        let bite = category("class:dragon_disciple:2", "combat.weapon_category.dragonbite").expect("a bite category row");
+        assert!(bite.starts_with("Natural-Melee:"), "{bite}");
+        let input = with_prehensile_hair(character("class:witch:1", &[]));
+        let hair = crate::rules_core::pilot_compute_corpus::granted_attack_combat_rows(&compute_pilot_base_chassis(&input), &input, &corpus)
+            .into_iter()
+            .find(|row| row.id == "combat.weapon_category.hair")
+            .map(|row| row.detail)
+            .expect("a hair category row");
+        assert!(hair.starts_with("Natural-Melee:"), "{hair}");
     }
 }
 

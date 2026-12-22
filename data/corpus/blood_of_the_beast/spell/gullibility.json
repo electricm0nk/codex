@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:22Z",
+  "data": {
+    "key": "Gullibility",
+    "school": "Enchantment",
+    "level": 3,
+    "description": "You befuddle the target's mind, making it more willing to believe even the most outlandish tales. The target takes a -10 penalty on Sense Motive checks for the spell's duration. In addition, creatures that attempt to lie to or deceive the target gain a +10 bonus on their Bluff checks, as if the target wanted to believe them and was drunk or impaired simultaneously. Furthermore, the believability of any lie told to a creature under the effects of gullibility increases by one step; an impossible lie seems far-fetched, a far-fetched lie seems unlikely, and an unlikely lie seems believable. A creature gains no benefits from glibness on Bluff checks to lie to or deceive a creature that is under the effects of gullibility; in effect, gullibility renders a target so willing to believe what others say that glibness cannot make their words any more believable."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_spells.lst",
+    "sha256": "c03b35b49ad09a7358129f52cd99fe2d059b27f07a890c3ed0cefcb11ea22854",
+    "line": 18,
+    "record_key": "Gullibility"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

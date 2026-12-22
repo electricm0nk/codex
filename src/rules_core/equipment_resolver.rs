@@ -27,6 +27,7 @@ use crate::rules_core::rules_catalog::{
 use crate::rules_core::equipment_record::CorpusEquipmentRecord;
 use crate::rules_core::source_content::{SourceContentKind, SourcePackageContent};
 use std::collections::HashMap;
+use crate::rules_core::sheet_rule::book_source_date;
 
 fn normalize_equipment_name(name: &str) -> String {
     let stripped = match name.find('(') {
@@ -140,14 +141,15 @@ fn resolve_equipment_pair<'a>(
     Some((found, table_cell_for(rule_set, &found.identity)))
 }
 
-/// Where each equipment record of a bundle answers, as its rank in `records_by_kind` order (by
-/// provenance, then insertion): the first rank wins, as the resolver's passes always read it. Built
+/// Where each equipment record of a bundle answers, as its rank in load order: the first rank wins,
+/// as the resolver's passes always read it, except that an identity two books print answers with
+/// its newest dated printing (each record's `source_ref.source_path` names its book). Built
 /// once per bundle (`SourcePackageContent::equipment_lookup`), so a resolve is a few map reads and
 /// not a copy and sort of every record: the sheet resolves each held item many times per load,
 /// over every book's equipment.
 #[derive(Debug, Clone, Default)]
 pub struct EquipmentLookup {
-    /// The bundle's `records` positions of its equipment records, in `records_by_kind` order.
+    /// The bundle's `records` positions of its equipment records, in load order.
     order: Vec<usize>,
     identity: HashMap<String, usize>,
     name: HashMap<String, usize>,
@@ -162,14 +164,15 @@ impl EquipmentLookup {
             order: (0..corpus.records.len()).filter(|&at| equipment_at(corpus, at).is_some()).collect(),
             ..Default::default()
         };
-        // A stable sort: records of one provenance keep their insertion order, as in `records_by_kind`.
-        lookup.order.sort_by(|&a, &b| {
-            let (a, b) = (&corpus.records[a].source_ref, &corpus.records[b].source_ref);
-            (a.source_path.as_str(), a.line).cmp(&(b.source_path.as_str(), b.line))
-        });
+        // When two books print one identity the newest dated printing answers (PCGen loads the later
+        // book over the earlier); an undated book only when no dated one prints it; ties keep the first.
+        let printed = |rank: usize| book_source_date(&corpus.records[lookup.order[rank]].source_ref.source_path);
         for (rank, &at) in lookup.order.iter().enumerate() {
             let record = equipment_at(corpus, at).expect("the order holds equipment records only");
-            lookup.identity.entry(record.identity.clone()).or_insert(rank);
+            let held = *lookup.identity.entry(record.identity.clone()).or_insert(rank);
+            if printed(rank) > printed(held) {
+                lookup.identity.insert(record.identity.clone(), rank);
+            }
             lookup.name.entry(record.name.clone()).or_insert(rank);
             lookup.normalized_name.entry(normalize_equipment_name(&record.name)).or_insert(rank);
             lookup.normalized_identity.entry(normalize_equipment_name(&record.identity)).or_default().push(rank);
@@ -693,23 +696,63 @@ mod tests {
         assert!(resolve * 4 < copy, "one resolve {resolve:?}, one copy of the equipment list {copy:?}");
     }
 
-    /// Every record of every book answers to its identity with the record the provenance order
-    /// puts first, as it did when the resolver read `records_by_kind` (population: every settled
-    /// equipment record of every book).
+    /// Every record of every book answers to its identity with its newest dated printing; an
+    /// undated book's record only when no dated book prints the identity; ties to the record loaded
+    /// first (population: every settled equipment record of every book).
     #[test]
-    fn every_identity_resolves_to_the_first_record_in_provenance_order() {
+    fn every_identity_resolves_to_its_newest_printing() {
+        use crate::rules_core::sheet_rule::book_source_date;
         let corpus = every_book_equipment();
-        let mut first: std::collections::HashMap<&str, &CorpusEquipmentRecord> = std::collections::HashMap::new();
-        for record in corpus.records_by_kind(SourceContentKind::Equipment) {
+        let mut newest: std::collections::HashMap<&str, (Option<&str>, &CorpusEquipmentRecord)> =
+            std::collections::HashMap::new();
+        for record in &corpus.records {
             if let SourceContentPayload::Equipment(item) = record.payload {
-                first.entry(item.identity.as_str()).or_insert(item);
+                let printed = book_source_date(&record.source_ref.source_path);
+                let held = newest.entry(item.identity.as_str()).or_insert((printed, item));
+                if printed > held.0 {
+                    *held = (printed, item);
+                }
             }
         }
-        assert!(first.len() > 5_000, "every book came in: {}", first.len());
-        for (identity, expected) in &first {
+        assert!(newest.len() > 5_000, "every book came in: {}", newest.len());
+        for (identity, (_, expected)) in &newest {
             let got = equipment_converted_resolve(identity, &corpus).unwrap_or_else(|| panic!("{identity} resolves"));
             assert!(std::ptr::eq(got, *expected), "{identity}: got {} from another record", got.name);
         }
+    }
+
+    fn two_books(first: (&'static str, &'static str), second: (&'static str, &'static str)) -> SourcePackageContent<'static> {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let root = |(book_id, dir): (&'static str, &'static str)| BookCorpusRoot { book_id, dir: std::path::Path::new(dir) };
+        load_equipment_corpus(&[root(first), root(second)])
+    }
+
+    fn kit(corpus: &SourcePackageContent<'_>) -> (Option<f64>, Option<f64>) {
+        let record = equipment_converted_resolve("Alchemist's Kit", corpus).expect("the kit resolves");
+        (record.weight_lbs, record.cost_gp)
+    }
+
+    /// Two books print `Alchemist's Kit` (2010-08: 5 lb, 25 gp; 2012-08: 24 lb, 40 gp): the newest
+    /// printing answers, whichever book loads first, as PCGen's book order makes it.
+    #[test]
+    fn an_identity_two_books_print_resolves_to_the_newest_printing() {
+        let apg = ("advanced_players_guide", "data/corpus/advanced_players_guide");
+        let ue = ("ultimate_equipment", "data/corpus/ultimate_equipment");
+        assert_eq!(kit(&two_books(apg, ue)), (Some(24.0), Some(40.0)));
+        assert_eq!(kit(&two_books(ue, apg)), (Some(24.0), Some(40.0)));
+    }
+
+    /// A book with no printing date never replaces a dated printing; between two undated books the
+    /// one loaded first answers, as before printings were ranked.
+    #[test]
+    fn an_undated_book_yields_to_a_dated_printing_and_two_undated_keep_load_order() {
+        let apg = ("advanced_players_guide", "data/corpus/advanced_players_guide");
+        let ue_undated = ("an_undated_book", "data/corpus/ultimate_equipment");
+        assert_eq!(kit(&two_books(ue_undated, apg)), (Some(5.0), Some(25.0)));
+        assert_eq!(kit(&two_books(apg, ue_undated)), (Some(5.0), Some(25.0)));
+        let apg_undated = ("b_undated_book", "data/corpus/advanced_players_guide");
+        assert_eq!(kit(&two_books(apg_undated, ue_undated)), (Some(5.0), Some(25.0)));
+        assert_eq!(kit(&two_books(ue_undated, apg_undated)), (Some(24.0), Some(40.0)));
     }
 
 
@@ -871,7 +914,8 @@ mod tests {
         // has the full story). 3312 - 3 = 3309; 4 + 3 = 7.
         assert_eq!(count(EQUIPMENT_BOOK_CRB), 3309);
         assert_eq!(count(EQUIPMENT_BOOK_APG), 375);
-        assert_eq!(count(EQUIPMENT_BOOK_ACG), 319);
+        // 319 -> 317: the two ACG `.FORGET` directive rows left the gap table (CODEX-136).
+        assert_eq!(count(EQUIPMENT_BOOK_ACG), 317);
         assert_eq!(count(EQUIPMENT_BOOK_B1), 7);
         assert_eq!(count(EQUIPMENT_BOOK_ARG), 215);
         assert_eq!(count(EQUIPMENT_BOOK_PU), 42);
@@ -996,7 +1040,18 @@ mod tests {
         // the proven total.
         // + 349 gap rows of the two Player Companion books (adventurers_armory_2 258 +
         // melee_tactics_toolbox 91, `tests/corpus_catalogs/equipment_gap_tables.rs`): 8,468.
-        assert_eq!(rows.len(), 8_468);
+        // + 311 gap rows of adventurers_armory (same file's `EXPECTED_PER_BOOK`): 8,779.
+        // + 281 gap rows of technology_guide (same file's `EXPECTED_PER_BOOK`): 9,060.
+        // + 140 gap rows of monster_hunters_handbook (same file's `EXPECTED_PER_BOOK`): 9,200.
+        // + 135 gap rows of animal_archive (133 items + 2 modifiers; same file's `EXPECTED_PER_BOOK`): 9,335.
+        // + 15 gap rows of martial_arts_handbook (13 items + 2 modifiers): 9,350.
+        // + 43 gap rows of advanced_class_origins (37 items + 6 modifiers): 9,393.
+        // + 1 gap row of occult_origins (Scarab of the Second Throne): 9,394.
+        // + 13 gap rows of haunted_heroes_handbook: 9,407.
+        // + 8 gap rows of heroes_of_golarion: 9,415.
+        // + 1 gap row of blood_of_the_beast (the Clockwork artisan's-tools modifier): 9,416.
+        // - 2 gap rows of advanced_class_guide (the `.FORGET` directive rows, CODEX-136): 9,414.
+        assert_eq!(rows.len(), 9_414);
 
         // CRB first, then the documented chain order -- the property the
         // "CRB behaviour unchanged" guarantee rests on.
@@ -1199,6 +1254,11 @@ mod tests {
         // Adaptation/...)` rows -- the same shape: a variant `KEY:` the
         // free-form matcher resolves to its base row. A caller holding a
         // catalog key resolves by that key (the remedy in this test's doc).
+        // GREW 31 -> 42: the ten books added to the book table bring the same shape --
+        // `Arrow (Whistling/20)`, `Bullet (Screaming)`, `Artisan's Tools (Clockwork)`, the cheap and
+        // expensive `Hat`/`Mask`/`Vest` rows, `Ram` and `Figurine of Wondrous Power (Glass Walrus)`:
+        // a variant or same-named `KEY:` the free-form matcher resolves to another real row. Re-derived
+        // from `cargo test -p codex --lib -- --include-ignored the_two_lookups_agree_on_every_catalog_key`.
         assert_eq!(
             disagreements,
             vec![
@@ -1206,6 +1266,8 @@ mod tests {
                 "Adamantine (Light Armor)",
                 "Adamantine (Medium Armor)",
                 "Adamantine (Weapon)",
+                "Arrow (Whistling/20)",
+                "Artisan's Tools (Clockwork)",
                 "Backpack (Carrier)",
                 "Backpack (Hydration)",
                 "Backpack (Weaponrack)",
@@ -1213,6 +1275,7 @@ mod tests {
                 "Bolt (Alchemical Fire)",
                 "Bolt (Liquid Ice)",
                 "Bolt (Poison)",
+                "Bullet (Screaming)",
                 "Bullet (Sling/Alchemical)",
                 "Chest (Huge Treasure)",
                 "Chest (Large Treasure)",
@@ -1221,17 +1284,25 @@ mod tests {
                 "Feather Token (Catapult)",
                 "Feather Token (Ram)",
                 "Feather Token (Siege Tower)",
+                "Figurine of Wondrous Power (Glass Walrus)",
                 "Greatclub (Brutally Weighted)",
+                "Hat (Cheap/Light)",
+                "Hat (Expensive/Heavy)",
                 "Incense (10 sticks)",
+                "Mask (Cheap)",
+                "Mask (Expensive)",
                 "Mithral (Heavy Armor)",
                 "Mithral (Item)",
                 "Mithral (Medium Armor)",
                 "OBSIDIAN",
                 "REACH",
                 "ROPE",
+                "Ram",
                 "Rod (Storm Kindler's)",
                 "Scroll (Planar Adaptation/Arcane)",
                 "Scroll (Planar Adaptation/Divine)",
+                "Vest (cheap)",
+                "Vest (expensive)",
                 "Wooden",
             ],
             "a cross-book identity collision outside this pinned set means a newly ambiguous id \

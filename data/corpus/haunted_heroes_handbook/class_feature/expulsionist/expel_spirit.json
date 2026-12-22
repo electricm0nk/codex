@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Expulsionist ~ Expel Spirit",
+    "name": "Expel Spirit",
+    "class": "Inquisitor",
+    "description": "An expulsionist receives Alignment Channel and Turn Undead as bonus feats. She can channel energy %1 times per day as per a cleric with an effective level equal to her inquisitor level, but only to harm or turn evil outsiders or undead (treating all evil outsiders as undead creatures for the purpose of determining whether they can be affected by Turn Undead). She can take other feats that add to this ability, such as Extra Channel or Improved Channel, but not other feats that fundamentally alter this ability, such as Elemental Channel, and she cannot select Alignment Channel multiple times. The DC to save against this ability is %2.|3+CHA|10+InquisitorLVL/2+CHA &nl; An expulsionist can expend one use of her channel energy ability to attempt to force a possessing creature from its host body. The expulsionist must make a melee touch attack against the possessed creature; if successful, the expulsionist deals damage to the possessing creature as if it were targeted by the expulsionist’s channel energy ability (regardless of the possessing creature’s creature type), and the possession effect ceases as the possessing creature is ejected from the host body. A successful Will save (DC %1) halves the damage taken and negates the expulsion.|10+InquisitorLVL/2+CHA|PRECLASS:1,Inquisitor=8",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Expulsionist ~ Expel Spirit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.ExpulsionistClassFeatures.SpecialQuality.Supernatural.Channel Energy"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "An expulsionist receives Alignment Channel and Turn Undead as bonus feats. She can channel energy %1 times per day as per a cleric with an effective level equal to her inquisitor level, but only to harm or turn evil outsiders or undead (treating all evil outsiders as undead creatures for the purpose of determining whether they can be affected by Turn Undead). She can take other feats that add to this ability, such as Extra Channel or Improved Channel, but not other feats that fundamentally alter this ability, such as Elemental Channel, and she cannot select Alignment Channel multiple times. The DC to save against this ability is %2.|3+CHA|10+InquisitorLVL/2+CHA"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; An expulsionist can expend one use of her channel energy ability to attempt to force a possessing creature from its host body. The expulsionist must make a melee touch attack against the possessed creature; if successful, the expulsionist deals damage to the possessing creature as if it were targeted by the expulsionist’s channel energy ability (regardless of the possessing creature’s creature type), and the possession effect ceases as the possessing creature is ejected from the host body. A successful Will save (DC %1) halves the damage taken and negates the expulsion.|10+InquisitorLVL/2+CHA|PRECLASS:1,Inquisitor=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Turn Undead"
+      },
+      {
+        "key": "ADD",
+        "value": "FEAT|Alignment Channel"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 57,
+    "record_key": "Expulsionist ~ Expel Spirit"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

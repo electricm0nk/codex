@@ -138,11 +138,21 @@ fn market_counts() {
     // newest books' equipment (172 + 92 equipment sheet rules): shown + 226, dropped 38 (the 226 is Magic +53, Gear +116,
     // Weapons +49, Armor +5, Shields +3; the old values were 3680, 1624, 480, 63, 31).
     println!("Magic {} Gear {} Weapons {} Armor {} Shields {}", shown["Magic"], shown["Gear"], shown["Weapons"], shown["Armor"], shown["Shields"]);
-    assert_eq!(shown["Magic"], 3733);
-    assert_eq!(shown["Gear"], 1740);
-    assert_eq!(shown["Weapons"], 529);
-    assert_eq!(shown["Armor"], 68);
-    assert_eq!(shown["Shields"], 34);
+    // monster_hunters_handbook's 140 items: Magic +84, Gear +56 (3733, 2030 before; this test's own print).
+    // animal_archive's 133 items: Magic +12, Gear +121 (3817, 2086 before; this test's own print).
+    // martial_arts_handbook's 13 items: Magic +2, Gear +7, Weapons +4 (3829, 2207, 585 before; this test's own print).
+    // advanced_class_origins's 37 items: Magic +31 (3831 before; this test's own print); the other 6 are the book's
+    // product-identity items, kept as `Codex-Named Unit (...)` records and dropped with reason `codex_named_unit`.
+    // occult_origins's 1 item (Scarab of the Second Throne): Magic +1 (3862 before; this test's own print).
+    // haunted_heroes_handbook's 13 items: Magic +5, Gear +7, Weapons +1 (3863, 2214, 589 before; this test's own print).
+    // heroes_of_golarion's 8 items: Magic +1, Weapons +7 (3868, 590 before; this test's own print).
+    assert_eq!(shown["Magic"], 3869);
+    // adventurers_armory's equipment: Gear +90, Weapons +24, Armor +2 (1740, 529, 68 before).
+    // technology_guide's 238 items: Gear +200, Weapons +32, Armor +5, Shields +1 (1830, 553, 70, 34 before).
+    assert_eq!(shown["Gear"], 2221);
+    assert_eq!(shown["Weapons"], 597);
+    assert_eq!(shown["Armor"], 75);
+    assert_eq!(shown["Shields"], 35);
 
     let out = repo_root().join("tests/fixtures/market/market-counts.json");
     std::fs::create_dir_all(out.parent().unwrap()).unwrap();

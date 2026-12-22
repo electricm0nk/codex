@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T03:09:25Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_152)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_152)",
+    "cost_gp": 75.0,
+    "weight_lbs": 10.0,
+    "description": "Details the strict restrictions followers must follow."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/adventurers_armory/aa_equip.lst",
+    "sha256": "94f7b9f9a47fe5312579f7e309a5b3014da2a417e8026ed913cac1a2bd99051f",
+    "line": 152,
+    "record_key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_152)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "adventurers_armory:aa_equip.lst:152"
+  }
+}

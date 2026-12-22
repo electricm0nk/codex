@@ -1,0 +1,1 @@
+{"var":"vd8d748fa9f50df7a","label":"Mythmaker Guardian","declared_by":["heroes_of_golarion:class_feature:priest_of_the_fallen_mythmaker"],"contributions":[{"rule_id":"heroes_of_golarion:class_feature:mythmaker_guardian","expr":{"Const":1},"bonus_type":{"name":"Boolean","mode":"Plain"},"when":"Always"}],"provenance":{}}

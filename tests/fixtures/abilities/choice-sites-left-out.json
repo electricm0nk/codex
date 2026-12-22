@@ -41,5 +41,36 @@
     },
     "reason": "nothing grants it in PCGen",
     "proof": "Its key `Gifted Adept ~ Psychic` appears on its own row only (oa_abilities_class.lst:2076). The trait that chose a Gifted Adept spell is commented out (uca_abilities_traits.lst:111 `#Gifted Adept`); the live trait (apg_abilities.lst:44) has no CHOOSE: or ABILITY:, and no line selects TYPE=Gifted Adept."
+  },
+  {
+    "site": {
+      "path": "data/corpus/advanced_class_guide/class_feature/shaman_hex/fetish.json",
+      "mechanism": "abilitypool",
+      "target": "Spell Focus",
+      "grantor": "other",
+      "owner": "Shaman Hex",
+      "rules": [
+        "advanced_class_guide:class_feature:shaman_hex_fetish",
+        "advanced_class_guide:class_feature:shaman_hex_fetish#bonus1"
+      ]
+    },
+    "reason": "only an organized-play .MOD row adds the pool",
+    "organized_play_pool": "spell_focus",
+    "proof": "`BONUS:ABILITYPOOL|Spell Focus|1` is on the organized-play row advanced_class_guide/_pfs/pfs_acg_abilities_class.lst:7 (beside `REMOVE:FEAT|Craft Wondrous Item`) and on no row the closure reads; the converter takes a `_pfs/` .MOD row's tokens back out (E7.2, 63b25dbe4a), so no converted line of the record grants the pool."
+  },
+  {
+    "site": {
+      "path": "data/corpus/ultimate_magic/class_feature/bard_archetype/geisha.json",
+      "mechanism": "abilitypool",
+      "target": "Spell Focus",
+      "grantor": "archetype",
+      "owner": "Bard Archetype",
+      "rules": [
+        "ultimate_magic:class_feature:bard_archetype_geisha"
+      ]
+    },
+    "reason": "only an organized-play .MOD row adds the pool",
+    "organized_play_pool": "spell_focus",
+    "proof": "`BONUS:ABILITYPOOL|Spell Focus|1` is on the organized-play row ultimate_magic/_pfs/pfs_um_abilities_class.lst:37 (beside `REMOVE:FEAT|Scribe Scroll`) and on no row the closure reads; the converter takes a `_pfs/` .MOD row's tokens back out (E7.2, 63b25dbe4a), so no converted line of the record grants the pool."
   }
 ]

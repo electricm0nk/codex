@@ -1,0 +1,90 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Wood Mystery ~ Wood Armor",
+    "name": "Wood Armor",
+    "class": "Inquisitor",
+    "description": "You can conjure wooden armor around yourself, which grants you a +%1 armor bonus.|RavenerHunterWoodArmorBonus This armor grants you DR 5/slashing.|PRECLASS:1,Inquisitor=13 You can use this armor for %1 hours per day. This duration does not need to be consecutive, but it must be spent in 1-hour increments. The armor vanishes if you remove it.|RavenerHunterWoodArmorDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Wood Mystery ~ Wood Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWoodRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterWoodArmorBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterWoodArmorDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can conjure wooden armor around yourself, which grants you a +%1 armor bonus.|RavenerHunterWoodArmorBonus"
+      },
+      {
+        "key": "DESC",
+        "value": " This armor grants you DR 5/slashing.|PRECLASS:1,Inquisitor=13"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this armor for %1 hours per day. This duration does not need to be consecutive, but it must be spent in 1-hour increments. The armor vanishes if you remove it.|RavenerHunterWoodArmorDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterWoodArmorDuration|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterWoodArmorBonus|4+2*max(0,((InquisitorLVL-3)/4))"
+      },
+      {
+        "key": "DR",
+        "value": "0/Slashing|!PREDR:1,Slashing=0"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|WoodArmorBonus|TYPE=Armor"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|DR|Slashing|5|PRECLASS:1,Inquisitor=13"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 620,
+    "record_key": "Ravener Hunter ~ Wood Mystery ~ Wood Armor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

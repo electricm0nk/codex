@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Witch Archetype ~ Jinx Witch",
+    "name": "Jinx Witch",
+    "class": "Witch Archetype",
+    "description": "Jinx witches specialize in calling down subtle misfortunes and deceiving enemies and allies alike. While they lack any ability to truly eliminate bad luck, they are uniquely gifted at making others believe otherwise. Many of these ancient traditions have been forgotten as tengus spread across the world and assimilated into other cultures, but a rare few tengus still practice this curious art of misdirection and dealing in ill fortune. A jinx witch's patron is normally Deception, Shadow, or Trickery.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Archetype ~ Jinx Witch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.WitchArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Witch=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Witch Archetype ~ Jinx Witch],[!PREFACT:1,ABILITIES,Witch_Archetype_ClassSkills=True,Witch_Archetype_Hex2=True,Witch_Archetype_Hex6=True,Witch_Archetype_Hex10=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Jinx witches specialize in calling down subtle misfortunes and deceiving enemies and allies alike. While they lack any ability to truly eliminate bad luck, they are uniquely gifted at making others believe otherwise. Many of these ancient traditions have been forgotten as tengus spread across the world and assimilated into other cultures, but a rare few tengus still practice this curious art of misdirection and dealing in ill fortune. A jinx witch's patron is normally Deception, Shadow, or Trickery."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Jinx Witch ~ Class Skills|PRECLASS:1,Witch=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Jinx Witch ~ Spell Awareness|PRECLASS:1,Witch=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Jinx Witch ~ Jinx-Eating|PRECLASS:1,Witch=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Jinx Witch ~ Jinx-Gorging|PRECLASS:1,Witch=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Jinx Witch ~ Jinx-Feast|PRECLASS:1,Witch=10"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_Hex2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_Hex6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_Hex10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_Hex2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_Hex6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_Hex10|true"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsTengu=true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 881,
+    "record_key": "Witch Archetype ~ Jinx Witch"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

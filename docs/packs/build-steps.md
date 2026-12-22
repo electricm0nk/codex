@@ -1,4 +1,4 @@
-# Build steps (rules 1.0)
+# Build steps (rules 1.1)
 
 A pack says how a character is made with `creation_step` records. The app draws one screen per step, in `order`,
 from generic **screen pieces**: the pack describes its screens as data, never as code. The schema is
@@ -7,7 +7,7 @@ from generic **screen pieces**: the pack describes its screens as data, never as
 table below and the schema list the same pieces.
 
 Making a character runs the steps to the end of creation. Growth after creation (spending points later) is not a
-build step in rules 1.0.
+build step in rules 1.1.
 
 ## A step
 

@@ -31,11 +31,11 @@ function line(partial: Partial<SheetLineDto> & Pick<SheetLineDto, 'id' | 'kind' 
  */
 export const FIXTURE_CHARACTER_SHEET_LINES: readonly SheetLineDto[] = [
   line({ id: 'core_rulebook:ability:1_spell_per_day__15fb2568d9d7cbde', kind: 'ability', label: '+1 Spell per Day', form: 'number', value: '1', prose: 'GM awarded PC with +1 spell per day.' }),
-  line({ id: 'adventurers_guide:class:pathfinder_delver', kind: 'class', label: 'Codex-Named Unit (class_adventurers_guide_ag_classes_lst_279)', form: 'number', value: '3' }),
+  line({ id: 'adventurers_guide:class:codex_named_unit_class_adventurers_guide_ag_classes_lst_279', kind: 'class', label: 'Codex-Named Unit (class_adventurers_guide_ag_classes_lst_279)', form: 'number', value: '3' }),
   line({ id: 'core_rulebook:class_feature:fighter_bravery', kind: 'class_feature', label: 'Bravery', form: 'words', value: '', prose: 'You gain a +1 bonus on Will saves against fear.' }),
   line({ id: 'core_rulebook:companion:companion_boar', kind: 'companion', label: 'Companion Boar', form: 'number', value: '1' }),
-  line({ id: 'core_rulebook:deity:zon_kuthon', kind: 'deity', label: 'Codex-Named Unit (deity_core_rulebook_cr_deities_lst_22)', form: 'words', value: '', prose: 'God of envy, pain, darkness, loss' }),
-  line({ id: 'core_rulebook:domain:death_pharasma', kind: 'domain', label: 'Codex-Named Unit (domain_core_rulebook_cr_domains_lst_46)', form: 'words', value: '', prose: 'You can cause the living to bleed at a touch.' }),
+  line({ id: 'core_rulebook:deity:codex_named_unit_deity_core_rulebook_cr_deities_lst_22', kind: 'deity', label: 'Codex-Named Unit (deity_core_rulebook_cr_deities_lst_22)', form: 'words', value: '', prose: 'God of envy, pain, darkness, loss' }),
+  line({ id: 'core_rulebook:domain:codex_named_unit_domain_core_rulebook_cr_domains_lst_46', kind: 'domain', label: 'Codex-Named Unit (domain_core_rulebook_cr_domains_lst_46)', form: 'words', value: '', prose: 'You can cause the living to bleed at a touch.' }),
   line({ id: 'core_rulebook:equipment:longsword', kind: 'equipment', label: 'Longsword (Base)', form: 'dice', value: '1d8+4', prose: 'This sword is about 3-1/2 feet in length.\nCritical threat: 2-20' }),
   line({ id: 'advanced_class_guide:equipment_modifier:answering', kind: 'equipment_modifier', label: 'Answering', form: 'words', value: '', prose: 'Enhancement bonus increases by 4 (to a max of 5) for the purpose of the opportunity attack.' }),
   line({ id: 'core_rulebook:feat:acrobatic', kind: 'feat', label: 'Acrobatic', form: 'number', value: '+4', prose: 'You are skilled at leaping, jumping, and flying.' }),

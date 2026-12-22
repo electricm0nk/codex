@@ -1,0 +1,79 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Treat your level as 1 higher for the purposes of altered defense.",
+    "key": "Duergar Cryptic FC Option",
+    "name": "Bonus to Altered Defense Level",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Duergar Cryptic FC Option"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassCryptic"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Cryptic"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cryptic=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Duergar,Duergar ~ Psionic"
+      },
+      {
+        "key": "DESC",
+        "value": "Treat your level as 1 higher for the purposes of altered defense."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AlteredDefenseLVL|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.317"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 411,
+    "path": "pathfinder/dreamscarred_press/ultimate_psionics/up_abilities_race.lst",
+    "record_key": "Duergar Cryptic FC Option",
+    "sha256": "3368f2a5e87f65a202fb5dce31ecbe9bf6a0b8d0b715abc99d8233796131d9c7"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

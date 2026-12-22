@@ -1,0 +1,79 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Reduce the hardness of any object made from clay, stone, or metal by %1 whenever the object is struck by the brawler's unarmed strike (minimum 0).|DwarfBrawlerFavClassBonus",
+    "key": "Dwarf ~ Favored Class Bonus ~ Unarmed Strike",
+    "name": "Bonus Unarmed Strike",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dwarf ~ Favored Class Bonus ~ Unarmed Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassBrawler"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Brawler"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Brawler=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsDwarf=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfBrawlerFavClassBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Reduce the hardness of any object made from clay, stone, or metal by %1 whenever the object is struck by the brawler's unarmed strike (minimum 0).|DwarfBrawlerFavClassBonus"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfBrawlerFavClassBonus|1"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 17,
+    "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst",
+    "record_key": "Dwarf ~ Favored Class Bonus ~ Unarmed Strike",
+    "sha256": "f57e4d6123c356c9af9b493e691f7224a98998d8cb76dddf894009af4c84820d"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

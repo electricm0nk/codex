@@ -1,1 +1,1 @@
-{"var":"v56fca2eae280d8dd","label":"Dwarf Swashbuckler Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:38"]}}
+{"var":"v56fca2eae280d8dd","label":"Dwarf Swashbuckler Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:dwarf_favored_class_bonus_swashbuckler_precision"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:dwarf_favored_class_bonus_swashbuckler_precision","expr":{"Const":1},"when":"Always"}],"provenance":{}}

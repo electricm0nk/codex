@@ -1,1 +1,1 @@
-{"var":"v70f14ba25c035bcf","label":"Human Hunter Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:266"]}}
+{"var":"v70f14ba25c035bcf","label":"Human Hunter Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:human_favored_class_bonus_animal_companion_skill_points"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:human_favored_class_bonus_animal_companion_skill_points","expr":{"Const":1},"when":"Always"}],"provenance":{}}

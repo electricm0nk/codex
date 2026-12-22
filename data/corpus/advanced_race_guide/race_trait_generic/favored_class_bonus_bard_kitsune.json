@@ -1,0 +1,84 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Bard: Add a +1/2 bonus on Bluff checks to lie and a +1/2 bonus on Diplomacy checks to gather information.",
+    "key": "Favored Class Bonus ~ Bard ~ Kitsune",
+    "name": "Bonus Bard Bluff and Diplomacy",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Bard ~ Kitsune"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassBard"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bard=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsKitsune=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bonus_Bard_Skill_Kitsune|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Bard: Add a +1/2 bonus on Bluff checks to lie and a +1/2 bonus on Diplomacy checks to gather information."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Bluff=Tell Lie|Bonus_Bard_Skill_Kitsune/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Diplomacy=to gather information|Bonus_Bard_Skill_Kitsune/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bonus_Bard_Skill_Kitsune|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.192"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 1772,
+    "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide/arg_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Bard ~ Kitsune",
+    "sha256": "ea475d7c207e2c4b182019997689ca48a090019620250e43bc4e85b0ff77c3a3"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

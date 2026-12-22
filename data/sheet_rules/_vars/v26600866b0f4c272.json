@@ -1,0 +1,1 @@
+{"var":"v26600866b0f4c272","label":"POOL TECHSLINGERBONUSFEAT","declared_by":["technology_guide:class_feature:techslinger_bonus_feats","technology_guide:class_feature:techslinger_feat"],"contributions":[{"rule_id":"technology_guide:class_feature:techslinger_feat","expr":{"Const":1},"when":"Always"}],"provenance":{}}

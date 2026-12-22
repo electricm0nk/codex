@@ -415,11 +415,10 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
             at_least(n, of)
         }
         "PRETOTALAB" => Applies::Compare { lhs: Expr::BaseAttack, op: Cmp::Gte, rhs: Expr::Const(body.trim().parse().unwrap_or(0)) },
-        // Starfinder only (Pathfinder's 16 `PREATT` rows keep their reading, so its package is
-        // unmoved). PCGen `PreAttackTester`: base attack bonus >= n. `PreHandsTester` /
-        // `PreReachTester`: the character's hands / reach >= n -- the sheet holds neither as a
-        // total, so they print as words.
-        "PREATT" | "PREHANDS" | "PREREACH" if ctx.tree.system != GameSystem::Pathfinder1e => {
+        // PCGen `PreAttackTester`: base attack bonus >= n, in both systems. `PreHandsTester` /
+        // `PreReachTester` (Starfinder only): the character's hands / reach >= n -- the sheet
+        // holds neither as a total, so they print as words.
+        "PREATT" | "PREHANDS" | "PREREACH" if kind == "PREATT" || ctx.tree.system != GameSystem::Pathfinder1e => {
             let n: i32 = body.trim().parse().map_err(|_| format!("{kind} (operand {body} is not an integer)"))?;
             match kind {
                 "PREATT" => Applies::Compare { lhs: Expr::BaseAttack, op: Cmp::Gte, rhs: Expr::Const(n) },
@@ -696,6 +695,7 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
         }
         "PREDR" => situational("requires damage reduction"),
         "PREHANDSGTEQ" | "PREHANDSGT" | "PREHANDSEQ" | "PREHANDSLT" | "PREHANDSLTEQ" => situational(&format!("requires {} hands", body.trim())),
+        "PRELEGSGTEQ" => situational(&format!("requires {} or more legs", body.trim())),
         "PREREACHGTEQ" | "PREREACHGT" | "PREREACHEQ" => situational(&format!("requires reach {} ft. or more", body.trim())),
         "PRETEXT" => pretext(ctx, body),
         "PREITEM" => {
@@ -946,10 +946,12 @@ mod tests {
             level_lines: BTreeMap::new(),
             fact_index: BTreeMap::new(),
             pfs_base_keys: BTreeSet::new(),
+            pfs_mod_index: BTreeMap::new(),
             ability_category_parent: pairs.iter().map(|(c, p)| (c.to_string(), p.to_string())).collect(),
             ability_category_type: BTreeMap::new(),
             ability_category_pool: BTreeMap::new(),
             armor_class_split: BTreeMap::new(),
+            foreign: Default::default(),
         }
     }
 
@@ -974,6 +976,23 @@ mod tests {
             class_selection_of: None,
             joined: true,
         }
+    }
+
+    /// The four heads the added books carry with no mapping row (`_tokens.json` census:
+    /// `unmapped:PREATT`, `PRELEGSGTEQ`, `PREREGION`, `PRESIZEGT`) each read under a row now:
+    /// base attack, legs as words, a region as no gate, size as a rank.
+    #[test]
+    fn the_added_books_prerequisite_heads_each_have_a_row() {
+        for head in ["PREATT", "PRELEGSGTEQ", "PREREGION", "PRESIZEGT"] {
+            assert!(super::super::table::row_for_head(head, "").is_some(), "{head} has a mapping row");
+        }
+        let tree = tree_with_parent(&[]);
+        let index = CorpusIndex::default();
+        let record = minimal_record("book:feat:sure_footed");
+        let closure = Closure::default();
+        let mut ctx = RecordCtx::new(&tree, &index, &record, &closure);
+        assert_eq!(convert_pre_token(&mut ctx, "PRELEGSGTEQ:4"), Ok(Applies::Situational { text: "requires 4 or more legs".into() }));
+        assert_eq!(convert_pre_token(&mut ctx, "PREREGION:Varisia"), Ok(Applies::Always));
     }
 
     /// F1 adversarial finding 4, the `resolve_holdable_rule` half: an ambiguous parent-retry

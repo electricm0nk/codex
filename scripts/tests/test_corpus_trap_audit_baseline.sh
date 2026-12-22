@@ -36,8 +36,8 @@ print(json.dumps({"findings": out}))
 PYEOF
 }
 
-BASELINE=(mod-record:DEFECT:2117 key-differs-from-name:DEFECT:650
-          shared-name-distinct-records:DEFECT:249 disabled-line:DEFECT:165
+BASELINE=(mod-record:DEFECT:2124 key-differs-from-name:DEFECT:650
+          shared-name-distinct-records:DEFECT:251 disabled-line:DEFECT:165
           mod-record:TRAP:407)
 
 check() {
@@ -56,9 +56,9 @@ check() {
 mk_log "$TMP/base.log" "${BASELINE[@]}"
 check 'registered baseline passes' 0 'verdict=PASS' "$TMP/base.log"
 check 'reports wiring-class-mismatch=0 by name' 0 'wiring-class-mismatch=0' "$TMP/base.log"
-check 'reports mod-record at its own count' 0 'mod-record=2117' "$TMP/base.log"
+check 'reports mod-record at its own count' 0 'mod-record=2124' "$TMP/base.log"
 check 'reports key-differs-from-name at its own count' 0 'key-differs-from-name=650' "$TMP/base.log"
-check 'reports shared-name-distinct-records at its own count' 0 'shared-name-distinct-records=249' "$TMP/base.log"
+check 'reports shared-name-distinct-records at its own count' 0 'shared-name-distinct-records=251' "$TMP/base.log"
 check 'reports disabled-line at its own count' 0 'disabled-line=165' "$TMP/base.log"
 check 'reports the TRAP total separately' 0 'traps=407' "$TMP/base.log"
 
@@ -68,14 +68,14 @@ mk_log "$TMP/wcm.log" "${BASELINE[@]}" wiring-class-mismatch:DEFECT:1
 check 'one wiring-class-mismatch fails' 2 'wiring-class-mismatch=1 is NOT registered' "$TMP/wcm.log"
 
 # 3. A registered kind drifting UP -> FAIL, naming that kind.
-mk_log "$TMP/up.log" mod-record:DEFECT:2118 key-differs-from-name:DEFECT:650 \
-    shared-name-distinct-records:DEFECT:249 disabled-line:DEFECT:165
-check 'registered kind above its pin fails' 2 'mod-record=2118 REGRESSED' "$TMP/up.log"
+mk_log "$TMP/up.log" mod-record:DEFECT:2125 key-differs-from-name:DEFECT:650 \
+    shared-name-distinct-records:DEFECT:251 disabled-line:DEFECT:165
+check 'registered kind above its pin fails' 2 'mod-record=2125 REGRESSED' "$TMP/up.log"
 
 # 4. A registered kind drifting DOWN -> FAIL as a stale pin, not a silent
 #    green. Absorption is impossible in either direction.
-mk_log "$TMP/down.log" mod-record:DEFECT:2117 key-differs-from-name:DEFECT:650 \
-    shared-name-distinct-records:DEFECT:249 disabled-line:DEFECT:164
+mk_log "$TMP/down.log" mod-record:DEFECT:2124 key-differs-from-name:DEFECT:650 \
+    shared-name-distinct-records:DEFECT:251 disabled-line:DEFECT:164
 check 'registered kind below its pin fails as stale' 2 'disabled-line=164 is BELOW' "$TMP/down.log"
 
 # 5. An unregistered kind that is not wiring-class-mismatch -> FAIL too.

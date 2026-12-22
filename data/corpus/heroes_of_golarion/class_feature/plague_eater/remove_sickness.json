@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Plague Eater ~ Remove Sickness",
+    "name": "Remove Sickness",
+    "class": "Plague Eater",
+    "description": "At 5th level, a plague eater’s understanding of disease grows to the point where she can cast remove sickness at will as a spell-like ability with a caster level equal to her spiritualist level. This replaces detect undead.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Plague Eater ~ Remove Sickness"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Spiritualist|TIMES=ATWILL|CASTERLEVEL=classlevel(\"Spiritualist\")|Remove Sickness"
+      },
+      {
+        "key": "DESC",
+        "value": "At 5th level, a plague eater’s understanding of disease grows to the point where she can cast remove sickness at will as a spell-like ability with a caster level equal to her spiritualist level."
+      },
+      {
+        "key": "DESC",
+        "value": "This replaces detect undead.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 19,
+    "record_key": "Plague Eater ~ Remove Sickness"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

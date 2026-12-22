@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Ki Power ~ True Prognostication",
+    "name": "True Prognostication",
+    "class": "Ki Power",
+    "description": "Spend 3 ki points to use True Prognostication (self-only) as a spell-like ability (caster level %1).|MonkLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ki Power ~ True Prognostication"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.KiPower.SpellLike"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Monk=18"
+      },
+      {
+        "key": "DESC",
+        "value": "Spend 3 ki points to use True Prognostication (self-only) as a spell-like ability (caster level %1).|MonkLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_ui.lst",
+    "sha256": "f330d0828a61dd0b1e40ab7b138dcff6cead5090e3d1d950a0f64fd3c137e40a",
+    "line": 32,
+    "record_key": "Ki Power ~ True Prognostication"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

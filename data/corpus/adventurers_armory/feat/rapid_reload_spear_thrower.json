@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T03:09:34Z",
+  "data": {
+    "key": "Rapid Reload (Spear-thrower)",
+    "category": "Combat",
+    "name": "Rapid Reload (Spear-thrower)",
+    "description": "You can reload your spear-thrower quickly. You can reload a spear-thrower as a free action.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/adventurers_armory/aa_feats.lst",
+    "sha256": "57768f592f990a5ccee582d9fb0005eb70eb55f485736c1a31c44a4fd6add202",
+    "line": 11,
+    "record_key": "Rapid Reload (Spear-thrower)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

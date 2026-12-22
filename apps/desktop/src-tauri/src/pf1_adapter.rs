@@ -811,7 +811,14 @@ pub(crate) fn resolve_unified_pilot_snapshot(
     let raised_input = worn_items.raised(character_input);
     let character_input = &raised_input;
     let receipt = build_pilot_headless_receipt(character_input);
-    let mut corpus_receipt = compute_pilot_with_corpus(character_input, corpus);
+    // The headless rows keep their words beside the corpus path's numbers (below): they read the
+    // armour the corpus path reads.
+    let mut corpus_receipt = {
+        let _worn = codex::rules_core::pilot_compute::HeldWornDefense::hold(
+            codex::rules_core::pilot_compute::worn_defense(character_input, Some(corpus), false),
+        );
+        compute_pilot_with_corpus(character_input, corpus)
+    };
 
     let other_diagnostics_present = receipt.computation.diagnostics.iter().any(|diagnostic| {
         diagnostic.claim_blocking
@@ -1152,6 +1159,13 @@ pub(crate) fn mutate_saved_character_gated_at_root(
 
     mutate(&mut envelope.character_input);
 
+    // The load the sheet prints for the changed character, held while this computes, or the
+    // response's Armor Class would read another (as Recompute holds it).
+    let mut sheet_input = envelope.character_input.clone();
+    crate::character_custom::WornItemBonuses::at_root(root, &sheet_input, corpus_fixture_bundle()).raise_abilities(&mut sheet_input);
+    let _sheet_load = crate::character_hub::sheet_load_at_root(root, &sheet_input)
+        .ok()
+        .map(codex::rules_core::encumbrance::SheetLoad::hold);
     let (snapshot, corpus_receipt) =
         match resolve_unified_pilot_snapshot(&envelope.character_input, corpus_fixture_bundle()) {
             Ok(result) => result,
@@ -2002,7 +2016,8 @@ mod tests {
         .selected_choices;
         assert_eq!(fixed.len(), 2, "a Dwarf Fighter records only the two fixed feat slots: {fixed:?}");
         let entries = codex::rules_core::class_census::census();
-        assert_eq!(entries.len(), 137, "census id count moved off 137");
+        // 138 with technology_guide's Technomancer.
+        assert_eq!(entries.len(), 138, "census id count moved off 138");
         let mut mismatches = Vec::new();
         for entry in entries.values() {
             let slug = entry.class_id.strip_prefix("class:").expect("census ids are class:<slug>");
@@ -2091,6 +2106,28 @@ mod tests {
             explanation("defense.combat_maneuver_defense"),
             snapshot.combat.baseline_melee_attack_bonus,
         )
+    }
+
+    /// The sheet's CMD row keeps the headless words beside the corpus path's number: the total its
+    /// words state is that number, in named armour the headless rows cannot read alone. Brawler 18 in
+    /// Dwarven Plate (heavy by its base item: no AC Bonus); Swashbuckler 14 in a Breastplate of
+    /// Vanishing (mithral in its own record: light, Nimble stays).
+    #[test]
+    fn the_sheet_s_cmd_words_state_the_total_its_number_holds_in_named_armor() {
+        let fixture = codex::rules_core::class_census::load_sweep_fixture().expect("census fixture");
+        for (class, level, item) in [("brawler", 18, "Dwarven Plate"), ("swashbuckler", 14, "Breastplate of Vanishing")] {
+            let mut input = codex::rules_core::class_seeds::input_for(&fixture, class, level);
+            input.chosen.equipment_selections.push(EquipmentSelection {
+                item_id: item.to_owned(),
+                equipped_or_active: true,
+                active_state: ActiveState::EquippedActive,
+                applied_modifiers: Vec::new(),
+            });
+            let (_, corpus_receipt) = resolve_unified_pilot_snapshot(&input, corpus_fixture_bundle()).unwrap_or_else(|d| panic!("{class} {level}: {d:?}"));
+            let cmd = corpus_receipt.base.explanations.iter().find(|row| row.id == "defense.combat_maneuver_defense").expect("the CMD row");
+            let stated: i16 = cmd.detail.rsplit("= ").next().and_then(|total| total.trim().parse().ok()).unwrap_or_else(|| panic!("no stated total: {}", cmd.detail));
+            assert_eq!(stated, cmd.value, "{class} {level} in {item}: {}", cmd.detail);
+        }
     }
 
     /// Ruling Q-E1.7-1: the corpus path's `melee_attack_bonus` holds weapon terms (Weapon Focus here),

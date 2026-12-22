@@ -6,7 +6,7 @@
 > code at that commit; each names its file and symbol.
 
 A **rule pack** is a game system that does not ship with the app: one gzip tar file, `<pack_id>-<version>.codexpack`,
-holding JSON records, an optional sheet layout and images, never code. The rules a pack follows, and the pages a pack
+holding JSON records, an optional sheet layout, an optional sheet form (one PDF) and images, never code. The rules a pack follows, and the pages a pack
 maker reads, live under `docs/packs/` (`docs/packs/README.md`); this page describes the code that reads a pack.
 The two third-party packs the app is tested with are called Pack A and Pack B in this repo.
 
@@ -43,22 +43,28 @@ The crate is a member of the root workspace (`Cargo.toml` `members = ["crates/*"
 of this repo (`crates/codex-pack/Cargo.toml`). The desktop links it by path (`apps/desktop/src-tauri/Cargo.toml`).
 
 - **`read`** (`crates/codex-pack/src/lib.rs`) refuses the whole pack on any `ReadError`, and reports every one it
-  finds: a file over `MAX_PACK_BYTES` (50 MiB), an unpacked tar over the same limit, a member that is a link, an
+  finds: a file over `MAX_PACK_BYTES` (500 MiB), an unpacked tar over the same limit, a sheet form over `MAX_FORM_BYTES` (100 MiB), a member that is a link, an
   unsafe path, a member that is not JSON, PNG, JPEG or the SHA list, a duplicate member, an image over
   `MAX_IMAGE_BYTES` (5 MiB) or whose bytes are not its type, and every break of the `SHA256SUMS` list (missing,
-  malformed, a member not listed, a listed member absent, a hash that does not match). A passing file is a `Pack`:
-  every member by its path.
+  malformed, a member not listed, a listed member absent, a hash that does not match). A PDF anywhere but
+  `form/sheet.pdf` is `ExtraForm`. The sheet form itself is read as data with `lopdf` (`check_form`): every
+  object, object streams opened, is looked at, and a script, a link or action out of the file, an embedded file, a
+  launch or self-run action, or bytes that are not an openable, unencrypted PDF each refuse the pack. A passing file
+  is a `Pack`: every member by its path.
 - **`check`** returns a `Report` whose `lines` hold every error of three checks, not the first, each
   `<member>:<record>:<field>: <what is wrong>. Fix: <how>`:
   - `check_manifest`: `MANIFEST.json` against `docs/packs/schema/manifest.schema.json`; a blank maker or licence
-    has its own error. `version_rule` compares the pack's `rules_version` with `RULES_VERSION` (1.0): a newer one
+    has its own error. `version_rule` compares the pack's `rules_version` with `RULES_VERSION` (1.1): a newer one
     asks for a newer app, an older major asks the pack maker to update.
   - `check_records`: each top-level `<kind>.json` is one JSON array; each record is checked against
     `kinds/<kind>.schema.json`, or the record envelope `record.schema.json` for a kind with no schema of its own;
     the manifest's `kinds` counts must match; all records together stay under `MAX_RECORDS` (20,000).
   - `check_links`: every `{kind, name}` pointer resolves, every `{kind}` set names a kind with records, every name
-    a formula reads exists, effect targets, build-step choices, an item's slot and the layout (its schema, pointers,
-    image and kinds) resolve, and no string is a web address or a file path. `parse_formula` recognises the
+    a formula reads exists, effect targets, build-step choices, an item's slot, the sheet form's field map (its
+    schema, pointers, that each field it names is a field of the form by its full name, from `form_fields`, the
+    one definition of a widget's index, that each `widgets` entry names a text field's widget and each group box a
+    check box with one on state, that no widget is filled twice, and that each row, track and kind it names is in the pack) and the layout (its schema, pointers, image and kinds) resolve, and no string is a web
+    address or a file path. `parse_formula` recognises the
     grammar of `docs/packs/formulas.md` and computes nothing.
 - **The schemas are embedded at build time.** `crates/codex-pack/build.rs` writes every `*.schema.json` under
   `docs/packs/schema` into `SCHEMAS`, so a schema changed there changes the check without a code change.
@@ -152,7 +158,10 @@ Detail: [persistence.md](./persistence.md) §"`pack-characters/`: rule-pack char
 `pack_print` (`packs/character.rs`) loads the saved character, lays it out with `print::layout::pack::layout` and
 typesets it through the shared frame with `print::render_document_pdf`, which prints `foot_line` (the pack's name,
 version, maker and licence) at the foot of every page. With no `filePath` the PDF goes to
-`<temp>/codex-print/<character_id>.pdf`; the command then opens it in the system's PDF viewer. Detail:
+`<temp>/codex-print/<character_id>.pdf`; the command then opens it in the system's PDF viewer. A pack that carries a
+sheet form (`form/sheet.pdf`, rules 1.1) prints by filling a copy of the form with `packs/form.rs` instead, each mapped
+field, one named widget, check box and group of check boxes the engine row or track the screen shows. The example pack carries a small one, with one check box and one group, (`docs/packs/example/form/`, built by
+`scripts/build_example_form.py`). Detail:
 [desktop-app.md](./desktop-app.md) §"Print: blocks, looks, layouts".
 
 ## Commands

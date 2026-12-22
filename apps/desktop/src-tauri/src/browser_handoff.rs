@@ -264,7 +264,7 @@ mod tests {
             repo: "codex".to_string(),
             title: "Shell defect: crash on open".to_string(),
             body: "version=2.5.0".to_string(),
-            labels: vec!["codex-shell-defect".to_string(), "tranche-2.5".to_string()],
+            labels: vec!["codex-shell-defect".to_string(), "controlled-defect".to_string()],
         }
     }
 
@@ -277,7 +277,7 @@ mod tests {
         );
         assert!(url.contains("title=Shell%20defect%3A%20crash%20on%20open"), "title enc: {url}");
         assert!(url.contains("body=version%3D2.5.0"), "body enc: {url}");
-        assert!(url.contains("labels=codex-shell-defect%2Ctranche-2.5"), "labels enc: {url}");
+        assert!(url.contains("labels=codex-shell-defect%2Ccontrolled-defect"), "labels enc: {url}");
         assert!(validate_github_issues_url(&url).is_ok(), "built url must validate: {url}");
     }
 

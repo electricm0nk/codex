@@ -1,28 +1,39 @@
 {
-  "population": "in_scope",
+  "codex_generated_name": false,
   "completeness": "chassis_only",
-  "ingested_at": "2026-08-23T18:26:33Z",
   "data": {
-    "key": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_arms_armor_lst_27)",
     "category": "ArmsArmor",
-    "name": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_arms_armor_lst_27)",
     "cost_gp": null,
-    "weight_lbs": null,
-    "description": null
+    "description": null,
+    "key": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_arms_armor_lst_27)",
+    "name": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_arms_armor_lst_27)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      }
+    ],
+    "weight_lbs": null
   },
+  "ingested_at": "2026-08-23T18:26:33Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
   "source": {
     "kind": "lst_token",
-    "path": "pathfinder/paizo/campaign_setting/inner_sea_combat/isc_equip_arms_armor.lst",
-    "sha256": "153507257e4d5c2196feeabed3e55e998c31ac43f8c46b593a1128280a60ff3f",
     "line": 27,
-    "record_key": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_arms_armor_lst_27)"
+    "path": "pathfinder/paizo/campaign_setting/inner_sea_combat/isc_equip_arms_armor.lst",
+    "record_key": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_arms_armor_lst_27)",
+    "sha256": "153507257e4d5c2196feeabed3e55e998c31ac43f8c46b593a1128280a60ff3f"
   },
   "wiring_class": "display",
   "wiring_class_signals": [
     "display:no_magnitude_token"
-  ],
-  "license": "OGL",
-  "pi_field": null,
-  "pi_marker": null,
-  "codex_generated_name": false
+  ]
 }

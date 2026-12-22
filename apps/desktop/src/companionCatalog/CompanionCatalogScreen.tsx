@@ -60,6 +60,7 @@ export const BOOK_LABELS: Record<string, string> = {
   ARG: 'Advanced Race Guide',
   APG: "Advanced Player's Guide",
   BOTD1: 'Book of the Damned, Volume 1',
+  ANAR: 'Animal Archive',
 };
 
 /** `'ISC'` -> `'Inner Sea Combat'`; an unmapped code falls through as itself. */

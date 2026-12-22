@@ -1,0 +1,87 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 30000.0,
+    "description": "Shots fired from a rail gun bypass an object's first 10 points of hardness, and can completely penetrate targets without hardness. When making an attack with a rail gun, make a single attack roll and compare that result to the ACs of all creatures in a line extending out to the weapon's maximum range. This weapon damages all targets with an AC equal to or lower than the attack roll. However, if the attack's damage fails to penetrate any target's hardness or damage reduction, this shot is blocked and cannot damage targets that are farther away.",
+    "key": "Rail Gun",
+    "name": "Rail Gun",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Rail Gun"
+      },
+      {
+        "key": "TYPE",
+        "value": "Heavy Weaponry.Two-Handed Ranged.Ranged.Weapon.Technological.TwoHanded.Bludgeoning.Piercing"
+      },
+      {
+        "key": "COST",
+        "value": "30000"
+      },
+      {
+        "key": "WT",
+        "value": "14"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x4"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "3d10"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "200"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Capacity|10"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Usage|1 charge"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Special|slow-firing, touch"
+      },
+      {
+        "key": "SPROP",
+        "value": "Shots fired from a rail gun bypass an object's first 10 points of hardness, and can completely penetrate targets without hardness. When making an attack with a rail gun, make a single attack roll and compare that result to the ACs of all creatures in a line extending out to the weapon's maximum range. This weapon damages all targets with an AC equal to or lower than the attack roll. However, if the attack's damage fails to penetrate any target's hardness or damage reduction, this shot is blocked and cannot damage targets that are farther away."
+      }
+    ],
+    "weight_lbs": 14.0
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 26,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equip.lst",
+    "record_key": "Rail Gun",
+    "sha256": "35116313758e99884225a61c845e333d10e82abe2a902ee2d43acdd8ccaabc26"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

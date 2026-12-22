@@ -9,13 +9,13 @@
   "mapping_table": "mapping-table.v1"
  },
  "denominators": {
-  "units": 49963,
-  "non_done": 513,
-  "records_in_census": 49963,
+  "units": 54241,
+  "non_done": 4791,
+  "records_in_census": 54241,
   "refused_records": 0,
   "refused_non_done": 0,
   "token_less_non_done": 0,
-  "token_types": 232,
+  "token_types": 236,
   "refusal_shapes": 0
  },
  "unmapped_token_types": [
@@ -27,9 +27,9 @@
     "family": "prereq",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 43465,
-   "carrying_non_done": 494,
-   "converted_non_done": 494,
+   "carrying": 47635,
+   "carrying_non_done": 4658,
+   "converted_non_done": 4658,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -40,74 +40,9 @@
     "family": "prose",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 35281,
-   "carrying_non_done": 493,
-   "converted_non_done": 493,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "COST (literal)": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 8491,
-   "carrying_non_done": 335,
-   "converted_non_done": 335,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "SPROP": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text"
-   },
-   "carrying": 3999,
-   "carrying_non_done": 252,
-   "converted_non_done": 252,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "KEY": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 31773,
-   "carrying_non_done": 223,
-   "converted_non_done": 223,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "WT": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 5602,
-   "carrying_non_done": 196,
-   "converted_non_done": 196,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "DESC": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text"
-   },
-   "carrying": 30667,
-   "carrying_non_done": 145,
-   "converted_non_done": 145,
+   "carrying": 38476,
+   "carrying_non_done": 3649,
+   "converted_non_done": 3649,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -118,165 +53,48 @@
     "family": "prereq",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 32803,
-   "carrying_non_done": 126,
-   "converted_non_done": 126,
+   "carrying": 35992,
+   "carrying_non_done": 3218,
+   "converted_non_done": 3218,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "VISIBLE": {
+  "KEY": {
    "mapping_row": {
     "family": "prereq",
-    "maps_to": "Metadata (print flag on the rule: SheetRule.print)"
-   },
-   "carrying": 7354,
-   "carrying_non_done": 121,
-   "converted_non_done": 121,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PRETYPE": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 1138,
-   "carrying_non_done": 116,
-   "converted_non_done": 116,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "EQMOD / ALTEQMOD": {
-   "mapping_row": {
-    "family": "formula",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 2512,
-   "carrying_non_done": 83,
-   "converted_non_done": 83,
+   "carrying": 34642,
+   "carrying_non_done": 3051,
+   "converted_non_done": 3051,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "PROFICIENCY / WIELD": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 929,
-   "carrying_non_done": 81,
-   "converted_non_done": 81,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "SIZE": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 2334,
-   "carrying_non_done": 68,
-   "converted_non_done": 68,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "CRITMULT / ALTCRITMULT": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Text"
-   },
-   "carrying": 662,
-   "carrying_non_done": 63,
-   "converted_non_done": 63,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "CRITRANGE / ALTCRITRANGE": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Text"
-   },
-   "carrying": 648,
-   "carrying_non_done": 63,
-   "converted_non_done": 63,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "DAMAGE / ALTDAMAGE": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Dice"
-   },
-   "carrying": 673,
-   "carrying_non_done": 63,
-   "converted_non_done": 63,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "!PRE* (all negated forms)": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 2588,
-   "carrying_non_done": 58,
-   "converted_non_done": 58,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BENEFIT": {
+  "DESC": {
    "mapping_row": {
     "family": "prose",
     "maps_to": "Text"
    },
-   "carrying": 2347,
-   "carrying_non_done": 45,
-   "converted_non_done": 45,
+   "carrying": 33359,
+   "carrying_non_done": 2802,
+   "converted_non_done": 2802,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "PRETEXT": {
+  "COST (literal)": {
    "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 573,
-   "carrying_non_done": 40,
-   "converted_non_done": 40,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PREABILITY": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 4546,
-   "carrying_non_done": 37,
-   "converted_non_done": 37,
+   "carrying": 9511,
+   "carrying_non_done": 1354,
+   "converted_non_done": 1354,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -287,464 +105,9 @@
     "family": "bonus",
     "maps_to": "Number(Expr) -- a contribution to a corpus variable, never a sheet line"
    },
-   "carrying": 11366,
-   "carrying_non_done": 36,
-   "converted_non_done": 36,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PREMULT": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 4060,
-   "carrying_non_done": 34,
-   "converted_non_done": 34,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "OUTPUTNAME": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text"
-   },
-   "carrying": 2378,
-   "carrying_non_done": 33,
-   "converted_non_done": 33,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "NAMEOPT / ITYPE / REPLACES / FORMATCAT / ASSIGNTOALL": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Metadata (equipment-modifier facts)"
-   },
-   "carrying": 905,
-   "carrying_non_done": 31,
-   "converted_non_done": 31,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:COMBAT": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 914,
-   "carrying_non_done": 25,
-   "converted_non_done": 25,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "ABILITY": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 10044,
-   "carrying_non_done": 23,
-   "converted_non_done": 23,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "RANGE (spell / power keyword)": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 3119,
-   "carrying_non_done": 23,
-   "converted_non_done": 23,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "KIT": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 1654,
-   "carrying_non_done": 21,
-   "converted_non_done": 21,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "ACCHECK": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 225,
-   "carrying_non_done": 20,
-   "converted_non_done": 20,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "SPELLFAILURE": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 230,
-   "carrying_non_done": 20,
-   "converted_non_done": 20,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PLUS": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 552,
-   "carrying_non_done": 18,
-   "converted_non_done": 18,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "CASTTIME": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text (spell stat-block line)"
-   },
-   "carrying": 2877,
-   "carrying_non_done": 17,
-   "converted_non_done": 17,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "CLASSES": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 3202,
-   "carrying_non_done": 17,
-   "converted_non_done": 17,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "SCHOOL": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text (spell stat-block line)"
-   },
-   "carrying": 2955,
-   "carrying_non_done": 17,
-   "converted_non_done": 17,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:EQM": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Metadata"
-   },
-   "carrying": 75,
-   "carrying_non_done": 16,
-   "converted_non_done": 16,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "COMPS": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text (spell stat-block line)"
-   },
-   "carrying": 2846,
-   "carrying_non_done": 16,
-   "converted_non_done": 16,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "DURATION": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text (spell stat-block line)"
-   },
-   "carrying": 2869,
-   "carrying_non_done": 16,
-   "converted_non_done": 16,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "SAVEINFO": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text (spell stat-block line)"
-   },
-   "carrying": 2558,
-   "carrying_non_done": 16,
-   "converted_non_done": 16,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "SPELLRES": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text (spell stat-block line)"
-   },
-   "carrying": 2557,
-   "carrying_non_done": 16,
-   "converted_non_done": 16,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "TARGETAREA": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text (spell stat-block line)"
-   },
-   "carrying": 2869,
-   "carrying_non_done": 16,
-   "converted_non_done": 16,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "CONTAINS / CHARGES / BASEITEM / BASEQTY / MODS / FUMBLERANGE": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 699,
-   "carrying_non_done": 15,
-   "converted_non_done": 15,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "MAXDEX": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 176,
-   "carrying_non_done": 13,
-   "converted_non_done": 13,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:EQMARMOR": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 129,
-   "carrying_non_done": 10,
-   "converted_non_done": 10,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:ITEMCOST": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Metadata"
-   },
-   "carrying": 107,
-   "carrying_non_done": 10,
-   "converted_non_done": 10,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PRETOTALAB": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 386,
-   "carrying_non_done": 10,
-   "converted_non_done": 10,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:WEAPON": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 167,
-   "carrying_non_done": 9,
-   "converted_non_done": 9,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:MOVEADD": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 154,
-   "carrying_non_done": 8,
-   "converted_non_done": 8,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PRESKILL": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 568,
-   "carrying_non_done": 8,
-   "converted_non_done": 8,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "REACHMULT": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr) Const (reach multiplier on a weapon)"
-   },
-   "carrying": 40,
-   "carrying_non_done": 8,
-   "converted_non_done": 8,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:ABILITYPOOL": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr) -> Choice.count of the pool's Choice (the sheet prints the picks, not the pool size)"
-   },
-   "carrying": 1808,
-   "carrying_non_done": 7,
-   "converted_non_done": 7,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "MOVE": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 1959,
-   "carrying_non_done": 7,
-   "converted_non_done": 7,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PRESTAT": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 445,
-   "carrying_non_done": 7,
-   "converted_non_done": 7,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:STAT": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 2460,
-   "carrying_non_done": 6,
-   "converted_non_done": 6,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "CHOOSE": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 2167,
-   "carrying_non_done": 6,
-   "converted_non_done": 6,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "DEFINE": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 6536,
-   "carrying_non_done": 6,
-   "converted_non_done": 6,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "MULT": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 2177,
-   "carrying_non_done": 6,
-   "converted_non_done": 6,
+   "carrying": 12865,
+   "carrying_non_done": 1030,
+   "converted_non_done": 1030,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -755,22 +118,61 @@
     "family": "prereq",
     "maps_to": "Applies"
    },
-   "carrying": 1331,
-   "carrying_non_done": 6,
-   "converted_non_done": 6,
+   "carrying": 2287,
+   "carrying_non_done": 962,
+   "converted_non_done": 962,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "REACH": {
+  "ABILITY": {
    "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr)"
+    "family": "prereq",
+    "maps_to": "Applies"
    },
-   "carrying": 1622,
-   "carrying_non_done": 5,
-   "converted_non_done": 5,
+   "carrying": 10964,
+   "carrying_non_done": 938,
+   "converted_non_done": 938,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "CHOOSE": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 3092,
+   "carrying_non_done": 931,
+   "converted_non_done": 931,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREABILITY": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 5436,
+   "carrying_non_done": 927,
+   "converted_non_done": 927,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "MULT": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 3093,
+   "carrying_non_done": 922,
+   "converted_non_done": 922,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -781,22 +183,295 @@
     "family": "prereq",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 1730,
-   "carrying_non_done": 5,
-   "converted_non_done": 5,
+   "carrying": 2613,
+   "carrying_non_done": 888,
+   "converted_non_done": 888,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "SUBSCHOOL": {
+  "VISIBLE": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Metadata (print flag on the rule: SheetRule.print)"
+   },
+   "carrying": 8055,
+   "carrying_non_done": 818,
+   "converted_non_done": 818,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "WT": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 6195,
+   "carrying_non_done": 788,
+   "converted_non_done": 788,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREFACT": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 1546,
+   "carrying_non_done": 675,
+   "converted_non_done": 675,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "DEFINE": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 7190,
+   "carrying_non_done": 658,
+   "converted_non_done": 658,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SPROP": {
    "mapping_row": {
     "family": "prose",
-    "maps_to": "Text (spell stat-block line)"
+    "maps_to": "Text"
    },
-   "carrying": 1081,
-   "carrying_non_done": 5,
-   "converted_non_done": 5,
+   "carrying": 4288,
+   "carrying_non_done": 534,
+   "converted_non_done": 534,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREVARGTEQ": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 4548,
+   "carrying_non_done": 311,
+   "converted_non_done": 311,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BENEFIT": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text"
+   },
+   "carrying": 2605,
+   "carrying_non_done": 303,
+   "converted_non_done": 303,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREMULT": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 4315,
+   "carrying_non_done": 289,
+   "converted_non_done": 289,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PROFICIENCY / WIELD": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 1059,
+   "carrying_non_done": 210,
+   "converted_non_done": 210,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PRETYPE": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 1208,
+   "carrying_non_done": 182,
+   "converted_non_done": 182,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "QUALITY": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text (equipment fine print)"
+   },
+   "carrying": 1975,
+   "carrying_non_done": 175,
+   "converted_non_done": 175,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "!PRE* (all negated forms)": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 2711,
+   "carrying_non_done": 171,
+   "converted_non_done": 171,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "EQMOD / ALTEQMOD": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 2597,
+   "carrying_non_done": 168,
+   "converted_non_done": 168,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PRETEXT": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 700,
+   "carrying_non_done": 167,
+   "converted_non_done": 167,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:ABILITYPOOL": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr) -> Choice.count of the pool's Choice (the sheet prints the picks, not the pool size)"
+   },
+   "carrying": 1974,
+   "carrying_non_done": 162,
+   "converted_non_done": 162,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "CLASSES": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 3345,
+   "carrying_non_done": 159,
+   "converted_non_done": 159,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "CRITMULT / ALTCRITMULT": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Text"
+   },
+   "carrying": 757,
+   "carrying_non_done": 157,
+   "converted_non_done": 157,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "CRITRANGE / ALTCRITRANGE": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Text"
+   },
+   "carrying": 743,
+   "carrying_non_done": 157,
+   "converted_non_done": 157,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "RANGE (spell / power keyword)": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 3254,
+   "carrying_non_done": 157,
+   "converted_non_done": 157,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SIZE": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 2425,
+   "carrying_non_done": 157,
+   "converted_non_done": 157,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "DAMAGE / ALTDAMAGE": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Dice"
+   },
+   "carrying": 767,
+   "carrying_non_done": 156,
+   "converted_non_done": 156,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:SKILL": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 2042,
+   "carrying_non_done": 144,
+   "converted_non_done": 144,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -807,35 +482,22 @@
     "family": "prose",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 1782,
-   "carrying_non_done": 4,
-   "converted_non_done": 4,
+   "carrying": 1921,
+   "carrying_non_done": 143,
+   "converted_non_done": 143,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "CR": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Text"
-   },
-   "carrying": 1621,
-   "carrying_non_done": 4,
-   "converted_non_done": 4,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "DESCRIPTOR": {
+  "ASPECT:<display sub-key> (Ability Benefit, AbilityBenefit, SaveBonus, CombatBonus, SkillBonus, RacialSkillModifier, Immunity, Resistance, ResistanceOutput, UnarmedNotes, Vision, Maneuverability, ModifyAC, CMBCircumstance, NaturalAttack*, Typical Alignment, Ancestry, Alternate *, Skill Modifiers, Spell-Like Ability, *SaveBonus, Racial Points)": {
    "mapping_row": {
     "family": "prose",
-    "maps_to": "Text (spell stat-block line)"
+    "maps_to": "Text"
    },
-   "carrying": 1309,
-   "carrying_non_done": 4,
-   "converted_non_done": 4,
+   "carrying": 2466,
+   "carrying_non_done": 141,
+   "converted_non_done": 141,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -846,22 +508,490 @@
     "family": "prereq",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 4279,
-   "carrying_non_done": 4,
-   "converted_non_done": 4,
+   "carrying": 4425,
+   "carrying_non_done": 132,
+   "converted_non_done": 132,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "LEGS / HANDS": {
+  "NAMEISPI / DESCISPI (and the corpus `license`/`pi_field`/`pi_marker` stamps)": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 1852,
+   "carrying_non_done": 126,
+   "converted_non_done": 126,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PRERACE": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 493,
+   "carrying_non_done": 121,
+   "converted_non_done": 121,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SPELLKNOWN": {
    "mapping_row": {
     "family": "formula",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 1376,
-   "carrying_non_done": 4,
-   "converted_non_done": 4,
+   "carrying": 1611,
+   "carrying_non_done": 117,
+   "converted_non_done": 117,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SORTKEY": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 3542,
+   "carrying_non_done": 105,
+   "converted_non_done": 105,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "CASTTIME": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text (spell stat-block line)"
+   },
+   "carrying": 2965,
+   "carrying_non_done": 104,
+   "converted_non_done": 104,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SCHOOL": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text (spell stat-block line)"
+   },
+   "carrying": 3043,
+   "carrying_non_done": 104,
+   "converted_non_done": 104,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "COMPS": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text (spell stat-block line)"
+   },
+   "carrying": 2934,
+   "carrying_non_done": 103,
+   "converted_non_done": 103,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "DURATION": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text (spell stat-block line)"
+   },
+   "carrying": 2957,
+   "carrying_non_done": 103,
+   "converted_non_done": 103,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "TARGETAREA": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text (spell stat-block line)"
+   },
+   "carrying": 2957,
+   "carrying_non_done": 103,
+   "converted_non_done": 103,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SAVEINFO": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text (spell stat-block line)"
+   },
+   "carrying": 2632,
+   "carrying_non_done": 89,
+   "converted_non_done": 89,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SPELLRES": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text (spell stat-block line)"
+   },
+   "carrying": 2630,
+   "carrying_non_done": 88,
+   "converted_non_done": 88,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "OUTPUTNAME": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text"
+   },
+   "carrying": 2435,
+   "carrying_non_done": 86,
+   "converted_non_done": 86,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:COMBAT": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 970,
+   "carrying_non_done": 81,
+   "converted_non_done": 81,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "NAMEOPT / ITYPE / REPLACES / FORMATCAT / ASSIGNTOALL": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Metadata (equipment-modifier facts)"
+   },
+   "carrying": 952,
+   "carrying_non_done": 76,
+   "converted_non_done": 76,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:SKILLRANK": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 118,
+   "carrying_non_done": 64,
+   "converted_non_done": 64,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "CSKILL": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 904,
+   "carrying_non_done": 60,
+   "converted_non_done": 60,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PRESKILL": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 620,
+   "carrying_non_done": 60,
+   "converted_non_done": 60,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "KEYSTAT": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 206,
+   "carrying_non_done": 58,
+   "converted_non_done": 58,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "USEUNTRAINED": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Metadata (skill fact)"
+   },
+   "carrying": 175,
+   "carrying_non_done": 58,
+   "converted_non_done": 58,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "KIT": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 1689,
+   "carrying_non_done": 56,
+   "converted_non_done": 56,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PRERULE": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 71,
+   "carrying_non_done": 56,
+   "converted_non_done": 56,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PRETOTALAB": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 429,
+   "carrying_non_done": 53,
+   "converted_non_done": 53,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SPELLLEVEL": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 558,
+   "carrying_non_done": 51,
+   "converted_non_done": 51,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "ACCHECK": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 255,
+   "carrying_non_done": 50,
+   "converted_non_done": 50,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SPELLFAILURE": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 260,
+   "carrying_non_done": 50,
+   "converted_non_done": 50,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:STAT": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 2504,
+   "carrying_non_done": 49,
+   "converted_non_done": 49,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:SITUATION": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 648,
+   "carrying_non_done": 46,
+   "converted_non_done": 46,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "AUTO": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 1295,
+   "carrying_non_done": 43,
+   "converted_non_done": 43,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SUBSCHOOL": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text (spell stat-block line)"
+   },
+   "carrying": 1116,
+   "carrying_non_done": 40,
+   "converted_non_done": 40,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "TEMPBONUS": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Number(Expr) with Applies::Situational{\"when active\"} + the TEMPDESC words"
+   },
+   "carrying": 642,
+   "carrying_non_done": 40,
+   "converted_non_done": 40,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "CONTAINS / CHARGES / BASEITEM / BASEQTY / MODS / FUMBLERANGE": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 723,
+   "carrying_non_done": 39,
+   "converted_non_done": 39,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "MAXDEX": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 202,
+   "carrying_non_done": 39,
+   "converted_non_done": 39,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "DESCRIPTOR": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text (spell stat-block line)"
+   },
+   "carrying": 1340,
+   "carrying_non_done": 35,
+   "converted_non_done": 35,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "MOVE": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 1990,
+   "carrying_non_done": 35,
+   "converted_non_done": 35,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:EQM": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Metadata"
+   },
+   "carrying": 89,
+   "carrying_non_done": 30,
+   "converted_non_done": 30,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "COMPANIONLIST": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies (Choice over companion races)"
+   },
+   "carrying": 194,
+   "carrying_non_done": 30,
+   "converted_non_done": 30,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SPELLS": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 1492,
+   "carrying_non_done": 29,
+   "converted_non_done": 29,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -872,22 +1002,48 @@
     "family": "prereq",
     "maps_to": "Applies (grant edge: racial hit dice class and level)"
    },
-   "carrying": 1721,
-   "carrying_non_done": 4,
-   "converted_non_done": 4,
+   "carrying": 1745,
+   "carrying_non_done": 28,
+   "converted_non_done": 28,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "NATURALATTACKS": {
+  "BONUS:ITEMCOST": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Metadata"
+   },
+   "carrying": 123,
+   "carrying_non_done": 26,
+   "converted_non_done": 26,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREVARLT": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 535,
+   "carrying_non_done": 26,
+   "converted_non_done": 26,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "FOLLOWERS": {
    "mapping_row": {
     "family": "formula",
-    "maps_to": "Dice (one natural-attack line per entry: name, count, die)"
+    "maps_to": "Number(Expr) (companion slots of a type)"
    },
-   "carrying": 2027,
-   "carrying_non_done": 4,
-   "converted_non_done": 4,
+   "carrying": 172,
+   "carrying_non_done": 24,
+   "converted_non_done": 24,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -898,9 +1054,87 @@
     "family": "prereq",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 1856,
-   "carrying_non_done": 4,
-   "converted_non_done": 4,
+   "carrying": 1876,
+   "carrying_non_done": 24,
+   "converted_non_done": 24,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:WEAPONPROF=<name>": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 930,
+   "carrying_non_done": 22,
+   "converted_non_done": 22,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PLUS": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 558,
+   "carrying_non_done": 22,
+   "converted_non_done": 22,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "CR": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Text"
+   },
+   "carrying": 1638,
+   "carrying_non_done": 21,
+   "converted_non_done": 21,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREREGION": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 20,
+   "carrying_non_done": 20,
+   "converted_non_done": 20,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:EQMARMOR": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 138,
+   "carrying_non_done": 19,
+   "converted_non_done": 19,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREDEITY": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 194,
+   "carrying_non_done": 19,
+   "converted_non_done": 19,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -911,9 +1145,269 @@
     "family": "prereq",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
-   "carrying": 1413,
-   "carrying_non_done": 4,
-   "converted_non_done": 4,
+   "carrying": 1428,
+   "carrying_non_done": 19,
+   "converted_non_done": 19,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:WEAPON": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 176,
+   "carrying_non_done": 18,
+   "converted_non_done": 18,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "NATURALATTACKS": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Dice (one natural-attack line per entry: name, count, die)"
+   },
+   "carrying": 2041,
+   "carrying_non_done": 18,
+   "converted_non_done": 18,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "REACH": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 1635,
+   "carrying_non_done": 18,
+   "converted_non_done": 18,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "ASPECT:CheckCount / ASPECT:CheckType": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 734,
+   "carrying_non_done": 17,
+   "converted_non_done": 17,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:MOVEADD": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 163,
+   "carrying_non_done": 17,
+   "converted_non_done": 17,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PRESTAT": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 455,
+   "carrying_non_done": 17,
+   "converted_non_done": 17,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "LEGS / HANDS": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 1388,
+   "carrying_non_done": 16,
+   "converted_non_done": 16,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "REACHMULT": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Number(Expr) Const (reach multiplier on a weapon)"
+   },
+   "carrying": 45,
+   "carrying_non_done": 13,
+   "converted_non_done": 13,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SERVESAS": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 328,
+   "carrying_non_done": 11,
+   "converted_non_done": 11,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:SPELLKNOWN": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 461,
+   "carrying_non_done": 9,
+   "converted_non_done": 9,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:SAVE": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 411,
+   "carrying_non_done": 8,
+   "converted_non_done": 8,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "DR": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 710,
+   "carrying_non_done": 8,
+   "converted_non_done": 8,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "RACESUBTYPE": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 1079,
+   "carrying_non_done": 8,
+   "converted_non_done": 8,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:CASTERLEVEL": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 211,
+   "carrying_non_done": 7,
+   "converted_non_done": 7,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:SIZEMOD": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 181,
+   "carrying_non_done": 7,
+   "converted_non_done": 7,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREALIGN": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 196,
+   "carrying_non_done": 7,
+   "converted_non_done": 7,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "TEMPDESC": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text"
+   },
+   "carrying": 193,
+   "carrying_non_done": 7,
+   "converted_non_done": 7,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "ARMORTYPE": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata"
+   },
+   "carrying": 21,
+   "carrying_non_done": 6,
+   "converted_non_done": 6,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREWEAPONPROF": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 36,
+   "carrying_non_done": 6,
+   "converted_non_done": 6,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "TEMPLATE": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 831,
+   "carrying_non_done": 6,
+   "converted_non_done": 6,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -924,9 +1418,22 @@
     "family": "formula",
     "maps_to": "Number(Expr)"
    },
-   "carrying": 531,
-   "carrying_non_done": 4,
-   "converted_non_done": 4,
+   "carrying": 539,
+   "carrying_non_done": 6,
+   "converted_non_done": 6,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "REGION / REMOVABLE / VARIANTS / INFO / EXCLUSIVE / ALLOWBASECLASS / EXCLASS / WEAPONBONUS / ACHECK / CHANGEPROF / ADDSPELLLEVEL": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Metadata (small record facts)"
+   },
+   "carrying": 469,
+   "carrying_non_done": 5,
+   "converted_non_done": 5,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -945,12 +1452,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "NAMEISPI / DESCISPI (and the corpus `license`/`pi_field`/`pi_marker` stamps)": {
+  "BONUS:EQMWEAPON": {
    "mapping_row": {
-    "family": "prose",
-    "maps_to": "Metadata(ignored-by-sheet)"
+    "family": "bonus",
+    "maps_to": "Metadata"
    },
-   "carrying": 1729,
+   "carrying": 20,
    "carrying_non_done": 3,
    "converted_non_done": 3,
    "refused_non_done": 0,
@@ -958,77 +1465,77 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "ARMORTYPE": {
+  "BONUS:HP": {
    "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata"
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
    },
-   "carrying": 17,
-   "carrying_non_done": 2,
-   "converted_non_done": 2,
+   "carrying": 54,
+   "carrying_non_done": 3,
+   "converted_non_done": 3,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "PREVARGTEQ": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 4239,
-   "carrying_non_done": 2,
-   "converted_non_done": 2,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PREWEAPONPROF": {
+  "PRELEVEL": {
    "mapping_row": {
     "family": "prereq",
     "maps_to": "Applies"
    },
-   "carrying": 32,
-   "carrying_non_done": 2,
-   "converted_non_done": 2,
+   "carrying": 61,
+   "carrying_non_done": 3,
+   "converted_non_done": 3,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "RACESUBTYPE": {
+  "PRETEMPLATE": {
    "mapping_row": {
     "family": "prereq",
-    "maps_to": "Metadata(ignored-by-sheet)"
+    "maps_to": "Applies"
    },
-   "carrying": 1073,
-   "carrying_non_done": 2,
-   "converted_non_done": 2,
+   "carrying": 115,
+   "carrying_non_done": 3,
+   "converted_non_done": 3,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "REGION / REMOVABLE / VARIANTS / INFO / EXCLUSIVE / ALLOWBASECLASS / EXCLASS / WEAPONBONUS / ACHECK / CHANGEPROF / ADDSPELLLEVEL": {
+  "PREVAREQ": {
    "mapping_row": {
     "family": "prereq",
-    "maps_to": "Metadata (small record facts)"
+    "maps_to": "Applies"
    },
-   "carrying": 458,
-   "carrying_non_done": 2,
-   "converted_non_done": 2,
+   "carrying": 358,
+   "carrying_non_done": 3,
+   "converted_non_done": 3,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "SORTKEY": {
+  "QUALIFY": {
    "mapping_row": {
-    "family": "prose",
-    "maps_to": "Metadata(ignored-by-sheet)"
+    "family": "prereq",
+    "maps_to": "Applies"
    },
-   "carrying": 3439,
+   "carrying": 12,
+   "carrying_non_done": 3,
+   "converted_non_done": 3,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "ADD": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 143,
    "carrying_non_done": 2,
    "converted_non_done": 2,
    "refused_non_done": 0,
@@ -1036,14 +1543,105 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "ASPECT:<display sub-key> (Ability Benefit, AbilityBenefit, SaveBonus, CombatBonus, SkillBonus, RacialSkillModifier, Immunity, Resistance, ResistanceOutput, UnarmedNotes, Vision, Maneuverability, ModifyAC, CMBCircumstance, NaturalAttack*, Typical Alignment, Ancestry, Alternate *, Skill Modifiers, Spell-Like Ability, *SaveBonus, Racial Points)": {
+  "BONUS:DOMAIN": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 49,
+   "carrying_non_done": 2,
+   "converted_non_done": 2,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:MISC": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 49,
+   "carrying_non_done": 2,
+   "converted_non_done": 2,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:SPELLCAST": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 103,
+   "carrying_non_done": 2,
+   "converted_non_done": 2,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "DESC:.CLEAR": {
    "mapping_row": {
     "family": "prose",
     "maps_to": "Text"
    },
-   "carrying": 2312,
-   "carrying_non_done": 1,
-   "converted_non_done": 1,
+   "carrying": 107,
+   "carrying_non_done": 2,
+   "converted_non_done": 2,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "LANGBONUS": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 198,
+   "carrying_non_done": 2,
+   "converted_non_done": 2,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREDEITYDOMAIN": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 39,
+   "carrying_non_done": 2,
+   "converted_non_done": 2,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PRESIZEGT": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 2,
+   "carrying_non_done": 2,
+   "converted_non_done": 2,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "UNENCUMBEREDMOVE": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Text"
+   },
+   "carrying": 26,
+   "carrying_non_done": 2,
+   "converted_non_done": 2,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -1062,12 +1660,100 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "AUTO": {
+  "BONUS:DC": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 69,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:LOADMULT": {
+   "mapping_row": null,
+   "carrying": 3,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:RANGEADD": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 7,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:SKILLPOINTS": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 19,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "BONUS:SLOTS": {
+   "mapping_row": {
+    "family": "bonus",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 21,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "HD (class)": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Number(Expr)"
+   },
+   "carrying": 183,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "ITEM": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Metadata(ignored-by-sheet)"
+   },
+   "carrying": 704,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "MONCSKILL": {
    "mapping_row": {
     "family": "prereq",
     "maps_to": "Applies"
    },
-   "carrying": 1246,
+   "carrying": 404,
    "carrying_non_done": 1,
    "converted_non_done": 1,
    "refused_non_done": 0,
@@ -1075,12 +1761,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "BONUS:HP": {
+  "MOVECLONE": {
    "mapping_row": {
-    "family": "bonus",
+    "family": "formula",
     "maps_to": "Number(Expr)"
    },
-   "carrying": 52,
+   "carrying": 43,
    "carrying_non_done": 1,
    "converted_non_done": 1,
    "refused_non_done": 0,
@@ -1088,12 +1774,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "BONUS:SITUATION": {
+  "NUMPAGES": {
    "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
+    "family": "formula",
+    "maps_to": "Metadata"
    },
-   "carrying": 601,
+   "carrying": 17,
    "carrying_non_done": 1,
    "converted_non_done": 1,
    "refused_non_done": 0,
@@ -1101,12 +1787,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "BONUS:SPELLKNOWN": {
+  "PAGEUSAGE": {
    "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
+    "family": "formula",
+    "maps_to": "Metadata"
    },
-   "carrying": 453,
+   "carrying": 6,
    "carrying_non_done": 1,
    "converted_non_done": 1,
    "refused_non_done": 0,
@@ -1114,12 +1800,64 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "BONUS:WEAPONPROF=<name>": {
+  "PREATT": {
    "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
+    "family": "prereq",
+    "maps_to": "Applies"
    },
-   "carrying": 909,
+   "carrying": 1,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PRECHECKBASE": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 5,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREDEITYALIGN": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 10,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PRELEGSGTEQ": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 1,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PREPCLEVEL": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 75,
    "carrying_non_done": 1,
    "converted_non_done": 1,
    "refused_non_done": 0,
@@ -1140,12 +1878,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "PRETEMPLATE": {
+  "PREPROFWITHSHIELD": {
    "mapping_row": {
     "family": "prereq",
     "maps_to": "Applies"
    },
-   "carrying": 113,
+   "carrying": 2,
    "carrying_non_done": 1,
    "converted_non_done": 1,
    "refused_non_done": 0,
@@ -1153,12 +1891,64 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "SERVESAS": {
+  "PRESPELL": {
    "mapping_row": {
     "family": "prereq",
     "maps_to": "Applies"
    },
-   "carrying": 318,
+   "carrying": 48,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "PRESPELLTYPE": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 45,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SAB": {
+   "mapping_row": {
+    "family": "prose",
+    "maps_to": "Text"
+   },
+   "carrying": 3,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SELECT": {
+   "mapping_row": {
+    "family": "prereq",
+    "maps_to": "Applies"
+   },
+   "carrying": 103,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
+  "SITUATION": {
+   "mapping_row": {
+    "family": "formula",
+    "maps_to": "Text"
+   },
+   "carrying": 277,
    "carrying_non_done": 1,
    "converted_non_done": 1,
    "refused_non_done": 0,
@@ -1179,12 +1969,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "SPELLS": {
+  "SR": {
    "mapping_row": {
     "family": "formula",
     "maps_to": "Number(Expr)"
    },
-   "carrying": 1464,
+   "carrying": 411,
    "carrying_non_done": 1,
    "converted_non_done": 1,
    "refused_non_done": 0,
@@ -1192,27 +1982,14 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "TEMPBONUS": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr) with Applies::Situational{\"when active\"} + the TEMPDESC words"
-   },
-   "carrying": 603,
-   "carrying_non_done": 1,
-   "converted_non_done": 1,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "ADD": {
+  "STARTSKILLPTS": {
    "mapping_row": {
     "family": "prereq",
-    "maps_to": "Applies"
+    "maps_to": "Metadata"
    },
-   "carrying": 141,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
+   "carrying": 184,
+   "carrying_non_done": 1,
+   "converted_non_done": 1,
    "refused_non_done": 0,
    "refused_because_of_this_token": 0,
    "refused_because_of_this_token_non_done": 0,
@@ -1244,32 +2021,6 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "ASPECT:CheckCount / ASPECT:CheckType": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 716,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:CASTERLEVEL": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 204,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "BONUS:CONCENTRATION": {
    "mapping_row": {
     "family": "bonus",
@@ -1283,51 +2034,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "BONUS:DC": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 68,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:DOMAIN": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 47,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "BONUS:DR": {
    "mapping_row": {
     "family": "bonus",
     "maps_to": "Number(Expr)"
    },
    "carrying": 29,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:EQMWEAPON": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Metadata"
-   },
-   "carrying": 17,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -1367,29 +2079,6 @@
     "maps_to": "Number(Expr)"
    },
    "carrying": 4,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:LOADMULT": {
-   "mapping_row": null,
-   "carrying": 2,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:MISC": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 47,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -1449,77 +2138,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "BONUS:RANGEADD": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 6,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "BONUS:RANGEMULT": {
    "mapping_row": {
     "family": "bonus",
     "maps_to": "Text"
    },
    "carrying": 3,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:SAVE": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 403,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:SIZEMOD": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 174,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:SKILL": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 1893,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:SKILLPOINTS": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 18,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -1540,51 +2164,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "BONUS:SKILLRANK": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 54,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:SLOTS": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 20,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "BONUS:SPECIALTYSPELLKNOWN": {
    "mapping_row": {
     "family": "bonus",
     "maps_to": "Number(Expr)"
    },
    "carrying": 8,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "BONUS:SPELLCAST": {
-   "mapping_row": {
-    "family": "bonus",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 101,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -1670,38 +2255,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "COMPANIONLIST": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies (Choice over companion races)"
-   },
-   "carrying": 164,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "CRMOD": {
    "mapping_row": {
     "family": "formula",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
    "carrying": 2,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "CSKILL": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 844,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -1735,19 +2294,6 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "DESC:.CLEAR": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text"
-   },
-   "carrying": 109,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "DOMAIN": {
    "mapping_row": {
     "family": "prereq",
@@ -1774,51 +2320,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "DR": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 702,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "FOLLOWERS": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr) (companion slots of a type)"
-   },
-   "carrying": 148,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "GROUP": {
    "mapping_row": {
     "family": "prereq",
     "maps_to": "Metadata"
    },
    "carrying": 1,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "HD (class)": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 182,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -1865,19 +2372,6 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "ITEM": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 703,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "ITEMCREATE": {
    "mapping_row": {
     "family": "formula",
@@ -1891,38 +2385,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "KEYSTAT": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 148,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "KNOWNSPELLS": {
    "mapping_row": {
     "family": "prereq",
     "maps_to": "Metadata"
    },
    "carrying": 15,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "LANGBONUS": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 196,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -1995,58 +2463,6 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "MONCSKILL": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 403,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "MOVECLONE": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 42,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "NUMPAGES": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata"
-   },
-   "carrying": 16,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PAGEUSAGE": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata"
-   },
-   "carrying": 5,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "PRE": {
    "mapping_row": {
     "family": "prereq",
@@ -2066,19 +2482,6 @@
     "maps_to": "Applies"
    },
    "carrying": 1,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PREALIGN": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 189,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -2164,19 +2567,6 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "PRECHECKBASE": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 4,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "PRECLASSLEVELMAX": {
    "mapping_row": {
     "family": "prereq",
@@ -2196,45 +2586,6 @@
     "maps_to": "Applies"
    },
    "carrying": 9,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PREDEITY": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 175,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PREDEITYALIGN": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 9,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PREDEITYDOMAIN": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 37,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -2274,19 +2625,6 @@
     "maps_to": "Applies"
    },
    "carrying": 2,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PREFACT": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 871,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -2346,19 +2684,6 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "PRELEVEL": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 58,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "PRELEVELMAX": {
    "mapping_row": {
     "family": "prereq",
@@ -2385,64 +2710,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "PREPCLEVEL": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 74,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PREPROFWITHSHIELD": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 1,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PRERACE": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 372,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "PREREACHGTEQ": {
    "mapping_row": {
     "family": "prereq",
     "maps_to": "Applies"
    },
    "carrying": 1,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PRERULE": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 15,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -2495,19 +2768,6 @@
     "maps_to": "Applies"
    },
    "carrying": 17,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PRESPELL": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 47,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -2580,19 +2840,6 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "PRESPELLTYPE": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 44,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "PRESUBCLASS": {
    "mapping_row": {
     "family": "prereq",
@@ -2606,38 +2853,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "PREVAREQ": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 354,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "PREVARGT": {
    "mapping_row": {
     "family": "prereq",
     "maps_to": "Applies"
    },
    "carrying": 78,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "PREVARLT": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 509,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -2697,38 +2918,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "QUALIFY": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 8,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "QUALITY": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text (equipment fine print)"
-   },
-   "carrying": 1800,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "REMOVE": {
    "mapping_row": {
     "family": "prereq",
     "maps_to": "Applies"
    },
-   "carrying": 10,
+   "carrying": 7,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -2742,45 +2937,6 @@
     "maps_to": "Metadata(ignored-by-sheet)"
    },
    "carrying": 520,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "SAB": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text"
-   },
-   "carrying": 2,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "SELECT": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 102,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "SITUATION": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Text"
-   },
-   "carrying": 276,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -2807,32 +2963,6 @@
     "maps_to": "Metadata"
    },
    "carrying": 9,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "SPELLKNOWN": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 1494,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "SPELLLEVEL": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Metadata(ignored-by-sheet)"
-   },
-   "carrying": 507,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -2879,64 +3009,12 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "SR": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Number(Expr)"
-   },
-   "carrying": 410,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "STARTSKILLPTS": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Metadata"
-   },
-   "carrying": 183,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "SUBRACE": {
    "mapping_row": {
     "family": "prereq",
     "maps_to": "Metadata(ignored-by-sheet)"
    },
    "carrying": 146,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "TEMPDESC": {
-   "mapping_row": {
-    "family": "prose",
-    "maps_to": "Text"
-   },
-   "carrying": 186,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "TEMPLATE": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Applies"
-   },
-   "carrying": 791,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -2983,32 +3061,6 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
-  "UNENCUMBEREDMOVE": {
-   "mapping_row": {
-    "family": "formula",
-    "maps_to": "Text"
-   },
-   "carrying": 24,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "USEUNTRAINED": {
-   "mapping_row": {
-    "family": "prereq",
-    "maps_to": "Metadata (skill fact)"
-   },
-   "carrying": 117,
-   "carrying_non_done": 0,
-   "converted_non_done": 0,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
   "[redacted PI] token": {
    "mapping_row": {
     "family": "prose",
@@ -3024,7 +3076,7 @@
   },
   "token-less": {
    "mapping_row": null,
-   "carrying": 10,
+   "carrying": 9,
    "carrying_non_done": 0,
    "converted_non_done": 0,
    "refused_non_done": 0,
@@ -3036,9 +3088,9 @@
  "refusal_shapes": {},
  "sum_checks": {
   "population": {
-   "census_entries": 49963,
-   "inventory_units": 49963,
-   "report_records": 49963,
+   "census_entries": 54241,
+   "inventory_units": 54241,
+   "report_records": 54241,
    "ok": true
   },
   "double_count": {
@@ -3046,8 +3098,8 @@
    "ok": true
   },
   "coverage": {
-   "non_done": 513,
-   "tokened": 513,
+   "non_done": 4791,
+   "tokened": 4791,
    "token_less": 0,
    "uncovered": 0,
    "ok": true
@@ -3063,11 +3115,11 @@
    "ok": true
   },
   "partition": {
-   "token_types": 232,
+   "token_types": 236,
    "ok": true
   },
   "rule_files": {
-   "checked": 49963,
+   "checked": 54241,
    "ok": true
   }
  },

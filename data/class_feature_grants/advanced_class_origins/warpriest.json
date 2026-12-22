@@ -1,0 +1,137 @@
+[
+  {
+    "key": "Liberty's Blade ~ Channel Liberty",
+    "class": "Warpriest",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 401
+    }
+  },
+  {
+    "key": "Liberty's Blade ~ Devilslayer",
+    "class": "Warpriest",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 401
+    }
+  },
+  {
+    "key": "Liberty's Blade ~ Freedom's Focus",
+    "class": "Warpriest",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 401
+    }
+  },
+  {
+    "key": "Liberty's Blade ~ Shield Against Hellspawn",
+    "class": "Warpriest",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 401
+    }
+  },
+  {
+    "key": "Mantis Zealot ~ Aspect of the Mantis",
+    "class": "Warpriest",
+    "level": 20,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 412
+    }
+  },
+  {
+    "key": "Mantis Zealot ~ Mantis Sworn",
+    "class": "Warpriest",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 412
+    }
+  },
+  {
+    "key": "Mantis Zealot ~ Sacred Reflexes",
+    "class": "Warpriest",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 412
+    }
+  },
+  {
+    "key": "Mantis Zealot ~ Sneak Attack",
+    "class": "Warpriest",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 412
+    }
+  },
+  {
+    "key": "Mantis Zealot ~ Weapon and Armor Proficiency",
+    "class": "Warpriest",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 412
+    }
+  }
+]

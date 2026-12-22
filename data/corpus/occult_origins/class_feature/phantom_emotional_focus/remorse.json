@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Phantom Emotional Focus ~ Remorse",
+    "name": "Remorse",
+    "class": "Phantom Emotional Focus",
+    "description": "Spirits of creatures that died with heavy weights upon their consciences manifest with the remorse emotional focus. These phantoms, whose forms are often darkened by shadows, force foes to experience their regret and self-loathing.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Phantom Emotional Focus ~ Remorse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Phantom Emotional Focus"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PhantomEmotionalFocus_Remorse|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirits of creatures that died with heavy weights upon their consciences manifest with the remorse emotional focus. These phantoms, whose forms are often darkened by shadows, force foes to experience their regret and self-loathing."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Skill Focus (Perception)|Skill Focus (Sense Motive)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PhantomEmotionalFocus_Remorse|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 220,
+    "record_key": "Phantom Emotional Focus ~ Remorse"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

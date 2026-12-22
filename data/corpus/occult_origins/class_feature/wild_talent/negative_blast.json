@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Wild Talent ~ Negative Blast",
+    "name": "Negative Blast",
+    "class": "Wild Talent",
+    "description": "Element void; Type simple blast (Sp); Level ; Burn 0 &nl; Blast Type energy; You blast your foe with negative energy. This blast and its composite blasts never heal creatures, even if they would normally be healed by negative energy (though such creatures still take no damage). You can use pushing infusion with void blast.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Negative Blast"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Simple Blast.EnergyBlast"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ElementTracker_Void,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "Element void; Type simple blast (Sp); Level ; Burn 0"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Blast Type energy; You blast your foe with negative energy. This blast and its composite blasts never heal creatures, even if they would normally be healed by negative energy (though such creatures still take no damage). You can use pushing infusion with void blast."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 16,
+    "record_key": "Wild Talent ~ Negative Blast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

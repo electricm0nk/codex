@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Plague Eater ~ Plague Ward",
+    "name": "Plague Ward",
+    "class": "Plague Eater",
+    "description": "A plague eater does not bond with a single spirit, but rather a group of spirits gathered around her psychic presence. The spiritualist can meditate on an emotional focus during her 8-hour rest and bond with a spirit from her community with a matching focus. A spirit associated with the chosen emotion links with the spiritualist and acts as her phantom until the plague eater changes her emotional focus with another 8-hour rest. The changing roster of spirits dilutes the bond between the plague eater and her community, and the manifesting phantom has a level 1 lower than the spiritualist’s level (minimum level 1). &nl; While a phantom is confined in a plague eater’s consciousness (but not while it’s fully manifested or banished to the Ethereal Plane), it grants a +4 bonus on saving throws against disease. At 12th level, this bonus increases to +8. In addition, the phantom grants the plague eater the Skill Focus feat in one of the skills determined by the phantom’s emotional focus. This skill is chosen by the plague eater the first time she confines the phantom tied to that particular emotional focus. Once this choice is made for a given emotional focus, it cannot be changed. This alters phantom and shared consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Plague Eater ~ Plague Ward"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PlagueEaterPlagueWard|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A plague eater does not bond with a single spirit, but rather a group of spirits gathered around her psychic presence. The spiritualist can meditate on an emotional focus during her 8-hour rest and bond with a spirit from her community with a matching focus. A spirit associated with the chosen emotion links with the spiritualist and acts as her phantom until the plague eater changes her emotional focus with another 8-hour rest. The changing roster of spirits dilutes the bond between the plague eater and her community, and the manifesting phantom has a level 1 lower than the spiritualist’s level (minimum level 1)."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; While a phantom is confined in a plague eater’s consciousness (but not while it’s fully manifested or banished to the Ethereal Plane), it grants a +4 bonus on saving throws against disease. At 12th level, this bonus increases to +8. In addition, the phantom grants the plague eater the Skill Focus feat in one of the skills determined by the phantom’s emotional focus. This skill is chosen by the plague eater the first time she confines the phantom tied to that particular emotional focus. Once this choice is made for a given emotional focus, it cannot be changed."
+      },
+      {
+        "key": "DESC",
+        "value": "This alters phantom and shared consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Skill Focus|1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 bonus on saving throws against disease.|if(CL<12,4,8)|PREVAREQ:PlagueEaterPlagueWard,1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|PlagueEaterPlagueWard|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 17,
+    "record_key": "Plague Eater ~ Plague Ward"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

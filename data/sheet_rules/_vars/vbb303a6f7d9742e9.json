@@ -1,0 +1,1 @@
+{"var":"vbb303a6f7d9742e9","label":"Companion Master LVL Huntmaster","declared_by":["animal_archive:class_feature:huntmaster_hunting_pack"],"contributions":[{"rule_id":"animal_archive:class_feature:huntmaster_hunting_pack","expr":{"ClassLevel":"cavalier"},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:37Z",
+  "data": {
+    "key": "Studied Expertise",
+    "category": "General",
+    "name": "Studied Expertise",
+    "description": "Your insight lingers within the minds of your allies. You can spend one use of inspiration as a swift action to grant allies within 30 feet that can hear you a +4 insight bonus on attack rolls against one type of monster for 1 round, provided you succeeded at a Knowledge check to identify that type of monster’s special powers or vulnerabilities no more than 1 minute earlier.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_feats.lst",
+    "sha256": "844d33423c0440c2d3d7f91260d9735f6d2626da4126485a1d36ef79ae1889e8",
+    "line": 22,
+    "record_key": "Studied Expertise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

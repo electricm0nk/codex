@@ -1,0 +1,1 @@
+{"var":"v462ea684fb4c502d","label":"Dragon Skald Skill Bonus","declared_by":["advanced_class_origins:class_feature:dragon_skald_wind_whistler"],"contributions":[{"rule_id":"advanced_class_origins:class_feature:dragon_skald_sea_legs","expr":{"Max":[{"Const":1},{"Div":[{"Var":"v978ed4720e7b29e3"},{"Const":2}]}]},"when":"Always"}],"provenance":{}}

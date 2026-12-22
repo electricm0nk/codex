@@ -1657,10 +1657,17 @@ pub fn feat_gap_prereq_tokens(
 /// The relocated hand-authored row count, asserted above and cited by the
 /// cycle receipt.
 pub const HAND_ROW_COUNT: usize = 1429;
-/// The relocated gap-row count.
-pub const GAP_ROW_COUNT: usize = 642;
-/// Both together — the joined catalog's prerequisite-bearing record count.
-pub const JOINED_ROW_COUNT: usize = 2071;
+/// The relocated gap-row count (+ 2 of adventurers_armory's 4 gap rows carry a `PRE` token: 642 -> 644;
+/// + 9 of technology_guide's 10: 644 -> 653; + 37 of monster_hunters_handbook's 37: 653 -> 690; + 13 of animal_archive's 13: 690 -> 703;
+/// + 66 of martial_arts_handbook's 67 (Merciful Takedown has none): 703 -> 769;
+/// + 14 of advanced_class_origins's 14: 769 -> 783;
+/// + 13 of occult_origins's 13: 783 -> 796;
+/// + 15 of haunted_heroes_handbook's 20: 796 -> 811;
+/// + 21 of heroes_of_golarion's 21: 811 -> 832;
+/// + 26 of blood_of_the_beast's 26: 832 -> 858).
+pub const GAP_ROW_COUNT: usize = 858;
+/// Both together — the joined catalog's prerequisite-bearing record count (2261 + 26).
+pub const JOINED_ROW_COUNT: usize = 2287;
 
 #[cfg(test)]
 mod tests {

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Dramatic Slam",
+    "category": "Combat",
+    "name": "Dramatic Slam",
+    "description": "Your brutal maneuvers shock any who would dare to stand against you. While you are using Savage Slam, if you succeed at your grapple combat maneuver check to knock the opponent prone, you can spend a swift action to attempt an Intimidate check to demoralize foes within 30 feet who could see your attack.",
+    "prerequisites": [
+      "PREABILITY:5,CATEGORY=FEAT,Dazzling Display,Improved Grapple,Improved Unarmed Strike,Savage Slam,Weapon Focus",
+      "PREMULT:1,[PRETOTALAB:9],[PREVARGTEQ:MonkLVL,9]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 51,
+    "record_key": "Dramatic Slam"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Social Talent ~ Beast Speech",
+    "name": "Beast Speech",
+    "class": "Social Talent",
+    "description": "The vigilante can cast speak with animals once per day as a spell-like ability, with a caster level equal to his character level. The vigilante must have the songbird talent to select this talent.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Social Talent ~ Beast Speech"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Social Talent.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Social Talent ~ Songbird"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Vigilante|TIMES=1|CASTERLEVEL=TL|Speak With Animals"
+      },
+      {
+        "key": "DESC",
+        "value": "The vigilante can cast speak with animals once per day as a spell-like ability, with a caster level equal to his character level. The vigilante must have the songbird talent to select this talent."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 417,
+    "record_key": "Social Talent ~ Beast Speech"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,80 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Ranger: Add a +1/2 bonus on Perception and Survival checks made on the Plane of Shadow.",
+    "key": "Favored Class Bonus ~ Ranger ~ Fetchling",
+    "name": "Bonus Ranger Skill Bonuses",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Ranger ~ Fetchling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassRanger"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsFetchling=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bonus_Ranger_Skills_Fetchling|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Ranger: Add a +1/2 bonus on Perception and Survival checks made on the Plane of Shadow."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bonus_Ranger_Skills_Fetchling|1/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.109"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|+%1 on Perception and Survival checks made on the Plane of Shadow.|Bonus_Ranger_Skills_Fetchling/2"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 1593,
+    "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide/arg_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Ranger ~ Fetchling",
+    "sha256": "ea475d7c207e2c4b182019997689ca48a090019620250e43bc4e85b0ff77c3a3"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

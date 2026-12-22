@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Strong-Side Boxer ~ Strong-Side Fist",
+    "name": "Strong-Side Fist",
+    "class": "Brawler",
+    "description": "A strong-side boxer can spend 1 minute to wrap one of her hands in rope or cord. The strong-side boxer can carry items or wield weapons in a wrapped hand, but she takes a -2 penalty on Dexterity-based skill checks that requires the use of that hand (such as Disable Device and Sleight of Hand checks). Unwrapping a hand is a move action that provokes attacks of opportunity. As a full-round action that provokes attacks of opportunity, a strong-side boxer can dip her wrapped hand in resin and then crushed glass or small metal spikes, which remain on her wrapped hand for 1 hour. If she chooses crushed glass, she can deal slashing damage with her unarmed strikes; if she chooses spikes, she can deal piercing damage with her unarmed strikes for the duration.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Strong-Side Boxer ~ Strong-Side Fist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brawler Class Features.StrongSideBoxerClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StrongSideFistBleedDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StrongSideFistBleedDie|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A strong-side boxer can spend 1 minute to wrap one of her hands in rope or cord. The strong-side boxer can carry items or wield weapons in a wrapped hand, but she takes a -2 penalty on Dexterity-based skill checks that requires the use of that hand (such as Disable Device and Sleight of Hand checks). Unwrapping a hand is a move action that provokes attacks of opportunity. As a full-round action that provokes attacks of opportunity, a strong-side boxer can dip her wrapped hand in resin and then crushed glass or small metal spikes, which remain on her wrapped hand for 1 hour. If she chooses crushed glass, she can deal slashing damage with her unarmed strikes; if she chooses spikes, she can deal piercing damage with her unarmed strikes for the duration."
+      },
+      {
+        "key": "DESC",
+        "value": "Whether she chooses crushed glass or metal spikes, she deals an additional 1 point of bleed damage with her unarmed strikes. Bleed damage from this ability does not stack with bleed damage from other sources.|PREVARLT:BrawlerLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "Whether she chooses crushed glass or metal spikes, she deals an additional %1d%2 points of bleed damage with her unarmed strikes. Bleed damage from this ability does not stack with bleed damage from other sources.|StrongSideFistBleedDice|StrongSideFistBleedDie|PREVARGTEQ:BrawlerLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "This bleed damage is multiplied on a critical hit.|PREVARGTEQ:BrawlerLVL,19 "
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StrongSideFistBleedDice|(BrawlerLVL/15)+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StrongSideFistBleedDie|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StrongSideFistBleedDie|2|PREVARGTEQ:BrawlerLVL,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StrongSideFistBleedDie|-2|PREVARGTEQ:BrawlerLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 130,
+    "record_key": "Strong-Side Boxer ~ Strong-Side Fist"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

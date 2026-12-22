@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:codex-pack:rules-1.0:record",
-  "x-rules-version": "1.0",
+  "x-rules-version": "1.1",
   "title": "Record envelope",
   "description": "The fields every record of every kind shares. A kind with a schema under kinds/ adds its own fields; a kind without one is carried as a text-only record. A field no schema names is allowed and is printed as text, never computed.",
   "type": "object",

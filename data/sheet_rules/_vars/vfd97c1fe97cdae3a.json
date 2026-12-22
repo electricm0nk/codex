@@ -1,0 +1,1 @@
+{"var":"vfd97c1fe97cdae3a","label":"Elf Sorcerer FCBCount HA","declared_by":[],"contributions":[{"rule_id":"horror_adventures:race_trait:fcb_elf_sorcerer_ha","expr":{"Const":1},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst:113"]}}

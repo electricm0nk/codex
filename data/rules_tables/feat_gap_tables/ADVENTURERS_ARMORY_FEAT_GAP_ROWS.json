@@ -1,0 +1,37 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/ADVENTURERS_ARMORY_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Rapid Reload (Spear-thrower)",
+      "category": "Combat",
+      "name": "Rapid Reload (Spear-thrower)",
+      "description": "You can reload your spear-thrower quickly. You can reload a spear-thrower as a free action."
+    },
+    {
+      "key": "Equipment Trick",
+      "category": "Combat",
+      "name": "Equipment Trick",
+      "description": "You understand how to use a certain item in combat. You may use any equipment tricks relating to the item if you meet the appropriate trick requirements. If the item would normally be considered an improvised weapon, you may treat it as a normal weapon or an improvised weapon, whichever is more beneficial for you. You can gain the Equipment Trick feat multiple times. Each time you take the feat, it applies to a new type of equipment."
+    },
+    {
+      "key": "Sly Draw",
+      "category": "General",
+      "name": "Sly Draw",
+      "description": "You can draw your weapon with such speed and finesse that your opponents don't realize they're threatened. When you draw a light weapon, you may make a Sleight of Hand check instead of a Bluff check to feint in combat. Other feats and abilities that affect a feint still apply to your feint."
+    },
+    {
+      "key": "Splash Weapon Mastery",
+      "category": "General",
+      "name": "Splash Weapon Mastery",
+      "description": "When throwing a splash weapon, you act as if you had the Far Shot feat. When you hit with a splash weapon, select one additional square adjacent to the splash area; creatures in this area also take splash damage. When you miss with a splash weapon, you may adjust the miss direction on the grid by +1 or -1. This feat counts as Far Shot for the purpose of qualifying for other feats, but only in regard to splash weapons."
+    }
+  ]
+}

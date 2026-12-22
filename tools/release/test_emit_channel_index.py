@@ -31,10 +31,9 @@ VALID_MANIFEST = {
     "channel": "alpha",
     "version": "0.0.0",
     "tag": "alpha/v0.0.0-abcdef12",
-    "tranche_id": "STC-CODEX-SD-16",
+    "tranche_id": "codex-desktop",
     "source_branch": "develop",
     "source_commit": "a" * 40,
-    "release_notes_path": "docs/release/SD-16/release-notes.md",
     "release_notes_url": "https://github.com/electricm0nk/codex/releases/tag/alpha/v0.0.0-abcdef12",
     "release_notes_hash": "b" * 64,
     "linux_appimage": {
@@ -109,7 +108,7 @@ class EmitChannelIndexTests(unittest.TestCase):
         self.assertEqual(emitted["channel"], "alpha")
         self.assertEqual(emitted["version"], "0.0.0")
         self.assertEqual(emitted["tag"], "alpha/v0.0.0-abcdef12")
-        self.assertEqual(emitted["tranche_id"], "STC-CODEX-SD-16")
+        self.assertEqual(emitted["tranche_id"], "codex-desktop")
         self.assertEqual(emitted["schema_version"], "1.0.0")
         self.assertIsNone(emitted["signature"])
 

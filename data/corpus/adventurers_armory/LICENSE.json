@@ -1,0 +1,25 @@
+{
+  "book": "adventurers_armory",
+  "classified_at": "2026-12-14T03:11:27Z",
+  "license_declaration": {
+    "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md \u00a72.2; the book's own _adventurers_armory.pcc carries ISOGL:YES, a live COPYRIGHT block and a real OGL.txt",
+    "product_identity_note": "Named deities, NPCs and unique places are Product Identity; item, feat, spell and class-feature rules text is Open Game Content.",
+    "product_identity_source": "the book's OGL Section 15 Product Identity section (_adventurers_armory.pcc COPYRIGHT block)"
+  },
+  "operator_sign_off": {
+    "note": "Set true only after an operator has reviewed this book's classification pass, per docs/governance/ogl-pi-blacklist.md's DRAFT header.",
+    "signed_off": false,
+    "signed_off_at": null
+  },
+  "records_processed": 315,
+  "records_redacted": 11,
+  "redaction_policy": {
+    "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
+    "blacklist_version_reviewed": "2026-07-27",
+    "marker": "[redacted PI]",
+    "pi_field_recorded": true,
+    "schema_preserving": true
+  },
+  "redistribution_posture": "ogl-notice-attached",
+  "screening_method_note": "records_processed 315 = find data/corpus/adventurers_armory -mindepth 2 -name '*.json' ! -name LICENSE.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l (per kind: equipment: 311 (293 equipment + 18 equipment modifiers), feat: 4); records_redacted 11 = the records among them whose pi_marker or pi_field is set or whose license is not OGL. Every record was written by a generator that screens each field against docs/governance/ogl-pi-blacklist.md's term list and the row's own NAMEISPI:/DESCISPI: declaration (gen_cache_equipment_gap, gen_cache_feat_gap); a NAMEISPI:YES row is written under a Codex-generated neutral name. This is NOT an exhaustive human legal review; it is a bounded term scan plus the corpus's own declared-PI tokens. The book's .pcc COPYRIGHT block carries no third-party publisher line (its last line credits the PCGen data team's conversion), so no record is left out for a third-party copyright."
+}

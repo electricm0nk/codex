@@ -73,6 +73,12 @@ from anywhere but `~/Codex/Codex.AppImage`, it then offers once to copy itself t
 is remembered per path in `self-install-declined.txt`. A `.deb`, `.rpm`, Windows or macOS install writes
 nothing here.
 
+Codex owns every line of the menu entry except one part (`reconcile_desktop_entry`): a launch wrapper the
+user puts around the AppImage path in `Exec` (words before it, such as `env NAME=value`, and arguments
+after it). The path is found through `TryExec`, which names the file Codex wrote last. The wrapper is kept
+across every start, a moved file, self-install and an update; an `Exec` that no longer holds that path as a
+whole word is written again whole (stale-entry repair). Other user lines are not kept.
+
 ### The UI panels
 
 `Ui.tsx`'s `UpdateUi` composes six separately-authored panel components — `ChannelSelector.tsx` (the pinned three-option select), `CheckPanel.tsx` (drives `controller.runCheck`), `InstallControl.tsx` (the eligibility badge + Install button, disabled unless `eligibility === 'eligible'`, with a deterministic `#install-disabled-reason` DOM hook), `installedPanel.tsx` (renders `deps.installed` verbatim — which `loadMountTimeState` now fills from the real record), `lastCheckPanel.tsx`, `pendingRollbackPanel.tsx` — plus `restoreOffer.tsx`, mounted only when `App.tsx`'s `UpdateSection` supplies one after `verify_relaunch_artifact` reports a mismatch, wired to a live "Restore previous version" button calling `restorePreviousVersion()`. `diagnostics.ts` defines the three pure typed diagnostic shapes these panels render, matching the "Diagnostics Requirements" contract's field names verbatim, with deterministic default factories so every DOM hook (`#installed-panel`, `#last-check-panel`, `#pending-rollback-panel`) is always present even before a real value exists. `App.tsx`'s `UpdateSection` is the mount point: it calls `loadMountTimeState()` (which runs `verify_relaunch_artifact`) once per mount, builds `UpdateControllerDeps` via `createUpdateControllerDeps`, and re-runs both after a restore completes. `InstallControl.tsx` also exports `InstallOutcomePanel`, the `#install-outcome` block `Ui.tsx` renders after an Install click: *"Installed X (was Y). Restart Codex to finish the update."* or *"Install failed: <the backend's reason>"* (`role="status"` / `role="alert"`). `Ui.tsx`'s `handleInstall` awaits `deps.controller.install()`.
@@ -91,9 +97,8 @@ tester conditions — it must include the controlled tag, actual/declared SHA-25
 reason, and relaunch-prompt/hash-check text, and must exclude secrets, tokens, and raw full logs; it
 throws if a forbidden token slips into the assembled payload. `feedback/docCommentHygiene.test.ts`
 pins that these two files (and their siblings `submissionState.ts`/`submissionUiState.ts`) describe
-their behavior in prose rather than pointing at external tranche/audit-id tags, with one named
-exception: the literal `sd-16-e8` GitHub issue *label* string is real external taxonomy (an actual
-label applied to filed issues), not a doc-comment tag, and is deliberately excluded from the sweep.
+their behavior in prose rather than pointing at external tranche/audit-id tags. The issue labels are
+named by function: `area:shell-update` and `controlled-defect`.
 
 ## Feedback / defect-report
 

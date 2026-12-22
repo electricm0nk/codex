@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Expanded Versatility ~ Sing ~ Intimidate",
+    "name": "Intimidate (Perform (Sing))",
+    "class": "Expanded Versatility",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Expanded Versatility ~ Sing ~ Intimidate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ExpandedVersatilitySingSkills"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate (Perform (Sing))|var(\"SKILL.Perform (Sing).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Intimidate (Perform (Sing))|skillinfo(\"TOTALRANK\", \"Perform (Sing)\")|TYPE=SkillGranted|PREABILITY:1,CATEGORY=Special Ability,Expanded Versatility ~ Sing"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 71,
+    "record_key": "Expanded Versatility ~ Sing ~ Intimidate"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

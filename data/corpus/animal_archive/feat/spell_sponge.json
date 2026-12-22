@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T03:26:33Z",
+  "data": {
+    "key": "Spell Sponge",
+    "category": "Animal",
+    "name": "Spell Sponge",
+    "description": null,
+    "prerequisites": [
+      "PRERACE:1,RACESUBTYPE=Familiar,RACETYPE=Companion",
+      "PRETEXT:Prerequisites: Animal companion or familiar, share spells ability."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_feats.lst",
+    "sha256": "73d2da6d0362f74128f162aa5f5c4d6d423adb7035429e4e4853afef5bd748b1",
+    "line": 15,
+    "record_key": "Spell Sponge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

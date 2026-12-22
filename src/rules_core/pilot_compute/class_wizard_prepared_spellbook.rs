@@ -3785,15 +3785,21 @@ mod arcanist_dispatch_widening_safety_tests {
     }
 
     /// An Arcanist with a recognized Metamagic Knowledge choice, but an
-    /// INVALID spellbook posture (no spells recorded at all), must still
+    /// INVALID spellbook posture (a prepared spell not in the spellbook), must still
     /// stay Blocked -- Metamagic Knowledge alone is not sufficient; the
     /// spellbook posture is a genuinely separate, still-required gate.
     #[test]
-    fn single_class_arcanist_with_metamagic_knowledge_but_no_spellbook_stays_blocked() {
+    fn single_class_arcanist_with_metamagic_knowledge_but_an_unrecorded_prepared_spell_stays_blocked() {
         let mut input = human_arcanist_input(1);
         input.chosen.selected_choices.push(SelectedChoice {
             choice_set_id: ARCANIST_METAMAGIC_KNOWLEDGE_CHOICE_ID.to_owned(),
             selection_id: EMPOWER_SPELL_METAMAGIC_SELECTION.to_owned(),
+        });
+        // A spell prepared but never recorded in the spellbook (an empty spellbook alone is no refusal).
+        input.chosen.spells_selected.push(SpellSelection {
+            spell_id: "Light".to_owned(),
+            source_class_id: ARCANIST_CLASS_ID.to_owned(),
+            acquisition_mode: AcquisitionMode::Prepared,
         });
 
         let receipt = build_pilot_headless_receipt(&input);
@@ -3811,7 +3817,7 @@ mod arcanist_dispatch_widening_safety_tests {
                 .iter()
                 .any(|d| d.id == "class_spell.acg.arcanist.prepared_spellbook.unsupported"
                     && d.claim_blocking),
-            "expected the prepared_spellbook diagnostic since no spells are recorded: {:?}",
+            "expected the prepared_spellbook diagnostic since the prepared spell is not recorded: {:?}",
             receipt.computation.diagnostics
         );
         assert!(

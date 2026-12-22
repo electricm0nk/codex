@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:37Z",
+  "data": {
+    "key": "Hand's Knowledge",
+    "category": "General",
+    "name": "Hand's Knowledge",
+    "description": "The connection to the memories of the spirit possessing your hand deepens. Select one Knowledge skill; this skill becomes a class skill for you. Additionally, select one of the following skills: Disable Device, Escape Artist, Heal, Sleight of Hand, or Use Magic Device. This skill becomes a class skill for you and you can attempt checks with the skill untrained. Once per day as a swift action, you can gain a bonus to any of the above skill checks.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_feats.lst",
+    "sha256": "844d33423c0440c2d3d7f91260d9735f6d2626da4126485a1d36ef79ae1889e8",
+    "line": 9,
+    "record_key": "Hand's Knowledge"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

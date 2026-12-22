@@ -33,6 +33,16 @@ pub fn feat_gap_rows_for(rule_set: RuleSetId) -> &'static [FeatCatalogRecord] {
         RuleSetId::Isg => &*INNER_SEA_GODS_FEAT_GAP_ROWS,
         RuleSetId::AdventurersArmory2 => &*ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS,
         RuleSetId::MeleeTacticsToolbox => &*MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS,
+        RuleSetId::AdventurersArmory => &*ADVENTURERS_ARMORY_FEAT_GAP_ROWS,
+        RuleSetId::TechnologyGuide => &*TECHNOLOGY_GUIDE_FEAT_GAP_ROWS,
+        RuleSetId::MonsterHuntersHandbook => &*MONSTER_HUNTERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::AnimalArchive => &*ANIMAL_ARCHIVE_FEAT_GAP_ROWS,
+        RuleSetId::MartialArtsHandbook => &*MARTIAL_ARTS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::AdvancedClassOrigins => &*ADVANCED_CLASS_ORIGINS_FEAT_GAP_ROWS,
+        RuleSetId::OccultOrigins => &*OCCULT_ORIGINS_FEAT_GAP_ROWS,
+        RuleSetId::HauntedHeroesHandbook => &*HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::Heog => &*HEROES_OF_GOLARION_FEAT_GAP_ROWS,
+        RuleSetId::BloodOfTheBeast => &*BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS,
         _ => &[],
     }
 }
@@ -105,3 +115,23 @@ pub static ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS: crate::rules_core::rules_catalog:
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ADVENTURERS_ARMORY_2_FEAT_GAP_ROWS");
 pub static MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/MELEE_TACTICS_TOOLBOX_FEAT_GAP_ROWS");
+pub static ADVENTURERS_ARMORY_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ADVENTURERS_ARMORY_FEAT_GAP_ROWS");
+pub static TECHNOLOGY_GUIDE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/TECHNOLOGY_GUIDE_FEAT_GAP_ROWS");
+pub static MONSTER_HUNTERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/MONSTER_HUNTERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static ANIMAL_ARCHIVE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ANIMAL_ARCHIVE_FEAT_GAP_ROWS");
+pub static MARTIAL_ARTS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/MARTIAL_ARTS_HANDBOOK_FEAT_GAP_ROWS");
+pub static ADVANCED_CLASS_ORIGINS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ADVANCED_CLASS_ORIGINS_FEAT_GAP_ROWS");
+pub static OCCULT_ORIGINS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/OCCULT_ORIGINS_FEAT_GAP_ROWS");
+pub static HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS");
+pub static HEROES_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HEROES_OF_GOLARION_FEAT_GAP_ROWS");
+pub static BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS");

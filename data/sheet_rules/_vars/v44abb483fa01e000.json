@@ -1,0 +1,1 @@
+{"var":"v44abb483fa01e000","label":"Hide God Meddled Curse Table","declared_by":["heroes_of_golarion:class_feature:default"],"contributions":[{"rule_id":"heroes_of_golarion:class_feature:oracle_curse_god_meddled_hide_table","expr":{"Const":1},"when":{"Situational":{"text":"when active"}}}],"provenance":{}}

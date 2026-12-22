@@ -27,7 +27,7 @@
 
 use crate::rules_core::character_input::{ActiveState, CharacterInput, EquipmentSelection};
 use crate::rules_core::damage_total::{resolve_weapon_damage_breakdown, WeaponDamageBreakdown};
-use crate::rules_core::encumbrance::{compute_encumbrance, EncumbranceComputation};
+use crate::rules_core::encumbrance::{compute_encumbrance_sized, EncumbranceComputation};
 use crate::rules_core::race_resolver::race_size_for_race_token;
 use crate::rules_core::size::SizeCategory;
 use crate::rules_core::equipment_effects::{compute_equipment_effects, EquipmentEffects};
@@ -385,13 +385,17 @@ pub fn to_pilot_receipt(
     // resolve their real size; anything else reports itself rather than
     // quietly computing at Medium -- see `encumbrance_size_for_race`.
     let (size, size_diagnostic) = encumbrance_size(input);
-    let encumbrance = compute_encumbrance(
+    let encumbrance = compute_encumbrance_sized(
         &input.chosen.equipment_selections,
         corpus,
         effective_ability_scores.strength,
         size,
         &[],
         &[],
+        &[],
+        &[],
+        &[],
+        crate::rules_core::pilot_compute::character_legs(input),
     );
     let mut diagnostics = receipt.base.diagnostics.clone();
     diagnostics.extend(size_diagnostic);

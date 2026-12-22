@@ -158,7 +158,7 @@
       "category": "MagicItems",
       "name": "Bag of Tricks (Gray)",
       "cost_gp": 3400.0,
-      "weight_lbs": null,
+      "weight_lbs": 1.0,
       "description": "This small sack appears empty. Anyone reaching into the bag feels a small, fuzzy ball. If the ball is removed and tossed up to 20 feet away, it turns into an animal. The animal serves the character who drew it from the bag for 10 minutes (or until slain or ordered back into the bag), at which point it disappears. It can follow any of the commands described in the Handle Animal skill. Each of the three kinds of bags of tricks produces a different set of animals. Use the following tables to determine what animals can be drawn out of each.\nThe heavy horse appears with harness and tack and accepts the character who drew it from the bag as a rider.\nAnimals produced are always random, and only one may exist at a time. Up to 10 animals can be drawn from the bag each week, but no more than two per day. Statistics for these animals can be found in the Pathfinder RPG Bestiary.\nd%% Animal\n01-30 Bat\n31-60 Rat\n61-75 Cat\n76-90 Weasel\n91-100 Riding Dog"
     },
     {
@@ -166,7 +166,7 @@
       "category": "MagicItems",
       "name": "Bag of Tricks (Rust)",
       "cost_gp": 8500.0,
-      "weight_lbs": null,
+      "weight_lbs": 1.0,
       "description": "This small sack appears empty. Anyone reaching into the bag feels a small, fuzzy ball. If the ball is removed and tossed up to 20 feet away, it turns into an animal. The animal serves the character who drew it from the bag for 10 minutes (or until slain or ordered back into the bag), at which point it disappears. It can follow any of the commands described in the Handle Animal skill. Each of the three kinds of bags of tricks produces a different set of animals. Use the following tables to determine what animals can be drawn out of each.\nThe heavy horse appears with harness and tack and accepts the character who drew it from the bag as a rider.\nAnimals produced are always random, and only one may exist at a time. Up to 10 animals can be drawn from the bag each week, but no more than two per day. Statistics for these animals can be found in the Pathfinder RPG Bestiary.\nd%% Animal\n01-30 Wolverine\n31-60 Wolf\n67-85 Boar\n86-100 Leopard"
     },
     {
@@ -174,7 +174,7 @@
       "category": "MagicItems",
       "name": "Bag of Tricks (Tan)",
       "cost_gp": 16000.0,
-      "weight_lbs": null,
+      "weight_lbs": 1.0,
       "description": "This small sack appears empty. Anyone reaching into the bag feels a small, fuzzy ball. If the ball is removed and tossed up to 20 feet away, it turns into an animal. The animal serves the character who drew it from the bag for 10 minutes (or until slain or ordered back into the bag), at which point it disappears. It can follow any of the commands described in the Handle Animal skill. Each of the three kinds of bags of tricks produces a different set of animals. Use the following tables to determine what animals can be drawn out of each.\nThe heavy horse appears with harness and tack and accepts the character who drew it from the bag as a rider.\nAnimals produced are always random, and only one may exist at a time. Up to 10 animals can be drawn from the bag each week, but no more than two per day. Statistics for these animals can be found in the Pathfinder RPG Bestiary.\nd%% Animal\n01-30 Grizzly Bear\n31-60 Lion\n61-80 Heavy Horse\n81-90 Tiger\n91-100 Rhinoceros"
     },
     {
@@ -430,7 +430,7 @@
       "category": "MagicItems",
       "name": "Winged Boots",
       "cost_gp": 16000.0,
-      "weight_lbs": 1.0,
+      "weight_lbs": 2.0,
       "description": "These boots appear to be ordinary footgear. On command, they sprout wings at the heel and let the wearer fly, without having to maintain concentration, as if affected by a fly spell (including a +4 bonus on Fly skill checks). He can fly three per times day for up to 5 minutes per flight."
     },
     {
@@ -2382,7 +2382,7 @@
       "category": "MagicItems",
       "name": "Slippers of Spider Climbing",
       "cost_gp": 4800.0,
-      "weight_lbs": 0.5,
+      "weight_lbs": 1.0,
       "description": "When worn, a pair of these slippers enables movement on vertical surfaces or even upside down along ceilings, leaving the wearer's hands free. Her climb speed is 20 feet. Severely slippery surfaces--icy, oiled, or greased surfaces--make these slippers useless. The slippers can be used for 10 minutes per day, split up as the wearer chooses (minimum 1 minute per use)."
     },
     {
@@ -2638,7 +2638,7 @@
       "category": "MagicItems",
       "name": "Ring of Animal Friendship",
       "cost_gp": 10800.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "A ring of animal friendship always bears some sort of animal-like design in its craftsmanship. On command, this ring affects an animal as if the wearer had cast charm animal."
     },
     {
@@ -2646,7 +2646,7 @@
       "category": "MagicItems",
       "name": "Ring of Blinking",
       "cost_gp": 27000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "On command, this ring makes the wearer blink, as the blink spell."
     },
     {
@@ -2654,7 +2654,7 @@
       "category": "MagicItems",
       "name": "Ring of Chameleon Power",
       "cost_gp": 12700.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "As a free action, the wearer of this ring can gain the ability to magically blend in with the surroundings. This provides a +10 competence bonus on her Stealth checks. As a standard action, she can also use the spell disguise self as often as she wants."
     },
     {
@@ -2662,7 +2662,7 @@
       "category": "MagicItems",
       "name": "Ring of Climbing",
       "cost_gp": 2500.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring is actually a magic leather cord that ties around a finger. It continually grants the wearer a +5 competence bonus on Climb checks."
     },
     {
@@ -2670,7 +2670,7 @@
       "category": "MagicItems",
       "name": "Ring of Improved Climbing",
       "cost_gp": 10000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "As a ring of climbing, except it grants a +10 competence bonus on its wearer's Climb checks."
     },
     {
@@ -2678,7 +2678,7 @@
       "category": "MagicItems",
       "name": "Ring of Counterspells",
       "cost_gp": 4000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring might seem to be a ring of spell storing upon first examination. However, while it allows a single spell of 1st through 6th level to be cast into it, that spell cannot be cast out of the ring again. Instead, should that spell ever be cast upon the wearer, the spell is immediately countered, as a counterspell action, requiring no action (or even knowledge) on the wearer's part. Once so used, the spell cast within the ring is gone. A new spell (or the same one as before) may be placed into it again."
     },
     {
@@ -2686,7 +2686,7 @@
       "category": "MagicItems",
       "name": "Ring of Djinni Calling",
       "cost_gp": 125000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "One of the many rings of fable, this \"genie\" ring is useful indeed. It serves as a special gate by means of which a specific djinni (see the Pathfinder RPG Bestiary) can be called from the Plane of Air. When the ring is rubbed (a standard action), the call goes out, and the djinni appears on the next round. The djinni faithfully obeys and serves the wearer of the ring, but never for more than 1 hour per day. If the djinni of the ring is ever killed, the ring becomes nonmagical and worthless."
     },
     {
@@ -2694,7 +2694,7 @@
       "category": "MagicItems",
       "name": "Ring of Air Elemental Command",
       "cost_gp": 200000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "All four kinds of elemental command rings are very powerful. Each appears to be nothing more than a lesser magic ring until fully activated (by meeting a special condition, such as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material of the appropriate element), but each has certain other powers as well as the following common properties.\nElementals of the plane to which the ring is attuned can't attack the wearer, or even approach within 5 feet of him. If the wearer desires, he may forego this protection and instead attempt to charm the elemental (as charm monster, Will DC 17 negates). If the charm attempt fails, however, absolute protection is lost and no further attempt at charming can be made.\nCreatures from the plane to which the ring is attuned who attack the wearer take a -1 penalty on their attack rolls. The ring wearer makes applicable saving throws against the extraplanar creature's attacks with a +2 resistance bonus. He gains a +4 morale bonus on all attack rolls against such creatures. Any weapon he uses bypasses the damage reduction of such creatures, regardless of any qualities the weapon may or may not have.\nThe wearer of the ring is able to converse with creatures from the plane to which his ring is attuned. These creatures recognize that he wears the ring, and show a healthy respect for the wearer if alignments are similar. If alignments are opposed, creatures fear the wearer if he is strong. If he is weak, they hate and desire to slay him.\nThe possessor of a ring of elemental command takes a saving throw penalty as follows:\nAir: -2 against earth-based effects.\n\nIn addition to the powers described above, each specific ring gives its wearer the following abilities according to its kind.\nRing of Elemental Command (Air)\n* Feather fall (unlimited use, wearer only)\n* Resist energy (electricity) (unlimited use, wearer only)\n* Gust of wind (twice per day)\n* Wind wall (unlimited use)\n* Air walk (once per day, wearer only)\n* Chain lightning (once per week)\nThe ring appears to be a ring of feather falling until a certain condition is met to activate its full potential. It must be reactivated each time a new wearer acquires it."
     },
     {
@@ -2702,7 +2702,7 @@
       "category": "MagicItems",
       "name": "Ring of Earth Elemental Command",
       "cost_gp": 200000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "All four kinds of elemental command rings are very powerful. Each appears to be nothing more than a lesser magic ring until fully activated (by meeting a special condition, such as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material of the appropriate element), but each has certain other powers as well as the following common properties.\nElementals of the plane to which the ring is attuned can't attack the wearer, or even approach within 5 feet of him. If the wearer desires, he may forego this protection and instead attempt to charm the elemental (as charm monster, Will DC 17 negates). If the charm attempt fails, however, absolute protection is lost and no further attempt at charming can be made.\nCreatures from the plane to which the ring is attuned who attack the wearer take a -1 penalty on their attack rolls. The ring wearer makes applicable saving throws against the extraplanar creature's attacks with a +2 resistance bonus. He gains a +4 morale bonus on all attack rolls against such creatures. Any weapon he uses bypasses the damage reduction of such creatures, regardless of any qualities the weapon may or may not have.\nThe wearer of the ring is able to converse with creatures from the plane to which his ring is attuned. These creatures recognize that he wears the ring, and show a healthy respect for the wearer if alignments are similar. If alignments are opposed, creatures fear the wearer if he is strong. If he is weak, they hate and desire to slay him.\nThe possessor of a ring of elemental command takes a saving throw penalty as follows:\nEarth: -2 against air- or electricity-based effects.\n\nIn addition to the powers described above, each specific ring gives its wearer the following abilities according to its kind.\nRing of Elemental Command (Earth)\n* Meld into stone (unlimited use, wearer only)\n* Soften earth and stone (unlimited use)\n* Stone shape (twice per day)\n* Stoneskin (once per week, wearer only)\n* Passwall (twice per week)\n* Wall of stone (once per day)\nThe ring appears to be a ring of meld into stone (allowing the wearer to cast meld into stone at will) until the established condition is met."
     },
     {
@@ -2710,7 +2710,7 @@
       "category": "MagicItems",
       "name": "Ring of Fire Elemental Command",
       "cost_gp": 200000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "All four kinds of elemental command rings are very powerful. Each appears to be nothing more than a lesser magic ring until fully activated (by meeting a special condition, such as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material of the appropriate element), but each has certain other powers as well as the following common properties.\nElementals of the plane to which the ring is attuned can't attack the wearer, or even approach within 5 feet of him. If the wearer desires, he may forego this protection and instead attempt to charm the elemental (as charm monster, Will DC 17 negates). If the charm attempt fails, however, absolute protection is lost and no further attempt at charming can be made.\nCreatures from the plane to which the ring is attuned who attack the wearer take a -1 penalty on their attack rolls. The ring wearer makes applicable saving throws against the extraplanar creature's attacks with a +2 resistance bonus. He gains a +4 morale bonus on all attack rolls against such creatures. Any weapon he uses bypasses the damage reduction of such creatures, regardless of any qualities the weapon may or may not have.\nThe wearer of the ring is able to converse with creatures from the plane to which his ring is attuned. These creatures recognize that he wears the ring, and show a healthy respect for the wearer if alignments are similar. If alignments are opposed, creatures fear the wearer if he is strong. If he is weak, they hate and desire to slay him.\nThe possessor of a ring of elemental command takes a saving throw penalty as follows:\nFire: -2 against water- or cold-based effects.\n\nIn addition to the powers described above, each specific ring gives its wearer the following abilities according to its kind.\nRing of Elemental Command (Fire)\n* Resist energy (fire) (as a major ring of energy resistance [fire])\n* Burning hands (unlimited use)\n* Flaming sphere (twice per day)\n* Pyrotechnics (twice per day)\n* Wall of fire (once per day)\n* Flame strike (twice per week)\nThe ring appears to be a major ring of energy resistance (fire) until the established condition is met."
     },
     {
@@ -2718,7 +2718,7 @@
       "category": "MagicItems",
       "name": "Ring of Water Elemental Command",
       "cost_gp": 200000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "All four kinds of elemental command rings are very powerful. Each appears to be nothing more than a lesser magic ring until fully activated (by meeting a special condition, such as single-handedly slaying an elemental of the appropriate type or exposure to a sacred material of the appropriate element), but each has certain other powers as well as the following common properties.\nElementals of the plane to which the ring is attuned can't attack the wearer, or even approach within 5 feet of him. If the wearer desires, he may forego this protection and instead attempt to charm the elemental (as charm monster, Will DC 17 negates). If the charm attempt fails, however, absolute protection is lost and no further attempt at charming can be made.\nCreatures from the plane to which the ring is attuned who attack the wearer take a -1 penalty on their attack rolls. The ring wearer makes applicable saving throws against the extraplanar creature's attacks with a +2 resistance bonus. He gains a +4 morale bonus on all attack rolls against such creatures. Any weapon he uses bypasses the damage reduction of such creatures, regardless of any qualities the weapon may or may not have.\nThe wearer of the ring is able to converse with creatures from the plane to which his ring is attuned. These creatures recognize that he wears the ring, and show a healthy respect for the wearer if alignments are similar. If alignments are opposed, creatures fear the wearer if he is strong. If he is weak, they hate and desire to slay him.\nThe possessor of a ring of elemental command takes a saving throw penalty as follows:\nWater: -2 against fire-based effects.\n\nIn addition to the powers described above, each specific ring gives its wearer the following abilities according to its kind.\nRing of Elemental Command (Water)\n* Water walk (unlimited use)\n* Create water (unlimited use)\n* Water breathing (unlimited use)\n* Wall of ice (once per day)\n* Ice storm (twice per week)\n* Control water (twice per week)\nThe ring appears to be a ring of water walking until the established condition is met."
     },
     {
@@ -2726,7 +2726,7 @@
       "category": "MagicItems",
       "name": "Ring of Minor Energy Resistance (Acid)",
       "cost_gp": 12000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA minor ring of energy resistance grants 10 points of resistance."
     },
     {
@@ -2734,7 +2734,7 @@
       "category": "MagicItems",
       "name": "Ring of Major Energy Resistance (Acid)",
       "cost_gp": 28000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA major ring of energy resistance grants 20 points of resistance."
     },
     {
@@ -2742,7 +2742,7 @@
       "category": "MagicItems",
       "name": "Ring of Greater Energy Resistance (Acid)",
       "cost_gp": 44000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA greater ring of energy resistance grants 30 points of resistance."
     },
     {
@@ -2750,7 +2750,7 @@
       "category": "MagicItems",
       "name": "Ring of Minor Energy Resistance (Cold)",
       "cost_gp": 12000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA minor ring of energy resistance grants 10 points of resistance."
     },
     {
@@ -2758,7 +2758,7 @@
       "category": "MagicItems",
       "name": "Ring of Major Energy Resistance (Cold)",
       "cost_gp": 28000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA major ring of energy resistance grants 20 points of resistance."
     },
     {
@@ -2766,7 +2766,7 @@
       "category": "MagicItems",
       "name": "Ring of Greater Energy Resistance (Cold)",
       "cost_gp": 44000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA greater ring of energy resistance grants 30 points of resistance."
     },
     {
@@ -2774,7 +2774,7 @@
       "category": "MagicItems",
       "name": "Ring of Minor Energy Resistance (Electricity)",
       "cost_gp": 12000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA minor ring of energy resistance grants 10 points of resistance."
     },
     {
@@ -2782,7 +2782,7 @@
       "category": "MagicItems",
       "name": "Ring of Major Energy Resistance (Electricity)",
       "cost_gp": 28000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA major ring of energy resistance grants 20 points of resistance."
     },
     {
@@ -2790,7 +2790,7 @@
       "category": "MagicItems",
       "name": "Ring of Greater Energy Resistance (Electricity)",
       "cost_gp": 44000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA greater ring of energy resistance grants 30 points of resistance."
     },
     {
@@ -2798,7 +2798,7 @@
       "category": "MagicItems",
       "name": "Ring of Minor Energy Resistance (Fire)",
       "cost_gp": 12000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA minor ring of energy resistance grants 10 points of resistance."
     },
     {
@@ -2806,7 +2806,7 @@
       "category": "MagicItems",
       "name": "Ring of Major Energy Resistance (Fire)",
       "cost_gp": 28000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA major ring of energy resistance grants 20 points of resistance."
     },
     {
@@ -2814,7 +2814,7 @@
       "category": "MagicItems",
       "name": "Ring of Greater Energy Resistance (Fire)",
       "cost_gp": 44000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA greater ring of energy resistance grants 30 points of resistance."
     },
     {
@@ -2822,7 +2822,7 @@
       "category": "MagicItems",
       "name": "Ring of Minor Energy Resistance (Sonic)",
       "cost_gp": 12000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA minor ring of energy resistance grants 10 points of resistance."
     },
     {
@@ -2830,7 +2830,7 @@
       "category": "MagicItems",
       "name": "Ring of Major Energy Resistance (Sonic)",
       "cost_gp": 28000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA major ring of energy resistance grants 20 points of resistance."
     },
     {
@@ -2838,7 +2838,7 @@
       "category": "MagicItems",
       "name": "Ring of Greater Energy Resistance (Sonic)",
       "cost_gp": 44000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually protects the wearer from damage from one type of energy--acid, cold, electricity, fire, or sonic (chosen by the creator of the item; determine randomly if found as part of a treasure hoard). Each time the wearer would normally take such damage, subtract the ring's resistance value from the damage dealt.\nA greater ring of energy resistance grants 30 points of resistance."
     },
     {
@@ -2846,7 +2846,7 @@
       "category": "MagicItems",
       "name": "Ring of Evasion",
       "cost_gp": 25000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually grants the wearer the ability to avoid damage as if she had evasion. Whenever she makes a Reflex saving throw to determine whether she takes half damage, a successful save results in no damage."
     },
     {
@@ -2854,7 +2854,7 @@
       "category": "MagicItems",
       "name": "Ring of Feather Falling",
       "cost_gp": 2200.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring is crafted with a feather pattern all around its edge. It acts exactly like a feather fall spell, activated immediately if the wearer falls more than 5 feet."
     },
     {
@@ -2862,7 +2862,7 @@
       "category": "MagicItems",
       "name": "Ring of Force Shield",
       "cost_gp": 8500.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "An iron band, this simple ring generates a shield-sized (and shield-shaped) wall of force that stays with the ring and can be wielded by the wearer as if it were a heavy shield (+2 AC). This special creation has no armor check penalty or arcane spell failure chance since it is weightless and encumbrance-free. It can be activated and deactivated at will as a free action."
     },
     {
@@ -2870,7 +2870,7 @@
       "category": "MagicItems",
       "name": "Ring of Freedom of Movement",
       "cost_gp": 40000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This gold ring allows the wearer to act as if continually under the effect of a freedom of movement spell."
     },
     {
@@ -2878,7 +2878,7 @@
       "category": "MagicItems",
       "name": "Ring of Friend Shield",
       "cost_gp": 25000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "These curious rings always come in pairs. A friend shield ring without its mate is useless. Either wearer of one of a pair of the rings can, at any time, command his ring to cast a shield other spell with the wearer of the mated ring as the recipient. This effect has no range limitation."
     },
     {
@@ -2886,7 +2886,7 @@
       "category": "MagicItems",
       "name": "Ring of Invisibility",
       "cost_gp": 20000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "By activating this simple silver ring, the wearer can benefit from invisibility, as the spell."
     },
     {
@@ -2894,7 +2894,7 @@
       "category": "MagicItems",
       "name": "Ring of Jumping",
       "cost_gp": 2500.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually allows the wearer to leap about, providing a +5 competence bonus on all his Acrobatics checks made to make high or long jumps."
     },
     {
@@ -2902,7 +2902,7 @@
       "category": "MagicItems",
       "name": "Ring of Improved Jumping",
       "cost_gp": 10000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "As a ring of jumping, except it grants a +10 competence bonus on its wearer's Acrobatics checks made to make high or long jumps."
     },
     {
@@ -2910,7 +2910,7 @@
       "category": "MagicItems",
       "name": "Ring of Mind Shielding",
       "cost_gp": 8000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring is usually of fine workmanship and wrought from heavy gold. The wearer is continually immune to detect thoughts, discern lies, and any attempt to magically discern her alignment."
     },
     {
@@ -2918,7 +2918,7 @@
       "category": "MagicItems",
       "name": "Ring of Protection +1",
       "cost_gp": 2000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring offers continual magical protection in the form of a deflection bonus of +1 to +5 to AC."
     },
     {
@@ -2926,7 +2926,7 @@
       "category": "MagicItems",
       "name": "Ring of Protection +2",
       "cost_gp": 8000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring offers continual magical protection in the form of a deflection bonus of +1 to +5 to AC."
     },
     {
@@ -2934,7 +2934,7 @@
       "category": "MagicItems",
       "name": "Ring of Protection +3",
       "cost_gp": 18000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring offers continual magical protection in the form of a deflection bonus of +1 to +5 to AC."
     },
     {
@@ -2942,7 +2942,7 @@
       "category": "MagicItems",
       "name": "Ring of Protection +4",
       "cost_gp": 32000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring offers continual magical protection in the form of a deflection bonus of +1 to +5 to AC."
     },
     {
@@ -2950,7 +2950,7 @@
       "category": "MagicItems",
       "name": "Ring of Protection +5",
       "cost_gp": 50000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring offers continual magical protection in the form of a deflection bonus of +1 to +5 to AC."
     },
     {
@@ -2958,7 +2958,7 @@
       "category": "MagicItems",
       "name": "Ring of the Ram",
       "cost_gp": 8600.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "The ring of the ram is an ornate ring forged of hard metal, usually iron or an iron alloy. It has the head of a ram as its device. The wearer can command the ring to give forth a ram-like force, manifested by a vaguely discernible shape that resembles the head of a ram or a goat. This force strikes a single target, dealing 1d6 points of damage if 1 charge is expended, 2d6 points if 2 charges are used, or 3d6 points if 3 charges (the maximum) are used. Treat this as a ranged attack with a 50-foot maximum range and no penalties for distance. The force of the blow is considerable, and those struck by the ring are subject to a bull rush if within 30 feet of the ring-wearer. The ram is Large and uses the ring's caster level as its base attack bonus with a Strength of 25. This gives the ram a Combat Maneuver Bonus of +17. The ram gains a +1 bonus on the bull rush attempt if 2 charges are expended, or +2 if 3 charges are expended. In addition to its attack mode, the ring of the ram also has the power to open doors as if it were a character with Strength 25. This expends 1 charge. If 2 charges are expended, the effect is equivalent to a character with Strength 27. If 3 charges are expended, the effect is that of a character with Strength 29. A newly created ring has 50 charges. When all the charges are expended, the ring becomes a nonmagical item."
     },
     {
@@ -2966,7 +2966,7 @@
       "category": "MagicItems",
       "name": "Ring of Regeneration",
       "cost_gp": 90000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This white gold ring is generally set with a large green sapphire. When worn, the ring continually allows a living wearer to heal 1 point of damage per round and an equal amount of nonlethal damage. In addition, he is immune to bleed damage while wearing a ring of regeneration. If the wearer loses a limb, an organ, or any other body part while wearing this ring, the ring regenerates it as the spell. In either case, only damage taken while wearing the ring is regenerated."
     },
     {
@@ -2974,7 +2974,7 @@
       "category": "MagicItems",
       "name": "Ring of Shooting Stars",
       "cost_gp": 50000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring has two modes of operation: one for being in dim light or outdoors at night, and a second one when the wearer is underground or indoors at night.\nDuring the night, under the open sky or in areas of shadow or darkness, the ring of shooting stars can perform the following functions on command.\n* Dancing lights (once per hour)\n* Light (twice per night)\n* Ball lightning (special, once per night)\n* Shooting stars (special, three per week)\nThe first special function, ball lightning, releases one to four balls of lightning (ring wearer's choice). These glowing globes resemble dancing lights, and the ring wearer controls them similarly (see the dancing lights spell description). The spheres have a 120-foot range and a duration of 4 rounds. They can be moved at 120 feet per round. Each sphere is about 3 feet in diameter, and any creature who comes within 5 feet of one causes its charge to dissipate, taking electricity damage in the process according to the number of balls created.\nNumber of Balls / Damage per Ball\n1 lightning ball / 4d6 points of electricity damage\n2 lightning balls / 3d6 points of electricity damage each\n3 lightning balls / 2d6 points of electricity damage each\n4 lightning balls / 1d6 points of electricity damage each\nOnce the ball lightning function is activated, the balls can be released at any time before the sun rises. Multiple balls can be released in the same round.\nThe second special function produces three shooting stars that can be released from the ring each week, simultaneously or one at a time. They impact for 12 points of damage and spread (as a fireball) in a 5-foot-radius sphere for 24 points of fire damage.\nAny creature struck by a shooting star takes full damage from impact plus full fire damage from the spread unless it makes a DC 13 Reflex save. Creatures not struck but within the spread ignore the impact damage and take only half damage from the fire spread on a successful DC 13 Reflex save. Range is 70 feet, at the end of which the shooting star explodes unless it strikes a creature or object before that. A shooting star always follows a straight line, and any creature in its path must make a save or be hit by the projectile.\nIndoors at night, or underground, the ring of shooting stars has the following properties.\n* Faerie fire (twice per day)\n* Spark shower (special, once per day)\nThe spark shower is a flying cloud of sizzling purple sparks that fan out from the ring for a distance of 20 feet in an arc 10 feet wide. Creatures within this area take 2d8 points of damage each if not wearing metal armor or carrying a metal weapon. Those wearing metal armor and/or carrying a metal weapon take 4d8 points of damage."
     },
     {
@@ -2982,7 +2982,7 @@
       "category": "MagicItems",
       "name": "Ring of Minor Spell Storing",
       "cost_gp": 18000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "A minor ring of spell storing contains up to three levels of spells (either divine or arcane, or even a mix of both spell types) that the wearer can cast. Each spell has a caster level equal to the minimum level needed to cast that spell. The user need not provide any material components or focus to cast the spell, and there is no arcane spell failure chance for wearing armor (because the ring wearer need not gesture). The activation time for the ring is the same as the casting time for the relevant spell, with a minimum of 1 standard action.\nFor a randomly generated ring, treat it as a scroll to determine what spells are stored in it. If you roll a spell that would put the ring over the three-level limit, ignore that roll; the ring has no more spells in it.\nA spellcaster can cast any spells into the ring, so long as the total spell levels do not add up to more than three. Metamagic versions of spells take up storage space equal to their spell level modified by the metamagic feat. A spellcaster can use a scroll to put a spell into the minor ring of spell storing.\nThe ring magically imparts to the wearer the names of all spells currently stored within it."
     },
     {
@@ -2990,7 +2990,7 @@
       "category": "MagicItems",
       "name": "Ring of Spell Storing",
       "cost_gp": 50000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "A ring of spell storing contains up to five levels of spells (either divine or arcane, or even a mix of both spell types) that the wearer can cast. Each spell has a caster level equal to the minimum level needed to cast that spell. The user need not provide any material components or focus to cast the spell, and there is no arcane spell failure chance for wearing armor (because the ring wearer need not gesture). The activation time for the ring is the same as the casting time for the relevant spell, with a minimum of 1 standard action.\nFor a randomly generated ring, treat it as a scroll to determine what spells are stored in it. If you roll a spell that would put the ring over the five-level limit, ignore that roll; the ring has no more spells in it.\nA spellcaster can cast any spells into the ring, so long as the total spell levels do not add up to more than five. Metamagic versions of spells take up storage space equal to their spell level modified by the metamagic feat. A spellcaster can use a scroll to put a spell into the ring of spell storing.\nThe ring magically imparts to the wearer the names of all spells currently stored within it."
     },
     {
@@ -2998,7 +2998,7 @@
       "category": "MagicItems",
       "name": "Ring of Major Spell Storing",
       "cost_gp": 200000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "A major ring of spell storing contains up to ten levels of spells (either divine or arcane, or even a mix of both spell types) that the wearer can cast. Each spell has a caster level equal to the minimum level needed to cast that spell. The user need not provide any material components or focus to cast the spell, and there is no arcane spell failure chance for wearing armor (because the ring wearer need not gesture). The activation time for the ring is the same as the casting time for the relevant spell, with a minimum of 1 standard action.\nFor a randomly generated ring, treat it as a scroll to determine what spells are stored in it. If you roll a spell that would put the ring over the ten-level limit, ignore that roll; the ring has no more spells in it.\nA spellcaster can cast any spells into the ring, so long as the total spell levels do not add up to more than ten. Metamagic versions of spells take up storage space equal to their spell level modified by the metamagic feat. A spellcaster can use a scroll to put a spell into the major ring of spell storing.\nThe ring magically imparts to the wearer the names of all spells currently stored within it."
     },
     {
@@ -3006,7 +3006,7 @@
       "category": "MagicItems",
       "name": "Ring of Spell Turning",
       "cost_gp": 100000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "Up to three times per day on command, this simple platinum band automatically reflects the next nine levels of spells cast at the wearer, exactly as if spell turning had been cast upon him."
     },
     {
@@ -3014,7 +3014,7 @@
       "category": "MagicItems",
       "name": "Ring of Sustenance",
       "cost_gp": 2500.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring continually provides its wearer with life-sustaining nourishment. The ring also refreshes the body and mind, so that its wearer needs only sleep 2 hours per day to gain the benefit of 8 hours of sleep. This allows a spellcaster that requires rest to prepare spells to do so after only 2 hours, but this does not allow a spellcaster to prepare spells more than once per day. The ring must be worn for a full week before it begins to work. If it is removed, the owner must wear it for another week to reattune it to himself."
     },
     {
@@ -3022,7 +3022,7 @@
       "category": "MagicItems",
       "name": "Ring of Swimming",
       "cost_gp": 2500.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This silver ring usually has fish-like designs and motifs etched into the band. It continually grants the wearer a +5 competence bonus on Swim checks."
     },
     {
@@ -3030,7 +3030,7 @@
       "category": "MagicItems",
       "name": "Ring of Improved Swimming",
       "cost_gp": 10000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "As a ring of swimming, except it grants a +10 competence bonus on its wearer's Swim checks."
     },
     {
@@ -3038,7 +3038,7 @@
       "category": "MagicItems",
       "name": "Ring of Telekinesis",
       "cost_gp": 75000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring allows the caster to use the spell telekinesis on command."
     },
     {
@@ -3046,7 +3046,7 @@
       "category": "MagicItems",
       "name": "Ring of Three Wishes",
       "cost_gp": 120000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring is set with three rubies. Each ruby stores a wish spell, activated by the ring. When a wish is used, that ruby disappears. For a randomly generated ring, roll 1d3 to determine the remaining number of rubies. When all the wishes are used, the ring becomes a nonmagical item."
     },
     {
@@ -3054,7 +3054,7 @@
       "category": "MagicItems",
       "name": "Ring of Water Walking",
       "cost_gp": 15000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This ring is often made of coral or bluish metal decorated with wave motifs. It allows the wearer to continually utilize the effects of the spell water walk."
     },
     {
@@ -3062,7 +3062,7 @@
       "category": "MagicItems",
       "name": "Ring of Wizardry I",
       "cost_gp": 20000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This special ring comes in four kinds (ring of wizardry I, ring of wizardry II, ring of wizardry III, and ring of wizardry IV), all of them useful only to arcane spellcasters. The wearer's arcane spells per day are doubled for one specific spell level. A ring of wizardry I doubles 1st-level spells, a ring of wizardry II doubles 2nd-level spells, a ring of wizardry III doubles 3rd-level spells, and a ring of wizardry IV doubles 4th-level spells. Bonus spells from high ability scores or school specialization are not doubled."
     },
     {
@@ -3070,7 +3070,7 @@
       "category": "MagicItems",
       "name": "Ring of Wizardry II",
       "cost_gp": 40000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This special ring comes in four kinds (ring of wizardry I, ring of wizardry II, ring of wizardry III, and ring of wizardry IV), all of them useful only to arcane spellcasters. The wearer's arcane spells per day are doubled for one specific spell level. A ring of wizardry I doubles 1st-level spells, a ring of wizardry II doubles 2nd-level spells, a ring of wizardry III doubles 3rd-level spells, and a ring of wizardry IV doubles 4th-level spells. Bonus spells from high ability scores or school specialization are not doubled."
     },
     {
@@ -3078,7 +3078,7 @@
       "category": "MagicItems",
       "name": "Ring of Wizardry III",
       "cost_gp": 70000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This special ring comes in four kinds (ring of wizardry I, ring of wizardry II, ring of wizardry III, and ring of wizardry IV), all of them useful only to arcane spellcasters. The wearer's arcane spells per day are doubled for one specific spell level. A ring of wizardry I doubles 1st-level spells, a ring of wizardry II doubles 2nd-level spells, a ring of wizardry III doubles 3rd-level spells, and a ring of wizardry IV doubles 4th-level spells. Bonus spells from high ability scores or school specialization are not doubled."
     },
     {
@@ -3086,7 +3086,7 @@
       "category": "MagicItems",
       "name": "Ring of Wizardry IV",
       "cost_gp": 100000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "This special ring comes in four kinds (ring of wizardry I, ring of wizardry II, ring of wizardry III, and ring of wizardry IV), all of them useful only to arcane spellcasters. The wearer's arcane spells per day are doubled for one specific spell level. A ring of wizardry I doubles 1st-level spells, a ring of wizardry II doubles 2nd-level spells, a ring of wizardry III doubles 3rd-level spells, and a ring of wizardry IV doubles 4th-level spells. Bonus spells from high ability scores or school specialization are not doubled."
     },
     {
@@ -3094,7 +3094,7 @@
       "category": "MagicItems",
       "name": "Ring of X-Ray Vision",
       "cost_gp": 25000.0,
-      "weight_lbs": null,
+      "weight_lbs": 0.0,
       "description": "On command, this ring gives its wearer the ability to see into and through solid matter. Vision range is 20 feet, with the viewer seeing as if he were looking at something in normal light even if there is no illumination. X-ray vision can penetrate 1 foot of stone, 1 inch of common metal, or up to 3 feet of wood or dirt. Thicker substances or a thin sheet of lead blocks the vision. Using the ring is exhausting, causing the wearer 1 point of Constitution damage per minute after the first 10 minutes of use in a single day. The ring must be used in 1-minute increments."
     },
     {
@@ -3398,7 +3398,7 @@
       "category": "MagicItems",
       "name": "Rod of Withering",
       "cost_gp": 25000.0,
-      "weight_lbs": 6.0,
+      "weight_lbs": 5.0,
       "description": "A rod of withering acts as a +1 light mace that deals no hit point damage. Instead, the wielder deals 1d4 points of Strength damage and 1d4 points of Constitution damage to any creature she touches with the rod (by making a melee touch attack). If she scores a critical hit, the damage from that hit is permanent ability drain. In either case, the defender negates the effect with a DC 17 Fortitude save."
     },
     {

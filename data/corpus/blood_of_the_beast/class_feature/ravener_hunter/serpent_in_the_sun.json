@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Solar Mystery ~ Serpent in the Sun",
+    "name": "Serpent in the Sun",
+    "class": "Inquisitor",
+    "description": "So long as you are exposed to at least 4 hours of sunlight per day, you no longer need to eat to survive and you gain +2 bonus on saves against diseases.|!PRECLASS:1,Inquisitor=5 and no longer need to drink water to survive.|PRECLASS:1,Inquisitor=5 You gain +2 bonus on saves against magical diseases.|PRECLASS:1,Inquisitor=5|!PRECLASS:1,Inquisitor=10 You are immune to nonmagical diseases.|PRECLASS:1,Inquisitor=5 You are immune to magical diseases.|PRECLASS:1,Inquisitor=10 You gain a +2 bonus on saving throws against poisons, and only need to sleep half as long to rest or recover from fatigue or exhaustion.|PRECLASS:1,Inquisitor=10|!PRECLASS:1,Inquisitor=15 You are immune to poison and fatigue, and only need to sleep half as long to rest or recover from exhaustion.|PRECLASS:1,Inquisitor=15 You lose these benefits if you fail to spend at least 4 hours in sunlight in a 24-hour period.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Solar Mystery ~ Serpent in the Sun"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterSolarRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "So long as you are exposed to at least 4 hours of sunlight per day, you no longer need to eat to survive"
+      },
+      {
+        "key": "DESC",
+        "value": " and you gain +2 bonus on saves against diseases.|!PRECLASS:1,Inquisitor=5"
+      },
+      {
+        "key": "DESC",
+        "value": " and no longer need to drink water to survive.|PRECLASS:1,Inquisitor=5"
+      },
+      {
+        "key": "DESC",
+        "value": " You gain +2 bonus on saves against magical diseases.|PRECLASS:1,Inquisitor=5|!PRECLASS:1,Inquisitor=10"
+      },
+      {
+        "key": "DESC",
+        "value": " You are immune to nonmagical diseases.|PRECLASS:1,Inquisitor=5"
+      },
+      {
+        "key": "DESC",
+        "value": " You are immune to magical diseases.|PRECLASS:1,Inquisitor=10"
+      },
+      {
+        "key": "DESC",
+        "value": " You gain a +2 bonus on saving throws against poisons, and only need to sleep half as long to rest or recover from fatigue or exhaustion.|PRECLASS:1,Inquisitor=10|!PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "DESC",
+        "value": " You are immune to poison and fatigue, and only need to sleep half as long to rest or recover from exhaustion.|PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "DESC",
+        "value": " You lose these benefits if you fail to spend at least 4 hours in sunlight in a 24-hour period."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Disease|!PRECLASS:1,Inquisitor=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Poison|Immunity to Fatigue|PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 vs. disease|!PRECLASS:1,Inquisitor=5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 vs. magical disease|PRECLASS:1,Inquisitor=5|!PRECLASS:1,Inquisitor=10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 vs. poison|PRECLASS:1,Inquisitor=10|!PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 523,
+    "record_key": "Ravener Hunter ~ Solar Mystery ~ Serpent in the Sun"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

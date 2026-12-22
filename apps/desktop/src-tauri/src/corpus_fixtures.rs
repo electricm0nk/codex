@@ -95,8 +95,9 @@ fn build_corpus_fixture_bundle() -> SourcePackageContent<'static> {
 /// A book that fails to read says so on stderr and adds nothing; its items read as unresolved.
 fn add_what_a_character_can_hold(package: &mut SourcePackageContent<'static>) {
     use codex::rules_core::game_system::GameSystem;
-    use codex::rules_core::source_content::{SourceContentPayload, SourceContentRecord};
-    use std::collections::HashSet;
+    use codex::rules_core::sheet_rule::book_source_date;
+    use codex::rules_core::source_content::{SourceContentPayload, SourceContentRecord, SourceRef};
+    use std::collections::{HashMap, HashSet};
 
     let mut named: HashSet<String> = HashSet::new();
     for record in package.records_by_kind(SourceContentKind::Equipment) {
@@ -118,9 +119,12 @@ fn add_what_a_character_can_hold(package: &mut SourcePackageContent<'static>) {
     };
     let mut books: Vec<PathBuf> =
         entries.filter_map(|entry| Some(entry.ok()?.path())).filter(|path| path.join("_settled/equipment.json").is_file()).collect();
-    // The first printing a name meets answers it: the Core Rulebook, then by name, so the answer
-    // is the same on every disk.
+    // Books in a fixed order (the Core Rulebook, then by name), so the answer is the same on every
+    // disk. An item two books print comes in once, as its newest dated printing, as the resolver
+    // ranks them; a book with no date never replaces a dated printing; a tie keeps the first.
     books.sort_by_key(|book| (!book.ends_with("core_rulebook"), book.clone()));
+    let mut held: HashMap<String, (usize, Option<&'static str>)> = HashMap::new();
+    let mut added: Vec<(SourceRef, codex::rules_core::equipment_record::CorpusEquipmentRecord)> = Vec::new();
     for book in books {
         let bundle = match codex::rules_core::settled_corpus::read_equipment_bundle(&book) {
             Ok(bundle) => bundle,
@@ -129,14 +133,29 @@ fn add_what_a_character_can_hold(package: &mut SourcePackageContent<'static>) {
                 continue;
             }
         };
+        let book_id = book.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
+        let printed = book_source_date(&book_id);
         for entry in bundle.records.into_values() {
             let record = entry.record;
             if record.name.starts_with("Shield (") || named.contains(&record.identity) {
                 continue;
             }
-            named.insert(record.identity.clone());
-            package.push(SourceContentRecord::equipment(entry.source_ref, Box::leak(Box::new(record))));
+            let source_ref = SourceRef { source_path: book_id.clone(), ..entry.source_ref };
+            match held.get(&record.identity).copied() {
+                Some((at, date)) if printed > date => {
+                    held.insert(record.identity.clone(), (at, printed));
+                    added[at] = (source_ref, record);
+                }
+                Some(_) => {}
+                None => {
+                    held.insert(record.identity.clone(), (added.len(), printed));
+                    added.push((source_ref, record));
+                }
+            }
         }
+    }
+    for (source_ref, record) in added {
+        package.push(SourceContentRecord::equipment(source_ref, Box::leak(Box::new(record))));
     }
 }
 
@@ -282,5 +301,23 @@ mod tests {
         assert_eq!(identity("Ring of Protection +1"), Some("Ring of Protection +1"));
         assert_eq!(identity("Special Ability ~ Anarchic ~ Weapon"), Some("Special Ability ~ Anarchic ~ Weapon"), "every modifier resolves (E2.6)");
         assert_eq!(identity("Special Ability ~ +1 ~ Weapon"), Some("Special Ability ~ +1 ~ Weapon"));
+    }
+
+    /// An item two books print comes in once, as its newest dated printing, with its book: the
+    /// Alchemist's Kit of 2012-08 (24 lb, 40 gp), not the 2010-08 one (5 lb, 25 gp).
+    #[test]
+    fn what_a_character_can_hold_takes_the_newest_printing_of_an_item_two_books_print() {
+        use codex::rules_core::equipment_resolver::equipment_converted_resolve;
+        use codex::rules_core::source_content::SourceContentPayload;
+        let corpus = corpus_fixture_bundle();
+        let kits: Vec<&str> = corpus
+            .records
+            .iter()
+            .filter(|record| matches!(record.payload, SourceContentPayload::Equipment(item) if item.identity == "Alchemist's Kit"))
+            .map(|record| record.source_ref.source_path.as_str())
+            .collect();
+        assert_eq!(kits, ["ultimate_equipment"]);
+        let kit = equipment_converted_resolve("Alchemist's Kit", corpus).expect("the kit resolves");
+        assert_eq!((kit.weight_lbs, kit.cost_gp), (Some(24.0), Some(40.0)));
     }
 }

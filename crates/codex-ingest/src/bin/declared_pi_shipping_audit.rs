@@ -207,7 +207,8 @@ fn audit_shipped_records(corpus_root: &Path, data_corpus_root: &Path) -> Vec<Vio
                         continue;
                     }
                     let value = token.get("value").and_then(Value::as_str);
-                    if value != Some(REDACTED_PI_MARKER) {
+                    // `.CLEAR` is PCGen's drop-the-inherited-text directive, not prose.
+                    if value != Some(REDACTED_PI_MARKER) && value != Some(".CLEAR") {
                         violations.push(Violation {
                             file: file_str.clone(),
                             reason: format!(
@@ -616,6 +617,20 @@ mod tests {
         let violations = audit_shipped_records(&s.root.join("pcgen"), &s.root.join("corpus"));
         assert_eq!(violations.len(), 1, "the raw_tokens leak must be caught: {violations:?}");
         assert!(violations[0].reason.contains("DESC-PI-SHIPPED-IN-RAW-TOKENS"));
+    }
+
+    /// `DESC:.CLEAR` is PCGen's directive to drop an inherited description, not prose: a `.MOD`
+    /// row of a redacted record may carry it beside the marker, and it ships nothing.
+    #[test]
+    fn a_clear_directive_beside_a_redacted_description_is_not_a_leak() {
+        let s = Scratch::new("desc_pi_raw_clear_directive");
+        s.write("pcgen/some_book/rows.lst", "Kodar Trait\tDESCISPI:YES\tDESC:Named after the Kodar Mountains.\n");
+        s.write(
+            "corpus/some_book/race_trait/kodar.json",
+            &record_json_with_raw_tokens("Kodar Trait", "[redacted PI]", "PI-REDACTED", "description", "some_book/rows.lst", 1, ".CLEAR"),
+        );
+        let violations = audit_shipped_records(&s.root.join("pcgen"), &s.root.join("corpus"));
+        assert!(violations.is_empty(), "{violations:?}");
     }
 
     /// The same leak shape, but triggered by the `§52.3` blacklist term

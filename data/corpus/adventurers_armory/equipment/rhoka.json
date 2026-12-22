@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 5.0,
+    "description": null,
+    "key": "Rhoka",
+    "name": "Rhoka",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Rhoka"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Standard.Slashing"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "3"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "back cover"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bladeheavy.Weapon Group Blades Heavy"
+      }
+    ],
+    "weight_lbs": 6.0
+  },
+  "ingested_at": "2026-12-14T03:09:25Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 89,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory/aa_equip_arms_armor.lst",
+    "record_key": "Rhoka",
+    "sha256": "5daa8e98ff45adbe2ef6b56cdd9782086986251fdd448540fa21e0066f75b0d7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

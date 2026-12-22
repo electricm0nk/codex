@@ -280,6 +280,71 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         dir: "pathfinder/paizo/player_companion/melee_tactics_toolbox",
         files: &["pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst"],
     },
+    BookSpec {
+        rule_set: RuleSetId::AdventurersArmory,
+        book_id: "adventurers_armory",
+        dir: "pathfinder/paizo/player_companion/adventurers_armory",
+        files: &["pathfinder/paizo/player_companion/adventurers_armory/aa_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::TechnologyGuide,
+        book_id: "technology_guide",
+        dir: "pathfinder/paizo/campaign_setting/technology_guide",
+        files: &["pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_feat.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::MonsterHuntersHandbook,
+        book_id: "monster_hunters_handbook",
+        dir: "pathfinder/paizo/player_companion/monster_hunters_handbook",
+        files: &["pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::AnimalArchive,
+        book_id: "animal_archive",
+        dir: "pathfinder/paizo/player_companion/animal_archive",
+        files: &["pathfinder/paizo/player_companion/animal_archive/anar_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::MartialArtsHandbook,
+        book_id: "martial_arts_handbook",
+        dir: "pathfinder/paizo/player_companion/martial_arts_handbook",
+        files: &["pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst", "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_feats_oa.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::AdvancedClassOrigins,
+        book_id: "advanced_class_origins",
+        dir: "pathfinder/paizo/player_companion/advanced_class_origins",
+        files: &["pathfinder/paizo/player_companion/advanced_class_origins/aco_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::OccultOrigins,
+        book_id: "occult_origins",
+        dir: "pathfinder/paizo/player_companion/occult_origins",
+        files: &["pathfinder/paizo/player_companion/occult_origins/oo_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::HauntedHeroesHandbook,
+        book_id: "haunted_heroes_handbook",
+        dir: "pathfinder/paizo/player_companion/haunted_heroes_handbook",
+        files: &["pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::Heog,
+        book_id: "heroes_of_golarion",
+        dir: "pathfinder/paizo/player_companion/heroes_of_golarion",
+        files: &["pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::BloodOfTheBeast,
+        book_id: "blood_of_the_beast",
+        dir: "pathfinder/paizo/player_companion/blood_of_the_beast",
+        files: &[
+            "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+            // 5 meditation feats, and Fox Shape (loaded when Dragon Empires Primer is not).
+            "pathfinder/paizo/player_companion/blood_of_the_beast/support/botb_feats_fap.lst",
+            "pathfinder/paizo/player_companion/blood_of_the_beast/support/dep_feats_botb.lst",
+        ],
+    },
 ];
 
 /// Hoisted to `cache_gen` (R14-04).
@@ -560,8 +625,9 @@ mod tests {
     /// test rather than silently under-covered.
     #[test]
     fn book_specs_matches_gen_feat_gap_tables_book_count() {
-        // 19 + the two Player Companion books.
-        assert_eq!(BOOK_SPECS.len(), 21, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
+        // 19 + the three Player Companion books + Technology Guide + Monster Hunter's Handbook + Animal Archive + Martial Arts Handbook
+        // + Advanced Class Origins + Occult Origins + Haunted Heroes Handbook + heroes_of_golarion.
+        assert_eq!(BOOK_SPECS.len(), 31, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
     }
 
     #[test]

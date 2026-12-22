@@ -1,0 +1,392 @@
+[
+  {
+    "key": "Id Rager / Anger ~ Aura of Fury",
+    "class": "Bloodrager",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 273
+    }
+  },
+  {
+    "key": "Id Rager / Anger ~ Ferocious Mien",
+    "class": "Bloodrager",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 273
+    }
+  },
+  {
+    "key": "Id Rager / Anger ~ Furious Wail",
+    "class": "Bloodrager",
+    "level": 17,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 273
+    }
+  },
+  {
+    "key": "Id Rager / Dedication ~ Defending Aura",
+    "class": "Bloodrager",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 274
+    }
+  },
+  {
+    "key": "Id Rager / Dedication ~ Devoted Servant",
+    "class": "Bloodrager",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 274
+    }
+  },
+  {
+    "key": "Id Rager / Dedication ~ Steadfast Devotion",
+    "class": "Bloodrager",
+    "level": 17,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 274
+    }
+  },
+  {
+    "key": "Id Rager / Despair ~ Aura of Despair",
+    "class": "Bloodrager",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 275
+    }
+  },
+  {
+    "key": "Id Rager / Despair ~ Despairing Shout",
+    "class": "Bloodrager",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 275
+    }
+  },
+  {
+    "key": "Id Rager / Despair ~ Inescapable Despair",
+    "class": "Bloodrager",
+    "level": 17,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 275
+    }
+  },
+  {
+    "key": "Id Rager / Fear ~ Frightful Attack",
+    "class": "Bloodrager",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 276
+    }
+  },
+  {
+    "key": "Id Rager / Fear ~ Increase Fear",
+    "class": "Bloodrager",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 276
+    }
+  },
+  {
+    "key": "Id Rager / Fear ~ Shelter Allies",
+    "class": "Bloodrager",
+    "level": 17,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 276
+    }
+  },
+  {
+    "key": "Id Rager / Hatred ~ Hateful Aura",
+    "class": "Bloodrager",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 277
+    }
+  },
+  {
+    "key": "Id Rager / Hatred ~ Shared Hatred",
+    "class": "Bloodrager",
+    "level": 17,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 277
+    }
+  },
+  {
+    "key": "Id Rager / Hatred ~ Sneak Attack",
+    "class": "Bloodrager",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 277
+    }
+  },
+  {
+    "key": "Id Rager / Jealousy ~ Resentful Aura",
+    "class": "Bloodrager",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 278
+    }
+  },
+  {
+    "key": "Id Rager / Jealousy ~ Retribution",
+    "class": "Bloodrager",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 278
+    }
+  },
+  {
+    "key": "Id Rager / Remorse ~ Aura of Regret",
+    "class": "Bloodrager",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 279
+    }
+  },
+  {
+    "key": "Id Rager / Remorse ~ Keening",
+    "class": "Bloodrager",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 279
+    }
+  },
+  {
+    "key": "Id Rager / Remorse ~ Utter Misery",
+    "class": "Bloodrager",
+    "level": 17,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 279
+    }
+  },
+  {
+    "key": "Id Rager / Zeal ~ Determination Aura",
+    "class": "Bloodrager",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 280
+    }
+  },
+  {
+    "key": "Id Rager / Zeal ~ Steadfast Servant",
+    "class": "Bloodrager",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 280
+    }
+  },
+  {
+    "key": "Id Rager / Zeal ~ Zeal's Resolve",
+    "class": "Bloodrager",
+    "level": 17,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 280
+    }
+  },
+  {
+    "key": "Id Rager ~ Atavistic Avatar",
+    "class": "Bloodrager",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 266
+    }
+  },
+  {
+    "key": "Id Rager ~ Atavistic Caster",
+    "class": "Bloodrager",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 266
+    }
+  },
+  {
+    "key": "Id Rager ~ Bonus Feats",
+    "class": "Bloodrager",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 266
+    }
+  }
+]

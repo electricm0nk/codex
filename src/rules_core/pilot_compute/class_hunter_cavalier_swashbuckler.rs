@@ -693,15 +693,22 @@ pub(super) fn ground_cavalier_named_features(
     }
 
     if !order_selected && !dragon_order_selected {
+        // A blank Order slot is a sheet with no Order printed, not a refusal; an Order recorded
+        // that this engine does not model is.
+        let order_blank = choice_selection(input, CAVALIER_ORDER_CHOICE_ID).is_none();
         diagnostics.push(ComputationDiagnostic {
             id: "class_feature.apg.cavalier.order_powers.unsupported".to_owned(),
-            message: "Cavalier remains blocked on its Order burden: no recognized Order of the \
+            message: if order_blank {
+                "Cavalier has no Order recorded: no Order's powers are printed or computed".to_owned()
+            } else {
+                "Cavalier remains blocked on its Order burden: no recognized Order of the \
                  Sword or Order of the Dragon choice is present (these are the two canonical \
                  Orders grounded in this codebase; the other four -- Cockatrice, Lion, Shield, \
                  Star -- carry challenge riders that are opponent- or ally-conditioned), so no \
                  Order support is claimed"
-                .to_owned(),
-            claim_blocking: true,
+                    .to_owned()
+            },
+            claim_blocking: !order_blank,
         });
     }
     order_selected || dragon_order_selected
@@ -775,7 +782,7 @@ pub(super) fn ground_cavalier_mount_and_defer_the_rest(
              about a single feature's own facets. {}",
             cavalier_deferred_remainder_posture(order_of_the_sword_recorded)
         ),
-        claim_blocking: !order_of_the_sword_recorded,
+        claim_blocking: !order_of_the_sword_recorded && choice_selection(input, CAVALIER_ORDER_CHOICE_ID).is_some(),
     });
 }
 
@@ -1519,10 +1526,12 @@ pub(super) const HUNTER_AUTOMATIC_KNOWN_SPELLS: [(&str, u8); 6] = [
 /// 1st level, unlike Bloodrager's own level-4-gated posture). Mirrors
 /// `oracle_spells_known_table`'s/`sorcerer_spells_known_table`'s own
 /// shape: the cap on distinct spells KNOWN (permanent), not a per-day
-/// consumable resource. This is the cap on FREELY CHOSEN known spells
-/// only -- the six automatic Summon Nature's Ally grants above are on top
-/// of these counts, not counted against them (see
-/// `unmet_hunter_known_spell_conditions`'s own doc comment).
+/// consumable resource. PCGen's table is the book's plus one at every
+/// spell level from 1st ("The KNOWN are 1 higher than in the book for
+/// levels 1+ because all the Summon Nature's Ally spells are automatically
+/// known in addition", `acg_classes.lst:143`), so each opened level from
+/// 1st counts its automatic Summon Nature's Ally and the cap on FREELY
+/// CHOSEN known spells is one less (`unmet_hunter_known_spell_conditions`).
 ///
 /// This bounded slice grounds the KNOWN column only, mirroring Oracle's
 /// own narrower shape exactly (`ground_oracle_known_spells` grounds no
@@ -1675,30 +1684,32 @@ pub(super) fn ground_hunter_spellcasting_chassis_and_nature_training(
         });
     }
 
-    // Brief 1 F7: the freely chosen spells-known quota per spell level (the Create screen's picker).
-    // `acg_classes.lst:143`: "The KNOWN are 1 higher than in the book for levels 1+ because all the
-    // Summon Nature's Ally spells are automatically known in addition", so levels 1+ are KNOWN - 1.
+    // Spells known per spell level: the whole `KNOWN:` column, which counts the Summon Nature's
+    // Ally of each level 1+ the hunter knows automatically (`acg_classes.lst:143`: "The KNOWN are 1
+    // higher than in the book for levels 1+ because all the Summon Nature's Ally spells are
+    // automatically known in addition"). The `automatic` row names that one spell, so the Create
+    // screen's picker offers the column less it.
     for (spell_level, known) in hunter_spells_known_table(level).iter().enumerate() {
         let Some(known) = known else {
             continue;
         };
-        let chosen = if spell_level == 0 { *known } else { known - 1 };
+        let summon = HUNTER_AUTOMATIC_KNOWN_SPELLS.iter().find(|(_, at)| usize::from(*at) == spell_level).map(|(name, _)| *name);
         explanations.push(ComputationExplanation {
             id: format!("class_chassis.hunter.spontaneous.spells_known.spell_level_{spell_level}"),
-            value: chosen,
+            value: *known,
             detail: format!(
-                "Hunter spells known to choose at hunter level {level}, spell level {spell_level}: \
-                 {chosen}, from the corpus's KNOWN: column {known} (acg_classes.lst:144-163){}",
-                if spell_level == 0 {
-                    String::new()
-                } else {
-                    " less the Summon Nature's Ally of this level the hunter knows automatically \
-                     (acg_classes.lst:143: the KNOWN column is 1 higher than the book for that \
-                     reason)"
-                        .to_owned()
-                }
+                "Hunter spells known at hunter level {level}, spell level {spell_level}: {known}, the \
+                 corpus's KNOWN: column (acg_classes.lst:144-163){}",
+                summon.map_or_else(String::new, |name| format!(", {name} among them, known automatically (ACG Hunter, Spells)"))
             ),
         });
+        if let Some(name) = summon {
+            explanations.push(ComputationExplanation {
+                id: format!("class_chassis.hunter.spontaneous.spells_known.automatic.spell_level_{spell_level}"),
+                value: 1,
+                detail: format!("Hunter spells known automatically at spell level {spell_level}: {name}, chosen by no one; the hunter chooses {} more", known - 1),
+            });
+        }
     }
 
     let wisdom_modifier = ability_modifier_for(ability_modifiers, "wisdom");
@@ -1751,7 +1762,8 @@ pub(super) fn ground_hunter_spellcasting_chassis_and_nature_training(
 /// spells is always valid, same reasoning as Sorcerer's/Oracle's own
 /// posture -- this check only inspects `AcquisitionMode::Known` freely
 /// chosen selections. The six automatic Summon Nature's Ally grants are
-/// never subject to this cap check at all: they are unconditional on
+/// not selections; each takes one slot of the table at its level, and
+/// they are unconditional on
 /// class ownership and level alone (see `ground_hunter_known_spells`),
 /// exactly mirroring how Wild Empathy and Animal Focus are ungated by
 /// `spells_selected`.
@@ -1791,7 +1803,10 @@ pub(super) fn unmet_hunter_known_spell_conditions(input: &CharacterInput, hunter
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0) + granted_spells_known(input, HUNTER_CLASS_ID, index);
+        // The table counts the Summon Nature's Ally of each level it opens from 1st (`acg_classes.lst`:
+        // "The KNOWN are 1 higher than in the book for levels 1+"); that spell is not freely chosen.
+        let automatic = i16::from(index > 0 && known_table[index].is_some());
+        let cap = known_table[index].unwrap_or(0) - automatic + granted_spells_known(input, HUNTER_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \
@@ -3182,12 +3197,22 @@ mod hunter_dispatch_widening_safety_tests {
     /// A Hunter recording more freely chosen known spells at a level than
     /// the Hunter Spells Known table allows for that level is a genuine
     /// posture violation and must claim-block (v0.6 alpha swarm, task
-    /// #44). Level 1 cap for 1st-level spells is 3; record a 4th distinct
-    /// 1st-level spell.
+    /// #44). The table's 3 at level 1 counts Summon Nature's Ally I
+    /// (`acg_classes.lst`: "The KNOWN are 1 higher than in the book for
+    /// levels 1+"), so 2 are freely chosen: 2 are allowed, a 3rd blocks.
     #[test]
     fn single_class_hunter_over_known_at_a_spell_level_stays_blocked_on_known_spells() {
         let mut input = human_hunter_input(1);
-        for spell_id in ["Ant Haul", "Charm Animal", "Calm Animals", "Bristle"] {
+        let over_known = |input: &CharacterInput| super::unmet_hunter_known_spell_conditions(input, 1).iter().any(|u| u.contains("over-known"));
+        for spell_id in ["Ant Haul", "Charm Animal"] {
+            input.chosen.spells_selected.push(SpellSelection {
+                spell_id: spell_id.to_owned(),
+                source_class_id: HUNTER_CLASS_ID.to_owned(),
+                acquisition_mode: AcquisitionMode::Known,
+            });
+        }
+        assert!(!over_known(&input), "the book's 2 chosen 1st-level spells");
+        for spell_id in ["Calm Animals"] {
             input.chosen.spells_selected.push(SpellSelection {
                 spell_id: spell_id.to_owned(),
                 source_class_id: HUNTER_CLASS_ID.to_owned(),
@@ -3833,13 +3858,20 @@ mod cavalier_named_feature_tests {
     fn order_of_the_sword_grounds_only_when_explicitly_recorded() {
         let bare = build_pilot_headless_receipt(&cavalier(1));
         assert!(
-            bare.computation
-                .diagnostics
-                .iter()
-                .any(|d| d.id == "class_feature.apg.cavalier.order_powers.unsupported"
-                    && d.claim_blocking),
-            "a Cavalier with no recorded Order stays blocked on it: {:?}",
+            !bare.computation.diagnostics.iter().any(|d| d.id.starts_with("class_feature.apg.cavalier.") && d.claim_blocking),
+            "a Cavalier with no recorded Order is a blank Order slot, not a refusal: {:?}",
             bare.computation.diagnostics
+        );
+        let mut unknown = cavalier(1);
+        unknown.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: CAVALIER_ORDER_CHOICE_ID.to_owned(),
+            selection_id: "order:lion".to_owned(),
+        });
+        assert!(
+            build_pilot_headless_receipt(&unknown).computation.diagnostics.iter().any(|d| d.id
+                == "class_feature.apg.cavalier.order_powers.unsupported"
+                && d.claim_blocking),
+            "an Order recorded that the engine does not model still refuses"
         );
 
         let mut sworn = cavalier(1);
@@ -3878,13 +3910,20 @@ mod cavalier_named_feature_tests {
     fn order_of_the_dragon_grounds_only_when_explicitly_recorded() {
         let bare = build_pilot_headless_receipt(&cavalier(1));
         assert!(
-            bare.computation
-                .diagnostics
-                .iter()
-                .any(|d| d.id == "class_feature.apg.cavalier.order_powers.unsupported"
-                    && d.claim_blocking),
-            "a Cavalier with no recorded Order stays blocked on it: {:?}",
+            !bare.computation.diagnostics.iter().any(|d| d.id.starts_with("class_feature.apg.cavalier.") && d.claim_blocking),
+            "a Cavalier with no recorded Order is a blank Order slot, not a refusal: {:?}",
             bare.computation.diagnostics
+        );
+        let mut unknown = cavalier(1);
+        unknown.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: CAVALIER_ORDER_CHOICE_ID.to_owned(),
+            selection_id: "order:lion".to_owned(),
+        });
+        assert!(
+            build_pilot_headless_receipt(&unknown).computation.diagnostics.iter().any(|d| d.id
+                == "class_feature.apg.cavalier.order_powers.unsupported"
+                && d.claim_blocking),
+            "an Order recorded that the engine does not model still refuses"
         );
 
         let mut sworn = cavalier(1);
@@ -4223,11 +4262,12 @@ mod swashbuckler_finesse_tests {
 }
 
 
-/// Brief 1 F7 (tranche-17-ui): the Hunter's spells-known quota per spell level, the Create screen's
-/// picker quota. `acg_classes.lst:144-163` `KNOWN:` (pinned PCGen oracle), whose own comment
+/// The Hunter's spells known per spell level, and the Create screen's picker quota.
+/// `acg_classes.lst:144-163` `KNOWN:` (pinned PCGen oracle), whose own comment
 /// (`acg_classes.lst:143`) says the column is "1 higher than in the book for levels 1+ because all
-/// the Summon Nature's Ally spells are automatically known in addition" -- so the freely chosen
-/// quota is `KNOWN - 1` at spell levels 1+, and `KNOWN` for orisons.
+/// the Summon Nature's Ally spells are automatically known in addition". The `spells_known` row is
+/// the whole number known (the column); the `spells_known.automatic` row is the one Summon Nature's
+/// Ally of each level 1+, which the picker takes off its quota.
 #[cfg(test)]
 mod hunter_spells_known_quota_tests {
     use super::HUNTER_CLASS_ID;
@@ -4253,16 +4293,25 @@ mod hunter_spells_known_quota_tests {
         rows.iter().find(|(row, _)| *row == id).map(|(_, v)| *v)
     }
 
-    #[test]
-    fn a_level_1_hunter_chooses_four_orisons_and_two_first_level_spells() {
-        let rows = known(1);
-        assert_eq!((at(&rows, 0), at(&rows, 1), at(&rows, 2)), (Some(4), Some(2), None), "{rows:?}");
+    fn automatic(rows: &[(String, i16)], spell_level: u8) -> Option<i16> {
+        let id = format!("class_chassis.hunter.spontaneous.spells_known.automatic.spell_level_{spell_level}");
+        rows.iter().find(|(row, _)| *row == id).map(|(_, v)| *v)
     }
 
     #[test]
-    fn a_level_4_hunter_reads_the_known_column_less_its_summon_natures_ally() {
-        // acg_classes.lst:147 `KNOWN:6,5,3`.
-        let rows = known(4);
-        assert_eq!((at(&rows, 0), at(&rows, 1), at(&rows, 2)), (Some(6), Some(4), Some(2)), "{rows:?}");
+    fn a_level_1_hunter_knows_four_orisons_and_three_first_level_spells_one_of_them_summon_natures_ally() {
+        let rows = known(1);
+        assert_eq!((at(&rows, 0), at(&rows, 1), at(&rows, 2)), (Some(4), Some(3), None), "{rows:?}");
+        assert_eq!((automatic(&rows, 0), automatic(&rows, 1), automatic(&rows, 2)), (None, Some(1), None), "{rows:?}");
+    }
+
+    #[test]
+    fn a_level_14_hunter_knows_the_known_column_with_a_summon_natures_ally_at_each_level_1_to_5() {
+        // acg_classes.lst: level 14 `KNOWN:6,7,7,6,5,4`; PCGen prints 7, 7, 6, 5, 4 at levels 1-5.
+        let rows = known(14);
+        let total: Vec<_> = (0..=6).map(|level| at(&rows, level)).collect();
+        assert_eq!(total, [Some(6), Some(7), Some(7), Some(6), Some(5), Some(4), None], "{rows:?}");
+        let auto: Vec<_> = (0..=6).map(|level| automatic(&rows, level)).collect();
+        assert_eq!(auto, [None, Some(1), Some(1), Some(1), Some(1), Some(1), None], "{rows:?}");
     }
 }

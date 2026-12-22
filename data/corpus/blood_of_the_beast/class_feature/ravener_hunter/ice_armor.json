@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Waves Mystery ~ Ice Armor",
+    "name": "Ice Armor",
+    "class": "Inquisitor",
+    "description": "You can conjure armor of ice that grants you a +%1 armor bonus. At 13th level, this armor grants you DR 5/piercing. In cold conditions, the armor bonus (and DR bonus) increases by 2; in very hot conditions it decreases by 2. You can use this armor for %2 hour(s) per day. This duration does not need to be consecutive, but it must be spent in 1-hour increments.|RavenerHunterIceArmorACBonus|RavenerHunterIceArmorDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Waves Mystery ~ Ice Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWavesRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterIceArmorACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterIceArmorDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can conjure armor of ice that grants you a +%1 armor bonus. At 13th level, this armor grants you DR 5/piercing. In cold conditions, the armor bonus (and DR bonus) increases by 2; in very hot conditions it decreases by 2. You can use this armor for %2 hour(s) per day. This duration does not need to be consecutive, but it must be spent in 1-hour increments.|RavenerHunterIceArmorACBonus|RavenerHunterIceArmorDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterIceArmorACBonus|4+2*max(0,floor((InquisitorLVL-3)/4))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterIceArmorDuration|InquisitorLVL"
+      },
+      {
+        "key": "DR",
+        "value": "0/Piercing|!PREDR:1,Piercing=0"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants an armor bonus to AC"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|RavenerHunterIceArmorACBonus|TYPE=Armor"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|DR|Piercing|5|PRECLASS:1,Inquisitor=13"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 587,
+    "record_key": "Ravener Hunter ~ Waves Mystery ~ Ice Armor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

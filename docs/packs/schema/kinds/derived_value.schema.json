@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:codex-pack:rules-1.0:kinds:derived_value",
-  "x-rules-version": "1.0",
+  "x-rules-version": "1.1",
   "title": "Derived value",
   "description": "A number the engine computes from a formula. A text-only derived value carries text and no formula. Effects that target it stack by `stacking`.",
   "allOf": [

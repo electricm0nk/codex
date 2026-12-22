@@ -75,11 +75,11 @@ use codex::rules_core::derived_evaluator_fixture_check::{
     spell_book_corpus_dir_for_short_code, CasterLevelLinearFormula, SpellRangeFormula,
 };
 use codex::rules_core::rules_catalog::{
-    acg, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
+    acg, advanced_class_origins, occult_origins, haunted_heroes_handbook, blood_of_the_beast, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
     book_of_the_damned_volume_1, book_of_the_damned_volume_2, crb, horror_adventures,
     inner_sea_faiths, inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races,
     inner_sea_temples, inner_sea_world_guide, melee_tactics_toolbox, monster_codex, mythic_adventures,
-    occult_adventures, ultimate_combat, ultimate_equipment, ultimate_intrigue, ultimate_magic,
+    occult_adventures, monster_hunters_handbook, animal_archive, technology_guide, ultimate_combat, ultimate_equipment, ultimate_intrigue, ultimate_magic,
     ultimate_magic_wordsofpower, ultimate_wilderness,
 };
 use codex::rules_core::sheet_rule::{ProseFamily, ProsePiece};
@@ -110,6 +110,20 @@ const BOOK_ISF: &str = "ISF";
 /// The two Player Companion books added through the one book table.
 const BOOK_AA2: &str = "AA2";
 const BOOK_MTT: &str = "MTT";
+/// Technology Guide, a Campaign Setting book added through the one book table.
+const BOOK_TG: &str = "TG";
+/// Monster Hunter's Handbook, a Player Companion book added through the one book table.
+const BOOK_MHH: &str = "MHH";
+/// Animal Archive, a Player Companion book added through the one book table.
+const BOOK_ANAR: &str = "ANAR";
+/// Advanced Class Origins, a Player Companion book added through the one book table.
+const BOOK_ACO: &str = "ACO";
+/// Occult Origins, a Player Companion book added through the one book table.
+const BOOK_OO: &str = "OO";
+/// Haunted Heroes Handbook, a Player Companion book added through the one book table.
+const BOOK_HHH: &str = "HHH";
+/// Blood of the Beast, a Player Companion book added through the one book table.
+const BOOK_BOTB: &str = "BOTB";
 /// SD-32 Gate 0 book-onboarding precondition (`gate-0-book-onboarding-
 /// precondition`, AT-32-G0-003): Inner Sea Magic, the fourteenth book --
 /// this book's first record family of any kind.
@@ -309,6 +323,13 @@ fn corpus_book_dir(short_code: &str) -> &'static str {
         "AG" => "adventurers_guide",
         "AA2" => "adventurers_armory_2",
         "MTT" => "melee_tactics_toolbox",
+        "TG" => "technology_guide",
+        "MHH" => "monster_hunters_handbook",
+        "ANAR" => "animal_archive",
+        "ACO" => "advanced_class_origins",
+        "OO" => "occult_origins",
+        "HHH" => "haunted_heroes_handbook",
+        "BOTB" => "blood_of_the_beast",
         "ISF" => "inner_sea_faiths",
         "ISM" => "inner_sea_magic",
         "ISTEM" => "inner_sea_temples",
@@ -601,6 +622,111 @@ fn map_mtt_entry(entry: &melee_tactics_toolbox::spell_list::SpellListEntry) -> S
         duration: duration_for(BOOK_MTT, entry.key),
         range: range_for(BOOK_MTT, entry.key),
         components: components_for(BOOK_MTT, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// technology_guide's table types `school`, `level` and `description` optionally, like MTT's above.
+fn map_tg_entry(entry: &technology_guide::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_TG.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_TG, entry.key),
+        duration: duration_for(BOOK_TG, entry.key),
+        range: range_for(BOOK_TG, entry.key),
+        components: components_for(BOOK_TG, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// animal_archive's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_anar_entry(entry: &animal_archive::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_ANAR.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_ANAR, entry.key),
+        duration: duration_for(BOOK_ANAR, entry.key),
+        range: range_for(BOOK_ANAR, entry.key),
+        components: components_for(BOOK_ANAR, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// advanced_class_origins's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_aco_entry(entry: &advanced_class_origins::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_ACO.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_ACO, entry.key),
+        duration: duration_for(BOOK_ACO, entry.key),
+        range: range_for(BOOK_ACO, entry.key),
+        components: components_for(BOOK_ACO, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// haunted_heroes_handbook's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_hhh_entry(entry: &haunted_heroes_handbook::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_HHH.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_HHH, entry.key),
+        duration: duration_for(BOOK_HHH, entry.key),
+        range: range_for(BOOK_HHH, entry.key),
+        components: components_for(BOOK_HHH, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// blood_of_the_beast's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_botb_entry(entry: &blood_of_the_beast::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_BOTB.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_BOTB, entry.key),
+        duration: duration_for(BOOK_BOTB, entry.key),
+        range: range_for(BOOK_BOTB, entry.key),
+        components: components_for(BOOK_BOTB, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// occult_origins's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_oo_entry(entry: &occult_origins::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_OO.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_OO, entry.key),
+        duration: duration_for(BOOK_OO, entry.key),
+        range: range_for(BOOK_OO, entry.key),
+        components: components_for(BOOK_OO, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// monster_hunters_handbook's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_mhh_entry(entry: &monster_hunters_handbook::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_MHH.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_MHH, entry.key),
+        duration: duration_for(BOOK_MHH, entry.key),
+        range: range_for(BOOK_MHH, entry.key),
+        components: components_for(BOOK_MHH, entry.key),
         domains: Vec::new(),
     }
 }
@@ -1003,9 +1129,10 @@ mod tests {
     }
 
     /// Every served row whose converted rule (own record, the description join, a neutral-name key's
-    /// source row, or a `.COPY` variant's base) states a `Components` line serves it. The 36 that do
+    /// source row, or a `.COPY` variant's base) states a `Components` line serves it. The 35 that do
     /// not are rows whose PCGen line holds no `COMPS:` at all (or that have no PCGen line), named
-    /// with their line in the Spells-tab card's `served-rows-without-components.tsv`.
+    /// with their line in the Spells-tab card's `served-rows-without-components.tsv`, less Fester
+    /// (Mass): its record now reads its plain row (`apg_spells.lst:111`, `COMPS:V, S, M`).
     #[test]
     fn every_row_whose_rule_states_components_serves_them() {
         let entries = build_spell_catalog().entries;
@@ -1013,7 +1140,8 @@ mod tests {
         // Plus Ultimate Psionics' 403 served powers (`power_entries`), 13 of them with no `Components`
         // line in their converted rule.
         // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key); one of them (the MTT masterpiece) states no `Components`.
-        assert_eq!((entries.len(), without), (2481 + 403 + 16, 36 + 13 + 1));
+        // + technology_guide's 16 spells and monster_hunters_handbook's 9, each stating components.
+        assert_eq!((entries.len(), without), (2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9 + 14, 35 + 13 + 1)); // + animal_archive's 4 keys no earlier book serves; + advanced_class_origins's 10, each stating components; + occult_origins's 17, each stating components; + haunted_heroes_handbook's 9, each stating components; + blood_of_the_beast's 14 (15 spells; Pouncing Fury is already served by the APG and ACG lists), each stating components
     }
 
     #[test]
@@ -1171,6 +1299,13 @@ mod tests {
             .chain(adventurers_armory_2::spell_list::SPELL_LIST.iter().map(map_aa2_entry))
             // `Vine Strike` is also an earlier book's spell: the first key wins.
             .chain(melee_tactics_toolbox::spell_list::SPELL_LIST.iter().filter(|e| e.key != "Vine Strike").map(map_mtt_entry))
+            .chain(technology_guide::spell_list::SPELL_LIST.iter().map(map_tg_entry))
+            .chain(monster_hunters_handbook::spell_list::SPELL_LIST.iter().map(map_mhh_entry))
+            .chain(animal_archive::spell_list::SPELL_LIST.iter().map(map_anar_entry))
+            .chain(advanced_class_origins::spell_list::SPELL_LIST.iter().map(map_aco_entry))
+            .chain(occult_origins::spell_list::SPELL_LIST.iter().map(map_oo_entry))
+            .chain(haunted_heroes_handbook::spell_list::SPELL_LIST.iter().map(map_hhh_entry))
+            .chain(blood_of_the_beast::spell_list::SPELL_LIST.iter().map(map_botb_entry))
             // `inner_sea_races`'s own table restates "Elemental Mastery" 5
             // times and `bestiary_4`'s own table restates two keys twice
             // each (confirmed real: `grep -oP 'key: "\K[^"]+'` on each
@@ -1242,9 +1377,22 @@ mod tests {
         // Then Ultimate Psionics' powers: 421 converted `power` records, less the 18 whose name a
         // spell already serves, 2481 -> 2884.
         // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key): 2884 -> 2900.
-        assert_eq!(response.entries.len(), 2481 + 403 + 16);
+        // + technology_guide's 16 and monster_hunters_handbook's 9 (no key an earlier book serves).
+        // + animal_archive's 4 of 10 (Die for Your Master, Familiar Figment, Hunter's Friend, Share Shape;
+        // the other 6 keys are an earlier book's: ultimate_wilderness 5, acg 1).
+        // + advanced_class_origins's 10 (no key an earlier book serves).
+        // + occult_origins's 17 (18 rows; Ancestral Memory, which its table copies from Inner Sea World Guide, is served
+        // once, under the earlier book).
+        // + haunted_heroes_handbook's 9 (no key an earlier book serves).
+        assert_eq!(response.entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9 + 14);
+        assert_eq!(book_entries(BOOK_HHH).len(), 9);
         assert_eq!(book_entries(BOOK_AA2).len(), 6);
         assert_eq!(book_entries(BOOK_MTT).len(), 10);
+        assert_eq!(book_entries(BOOK_TG).len(), 16);
+        assert_eq!(book_entries(BOOK_MHH).len(), 9);
+        assert_eq!(book_entries(BOOK_OO).len(), 17);
+        assert_eq!(book_entries(BOOK_ANAR).len(), 4);
+        assert_eq!(book_entries(BOOK_ACO).len(), 10);
         assert_eq!(book_entries(BOOK_UP).len(), 403);
         assert_eq!(book_entries(BOOK_CRB).len(), 664);
         assert_eq!(book_entries(BOOK_APG).len(), 297);
@@ -1305,7 +1453,8 @@ mod tests {
                     BOOK_CRB, BOOK_APG, BOOK_ACG, BOOK_ARG, BOOK_UI, BOOK_UM, BOOK_OA, BOOK_UC,
                     BOOK_ISG, BOOK_UW, BOOK_AG, BOOK_ISF, BOOK_ISM, BOOK_ISTEM, BOOK_HA, BOOK_B1,
                     BOOK_B4, BOOK_BOTD1, BOOK_BOTD2, BOOK_ISI, BOOK_ISR, BOOK_ISWG, BOOK_MC,
-                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP, BOOK_AA2, BOOK_MTT,
+                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP, BOOK_AA2, BOOK_MTT, BOOK_TG,
+                    BOOK_MHH, BOOK_ANAR, BOOK_ACO, BOOK_OO, BOOK_HHH, BOOK_BOTB,
                 ]
                 .contains(&entry.book.as_str())
             );
@@ -1345,7 +1494,7 @@ mod tests {
         let described = entries.iter().filter(|e| e.description.as_deref().is_some_and(|d| !d.is_empty())).count();
         println!("spell catalog rows served={} with a description={}", entries.len(), described);
         // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key).
-        assert_eq!(entries.len(), 2481 + 403 + 16, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
+        assert_eq!(entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9 + 14, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
         assert!(
             described >= 2410,
             "the converted package served {described} of {} descriptions; the floor \

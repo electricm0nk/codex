@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Reliquarian ~ Faithful",
+    "name": "Faithful",
+    "class": "Reliquarian",
+    "description": "A reliquarian must worship a deity, and must be within one step of her deity’s alignment, along either the law/chaos axis or the good/evil axis. A reliquarian is proficient with her deity’s favored weapon in addition to her normal weapon and armor proficiencies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reliquarian ~ Faithful"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occultist Class Features.ReliquarianClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "A reliquarian must worship a deity, and must be within one step of her deity’s alignment, along either the law/chaos axis or the good/evil axis. A reliquarian is proficient with her deity’s favored weapon in addition to her normal weapon and armor proficiencies."
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|DEITYWEAPONS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 135,
+    "record_key": "Reliquarian ~ Faithful"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

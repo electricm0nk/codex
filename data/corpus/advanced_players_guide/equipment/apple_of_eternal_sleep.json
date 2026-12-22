@@ -5,6 +5,7 @@
     "cost_gp": 2500.0,
     "description": "A beautiful red apple that, if eaten, forces a DC 19 Will save or induces an eternal magical sleep requiring break enchantment to end.",
     "key": "Apple of Eternal Sleep",
+    "weight_lbs": 0.0,
     "name": "Apple of Eternal Sleep",
     "raw_bonus_chains": [],
     "raw_tokens": [

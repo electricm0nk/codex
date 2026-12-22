@@ -303,7 +303,7 @@ mod tests {
         let loads = container_loads(&set, &held, &corpus, &[], &[], &quantities, &sizes, &overrides);
         assert_eq!(load_of(&loads, &sack).contents_lbs, 3.5, "{loads:?}");
         let carried = |item: &str| EquipmentSelection { item_id: item.to_owned(), equipped_or_active: false, active_state: ActiveState::SelectedInactive, applied_modifiers: Vec::new() };
-        let encumbrance = compute_encumbrance_sized(&[carried(&sword.item_id), carried(ARROWS)], &corpus, 10, SizeCategory::Medium, &[], &quantities, &sizes, &overrides, &[]);
+        let encumbrance = compute_encumbrance_sized(&[carried(&sword.item_id), carried(ARROWS)], &corpus, 10, SizeCategory::Medium, &[], &quantities, &sizes, &overrides, &[], None);
         assert_eq!(encumbrance.total_carried_weight_lbs, 3.5, "{encumbrance:#?}");
         assert_eq!(encumbrance.total_carried_cost_gp, 30.0 + 3.0, "the price is not the weight's: the Large sword's 30 gp, three bundles at 1 gp");
     }
@@ -322,7 +322,7 @@ mod tests {
         let sizes = [(sword.clone(), SizeCategory::Large)];
         let loads = container_loads(&set, &held, &corpus, &[], &[], &[], &sizes, &[]);
         let selection = EquipmentSelection { item_id: sword.item_id.clone(), equipped_or_active: false, active_state: ActiveState::SelectedInactive, applied_modifiers: Vec::new() };
-        let encumbrance = compute_encumbrance_sized(&[selection], &corpus, 10, SizeCategory::Medium, &[], &[], &sizes, &[], &[]);
+        let encumbrance = compute_encumbrance_sized(&[selection], &corpus, 10, SizeCategory::Medium, &[], &[], &sizes, &[], &[], None);
         assert_eq!(encumbrance.total_carried_weight_lbs, 8.0, "{encumbrance:#?}");
         assert_eq!(encumbrance.total_carried_cost_gp, 30.0, "the Large copy costs twice the 15 gp");
         assert_eq!(load_of(&loads, &sack).contents_lbs, 8.0, "one weight rule, two sums");
@@ -345,7 +345,7 @@ mod tests {
             .iter()
             .map(|copy| EquipmentSelection { item_id: copy.item_id.clone(), equipped_or_active: false, active_state: ActiveState::SelectedInactive, applied_modifiers: Vec::new() })
             .collect();
-        let encumbrance = compute_encumbrance_sized(&selections, &corpus, 10, SizeCategory::Medium, &[], &[], &[], &[], &factors);
+        let encumbrance = compute_encumbrance_sized(&selections, &corpus, 10, SizeCategory::Medium, &[], &[], &[], &[], &factors, None);
         assert!(encumbrance.unresolved_item_ids.is_empty(), "{encumbrance:#?}");
         let loads = container_loads(set, &held(keys), &corpus, &[], &[], &[], &[], &[]);
         (encumbrance.total_carried_weight_lbs, factors, loads)

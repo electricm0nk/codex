@@ -1,7 +1,7 @@
 //! The rule-pack checker. A pack is data only: `read` opens a `.codexpack`
 //! (gzip tar, decisions.md D-3) and refuses any member that is not JSON, PNG,
-//! JPEG or the SHA list, any unsafe path or link, and anything over the
-//! limits (technical-requirements R-1, decisions.md D-16).
+//! JPEG, the SHA list or the one sheet form at `FORM`, any unsafe path or link,
+//! and anything over the limits (technical-requirements R-1, decisions.md D-16).
 
 use std::collections::BTreeMap;
 use std::io::Read;
@@ -10,13 +10,38 @@ use flate2::read::GzDecoder;
 use sha2::{Digest, Sha256};
 use tar::{Archive, EntryType};
 
-/// D-16: the pack file, and also everything it unpacks to (so a small file
-/// cannot inflate past the limit).
-pub const MAX_PACK_BYTES: u64 = 50 * 1024 * 1024;
+/// The pack file, and also everything it unpacks to (so a small file cannot
+/// inflate past the limit). 500 MB by the operator's ruling of 2026-12-14.
+pub const MAX_PACK_BYTES: u64 = 500 * 1024 * 1024;
 /// D-16: each image member.
 pub const MAX_IMAGE_BYTES: u64 = 5 * 1024 * 1024;
+/// The sheet form at `FORM`: its safety check loads the whole PDF, so it has a
+/// limit of its own under the pack's.
+pub const MAX_FORM_BYTES: u64 = 100 * 1024 * 1024;
+
+/// The size limits `read_within` holds a pack to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Limits {
+    pub pack_bytes: u64,
+    pub image_bytes: u64,
+    pub form_bytes: u64,
+}
+
+/// The rules' limits, the ones `read` uses (`x-limits` in the manifest schema).
+pub const LIMITS: Limits = Limits {
+    pack_bytes: MAX_PACK_BYTES,
+    image_bytes: MAX_IMAGE_BYTES,
+    form_bytes: MAX_FORM_BYTES,
+};
 /// The member holding `<sha256 hex>  <member>` per line, as `sha256sum` writes it.
 pub const SHA_LIST: &str = "SHA256SUMS";
+
+/// The pack's one sheet form, a PDF (rules 1.1, docs/packs/sheet-layout.md). A PDF at any
+/// other path is `ReadError::NotData`, so a pack holds at most one.
+pub const FORM: &str = "form/sheet.pdf";
+/// The form's field map: each form field name to one engine row, track or list of kinds.
+pub const FORM_MAP: &str = "form/fields.json";
+const FORM_SCHEMA: &str = "form.schema.json";
 
 const PNG_MAGIC: &[u8] = b"\x89PNG\r\n\x1a\n";
 const JPEG_MAGIC: &[u8] = b"\xff\xd8\xff";
@@ -30,26 +55,78 @@ pub struct Pack {
 /// Why `read` refused a pack. Every error found is reported, not only the first.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ReadError {
-    PackTooLarge { bytes: u64 },
+    PackTooLarge {
+        bytes: u64,
+    },
     UnpackedTooLarge,
     NotGzipTar(String),
-    UnsafePath { member: String },
-    Link { member: String },
-    NotData { member: String },
-    DuplicateMember { member: String },
-    ImageTooLarge { member: String, bytes: u64 },
-    ImageBytesNotItsType { member: String },
+    UnsafePath {
+        member: String,
+    },
+    Link {
+        member: String,
+    },
+    NotData {
+        member: String,
+    },
+    DuplicateMember {
+        member: String,
+    },
+    ImageTooLarge {
+        member: String,
+        bytes: u64,
+    },
+    ImageBytesNotItsType {
+        member: String,
+    },
     ShaListMissing,
-    ShaListMalformed { line: usize },
-    ShaNotListed { member: String },
-    ShaListedButAbsent { member: String },
-    ShaMismatch { member: String },
+    ShaListMalformed {
+        line: usize,
+    },
+    ShaNotListed {
+        member: String,
+    },
+    ShaListedButAbsent {
+        member: String,
+    },
+    ShaMismatch {
+        member: String,
+    },
+    /// The sheet form holds a script (JavaScript, an XFA form, a PostScript object); `found` is the first place.
+    FormScript {
+        found: String,
+    },
+    /// The sheet form holds a link or another action that leaves the file or plays media.
+    FormLink {
+        found: String,
+    },
+    /// The sheet form holds an embedded file (or embedded media, 3D or rich media).
+    FormEmbeddedFile {
+        found: String,
+    },
+    /// The sheet form holds a launch action or an action it runs by itself (on open, on a page, on a field).
+    FormLaunch {
+        found: String,
+    },
+    /// The sheet form is not a PDF by its bytes, or a PDF reader cannot open it (it is encrypted, among others).
+    FormNotPdf {
+        reason: String,
+    },
+    /// The sheet form is over `MAX_FORM_BYTES`.
+    FormTooLarge {
+        bytes: u64,
+    },
+    /// A PDF member that is not the one sheet form at `FORM`.
+    ExtraForm {
+        member: String,
+    },
 }
 
 impl std::fmt::Display for ReadError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let mb = MAX_PACK_BYTES / (1024 * 1024);
         let image_mb = MAX_IMAGE_BYTES / (1024 * 1024);
+        let form_mb = MAX_FORM_BYTES / (1024 * 1024);
         match self {
             Self::PackTooLarge { bytes } => write!(
                 f,
@@ -73,7 +150,7 @@ impl std::fmt::Display for ReadError {
             ),
             Self::NotData { member } => write!(
                 f,
-                "{member}::: it is not JSON, PNG or JPEG. Fix: a pack is data only; remove it."
+                "{member}::: it is not JSON, PNG, JPEG or the sheet form {FORM}. Fix: a pack is data only; remove it."
             ),
             Self::DuplicateMember { member } => write!(
                 f,
@@ -107,24 +184,58 @@ impl std::fmt::Display for ReadError {
                 f,
                 "{member}::: its SHA does not match the list. Fix: write {SHA_LIST} again after the last change."
             ),
+            Self::FormScript { found } => write!(
+                f,
+                "{FORM}::: the sheet form holds a script ({found}). Fix: save the form with no script and no XFA; a pack is data only."
+            ),
+            Self::FormLink { found } => write!(
+                f,
+                "{FORM}::: the sheet form holds a link or an action that leaves the file ({found}). Fix: remove it; the app follows no link."
+            ),
+            Self::FormEmbeddedFile { found } => write!(
+                f,
+                "{FORM}::: the sheet form holds an embedded file or media ({found}). Fix: remove it; a pack is data only."
+            ),
+            Self::FormLaunch { found } => write!(
+                f,
+                "{FORM}::: the sheet form holds a launch action or an action it runs by itself ({found}). Fix: remove the action."
+            ),
+            Self::FormNotPdf { reason } => write!(
+                f,
+                "{FORM}::: the sheet form cannot be read as a PDF ({reason}). Fix: save it again as a plain, unencrypted PDF form."
+            ),
+            Self::FormTooLarge { bytes } => write!(
+                f,
+                "{FORM}::: the sheet form is {bytes} bytes, over the limit of {form_mb} MB. Fix: save it smaller."
+            ),
+            Self::ExtraForm { member } => write!(
+                f,
+                "{member}::: a pack holds one sheet form, at {FORM}. Fix: keep one form, at {FORM}; remove this one."
+            ),
         }
     }
 }
 
 /// Reads a `.codexpack` and runs the safety checks; the whole pack is refused on any error.
 pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
-    if bytes.len() as u64 > MAX_PACK_BYTES {
+    read_within(bytes, &LIMITS)
+}
+
+/// `read` held to `limits` instead of the rules' own, so a test can try a limit's edge
+/// without a file of its size. An error's text still names the rules' limit.
+pub fn read_within(bytes: &[u8], limits: &Limits) -> Result<Pack, Vec<ReadError>> {
+    if bytes.len() as u64 > limits.pack_bytes {
         return Err(vec![ReadError::PackTooLarge {
             bytes: bytes.len() as u64,
         }]);
     }
     // One byte past the limit is enough to know it is over.
-    let mut stream = GzDecoder::new(bytes).take(MAX_PACK_BYTES + 1);
+    let mut stream = GzDecoder::new(bytes).take(limits.pack_bytes + 1);
     let mut tarball = Vec::new();
     if let Err(e) = stream.read_to_end(&mut tarball) {
         return Err(vec![ReadError::NotGzipTar(e.to_string())]);
     }
-    if tarball.len() as u64 > MAX_PACK_BYTES {
+    if tarball.len() as u64 > limits.pack_bytes {
         return Err(vec![ReadError::UnpackedTooLarge]);
     }
 
@@ -157,6 +268,14 @@ pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
             errors.push(ReadError::UnsafePath { member });
             continue;
         }
+        if (kind.is_file() || kind == EntryType::Continuous)
+            && member != FORM
+            && extension(&member) == "pdf"
+        {
+            refused.push(member.clone());
+            errors.push(ReadError::ExtraForm { member });
+            continue;
+        }
         if !(kind.is_file() || kind == EntryType::Continuous) || !is_data_name(&member) {
             refused.push(member.clone());
             errors.push(ReadError::NotData { member });
@@ -177,7 +296,7 @@ pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
             "jpg" | "jpeg" => JPEG_MAGIC,
             _ => continue,
         };
-        if data.len() as u64 > MAX_IMAGE_BYTES {
+        if data.len() as u64 > limits.image_bytes {
             errors.push(ReadError::ImageTooLarge {
                 member: member.clone(),
                 bytes: data.len() as u64,
@@ -186,6 +305,16 @@ pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
             errors.push(ReadError::ImageBytesNotItsType {
                 member: member.clone(),
             });
+        }
+    }
+
+    if let Some(form) = members.get(FORM) {
+        if form.len() as u64 > limits.form_bytes {
+            errors.push(ReadError::FormTooLarge {
+                bytes: form.len() as u64,
+            });
+        } else {
+            check_form(form, &mut errors);
         }
     }
 
@@ -199,6 +328,293 @@ pub fn read(bytes: &[u8]) -> Result<Pack, Vec<ReadError>> {
     } else {
         Err(errors)
     }
+}
+
+/// Action types (`/S`) that run a script.
+const SCRIPT_ACTIONS: &[&[u8]] = &[b"JavaScript", b"RichMediaExecute"];
+/// Action types that reach outside the file or play media. An action that stays in the
+/// file (`GoTo`, `Named`, `Hide`, `ResetForm`, `SetOCGState`, `Trans`) passes.
+const LEAVING_ACTIONS: &[&[u8]] = &[
+    b"URI",
+    b"GoToR",
+    b"GoToE",
+    b"GoToDp",
+    b"SubmitForm",
+    b"ImportData",
+    b"Thread",
+    b"Sound",
+    b"Movie",
+    b"Rendition",
+    b"GoTo3DView",
+];
+
+/// Reads the sheet form as data and refuses it if it can do anything: rules 1 to 5 of the
+/// form (docs/packs/safety.md). Every dictionary of every object is looked at, the
+/// trailer and the objects packed in object streams included; a name is matched after its
+/// `#xx` escapes are decoded. One error per rule, naming the first place it was found.
+fn check_form(data: &[u8], errors: &mut Vec<ReadError>) {
+    if !data.starts_with(b"%PDF-") {
+        errors.push(ReadError::FormNotPdf {
+            reason: "its bytes do not start with %PDF-".into(),
+        });
+        return;
+    }
+    let doc = match lopdf::Document::load_mem(data) {
+        Ok(doc) => doc,
+        Err(e) => {
+            errors.push(ReadError::FormNotPdf {
+                reason: format!("a PDF reader cannot open it: {e}"),
+            });
+            return;
+        }
+    };
+    if doc.was_encrypted() || doc.is_encrypted() {
+        errors.push(ReadError::FormNotPdf {
+            reason: "it is encrypted".into(),
+        });
+        return;
+    }
+
+    // [script, link, embedded file, launch]: the first place each was found.
+    let mut first: [Option<String>; 4] = Default::default();
+    let mut note = |rule: usize, what: String, at: lopdf::ObjectId| {
+        first[rule].get_or_insert_with(|| match at {
+            (0, _) => format!("{what} in the trailer"),
+            (n, g) => format!("{what} in object {n} {g}"),
+        });
+    };
+    let mut stack: Vec<(lopdf::ObjectId, &lopdf::Object)> =
+        doc.objects.iter().map(|(id, o)| (*id, o)).collect();
+    let trailer = lopdf::Object::Dictionary(doc.trailer.clone());
+    stack.push(((0, 0), &trailer));
+    while let Some((at, object)) = stack.pop() {
+        let dict = match object {
+            lopdf::Object::Dictionary(d) => d,
+            lopdf::Object::Stream(s) => &s.dict,
+            lopdf::Object::Array(items) => {
+                stack.extend(items.iter().map(|o| (at, o)));
+                continue;
+            }
+            _ => continue,
+        };
+        let name = |key: &[u8]| dict.get(key).and_then(lopdf::Object::as_name).ok();
+        for (key, value) in dict.iter() {
+            let what = || format!("/{}", String::from_utf8_lossy(key));
+            match key.as_slice() {
+                b"JS" | b"JavaScript" | b"XFA" => note(0, what(), at),
+                b"URI" => note(1, what(), at),
+                b"EmbeddedFiles" | b"EF" => note(2, what(), at),
+                b"OpenAction" | b"AA" => note(3, what(), at),
+                _ => {}
+            }
+            stack.push((at, value));
+        }
+        if let Some(action) = name(b"S") {
+            let what = format!("/S /{}", String::from_utf8_lossy(action));
+            if SCRIPT_ACTIONS.contains(&action) {
+                note(0, what, at);
+            } else if LEAVING_ACTIONS.contains(&action) {
+                note(1, what, at);
+            } else if action == b"Launch" {
+                note(3, what, at);
+            }
+        }
+        match name(b"Type") {
+            Some(b"EmbeddedFile") => note(2, "/Type /EmbeddedFile".into(), at),
+            // A file specification with no embedded file names a file outside the form.
+            Some(b"Filespec") if !dict.has(b"EF") => note(1, "/Type /Filespec".into(), at),
+            _ => {}
+        }
+        match name(b"Subtype") {
+            Some(b"PS") => note(0, "/Subtype /PS".into(), at),
+            Some(
+                kind @ (b"FileAttachment" | b"RichMedia" | b"3D" | b"Sound" | b"Movie" | b"Screen"),
+            ) => note(
+                2,
+                format!("/Subtype /{}", String::from_utf8_lossy(kind)),
+                at,
+            ),
+            _ => {}
+        }
+    }
+    let [script, link, embedded, launch] = first;
+    errors.extend(script.map(|found| ReadError::FormScript { found }));
+    errors.extend(link.map(|found| ReadError::FormLink { found }));
+    errors.extend(embedded.map(|found| ReadError::FormEmbeddedFile { found }));
+    errors.extend(launch.map(|found| ReadError::FormLaunch { found }));
+}
+
+/// What a form field is, as a field map fills it: a text field, a check box, or another kind
+/// (a push button, a radio button, a choice, a signature) the map does not fill.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FieldKind {
+    Text,
+    CheckBox,
+    Other,
+}
+
+/// One widget (the annotation that shows a field on a page) of a form field.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FormWidget {
+    /// The widget's object in the form, when it is an indirect object.
+    pub id: Option<(u32, u16)>,
+    /// The page it is on, from 1, or `None` when no page holds it.
+    pub page: Option<u32>,
+    /// The names of its normal appearance's states other than `Off`: a check box's on state.
+    pub on_states: Vec<String>,
+}
+
+/// A form field that holds a value, as `form_fields` reads it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FormField {
+    pub kind: FieldKind,
+    /// Its widgets in the order of the field's `/Kids`; the index is a widget's place in it,
+    /// from 0. A field that is its own widget has one widget, index 0.
+    pub widgets: Vec<FormWidget>,
+}
+
+/// The sheet form's fields that hold a value, by full name (`parent.child`): each field's kind
+/// and its widgets. The one definition of a widget's index, read by the checker and the print.
+/// A form a PDF reader cannot open has none.
+pub fn form_fields(form: &[u8]) -> std::collections::BTreeMap<String, FormField> {
+    let mut out = std::collections::BTreeMap::new();
+    let Ok(doc) = lopdf::Document::load_mem(form) else {
+        return out;
+    };
+    let deref = |o: &lopdf::Object| -> Option<lopdf::Object> {
+        doc.dereference(o).ok().map(|(_, o)| o.clone())
+    };
+    let dict_of = |o: &lopdf::Object| deref(o).and_then(|o| o.as_dict().ok().cloned());
+    // Each annotation a page lists, to the page's number.
+    let mut on_page = std::collections::BTreeMap::new();
+    for (number, page) in doc.get_pages() {
+        let annots = doc
+            .get_dictionary(page)
+            .ok()
+            .and_then(|p| p.get(b"Annots").ok())
+            .and_then(deref)
+            .and_then(|a| a.as_array().ok().cloned())
+            .unwrap_or_default();
+        for a in annots {
+            if let Ok(id) = a.as_reference() {
+                on_page.entry(id).or_insert(number);
+            }
+        }
+    }
+    let pages: std::collections::BTreeMap<_, _> =
+        doc.get_pages().into_iter().map(|(n, id)| (id, n)).collect();
+    let fields = doc
+        .catalog()
+        .ok()
+        .and_then(|c| c.get(b"AcroForm").ok())
+        .and_then(deref)
+        .and_then(|a| a.as_dict().ok()?.get(b"Fields").ok().and_then(deref))
+        .and_then(|f| f.as_array().ok().cloned())
+        .unwrap_or_default();
+    // (field, its parent's full name, the inherited /FT and /Ff); `seen` stops a field tree that loops.
+    let mut stack: Vec<(lopdf::Object, String, Option<Vec<u8>>, i64)> = fields
+        .into_iter()
+        .map(|f| (f, String::new(), None, 0))
+        .collect();
+    let mut seen = std::collections::BTreeSet::new();
+    while let Some((field, parent, ft, ff)) = stack.pop() {
+        if let Ok(id) = field.as_reference()
+            && !seen.insert(id)
+        {
+            continue;
+        }
+        let Some(dict) = dict_of(&field) else {
+            continue;
+        };
+        let part = dict
+            .get(b"T")
+            .ok()
+            .and_then(|t| lopdf::decode_text_string(t).ok());
+        let full = match (part, parent.is_empty()) {
+            (Some(p), true) => p,
+            (Some(p), false) => format!("{parent}.{p}"),
+            (None, _) => parent,
+        };
+        let ft = dict
+            .get(b"FT")
+            .ok()
+            .and_then(|t| t.as_name().ok())
+            .map(<[u8]>::to_vec)
+            .or(ft);
+        let ff = dict
+            .get(b"Ff")
+            .ok()
+            .and_then(|f| f.as_i64().ok())
+            .unwrap_or(ff);
+        let kids: Vec<lopdf::Object> = dict
+            .get(b"Kids")
+            .ok()
+            .and_then(deref)
+            .and_then(|k| k.as_array().ok().cloned())
+            .unwrap_or_default();
+        // Kids with a name of their own are fields; kids without one are its widgets.
+        let named: Vec<lopdf::Object> = kids
+            .iter()
+            .filter(|k| dict_of(k).is_some_and(|d| d.has(b"T")))
+            .cloned()
+            .collect();
+        if !named.is_empty() {
+            stack.extend(named.into_iter().map(|k| (k, full.clone(), ft.clone(), ff)));
+            continue;
+        }
+        if full.is_empty() {
+            continue;
+        }
+        let widget = |w: &lopdf::Object, d: &lopdf::Dictionary| {
+            let id = w.as_reference().ok();
+            let page = id.and_then(|id| on_page.get(&id).copied()).or_else(|| {
+                d.get(b"P")
+                    .ok()
+                    .and_then(|p| p.as_reference().ok())
+                    .and_then(|p| pages.get(&p).copied())
+            });
+            let on_states = d
+                .get(b"AP")
+                .ok()
+                .and_then(deref)
+                .and_then(|ap| ap.as_dict().ok()?.get(b"N").ok().and_then(deref))
+                .and_then(|n| n.as_dict().ok().cloned())
+                .map(|n| {
+                    n.iter()
+                        .map(|(k, _)| String::from_utf8_lossy(k).into_owned())
+                        .filter(|k| k != "Off")
+                        .collect()
+                })
+                .unwrap_or_default();
+            FormWidget {
+                id,
+                page,
+                on_states,
+            }
+        };
+        let widgets: Vec<FormWidget> = if kids.is_empty() {
+            let own = dict.get(b"Subtype").ok().and_then(|s| s.as_name().ok()) == Some(b"Widget");
+            own.then(|| widget(&field, &dict)).into_iter().collect()
+        } else {
+            kids.iter()
+                .filter_map(|k| dict_of(k).map(|d| widget(k, &d)))
+                .collect()
+        };
+        // ISO 32000 table 226: bit 16 radio, bit 17 push button.
+        let kind = match ft.as_deref() {
+            Some(b"Tx") => FieldKind::Text,
+            Some(b"Btn") if ff & (1 << 15 | 1 << 16) == 0 => FieldKind::CheckBox,
+            _ => FieldKind::Other,
+        };
+        out.insert(full, FormField { kind, widgets });
+    }
+    out
+}
+
+/// The full names (`parent.child`) of the sheet form's fields that hold a value: the
+/// names a field map may use, the keys of `form_fields`.
+pub fn form_field_names(form: &[u8]) -> std::collections::BTreeSet<String> {
+    form_fields(form).into_keys().collect()
 }
 
 fn check_sha_list(
@@ -243,7 +659,7 @@ fn check_sha_list(
 /// The member holding the manifest.
 pub const MANIFEST: &str = "MANIFEST.json";
 /// The `major.minor` of the pack rules this checker follows (`docs/packs`, D-5).
-pub const RULES_VERSION: (u64, u64) = (1, 0);
+pub const RULES_VERSION: (u64, u64) = (1, 1);
 
 const MANIFEST_SCHEMA: &str = include_str!("../../../docs/packs/schema/manifest.schema.json");
 
@@ -691,6 +1107,24 @@ pub enum LinkError {
     NoSuchImage { field: String, image: String },
     /// A break of `layout.schema.json` (a piece the rules do not have, among others).
     Layout { field: String, message: String },
+    /// A break of `form.schema.json` in the form's field map (a field mapped to two things, among others).
+    FormMap { field: String, message: String },
+    /// A field map entry naming a field the sheet form does not have (or a map with no form).
+    FormNoSuchField { field: String },
+    /// A field map entry naming an engine row, a track or a kind the pack does not have.
+    FormNoSuchTarget { field: String, target: String },
+    /// A `widgets` entry or a group box naming a widget index the form field does not have.
+    FormNoSuchWidget {
+        field: String,
+        name: String,
+        widget: u64,
+        widgets: usize,
+    },
+    /// A `widgets` entry on a field that is not text; a group box that is not a check box, or a
+    /// check box widget with no single on state in its appearance.
+    FormFieldKind { field: String, reason: String },
+    /// One widget filled by two entries of the map; `first` is the entry that fills it first.
+    FormWidgetTwice { field: String, first: String },
     /// A whole string that is a web address: the app would follow it.
     Url {
         member: String,
@@ -796,6 +1230,35 @@ impl std::fmt::Display for LinkError {
             Self::Layout { field, message } => write!(
                 f,
                 "{LAYOUT}::{field}: {message}. Fix: follow docs/packs/schema/{LAYOUT_SCHEMA}."
+            ),
+            Self::FormMap { field, message } => write!(
+                f,
+                "{FORM_MAP}::{field}: {message}. Fix: follow docs/packs/schema/{FORM_SCHEMA}."
+            ),
+            Self::FormNoSuchField { field } => write!(
+                f,
+                "{FORM_MAP}::{field}: the sheet form {FORM} has no field of this name. Fix: name a field of the form by its full name (parent.child), or add the form."
+            ),
+            Self::FormNoSuchTarget { field, target } => write!(
+                f,
+                "{FORM_MAP}::{field}: the pack has no {target}. Fix: name an engine row (an ability, a derived value, <track>.current or .max, <container>.slots or .used), a track or a kind with records."
+            ),
+            Self::FormNoSuchWidget {
+                field,
+                name,
+                widget,
+                widgets,
+            } => write!(
+                f,
+                "{FORM_MAP}::{field}: the form field {name} has {widgets} widget(s), so no widget {widget}. Fix: name a widget by its place in the field's /Kids, from 0 (a field that is its own widget has widget 0 only)."
+            ),
+            Self::FormFieldKind { field, reason } => write!(
+                f,
+                "{FORM_MAP}::{field}: {reason}. Fix: a widgets entry names a text field; a group box names a check box whose widget has one on state in its appearance (/AP /N)."
+            ),
+            Self::FormWidgetTwice { field, first } => write!(
+                f,
+                "{FORM_MAP}::{field}: this widget is already filled by {first}. Fix: fill each widget once: remove one of the two entries."
             ),
             Self::Url {
                 member,
@@ -947,6 +1410,39 @@ impl<'a> Index<'a> {
             .iter()
             .find(|r| str_of(r, "name").is_some_and(|n| under(n) == written))
             .copied()
+    }
+
+    /// The ids of the engine rows the pack gives (formula-sheet `pack_rows`): each ability;
+    /// each derived value that computes a number; `<track>.current` and `<track>.max`;
+    /// `<container>.slots` and `<container>.used`.
+    fn row_ids(&self) -> std::collections::BTreeSet<String> {
+        let names = |kind: &str| {
+            self.kinds
+                .get(kind)
+                .into_iter()
+                .flatten()
+                .filter_map(|r| str_of(r, "name"))
+                .collect::<Vec<_>>()
+        };
+        let numbers = self
+            .kinds
+            .get("derived_value")
+            .into_iter()
+            .flatten()
+            .filter(|r| {
+                r.get("text_only") != Some(&serde_json::Value::Bool(true))
+                    && (r.get("formula").is_some() || r.get("by_choice").is_some())
+            });
+        let mut ids: std::collections::BTreeSet<String> =
+            names("ability").into_iter().map(String::from).collect();
+        ids.extend(numbers.filter_map(|r| str_of(r, "name")).map(String::from));
+        for t in names("track") {
+            ids.extend([format!("{t}.current"), format!("{t}.max")]);
+        }
+        for c in names("slot_container") {
+            ids.extend([format!("{c}.slots"), format!("{c}.used")]);
+        }
+        ids
     }
 
     /// formulas.md "Names": an ability (name or abbreviation), a derived value, a
@@ -1302,8 +1798,9 @@ fn as_kind_set(v: &serde_json::Value) -> Option<&str> {
 
 /// Checks every link of a pack (technical-design §4 step 5), after `check_records`:
 /// pointers, `choices.from`, formula names, effect targets, build-step choices, an
-/// item's slot, the layout (its schema, pointers, image and kinds), and that no
-/// string in a kind file, the layout or the manifest is a web address or a file path.
+/// item's slot, the layout (its schema, pointers, image and kinds), the form's field map
+/// (its schema and pointers), and that no string in a kind file, the layout, the field map
+/// or the manifest is a web address or a file path.
 pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
     let files: Vec<(String, String, Vec<serde_json::Value>)> = pack
         .members
@@ -1567,6 +2064,194 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
         }
     }
 
+    if let Some(bytes) = pack.members.get(FORM_MAP) {
+        match serde_json::from_slice::<serde_json::Value>(bytes) {
+            Err(e) => errors.push(LinkError::FormMap {
+                field: String::new(),
+                message: format!("it is not JSON ({e})"),
+            }),
+            Ok(form_map) => {
+                let schema = compile_schemas(SCHEMAS)
+                    .remove(FORM_SCHEMA)
+                    .expect("the form schema");
+                for e in schema.iter_errors(&form_map) {
+                    errors.push(LinkError::FormMap {
+                        field: e
+                            .instance_path()
+                            .as_str()
+                            .trim_start_matches('/')
+                            .to_string(),
+                        message: e.to_string(),
+                    });
+                }
+                let form = pack
+                    .members
+                    .get(FORM)
+                    .map(|f| form_fields(f))
+                    .unwrap_or_default();
+                let rows = index.row_ids();
+                // Each widget a map entry fills, (field, index), to the first entry that fills it.
+                let mut filled = BTreeMap::new();
+                let entries = form_map.get("fields").and_then(|f| f.as_object());
+                for (name, target) in entries.into_iter().flatten() {
+                    let segs = ["fields", name.as_str()];
+                    match form.get(name) {
+                        None => errors.push(LinkError::FormNoSuchField {
+                            field: pointer_text(&segs.map(String::from)),
+                        }),
+                        Some(field) => {
+                            let all = (0..field.widgets.len()).map(|w| (name.clone(), w));
+                            claim(&mut filled, all, &pointer_text(&segs.map(String::from)));
+                        }
+                    }
+                    form_targets(&index, &rows, target, &segs, &mut errors);
+                }
+                let list = |key: &str| {
+                    form_map
+                        .get(key)
+                        .and_then(|l| l.as_array())
+                        .into_iter()
+                        .flatten()
+                        .enumerate()
+                };
+                for (i, entry) in list("widgets") {
+                    let at = format!("widgets/{i}");
+                    // A shape the schema refuses (no field, no index) is FormMap only.
+                    let (Some(name), Some(w)) = (
+                        entry.get("field").and_then(|f| f.as_str()),
+                        entry.get("widget").and_then(|w| w.as_u64()),
+                    ) else {
+                        continue;
+                    };
+                    match form.get(name) {
+                        None => errors.push(LinkError::FormNoSuchField {
+                            field: format!("{at}/field"),
+                        }),
+                        Some(field) if field.kind != FieldKind::Text => {
+                            errors.push(LinkError::FormFieldKind {
+                                field: at.clone(),
+                                reason: format!(
+                                    "the form field {name} is {}, and a widgets entry fills a text field",
+                                    kind_words(field.kind)
+                                ),
+                            })
+                        }
+                        Some(field) if w >= field.widgets.len() as u64 => {
+                            errors.push(LinkError::FormNoSuchWidget {
+                                field: format!("{at}/widget"),
+                                name: name.to_string(),
+                                widget: w,
+                                widgets: field.widgets.len(),
+                            })
+                        }
+                        Some(_) => {
+                            let one = [(name.to_string(), w as usize)];
+                            if let Some(first) = claim(&mut filled, one, &at) {
+                                errors.push(LinkError::FormWidgetTwice { field: at.clone(), first });
+                            }
+                        }
+                    }
+                    if let Some(fill) = entry.get("fill") {
+                        form_targets(
+                            &index,
+                            &rows,
+                            fill,
+                            &["widgets", &i.to_string(), "fill"],
+                            &mut errors,
+                        );
+                    }
+                }
+                for (g, group) in list("groups") {
+                    let boxes = group.get("boxes").and_then(|b| b.as_array());
+                    for (b, bx) in boxes.into_iter().flatten().enumerate() {
+                        let at = format!("groups/{g}/boxes/{b}");
+                        let Some(name) = bx.get("field").and_then(|f| f.as_str()) else {
+                            continue;
+                        };
+                        let widget = bx.get("widget").and_then(|w| w.as_u64());
+                        let Some(field) = form.get(name) else {
+                            errors.push(LinkError::FormNoSuchField {
+                                field: format!("{at}/field"),
+                            });
+                            continue;
+                        };
+                        let kind = |reason: String| LinkError::FormFieldKind {
+                            field: at.clone(),
+                            reason,
+                        };
+                        if field.kind != FieldKind::CheckBox {
+                            errors.push(kind(format!(
+                                "the form field {name} is {}, and a group box is a check box",
+                                kind_words(field.kind)
+                            )));
+                            continue;
+                        }
+                        let covered: Vec<usize> = match widget {
+                            Some(w) if w >= field.widgets.len() as u64 => {
+                                errors.push(LinkError::FormNoSuchWidget {
+                                    field: format!("{at}/widget"),
+                                    name: name.to_string(),
+                                    widget: w,
+                                    widgets: field.widgets.len(),
+                                });
+                                continue;
+                            }
+                            Some(w) => vec![w as usize],
+                            None => (0..field.widgets.len()).collect(),
+                        };
+                        if covered.is_empty()
+                            || covered
+                                .iter()
+                                .any(|&w| field.widgets[w].on_states.len() != 1)
+                        {
+                            errors.push(kind(format!(
+                                "the check box {name} has a widget with no single on state in its appearance, so it cannot be set on"
+                            )));
+                            continue;
+                        }
+                        let these = covered.into_iter().map(|w| (name.to_string(), w));
+                        if let Some(first) = claim(&mut filled, these, &at) {
+                            errors.push(LinkError::FormWidgetTwice {
+                                field: at.clone(),
+                                first,
+                            });
+                        }
+                    }
+                    if let Some(fill) = group.get("fill") {
+                        form_targets(
+                            &index,
+                            &rows,
+                            fill,
+                            &["groups", &g.to_string(), "fill"],
+                            &mut errors,
+                        );
+                    }
+                }
+                let mut all = Vec::new();
+                nodes(&form_map, &mut Vec::new(), &mut all);
+                for (segs, value) in &all {
+                    // A track target that names nothing is FormNoSuchTarget above, not a second error.
+                    let fill_track = match segs.as_slice() {
+                        [f, _, t] => f == "fields" && t == "track",
+                        [_, _, fill, t] => fill == "fill" && t == "track",
+                        _ => false,
+                    };
+                    if fill_track {
+                        continue;
+                    }
+                    check_node(
+                        &index,
+                        FORM_MAP,
+                        "",
+                        &pointer_text(segs),
+                        value,
+                        &mut errors,
+                    );
+                }
+            }
+        }
+    }
+
     if let Some(manifest) = pack
         .members
         .get(MANIFEST)
@@ -1595,6 +2280,65 @@ pub fn check_links(pack: &Pack) -> Result<(), Vec<LinkError>> {
 
 /// The checks every node gets wherever it stands: a pointer resolves, a `{kind}`
 /// set names a kind with records, a string is neither a web address nor a file path.
+/// Marks each widget of `widgets` filled by the map entry `at`, unless one is filled already:
+/// then nothing is marked and the entry that filled it first is returned.
+fn claim(
+    filled: &mut BTreeMap<(String, usize), String>,
+    widgets: impl IntoIterator<Item = (String, usize)>,
+    at: &str,
+) -> Option<String> {
+    let widgets: Vec<_> = widgets.into_iter().collect();
+    if let Some(first) = widgets.iter().find_map(|w| filled.get(w)) {
+        return Some(first.clone());
+    }
+    filled.extend(widgets.into_iter().map(|w| (w, at.to_string())));
+    None
+}
+
+fn kind_words(kind: FieldKind) -> &'static str {
+    match kind {
+        FieldKind::Text => "a text field",
+        FieldKind::CheckBox => "a check box",
+        FieldKind::Other => "neither a text field nor a check box",
+    }
+}
+
+/// The targets of one field map fill (`row`, `track`, `kinds`, at `segs`) are in the pack.
+fn form_targets(
+    index: &Index,
+    rows: &std::collections::BTreeSet<String>,
+    target: &serde_json::Value,
+    segs: &[&str],
+    errors: &mut Vec<LinkError>,
+) {
+    let at = |rest: &[&str]| {
+        let all: Vec<String> = segs.iter().chain(rest).map(|s| s.to_string()).collect();
+        pointer_text(&all)
+    };
+    let mut missing =
+        |field: String, target: String| errors.push(LinkError::FormNoSuchTarget { field, target });
+    if let Some(row) = target.get("row").and_then(|r| r.as_str())
+        && !rows.contains(row)
+        && !is_url(row)
+        && !is_file_path(row)
+    {
+        missing(at(&["row"]), format!("row {row}"));
+    }
+    if let Some(track) = target.get("track").and_then(|t| str_of(t, "name"))
+        && !index.records.contains_key(&("track", track))
+    {
+        missing(at(&["track"]), format!("track {track}"));
+    }
+    let kinds = target.get("kinds").and_then(|k| k.as_array());
+    for (i, kind) in kinds.into_iter().flatten().enumerate() {
+        if let Some(kind) = kind.as_str()
+            && !index.kinds.contains_key(kind)
+        {
+            missing(at(&["kinds", &i.to_string()]), format!("kind {kind}"));
+        }
+    }
+}
+
 fn check_node(
     index: &Index,
     member: &str,
@@ -1650,7 +2394,9 @@ fn is_safe_path(path: &str) -> bool {
 }
 
 fn is_data_name(path: &str) -> bool {
-    path == SHA_LIST || matches!(extension(path).as_str(), "json" | "png" | "jpg" | "jpeg")
+    path == SHA_LIST
+        || path == FORM
+        || matches!(extension(path).as_str(), "json" | "png" | "jpg" | "jpeg")
 }
 
 fn extension(path: &str) -> String {

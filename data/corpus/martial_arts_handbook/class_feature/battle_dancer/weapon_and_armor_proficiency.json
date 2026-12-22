@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Battle Dancer ~ Armor Proficiency",
+    "name": "Weapon and Armor Proficiency",
+    "class": "Brawler",
+    "description": "A battle dancer is proficient with all simple weapons plus the handaxe, the short sword, and weapons from the close weapon group. She is proficient with light armor.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Battle Dancer ~ Armor Proficiency"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brawler Class Features.BattleDancerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A battle dancer is proficient with all simple weapons plus the handaxe, the short sword, and weapons from the close weapon group. She is proficient with light armor."
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Handaxe|Sword (Short)|TYPE=Weapon Group Close"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Weapon Prof ~ Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|TYPE=ArmorProfLight"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 13,
+    "record_key": "Battle Dancer ~ Armor Proficiency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shaman Wandering Spirit ~ Frost",
+    "name": "Frost (Wandering Spirit)",
+    "class": "Shaman Wandering Spirit",
+    "description": "Spirit Magic Spells: Frostbite (1st), elemental touch (cold only, 2nd), elemental aura (cold only, 3rd), ice storm (4th), summon monster V (ice elementals only, 5th), freezing sphere(6th), ice body (7th), polar ray (8th), mass icy prison (9th)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Wandering Spirit ~ Frost"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanWanderingSpirit.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: Frostbite (1st), elemental touch (cold only, 2nd), elemental aura (cold only, 3rd), ice storm (4th), summon monster V (ice elementals only, 5th), freezing sphere(6th), ice body (7th), polar ray (8th), mass icy prison (9th)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Frost Spirit ~ Ice Splinter|PREVARGTEQ:ShamanWanderingSpiritBase,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Frost Spirit ~ Frigid Blast|PREVARGTEQ:ShamanWanderingSpiritGreater,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Frost Spirit ~ Guardian of the North|PREVARGTEQ:ShamanWanderingSpiritTrue,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Shaman Frost Wandering Hex|ShamanWanderingHexUses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 272,
+    "record_key": "Shaman Wandering Spirit ~ Frost"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

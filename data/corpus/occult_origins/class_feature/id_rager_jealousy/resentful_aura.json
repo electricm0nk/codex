@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Jealousy ~ Resentful Aura",
+    "name": "Resentful Aura",
+    "class": "Id Rager / Jealousy",
+    "description": "While the id rager is raging, as a swift action, she can emit a 20-foot-radius aura that forces enemies within the aura who make an attack or cast a spell that does not include the id rager in its effect to succeed at a Will saving throw (DC %1) or become staggered until the end of the enemy's next turn. Ending the aura is a free action.|10+BloodragerLVL/2+CHA|BloodragerLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Jealousy ~ Resentful Aura"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2e"
+      },
+      {
+        "key": "DESC",
+        "value": "While the id rager is raging, as a swift action, she can emit a 20-foot-radius aura that forces enemies within the aura who make an attack or cast a spell that does not include the id rager in its effect to succeed at a Will saving throw (DC %1) or become staggered until the end of the enemy's next turn. Ending the aura is a free action.|10+BloodragerLVL/2+CHA|BloodragerLVL/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 321,
+    "record_key": "Id Rager / Jealousy ~ Resentful Aura"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

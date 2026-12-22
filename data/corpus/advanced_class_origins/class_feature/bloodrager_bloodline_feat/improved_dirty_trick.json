@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Bloodrager Bloodline Feat ~ Improved Dirty Trick",
+    "name": "Improved Dirty Trick",
+    "class": "Bloodrager Bloodline Feat",
+    "description": "x",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodrager Bloodline Feat ~ Improved Dirty Trick"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Bloodline Feat"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_BloodlineFeat_ImprovedDirtyTrick,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Dirty Trick"
+      },
+      {
+        "key": "DESC",
+        "value": "x"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.x"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "x"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 68,
+    "record_key": "Bloodrager Bloodline Feat ~ Improved Dirty Trick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

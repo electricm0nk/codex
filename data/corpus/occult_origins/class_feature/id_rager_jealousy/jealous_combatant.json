@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Jealousy ~ Jealous Combatant",
+    "name": "Jealous Combatant",
+    "class": "Id Rager / Jealousy",
+    "description": "Each time the id rager hits a creature with a melee attack, for 1 round that creature takes a -2 penalty on all attack rolls made against anyone other than the id rager. This effect does not stack with itself.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Jealousy ~ Jealous Combatant"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2d"
+      },
+      {
+        "key": "DESC",
+        "value": "Each time the id rager hits a creature with a melee attack, for 1 round that creature takes a -2 penalty on all attack rolls made against anyone other than the id rager. This effect does not stack with itself."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 320,
+    "record_key": "Id Rager / Jealousy ~ Jealous Combatant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

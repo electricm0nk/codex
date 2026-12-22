@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Wild Talent ~ Unblinking Flame Infusion",
+    "name": "Unblinking Flame Infusion",
+    "class": "Wild Talent",
+    "description": "Element fire; Type substance infusion; Level 5; Burn 3 Associated Blasts blue flame, fire Saving Throw none The flame of your infused blast illuminates and reveals the target as it really is. If you hit the target with an unarmed strike with the infused blast, creatures can see the target as if using True Seeing for 1 round, although only the target is revealed in this way. You can use this infusion only while also using the kinetic fist form infusion.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Unblinking Flame Infusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Infusion Wild Talent.Infusion Wild Talent Fire"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Fire,5"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wild Talent ~ Kinetic Fist"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Member of the Monastery of Unblinking Flame"
+      },
+      {
+        "key": "DESC",
+        "value": "Element fire; Type substance infusion; Level 5; Burn 3 Associated Blasts blue flame, fire Saving Throw none The flame of your infused blast illuminates and reveals the target as it really is. If you hit the target with an unarmed strike with the infused blast, creatures can see the target as if using True Seeing for 1 round, although only the target is revealed in this way. You can use this infusion only while also using the kinetic fist form infusion."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 134,
+    "record_key": "Wild Talent ~ Unblinking Flame Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

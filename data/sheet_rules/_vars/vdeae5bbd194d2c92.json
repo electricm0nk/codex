@@ -1,1 +1,1 @@
-{"var":"vdeae5bbd194d2c92","label":"Elf Bloodrager Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:55"]}}
+{"var":"vdeae5bbd194d2c92","label":"Elf Bloodrager Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:elf_favored_class_bonus_base_speed"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:elf_favored_class_bonus_base_speed","expr":{"Const":1},"when":"Always"}],"provenance":{}}

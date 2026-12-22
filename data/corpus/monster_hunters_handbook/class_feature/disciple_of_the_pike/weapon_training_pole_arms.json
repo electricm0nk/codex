@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Disciple of the Pike ~ Pole Arms Training",
+    "name": "Weapon Training (Pole Arms)",
+    "class": "Disciple of the Pike",
+    "description": "Attacks with pole arms gain a +%1 bonus on attack and damage rolls.|DiscipleOfThePikeTrainingBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Disciple of the Pike ~ Pole Arms Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DiscipleOfThePikeTraining.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Attacks with pole arms gain a +%1 bonus on attack and damage rolls.|DiscipleOfThePikeTrainingBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Weapon Group Pole Arms|TOHIT,DAMAGE|DiscipleOfThePikeTrainingBonus|TYPE=WeaponTraining"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 49,
+    "record_key": "Disciple of the Pike ~ Pole Arms Training"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

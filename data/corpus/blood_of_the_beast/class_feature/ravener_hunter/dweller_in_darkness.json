@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Heavens Mystery ~ Dweller in Darkness",
+    "name": "Dweller in Darkness",
+    "class": "Inquisitor",
+    "description": "Once per day, you cast your psyche into the void of space to attract the attention of a terrible otherworldly being. The dweller in darkness behaves in all ways as if you had cast phantasmal killer.|!PRECLASS:1,Inquisitor=17 The dweller in darkness can be perceived by more than one creature, as if you had cast weird.|PRECLASS:1,Inquisitor=17",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Heavens Mystery ~ Dweller in Darkness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterHeavensRevelation.SpecialQuality.Spelllike"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=11"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you cast your psyche into the void of space to attract the attention of a terrible otherworldly being."
+      },
+      {
+        "key": "DESC",
+        "value": "The dweller in darkness behaves in all ways as if you had cast phantasmal killer.|!PRECLASS:1,Inquisitor=17"
+      },
+      {
+        "key": "DESC",
+        "value": "The dweller in darkness can be perceived by more than one creature, as if you had cast weird.|PRECLASS:1,Inquisitor=17"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 457,
+    "record_key": "Ravener Hunter ~ Heavens Mystery ~ Dweller in Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

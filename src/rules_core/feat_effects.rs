@@ -950,6 +950,20 @@ const IMPROVED_CRITICAL_TARGET_CHOICE_SET: &str = "choice:improved_critical_targ
 const SLASHING_GRACE_FEAT_KEY: &str = "Slashing Grace";
 const SLASHING_GRACE_TARGET_CHOICE_SET: &str = "choice:slashing_grace_target";
 
+/// Rapid Reload's and Improved Natural Attack's catalog keys and the weapon each chose. The feat line
+/// prints the pick (`Rapid Reload (Pistol)`, `Improved Natural Attack (Bite)`): the rule is printed,
+/// not simulated, so the sheet's feat line is the reader.
+const RAPID_RELOAD_FEAT_KEY: &str = "Rapid Reload";
+const RAPID_RELOAD_TARGET_CHOICE_SET: &str = "choice:rapid_reload_target";
+const IMPROVED_NATURAL_ATTACK_FEAT_KEY: &str = "Improved Natural Attack";
+const IMPROVED_NATURAL_ATTACK_TARGET_CHOICE_SET: &str = "choice:improved_natural_attack_target";
+
+/// Expanded Knowledge's catalog key and the power it adds to the powers known. The feat line prints
+/// the pick (`Expanded Knowledge (Adapt Body)`): the sheet's feat line is the reader.
+const EXPANDED_KNOWLEDGE_FEAT_KEY: &str = "Expanded Knowledge";
+const EXPANDED_KNOWLEDGE_TARGET_CHOICE_SET: &str = "choice:expanded_knowledge_target";
+const POWER_SELECTION_PREFIX: &str = "power:";
+
 /// Every weapon explicitly named by an Improved Critical selection, deduplicated
 /// case-insensitively, in first-seen order.
 ///
@@ -1562,6 +1576,8 @@ pub enum ChooserTargetKind {
     Skill,
     /// A school of magic, e.g. `school:Evocation`.
     SpellSchool,
+    /// A psionic power, e.g. `power:Adapt Body`.
+    Power,
 }
 
 /// One chooser feat's complete Mechanism-B contract: how to recognise the
@@ -1592,8 +1608,10 @@ pub struct ChooserFeatContract {
 /// **Deliberately not the corpus-wide set of `CHOOSE:` feats.** Many more
 /// corpus feats carry a `CHOOSE:` token, but a target recorded for a feat no
 /// producer reads would be decorative -- it would render in a UI and change
-/// nothing. This table is exactly the feats with a live producer above, so
-/// anything a caller records against it reaches real arithmetic.
+/// nothing. This table is the feats with a live producer above, plus the
+/// feats whose rule the sheet prints with its pick and computes nothing from
+/// (Rapid Reload, Improved Natural Attack, Expanded Knowledge): there the printed feat line is
+/// the reader.
 ///
 /// Every field references the same private constant its producer uses rather
 /// than repeating the literal, so a contract cannot drift from the code that
@@ -1660,6 +1678,19 @@ pub const CHOOSER_FEAT_CONTRACTS: &[ChooserFeatContract] = &[
         selection_prefix: WEAPON_SELECTION_PREFIX,
         target_kind: ChooserTargetKind::Weapon,
     },
+    ChooserFeatContract {
+        feat_key: RAPID_RELOAD_FEAT_KEY,
+        choice_set_id: RAPID_RELOAD_TARGET_CHOICE_SET,
+        selection_prefix: WEAPON_SELECTION_PREFIX,
+        target_kind: ChooserTargetKind::Weapon,
+    },
+    // A natural attack (Bite, Claw) is a weapon target here, as Weapon Focus (Bite) already is.
+    ChooserFeatContract {
+        feat_key: IMPROVED_NATURAL_ATTACK_FEAT_KEY,
+        choice_set_id: IMPROVED_NATURAL_ATTACK_TARGET_CHOICE_SET,
+        selection_prefix: WEAPON_SELECTION_PREFIX,
+        target_kind: ChooserTargetKind::Weapon,
+    },
     // The two proficiency-granting chooser feats. Simple Weapon
     // Proficiency is deliberately absent: it grants a whole tier and
     // carries no `CHOOSE:` token, so offering a weapon picker for it would
@@ -1675,6 +1706,12 @@ pub const CHOOSER_FEAT_CONTRACTS: &[ChooserFeatContract] = &[
         choice_set_id: EXOTIC_WEAPON_PROFICIENCY_TARGET_CHOICE_SET,
         selection_prefix: WEAPON_SELECTION_PREFIX,
         target_kind: ChooserTargetKind::Weapon,
+    },
+    ChooserFeatContract {
+        feat_key: EXPANDED_KNOWLEDGE_FEAT_KEY,
+        choice_set_id: EXPANDED_KNOWLEDGE_TARGET_CHOICE_SET,
+        selection_prefix: POWER_SELECTION_PREFIX,
+        target_kind: ChooserTargetKind::Power,
     },
 ];
 
@@ -4114,6 +4151,19 @@ mod chooser_feat_contract_tests {
             assert_eq!(resolved[0].target_kind, kind, "{feat} target kind");
             assert_eq!(resolved[0].targets.len(), 1, "{feat} must carry its target");
         }
+    }
+
+    /// Expanded Knowledge's pick is a power (`APPLIEDTO:Adapt Body`): its own choice set holds it, and
+    /// the engine resolves it as a power target, so the feat line can print it.
+    #[test]
+    fn expanded_knowledge_holds_its_chosen_power() {
+        let resolved = chosen_feat_targets(
+            &feats(&["Expanded Knowledge"]),
+            &[choice("choice:expanded_knowledge_target", "power:Adapt Body")],
+        );
+        assert_eq!(resolved.len(), 1);
+        assert_eq!(format!("{:?}", resolved[0].target_kind), "Power");
+        assert_eq!(resolved[0].targets, vec!["Adapt Body".to_owned()]);
     }
 
     /// A target recorded against the wrong choice set must not be picked up

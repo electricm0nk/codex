@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:49:20Z",
+  "data": {
+    "key": "Recall Ammunition",
+    "category": "Combat",
+    "name": "Recall Ammunition",
+    "description": "You use your innate magical abilities to instantly recall a missed shot. After missing with a ranged weapon attack using a firearm, you can spend 2 grit points as an immediate action to recall the shot. If you do so, the ammunition from the missed shot is magically loaded back into the firearm and is ready to fire again immediately.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst",
+    "sha256": "e23b8b72adcd5d172912c6cfe6bb79f071b2fefa4f2b1bb59fcc8640b8ee5ca1",
+    "line": 13,
+    "record_key": "Recall Ammunition"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

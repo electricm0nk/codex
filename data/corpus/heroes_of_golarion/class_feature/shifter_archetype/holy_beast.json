@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Archetype ~ Holy Beast",
+    "name": "Holy Beast",
+    "class": "Shifter Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shifter Archetype ~ Holy Beast"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.ShifterArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Shifter=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Shifter Archetype ~ Holy Beast],[!PREFACT:1,ABILITIES,Shifter_Archetype_WildEmpathy=True,Shifter_Archetype_Track=True,Shifter_Archetype_WoodlandStride=True,Shifter_Archetype_TracklessStep=True]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "A holy beast must worship a deity."
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Shifter Class Feature|AUTOMATIC|Holy Beast ~ Beast's Blessing"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Shifter Class Feature|AUTOMATIC|Holy Beast ~ Blessed Claws"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Shifter Class Feature|AUTOMATIC|Holy Beast ~ Divine Fury"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "FACT",
+        "value": "Shifter_Archetype_WildEmpathy|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Shifter_Archetype_Track|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Shifter_Archetype_WoodlandStride|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Shifter_Archetype_TracklessStep|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Shifter_CF_WildEmpathy|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Shifter_CF_Track|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Shifter_CF_WoodlandStride|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Shifter_CF_TracklessStep|True"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Shifter"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_uw.lst",
+    "sha256": "9fc84de24529c8d1328b77c912238e97a3462c0a7d817b2e4934ae8f846bef6d",
+    "line": 7,
+    "record_key": "Shifter Archetype ~ Holy Beast"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

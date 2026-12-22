@@ -5,6 +5,7 @@
     "cost_gp": 8000.0,
     "description": "A ring that negates force spells targeted at its wearer and stores their energy as charges the wearer can later expend to cast magic missile offensively.",
     "key": "Ring of Forcefangs",
+    "weight_lbs": 0.0,
     "name": "Ring of Forcefangs",
     "raw_bonus_chains": [],
     "raw_tokens": [

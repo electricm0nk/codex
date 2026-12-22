@@ -1,0 +1,83 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 58835.0,
+    "description": "+1 construct-bane bastard sword; using it in this capacity does not consume any charges. The blade's strange alloy penetrates hardness as if it were made of adamantine. The blade can be activated as a swift action. While it's active, a shimmering field of green energy wraps around the blade, disrupting magic and technology a like, and the weapon's enhancement bonus increases to +2.",
+    "key": "Null Blade",
+    "name": "Null Blade",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sword (Bastard)"
+      },
+      {
+        "key": "TYPE",
+        "value": "One-Handed Melee.Melee.Weapon.Technological.OneHanded.Slashing"
+      },
+      {
+        "key": "COST",
+        "value": "58835"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Capacity|10"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Usage|1 charge/round"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Special|moderate abjuration 11th"
+      },
+      {
+        "key": "SPROP",
+        "value": "+1 construct-bane bastard sword; using it in this capacity does not consume any charges. The blade's strange alloy penetrates hardness as if it were made of adamantine. The blade can be activated as a swift action. While it's active, a shimmering field of green energy wraps around the blade, disrupting magic and technology a like, and the weapon's enhancement bonus increases to +2."
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 24,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equip.lst",
+    "record_key": "Null Blade",
+    "sha256": "35116313758e99884225a61c845e333d10e82abe2a902ee2d43acdd8ccaabc26"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

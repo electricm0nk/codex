@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Rogue Talent ~ Sneaky Maneuver",
+    "name": "Rogue Talent ~ Sneaky Maneuver",
+    "class": "Rogue",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "PoisonDarterTalentChoice"
+      },
+      {
+        "key": "TYPE",
+        "value": "PoisonDarterTalentChoice"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/support/botb_abilities_class_mm.lst",
+    "sha256": "8149962236f7477a8bc261edca4042fa831d0f423e5cb5d9f541be27bae09172",
+    "line": 9,
+    "record_key": "Rogue Talent ~ Sneaky Maneuver"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

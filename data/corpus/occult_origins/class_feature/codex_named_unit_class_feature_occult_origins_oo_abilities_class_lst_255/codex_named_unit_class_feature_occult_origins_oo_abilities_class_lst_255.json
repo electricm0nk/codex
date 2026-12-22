@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255)",
+    "name": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.ArcanistArchetype"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Arcanist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255)_ArcanistExploit1=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255)_ConsumeSpells=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255)_ArcanistExploit9=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255) ~ Psychic Reader|PRECLASS:1,Arcanist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255) ~ Harrow Reservoir|PRECLASS:1,Arcanist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255) ~ Divine the Mysteries|PRECLASS:1,Arcanist=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255) ~ Trump Card|PRECLASS:1,Arcanist=9"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_Archetype_ArcanistExploit1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_Archetype_ConsumeSpells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_Archetype_ArcanistExploit9|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_CF_ArcanistExploit1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_CF_ConsumeSpells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_CF_ArcanistExploit9|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 255,
+    "record_key": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_255)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "occult_origins:oo_abilities_class.lst:255"
+  }
+}

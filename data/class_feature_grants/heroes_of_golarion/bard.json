@@ -1,0 +1,17 @@
+[
+  {
+    "key": "Speaker of the Palatine Eye ~ Keen Ritualist",
+    "class": "Bard",
+    "level": 10,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+      "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+      "line": 12
+    }
+  }
+]

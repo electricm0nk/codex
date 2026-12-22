@@ -57,6 +57,24 @@ pub struct ChosenWire {
     pub selected_choices: Vec<ChoiceWire>,
     pub selected_traits: Vec<String>,
     pub spells_selected: Vec<SpellWire>,
+    /// The picks of the Abilities tab (a rogue talent, a mercy), as the app saves them
+    /// (`character_hub.rs` `AbilitySelectionDto`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub ability_selections: Vec<AbilitySelectionWire>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AbilitySelectionWire {
+    /// The sub-tab id (`class_features`).
+    pub subtab: String,
+    pub pool: String,
+    /// The converted record's id (`book:kind:slug`).
+    pub record_key: String,
+    /// The character level the pick is taken at.
+    pub level: u8,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub target: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

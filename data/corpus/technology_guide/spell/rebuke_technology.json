@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:43:37Z",
+  "data": {
+    "key": "Rebuke Technology",
+    "school": "Abjuration",
+    "level": 4,
+    "description": "You shroud the targeted technolog ical object or creature (such as a robot or a na notech swarm) with magical energy. If the targeted creature fails to resist the spell, it is rendered inert and unusable (or unconscious in the case of creatures) for the spell's duration. A creature can attempt a new Fortitude saving throw to end the effect early at the end of its turn after the first full round it is affected by this spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_spells.lst",
+    "sha256": "ed2d09c42bd86f34faf74c249581c798defd60de966be824f648d3aea3817dda",
+    "line": 14,
+    "record_key": "Rebuke Technology"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

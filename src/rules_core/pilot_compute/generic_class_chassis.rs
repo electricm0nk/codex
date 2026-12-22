@@ -65,7 +65,7 @@ use crate::rules_core::game_system::{BookRegistry, GameSystem};
 /// Their base classes also have their own, earlier dispatch arms in
 /// `compute_class_chassis`, so what the append newly reaches is their 18
 /// prestige classes' converted chassis rows.
-const CLASS_FAMILY_BOOKS: [&str; 17] = [
+const CLASS_FAMILY_BOOKS: [&str; 18] = [
     "adventurers_guide",
     "book_of_the_damned_volume_1",
     "book_of_the_damned_volume_2",
@@ -80,6 +80,8 @@ const CLASS_FAMILY_BOOKS: [&str; 17] = [
     "ultimate_magic",
     "ultimate_wilderness",
     "ultimate_psionics",
+    // A Campaign Setting book added through the one book table: one prestige class (Technomancer).
+    "technology_guide",
     // Its class lines only modify other books' classes (no class record of its own today).
     "melee_tactics_toolbox",
     "core_rulebook",
@@ -167,11 +169,11 @@ fn generic_class_records() -> &'static BTreeMap<String, ClassChassis> {
 /// excludes exactly these, since a prestige class cannot be a character's
 /// only class.
 pub(crate) fn is_prestige(class_id_str: &str) -> bool {
-    let Some(bare) = class_id_str.strip_prefix("class:") else {
+    let Some(bare) = bare_class_slug(class_id_str) else {
         return false;
     };
     generic_class_records()
-        .get(bare)
+        .get(&bare)
         .is_some_and(|record| record.tags.iter().any(|t| t == "Prestige"))
 }
 
@@ -180,7 +182,13 @@ pub(crate) fn is_prestige(class_id_str: &str) -> bool {
 /// population does not carry. SD-36 F3b: the multiclass fold reads a class's
 /// save shapes, exact save values and hit die off this record.
 pub(crate) fn record(class_id_str: &str) -> Option<&'static ClassChassis> {
-    generic_class_records().get(class_id_str.strip_prefix("class:")?)
+    generic_class_records().get(&bare_class_slug(class_id_str)?)
+}
+
+/// The slug of a `"class:<slug>"` id; an old slug of a class renamed since (its name is product
+/// identity) as its new slug.
+fn bare_class_slug(class_id_str: &str) -> Option<String> {
+    class_id_str.strip_prefix("class:").map(|slug| crate::rules_core::sheet_rule_package::current_slug(crate::rules_core::game_system::GameSystem::Pathfinder1e, "class", slug))
 }
 
 /// Every Monster-typed class record in every book with a `class/` folder, keyed by slug
@@ -206,7 +214,7 @@ fn monster_class_records() -> &'static BTreeMap<String, ClassChassis> {
 
 /// The Monster-typed class record behind `class_id_str` (`"class:<slug>"`), or `None`.
 pub(crate) fn monster_record(class_id_str: &str) -> Option<&'static ClassChassis> {
-    monster_class_records().get(class_id_str.strip_prefix("class:")?)
+    monster_class_records().get(&bare_class_slug(class_id_str)?)
 }
 
 /// The rule id of the one race a Monster-typed class's record admits (its `applies` holds that
@@ -361,11 +369,11 @@ mod tests {
         // class_chassis` 5 NPC + Ex-Barbarian + Ex-Paladin), so this module's
         // `resolve` -- the LAST arm of `compute_class_chassis` -- never answers
         // for them; the remaining 2 (Ex-Antipaladin, Ex-Inquisitor) no other
-        // registry claims. 78 + 18 + 24 + 2 = 122. Re-derive:
-        // `generic_class_records().len()`.
+        // registry claims. 78 + 18 + 24 + 2 = 122; + 1, technology_guide's Technomancer: 123.
+        // Re-derive: `generic_class_records().len()`.
         assert_eq!(
             generic_class_records().len(),
-            122,
+            123,
             "the converted chassis population over CLASS_FAMILY_BOOKS"
         );
         let mut resolved = 0usize;
@@ -374,7 +382,7 @@ mod tests {
             assert!(resolve(&class_id, 1).is_some(), "{bare} must resolve a real chassis at level 1");
             resolved += 1;
         }
-        assert_eq!(resolved, 122, "every conventional class must resolve a real chassis");
+        assert_eq!(resolved, 123, "every conventional class must resolve a real chassis");
     }
 
     #[test]
@@ -478,9 +486,9 @@ mod tests {
             }
         }
         let expected: Vec<(String, String, String)> = [
-            ("cyphermage", "adventurers_guide", "inner_sea_magic"),
-            ("hellknight", "adventurers_guide", "inner_sea_world_guide"),
-            ("red_mantis_assassin", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", "adventurers_guide", "inner_sea_magic"),
         ]
         .iter()
         .map(|(s, a, b)| (s.to_string(), a.to_string(), b.to_string()))
@@ -507,7 +515,7 @@ mod tests {
         assert!(!is_prestige("loremaster"));
         assert!(is_prestige("class:battle_herald"));
         // A prestige class from the original 14 books.
-        assert!(is_prestige("class:hellknight"));
+        assert!(is_prestige("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_170"));
         // Base classes -- the tag is `Base`, never `Prestige`.
         assert!(!is_prestige("class:ninja"));
         assert!(!is_prestige("class:kineticist"));

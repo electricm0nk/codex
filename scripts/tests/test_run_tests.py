@@ -34,6 +34,8 @@ FAKE_SSH = textwrap.dedent(
     done
     shift  # the host
     case " $FAKE_DOWN " in *" $port "*) echo "ssh: connect to host port $port: No route to host" >&2; exit 255 ;; esac
+    # A guest has a virtual display only when $FAKE_GUESTS/<port>.xvfb exists.
+    case "$*" in *"command -v Xvfb"*) [ -e "$FAKE_GUESTS/$port.xvfb" ]; exit $? ;; esac
     mkdir -p "$FAKE_GUESTS/$port"
     # A guest marked full refuses the sync (its git store cannot take the bundle).
     case "$*" in *codex.git*) [ ! -e "$FAKE_GUESTS/$port.full" ] || { echo "no space left on device" >&2; exit 1; } ;; esac
@@ -257,6 +259,25 @@ class Door(unittest.TestCase):
         [res] = self.results()
         self.assertEqual((res["host"], res["guests"]), ("local", {"g1": "down", "g2": "down"}))
         self.assertFalse((self.state / "locks" / "g1.lock").exists(), "a down guest's lock is released")
+
+    def test_a_ui_smoke_run_skips_a_guest_with_no_display_and_takes_one_with_xvfb(self):
+        smoke = self.tree / "scripts" / "ui-smoke"
+        smoke.mkdir(parents=True)
+        (smoke / "run.sh").write_text('echo "smoke in $PWD"\n')
+        r = self.door("--tree", str(self.tree), "--", "bash", "scripts/ui-smoke/run.sh")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"smoke in {self.tree}", r.stdout)
+        [res] = self.results()
+        self.assertEqual((res["host"], res["guests"]), ("local", {"g1": "no Xvfb", "g2": "no Xvfb"}))
+        self.assertFalse((self.state / "locks" / "g1.lock").exists(), "a guest with no display is released")
+        (self.tmp / "guests").mkdir(exist_ok=True)
+        (self.tmp / "guests" / "2223.xvfb").write_text("")
+        r = self.door("--tree", str(self.tree), "--", "bash", "scripts/ui-smoke/run.sh")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual((self.results()[-1]["host"], self.results()[-1]["guest"]), ("guest", "g2"))
+        # a run that needs no display never asks
+        r = self.door("--tree", str(self.tree), "--", "bash", "probe.sh")
+        self.assertEqual(self.results()[-1]["guest"], "g1")
 
     def test_stale_lock_is_reported_not_stolen(self):
         self.hold("g1")

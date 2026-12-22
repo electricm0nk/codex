@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Prowler at World's End ~ Absorb Blow",
+    "name": "Absorb Blow",
+    "class": "Bloodrager",
+    "description": "(Intermediate) You gain DR/- and resistance to acid, cold, electricity, fire, and sonic equal to 1/2 your bloodrager level. Add paladin's sacrifice to your bloodrager spells known as a 2nd-level spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prowler at World's End ~ Absorb Blow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ProwlerAbsorbBlow|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(Intermediate) You gain DR/- and resistance to acid, cold, electricity, fire, and sonic equal to 1/2 your bloodrager level. Add paladin's sacrifice to your bloodrager spells known as a 2nd-level spell."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Acid|Resistance to Cold|Resistance to Electricity|Resistance to Fire|Resistance to Sonic"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ProwlerAbsorbBlow|BloodragerLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus,ColdResistanceBonus,ElectricityResistanceBonus,FireResistanceBonus,SonicResistanceBonus|AbsorbBlow|TYPE=Resistance"
+      },
+      {
+        "key": "DR",
+        "value": "ProwlerAbsorbBlow/-"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Bloodrager=2|Paladin's Sacrifice"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 212,
+    "record_key": "Prowler at World's End ~ Absorb Blow"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:dr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

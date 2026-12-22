@@ -1,0 +1,1 @@
+{"var":"v5ac2bab8352b6131","label":"Half Elf Cleric FCBCount HA","declared_by":[],"contributions":[{"rule_id":"horror_adventures:race_trait:fcb_half_elf_cleric_ha","expr":{"Const":1},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst:113"]}}

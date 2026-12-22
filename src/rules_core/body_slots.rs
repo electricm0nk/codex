@@ -764,11 +764,36 @@ mod tests {
         println!("WieldMain with no hand tag (handedness unknown from tags): {weapons_no_hand_tag}");
         println!("#bonus rows whose slot_of differs from their principal: {bonus_rows_differ}");
 
-        assert_eq!(rules.len(), 8066);
-        assert_eq!(with_tag, 3299);
+        // + adventurers_armory's 299 equipment rules (293 records and their `#` rows; `data/sheet_rules/adventurers_armory/equipment`):
+        // 8066 -> 8365, tagged 3299 -> 3387, resolved 3216 -> 3290, principals 2231 -> 2300.
+        // + technology_guide's 244 equipment rules (239 records and their `#` rows;
+        // `data/sheet_rules/technology_guide/equipment`): 8365 -> 8609, tagged 3387 -> 3431,
+        // resolved 3290 -> 3350, principals 2300 -> 2357.
+        // + monster_hunters_handbook's 140 equipment rules (140 records, no `#` rows;
+        // `data/sheet_rules/monster_hunters_handbook/equipment`): 8609 -> 8749, tagged 3431 -> 3509,
+        // resolved 3350 -> 3428, principals 2357 -> 2435.
+        // + animal_archive's 133 equipment rules (133 records, no `#` rows;
+        // `data/sheet_rules/animal_archive/equipment`): 8749 -> 8882, tagged 3509 -> 3514,
+        // resolved 3428 -> 3433, principals 2435 -> 2440.
+        // + martial_arts_handbook's 14 equipment rules (13 records and one `#` row, double_spear#alt;
+        // `data/sheet_rules/martial_arts_handbook/equipment`): 8882 -> 8896, tagged 3514 -> 3522,
+        // resolved 3433 -> 3440, principals 2440 -> 2446 (this test's own F-12/F-13 print).
+        // + advanced_class_origins's 37 equipment rules (37 records, no `#` rows;
+        // `data/sheet_rules/advanced_class_origins/equipment`): 8896 -> 8933, tagged 3522 -> 3558,
+        // resolved 3440 -> 3476, principals 2446 -> 2482 (this test's own F-12/F-13 print).
+        // + occult_origins's 1 equipment rule (Scarab of the Second Throne, an amulet;
+        // `data/sheet_rules/occult_origins/equipment`): 8933 -> 8934, tagged 3558 -> 3559,
+        // resolved 3476 -> 3477, principals 2482 -> 2483 (this test's own F-12/F-13 print).
+        // + haunted_heroes_handbook's 13 equipment rules (13 records, no `#` rows;
+        // `data/sheet_rules/haunted_heroes_handbook/equipment`): 8934 -> 8947, tagged 3559 -> 3562,
+        // resolved 3477 -> 3480, principals 2483 -> 2486 (this test's own F-12/F-13 print).
+        // + heroes_of_golarion's 8 equipment rules (8 records, no `#` rows): 8947 -> 8955, tagged 3562 -> 3564,
+        // resolved 3480 -> 3482, principals 2486 -> 2488 (this test's own F-12/F-13 print).
+        assert_eq!(rules.len(), 8955);
+        assert_eq!(with_tag, 3564);
         assert_eq!(with_line, 1617);
-        assert_eq!(resolved(&all), 3216);
-        assert_eq!(resolved(&principals), 2231);
+        assert_eq!(resolved(&all), 3482);
+        assert_eq!(resolved(&principals), 2488);
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");
     }

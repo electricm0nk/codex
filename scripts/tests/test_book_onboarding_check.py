@@ -26,6 +26,9 @@ LINE_TEXT = {
     "equipment_catalog_book": '        "X" => "{book}",',
     "spell_catalog_book": '        "X" => "{book}",',
     "spell_resolver_list": "    {book}::spell_list::SPELL_LIST.iter()",
+    "catalog_replaced_spell_list": '    "{book}/spell_list/SPELL_LIST",',
+    "catalog_replaced_equipment_gap": '    "equipment_gap_tables/{BOOK}_GAP_ROWS",',
+    "catalog_replaced_feat_gap": '    "feat_gap_tables/{BOOK}_FEAT_GAP_ROWS",',
 }
 END_TEXT = {r"^\]\);": "]);", r"^\];": "];", r"^\}": "}", r"^    \];": "    ];"}
 KIND_FILES = {"class": ("nb_classes.lst", "CLASS:Hero\tHD:8\n1\tBONUS:VAR|X|1\n"), "race": ("nb_races.lst", "Elf\tSIZE:M\n"), "feat": ("nb_feats.lst", "Dodge\tTYPE:General\n"),
@@ -47,8 +50,8 @@ def fake_repo(root, book=None):
             _touch(os.path.join(root, p.path), f"// head\n{p.anchor}\n{body}{END_TEXT[p.end]}\n")
         elif p.find == "line":
             text = LINE_TEXT[p.id]
-            if "{book}" in text:
-                text = text.format(book=book or "otherbook")
+            if "{book}" in text or "{BOOK}" in text:
+                text = text.format(book=book or "otherbook", BOOK=(book or "otherbook").upper())
             _touch(os.path.join(root, p.path), text + "\n")
         elif p.find == "path" and book:
             path = os.path.join(root, p.path.format(book=book))
@@ -122,12 +125,28 @@ class CheckerTest(unittest.TestCase):
         faulted = {ln.split("\t")[1] for ln in out.splitlines()}
         self.assertNotIn("race_corpus_books", faulted)
         self.assertEqual(faulted, {p.id for p in C.PLACES if p.applies == "always"})
+        _, _, err = run(self.args("newbook"))
+        self.assertNotIn("note:", err, "no race in the oracle: nothing to say")
         _touch(os.path.join(self.corpus, "pathfinder/pub/newbook/nb_races.lst"), "Elf\tSIZE:M\n")
-        _, out, _ = run(self.args("newbook"))
+        _, out, err = run(self.args("newbook"))
         self.assertNotIn("race_corpus_books", {ln.split("\t")[1] for ln in out.splitlines()})  # data holds no race record
+        self.assertIn("note: newbook: the oracle lists race records and data/corpus/newbook/race holds none", err,
+                      "the dropped race kind is said, never silent")
+        self.assertNotRegex(err, r"\bD-\d+", "the note states the rule in words, not a planning-document id")
         fake_race_record(self.repo, "newbook")
         _, out, _ = run(self.args("newbook"))
         self.assertIn("race_corpus_books", {ln.split("\t")[1] for ln in out.splitlines()})
+
+    def test_the_catalog_module_applies_only_to_a_book_with_spells(self):
+        # Equipment and feats of an added book live in the shared gap tables; only a spell list is a
+        # per-book module.
+        fake_repo(self.repo)
+        fake_oracle(self.corpus, "newbook", ("equipment", "feat"))
+        _, out, _ = run(self.args("newbook"))
+        self.assertNotIn("rules_catalog_module", {ln.split("\t")[1] for ln in out.splitlines()})
+        _touch(os.path.join(self.corpus, "pathfinder/pub/newbook/nb_spells.lst"), "Light\tTYPE:Divine\n")
+        _, out, _ = run(self.args("newbook"))
+        self.assertIn("rules_catalog_module", {ln.split("\t")[1] for ln in out.splitlines()})
 
     def test_a_count_never_makes_a_fault(self):
         fake_repo(self.repo, "newbook")
@@ -153,7 +172,20 @@ class CheckerTest(unittest.TestCase):
         self.assertIn("race_corpus_books", err)
 
 
+class AnchorLengthTest(unittest.TestCase):
+    def test_a_list_whose_length_moved_is_still_read(self):
+        place = next(p for p in C.PLACES if p.id == "class_family_books")
+        text = 'const CLASS_FAMILY_BOOKS: [&str; 18] = [\n    "newbook",\n];\n'
+        self.assertIn('"newbook"', C._block(text, place))
+
+
 class RealTreeTest(unittest.TestCase):
+    def test_the_catalog_replacement_list_is_a_place_per_table_kind(self):
+        ids = {p.id: p.applies for p in C.PLACES}
+        self.assertEqual({k: v for k, v in ids.items() if k.startswith("catalog_replaced_")},
+                         {"catalog_replaced_spell_list": "spell", "catalog_replaced_equipment_gap": "equipment",
+                          "catalog_replaced_feat_gap": "feat"})
+
     def test_every_place_file_and_anchor_resolves_in_the_tree(self):
         for p in C.PLACES:
             with self.subTest(place=p.id):

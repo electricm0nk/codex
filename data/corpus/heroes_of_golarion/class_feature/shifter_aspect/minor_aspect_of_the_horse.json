@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Aspect ~ Horse ~ Minor",
+    "name": "Minor Aspect of the Horse",
+    "class": "Shifter Aspect",
+    "description": "You gain the Endurance feat as well as an enhancement bonus of +%1 feet to your base speed.|if(ShifterHorseAspectLVL<15,5,15)",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Aspect_of_the_Horse_2"
+      },
+      {
+        "key": "KEY",
+        "value": "Shifter Aspect ~ Horse ~ Minor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShifterHorseMinor|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the Endurance feat as well as an enhancement bonus of +%1 feet to your base speed.|if(ShifterHorseAspectLVL<15,5,15)"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, you gain the Run feat. If you already have the Run feat, you instead can run at 6 times your base speed when using the Run feat.|PREVARGTEQ:ShifterHorseAspectLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "At 15th level, your enhancement bonus to your base speed increases to +15.|PREVARGTEQ:ShifterHorseAspectLVL,15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Endurance|PREVAREQ:ShifterHorseMinor,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Run|PREMULT:2,[PREVAREQ:ShifterHorseMinor,1],[PREVARGTEQ:ShifterHorseAspectLVL,8]"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|ShifterHorseMinor|1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEADD|TYPE.Walk|if(ShifterHorseAspectLVL<15,5,15)|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 315,
+    "record_key": "Shifter Aspect ~ Horse ~ Minor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -220,49 +220,77 @@ fn the_pre_kind_census_is_the_real_one() {
         // PREALIGN +2, PRECLASS +5, PREDEITY +77, PREMULT +45, PREPCLEVEL
         // +2, PRESKILL +7, PRESPELLTYPE +6, PRESTAT +13, PRETEXT +108,
         // PRETOTALAB +22, PREVARGTEQ +103, PREWEAPONPROF +2.
-        ("!PREABILITY", 35),
+        // adventurers_armory's 4 feats add PREABILITY +1, PRETEXT +1 and
+        // PRETOTALAB +1 (`grep -o 'PRE[A-Z]*:' aa_feats.lst`).
+        // technology_guide's 10 feats add PREABILITY +6, PREMULT +1, PRESKILL +7, PRETEXT +9 and
+        // PREVARGTEQ +2 (`grep -o 'PRE[A-Z]*:' tg_abilities_feat.lst` gives PREABILITY 8: the other 2
+        // are the two `CATEGORY:Internal` Exotic Weapon Proficiency rows, which are not feats).
+        // monster_hunters_handbook's 37 feats add !PREABILITY +3, PREABILITY +33, PRECLASS +4,
+        // PREMULT +6, PRESKILL +7, PRESPELL +1, PRETEXT +1, PRETOTALAB +5 and PREVARGTEQ +11
+        // (`grep -o 'PRE[A-Z]*:' mhh_feats.lst | sort | uniq -c`: PREABILITY 36 = 33 + 3 negated).
+        // animal_archive's 13 feats add !PRERACE +2 (new), PREABILITY +4, PRELEGSGTEQ +1 (new, declared
+        // unmodelled in `pre_tokens.rs`), PREMULT +1, PRERACE +9, PRESKILL +3, PRETEXT +12 and PREVARGT +5
+        // (this test's own failing-run output; `grep -o 'PRE[A-Z]*:' anar_feats.lst | sort | uniq -c`
+        // gives PRERACE 11 = 9 + 2 negated).
+        ("!PREABILITY", 39),
         ("!PREALIGN", 6),
-        ("PREABILITY", 1690),
-        ("PREALIGN", 28),
-        ("PRECHECKBASE", 2),
-        ("PRECLASS", 140),
-        ("PREDEITY", 81),
+        // martial_arts_handbook's 67 feats add PREABILITY +77, PRECLASS +6, PREMULT +22, PREPCLEVEL +1,
+        // PREPROFWITHSHIELD +1, PRERACE +3, PRESKILL +8, PRETEXT +35, PRETOTALAB +34 and PREVARGTEQ +49
+        // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT and
+        // PREPROFWITHSHIELD, declared unmodelled in `pre_tokens.rs`).
+        ("!PRERACE", 2),
+        ("PREABILITY", 1883),
+        ("PREALIGN", 29),
+        // heroes_of_golarion's 21 feats add PREATT +2 (new, modelled as a base-attack floor in `pre_tokens.rs`),
+        // PREVARNEQ +1 (new, declared unmodelled), PREABILITY +15, PRECLASS +1, PREDEITY +2, PREFACT +13,
+        // PREMULT +6, PRESKILL +5, PRESTAT +1, PRETEXT +3, PREVARGTEQ +2, PREWEAPONPROF +2 (this test's own
+        // failing-run output, diffed per kind).
+        ("PREATT", 2),
+        ("PRECHECKBASE", 3),
+        ("PRECLASS", 157),
+        ("PREDEITY", 84),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
         ("PREDR", 1),
-        ("PREFACT", 243),
+        ("PREFACT", 257),
         ("PREHANDSGTEQ", 1),
         ("PREHD", 9),
-        ("PRELEVEL", 40),
+        ("PRELEGSGTEQ", 1),
+        ("PRELEVEL", 43),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 454),
-        ("PREPCLEVEL", 14),
+        ("PREMULT", 499),
+        ("PREPCLEVEL", 15),
         ("PREPROFWITHARMOR", 7),
-        ("PREPROFWITHSHIELD", 9),
-        ("PRERACE", 41),
+        ("PREPROFWITHSHIELD", 10),
+        ("PRERACE", 57),
         ("PRERULE", 4),
         ("PRESIZEEQ", 2),
+        // blood_of_the_beast's 26 feats add PRESIZEGT +1 (new, declared unmodelled), !PREABILITY +1, PREABILITY +27,
+        // PRECLASS +2, PREFACT +1, PRELEVEL +3, PREMULT +6, PRERACE +4, PRESKILL +6, PRETEXT +24, PRETOTALAB +5,
+        // PREVARGTEQ +8, PREWEAPONPROF +1 (this test's own failing-run output, diffed per kind): +89 clauses.
+        ("PRESIZEGT", 1),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 363),
-        ("PRESPELL", 38),
+        ("PRESKILL", 413),
+        ("PRESPELL", 40),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
         ("PRESPELLSCHOOL", 1),
         ("PRESPELLSCHOOLSUB", 2),
         ("PRESPELLTYPE", 18),
-        ("PRESTAT", 268),
+        ("PRESTAT", 277),
         ("PRETEMPLATE", 34),
-        ("PRETEXT", 300),
-        ("PRETOTALAB", 405),
-        ("PREVAREQ", 12),
-        ("PREVARGT", 9),
-        ("PREVARGTEQ", 1092),
+        ("PRETEXT", 399),
+        ("PRETOTALAB", 454),
+        ("PREVAREQ", 14),
+        ("PREVARGT", 14),
+        ("PREVARGTEQ", 1166),
         ("PREVARLT", 4),
         ("PREVARLTEQ", 2),
+        ("PREVARNEQ", 1),
         ("PREVISION", 2),
-        ("PREWEAPONPROF", 23),
+        ("PREWEAPONPROF", 27),
     ]
     .into_iter()
     .map(|(kind, count)| (kind.to_owned(), count))
@@ -298,13 +326,35 @@ fn the_pre_kind_census_is_the_real_one() {
     // (2a70a072c2) add 160 clauses: PREABILITY +27, PRECLASS +5, PREMULT +22, PREPROFWITHARMOR +2,
     // PRESKILL +10, PRESTAT +11, PRETEXT +40, PRETOTALAB +15, PREVARGTEQ +26, PREWEAPONPROF +2.
     let total: usize = expected.values().sum();
-    assert_eq!(total, 5419);
+    // 5419 -> 5422 (modelled 4813 -> 4815): adventurers_armory's feats add PREABILITY +1, PRETEXT +1, PRETOTALAB +1.
+    // 5422 -> 5447 (modelled 4815 -> 4831): technology_guide's feats, +25 clauses, 16 of them modelled
+    // (all but PRETEXT's +9).
+    // 5447 -> 5518 (modelled 4831 -> 4900): monster_hunters_handbook's feats, +71 clauses, 69 of
+    // them modelled (all but PRESPELL's +1 and PRETEXT's +1).
+    // 5518 -> 5555 (modelled 4900 -> 4924): animal_archive's feats, +37 clauses, 24 of them modelled
+    // (all but PRELEGSGTEQ's +1 and PRETEXT's +12).
+    // 5555 -> 5791 (modelled 4924 -> 5124): martial_arts_handbook's feats, +236 clauses, 200 of them
+    // modelled (all but PRETEXT's +35 and PREPROFWITHSHIELD's +1).
+    // 5791 -> 5835 (modelled 5124 -> 5152): advanced_class_origins's feats, +44 clauses, 28 of them modelled
+    // (all but PRETEXT's +13, PREVAREQ's +2 and PREWEAPONPROF's +1): PREABILITY +12, PRECLASS +2, PREMULT +1, PRESKILL +1, PRESTAT +8, PRETEXT +13,
+    // PRETOTALAB +2, PREVAREQ +2, PREVARGTEQ +2, PREWEAPONPROF +1.
+    // 5835 -> 5855 (modelled 5152 -> 5169): occult_origins's feats, +20 clauses, 17 of them modelled
+    // (all but PREDEITY's +1, PRESPELL's +1 and PRETEXT's +1): PREABILITY +7, PRECLASS +1, PREDEITY +1,
+    // PRESKILL +9, PRESPELL +1, PRETEXT +1.
+    // 5855 -> 5877 (modelled 5169 -> 5189): haunted_heroes_handbook's feats, +22 clauses, 20 of them modelled
+    // (all but PREALIGN's +1 and PRECHECKBASE's +1): PREABILITY +11, PREALIGN +1, PRECHECKBASE +1, PRECLASS +1,
+    // PREMULT +2, PRESKILL +4, PRETOTALAB +2 (this test's own failing-run output, diffed per kind).
+    // 5877 -> 5930 (modelled 5189 -> 5234): heroes_of_golarion's feats, +53 clauses, 45 of them modelled
+    // (all but PREDEITY's +2, PRETEXT's +3, PREVARNEQ's +1 and PREWEAPONPROF's +2).
+    // 5930 -> 6019 (modelled 5234 -> 5297): blood_of_the_beast's feats, +89 clauses, 63 of them modelled
+    // (all but PRESIZEGT's +1, PRETEXT's +24 and PREWEAPONPROF's +1).
+    assert_eq!(total, 6019);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 4813);
+    assert_eq!(modelled, 5297);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
@@ -343,7 +393,13 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 41 of the two Player Companion books' 46 gap rows (adventurers_armory_2 13 of 15,
     // melee_tactics_toolbox 28 of 31, the per-book lines `gen_feat_gap_tables` writes into
     // `feat_gap_prereq_tokens.rs`) carry a real `PRE`-family token.
-    assert_eq!(with_any, 2071, "of 2273");
+    // + 2 of adventurers_armory's 4 (Equipment Trick, Sly Draw; `feat_gap_prereq_tokens.rs`).
+    // + 9 of technology_guide's 10 (all but Technologist; `feat_gap_prereq_tokens.rs`).
+    // + 37 of monster_hunters_handbook's 37 (`feat_gap_prereq_tokens.rs`: every row carries one).
+    // + 13 of animal_archive's 13 (`feat_gap_prereq_tokens.rs`: every row carries one).
+    // + 66 of martial_arts_handbook's 67 (Merciful Takedown carries none).
+    // + 21 of heroes_of_golarion's 21 (`feat_gap_prereq_tokens.rs`: every row carries one).
+    assert_eq!(with_any, 2287, "of 2498"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
 }
 
 // ---------------------------------------------------------------------------
@@ -552,7 +608,7 @@ fn every_ineligible_feat_states_a_reason_for_every_build() {
         let level = input.chosen.class_levels[0].level;
         let facts = prereq_facts(input);
         let reports = evaluate_every_catalog_feat(&facts);
-        assert_eq!(reports.len(), 2273);
+        assert_eq!(reports.len(), 2498); // + 26 of blood_of_the_beast: 2472 -> 2498; // + 21 of heroes_of_golarion: 2451 -> 2472; // + 20 of haunted_heroes_handbook: 2431 -> 2451; // + 13 of occult_origins: 2418 -> 2431; // + 14 of advanced_class_origins: 2404 -> 2418; // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
         for report in &reports {
             if report.is_eligible {
                 assert_eq!(report.unavailable_reason(), None);

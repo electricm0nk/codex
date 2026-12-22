@@ -2789,9 +2789,8 @@ mod warpriest_dispatch_widening_safety_tests {
     /// non-blocking note (the canonical-narrowing shape Arcanist's own
     /// Metamagic Knowledge established), so the assertion is inverted
     /// rather than dropped -- the diagnostic must still be PRESENT,
-    /// naming the honest remainder, just not claim-blocking. What keeps
-    /// this input `Blocked` is now the empty spellbook, which this test
-    /// pins explicitly so the reason cannot drift silently.
+    /// naming the honest remainder, just not claim-blocking. An empty
+    /// spellbook is blank spell lines, not a refusal, so the input computes.
     #[test]
     fn single_class_warpriest_with_destruction_blessing_not_active_stays_blocked_on_other_features_only()
     {
@@ -2805,8 +2804,8 @@ mod warpriest_dispatch_widening_safety_tests {
 
         assert_eq!(
             receipt.status,
-            HeadlessReceiptStatus::Blocked,
-            "Warpriest must stay Blocked on other-features/spellbook alone: {:?}",
+            HeadlessReceiptStatus::Computed,
+            "a Warpriest with a recognized Blessing and an empty spellbook computes: {:?}",
             receipt.computation.diagnostics
         );
         assert!(
@@ -2830,13 +2829,12 @@ mod warpriest_dispatch_widening_safety_tests {
             receipt.computation.diagnostics
         );
         assert!(
-            receipt
+            !receipt
                 .computation
                 .diagnostics
                 .iter()
-                .any(|d| d.id == "class_spell.acg.warpriest.prepared_spellbook.unsupported"
-                    && d.claim_blocking),
-            "the empty spellbook is what keeps this input Blocked: {:?}",
+                .any(|d| d.id == "class_spell.acg.warpriest.prepared_spellbook.unsupported"),
+            "an empty spellbook is blank spell lines, not a refusal: {:?}",
             receipt.computation.diagnostics
         );
         assert!(

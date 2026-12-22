@@ -1,0 +1,1 @@
+{"var":"v7b1359c9611419d1","label":"Dwarf Spiritualist FCBCount HA","declared_by":[],"contributions":[{"rule_id":"horror_adventures:race_trait:fcb_dwarf_spiritualist_ha","expr":{"Const":1},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst:113"]}}

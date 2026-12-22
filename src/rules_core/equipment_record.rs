@@ -191,6 +191,12 @@ pub struct CorpusEquipmentRecord {
     /// host item's weight -- Darkleaf Cloth's `2`. `None` for an item that
     /// states none.
     pub weight_divisor: Option<f32>,
+    /// Whether the item comes with a worn suit of medium or heavy armour other than a breastplate,
+    /// so it weighs nothing beside one (CRB Gauntlet: "Medium and heavy armors (except breastplate)
+    /// come with a gauntlet"; its weight cancelled under `PREEQUIP:1,TYPE.Medium,TYPE.Heavy`).
+    /// Omitted from the settled bundle when `false`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub comes_with_a_suit: bool,
     /// Whether this item is one of PF1's natural attacks. The scope signal a
     /// `natural_attack_only` weapon enhancement (the Amulet of Mighty Fists
     /// family) is checked against before it may reach an ordinary weapon's
@@ -537,7 +543,10 @@ mod container_tests {
             tagged_rows += container_rows.len();
             weapon_rows += container_rows.iter().filter(|row| has(row, "Weapon")).count();
         }
-        assert_eq!((tagged_files, tagged_rows, weapon_rows), (243, 284, 126), "sheet-rule Container tag population");
+        // + adventurers_armory's equipment rules (15 files, 16 rows, 3 weapons): (243, 284, 126) -> (258, 300, 129).
+        // + technology_guide's equipment rules: (258, 300, 129) -> (260, 302, 130).
+        // + heroes_of_golarion's Air Repeater and Breech-Loader (two Container weapons): (260, 302, 130) -> (262, 304, 132).
+        assert_eq!((tagged_files, tagged_rows, weapon_rows), (262, 304, 132), "sheet-rule Container tag population");
     }
 
     #[test]
@@ -560,7 +569,11 @@ mod container_tests {
         let count = |rows: &[&str], kind: &str| rows.iter().filter(|k| **k == kind).count();
         assert_eq!(
             (contains.len(), count(&contains, "lb"), count(&contains, "unlim"), count(&contains, "unstated"), count(&contains, "other")),
-            (221, 132, 89, 0, 0),
+            // + adventurers_armory's 12 CONTAINS records (3 lb, 9 unlimited): (221, 132, 89) -> (233, 135, 98).
+            // + technology_guide's 1 CONTAINS record (unlimited): (233, 135, 98) -> (234, 135, 99).
+            // + heroes_of_golarion's 2 CONTAINS records (Air Repeater, Breech-Loader; `CONTAINS:1|FirearmCartridge=..`,
+            // a number first): (234, 135, 99) -> (236, 137, 99).
+            (236, 137, 99, 0, 0),
             "CONTAINS records by first field, behind the weight flag (the 49 `*` records were unstated)"
         );
 
@@ -592,7 +605,11 @@ mod container_tests {
         assert_eq!(tally(&a), tally(&b), "settled containers agree with the source predicate");
         // 130 -> 139 unlimited +9: the newest equipment book's sash, three hollow canes, four treasure
         // chests and spring-loaded scroll case (1766d2d0c5).
-        assert_eq!(tally(&a), (139, 76, 63, 0), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
+        // 139 -> 153: adventurers_armory's 14 containers, lb +2, unlimited +8, and 4 whose oracle row
+        // states no CONTAINS (False-Bottomed Chest, False-Bottomed Cup, Poison Pill Ring and its
+        // POISON_RING twin): unstated, as the source says.
+        // 153 -> 154: technology_guide's one container, unlimited +1.
+        assert_eq!(tally(&a), (154, 78, 72, 4), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
         // SD-42 E4.7: the weightless containers, settled (A) and by the source's flag (B).
         let flagged_a = settled.iter().filter(|(_, r)| r.is_container() && r.contents_weight_pct < 100).count();
         let flagged_b = maps
@@ -603,7 +620,8 @@ mod container_tests {
             })
             .filter(|m| m.get("CONTAINS").is_some_and(|v| v.starts_with('*') || v.split('|').next().is_some_and(|f| f.contains('%'))))
             .count();
-        assert_eq!((flagged_a, flagged_b), (48, 48), "weightless containers: settled, source");
+        // + 2 with adventurers_armory's Elephant and Pack Animal, Yak (CONTAINS:*690|Any; 48 before).
+        assert_eq!((flagged_a, flagged_b), (50, 50), "weightless containers: settled, source");
         assert!(
             settled.iter().all(|(_, r)| r.is_container() || r.capacity() == ContainerCapacity::Unstated),
             "capacity is settled only on containers"
@@ -635,7 +653,13 @@ mod container_tests {
             maps.iter().filter(|m| m.get("BASEQTY").and_then(|q| q.parse::<u32>().ok()).is_some_and(|q| q > 0)).count(),
         );
         assert_eq!(a, b, "settled ammunition fields agree with the source tokens");
-        assert_eq!(a, (89, 78, 243, 38), "uses ammunition, names a family, is ammunition, states BASEQTY");
+        // + adventurers_armory's records: (89, 78, 243, 38) -> (91, 80, 245, 41).
+        // + technology_guide's 3 Ammunition records: (91, 80, 245, 41) -> (91, 80, 248, 41).
+        // + heroes_of_golarion's 2 firearms (projectile, each naming its cartridge family) and 6 Ammunition
+        // records: (91, 80, 248, 41) -> (93, 82, 254, 41) (this test's failing-run output).
+        // + the two APG corrosive burst eqmods (`CRRSVE_BRST_M`, `_R`, `TYPE:Weapon.Ammunition`), whose raw tokens the
+        // equipment enricher wrote once (CODEX-105): (93, 82, 254, 41) -> (93, 82, 256, 41).
+        assert_eq!(a, (93, 82, 256, 41), "uses ammunition, names a family, is ammunition, states BASEQTY");
     }
 
     #[test]

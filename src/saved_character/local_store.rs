@@ -48,6 +48,14 @@ fn atomic_write_prepare(path: &Path, contents: &[u8]) -> std::io::Result<std::pa
 
 const PATHFINDER_GAME_SYSTEM: &str = "pf1";
 
+/// The game system a saved envelope's `game_system` names: `pf1` (Pathfinder's saved id) or a wire id.
+fn saved_game_system(game_system: &str) -> Option<crate::rules_core::game_system::GameSystem> {
+    if game_system == PATHFINDER_GAME_SYSTEM {
+        return Some(crate::rules_core::game_system::GameSystem::Pathfinder1e);
+    }
+    crate::rules_core::game_system::GameSystem::from_id(game_system).ok()
+}
+
 /// The deity is the player's words in the `bio.json` sidecar, and the engine reads only the
 /// character input. So every load writes the input's one deity row from the bio, whatever was
 /// saved: a save from before the row existed, a bio edited since, a deity cleared. An unreadable
@@ -64,6 +72,38 @@ fn keep_deity_row_equal_to_the_bio(root: &Path, input: &mut CharacterInput) {
         input.chosen.selected_choices.push(SelectedChoice {
             choice_set_id: CHARACTER_DEITY_CHOICE_ID.to_owned(),
             selection_id: format!("deity:{deity}"),
+        });
+    }
+}
+
+/// The bio's alignment as the rules' gates name it (`Neutral Good` -> `NG`), written as the
+/// input's one alignment row on every load, as the deity row is. Words that name none of the nine
+/// alignments state none.
+fn keep_alignment_row_equal_to_the_bio(root: &Path, input: &mut CharacterInput) {
+    use crate::rules_core::pilot_compute::CHARACTER_ALIGNMENT_CHOICE_ID;
+    input.chosen.selected_choices.retain(|choice| choice.choice_set_id != CHARACTER_ALIGNMENT_CHOICE_ID);
+    let code = fs::read_to_string(root.join("bio.json"))
+        .ok()
+        .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
+        .and_then(|bio| {
+            let words = bio.get("alignment")?.as_str()?.trim().to_ascii_lowercase();
+            Some(match words.as_str() {
+                "lawful good" => "LG",
+                "neutral good" => "NG",
+                "chaotic good" => "CG",
+                "lawful neutral" => "LN",
+                "true neutral" | "neutral" => "TN",
+                "chaotic neutral" => "CN",
+                "lawful evil" => "LE",
+                "neutral evil" => "NE",
+                "chaotic evil" => "CE",
+                _ => return None,
+            })
+        });
+    if let Some(code) = code {
+        input.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: CHARACTER_ALIGNMENT_CHOICE_ID.to_owned(),
+            selection_id: format!("alignment:{code}"),
         });
     }
 }
@@ -171,8 +211,12 @@ impl SavedCharacterStore {
         let mut character_input = parse_character_input(&character_input_text)?;
         if metadata.game_system == PATHFINDER_GAME_SYSTEM {
             keep_deity_row_equal_to_the_bio(root, &mut character_input);
+            keep_alignment_row_equal_to_the_bio(root, &mut character_input);
             // An old save's family ranks (`skill:perform`) read on one specialty, on every load path.
             crate::rules_core::skill_allocation::family_ranks_to_one_specialty(&mut character_input);
+        }
+        if let Some(system) = saved_game_system(&metadata.game_system) {
+            crate::rules_core::sheet_rule_package::renamed_ids_to_current(system, &mut character_input);
         }
 
         Ok(SavedCharacterEnvelope {
@@ -1080,6 +1124,27 @@ mod tests {
     }
 
     #[test]
+    fn the_alignment_row_follows_the_bio_on_every_load() {
+        use crate::rules_core::pilot_compute::CHARACTER_ALIGNMENT_CHOICE_ID;
+        let row = |root: &Path| -> Vec<String> {
+            let input = SavedCharacterStore::load(root).unwrap().character_input;
+            input.chosen.selected_choices.iter().filter(|c| c.choice_set_id == CHARACTER_ALIGNMENT_CHOICE_ID).map(|c| c.selection_id.clone()).collect()
+        };
+        let root = tempdir("alignment-row");
+        SavedCharacterStore::save(&envelope_with(Vec::new()), &root).unwrap();
+        assert!(row(&root).is_empty(), "no bio");
+        for (written, code) in [("Neutral Good", "NG"), ("True Neutral", "TN"), ("Neutral", "TN"), ("chaotic evil", "CE")] {
+            fs::write(root.join("bio.json"), format!("{{\"alignment\":\"{written}\"}}")).unwrap();
+            assert_eq!(row(&root), [format!("alignment:{code}")], "{written}");
+        }
+        SavedCharacterStore::save(&SavedCharacterStore::load(&root).unwrap(), &root).unwrap();
+        assert_eq!(row(&root).len(), 1, "saved with the row and loaded again, there is still one");
+        fs::write(root.join("bio.json"), r#"{"alignment":"Unaligned"}"#).unwrap();
+        assert!(row(&root).is_empty(), "words that name no alignment state none");
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
     fn race_weapon_proficiency_the_deity_row_follows_the_bio_on_every_load() {
         use crate::rules_core::pilot_compute::CHARACTER_DEITY_CHOICE_ID;
         let row = |root: &Path| -> Vec<String> {
@@ -1110,5 +1175,81 @@ mod tests {
         fs::write(root.join("bio.json"), r#"{"deity":"Iomedae"}"#).unwrap();
         assert!(row(&root).is_empty(), "another system's input stays as it was saved");
         fs::remove_dir_all(&root).ok();
+    }
+
+    /// A record whose name is product identity ships under a neutral id. A save made before holds
+    /// its old id: the class `hellknight`, the deity the bio names. Loaded, it holds the same
+    /// records under their new ids: the class is the same oracle row, its level-1 class features
+    /// are held, and the deity pick reads the same deity record.
+    #[test]
+    fn a_saved_character_holding_an_old_id_loads_the_same_pick_under_the_new_id() {
+        use crate::rules_core::pilot_compute::CHARACTER_DEITY_CHOICE_ID;
+        use crate::rules_core::sheet_rule::{held_set, CharacterFacts, Granter, HeldSeed};
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("real data/sheet_rules loads");
+        let root = tempdir("renamed-ids");
+        let mut envelope = envelope_with(Vec::new());
+        envelope.character_input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:hellknight".to_owned(), level: 1 }];
+        SavedCharacterStore::save(&envelope, &root).unwrap();
+        fs::write(root.join("bio.json"), r#"{"deity":"Asmodeus"}"#).unwrap();
+        let input = SavedCharacterStore::load(&root).unwrap().character_input;
+        fs::remove_dir_all(&root).ok();
+
+        let class = "codex_named_unit_class_adventurers_guide_ag_classes_lst_170";
+        assert_eq!(input.chosen.class_levels[0].class_id, format!("class:{class}"), "the saved class id is the new one");
+        let facts = CharacterFacts::from_record(&input);
+        let seed = HeldSeed::from_record(&input);
+        assert_eq!(facts.class_levels, [(class.to_string(), 1)]);
+        assert_eq!(seed.classes, [(class.to_string(), 1)]);
+        let class_rule = package.rule(package.find("class", class).expect("the class reads under its new slug")).unwrap();
+        assert_eq!(class_rule.id, format!("adventurers_guide:class:{class}"));
+        assert_eq!(class_rule.provenance.closure_rows.first().map(String::as_str), Some("pathfinder/paizo/roleplaying_game/adventurers_guide/ag_classes.lst:170"));
+        let first_level: Vec<&str> = package
+            .rules
+            .values()
+            .filter(|rule| rule.granted_by.iter().any(|g| matches!(&g.by, Granter::Class { id, at_level: 1 } if id == class)))
+            .map(|rule| rule.id.as_str())
+            .collect();
+        assert!(!first_level.is_empty(), "the class grants features at level 1");
+        let held = held_set(package, &seed, &facts);
+        for id in &first_level {
+            assert!(held.holds(id), "{id} is held at class level 1");
+        }
+
+        let (deity, _) = facts.choices[CHARACTER_DEITY_CHOICE_ID].first().expect("the deity pick").clone();
+        let deity_rule = package.rule(package.find("deity", &deity).expect("the deity pick reads")).unwrap();
+        assert_eq!(deity_rule.id, "core_rulebook:deity:codex_named_unit_deity_core_rulebook_cr_deities_lst_21");
+        assert_eq!(deity_rule.provenance.closure_rows.first().map(String::as_str), Some("pathfinder/paizo/roleplaying_game/core_rulebook/cr_deities.lst:21"));
+        assert_eq!(package.rule("core_rulebook:deity:asmodeus").map(|r| r.id.as_str()), Some(deity_rule.id.as_str()), "the old id reads it too");
+    }
+
+    /// A Starfinder record whose name is product identity ships under a neutral id too. A Starfinder save made
+    /// before holds its old ids (a feat, a carried item): loaded, it holds the same records under their new ids,
+    /// read from the Starfinder package's own renamed table.
+    #[test]
+    fn a_starfinder_saved_character_holding_an_old_id_loads_the_same_pick_under_the_new_id() {
+        use crate::rules_core::game_system::GameSystem;
+        let package = crate::rules_core::corpus_loader::live_sheet_rules_for(GameSystem::Starfinder1e).expect("the Starfinder package loads");
+        let root = tempdir("sf-renamed-ids");
+        let mut envelope = envelope_with(vec![EquipmentSelection {
+            item_id: "armory:equipment:starfinder_backpack".to_owned(),
+            equipped_or_active: false,
+            active_state: ActiveState::SelectedInactive,
+            applied_modifiers: Vec::new(),
+        }]);
+        envelope.game_system = GameSystem::Starfinder1e.id().to_owned();
+        envelope.character_input.chosen.selected_feats = vec!["pact_worlds:feat:divine_blessing_of_abadar".to_owned(), "core:feat:toughness".to_owned()];
+        SavedCharacterStore::save(&envelope, &root).unwrap();
+        let input = SavedCharacterStore::load(&root).unwrap().character_input;
+        fs::remove_dir_all(&root).ok();
+
+        let feat = "pact_worlds:feat:codex_named_unit_feat_pact_worlds_spw_feats_lst_8";
+        let item = "armory:equipment:codex_named_unit_equipment_armory_sa_equip_magic_lst_9";
+        assert_eq!(input.chosen.selected_feats, [feat, "core:feat:toughness"], "the renamed feat loads under its new id; the other stays");
+        assert_eq!(input.chosen.equipment_selections[0].item_id, item);
+        let row = |id: &str| package.rule(id).and_then(|r| r.provenance.closure_rows.first().cloned());
+        assert_eq!(package.rule(feat).map(|r| r.id.as_str()), Some(feat), "the new id is the record's own");
+        assert_eq!(row(feat).as_deref(), Some("starfinder/paizo/pact_worlds/spw_feats.lst:8"), "the same feat row");
+        assert_eq!(row(item).as_deref(), Some("starfinder/paizo/armory/sa_equip_magic.lst:9"), "the same item row");
+        assert_eq!(package.rule("pact_worlds:feat:divine_blessing_of_abadar").map(|r| r.id.as_str()), Some(feat), "the old id reads it too");
     }
 }

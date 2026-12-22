@@ -295,6 +295,73 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "melee_tactics_toolbox",
         files: &["pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst"],
     },
+    // Adventurer's Armory, added the same way.
+    BookInput {
+        rule_set: RuleSetId::AdventurersArmory,
+        slug: "adventurers_armory",
+        files: &["pathfinder/paizo/player_companion/adventurers_armory/aa_feats.lst"],
+    },
+    // Technology Guide, added the same way.
+    BookInput {
+        rule_set: RuleSetId::TechnologyGuide,
+        slug: "technology_guide",
+        files: &["pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_feat.lst"],
+    },
+    // Monster Hunter's Handbook, added the same way.
+    BookInput {
+        rule_set: RuleSetId::MonsterHuntersHandbook,
+        slug: "monster_hunters_handbook",
+        files: &["pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst"],
+    },
+    // Animal Archive, added the same way.
+    BookInput {
+        rule_set: RuleSetId::AnimalArchive,
+        slug: "animal_archive",
+        files: &["pathfinder/paizo/player_companion/animal_archive/anar_feats.lst"],
+    },
+    // Martial Arts Handbook, added the same way.
+    BookInput {
+        rule_set: RuleSetId::MartialArtsHandbook,
+        slug: "martial_arts_handbook",
+        // `support/mah_feats_oa.lst` (5 feats) is loaded behind a PRECAMPAIGN gate on the pcc load line,
+        // like Ultimate Intrigue's `support/ui_feats_oa.lst` above: the book ships them.
+        files: &["pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst", "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_feats_oa.lst"],
+    },
+    // Advanced Class Origins, added the same way.
+    BookInput {
+        rule_set: RuleSetId::AdvancedClassOrigins,
+        slug: "advanced_class_origins",
+        files: &["pathfinder/paizo/player_companion/advanced_class_origins/aco_feats.lst"],
+    },
+    // Occult Origins, added the same way.
+    BookInput {
+        rule_set: RuleSetId::OccultOrigins,
+        slug: "occult_origins",
+        files: &["pathfinder/paizo/player_companion/occult_origins/oo_feats.lst"],
+    },
+    // Haunted Heroes Handbook, added the same way.
+    BookInput {
+        rule_set: RuleSetId::HauntedHeroesHandbook,
+        slug: "haunted_heroes_handbook",
+        files: &["pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_feats.lst"],
+    },
+    // heroes_of_golarion (HEOG), added the same way.
+    BookInput {
+        rule_set: RuleSetId::Heog,
+        slug: "heroes_of_golarion",
+        files: &["pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst"],
+    },
+    // Blood of the Beast, added the same way.
+    BookInput {
+        rule_set: RuleSetId::BloodOfTheBeast,
+        slug: "blood_of_the_beast",
+        files: &[
+            "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+            // 5 meditation feats, and Fox Shape (loaded when Dragon Empires Primer is not).
+            "pathfinder/paizo/player_companion/blood_of_the_beast/support/botb_feats_fap.lst",
+            "pathfinder/paizo/player_companion/blood_of_the_beast/support/dep_feats_botb.lst",
+        ],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

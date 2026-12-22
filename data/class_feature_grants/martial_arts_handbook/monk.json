@@ -1,0 +1,167 @@
+[
+  {
+    "key": "Lifting Hand ~ Counter-Throw",
+    "class": "Monk",
+    "level": 12,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 139
+    }
+  },
+  {
+    "key": "Lifting Hand ~ Joint Lock",
+    "class": "Monk",
+    "level": 10,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 139
+    }
+  },
+  {
+    "key": "Lifting Hand ~ Savage Toss",
+    "class": "Monk",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 139
+    }
+  },
+  {
+    "key": "Softstrike Monk ~ Feather Touch",
+    "class": "Monk",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 49
+    }
+  },
+  {
+    "key": "Softstrike Monk ~ Incapacitating Palm",
+    "class": "Monk",
+    "level": 15,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 49
+    }
+  },
+  {
+    "key": "Softstrike Monk ~ Life-Giving Blows",
+    "class": "Monk",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 49
+    }
+  },
+  {
+    "key": "Softstrike Monk ~ Nonlethal Strikes",
+    "class": "Monk",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 49
+    }
+  },
+  {
+    "key": "Softstrike Monk ~ Resilient Body",
+    "class": "Monk",
+    "level": 19,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 49
+    }
+  },
+  {
+    "key": "Softstrike Monk ~ Tenet of Life",
+    "class": "Monk",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 49
+    }
+  },
+  {
+    "key": "Softstrike Monk ~ Weapon Proficiency",
+    "class": "Monk",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 49
+    }
+  },
+  {
+    "key": "Softstrike Monk ~ Wholeness of Body and Spirit",
+    "class": "Monk",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 49
+    }
+  }
+]

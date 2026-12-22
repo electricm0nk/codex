@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Black Powder Vaulter ~ Shot on the Run",
+    "name": "Shot on the Run",
+    "class": "Gunslinger",
+    "description": "At 3rd level, if the black powder vaulter has at least 1 grit point, she gains the benefits of the Shot on the Run feat. She gains this benefit only when making an attack with a firearm with which she is proficient.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Black Powder Vaulter ~ Shot on the Run"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GunslingerClassFeatures.BlackPowderVaulterClassFeatures.DeedsLVL3.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, if the black powder vaulter has at least 1 grit point, she gains the benefits of the Shot on the Run feat. She gains this benefit only when making an attack with a firearm with which she is proficient."
+      },
+      {
+        "key": "DESC",
+        "value": "At 7th level, she can use the targeting deed as part of the same full-round action as using Shot on the Run.|PREVARGTEQ:GunslingerLVL,7 "
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 70,
+    "record_key": "Black Powder Vaulter ~ Shot on the Run"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

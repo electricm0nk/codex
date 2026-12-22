@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Scourge ~ Inflict Pain",
+    "name": "Inflict Pain",
+    "class": "Scourge",
+    "description": "A scourge can use inflict pain as a spell-like ability %1/day. If her phantom is fully manifested, it can also use this ability, though doing so takes the phantom a full-round action, and it still counts against the scourge’s daily uses of this ability.|ScourgeInflictPainTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scourge ~ Inflict Pain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.ScourgeClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ScourgeInflictPainTimes|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "A scourge can use inflict pain as a spell-like ability %1/day. If her phantom is fully manifested, it can also use this ability, though doing so takes the phantom a full-round action, and it still counts against the scourge’s daily uses of this ability.|ScourgeInflictPainTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ScourgeInflictPainTimes|(SpiritualistLVL-3)/4"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ScourgeInflictPainTimes|CASTERLEVEL=SpiritualistLVL|Inflict Pain,12+WIS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 206,
+    "record_key": "Scourge ~ Inflict Pain"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

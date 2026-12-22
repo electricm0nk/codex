@@ -1,0 +1,1 @@
+{"var":"v7a83e2e5208ce69e","label":"Halfling Monk FCBCount HA","declared_by":[],"contributions":[{"rule_id":"horror_adventures:race_trait:fcb_halfling_monk_ha","expr":{"Const":1},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst:114"]}}

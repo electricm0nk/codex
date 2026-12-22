@@ -259,6 +259,27 @@ mod tests {
                 ("Aquatic Combatant", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
                 ("Aquatic Spell", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
                 ("One Eye Open", RuleSetId::Uw, RuleSetId::MeleeTacticsToolbox),
+                // Reprint: adventurers_armory printed it first; adventurers_armory_2 reprints it with the same
+                // prerequisites and the same BENEFIT (aa_feats.lst vs aa2_feats.lst rows).
+                ("Equipment Trick", RuleSetId::AdventurersArmory2, RuleSetId::AdventurersArmory),
+                // Reprint: animal_archive printed it first; ultimate_wilderness reprints it with the same
+                // prerequisites (anar_feats.lst:5 vs uw_feats.lst:21, the same `PREMULT:` line).
+                ("Boon Companion", RuleSetId::Uw, RuleSetId::AnimalArchive),
+                // Reprints: advanced_class_origins reprints both with the same BENEFIT; Fencing Grace with the same
+                // gate in other tokens (ui_feats.lst:44 `PREVARGTEQ:PreStatScore_DEX,13` vs aco_feats.lst:12
+                // `PRESTAT:1,DEX=13`), Dervish Dance with the same `PRE` lines (iswg_feats.lst:16 vs aco_feats.lst:22).
+                ("Fencing Grace", RuleSetId::Ui, RuleSetId::AdvancedClassOrigins),
+                ("Dervish Dance", RuleSetId::Iswg, RuleSetId::AdvancedClassOrigins),
+                // Reprint: occult_origins reprints Inner Sea Gods' feat for the phantom ("#Reproduced from ISG to
+                // support phantom", oo_feats.lst:37-38), the same `PRE` lines as isg_abilities_feat.lst:32.
+                ("Deific Obedience", RuleSetId::Isg, RuleSetId::OccultOrigins),
+                // blood_of_the_beast: Underfoot is a different feat under the same name (botb_feats.lst:28 vs
+                // apg_feats.lst:206); the other three are restated for players without the first book loaded
+                // (botb_feats.lst:92-96), the same `PRE` lines as iswg_feats.lst:15 and pu_feats.lst:18-19.
+                ("Underfoot", RuleSetId::Apg, RuleSetId::BloodOfTheBeast),
+                ("Demon Hunter", RuleSetId::Iswg, RuleSetId::BloodOfTheBeast),
+                ("Combat Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
+                ("Extra Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
             ]
         );
 

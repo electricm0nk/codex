@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Volcano Mystery ~ Magma Form",
+    "name": "Magma Form",
+    "class": "Inquisitor",
+    "description": "As a standard action, you can assume the form of a Small magma elemental, as elemental body I.|!PRECLASS:1,Inquisitor=9 As a standard action, you can assume the form of a Medium magma elemental, as elemental body II.|PREMULT:2,[PRECLASS:1,Inquisitor=9],[!PRECLASS:1,Inquisitor=11] As a standard action, you can assume the form of a Large magma elemental, as elemental body III.|PREMULT:2,[PRECLASS:1,Inquisitor=11],[!PRECLASS:1,Inquisitor=13] As a standard action, you can assume the form of a Huge magma elemental, as elemental body IV.|PRECLASS:1,Inquisitor=13 You gain the same abilities as if you had chosen an earth elemental's form, except your earth glide functions as the earth glide ability of a magma elemental. You can use this ability once per day, but the duration is %1 hours.|InquisitorLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Volcano Mystery ~ Magma Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterVolcanoRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=7"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can assume the form of a Small magma elemental, as elemental body I.|!PRECLASS:1,Inquisitor=9"
+      },
+      {
+        "key": "DESC",
+        "value": " As a standard action, you can assume the form of a Medium magma elemental, as elemental body II.|PREMULT:2,[PRECLASS:1,Inquisitor=9],[!PRECLASS:1,Inquisitor=11]"
+      },
+      {
+        "key": "DESC",
+        "value": " As a standard action, you can assume the form of a Large magma elemental, as elemental body III.|PREMULT:2,[PRECLASS:1,Inquisitor=11],[!PRECLASS:1,Inquisitor=13]"
+      },
+      {
+        "key": "DESC",
+        "value": " As a standard action, you can assume the form of a Huge magma elemental, as elemental body IV.|PRECLASS:1,Inquisitor=13"
+      },
+      {
+        "key": "DESC",
+        "value": " You gain the same abilities as if you had chosen an earth elemental's form, except your earth glide functions as the earth glide ability of a magma elemental. You can use this ability once per day, but the duration is %1 hours.|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 574,
+    "record_key": "Ravener Hunter ~ Volcano Mystery ~ Magma Form"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:43:21Z",
+  "data": {
+    "key": "Craft Cybernetics",
+    "category": "General",
+    "name": "Craft Cybernetics",
+    "description": "You can build cyberware and install it in a creature's body. You can create cybernetic items. Creating a cybernetic item takes 1 day for every l,000 gp in the item's price. To create the object, you must use up raw materials costing half of this total price. See Crafting High-Tech Items on page 16 for more information. You can repair a broken cybernetic item if it is one that you could make. Doing so costs half the raw materials and half the time it would take to craft that item from scratch. You can also install a cybernetic item in a creature's body. See the Cybertech section on page 35 for more information on installing cyberware.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_feat.lst",
+    "sha256": "b1d78f38cdb3d6e90a324ddb548ca9e7b9700c57a4a1314d13ddce480135ef82",
+    "line": 5,
+    "record_key": "Craft Cybernetics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

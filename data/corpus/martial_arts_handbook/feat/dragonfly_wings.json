@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Dragonfly Wings",
+    "category": "Combat",
+    "name": "Dragonfly Wings",
+    "description": "You can jump off willing allies and unwilling opponents to attack creatures from above. While using Dragonfly Style, the bonus on your melee attacks increases to +2 and applies to opponents up to two size categories larger than you. In addition, you can substitute a creature your size or larger in place of a vertical surface. You can freely use a willing creature in such a manner, but using a hostile creature requires a successful Acrobatics check with a DC equal to the creature's CMD. If you fail this check by 5 or more, you provoke an attack of opportunity from the hostile creature.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Dragonfly Style,Improved Unarmed Strike",
+      "PRETEXT:Dex 15, Wis 15",
+      "PREVARGTEQ:PreStatScore_DEX,15",
+      "PREVARGTEQ:PreStatScore_WIS,15",
+      "PRESKILL:2,Acrobatics=5,Climb=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 23,
+    "record_key": "Dragonfly Wings"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

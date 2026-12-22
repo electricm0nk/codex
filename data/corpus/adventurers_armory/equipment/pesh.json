@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 20.0,
+    "description": "+15 temp hp for 1 hr; +2 morale bonus save vs. fear for 1 day; -4 penalty to Dex and Wis for 1 day; DC 10 to resist addiction",
+    "key": "Pesh",
+    "name": "Pesh",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Blackmarket.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "17"
+      },
+      {
+        "key": "SPROP",
+        "value": "+15 temp hp for 1 hr; +2 morale bonus save vs. fear for 1 day; -4 penalty to Dex and Wis for 1 day; DC 10 to resist addiction"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-14T03:09:25Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 279,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory/aa_equip.lst",
+    "record_key": "Pesh",
+    "sha256": "94f7b9f9a47fe5312579f7e309a5b3014da2a417e8026ed913cac1a2bd99051f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

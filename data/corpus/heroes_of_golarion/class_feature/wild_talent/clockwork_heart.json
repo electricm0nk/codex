@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Wild Talent ~ Clockwork Heart",
+    "name": "Clockwork Heart",
+    "class": "Wild Talent",
+    "description": "Element earth; Type utility (Su); Level 3; &nl; You have used your power over metal to add clockwork components to your own body. So long as these clockwork components are kept wound (per the winding ability of the clockwork subtype), you gain the benefits of both the Improved Initiative and Lightning Reflexes feats.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Clockwork Heart"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent.Utility Wild Talent Earth.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Composite Blast ~ Metal Blast"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Earth,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClockworkHeartHasFeats|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Element earth; Type utility (Su); Level 3;"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; You have used your power over metal to add clockwork components to your own body. So long as these clockwork components are kept wound (per the winding ability of the clockwork subtype), you gain the benefits of both the Improved Initiative and Lightning Reflexes feats."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Initiative|Lightning Reflexes|PREVAREQ:ClockworkHeartHasFeats,1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|ClockworkHeartHasFeats|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 173,
+    "record_key": "Wild Talent ~ Clockwork Heart"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

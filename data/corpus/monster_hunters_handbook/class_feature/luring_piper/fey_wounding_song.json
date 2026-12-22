@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Luring Piper ~ Fey-Wounding Song",
+    "name": "Fey-Wounding Song",
+    "class": "Bard",
+    "description": "As a full-round action, the luring piper can expend 3 rounds of bardic performance to play a song that causes fey tremendous pain. Treat this as equivalent to mass inflict serious wounds, but affecting only fey targets and using the lurid piper's bard level as his caster level. This bardic performances can only be made when using Perform (wind instruments) and a when employing a wind instrument.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Luring Piper ~ Fey-Wounding Song"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Feature.LuringPiperClassFeatures.SpecialQuality.SpellLike.BardicPerformance.Bardic Performance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "As a full-round action, the luring piper can expend 3 rounds of bardic performance to play a song that causes fey tremendous pain. Treat this as equivalent to mass inflict serious wounds, but affecting only fey targets and using the lurid piper's bard level as his caster level. This bardic performances can only be made when using Perform (wind instruments) and a when employing a wind instrument."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 33,
+    "record_key": "Luring Piper ~ Fey-Wounding Song"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:56:35Z",
+  "data": {
+    "key": "Techslinger ~ Reliable",
+    "name": "Reliable",
+    "class": "Techslinger",
+    "description": "At 1st level, a techslinger can spend 1 grit point as a free action to prevent a timeworn firearm from glitching. This deed replaces quick clear.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Techslinger ~ Reliable"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Gunslinger_Deed_LVL01"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GunslingerClassFeatures.Extraordinary.ArchetypeAbility.SpecialQuality.DeedHasCost"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a techslinger can spend 1 grit point as a free action to prevent a timeworn firearm from glitching. This deed replaces quick clear."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Deeds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_class.lst",
+    "sha256": "414daeeeee839581a275cc8a1a3a68e0f2230dfc3a7bcc1273bba1f97ba844a2",
+    "line": 55,
+    "record_key": "Techslinger ~ Reliable"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

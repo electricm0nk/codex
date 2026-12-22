@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Medium of the Master ~ Master's Strike",
+    "name": "Master's Strike",
+    "class": "Medium of the Master",
+    "description": "(Intermediate) You gain one type of style strike. Whenever she gains an additional attack from sudden attack, she can designate one of the blows as a style strike as long as she makes it with an unarmed strike. She can select a different style strike each time she channels a champion spirit. This alters spirit power (intermediate).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium of the Master ~ Master's Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "(Intermediate) You gain one type of style strike. Whenever she gains an additional attack from sudden attack, she can designate one of the blows as a style strike as long as she makes it with an unarmed strike. She can select a different style strike each time she channels a champion spirit. This alters spirit power (intermediate)."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Master's Strike|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 32,
+    "record_key": "Medium of the Master ~ Master's Strike"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

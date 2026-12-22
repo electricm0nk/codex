@@ -9,10 +9,10 @@
 // AV-SCH coverage provided here:
 //   - AV-SCH-2: update-manifest schema exists and is used by shell tests.
 //   - AV-SCH-3: signature reserved, null allowed (positive manifest fixture).
-//   - AV-SCH-5: manifest locks `tranche_id` and `release_notes_path`.
-//   - Notes label (decisions.md §20, DEF-5): `release_notes_path` is optional with no pattern; an
-//     update file with the old-form label and one without it both parse. AV-SCH-6 (the label's
-//     regex) is retired: the app reads the notes from `release_notes_url`, never from the label.
+//   - AV-SCH-5: manifest locks `tranche_id`.
+//   - Old notes label (decisions.md §20, DEF-5): `release_notes_path` is not in the schema. An update
+//     file published before 0.49 still carries it; the parser drops it, so that file and one without it
+//     both parse. The app reads the notes from `release_notes_url`.
 //   - AV-SCH-8: manifest_url regex; sanity asserted post-parse (channel-index side).
 
 import { assert, assertEqual } from '../testSupport/asserts';
@@ -23,10 +23,10 @@ const UPDATE_MANIFEST_JSON = `{
   "channel": "alpha",
   "version": "0.0.0-alpha.20260704.1",
   "tag": "alpha/0.0.0-alpha.20260704.1",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
-  "release_notes_path": "docs/release/SD-16/release-notes.md",
+  "release_notes_path": "notes/release-notes.md",
   "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/develop/release-notes.md",
   "release_notes_hash": "0000000000000000000000000000000000000000000000000000000000000000",
   "linux_appimage": {
@@ -62,7 +62,7 @@ const BAD_PATH_JSON = `{
   "channel": "alpha",
   "version": "0.0.0-alpha.20260704.1",
   "tag": "alpha/0.0.0-alpha.20260704.1",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
   "release_notes_path": "some/other/path/release-notes.md",
@@ -101,11 +101,7 @@ export function test_av_sch_2_update_manifest_positive(): void {
     `update-manifest fixture must parse: ${JSON.stringify(result.ok ? null : result.errors)}`,
   );
   if (result.ok) {
-    assertEqual(result.data.tranche_id, 'STC-CODEX-SD-16', 'AV-SCH-5: tranche_id must be canonical');
-    assert(
-      /^docs\/release\/[^/]+\/release-notes\.md$/.test(result.data.release_notes_path ?? ''),
-      'AV-SCH-6: release_notes_path must match the canonical regex',
-    );
+    assertEqual(result.data.tranche_id, 'codex-desktop', 'AV-SCH-5: tranche_id must be canonical');
     assert(result.data.linux_appimage.size_bytes >= 1, 'linux_appimage.size_bytes must be >= 1');
     assertEqual(
       result.data.workflow_provenance.run_attempt,
@@ -147,20 +143,15 @@ export function test_av_sch_5_manifest_tranche_id_and_path_locked_at_parse(): vo
   if (result.ok) {
     assertEqual(
       result.data.tranche_id,
-      'STC-CODEX-SD-16',
-      `tranche_id must be STC-CODEX-SD-16 (got ${result.data.tranche_id})`,
-    );
-    assertEqual(
-      result.data.release_notes_path,
-      'docs/release/SD-16/release-notes.md',
-      `release_notes_path must be canonical (got ${result.data.release_notes_path})`,
+      'codex-desktop',
+      `tranche_id must be codex-desktop (got ${result.data.tranche_id})`,
     );
   }
 }
 
 // ---------- Notes label: optional, no pattern (decisions.md §20) ----------
 
-// The same positive file with the label line removed: the shape 0.48 writes.
+// The same positive file with the label line removed: the shape the writer writes.
 const WITHOUT_NOTES_LABEL_JSON = UPDATE_MANIFEST_JSON.split('\n')
   .filter((line) => !line.includes('release_notes_path'))
   .join('\n');
@@ -169,7 +160,7 @@ export function test_update_file_with_the_old_form_notes_label_parses(): void {
   const result = parseUpdateManifest(UPDATE_MANIFEST_JSON);
   assert(result.ok, `update file with the old-form label must parse: ${JSON.stringify(result.ok ? null : result.errors)}`);
   if (result.ok) {
-    assertEqual(result.data.release_notes_path, 'docs/release/SD-16/release-notes.md', 'old-form label round-trips');
+    assert(!('release_notes_path' in result.data), 'the old label is dropped');
   }
 }
 
@@ -178,7 +169,7 @@ export function test_update_file_without_the_notes_label_parses(): void {
   const result = parseUpdateManifest(WITHOUT_NOTES_LABEL_JSON);
   assert(result.ok, `update file without the label must parse: ${JSON.stringify(result.ok ? null : result.errors)}`);
   if (result.ok) {
-    assertEqual(result.data.release_notes_path, undefined, 'absent label stays absent');
+    assert(!('release_notes_path' in result.data), 'absent label stays absent');
   }
 }
 
@@ -204,10 +195,10 @@ const WINDOWS_MSI_MANIFEST_JSON = `{
   "channel": "alpha",
   "version": "0.0.0-alpha.20260711.1",
   "tag": "alpha/0.0.0-alpha.20260711.1",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
-  "release_notes_path": "docs/release/SD-16/release-notes.md",
+  "release_notes_path": "notes/release-notes.md",
   "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/develop/release-notes.md",
   "release_notes_hash": "0000000000000000000000000000000000000000000000000000000000000000",
   "linux_appimage": {
@@ -245,10 +236,10 @@ const MACOS_DMG_MANIFEST_JSON = `{
   "channel": "alpha",
   "version": "0.0.0-alpha.20260711.1",
   "tag": "alpha/0.0.0-alpha.20260711.1",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
-  "release_notes_path": "docs/release/SD-16/release-notes.md",
+  "release_notes_path": "notes/release-notes.md",
   "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/develop/release-notes.md",
   "release_notes_hash": "0000000000000000000000000000000000000000000000000000000000000000",
   "linux_appimage": {

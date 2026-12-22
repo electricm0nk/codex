@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Tumbling Upset",
+    "category": "Combat",
+    "name": "Tumbling Upset",
+    "description": "You nimbly dodge beneath your opponent, creating an opportunity to upend your foe. When you succeed at an Acrobatics check to move through an enemy's space, you can spend a swift action to attempt a trip combat maneuver check against the opponent. Even if you fail this check by 10 or more, you do not fall prone.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Combat Expertise,Improved Trip",
+      "PRESKILL:1,Acrobatics=7",
+      "PRETEXT:Int 13",
+      "PREVARGTEQ:PreStatScore_INT,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 69,
+    "record_key": "Tumbling Upset"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

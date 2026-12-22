@@ -1070,7 +1070,7 @@ pub(super) const LOREMASTER_CLASS_ID: &str = "class:loremaster";
 /// Shadowdancer above (confirmed directly: zero hits for
 /// `"Pathfinder Delver"`/`"PathfinderDelver"` anywhere in this file before
 /// this wave).
-pub(super) const PATHFINDER_DELVER_CLASS_ID: &str = "class:pathfinder_delver";
+pub(super) const PATHFINDER_DELVER_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_279";
 
 /// SD-34 wave 45 (`decisions.md §22`'s WAVE 45 UPDATE, sub-mechanism-5's
 /// "registered prestige class, magnitude-only" remainder): Phrenic Slayer's
@@ -1101,7 +1101,7 @@ pub(super) const HOLY_VINDICATOR_CLASS_ID: &str = "class:holy_vindicator";
 
 pub(super) const STALWART_DEFENDER_CLASS_ID: &str = "class:stalwart_defender";
 
-pub(super) const GOLDEN_LEGIONNAIRE_CLASS_ID: &str = "class:golden_legionnaire";
+pub(super) const GOLDEN_LEGIONNAIRE_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_136";
 
 /// SD-34 wave 48: Twilight Talon's Enhanced Tattoo grants one spell-like
 /// ability per tier reached (2nd/4th/6th/8th/10th level) -- each tier a
@@ -1131,7 +1131,7 @@ pub(super) const TWILIGHT_TALON_TATTOO_LEVEL_10_CHOICE_ID: &str = "choice:twilig
 /// matched against `CharacterClassLevel::class_id` exactly like every
 /// other class in this family. Matches `tests/fixtures/rules_core/
 /// prestige-class-entry-requirements.json`'s own entries exactly.
-pub(super) const CYPHERMAGE_CLASS_ID: &str = "class:cyphermage";
+pub(super) const CYPHERMAGE_CLASS_ID: &str = "class:codex_named_unit_class_inner_sea_magic_ism_classes_lst_62";
 
 pub(super) const PSYCHIC_FIST_CLASS_ID: &str = "class:psychic_fist";
 
@@ -1141,7 +1141,7 @@ pub(super) const METAMORPH_CLASS_ID: &str = "class:metamorph";
 
 pub(super) const WAR_MIND_CLASS_ID: &str = "class:war_mind";
 
-pub(super) const HELLKNIGHT_CLASS_ID: &str = "class:hellknight";
+pub(super) const HELLKNIGHT_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_170";
 
 pub(super) const ADAPTIVE_WARRIOR_CLASS_ID: &str = "class:adaptive_warrior";
 
@@ -1149,23 +1149,23 @@ pub(super) const SANGUINE_ANGEL_CLASS_ID: &str = "class:sanguine_angel";
 
 pub(super) const BODY_SNATCHER_CLASS_ID: &str = "class:body_snatcher";
 
-pub(super) const STEEL_FALCON_CLASS_ID: &str = "class:steel_falcon";
+pub(super) const STEEL_FALCON_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_397";
 
-pub(super) const LANTERN_BEARER_CLASS_ID: &str = "class:lantern_bearer";
+pub(super) const LANTERN_BEARER_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_213";
 
-pub(super) const STORM_KINDLER_CLASS_ID: &str = "class:storm_kindler";
+pub(super) const STORM_KINDLER_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_413";
 
-pub(super) const WESTCROWN_DEVIL_CLASS_ID: &str = "class:westcrown_devil";
+pub(super) const WESTCROWN_DEVIL_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_474";
 
 pub(super) const PYROKINETICIST_CLASS_ID: &str = "class:pyrokineticist";
 
-pub(super) const ASPIS_AGENT_CLASS_ID: &str = "class:aspis_agent";
+pub(super) const ASPIS_AGENT_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_61";
 
 pub(super) const GRAY_CORSAIR_CLASS_ID: &str = "class:gray_corsair";
 
-pub(super) const PATHFINDER_SAVANT_CLASS_ID: &str = "class:pathfinder_savant";
+pub(super) const PATHFINDER_SAVANT_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_297";
 
-pub(super) const RIVETHUN_EMISSARY_CLASS_ID: &str = "class:rivethun_emissary";
+pub(super) const RIVETHUN_EMISSARY_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_360";
 
 pub(super) const STUDENT_OF_WAR_CLASS_ID: &str = "class:student_of_war";
 
@@ -1173,9 +1173,9 @@ pub(super) const DIABOLIST_CLASS_ID: &str = "class:diabolist";
 
 pub(super) const LION_BLADE_CLASS_ID: &str = "class:lion_blade";
 
-pub(super) const BELLFLOWER_TILLER_CLASS_ID: &str = "class:bellflower_tiller";
+pub(super) const BELLFLOWER_TILLER_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_76";
 
-pub(super) const HELLKNIGHT_SIGNIFER_CLASS_ID: &str = "class:hellknight_signifer";
+pub(super) const HELLKNIGHT_SIGNIFER_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_186";
 
 pub(super) const MYSTIC_ARCHER_CLASS_ID: &str = "class:mystic_archer";
 
@@ -1576,6 +1576,12 @@ pub(crate) const WEAPON_FOCUS_FEAT_ID: &str = "feat:weapon_focus";
 
 pub(crate) const WEAPON_FOCUS_LONGSWORD_SELECTION: &str = "feat:weapon_focus:weapon:longsword";
 
+/// Whether a Fighter's 1st-level bonus-feat pick is Weapon Focus on a named weapon, any weapon: the
+/// producer (`weapon_focus_facts_from_choices`) puts the +1 on whichever weapon the pick names.
+pub(crate) fn is_weapon_focus_on_a_weapon(selection: Option<&str>) -> bool {
+    selection.and_then(|s| s.strip_prefix("feat:weapon_focus:weapon:")).is_some_and(|weapon| !weapon.trim().is_empty())
+}
+
 // SD13-E5-F9 canonical Human Fighter feat-choice seam. These name the exact accepted
 // deterministic feat-choice selections on the level-1/2/3 seam. This slice preserves
 // these selections and claim-blocks any deviation of the named slots; it grounds no
@@ -1808,6 +1814,36 @@ impl WornDefense {
     }
 }
 
+std::thread_local! {
+    static HELD_WORN_DEFENSE: std::cell::Cell<Option<WornDefense>> = const { std::cell::Cell::new(None) };
+}
+
+/// The armor and shield a caller with the corpus read ([`worn_defense`] with `Some(corpus)`), held
+/// while the headless rows compute: they have no corpus, so without it a named suit whose own record
+/// states no armor type reads as nothing worn, and the CMD row's words would state a class bonus the
+/// corpus path's number does not hold. Its `encumbered` is not read: the headless path reads the
+/// load it holds. Dropping it restores the reading held before.
+#[must_use = "the reading is held only while this value lives"]
+pub struct HeldWornDefense(Option<WornDefense>);
+
+impl HeldWornDefense {
+    pub fn hold(worn: WornDefense) -> HeldWornDefense {
+        HeldWornDefense(HELD_WORN_DEFENSE.with(|held| held.replace(Some(worn))))
+    }
+}
+
+impl Drop for HeldWornDefense {
+    fn drop(&mut self) {
+        HELD_WORN_DEFENSE.with(|held| held.set(self.0));
+    }
+}
+
+/// What the headless rows read as worn: the [`HeldWornDefense`] reading at `encumbered`, else
+/// [`worn_defense`] without a corpus.
+pub(super) fn headless_worn_defense(input: &CharacterInput, encumbered: bool) -> WornDefense {
+    HELD_WORN_DEFENSE.with(std::cell::Cell::get).map_or_else(|| worn_defense(input, None, encumbered), |held| WornDefense { encumbered, ..held })
+}
+
 /// The worn armor and shield of `input`, read from each worn item's type tags (its equipment record
 /// in the live rule package, else `data/equipment_types.json`); a record that states neither `Armor`
 /// nor `Shield` reads its resolved record's, then its base item's (`corpus`). The weight is the
@@ -1828,6 +1864,11 @@ pub fn worn_defense(input: &CharacterInput, corpus: Option<&crate::rules_core::s
     let defends = |tags: &&Vec<String>| tags.iter().any(|tag| tag == "Armor" || tag == "Shield");
     for selection in input.chosen.equipment_selections.iter().filter(|s| s.active_state == ActiveState::EquippedActive) {
         let record = corpus.and_then(|corpus| equipment_converted_resolve(&selection.item_id, corpus));
+        // Barding is a mount's armor (CRB "Barding"): marked worn on the character it is not hers.
+        let barding = |name: &str| type_tags(name).is_some_and(|tags| tags.iter().any(|tag| tag == "Barding"));
+        if barding(&selection.item_id) || record.is_some_and(|record| barding(&record.identity)) {
+            continue;
+        }
         let tags = type_tags(&selection.item_id)
             .filter(defends)
             .or_else(|| type_tags(&record?.identity).filter(defends))
@@ -3647,6 +3688,10 @@ pub const RACE_ALTERNATE_TRAIT_CHOICE_ID: &str = "choice:race_alternate_trait";
 /// player types; `SavedCharacterStore::load` keeps this row equal to it.
 pub const CHARACTER_DEITY_CHOICE_ID: &str = "character.deity";
 
+/// The row carrying the character's written-down alignment as its two-letter code (`alignment:NG`),
+/// for the rules' alignment gates. `SavedCharacterStore::load` keeps it equal to the bio.
+pub const CHARACTER_ALIGNMENT_CHOICE_ID: &str = "character.alignment";
+
 /// The choice-set id under which a real character-creation-time companion/
 /// mount species pick is persisted on `ChosenCharacterState::selected_
 /// choices` — SD-32 T12 `epic-10-reference-library-residual-reach` row 20
@@ -4418,8 +4463,9 @@ mod generic_class_family_gate_tests {
             checked += 1;
         }
         // All 74 census prestige ids carry a converted chassis row since F2a:
-        // 56 from the original 14 class-family books + 18 from CRB/APG.
-        assert_eq!(checked, 74, "prestige classes with a real chassis row in the generic population");
+        // 56 from the original 14 class-family books + 18 from CRB/APG; + 1, technology_guide's
+        // Technomancer: 75.
+        assert_eq!(checked, 75, "prestige classes with a real chassis row in the generic population");
     }
 
     /// Past a class's own ceiling, or for a multiclass input, the arm refuses.
@@ -4745,6 +4791,70 @@ mod class_armor_and_maneuver_tests {
             assert_eq!(row(&base, "combat.combat_maneuver_bonus"), corpus_path.combat_maneuver_bonus, "{at} CMB");
             assert_eq!(row(&base, "defense.combat_maneuver_defense"), corpus_path.combat_maneuver_defense, "{at} CMD");
         }
+    }
+
+    /// The headless rows read the armour the corpus path reads while a caller holds it: in named
+    /// armour whose own record states no armour type, or states its mithral only in its own
+    /// modifiers, the class bonus on CMD is the corpus reading's, at the headless path's own load.
+    /// Brawler 18 in Dwarven Plate (heavy by its base item: no AC Bonus); Swashbuckler 14 in a
+    /// Breastplate of Vanishing (mithral in its record: light, Nimble +3 stays). The sheet's twin
+    /// (the CMD words beside the corpus path's number) is `pf1_adapter`'s
+    /// `the_sheet_s_cmd_words_state_the_total_its_number_holds_in_named_armor`.
+    #[test]
+    fn the_headless_rows_read_the_held_corpus_armor_in_named_armor() {
+        let corpus = load_equipment_corpus(&[
+            BookCorpusRoot { book_id: "core_rulebook", dir: Path::new("data/corpus/core_rulebook") },
+            BookCorpusRoot { book_id: "ultimate_equipment", dir: Path::new("data/corpus/ultimate_equipment") },
+        ]);
+        for (class, level, item, weight) in [("brawler", 18, "Dwarven Plate", ArmorWeight::Heavy), ("swashbuckler", 14, "Breastplate of Vanishing", ArmorWeight::Light)] {
+            let input = wearing(class_at(class, level), &[(item, &[])]);
+            let modifiers = compute_pilot_base_chassis(&input).ability_modifiers;
+            let corpus_reading = worn_defense(&input, Some(&corpus), false);
+            let at = format!("{class} {level} in {item}");
+            assert_eq!(corpus_reading, WornDefense { armor: Some(weight), ..WornDefense::default() }, "{at}: the corpus reading");
+            let on_cmd = armor_class_bonuses_to_cmd(&input, &modifiers, corpus_reading);
+            assert_ne!(headless_worn_defense(&input, false), corpus_reading, "{at}: alone, the headless path reads other armour");
+            assert_ne!(armor_class_bonuses_to_cmd(&input, &modifiers, headless_worn_defense(&input, false)), on_cmd, "{at}: alone, the CMD words state another bonus");
+            let _worn = HeldWornDefense::hold(corpus_reading);
+            assert_eq!(headless_worn_defense(&input, true), WornDefense { encumbered: true, ..corpus_reading }, "{at}: held, at its own load");
+            assert_eq!(armor_class_bonuses_to_cmd(&input, &modifiers, headless_worn_defense(&input, false)), on_cmd, "{at}: held");
+        }
+        assert_eq!(headless_worn_defense(&wearing(class_at("brawler", 18), &[("Dwarven Plate", &[])]), false).armor, None, "dropped: the hold ends");
+    }
+
+    /// Barding marked worn by the character is not her armor: every barding rule of the books that hold
+    /// one (43 rules in 37 files: `grep -rl '"Barding"' data/sheet_rules/*/equipment/ | awk 'END{print NR}'`
+    /// -> 37) reads as nothing worn with the corpus, so Brawler AC Bonus stays; the suit a barding is
+    /// made from reads heavy.
+    #[test]
+    fn barding_marked_worn_by_the_character_is_not_her_armor() {
+        let books = ["adventurers_guide", "core_rulebook", "ultimate_equipment"];
+        let dirs: Vec<String> = books.iter().map(|book| format!("data/corpus/{book}")).collect();
+        let roots: Vec<BookCorpusRoot> = books.iter().zip(&dirs).map(|(book, dir)| BookCorpusRoot { book_id: *book, dir: Path::new(dir) }).collect();
+        let corpus = load_equipment_corpus(&roots);
+        let brawler = |item: &str| {
+            let input = wearing(class_at("brawler", 18), &[(item, &[])]);
+            let worn = worn_defense(&input, Some(&corpus), false);
+            let base = compute_pilot_base_chassis(&input);
+            let bonus = class_armor_class_bonuses(&input, &base.ability_modifiers, worn).iter().filter(|b| b.part != ArmorClassPart::Natural).map(|b| b.value).sum::<i16>();
+            (worn.armor, worn.shield, bonus)
+        };
+        let mut barding = Vec::new();
+        for book in books {
+            for entry in std::fs::read_dir(format!("data/sheet_rules/{book}/equipment")).expect("the book's rules") {
+                let rules: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(entry.expect("entry").path()).expect("read")).expect("json");
+                for rule in rules.as_array().into_iter().flatten() {
+                    if rule["tags"].as_array().is_some_and(|tags| tags.iter().any(|tag| tag.as_str() == Some("Barding"))) {
+                        barding.push(rule["label"].as_str().expect("a label").to_owned());
+                    }
+                }
+            }
+        }
+        assert_eq!(barding.len(), 43, "the barding rules");
+        for item in &barding {
+            assert_eq!(brawler(item), (None, false, 4), "{item}: nothing worn, AC Bonus +4");
+        }
+        assert_eq!(brawler("Hellknight Half-Plate"), (Some(ArmorWeight::Heavy), false, 0), "the suit itself is heavy armor");
     }
 
     fn wearing(mut input: CharacterInput, items: &[(&str, &[&str])]) -> CharacterInput {

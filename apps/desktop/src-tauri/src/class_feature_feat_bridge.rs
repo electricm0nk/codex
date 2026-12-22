@@ -466,7 +466,7 @@ mod tests {
             let id = converted_id(&record.book, &record.key);
             let feat = sole_granted_feat(package, &index, &id)
                 .unwrap_or_else(|| panic!("{id}: served but no sole granted feat at re-derivation"));
-            assert_eq!(feat.label, record.granted_feat.clone().unwrap_or_default());
+            assert_eq!(granted_feat_display(feat), record.granted_feat.clone().unwrap_or_default());
             assert_eq!(
                 catalog_description(package, feat).as_deref(),
                 Some(record.description.as_str()),

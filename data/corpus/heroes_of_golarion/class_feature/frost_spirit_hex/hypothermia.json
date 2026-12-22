@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Frost Spirit Hex ~ Hypothermia",
+    "name": "Hypothermia",
+    "class": "Witch",
+    "description": "The shaman afflicts a creature within 30 feet with hypothermia. The target must attempt a Fortitude saving throw (DC %1). On a failed save, the target is fatigued for %2 rounds. At 8th and 16th levels, the duration of this hex is extended by 1 round. Whether or not the save is successful, the creature cannot be the target of this hex again for 24 hours.|ShamanHypothermiaDC|ShamanHypothermiaDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Frost Spirit Hex ~ Hypothermia"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.ShamanFrostHex.Supernatural.SpecialAttack"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Hypothermia"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ShamanFrostSpirit,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanHypothermiaDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanHypothermiaDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman afflicts a creature within 30 feet with hypothermia. The target must attempt a Fortitude saving throw (DC %1). On a failed save, the target is fatigued for %2 rounds. At 8th and 16th levels, the duration of this hex is extended by 1 round. Whether or not the save is successful, the creature cannot be the target of this hex again for 24 hours.|ShamanHypothermiaDC|ShamanHypothermiaDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanHypothermiaDuration|if(ShamanSpiritLVL<8,2,if(ShamanSpiritLVL<16,3,4))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanHypothermiaDC|ShamanHexDC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 279,
+    "record_key": "Frost Spirit Hex ~ Hypothermia"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

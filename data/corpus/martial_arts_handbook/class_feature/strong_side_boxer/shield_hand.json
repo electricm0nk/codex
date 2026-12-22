@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Strong-Side Boxer ~ Shield Hand",
+    "name": "Shield Hand",
+    "class": "Brawler",
+    "description": "A strong-side boxer can use her off hand as if it were a buckler, gaining a +%1 natural armor bonus to her AC as long as she does not use her off hand to make attacks. While using her off hand in this manner, the strong-side boxer treats that hand as a buckler for the purposes of other feats and abilities (though she is also considered to have a free hand).|ShieldHandBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Strong-Side Boxer ~ Shield Hand"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brawler Class Features.StrongSideBoxerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShieldHandBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A strong-side boxer can use her off hand as if it were a buckler, gaining a +%1 natural armor bonus to her AC as long as she does not use her off hand to make attacks. While using her off hand in this manner, the strong-side boxer treats that hand as a buckler for the purposes of other feats and abilities (though she is also considered to have a free hand).|ShieldHandBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|ShieldHandBonus|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldHandBonus|(BrawlerLVL/5)+1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 129,
+    "record_key": "Strong-Side Boxer ~ Shield Hand"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,197 @@
+[
+  {
+    "key": "Ulfen Beast-Wrestler ~ Beast Defenses",
+    "class": "Brawler",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 129
+    }
+  },
+  {
+    "key": "Ulfen Beast-Wrestler ~ Beast Training",
+    "class": "Brawler",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 129
+    }
+  },
+  {
+    "key": "Winding Path Renegade ~ Monk Moves",
+    "class": "Brawler",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 188
+    }
+  },
+  {
+    "key": "Winding Path Renegade ~ School Focus",
+    "class": "Brawler",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 188
+    }
+  },
+  {
+    "key": "Winding Path Renegade ~ Unblinking Flame First Power",
+    "class": "Brawler",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 203
+    }
+  },
+  {
+    "key": "Winding Path Renegade ~ Unblinking Flame Second Power",
+    "class": "Brawler",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 203
+    }
+  },
+  {
+    "key": "Winding Path Renegade ~ Unblinking Flame Third Power",
+    "class": "Brawler",
+    "level": 14,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 203
+    }
+  },
+  {
+    "key": "Winding Path Renegade ~ Unfolding Wind First Power",
+    "class": "Brawler",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 198
+    }
+  },
+  {
+    "key": "Winding Path Renegade ~ Unfolding Wind Second Power",
+    "class": "Brawler",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 198
+    }
+  },
+  {
+    "key": "Winding Path Renegade ~ Unfolding Wind Third Power",
+    "class": "Brawler",
+    "level": 14,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 198
+    }
+  },
+  {
+    "key": "Winding Path Renegade ~ Untwisting Iron First Power",
+    "class": "Brawler",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 193
+    }
+  },
+  {
+    "key": "Winding Path Renegade ~ Untwisting Iron Second Power",
+    "class": "Brawler",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 193
+    }
+  },
+  {
+    "key": "Winding Path Renegade ~ Untwisting Iron Third Power",
+    "class": "Brawler",
+    "level": 14,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+      "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+      "line": 193
+    }
+  }
+]

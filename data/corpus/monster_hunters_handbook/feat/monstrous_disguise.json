@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Monstrous Disguise",
+    "category": "General",
+    "name": "Monstrous Disguise",
+    "description": "You can disguise yourself as a monstrous humanoid. You can use the Disguise skill to emulate creatures of the monstrous humanoid type, at a -5 penalty. Creating a monstrous humanoid disguise takes 1d3 hours.",
+    "prerequisites": [
+      "PRESKILL:2,Disguise=5,Knowledge (nature)=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 32,
+    "record_key": "Monstrous Disguise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

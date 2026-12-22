@@ -1,0 +1,1 @@
+{"var":"v10ab53f02e8c0d2e","label":"Elf Racial Casterlevel","declared_by":["core_rulebook:ability:racial_traits_elf"],"contributions":[{"rule_id":"core_rulebook:ability:racial_traits_elf","expr":"Level","when":"Always"}],"provenance":{}}

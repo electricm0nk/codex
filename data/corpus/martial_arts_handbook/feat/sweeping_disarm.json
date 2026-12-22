@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Sweeping Disarm",
+    "category": "Combat",
+    "name": "Sweeping Disarm",
+    "description": "When you knock a weapon from an opponent's grasp, the errant weapon may disarm another foe. Whenever you succeed at a combat maneuver check to disarm an opponent, you can attempt a second disarm at a –5 penalty against an opponent adjacent to the original target. You need not be threatening the second target. You can attempt only one additional disarm combat maneuver check per round with this feat.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Combat Expertise,Improved Disarm",
+      "PRETEXT:Int 13",
+      "PREVARGTEQ:PreStatScore_INT,13",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 47,
+    "record_key": "Sweeping Disarm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

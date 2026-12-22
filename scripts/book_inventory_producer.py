@@ -5,7 +5,8 @@ The frozen inventory holds the books it was made with and is never edited. A boo
 gets its units here, in `docs/work-inventory.pathfinder-1e-added.json`, which the sheet-rule converter
 reads after the frozen file (`read_inventory`, `crates/codex-ingest/src/pcgen_import/sheet_rule/mod.rs`).
 
-Which books are "added" is the explicit list of `--book` arguments, kept in the output's `books`; it is
+Which books are "added" is the output's `books`: the books already in the file plus the `--book` arguments
+(`--replace`: only the `--book` arguments); it is
 never "the table minus the frozen file". A `--book` must be a row of the one book table
 (`BOOK_DIRS` in `crates/codex-ingest/src/pcgen_import/system_books.rs`), must have no unit in the
 frozen file, and is never the shared library.
@@ -22,11 +23,12 @@ unproven kind is refused.
 
 Every row of an asked book (a line of a `.lst` file whose first tab field is not blank) lands in
 exactly one disposition; units = unit_row + mod_only_rescue - duplicate_identity per book, checked
-here. A `.lst` file the census classifier cannot name, or one that is not UTF-8, refuses the book
+here; then a unit of `THIRD_PARTY_LEFT_OUT` is taken out and listed in the book's `third_party_left_out`.
+A `.lst` file the census classifier cannot name, or one that is not UTF-8, refuses the book
 (`UNCLASSIFIED_FILES`); the retired producer skipped such a file without a word.
 
 Usage:
-  book_inventory_producer.py --out FILE [--book ID ...]      write the file
+  book_inventory_producer.py --out FILE [--book ID ...] [--replace]   add the books to the file
   book_inventory_producer.py --check --out FILE               make it again for its books; exit 1 on a difference
   book_inventory_producer.py --agreement TSV                  per-kind agreement with the frozen books
 Exit: 0 ok; 1 refused (off pin, unknown file family, unproven kind, frozen book, difference); 2 usage/IO.
@@ -208,6 +210,18 @@ def mod_base_name(before_mod: str) -> str:
     return base.strip()
 
 
+def mod_typo_correction(base: str):
+    """The key a `.MOD` target means when PCGen typed it in one of two known ways, else None: a comma for the
+    pipe after `CATEGORY=` (`CATEGORY=Archetype,A ~ B`), or the key's head written again at its end
+    (`A ~ BA` for `A ~ B`). Only a correction that a loaded row declares makes the row a typo."""
+    if base.startswith("CATEGORY=") and "," in base:
+        return base.split(",", 1)[1].strip()
+    head = base.split(" ~ ", 1)[0]
+    if " ~ " in base and base.endswith(head) and len(base) > len(head) + len(" ~ ") + len(head):
+        return base[:-len(head)].strip()
+    return None
+
+
 def slug(name: str) -> str:
     out, last = [], True
     for c in name:
@@ -331,6 +345,8 @@ def enumerate_book(corpus, book, rel, corpus_pcs, names):
     monsters, book_pcs = names[book]
     disp = Counter({d: 0 for d in DISPOSITIONS})
     units, mod_targets, categories, unknown, not_enumerated = [], [], {}, [], set()
+    left_out = set()  # (kind, key) of rows that are no unit by rule; a `.MOD` of one must not bring it back
+    internal_rows = {}  # (kind, key) -> the unit of this book's `Internal` row; held only when its book `.MOD`s it
     copy_targets = set()
     if book == "advanced_class_guide":  # the retired producer's one-book `.COPY=` template rule
         for path in files:
@@ -381,6 +397,16 @@ def enumerate_book(corpus, book, rel, corpus_pcs, names):
                 internal = internal and class_feature_internal_row_is_bare_marker(fields)
             if internal:
                 disp["internal_namespace"] += 1
+                rk, name, key = refine_kind(kind, fields, monsters, book_pcs, corpus_pcs), mod_base_name(first), \
+                    token_value(fields, "KEY:")
+                unit = {"book": resolved or book, "source_book": book, "kind": rk, "key": name if key is None else key,
+                        "name": name, "origin": "declared", "file": fn, "line": ln,
+                        "type_facet": token_value(fields, "TYPE:"),
+                        "visible": not any(f.strip() == "VISIBLE:NO" for f in fields),
+                        "category": token_value(fields, "CATEGORY:")}
+                for n in (name, key):
+                    if n:
+                        internal_rows.setdefault((rk, n.lower()), unit)
                 continue
             visible = not any(f.strip() == "VISIBLE:NO" for f in fields)
             if first.endswith(".FORGET"):
@@ -406,9 +432,11 @@ def enumerate_book(corpus, book, rel, corpus_pcs, names):
                 if any(f.lstrip().startswith("TYPE:") and "FavoredClassBonus" in f.lstrip()[5:].split(".")
                        for f in fields):
                     disp["race_favored_class_bonus_row"] += 1
+                    left_out.update(("race_trait", n.lower()) for n in (first, token_value(fields, "KEY:")) if n)
                     continue
                 if any(f.strip() == "CATEGORY:Choice" for f in fields):
                     disp["race_choice_suboption_row"] += 1
+                    left_out.update(("race_trait", n.lower()) for n in (first, token_value(fields, "KEY:")) if n)
                     continue
                 if (not has_token(fields, "TYPE:") and not has_token(fields, "DESC:")
                         and not has_token(fields, "BONUS") and any("AUTOMATIC" in f for f in fields)):
@@ -440,7 +468,8 @@ def enumerate_book(corpus, book, rel, corpus_pcs, names):
             units.append({"book": attributed, "source_book": book, "kind": rk, "key": name if key is None else key,
                           "name": name, "origin": origin, "file": fn, "line": ln,
                           "type_facet": token_value(fields, "TYPE:"), "visible": visible})
-    return {"disp": disp, "units": units, "mod_targets": mod_targets, "categories": categories,
+    return {"disp": disp, "units": units, "mod_targets": mod_targets, "categories": categories, "left_out": left_out,
+            "internal_rows": internal_rows,
             "unknown": unknown, "not_enumerated": sorted(not_enumerated)}
 
 
@@ -474,16 +503,39 @@ def disambiguate(units, categories):
     return units
 
 
-def enumerate_corpus(corpus: str, book_dirs: dict[str, str]):
-    """Every table book, as the retired producer's `main` did: (book -> enumeration, final units)."""
+def enumerate_corpus(corpus: str, book_dirs: dict[str, str], frozen_books=frozenset()):
+    """Every table book, as the retired producer's `main` did: (book -> enumeration, final units).
+    The two `.MOD` rules the retired producer lacked (a `.MOD` of the book's own Internal row holds that row as
+    the unit instead of a rescue; a `.MOD` whose target is a typo of a held key is listed) apply to added books only: a book of `frozen_books` keeps the frozen file's units, which are never edited."""
     names = {b: book_name_sets(os.path.join(corpus, d)) for b, d in book_dirs.items()}
     corpus_pcs = set().union(set(), *(pcs for _m, pcs in names.values()))
     en = {b: enumerate_book(corpus, b, book_dirs[b], corpus_pcs, names) for b in sorted(book_dirs)}
     declared = {(u["kind"], s.lower()) for e in en.values() for u in e["units"] for s in (u["name"], u["key"])}
+    left_out = set().union(*(e["left_out"] for e in en.values())) - declared
     for b, e in en.items():
         rescued, e["mod_only_rescue"], e["duplicate_mod_target"], e["duplicate_identity"] = set(), 0, 0, 0
+        e["mod_of_a_row_left_out"], e["internal_rows_held_for_their_mod"], e["mod_typo_targets"] = 0, 0, {}
+        held_internal = set()
         for kind, base, fn, ln, resolved in e["mod_targets"]:
             if (kind, base.lower()) in declared or (kind == "ability" and ("trait", base.lower()) in declared):
+                continue
+            new_rules = b not in frozen_books
+            internal = e["internal_rows"].get((kind, base.lower())) if new_rules else None
+            if internal is not None:  # this book declares the key as an Internal row: that row is the unit, once
+                if id(internal) not in held_internal:
+                    held_internal.add(id(internal))
+                    e["internal_rows_held_for_their_mod"] += 1
+                    e["disp"]["internal_namespace"] -= 1
+                    e["disp"]["unit_row"] += 1
+                    e["categories"][(internal["file"], internal["line"])] = internal.pop("category")
+                    e["units"].append(internal)
+                continue
+            fixed = mod_typo_correction(base)
+            if new_rules and fixed is not None and (kind, fixed.lower()) in declared:  # a typo of a held key: listed, no unit
+                e["mod_typo_targets"][f"{fn}:{ln}"] = f"{base} -> {fixed}"
+                continue
+            if (kind, base.lower()) in left_out:  # the row is no unit by rule; its `.MOD` does not undo that
+                e["mod_of_a_row_left_out"] += 1
                 continue
             if (kind, base.lower()) in rescued:  # a second `.MOD` of one rescued base: no unit
                 e["duplicate_mod_target"] += 1
@@ -513,6 +565,17 @@ def enumerate_corpus(corpus: str, book_dirs: dict[str, str]):
     units = [u for u in units if u["id"] not in DUPLICATE_CHOOSER_IDS]
     units.sort(key=lambda u: (u["book"], KINDS.index(u["kind"]), u["key"], u["id"]))
     return en, units
+
+
+# Units of an added book left out because the record is the creature of a third-party copyright line of
+# the book's `.pcc` (the license rule for added books: such a record is left out and listed). unit id ->
+# the reason, printed in the book's `third_party_left_out`.
+_DEATH_WORM = "the Death Worm: a third-party monster-book `COPYRIGHT:` line of _heroes_of_golarion.pcc"
+THIRD_PARTY_LEFT_OUT: dict[str, str] = {
+    "heroes_of_golarion:companion:companion_death_worm": _DEATH_WORM,
+    "heroes_of_golarion:companion:beast_speaker_mastery_death_worm": _DEATH_WORM,
+    "heroes_of_golarion:ability:beast_speaker_companion_death_worm": _DEATH_WORM,
+}
 
 
 # --- oracle and frozen file -------------------------------------------------------------------------
@@ -550,7 +613,7 @@ def produce(repo: str, corpus: str, sha: str, books: list[str], book_dirs: dict[
         if b == SHARED_LIBRARY:
             raise Refused(f"{b}: the shared library; its rows belong to the books that print them")
     asked = sorted(set(books))
-    en, units = enumerate_corpus(corpus, book_dirs) if asked else ({}, [])
+    en, units = enumerate_corpus(corpus, book_dirs, frozen) if asked else ({}, [])
     out_books, out_units = [], []
     for b in asked:
         e = en[b]
@@ -560,13 +623,20 @@ def produce(repo: str, corpus: str, sha: str, books: list[str], book_dirs: dict[
         n = e["disp"]["unit_row"] + e["mod_only_rescue"] - e["duplicate_identity"]
         if n != len(us) or any(u["book"] != b for u in us):
             raise Refused(f"{b}: units {len(us)} != unit_row + mod_only_rescue - duplicate_identity ({n})")
+        left_out = {u["id"]: THIRD_PARTY_LEFT_OUT[u["id"]] for u in us if u["id"] in THIRD_PARTY_LEFT_OUT}
+        us = [u for u in us if u["id"] not in left_out]
         unproven = sorted({u["kind"] for u in us} - KINDS_PROVEN)
         if unproven:
             raise Refused(f"{b}: unproven kind(s) {', '.join(unproven)} (KINDS_PROVEN; see --agreement)")
         out_books.append({"id": b, "dir": book_dirs[b], "rows": sum(e["disp"].values()), "units": len(us),
                           "dispositions": dict(e["disp"]), "duplicate_identity": e["duplicate_identity"],
                           "duplicate_mod_target": e["duplicate_mod_target"],
-                          "mod_only_rescue": e["mod_only_rescue"], "files_not_enumerated": e["not_enumerated"]})
+                          "mod_only_rescue": e["mod_only_rescue"], "files_not_enumerated": e["not_enumerated"],
+                          **({"mod_of_a_row_left_out": e["mod_of_a_row_left_out"]} if e["mod_of_a_row_left_out"] else {}),
+                          **({"internal_rows_held_for_their_mod": e["internal_rows_held_for_their_mod"]}
+                             if e["internal_rows_held_for_their_mod"] else {}),
+                          **({"mod_typo_targets": e["mod_typo_targets"]} if e["mod_typo_targets"] else {}),
+                          **({"third_party_left_out": left_out} if left_out else {})})
         out_units += [{"id": u["id"], "book": b, "kind": u["kind"], "name": u["name"], "corpus_key": u["key"],
                        "origin": u["origin"], "visible": u["visible"], "type_facet": u["type_facet"],
                        "source_file": u["file"], "source_line": u["line"]} for u in us]
@@ -576,7 +646,7 @@ def produce(repo: str, corpus: str, sha: str, books: list[str], book_dirs: dict[
         "oracle_sha": sha,
         "contract": ("Units of the Pathfinder books added after the frozen docs/work-inventory.json, made by the "
                      "retired producer's enumeration rules. Every row of an added book is in exactly one "
-                     "disposition; units = unit_row + mod_only_rescue - duplicate_identity per book. "
+                     "disposition; units = unit_row + mod_only_rescue - duplicate_identity - third_party_left_out per book. "
                      "Deterministic: no timestamp."),
         "kinds_proven": sorted(KINDS_PROVEN),
         "books": out_books,
@@ -605,7 +675,7 @@ def agreement(repo: str, corpus: str, book_dirs: dict[str, str], tsv: str) -> in
     frozen, produced = defaultdict(dict), defaultdict(dict)
     for u in funits:
         frozen[u["kind"]][(u["book"], u["source_file"], u["source_line"])] = u
-    en, units = enumerate_corpus(corpus, book_dirs)
+    en, units = enumerate_corpus(corpus, book_dirs, books)
     for u in units:
         if u["book"] in books:
             produced[u["kind"]][(u["book"], u["file"], u["line"])] = u
@@ -635,11 +705,28 @@ def agreement(repo: str, corpus: str, book_dirs: dict[str, str], tsv: str) -> in
     return 0
 
 
+def books_in_file(out: str) -> list[str]:
+    """The book ids of an inventory file; a file that is not one is refused (exit 1), not a traceback."""
+    with open(out, encoding="utf-8") as fh:
+        text = fh.read()
+    try:
+        return [b["id"] for b in json.loads(text)["books"]]
+    except (ValueError, KeyError, TypeError) as e:
+        raise Refused(f"{out}: not a book inventory ({type(e).__name__}: {e})")
+
+
+def books_to_write(out: str, asked: list[str], replace: bool) -> list[str]:
+    """The books the written file holds: those already in it plus the asked ones (only the asked, with --replace)."""
+    have = [] if replace or not os.path.exists(out) else books_in_file(out)
+    return list(dict.fromkeys(have + asked))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out")
     ap.add_argument("--book", action="append", default=[])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--replace", action="store_true", help="the file holds only the --book arguments")
     ap.add_argument("--agreement")
     ap.add_argument("--repo", default=REPO)
     a = ap.parse_args(argv)
@@ -656,14 +743,14 @@ def main(argv=None) -> int:
         if a.check:
             with open(out, encoding="utf-8") as fh:
                 have = fh.read()
-            books = [b["id"] for b in json.loads(have)["books"]]
+            books = books_in_file(out)
             if render(produce(a.repo, corpus, sha, books, book_dirs)) != have:
                 print(f"DIFFERS {a.out}: run book_inventory_producer.py --out {a.out}"
                       + "".join(f" --book {b}" for b in books), file=sys.stderr)
                 return 1
             print(f"OK {a.out} books={len(books)}")
             return 0
-        inv = produce(a.repo, corpus, sha, a.book, book_dirs)
+        inv = produce(a.repo, corpus, sha, books_to_write(out, a.book, a.replace), book_dirs)
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(render(inv))
         print(f"wrote {a.out} books={inv['totals']['books']} units={inv['totals']['units']}")

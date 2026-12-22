@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Lepidstadt Inspector ~ Interrogation",
+    "name": "Interrogation",
+    "class": "Investigator",
+    "description": "A Lepidstadt inspector is a master of harrying others until they cooperate with his investigations, and knows instinctively when the answers he receives are falsehoods. He adds +%1 to Intimidate checks made to influence a creature's attitude and to Sense Motive checks.|InspectorInterrogationBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lepidstadt Inspector ~ Interrogation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Features.LepidstadtInspectorClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InspectorInterrogationBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A Lepidstadt inspector is a master of harrying others until they cooperate with his investigations, and knows instinctively when the answers he receives are falsehoods. He adds +%1 to Intimidate checks made to influence a creature's attitude and to Sense Motive checks.|InspectorInterrogationBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Intimidate=Influence a creature's attitude|InspectorInterrogationBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sense Motive|InspectorInterrogationBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspectorInterrogationBonus|max(1,InvestigatorLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 258,
+    "record_key": "Lepidstadt Inspector ~ Interrogation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

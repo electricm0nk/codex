@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Reliquarian ~ Diminished Focus Power",
+    "name": "Diminished Focus Power",
+    "class": "Reliquarian",
+    "description": "A reliquarian learns only the base focus power from one implement school at 1st level. She gains additional focus powers as normal. This ability alters focus powers.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reliquarian ~ Diminished Focus Power"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occultist Class Features.ReliquarianClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "A reliquarian learns only the base focus power from one implement school at 1st level. She gains additional focus powers as normal. This ability alters focus powers."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OccultistImplementSchool|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OccultistFocusPower|-1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 138,
+    "record_key": "Reliquarian ~ Diminished Focus Power"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

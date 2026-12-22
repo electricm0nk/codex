@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Bekyar Demon Dancer ~ Demonic Conquest",
+    "name": "Demonic Conquest",
+    "class": "Skald",
+    "description": "The Bekyar demon dancer's dances warp the minds of those who accept them even further. Whenever anyone affected by his inspired rage makes an attack against a creature, the urge to dominate this foe rises within the affected ally. The ally can attempt to resist this urge with a Will save (DC %1). If she fails the save or chooses not to attempt one, the Strength and Constitution bonuses of the demon dancer's inspire rage increase by 2, and she must continue to attack the same target each round. Once the target is defeated, she must burn or cut the symbol of a demon the Bekyar demon dancer worships into the target's flesh, which is a full-round action. The need to conquer and brand foes ends after this action or after the demon dancer stops performing, whichever comes first.|10+SkaldLVL/2+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bekyar Demon Dancer ~ Demonic Conquest"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.BekyarDemonDancerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The Bekyar demon dancer's dances warp the minds of those who accept them even further. Whenever anyone affected by his inspired rage makes an attack against a creature, the urge to dominate this foe rises within the affected ally. The ally can attempt to resist this urge with a Will save (DC %1). If she fails the save or chooses not to attempt one, the Strength and Constitution bonuses of the demon dancer's inspire rage increase by 2, and she must continue to attack the same target each round. Once the target is defeated, she must burn or cut the symbol of a demon the Bekyar demon dancer worships into the target's flesh, which is a full-round action. The need to conquer and brand foes ends after this action or after the demon dancer stops performing, whichever comes first.|10+SkaldLVL/2+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 312,
+    "record_key": "Bekyar Demon Dancer ~ Demonic Conquest"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

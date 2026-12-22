@@ -1,1 +1,1 @@
-{"var":"ve4920848593c347a","label":"Dwarf Investigator Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:24"]}}
+{"var":"ve4920848593c347a","label":"Dwarf Investigator Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:dwarf_favored_class_bonus_perception_and_trap_sense"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:dwarf_favored_class_bonus_perception_and_trap_sense","expr":{"Const":1},"when":"Always"}],"provenance":{}}

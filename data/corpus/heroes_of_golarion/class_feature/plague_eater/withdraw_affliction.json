@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Plague Eater ~ Withdraw Affliction",
+    "name": "Withdraw Affliction",
+    "class": "Plague Eater",
+    "description": "At 16th level, a plague eater can reach into a body, remove an affliction directly from the flesh, and use the diseased matter as a weapon. She can cast withdraw affliction once per day as a spell-like ability with a caster level equal to her spiritualist level. This replaces call spirit.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Plague Eater ~ Withdraw Affliction"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Spiritualist|CASTERLEVEL=classlevel(\"Spiritualist\")|Withdraw Affliction"
+      },
+      {
+        "key": "DESC",
+        "value": "At 16th level, a plague eater can reach into a body, remove an affliction directly from the flesh, and use the diseased matter as a weapon. She can cast withdraw affliction once per day as a spell-like ability with a caster level equal to her spiritualist level."
+      },
+      {
+        "key": "DESC",
+        "value": "This replaces call spirit.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 24,
+    "record_key": "Plague Eater ~ Withdraw Affliction"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

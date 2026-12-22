@@ -149,9 +149,14 @@ impl<'a, T: Send + Sync + 'static> IntoIterator for &'a Derived<T> {
 }
 
 pub mod acg;
+pub mod advanced_class_origins;
+pub mod occult_origins;
+pub mod haunted_heroes_handbook;
+pub mod blood_of_the_beast;
 pub mod advanced_race_guide;
 pub mod adventurers_armory_2;
 pub mod adventurers_guide;
+pub mod animal_archive;
 pub mod apg;
 pub mod archetype_swap;
 pub mod beastiary1;
@@ -181,6 +186,8 @@ pub mod inner_sea_races;
 pub mod inner_sea_temples;
 pub mod inner_sea_world_guide;
 pub mod melee_tactics_toolbox;
+pub mod monster_hunters_handbook;
+pub mod technology_guide;
 pub mod monster_chassis;
 pub mod monster_codex;
 pub mod mythic_adventures;
@@ -510,4 +517,39 @@ pub enum RuleSetId {
     /// come through `feat_gap_tables`, its spells through
     /// `rules_catalog::melee_tactics_toolbox::spell_list`.
     MeleeTacticsToolbox,
+    /// Adventurer's Armory, a Player Companion book added through the one book table. Its feats
+    /// come through `feat_gap_tables`; it has no spells.
+    AdventurersArmory,
+    /// Technology Guide, a Campaign Setting book added through the one book table. Its feats come
+    /// through `feat_gap_tables`, its spells through `rules_catalog::technology_guide::spell_list`.
+    TechnologyGuide,
+    /// Monster Hunter's Handbook, a Player Companion book added through the one book table. Its
+    /// feats come through `feat_gap_tables`, its spells through
+    /// `rules_catalog::monster_hunters_handbook::spell_list`.
+    MonsterHuntersHandbook,
+    /// Animal Archive, a Player Companion book added through the one book table. Its feats come
+    /// through `feat_gap_tables`, its spells through `rules_catalog::animal_archive::spell_list`.
+    AnimalArchive,
+    /// Martial Arts Handbook, a Player Companion book added through the one book table. Its feats
+    /// come through `feat_gap_tables`; it prints no spells.
+    MartialArtsHandbook,
+    /// Advanced Class Origins, a Player Companion book added through the one book table. Its
+    /// feats come through `feat_gap_tables`, its spells through
+    /// `rules_catalog::advanced_class_origins::spell_list`.
+    AdvancedClassOrigins,
+    /// Occult Origins, a Player Companion book added through the one book table. Its
+    /// feats come through `feat_gap_tables`, its spells through
+    /// `rules_catalog::occult_origins::spell_list`.
+    OccultOrigins,
+    /// Haunted Heroes Handbook, a Player Companion book added through the one book table. Its
+    /// feats come through `feat_gap_tables`, its spells through
+    /// `rules_catalog::haunted_heroes_handbook::spell_list`.
+    HauntedHeroesHandbook,
+    /// The Player Companion book `heroes_of_golarion` (`SOURCESHORT:HEOG`), added through the one book
+    /// table; named by its book code because its title holds a Product Identity term. Its feats come
+    /// through `feat_gap_tables`; it has no spells.
+    Heog,
+    /// Blood of the Beast, a Player Companion book added through the one book table. Its feats come
+    /// through `feat_gap_tables`, its spells through `rules_catalog::blood_of_the_beast::spell_list`.
+    BloodOfTheBeast,
 }

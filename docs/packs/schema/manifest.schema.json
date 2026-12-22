@@ -1,14 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:codex-pack:rules-1.0:manifest",
-  "x-rules-version": "1.0",
+  "x-rules-version": "1.1",
   "x-limits": {
-    "pack_bytes": 52428800,
+    "pack_bytes": 524288000,
     "image_bytes": 5242880,
+    "form_bytes": 104857600,
     "records": 20000
   },
   "title": "Pack manifest (MANIFEST.json)",
-  "description": "What the pack is, who made it, its licence, the rules version and engine it needs, and how many records of each kind it carries. x-limits are the pack limits of rules 1.0: the whole file, one image, all records together. The checker enforces the totals; this schema enforces the per-kind count.",
+  "description": "What the pack is, who made it, its licence, the rules version and engine it needs, and how many records of each kind it carries. x-limits are the pack limits of rules 1.x: the whole file, one image, the sheet form, all records together. The checker enforces the totals; this schema enforces the per-kind count.",
   "type": "object",
   "required": ["pack_id", "name", "version", "rules_version", "engine", "maker", "license", "kinds"],
   "properties": {

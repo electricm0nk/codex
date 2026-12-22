@@ -216,7 +216,9 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel"
+        ],
         "identity": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_arms_armor_lst_18)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -255,7 +257,9 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel"
+        ],
         "identity": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_arms_armor_lst_27)",
         "intelligent_item": null,
         "is_modifier": false,

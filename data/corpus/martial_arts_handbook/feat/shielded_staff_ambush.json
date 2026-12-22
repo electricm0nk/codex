@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Shielded Staff Ambush",
+    "category": "Combat",
+    "name": "Shielded Staff Ambush",
+    "description": "You can hit an enemy unexpectedly with a maneuver. While in Shielded Staff Style, if you hit a target with a shielded staff, you can attempt either a bull rush, disarm, sunder, or trip combat maneuver check as an immediate action. You lose your shield bonus until the start of your next turn if you attempt this combat maneuver.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Shielded Staff Style,Two-Weapon Fighting",
+      "PRETEXT:Dex 15",
+      "PREVARGTEQ:PreStatScore_Dex,15",
+      "PRETOTALAB:4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 33,
+    "record_key": "Shielded Staff Ambush"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

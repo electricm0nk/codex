@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:50:55Z",
+  "data": {
+    "key": "Expanded Studies",
+    "category": "General",
+    "name": "Expanded Studies",
+    "description": "You're part of a group or organization with access to greater magical mysteries than you understand yourself, and you have learned from your colleagues' eldritch expertise. You add 7th-level spells to your spell list for purposes of using spell completion and spell trigger magic items. If you're a hunter, you add 7th-level druid spells to your list. If you're a warpriest, you add 7th-level cleric spells to your list. This doesn't give you the ability to cast spells of this level, only to act as though your spell list included them when using appropriate magic items. For example, a 16th-level hunter has access to druid spells of only 1st to 6th levels. Thus, the hunter can't use spell completion or spell trigger magic items of druid spells of 7th level or higher without succeeding at a Use Magic Device check. If the hunter takes Eldritch Studies, she doesn't gain the ability to cast 7th-level druid spells, but she could use a scroll of heal or a wand of summon nature's ally VII without needing to attempt a Use Magic Device check.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_feats.lst",
+    "sha256": "05639be80fa7583c9c8554b29eaddffae9714f2c0bb23ae23b53303fbffb4751",
+    "line": 11,
+    "record_key": "Expanded Studies"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

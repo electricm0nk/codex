@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 4800.0,
+    "description": null,
+    "key": "Circlet of Speaking",
+    "name": "Circlet of Speaking",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Headband"
+      },
+      {
+        "key": "COST",
+        "value": "4800"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-15T03:26:19Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 141,
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_equipment.lst",
+    "record_key": "Circlet of Speaking",
+    "sha256": "0f571a40d0e830e9ade94e0a1c9aac4825552abcf3ad1cf9ef227de8da4dbadf"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

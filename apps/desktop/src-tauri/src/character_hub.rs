@@ -938,13 +938,25 @@ pub(crate) fn sheet_lines_for(
             let race_traits: Vec<String> =
                 resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
             let computed = base.clone().with_sheet_rules(input, package, &race_traits);
-            let bonuses = feat_skill_bonuses(package, &computed.sheet_lines);
             let unprinted = computed.held_unprinted_lines(input, package, &race_traits);
+            let bonuses = feat_skill_bonuses(package, &computed.sheet_lines, &unprinted);
             let notes = conditional_notes(package, &computed.sheet_lines, &unprinted);
             (map_sheet_lines_dto(&computed.sheet_lines), None, bonuses, notes)
         }
         Err(reason) => (Vec::new(), Some(reason.clone()), FeatSkillBonuses::default(), ConditionalNotes::default()),
     }
+}
+
+/// The lines of the held rules that print none (`PilotBaseChassisComputation::held_unprinted_lines`), over the
+/// same package and racial traits as [`sheet_lines_for`]: read only for their DR and SR entries. An item's
+/// rules are left out: a worn item's DR and SR are read off the item (`resistances_for`).
+fn held_unprinted_lines_for(input: &CharacterInput, base: &PilotBaseChassisComputation) -> Vec<SheetLineDto> {
+    use codex::rules_core::sheet_rule::Subject;
+    let Ok(package) = sheet_rule_package() else { return Vec::new() };
+    let race_traits: Vec<String> = resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
+    let lines = base.held_unprinted_lines(input, package, &race_traits);
+    let of_character: Vec<_> = lines.into_iter().filter(|line| package.rule(&line.id).is_some_and(|rule| rule.subject != Subject::Item)).collect();
+    map_sheet_lines_dto(&of_character)
 }
 
 /// The character's feat pools, read through the same package and racial traits as its sheet lines, with the
@@ -2012,16 +2024,7 @@ fn build_create_input(
             levels.insert(0, CharacterClassLevel { class_id, level: hit_dice });
         }
     }
-    // A creature race with no Create record carries its record's ability adjustments on the saved
-    // scores, as an import of it does; a Create race's come from its chassis.
-    if crate::race_catalog::race_corpus().as_ref().is_ok_and(|corpus| corpus.resolve_key(&request.race_id).is_none()) {
-        let adjustments = codex::rules_core::pilot_compute::creature_ability_adjustments(&character_input);
-        let scores = &mut character_input.chosen.ability_scores;
-        let fields = [&mut scores.strength, &mut scores.dexterity, &mut scores.constitution, &mut scores.intelligence, &mut scores.wisdom, &mut scores.charisma];
-        for (score, adjustment) in fields.into_iter().zip(adjustments) {
-            *score += adjustment;
-        }
-    }
+    add_creature_ability_adjustments(&mut character_input);
     match resolve_alternate_trait_choices(&request.race_id, &request.selected_alternate_trait_keys) {
         Ok(choices) => character_input.chosen.selected_choices.extend(choices),
         Err(diagnostics) => return Err(diagnostics),
@@ -3089,6 +3092,43 @@ fn sheet_skill_trait_modifier_rows(input: &CharacterInput) -> Vec<ExplanationDto
         .collect()
 }
 
+/// A creature race with no Create record carries its record's ability adjustments on the saved
+/// scores, as an import of it does; a Create race's come from its chassis. `false` when nothing changed.
+fn add_creature_ability_adjustments(input: &mut CharacterInput) -> bool {
+    if !crate::race_catalog::race_corpus().as_ref().is_ok_and(|corpus| corpus.resolve_key(&input.chosen.race_id).is_none()) {
+        return false;
+    }
+    let adjustments = codex::rules_core::pilot_compute::creature_ability_adjustments(input);
+    let scores = &mut input.chosen.ability_scores;
+    let fields = [&mut scores.strength, &mut scores.dexterity, &mut scores.constitution, &mut scores.intelligence, &mut scores.wisdom, &mut scores.charisma];
+    for (score, adjustment) in fields.into_iter().zip(adjustments) {
+        *score += adjustment;
+    }
+    adjustments != [0; 6]
+}
+
+/// The first build whose Create and Import add a creature race's ability adjustments to the saved
+/// scores (release `alpha-v0.46.188`; Create from `dfb17bea87`, Import from `36aef3f407`).
+const FIRST_BUILD_WITH_CREATURE_SCORES: u32 = 188;
+/// Appended to a save's app version once its first load added the adjustments.
+const CREATURE_SCORES_MARK: &str = "+creature-scores";
+
+/// A save written by a released build before [`FIRST_BUILD_WITH_CREATURE_SCORES`] holds a creature's
+/// scores as the player set them: add the adjustments once, mark the version, and save. A version with
+/// no build number (a development build, `0.49.0`, `codex-dev`) is not known to be old and is left alone.
+fn migrate_old_creature_scores(root: &Path, envelope: &mut SavedCharacterEnvelope) -> Result<(), String> {
+    let version = &envelope.app_or_runtime_version;
+    let build = version.split('.').nth(2).and_then(|build| build.parse::<u32>().ok()).unwrap_or(0);
+    if version.ends_with(CREATURE_SCORES_MARK) || !(1..FIRST_BUILD_WITH_CREATURE_SCORES).contains(&build) {
+        return Ok(());
+    }
+    if add_creature_ability_adjustments(&mut envelope.character_input) {
+        envelope.app_or_runtime_version.push_str(CREATURE_SCORES_MARK);
+        save_and_mirror(envelope, root)?;
+    }
+    Ok(())
+}
+
 pub(crate) fn load_saved_character_at_root(
     root: &Path,
 ) -> Result<LoadSavedCharacterResponse, String> {
@@ -3145,7 +3185,8 @@ fn sheet_weighing(
 /// as [`codex::rules_core::encumbrance::SheetLoad`] so its Armor Class is the sheet's.
 pub(crate) fn sheet_load_at_root(root: &Path, input: &CharacterInput) -> Result<codex::rules_core::encumbrance::EncumbranceLevel, String> {
     let held_rows = held_copy_rows(root, input)?;
-    let sets = equipment_sets_at_root(root, input, &held_rows)?;
+    // Read, never written: Recompute and a change's response read the load without saving the sets.
+    let (sets, _) = equipment_sets_unsaved_at_root(root, input, &held_rows)?;
     let copy_keys = selection_copy_keys(&input.chosen.equipment_selections);
     let held_by_key: Vec<(CopyKey, &str, &[String])> = copy_keys
         .iter()
@@ -3161,6 +3202,7 @@ pub(crate) fn sheet_load_at_root(root: &Path, input: &CharacterInput) -> Result<
 fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
     // The store's load already moves an old save's family ranks to one specialty (`decisions.md §2.2`).
     let mut envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
+    migrate_old_creature_scores(root, &mut envelope)?;
     build_character_ledger_on_first_load(root, &envelope.character_input);
     // Before anything computes: an old save gets its Default set and its bundle pieces (§8, §30).
     let held_rows = held_copy_rows(root, &envelope.character_input)?;
@@ -3349,12 +3391,15 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         .map(|(copy, selection)| (copy_display_name(&sets, copy, &selection.item_id), selection.applied_modifiers.clone()))
         .collect();
     sheet.resistances = resistances_for(&envelope.character_input, &sheet, &worn_copies);
+    let unprinted = held_unprinted_lines_for(&sheet_input, &corpus_receipt.base);
+    sheet.resistances.add_held_unprinted(unprinted.iter().map(|line| (line.id.as_str(), line.label.as_str(), line.prose.as_str())));
     sheet.explanations.extend(map_explanations_dto(&codex::rules_core::pilot_compute::resistances::damage_reduction_rows(&sheet.resistances)));
     push_level_and_spell_resistance_rows(&envelope.character_input, &mut sheet);
     push_armor_and_shield_rows(&sheet_input, &corpus_receipt.corpus_derived.equipment_effects, &copy_keys, &sets, &mut sheet.explanations);
     let ability_modifiers = snapshot.as_ref().map_or(corpus_receipt.base.ability_modifiers, |snapshot| snapshot.ability_modifiers);
     let selected_skill_modifiers = snapshot.as_ref().map(|snapshot| snapshot.skill.selected_modifier);
-    push_skill_total_rows(&envelope.character_input, ability_modifiers, selected_skill_modifiers, &mut sheet);
+    let item_skill_ranks = item_granted_skill_ranks(&sets, &copy_keys, &envelope.character_input.chosen.equipment_selections);
+    push_skill_total_rows(&envelope.character_input, ability_modifiers, selected_skill_modifiers, &item_skill_ranks, &mut sheet);
     Ok((sheet, breakdowns.into_iter().map(|breakdown| breakdown.copy).collect()))
 }
 
@@ -3428,7 +3473,9 @@ fn push_thrown_line_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
             let die_id = format!("combat.weapon_base_damage.{second}");
             let die_held = held(&die_id);
             let feat_row = sheet.explanations.iter().find(|row| row.id == feat_id).map(|row| row.value);
-            let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
+            // Power Attack is on melee damage only; this line's attack is not a melee attack.
+            let melee_only = |feat: &&WeaponFeatEffectDto| feat.feat_key != codex::rules_core::damage_total::POWER_ATTACK_EFFECT;
+            let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().filter(melee_only).map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
             let row = weapon_damage_total_row(
                 &name,
                 weapon.base_dice.map(|dice| DiceExpression { count: dice.count, die_size: dice.die_size }),
@@ -3754,6 +3801,7 @@ fn push_skill_total_rows(
     input: &CharacterInput,
     abilities: codex::rules_core::pilot_compute::AbilityModifiers,
     selected: Option<codex::rules_core::pilot_compute::SelectedSkillModifiers>,
+    item_skill_ranks: &[(String, String)],
     sheet: &mut LoadSavedCharacterResponse,
 ) {
     let armor_check_penalty = codex::rules_core::pilot_compute_corpus::armor_check_penalty_from_corpus(input, corpus_fixture_bundle());
@@ -3764,10 +3812,18 @@ fn push_skill_total_rows(
         .iter()
         .map(|held| (held.class_id.clone(), class_skill_view(&codex::rules_core::sheet_rule::id_slug(&held.class_id), held.level)))
         .collect();
+    let hit_dice = sheet
+        .explanations
+        .iter()
+        .find(|row| row.id == "class_chassis.character_level")
+        .map_or_else(|| input.chosen.class_levels.iter().map(|held| i16::from(held.level)).sum(), |row| row.value);
     let mut rows = Vec::new();
     for skill_id in sheet_skill_row_ids_and(codex::rules_core::skill_allocation::allocated_specialty_ids(input)) {
         let skill = skill_id.trim_start_matches("skill:");
-        let ranks: i16 = input.chosen.skill_allocations.iter().filter(|allocation| allocation.skill_id == skill_id).map(|allocation| i16::from(allocation.ranks)).sum();
+        let bought: i16 = input.chosen.skill_allocations.iter().filter(|allocation| allocation.skill_id == skill_id).map(|allocation| i16::from(allocation.ranks)).sum();
+        // A worn item's ranks equal the Hit Dice and do not stack with the ranks bought.
+        let item_ranks = item_skill_ranks.iter().find(|(granted, _)| *granted == skill_id).filter(|_| hit_dice > bought);
+        let ranks = if item_ranks.is_some() { hit_dice } else { bought };
         let Some((ability, ability_modifier)) = sheet_skill_ability(&skill_id, abilities) else { continue };
         let granted_by: Vec<&str> = class_views
             .iter()
@@ -3792,6 +3848,7 @@ fn push_skill_total_rows(
         });
         let trait_row = format!("skill.trait_modifier.{skill}");
         let trait_modifier = sheet.explanations.iter().find(|row| row.id == trait_row).map_or(0, |row| row.value);
+        let speed_bonus = movement_speed_racial_bonus(sheet, skill);
         let mut detail = match engine_total {
             Some(total) => format!("{total:+} the engine's total (skill.selected_modifier.{skill})"),
             None => {
@@ -3817,7 +3874,13 @@ fn push_skill_total_rows(
         if trait_modifier != 0 {
             detail.push_str(&format!("; {trait_row} {trait_modifier:+}"));
         }
-        let value = engine_total.unwrap_or_else(|| skill_total(terms)) + trait_modifier + size + focus;
+        if speed_bonus != 0 {
+            detail.push_str(&format!("; {skill} speed {speed_bonus:+} racial"));
+        }
+        if let Some((_, item)) = item_ranks {
+            detail.push_str(&format!("; {item} grants {hit_dice} ranks (the Hit Dice) in place of {bought} bought"));
+        }
+        let value = engine_total.unwrap_or_else(|| skill_total(terms)) + trait_modifier + size + focus + speed_bonus;
         rows.push(ExplanationDto { id: format!("skill.total.{skill}"), value, detail });
         // The total's parts, each a row; misc is the rest, PCGen's own definition.
         let misc = value - ranks - ability_modifier;
@@ -3847,7 +3910,72 @@ fn push_skill_total_rows(
             rows.push(skill_ranks_row(skill, ranks));
         }
     }
+    rows.extend(untrained_knowledge_rows(&rows, &sheet.explanations));
     sheet.explanations.extend(rows);
+}
+
+/// CRB Swim and Climb: a creature with a swim (climb) speed "gains a +8 racial bonus on" Swim (Climb)
+/// checks. What the sheet adds for it when the character has a `speed.swim` (`speed.climb`) row: the +8
+/// less a racial bonus on that skill its racial traits already add (two racial bonuses do not stack;
+/// the higher counts). 0 for any other skill, or without the speed.
+fn movement_speed_racial_bonus(sheet: &LoadSavedCharacterResponse, skill: &str) -> i16 {
+    const SPEED_RACIAL_BONUS: i32 = 8;
+    if !matches!(skill, "swim" | "climb") || !sheet.explanations.iter().any(|row| row.id == format!("speed.{skill}") && row.value > 0) {
+        return 0;
+    }
+    let held = sheet.feat_skill_bonuses.racial_and_class.as_ref().map_or(0, |folded| {
+        folded.contributions.iter().filter(|c| c.skill == skill && !c.group && c.bonus_type.as_deref() == Some("Racial")).map(|c| c.value).max().unwrap_or(0)
+    });
+    i16::try_from((SPEED_RACIAL_BONUS - held.max(0)).max(0)).unwrap_or(0)
+}
+
+/// The untrained Knowledge line (`skill.*.knowledge`) of a character whose Bardic Knowledge lets every
+/// Knowledge check be made untrained: the parts of the lowest total of a Knowledge skill with no
+/// ranks, the bonus every Knowledge has. None without the feature, or with ranks in every Knowledge.
+fn untrained_knowledge_rows(skill_rows: &[ExplanationDto], sheet: &[ExplanationDto]) -> Vec<ExplanationDto> {
+    if !sheet.iter().any(|row| row.id.contains("bardic_knowledge") && row.value > 0 && !row.detail.contains("correctly absent")) {
+        return Vec::new();
+    }
+    let part = |prefix: &str, skill: &str| skill_rows.iter().find(|row| row.id.strip_prefix(prefix) == Some(skill)).map(|row| row.value);
+    let Some((skill, total)) = skill_rows
+        .iter()
+        .filter_map(|row| row.id.strip_prefix("skill.total.").filter(|skill| skill.starts_with("knowledge_")).map(|skill| (skill, row.value)))
+        .filter(|(skill, _)| part("skill.ranks.", skill) == Some(0))
+        .min_by_key(|(_, total)| *total)
+    else {
+        return Vec::new();
+    };
+    let (ability, armor_check) = (part("skill.ability_modifier.", skill).unwrap_or(0), part("skill.armor_check.", skill).unwrap_or(0));
+    let misc = total - ability;
+    let words = format!("Knowledge, untrained (Bardic Knowledge): as {skill}, which has no ranks");
+    vec![
+        ExplanationDto { id: "skill.ranks.knowledge".to_owned(), value: 0, detail: format!("0 ranks; {words}") },
+        ExplanationDto { id: "skill.ability_modifier.knowledge".to_owned(), value: ability, detail: format!("Intelligence {ability:+}; {words}") },
+        ExplanationDto { id: "skill.misc.knowledge".to_owned(), value: misc, detail: format!("Misc {misc:+} of a total {total:+}; {words}") },
+        ExplanationDto { id: "skill.armor_check.knowledge".to_owned(), value: armor_check, detail: format!("No armor check penalty; {words}") },
+    ]
+}
+
+/// The skills a worn copy grants ranks in, with the copy's name: a headband of vast intelligence's
+/// `MAX_KNW|<skill>` or `MAX_GNL|<skill>` line (the PCGen import keeps it on the copy, with or without
+/// its `EQMOD ` word). The ranks equal the Hit Dice (CRB Chapter 15, Headband of Vast Intelligence).
+fn item_granted_skill_ranks(sets: &EquipmentSets, copy_keys: &[CopyKey], selections: &[EquipmentSelection]) -> Vec<(String, String)> {
+    let fold = |text: &str| text.chars().filter(char::is_ascii_alphanumeric).collect::<String>().to_ascii_lowercase();
+    let skills = sheet_skill_row_ids();
+    let mut out = Vec::new();
+    for (copy, selection) in copy_keys.iter().zip(selections).filter(|(_, selection)| selection.active_state == ActiveState::EquippedActive) {
+        let Some(facts) = sets.copies.get(&copy.map_key()) else { continue };
+        for line in &facts.properties {
+            let Some((key, skill)) = line.strip_prefix("EQMOD ").unwrap_or(line).split_once('|') else { continue };
+            if !matches!(key.trim(), "MAX_KNW" | "MAX_GNL" | "Special Ability ~ Bonus Skill / Maximize Knowledge" | "Special Ability ~ Bonus Skill / Maximize Any Skill") {
+                continue;
+            }
+            if let Some(id) = skills.iter().find(|id| fold(id.trim_start_matches("skill:")) == fold(skill)) {
+                out.push((id.clone(), copy_display_name(sets, copy, &selection.item_id)));
+            }
+        }
+    }
+    out
 }
 
 fn skill_ranks_row(skill: &str, ranks: i16) -> ExplanationDto {
@@ -4020,16 +4148,45 @@ const FAST_MOVEMENT_ROWS: [(&str, bool); 5] = [
 ];
 
 /// The class and feat increases to the base land speed the worn armor and the load allow, each named,
-/// read from the engine's own rows: fast movement ([`FAST_MOVEMENT_ROWS`]) and Fleet (+5 ft. a pick,
-/// in light or no armor with a light load). Each comes before the armor or the load slows the speed.
+/// read from the engine's own rows: fast movement ([`FAST_MOVEMENT_ROWS`]; for a character with
+/// several classes, the same rows under the class's prefix, else its held feature's row and level) and Fleet (+5 ft. a pick, in
+/// light or no armor with a light load). Each comes before the armor or the load slows the speed.
 fn speed_increases(explanations: &[ExplanationDto], input: &CharacterInput, armor: Option<&str>, load: &str) -> Vec<(String, i16)> {
     let light_load = load == "Light";
     let below_heavy_load = matches!(load, "Light" | "Medium");
+    let allowed = |unarmored: bool| if unarmored { armor.is_none() && light_load } else { armor != Some("Heavy") && below_heavy_load };
     let mut increases: Vec<(String, i16)> = FAST_MOVEMENT_ROWS
         .iter()
-        .filter(|(_, unarmored)| if *unarmored { armor.is_none() && light_load } else { armor != Some("Heavy") && below_heavy_load })
+        .filter(|(_, unarmored)| allowed(*unarmored))
         .filter_map(|(id, _)| explanations.iter().find(|row| row.id == *id && row.value > 0).map(|row| (format!("fast movement ({id})"), row.value)))
         .collect();
+    // With several classes each class's rows carry a `multiclass.<class>.` prefix; where a class has
+    // none of them, its held feature's row (`…corpus_record.fast_movement`) and its level give the feet.
+    for held in &input.chosen.class_levels {
+        let class = codex::rules_core::sheet_rule::id_slug(&held.class_id);
+        let prefix = format!("multiclass.{class}.");
+        let stated = FAST_MOVEMENT_ROWS.iter().find_map(|(id, unarmored)| {
+            let id = format!("{prefix}{id}");
+            explanations.iter().find(|row| row.id == id).map(|row| (id, row.value, *unarmored))
+        });
+        let (id, feet, unarmored) = match stated {
+            Some(stated) => stated,
+            None => {
+                let id = format!("{prefix}class_feature.{class}.corpus_record.fast_movement");
+                if !explanations.iter().any(|row| row.id == id && row.value > 0 && !row.detail.contains("correctly absent")) {
+                    continue;
+                }
+                use codex::rules_core::rules_catalog::pathfinder_unchained::{barbarian_features, monk_features};
+                // The monk's rises 10 ft. every three levels and needs no armor; the others' are a flat 10 ft.
+                let monk = class.contains("monk");
+                let feet = if monk { monk_features::fast_movement_bonus_feet(held.level) } else { barbarian_features::fast_movement_bonus_feet(held.level) };
+                (format!("{id}, {class} {}", held.level), feet.unwrap_or(0), monk)
+            }
+        };
+        if feet > 0 && allowed(unarmored) {
+            increases.push((format!("fast movement ({id})"), feet));
+        }
+    }
     let fleet = feat_effects::base_speed_bonus_from_feats(&input.chosen.selected_feats);
     if fleet > 0 && matches!(armor, None | Some("Light")) && light_load {
         increases.push(("Fleet".to_owned(), fleet));
@@ -5209,7 +5366,9 @@ pub(crate) fn custom_equipment_quote(build: &CustomEquipmentBuild) -> Result<Cus
     if build.enhancement > 5 {
         return Err(format!("+{} is past +5", build.enhancement));
     }
-    if (build.enhancement > 0 || build.masterwork) && kind.is_none() {
+    // A tool is made masterwork by its own modifier (CRB "Masterwork tools"; PCGen `MWORKT`), not by a `+N`.
+    let masterwork_tool = build.masterwork && kind.is_none() && tags.iter().any(|tag| tag.eq_ignore_ascii_case("Tools"));
+    if (build.enhancement > 0 || (build.masterwork && !masterwork_tool)) && kind.is_none() {
         return Err(format!("'{base_id}' takes no masterwork or enhancement"));
     }
     let offered = custom_equipment_options(base_id);
@@ -5247,6 +5406,7 @@ pub(crate) fn custom_equipment_quote(build: &CustomEquipmentBuild) -> Result<Cus
     match kind {
         Some(kind) if build.enhancement > 0 => modifiers.push(kind.modifier_key(build.enhancement)),
         Some(kind) if build.masterwork && !part_records.iter().any(|record| quality(record)) => modifiers.push(kind.masterwork_key().to_owned()),
+        None if masterwork_tool => modifiers.push(codex::rules_core::equipment_effects::MASTERWORK_ITEM_KEY.to_owned()),
         _ => {}
     }
     modifiers.extend(parts);
@@ -6721,6 +6881,16 @@ fn location_from_state(active_state: ActiveState, slot: BodySlot) -> Location {
 /// (`decisions.md §8`), and every bundle copy with no stated pieces gets one bundle's
 /// (`decisions.md §30` Q8: weight unchanged); the file is written only when one of those changed it.
 fn equipment_sets_at_root(root: &Path, input: &CharacterInput, rows: &[HeldEquipmentCopyDto]) -> Result<EquipmentSets, String> {
+    let (sets, changed) = equipment_sets_unsaved_at_root(root, input, rows)?;
+    if changed {
+        save_sets(root, &sets)?;
+    }
+    Ok(sets)
+}
+
+/// [`equipment_sets_at_root`] without the save: the sets, and whether they differ from the file
+/// (an old save's Default set, a bundle's pieces). For a reader that must not write.
+fn equipment_sets_unsaved_at_root(root: &Path, input: &CharacterInput, rows: &[HeldEquipmentCopyDto]) -> Result<(EquipmentSets, bool), String> {
     let selections = &input.chosen.equipment_selections;
     let keys = selection_copy_keys(selections);
     let (mut sets, mut changed) = match equipment_sets::load(root).map_err(|err| err.message)? {
@@ -6748,10 +6918,7 @@ fn equipment_sets_at_root(root: &Path, input: &CharacterInput, rows: &[HeldEquip
             changed = true;
         }
     }
-    if changed {
-        save_sets(root, &sets)?;
-    }
-    Ok(sets)
+    Ok((sets, changed))
 }
 
 /// Each copy's pieces the sets file states, for `compute_encumbrance` and `container_loads`.
@@ -6784,7 +6951,7 @@ fn carried_load(
 ) -> codex::rules_core::encumbrance::EncumbranceComputation {
     let strength = apply_human_ability_bonus(input, &mut Vec::new()).strength;
     let (size, _) = codex::rules_core::contract::encumbrance_size(input);
-    codex::rules_core::encumbrance::compute_encumbrance_sized(&input.chosen.equipment_selections, corpus_fixture_bundle(), strength, size, extra, quantities, item_sizes, weight_overrides, weight_factors)
+    codex::rules_core::encumbrance::compute_encumbrance_sized(&input.chosen.equipment_selections, corpus_fixture_bundle(), strength, size, extra, quantities, item_sizes, weight_overrides, weight_factors, codex::rules_core::pilot_compute::character_legs(input))
 }
 
 /// The rows with each copy's location, custom name and pieces from the active set. A copy whose
@@ -11500,7 +11667,10 @@ mod tests {
         // `class_catalog_generic`'s own pin). Every CRB/APG prestige class now
         // reaches its converted chassis row here too, rather than
         // `class_chassis.unsupported`.
-        assert_eq!(names.len(), 125, "must cover all 125, not a partial sweep");
+        //
+        // 125 -> 126: `technology_guide` joined `CLASS_FAMILY_BOOKS` with its Technomancer (the same
+        // `load_generic_class_progressions` count `class_catalog_generic`'s own test pins at 126).
+        assert_eq!(names.len(), 126, "must cover all 126, not a partial sweep");
 
         let mut checked = 0usize;
         for (name, slug) in &names {
@@ -11515,8 +11685,8 @@ mod tests {
             checked += 1;
         }
         assert_eq!(
-            checked, 125,
-            "must have exercised all 125 conventional class records, not a partial sweep"
+            checked, 126,
+            "must have exercised all 126 conventional class records, not a partial sweep"
         );
     }
 
@@ -13081,7 +13251,8 @@ mod tests {
     fn the_draft_spell_options_state_known_quotas_for_hunter_skald_and_investigator() {
         // Brief 1 F7: these classes lost their picker under F5 for want of a known-spell row.
         for (class_id, id, expected) in [
-            ("class:hunter", "class_chassis.hunter.spontaneous.spells_known.spell_level_1", 2),
+            // 3 known, Summon Nature's Ally I among them (its `spells_known.automatic` row): the picker offers 2.
+            ("class:hunter", "class_chassis.hunter.spontaneous.spells_known.spell_level_1", 3),
             ("class:skald", "class_chassis.skald.spontaneous.spells_known.spell_level_1", 2),
             ("class:investigator", "class_spell.acg.investigator.formula_book_size.extract_level_1_and_higher", 2),
         ] {
@@ -13262,6 +13433,60 @@ mod tests {
         assert_ne!(created.0, base.strength, "the couatl's record states a Strength adjustment");
     }
 
+    /// A creature saved by a build before 188 (the first whose Create and Import add a creature race's
+    /// ability adjustments) holds its base scores. Its first load adds the adjustments once, saves them,
+    /// and marks the save so a second load adds nothing. A human of the same build, and a creature
+    /// of a build with no build number (a development build, `0.49.0`), keep their scores.
+    #[test]
+    fn an_old_save_of_a_creature_gets_its_ability_adjustments_once_at_load() {
+        let request = request_for_class("race:couatl", "class:couatl_outsider", 12);
+        let base = request.ability_scores.clone();
+        let base = (base.strength, base.dexterity, base.constitution, base.intelligence, base.wisdom, base.charisma);
+        let scores = |root: &Path| {
+            let s = SavedCharacterStore::load(root).expect("reload").character_input.chosen.ability_scores;
+            (s.strength, s.dexterity, s.constitution, s.intelligence, s.wisdom, s.charisma)
+        };
+        let old_save = |label: &str, request: &CreateCharacterRequest, version: &str| {
+            let root = tempdir(label);
+            let response = create_character_at_root(&root, request, version.to_owned()).expect("create call should not error");
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+            // The shape a build before 188 saved: the scores as the player set them.
+            let mut envelope = SavedCharacterStore::load(&root).expect("reload");
+            let s = &mut envelope.character_input.chosen.ability_scores;
+            (s.strength, s.dexterity, s.constitution, s.intelligence, s.wisdom, s.charisma) = (request.ability_scores.strength, request.ability_scores.dexterity, request.ability_scores.constitution, request.ability_scores.intelligence, request.ability_scores.wisdom, request.ability_scores.charisma);
+            SavedCharacterStore::save(&envelope, &root).expect("save the old shape");
+            root
+        };
+        let created = {
+            let root = tempdir("creature-scores-now");
+            create_character_at_root(&root, &request, "0.49.200".to_owned()).expect("create call should not error");
+            let created = scores(&root);
+            std::fs::remove_dir_all(&root).ok();
+            created
+        };
+        assert_ne!(created, base, "the couatl's record states adjustments");
+
+        let root = old_save("creature-scores-old", &request, "0.46.187");
+        assert_eq!(scores(&root), base, "the old shape");
+        load_saved_character_at_root(&root).expect("loads");
+        assert_eq!(scores(&root), created, "the first load adds the adjustments and saves them");
+        load_saved_character_at_root(&root).expect("loads again");
+        assert_eq!(scores(&root), created, "a second load adds nothing");
+        std::fs::remove_dir_all(&root).ok();
+
+        let root = old_save("creature-scores-dev", &request, "0.49.0");
+        load_saved_character_at_root(&root).expect("loads");
+        assert_eq!(scores(&root), base, "a development build's save is not known to be old");
+        std::fs::remove_dir_all(&root).ok();
+
+        let human = request_for_class("race:human", "class:fighter", 1);
+        let root = old_save("human-scores-old", &human, "0.46.187");
+        let before = scores(&root);
+        load_saved_character_at_root(&root).expect("loads");
+        assert_eq!(scores(&root), before, "a Create race's adjustments come from its chassis");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     /// A monster race is a race: its converted record states its racial hit dice as levels of a
     /// Monster-tagged class, the character holds them as class levels, and its base attack and
     /// saves are that class's row at that level. Three creatures, each read from its own record,
@@ -13394,7 +13619,7 @@ mod tests {
         for race in &monsters {
             let row = monster_race_row(&race.race_id).expect("table row");
             let key = race.race_id.strip_prefix("race:").expect("race: id");
-            let record = package.find("monster", &slug(key)).or_else(|| package.find("race", &slug(key)));
+            let record = package.race_record_of_kind("monster", &slug(key)).or_else(|| package.race_record_of_kind("race", &slug(key)));
             let Some(record) = record else {
                 disagreements.push(format!("{}: no converted record of its slug", race.race_id));
                 continue;
@@ -13961,6 +14186,70 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// A barbarian with a second class keeps fast movement (+10 ft.), and an unarmored monk with a
+    /// second class keeps his (+10 ft. per three monk levels): the class's rows under its
+    /// `multiclass.<class>.` prefix give it, as the class row does for one class.
+    #[test]
+    fn fast_movement_reaches_the_land_speed_of_a_character_with_two_classes() {
+        for (class, level, speed) in [("class:barbarian", 1, 40), ("class:monk", 6, 50)] {
+            let root = tempdir("two-class-speed");
+            let response = create_character_at_root(&root, &request_for_class("race:human", class, level), "test-version".to_owned()).expect("create call should not error");
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+            mutate_saved_character_at_root(&root, "2026-12-14T00:00:00Z", |input| {
+                input.chosen.class_levels.push(CharacterClassLevel { class_id: "class:fighter".to_owned(), level: 1 });
+            })
+            .expect("save");
+            // The created kit's Chain Shirt off: a monk's fast movement needs no armor.
+            worn_vs_carried_set(&root, "item:chain_shirt", ActiveState::SelectedInactive);
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            std::fs::remove_dir_all(&root).ok();
+            let row = loaded.explanations.iter().find(|row| row.id == "speed.land").expect("the row");
+            let held: Vec<(&str, i16)> = loaded.explanations.iter().filter(|row| row.id.contains("fast_movement") || row.id.starts_with("multiclass.")).map(|row| (row.id.as_str(), row.value)).collect();
+            let worn: Vec<&str> = loaded.explanations.iter().filter(|row| row.id.starts_with("defense.armor_total_ac.")).map(|row| row.detail.as_str()).collect();
+            assert_eq!(row.value, speed, "{class} {level} / fighter 1: {}; load {}; armor {worn:?}; {held:?}", row.detail, loaded.corpus_derived.encumbrance.level);
+            assert!(row.detail.contains("fast movement"), "{}", row.detail);
+        }
+    }
+
+    /// Bardic Knowledge lets every Knowledge check be made untrained: the sheet holds that line's parts
+    /// (`skill.*.knowledge`: no ranks, the Intelligence modifier, the misc bonus every Knowledge with no
+    /// ranks has, no armor check penalty). A character without it has no such line.
+    #[test]
+    fn bardic_knowledge_gives_the_untrained_knowledge_line_its_parts() {
+        for (class, held) in [("class:bard", true), ("class:fighter", false)] {
+            let root = saved_root_for("untrained-knowledge", compose_character_input(&request_for_class("race:human", class, 2)));
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            std::fs::remove_dir_all(&root).ok();
+            if !held {
+                assert_eq!(part_row(&loaded, "skill.misc.knowledge"), None, "{class}");
+                continue;
+            }
+            let intelligence = part_row(&loaded, "ability_modifier.intelligence").expect("the Intelligence row");
+            assert_eq!(part_row(&loaded, "skill.ranks.knowledge"), Some(0));
+            assert_eq!(part_row(&loaded, "skill.ability_modifier.knowledge"), Some(intelligence));
+            assert_eq!(part_row(&loaded, "skill.misc.knowledge"), Some(1), "Bardic Knowledge at bard 2: half the level");
+            assert_eq!(part_row(&loaded, "skill.armor_check.knowledge"), Some(0));
+        }
+    }
+
+    /// A headband of vast intelligence grants ranks equal to the wearer's Hit Dice in the skill its
+    /// copy names (`EQMOD MAX_KNW|<skill>`, the PCGen import's line); they do not stack with ranks
+    /// already held (CRB Chapter 15, Headband of Vast Intelligence).
+    #[test]
+    fn a_headband_grants_its_named_skill_ranks_equal_to_the_hit_dice() {
+        let root = tempdir("headband-ranks");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 5), &root).expect("seed save");
+        worn_vs_carried_hold(&root, "Headband of Vast Intelligence +2", ActiveState::EquippedActive);
+        assert_eq!(part_row(&load_saved_character_at_root(&root).unwrap(), "skill.ranks.knowledge_geography"), Some(0));
+        copy_overrides_write(&root, &sets_key("Headband of Vast Intelligence +2", 0), |facts| facts.properties = vec!["EQMOD MAX_KNW|Knowledge (Geography)".to_owned()]);
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&root).ok();
+        assert_eq!(part_row(&loaded, "skill.ranks.knowledge_geography"), Some(5), "5 Hit Dice");
+        let total = loaded.explanations.iter().find(|row| row.id == "skill.total.knowledge_geography").expect("the total");
+        assert!(total.detail.contains("Headband of Vast Intelligence +2"), "{}", total.detail);
+        assert_eq!(part_row(&loaded, "skill.ranks.knowledge_history"), Some(0), "only the named skill");
+    }
+
     /// A dwarf's darkvision is a row of the held records (`senses.darkvision`, 60 ft.), and Slow and
     /// Steady keeps its 20 ft. in heavy armor.
     #[test]
@@ -14162,26 +14451,8 @@ mod tests {
     /// the printed load at medium, and every one of them takes the medium load's terms.
     #[test]
     fn small_gear_under_the_light_limit_reads_a_light_load_on_every_number_the_load_moves() {
-        use codex::rules_core::size::SizeCategory;
         let root = tempdir("one-load-small-gear");
-        let mut envelope = level_up_test_envelope("race:halfling", 1);
-        envelope.character_input.chosen.ability_scores.strength = 20;
-        envelope.character_input.chosen.ability_scores.dexterity = 20;
-        SavedCharacterStore::save(&envelope, &root).expect("seed save should succeed");
-        adjust_character_money_at_root(&root, 100_000_000).expect("funding should succeed");
-        let light = load_read(&root);
-        assert_eq!(light.load, "Light");
-        let loaded = load_saved_character_at_root(&root).unwrap();
-        let room = loaded.corpus_derived.encumbrance.light_max_lbs - loaded.corpus_derived.encumbrance.total_carried_weight_lbs;
-        assert!(room >= 25.0, "room for one Small full plate: {room}");
-        let plate = CustomEquipmentBuild { base_item_id: "Full Plate (Base)".to_owned(), size: Some(SizeCategory::Small), ..CustomEquipmentBuild::default() };
-        // Each Small suit weighs 25 lb; the engine alone weighs it at 50.
-        for _ in 0..(room / 25.0).floor() as usize {
-            assert!(matches!(bought_custom(&root, &plate, Deal::default()), PurchaseEquipmentResponse::Purchased { .. }));
-        }
-        let saved = SavedCharacterStore::load(&root).unwrap().character_input;
-        assert_ne!(codex::rules_core::pilot_compute_corpus::carried_load(&saved, corpus_fixture_bundle()), codex::rules_core::encumbrance::EncumbranceLevel::Light, "weighed at Medium size the gear is over the limit");
-        assert_eq!(load_read(&root), light, "under the light limit nothing moves");
+        let (light, plate) = small_fighter_just_under_her_light_limit(&root);
         let recomputed_ac = |root: &Path| crate::characterHub::recomputeCharacter::recompute_character_at_root(root, "g").character.expect("recompute").baseline_armor_class;
         assert_eq!(recomputed_ac(&root), light.armor_class, "Recompute reads the load the sheet prints");
 
@@ -14196,6 +14467,66 @@ mod tests {
         let dexterity = (22 - 10) / 2; // Dexterity 20 and the halfling's +2
         let capped = |cap: Option<i16>| cap.map_or(dexterity, |cap| dexterity.min(cap));
         assert_eq!(light.armor_class - medium.armor_class, capped(light.max_dex) - capped(medium.max_dex), "AC loses what the cap takes");
+    }
+
+    /// A Small fighter (Strength and Dexterity 20) holding Small full plates up to just under her
+    /// light limit, where the engine alone weighs them at Medium size and reads a heavier load: the
+    /// sheet's light reading, and the plate.
+    fn small_fighter_just_under_her_light_limit(root: &Path) -> (LoadRead, CustomEquipmentBuild) {
+        use codex::rules_core::size::SizeCategory;
+        let mut envelope = level_up_test_envelope("race:halfling", 1);
+        envelope.character_input.chosen.ability_scores.strength = 20;
+        envelope.character_input.chosen.ability_scores.dexterity = 20;
+        SavedCharacterStore::save(&envelope, root).expect("seed save should succeed");
+        adjust_character_money_at_root(root, 100_000_000).expect("funding should succeed");
+        let light = load_read(root);
+        assert_eq!(light.load, "Light");
+        let loaded = load_saved_character_at_root(root).unwrap();
+        let room = loaded.corpus_derived.encumbrance.light_max_lbs - loaded.corpus_derived.encumbrance.total_carried_weight_lbs;
+        assert!(room >= 25.0, "room for one Small full plate: {room}");
+        let plate = CustomEquipmentBuild { base_item_id: "Full Plate (Base)".to_owned(), size: Some(SizeCategory::Small), ..CustomEquipmentBuild::default() };
+        // Each Small suit weighs 25 lb; the engine alone weighs it at 50.
+        for _ in 0..(room / 25.0).floor() as usize {
+            assert!(matches!(bought_custom(root, &plate, Deal::default()), PurchaseEquipmentResponse::Purchased { .. }));
+        }
+        let saved = SavedCharacterStore::load(root).unwrap().character_input;
+        assert_ne!(codex::rules_core::pilot_compute_corpus::carried_load(&saved, corpus_fixture_bundle()), codex::rules_core::encumbrance::EncumbranceLevel::Light, "weighed at Medium size the gear is over the limit");
+        assert_eq!(load_read(root), light, "under the light limit nothing moves");
+        (light, plate)
+    }
+
+    /// Recompute reads the load and writes nothing: an old save with no sets file still has none
+    /// after Recompute; the sheet's load is what gives it its Default set.
+    #[test]
+    fn recompute_writes_no_sets_file_for_an_old_save() {
+        let root = tempdir("recompute-no-sets-file");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 1), &root).expect("seed save should succeed");
+        let sets_file = root.join(codex::saved_character::equipment_sets::EQUIPMENT_SETS_FILE);
+        assert!(!sets_file.exists(), "an old save: no sets file");
+        let recomputed = crate::characterHub::recomputeCharacter::recompute_character_at_root(&root, "g");
+        let after_recompute = sets_file.exists();
+        load_saved_character_at_root(&root).expect("load should succeed");
+        let after_load = sets_file.exists();
+        std::fs::remove_dir_all(&root).ok();
+        assert!(recomputed.success, "{:?}", recomputed.error);
+        assert!(!after_recompute, "Recompute wrote the sets file");
+        assert!(after_load, "the load writes the Default set");
+    }
+
+    /// A change's response computes the Armor Class from the load the sheet prints: the Small
+    /// fighter just under her light limit adds a skill rank, and the Armor Class the response
+    /// carries (the sheet's tile reads it) is the light load's, as a reload's is.
+    #[test]
+    fn a_change_s_response_reads_the_armor_class_at_the_load_the_sheet_prints() {
+        let root = tempdir("one-load-change");
+        let (light, _) = small_fighter_just_under_her_light_limit(&root);
+        let response = set_skill_allocations_at_root(&root, vec![SkillAllocation { skill_id: "skill:climb".to_owned(), ranks: 1 }], "2026-11-03T00:02:00Z")
+            .expect("the change should not error");
+        let after = load_read(&root);
+        std::fs::remove_dir_all(&root).ok();
+        let CreateCharacterResponse::Saved { snapshot, .. } = response else { panic!("a refused change: {response:?}") };
+        assert_eq!(after, light, "a skill rank moves no number the load moves");
+        assert_eq!(snapshot.baseline_armor_class, light.armor_class, "the response's Armor Class is the sheet's");
     }
 
     /// The armor check penalty row and the skills read one load, the one the sheet prints: a worn
@@ -15439,9 +15770,11 @@ mod tests {
         assert_eq!(bare.armor_class, 12, "the shirt stowed");
         assert_eq!(mithral.armor_class, bare.armor_class + 4, "Mithral Shirt reads Chain Shirt's +4");
         assert_eq!(mithral.touch, bare.touch, "and it is armor");
-        assert_eq!(mithral_weight, bare_weight + 20.0, "its own stated weight stands");
+        // E7.2 (`cf81acf658`): the corpus weighs an item as PCGen does -- Mithral Shirt 10 lb (the mithral
+        // eqmod's `WEIGHTDIV` of the chain shirt's 20), Celestial Armor 20 lb (UE's `.MOD` `WT`).
+        assert_eq!(mithral_weight, bare_weight + 10.0, "its settled weight stands");
         assert_eq!(celestial.armor_class, bare.armor_class + 9, "Celestial Armor reads Chainmail's +6 and adds its own +3 enhancement");
-        assert_eq!(celestial_weight, mithral_weight + 40.0, "and Chainmail's 40 lb");
+        assert_eq!(celestial_weight, mithral_weight + 20.0, "and its settled 20 lb, not Chainmail's 40");
         assert_eq!(tongue_weight, celestial_weight + 4.0, "Flame Tongue reads Longsword's 4 lb");
         for item in ["Mithral Shirt", "Celestial Armor", "Flame Tongue"] {
             assert!(!unresolved.iter().any(|id| id == item), "{item} in {unresolved:?}");
@@ -16407,7 +16740,9 @@ mod tests {
         };
         let (weapons, others): (Vec<_>, Vec<_>) = rows.iter().partition(|row| row.entry.types.iter().any(|t| t == "Weapon"));
         // 480 -> 529 market weapons: the two newest player companion books' weapons (1766d2d0c5).
-        assert_eq!((rows.len(), weapons.len(), others.len()), (529, 464, 65));
+        // (529, 464, 65) -> (597, 525, 72): the weapon and ammunition gap rows of the books added to the book
+        // table since (E1.x), re-derived from this assertion's own `left` (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none`).
+        assert_eq!((rows.len(), weapons.len(), others.len()), (597, 525, 72));
         let (dir, root) = enhancement_rows_aldric("nrg-shelf");
         let keys: Vec<&str> = rows.iter().map(|row| row.entry.key.as_str()).collect();
         let loaded = no_required_gear_hold_alone(&root, &keys);
@@ -18223,7 +18558,10 @@ mod tests {
         // this count -- it still runs against the fresh 1894 and still
         // passes empty.
         // 1894 -> 2014: the two newest player companion books' 98 + 22 Equipmods rows (1766d2d0c5).
-        assert_eq!(offered.len(), 2014, "the picker's real offered-row count");
+        // 2014 -> 2032: adventurers_armory's 18 Equipmods rows.
+        // 2032 -> 2086: the other added books' Equipmods rows, re-derived from this assertion's own `left`
+        // (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate`).
+        assert_eq!(offered.len(), 2086, "the picker's real offered-row count");
 
         let refused: Vec<&str> = offered
             .iter()
@@ -18317,8 +18655,10 @@ mod tests {
         );
         // 258 -> 356: the two newest player companion books' Equipmods rows with a cost above 0
         // (94 + 4, `cost_gp` in data/corpus/<book>/equipment/equipmods/*.json; 1766d2d0c5).
+        // 356 -> 417: the added books' priced Equipmods rows; the divergence set above is unchanged. Re-derived
+        // from this assertion's own `left` (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::every_offered_modifier_row_charges_the_price_the_picker_displayed`).
         assert_eq!(
-            priced_non_crb, 356,
+            priced_non_crb, 417,
             "RAISED 181 -> 258, 2026-08-17: 5 further already-compiled books \
              extended into the corpus gap lane, re-derived fresh from the built picker, not \
              adjusted by delta. The divergence-set assertion above is unchanged (still exactly \
@@ -19556,7 +19896,15 @@ mod tests {
         // the evidence that the gap lane's rows reach a player and not
         // only a table. + 46 gap rows of the two Player Companion books
         // (adventurers_armory_2 15, melee_tactics_toolbox 31): 2227 -> 2273.
-        assert_eq!(response.entries.len(), 2273, "no record may be filtered away");
+        // + 4 gap rows of adventurers_armory: 2273 -> 2277.
+        // + 10 gap rows of technology_guide: 2277 -> 2287.
+        // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324.
+        // + 13 gap rows of animal_archive: 2324 -> 2337.
+        // + 67 gap rows of martial_arts_handbook: 2337 -> 2404.
+        // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
+        // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451.
+        // + 21 of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
+        assert_eq!(response.entries.len(), 2498, "no record may be filtered away");
         for entry in &response.entries {
             let eligibility = entry
                 .eligibility
@@ -19601,7 +19949,7 @@ mod tests {
     #[test]
     fn the_character_less_catalog_sends_no_eligibility_key() {
         let response = crate::feat_catalog::build_feat_catalog();
-        assert_eq!(response.entries.len(), 2273);
+        assert_eq!(response.entries.len(), 2498); // + 26 of blood_of_the_beast; + 14 gap rows of advanced_class_origins; + 13 of occult_origins; + 20 of haunted_heroes_handbook; + 21 of heroes_of_golarion
         assert!(response.entries.iter().all(|entry| entry.eligibility.is_none()));
         let json = serde_json::to_string(&response.entries[0]).expect("serialises");
         assert!(!json.contains("eligibility"), "{json}");
@@ -26120,7 +26468,11 @@ mod tests {
 
         assert!(custom_equipment_quote(&CustomEquipmentBuild { enhancement: 0, material: None, ..dawn() }).is_err(), "Flaming needs a +1 under it");
         assert!(custom_equipment_quote(&CustomEquipmentBuild { enhancement: 6, ..dawn() }).is_err(), "past +5");
-        assert!(custom_equipment_quote(&CustomEquipmentBuild { base_item_id: "Pouch (Belt)".to_owned(), ..plus_one }).is_err(), "a pouch takes no +1");
+        assert!(custom_equipment_quote(&CustomEquipmentBuild { base_item_id: "Pouch (Belt)".to_owned(), ..plus_one.clone() }).is_err(), "a pouch takes no +1");
+        // A tool is made masterwork by the masterwork-item modifier; a +1 tool is still refused.
+        let tools = CustomEquipmentBuild { base_item_id: "Thieves' Tools".to_owned(), masterwork: true, enhancement: 0, ..plus_one };
+        assert_eq!(custom_equipment_quote(&tools).map(|quote| quote.modifiers), Ok(vec!["Special Quality ~ Masterwork ~ Item".to_owned()]));
+        assert!(custom_equipment_quote(&CustomEquipmentBuild { enhancement: 1, ..tools }).is_err(), "a tool takes no +1");
 
         let root = fund_and_seed("buy-custom-price", 2_000_000);
         let weight = worn_vs_carried_weight(&root);
@@ -27226,6 +27578,22 @@ mod starter_seed_tests {
         assert_eq!(row(&aldric, "speed.climb"), None);
     }
 
+    /// CRB Climb: a creature with a climb speed gains a +8 racial bonus on Climb checks. The Vanara
+    /// (climb speed 20, no racial Climb bonus in its traits) reads the engine's Climb plus 8; the
+    /// non-stacking rule (a racial Climb bonus already held lowers the +8) is the swim rule's code.
+    #[test]
+    fn a_climb_speed_adds_8_racial_on_climb() {
+        let input = compose_character_input(&super::tests::request_for_class("race:vanara", "class:fighter", 1));
+        let vanara = load_saved_character_at_root(&super::tests::saved_root_for("climb-speed-racial-vanara", input)).expect("load");
+        let row = |id: &str| vanara.explanations.iter().find(|row| row.id == id).cloned();
+        let engine = row("skill.selected_modifier.climb").expect("the engine's Climb").value;
+        let total = row("skill.total.climb").expect("the Climb total");
+        assert_eq!(row("skill.trait_modifier.climb").map(|row| row.value), None, "the vanara has no racial Climb bonus of its own");
+        assert_eq!(total.value, engine + 8, "{}", total.detail);
+        assert!(total.detail.contains("climb speed +8 racial"), "{}", total.detail);
+        assert!(!row("skill.total.swim").expect("the Swim total").detail.contains("speed +8"), "no swim speed, no +8 on Swim");
+    }
+
     /// SD-40 E2.21: the load response carries `resistances` (energy, damage reduction, spell
     /// resistance, immunities) from what the character holds. Bestiary 2: an Ifrit has fire
     /// resistance 5, an Undine cold resistance 5; an Ifrit who takes ARG's Wildfire Heart gives
@@ -28239,6 +28607,12 @@ mod import_writes_equipment_sets;
 #[cfg(test)]
 #[path = "import_the_two_new_books.rs"]
 mod import_the_two_new_books;
+
+/// A record of each kind of an added book reaches the catalog the player reads, and its worn armour
+/// reaches the Armor Class.
+#[cfg(test)]
+#[path = "added_book_records_reach_the_player.rs"]
+mod added_book_records_reach_the_player;
 
 /// The two-master checks on the desktop's writers (SD-42 E4.3). A child module so it reaches
 /// `after_write`'s writers and `set_character_campaigns_at_root`.

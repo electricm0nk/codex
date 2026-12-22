@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wendo Domain ~ Badlands",
+    "name": "Badlands Domain",
+    "class": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wendo Domain ~ Badlands"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WendoDomainChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Badlands Domain ~ Subsistence"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainBadlandsLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainBadlandsDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainBadlandsTimes|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainBadlandsLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainBadlandsDC|10+(DomainBadlandsLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainBadlandsTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Medium=1|Cloak of Shade|Medium=2|Feast of Ashes|Medium=3|Cloak of Winds|Medium=4|Spike Stones|Medium=5|Wind Blades|Medium=6|Find the Path"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/support/hhh_abilities_class_fap.lst",
+    "sha256": "768818e4f0bd2844795acb45d7cc2b106e1ef54cea60bc118803c9180bd91138",
+    "line": 4,
+    "record_key": "Wendo Domain ~ Badlands"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

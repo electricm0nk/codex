@@ -1403,6 +1403,21 @@ pub fn monster_race_row(race_id: &str) -> Option<MonsterRaceRow> {
     monster_race_rows().filter(|row| row.monster.key.eq_ignore_ascii_case(needle)).min_by_key(|row| row.data_book)
 }
 
+/// The data book of the monster row whose key has this record slug (the first-sorting book when
+/// two state it, as [`monster_race_row`]), or `None` when no monster table states it.
+pub fn monster_race_book(record_slug: &str) -> Option<&'static str> {
+    static BOOKS: std::sync::OnceLock<std::collections::HashMap<String, &'static str>> = std::sync::OnceLock::new();
+    let books = BOOKS.get_or_init(|| {
+        let mut books = std::collections::HashMap::new();
+        for row in monster_race_rows() {
+            let book: &mut &'static str = books.entry(crate::rules_core::sheet_rule::slug(row.monster.key)).or_insert(row.data_book);
+            *book = (*book).min(row.data_book);
+        }
+        books
+    });
+    books.get(record_slug).copied()
+}
+
 /// A monster race resolved the way [`RaceCorpus::resolve`] resolves a race: size, type and land
 /// speed from its table row. It holds no racial traits (its abilities are its record's, not a
 /// race trait list), so `traits` is empty and every override source is its own row.

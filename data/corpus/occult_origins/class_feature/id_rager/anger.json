@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager ~ Anger Avatar",
+    "name": "Anger",
+    "class": "Id Rager",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager ~ Anger Avatar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "IdRagerAvatar"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Id Rager / Anger ~ Strength Focus|Id Rager / Anger ~ Powerful Strike"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Id Rager / Anger ~ Aura of Fury|PRECLASS:1,Bloodrager=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Id Rager / Anger ~ Ferocious Mien|PRECLASS:1,Bloodrager=12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Id Rager / Anger ~ Furious Wail|PRECLASS:1,Bloodrager=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Id Rager Anger Feat|1+(BloodragerLVL>=12)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 273,
+    "record_key": "Id Rager ~ Anger Avatar"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

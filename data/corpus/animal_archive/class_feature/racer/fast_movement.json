@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Racer ~ Fast Movement",
+    "name": "Fast Movement",
+    "class": "Racer",
+    "description": "racer's speed is 10 feet greater than typical animals of its kind when wearing no armor and carrying a light load. This ability replaces share spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racer ~ Fast Movement"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompanionClassFeatures.ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "racer's speed is 10 feet greater than typical animals of its kind when wearing no armor and carrying a light load. This ability replaces share spells."
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|10|PREVARLT:ENCUMBERANCE,1,var(\"COUNT[EQTYPE.ARMOR.EQUIPPED.IS.LIGHT]\"),1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Companion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 141,
+    "record_key": "Racer ~ Fast Movement"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

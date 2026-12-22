@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:49:20Z",
+  "data": {
+    "key": "Infused Spell Cartridges",
+    "category": "Combat",
+    "name": "Infused Spell Cartridges",
+    "description": "You can improve your arcane ammunition with more powerful magic. While your gun is imbued with power from the Arcane Strike feat, you can spend a standard action to cast a spell of 3rd level or lower and deliver it via a force bullet. The spell must have a range of touch or produce a ray; if the spell would produce multiple rays, the bullet delivers the effect of only one ray. If the force bullet strikes a target, it deals its force damage and also delivers the effects of the spell. If the force bullet critically hits a target, the spell deals double damage.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst",
+    "sha256": "e23b8b72adcd5d172912c6cfe6bb79f071b2fefa4f2b1bb59fcc8640b8ee5ca1",
+    "line": 10,
+    "record_key": "Infused Spell Cartridges"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

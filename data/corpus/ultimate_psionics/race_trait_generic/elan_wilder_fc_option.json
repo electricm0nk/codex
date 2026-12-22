@@ -1,0 +1,87 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Gain 1/4 Wilder power; must be at least one level lower than highest power level wilder can know.",
+    "key": "Elan Wilder FC Option",
+    "name": "Bonus Wilder Power",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elan Wilder FC Option"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassWilder"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wilder"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Wilder=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Elan"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElanWilderFCCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain 1/4 Wilder power; must be at least one level lower than highest power level wilder can know."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Elan Wilder FC handler"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElanWilderFCCount|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.321"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 439,
+    "path": "pathfinder/dreamscarred_press/ultimate_psionics/up_abilities_race.lst",
+    "record_key": "Elan Wilder FC Option",
+    "sha256": "3368f2a5e87f65a202fb5dce31ecbe9bf6a0b8d0b715abc99d8233796131d9c7"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

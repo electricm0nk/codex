@@ -111,5 +111,26 @@ class LoadUnitsUsesLiveJoinNotStatusFieldTests(unittest.TestCase):
             os.remove(gen.INVENTORY_PATH)
 
 
+class FavoredClassBonusRowTests(unittest.TestCase):
+    """`--favored-class-bonus`: a live row whose `TYPE:` names `FavoredClassBonus` as one dot-separated
+    type is a race alternate favored class bonus; a commented row, a `FavoredClass` (the favored class
+    itself) row and a row naming it only inside another word are not."""
+
+    ROW = ("Bonus Energy Resistance\tKEY:Favored Class Bonus ~ Energy Resistance Paladin\tCATEGORY:Special Ability"
+           "\tTYPE:SpecialQuality.FavoredClassBonus.FavoredClassPaladin\tPRECLASS:1,Paladin=1")
+
+    def test_a_typed_row_is_one(self):
+        self.assertTrue(gen.is_favored_class_bonus_row(self.ROW))
+
+    def test_a_commented_row_is_not(self):
+        self.assertFalse(gen.is_favored_class_bonus_row("#" + self.ROW))
+
+    def test_the_favored_class_row_is_not(self):
+        self.assertFalse(gen.is_favored_class_bonus_row("Alchemist\tCATEGORY:Special Ability\tTYPE:FavoredClass"))
+
+    def test_a_type_naming_it_inside_another_word_is_not(self):
+        self.assertFalse(gen.is_favored_class_bonus_row("X\tTYPE:FavoredClassBonusTracker"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Witch Hex ~ Swine",
+    "name": "Swine",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_Swine",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Swine"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.MinorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMinorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,1]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_Swine|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_Swine"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can partially transform an enemy into a pig. The effects of the transformation are mostly cosmetic and do not change the creatureâ€™s size category or overall shape, but the affected creature takes a â€\"2 penalty on Will saving throws for %1 rounds (Will negates).|INT"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, the affected creatureâ€™s hands (or paws) turn into hooves, preventing it from using claw attacks or taking any action that would require the creature to use its fingers.|PREMULT:1,[PREVARGTEQ:WitchHexAbilityLVL,8],[!PREABILITY:1,CATEGORY=Special Ability,Witch Hex ~ Swine]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Swine"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Swine|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Swine|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Swine)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 452,
+    "record_key": "Witch Hex ~ Swine"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

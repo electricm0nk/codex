@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Mind Sword ~ Mind Arsenal",
+    "name": "Mind Arsenal",
+    "class": "Paladin",
+    "description": "A mind sword can make a telekinetic attack with a melee weapon. As a standard action, you can make a single attack using a melee weapon at a range of 30 feet. This attack is treated as a ranged attack with a thrown weapon, except that you add your Charisma modifier on the attack roll instead of your Dexterity modifier (damage still relies on Strength). This ability cannot be used to perform a combat maneuver. You can use this ability %1 times per day.|3+CHA A mind sword can expend two uses of this ability as a full-round action to attack the same opponent multiple times, as if using the full-attack action.|PRECLASS:1,Paladin=6 A mind sword can expend one use of this ability as a full-round action to combine melee attacks and ranged attacks aimed at different targets within 60 feet as part of a single full-attack action.|PRECLASS:1,Paladin=12",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mind Sword ~ Mind Arsenal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.MindSwordClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "A mind sword can make a telekinetic attack with a melee weapon. As a standard action, you can make a single attack using a melee weapon at a range of 30 feet. This attack is treated as a ranged attack with a thrown weapon, except that you add your Charisma modifier on the attack roll instead of your Dexterity modifier (damage still relies on Strength). This ability cannot be used to perform a combat maneuver. You can use this ability %1 times per day.|3+CHA"
+      },
+      {
+        "key": "DESC",
+        "value": "A mind sword can expend two uses of this ability as a full-round action to attack the same opponent multiple times, as if using the full-attack action.|PRECLASS:1,Paladin=6"
+      },
+      {
+        "key": "DESC",
+        "value": "A mind sword can expend one use of this ability as a full-round action to combine melee attacks and ranged attacks aimed at different targets within 60 feet as part of a single full-attack action.|PRECLASS:1,Paladin=12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 228,
+    "record_key": "Mind Sword ~ Mind Arsenal"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

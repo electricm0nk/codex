@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Pureblade ~ Steely Mind",
+    "name": "Steely Mind",
+    "class": "Slayer",
+    "description": "A Pureblade gains a +%1 resistance bonus on saving throws against mind-affecting spells and effects. In addition,a Pureblade can shed a magical effect placed on him by an aberration as break enchantment, using his slayer level as his caster level. A Pureblade can use this ability|PurebladeResistanceBonus once a day.|!PRECLASS:1,Slayer=12 twice a day.|PRECLASS:1,Slayer=12|!PRECLASS:1,Slayer=16 three times a day.|PRECLASS:1,Slayer=16",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pureblade ~ Steely Mind"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slayer Class Features.PurebladeClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PurebladeResistanceBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A Pureblade gains a +%1 resistance bonus on saving throws against mind-affecting spells and effects. In addition,a Pureblade can shed a magical effect placed on him by an aberration as break enchantment, using his slayer level as his caster level. A Pureblade can use this ability|PurebladeResistanceBonus"
+      },
+      {
+        "key": "DESC",
+        "value": " once a day.|!PRECLASS:1,Slayer=12"
+      },
+      {
+        "key": "DESC",
+        "value": " twice a day.|PRECLASS:1,Slayer=12|!PRECLASS:1,Slayer=16"
+      },
+      {
+        "key": "DESC",
+        "value": " three times a day.|PRECLASS:1,Slayer=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PurebladeResistanceBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PurebladeResistanceBonus|2|PRECLASS:1,Slayer=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PurebladeResistanceBonus|2|PRECLASS:1,Slayer=16"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 348,
+    "record_key": "Pureblade ~ Steely Mind"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Companion Archetype ~ Racer",
+    "name": "Racer",
+    "class": "Companion Archetype",
+    "description": "Some companions have uncanny speed, providing their masters with swift transport.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Companion Archetype ~ Racer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.CompanionArchetype.CF_CompanionAnimalFeats.CF_CompanionShareSpells.CF_CompanionDevotion"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Companion=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Companion Archetype ~ Racer],[!PREABILITY:1,CATEGORY=Archetype,TYPE.CF_CompanionAnimalFeats,TYPE.CF_CompanionShareSpells,TYPE.CF_CompanionDevotion]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionAnimalFeats|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionShareSpells|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionDevotion|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Some companions have uncanny speed, providing their masters with swift transport."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Racer ~ Animal Feats|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Racer ~ Fast Movement|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Racer ~ Sprint|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionAnimalFeats|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionShareSpells|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionDevotion|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Companion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 116,
+    "record_key": "Companion Archetype ~ Racer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

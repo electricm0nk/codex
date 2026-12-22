@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Medusa Bloodrager Bloodline ~ Viper's Touch",
+    "name": "Viper's Touch",
+    "class": "Bloodrager",
+    "description": "At 12th level, you grow two sets of venomous claws resembling the teeth of a serpent. These claws are primary natural attacks that deal 1d8 points of damage (1d6 if you are Small). The claws also gain the following poison ability: Viperâ€™s Venom: Clawâ€\"injury; save Fort DC %1; frequency 1/round for 4 rounds; effect 1d3 Str damage; cure 1 save.|10+(classlevel(\"Bloodrager\")/2)+CON",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medusa Bloodrager Bloodline ~ Viper's Touch"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Medusa Bloodrager Bloodline ~ Power LVL 12.Bloodrager Bloodline Power.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Medusa"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Medusa_BloodlineProgressionLVL,12"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower12LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 12th level, you grow two sets of venomous claws resembling the teeth of a serpent. These claws are primary natural attacks that deal 1d8 points of damage (1d6 if you are Small). The claws also gain the following poison ability: Viperâ€™s Venom: Clawâ€\"injury; save Fort DC %1; frequency 1/round for 4 rounds; effect 1d3 Str damage; cure 1 save.|10+(classlevel(\"Bloodrager\")/2)+CON"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|MedusaBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 91,
+    "record_key": "Medusa Bloodrager Bloodline ~ Viper's Touch"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -4,7 +4,7 @@
 #
 # Requires: bash, gh, jq, grep, awk, sed. No third-party dependencies.
 
-TRANCHE_ID="codex-tranche-2-5"
+TRANCHE_ID="codex-promotion"
 LIB_GATES_REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 # The current tranche's release notes, repo-relative, as the release pointer names them (never a

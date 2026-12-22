@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Psychic Discipline Enlightenment ~ Expanded Awareness",
+    "name": "Expanded Awareness",
+    "class": "Psychic Discipline Enlightenment",
+    "description": "As a move action, you can focus on your senses and gain one of the following sensory abilities: blindsense (10 feet), darkvision (30 feet), low-light vision, or scent. This new sense lasts for 1 round per psychic level. You can use this ability a number of times per day equal to your Wisdom modifier. At 11th level, you can use expanded awareness to gain see in darkness or thoughtsense (20 feet). At 15th level, you can use it to gain lifesense.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Enlightenment ~ Expanded Awareness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "As a move action, you can focus on your senses and gain one of the following sensory abilities: blindsense (10 feet), darkvision (30 feet), low-light vision, or scent. This new sense lasts for 1 round per psychic level. You can use this ability a number of times per day equal to your Wisdom modifier. At 11th level, you can use expanded awareness to gain see in darkness or thoughtsense (20 feet). At 15th level, you can use it to gain lifesense."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 188,
+    "record_key": "Psychic Discipline Enlightenment ~ Expanded Awareness"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

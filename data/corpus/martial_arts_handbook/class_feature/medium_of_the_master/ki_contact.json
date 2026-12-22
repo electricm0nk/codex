@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Medium of the Master ~ Ki Contact",
+    "name": "Ki Contact",
+    "class": "Medium of the Master",
+    "description": "At 15th level, as a swift action, a medium of the master can allow her spirit to gain 1 point of influence over her in order to gain a ki power and %1 ki points until the spirit leaves her body. She uses her medium levels as monk levels for the purposes of meeting the ki power's prerequisites and any level-dependent benefits of the power. Multiple uses of this ability stack, allowing her to select one power to serve as a prerequisite for another.|MediumKi",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium of the Master ~ Ki Contact"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.MediumoftheMasterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MediumKi|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 15th level, as a swift action, a medium of the master can allow her spirit to gain 1 point of influence over her in order to gain a ki power and %1 ki points until the spirit leaves her body. She uses her medium levels as monk levels for the purposes of meeting the ki power's prerequisites and any level-dependent benefits of the power. Multiple uses of this ability stack, allowing her to select one power to serve as a prerequisite for another.|MediumKi"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MediumKi|max(1,CHA)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 19,
+    "record_key": "Medium of the Master ~ Ki Contact"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

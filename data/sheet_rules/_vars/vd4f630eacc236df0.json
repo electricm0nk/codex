@@ -1,0 +1,1 @@
+{"var":"vd4f630eacc236df0","label":"Orc Racial Casting Mod","declared_by":["bestiary:ability:racial_traits_orc"],"contributions":[{"rule_id":"bestiary:ability:racial_traits_orc","expr":{"AbilityMod":"Cha"},"when":"Always"}],"provenance":{}}

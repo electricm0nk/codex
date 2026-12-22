@@ -1,0 +1,43 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 2700.0,
+    "description": null,
+    "key": "Dire Crocodile",
+    "name": "Dire Crocodile",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Animal.Dire Animal"
+      },
+      {
+        "key": "COST",
+        "value": "2700"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T03:26:19Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 98,
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_equipment.lst",
+    "record_key": "Dire Crocodile",
+    "sha256": "0f571a40d0e830e9ade94e0a1c9aac4825552abcf3ad1cf9ef227de8da4dbadf"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

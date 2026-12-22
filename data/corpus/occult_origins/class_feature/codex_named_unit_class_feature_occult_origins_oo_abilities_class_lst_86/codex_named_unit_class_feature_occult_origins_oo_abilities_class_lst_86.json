@@ -1,0 +1,184 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)",
+    "name": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.MediumArchetype"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Medium=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_Spirit=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_Knacks=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_Taboo=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_HauntChanneler=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_LocationChannel=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_ConnectionChannel=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_Propitiation=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_AskTheSpirits=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_AstralJourney=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_TranceOfThree=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_SpaciousSoul=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_SpiritMastery=True,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)_AstralBeacon=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_54ian Channeler ~ Legend of codex_named_unit_term_pi_blacklist_pi_screening_rs_54|PRECLASS:1,Medium=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86) ~ Third Eye|PRECLASS:1,Medium=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86) ~ Impossible Eye|PRECLASS:1,Medium=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86) ~ Third Eye Mastery|PRECLASS:1,Medium=19"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86) ~ Living Third Eye|PRECLASS:1,Medium=20"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Spirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Knacks|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Taboo|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_HauntChanneler|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_LocationChannel|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_ConnectionChannel|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Propitiation|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_AskTheSpirits|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_AstralJourney|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_TranceOfThree|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_SpaciousSoul|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_SpiritMastery|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_AstralBeacon|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_HauntChanneler|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_LocationChannel|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_ConnectionChannel|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_Propitiation|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_AskTheSpirits|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_AstralJourney|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_TranceOfThree|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_SpaciousSoul|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_SpiritMastery|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_AstralBeacon|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 86,
+    "record_key": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_86)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "occult_origins:oo_abilities_class.lst:86"
+  }
+}

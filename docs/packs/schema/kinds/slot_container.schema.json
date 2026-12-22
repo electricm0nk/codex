@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:codex-pack:rules-1.0:kinds:slot_container",
-  "x-rules-version": "1.0",
+  "x-rules-version": "1.1",
   "title": "Slot container",
   "description": "A base that gives a number of slots; records of the accepted kinds fill them, each using slot_cost slots.",
   "allOf": [

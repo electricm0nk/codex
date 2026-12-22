@@ -520,6 +520,7 @@ pub fn equipment_record_to_corpus(record: &EquipmentRecord) -> CorpusEquipmentRe
         critical_multiplier: critical_multiplier_of(record),
         damage_size_steps: damage_size_steps_of(record),
         weight_divisor: weight_divisor_of(record),
+        comes_with_a_suit: comes_with_a_suit_of(record),
         is_natural_attack: is_natural_attack_of(record),
         is_shield: is_shield_of(record),
         is_modifier: matches!(record.kind, EquipmentRecordKind::EquipMod),
@@ -841,6 +842,8 @@ fn bonus_type_word(raw: &str) -> Option<String> {
     if raw.to_ascii_uppercase().ends_with(".STACK") {
         return None;
     }
+    // A type is one word; a token glued on with a space (`TYPE=Armor SPROP: ...`) is not part of it.
+    let raw = raw.split_whitespace().next().unwrap_or("");
     let word = WORDS.iter().find(|word| word.eq_ignore_ascii_case(raw)).map_or(raw, |word| word);
     (!word.is_empty()).then(|| word.to_string())
 }
@@ -1080,6 +1083,20 @@ fn weight_divisor_of(record: &EquipmentRecord) -> Option<f32> {
         } else {
             None
         }
+    })
+}
+
+/// Whether the item's weight is cancelled while a medium or heavy suit is worn: a
+/// `BONUS:EQM|WEIGHTADD|-<its weight>` chain under `PREEQUIP:1,TYPE.Medium,TYPE.Heavy` (CRB Gauntlet
+/// and Spiked Gauntlet, `cr_equip_arms_armor.lst`).
+fn comes_with_a_suit_of(record: &EquipmentRecord) -> bool {
+    record.bonus_chains.iter().any(|bonus| {
+        let qualifiers = &bonus.qualifiers;
+        qualifiers.len() >= 4
+            && qualifiers[0] == "EQM"
+            && qualifiers[1] == "WEIGHTADD"
+            && qualifiers[2].starts_with('-')
+            && qualifiers[3..].iter().any(|pre| pre.contains("PREEQUIP:1,TYPE.Medium,TYPE.Heavy"))
     })
 }
 
@@ -2050,6 +2067,28 @@ impl EqmodPrice {
     }
 }
 
+/// One piece's weight in lb as PCGen weighs a row (`Equipment.getWeightAsDouble`): the `WT` a
+/// `.MOD` row of a held book states (`mod_wt`), else the row's own, else its `.COPY=` base's,
+/// divided by each `EQMOD`'s `BONUS:EQM|WEIGHTDIV` (`divisor`; darkwood and mithral halve it).
+/// `EQMOD` is the row's own, else the base's, as for the price. `None` when no row states a `WT`.
+pub fn equipment_weight_lbs(
+    own: &[(String, String)],
+    base: Option<&[(String, String)]>,
+    mod_wt: Option<f64>,
+    divisor: &dyn Fn(&str) -> Option<f64>,
+) -> Option<f64> {
+    let base = base.unwrap_or(&[]);
+    let stated = || own.iter().chain(base).find(|(k, _)| k == "WT").and_then(|(_, v)| v.trim().parse::<f64>().ok());
+    let weight = mod_wt.or_else(stated)?;
+    let eqmods = |tokens: &[(String, String)]| -> Vec<String> {
+        let parts = tokens.iter().filter(|(k, _)| k == "EQMOD").flat_map(|(_, v)| v.split('.'));
+        parts.map(|p| p.split('|').next().unwrap_or("").trim().to_string()).filter(|p| !p.is_empty()).collect()
+    };
+    let own_eqmods = eqmods(own);
+    let keys = if own_eqmods.is_empty() { eqmods(base) } else { own_eqmods };
+    Some(keys.iter().filter_map(|key| divisor(key)).filter(|d| *d > 0.0).fold(weight, |w, d| w / d))
+}
+
 /// Why an item has no price the converter can state.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Unpriced {
@@ -2180,9 +2219,11 @@ pub fn equipment_price_gp(
     Ok(total)
 }
 
-/// The price a record's text prints as "Price <N> gp" (`1,665`, `999.6`), if any.
+/// The price a record's text prints as "Price <N> gp" (`1,665`, `999.6`), in any letter case, if any.
 fn printed_price_gp(text: &str) -> Option<f64> {
-    let (_, after) = text.split_once("Price ")?;
+    // ASCII lowering keeps every byte offset, so the index found in it is an index into `text`.
+    let at = text.to_ascii_lowercase().find("price ")?;
+    let after = &text[at + "price ".len()..];
     let number: String = after.chars().take_while(|c| c.is_ascii_digit() || *c == ',' || *c == '.').collect();
     let number = number.trim_end_matches(['.', ',']);
     after[number.len()..].trim_start().starts_with("gp").then(|| number.replace(',', "").parse().ok()).flatten()
@@ -2308,6 +2349,13 @@ mod tests {
             is_record_start: true,
             diagnostics: Vec::new(),
         }
+    }
+
+    #[test]
+    fn a_bonus_type_with_a_glued_special_property_is_its_first_word() {
+        let q = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        // aa_equip_arms_armor.lst:13, Rosewood: a space, not a tab, before SPROP.
+        assert_eq!(chain_bonus_type(&q(&["COMBAT", "AC", "2", "TYPE=Armor SPROP: Must be watered each day."])), Some("Armor".to_string()));
     }
 
     #[test]
@@ -2704,6 +2752,22 @@ mod price_tests {
         })
     }
 
+    /// CRB Darkwood Buckler (`.COPY=` of Light Wooden Shield (Base), WT 5, `EQMOD:Material ~ Darkwood`,
+    /// `BONUS:EQM|WEIGHTDIV|2`) weighs 2.5; UE's `Celestial Armor.MOD` `WT:20` replaces the Chainmail
+    /// base's 40; a row with no `WT` anywhere has no weight.
+    #[test]
+    fn a_rows_weight_is_its_mod_or_stated_wt_over_its_eqmods_divisors() {
+        let darkwood = |key: &str| (key == "Material ~ Darkwood").then_some(2.0);
+        let shield_base = tokens(&[("KEY", "Light Wooden Shield (Base)"), ("WT", "5")]);
+        let buckler = tokens(&[("KEY", "Darkwood Buckler"), ("EQMOD", "Material ~ Darkwood")]);
+        assert_eq!(equipment_weight_lbs(&buckler, Some(&shield_base), None, &darkwood), Some(2.5));
+        let chain_base = tokens(&[("KEY", "Chainmail (Base)"), ("WT", "40"), ("EQMOD", "Material ~ Steel")]);
+        let celestial = tokens(&[("KEY", "Celestial Armor"), ("EQMOD", "Material ~ Steel.Special Ability ~ +3 ~ Armor")]);
+        assert_eq!(equipment_weight_lbs(&celestial, Some(&chain_base), None, &darkwood), Some(40.0));
+        assert_eq!(equipment_weight_lbs(&celestial, Some(&chain_base), Some(20.0), &darkwood), Some(20.0));
+        assert_eq!(equipment_weight_lbs(&tokens(&[("KEY", "Rope")]), None, None, &darkwood), None);
+    }
+
     fn price(own: &[(&str, &str)], base: Option<&[(&str, &str)]>) -> Result<f64, Unpriced> {
         let base = base.map(tokens);
         equipment_price_gp(&tokens(own), base.as_deref(), &crb_eqmod, &|_| 0.0)
@@ -2844,13 +2908,15 @@ mod price_tests {
     }
 
     /// A kit stated at `COST:0` whose text prints its price takes it ("Price 1,665 gp",
-    /// "Price 999.6 gp."); a kit with no printed price, and an item that is not a kit, stay at 0.
+    /// "Price 999.6 gp.", "PRICE 257 gp"); a kit with no printed price, and an item that is not a kit, stay at 0.
     #[test]
     fn equipment_price_a_kit_at_zero_takes_the_price_its_text_prints() {
         let kit = |desc: &str| price(&[("TYPE", "Kit"), ("COST", "0"), ("DESC", desc)], None);
         assert_eq!(kit("Contents: a lantern. Price 1,665 gp. Weight 20 lbs."), Ok(1665.0));
         assert_eq!(kit("A pack. Price 999.6 gp. Weight approx 67 lbs."), Ok(999.6));
         assert_eq!(kit("Price 995 gp"), Ok(995.0));
+        // Some books print the word in capitals ("PRICE 257 gp. Weight 15.5 lbs.").
+        assert_eq!(kit("PRICE 257 gp. Weight 15.5 lbs. This kit includes a bottle."), Ok(257.0));
         // The data row prints it as a special property.
         assert_eq!(price(&[("TYPE", "Kit"), ("COST", "0"), ("WT", "0"), ("SPROP", "Price 999.6 gp. Weight approx 67 lbs.")], None), Ok(999.6));
         assert_eq!(kit("Provides details on a region. Price varies."), Ok(0.0));

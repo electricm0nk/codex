@@ -344,6 +344,30 @@ class RuleFilesGate(_Fixture):
         self.assertEqual(code, 0, out)
         self.assertTrue(last.endswith("verdict=PASS"), last)
 
+    def test_a_renamed_units_rule_file_is_found_under_its_new_id(self):
+        # The converter ships a unit whose name is product identity under a neutral slug and writes
+        # `_id_aliases.json` (renamed_id_key(kind, old slug) -> new slug); the inventory keeps the old id.
+        old, new = "b2:trait:u6", "b2:trait:neutral_u6"
+        self.census = [dict(c, id=new) if c["id"] == old else c for c in self.census]
+        self._write_all()
+        os.remove(os.path.join(self.package, tc._rule_file_rel("b2", "trait", old)))
+        path = os.path.join(self.package, tc._rule_file_rel("b2", "trait", new))
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump([{"id": new, "label": new, "value": "Text"}], fh)
+        with open(os.path.join(self.package, "_id_aliases.json"), "w", encoding="utf-8") as fh:
+            json.dump({tc.renamed_id_key("trait", "u6"): "neutral_u6"}, fh)
+        self._run()
+        code, out, last = self._run("--check")
+        self.assertEqual(code, 0, out)
+        self.assertTrue(last.endswith("verdict=PASS"), last)
+
+    def test_renamed_id_key_is_the_converters_fnv1a_of_kind_colon_slug(self):
+        # FNV-1a 64 of "kind:slug" as 16 hex digits (`renamed_id_key`, src/rules_core/sheet_rule.rs).
+        h = 0xcbf29ce484222325
+        for b in b"feat:x":
+            h = ((h ^ b) * 0x100000001b3) % (1 << 64)
+        self.assertEqual(tc.renamed_id_key("feat", "x"), f"{h:016x}")
+
     def test_a_refused_units_missing_rule_file_is_not_flagged(self):
         # b1:feat:u3 is refused -- it is never expected to have a rule file at all.
         path = os.path.join(self.package, "b1", "feat", "u3.json")
@@ -441,6 +465,25 @@ class SfFormulaMode(unittest.TestCase):
         self.assertEqual(merged["generated_at"], "x")
         self.assertEqual(len(base["units"]), 1, "the main inventory is not changed in place")
         self.assertEqual(tc.with_added_units(base, {})["units"], base["units"])
+
+    def test_the_converters_favored_class_bonus_records_join_the_population(self):
+        # The converter turns each corpus `race_trait_generic` record typed `FavoredClassBonus` that no unit
+        # holds into `<book>:race_trait:<file stem>` (`favored_class_bonus_records`); the census holds them.
+        with tempfile.TemporaryDirectory() as corpus:
+            def rec(book, stem, type_value):
+                d = os.path.join(corpus, book, "race_trait_generic")
+                os.makedirs(d, exist_ok=True)
+                with open(os.path.join(d, stem + ".json"), "w", encoding="utf-8") as fh:
+                    json.dump({"data": {"name": stem, "raw_tokens": [{"key": "TYPE", "value": type_value}]}}, fh)
+            rec("bk", "elf_bonus", "SpecialQuality.FavoredClassBonus")
+            rec("bk", "held_bonus", "FavoredClassBonus")
+            rec("bk", "keen_senses", "RacialTrait")
+            os.makedirs(os.path.join(corpus, "bk", "_settled", "race_trait_generic"))
+            base = {"units": [{"id": "bk:race_trait:held_bonus"}]}
+            got = tc.with_favored_class_bonus_units(base, corpus)
+        self.assertEqual([u["id"] for u in got["units"]], ["bk:race_trait:held_bonus", "bk:race_trait:elf_bonus"])
+        self.assertEqual(got["units"][1]["kind"], "race_trait")
+        self.assertEqual(len(base["units"]), 1, "the main inventory is not changed in place")
 
 
 if __name__ == "__main__":

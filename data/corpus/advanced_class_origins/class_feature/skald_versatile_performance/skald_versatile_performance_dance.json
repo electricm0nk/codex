@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Skald Versatile Performance ~ Dance",
+    "name": "Skald Versatile Performance (Dance)",
+    "class": "Skald",
+    "description": "You may use your Perform (dance) skill instead of Acrobatics and Fly.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skald Versatile Performance ~ Dance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Feature.SpecialQuality.Extraordinary.SkaldVersatilePerformance"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bekyar Demon Dancer ~ Versatile Performance"
+      },
+      {
+        "key": "DESC",
+        "value": "You may use your Perform (dance) skill instead of Acrobatics and Fly."
+      },
+      {
+        "key": "MULT",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Acrobatics (Perform (Dance))|var(\"SKILL.Perform (Dance).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Fly (Perform (Dance))|var(\"SKILL.Perform (Dance).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Acrobatics (Perform (Dance))|skillinfo(\"TOTALRANK\", \"Perform (Dance)\")|TYPE=SkillGranted|PREABILITY:1,CATEGORY=Special Ability,Skald Versatile Performance ~ Dance"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Fly (Perform (Dance))|skillinfo(\"TOTALRANK\", \"Perform (Dance)\")|TYPE=SkillGranted|PREABILITY:1,CATEGORY=Special Ability,Skald Versatile Performance ~ Dance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 314,
+    "record_key": "Skald Versatile Performance ~ Dance"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

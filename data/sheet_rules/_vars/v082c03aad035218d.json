@@ -1,0 +1,1 @@
+{"var":"v082c03aad035218d","label":"Shaman Frost Spirit Animal","declared_by":["heroes_of_golarion:class_feature:shaman_spirit_frost"],"contributions":[{"rule_id":"heroes_of_golarion:class_feature:shaman_spirit_frost","expr":{"Var":"v6f91060435fa5ec2"},"when":"Always"}],"provenance":{}}

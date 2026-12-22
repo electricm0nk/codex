@@ -5,6 +5,7 @@
     "cost_gp": 15000.0,
     "description": "Supple leather gloves granting a +4 bonus to CMD against disarm and sunder attacks, plus a weapon training bonus.",
     "key": "Gloves of Dueling",
+    "weight_lbs": 0.0,
     "name": "Gloves of Dueling",
     "raw_bonus_chains": [
       {

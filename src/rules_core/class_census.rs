@@ -2478,7 +2478,8 @@ mod tests {
         assert_eq!(counts.get(&ClassFamily::UltimateCombat).copied().unwrap_or(0), 3, "{message}");
         assert_eq!(counts.get(&ClassFamily::UntabledExoticBase).copied().unwrap_or(0), 20, "{message}");
         assert_eq!(counts.get(&ClassFamily::CrbNpcEx).copied().unwrap_or(0), 7, "{message}");
-        assert_eq!(counts.get(&ClassFamily::Prestige).copied().unwrap_or(0), 74, "{message}");
+        // + 1 Prestige: technology_guide's Technomancer (the book joined `CLASS_FAMILY_BOOKS`): 74 -> 75.
+        assert_eq!(counts.get(&ClassFamily::Prestige).copied().unwrap_or(0), 75, "{message}");
         // SD-36 Epic F2a (2026-09-24): +2, `GenericOnly`. Appending
         // `core_rulebook` and `advanced_players_guide` to `generic_class_
         // chassis`'s `CLASS_FAMILY_BOOKS` brought APG's two `Ex-*` variant
@@ -2488,7 +2489,7 @@ mod tests {
         // every one of the 135 earlier ids keeps its family (the per-family
         // asserts above are unchanged). Logged as a scripts/retro.py correction.
         assert_eq!(counts.get(&ClassFamily::GenericOnly).copied().unwrap_or(0), 2, "{message}");
-        assert_eq!(entries.len(), 137, "measured census total moved off 137 (135 + F2a's 2 GenericOnly) -- {message}");
+        assert_eq!(entries.len(), 138, "measured census total moved off 138 (135 + F2a's 2 GenericOnly + the Technomancer) -- {message}");
     }
 
     #[test]
@@ -2509,7 +2510,8 @@ mod tests {
         let entries = census();
         // 137 since SD-36 Epic F2a: the published 135 plus the two
         // `GenericOnly` APG `Ex-*` classes (see `every_registry_is_swept_once`).
-        assert_eq!(entries.len(), 137, "merged census id set moved off 137 (135 + 2 GenericOnly)");
+        // 138 since technology_guide's Technomancer joined the prestige family.
+        assert_eq!(entries.len(), 138, "merged census id set moved off 138 (135 + 2 GenericOnly + the Technomancer)");
 
         let mut by_family: BTreeMap<ClassFamily, BTreeSet<String>> = BTreeMap::new();
         for entry in entries.values() {
@@ -2523,11 +2525,12 @@ mod tests {
         assert_eq!(non_prestige_total, 63, "non-prestige id SET moved off 31+3+20+7+2 GenericOnly=63");
         assert_eq!(
             by_family.get(&ClassFamily::Prestige).map(BTreeSet::len).unwrap_or(0),
-            74,
-            "prestige id SET moved off the published 74"
+            75,
+            "prestige id SET moved off 75 (the published 74 + the Technomancer)"
         );
         // The SET-level check the count-only test does not make: summing
-        // each family's own de-duplicated SET size must still reach 135 --
+        // each family's own de-duplicated SET size must still reach the 138
+        // the census holds (`entries.len()` above; 137 -> 138 with the Technomancer) --
         // a duplicate class id inside one family's `BTreeSet` would
         // silently undercount only THAT family's own set without this
         // line, while `every_registry_is_swept_once`'s literal per-family
@@ -2535,8 +2538,8 @@ mod tests {
         // either, since both would still read off the same underlying map.
         let union_of_family_sets: usize = by_family.values().map(BTreeSet::len).sum();
         assert_eq!(
-            union_of_family_sets, 137,
-            "family id sets do not partition the full 137 -- {by_family:?}"
+            union_of_family_sets, 138,
+            "family id sets do not partition the full 138 -- {by_family:?}"
         );
 
         // The real, engine-derived half of review finding 12d's pin:
@@ -2638,7 +2641,7 @@ mod tests {
             only_in_census,
             only_in_fixture,
         );
-        assert_eq!(census_prestige.len(), 74, "measured prestige-tagged class count, of the fixture's own 74");
+        assert_eq!(census_prestige.len(), 75, "measured prestige-tagged class count, of the fixture's own 75");
     }
 
     #[test]
@@ -2888,7 +2891,7 @@ mod tests {
     fn prestige_carrier_is_deterministic() {
         let entries = census();
         let prestige = prestige_entries(&entries);
-        assert_eq!(prestige.len(), 74, "measured prestige population moved off 74");
+        assert_eq!(prestige.len(), 75, "measured prestige population moved off 75");
         for entry in &prestige {
             let first = carrier_assignment(entry);
             let second = carrier_assignment(entry);
@@ -2904,7 +2907,7 @@ mod tests {
     fn every_prestige_class_gets_a_carrier_or_is_named_unknown() {
         let entries = census();
         let prestige = prestige_entries(&entries);
-        assert_eq!(prestige.len(), 74, "measured prestige population moved off 74");
+        assert_eq!(prestige.len(), 75, "measured prestige population moved off 75");
 
         // `carrier_assignment`'s `Err` covers two distinct root causes, kept
         // apart here by their own distinguishable message shape: a LOAD
@@ -3077,7 +3080,7 @@ mod tests {
             // sorcerer carries it (never the wizard the F0-check finding refused).
             ("class:dragon_disciple", Some(vec![PrestigeCarrier::Named("sorcerer")])),
             ("class:evangelist", Some(vec![PrestigeCarrier::Fighter])),
-            ("class:harrower", Some(vec![PrestigeCarrier::Wizard])),
+            ("class:codex_named_unit_class_inner_sea_world_guide_iswg_classes_lst_5", Some(vec![PrestigeCarrier::Wizard])),
             ("class:dark_tempest", Some(vec![PrestigeCarrier::Wizard])),
         ] {
             let entry = entries.get(class_id).unwrap_or_else(|| panic!("{class_id} must be in the census"));
@@ -3154,8 +3157,8 @@ mod tests {
         }
         assert_eq!(
             wizard_only + cleric_only + dual + fighter + unknown + named,
-            74,
-            "carrier buckets must partition all 74 prestige classes"
+            75,
+            "carrier buckets must partition all 75 prestige classes"
         );
         // F0-check finding 7(b): §2's own review-finding-14 evidence
         // (23 BAB-term + 43 neither = 66 fighter-carrier, 2 dual, 6
@@ -3176,7 +3179,8 @@ mod tests {
         // `Any` / `Not` (see `every_prestige_class_gets_a_carrier_or_is_named_unknown`):
         // wizard 7 -> 15 (+6 `Any` gates, +harrower, +pathfinder_savant),
         // fighter 50 -> 52 (+evangelist, +pure_legion_enforcer).
-        assert_eq!(wizard_only, 15, "measured wizard-only prestige carrier count moved off 15");
+        // + technology_guide's Technomancer (PRESPELLTYPE Arcane): wizard 15 -> 16.
+        assert_eq!(wizard_only, 16, "measured wizard-only prestige carrier count moved off 16");
         assert_eq!(cleric_only, 5, "measured cleric-only prestige carrier count moved off 5");
         assert_eq!(fighter, 52, "measured fighter-floor prestige carrier count moved off 52");
         // Measured after the F0-check fix for findings 1/4: mystic_theurge
@@ -3406,7 +3410,7 @@ mod tests {
         let entries = census();
         let prestige = prestige_entries(&entries);
         // Each entry is swept once below, so this pins the swept population too.
-        assert_eq!(prestige.len(), 74, "measured prestige population moved off 74");
+        assert_eq!(prestige.len(), 75, "measured prestige population moved off 75");
         let fixture = load_sweep_fixture().expect("shared deterministic fixture must load cleanly");
         let mut missing: Vec<String> = Vec::new();
         for entry in &prestige {
@@ -3468,7 +3472,7 @@ mod tests {
         let row = |id: &str| build_prestige_row(&fixture, entries.get(id).unwrap_or_else(|| panic!("{id}")));
 
         // An `AtLeast` of Arcane-or-Divine: branch 1 (Arcane) in oracle order.
-        let harrower = row("class:harrower");
+        let harrower = row("class:codex_named_unit_class_inner_sea_world_guide_iswg_classes_lst_5");
         assert_eq!(harrower.status, "computed", "{:?}", harrower.mixes.iter().map(|m| &m.0.blocking).collect::<Vec<_>>());
         assert_eq!(harrower.carriers, vec![PrestigeCarrier::Wizard]);
         let reason = harrower.carrier_reason.as_deref().expect("a named carrier carries its reason");
@@ -3476,7 +3480,7 @@ mod tests {
 
         // A mandatory `HighestSpellLevel(Any) >= 2`, plus an at-least-4-of-4 skill clause
         // whose 6-rank terms lift the carrier to level 6.
-        let storm_kindler = row("class:storm_kindler");
+        let storm_kindler = row("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_413");
         assert_eq!(storm_kindler.status, "computed");
         assert_eq!(storm_kindler.mixes[0].1.carrier_level, 6);
         assert!(storm_kindler.carrier_reason.as_deref().unwrap_or("").contains("HighestSpellLevel(Any)"));
@@ -3841,7 +3845,7 @@ mod tests {
         let fixture = load_sweep_fixture().expect("shared fixture loads");
         let entries = census();
         let rows = roster_reasons(&fixture, &entries);
-        assert_eq!(rows.len(), 137, "census id count moved off 137");
+        assert_eq!(rows.len(), 138, "census id count moved off 138");
 
         let mut by_reason: BTreeMap<RosterReason, Vec<String>> = BTreeMap::new();
         for (entry, sweep, reason) in &rows {
@@ -3867,7 +3871,7 @@ mod tests {
         let count = |reason: RosterReason| by_reason.get(&reason).map_or(0, Vec::len);
         let summary = format!("{by_reason:?}");
         assert_eq!(count(RosterReason::Offered), 59, "offered: {summary}");
-        assert_eq!(count(RosterReason::Prestige), 74, "prestige: {summary}");
+        assert_eq!(count(RosterReason::Prestige), 75, "prestige: {summary}");
         assert_eq!(count(RosterReason::ExState), 4, "ex_state: {summary}");
         assert_eq!(count(RosterReason::NotComputed), 0, "not_computed: {summary}");
         assert_eq!(count(RosterReason::HitDieAbsent), 0, "hit_die_absent: {summary}");
@@ -3937,7 +3941,7 @@ mod tests {
         for line in &raw {
             println!("  RAW {line}");
         }
-        assert_eq!(gates, 74, "the census prestige population moved");
+        assert_eq!(gates, 75, "the census prestige population moved");
         assert!(raw.is_empty(), "{} of {lines} printed requirement lines print a raw id:\n{}", raw.len(), raw.join("\n"));
         let archer_line = archer_line.expect("arcane archer's Weapon Focus (longbow) line");
         assert!(archer_line.contains("requires Longbow chosen for Weapon Focus"), "{archer_line}");
@@ -4005,7 +4009,7 @@ mod tests {
         for line in &examples {
             println!("  EXAMPLE {line}");
         }
-        assert_eq!(gates, 74, "the census prestige population moved");
+        assert_eq!(gates, 75, "the census prestige population moved");
         assert!(terms > 0, "the scan found no skill term");
         assert!(slugs.is_empty(), "{} of {terms} skill terms print a slug:\n{}", slugs.len(), slugs.join("\n"));
     }

@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:49:20Z",
+  "data": {
+    "key": "Mental Derail",
+    "category": "General",
+    "name": "Mental Derail",
+    "description": "Your logic is so ridiculous it can cause people's brains to shut down in self-defense. You can shout nonsense as a swift action to throw off an enemy. Choose a single target that can hear you. It must attempt a Will saving throw (DC ). On a failed save, the target is caught off guard, and it takes a -2 penalty on attack rolls and Strength- and Dexterity-based skill checks until the end of its turn. Whether or not the save is successful, a creature cannot be the target of this ability again for 24 hours. This is a mind-affecting effect.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst",
+    "sha256": "e23b8b72adcd5d172912c6cfe6bb79f071b2fefa4f2b1bb59fcc8640b8ee5ca1",
+    "line": 30,
+    "record_key": "Mental Derail"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

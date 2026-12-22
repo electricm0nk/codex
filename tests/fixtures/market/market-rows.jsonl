@@ -509,6 +509,30 @@
 {"category":"ArmsArmor","key":"Rhoka Sword (Serrated Edge)","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Exotic","Slashing","Sword"]}
 {"category":"ArmsArmor","key":"Sawtooth Sabre (Serrated Edge)","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Exotic","Slashing","Sword"]}
 {"category":"General","key":"Tress Tincture","list":"Weapons","types":["Alchemical","Consumable","Weapon","Ranged","Thrown","Splash"]}
+{"category":"ArmsArmor","key":"Hanbo","list":"Weapons","types":["Weapon","Melee","Light","Finesseable","Simple","Standard","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Bullets (Groaning/10)","list":"Weapons","types":["Ammunition","Standard","Bullet"]}
+{"category":"ArmsArmor","key":"Stingchuck","list":"Weapons","types":["Weapon","Resizable","Melee","Ranged","Thrown","OneHanded","Standard","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Blade Boot","list":"Weapons","types":["Weapon","Martial","Melee","Light","Finesseable","Standard","Dagger","Piercing","Clothing"]}
+{"category":"ArmsArmor","key":"Knife (Switchblade)","list":"Weapons","types":["Weapon","Martial","Melee","Light","Finesseable","Standard","Dagger","Piercing"]}
+{"category":"ArmsArmor","key":"Scabbard (Combat)","list":"Weapons","types":["Weapon","Martial","Melee","Bludgeoning","Improvised"]}
+{"category":"ArmsArmor","key":"Scabbard (Combat Sharpened)","list":"Weapons","types":["Weapon","Martial","Melee","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Terbutje (steel)","list":"Weapons","types":["Weapon","Martial","Melee","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Syringe spear","list":"Weapons","types":["Weapon","Martial","Melee","Standard","Piercing","Thrown"]}
+{"category":"ArmsArmor","key":"Arrow (Whistling/20)","list":"Weapons","types":["Ammunition","Standard","Arrow"]}
+{"category":"ArmsArmor","key":"Maulaxe (Dwarven)","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Thrown","Standard","Dwarven","Bludgeoning","Slashing"]}
+{"category":"ArmsArmor","key":"Rope Gauntlet","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Standard","Bludgeoning","Piercing"]}
+{"category":"ArmsArmor","key":"Battle Poi","list":"Weapons","types":["Weapon","Resizable","Exotic","Melee","Standard","Fire"]}
+{"category":"ArmsArmor","key":"Butterfly Knife","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Standard","Slashing","Piercing"]}
+{"category":"ArmsArmor","key":"Rhoka","list":"Weapons","types":["Weapon","Exotic","Melee","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"AA ~ Scorpion Whip","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Exotic","Slashing","Flail","Disarm","Reach","Trip"]}
+{"category":"ArmsArmor","key":"AA ~ Urumi","list":"Weapons","types":["Weapon","Resizable","EasternWeapon","Eastern","Melee","OneHanded","Exotic","Slashing","Distracting","Sword"]}
+{"category":"ArmsArmor","key":"Chain Spear (Flying Talon)","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Standard","Piercing","Slashing"]}
+{"category":"ArmsArmor","key":"Flambard","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Garrote","list":"Weapons","types":["Weapon","Exotic","Melee","Finesseable","Standard","Slashing"]}
+{"category":"ArmsArmor","key":"Scarf (Bladed)","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","Standard","Reach","Finesseable","Slashing"]}
+{"category":"ArmsArmor","key":"Crossbow (Launching)","list":"Weapons","types":["Weapon","Resizable","Exotic","Ranged","Standard","Container","Projectile","Crossbow"]}
+{"category":"ArmsArmor","key":"Bola (Shoanti)","list":"Weapons","types":["Weapon","Exotic","Ranged","Thrown","Standard","Bludgeoning"]}
+{"category":"ArmsArmor","key":"Sling Glove","list":"Weapons","types":["Weapon","Resizable","Exotic","Ranged","Standard","Bludgeoning"]}
 {"category":"ArmsArmor","key":"Ankus","list":"Weapons","types":["Weapon","Resizable","Melee","Martial","OneHanded","Standard","Piercing"]}
 {"category":"ArmsArmor","key":"Crook","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","Reach","TwoHanded","Standard","Bludgeoning"]}
 {"category":"ArmsArmor","key":"Deer Horn Knife","list":"Weapons","types":["Weapon","Resizable","Melee","Ranged","Exotic","Light","Standard","Piercing","Thrown"]}
@@ -527,6 +551,50 @@
 {"category":"ArmsArmor","key":"Weighted Spear","list":"Weapons","types":["Weapon","Resizable","Melee","Simple","TwoHanded","Standard","Piercing","Bludgeoning","Double"]}
 {"category":"ArmsArmor","key":"Morningstar (Cold Iron)","list":"Weapons","types":["Weapon","Resizable","Melee","OneHanded","Simple","Standard","Bludgeoning","Piercing","Mace","Flail"]}
 {"category":"ArmsArmor","key":"Sickle (Silver)","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Simple","Standard","Slashing","Sickle","BladeLight"]}
+{"category":"General","key":"Arc Pistol","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","Electrical"]}
+{"category":"General","key":"Arc Rifle","list":"Weapons","types":["Firearm","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Electrical"]}
+{"category":"General","key":"Atom Gun","list":"Weapons","types":["Heavy Weaponry","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded"]}
+{"category":"General","key":"Autograpnel","list":"Weapons","types":["Firearm","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Piercing"]}
+{"category":"General","key":"Chainsaw","list":"Weapons","types":["Two-Handed Melee","Melee","Weapon","Technological","TwoHanded","Slashing"]}
+{"category":"General","key":"Dart Gun","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","Piercing"]}
+{"category":"General","key":"Death Ray","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","NoRangeIncrements"]}
+{"category":"General","key":"EMP Pistol","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","Electrical"]}
+{"category":"General","key":"EMP Rifle","list":"Weapons","types":["Firearm","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Electrical"]}
+{"category":"General","key":"Flare Gun","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","Fire"]}
+{"category":"General","key":"Gravity Pistol","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","Force"]}
+{"category":"General","key":"Gravity Rifle","list":"Weapons","types":["Firearm","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Force"]}
+{"category":"General","key":"Grenade Launcher","list":"Weapons","types":["Heavy Weaponry","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Ammo Dependent","Container"]}
+{"category":"General","key":"Id Rifle","list":"Weapons","types":["Firearm","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Special"]}
+{"category":"General","key":"Laser Pistol","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","Fire"]}
+{"category":"General","key":"Laser Rifle","list":"Weapons","types":["Firearm","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Fire"]}
+{"category":"General","key":"Laser Torch","list":"Weapons","types":["One-Handed Melee","Melee","Weapon","Technological","OneHanded","Fire","NoStrDamage"]}
+{"category":"General","key":"Mindrender","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","Negative Level"]}
+{"category":"General","key":"Monowhip","list":"Weapons","types":["Light Melee","Light","Melee","Weapon","Technological","performance","reach","touch"]}
+{"category":"General","key":"Nuclear Resonator","list":"Weapons","types":["Heavy Weaponry","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded"]}
+{"category":"General","key":"Null Blade","list":"Weapons","types":["One-Handed Melee","Melee","Weapon","Technological","OneHanded","Slashing"]}
+{"category":"General","key":"Plasmathrower","list":"Weapons","types":["Heavy Weaponry","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Electricity","Fire"]}
+{"category":"General","key":"Rail Gun","list":"Weapons","types":["Heavy Weaponry","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Bludgeoning","Piercing"]}
+{"category":"General","key":"Rocket Launcher","list":"Weapons","types":["Heavy Weaponry","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Fire","Bludgeoning"]}
+{"category":"General","key":"Sonic Pistol","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","Sonic"]}
+{"category":"General","key":"Sonic Rifle","list":"Weapons","types":["Firearm","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Sonic"]}
+{"category":"General","key":"Stun Baton","list":"Weapons","types":["Light Melee","Light","Melee","Weapon","Technological","Electricity","Bludgeoning"]}
+{"category":"General","key":"Stun Gun","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","Nonlethal"]}
+{"category":"General","key":"Vortex Gun","list":"Weapons","types":["Heavy Weaponry","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Force"]}
+{"category":"General","key":"X-Laser","list":"Weapons","types":["Heavy Weaponry","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Fire"]}
+{"category":"General","key":"Zero Pistol","list":"Weapons","types":["Firearm","One-Handed Ranged","Ranged","Weapon","Technological","OneHanded","Cold"]}
+{"category":"General","key":"Zero Rifle","list":"Weapons","types":["Firearm","Two-Handed Ranged","Ranged","Weapon","Technological","TwoHanded","Cold"]}
+{"category":"General","key":"Broken-Back Seax","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","Piercing","Slashing","Sword","BladeLight","Weapon Group Blades Light"]}
+{"category":"General","key":"Double Spear","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","TwoHanded","Double","Piercing","Spear","Weapon Group Spears","Weapon Group Double"]}
+{"category":"General","key":"Split-Blade Sword","list":"Weapons","types":["Weapon","Resizable","Melee","Exotic","OneHanded","Slashing","Sword","BladeHeavy","Weapon Group Blades Heavy"]}
+{"category":"General","key":"Traveling Kettle","list":"Weapons","types":["Weapon","Resizable","Melee","Simple","Light","Finesseable","Bludgeoning","Weapon Group Monk"]}
+{"category":"General","key":"Repellent Salts","list":"Weapons","types":["Alchemical","Consumable","Weapon","Ranged","Thrown","Fire","Splash"]}
+{"category":"General","key":"Air Reservoir","list":"Weapons","types":["Ammunition","Resizable","FirearmGear"]}
+{"category":"General","key":"Alchemical Cartridge (Gray Dust)","list":"Weapons","types":["Ammunition","Resizable","FirearmGear","FirearmCartridge"]}
+{"category":"General","key":"Alchemical Cartridge (Gray Dust Shot)","list":"Weapons","types":["Ammunition","Resizable","FirearmGear","FirearmCartridge"]}
+{"category":"General","key":"Alchemical Cartridge (Smoke)","list":"Weapons","types":["Ammunition","Resizable","FirearmGear","FirearmCartridge"]}
+{"category":"General","key":"Bullet (Screaming)","list":"Weapons","types":["Ammunition","Resizable","FirearmGear","FirearmBullet"]}
+{"category":"General","key":"Air Repeater","list":"Weapons","types":["Weapon","Resizable","Exotic","Ranged","Standard","Piercing","Bludgeoning","Container","Projectile","Firearm","Weapon Group Firearms","AirRepeater"]}
+{"category":"General","key":"Breech-Loader","list":"Weapons","types":["Weapon","Resizable","Exotic","Ranged","Standard","Piercing","Bludgeoning","Container","Projectile","Firearm","Weapon Group Firearms","Pistol"]}
 {"category":"ArmsArmor","key":"Padded Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Leather Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Studded Leather (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit"]}
@@ -595,6 +663,13 @@
 {"category":"ArmsArmor","key":"Erutaki Coat","list":"Armor","types":["Armor","Medium","ArmorProfMedium","Suit","Standard"]}
 {"category":"ArmsArmor","key":"Reinforced Tunic","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Standard","Nonmetal"]}
 {"category":"ArmsArmor","key":"Spider-silk Bodysuit","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Standard","Nonmetal"]}
+{"category":"ArmsArmor","key":"Leaf","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Standard","Nonmetal"]}
+{"category":"ArmsArmor","key":"Rosewood","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
+{"category":"General","key":"Chameleon Suit","list":"Armor","types":["Light","Armor","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Deep Diving Suit","list":"Armor","types":["Light","Armor","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Gravity Suit","list":"Armor","types":["Light","Armor","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Spacesuit","list":"Armor","types":["Heavy","Technological","Armor","ArmorProfHeavy"]}
+{"category":"General","key":"Powered Armor","list":"Armor","types":["Technological Artifact","Armor","Light","ArmorProfHeavy"]}
 {"category":"ArmsArmor","key":"Buckler (Base)","list":"Shields","types":["Shield","Buckler"]}
 {"category":"ArmsArmor","key":"Light Wooden Shield (Base)","list":"Shields","types":["Shield","Light","Weapon","Resizable","Melee","ShieldBash","Close","Weapon Group Close","Nonmetal"]}
 {"category":"ArmsArmor","key":"Light Steel Shield (Base)","list":"Shields","types":["Shield","Light","Weapon","Resizable","Melee","ShieldBash","Close","Weapon Group Close"]}
@@ -629,6 +704,7 @@
 {"category":"ArmsArmor","key":"Snarlshield (Steel)","list":"Shields","types":["Shield","Heavy","Standard","Close","Weapon","Resizable","Melee","ShieldBash"]}
 {"category":"ArmsArmor","key":"Snarlshield (Wooden)","list":"Shields","types":["Shield","Heavy","Standard","Close","Weapon","Resizable","Melee","ShieldBash"]}
 {"category":"ArmsArmor","key":"War-Shield (Dwarven/as Shield)","list":"Shields","types":["Shield","Light","Standard","Close","Weapon","Resizable","Melee","ShieldBash","Dwarven"]}
+{"category":"General","key":"Hard Light Shield","list":"Shields","types":["Shield","Heavy","Technological","Bracelet","Slot_Wrist"]}
 {"category":"ArmsArmor","key":"Padded Barding (Base)","list":"Gear","types":["Barding","Mount"]}
 {"category":"ArmsArmor","key":"Leather Barding (Base)","list":"Gear","types":["Barding","Mount"]}
 {"category":"ArmsArmor","key":"Studded Leather Barding (Base)","list":"Gear","types":["Barding","Mount"]}
@@ -2352,6 +2428,96 @@
 {"category":"General","key":"Poison (Rainbow Scarab Shell)","list":"Gear","types":["Goods","Poison","Consumable"]}
 {"category":"General","key":"Poison (Skinsap Extract)","list":"Gear","types":["Goods","Poison","Consumable"]}
 {"category":"General","key":"Poison (Sweetdream)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Manacles (False)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Manacles (Mithral)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Pickle Extractor","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Pocket Watch","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Prosthetic Arm","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Prosthetic Foot","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Prosthetic Hand","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Prosthetic Leg","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Pump Water Canister","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Spear-thrower","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Stationary","list":"Gear","types":["Goods","General","Writing","Documents"]}
+{"category":"General","key":"Tattoo","list":"Gear","types":["Goods","Service"]}
+{"category":"General","key":"Thurible (Censer)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Thurible Herbs","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Wandermeal","list":"Gear","types":["Goods","Food","Resizable","Consumable"]}
+{"category":"General","key":"Wrist Sheath (Spring Loaded)","list":"Gear","types":["Goods","General","Container"]}
+{"category":"General","key":"Beast Lure","list":"Gear","types":["Goods","Alchemical","Consumable","Oil"]}
+{"category":"General","key":"Bodybalm","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Distilled Terrap Sap","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Glowing Ink (Vial)","list":"Gear","types":["Goods","General","Writing","Liquid","Vial"]}
+{"category":"General","key":"Kaava Musk","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Liquid Ice","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Marker Dye (Flask)","list":"Gear","types":["Goods","Alchemical","Flask","Consumable"]}
+{"category":"General","key":"Anvil (Silver/Goldsmith)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Doctor's Mask","list":"Gear","types":["Headgear"]}
+{"category":"General","key":"Outfit (Doctor's)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Eyeglasses","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Flotation Device","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Printing Press (1-page)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Swim fins","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Thermometer","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Trespasser's Boot","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Hat (Cheap/Light)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Hat (Expensive/Heavy)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Mask (Cheap)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Mask (Expensive)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Scarf","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Scarf (Pocketed)","list":"Gear","types":["Goods"]}
+{"category":"General","key":"Scarf (Reinforced)","list":"Gear","types":["Goods"]}
+{"category":"General","key":"Vest (cheap)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Vest (expensive)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Wig","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Corentyn Wine (Bottle)","list":"Gear","types":["Goods","Liquid","Food","Consumable"]}
+{"category":"General","key":"Rumboozle (Glass)","list":"Gear","types":["Goods","Liquid","Food","Consumable"]}
+{"category":"General","key":"Tea Set (Ceremony)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Bat (Uskwood)","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Canary","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Owl","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Owl (Verduran)","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Pack Animal (Donkey)","list":"Gear","types":[]}
+{"category":"General","key":"Pack Animal (Mule)","list":"Gear","types":[]}
+{"category":"General","key":"Pack Animal (Ox)","list":"Gear","types":[]}
+{"category":"General","key":"Pack Animal (Yak)","list":"Gear","types":["Goods","Transportation","Mount","Container"]}
+{"category":"General","key":"Rat (Blue)","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Toad (Vision)","list":"Gear","types":["Goods","Animal","Pet"]}
+{"category":"General","key":"Board Games","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Board Games (Exceptional)","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Bowling Set","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Bowling Set (Exceptional)","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Kite","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Kite (Exceptional)","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Puzzle Box (Exceptional)","list":"Gear","types":["Goods","Entertainment"]}
+{"category":"General","key":"Allnight","list":"Gear","types":["Goods","Blackmarket","Consumable","Herb"]}
+{"category":"General","key":"Bachelor Snuff","list":"Gear","types":["Goods","Consumable","Herb"]}
+{"category":"General","key":"Belladonna","list":"Gear","types":["Goods","Blackmarket","Consumable","Herb"]}
+{"category":"General","key":"Clear Ear","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Flayleaf","list":"Gear","types":["Goods","Blackmarket","Consumable","Herb"]}
+{"category":"General","key":"Garlic","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Holly","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Mistletoe","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Night Tea","list":"Gear","types":["Goods","Consumable","Herb"]}
+{"category":"General","key":"Pesh","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Shoanti Barbarian Chew","list":"Gear","types":["Goods","Consumable","Herb"]}
+{"category":"General","key":"Slave","list":"Gear","types":["Service","Blackmarket"]}
+{"category":"General","key":"Slave (Hard labor)","list":"Gear","types":["Service","Blackmarket"]}
+{"category":"General","key":"Slave (Household)","list":"Gear","types":["Service","Blackmarket"]}
+{"category":"General","key":"Slave (Slip/halfling)","list":"Gear","types":["Service","Blackmarket"]}
+{"category":"General","key":"Slave (Specialized)","list":"Gear","types":["Service","Blackmarket"]}
+{"category":"General","key":"Tobacco","list":"Gear","types":["Goods","Blackmarket","Consumable"]}
+{"category":"General","key":"Wolfsbane","list":"Gear","types":["Goods","Blackmarket","Consumable","Herb"]}
+{"category":"General","key":"Woundweal","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Authoritative Vestments","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Chains of Contrition","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Hallowed Chalice","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Instrument of the Divine","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Lock of the Saved","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Meditation Crystal","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Sanctified Rings (Pair)","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Spiked Focus Ward","list":"Gear","types":["Foci"]}
+{"category":"General","key":"Teaching Staff","list":"Gear","types":["Foci"]}
 {"category":"General","key":"Acrobat's Pillar","list":"Gear","types":["Goods","Tools"]}
 {"category":"General","key":"Armor Truss","list":"Gear","types":["Goods","Tools"]}
 {"category":"General","key":"Exemplar Weapon Salve","list":"Gear","types":["Goods","Alchemical","Consumable"]}
@@ -2369,6 +2535,397 @@
 {"category":"General","key":"Sunderblock","list":"Gear","types":["Goods","Alchemical","Consumable"]}
 {"category":"General","key":"Surefoot Training Blocks","list":"Gear","types":["Goods","Tools"]}
 {"category":"General","key":"Waster","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Heavy Weapon Harness","list":"Gear","types":["Light","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"HEV Suit","list":"Gear","types":["Medium","Technological","ArmorProfMedium","Slot_Armor"]}
+{"category":"General","key":"Inssuit","list":"Gear","types":["Light","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Nanite Ablative Armor","list":"Gear","types":["Medium","Technological","ArmorProfMedium","Slot_Armor"]}
+{"category":"General","key":"Panic Suit","list":"Gear","types":["Medium","Technological","ArmorProfMedium","Slot_Armor","Consumable"]}
+{"category":"General","key":"Scatterlight Suit (Brown)","list":"Gear","types":["Light","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Scatterlight Suit (Black)","list":"Gear","types":["Light","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Scatterlight Suit (White)","list":"Gear","types":["Light","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Scatterlight Suit (Gray)","list":"Gear","types":["Light","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Scatterlight Suit (Green)","list":"Gear","types":["Light","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Scatterlight Suit (Red)","list":"Gear","types":["Light","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Scatterlight Suit (Blue)","list":"Gear","types":["Light","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Scatterlight Suit (Orange)","list":"Gear","types":["Light","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Scatterlight Suit (Prismatic)","list":"Gear","types":["Light","Technological","ArmorProfLight","Slot_Armor"]}
+{"category":"General","key":"Smart Armor","list":"Gear","types":["Heavy","Technological","ArmorProfHeavy"]}
+{"category":"General","key":"Baseline","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Cardioamp","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Cureall","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Hemochem (Grade I)","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Hemochem (Grade II)","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Hemochem (Grade III)","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Hemochem (Grade IV)","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Hemochem (Grade V)","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Hype","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Torpinal","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Vive","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Zortaphen","list":"Gear","types":["Pharmaceutical","Technological"]}
+{"category":"General","key":"Biofilter","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Cranial Bomb","list":"Gear","types":["Cybertech","Technological","CyberSlot_Head"]}
+{"category":"General","key":"Cyberart","list":"Gear","types":["Cybertech","Technological","CyberSlot_None"]}
+{"category":"General","key":"Cyberfiber Muscles (Mark I)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Cyberfiber Muscles (Mark II)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Cyberfiber Muscles (Mark III)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Cybernetic Arm","list":"Gear","types":["Cybertech","Technological","CyberSlot_Arm"]}
+{"category":"General","key":"Cybernetic Ears","list":"Gear","types":["Cybertech","Technological","CyberSlot_Ears"]}
+{"category":"General","key":"Cybernetic Eyes","list":"Gear","types":["Cybertech","Technological","CyberSlot_Eyes"]}
+{"category":"General","key":"Cybernetic Legs","list":"Gear","types":["Cybertech","Technological","CyberSlot_Legs"]}
+{"category":"General","key":"Dermal Plating (Mark I)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Dermal Plating (Mark II)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Dermal Plating (Mark III)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Dermal Plating (Mark IV)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Dermal Plating (Mark V)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Frenzychip","list":"Gear","types":["Cybertech","Technological","CyberSlot_Brain"]}
+{"category":"General","key":"Implanted Weaponry","list":"Gear","types":["Cybertech","Technological","CyberSlot_Arm"]}
+{"category":"General","key":"Skillslot","list":"Gear","types":["Cybertech","Technological","CyberSlot_Brain"]}
+{"category":"General","key":"Thoracic Nanite Chamber (Mark I)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Thoracic Nanite Chamber (Mark II)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Thoracic Nanite Chamber (Mark III)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Wirejack Tendons (Mark I)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Wirejack Tendons (Mark II)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Wirejack Tendons (Mark III)","list":"Gear","types":["Cybertech","Technological","CyberSlot_Body"]}
+{"category":"General","key":"Access Card (Brown)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Access Card (Black)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Access Card (White)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Access Card (Gray)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Access Card (Green)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Access Card (Red)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Access Card (Blue)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Access Card (Orange)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Access Card (Prismatic)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Battery","list":"Gear","types":["Technological","Consumable"]}
+{"category":"General","key":"Battery (Depleted)","list":"Gear","types":["Technological","Consumable"]}
+{"category":"General","key":"Camera","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Chemalyzer","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Chipfinder (Brown)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Chipfinder (Black)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Chipfinder (White)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Chipfinder (Gray)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Chipfinder (Green)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Chipfinder (Red)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Chipfinder (Blue)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Chipfinder (Orange)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Chipfinder (Prismatic)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Clonepod","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Commset","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Cortex Gun (Mark I)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Cortex Gun (Mark II)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Cortex Gun (Mark III)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Cortex Gun (Mark IV)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Cortex Gun (Mark V)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Cylex","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Detonator","list":"Gear","types":["Technological"]}
+{"category":"General","key":"E-Pick (Brown)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"E-Pick (Black)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"E-Pick (White)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"E-Pick (Gray)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"E-Pick (Green)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"E-Pick (Red)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"E-Pick (Blue)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"E-Pick (Orange)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"E-Pick (Prismatic)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Emergency Beacon","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Emergency Raft","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Emergency Shelter","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Filter Mask","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Fire Extinguisher","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Flashlight","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Force Field (Brown)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Force Field (Black)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Force Field (White)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Force Field (Gray)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Force Field (Green)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Force Field (Red)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Force Field (Blue)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Force Field (Orange)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Force Field (Prismatic)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Goo Tube","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Gravity Clip","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Arc grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Atom grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Bang grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Bio grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Concussion grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"EMP grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Flash grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Flechette grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Fragmentation grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Gravity grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Inferno grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Plasma grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Soft grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Sonic grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Zero grenade","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Grippers","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Hologram Generator (Brown)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Hologram Generator (Black)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Hologram Generator (White)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Hologram Generator (Gray)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Hologram Generator (Green)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Hologram Generator (Red)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Hologram Generator (Blue)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Hologram Generator (Orange)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Hologram Generator (Prismatic)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Inertial Dampening Belt","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Ion Tape","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Jetpack","list":"Gear","types":["Technological","Shoulders","Cape"]}
+{"category":"General","key":"Laser Sight","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Lighter","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Lock Coder (Brown)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Lock Coder (Black)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Lock Coder (White)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Lock Coder (Gray)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Lock Coder (Green)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Lock Coder (Red)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Lock Coder (Blue)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Lock Coder (Orange)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Lock Coder (Prismatic)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Magboots","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Medlance","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Motion Tracker","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Nanite Canister","list":"Gear","types":["Technological","Consumable"]}
+{"category":"General","key":"Nanite Hypogun (Brown)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Nanite Hypogun (Black)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Nanite Hypogun (White)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Nanite Hypogun (Gray)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Nanite Hypogun (Green)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Nanite Hypogun (Red)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Nanite Hypogun (Blue)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Nanite Hypogun (Orange)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Nanite Hypogun (Prismatic)","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Neurocam","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Power Cable","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Power Receiver","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Quantum Box","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Radiation Detector","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Robojack","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Signal Booster","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Signal Jammer","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Skillchip (Mark I)","list":"Gear","types":["Technological","SkillchipMark1"]}
+{"category":"General","key":"Skillchip (Mark II)","list":"Gear","types":["Technological","SkillchipMark2"]}
+{"category":"General","key":"Skillchip (Mark III)","list":"Gear","types":["Technological","SkillchipMark3"]}
+{"category":"General","key":"Skillchip (Mark IV)","list":"Gear","types":["Technological","SkillchipMark4"]}
+{"category":"General","key":"Skillchip (Mark V)","list":"Gear","types":["Technological","SkillchipMark5"]}
+{"category":"General","key":"Tracker Chip","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Trauma Pack","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Trauma Pack Plus","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Veemod (Brown)","list":"Gear","types":["Technological","Veemod"]}
+{"category":"General","key":"Veemod (Black)","list":"Gear","types":["Technological","Veemod"]}
+{"category":"General","key":"Veemod (White)","list":"Gear","types":["Technological","Veemod"]}
+{"category":"General","key":"Veemod (Gray)","list":"Gear","types":["Technological","Veemod"]}
+{"category":"General","key":"Veemod (Green)","list":"Gear","types":["Technological","Veemod"]}
+{"category":"General","key":"Veemod (Red)","list":"Gear","types":["Technological","Veemod"]}
+{"category":"General","key":"Veemod (Blue)","list":"Gear","types":["Technological","Veemod"]}
+{"category":"General","key":"Veemod (Orange)","list":"Gear","types":["Technological","Veemod"]}
+{"category":"General","key":"Veemod (Prismatic)","list":"Gear","types":["Technological","Veemod"]}
+{"category":"General","key":"Veemod Goggles","list":"Gear","types":["Technological","Slot_Eyes","Container"]}
+{"category":"General","key":"Zipstick","list":"Gear","types":["Technological"]}
+{"category":"General","key":"Autodoc","list":"Gear","types":["Technological Artifact"]}
+{"category":"General","key":"Extinction Wave Device","list":"Gear","types":["Technological Artifact"]}
+{"category":"General","key":"Extinction Wave Device (Portable)","list":"Gear","types":["Technological Artifact"]}
+{"category":"General","key":"Psychic Imprinter","list":"Gear","types":["Technological Artifact","Headgear","Slot_Head"]}
+{"category":"General","key":"Rebirthing Chamber","list":"Gear","types":["Technological Artifact"]}
+{"category":"General","key":"Temporal Accelerator","list":"Gear","types":["Technological Artifact","Slot_Head","Headgear"]}
+{"category":"General","key":"Fission Reactor","list":"Gear","types":["Power Generator"]}
+{"category":"General","key":"Fusion Reactor","list":"Gear","types":["Power Generator"]}
+{"category":"General","key":"Geothermal Generator","list":"Gear","types":["Power Generator"]}
+{"category":"General","key":"Graviton Reactor","list":"Gear","types":["Power Generator"]}
+{"category":"General","key":"Solar Generator","list":"Gear","types":["Power Generator"]}
+{"category":"General","key":"Silverdisk","list":"Gear","types":["Coin"]}
+{"category":"General","key":"Monster Hunter's Kit (Aberration)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Animal)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Dragon)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Fey)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Magical Beast)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Monstrous Humanoid)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Ooze)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Outsider)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Plant)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Undead)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Monster Hunter's Kit (Vermin)","list":"Gear","types":["Kit"]}
+{"category":"General","key":"Beast-Hunter Whistle","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Bottled Musk","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Chemical Ward","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Display Stand","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Hunter's Manual (Aberration)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Animal)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Construct)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Dragon)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Fey)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Magical Beast)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Monstrous Humanoid)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Ooze)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Outsider)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Plant)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Undead)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Hunter's Manual (Vermin)","list":"Gear","types":["Goods","General","Book"]}
+{"category":"General","key":"Monster Bait (Aberration)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Animal)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Dragon)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Fey)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Magical Beast)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Monstrous Humanoid)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Ooze)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Outsider)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Plant)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Undead)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Bait (Vermin)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Monster Dummy","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Odor Stalk (Aberration)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Animal)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Dragon)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Fey)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Magical Beast)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Monstrous Humanoid)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Ooze)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Outsider)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Plant)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Undead)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Odor Stalk (Vermin)","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Poison Sponge","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Static Wool","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Taxidermy Tools","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Venomblock","list":"Gear","types":["Goods","General","Consumable"]}
+{"category":"General","key":"Wrangler's Gloves","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Bear Trap (Cold Iron)","list":"Gear","types":[]}
+{"category":"General","key":"Aquatic Pinger","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Barding Stitches","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Beast-Training Kit","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Birdfeed (Per Day)","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Bird-Training Kit","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Carnivore Feed (Per Day)","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Dandy Brush","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Mastodon Brush","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Poison Caps","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Training Sleeve","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Whet Bone","list":"Gear","types":["Animal Gear"]}
+{"category":"General","key":"Deodorizing Agent (Vial)","list":"Gear","types":["Special Substances"]}
+{"category":"General","key":"Fury Drops","list":"Gear","types":["Special Substances"]}
+{"category":"General","key":"Noxious Aromatic (Flask)","list":"Gear","types":["Special Substances"]}
+{"category":"General","key":"Aurochs","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Bison","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Boar","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Elk","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Giant Chameleon","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Giant Frilled Lizard","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Giant Gecko","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Giant Owl","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Giant Vulture","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Goblin Dog","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Lion","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Ram","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Rhinoceros","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Roc","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Tiger","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Woolly Rhinoceros","list":"Gear","types":["Animal","Riding Animal"]}
+{"category":"General","key":"Allosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Ankylosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Archelon","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Arsinoitherium","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Baluchitherium","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Basilosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Brachiosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Compsognathus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Deinoychus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Dimetrodon","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Elasmosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Glyptodon","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Iguanodon","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Megalania","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Megaloceros","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Megatherium","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Pachycephalosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Parasaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Pteranodon","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Spinosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Stegosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Triceratops","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Tylosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Tyrannosaurus","list":"Gear","types":["Animal","Dinosaur_Megafauna"]}
+{"category":"General","key":"Blue Whale","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Crimson Whale","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Crocodile","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Dolphin","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Dwarf Caiman","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Electric Eel","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Gar","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Frog","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Gar","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Moray Eel","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Octopus","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Squid","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Giant Toad","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Great White Whale","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Manta Ray","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Marine Iguana","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Narwhal","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Orca","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Sea Krait","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Seal","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Shark","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Squid","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Stingray","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Whale","list":"Gear","types":["Animal","Aquatic Animal"]}
+{"category":"General","key":"Dire Ape","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Badger","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Bat","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Bear","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Boar","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Crocodile","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Hyena","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Lion","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Shark","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Tiger","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Wolf","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Dire Wolverine","list":"Gear","types":["Animal","Dire Animal"]}
+{"category":"General","key":"Antelope","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Baboon","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Behemoth Hippopotamus","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Cheetah","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Constrictor Snake","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Dodo","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Eagle","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Emperor Cobra","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Giant Anaconda","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Giant Porcupine","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Giant Skunk","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Giant Snapping Turtle","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Gorilla","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Great Horned Owl","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Grizzly Bear","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Hippopotamus","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Hyena","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Kangaroo","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Leopard","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Mongoose","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Monitor Lizard","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Osprey","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Poison Frog","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Porcupine","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Snail Kite","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Snapping Turtle","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Thylacine","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Toucan","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Vulture","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Wolf","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Wolverine","list":"Gear","types":["Animal","Other Animal"]}
+{"category":"General","key":"Belled Catsuit","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Billy Ten-Bells","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Halteres","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Meels","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Quintain","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Handwraps","list":"Gear","types":["Glove"]}
+{"category":"General","key":"Wandering Punishment","list":"Gear","types":[]}
+{"category":"General","key":"False Ectoplasm","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Haunt Detector","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Mindburn Incense","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Pump Organ","list":"Gear","types":["Goods","Tools","Instrument","Keyboard"]}
+{"category":"General","key":"Quicksilver Barometer","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Spirit Compass","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Storm Glass","list":"Gear","types":["Goods","Tools"]}
 {"category":"ArmsArmor","key":"Mattock of the Titans","list":"Magic","types":["Magic","Wondrous","Tool","Weapon","Melee","Martial","OneHanded","Bludgeoning","Hammer","Metal","Adamantine","Masterwork"]}
 {"category":"ArmsArmor","key":"Axe of the Dwarvish Lords","list":"Magic","types":["Artifact","Major"]}
 {"category":"General","key":"Potion","list":"Magic","types":["Potion","Consumable","Combat Gear"]}
@@ -6102,3 +6659,139 @@
 {"category":"General","key":"Serpentform Belt","list":"Magic","types":["Magic","Wondrous","Belt"]}
 {"category":"General","key":"Swordmaster's Shirt","list":"Magic","types":["Magic","Wondrous","Shirt"]}
 {"category":"General","key":"Vestments of War","list":"Magic","types":["Magic","Wondrous","Robe"]}
+{"category":"ArmsArmor","key":"Bone Bearer's Cutter","list":"Magic","types":["Magic"]}
+{"category":"MagicItems","key":"Detecting Dart","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Melding Cloak","list":"Magic","types":["Magic","Wondrous","Shoulders","Cloak"]}
+{"category":"MagicItems","key":"Monstrous Dye","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Bones/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Claws/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Eyes/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Hair/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Horns/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Scales/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Aberration)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Animal)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Dragon)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Fey)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Magical Beast)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Monstrous Humanoid)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Ooze)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Outsider)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Plant)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Undead)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Necklace of Beast's Might (Teeth/Vermin)","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"MagicItems","key":"Nest Revealer","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Penetrating Whetstone","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Pocket Prey","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Circlet of Speaking","list":"Magic","types":["Magic","Headband"]}
+{"category":"General","key":"Collar of Obediance","list":"Magic","types":["Magic","Amulet","Neck"]}
+{"category":"General","key":"Horseshoes of Sacred Silver","list":"Magic","types":["Magic","Boot","Feet"]}
+{"category":"General","key":"Pull-Ring of Scent","list":"Magic","types":["Magic","Helm","Headband"]}
+{"category":"General","key":"Saddle of the Sky-River","list":"Magic","types":["Magic","Torso","Chest"]}
+{"category":"General","key":"Familiar Metamagic Rod (Lesser)","list":"Magic","types":["Rod","Magic"]}
+{"category":"General","key":"Familiar Metamagic Rod","list":"Magic","types":["Rod","Magic"]}
+{"category":"General","key":"Familiar Metamagic Rod (Greater)","list":"Magic","types":["Rod","Magic"]}
+{"category":"General","key":"Figurine of Wondrous Power (Glass Walrus)","list":"Magic","types":["Magic","Slotless"]}
+{"category":"General","key":"Instant Muzzle","list":"Magic","types":["Magic","Slotless"]}
+{"category":"General","key":"Rod of Animal Training","list":"Magic","types":["Magic","Slotless"]}
+{"category":"General","key":"Tamer's Whip","list":"Magic","types":["Magic","Slotless"]}
+{"category":"General","key":"Infested Bandages","list":"Magic","types":["Magic","Glove"]}
+{"category":"General","key":"Secure Sheath","list":"Magic","types":["Magic","Wondrous","LeastMinor"]}
+{"category":"ArmsArmor","key":"Signifer's Fist","list":"Magic","types":["Magic","Weapon","Resizable","Melee","Light","Finesseable","Simple","Specific","Bludgeoning","Mace","Hammer"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Aberrations)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Animals)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Constructs)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Dragons)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Fey)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Aquatic)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Dwarf)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Elf)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Giant)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Gnoll)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Gnome)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Goblinoid)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Halfling)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Human)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Reptilian)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Humanoids/Orc)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Magical Beasts)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Monstrous Humanoids)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Oozes)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Air)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Chaotic)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Earth)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Evil)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Fire)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Good)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Lawful)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Outsiders/Water)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Plants)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Undead)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Beast Wrestler's Gauntlets (Vermin)","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Scarab of the Second Throne","list":"Magic","types":["Magic","Wondrous","Amulet"]}
+{"category":"MagicItems","key":"Jar of Haunt Siphoning","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Papyrus of Eternal Rest","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Psychic Aurascope","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Shawl of the Lingering","list":"Magic","types":["Magic","Wondrous","Headgear"]}
+{"category":"MagicItems","key":"Siphoned Haunt Grenade","list":"Magic","types":["Magic","Wondrous","Consumable","Weapon","Ranged","Thrown","Splash"]}
+{"category":"General","key":"Dispelling Bullet","list":"Magic","types":["Ammunition","Resizable","FirearmGear","FirearmBullet","Magic"]}

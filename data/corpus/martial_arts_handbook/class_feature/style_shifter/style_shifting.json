@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Style Shifter ~ Style Shifting",
+    "name": "Style Shifting",
+    "class": "Style Shifter",
+    "description": "A style shifter gains access to style aspects. A style aspect provides benefits only while the style shifter is in the style feat stance associated with the appropriate aspect (such as Boar Style with Form of the Boar). He can shift into his style aspect for %1 minutes per day. The duration need not be consecutive but must be spent in 1-minute increments. A style shifter can shift into a style aspect as a free action as part of entering a style feat's stance. Otherwise, shifting into a style aspect is a swift action, while ending the effect is a free action that can be taken only on the style shifter's turn. He can shift between any aspects he has during the duration without additional cost.|StyleShiftMins",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Style Shifter ~ Style Shifting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShifterClassFeatures.StyleShifterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StyleShiftMins|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A style shifter gains access to style aspects. A style aspect provides benefits only while the style shifter is in the style feat stance associated with the appropriate aspect (such as Boar Style with Form of the Boar). He can shift into his style aspect for %1 minutes per day. The duration need not be consecutive but must be spent in 1-minute increments. A style shifter can shift into a style aspect as a free action as part of entering a style feat's stance. Otherwise, shifting into a style aspect is a swift action, while ending the effect is a free action that can be taken only on the style shifter's turn. He can shift between any aspects he has during the duration without additional cost.|StyleShiftMins"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StyleShiftMins|3+ShifterLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_uw.lst",
+    "sha256": "d18e9a19d8c8090bfd0a2e0efaa4e66302b7c5843c9779eab3bcfec0f89e5f4e",
+    "line": 14,
+    "record_key": "Style Shifter ~ Style Shifting"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

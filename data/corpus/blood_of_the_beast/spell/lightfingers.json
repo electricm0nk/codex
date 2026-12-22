@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:22Z",
+  "data": {
+    "key": "Lightfingers",
+    "school": "Transmutation",
+    "level": 1,
+    "description": "A flutter of subtle, telekinetic force causes your target to drop a single nonmagical carried item weighing no more than %1 pounds, such as a coin purse, a key ring, or a loose object in its pocket. The target must succeed at a Perception check against the spell's save DC to notice the dropped item. You select what item the target drops as long as you can see both your target and the item you wish to affect. This use of the spell can't cause a target to lose a held item or anything it is wearing, including jewelry. You can instead cast lightfingers to attempt a single disarm or steal combat maneuver, using your caster level instead of your base attack bonus, and using your Charisma, Intelligence, or Wisdom modifier, whichever is highest, instead of your Strength modifier. This disarm or steal attempt does not provoke attacks of opportunity and cannot be affected by feats or other means of altering a combat maneuver's effects. This use of the spell is immediately obvious."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_spells.lst",
+    "sha256": "c03b35b49ad09a7358129f52cd99fe2d059b27f07a890c3ed0cefcb11ea22854",
+    "line": 26,
+    "record_key": "Lightfingers"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

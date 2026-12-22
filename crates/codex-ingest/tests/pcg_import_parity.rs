@@ -46,14 +46,14 @@ use std::sync::OnceLock;
 
 use codex::rules_core::character_input::{ActiveState, CharacterInput, EquipmentSelection};
 use codex::rules_core::corpus_loader::{BookCorpusRoot, load_equipment_corpus};
-use codex::rules_core::encumbrance::compute_encumbrance_sized;
+use codex::rules_core::encumbrance::{ItemBulk, compute_encumbrance_sized};
 use codex::rules_core::equipment_resolver::equipment_converted_resolve;
 use codex::rules_core::game_system::GameSystem;
 use codex::rules_core::source_content::SourcePackageContent;
 use codex::rules_core::feat_effects::chosen_feat_targets;
 use codex::rules_core::pilot_compute::sf_attack::SfAttackKind;
 use codex::rules_core::pilot_compute::{GrantedFeat, granted_feats};
-use codex::rules_core::pilot_compute::{sf_abilities, sf_attack, sf_chassis, sf_defense, sf_loadout, sf_skills, sf_spells};
+use codex::rules_core::pilot_compute::{sf_abilities, sf_attack, sf_chassis, sf_companion, sf_defense, sf_loadout, sf_skills, sf_spells};
 use codex::rules_core::sheet_rule::SheetRulePackage;
 use codex::saved_character::equipment_sets::{CopyKey, EquipmentSets, Location, copy_keys, location_of};
 use codex_ingest::pcg_import::catalog::{Catalog, fold};
@@ -390,7 +390,7 @@ fn copy_weights(selections: &[EquipmentSelection], sets: &EquipmentSets, corpus:
     let overrides: Vec<_> = keys.iter().filter_map(|key| Some((key.clone(), facts(key)?.weight_override_lbs?))).collect();
     // An absent copy is weighed too: its line holds a weight whether or not it is carried.
     let weighed: Vec<EquipmentSelection> = selections.iter().cloned().map(|selection| EquipmentSelection { active_state: ActiveState::SelectedInactive, ..selection }).collect();
-    let load = compute_encumbrance_sized(&weighed, corpus, 10, codex::rules_core::size::SizeCategory::Medium, &[], &quantities, &sizes, &overrides, &[]);
+    let load = compute_encumbrance_sized(&weighed, corpus, 10, codex::rules_core::size::SizeCategory::Medium, &[], &quantities, &sizes, &overrides, &[], None);
     // `per_item` holds one row for each copy the corpus resolves and weighs, in order.
     let mut rows = load.per_item.iter();
     let mut out = BTreeMap::new();
@@ -406,6 +406,23 @@ fn copy_weights(selections: &[EquipmentSelection], sets: &EquipmentSets, corpus:
     out
 }
 
+/// A Starfinder copy's weight, as PCGen's weight column prints bulk: the record's `Bulk:` quality
+/// (`L` reads 0.1, a dash 0, a number as it is) times its pieces, 0 for an augmentation, which states
+/// none; `None` where the package holds no
+/// such equipment record or its bulk is no number, `L` or dash.
+fn sf_bulk_weight(package: &SheetRulePackage, item_id: &str, pieces: u32) -> Option<f64> {
+    let rule = package.rule(item_id)?;
+    let stated = sf_loadout::stat_rows(rule, "Quality").find_map(|q| q.split_once(':').filter(|(head, _)| head.trim().eq_ignore_ascii_case("bulk")).map(|(_, rest)| rest.trim().to_owned()));
+    let augmentation = sf_loadout::AUGMENTATION_KINDS.iter().any(|kind| rule.tags.iter().any(|tag| tag == kind));
+    let Some(text) = stated else { return augmentation.then_some(0.0) };
+    let each = match ItemBulk::parse(&text)? {
+        ItemBulk::Negligible => 0.0,
+        ItemBulk::Light => 0.1,
+        ItemBulk::Units(n) => n as f64,
+    };
+    Some((each * f64::from(pieces) * 100.0).round() / 100.0)
+}
+
 /// What a copy of a Create item weighs: its record's weight per piece times its pieces; `None` for
 /// a copy of no Create item or of one with no weight.
 fn custom_copy_weight(records: &[CustomRecord], item_id: &str, pieces: u32) -> Option<f64> {
@@ -414,7 +431,7 @@ fn custom_copy_weight(records: &[CustomRecord], item_id: &str, pieces: u32) -> O
 }
 
 /// Codex's view of one imported file, keyed like [`pcgen_view`].
-fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
+fn codex_view(file: &ImportFile, books: &BTreeSet<String>) -> BTreeMap<String, String> {
     let starfinder = file.report.game_mode == "Starfinder";
     let catalog = if starfinder { catalog().for_game_mode("Starfinder").expect("the Starfinder catalog") } else { catalog() };
     let input = character_input_of(file);
@@ -443,7 +460,10 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
         for spell in &chosen.spells_selected {
             out.insert(format!("spell.{}", id_tail(&spell.spell_id)), "held".into());
         }
-        for field in wizard_cantrip_fields(chosen.class_levels.iter().map(|class| class.class_id.as_str())) {
+        for field in class_known_spell_fields(&input, package) {
+            out.entry(field).or_insert_with(|| "held".into());
+        }
+        for field in wizard_cantrip_fields(chosen.class_levels.iter().map(|class| class.class_id.as_str()), books) {
             out.entry(field).or_insert_with(|| "held".into());
         }
     }
@@ -457,6 +477,7 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
     };
     let mut gear: BTreeMap<String, u64> = BTreeMap::new();
     let mut weight: BTreeMap<String, f64> = BTreeMap::new();
+    let sf_package = catalog.starfinder_package().filter(|_| starfinder);
     let weights = if starfinder { BTreeMap::new() } else { copy_weights(&chosen.equipment_selections, &file.equipment_sets, equipment_corpus()) };
     for (map_key, facts) in &file.equipment_sets.copies {
         let mut parts = map_key.rsplitn(3, '|');
@@ -470,7 +491,8 @@ fn codex_view(file: &ImportFile) -> BTreeMap<String, String> {
         };
         // PCGen's QTY counts bundles; a stack counts pieces (E1.8), so compare in bundles.
         let line = format!("gear.{}@{place}", name_of(&key));
-        if let Some(lbs) = weights.get(map_key).copied().or_else(|| custom_copy_weight(&file.custom.equipment, &key.item_id, facts.quantity.unwrap_or(1))) {
+        let sf_weight = || sf_package.and_then(|package| sf_bulk_weight(package, &key.item_id, facts.quantity.unwrap_or(1)));
+        if let Some(lbs) = weights.get(map_key).copied().or_else(|| custom_copy_weight(&file.custom.equipment, &key.item_id, facts.quantity.unwrap_or(1))).or_else(sf_weight) {
             *weight.entry(format!("{line}.weight")).or_insert(0.0) += lbs;
         }
         *gear.entry(line).or_insert(0) += u64::from(facts.quantity.unwrap_or(1) / record_base_quantity(&key.item_id));
@@ -516,6 +538,16 @@ fn starfinder_totals(input: &CharacterInput, named: &BTreeMap<String, String>, o
             Some(rule) if rule.print && HELD_POOLS.contains(&rule.pool.as_str()) => out.insert(format!("{}.{}", rule.pool, parent_name(&rule.label)), "held".into()),
             _ => None,
         };
+    }
+    // A held feat's chosen skills (`Skill Focus` -> `engineering`), the feat's own offer, keyed as
+    // [`feat_fields`] keys PCGen's.
+    for (choice, options) in &build.choices {
+        let Some(rule) = package.rule(choice).filter(|rule| rule.pool == "feat" && held.held.holds(choice)) else { continue };
+        if matches!(&rule.offers, Some(offer) if offer.id == *choice && matches!(offer.from, codex::rules_core::sheet_rule::OptionSet::Skills(_))) {
+            for option in options {
+                out.insert(format!("feat.{}.{}", id_tail(choice), gear_name(option)), "held".into());
+            }
+        }
     }
     for (name, score) in ["STR", "DEX", "CON", "INT", "WIS", "CHA"].iter().zip(build.chassis.ability_scores) {
         out.insert(format!("stat.{name}"), score.to_string());
@@ -578,14 +610,52 @@ fn is_natural_attack(long_name: &str) -> bool {
     long_name.contains("(Natural/")
 }
 
-/// The wizard's spellbook holds every 0-level spell of its list; the import reads them as known spells,
-/// keyed as [`codex_view`] keys a chosen spell. `class_ids` are the classes the file holds.
-fn wizard_cantrip_fields<'a>(class_ids: impl IntoIterator<Item = &'a str>) -> Vec<String> {
+/// The wizard's spellbook holds every 0-level spell of its list in the books the file loads; the import reads them as known spells,
+/// keyed as [`codex_view`] keys a chosen spell. `class_ids` are the classes the file holds, `books` its books.
+/// The converted books a PCGen file loads (`CAMPAIGN:<book name>` lines), as their folder ids
+/// (`Advanced Player's Guide` -> `advanced_players_guide`).
+fn file_books(pcg: &str) -> BTreeSet<String> {
+    pcg.lines().filter_map(|line| line.strip_prefix("CAMPAIGN:")).map(|name| name.trim().to_ascii_lowercase().replace('\'', "").split(|c: char| !c.is_ascii_alphanumeric()).filter(|w| !w.is_empty()).collect::<Vec<_>>().join("_")).collect()
+}
+
+/// Whether a spell is in a book the file loads: the books that print it (the converted package's
+/// `<book>:spell:<slug>` records) include one of `books`; a spell no converted book prints, or a file whose
+/// books name no converted book, is not held back.
+fn spell_in_books(key: &str, books: &BTreeSet<String>) -> bool {
+    static PRINTED_IN: std::sync::OnceLock<BTreeMap<String, BTreeSet<String>>> = std::sync::OnceLock::new();
+    let printed_in = PRINTED_IN.get_or_init(|| {
+        let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+        for id in codex::rules_core::sheet_rule_package::package().as_ref().expect("the converted package loads").rules.keys().filter(|id| !id.contains('#')) {
+            if let [book, "spell", slug] = id.split(':').collect::<Vec<_>>()[..] {
+                out.entry(fold(slug)).or_default().insert(book.to_owned());
+            }
+        }
+        out
+    });
+    let known_books = printed_in.values().flatten().filter(|book| books.contains(*book)).count() > 0;
+    !known_books || printed_in.get(&fold(key)).is_none_or(|printed| printed.iter().any(|book| books.contains(book)))
+}
+
+/// The spells and powers a class knows automatically (`KNOWNSPELLS`: the psion's Detect Psionics, the
+/// hunter's Summon Nature's Ally), as the engine holds them: the class record's held
+/// `#known_spell_<spell>` lines, keyed as [`codex_view`] keys a chosen spell. The file saves no line
+/// for them.
+fn class_known_spell_fields(input: &CharacterInput, package: &SheetRulePackage) -> Vec<String> {
+    use codex::rules_core::sheet_rule::{CharacterFacts, HeldSeed, render_held_unprinted, render_sheet};
+    let (seed, facts) = (HeldSeed::from_record(input), CharacterFacts::from_record(input));
+    render_sheet(package, &seed, &facts)
+        .into_iter()
+        .chain(render_held_unprinted(package, &seed, &facts))
+        .filter_map(|line| Some(format!("spell.{}", fold(line.id.split_once("#known_spell_")?.1))))
+        .collect()
+}
+
+fn wizard_cantrip_fields<'a>(class_ids: impl IntoIterator<Item = &'a str>, books: &BTreeSet<String>) -> Vec<String> {
     if !class_ids.into_iter().any(|id| id == "class:wizard") {
         return Vec::new();
     }
     let entries = codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries("class:wizard").unwrap_or_default();
-    entries.into_iter().filter(|(_, level)| *level == 0).map(|(key, _)| format!("spell.{}", id_tail(key))).collect()
+    entries.into_iter().filter(|(key, level)| *level == 0 && spell_in_books(key, books)).map(|(key, _)| format!("spell.{}", id_tail(key))).collect()
 }
 
 /// A companion file (a mechanic's drone) is read through its master: the master's own import, with the
@@ -598,11 +668,76 @@ fn import_file(pcg: &str, file_name: &str, folder: &Path) -> Result<ImportFile, 
     }
 }
 
-/// What a companion file's own sheet holds that the master's import carries: its race, the follower's
-/// role (`Drone`). The companion's totals are no field of the master's import, so they read `absent`.
-fn companion_view(pcg: &str) -> Option<BTreeMap<String, String>> {
-    let kind = parse(pcg).iter().find(|line| line.key() == "MASTER")?.get("TYPE")?.to_owned();
-    Some(BTreeMap::from([("race".to_owned(), fold(&kind))]))
+/// The follower role a companion file's `MASTER` line names (`Drone`); `None` for a character's own file.
+fn companion_kind(pcg: &str) -> Option<String> {
+    Some(parse(pcg).iter().find(|line| line.key() == "MASTER")?.get("TYPE")?.to_owned())
+}
+
+/// A companion file's own sheet, as the engine computes the follower its master holds
+/// (`sf_companion`): its race and class level, held feats and abilities, ability scores and totals,
+/// keyed as [`pcgen_view`] keys PCGen's. A master that holds no such follower prints its race alone.
+fn companion_view(kind: &str, file: &ImportFile) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::from([("race".to_owned(), fold(kind))]);
+    let Some(package) = catalog().for_game_mode("Starfinder").ok().and_then(|c| c.starfinder_package()) else { return out };
+    let (build, _) = starfinder_build(package, &character_input_of(file));
+    let master = sf_defense::held(package, &build).expect("the master holds");
+    let followers = sf_companion::follower_held(package, &master).expect("the followers hold");
+    let Some(drone) = followers.iter().find(|f| f.facts.race.as_deref().is_some_and(|race| fold(race) == fold(kind))) else { return out };
+    let totals = sf_companion::totals(package, drone).expect("the follower's totals");
+    for id in drone.held.rules.keys().filter(|id| !drone.held.removed.contains(*id)) {
+        match package.rule(id) {
+            Some(_) if id.split(':').nth(1) == Some("class") && !id.contains('#') => out.insert(format!("class.{}", id_tail(id)), totals.level.to_string()),
+            Some(rule) if rule.pool == "feat" => out.insert(format!("feat.{}", id_tail(id)), "held".into()),
+            Some(rule) if rule.print && HELD_POOLS.contains(&rule.pool.as_str()) => out.insert(format!("{}.{}", rule.pool, parent_name(&rule.label)), "held".into()),
+            _ => None,
+        };
+    }
+    // A held feat's chosen skills, read from the follower's own picks (`Skill Focus` -> `computers`).
+    for (choice, options) in &drone.facts.choices {
+        let Some(rule) = package.rule(choice).filter(|rule| rule.pool == "feat" && drone.held.holds(choice)) else { continue };
+        if matches!(&rule.offers, Some(offer) if offer.id == *choice && matches!(offer.from, codex::rules_core::sheet_rule::OptionSet::Skills(_))) {
+            for (option, _) in options {
+                out.insert(format!("feat.{}.{}", id_tail(choice), gear_name(option)), "held".into());
+            }
+        }
+    }
+    out.insert("level".into(), totals.level.to_string());
+    for (name, score) in ["STR", "DEX", "CON", "INT", "WIS", "CHA"].iter().zip(totals.ability_scores) {
+        if let Some(score) = score {
+            out.insert(format!("stat.{name}"), score.to_string());
+        }
+    }
+    for (key, total) in [
+        ("hp", &totals.hit_points),
+        ("stamina", &totals.stamina),
+        ("resolve", &totals.resolve),
+        ("bab", &totals.base_attack_bonus),
+        ("save.Fortitude", &totals.fortitude),
+        ("save.Reflex", &totals.reflex),
+        ("save.Will", &totals.will),
+        ("eac", &totals.eac),
+        ("kac", &totals.kac),
+        ("initiative", &totals.initiative),
+        ("attack.melee", &totals.melee),
+        ("attack.ranged", &totals.ranged),
+    ] {
+        out.insert(key.into(), total.total.to_string());
+    }
+    out.insert("acp".into(), totals.armor_check_penalty.to_string());
+    // The import takes a companion file's ability lines only (`map::convert_onto_master`), so the follower
+    // carries nothing, bought nothing and holds no credits of its own.
+    // shortcut: a companion file's gear lines are not imported; read them here once the import takes them.
+    for key in ["bulk", "credits.spent", "money"] {
+        out.insert(key.into(), "0".into());
+    }
+    for skill in &totals.skills.skills {
+        let id = id_tail(&skill.skill);
+        if skill.total.is_some() {
+            out.insert(format!("skill.{id}.ranks"), totals.skill_ranks.get(&skill.skill).copied().unwrap_or(0).to_string());
+        }
+        out.insert(format!("skill.{id}"), skill.total.as_ref().map_or_else(|| "untrained".into(), |t| t.total.to_string()));
+    }
+    out
 }
 
 /// One `explained.tsv` row.
@@ -692,7 +827,10 @@ fn gate(build: &str, pcg: &str, folder: &Path, export: &str, rows: &[Explained])
     assert_eq!(exported.trim(), character_name(pcg), "{build}: the export is of another character; re-run run.sh");
     let (mut pcgen, unread) = pcgen_view(export, starfinder);
     let codex = match import_file(pcg, &format!("{build}.pcg"), folder) {
-        Ok(file) => companion_view(pcg).unwrap_or_else(|| codex_view(&file)),
+        Ok(file) => match companion_kind(pcg) {
+            Some(kind) => companion_view(&kind, &file),
+            None => codex_view(&file, &file_books(pcg)),
+        },
         // A refused file has none of PCGen's values: every one is a difference, and so is the refusal.
         Err(reason) => {
             pcgen.insert("import".into(), "computes".into());
@@ -1030,10 +1168,36 @@ fn pcg_import_parity_a_natural_attack_is_no_gear_line() {
 /// The wizard's spellbook holds each 0-level spell of its list; another class holds no such book.
 #[test]
 fn pcg_import_parity_a_wizard_holds_every_cantrip_of_its_list() {
-    let fields = wizard_cantrip_fields(["class:fighter", "class:wizard"]);
+    let books = file_books("CAMPAIGN:Core Rulebook\nCAMPAIGN:Ultimate Equipment\nCAMPAIGN:Advanced Player's Guide\n");
+    assert_eq!(books, ["advanced_players_guide", "core_rulebook", "ultimate_equipment"].map(String::from).into());
+    let fields = wizard_cantrip_fields(["class:fighter", "class:wizard"], &books);
     assert!(fields.contains(&"spell.acidsplash".to_owned()) && fields.contains(&"spell.magehand".to_owned()), "{fields:?}");
     assert!(!fields.contains(&"spell.magicmissile".to_owned()), "a 1st-level spell is no cantrip");
-    assert!(wizard_cantrip_fields(["class:fighter"]).is_empty());
+    assert!(wizard_cantrip_fields(["class:fighter"], &books).is_empty());
+    // A cantrip of a book the file does not load is not in its spellbook; loading the book puts it there.
+    assert!(!fields.contains(&"spell.hauntedfeyaspect".to_owned()) && !fields.contains(&"spell.oathofanonymity".to_owned()), "{fields:?}");
+    let more = file_books("CAMPAIGN:Core Rulebook\nCAMPAIGN:Ultimate Combat\n");
+    assert!(wizard_cantrip_fields(["class:wizard"], &more).contains(&"spell.hauntedfeyaspect".to_owned()));
+}
+
+/// A class's automatically known power (`KNOWNSPELLS`: the psion's Detect Psionics) is held as the
+/// engine holds it, the class record's `#known_spell_` line, though the file saves no line for it.
+#[test]
+fn pcg_import_parity_a_class_known_spell_is_held() {
+    let pcg = std::fs::read_to_string(repo_root().join(CHARACTERS).join("psion/psion.pcg")).expect("the psion file");
+    let file = import_file(&pcg, "psion.pcg", &repo_root().join(CHARACTERS).join("psion")).expect("the psion imports");
+    let package = codex::rules_core::sheet_rule_package::package().as_ref().expect("the converted package loads");
+    let mut input = character_input_of(&file);
+    assert_eq!(class_known_spell_fields(&input, package), ["spell.detectpsionics"]);
+    assert_eq!(codex_view(&file, &file_books(&pcg)).get("spell.detectpsionics").map(String::as_str), Some("held"));
+    input.chosen.class_levels.retain(|class| class.class_id != "class:psion");
+    assert!(class_known_spell_fields(&input, package).is_empty(), "no psion level, no known power");
+    // The hunter 14 knows Summon Nature's Ally I to V (VI is first cast at hunter 16).
+    let pcg = std::fs::read_to_string(repo_root().join(CHARACTERS).join("hunter/hunter.pcg")).expect("the hunter file");
+    let file = import_file(&pcg, "hunter.pcg", &repo_root().join(CHARACTERS).join("hunter")).expect("the hunter imports");
+    let mut fields = class_known_spell_fields(&character_input_of(&file), package);
+    fields.sort();
+    assert_eq!(fields, ["i", "ii", "iii", "iv", "v"].map(|n| format!("spell.summonnaturesally{n}")));
 }
 
 /// A companion file is read through its master: the master's file beside it is the base, and the
@@ -1042,6 +1206,19 @@ fn pcg_import_parity_a_wizard_holds_every_cantrip_of_its_list() {
 fn pcg_import_parity_a_companion_file_is_read_through_its_master() {
     let drone = "CHARACTERNAME:R2\nMASTER:Mechanic|TYPE:Drone|FILE:mechanic.pcg\n";
     assert_eq!(companion_master_file(drone).as_deref(), Some("mechanic.pcg"));
-    assert_eq!(companion_view(drone), Some(view(&[("race", "drone")])));
-    assert_eq!(companion_view("CHARACTERNAME:Anyone\n"), None);
+    assert_eq!(companion_kind(drone).as_deref(), Some("Drone"));
+    assert_eq!(companion_kind("CHARACTERNAME:Anyone\n"), None);
+}
+
+/// A Starfinder gear line's weight is its record's bulk times its pieces, as PCGen's weight column
+/// prints it: `L` reads 0.1, a dash 0, a number as it is; a record the package does not hold has none.
+#[test]
+fn pcg_import_parity_a_starfinder_gear_line_weighs_its_records_bulk() {
+    let package = catalog().for_game_mode("Starfinder").unwrap().starfinder_package().unwrap();
+    assert_eq!(sf_bulk_weight(package, "core:equipment:efficient_bandolier", 1), Some(0.1));
+    assert_eq!(sf_bulk_weight(package, "core:equipment:efficient_bandolier", 3), Some(0.3));
+    assert_eq!(sf_bulk_weight(package, "core:equipment:aegis_series_squad", 1), Some(3.0));
+    assert_eq!(sf_bulk_weight(package, "core:equipment:no_such_item", 1), None);
+    // An augmentation states no bulk: it is part of the body, 0 (`sf_loadout`'s rule), as PCGen prints it.
+    assert_eq!(sf_bulk_weight(package, "core:equipment:personal_upgrade_mk_3", 1), Some(0.0));
 }

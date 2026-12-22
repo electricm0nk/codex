@@ -12,6 +12,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
+use codex::rules_core::pilot_compute::sf_companion::follower_choice_key;
 use codex::saved_character::equipment_sets::{CopyKey, Location, location_of};
 use codex_ingest::pcg_import::catalog::Catalog;
 use codex_ingest::pcg_import::map::{
@@ -99,9 +100,29 @@ fn sf_mechanic_imports_with_its_gear() {
 
     // Worn is Equipped, armour included; Carried stays Carried.
     let state = |id: &str| rows.iter().find(|row| row.item_id == id).map(|row| row.active_state.as_str());
-    assert_eq!(state("core:equipment:abadarcorp_travel_suit_silver"), Some("EquippedActive"));
+    assert_eq!(state("core:equipment:codex_named_unit_equipment_core_scr_equip_lst_416"), Some("EquippedActive"));
     assert_eq!(state("armory:equipment:travel_treads_mk_2"), Some("SelectedInactive"));
     assert!(file.equipment_sets.active_set().locations.iter().all(|entry| entry.location == Location::Equipped), "no Pathfinder body slot");
+}
+
+/// The mechanic's gear costs what its lines say (`COST` × `QUANTITY`, summed): an item no record
+/// prices (the configured Computer, the Credit and Cred Stick lines: a Create item each) costs its
+/// own price, and a stack's pieces past its one row (2 Adaptive Serums) cost theirs. The file's
+/// credits left stay the engine's credits remaining.
+#[test]
+fn sf_mechanic_spends_what_its_gear_lines_cost() {
+    let Some(text) = sample("sf_mechanic") else { return };
+    let file = convert(&text, "sf_mechanic.pcg", catalog()).expect("converts");
+    let lines = parse(&text);
+    let number = |line: &codex_ingest::pcg_import::parse::Line, key: &str| line.get(key).and_then(|v| v.trim().parse::<f64>().ok()).unwrap_or(0.0);
+    let cost: f64 = lines.iter().filter(|line| line.key() == "EQUIPNAME").map(|line| number(line, "COST") * number(line, "QUANTITY")).sum();
+    let package = catalog().for_game_mode("Starfinder").unwrap().starfinder_package().unwrap();
+    let (build, loadout) = starfinder_build(package, &character_input_of(&file));
+    let carried = codex::rules_core::pilot_compute::sf_loadout::compute(package, &build, &loadout).expect("the loadout computes");
+    assert_eq!(carried.credits_spent.total, cost.round() as i64, "{:?}", carried.credits_spent);
+    assert!(carried.credits_spent.terms.iter().any(|t| t.label.starts_with("Computer (") && t.value == 321_111), "{:?}", carried.credits_spent);
+    assert_eq!(carried.credits_remaining.total, 1000);
+    verdict(&file).expect("the Starfinder engine computes the mechanic");
 }
 
 /// A Starfinder selection line (`PRIMARY FIGHTING STYLE ~ Blitz`; `Opening Volley Choice` keyed
@@ -164,6 +185,22 @@ fn a_drone_file_imports_onto_its_mechanic() {
         assert!(chosen.contains(pick), "{pick:?} not saved: {chosen:?}");
     }
     assert!(!file.bio.notes.contains("Import Errors"), "{}", file.bio.notes);
+    verdict(&file).expect("the Starfinder engine computes the mechanic with its drone");
+}
+
+/// A drone's own feat line (`Skill Focus`, `APPLIEDTO:Computers`) is saved as the drone's: the feat
+/// as the pick of the drone feat line that offers it, its skill under the follower's key of the
+/// feat's offer. The mechanic's own Skill Focus (Engineering) keeps its key and gains nothing.
+#[test]
+fn a_drone_files_own_feat_and_its_target_are_saved_as_the_drones() {
+    let (Some(master), Some(text)) = (sample("sf_mechanic"), sample("sf_mechanic_drone")) else { return };
+    let file = convert_onto_master(&master, "sf_mechanic.pcg", &text, "sf_mechanic_drone.pcg", catalog()).expect("imports onto the mechanic");
+    let picks = |slot: &str| -> Vec<String> {
+        file.character_input.chosen.selected_choices.iter().filter(|c| c.choice_set_id == slot).map(|c| c.selection_id.clone()).collect()
+    };
+    assert_eq!(picks("core:pool_option:drone_feat_skill_focus"), ["core:feat:skill_focus"]);
+    assert_eq!(picks(&follower_choice_key("drone", "core:feat:skill_focus")), ["computers"]);
+    assert_eq!(picks("core:feat:skill_focus"), ["engineering"], "the mechanic's own pick");
     verdict(&file).expect("the Starfinder engine computes the mechanic with its drone");
 }
 

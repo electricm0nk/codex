@@ -1,0 +1,72 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 5000.0,
+    "description": "Grants +5 on Acrobatics checks. If wearer regains a grit or panache point, this bonus doubles until the beginning of next turn.",
+    "key": "CORSAIR",
+    "name": "CORSAIR",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SKILL",
+          "Acrobatics",
+          "5",
+          "TYPE=Competence"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Corsair ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "5000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,ArmorEnhancement,Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grants +5 on Acrobatics checks. If wearer regains a grit or panache point, this bonus doubles until the beginning of next turn."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T11:50:43Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 24,
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_equipmods.lst",
+    "record_key": "CORSAIR",
+    "sha256": "6ae4e73b714d4a019af046630e545e120bcc48f20aa37369f9f5186fc0ab7435"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

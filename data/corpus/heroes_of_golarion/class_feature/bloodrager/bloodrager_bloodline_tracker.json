@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Bloodrager ~ Bloodline Tracker",
+    "name": "Bloodrager ~ Bloodline Tracker",
+    "class": "Bloodrager",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L1_SP1|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L1_SP1|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L2_SP2|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L3_SP3|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L4_SP4|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_DazzlingDisplay|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_ImprovedCritical|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_RendingFury|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_SkillFocusIntimidate|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_VoiceOfTheSibyl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L1_SP1|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L2_SP2|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L3_SP3|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L4_SP4|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 78,
+    "record_key": "Bloodrager ~ Bloodline Tracker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

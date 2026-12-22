@@ -1,1 +1,1 @@
-{"var":"vb9b7a7e6d50ab98a","label":"Gnome Bloodrager Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:99"]}}
+{"var":"vb9b7a7e6d50ab98a","label":"Gnome Bloodrager Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:gnome_favored_class_bonus_bloodline_class_level"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:gnome_favored_class_bonus_bloodline_class_level","expr":{"Const":1},"when":"Always"}],"provenance":{}}

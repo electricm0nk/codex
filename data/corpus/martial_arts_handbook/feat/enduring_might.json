@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Enduring Might",
+    "category": "General",
+    "name": "Enduring Might",
+    "description": "When you gather your might, it lasts long enough to improve your defenses and attacks of opportunity. When you use Gather Might, the ability score bonuses last until the beginning of your next turn.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Kineticist ~ Gather Power",
+      "PREABILITY:1,CATEGORY=FEAT,Gather Might",
+      "PREVARGTEQ:KineticistLVL,8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_feats_oa.lst",
+    "sha256": "cd53f48bcd4ee27ebec905688a2dea49d2752ae91aab9b76d65bd890d783a338",
+    "line": 13,
+    "record_key": "Enduring Might"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

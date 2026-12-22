@@ -1,0 +1,79 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Rogue: Add a +1/2 bonus on Acrobatics checks to jump and a +1/2 bonus on Sense Motive checks.",
+    "key": "Favored Class Bonus ~ Rogue ~ Sylph",
+    "name": "Bonus Rogue Skill Bonuses",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Rogue ~ Sylph"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassRogue"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,TYPE.Rogue=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsSylph=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bonus_Rogue_Skills_Sylph|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Rogue: Add a +1/2 bonus on Acrobatics checks to jump and a +1/2 bonus on Sense Motive checks."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tracker - Sylph Bonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bonus_Rogue_Skills_Sylph|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.157"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 1702,
+    "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide/arg_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Rogue ~ Sylph",
+    "sha256": "ea475d7c207e2c4b182019997689ca48a090019620250e43bc4e85b0ff77c3a3"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

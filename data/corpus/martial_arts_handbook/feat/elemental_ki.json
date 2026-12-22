@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Elemental Ki",
+    "category": "General",
+    "name": "Elemental Ki",
+    "description": "You can accept burn to gain the benefits of ki. Your burn functions like a ki pool. As long as you have at least 1 point of burn, your unarmed strikes count as magic. You can take 1 point of burn as a swift action to do any two of the following: make an additional attack at your highest bonus during a flurry of blows, increase your speed by 20 feet for 1 round, or gain a +4 dodge bonus to AC for 1 round. You can also accept burn instead of spending ki (or a combination of the two) to activate an ability that costs ki points, with each point of burn you accept counting as 2 ki points. You count as having a ki pool for effects that requires a ki pool.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=Special Ability,TYPE.Ki Pool,Kineticist ~ Burn,Wild Talent ~ Kinetic Fist",
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Flurry of Blows,Brawler ~ Brawler's Flurry",
+      "PREVARGTEQ:KineticistLVL,4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_feats_oa.lst",
+    "sha256": "cd53f48bcd4ee27ebec905688a2dea49d2752ae91aab9b76d65bd890d783a338",
+    "line": 12,
+    "record_key": "Elemental Ki"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

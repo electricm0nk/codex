@@ -104,6 +104,12 @@
       "companions": "book_of_the_damned_volume_1/companion_data/COMPANIONS",
       "companion_abilities": "book_of_the_damned_volume_1/companion_data/COMPANION_ABILITIES",
       "companion_classes": "book_of_the_damned_volume_1/companion_data/COMPANION_CLASSES"
+    },
+    {
+      "corpus_book": "animal_archive",
+      "companions": "animal_archive/companion_data/COMPANIONS",
+      "companion_abilities": "animal_archive/companion_data/COMPANION_ABILITIES",
+      "companion_classes": ""
     }
   ]
 }

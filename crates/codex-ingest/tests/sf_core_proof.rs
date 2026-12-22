@@ -483,6 +483,6 @@ fn glued_tokens_split_and_product_identity_names_never_print() {
     assert!(!rules.to_string().contains("SkyfireCenturion"), "{rules}");
     let (rules, _) = converted("character_operations_manual:feat:multifaceted_nature");
     let text = rules.to_string();
-    assert!(text.contains(r#""Rule":"character_operations_manual:ability:gnome_driftborn""#), "{text}");
+    assert!(text.contains(r#""Rule":"character_operations_manual:ability:codex_named_unit_ability_character_operations_manual_scom_abilities_race_lst_95""#), "{text}");
     assert!(!text.contains("Driftborn") && !text.contains("MissingRule"), "{text}");
 }

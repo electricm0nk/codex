@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Black Blood Bloodrager Bloodline ~ Black Blood Immunity",
+    "name": "Black Blood Immunity",
+    "class": "Bloodrager",
+    "description": "You gain immunity to cold, nonlethal damage, critical hits, and sneak attacks. You have this benefit constantly, even when not bloodraging.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Black Blood Bloodrager Bloodline ~ Black Blood Immunity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Black Blood Bloodrager Bloodline ~ Power LVL 20.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ BlackBlood"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_BlackBlood_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BlackBlood_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain immunity to cold, nonlethal damage, critical hits, and sneak attacks. You have this benefit constantly, even when not bloodraging."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Cold|Immunity to Nonlethal Damage|Immunity to Critical Hits|Immunity to Sneak Attacks"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|BlackBloodBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 52,
+    "record_key": "Black Blood Bloodrager Bloodline ~ Black Blood Immunity"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

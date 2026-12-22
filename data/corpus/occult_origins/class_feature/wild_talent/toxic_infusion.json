@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Wild Talent ~ Toxic Infusion",
+    "name": "Toxic Infusion",
+    "class": "Wild Talent",
+    "description": "Element wood; Type substance infusion; Level 4; Burn 3 &nl; Associated Blasts autumn, spring, summer, verdant, winter, wood Saving Throw Fortitude negates; The plants in your blast are mildly toxic. All creatures that take piercing or slashing damage from your blast are sickened for 1 round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Toxic Infusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Wild Talent.Infusion Wild Talent.Infusion Wild Talent Wood"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Wood,8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "Element wood; Type substance infusion; Level 4; Burn 3"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Associated Blasts autumn, spring, summer, verdant, winter, wood Saving Throw Fortitude negates; The plants in your blast are mildly toxic. All creatures that take piercing or slashing damage from your blast are sickened for 1 round."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 46,
+    "record_key": "Wild Talent ~ Toxic Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Aspect ~ Giant Wasp ~ Minor",
+    "name": "Minor Aspect of the Giant Wasp",
+    "class": "Shifter Aspect",
+    "description": "You gain a +%1 bonus on Will saves against mind-affecting affects. This bonus increases to +6 at 8th level and +8 at 15th level.|if(ShifterGiantWaspAspectLVL<8,4,if(ShifterGiantWaspAspectLVL<15,6,8))",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Aspect_of_the_GiantWasp_2"
+      },
+      {
+        "key": "KEY",
+        "value": "Shifter Aspect ~ Giant Wasp ~ Minor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShifterGiantWaspMinor|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus on Will saves against mind-affecting affects. This bonus increases to +6 at 8th level and +8 at 15th level.|if(ShifterGiantWaspAspectLVL<8,4,if(ShifterGiantWaspAspectLVL<15,6,8))"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 bonus on Will saves against mind-affecting affects.|if(ShifterGiantWaspAspectLVL<8,4,if(ShifterGiantWaspAspectLVL<15,6,8))|PREVAREQ:ShifterGiantWaspMinor,1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|ShifterGiantWaspMinor|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 312,
+    "record_key": "Shifter Aspect ~ Giant Wasp ~ Minor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

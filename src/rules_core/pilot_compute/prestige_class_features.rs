@@ -36,7 +36,7 @@ pub(super) const DIVINE_SCION_DOMAIN_SPECIALIZATION_CHOICE_ID: &str =
 /// chassis dispatch reaches it" gap as the wave-46/47 classes above.
 /// Matches `tests/fixtures/rules_core/prestige-class-entry-requirements.
 /// json`'s own entries exactly.
-pub(super) const TWILIGHT_TALON_CLASS_ID: &str = "class:twilight_talon";
+pub(super) const TWILIGHT_TALON_CLASS_ID: &str = "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_460";
 
 /// PF1 Pathfinder Society's Adventurer's Guide Pathfinder Delver's
 /// Guardbreaker feature (`ag_abilities_class.lst:382`, `KEY:Pathfinder
@@ -1106,7 +1106,7 @@ mod wave44_pathfinder_delver_padfe_tests {
 
     #[test]
     fn all_three_padfe_ids_reach_the_real_pipeline() {
-        let below_gate = character("class:pathfinder_delver", 2);
+        let below_gate = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_279", 2);
         for id in ALL_THREE_EXPLANATION_IDS {
             assert_eq!(
                 explanation_value(&below_gate, id),
@@ -1115,7 +1115,7 @@ mod wave44_pathfinder_delver_padfe_tests {
             );
         }
 
-        let above_gate = character("class:pathfinder_delver", 5);
+        let above_gate = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_279", 5);
         for id in ALL_THREE_EXPLANATION_IDS {
             assert_eq!(
                 explanation_value(&above_gate, id),
@@ -1532,7 +1532,7 @@ mod wave46_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn pathfinder_delver_ids_reach_the_real_pipeline_at_level_ten() {
-        let character = character("class:pathfinder_delver", 10);
+        let character = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_279", 10);
         let expected: &[(&str, i16)] = &[
             // `TrapSenseBonus = RogueTrapSenseLVL/3`, `RogueTrapSenseLVL = PaDLVL+1`:
             // at level 10, (10+1)/3 = 3.
@@ -2105,7 +2105,7 @@ mod wave48_registered_prestige_magnitude_formulas_tests {
     }
 
     fn twilight_talon_with_tattoos(level: u8, picks: &[(&str, &str)]) -> CharacterInput {
-        let mut input = character("class:twilight_talon", level);
+        let mut input = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_460", level);
         for (choice_set_id, selection_id) in picks {
             input.chosen.selected_choices.push(SelectedChoice {
                 choice_set_id: (*choice_set_id).to_owned(),
@@ -2168,7 +2168,7 @@ mod wave48_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn twilight_talon_unconditional_ids_reach_the_real_pipeline_at_level_ten() {
-        let character = character("class:twilight_talon", 10);
+        let character = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_460", 10);
         assert_eq!(
             explanation_value(
                 &character,
@@ -2191,7 +2191,7 @@ mod wave48_registered_prestige_magnitude_formulas_tests {
     /// correction established for Divine Scion.
     #[test]
     fn twilight_talon_tattoo_ids_are_absent_with_no_recorded_selection() {
-        let character = character("class:twilight_talon", 10);
+        let character = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_460", 10);
         for id in [
             "class_feature.adventurers_guide.twilight_talon.disguise_self.caster_level",
             "class_feature.adventurers_guide.twilight_talon.alter_self.caster_level",
@@ -2281,7 +2281,7 @@ mod wave48_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn golden_legionnaire_unconditional_ids_reach_the_real_pipeline_at_level_ten() {
-        let character = character("class:golden_legionnaire", 10);
+        let character = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_136", 10);
         let expected: &[(&str, i16)] = &[
             (
                 "class_feature.adventurers_guide.golden_legionnaire.allied_retribution.bonus",
@@ -2419,7 +2419,7 @@ mod wave49_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn cyphermage_ids_reach_the_real_pipeline() {
-        let c = character("class:cyphermage", 10);
+        let c = character("class:codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", 10);
         assert_eq!(
             explanation_value(&c, "class_feature.inner_sea_magic.cyphermage.analyze_scroll.bonus"),
             Some(10)
@@ -2525,7 +2525,7 @@ mod wave49_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn hellknight_ids_reach_the_real_pipeline() {
-        let c = character("class:hellknight", 10);
+        let c = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_170", 10);
         let expected: &[(&str, i16)] = &[
             ("class_feature.adventurers_guide.hellknight.detect_chaos.dc", 10),
             ("class_feature.adventurers_guide.hellknight.discern_lies.uses_per_day", 2),
@@ -2628,7 +2628,7 @@ mod wave49_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn steel_falcon_ids_reach_the_real_pipeline() {
-        let c = character("class:steel_falcon", 10);
+        let c = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_397", 10);
         let expected: &[(&str, i16)] = &[
             ("class_feature.adventurers_guide.steel_falcon.chainbreaker.bonus", 10),
             ("class_feature.adventurers_guide.steel_falcon.enemy_of_slavers.bonus", 6),
@@ -2651,7 +2651,7 @@ mod wave49_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn lantern_bearer_ids_reach_the_real_pipeline() {
-        let c = character("class:lantern_bearer", 10);
+        let c = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_213", 10);
         let expected: &[(&str, i16)] = &[
             ("class_feature.adventurers_guide.lantern_bearer.favored_enemy.pool_size", 2),
             ("class_feature.adventurers_guide.lantern_bearer.favored_enemy.bonus_pool_size", 1),
@@ -2671,7 +2671,7 @@ mod wave49_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn storm_kindler_ids_reach_the_real_pipeline() {
-        let c = character("class:storm_kindler", 10);
+        let c = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_413", 10);
         let expected: &[(&str, i16)] = &[
             ("class_feature.adventurers_guide.storm_kindler.aura_of_calm.radius", 20),
             ("class_feature.adventurers_guide.storm_kindler.aura_of_calm.bonus", 4),
@@ -2686,7 +2686,7 @@ mod wave49_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn westcrown_devil_ids_reach_the_real_pipeline() {
-        let c = character("class:westcrown_devil", 10);
+        let c = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_474", 10);
         let expected: &[(&str, i16)] = &[
             ("class_feature.adventurers_guide.westcrown_devil.council_s_secret.pool_size", 5),
             ("class_feature.adventurers_guide.westcrown_devil.founders_favor.pool", 11),
@@ -2723,7 +2723,7 @@ mod wave49_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn aspis_agent_ids_reach_the_real_pipeline() {
-        let c = character("class:aspis_agent", 10);
+        let c = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_61", 10);
         let expected: &[(&str, i16)] = &[
             ("class_feature.adventurers_guide.aspis_agent.agency_secrets.pool_size", 5),
             ("class_feature.adventurers_guide.aspis_agent.sneak_attack.dice", 2),
@@ -2750,7 +2750,7 @@ mod wave49_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn pathfinder_savant_ids_reach_the_real_pipeline() {
-        let c = character("class:pathfinder_savant", 10);
+        let c = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_297", 10);
         let expected: &[(&str, i16)] = &[
             ("class_feature.adventurers_guide.pathfinder_savant.master_scholar.bonus", 5),
             ("class_feature.adventurers_guide.pathfinder_savant.esoteric_magic.pool_size", 9),
@@ -2773,7 +2773,7 @@ mod wave49_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn rivethun_emissary_ids_reach_the_real_pipeline() {
-        let c = character("class:rivethun_emissary", 10);
+        let c = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_360", 10);
         let expected: &[(&str, i16)] = &[
             (
                 "class_feature.adventurers_guide.rivethun_emissary.enhanced_spirit_animal.\
@@ -2866,7 +2866,7 @@ mod wave49_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn bellflower_tiller_ids_reach_the_real_pipeline() {
-        let c = character("class:bellflower_tiller", 10);
+        let c = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_76", 10);
         let expected: &[(&str, i16)] = &[
             ("class_feature.adventurers_guide.bellflower_tiller.bellflower_crop.range", 60),
             ("class_feature.adventurers_guide.bellflower_tiller.crop_guardian.bonus", 10),
@@ -2881,7 +2881,7 @@ mod wave49_registered_prestige_magnitude_formulas_tests {
 
     #[test]
     fn hellknight_signifer_ids_reach_the_real_pipeline() {
-        let c = character("class:hellknight_signifer", 10);
+        let c = character("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_186", 10);
         let expected: &[(&str, i16)] = &[
             (
                 "class_feature.adventurers_guide.hellknight_signifer.assiduous_gaze.pool_size",

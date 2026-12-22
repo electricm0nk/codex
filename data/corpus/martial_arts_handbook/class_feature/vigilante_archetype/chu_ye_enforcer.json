@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Vigilante Archetype ~ Chu Ye Enforcer",
+    "name": "Chu Ye Enforcer",
+    "class": "Vigilante Archetype",
+    "description": "In the despotic nation of Chu Ye, merciless oni oppress the human populace. Some humans and tieflings with oni blood use the power of the oni for their own ambitions. Donning terrifying masks, these vigilantes forsake their humanity to become more like the evil beings they mimic.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vigilante Archetype ~ Chu Ye Enforcer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.VigilanteArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Vigilante=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Vigilante Archetype ~ Chu Ye Enforcer],[!PREFACT:1,ABILITIES,Vigilante_Archetype_DualIdentity=True,Vigilante_Archetype_SocialTalent1=True,Vigilante_Archetype_VigilanteTalent4=True,Vigilante_Archetype_VigilanteTalent6=True,Vigilante_Archetype_VigilanteTalent12=True,Vigilante_Archetype_VigilanteTalent14=True,Vigilante_Archetype_VigilanteTalent18=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "In the despotic nation of Chu Ye, merciless oni oppress the human populace. Some humans and tieflings with oni blood use the power of the oni for their own ambitions. Donning terrifying masks, these vigilantes forsake their humanity to become more like the evil beings they mimic."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Chu Ye Enforcer ~ Yokai Heart|Chu Ye Enforcer ~ Oni Mask|Chu Ye Enforcer ~ Steel Dictate|PRECLASS:1,Vigilante=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Chu Ye Enforcer ~ Deceitful Form|PRECLASS:1,Vigilante=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Chu Ye Enforcer ~ Deadly Horns|PRECLASS:1,Vigilante=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Chu Ye Enforcer ~ Third Eye|PRECLASS:1,Vigilante=12"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_Archetype_DualIdentity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_Archetype_SocialTalent1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_Archetype_VigilanteTalent4|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_Archetype_VigilanteTalent6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_Archetype_VigilanteTalent12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_Archetype_VigilanteTalent14|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_Archetype_VigilanteTalent18|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_CF_SocialTalent1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_CF_VigilanteTalent4|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_CF_VigilanteTalent6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_CF_VigilanteTalent12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_CF_VigilanteTalent14|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Vigilante_CF_VigilanteTalent18|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_ui.lst",
+    "sha256": "f330d0828a61dd0b1e40ab7b138dcff6cead5090e3d1d950a0f64fd3c137e40a",
+    "line": 10,
+    "record_key": "Vigilante Archetype ~ Chu Ye Enforcer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

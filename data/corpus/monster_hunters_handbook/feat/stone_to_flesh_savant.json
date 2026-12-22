@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Stone to Flesh Savant",
+    "category": "General",
+    "name": "Stone to Flesh Savant",
+    "description": "You can use your mercies to transform petrified victims back to flesh. You gain a unique mercy, which aids victims of petrification. Whenever you use your lay on hands ability to heal damage, you can emulate stone to flesh on the target, using your paladin level as your caster level. This functions only on a creature that has been petrified, and it has no effect on other stone.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=Special Ability,Paladin ~ Lay on Hands,Paladin ~ Mercy",
+      "PRECLASS:1,Paladin=12"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 39,
+    "record_key": "Stone to Flesh Savant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

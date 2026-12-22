@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Huntmaster ~ Animal Companion 19",
+    "name": "Animal Companion / XIX",
+    "class": "Huntmaster",
+    "description": "Total Levels Assigned to Companion %1|AnimalCompanionLVLS",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Huntmaster ~ Animal Companion 19"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HuntmasterCompanionChoice"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "AnimalCompanionLVLR,1"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "AnimalCompanionLVLS,CavalierLVL"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionLVLS|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Total Levels Assigned to Companion %1|AnimalCompanionLVLS"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Huntmaster Follower ~ 19"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionLVLS|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.125"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 53,
+    "record_key": "Huntmaster ~ Animal Companion 19"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

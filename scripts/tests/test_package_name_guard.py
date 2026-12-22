@@ -325,37 +325,23 @@ class WholeRepo(unittest.TestCase):
         proc = self.ratchet("src/added.rs", "// @N@ and @p@x/y.json\nfn plain() {}\n")
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
-    def test_a_legacy_wire_value_is_listed_with_its_retirement_not_counted(self):
-        # decisions.md section 20: the update file keeps one old-form notes label until 0.48.
-        legacy = next(v for v in guard.LEGACY_WIRE_VALUES if v.startswith("docs/"))
-        retire = guard.LEGACY_WIRE_VALUES[legacy]
-        self.assertEqual(retire, "retire in 0.48")
+    def test_an_old_notes_label_path_is_counted_as_a_package_path_read(self):
+        # The update file no longer carries a notes label, so no package path is a listed wire value.
+        self.assertFalse([v for v in guard.LEGACY_WIRE_VALUES if v.startswith("docs/")])
         before = guard.summarize(guard.scan_repo(self.root))
         p = self.root / "scripts" / "label.py"
-        p.write_text(f"LABEL = '{legacy}'\nOTHER = '{fill('@p@x/release-notes.md')}'\n")
-        git(self.root, "add", ".")
-        hits = guard.scan_repo(self.root)
-        after = guard.summarize(hits)
-        self.assertEqual(after["by_class"][PR], before["by_class"][PR] + 1)  # OTHER only
-        self.assertEqual([lv for lv in after["legacy_wire_values"] if lv["value"] == legacy],
-                         [{"value": legacy, "retire": retire, "hits": ["scripts/label.py:1"]}])
-        proc = subprocess.run([sys.executable, str(HERE.parent / "package_name_guard.py"),
-                               "--root", str(self.root)], capture_output=True, text=True)
-        self.assertIn(f"{legacy}  retire in 0.48  (1: scripts/label.py:1)", proc.stdout)
-
-    def test_legacy_wire_names_are_listed_not_counted(self):
-        # decisions.md section 21 (D-16, D-20): ids and labels installed apps and published evidence carry.
-        names = [v for v in guard.LEGACY_WIRE_VALUES if not v.startswith("docs/")]
-        self.assertTrue(names)
-        before = guard.summarize(guard.scan_repo(self.root))
-        p = self.root / "scripts" / "ids.py"
-        p.write_text("".join(f"V{k} = '{v}'\n" for k, v in enumerate(names)))
+        p.write_text(f"LABEL = '{fill('@p@x/release-notes.md')}'\n")
         git(self.root, "add", ".")
         after = guard.summarize(guard.scan_repo(self.root))
-        self.assertEqual(after["by_class"], before["by_class"])
-        listed = {lv["value"]: lv["hits"] for lv in after["legacy_wire_values"]}
-        for k, v in enumerate(names):
-            self.assertEqual(listed[v], [f"scripts/ids.py:{k + 1}"], v)
+        self.assertEqual(after["by_class"][PR], before["by_class"][PR] + 1)
+
+    def test_retired_wire_values_count_as_package_names(self):
+        # Installed apps are on 0.45 or newer: no id or label is listed as a legacy wire value any more.
+        self.assertEqual(guard.LEGACY_WIRE_VALUES, {})
+        for v in ("STC-CODEX-S" + "D-16", "codex-tran" + "che-2-5", "tran" + "che-2-5", "tran" + "che-2.5",
+                  "s" + "d-16-e8"):
+            hits = guard.scan_text("scripts/ids.py", f"V = '{v}'\n")
+            self.assertIn(ST, [h.cls for h in hits], v)
 
     def test_a_listed_detector_input_file_is_skipped_and_the_same_text_elsewhere_counts(self):
         # decisions.md section 21 (D-18): files whose test inputs are package names by design.

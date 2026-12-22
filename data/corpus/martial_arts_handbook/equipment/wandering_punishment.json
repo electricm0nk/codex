@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 30320.0,
+    "description": "The oni of Chu Ye grant these +3 tetsubos to loyal human servants, who use them to enforce the oni's will throughout the nation in spite of the Steel Dictate limiting their involvement. The wielder of a wandering punishment can, as a standard action, assume the appearance of an oni of her size as though under the effects of alter self. This transformation does not affect her ability scores and lasts as long as the weapon is held in one or both hands. Once per day, the wielder can also grow in stature as per enlarge person, taking on the form of a larger oni in the process. This growth lasts 10 minutes or until the wielder drops the wandering punishment. Once per day while enlarged, the wielder can deliver anawesome blow. As a standard action, the wielder can attempt a free bull rush combat maneuver check as part of a standard attack with a wandering punishment. She can't move with her target if this combat maneuver succeeds. 1/day as standard action assume appearance of an Oni of wielder's size (as Alter Self); 1/day take on appearance of Oni one size larger (as Enlarge Person) for 10 minutes; 1/day while enlarged as a standard action take free bull rush as part of a standard attack.",
+    "key": "Wandering Punishment",
+    "name": "Wandering Punishment",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wandering Punishment"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Wandering Punishment"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel.Special Ability ~ +3 ~ Weapon.Special Ability ~ Enhancement Cost|12000 "
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "The oni of Chu Ye grant these +3 tetsubos to loyal human servants, who use them to enforce the oni's will throughout the nation in spite of the Steel Dictate limiting their involvement. The wielder of a wandering punishment can, as a standard action, assume the appearance of an oni of her size as though under the effects of alter self. This transformation does not affect her ability scores and lasts as long as the weapon is held in one or both hands. Once per day, the wielder can also grow in stature as per enlarge person, taking on the form of a larger oni in the process. This growth lasts 10 minutes or until the wielder drops the wandering punishment. Once per day while enlarged, the wielder can deliver anawesome blow. As a standard action, the wielder can attempt a free bull rush combat maneuver check as part of a standard attack with a wandering punishment. She can't move with her target if this combat maneuver succeeds."
+      },
+      {
+        "key": "SPROP",
+        "value": "1/day as standard action assume appearance of an Oni of wielder's size (as Alter Self); 1/day take on appearance of Oni one size larger (as Enlarge Person) for 10 minutes; 1/day while enlarged as a standard action take free bull rush as part of a standard attack."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T10:00:36Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 28,
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_equipment.lst",
+    "record_key": "Wandering Punishment",
+    "sha256": "7349631b9324e374e7badd6d97d8f96bca9653e4509dffb0c24f87badb177310"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

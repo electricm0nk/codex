@@ -44,7 +44,7 @@ export interface ControlledDefectIssuePayload {
   labels: readonly string[];
 }
 
-const LABELS = ['area:shell-update', 'controlled-defect', 'sd-16-e8'] as const;
+const LABELS = ['area:shell-update', 'controlled-defect'] as const;
 
 /**
  * Tokens that MUST NEVER appear in the rendered body. The first match

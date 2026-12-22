@@ -17,5 +17,14 @@
     "sheet_label": "Guard",
     "source_page": "Lantern Road, p. 6",
     "text": "How hard you are to catch off guard on the road."
+  },
+  {
+    "kind": "derived_value",
+    "name": "Ready",
+    "formula": "min(GRT, 1)",
+    "formula_text": "the smaller of Grit and 1",
+    "sheet_label": "Ready",
+    "source_page": "Lantern Road, p. 6",
+    "text": "One when you have any Grit at all: you can set out."
   }
 ]

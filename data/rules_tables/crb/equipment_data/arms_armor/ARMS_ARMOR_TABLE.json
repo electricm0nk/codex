@@ -382,7 +382,7 @@
       "category": "ArmsArmor",
       "name": "Celestial Armor",
       "cost_gp": 22400.0,
-      "weight_lbs": null,
+      "weight_lbs": 20.0,
       "description": "This bright silver or gold +3 chainmail is so fine and light that it can be worn under normal clothing without betraying its presence. It has a maximum Dexterity bonus of +8, an armor check penalty of -2, and an arcane spell failure chance of 15%%. It is considered light armor and allows the wearer to use fly on command (as the spell) once per day."
     },
     {
@@ -414,7 +414,7 @@
       "category": "ArmsArmor",
       "name": "Elven Chain",
       "cost_gp": 5150.0,
-      "weight_lbs": null,
+      "weight_lbs": 20.0,
       "description": "This extremely light chainmail is made of very fine mithral links. This armor is treated, in all ways, like light armor, including when determining proficiency. The armor has an arcane spell failure chance of 20%%, a maximum Dexterity bonus of +4, and an armor check penalty of -2."
     },
     {
@@ -422,7 +422,7 @@
       "category": "ArmsArmor",
       "name": "Mithral Full Plate of Speed",
       "cost_gp": 26500.0,
-      "weight_lbs": null,
+      "weight_lbs": 25.0,
       "description": "As a free action, the wearer of this fine set of +1 mithral full plate can activate it, enabling him to act as though affected by a haste spell for up to 10 rounds each day. The duration of the haste effect need not be consecutive rounds.\nThe armor has an arcane spell failure chance of 25%%, a maximum Dexterity bonus of +3, and an armor check penalty of -3. It is considered medium armor, except that you must be proficient in heavy armor to avoid taking nonproficiency penalties."
     },
     {
@@ -430,7 +430,7 @@
       "category": "ArmsArmor",
       "name": "Mithral Shirt",
       "cost_gp": 1100.0,
-      "weight_lbs": 20.0,
+      "weight_lbs": 10.0,
       "description": "This extremely light chain shirt is made of very fine mithral links. The armor has an arcane spell failure chance of 10%%, a maximum Dexterity bonus of +6, and no armor check penalty. It is considered light armor."
     },
     {
@@ -758,7 +758,7 @@
       "category": "ArmsArmor",
       "name": "Darkwood Buckler",
       "cost_gp": 203.0,
-      "weight_lbs": null,
+      "weight_lbs": 2.5,
       "description": "This nonmagical light wooden shield is made out of darkwood. It has no enhancement bonus, but its construction material makes it lighter than a normal wooden shield. It has no armor check penalty."
     },
     {
@@ -766,7 +766,7 @@
       "category": "ArmsArmor",
       "name": "Darkwood Shield",
       "cost_gp": 257.0,
-      "weight_lbs": null,
+      "weight_lbs": 5.0,
       "description": "This nonmagical heavy wooden shield is made out of darkwood. It has no enhancement bonus, but its construction material makes it lighter than a normal wooden shield. It has no armor check penalty."
     },
     {
@@ -782,7 +782,7 @@
       "category": "ArmsArmor",
       "name": "Mithral Heavy Shield",
       "cost_gp": 20.0,
-      "weight_lbs": null,
+      "weight_lbs": 5.0,
       "description": "This heavy shield is made of mithral and thus is much lighter than a standard steel shield. It has a 5%% arcane spell failure chance and no armor check penalty."
     },
     {
@@ -974,7 +974,7 @@
       "category": "ArmsArmor",
       "name": "Spiked Armor",
       "cost_gp": 0.0,
-      "weight_lbs": 0.0,
+      "weight_lbs": 5.0,
       "description": "You can outfit your armor with spikes, which can deal damage in a grapple or as a separate attack."
     },
     {
@@ -1422,7 +1422,7 @@
       "category": "ArmsArmor",
       "name": "Spiked Armor",
       "cost_gp": null,
-      "weight_lbs": null,
+      "weight_lbs": 5.0,
       "description": "You can outfit your armor with spikes, which can deal damage in a grapple or as a separate attack."
     },
     {

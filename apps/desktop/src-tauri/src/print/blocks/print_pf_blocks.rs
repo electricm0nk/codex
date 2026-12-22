@@ -1531,7 +1531,8 @@ fn print_pf_blocks_square_block_prints_the_engine_notes() {
         .conditional_notes
         .initiative
         .iter()
-        .find(|note| note.rule_id == "ultimate_combat:class_feature:gunslinger_gunslinger_initiative")
+        // The record's bonus is its `#bonus0` line since its special ability splits into its printed line and its bonus.
+        .find(|note| note.rule_id.split('#').next() == Some("ultimate_combat:class_feature:gunslinger_gunslinger_initiative"))
         .unwrap_or_else(|| panic!("E2.6's initiative fixture lands in `initiative`: {:?}", loaded.conditional_notes));
     let words = format!("{}: {} {}", note.label, note.value, note.condition);
     let document = document_of(&veteran);

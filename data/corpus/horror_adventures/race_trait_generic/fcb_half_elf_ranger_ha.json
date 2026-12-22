@@ -1,0 +1,79 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "The duration of the ranger's companion bond increases by 1 round.",
+    "key": "FCB ~ Half-Elf ~ Ranger ~ HA",
+    "name": "Bonus Companion Bond Duration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FCB ~ Half-Elf ~ Ranger ~ HA"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassRanger"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsHalfElf=true"
+      },
+      {
+        "key": "DESC",
+        "value": "The duration of the ranger's companion bond increases by 1 round."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalfElfRangerFCBCountHA|1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|The duration of the ranger's companion bond increases by %1 rounds.|HalfElfRangerFCBCountHA"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Horror Adventures Favored Class Tracker"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 134,
+    "path": "pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst",
+    "record_key": "FCB ~ Half-Elf ~ Ranger ~ HA",
+    "sha256": "63d4d7024f3fea15adb5b626c17f3f1dc4c40e4fc4bef4616a1d36be77a9fe00"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

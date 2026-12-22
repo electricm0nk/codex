@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Kineticist Primary Element ~ Void",
+    "name": "Void",
+    "class": "Kineticist Primary Element",
+    "description": "Like aether, void forms where elemental energy meets another material, in this case the substance of the Negative Energy Plane. Chaokineticists command this strange force in a way that in some respects resembles the manipulation of aether. &nl;A chaokineticist adds Knowledge (dungeoneering) and Escape Artist to her list of class skills. &nl;Wild Talents: 1stbasic chaokinesis, pulling infusion, pushing infusion, void healer; 2ndeyes of the void, no breath; 3rddarkness infusion, gravity control; 4thsingularity; 5theyes of the void (greater), gravity control (greater); 6thdarkness infusion (greater), suffocate; 7thenervating infusion; 9thgravity master.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kineticist Primary Element ~ Void"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Kineticist Element.Element ~ Void"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElementTracker_Void|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElementTracker_Void|1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KineticistLVL_Void|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KineticistLVL_Void|KineticistLVL_Base|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Kineticist Blast|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "Like aether, void forms where elemental energy meets another material, in this case the substance of the Negative Energy Plane. Chaokineticists command this strange force in a way that in some respects resembles the manipulation of aether."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;A chaokineticist adds Knowledge (dungeoneering) and Escape Artist to her list of class skills."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Wild Talents: 1stbasic chaokinesis, pulling infusion, pushing infusion, void healer; 2ndeyes of the void, no breath; 3rddarkness infusion, gravity control; 4thsingularity; 5theyes of the void (greater), gravity control (greater); 6thdarkness infusion (greater), suffocate; 7thenervating infusion; 9thgravity master."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Kineticist Element ~ Universal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Kineticist Utility Wild Talent|AUTOMATIC|Wild Talent ~ Basic Chaokinesis|PREVARGTEQ:Kineticist_CFP_Level,1|PREVAREQ:Kineticist_CF_BasicUtilityWildTalent,0"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (dungeoneering)|Escape Artist"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 10,
+    "record_key": "Kineticist Primary Element ~ Void"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

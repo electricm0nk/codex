@@ -166,6 +166,8 @@ pub(crate) fn resolve_printings(printings: Vec<ClassChassis>) -> Option<ClassCha
 /// The converted chassis record for `class_id` (`"class:<slug>"`): the generic
 /// class-family population first (its book precedence), then any other book.
 pub(crate) fn chassis_record(class_id: &str) -> Option<&'static ClassChassis> {
+    // An old save's class renamed since (its name is product identity) reads under its new slug.
+    let class_id = &crate::rules_core::sheet_rule_package::current_class_id(class_id);
     generic_class_chassis::record(class_id)
         .or_else(|| all_book_records().get(class_id.strip_prefix("class:")?))
         .or_else(|| generic_class_chassis::monster_record(class_id))
@@ -934,9 +936,9 @@ mod tests {
         assert_eq!(
             shared,
             vec![
-                ("cyphermage", vec!["adventurers_guide", "inner_sea_magic"]),
-                ("hellknight", vec!["adventurers_guide", "inner_sea_world_guide"]),
-                ("red_mantis_assassin", vec!["adventurers_guide", "inner_sea_world_guide"]),
+                ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", vec!["adventurers_guide", "inner_sea_world_guide"]),
+                ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", vec!["adventurers_guide", "inner_sea_world_guide"]),
+                ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", vec!["adventurers_guide", "inner_sea_magic"]),
             ],
             "the shared-slug population moved"
         );
@@ -969,19 +971,19 @@ mod tests {
             }
             resolve_printings(group).map(|c| c.book)
         };
-        for slug in ["cyphermage", "hellknight", "red_mantis_assassin"] {
+        for slug in ["codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", "codex_named_unit_class_adventurers_guide_ag_classes_lst_170", "codex_named_unit_class_adventurers_guide_ag_classes_lst_325"] {
             for reversed in [false, true] {
                 assert_eq!(cited(slug, reversed).as_deref(), Some("adventurers_guide"), "{slug} (reversed: {reversed})");
             }
         }
         let reading = |book: &str, slug: &str| class_chassis_sheet_rules::record(book, slug).and_then(|c| c.printing.clone());
-        let ag = reading("adventurers_guide", "hellknight").expect("hellknight printing reading");
-        assert_eq!(ag.newest.as_deref(), Some("adventurers_guide:class:hellknight"), "{ag:?}");
+        let ag = reading("adventurers_guide", "codex_named_unit_class_adventurers_guide_ag_classes_lst_170").expect("hellknight printing reading");
+        assert_eq!(ag.newest.as_deref(), Some("adventurers_guide:class:codex_named_unit_class_adventurers_guide_ag_classes_lst_170"), "{ag:?}");
         assert_eq!(ag.source_date.as_deref(), Some("2017-06"));
-        let ism = reading("inner_sea_magic", "cyphermage").expect("cyphermage printing reading");
+        let ism = reading("inner_sea_magic", "codex_named_unit_class_inner_sea_magic_ism_classes_lst_62").expect("cyphermage printing reading");
         assert_eq!(ism.newest, None, "the resolver does not prove the two Cyphermage rows one object: {ism:?}");
         assert_eq!(ism.source_date.as_deref(), Some("2011-07"));
-        assert_eq!(chassis_record("class:cyphermage").map(|c| c.book.as_str()), Some("adventurers_guide"));
+        assert_eq!(chassis_record("class:codex_named_unit_class_inner_sea_magic_ism_classes_lst_62").map(|c| c.book.as_str()), Some("adventurers_guide"));
     }
 
     /// P3, the rule: printings that agree answer; printings that disagree answer nothing (never

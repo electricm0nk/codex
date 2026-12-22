@@ -1,0 +1,1 @@
+{"var":"vda261dfb30102334","label":"Half Orc Alchemist FCBCount HA","declared_by":[],"contributions":[{"rule_id":"horror_adventures:race_trait:fcb_half_orc_alchemist_ha","expr":{"Const":1},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst:114"]}}

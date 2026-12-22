@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Possessed Bloodline",
+    "name": "Possessed Bloodline",
+    "class": "Sorcerer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Sorcerer Bloodline"
+      },
+      {
+        "key": "TYPE",
+        "value": "SorcererBloodlineChoice"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlineLVL|BloodlineLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlineProgressionLVL|BloodlineProgressionLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlineArcana1|if(Sorcerer_CF_BloodlineArcana==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlineSpells1|if(Sorcerer_CF_BloodlineSpells==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlineClassSkill1|if(Sorcerer_CF_BloodlineClassSkill==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePowers|if(Sorcerer_CF_BloodlinePowers==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePower1|if(Sorcerer_CF_BloodlinePower1==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePower3|if((Sorcerer_CF_BloodlinePower3==0&&SorcererLVL>=3),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePower9|if((Sorcerer_CF_BloodlinePower9==0&&SorcererLVL>=9),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePower15|if((Sorcerer_CF_BloodlinePower15==0&&SorcererLVL>=15),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePower20|if((Sorcerer_CF_BloodlinePower20==0&&SorcererLVL>=20),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Possessed_BloodlinePower1Times|BloodlinePowerTimes+BloodlinePower1TimesBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Possessed Bloodline ~ Feat Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Sorcerer Bloodline Feat|BloodlineFeatCount"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sorcerer Bloodline ~ Possessed"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 181,
+    "record_key": "Possessed Bloodline"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

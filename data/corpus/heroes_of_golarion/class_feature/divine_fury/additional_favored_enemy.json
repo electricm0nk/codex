@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Divine Fury ~ Favored Enemy",
+    "name": "Additional Favored Enemy",
+    "class": "Divine Fury",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Fury ~ Favored Enemy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "DivineFurySelection"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerFavoredEnemyCount|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_uw.lst",
+    "sha256": "9fc84de24529c8d1328b77c912238e97a3462c0a7d817b2e4934ae8f846bef6d",
+    "line": 16,
+    "record_key": "Divine Fury ~ Favored Enemy"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

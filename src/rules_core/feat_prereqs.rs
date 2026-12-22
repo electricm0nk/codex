@@ -442,16 +442,23 @@ fn feat_rule_index(
 ) -> std::collections::BTreeMap<String, crate::rules_core::sheet_rule::RuleId> {
     use crate::rules_core::feat_identity;
     let mut out = std::collections::BTreeMap::new();
-    for rule in package.rules_of_kind("feat") {
-        if rule.id.contains('#') {
-            continue;
-        }
-        let (_, _, slug) = split_rule_id(&rule.id);
-        let printing = || package.find("feat", slug).cloned().unwrap_or_else(|| rule.id.clone());
-        out.entry(feat_identity::fold(slug)).or_insert_with(printing);
-        if !rule.label.is_empty() {
-            out.entry(feat_identity::fold(&rule.label)).or_insert_with(printing);
-        }
+    let records: Vec<_> = package.rules_of_kind("feat").filter(|rule| !rule.id.contains('#')).collect();
+    let printing = |rule: &SheetRule| package.find("feat", split_rule_id(&rule.id).2).cloned().unwrap_or_else(|| rule.id.clone());
+    // Slugs first, so another record's label never takes a feat's own slug key.
+    for rule in &records {
+        out.entry(feat_identity::fold(split_rule_id(&rule.id).2)).or_insert_with(|| printing(rule));
+    }
+    // A label two records carry means the one it names ("Two-Weapon Fighting (Mythic)" is the
+    // mythic feat `two_weapon_fighting`, not the output record `mythic_feat_output_two_weapon_fighting`).
+    let names_itself = |rule: &SheetRule| feat_identity::fold(&rule.label).starts_with(&feat_identity::fold(split_rule_id(&rule.id).2));
+    let mut labelled: Vec<_> = records.iter().filter(|rule| !rule.label.is_empty()).collect();
+    labelled.sort_by_key(|rule| !names_itself(rule));
+    for rule in labelled {
+        // A label names the printing find resolves when that printing carries it; else its own
+        // record (a mythic version's "Accursed Hex (Mythic)" is not the plain feat).
+        let found = printing(rule);
+        let id = if package.rule(&found).is_some_and(|f| f.label == rule.label) { found } else { rule.id.clone() };
+        out.entry(feat_identity::fold(&rule.label)).or_insert(id);
     }
     out
 }
@@ -481,7 +488,9 @@ pub fn evaluate_catalog_feat_prerequisites(
     rule_set: RuleSetId,
     facts: &PrereqFacts,
 ) -> FeatPrerequisiteReport {
-    let Some(rule) = converted_feat_rule(facts, record.key) else {
+    // A Mythic Adventures row carries its base feat's key; it means that book's own record.
+    let mythic = (rule_set == RuleSetId::Mythic).then(|| facts.package.rule(&format!("mythic_adventures:feat:{}", crate::rules_core::sheet_rule::slug(record.key)))).flatten();
+    let Some(rule) = mythic.or_else(|| converted_feat_rule(facts, record.key)) else {
         return FeatPrerequisiteReport {
             feat_key: record.key.to_owned(),
             rule_set,
@@ -629,11 +638,27 @@ mod prerequisite_tests {
                 let (_, _, slug) = split_rule_id(&rule.id);
                 let found = package.find("feat", slug)?;
                 let kept = facts.feat_index.get(&crate::rules_core::feat_identity::fold(slug))?;
-                // shortcut: a slug key another record's label took first is a different question (which record a name means), not which printing; skipped here.
-                (split_rule_id(kept).2 == slug && kept != found).then(|| (slug.to_owned(), kept.clone(), found.clone()))
+                (kept != found).then(|| (slug.to_owned(), kept.clone(), found.clone()))
             })
             .collect();
         assert!(wrong.is_empty(), "index keeps another printing than find: {wrong:?}");
+    }
+
+    /// A name means the record that carries it: the slug of a feat is never taken by another
+    /// record's label (Mythic Paragon's output record is labelled "Mythic Paragon"), and a mythic
+    /// version's own label ("Accursed Hex (Mythic)") means the mythic record, not the plain feat.
+    #[test]
+    fn a_feat_name_means_the_record_that_carries_it() {
+        let facts = character_prereq_facts(&character(1, 13, &[])).expect("data/sheet_rules/ must be loadable in a repo checkout");
+        let key = |name: &str| facts.feat_index.get(&crate::rules_core::feat_identity::fold(name)).map(String::as_str);
+        assert_eq!(key("mythic_paragon"), Some("mythic_adventures:feat:mythic_paragon"));
+        assert_eq!(key("Accursed Hex"), Some("ultimate_magic:feat:accursed_hex"));
+        assert_eq!(key("Accursed Hex (Mythic)"), Some("mythic_adventures:feat:accursed_hex"));
+        assert_eq!(key("Two-Weapon Fighting (Mythic)"), Some("mythic_adventures:feat:two_weapon_fighting"));
+        // The Mythic Adventures catalog row carries the base feat's key and means the mythic feat,
+        // which needs the base feat first: a fighter 1 without it is refused.
+        let row = |rule_set| evaluate_every_catalog_feat(&facts).into_iter().find(|r| r.rule_set == rule_set && r.feat_key == "Accursed Hex").expect("the catalog row");
+        assert!(!row(RuleSetId::Mythic).is_eligible, "the mythic row reads the mythic record's gate");
     }
 
     /// The defect, stated as the operator stated it.
@@ -704,8 +729,15 @@ mod prerequisite_tests {
         // into `FeatCatalogRecord::prerequisites`, so the new rows are
         // evaluated by this gate exactly like every other record — they are
         // not offered unconditionally. + 46 gap rows of the two Player Companion books
-        // (adventurers_armory_2 15, melee_tactics_toolbox 31): 2227 -> 2273.
-        assert_eq!(reports.len(), 2273);
+        // (adventurers_armory_2 15, melee_tactics_toolbox 31): 2227 -> 2273. + 4 gap rows of
+        // adventurers_armory: 2273 -> 2277. + 10 gap rows of technology_guide: 2277 -> 2287.
+        // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324.
+        // + 13 gap rows of animal_archive: 2324 -> 2337.
+        // + 67 gap rows of martial_arts_handbook: 2337 -> 2404.
+        // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
+        // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451;
+        // + 21 of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
+        assert_eq!(reports.len(), 2498);
         let eligible = reports.iter().filter(|report| report.is_eligible).count();
         // 211 (of the original 690) + all 23 UCA Story Feats: every one of
         // UCA's records carries only a `PRETEXT:` prose prerequisite, which
@@ -873,7 +905,62 @@ mod prerequisite_tests {
         // that are not the Core Rulebook). Diffing the eligible set before and after: only the two
         // catalog rows of `Extended Animal Focus` leave. The newer printing requires the Hunter's
         // Animal Focus, which this Fighter does not hold; the older one's typed-ability gate let it in.
-        assert_eq!(eligible, 545, "a starting Fighter's real eligible-feat count");
+        // **545 -> 548** when adventurers_armory's 4 feat gap rows joined (2273 -> 2277 records):
+        // Rapid Reload (Spear-thrower), Equipment Trick and Splash Weapon Mastery are open to a
+        // starting Fighter; Sly Draw needs Quick Draw. Attributed by the rows' own prerequisites.
+        // **548 -> 494** when a feat name means the record that carries it. Diffing the eligible
+        // set before and after (each eligible row's rule set and key written out by a one-off
+        // print in this test, `cargo test --lib -- a_starting_fighter_keeps_a_real_catalog`, on
+        // both trees; `diff` -> 61 rows leave, 7 join): 55 Mythic Adventures rows leave because the
+        // row now reads that book's own record, which needs the base feat first (Dodge, Iron
+        // Will, Power Attack, Weapon Focus, ...; before, the row's base key resolved to the base
+        // feat); 6 Mythic rows leave because a feat's slug is no longer taken by its mythic
+        // output record's label (Mythic Paragon, Mythic Spell Lore, Potent Surge, Titan Strike,
+        // Two-Fisted Drinker, Valiant Vault: the real gate is checked); 7 join because a plain
+        // feat no longer resolves to its mythic version (Ultimate Combat: Death from Above,
+        // Distance Thrower, Strong Comeback; Ultimate Magic: Accursed Hex, Divine Interference,
+        // Prophetic Visionary, Warrior Priest). 548 - 55 - 6 + 7 = 494.
+        // **494 -> 495** when technology_guide's 10 feat gap rows joined (2277 -> 2287 records): of them
+        // only Technologist states no prerequisite (`feat_gap_prereq_tokens.rs`: 9 of 10 carry one).
+        // **495 -> 500** when monster_hunters_handbook's 37 feat gap rows joined (2287 -> 2324 records):
+        // five are open to this Fighter, listed by a one-off print of the book's eligible rows in this
+        // test: Baneful Judgment, Creature Focus, Focused Outsider Expertise, Harvest Parts and
+        // Resisting Grappler. Attributed by that list, not by a reason per row.
+        // **500 -> 509** when animal_archive's 13 feat gap rows joined (2324 -> 2337 records): nine are
+        // open to this Fighter, listed by a one-off print of the book's eligible rows in this test:
+        // Boon Companion, Extra Item Slot, Familiar Focus, Familiar Spell, Master Of Your Kind, Spell
+        // Sponge, Stable Gallop, Sure-Footed and Valiant Steed. Attributed by that list, not by a reason per row.
+        // **509 -> 512** when martial_arts_handbook's 67 feat gap rows joined (2337 -> 2404 records): three are
+        // open to this Fighter, listed by a one-off print of the book's eligible rows in this test:
+        // Stick-Fighting Style (`PRETOTALAB:1`, met), Merciful Takedown (no prerequisite) and Block Chakras
+        // (its ki pool, flurry and psychic gates are each "not verified": the character record carries no
+        // roster of those pools, the same note Occult Adventures' Spiritual Balance gets).
+        // **512 -> 515** when advanced_class_origins's 14 feat gap rows joined (2404 -> 2418 records): three are
+        // open to this Fighter, listed by a one-off print of the book's eligible rows in this test, each with one
+        // "not verified" note and no unmet clause: Eldritch Aid (spellcasting prerequisites are not modelled),
+        // Know Weakness (no roster of the Bardic Knowledge pool) and Mad Magic (no roster of the Bloodrage pool).
+        // **515 -> 516** when occult_origins's 13 feat gap rows joined (2418 -> 2431 records): one is open to
+        // this Fighter, listed by a one-off print of the book's eligible rows in this test: Chakra Mandala, with
+        // one "not verified" note (no roster of the Ki Pool) and no unmet clause.
+        // **516 -> 523** when haunted_heroes_handbook's 20 feat gap rows joined (2431 -> 2451 records): seven are
+        // open to this Fighter, listed by a one-off print of the book's eligible rows in this test, none with an
+        // unmet clause: five with no prerequisite (Banish Possessor, Possessed Hand, Respectful Prey, Spirit Ridden,
+        // Spiritual Training), Spirit Ally ("not verified": spellcasting prerequisites are not modelled) and
+        // Subconscious Usurpation ("not verified": base saving-throw prerequisites are not modelled).
+        // **523 -> 525** when heroes_of_golarion's 21 feat gap rows joined (2451 -> 2472 records), listed by a one-off
+        // print of the book's eligible rows in this test: Beast Speaker Mastery (one "not verified" note: no roster of
+        // the pool its `PREMULT` reads) and Recall Ammunition, whose only gate is a `PREMULT` holding `PREATT:9`, then
+        // converted degraded with no gate.
+        // **525 -> 524** when Pathfinder `PREATT` converted to a base-attack floor: Recall Ammunition's `PREMULT:3`
+        // (Gunslinger grit, base attack +9, Spellcraft 5) is unmet for this Fighter.
+        // **524 -> 528** when blood_of_the_beast's 26 feat gap rows joined (2472 -> 2498 records): four more are open
+        // to this Fighter (this test's failing-run count; not printed by name -- by their `PRE` lines the open ones
+        // are among Mobile Acrobat (only a `PRETEXT`), Combat Stamina (base attack +1), Knotted Nets (base attack +1,
+        // `PREWEAPONPROF` unmodelled) and Graceful Athlete (`PRESIZEGT` unmodelled, two skill ranks)).
+        // **528 -> 531** when a race's `Racial Traits ~ <race>` record converted from its plain row too (its race
+        // template held, `template:ishuman`): three feats gated on a human are open to this human Fighter, listed by a
+        // one-off print of the eligible rows before and after: Barrage of Styles, Defiant Luck and Surge of Success.
+        assert_eq!(eligible, 531, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

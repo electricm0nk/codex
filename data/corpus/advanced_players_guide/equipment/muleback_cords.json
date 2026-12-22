@@ -5,6 +5,7 @@
     "cost_gp": 1000.0,
     "description": "Thick leather cords that treat the wearer's Strength score as 8 higher for determining carrying capacity only, never applying to combat or other Strength-related rolls.",
     "key": "Muleback Cords",
+    "weight_lbs": 1.0,
     "name": "Muleback Cords",
     "raw_bonus_chains": [
       {

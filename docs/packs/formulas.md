@@ -1,4 +1,4 @@
-# Formulas (rules 1.0)
+# Formulas (rules 1.1)
 
 A formula is a string in a pack record that the `formula-sheet` engine reads to compute a number for the sheet.
 This page is the whole grammar. Every example on it is invented; the test
@@ -92,7 +92,7 @@ shape names the record field or schema that carries it instead.
 | two-value track; read the current side | `<track>.current`, `<track>.max` | `Oil.max - Oil.current` |
 | a track max lowered for good by other records | an effect on `<track>.max` with `op: add` and a negative value | `-2` |
 | slot containers | not a formula: the `slot_container` kind (E1.1); an item's `slot` and `slot_cost` | — |
-| growth by spending points | not in rules 1.0: growth after creation is later (decisions.md D-14) | — |
+| growth by spending points | not in rules 1.1: growth after creation is later (decisions.md D-14) | — |
 | more than one build method, each an ordered step list | not a formula: build steps, `build-steps.md` (E1.3) | — |
 | fixed kits with either/or picks; money budgets | not a formula: a record's `choices`; an item's `price` | — |
 | repeatable write-in entries; roll tables whose result is text | not a formula: text-only records and `rules_table` | — |

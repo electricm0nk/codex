@@ -147,13 +147,13 @@ actually measures.
 
 | Quantity | Count | Denominator | Census JSON field |
 |---|---|---|---|
-| Distinct class ids, corpus-wide, across all engine registries | **137** | — | `ids` |
-| Non-prestige ids actually swept (`ids` minus the 74 prestige ids, never swept alone here) | **63** | of 137 | `non_prestige_swept` |
+| Distinct class ids, corpus-wide, across all engine registries | **138** | — | `ids` |
+| Non-prestige ids actually swept (`ids` minus the 75 prestige ids, never swept alone here) | **63** | of 138 | `non_prestige_swept` |
 | ...reach `Computed` at every swept level (non-prestige) | **63** | of 63 | `computed` |
 | ...reach `Computed` at no level (non-prestige) | **0** | of 63 | `blocked` |
-| Prestige ids swept (never measured alone — see the carrier rule below) | **74** | of 137 total ids | `prestige_swept` |
-| ...Blocked alone (negative control) | **74** | of 74 | `prestige_alone_blocked` |
-| ...`Computed` in their deterministic carrier mix | **74** | of 74 | `prestige_mix_computed` |
+| Prestige ids swept (never measured alone — see the carrier rule below) | **75** | of 138 total ids | `prestige_swept` |
+| ...Blocked alone (negative control) | **75** | of 75 | `prestige_alone_blocked` |
+| ...`Computed` in their deterministic carrier mix | **75** | of 75 | `prestige_mix_computed` |
 | Multiclass mix-panel rows swept (existing negative-control inputs, re-used) | **185** | — | `mix_panel_swept` |
 | ...reach `Computed` | **185** | of 185 | `mix_panel_computed` |
 | ...stay `Blocked` | **0** | of 185 | `mix_panel_blocked` |
@@ -170,8 +170,8 @@ actually measures.
 | Untabled exotic base classes | advanced_players_guide, occult_adventures, ultimate_intrigue, ultimate_magic, ultimate_psionics, ultimate_wilderness | 20 | 20 |
 | CRB NPC / Ex-* classes | core_rulebook | 7 | 7 |
 | generic_class_chassis-only (unclaimed by any of the eight canonical sources) | advanced_players_guide | 2 | 2 |
-| Prestige | see per-class `books` in the census JSON (11 source books) | 74 | n/a alone (never a legitimate measurement — see headline numbers: 74 of 74 `Computed` in carrier mix) |
-| **Total** | | **137** (63 non-prestige + 74 prestige) | **63** of 63 non-prestige ids Computed alone (prestige carrier-mix result kept separate, per headline numbers above — the bin's own `--json` output never folds the two together) |
+| Prestige | see per-class `books` in the census JSON (11 source books) | 75 | n/a alone (never a legitimate measurement — see headline numbers: 75 of 75 `Computed` in carrier mix) |
+| **Total** | | **138** (63 non-prestige + 75 prestige) | **63** of 63 non-prestige ids Computed alone (prestige carrier-mix result kept separate, per headline numbers above — the bin's own `--json` output never folds the two together) |
 <!-- class-census:end -->
 
 Row-by-row evidence:

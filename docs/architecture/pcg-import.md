@@ -112,6 +112,12 @@ each carries an `added` report line:
 
 A spell the engine's class list refuses (`class_spell.*`) would refuse the character, so it is a custom spell.
 
+A Starfinder file's gear costs what its lines say. The engine prices a held record once per selection, so
+what no record prices is one `market.priced_item` row each (`<credits>;<label>`, read by
+`sf_loadout::build_from_input` into Credits spent): a Create item's own `COST` times its pieces (a
+configured Computer, the `Credit` and `Cred Stick` lines), and a record's price for each piece of a stack
+past the first. The file's `MONEY` stays the credits remaining (`market.credits_adjustment`).
+
 ## What it does not import
 
 - A file with no `PCGVERSION` or `CHARACTERNAME` line (PCGen 5 and older) is refused by name, exit 1.
@@ -240,5 +246,5 @@ word for word under the same test. `PCGEN_SLOTS` there maps every location word 
 | `SIZE` | CopyFacts.size (Medium is no size) |
 | `SPROP` | CopyFacts.properties, one line per '; '-separated part |
 | `COST (line)` | CopyFacts.cost_override_copper, when it differs from the record's price; COSTMOD is already in it |
-| `WT (line)` | CopyFacts.weight_override_lbs, when it differs from the record's weight |
+| `WT (line)` | CopyFacts.weight_override_lbs, when it differs from the record's weight and the line is customised or the record states none |
 | `KEY` | a lookup candidate for the record |

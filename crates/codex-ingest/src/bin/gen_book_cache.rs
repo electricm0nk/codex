@@ -2336,6 +2336,19 @@ const COMPANION_BOOK_SPECS: &[CompanionBookSpec] = &[
         open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own book_of_the_damned_volume_1.pcc carries a live COPYRIGHT block plus a real OGL.txt",
         product_identity_source: "Paizo Pathfinder Campaign Setting: Book of the Damned, Volume 1 — Princes of Darkness, OGL §15 Product Identity section",
     },
+    // A book added through the added-books inventory. Its companion and familiar rows sit in
+    // the book's plain race and race-ability files, which is why those two files are named
+    // here (`classify_companion_rows::ADDED_BOOK_COMPANION_FILES` names the same two).
+    // Checked: `_animal_archive.pcc` carries `ISOGL:YES` (line 19) and a live `COPYRIGHT:`
+    // block (29 onward), and the folder ships a real `OGL.txt`.
+    CompanionBookSpec {
+        corpus_book: "animal_archive",
+        book_relative: "pathfinder/paizo/player_companion/animal_archive",
+        races_lsts: &["anar_races.lst"],
+        abilities_lsts: &["anar_abilities_race.lst"],
+        open_game_content: "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _animal_archive.pcc carries ISOGL:YES, a live COPYRIGHT block and a real OGL.txt",
+        product_identity_source: "Paizo Pathfinder Player Companion: Animal Archive, OGL §15 Product Identity section",
+    },
 ];
 
 fn companion_book_spec(book: &str) -> Option<&'static CompanionBookSpec> {

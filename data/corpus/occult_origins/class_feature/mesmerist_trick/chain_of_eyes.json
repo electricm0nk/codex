@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Mesmerist Trick ~ Chain of Eyes",
+    "name": "Chain of Eyes",
+    "class": "Mesmerist Trick",
+    "description": "The subject can share her senses with the mesmerist. The mesmerist triggers chain of eyes by closing his eyes and concentrating on the implanted subject, allowing the mesmerist to see and hear everything the target experiences with her own senses of sight and hearing (including any special senses or magical effects). Once triggered, chain of eyes lasts for %1 minutes or until the mesmerist shifts his field of vision back to himself as a free action. While viewing events from the target’s perspective, the mesmerist is flat-footed, even if he can see himself from another perspective.|MesmeristLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mesmerist Trick ~ Chain of Eyes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MesmeristTrick.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "DESC",
+        "value": "The subject can share her senses with the mesmerist. The mesmerist triggers chain of eyes by closing his eyes and concentrating on the implanted subject, allowing the mesmerist to see and hear everything the target experiences with her own senses of sight and hearing (including any special senses or magical effects). Once triggered, chain of eyes lasts for %1 minutes or until the mesmerist shifts his field of vision back to himself as a free action. While viewing events from the target’s perspective, the mesmerist is flat-footed, even if he can see himself from another perspective.|MesmeristLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 122,
+    "record_key": "Mesmerist Trick ~ Chain of Eyes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

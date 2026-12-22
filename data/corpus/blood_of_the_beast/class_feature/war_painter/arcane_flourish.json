@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "War Painter ~ Arcane Flourish",
+    "name": "Arcane Flourish",
+    "class": "Skald",
+    "description": "Once |!PRECLASS:1,Skald=13 Twice |PRECLASS:1,Skald=13|!PRECLASS:1,Skald=19 Three times |PRECLASS:1,Skald=19 per day as he finishes applying his furious paint to a creature, a war painter can cast one skald spell with a casting time of no more than 1 standard action and infuse the spell into the paint. Once while benefiting from the paint's raging song, the painted ally can use a standard action to cast the infused spell on herself as if the war painter had cast it. The spell ends when the paint's other effects end. A war painter can infuse only a skald spell whose level is at least 2 levels lower than the highest-level skald spell he can cast. He can infuse any targeted spell in a painted ally, even if its range is personal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "War Painter ~ Arcane Flourish"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Feature.War Painter Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Once |!PRECLASS:1,Skald=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Twice |PRECLASS:1,Skald=13|!PRECLASS:1,Skald=19"
+      },
+      {
+        "key": "DESC",
+        "value": "Three times |PRECLASS:1,Skald=19"
+      },
+      {
+        "key": "DESC",
+        "value": "per day as he finishes applying his furious paint to a creature, a war painter can cast one skald spell with a casting time of no more than 1 standard action and infuse the spell into the paint. Once while benefiting from the paint's raging song, the painted ally can use a standard action to cast the infused spell on herself as if the war painter had cast it. The spell ends when the paint's other effects end. A war painter can infuse only a skald spell whose level is at least 2 levels lower than the highest-level skald spell he can cast. He can infuse any targeted spell in a painted ally, even if its range is personal."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 785,
+    "record_key": "War Painter ~ Arcane Flourish"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

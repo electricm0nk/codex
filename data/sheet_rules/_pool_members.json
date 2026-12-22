@@ -529,14 +529,6 @@
     ],
     "rules": []
   },
-  "brawler_bonus_feat": {
-    "member_pool": "feat",
-    "any_tags": [
-      "Combat",
-      "Meditation"
-    ],
-    "rules": []
-  },
   "broken_soul_stat_bonus": {
     "member_pool": "internal",
     "any_tags": [
@@ -673,6 +665,20 @@
     ],
     "rules": []
   },
+  "codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_102_wizard_spell_0": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "MediumWizard0"
+    ],
+    "rules": []
+  },
+  "codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_102_wizard_spell_1": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "MediumWizard1"
+    ],
+    "rules": []
+  },
   "codex_named_unit_class_feature_ultimate_wilderness_uw_abilities_class_lst_635": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -806,6 +812,13 @@
     ],
     "rules": []
   },
+  "druid_energy_resistance": {
+    "member_pool": "internal",
+    "any_tags": [
+      "DruidFavoredEnergyResistance"
+    ],
+    "rules": []
+  },
   "druid_lion_shaman_feat": {
     "member_pool": "feat",
     "any_tags": [
@@ -834,6 +847,15 @@
     ],
     "rules": []
   },
+  "dwarf_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Dwarf Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
+  },
   "eldritch_heritage_selection": {
     "member_pool": "eldritch_heritage_bloodline",
     "any_tags": [
@@ -854,6 +876,15 @@
       "Elf Elemental Resistance"
     ],
     "rules": []
+  },
+  "elf_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Elf Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
   },
   "emissary_bonus_feat": {
     "member_pool": "feat",
@@ -879,6 +910,13 @@
     "rules": [
       "ultimate_psionics\u003afeat\u003aexpanded_knowledge"
     ]
+  },
+  "fated_guide_manifestation_replacement": {
+    "member_pool": "internal",
+    "any_tags": [
+      "FatedGuideManifestationReplacement"
+    ],
+    "rules": []
   },
   "feral_combat_training": {
     "member_pool": "feat",
@@ -968,6 +1006,15 @@
     ],
     "rules": []
   },
+  "gnome_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Gnome Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
+  },
   "guided_hand_selection": {
     "member_pool": "internal",
     "any_tags": [
@@ -1003,12 +1050,39 @@
     ],
     "rules": []
   },
+  "half_elf_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Half-Elf Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
+  },
   "half_fiend_ability_bonus": {
     "member_pool": "special_ability",
     "any_tags": [
       "TemplateAbilityBonus"
     ],
     "rules": []
+  },
+  "half_orc_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Half-Orc Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
+  },
+  "halfling_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Halfling Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
   },
   "harrowed_trumps": {
     "member_pool": "special_ability",
@@ -1066,6 +1140,84 @@
     "member_pool": "feat",
     "any_tags": [
       "HouseOfPerfectionFeat"
+    ],
+    "rules": []
+  },
+  "human_racial_subtype": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Human Racial Subtype"
+    ],
+    "rules": [
+      "advanced_race_guide\u003arace_trait\u003aracial_subtype_none"
+    ]
+  },
+  "id_rager_anger_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerAngerFeat"
+    ],
+    "rules": [
+      "ultimate_magic\u003afeat\u003askill_focus_intimidate"
+    ]
+  },
+  "id_rager_dedication_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerDedicationFeat"
+    ],
+    "rules": []
+  },
+  "id_rager_despair_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerDespairFeat"
+    ],
+    "rules": [
+      "ultimate_magic\u003afeat\u003askill_focus_intimidate"
+    ]
+  },
+  "id_rager_fear_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerFearFeat"
+    ],
+    "rules": [
+      "ultimate_magic\u003afeat\u003askill_focus_intimidate"
+    ]
+  },
+  "id_rager_hatred_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerHatredFeat"
+    ],
+    "rules": []
+  },
+  "id_rager_jealousy_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerJealousyFeat"
+    ],
+    "rules": []
+  },
+  "id_rager_remorse_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerRemorseFeat"
+    ],
+    "rules": []
+  },
+  "id_rager_zeal_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "IdRagerZealFeat"
+    ],
+    "rules": []
+  },
+  "imp_consular_choice": {
+    "member_pool": "internal",
+    "any_tags": [
+      "Imp Consular Choice"
     ],
     "rules": []
   },
@@ -1159,6 +1311,14 @@
     ],
     "rules": []
   },
+  "kineticist_infusion_or_wild_talent_void": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Infusion Wild Talent Void",
+      "Utility Wild Talent Void"
+    ],
+    "rules": []
+  },
   "kineticist_infusion_or_wild_talent_water": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -1244,6 +1404,19 @@
       "melee_tactics_toolbox\u003aclass_feature\u003amasterpiece_battle_song_of_the_people_s_revolt"
     ]
   },
+  "medium_death_curse": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_cairn",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_crag",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_fjord",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_ice",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_taiga",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_tarn",
+      "advanced_class_guide\u003aclass_feature\u003arage_power_linnorm_death_curse_tor"
+    ]
+  },
   "mendevian_priest_teamwork_feat": {
     "member_pool": "feat",
     "any_tags": [
@@ -1311,6 +1484,20 @@
     ],
     "rules": []
   },
+  "mythic_medium_choice": {
+    "member_pool": "internal",
+    "any_tags": [
+      "MythicMediumChoice"
+    ],
+    "rules": []
+  },
+  "mythic_psychic_spellcaster_choice": {
+    "member_pool": "internal",
+    "any_tags": [
+      "MythicPsychicSpellcasterChoice"
+    ],
+    "rules": []
+  },
   "nature_mystery_revelation": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -1359,6 +1546,13 @@
     "member_pool": "internal",
     "any_tags": [
       "Outsider Plane Choice"
+    ],
+    "rules": []
+  },
+  "paladin_energy_resistance": {
+    "member_pool": "internal",
+    "any_tags": [
+      "PaladinFavoredEnergyResistance"
     ],
     "rules": []
   },
@@ -1411,48 +1605,6 @@
       "advanced_players_guide\u003aability\u003aracial_heritage_choice"
     ]
   },
-  "racial_heritage_racial_trait_android": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Android MA Racial Trait"
-    ],
-    "rules": []
-  },
-  "racial_heritage_racial_trait_aquatic_elf": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Aquatic Elf MA Racial Trait"
-    ],
-    "rules": []
-  },
-  "racial_heritage_racial_trait_lashunta": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Lashunta MA Racial Trait"
-    ],
-    "rules": []
-  },
-  "racial_heritage_racial_trait_monkey_goblin": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Monkey Goblin MA Racial Trait"
-    ],
-    "rules": []
-  },
-  "racial_heritage_racial_trait_syrinx": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Syrinx MA Racial Trait"
-    ],
-    "rules": []
-  },
-  "racial_heritage_racial_trait_triaxian": {
-    "member_pool": "special_ability",
-    "any_tags": [
-      "Triaxian MA Racial Trait"
-    ],
-    "rules": []
-  },
   "ranger_combat_style_feat": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -1495,6 +1647,13 @@
     "any_tags": [],
     "rules": [
       "bestiary_3\u003amonster_ability\u003agraveknight_ruinous_revivification"
+    ]
+  },
+  "samsaran_shards_of_the_past_skills": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "bestiary_4\u003arace_trait\u003asamsaran_shards_of_the_past"
     ]
   },
   "samurai_expertise": {
@@ -1571,6 +1730,13 @@
     ],
     "rules": []
   },
+  "skill_focus": {
+    "member_pool": "feat",
+    "any_tags": [],
+    "rules": [
+      "core_rulebook\u003afeat\u003askill_focus"
+    ]
+  },
   "slotted_ioun_rule": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -1621,6 +1787,13 @@
       "core_rulebook\u003aclass_feature\u003aweapon_training_3_spears",
       "core_rulebook\u003aclass_feature\u003aweapon_training_3_thrown"
     ]
+  },
+  "sorcerer_energy_resistance": {
+    "member_pool": "internal",
+    "any_tags": [
+      "SorcererFavoredEnergyResistance"
+    ],
+    "rules": []
   },
   "spell_focus": {
     "member_pool": "feat",
@@ -1687,6 +1860,14 @@
     ],
     "rules": []
   },
+  "supernaturalist_nature_bond": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "NatureBond",
+      "SupernaturalistNatureBond"
+    ],
+    "rules": []
+  },
   "tactician_bonus_feat": {
     "member_pool": "feat",
     "any_tags": [
@@ -1702,6 +1883,13 @@
     "any_tags": [],
     "rules": [
       "advanced_players_guide\u003aclass_feature\u003acavalier_tactician_feat"
+    ]
+  },
+  "technic_training_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "technology_guide\u003aclass_feature\u003atechslinger_technic_training_choice"
     ]
   },
   "tiefling_language_choice": {
@@ -1826,6 +2014,23 @@
       "GeneralRevelation"
     ],
     "rules": []
+  },
+  "wyrwood_experimental_body": {
+    "member_pool": "internal",
+    "any_tags": [
+      "WyrwoodExperimentalBody"
+    ],
+    "rules": []
+  },
+  "wyrwood_wizard_bonus_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "ItemCreation",
+      "Metamagic"
+    ],
+    "rules": [
+      "core_rulebook\u003afeat\u003aspell_mastery"
+    ]
   },
   "zen_archer_point_blank_master": {
     "member_pool": "special_ability",

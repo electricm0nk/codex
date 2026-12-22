@@ -5,6 +5,7 @@
     "cost_gp": 0.2,
     "description": "A warm, woven blanket with straps so it can be rolled up and tied for carrying.",
     "key": "Blanket",
+    "weight_lbs": 3.0,
     "name": "Blanket",
     "raw_bonus_chains": [],
     "raw_tokens": [

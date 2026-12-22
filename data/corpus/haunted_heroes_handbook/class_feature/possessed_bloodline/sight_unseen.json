@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Possessed Bloodline ~ Sight Unseen",
+    "name": "Sight Unseen",
+    "class": "Sorcerer",
+    "description": "You gain darkvision with a range of up to 30 feet. If you already have darkvision, its range instead increases by 30 feet.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Possessed Bloodline ~ Sight Unseen"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Possessed Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Possessed"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Possessed_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain darkvision with a range of up to 30 feet. If you already have darkvision, its range instead increases by 30 feet."
+      },
+      {
+        "key": "DESC",
+        "value": "You gain lifesense with a range of 30 feet (lifesense allows you to sense and locate living creatures as if you had the blindsight ability).|PREVARGTEQ:Sorcerer_Possessed_BloodlinePower3LVL,9"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Gain Darkvision|Improve Darkvision"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(Lifesense 30 ft.)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|PossessedBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 191,
+    "record_key": "Possessed Bloodline ~ Sight Unseen"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

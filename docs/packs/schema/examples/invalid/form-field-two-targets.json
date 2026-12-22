@@ -1,0 +1,13 @@
+{
+  "schema": "form.schema.json",
+  "fails_because": {
+    "keyword": "oneOf",
+    "at": "/fields/Box 1",
+    "reason": "a form field is filled by exactly one thing: a row, a track or a list of kinds, never two"
+  },
+  "instance": {
+    "fields": {
+      "Box 1": { "row": "Grit", "kinds": ["item"] }
+    }
+  }
+}

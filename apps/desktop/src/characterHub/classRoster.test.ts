@@ -165,7 +165,7 @@ function verifiesLevelUpChoiceGroupsForAFighter6() {
   assertEqual(advance.choices[0].classId, 'class:fighter', 'advance id');
   assertEqual(advance.choices[0].nextLevel, 7, 'Fighter 6 -> 7');
   assertEqual(addBase.choices.length, 58, 'add a base class: 59 roster classes minus the held Fighter');
-  assertEqual(addPrestige.choices.length, 74, 'add a prestige class: 74 of 74 census prestige classes');
+  assertEqual(addPrestige.choices.length, 75, 'add a prestige class: 75 of 75 census prestige classes (the Technomancer joined)');
 
   const archer = addPrestige.choices.find((choice) => choice.classId === 'class:arcane_archer');
   assert(archer !== undefined, 'Arcane Archer is offered');
@@ -194,7 +194,7 @@ function verifiesLevelUpChoiceGroupsForAFighter6() {
     );
     assert(!canAcceptLevelUp(refusedGroups.flatMap((group) => group.choices), choice.classId), `${choice.classId}: Accept is refused before the engine`);
   }
-  assertEqual(addPrestige.choices.length, 74, 'all 74 prestige options are selectable');
+  assertEqual(addPrestige.choices.length, 75, 'all 75 prestige options are selectable');
   assert(advance.choices.every((choice) => choice.selectable), 'the held Fighter can advance');
   assertEqual(
     addBase.choices.filter((choice) => !choice.selectable).map((choice) => `${choice.classId}=${choice.blocker?.id}`).join(','),

@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Anger ~ Furious Wail",
+    "name": "Furious Wail",
+    "class": "Id Rager / Anger",
+    "description": "Once per day as a standard action, when raging, the id rager can emit a single angry wail that acts as wail of the banshee.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Anger ~ Furious Wail"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2g"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as a standard action, when raging, the id rager can emit a single angry wail that acts as wail of the banshee."
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|CASTERLEVEL=BloodragerLVL|Wail of the Banshee,10+BloodragerLVL/2+CHA|PREVAREQ:Raging,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 288,
+    "record_key": "Id Rager / Anger ~ Furious Wail"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,1 @@
+{"var":"v1d3ae3c0aa91c458","label":"Beast Training Base Bonus","declared_by":["advanced_class_origins:class_feature:basic_beast_training"],"contributions":[{"rule_id":"advanced_class_origins:class_feature:basic_beast_training","expr":{"Const":2},"when":"Always"}],"provenance":{}}

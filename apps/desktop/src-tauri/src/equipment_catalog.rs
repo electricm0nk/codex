@@ -205,6 +205,7 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         BOOK_UPSI => "ultimate_psionics",
         BOOK_UC => "ultimate_combat",
         // The corpus-gap lane's rows carry books the compiled tables never did.
+        "AA" => "adventurers_armory",
         "AA2" => "adventurers_armory_2",
         "AG" => "adventurers_guide",
         "B2" => "bestiary_2",
@@ -222,6 +223,15 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         "ISWG" => "inner_sea_world_guide",
         "MC" => "monster_codex",
         "MTT" => "melee_tactics_toolbox",
+        "TG" => "technology_guide",
+        "MHH" => "monster_hunters_handbook",
+        "ANAR" => "animal_archive",
+        "MAH" => "martial_arts_handbook",
+        "ACO" => "advanced_class_origins",
+        "OO" => "occult_origins",
+        "HHH" => "haunted_heroes_handbook",
+        "HEOG" => "heroes_of_golarion",
+        "BOTB" => "blood_of_the_beast",
         "MYTHIC" => "mythic_adventures",
         "OA" => "occult_adventures",
         "UW" => "ultimate_wilderness",
@@ -1142,7 +1152,9 @@ mod tests {
         assert_eq!(
             entries.len(),
             // 8119 + 349 gap rows of the two Player Companion books (258 + 91).
-            8468,
+            // 8468 -> 9414: the books added to the book table since, less ACG's two `.FORGET` rows
+            // (the per-book rows `catalog_spans_every_ingested_book_with_their_real_counts` pins).
+            9414,
             "the equipment catalog's served-row count moved; re-derive the floor below before \
              changing it"
         );
@@ -1483,7 +1495,9 @@ mod tests {
         // section asks for exactly this: attribute every failure and name each, rather than
         // discover them one run at a time.
         let pinned: Vec<(&str, usize)> = vec![
-            ("CRB", 2648),
+            // 2648 -> 2650. Re-derived from the built catalog (this test's own "catalog says" line) after the books added to the book table: 
+            // the name and base-name steps of `converted_prose::rule_id_for` now meet their records.
+            ("CRB", 2650),
             // 368 -> 374, and `UE` 573 -> 586: cycle 16's `description` fallback
             // (`dca9c80fe3`, 239 equipment + 44 equipment_modifier rule files) gave these rows the
             // book's own sentence, and `catalog_description` now has words to return for them.
@@ -1511,7 +1525,8 @@ mod tests {
             // states no description of its own. 565 -> 587 (and `ISG` 136 -> 138): a record that
             // states no words of its own is now served its `#spell` lines' words, each named by its
             // spell (`converted_prose::record_description`, ba0a533aed).
-            ("UE", 587),
+            // 587 -> 595, same re-derivation as CRB above.
+            ("UE", 595),
             // 24 of UM's 26 (both Scrollmaster Gear ArmsArmor rows carry no
             // description; all 24 General spellbooks do).
             ("UM", 24),
@@ -1532,7 +1547,9 @@ mod tests {
             // Most ArmsArmor rows (ammunition, armor, plain weapons) carry no
             // `SPROP:` token at all, matching every other book's own
             // weapon-heavy shortfall.
-            ("UC", 105),
+            // 105 -> 104, same re-derivation as CRB above; the one row is not attributed by key here (the
+            // cross-book name step can now meet a second same-named record and answers none).
+            ("UC", 104),
             // UW reaches this catalog only through the corpus gap lane; 57 of its
             // 127 rows state real descriptive or special-property text.
             ("UW", 56),
@@ -1556,7 +1573,8 @@ mod tests {
             // contributes 1 more (3 -> 4). `MYTHIC`'s and `ISC`'s newly-
             // included rows state no descriptive or special-property text of their own, so
             // their description counts are unchanged.
-            ("ISG", 138),
+            // 138 -> 139, same re-derivation as CRB above.
+            ("ISG", 139),
             ("MYTHIC", 116),
             ("ISC", 7),
             ("ISI", 12),
@@ -1582,7 +1600,8 @@ mod tests {
             // newly-included rows (97 -> 116 total, see `catalog_spans_every_
             // ingested_book_with_their_real_counts`) contribute 4 more real
             // descriptions (14 -> 18).
-            ("AG", 19),
+            // 19 -> 20, same re-derivation as CRB above.
+            ("AG", 20),
             // SD-32 desktop count re-sweep: `BB` (`beginner_box`) -- 13 of its
             // 19 rows state real descriptive or special-property text (6 `description:
             // None`), re-derived directly against the regenerated
@@ -1635,7 +1654,9 @@ mod tests {
             // 5414 -> 5646: `UE` -21 and `ISG` -3 (the item spell lines), plus the two newest
             // books' rows pinned above (193 + 63): 5414 - 24 + 256. 5646 -> 5670: `UE` +22 and
             // `ISG` +2, the records served their `#spell` lines' words (pinned above).
-            5670
+            // 5670 -> 6022: the per-book moves above (+2 +8 -1 +1 +1) and the added books' own described rows
+            // (`converted_equipment_prose_population` prints them per book).
+            6022
         );
     }
 
@@ -1676,7 +1697,8 @@ mod tests {
         // story). 3312 - 3 = 3309; 4 + 3 = 7. Catalog total is unchanged.
         assert_eq!(count_by_book(&response, "CRB"), 3309);
         assert_eq!(count_by_book(&response, "APG"), 375);
-        assert_eq!(count_by_book(&response, "ACG"), 319);
+        // 319 -> 317: the two `.FORGET` directive rows left ACG's gap table (`b2745f217f`, CODEX-136).
+        assert_eq!(count_by_book(&response, "ACG"), 317);
         assert_eq!(count_by_book(&response, "B1"), 7);
         assert_eq!(count_by_book(&response, "ARG"), 215);
         assert_eq!(count_by_book(&response, "PU"), 42);
@@ -1828,7 +1850,9 @@ mod tests {
         // SEPARATE cargo build from the root-level sweep that ingested
         // `beginner_box`, so nothing here re-ran until now) -> 8468 (+349,
         // `AA2` 258 + `MTT` 91 above).
-        assert_eq!(response.entries.len(), 8468);
+        // 8468 -> 9414: + the gap rows of the books added to the book table (AA 311, TG 281, ANAR 135,
+        // MHH 140, ACO 43, HHH 13, MAH 15, HEOG 8, OO 1, BOTB 1 = 948), - ACG's two `.FORGET` rows.
+        assert_eq!(response.entries.len(), 9414);
     }
 
     #[test]
@@ -1865,7 +1889,8 @@ mod tests {
         assert_eq!(count_by_book_category(&response, "APG", "Equipmods"), 37);
 
         assert_eq!(count_by_book_category(&response, "ACG", "ArmsArmor"), 20);
-        assert_eq!(count_by_book_category(&response, "ACG", "General"), 62);
+        // 62 -> 60: the two `.FORGET` directive rows left the ACG gap table (CODEX-136).
+        assert_eq!(count_by_book_category(&response, "ACG", "General"), 60);
         assert_eq!(count_by_book_category(&response, "ACG", "MagicItems"), 141);
         assert_eq!(count_by_book_category(&response, "ACG", "Equipmods"), 96);
 
@@ -2233,7 +2258,10 @@ mod tests {
         // src-tauri && cargo test --locked --bin codex-desktop
         // keys_do_not_collide -- --nocapture` with a temporary
         // `cross_book.difference(&expected_cross_book)` dump.
-        assert_eq!(cross_book.len(), 230);
+        // 230 -> 384 (+154): the cross-book keys the books added to the book table (E1.x) share with an
+        // earlier book, every one checked by the loop below to involve a gap row. Re-derived from this
+        // assertion's own `left` (`cargo test --locked --bins -- --include-ignored keys_do_not_collide`).
+        assert_eq!(cross_book.len(), 384);
         for key in cross_book.difference(&expected_cross_book) {
             assert!(
                 gap_pairs.iter().any(|(_, gap_key)| gap_key == key),
@@ -2344,7 +2372,9 @@ mod tests {
         // §27b`).
         // 1097 -> 1180 (+83): the two Player Companion books' `ArmsArmor` gap rows
         // (adventurers_armory_2 42 + melee_tactics_toolbox 41, their `_GAP_ROWS.json` categories).
-        assert_eq!(response.entries.len(), 1180);
+        // 1180 -> 1251 (+71): the added books' `ArmsArmor` gap rows (adventurers_armory 68,
+        // advanced_class_origins 2, monster_hunters_handbook 1; per file: `python3 -c "import json,glob;print({f.split('/')[-1]:sum(r.get('category')=='ArmsArmor' for r in json.load(open(f))['rows']) for f in glob.glob('data/rules_tables/equipment_gap_tables/*.json')})"`).
+        assert_eq!(response.entries.len(), 1251);
         for entry in &response.entries {
             assert_eq!(entry.category, "ArmsArmor");
         }
@@ -2357,7 +2387,8 @@ mod tests {
             // `SD31-E6-F10-002`: 3 rows moved CRB -> B1 (`decisions.md §9`).
             ("CRB", 3309),
             ("APG", 375),
-            ("ACG", 319),
+            // 319 -> 317: the two `.FORGET` directive rows left ACG's gap table (`b2745f217f`).
+            ("ACG", 317),
             ("B1", 7),
             ("ARG", 215),
             ("PU", 42),

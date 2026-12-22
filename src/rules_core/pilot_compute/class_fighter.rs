@@ -2043,7 +2043,9 @@ pub(super) fn validate_fighter_feat_choice_legality(
             // The slot is absent for this level; do not fabricate a required choice.
             continue;
         };
-        if selection != canonical_selection {
+        // The 1st-level bonus feat's Weapon Focus may name any weapon; its producer reads the pick.
+        let any_weapon_focus = choice_set_id == FIGHTER_BONUS_FEAT_CHOICE_ID && is_weapon_focus_on_a_weapon(Some(selection));
+        if selection != canonical_selection && !any_weapon_focus {
             diagnostics.push(ComputationDiagnostic {
                 id: format!("feat_choice.non_canonical.{choice_set_id}"),
                 message: format!(
@@ -2153,6 +2155,38 @@ mod fighter_feat_choice_legality_multiclass_tests {
     const FIGHTER_LEVEL_1_FIXTURE: &str = include_str!(
         "../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"
     );
+
+    /// The Fighter's 1st-level bonus feat taken as Weapon Focus names any weapon the player picks
+    /// (a Glaive, not only the longsword); no check refuses it, and its +1 lands on that weapon only.
+    /// A bonus feat that is not Weapon Focus on a named weapon stays refused.
+    #[test]
+    fn a_fighters_level1_bonus_weapon_focus_on_any_weapon_is_not_refused() {
+        let mut input = load_character_input_fixture(FIGHTER_LEVEL_1_FIXTURE).character_input.expect("valid fixture");
+        input.chosen.selected_choices.retain(|c| c.choice_set_id != "choice:fighter_bonus_feat");
+        input.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: "choice:fighter_bonus_feat".to_owned(),
+            selection_id: "feat:weapon_focus:weapon:Glaive".to_owned(),
+        });
+
+        let computation = compute_pilot_base_chassis(&input);
+        assert!(
+            !computation.diagnostics.iter().any(|d| d.id.starts_with("feat_choice.non_canonical")),
+            "{:?}",
+            computation.diagnostics
+        );
+        let unmet = super::super::unmet_combat_posture_conditions(&input);
+        assert!(!unmet.iter().any(|u| u.contains("choice:fighter_bonus_feat")), "{unmet:?}");
+        assert_eq!(super::super::weapon_focus_bonus_for(&input, "glaive"), 1);
+        assert_eq!(super::super::weapon_focus_bonus_for(&input, "longsword"), 0);
+        for selection in ["feat:weapon_focus:weapon:", "feat:cleave"] {
+            let mut other = input.clone();
+            other.chosen.selected_choices.last_mut().expect("the pick").selection_id = selection.to_owned();
+            assert!(
+                super::super::unmet_combat_posture_conditions(&other).iter().any(|u| u.contains("choice:fighter_bonus_feat")),
+                "{selection} is no Weapon Focus on a weapon"
+            );
+        }
+    }
 
     #[test]
     fn human_fighter1_rogue3_non_canonical_level1_bonus_feat_is_now_claim_blocked() {

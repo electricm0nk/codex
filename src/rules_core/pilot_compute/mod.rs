@@ -218,6 +218,8 @@ pub mod sf_loadout;
 /// SD-37 E7.1: the Starfinder 1e melee and ranged attack bonus and each carried weapon's attack
 /// and damage bonus, from the converted Starfinder package.
 pub mod sf_attack;
+/// A Starfinder follower (a mechanic's drone): the held set its master hands out, and its sheet totals.
+pub mod sf_companion;
 /// SD-36 Epic F §3.4: a class's weapon proficiency read from the converted package -- the
 /// source for every class without a `CLASS_WEAPON_PROFICIENCIES` row. `pub` so the
 /// codex-ingest oracle pin (`class_weapon_proficiency_via_converter.rs`) can call it.
@@ -283,7 +285,7 @@ mod class_bard_skald;
 mod class_casting_tables;
 pub use class_casting_tables::{creature_ability_adjustments, creature_natural_armor, granted_casting_levels};
 mod creature_race;
-pub use creature_race::{character_size, creature_size, creature_speed_rows};
+pub use creature_race::{character_legs, character_size, creature_size, creature_speed_rows, held_natural_attacks};
 mod class_cleric;
 mod class_dispatch;
 mod class_druid_shaman;

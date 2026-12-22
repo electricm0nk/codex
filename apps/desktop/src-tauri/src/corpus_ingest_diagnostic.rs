@@ -105,6 +105,13 @@ use codex::rules_core::rules_catalog::inner_sea_magic as ism;
 use codex::rules_core::rules_catalog::inner_sea_races as isr;
 use codex::rules_core::rules_catalog::inner_sea_temples as istem;
 use codex::rules_core::rules_catalog::melee_tactics_toolbox as mtt;
+use codex::rules_core::rules_catalog::technology_guide as tg;
+use codex::rules_core::rules_catalog::monster_hunters_handbook as mhh;
+use codex::rules_core::rules_catalog::animal_archive as anar;
+use codex::rules_core::rules_catalog::advanced_class_origins as aco;
+use codex::rules_core::rules_catalog::occult_origins as oo;
+use codex::rules_core::rules_catalog::haunted_heroes_handbook as hhh;
+use codex::rules_core::rules_catalog::blood_of_the_beast as botb;
 use codex::rules_core::rules_catalog::mythic_adventures as ma;
 use codex::rules_core::rules_catalog::ultimate_magic_wordsofpower as umwop;
 use codex::rules_core::rules_catalog::crb::{
@@ -1074,6 +1081,52 @@ pub fn build_corpus_ingest_diagnostic() -> Vec<BookIngestStatus> {
             spell_list_only_counts(mtt::spell_list::SPELL_LIST.len()),
             &races,
         ),
+        book_status(
+            "technology_guide",
+            "data/rules_tables/technology_guide",
+            spell_list_only_counts(tg::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "monster_hunters_handbook",
+            "data/rules_tables/monster_hunters_handbook",
+            spell_list_only_counts(mhh::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "animal_archive",
+            "data/rules_tables/animal_archive",
+            {
+                let mut counts = spell_list_only_counts(anar::spell_list::SPELL_LIST.len());
+                counts.extend(companion_book_counts("animal_archive"));
+                counts
+            },
+            &races,
+        ),
+        book_status(
+            "advanced_class_origins",
+            "data/rules_tables/advanced_class_origins",
+            spell_list_only_counts(aco::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "occult_origins",
+            "data/rules_tables/occult_origins",
+            spell_list_only_counts(oo::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "haunted_heroes_handbook",
+            "data/rules_tables/haunted_heroes_handbook",
+            spell_list_only_counts(hhh::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "blood_of_the_beast",
+            "data/rules_tables/blood_of_the_beast",
+            spell_list_only_counts(botb::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
     ]
 }
 
@@ -1250,7 +1303,14 @@ mod tests {
                 "mythic_adventures",
                 "ultimate_magic_wordsofpower",
                 "adventurers_armory_2",
-                "melee_tactics_toolbox"
+                "melee_tactics_toolbox",
+                "technology_guide",
+                "monster_hunters_handbook",
+                "animal_archive",
+                "advanced_class_origins",
+                "occult_origins",
+                "haunted_heroes_handbook",
+                "blood_of_the_beast"
             ]
         );
     }
@@ -1491,7 +1551,10 @@ mod tests {
             // compiled `rules_tables` module for ARG), `2207 - 506 = 1701`. The +2 is
             // more T12 census/class-feature-lane corpus growth landing between the two
             // re-derivations, not a new defect.
-            ("advanced_race_guide", "advanced_race_guide", 1701u32),
+            // 1701 -> 1992: the race alternate favored class bonus rows (`TYPE:...FavoredClassBonus`) are
+            // now corpus-only race_trait_generic records; this book holds 291 of them
+            // (`python3 scripts/ingest_race_trait_generic.py --favored-class-bonus`). Live walk 2498 - 506 = 1992.
+            ("advanced_race_guide", "advanced_race_guide", 1992u32),
             // 0 -> 69 by `decisions.md §20` no_record-to-zero round 4 (2026-08-23):
             // `gen_pathfinder_unchained()` extended to also call `gen_monster_book`, adding
             // this book's 69 owner-less `monster_ability` records (72 orphan candidates, 3

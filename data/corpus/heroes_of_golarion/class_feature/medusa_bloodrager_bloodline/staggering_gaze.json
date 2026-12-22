@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Medusa Bloodrager Bloodline ~ Staggering Gaze",
+    "name": "Staggering Gaze",
+    "class": "Bloodrager",
+    "description": "At 8th level, when a creature is affected by your gaze bloodline power, it is staggered in addition to being slowed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medusa Bloodrager Bloodline ~ Staggering Gaze"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Medusa Bloodrager Bloodline ~ Power LVL 08.Bloodrager Bloodline Power.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Medusa"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Medusa_BloodlineProgressionLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower8LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, when a creature is affected by your gaze bloodline power, it is staggered in addition to being slowed."
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|MedusaBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 90,
+    "record_key": "Medusa Bloodrager Bloodline ~ Staggering Gaze"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

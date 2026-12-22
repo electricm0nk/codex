@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Volcano Mystery ~ Erupt",
+    "name": "Erupt",
+    "class": "Inquisitor",
+    "description": "As a swift action, you cause flaming shards of rock to erupt from your body. These shards deal %1d6 points of damage to all creatures in a 10-foot-radius burst (Reflex half). Half of this damage is fire damage and the other half is piercing damage. The shards create difficult terrain for 1 round.|MAX(1,(InquisitorLVL/2)) You can use this ability once per day.|!PRECLASS:1,Inquisitor=5 You can use this ability %1 times per day.|1+(InquisitorLVL/5)|PRECLASS:1,Inquisitor=5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Volcano Mystery ~ Erupt"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterVolcanoRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you cause flaming shards of rock to erupt from your body. These shards deal %1d6 points of damage to all creatures in a 10-foot-radius burst (Reflex half). Half of this damage is fire damage and the other half is piercing damage. The shards create difficult terrain for 1 round.|MAX(1,(InquisitorLVL/2))"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability once per day.|!PRECLASS:1,Inquisitor=5"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability %1 times per day.|1+(InquisitorLVL/5)|PRECLASS:1,Inquisitor=5"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 571,
+    "record_key": "Ravener Hunter ~ Volcano Mystery ~ Erupt"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

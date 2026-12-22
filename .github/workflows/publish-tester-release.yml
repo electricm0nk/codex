@@ -380,6 +380,15 @@ jobs:
           CODEX_REPORT_KEY: ${{ secrets.CODEX_REPORT_KEY }}
         run: npx tauri build --config src-tauri/tauri.sidecar.json --bundles deb,appimage --ci
 
+      # The bundled Wayland client library shadows a newer host copy, and the host's EGL driver then fails
+      # to load (blank window, web process aborts). tools/release/drop_host_libraries.py says why.
+      - name: Drop host libraries from the AppImage
+        working-directory: apps/desktop
+        run: |
+          APPIMAGE=$(find src-tauri/target/release/bundle/appimage -maxdepth 1 -name '*.AppImage' | head -1)
+          python3 ../../tools/release/drop_host_libraries.py "$APPIMAGE"
+          python3 ../../tools/release/drop_host_libraries.py --check "$APPIMAGE"
+
       - name: Stage release artifacts
         id: stage
         working-directory: apps/desktop

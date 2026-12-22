@@ -72,9 +72,15 @@ pub const POOL_OPTION_KIND: &str = "pool_option";
 /// One criterion primitive (an AND term).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Term {
-    /// `ANY` / `ALL` / `QUALIFIED` / `PC` / `!PC`: no membership constraint (`QUALIFIED` is the
-    /// row's own gate, which the option carries; `PC` / `!PC` are held-state at pick time).
+    /// `ANY` / `ALL` / `QUALIFIED`: no membership constraint (`QUALIFIED` is the row's own gate,
+    /// which the option carries).
     Any,
+    /// `PC`: only an ability the character already holds. Not a membership constraint either: the
+    /// offer reads it at pick time (`Holdable::Offered`).
+    Held,
+    /// `!PC`: only an ability the character does not already hold (other than through this pick); read
+    /// at pick time like `PC` (`Not(Holdable::Offered)`).
+    NotHeld,
     /// `TYPE=a.b`: the row carries every type.
     Types(Vec<String>),
     /// `!TYPE=a.b`: the row carries not all of them.
@@ -122,6 +128,9 @@ pub struct PoolOptionDecl {
     /// (no `CHOOSE` chooser): held through the pick's own `offers`
     /// (`pool_link::link_pool_choices`), so it carries no `Granter::Choice` edge.
     pub via_pool: bool,
+    /// A row the inventory folds into this record ([`scan_folded_rows`]): held through the
+    /// record's own grant of it, so it carries no `Granter::Choice` edge.
+    pub folded_into: Option<RuleId>,
 }
 
 /// Everything the declaration pass found.
@@ -136,7 +145,13 @@ pub struct PoolOptionScan {
 fn parse_term(raw: &str) -> Option<Term> {
     let t = raw.trim();
     let upper = t.to_ascii_uppercase();
-    if matches!(upper.as_str(), "ANY" | "ALL" | "QUALIFIED" | "PC" | "!PC") {
+    if upper == "PC" {
+        return Some(Term::Held);
+    }
+    if upper == "!PC" {
+        return Some(Term::NotHeld);
+    }
+    if matches!(upper.as_str(), "ANY" | "ALL" | "QUALIFIED") {
         return Some(Term::Any);
     }
     let types = |s: &str| s.split('.').map(|x| x.trim().to_ascii_uppercase()).filter(|x| !x.is_empty()).collect::<Vec<_>>();
@@ -197,6 +212,7 @@ pub fn parse_criteria(args: &[String]) -> Criteria {
                 let inner = &p[open + 1..p.len() - 1];
                 match parse_term(q) {
                     Some(Term::Any) => {}
+                    Some(t @ (Term::Held | Term::NotHeld)) => terms.push(t),
                     _ => {
                         ok = false;
                         break;
@@ -225,11 +241,21 @@ pub fn parse_criteria(args: &[String]) -> Criteria {
 }
 
 impl Criteria {
+    /// Whether every alternative asks for an ability the character already holds (`PC`).
+    pub fn held_only(&self) -> bool {
+        !self.alternatives.is_empty() && self.unread.is_empty() && self.alternatives.iter().all(|alt| alt.contains(&Term::Held))
+    }
+
+    /// Whether every alternative asks for an ability the character does not hold (`!PC`).
+    pub fn not_held_only(&self) -> bool {
+        !self.alternatives.is_empty() && self.unread.is_empty() && self.alternatives.iter().all(|alt| alt.contains(&Term::NotHeld))
+    }
+
     /// Whether the criteria select a row with this key, name and types (upper).
     pub fn selects(&self, key: &str, name: &str, types: &BTreeSet<String>) -> bool {
         self.alternatives.iter().any(|alt| {
             alt.iter().all(|t| match t {
-                Term::Any => true,
+                Term::Any | Term::Held | Term::NotHeld => true,
                 Term::Types(ts) => ts.iter().all(|x| types.contains(x)),
                 Term::NotTypes(ts) => !ts.iter().all(|x| types.contains(x)),
                 Term::Named(n) => n == key || n == name,
@@ -347,9 +373,11 @@ pub fn scan(tree: &PinnedTree, records: &[RecordRef], closures: &[Closure], owne
                 pool,
                 choosers,
                 via_pool: false,
+                folded_into: None,
             });
         }
     }
+    scan_folded_rows(tree, records, closures, owned, answered, &mut s, &mut seen_ids);
     if tree.system == codex::rules_core::game_system::GameSystem::Starfinder1e {
         scan_internal_pool_members(tree, records, closures, owned, answered, &mut s, &mut seen_ids);
     }
@@ -411,59 +439,153 @@ fn scan_internal_pool_members(
             }
         }
     }
-    // `(pool slug, upper-cased TYPE tags)` of every Internal-parented category a record picks from.
-    let pools: Vec<(String, Vec<String>)> = views
-        .iter()
-        .filter(|(pool, (parent, tags))| parent == "internal" && !tags.is_empty() && picked.contains(*pool))
-        .map(|(pool, (_, tags))| (pool.clone(), tags.iter().map(|t| t.trim().to_ascii_uppercase()).collect()))
-        .collect();
-    if pools.is_empty() {
-        return;
+    // A pool option's own row can add a pool (Control Net's `Add Another AI` adds `Mechanic AI Level
+    // Divestment`), so the option rows declared so far are read too, until no new pool appears.
+    let mut scanned: BTreeSet<String> = BTreeSet::new();
+    let mut read_options = 0;
+    loop {
+        for d in &s.options[read_options..] {
+            let (_, tokens) = tokenize_row(&tree.files[d.row.file].lines[d.row.line - 1]);
+            for (k, v) in &tokens {
+                if k == "BONUS"
+                    && let Some(rest) = v.strip_prefix("ABILITYPOOL|")
+                    && let Some(name) = rest.split('|').next()
+                {
+                    picked.insert(slug(name));
+                }
+            }
+        }
+        read_options = s.options.len();
+        // `(pool slug, upper-cased TYPE tags)` of every Internal-parented category a record picks from.
+        let pools: Vec<(String, Vec<String>)> = views
+            .iter()
+            .filter(|(pool, (parent, tags))| parent == "internal" && !tags.is_empty() && picked.contains(*pool) && !scanned.contains(*pool))
+            .map(|(pool, (_, tags))| (pool.clone(), tags.iter().map(|t| t.trim().to_ascii_uppercase()).collect()))
+            .collect();
+        if pools.is_empty() {
+            return;
+        }
+        scanned.extend(pools.iter().map(|(pool, _)| pool.clone()));
+        for (fi, file) in tree.files.iter().enumerate() {
+            if file.family != FileFamily::Ability || file.is_pfs {
+                continue;
+            }
+            for (li, raw) in file.lines.iter().enumerate() {
+                let row = RowRef { file: fi, line: li + 1 };
+                let ident = row_identity(raw);
+                if !matches!(ident.shape, RowShape::Plain | RowShape::Copy(_)) || ident.category != "INTERNAL" {
+                    continue;
+                }
+                let (head, tokens) = tokenize_row(raw);
+                // The category declaration itself (`ABILITYCATEGORY:<C> ... CATEGORY:Internal TYPE:<t>`)
+                // is not a member row.
+                if head.trim_start().to_ascii_uppercase().starts_with("ABILITYCATEGORY:") {
+                    continue;
+                }
+                let name = head.split(".COPY=").next().unwrap_or(&head).trim().to_string();
+                let name_u = name.to_ascii_uppercase();
+                if owned(row) || answered(&ident.category, &ident.key) || answered(&ident.category, &name_u) {
+                    continue;
+                }
+                let type_facet = tokens.iter().filter(|(k, _)| k == "TYPE").map(|(_, v)| v.clone()).next_back().unwrap_or_default();
+                let types: BTreeSet<String> = type_facet.split('.').map(|t| t.trim().to_ascii_uppercase()).filter(|t| !t.is_empty()).collect();
+                for (pool, _) in pools.iter().filter(|(_, tags)| tags.iter().all(|t| types.contains(t))) {
+                    let id = option_id(&file.book, pool, &name);
+                    if let Some(first) = seen_ids.get(&id) {
+                        s.defects.entry("pool-option-id-collision".into()).or_default().push(format!("{id}: {} (first {first})", tree.cite(row)));
+                        continue;
+                    }
+                    seen_ids.insert(id.clone(), tree.cite(row));
+                    s.options.push(PoolOptionDecl {
+                        id,
+                        row,
+                        book: file.book.clone(),
+                        rel_path: file.rel_path.clone(),
+                        category: ident.category.clone(),
+                        key: ident.key.clone(),
+                        name: name.clone(),
+                        type_facet: type_facet.clone(),
+                        pool: pool.clone(),
+                        choosers: Vec::new(),
+                        via_pool: true,
+                        folded_into: None,
+                    });
+                }
+            }
+        }
     }
-    for (fi, file) in tree.files.iter().enumerate() {
+}
+
+/// A key a record's own plain row declares, declared again in the same file under another
+/// category (`heog_abilities_class.lst:449` `CATEGORY:Special Ability` and `:463` `CATEGORY:Ability
+/// Focus`, `KEY:Witch Hex ~ Combat Hypnosis`): the inventory folds the second row into the record
+/// (`duplicate_identity`), so no rule stands in that category's pool. When the record grants the
+/// row (`ABILITY:Ability Focus|AUTOMATIC|Witch Hex ~ Combat Hypnosis`), the row is declared as an
+/// option of its own pool; its pairs are registered like every option's, so the grant resolves to
+/// it and the record holds it. A choice over that pool (the Ability Focus feat's
+/// `CHOOSE:ABILITY|Ability Focus|...`, `ce_feats.lst:9`) then offers it. `Internal` is left out, as
+/// its own rule ([`scan_internal_pool_members`]) reads it.
+fn scan_folded_rows(
+    tree: &PinnedTree,
+    records: &[RecordRef],
+    closures: &[Closure],
+    owned: &dyn Fn(RowRef) -> bool,
+    answered: &dyn Fn(&str, &str) -> bool,
+    s: &mut PoolOptionScan,
+    seen_ids: &mut BTreeMap<RuleId, String>,
+) {
+    let declared: BTreeSet<RowRef> = s.options.iter().map(|d| d.row).collect();
+    let mut folded: BTreeSet<RowRef> = BTreeSet::new();
+    for (r, closure) in records.iter().zip(closures.iter()) {
+        if !r.joined || r.line == 0 {
+            continue;
+        }
+        let Some(fi) = tree.file_index(&r.rel_path) else { continue };
+        let file = &tree.files[fi];
         if file.family != FileFamily::Ability || file.is_pfs {
             continue;
         }
-        for (li, raw) in file.lines.iter().enumerate() {
-            let row = RowRef { file: fi, line: li + 1 };
+        let own = row_identity(tree.row_text(RowRef { file: fi, line: r.line }));
+        if own.shape != RowShape::Plain || own.key.is_empty() {
+            continue;
+        }
+        for (k, v) in closure.rows.iter().flat_map(|row| row.tokens.iter()) {
+            let fields = split_gates(v).0;
+            let [category, _nature, targets @ ..] = fields.as_slice() else { continue };
+            let category = category.trim().to_ascii_uppercase();
+            if k != "ABILITY" || category == own.category || category == "INTERNAL" || !targets.iter().any(|t| t.trim().eq_ignore_ascii_case(&own.key)) {
+                continue;
+            }
+            let Some(&row) = tree.keyed_index.get(&(file.family, category.clone(), own.key.clone())).filter(|row| row.file == fi) else { continue };
+            let raw = tree.row_text(row);
             let ident = row_identity(raw);
-            if !matches!(ident.shape, RowShape::Plain | RowShape::Copy(_)) || ident.category != "INTERNAL" {
-                continue;
-            }
             let (head, tokens) = tokenize_row(raw);
-            // The category declaration itself (`ABILITYCATEGORY:<C> ... CATEGORY:Internal TYPE:<t>`)
-            // is not a member row.
-            if head.trim_start().to_ascii_uppercase().starts_with("ABILITYCATEGORY:") {
+            let name = head.trim().to_string();
+            if ident.shape != RowShape::Plain || declared.contains(&row) || !folded.insert(row) || owned(row) || answered(&category, &own.key) || answered(&category, &name.to_ascii_uppercase()) {
                 continue;
             }
-            let name = head.split(".COPY=").next().unwrap_or(&head).trim().to_string();
-            let name_u = name.to_ascii_uppercase();
-            if owned(row) || answered(&ident.category, &ident.key) || answered(&ident.category, &name_u) {
+            let pool = slug(&category);
+            let id = option_id(&file.book, &pool, &name);
+            if let Some(first) = seen_ids.get(&id) {
+                s.defects.entry("pool-option-id-collision".into()).or_default().push(format!("{id}: {} (first {first})", tree.cite(row)));
                 continue;
             }
+            seen_ids.insert(id.clone(), tree.cite(row));
             let type_facet = tokens.iter().filter(|(k, _)| k == "TYPE").map(|(_, v)| v.clone()).next_back().unwrap_or_default();
-            let types: BTreeSet<String> = type_facet.split('.').map(|t| t.trim().to_ascii_uppercase()).filter(|t| !t.is_empty()).collect();
-            for (pool, _) in pools.iter().filter(|(_, tags)| tags.iter().all(|t| types.contains(t))) {
-                let id = option_id(&file.book, pool, &name);
-                if let Some(first) = seen_ids.get(&id) {
-                    s.defects.entry("pool-option-id-collision".into()).or_default().push(format!("{id}: {} (first {first})", tree.cite(row)));
-                    continue;
-                }
-                seen_ids.insert(id.clone(), tree.cite(row));
-                s.options.push(PoolOptionDecl {
-                    id,
-                    row,
-                    book: file.book.clone(),
-                    rel_path: file.rel_path.clone(),
-                    category: ident.category.clone(),
-                    key: ident.key.clone(),
-                    name: name.clone(),
-                    type_facet: type_facet.clone(),
-                    pool: pool.clone(),
-                    choosers: Vec::new(),
-                    via_pool: true,
-                });
-            }
+            s.options.push(PoolOptionDecl {
+                id,
+                row,
+                book: file.book.clone(),
+                rel_path: file.rel_path.clone(),
+                category,
+                key: own.key.clone(),
+                name,
+                type_facet,
+                pool,
+                choosers: Vec::new(),
+                via_pool: false,
+                folded_into: Some(r.id.clone()),
+            });
         }
     }
 }
@@ -541,7 +663,7 @@ pub fn convert_options(tree: &PinnedTree, index: &CorpusIndex, offered: &dyn Fn(
                 bad_choosers.insert(ch.clone());
             }
         }
-        if principal.granted_by.is_empty() && !d.via_pool {
+        if principal.granted_by.is_empty() && !d.via_pool && d.folded_into.is_none() {
             defects.entry("pool-option-unconverted".into()).or_default().push(format!("{}: no converted chooser offers it ({cite})", d.id));
             continue;
         }
@@ -562,6 +684,27 @@ mod tests {
         v.iter().map(|x| x.to_string()).collect()
     }
 
+    /// A pool option can itself add a pool: the mechanic's Control Net `Add Another AI`
+    /// (`scr_abilities.lst:1372`, a member of `Mechanic Control Net Selection`) carries
+    /// `BONUS:ABILITYPOOL|Mechanic AI Level Divestment|...`. That pool's members (`:1376-1379`,
+    /// `+1/+4 Increase to Drone/Exocortex Level`, each a `BONUS:VAR`) are declared too, so the
+    /// committed Starfinder package holds them (`sheet_rule_convert --system starfinder-1e --check`
+    /// ties the committed files to this scan).
+    #[test]
+    fn a_pool_option_that_adds_a_pool_declares_that_pools_members() {
+        let package = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/starfinder-1e/sheet_rules");
+        // Each member's `BONUS:VAR` is a contribution of the variable it names, by the member's id.
+        let mut contributors = String::new();
+        for entry in std::fs::read_dir(package.join("_vars")).expect("the variables folder").flatten() {
+            contributors.push_str(&std::fs::read_to_string(entry.path()).expect("a variable file"));
+        }
+        for name in ["1_increase_to_drone_level", "1_increase_to_exocortex_level", "4_increase_to_drone_level", "4_increase_to_exocortex_level"] {
+            let id = format!("core:pool_option:mechanic_ai_level_divestment_{name}");
+            assert!(package.join(format!("core/pool_option/mechanic_ai_level_divestment_{name}.json")).is_file(), "{id}: no record");
+            assert!(contributors.contains(&format!("\"rule_id\":\"{id}\"")) || contributors.contains(&format!("\"rule_id\": \"{id}\"")), "{id}: its BONUS:VAR is no contribution");
+        }
+    }
+
     #[test]
     fn criteria_read_the_oracle_grammar() {
         let types = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<BTreeSet<_>>();
@@ -570,6 +713,12 @@ mod tests {
         assert!(c.unread.is_empty());
         assert!(c.selects("DRACONIC BLOODLINE", "DRACONIC BLOODLINE", &types(&["SORCERERBLOODLINECHOICE"])));
         assert!(!c.selects("X", "X", &types(&["BLOODRAGERBLOODLINECHOICE"])));
+        assert!(!c.held_only(), "`!PC` is not held-only");
+        assert!(c.not_held_only(), "`!PC`: only abilities the character does not hold");
+        assert!(!parse_criteria(&s(&["PC,TYPE=Ability Focus"])).not_held_only());
+        // `PC,TYPE=Ability Focus` (ce_feats.lst:9): held-only, the type still selects.
+        let c = parse_criteria(&s(&["PC,TYPE=Ability Focus"]));
+        assert!(c.held_only() && c.selects("K", "K", &types(&["ABILITY FOCUS"])) && !c.selects("K", "K", &types(&[])));
         // Named alternatives OR'd (`arg_abilities_race.lst` Trailblazer).
         let c = parse_criteria(&s(&["Heart of the Mountain", "Heart of the Sea"]));
         assert!(c.selects("HEART OF THE SEA", "HEART OF THE SEA", &types(&[])));

@@ -106,9 +106,10 @@ pub(super) fn base_spells_per_day_table(class_id: &str, class_level: u8) -> Opti
 /// character: the held `SpellCell` and `SpellsKnown` rules ON the class record
 /// (`<book>:class:<slug>`), which the converter lowers from the class's `CAST:` and `KNOWN:` level
 /// lines, each indexed by spell level. A rule counts only where its own gate passes (each level
-/// line applies from the class level it is written at). A rule another record holds (a bonus
-/// spell, a template's `-10`) is not the table and is not read. Both arrays all `None`: the record
-/// states no table.
+/// line applies from the class level it is written at). A class feature's `SpellsKnown` rule for
+/// the class is part of its known table (Vitalist Knacks: two 0-level powers). A rule another
+/// record holds (a bonus spell, a template's `-10`) is not the table and is not read. Both arrays
+/// all `None`: the record states no table.
 pub(super) fn converted_class_table(input: &CharacterInput, class_id: &str) -> ([Option<i16>; 10], [Option<i16>; 10]) {
     use crate::rules_core::sheet_rule::{evaluate_applies, evaluate_expr, held_set, split_rule_id, BonusTarget, CharacterFacts, EvalContext, HeldSeed, SheetValue};
     let (mut per_day, mut known) = ([None; 10], [None; 10]);
@@ -118,10 +119,11 @@ pub(super) fn converted_class_table(input: &CharacterInput, class_id: &str) -> (
     let held = held_set(package, &HeldSeed::from_record(input), &facts);
     for id in held.rules.keys().filter(|id| !held.removed.contains(*id)) {
         let (_, kind, record) = split_rule_id(id);
-        let Some(rule) = package.rule(id).filter(|_| kind == "class" && record == slug) else { continue };
+        let own = kind == "class" && record == slug;
+        let Some(rule) = package.rule(id).filter(|_| own || kind == "class_feature") else { continue };
         let (Some(target), SheetValue::Number(expr)) = (&rule.target, &rule.value) else { continue };
         let (column, level) = match target {
-            BonusTarget::SpellCell { class, level } if class == slug => (&mut per_day, *level),
+            BonusTarget::SpellCell { class, level } if own && class == slug => (&mut per_day, *level),
             BonusTarget::SpellsKnown { class, level } if class == slug => (&mut known, *level),
             _ => continue,
         };
@@ -1352,6 +1354,19 @@ pub(in crate::rules_core::pilot_compute) mod spell_cell_bonus_tests {
         assert_eq!((known[1], known[2]), (Some(2), None), "Bard 1 known: {known:?}");
         let (per_day, known) = bard(4);
         assert_eq!((per_day[2], known[2]), (Some(1), Some(2)), "Bard 4: per day {per_day:?}, known {known:?}");
+    }
+
+    /// A class feature the class grants that adds spells known to the class is part of its known
+    /// table: Vitalist Knacks (`up_abilities_class.lst:954`, `BONUS:SPELLKNOWN|CLASS=Vitalist;LEVEL=0|2`)
+    /// gives a Vitalist two 0-level powers known, where the class record's `KNOWN:` column says 0.
+    #[test]
+    fn a_class_feature_of_the_class_adds_to_its_known_table() {
+        let mut input = load_character_input_fixture(include_str!("../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:vitalist".to_owned(), level: 3 }];
+        let (_, known) = converted_class_table(&input, "class:vitalist");
+        assert_eq!(known[0], Some(2), "Vitalist 3 known: {known:?}");
     }
 
     /// One rule record as a converted package holds it, for a hand-made package.

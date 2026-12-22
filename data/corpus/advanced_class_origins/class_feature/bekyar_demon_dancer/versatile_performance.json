@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Bekyar Demon Dancer ~ Versatile Performance",
+    "name": "Versatile Performance",
+    "class": "Skald",
+    "description": "A Bekyar demon dancer can choose Perform (dance) for the versatile performance class feature. Its associated skills are Acrobatics and Fly.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bekyar Demon Dancer ~ Versatile Performance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.BekyarDemonDancerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A Bekyar demon dancer can choose Perform (dance) for the versatile performance class feature. Its associated skills are Acrobatics and Fly."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 309,
+    "record_key": "Bekyar Demon Dancer ~ Versatile Performance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Twilight Sage ~ Twilight Transfer",
+    "name": "Twilight Transfer",
+    "class": "Arcanist",
+    "description": "A twilight sage's mastery over life and death allows her to transfer life energy into a fading vessel. Once per day, she can expend 1 point from her arcane reservoir while touching a creature that died within the past round to affect that creature as if it had received a breath of life spell, using her arcanist level as the caster level. At the same time, a willing or unconscious living creature within 300 feet that has a number of Hit Dice equal to or greater than the recipient's instantly dies. This ability is a death effect, and if the victim doesn't actually die (such as if it was summoned or is immune to death effects), the recipient doesn't receive the breath of life effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Twilight Sage ~ Twilight Transfer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcanist Class Features.TwilightSageClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A twilight sage's mastery over life and death allows her to transfer life energy into a fading vessel. Once per day, she can expend 1 point from her arcane reservoir while touching a creature that died within the past round to affect that creature as if it had received a breath of life spell, using her arcanist level as the caster level. At the same time, a willing or unconscious living creature within 300 feet that has a number of Hit Dice equal to or greater than the recipient's instantly dies. This ability is a death effect, and if the victim doesn't actually die (such as if it was summoned or is immune to death effects), the recipient doesn't receive the breath of life effect."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 15,
+    "record_key": "Twilight Sage ~ Twilight Transfer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

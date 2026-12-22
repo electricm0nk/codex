@@ -193,7 +193,7 @@ pub fn held(package: &SheetRulePackage, build: &SfBuild) -> Result<SfHeld, SfCha
 
 /// Every class skill a held rule grants (`FactGrant(ClassSkill)`, a gated grant whose gate
 /// includes, a chosen class skill), and every skill family granted whole.
-fn class_skills_of(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterFacts) -> (BTreeSet<String>, BTreeSet<String>) {
+pub(crate) fn class_skills_of(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterFacts) -> (BTreeSet<String>, BTreeSet<String>) {
     use crate::rules_core::sheet_rule::{resolve_gated_fact_grant, Effect, Fact, GatedFact};
     let mut skills = BTreeSet::new();
     let mut groups = BTreeSet::new();

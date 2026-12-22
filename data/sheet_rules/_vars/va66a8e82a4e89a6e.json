@@ -1,1 +1,1 @@
-{"var":"va66a8e82a4e89a6e","label":"Nagaji Racial Casterlevel","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/core_essentials/races/nagaji/nagaji_abilities_race.lst:10"]}}
+{"var":"va66a8e82a4e89a6e","label":"Nagaji Racial Casterlevel","declared_by":["bestiary_4:ability:racial_traits_nagaji"],"contributions":[{"rule_id":"bestiary_4:ability:racial_traits_nagaji","expr":"Level","when":"Always"}],"provenance":{}}

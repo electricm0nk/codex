@@ -880,6 +880,16 @@ fn main() {
             RuleSetId::InnerSeaTemples => "inner_sea_temples",
             RuleSetId::AdventurersArmory2 => "adventurers_armory_2",
             RuleSetId::MeleeTacticsToolbox => "melee_tactics_toolbox",
+            RuleSetId::AdventurersArmory => "adventurers_armory",
+            RuleSetId::TechnologyGuide => "technology_guide",
+            RuleSetId::MonsterHuntersHandbook => "monster_hunters_handbook",
+            RuleSetId::AnimalArchive => "animal_archive",
+            RuleSetId::MartialArtsHandbook => "martial_arts_handbook",
+            RuleSetId::AdvancedClassOrigins => "advanced_class_origins",
+            RuleSetId::OccultOrigins => "occult_origins",
+            RuleSetId::HauntedHeroesHandbook => "haunted_heroes_handbook",
+            RuleSetId::Heog => "heroes_of_golarion",
+            RuleSetId::BloodOfTheBeast => "blood_of_the_beast",
         };
         let records = table.entries.len();
         let wired_here = table

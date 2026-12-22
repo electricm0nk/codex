@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Wind Mystery ~ Gaseous Form",
+    "name": "Gaseous Form",
+    "class": "Inquisitor",
+    "description": "As a standard action, you can assume gaseous form (as the spell). You can remain gaseous for %1 minute. This duration does not need to be consecutive, but it must be spent in 1-minute increments. You can bring other creatures with you in gaseous form, but each passenger costs an additional minute per minute of travel.|RavenerHunterGaseousFormDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Wind Mystery ~ Gaseous Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWindRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterGaseousFormDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can assume gaseous form (as the spell). You can remain gaseous for %1 minute. This duration does not need to be consecutive, but it must be spent in 1-minute increments. You can bring other creatures with you in gaseous form, but each passenger costs an additional minute per minute of travel.|RavenerHunterGaseousFormDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterGaseousFormDuration|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 600,
+    "record_key": "Ravener Hunter ~ Wind Mystery ~ Gaseous Form"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

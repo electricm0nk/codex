@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:codex-pack:rules-1.0:layout",
-  "x-rules-version": "1.0",
+  "x-rules-version": "1.1",
   "x-grid-columns": 12,
   "title": "Sheet layout",
   "description": "A pack's layout/sheet.json: its printed sheet as pages of pieces on the 12-column grid. sheet-layout.md describes each piece. The foot line (the pack's name, version, maker and licence) is printed by the app from the manifest on every page; a layout cannot set it.",

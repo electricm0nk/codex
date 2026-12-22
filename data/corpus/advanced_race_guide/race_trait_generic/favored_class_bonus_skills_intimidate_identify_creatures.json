@@ -1,0 +1,92 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Add +1/2 on Intimidate checks and Knowledge checks to identify creatures.",
+    "key": "Favored Class Bonus ~ Skills Intimidate Identify Creatures",
+    "name": "Bonus Skills (Intimidate & Identify Creatures)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Skills Intimidate Identify Creatures"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassInquisitor"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Inquisitor"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsHalfOrc=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bonus_Inquisitor_Skills_HalfOrc|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Add +1/2 on Intimidate checks and Knowledge checks to identify creatures."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|Bonus_Inquisitor_Skills_HalfOrc/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bonus_Inquisitor_Skills_HalfOrc|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|+%1 on Knowledge checks to identify creatures|Bonus_Inquisitor_Skills_HalfOrc/2"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 1503,
+    "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide/arg_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Skills Intimidate Identify Creatures",
+    "sha256": "ea475d7c207e2c4b182019997689ca48a090019620250e43bc4e85b0ff77c3a3"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

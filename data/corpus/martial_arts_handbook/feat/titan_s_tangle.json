@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Titan's Tangle",
+    "category": "Combat",
+    "name": "Titan's Tangle",
+    "description": "Even creatures much bigger than you can lose their balance when you apply the appropriate leverage. When you attempt a trip combat maneuver check with the chosen weapon, you can try to trip creatures that are up to two size categories larger than you. If you have the Greater Weapon Focus feat with the chosen weapon, you can attempt to trip creatures up to three size categories larger than you are. In addition to the chosen weapon, a character with the weapon training class feature can use Titan's Tangle with any melee weapon from any fighter weapon group that he has selected with weapon training and that has the reach special quality.",
+    "prerequisites": [
+      "PREABILITY:4,CATEGORY=FEAT,Combat Expertise,Improved Trip,Tangled Limbs,Weapon Focus",
+      "PRETEXT:Int 13",
+      "PREVARGTEQ:PreStatScore_INT,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 67,
+    "record_key": "Titan's Tangle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

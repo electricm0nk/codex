@@ -110,10 +110,13 @@ fn fold(contributions: &[&FeatSkillContribution]) -> i32 {
 }
 
 /// The feat skill-bonus fold over a character's rendered `lines`, and beside it
-/// ([`FeatSkillBonuses::racial_and_class`]) the same fold over its racial traits and class features.
-pub fn feat_skill_bonuses(package: &SheetRulePackage, lines: &[SheetLine]) -> FeatSkillBonuses {
-    let mut out = skill_bonuses_of(package, lines, |line| line.kind == "feat");
-    out.racial_and_class = Some(Box::new(skill_bonuses_of(package, lines, |line| {
+/// ([`FeatSkillBonuses::racial_and_class`]) the same fold over its racial traits and class features,
+/// printed or not: `unprinted` are the held rules that print no line
+/// (`PilotBaseChassisComputation::held_unprinted_lines`), such as a flier's Maneuverability (Clumsy),
+/// whose -8 on Fly counts all the same.
+pub fn feat_skill_bonuses(package: &SheetRulePackage, lines: &[SheetLine], unprinted: &[SheetLine]) -> FeatSkillBonuses {
+    let mut out = skill_bonuses_of(package, lines.iter(), |line| line.kind == "feat");
+    out.racial_and_class = Some(Box::new(skill_bonuses_of(package, lines.iter().chain(unprinted), |line| {
         matches!(line.kind.as_str(), "race_trait" | "class_feature") || is_item_granted_ability(package, line)
     })));
     out
@@ -131,39 +134,44 @@ fn is_item_granted_ability(package: &SheetRulePackage, line: &SheetLine) -> bool
 /// What the abilities a worn item grants add to ranged attack rolls (the bracers' Aspect of the
 /// Falcon, +1 competence): their resolved, unconditional lines that target every attack or ranged
 /// attacks, folded by bonus type. Returns the total and each line as `<label> <+n>`.
-// shortcut: an `Attack` line here reaches the ranged lines only; melee totals do not read it yet. Fold it there too once a melee consumer exists.
 pub fn worn_item_ranged_attack_bonus(package: &SheetRulePackage, lines: &[SheetLine]) -> (i32, Vec<String>) {
-    let contributions = worn_item_ranged_attack_lines(package, lines);
+    let (every, ranged) = worn_item_attack_lines(package, lines);
+    let contributions: Vec<FeatSkillContribution> = every.into_iter().chain(ranged).collect();
     let of: Vec<&FeatSkillContribution> = contributions.iter().collect();
     (fold(&of), contributions.iter().map(|c| format!("{} {:+}", c.label, c.value)).collect())
 }
 
-/// The lines [`worn_item_ranged_attack_bonus`] folds, unfolded.
-fn worn_item_ranged_attack_lines(package: &SheetRulePackage, lines: &[SheetLine]) -> Vec<FeatSkillContribution> {
-    let mut contributions = Vec::new();
+/// The lines [`worn_item_ranged_attack_bonus`] folds, unfolded: those on every attack, then those
+/// on ranged attacks only.
+fn worn_item_attack_lines(package: &SheetRulePackage, lines: &[SheetLine]) -> (Vec<FeatSkillContribution>, Vec<FeatSkillContribution>) {
+    let (mut every, mut ranged) = (Vec::new(), Vec::new());
     for line in lines.iter().filter(|line| line.condition.is_none() && is_item_granted_ability(package, line)) {
         let Some(rule) = package.rule(&line.id) else { continue };
         let SheetLineValue::Resolved(value) = line.value else { continue };
-        if matches!(rule.target, Some(BonusTarget::Attack | BonusTarget::WeaponAttack(WeaponRef::Any | WeaponRef::Ranged))) {
-            contributions.push(FeatSkillContribution {
-                skill: "ranged_attack".to_owned(),
-                group: false,
-                value,
-                rule_id: line.id.clone(),
-                label: line.label.clone(),
-                bonus_type: rule.bonus_type.as_ref().map(|t| t.name.clone()),
-            });
-        }
+        let into = match rule.target {
+            Some(BonusTarget::Attack | BonusTarget::WeaponAttack(WeaponRef::Any)) => &mut every,
+            Some(BonusTarget::WeaponAttack(WeaponRef::Ranged)) => &mut ranged,
+            _ => continue,
+        };
+        into.push(FeatSkillContribution {
+            skill: "attack".to_owned(),
+            group: false,
+            value,
+            rule_id: line.id.clone(),
+            label: line.label.clone(),
+            bonus_type: rule.bonus_type.as_ref().map(|t| t.name.clone()),
+        });
     }
-    contributions
+    (every, ranged)
 }
 
-/// [`worn_item_ranged_attack_bonus`] for a character, over the live rule package: the rules the
-/// worn (`EquippedActive`) items grant, rendered from the character record. Every ranged attack
-/// line reads it: the ranged baseline, each ranged weapon's line and each thrown line. `(0, "")`
-/// when no worn item grants a rule, or no package loads.
+/// What a ranged attack takes from worn items beyond what every attack takes, for a character over
+/// the live rule package: a thrown line adds it to its melee line's value, which already holds the
+/// every-attack lines. The value is the ranged fold less the every-attack fold (one bonus type
+/// counts once across both); the words name the ranged-only lines. `(0, "")` when no worn item
+/// grants a rule, or no package loads.
 pub fn worn_item_ranged_attack_term(input: &crate::rules_core::character_input::CharacterInput) -> (i16, String) {
-    worn_item_attack_terms(input).for_weapon(&[], true)
+    worn_item_attack_terms(input).ranged_over_every()
 }
 
 /// What worn items add to attack rolls, rendered once per character: the lines the abilities they
@@ -172,23 +180,31 @@ pub fn worn_item_ranged_attack_term(input: &crate::rules_core::character_input::
 /// with a longbow or shortbow). [`WornAttackTerms::for_weapon`] folds the ones a weapon takes.
 #[derive(Debug, Clone, Default)]
 pub struct WornAttackTerms {
+    every: Vec<FeatSkillContribution>,
     ranged: Vec<FeatSkillContribution>,
     named: Vec<(String, FeatSkillContribution)>,
 }
 
 impl WornAttackTerms {
-    /// The term one weapon line takes: the named lines that name the weapon (`names`: its key and
-    /// the weapon its proficiency names, so a longbow's line covers the composite longbow), and the
-    /// every-ranged-attack lines when `ranged`; one bonus type counts once (the higher). Returns
-    /// the value and each line as `<label> <+n>`.
+    /// The term one weapon line takes: the every-attack lines, the named lines that name the weapon
+    /// (`names`: its key and the weapon its proficiency names, so a longbow's line covers the
+    /// composite longbow), and the every-ranged-attack lines when `ranged`; one bonus type counts
+    /// once (the higher). Returns the value and each line as `<label> <+n>`.
     pub fn for_weapon(&self, names: &[&str], ranged: bool) -> (i16, String) {
         use super::feat_pillar_and_pool_aggregation::normalize_weapon_identity;
         let wanted: Vec<String> = names.iter().map(|name| normalize_weapon_identity(name)).collect();
         let named = self.named.iter().filter(|(weapon, _)| wanted.contains(&normalize_weapon_identity(weapon))).map(|(_, c)| c);
         let ranged_lines = self.ranged.iter().filter(|_| ranged);
-        let of: Vec<&FeatSkillContribution> = ranged_lines.chain(named).collect();
+        let of: Vec<&FeatSkillContribution> = self.every.iter().chain(ranged_lines).chain(named).collect();
         let words: Vec<String> = of.iter().map(|c| format!("{} {:+}", c.label, c.value)).collect();
         (i16::try_from(fold(&of)).unwrap_or(0), words.join(", "))
+    }
+
+    /// What a ranged line takes beyond a melee line with no named weapon: see
+    /// [`worn_item_ranged_attack_term`].
+    pub fn ranged_over_every(&self) -> (i16, String) {
+        let words: Vec<String> = self.ranged.iter().map(|c| format!("{} {:+}", c.label, c.value)).collect();
+        (self.for_weapon(&[], true).0 - self.for_weapon(&[], false).0, words.join(", "))
     }
 }
 
@@ -224,7 +240,8 @@ pub fn worn_item_attack_terms(input: &crate::rules_core::character_input::Charac
         }
     }
     let lines = render_sheet(package, &HeldSeed::from_record(&worn), &facts);
-    let mut terms = WornAttackTerms { ranged: worn_item_ranged_attack_lines(package, &lines), named: Vec::new() };
+    let (every, ranged) = worn_item_attack_lines(package, &lines);
+    let mut terms = WornAttackTerms { every, ranged, named: Vec::new() };
     for line in lines.iter().filter(|line| line.condition.is_none()) {
         let Some(rule) = package.rule(&line.id) else { continue };
         let SheetLineValue::Resolved(value) = line.value else { continue };
@@ -238,9 +255,9 @@ pub fn worn_item_attack_terms(input: &crate::rules_core::character_input::Charac
 }
 
 /// The skill-bonus fold over the `lines` the filter keeps.
-fn skill_bonuses_of(package: &SheetRulePackage, lines: &[SheetLine], keep: impl Fn(&SheetLine) -> bool) -> FeatSkillBonuses {
+fn skill_bonuses_of<'a>(package: &SheetRulePackage, lines: impl Iterator<Item = &'a SheetLine>, keep: impl Fn(&SheetLine) -> bool) -> FeatSkillBonuses {
     let mut out = FeatSkillBonuses::default();
-    for line in lines.iter().filter(|l| keep(l)) {
+    for line in lines.filter(|l| keep(l)) {
         let Some(rule) = package.rule(&line.id) else { continue };
         let Some((skill, group)) = skill_target(rule.target.as_ref()) else { continue };
         if let Some(condition) = &line.condition {
@@ -316,7 +333,7 @@ mod tests {
 
     fn fold_for(input: &CharacterInput) -> FeatSkillBonuses {
         let computed = crate::rules_core::pilot_compute::compute_pilot_base_chassis(input).with_sheet_rules(input, package(), &[]);
-        feat_skill_bonuses(package(), &computed.sheet_lines)
+        feat_skill_bonuses(package(), &computed.sheet_lines, &[])
     }
 
     /// CRB p.117, Alertness: "You get a +2 bonus on Perception and Sense Motive skill checks. If
@@ -457,7 +474,11 @@ mod tests {
         assert!(folds.iter().any(|f| f == "alertness"));
         assert_eq!(
             (feats.len(), folds.len(), situational.len(), unknown.len(), not_rendered.len()),
-            (43, 40, 2, 0, 1),
+            // 43 -> 52 slugs: the added books' feats and race-trait feats (`aquatic_elf_keen_senses`,
+            // `android_vision`, ...) and the product-identity renames (seven neutral `codex_named_unit_feat_*` slugs
+            // replace seven named ones). `android_vision` joins `sociable` with no line: its rule is a race
+            // default's (`print: false`), printed by the race, not by the feat alone on the fixture.
+            (52, 46, 4, 0, 2),
             "pin the measured counts (feat slugs; fold; situational only; Unknown; no line on the fixture)"
         );
     }

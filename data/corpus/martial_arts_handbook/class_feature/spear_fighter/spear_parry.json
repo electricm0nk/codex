@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Spear Fighter ~ Spear Parry",
+    "name": "Spear Parry",
+    "class": "Fighter",
+    "description": "A spear fighter learns to parry his opponents' attacks with his spear. This functions as a swashbuckler's Opportune Parry and Riposte deed except as noted below. The spear fighter must use a weapon from the spears weapon group to perform the parry. He doesn't need panache to parry an attack or to make an attack against a creature whose attack he has parried; instead, he takes a cumulative -%1 penalty on all attacks (including further parry attempts) until the end of his next turn.|SpearParryPenalty",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spear Fighter ~ Spear Parry"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Features.SpearFighterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpearParryPenalty|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A spear fighter learns to parry his opponents' attacks with his spear. This functions as a swashbuckler's Opportune Parry and Riposte deed except as noted below. The spear fighter must use a weapon from the spears weapon group to perform the parry. He doesn't need panache to parry an attack or to make an attack against a creature whose attack he has parried; instead, he takes a cumulative -%1 penalty on all attacks (including further parry attempts) until the end of his next turn.|SpearParryPenalty"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpearParryPenalty|max(4-(floor((FighterLVL-3)/4)),0)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 117,
+    "record_key": "Spear Fighter ~ Spear Parry"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

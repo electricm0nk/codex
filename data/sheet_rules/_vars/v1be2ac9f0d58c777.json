@@ -1,0 +1,1 @@
+{"var":"v1be2ac9f0d58c777","label":"Sorcerer Bloodline Feat Fearsome Spell","declared_by":["haunted_heroes_handbook:class_feature:bloodline_tracker"],"contributions":[{"rule_id":"haunted_heroes_handbook:class_feature:possessed_bloodline_feat_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

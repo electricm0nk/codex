@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Ancestor Mystery ~ Spirit Walk",
+    "name": "Spirit Walk",
+    "class": "Inquisitor",
+    "description": "You can become incorporeal and invisible. While in this form, you can move in any direction and pass through solid objects (see page 301 of the Pathfinder RPG Bestiary). You can take no action other than to move while in this form. You remain in this form for %1 rounds, but you can end this effect prematurely as a standard action. You can use this ability %2/day.|RavenerHunterSpiritWalkDuration|RavenerHunterSpiritWalkTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Ancestor Mystery ~ Spirit Walk"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterAncestorRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=11"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterSpiritWalkDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterSpiritWalkTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can become incorporeal and invisible. While in this form, you can move in any direction and pass through solid objects (see page 301 of the Pathfinder RPG Bestiary). You can take no action other than to move while in this form. You remain in this form for %1 rounds, but you can end this effect prematurely as a standard action. You can use this ability %2/day.|RavenerHunterSpiritWalkDuration|RavenerHunterSpiritWalkTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterSpiritWalkTimes|1|PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 398,
+    "record_key": "Ravener Hunter ~ Ancestor Mystery ~ Spirit Walk"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

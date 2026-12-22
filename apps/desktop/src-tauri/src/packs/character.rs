@@ -18,7 +18,7 @@ use tauri::Manager;
 use codex::campaign::folder;
 use formula_sheet::{Character, Row};
 
-use super::store;
+use super::{form, store};
 use crate::print::layout::pack as pack_layout;
 use crate::print::model::SheetDocument;
 use crate::print::{render_document_pdf, write_rendered_pdf, PrintRequest, RenderedSheet, SavedSheetPdf};
@@ -480,16 +480,19 @@ pub fn list_characters(app_data_dir: &Path, pack_id: &str) -> Result<Vec<SavedPa
 pub fn print_document(app_data_dir: &Path, character_id: &str, request: &PrintRequest) -> Result<(SheetDocument, String), Vec<String>> {
     let PackView { character, rows, .. } = load_character(app_data_dir, character_id)?;
     let loaded = load_pack(app_data_dir, &character.game_system)?;
+    Ok((sheet_document(&character, &rows, &loaded, request)?, loaded.foot))
+}
+
+fn sheet_document(character: &PackCharacter, rows: &[Row], loaded: &LoadedPack, request: &PrintRequest) -> Result<SheetDocument, Vec<String>> {
     let sheet = pack_layout::PackSheet {
-        title: print_label(&character, &loaded.name),
+        title: print_label(character, &loaded.name),
         paper: request.paper.typst_name(),
-        rows: &rows,
+        rows,
         picks: &character.choices.picks,
         records: &loaded.records,
         members: &loaded.members,
     };
-    let document = pack_layout::layout(&sheet).map_err(|err| vec![err])?;
-    Ok((document, loaded.foot))
+    pack_layout::layout(&sheet).map_err(|err| vec![err])
 }
 
 /// What the sheet tab reads beside a character's rows (technical-design §7.9): the pack's layout,
@@ -522,10 +525,20 @@ pub fn sheet_inputs(app_data_dir: &Path, pack_id: &str) -> Result<SheetInputs, V
     Ok(SheetInputs { layout: Some(layout), records })
 }
 
-/// A saved character's sheet as a PDF, through the shared Typst frame.
+/// A saved character's sheet as a PDF: the pack's sheet form filled from the engine rows when the
+/// pack has one (docs/packs/sheet-layout.md, "The sheet form"), else its layout through the shared
+/// Typst frame.
 pub fn render_pdf(app_data_dir: &Path, character_id: &str, request: &PrintRequest) -> Result<RenderedSheet, Vec<String>> {
-    let (document, foot) = print_document(app_data_dir, character_id, request)?;
-    render_document_pdf(&document, Some(&foot)).map_err(|err| vec![err])
+    let PackView { character, rows, .. } = load_character(app_data_dir, character_id)?;
+    let loaded = load_pack(app_data_dir, &character.game_system)?;
+    if let Some(sheet_form) = loaded.members.get(codex_pack::FORM) {
+        let map = loaded.members.get(codex_pack::FORM_MAP).map(|b| serde_json::from_slice::<Value>(b)).transpose().map_err(|err| vec![format!("{}: {err}", codex_pack::FORM_MAP)])?;
+        let values = |target: &Value| form::field_text(target, &rows, &loaded.records, &character.choices.picks);
+        let filled = form::fill(sheet_form, map.as_ref(), values, &loaded.foot).map_err(|err| vec![err])?;
+        return Ok(RenderedSheet { pdf: filled.pdf, warnings: filled.warnings });
+    }
+    let document = sheet_document(&character, &rows, &loaded, request)?;
+    render_document_pdf(&document, Some(&loaded.foot)).map_err(|err| vec![err])
 }
 
 fn app_data(app: &tauri::AppHandle) -> Result<PathBuf, Vec<String>> {
@@ -653,7 +666,7 @@ mod tests {
         let id = saved.character.character_id.clone();
         let file: Value = serde_json::from_slice(&fs::read(app.join(CHARACTERS_DIR).join(format!("{id}.json"))).unwrap()).unwrap();
         assert_eq!(file["game_system"], "lantern-road");
-        assert_eq!(file["pack"], serde_json::json!({"id": "lantern-road", "version": "0.1.0", "rules_version": "1.0"}));
+        assert_eq!(file["pack"], serde_json::json!({"id": "lantern-road", "version": "0.1.0", "rules_version": "1.1"}));
         assert_eq!(file["choices"]["texts"]["Name"], "Wren");
         assert!(!crate::character_hub::characters_root_from_app_data_dir(&app).exists(), "a pack character writes nothing in the characters root");
 
@@ -841,8 +854,12 @@ mod tests {
     /// records only, and the foot of every page holds the pack's name, version, maker and licence.
     #[test]
     fn pack_print_example_character_prints_every_row_by_the_layout_and_the_foot_line() {
+        // The layout path: the example without its sheet form (a pack with a form prints the form).
         let app = scratch("character-print");
-        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).unwrap();
+        let src = app.join("no-form");
+        copy_tree(&example_dir(), &src);
+        fs::remove_dir_all(src.join("form")).unwrap();
+        store_pack(&app, &codex_pack::build(&src).unwrap(), SourceKind::File, None).unwrap();
         let id = save_character(&app, sample(&app).character).unwrap().character.character_id;
         let request = PrintRequest::default();
 
@@ -890,6 +907,141 @@ mod tests {
         let missing = pack_layout::layout(&pack_layout::PackSheet { rows: &fewer, members: &loaded.members, ..sheet }).unwrap();
         let grit = missing.blocks.iter().flat_map(|b| &b.rows).find(|r| r.label == "Grit").unwrap();
         assert_eq!(grit.values, ["not computed"]);
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    /// The example pack's own form (docs/packs/example/form): the example character prints through
+    /// it, and each field reads back as docs/packs/example_expected_rows.json says (`form_fields`),
+    /// which is also the engine row the screen shows; the fields the map leaves out stay empty.
+    #[test]
+    fn pack_print_example_character_fills_the_example_form() {
+        use crate::packs::form::tests::{foot_lines, read_back};
+        let app = scratch("character-example-form");
+        store_pack(&app, &codex_pack::build(&example_dir()).unwrap(), SourceKind::File, None).expect("the example, form included, passes the checker");
+        let id = save_character(&app, sample(&app).character).unwrap().character.character_id;
+        let rendered = render_pdf(&app, &id, &PrintRequest::default()).expect("the example form fills");
+        assert!(rendered.warnings.is_empty(), "every value fits its field: {:?}", rendered.warnings);
+        let fields = read_back(&rendered.pdf);
+        let want: BTreeMap<String, String> = serde_json::from_value(expected()["form_fields"].clone()).unwrap();
+        // A check box reads back as the state of its widgets (`Yes` or `Off`), a text field as its value.
+        let boxes: BTreeSet<String> = codex_pack::form_fields(&rendered.pdf).into_iter().filter(|(_, f)| f.kind == codex_pack::FieldKind::CheckBox).map(|(n, _)| n).collect();
+        let got: BTreeMap<String, String> = fields
+            .iter()
+            .map(|(k, (v, _))| {
+                let read = if boxes.contains(k) { crate::packs::form::tests::widgets_of(&rendered.pdf, k).1.iter().map(|(s, _)| s.as_str()).collect::<Vec<_>>().join(",") } else { v.clone() };
+                (k.clone(), read)
+            })
+            .collect();
+        assert_eq!(got, want, "each field of the form reads back as the example's expected values");
+        for (name, (value, appearance)) in fields.iter().filter(|(n, _)| !boxes.contains(*n)) {
+            assert_eq!(value, appearance, "field {name}: the appearance draws its value");
+        }
+        let on = |names: Vec<String>| crate::packs::form::tests::marks(&rendered.pdf, &names.iter().map(String::as_str).collect::<Vec<_>>());
+        assert_eq!(on(vec!["Grit Mark".into()]), [true], "a single box is on for Ready 1");
+        assert_eq!(on((1..=9).map(|i| format!("Oil {i}")).collect()), [true, true, true, true, true, true, true, false, false], "the Oil boxes fill to the track's current, 7");
+        assert_eq!(on(vec!["Oil 5 under".into()]), [false], "the second field of the printed box stays off");
+        let rows = load_character(&app, &id).unwrap().rows;
+        for name in ["Grit", "Wits", "Nerve", "Stamina", "Guard"] {
+            assert_eq!(fields[name].0, rows.iter().find(|r| r.id == name).unwrap().value, "field {name} is the engine row");
+        }
+        let pages = lopdf::Document::load_mem(&rendered.pdf).unwrap().get_pages().len();
+        assert_eq!(pages, 1, "the example form's one page, none added");
+        assert_eq!(foot_lines(&rendered.pdf).len(), pages, "the foot line prints on the page");
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    /// A pack with a sheet form prints by filling it: each mapped field reads back as the engine
+    /// row the screen shows, and moves when the character changes; every page carries the foot line.
+    #[test]
+    fn pack_print_with_a_sheet_form_fills_each_mapped_field_with_its_engine_row() {
+        use crate::packs::form::tests::{foot_lines, read_back, test_form};
+        let app = scratch("character-form");
+        let dir = app.join("pack-source");
+        copy_tree(&example_dir(), &dir);
+        let mut manifest: Value = serde_json::from_slice(&fs::read(dir.join(codex_pack::MANIFEST)).unwrap()).unwrap();
+        manifest["rules_version"] = "1.1".into();
+        fs::write(dir.join(codex_pack::MANIFEST), serde_json::to_vec_pretty(&manifest).unwrap()).unwrap();
+        fs::create_dir_all(dir.join("form")).unwrap();
+        let multiline = 1 << 12;
+        fs::write(dir.join(codex_pack::FORM), test_form(&[("Grit", [40, 760, 120, 780], 0), ("Stamina", [40, 730, 120, 750], 0), ("Oil", [40, 700, 160, 720], 0), ("Kit.Gear", [40, 600, 300, 690], multiline), ("Notes", [40, 500, 300, 590], multiline)])).unwrap();
+        let map = serde_json::json!({"fields": {"Grit": {"row": "Grit"}, "Stamina": {"row": "Stamina"}, "Oil": {"track": {"kind": "track", "name": "Oil"}}, "Kit.Gear": {"kinds": ["item"]}}});
+        fs::write(dir.join(codex_pack::FORM_MAP), serde_json::to_vec_pretty(&map).unwrap()).unwrap();
+        store_pack(&app, &codex_pack::build(&dir).unwrap(), SourceKind::File, None).expect("a pack with a form and a map passes the checker");
+        let id = save_character(&app, sample(&app).character).unwrap().character.character_id;
+
+        let printed = |app: &Path| {
+            let rendered = render_pdf(app, &id, &PrintRequest::default()).expect("the form fills");
+            assert!(rendered.warnings.is_empty(), "every value fits: {:?}", rendered.warnings);
+            let rows = load_character(app, &id).unwrap().rows;
+            (read_back(&rendered.pdf), rows, rendered.pdf)
+        };
+        let value = |rows: &[Row], id: &str| rows.iter().find(|r| r.id == id).unwrap_or_else(|| panic!("engine row {id}")).value.clone();
+        let (fields, rows, pdf) = printed(&app);
+        for (field, want) in [("Grit", value(&rows, "Grit")), ("Stamina", value(&rows, "Stamina")), ("Oil", format!("{} / {}", value(&rows, "Oil.current"), value(&rows, "Oil.max")))] {
+            assert_eq!(fields[field], (want.clone(), want), "field {field}: its value and its appearance are the engine row");
+        }
+        assert_eq!((value(&rows, "Grit"), value(&rows, "Stamina")), ("4".into(), "4".into()), "the sample character's rows (example_expected_rows.json)");
+        let gear: BTreeSet<&str> = fields["Kit.Gear"].0.lines().collect();
+        assert_eq!(gear, BTreeSet::from(["Tin Lantern", "Coil of Rope"]), "the Gear field names the picked items only");
+        assert_eq!(fields["Notes"], (String::new(), String::new()), "a field the map does not name stays empty for the player");
+        let pages = lopdf::Document::load_mem(&pdf).unwrap().get_pages().len();
+        assert_eq!(pages, 2, "the form's own pages, none added");
+        assert_eq!(foot_lines(&pdf), vec!["Lantern Road 0.1.0 · Example Maker · CC0-1.0: No rights reserved: copy, change and share this pack freely."; pages], "the foot line prints on every page");
+
+        // One input changes: the fields that read it move with the engine rows.
+        let mut character = load_character(&app, &id).unwrap().character;
+        character.choices.abilities.insert("Grit".into(), 6);
+        save_character(&app, character).unwrap();
+        let (moved, rows, _) = printed(&app);
+        assert_eq!((value(&rows, "Grit"), value(&rows, "Stamina")), ("6".into(), "5".into()), "the engine moved: Stamina is (Grit + Wits) / 2, round up");
+        assert_eq!(moved["Grit"].0, "6");
+        assert_eq!(moved["Stamina"], ("5".into(), "5".into()), "the printed field moved with the engine row");
+        assert_eq!(moved["Oil"].0, format!("{} / {}", value(&rows, "Oil.current"), value(&rows, "Oil.max")));
+        fs::remove_dir_all(&app).unwrap();
+    }
+
+    /// A pack whose map fills a group of check boxes from a track and one widget of a text field:
+    /// the marked boxes are the track's current, and move when the character's current moves.
+    #[test]
+    fn pack_print_marks_a_check_box_group_to_the_track_current_and_the_marks_move_with_it() {
+        use crate::packs::form::tests::{marks, test_form, widgets_of, with_fields};
+        let app = scratch("character-form-group");
+        let dir = app.join("pack-source");
+        copy_tree(&example_dir(), &dir);
+        fs::create_dir_all(dir.join("form")).unwrap();
+        let ticks = ["Tick 1", "Tick 2", "Tick 3", "Tick 4", "Tick 5", "Tick 6", "Tick 7"];
+        let boxes: Vec<(&str, bool, usize)> = ticks.iter().map(|t| (*t, true, 1)).chain([("Wits", false, 3)]).collect();
+        fs::write(dir.join(codex_pack::FORM), with_fields(&test_form(&[("Grit", [40, 760, 120, 780], 0)]), &boxes)).unwrap();
+        let map = serde_json::json!({
+            "fields": {"Grit": {"row": "Grit"}},
+            "widgets": [{"field": "Wits", "widget": 1, "fill": {"row": "Wits"}}],
+            "groups": [{"boxes": ticks.iter().map(|t| serde_json::json!({"field": t})).collect::<Vec<_>>(), "fill": {"track": {"kind": "track", "name": "Oil"}}}]
+        });
+        fs::write(dir.join(codex_pack::FORM_MAP), serde_json::to_vec_pretty(&map).unwrap()).unwrap();
+        store_pack(&app, &codex_pack::build(&dir).unwrap(), SourceKind::File, None).expect("a pack with widgets and groups passes the checker");
+        let id = save_character(&app, sample(&app).character).unwrap().character.character_id;
+
+        let printed = |app: &Path| {
+            let rendered = render_pdf(app, &id, &PrintRequest::default()).expect("the form fills");
+            assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+            let rows = load_character(app, &id).unwrap().rows;
+            let current: usize = rows.iter().find(|r| r.id == "Oil.current").unwrap().value.parse().unwrap();
+            (rendered.pdf, current, rows)
+        };
+        let (pdf, current, rows) = printed(&app);
+        assert_eq!(current, 7, "the sample character's Oil (example_expected_rows.json)");
+        assert_eq!(marks(&pdf, &ticks).iter().filter(|m| **m).count(), current, "every box up to the track's current is marked");
+        let wits = rows.iter().find(|r| r.id == "Wits").unwrap().value.clone();
+        let drawn: Vec<String> = widgets_of(&pdf, "Wits").1.into_iter().map(|(_, d)| d).collect();
+        assert_eq!(drawn, ["", wits.as_str(), ""], "the widget entry fills widget 1 only, with the engine row");
+
+        // The character's track moves: the marks follow it.
+        let mut character = load_character(&app, &id).unwrap().character;
+        character.choices.track_current.insert("Oil".into(), 3);
+        save_character(&app, character).unwrap();
+        let (pdf, current, _) = printed(&app);
+        assert_eq!(current, 3, "the engine row moved");
+        assert_eq!(marks(&pdf, &ticks), [true, true, true, false, false, false, false], "the marked boxes moved with the track");
         fs::remove_dir_all(&app).unwrap();
     }
 

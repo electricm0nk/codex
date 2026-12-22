@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Aspect ~ Elephant ~ Major",
+    "name": "Major Aspect of the Elephant",
+    "class": "Shifter Aspect",
+    "description": "Your shape changes to that of a Large adolescent elephant (as an elephant, but with a space of 10 feet). While in this form, you gain low-light vision, scent, a gore attack (1d6 damage), and a slam attack (1d8 damage) with a 5-foot reach. You also gain a +2 racial bonus to Strength and to natural armor. While in this form, you can carry a Medium bipedal creature on your back, allowing you to act as the creatureâ€™s mount.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Aspect_of_the_Elephant_3"
+      },
+      {
+        "key": "KEY",
+        "value": "Shifter Aspect ~ Elephant ~ Major"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShifterElephantMajor|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your shape changes to that of a Large adolescent elephant (as an elephant, but with a space of 10 feet). While in this form, you gain low-light vision, scent, a gore attack (1d6 damage), and a slam attack (1d8 damage) with a 5-foot reach. You also gain a +2 racial bonus to Strength and to natural armor. While in this form, you can carry a Medium bipedal creature on your back, allowing you to act as the creatureâ€™s mount."
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, you gain trample, as the universal monster rule, dealing your shifter claw damage.|PREVARGTEQ:ShifterElephantAspectLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "At 15th level, you gain Improved Bull Rush as a bonus feat, and your racial bonus to Strength and natural armor increases to +4.|PREVARGTEQ:ShifterElephantAspectLVL,15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Low-Light Vision|Scent|PREVAREQ:ShifterElephantMajor,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Elephant Shifter Aspect ~ Natural Attack|PREVAREQ:ShifterElephantMajor,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Trample|PREMULT:2,[PREVAREQ:ShifterElephantMajor,1],[PREVARGTEQ:ShifterElephantAspectLVL,8]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Bull Rush|PREMULT:2,[PREVAREQ:ShifterElephantMajor,1],[PREVARGTEQ:ShifterElephantAspectLVL,15]"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|ShifterElephantMajor|1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|if(ShifterElephantAspectLVL<15,2,4)|TYPE=Racial"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|AC_Natural_Armor|if(ShifterElephantAspectLVL<15,2,4)|TYPE=Racial"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|TrampleDamageDieSize|ShifterClawDamage|PREVARGTEQ:ShifterElephantAspectLVL,8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 309,
+    "record_key": "Shifter Aspect ~ Elephant ~ Major"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

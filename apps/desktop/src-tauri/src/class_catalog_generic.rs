@@ -91,7 +91,7 @@ use crate::class_catalog::ClassCatalogEntryDto;
 /// CRB's NPC and `Ex-*` classes and APG's base and `Ex-*` classes join the
 /// browser; the ten CRB base classes the tabled catalog already prints are not
 /// re-listed (see [`generic_class_catalog_entries`]).
-const CLASS_FAMILY_BOOKS: [&str; 17] = [
+const CLASS_FAMILY_BOOKS: [&str; 18] = [
     "adventurers_guide",
     "book_of_the_damned_volume_1",
     "book_of_the_damned_volume_2",
@@ -106,6 +106,8 @@ const CLASS_FAMILY_BOOKS: [&str; 17] = [
     "ultimate_magic",
     "ultimate_wilderness",
     "ultimate_psionics",
+    // A Campaign Setting book added through the one book table: one prestige class (Technomancer).
+    "technology_guide",
     // Its class lines only modify other books' classes (no class record of its own today).
     "melee_tactics_toolbox",
     "core_rulebook",
@@ -245,8 +247,8 @@ mod tests {
     #[test]
     fn class_family_books_end_with_crb_then_apg_and_every_shadowed_slug_is_named() {
         let n = CLASS_FAMILY_BOOKS.len();
-        // 16 + melee_tactics_toolbox (no class record of its own today).
-        assert_eq!(n, 17);
+        // 16 + melee_tactics_toolbox (no class record of its own today) + technology_guide.
+        assert_eq!(n, 18);
         assert_eq!(&CLASS_FAMILY_BOOKS[n - 2..], &["core_rulebook", "advanced_players_guide"]);
         let (records, _) = load_generic_class_progressions(&repo());
         let mut first: std::collections::BTreeMap<String, String> = Default::default();
@@ -261,16 +263,16 @@ mod tests {
         }
         shadowed.sort();
         let expected: Vec<(String, String, String)> = [
-            ("cyphermage", "adventurers_guide", "inner_sea_magic"),
-            ("hellknight", "adventurers_guide", "inner_sea_world_guide"),
-            ("red_mantis_assassin", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", "adventurers_guide", "inner_sea_world_guide"),
+            ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", "adventurers_guide", "inner_sea_magic"),
         ]
         .iter()
         .map(|(s, a, b)| (s.to_string(), a.to_string(), b.to_string()))
         .collect();
         assert_eq!(shadowed, expected, "(slug, first book, shadowed book)");
-        // Distinct slugs: the same 122 `generic_class_chassis` resolves.
-        assert_eq!(first.len(), 122);
+        // Distinct slugs: the same 123 `generic_class_chassis` resolves (122 + the Technomancer).
+        assert_eq!(first.len(), 123);
     }
 
     #[test]
@@ -318,7 +320,8 @@ mod tests {
         // `advanced_players_guide` (+17: 6 base, Antipaladin, 2 `Ex-*`, 8
         // prestige; Eidolon is `Monster`) appended -- the same +44 as
         // `generic_class_chassis`'s 78 -> 122, since neither book repeats a slug.
-        assert_eq!(records.len(), 125);
+        // + technology_guide's Technomancer: 126.
+        assert_eq!(records.len(), 126);
     }
 
     #[test]
@@ -402,7 +405,10 @@ mod tests {
         // SD-36 Epic F2a: 78 -> 112 = 122 distinct slugs (`generic_class_chassis`)
         // less the 10 CRB base classes `generic_class_catalog_entries` does not
         // re-list because `class_tables()` already prints them.
-        assert_eq!(distinct.len(), 112);
+        // + technology_guide's Technomancer: 113.
+        // + 1: the two Cyphermage printings now share a neutral slug, and only one book declares
+        // the name product identity, so one prints the name and the other the neutral name: 114.
+        assert_eq!(distinct.len(), 114);
         // None shares a display name with an existing CRB/PU row (would
         // silently merge into an unrelated progression otherwise).
         let crb_pu_names = [

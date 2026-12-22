@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Psychic Discipline Warp ~ Bonus Spells",
+    "name": "Bonus Spells",
+    "class": "Psychic Discipline Warp",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Warp ~ Bonus Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=1|Entropic Shield|PRECLASS:1,Psychic=1"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=2|Apport Object|PRECLASS:1,Psychic=4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=3|Displacement|PRECLASS:1,Psychic=6"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=4|Dimension Door|PRECLASS:1,Psychic=8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=5|Dismissal|PRECLASS:1,Psychic=10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=6|Ethereal Jaunt|PRECLASS:1,Psychic=12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=7|Teleport (Greater)|PRECLASS:1,Psychic=14"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=8|Dimensional Lock|PRECLASS:1,Psychic=16"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=9|Interplanetary Teleport|PRECLASS:1,Psychic=18"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 666,
+    "record_key": "Psychic Discipline Warp ~ Bonus Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

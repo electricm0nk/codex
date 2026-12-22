@@ -1,0 +1,1 @@
+{"var":"v324823e85dae2ed9","label":"Has Wings","declared_by":["bestiary_3:internal_flag:imperial_dragon_defaults","core_essentials:internal_flag:true_dragon_defaults"],"contributions":[{"rule_id":"bestiary_3:internal_flag:imperial_dragon_defaults","expr":{"Const":1},"when":"Always"}],"provenance":{}}

@@ -164,6 +164,25 @@ fn report_a_read_refusal_names_its_member_and_a_fix() {
         ReadError::ShaMismatch {
             member: "a.json".into(),
         },
+        ReadError::FormScript {
+            found: "/JS in object 4 0".into(),
+        },
+        ReadError::FormLink {
+            found: "/S /URI in object 4 0".into(),
+        },
+        ReadError::FormEmbeddedFile {
+            found: "/EF in object 4 0".into(),
+        },
+        ReadError::FormLaunch {
+            found: "/OpenAction in object 4 0".into(),
+        },
+        ReadError::FormNotPdf {
+            reason: "its bytes do not start with %PDF-".into(),
+        },
+        ReadError::FormTooLarge { bytes: 1 },
+        ReadError::ExtraForm {
+            member: "sheet.pdf".into(),
+        },
     ];
     for e in &errors {
         let line = e.to_string();

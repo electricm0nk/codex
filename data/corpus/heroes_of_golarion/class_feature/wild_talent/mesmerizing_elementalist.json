@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Wild Talent ~ Mesmerizing Elementalist",
+    "name": "Mesmerizing Elementalist",
+    "class": "Wild Talent",
+    "description": "Element universal; Type utility (Su); Level 1; Burn 0; &nl; You gain the hypnotic gaze nagaji alternate racial trait. If you already have this trait, add +1 to the traitâ€™s save DC instead. You can use the hypnotic gaze racial trait by accepting 1 point of burn, even if you have no daily uses of that racial trait remaining.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Mesmerizing Elementalist"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent.Utility Wild Talent Universal.Supernatural"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsNagaji=true"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Base,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Element universal; Type utility (Su); Level 1; Burn 0;"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; You gain the hypnotic gaze nagaji alternate racial trait. If you already have this trait, add +1 to the traitâ€™s save DC instead. You can use the hypnotic gaze racial trait by accepting 1 point of burn, even if you have no daily uses of that racial trait remaining."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Nagaji ~ Hypnotic Gaze"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 164,
+    "record_key": "Wild Talent ~ Mesmerizing Elementalist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

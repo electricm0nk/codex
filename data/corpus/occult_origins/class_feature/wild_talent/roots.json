@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Wild Talent ~ Roots",
+    "name": "Roots",
+    "class": "Wild Talent",
+    "description": "Element wood; Type utility (Su); Level 1; Burn 0 &nl; You sink roots into soft surfaces, making it hard to move you. This functions as the earth walk wild talent (Occult Adventures 24), except it works only on soft surfaces (like soil or snow) and not on stone. If you have both roots and earth walk, the bonuses stack while you're on soft earth surfaces.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Roots"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent.Utility Wild Talent Wood"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Wood,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "Element wood; Type utility (Su); Level 1; Burn 0"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; You sink roots into soft surfaces, making it hard to move you. This functions as the earth walk wild talent (Occult Adventures 24), except it works only on soft surfaces (like soil or snow) and not on stone. If you have both roots and earth walk, the bonuses stack while you're on soft earth surfaces."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 64,
+    "record_key": "Wild Talent ~ Roots"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

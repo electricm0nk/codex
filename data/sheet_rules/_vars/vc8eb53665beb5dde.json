@@ -1,0 +1,1 @@
+{"var":"vc8eb53665beb5dde","label":"Half Elf Ranger FCBCount HA","declared_by":[],"contributions":[{"rule_id":"horror_adventures:race_trait:fcb_half_elf_ranger_ha","expr":{"Const":1},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst:113"]}}

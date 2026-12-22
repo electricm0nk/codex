@@ -127,13 +127,36 @@ fn choice_trait_converts_to_text_with_the_choice_bound() {
 /// feature `adventurers_guide:class_feature:golden_legionnaire_legion_feats`.
 #[test]
 fn a_feature_reads_the_level_counter_its_renamed_class_declares_under_the_neutral_name() {
-    let class = convert_unit("adventurers_guide:class:golden_legionnaire");
+    let class = convert_unit("adventurers_guide:class:codex_named_unit_class_adventurers_guide_ag_classes_lst_136");
     let declared: BTreeSet<&String> = class.var_declares.iter().map(|(id, _)| id).collect();
     let feature = convert_unit("adventurers_guide:class_feature:golden_legionnaire_legion_feats");
     let read: BTreeSet<VarId> = feature.rules.iter().flat_map(|rule| rule.var_ids()).collect();
     assert!(!read.is_empty(), "the feature's pool lines read the class's level counter");
     let undeclared: Vec<(&VarId, Option<&String>)> = read.iter().filter(|id| !declared.contains(id)).map(|id| (id, feature.var_labels.get(id))).collect();
     assert!(undeclared.is_empty(), "variables the feature reads that its class does not declare: {undeclared:?}");
+}
+
+/// A record with no corpus record (a race trait, not a census kind) still reads the `.MOD` rows
+/// keyed on its own row's `CATEGORY:` (`CATEGORY=Special Ability|Wyrwood ~ Experimental Body.MOD`,
+/// `heog_abilities_race_isr.lst` 13, 15, 17, 19, 20, the sub-choices' words and innate spells).
+#[test]
+fn a_record_without_a_corpus_record_reads_the_mod_rows_keyed_on_its_rows_category() {
+    let c = convert_unit("heroes_of_golarion:race_trait:wyrwood_experimental_body");
+    let cited: BTreeSet<&String> = c.rules.iter().flat_map(|r| r.provenance.closure_rows.iter()).collect();
+    for line in [13, 15, 17, 19, 20] {
+        let row = format!("support/heog_abilities_race_isr.lst:{line}");
+        assert!(cited.iter().any(|c| c.ends_with(&row)), "{row} is read: {cited:?}");
+    }
+}
+
+/// Pathfinder `PREATT:n` is a base-attack floor (PCGen `PreAttackTester`), as in Starfinder:
+/// Recall Ammunition's `PREMULT:3,[...],[PREATT:9],[PRESKILL:1,Spellcraft=5]` keeps its gate.
+#[test]
+fn a_pathfinder_preatt_gate_converts_to_a_base_attack_floor() {
+    let c = convert_unit("heroes_of_golarion:feat:recall_ammunition");
+    assert!(c.degradations.is_empty(), "degradations: {:?}", c.degradations);
+    let text = serde_json::to_string(&c.rules).unwrap();
+    assert!(text.contains(r#"{"Compare":{"lhs":"BaseAttack","op":"Gte","rhs":{"Const":9}}}"#), "PREATT:9 -> BAB >= 9: {text}");
 }
 
 /// A record whose name is product identity is named, inside another record's shipped reference,
@@ -143,10 +166,10 @@ fn a_feature_reads_the_level_counter_its_renamed_class_declares_under_the_neutra
 /// `:600`.
 #[test]
 fn a_reference_spelled_with_a_renamed_records_neutral_key_reaches_the_record_its_source_names() {
-    let archetype = convert_unit("adventurers_guide:class_feature:arcanist_archetype_magaambyan_initiate");
+    let archetype = convert_unit("adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_597");
     let targets: BTreeSet<&str> = archetype.grants_out.iter().map(|(target, _)| target.as_str()).collect();
     assert!(
-        targets.contains("adventurers_guide:class_feature:magaambyan_initiate_halcyon_spell_lore"),
+        targets.contains("adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_600"),
         "the archetype's grant of its feature resolves; it grants {targets:?}, unresolved {:?}",
         archetype.defects.get("unresolved-references")
     );
@@ -161,7 +184,7 @@ fn a_reference_spelled_with_a_terms_neutral_key_reaches_the_record_its_source_na
     let archetype = convert_unit("adventurers_guide:class_feature:magus_archetype_magic_warrior");
     let targets: BTreeSet<&str> = archetype.grants_out.iter().map(|(target, _)| target.as_str()).collect();
     assert!(
-        targets.contains("adventurers_guide:class_feature:magic_warrior_magaambya_spell_access"),
+        targets.contains("adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_889"),
         "the archetype's grant of its feature resolves; it grants {targets:?}, unresolved {:?}",
         archetype.defects.get("unresolved-references")
     );
@@ -185,8 +208,22 @@ fn package_files() -> BTreeMap<String, Vec<u8>> {
     out
 }
 
-/// The frozen inventory's units and the added books' (the converter reads both).
+/// The frozen inventory's units and the added books' (the converter reads both), each under the
+/// id its rule carries: a unit whose name is product identity is renamed through the package's
+/// `_id_aliases.json` (the inventory keeps the old id).
 fn inventory_ids_by_kind() -> BTreeMap<String, BTreeSet<String>> {
+    let aliases: BTreeMap<String, String> = std::fs::read_to_string(repo().join("data/sheet_rules").join(codex::rules_core::sheet_rule::RENAMED_IDS_FILE))
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default();
+    let renamed = |id: &str| -> String {
+        let mut parts = id.splitn(3, ':');
+        let (Some(book), Some(kind), Some(slug)) = (parts.next(), parts.next(), parts.next()) else { return id.to_string() };
+        match aliases.get(&codex::rules_core::sheet_rule::renamed_id_key(kind, slug)) {
+            Some(new) => format!("{book}:{kind}:{new}"),
+            None => id.to_string(),
+        }
+    };
     let added = codex_ingest::pcgen_import::sheet_rule::ADDED_WORK_INVENTORY
         .books(codex::rules_core::game_system::GameSystem::Pathfinder1e);
     let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
@@ -194,7 +231,7 @@ fn inventory_ids_by_kind() -> BTreeMap<String, BTreeSet<String>> {
         let text = std::fs::read_to_string(repo().join(rel)).unwrap();
         let json: serde_json::Value = serde_json::from_str(&text).unwrap();
         for u in json["units"].as_array().unwrap() {
-            out.entry(u["kind"].as_str().unwrap().to_string()).or_default().insert(u["id"].as_str().unwrap().to_string());
+            out.entry(u["kind"].as_str().unwrap().to_string()).or_default().insert(renamed(u["id"].as_str().unwrap()));
         }
     }
     out
@@ -242,6 +279,30 @@ fn kind_gate(kind: &str) {
         }
         assert_eq!(selection.len(), 4, "class-selection principals (Pathfinder Unchained's four): {selection:?}");
         converted.retain(|id| !selection.contains(id));
+    }
+    // A book's always-held global record (`always_held::convert_uncovered_global_rows`, e.g.
+    // `core_essentials:ability:default`) stands for PCGen's `Default` rows, no inventory unit.
+    let always_held: BTreeSet<String> = files
+        .iter()
+        .filter(|(rel, _)| rel.split('/').nth(1) == Some(kind))
+        .filter_map(|(_, bytes)| serde_json::from_slice::<Vec<SheetRule>>(bytes).ok()?.into_iter().next())
+        .filter(|r| r.always_held && !units.contains(&r.id))
+        .map(|r| r.id)
+        .collect();
+    converted.retain(|id| !always_held.contains(id));
+    // A race alternate favored class bonus (`TYPE:...FavoredClassBonus`) is a corpus record the work inventory
+    // leaves out by design (its producer drops favored class bonus rows); the converter adds each one
+    // (`favored_class_bonus_records`), 754 in all (`python3 scripts/ingest_race_trait_generic.py --favored-class-bonus`).
+    if kind == "race_trait" {
+        let favored: BTreeSet<String> = files
+            .iter()
+            .filter(|(rel, _)| rel.split('/').nth(1) == Some("race_trait"))
+            .filter_map(|(_, bytes)| serde_json::from_slice::<Vec<SheetRule>>(bytes).ok()?.into_iter().next())
+            .filter(|r| r.tags.iter().any(|t| t == "FavoredClassBonus") && !units.contains(&r.id))
+            .map(|r| r.id)
+            .collect();
+        assert_eq!(favored.len(), 754, "race alternate favored class bonus records outside the inventory");
+        converted.retain(|id| !favored.contains(id));
     }
     let refused: BTreeSet<String> = refused_ids().into_iter().filter(|id| id.split(':').nth(1) == Some(kind)).collect();
     let both: Vec<_> = converted.intersection(&refused).take(5).collect();
@@ -374,10 +435,15 @@ fn no_fifth_multi_label_weapon_set_family_appears_silently() {
     // 63 -> 64: the Pale Stranger racial-traits record (Bestiary 3) grants a Pistol-family set. The two
     // newest books add none: `git grep -l '"WeaponSet"' <rev> -- data/sheet_rules | awk 'END{print NR}'` is 56 at the
     // commit before them and at their head.
-    assert_eq!(total_ws_grants, 64, "WeaponSet grant count moved -- re-derive this test's denominator");
+    // 64 -> 68: martial_arts_handbook's Softstrike monk (Weapon Group Monk.Bludgeoning) and technology_guide's
+    // Exotic Weapon Proficiency (Firearms), (Heavy Weaponry) and Savage Technologist (Firearm) grant a set each.
+    assert_eq!(total_ws_grants, 68, "WeaponSet grant count moved -- re-derive this test's denominator");
     // 27 -> 28: the Pale Stranger grant names a member set no earlier record names (one label, so no new
     // multi-label family; the multi-label count below is unchanged).
-    assert_eq!(sets.len(), 28, "distinct WeaponSet member-set count moved -- re-derive this test's denominator");
+    // 28 -> 30: the four added-book grants above bring two member sets no earlier record names, each under one
+    // label, so the multi-label count below is unchanged (counted by walking every `WeaponSet` grant of
+    // data/sheet_rules and keying it by its sorted members).
+    assert_eq!(sets.len(), 30, "distinct WeaponSet member-set count moved -- re-derive this test's denominator");
     assert_eq!(
         multi.len(),
         3,
@@ -432,7 +498,14 @@ fn package_on_disk_is_fresh_and_clean() {
     // **49,450 -> 49,963**: + the 513 units of the two books in
     // `docs/work-inventory.pathfinder-1e-added.json`
     // (`python3 -c "import json;print(len(json.load(open('docs/work-inventory.pathfinder-1e-added.json'))['units']))"`).
-    assert_eq!(r.report.records, 49_963, "records = every docs/work-inventory.json unit + the added books' units");
+    // **49,963 -> 53,490**: the added-books inventory now holds 4,040 units (49,450 + 4,040), same command.
+    // **53,490 -> 54,241**: CODEX-174 left 4,037 added-books units (same command), and CODEX-170 adds the 754
+    // race-alternate favored class bonus records the inventory leaves out (`load_population`'s
+    // `favored_class_bonus_records`; count: every `data/corpus/*/race_trait_generic/*.json` whose `raw_tokens`
+    // TYPE holds `FavoredClassBonus`:
+    // `python3 -c "import json,glob;print(sum(any(t.get('key')=='TYPE' and 'FavoredClassBonus' in str(t.get('value','')).split('.') for t in json.load(open(p)).get('data',{}).get('raw_tokens',[])) for p in glob.glob('data/corpus/*/race_trait_generic/*.json')))"`).
+    // 49,450 + 4,037 + 754 = 54,241.
+    assert_eq!(r.report.records, 54_241, "records = every docs/work-inventory.json unit + the added books' units + the favored class bonus records");
     assert_eq!(r.report.converted + r.report.refused, r.report.records);
     if let Err(problems) = check(&repo().join("data/sheet_rules"), &r) {
         panic!("{} problem(s), e.g. {:?}", problems.len(), problems.iter().take(8).collect::<Vec<_>>());
@@ -601,6 +674,7 @@ fn a_converted_record_never_drops_the_description_its_corpus_row_states() {
     let mut examined = 0usize;
     let mut with_description = 0usize;
     let mut dropped: Vec<String> = Vec::new();
+    let mut name_withheld = 0usize;
     for (rel, bytes) in &pkg {
         let Some((book, rest)) = rel.split_once('/') else { continue };
         let Some((kind, file)) = rest.split_once('/') else { continue };
@@ -624,6 +698,12 @@ fn a_converted_record_never_drops_the_description_its_corpus_row_states() {
         }
         with_description += 1;
         let has_prose = rules.iter().any(|r| r["prose"].as_array().is_some_and(|p| !p.is_empty()));
+        // A record whose name is product identity prints no description: its words name what the
+        // sheet withholds (the record's file carries the neutral name, so its corpus row is found).
+        if !has_prose && json["license"].as_str() == Some("PI-REDACTED") && json["pi_field"].as_str().is_some_and(|fields| fields.split(',').any(|f| f == "name")) {
+            name_withheld += 1;
+            continue;
+        }
         if !has_prose {
             if rules.iter().any(|r| r["id"].as_str().is_some_and(|id| decided_never.contains(id))) {
                 withheld.push(format!("{book}:{kind}:{file}"));
@@ -636,10 +716,11 @@ fn a_converted_record_never_drops_the_description_its_corpus_row_states() {
     assert!(with_description > 100, "corpus walk collapsed: only {with_description} record(s) state a description");
     eprintln!(
         "converted rule files={examined} whose corpus record states a description={with_description} dropping it={} \
-         withheld because every stated prose line is decided never (F7b)={} {withheld:?}",
+         withheld because every stated prose line is decided never (F7b)={} {withheld:?} withheld because the name is product identity={name_withheld}",
         dropped.len(),
         withheld.len()
     );
+    assert_eq!(name_withheld, 86, "records whose name is product identity print no description");
     assert!(
         dropped.is_empty(),
         "{} converted record(s) of {with_description} drop the description their corpus row states, e.g. {:?}",
@@ -832,17 +913,48 @@ fn a_class_principal_states_its_skill_ranks_per_level() {
 #[ignore = "slow"]
 fn a_placeholder_keyed_record_is_found_by_the_key_its_row_declares() {
     let s = shared();
-    let r = s.index.records.iter().find(|r| r.id == "adventurers_guide:class_feature:aldori_swordlord_adaptive_tactics").expect("unit in inventory");
+    let r = s.index.records.iter().find(|r| r.id == "adventurers_guide:class_feature:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_9").expect("unit in inventory");
     assert!(r.key.starts_with("Codex-Named Unit ("), "the shipped corpus key is the placeholder: {}", r.key);
     assert_eq!(r.category, "Special Ability", "the oracle row's own CATEGORY");
     let pair = ("SPECIAL ABILITY".to_string(), "ALDORI SWORDLORD ~ ADAPTIVE TACTICS".to_string());
     assert_eq!(s.index.by_cat_key.get(&pair).map(String::as_str), Some(r.id.as_str()));
-    let c = convert_unit("adventurers_guide:class:aldori_swordlord");
+    let c = convert_unit("adventurers_guide:class:codex_named_unit_class_adventurers_guide_ag_classes_lst_3");
     assert!(c.defects.get("unresolved-references").is_none_or(|l| l.is_empty()), "{:?}", c.defects);
     // A reprint's real corpus key keeps its target: `Unblinking Flame Feint` resolves to the
     // record that ships that key, not to the adventurers_guide placeholder twin that declares it.
     let feint = ("FEAT".to_string(), "UNBLINKING FLAME FEINT".to_string());
-    assert_eq!(s.index.by_cat_key.get(&feint).map(String::as_str), Some("inner_sea_combat:feat:unblinking_flame_feint"));
+    assert_eq!(s.index.by_cat_key.get(&feint).map(String::as_str), Some("inner_sea_combat:feat:codex_named_unit_feat_adventurers_guide_ag_feats_lst_77"));
+}
+
+/// A key the book declares twice, under two ability categories, is held by one record. A witch
+/// hex (`heog_abilities_class.lst:449`, `CATEGORY:Special Ability`, `KEY:Witch Hex ~ Combat
+/// Hypnosis`) grants `Ability Focus|AUTOMATIC|<its own key>`, the same key declared again at
+/// `:463` under `CATEGORY:Ability Focus`, which the inventory leaves out as a duplicate identity:
+/// the reference is the record itself (an edge to itself, a shape shipped rules already carry). An object
+/// declared once (`botb_abilities_race_pu.lst:16`, `Ancestor ~ Unchained Eidolon LVL01`) and
+/// patched by a `.MOD` row (`_pfs/support/pfs_botb_abilities_race_pu.lst:17`) is one object: the
+/// eidolon subtype's grant (`:12`) lands on the declared row's record.
+#[test]
+#[ignore = "slow"]
+fn a_key_declared_twice_or_patched_by_a_mod_row_resolves_to_the_held_record() {
+    for hex in ["combat_hypnosis", "dark_apothecary", "minor_prophecy", "swine"] {
+        let id = format!("heroes_of_golarion:class_feature:witch_hex_{hex}");
+        let c = convert_unit(&id);
+        assert!(c.defects.get("unresolved-references").is_none_or(|l| l.is_empty()), "{id}: {:?}", c.defects);
+        let option = format!("heroes_of_golarion:pool_option:ability_focus_witch_hex_{hex}");
+        assert!(c.grants_out.iter().any(|(t, _)| *t == option), "{id}: the grant lands on the folded row's option {option}: {:?}", c.grants_out);
+        assert!(!c.grants_out.iter().any(|(t, _)| *t == id), "{id}: no edge to itself: {:?}", c.grants_out);
+    }
+    let c = convert_unit("blood_of_the_beast:race_trait:eidolon_subtype_ancestor");
+    assert!(c.defects.get("unresolved-references").is_none_or(|l| l.is_empty()), "{:?}", c.defects);
+    for level in ["01", "04", "08", "12", "16", "20"] {
+        let target = format!("blood_of_the_beast:monster_ability:ancestor_unchained_eidolon_lvl{level}");
+        assert!(c.grants_out.iter().any(|(t, _)| *t == target), "{target} not granted: {:?}", c.grants_out.iter().map(|(t, _)| t).collect::<Vec<_>>());
+    }
+    // A `.MOD` row's record naming its key under `Internal` (`uw_abilities_class.lst:1401`, `:1403`)
+    // names another object: it does not resolve to itself.
+    let c = convert_unit("ultimate_wilderness:class_feature:exotic_heritage");
+    assert!(!c.grants_out.iter().any(|(t, _)| t == "ultimate_wilderness:class_feature:exotic_heritage"), "{:?}", c.grants_out);
 }
 
 /// SD-36 Epic F3b2b (1), mechanism H. A variable no row of the pinned tree declares, and that is
@@ -886,7 +998,7 @@ fn a_same_object_reprint_resolves_to_the_newest_printing() {
     assert_eq!(s.tree.source_dates.get("inner_sea_magic").map(String::as_str), Some("2011-07"));
     assert_eq!(s.tree.source_dates.get("adventurers_guide").map(String::as_str), Some("2017-06"));
     assert_eq!(s.tree.ability_category_parent.get("CYPHERMAGE CLASS FEATURE").map(String::as_str), Some("SPECIAL ABILITY"));
-    let c = convert_unit("inner_sea_magic:class:cyphermage");
+    let c = convert_unit("inner_sea_magic:class:codex_named_unit_class_inner_sea_magic_ism_classes_lst_62");
     for kind in ["unresolved-references", "ambiguous-parent-category-target"] {
         assert!(c.defects.get(kind).is_none_or(|l| l.is_empty()), "{kind}: {:?}", c.defects);
     }
@@ -975,6 +1087,49 @@ fn a_wizard_school_subclass_converts_through_the_same_rule() {
     assert!(out.superseded.iter().any(|l| l.contains("inner_sea_magic:subclass:wizard_envy")), "{:?}", out.superseded);
 }
 
+/// A minor witch hex declares its key twice in one file: `CATEGORY:Special Ability` (the hex,
+/// `heog_abilities_class.lst:449`, `KEY:Witch Hex ~ Combat Hypnosis`) and `CATEGORY:Ability Focus`
+/// (`:463`, the object the Ability Focus feat chooses, `CHOOSE:ABILITY|Ability Focus|PC,TYPE=Ability
+/// Focus`, `ce_feats.lst:9`). The inventory folds the second row into the hex's record, so that row
+/// is written as an option rule of pool `ability_focus`, granted by the hex (its own
+/// `ABILITY:Ability Focus|AUTOMATIC|<key>`): the feat's choice offers it, as it offers a major
+/// hex's `Ability Focus` row (a record of its own, `apg_abilities_class.lst:931`).
+#[test]
+fn a_folded_ability_focus_row_of_a_minor_hex_is_offered_by_the_ability_focus_feat() {
+    let files = package_files();
+    let rules: Vec<SheetRule> = files
+        .iter()
+        .filter(|(rel, _)| rel.ends_with(".json") && !rel.starts_with('_') && rel.matches('/').count() == 2)
+        .flat_map(|(rel, bytes)| serde_json::from_slice::<Vec<SheetRule>>(bytes).unwrap_or_else(|e| panic!("{rel}: {e}")))
+        .collect();
+    let by_id: BTreeMap<&str, &SheetRule> = rules.iter().map(|r| (r.id.as_str(), r)).collect();
+    let feat = by_id["bestiary:feat:ability_focus"];
+    let offer = feat.offers.as_ref().expect("the feat offers a choice");
+    // Offered options granted by a minor hex (a witch hex record outside the pool; `Hair` is in
+    // `natural_attack`).
+    let mut by_minor_hex: BTreeSet<&str> = BTreeSet::new();
+    for r in rules.iter().filter(|r| offer_selects(offer, r)) {
+        for g in &r.granted_by {
+            if let Granter::Rule(by) = &g.by
+                && by.contains(":class_feature:witch_hex_")
+                && by_id.get(by.as_str()).is_some_and(|h| h.pool != "ability_focus")
+            {
+                assert!(r.id.contains(":pool_option:ability_focus_witch_hex_"), "{}: {by}", r.id);
+                by_minor_hex.insert(by.as_str());
+            }
+        }
+    }
+    // 34 = the `Ability Focus|Witch Hex ~ ...` lines found CODEX-176 took out of the register
+    // (`git diff 35bca374a6~1 35bca374a6 -- data/sheet_rules/_defects/unresolved-references.json |
+    // awk '/^-  "/ && /Ability Focus\|Witch Hex/{n++} END{print n}'`).
+    assert_eq!(by_minor_hex.len(), 34, "{by_minor_hex:?}");
+    for hex in ["combat_hypnosis", "dark_apothecary", "minor_prophecy", "swine"] {
+        let id = format!("heroes_of_golarion:class_feature:witch_hex_{hex}");
+        assert!(by_minor_hex.contains(id.as_str()), "{id}");
+        assert!(!by_id[id.as_str()].granted_by.iter().any(|g| g.by == Granter::Rule(id.clone())), "{id}: an edge to itself");
+    }
+}
+
 /// SD-36 Epic F3c4b: an ability-category pick row converts as an option of the choice that picks
 /// it (`pool_option.rs`), read off the package on disk.
 ///
@@ -1013,9 +1168,19 @@ fn a_sorcerer_bloodline_pick_row_converts_as_an_option_of_the_bloodline_choice()
     assert!(aquatic.granted_by.iter().any(|g| g.by == Granter::Choice(chooser.into())));
     let aq_record = &rules_in("advanced_players_guide/class_feature/sorcerer_bloodline_aquatic.json")[0];
     assert!(aq_record.granted_by.iter().any(|g| g.by == Granter::Rule(aquatic.id.clone())), "{:?}", aq_record.granted_by);
-    // No `Sorcerer Bloodline|<X> Bloodline` reference stays unresolved.
+    // No `Sorcerer Bloodline|<X> Bloodline` reference stays unresolved, except one whose target
+    // no book of the oracle declares: the Kyton raging-blood row's PREMULT names a sorcerer
+    // Kyton Bloodline that no `.lst` holds (`grep -rl 'Kyton Bloodline'` finds only its own file). The same holds
+    // for heroes_of_golarion's Medusa and Sphinx raging-blood rows (`heog_abilities_class.lst:144-145`): the only
+    // Medusa and Sphinx bloodlines any `.lst` declares are that book's bloodrager ones (`:66`, `:98`,
+    // `CATEGORY:Bloodrager Bloodline`; `grep -rl 'Medusa Bloodline'` finds only that file).
     let unresolved: Vec<String> = serde_json::from_slice(files.get("_defects/unresolved-references.json").expect("defects")).expect("parses");
-    let left: Vec<&String> = unresolved.iter().filter(|u| u.contains(": Sorcerer Bloodline|")).collect();
+    let no_sorcerer_bloodline_of_that_name = ["Kyton Bloodline", "Medusa Bloodline", "Sphinx Bloodline"];
+    let left: Vec<&String> = unresolved
+        .iter()
+        .filter(|u| u.contains(": Sorcerer Bloodline|"))
+        .filter(|u| !no_sorcerer_bloodline_of_that_name.iter().any(|name| u.ends_with(&format!(": Sorcerer Bloodline|{name}"))))
+        .collect();
     assert!(left.is_empty(), "{left:?}");
 }
 

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T11:50:43Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_41)",
+    "category": "MagicItems",
+    "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_41)",
+    "cost_gp": 10000.0,
+    "weight_lbs": 1.0,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_equip_magic_items.lst",
+    "sha256": "bfa4438d14e663402f897e5f4099f90956d8d00d84e9197023a2b7daff03002d",
+    "line": 41,
+    "record_key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_41)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "advanced_class_origins:aco_equip_magic_items.lst:41"
+  }
+}

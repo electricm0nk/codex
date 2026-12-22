@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Battle Dancer ~ Dancer's Cunning",
+    "name": "Dancer's Cunning",
+    "class": "Brawler",
+    "description": "If the battle dancer's Intelligence score is less than 13, it counts as 13 for the purpose of meeting the prerequisites of combat feats. A battle dancer can treat her Charisma score as her Intelligence score for this purpose. In addition, she can attempt a Perform (dance) check instead of a Bluff check to feint in combat, and her unarmed strikes are considered to have the Performance weapon special quality.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Battle Dancer ~ Dancer's Cunning"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brawler Class Features.BattleDancerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BrawlersCunning|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CombatFeatIntRequirement|0"
+      },
+      {
+        "key": "DESC",
+        "value": "If the battle dancer's Intelligence score is less than 13, it counts as 13 for the purpose of meeting the prerequisites of combat feats. A battle dancer can treat her Charisma score as her Intelligence score for this purpose. In addition, she can attempt a Perform (dance) check instead of a Bluff check to feint in combat, and her unarmed strikes are considered to have the Performance weapon special quality."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BrawlersCunning|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CombatFeatIntRequirement|max(13,(max(INTSCORE,CHASCORE)))|TYPE=Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 14,
+    "record_key": "Battle Dancer ~ Dancer's Cunning"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

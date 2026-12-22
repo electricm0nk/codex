@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:22Z",
+  "data": {
+    "key": "Pouncing Fury",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "While this spell is active, whenever you make a charge, you can attack with all claw natural attacks you have as part of the attack, as per the pounce universal monster rule. If you have additional abilities that grant a bonus to damage on a charge, only the first attack benefits from these bonuses. Additionally, when you make an attack of opportunity, you can expend one additional attack of opportunity that round to make one additional claw attack against the target."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_spells.lst",
+    "sha256": "c03b35b49ad09a7358129f52cd99fe2d059b27f07a890c3ed0cefcb11ea22854",
+    "line": 24,
+    "record_key": "Pouncing Fury"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

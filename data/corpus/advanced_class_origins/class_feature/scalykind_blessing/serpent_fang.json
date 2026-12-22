@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Scalykind Blessing ~ Serpent Fang",
+    "name": "Serpent Fang",
+    "class": "Warpriest",
+    "description": "DESC:As a standard action you can manifest venomous fangs for 1 minute. These fangs grant a bite attack that deals 1d4 points of damage (for a Medium warpriest, 1d3 if Small). A successful bite also afflicts the opponent with a debilitating venom. The poison's save DC is %1. - Serpent Venom [Ex]; Biteinjury; save Fort negates; frequency 1/round for 4 rounds; effect 1d2 Con; cure 1 save.|10+WarpriestBlessingLVL/2+CON",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scalykind Blessing ~ Serpent Fang"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "DESC:As a standard action you can manifest venomous fangs for 1 minute. These fangs grant a bite attack that deals 1d4 points of damage (for a Medium warpriest, 1d3 if Small). A successful bite also afflicts the opponent with a debilitating venom. The poison's save DC is %1. - Serpent Venom [Ex]; Biteinjury; save Fort negates; frequency 1/round for 4 rounds; effect 1d2 Con; cure 1 save.|10+WarpriestBlessingLVL/2+CON"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 428,
+    "record_key": "Scalykind Blessing ~ Serpent Fang"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

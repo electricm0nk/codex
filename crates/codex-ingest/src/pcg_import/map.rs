@@ -15,6 +15,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
 use codex::rules_core::body_slots::{BodySlot, Enhanceable};
+use codex::rules_core::ability_budget::{
+    AbilityOption, FAVORED_BONUS_POOL, FAVORED_CLASS_CHOICE_ID, SubTab, ability_options, parameter_choice, parameter_pool,
+};
 use codex::rules_core::class_seeds::canonical_seeds_for;
 use codex::rules_core::corpus_loader::{BookCorpusRoot, load_equipment_corpus};
 use codex::rules_core::equipment_effects::stand_in_record;
@@ -25,20 +28,22 @@ use codex::rules_core::settled_corpus::corpus_book_dirs;
 use codex::rules_core::size::SizeCategory;
 use codex::rules_core::source_content::SourcePackageContent;
 use codex::rules_core::character_input::{
-    AbilityScores, AcquisitionMode, ActiveState, CharacterClassLevel, CharacterInput, ChosenCharacterState, EquipmentSelection,
+    AbilityScores, AbilitySelection, AcquisitionMode, ActiveState, CharacterClassLevel, CharacterInput, ChosenCharacterState, EquipmentSelection,
     SelectedChoice, SkillAllocation, SpellSelection,
 };
 use codex::rules_core::feat_effects::chooser_contract_for_feat;
 use codex::rules_core::feat_identity;
-use codex::rules_core::pilot_compute::{build_pilot_headless_receipt, creature_ability_adjustments};
+use codex::rules_core::pilot_compute::{build_pilot_headless_receipt, compute_pilot_base_chassis, creature_ability_adjustments};
 use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
 use codex::rules_core::pilot_compute_corpus::{compute_combat_baseline_from_corpus, compute_selected_skill_modifiers_from_corpus};
 use codex::rules_core::pilot_compute::sf_abilities::{self, SfAbilityBuild};
 use codex::rules_core::pilot_compute::sf_chassis::{self, SfChassisBuild};
 use codex::rules_core::pilot_compute::sf_defense::{self, SfBuild};
 use codex::rules_core::pilot_compute::sf_loadout::{self, SfLoadout};
-use codex::rules_core::pilot_compute::{sf_attack, sf_skills, sf_spells};
-use codex::rules_core::sheet_rule::{Ability, Choice, Effect, Fact, OptionSet, SheetRulePackage, offer_selects, split_rule_id};
+use codex::rules_core::pilot_compute::{sf_attack, sf_companion, sf_skills, sf_spells};
+use codex::rules_core::sheet_rule::{
+    Ability, BonusTarget, Choice, Effect, Expr, Fact, OptionSet, SheetRule, SheetRulePackage, display_label, offer_selects, split_rule_id,
+};
 use codex::rules_core::sheet_rule_package::linked_picks;
 use codex::saved_character::equipment_sets::{
     CopyFacts, CopyKey, DEFAULT_SET_NAME, EquipmentSet, EquipmentSets, Location, SetEntry, copy_keys, eqmod_option_key, project,
@@ -239,7 +244,7 @@ pub const CUSTOM_PROPERTIES: &[(&str, &str)] = &[
     ("SIZE", "CopyFacts.size (Medium is no size)"),
     ("SPROP", "CopyFacts.properties, one line per '; '-separated part"),
     ("COST (line)", "CopyFacts.cost_override_copper, when it differs from the record's price; COSTMOD is already in it"),
-    ("WT (line)", "CopyFacts.weight_override_lbs, when it differs from the record's weight"),
+    ("WT (line)", "CopyFacts.weight_override_lbs, when it differs from the record's weight and the line is customised or the record states none"),
     ("KEY", "a lookup candidate for the record"),
 ];
 
@@ -310,8 +315,50 @@ pub fn convert_onto_master(master_text: &str, master_file: &str, text: &str, sou
         taken.push(key.to_owned());
         file.character_input.chosen.selected_choices.push(pick);
     }
+    for line in lines.iter().filter(|line| line.key() == "ABILITY" && line.get("CATEGORY") == Some("FEAT")) {
+        let key = line.get("KEY").unwrap_or(line.value());
+        let picks = companion_feat_picks(package, &character_input_of(&file), &kind, key, &applied_to(line));
+        if picks.is_empty() {
+            continue;
+        }
+        let to = picks.iter().map(|pick| format!("{} {}", pick.choice_set_id, pick.selection_id)).collect::<Vec<_>>().join(", ");
+        file.report.lines.push(ReportLine { key: line.key().to_owned(), from: format!("{source_file}: {key}"), outcome: Outcome::Mapped, to: format!("selectedChoices {to} ({kind} {name})") });
+        taken.push(key.to_owned());
+        file.character_input.chosen.selected_choices.extend(picks);
+    }
     file.bio.notes.push_str(&format!("\n### {kind} {name} ({source_file})\n- taken onto {master_file}: {}\n", taken.join(", ")));
     Ok(file)
+}
+
+/// A companion's own feat line (`Skill Focus`, `APPLIEDTO:Computers`), as the follower of role `kind`
+/// holds it: the feat as the pick of the follower's held pool line whose member list names it (the
+/// drone feat `Skill Focus`), unless the follower holds it already; each target as the pick of the
+/// feat's own skill offer under the follower's key ([`sf_companion::follower_choice_key`]), so a
+/// master holding the same feat keeps its own. Empty when the follower holds no way to the feat.
+fn companion_feat_picks(package: &SheetRulePackage, master: &CharacterInput, kind: &str, key: &str, targets: &[String]) -> Vec<ChoiceWire> {
+    let Some(feat) = package.find("feat", &slug(key)) else { return Vec::new() };
+    let (build, _) = starfinder_build(package, master);
+    let Ok(held) = sf_defense::held(package, &build) else { return Vec::new() };
+    let Ok(followers) = sf_companion::follower_held(package, &held) else { return Vec::new() };
+    let Some(follower) = followers.iter().find(|f| f.facts.race.as_deref().is_some_and(|race| fold(race) == fold(kind))) else { return Vec::new() };
+    let mut picks = Vec::new();
+    if !follower.held.holds(feat) {
+        let chooser = follower.held.rules.keys().filter(|id| !follower.held.removed.contains(*id)).filter_map(|id| package.rule(id)).find(|rule| {
+            matches!((&rule.offers, &rule.target), (None, Some(BonusTarget::Pool(pool))) if sf_companion::pool_member_ids(package, pool).iter().any(|m| m == feat))
+                && !follower.facts.choices.get(&rule.id).is_some_and(|chosen| !chosen.is_empty())
+        });
+        let Some(chooser) = chooser else { return Vec::new() };
+        picks.push(ChoiceWire { choice_set_id: chooser.id.clone(), selection_id: feat.to_owned() });
+    }
+    let race = follower.facts.race.as_deref().unwrap_or(kind);
+    if let Some(Choice { id, from: OptionSet::Skills(listed), .. }) = package.rule(feat).and_then(|rule| rule.offers.as_ref()) {
+        for skill in targets.iter().map(|target| slug(target)) {
+            if package.find("skill", &skill).is_some() && (listed.is_empty() || listed.iter().any(|named| named == "all" || *named == skill)) {
+                picks.push(ChoiceWire { choice_set_id: sf_companion::follower_choice_key(race, id), selection_id: skill });
+            }
+        }
+    }
+    picks
 }
 
 /// Whether a rule the master holds hands out a follower of role `kind` (`Fact::CompanionSlots`).
@@ -327,7 +374,7 @@ fn holds_a_follower(package: &SheetRulePackage, input: &CharacterInput, kind: &s
 /// Far Shot`): the option its key names, alone or as the line's name with the key's choice.
 fn companion_pick(package: &SheetRulePackage, line: &Line, key: &str) -> Option<ChoiceWire> {
     let choice = key.split_once(" ~ ").map_or(key, |(_, right)| right);
-    let mut pick = starfinder_pick(package, &[slug(key), slug(&format!("{} {choice}", line.value()))])?;
+    let mut pick = starfinder_pick(package, &[slug(key), slug(&format!("{} {choice}", line.value()))], &[])?;
     // An option a drone mod offers too (Skill Subroutines' skill units) is the companion modifier's pick.
     let option = package.rule(&pick.selection_id)?;
     if let Some(slot) = package
@@ -341,16 +388,23 @@ fn companion_pick(package: &SheetRulePackage, line: &Line, key: &str) -> Option<
 }
 
 /// The option record one of `wanted` names (a core record first), under the first rule that offers it
-/// (a core rule first).
-pub(super) fn starfinder_pick(package: &SheetRulePackage, wanted: &[String]) -> Option<ChoiceWire> {
+/// (a core rule first) and is not full: a rule whose fixed count the `taken` picks already fill takes
+/// no more, so a mechanic's second AI is the pick of Control Net's "Add Another AI".
+pub(super) fn starfinder_pick(package: &SheetRulePackage, wanted: &[String], taken: &[ChoiceWire]) -> Option<ChoiceWire> {
     let option = package
         .rules
         .values()
         .filter(|rule| !rule.id.contains('#') && wanted.iter().any(|w| split_rule_id(&rule.id).2 == w))
         .min_by_key(|rule| !rule.id.starts_with("core:"))?;
     // A core slot first, as for the option: another book's rule that also offers it (a trick that
-    // grants tricks) is one the character may not hold.
-    let slot = package.rules.values().filter(|rule| rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option))).min_by_key(|rule| !rule.id.starts_with("core:"))?;
+    // grants tricks) is one the character may not hold. The sort is stable: file order otherwise.
+    let mut slots: Vec<&SheetRule> = package.rules.values().filter(|rule| rule.offers.as_ref().is_some_and(|offer| offer_selects(offer, option))).collect();
+    slots.sort_by_key(|rule| !rule.id.starts_with("core:"));
+    let open = |slot: &SheetRule| match slot.offers.as_ref().map(|offer| &offer.count) {
+        Some(Expr::Const(count)) => taken.iter().filter(|pick| pick.choice_set_id == slot.id).count() < usize::try_from(*count).unwrap_or(0),
+        _ => true,
+    };
+    let slot = slots.iter().find(|slot| open(slot)).or(slots.first())?;
     Some(ChoiceWire { choice_set_id: slot.id.clone(), selection_id: option.id.clone() })
 }
 
@@ -475,10 +529,19 @@ struct Importer<'a> {
     favored_hit_points: i32,
     /// The favored class bonus taken as skill ranks: one skill name per rank.
     favored_skill_ranks: Vec<String>,
+    /// The race alternate favored class bonuses: the class id each is for, its converted record and how
+    /// many levels were spent on it (its line's `APPLIEDTO` entries).
+    favored_alternates: Vec<(String, String, usize)>,
     /// A core class the file holds as its unchained class: (core id, unchained id).
     unchained: Vec<(String, String)>,
     /// The traits the engine holds, as `selected_traits` names them.
     traits: Vec<String>,
+    /// Pathfinder `CATEGORY:Special Ability` lines kept as custom feats until
+    /// [`Self::take_the_pool_picks`] finds the class feature pick each is: its key, its report line
+    /// its custom feat's index and its `APPLIEDTO` entries.
+    pool_lines: Vec<(String, usize, usize, Vec<String>)>,
+    /// The Abilities tab picks the file holds (a rogue talent, a mercy).
+    selections: Vec<AbilitySelectionWire>,
     /// The rows the file does not hold, added for the engine, and the default spells still to add.
     defaults: Vec<DefaultRow>,
     default_spells: Vec<SpellWire>,
@@ -518,8 +581,11 @@ impl<'a> Importer<'a> {
             level_hit_points: Vec::new(),
             favored_hit_points: 0,
             favored_skill_ranks: Vec::new(),
+            favored_alternates: Vec::new(),
             unchained: Vec::new(),
             traits: Vec::new(),
+            pool_lines: Vec::new(),
+            selections: Vec::new(),
             defaults: Vec::new(),
             default_spells: Vec::new(),
             power_attack_on: false,
@@ -745,6 +811,170 @@ impl<'a> Importer<'a> {
         }
     }
 
+    /// Each `CATEGORY:Special Ability` line that names a class feature pick the character's pools
+    /// offer (`Rogue Talent` keyed `Canny Observer ~ Rogue Talent`, `Mercy` keyed `Staggered Mercy`)
+    /// is that pick, taken at the character's level, in place of its custom feat. A pick opens the
+    /// pools it grants, so the offer is read again after each round that took one. A pick the engine
+    /// refuses where it computes without it stays a custom feat.
+    fn take_the_pool_picks(&mut self, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) {
+        let Ok(package) = codex::rules_core::sheet_rule_package::package().as_ref() else { return };
+        let level = class_levels.iter().map(|class| class.level).sum::<u8>();
+        let pick_with = |option: &AbilityOption, target: Option<String>| AbilitySelectionWire {
+            subtab: SubTab::ClassFeatures.id().to_owned(),
+            pool: option.pool.clone(),
+            record_key: option.id.strip_prefix(&format!("{}:", option.pool)).unwrap_or(&option.id).to_owned(),
+            level,
+            target,
+        };
+        let pick_of = |option: &AbilityOption| pick_with(option, None);
+        // The picks made before this step (a second domain) stay.
+        let before = self.selections.len();
+        // Each pick, with the line it maps (`None`: an opener the file holds no line for).
+        let mut taken: Vec<(Option<usize>, AbilitySelectionWire)> = Vec::new();
+        loop {
+            let options = self.class_feature_options(package, race_id, class_levels, scores);
+            let matched = self.match_pool_lines(&options, &taken);
+            if !matched.is_empty() {
+                for (at, option, target) in matched {
+                    let pick = pick_with(option, target);
+                    self.selections.push(pick.clone());
+                    taken.push((Some(at), pick));
+                }
+                continue;
+            }
+            // Only a line some class feature record is named for can be behind an opener.
+            let named: BTreeSet<Vec<String>> = package.rules.values().filter(|rule| rule.print && split_rule_id(&rule.id).1 == "class_feature").map(|rule| name_words(&rule.label)).collect();
+            let behind_one = self.pool_lines.iter().enumerate().any(|(at, (key, _, _, _))| {
+                !taken.iter().any(|(line, _)| *line == Some(at)) && (named.contains(&name_words(key)) || named.contains(&name_words(key.split(" ~ ").next().unwrap_or(key))))
+            });
+            if !behind_one {
+                break;
+            }
+            // A line no offer names may be the pick of a pool another pick opens: the file's older data
+            // holds `Crippling Strike` as a rogue talent, the current data as the `Advanced Talent`
+            // talent's pick. One opener (a rule that adds to a pool or offers a choice) is tried at a time.
+            let openers: Vec<&AbilityOption> = options
+                .iter()
+                .filter(|option| option.qualified && option.parameter.is_none())
+                .filter(|option| package.rule(&pick_of(option).record_key).is_some_and(|rule| rule.offers.is_some() || matches!(rule.target, Some(BonusTarget::Pool(_)))))
+                .collect();
+            let mut opened = false;
+            for opener in openers {
+                self.selections.push(pick_of(opener));
+                let behind = self.class_feature_options(package, race_id, class_levels, scores);
+                let matched: Vec<(usize, AbilitySelectionWire)> =
+                    self.match_pool_lines(&behind, &taken).into_iter().filter(|(_, option, _)| option.pool != opener.pool).map(|(at, option, target)| (at, pick_with(option, target))).collect();
+                if let Some((at, pick)) = matched.into_iter().next() {
+                    taken.push((None, self.selections.last().expect("the opener").clone()));
+                    self.selections.push(pick.clone());
+                    taken.push((Some(at), pick));
+                    opened = true;
+                    break;
+                }
+                self.selections.pop();
+            }
+            if !opened {
+                break;
+            }
+        }
+        // Undo each pick the engine refuses the character with (an opener goes with the pick it opened).
+        let reasons = |this: &Self| blocking_reasons(&engine_input(&this.chosen_so_far(race_id, class_levels, scores)));
+        self.selections.truncate(before);
+        let mut kept: Vec<(usize, AbilitySelectionWire)> = Vec::new();
+        let mut without = reasons(self);
+        let mut opener: Option<AbilitySelectionWire> = None;
+        for (at, pick) in taken {
+            let Some(at) = at else {
+                opener = Some(pick);
+                continue;
+            };
+            let added = opener.take().into_iter().chain([pick.clone()]).collect::<Vec<_>>();
+            self.selections.extend(added.iter().cloned());
+            let with = reasons(self);
+            if with.is_subset(&without) {
+                without = with;
+                kept.push((at, pick));
+            } else {
+                self.selections.truncate(self.selections.len() - added.len());
+            }
+        }
+        // Each kept pick's line is mapped; its custom feat and Notes line go, and the custom feats are numbered again.
+        let mut gone: Vec<usize> = Vec::new();
+        for (at, pick) in &kept {
+            let (_, report_line, feat, _) = self.pool_lines[*at];
+            self.report.lines[report_line].outcome = Outcome::Mapped;
+            self.report.lines[report_line].to = format!("abilitySelections {} {}", pick.pool, pick.record_key);
+            self.notes.retain(|(kind, line, _)| !(*kind == NoteKind::CustomFeat && *line == report_line));
+            gone.push(feat);
+        }
+        gone.sort_unstable();
+        for feat in gone.into_iter().rev() {
+            self.custom.feats.remove(feat);
+        }
+        for (index, record) in self.custom.feats.iter_mut().enumerate() {
+            record.id = format!("pcg-feat-{}", index + 1);
+        }
+        // A kept pick whose record asks for a value (`CHOOSE:LANG`) is one copy per `APPLIEDTO` entry of its
+        // line, each copy with its parameter pick naming the entry; the engine must take them all, else none.
+        for (at, pick) in &kept {
+            let entries = self.pool_lines[*at].3.clone();
+            let Some(rule) = package.rule(&pick.record_key).filter(|rule| parameter_choice(package, rule).is_some()) else { continue };
+            if entries.is_empty() || (entries.len() > 1 && !rule.repeatable) {
+                continue;
+            }
+            let (before, without) = (self.selections.len(), reasons(self));
+            for (n, entry) in entries.iter().enumerate() {
+                if n > 0 {
+                    self.selections.push(pick.clone());
+                }
+                self.selections.push(AbilitySelectionWire { pool: parameter_pool(rule), target: Some(entry.clone()), ..pick.clone() });
+            }
+            if !reasons(self).is_subset(&without) {
+                self.selections.truncate(before);
+            }
+        }
+        self.pool_lines.clear();
+    }
+
+    /// The Class Features sub-tab's offer for the character so far.
+    fn class_feature_options(&self, package: &SheetRulePackage, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) -> Vec<AbilityOption> {
+        let input = engine_input(&self.chosen_so_far(race_id, class_levels, scores));
+        ability_options(package, &input, &compute_pilot_base_chassis(&input), SubTab::ClassFeatures)
+    }
+
+    /// Each pool line not yet taken whose name is an offered pick's label (`Staggered Mercy` is
+    /// `Mercy (Staggered)`; `Canny Observer ~ Rogue Talent` is `Canny Observer`) or its record's own
+    /// name (`Guileful Polyglot Language Selection`), with that offer; or one of the values a pick
+    /// asks for (`Channel Positive Energy ~ Cleric`), with that offer and the value as its target.
+    fn match_pool_lines<'o>(&self, options: &'o [AbilityOption], taken: &[(Option<usize>, AbilitySelectionWire)]) -> Vec<(usize, &'o AbilityOption, Option<String>)> {
+        let mut out: Vec<(usize, &AbilityOption, Option<String>)> = Vec::new();
+        for (at, (key, _, _, _)) in self.pool_lines.iter().enumerate() {
+            if taken.iter().any(|(line, _)| *line == Some(at)) {
+                continue;
+            }
+            let names = [name_words(key), name_words(key.split(" ~ ").next().unwrap_or(key))];
+            let open = |option: &AbilityOption| {
+                !self.selections.iter().any(|pick| option.id == format!("{}:{}", pick.pool, pick.record_key)) && !out.iter().any(|(_, other, _)| other.id == option.id)
+            };
+            let found = options
+                .iter()
+                .find(|option| {
+                    option.parameter.is_none() && (names.contains(&name_words(&option.label)) || names.contains(&name_words(option.id.rsplit(':').next().unwrap_or_default()))) && open(option)
+                })
+                .map(|option| (option, None))
+                .or_else(|| {
+                    options.iter().filter(|option| open(option)).find_map(|option| {
+                        let value = option.parameter.as_ref()?.values.iter().find(|value| names.contains(&name_words(value)))?;
+                        Some((option, Some(value.clone())))
+                    })
+                });
+            if let Some((option, target)) = found {
+                out.push((at, option, target));
+            }
+        }
+        out
+    }
+
     /// Each file domain the engine computes in its class's default's place is a pick, and the default
     /// goes ([`Self::add_engine_rows`]). One the engine refuses where the default computes (a domain
     /// whose granted powers it does not compute) stays a custom feat, with a Notes line and a warning.
@@ -763,12 +993,35 @@ impl<'a> Importer<'a> {
                 self.choices.push(pick);
                 continue;
             }
+            // The class's one domain choice holds one domain; a second (the cleric's) is the `domain` pool's pick.
+            if let Some(second) = self.domain_pool_pick(line.value().trim(), race_id, class_levels, scores) {
+                let without = reasons(self, None);
+                self.selections.push(second.clone());
+                if reasons(self, None).is_subset(&without) {
+                    self.report.lines[report_line].to = format!("abilitySelections {} {}", second.pool, second.record_key);
+                    continue;
+                }
+                self.selections.pop();
+            }
             self.custom_feat(&line, DOMAIN_NOT_PICKED);
             // The custom feat wrote a new report line; it replaces the pick's own.
             let written = self.report.lines.pop().expect("the custom feat's report line");
             self.report.lines[report_line] = written;
             self.report.warnings.push(format!("{}: the engine does not compute this domain's powers, so it is a custom feat", line.value().trim()));
         }
+    }
+
+    /// The Class Features sub-tab's `domain` pool pick labelled `name`, taken at the character's level, when offered.
+    fn domain_pool_pick(&self, name: &str, race_id: &str, class_levels: &[ClassLevelWire], scores: &AbilitiesWire) -> Option<AbilitySelectionWire> {
+        let package = codex::rules_core::sheet_rule_package::package().as_ref().ok()?;
+        let option = self.class_feature_options(package, race_id, class_levels, scores).into_iter().find(|option| option.pool == "domain" && option.qualified && option.label == name)?;
+        Some(AbilitySelectionWire {
+            subtab: SubTab::ClassFeatures.id().to_owned(),
+            record_key: option.id.strip_prefix("domain:").unwrap_or(&option.id).to_owned(),
+            pool: option.pool,
+            level: class_levels.iter().map(|class| class.level).sum(),
+            target: None,
+        })
     }
 
     /// Whether the package links `pick` to an option a chooser of the file's race and classes offers.
@@ -783,6 +1036,7 @@ impl<'a> Importer<'a> {
             selected_choices: vec![pick.clone()],
             selected_traits: Vec::new(),
             spells_selected: Vec::new(),
+            ability_selections: Vec::new(),
         };
         linked_picks(&engine_input(&chosen)).iter().any(|link| link.choice_set_id == pick.choice_set_id)
     }
@@ -864,7 +1118,8 @@ impl<'a> Importer<'a> {
     /// `ABILITY:Favored Class Bonus|…|KEY:Bonus Hit Point|APPLIEDTO:,,` (one entry per level spent
     /// so) or `KEY:Bonus Skill Point|APPLIEDTO:Diplomacy,Diplomacy` (one skill per rank), PCGen's
     /// `BONUS:HP|CURRENTMAX|1` and `BONUS:SKILLRANK|LIST|1` per entry. True when
-    /// the line is one of the two; any other favored class bonus is a custom feat, as before.
+    /// the line is one of the two, or a race alternate the engine holds a record of
+    /// ([`Self::race_alternate_record`]); any other favored class bonus is a custom feat, as before.
     fn read_favored_class_bonus(&mut self, line: &Line, name: &str) -> bool {
         if line.value() != "Favored Class Bonus" {
             return false;
@@ -886,7 +1141,79 @@ impl<'a> Importer<'a> {
                 self.mapped(line, &to);
                 true
             }
-            _ => false,
+            _ => {
+                let Some((class_id, record)) = self.race_alternate_record(line, name) else { return false };
+                let copies = entries.len().max(1);
+                self.mapped(line, &format!("abilitySelections {FAVORED_BONUS_POOL} {record} x{copies} (race alternate favored class bonus)"));
+                self.favored_alternates.push((class_id, record, copies));
+                true
+            }
+        }
+    }
+
+    /// The class (`class:paladin`) and the converted race alternate record a favored class bonus line names:
+    /// its `TYPE:` names the class (`FavoredClassPaladin`), its `KEY:` the record, by the record's slug
+    /// (`Favored Class Bonus ~ Energy Resistance Paladin`) or, in older saves, by its label (`Bonus Energy
+    /// Resistance`). None when no record, or more than one, answers.
+    fn race_alternate_record(&self, line: &Line, name: &str) -> Option<(String, String)> {
+        let class = line
+            .tags
+            .iter()
+            .filter(|tag| tag.key == "TYPE")
+            .flat_map(|tag| tag.value.split('.'))
+            .find_map(|ty| ty.strip_prefix("FavoredClass").filter(|class| !class.is_empty() && *class != "Bonus"))?;
+        let class_id = self.catalog.class_id(class)?.to_owned();
+        let package = codex::rules_core::sheet_rule_package::package().as_ref().ok()?;
+        let tag = format!("FavoredClass{class}");
+        let candidates: Vec<&SheetRule> =
+            package.rules.values().filter(|rule| !rule.id.contains('#') && rule.tags.iter().any(|t| t == "FavoredClassBonus") && rule.tags.contains(&tag)).collect();
+        let by_slug: BTreeSet<&str> = candidates.iter().map(|rule| split_rule_id(&rule.id).2).filter(|s| *s == slug(name)).collect();
+        let slugs = if by_slug.is_empty() {
+            candidates.iter().filter(|rule| display_label(rule).eq_ignore_ascii_case(name)).map(|rule| split_rule_id(&rule.id).2).collect()
+        } else {
+            by_slug
+        };
+        // One record printed by two books is one record (`SheetRulePackage::find`).
+        let [only] = slugs.into_iter().collect::<Vec<_>>()[..] else { return None };
+        Some((class_id, package.find("race_trait", only)?.clone()))
+    }
+
+    /// The race alternate favored class bonuses are Favored Class picks: one per level spent, at the levels of
+    /// their class left after the +1 hit point and +1 skill rank bonuses (`imported`, kept as Custom grants,
+    /// the earliest levels), and that class is saved as the favored class when the file saves none. A bonus
+    /// past the class's last level is charged to that level and named in a warning.
+    fn take_favored_alternates(&mut self, class_levels: &[ClassLevelWire], imported: usize) {
+        let alternates = std::mem::take(&mut self.favored_alternates);
+        let Some(favored) = alternates.first().map(|(class, _, _)| class.clone()) else { return };
+        if !self.choices.iter().any(|choice| choice.choice_set_id == FAVORED_CLASS_CHOICE_ID) {
+            self.choices.push(ChoiceWire { choice_set_id: FAVORED_CLASS_CHOICE_ID.to_owned(), selection_id: favored.clone() });
+        }
+        let mut before = 0u8;
+        let mut levels: Vec<u8> = Vec::new();
+        for class in class_levels {
+            if class.class_id == favored {
+                levels.extend((1..=class.level).map(|n| before.saturating_add(n)));
+            }
+            before = before.saturating_add(class.level);
+        }
+        let mut open = levels.iter().copied().skip(imported);
+        for (class_id, record, copies) in alternates {
+            for _ in 0..copies {
+                let level = match open.next() {
+                    Some(level) if class_id == favored => level,
+                    _ => {
+                        self.report.warnings.push(format!("favored class bonus {record}: no level of the favored class is left for it; charged to the last"));
+                        levels.last().copied().unwrap_or(1)
+                    }
+                };
+                self.selections.push(AbilitySelectionWire {
+                    subtab: SubTab::FavoredClass.id().to_owned(),
+                    pool: FAVORED_BONUS_POOL.to_owned(),
+                    record_key: record.clone(),
+                    level,
+                    target: None,
+                });
+            }
         }
     }
 
@@ -931,7 +1258,11 @@ impl<'a> Importer<'a> {
             return;
         }
         let description = line.get("DESC").unwrap_or("Imported from PCGen.").to_owned();
+        let (report_line, feat) = (self.report.lines.len(), self.custom.feats.len());
         self.custom_named_feat(line, &name, &description);
+        if category == "Special Ability" && self.catalog.starfinder_package().is_none() && self.custom.feats.len() > feat {
+            self.pool_lines.push((name, report_line, feat, applied_to(line)));
+        }
     }
 
     /// A Starfinder theme, a class's key-ability choice (`Soldier Key Ability ~ DEX`) or an ability
@@ -969,10 +1300,18 @@ impl<'a> Importer<'a> {
     /// no record or no offer matches.
     fn read_starfinder_pick(&mut self, line: &Line, key: &str) -> bool {
         let Some(package) = self.catalog.starfinder_package() else { return false };
-        let Some(pick) = starfinder_pick(package, &[slug(key), slug(&format!("{} {key}", line.value()))]) else { return false };
-        self.mapped(line, &format!("selectedChoices {} {}", pick.choice_set_id, pick.selection_id));
-        self.picks.push((pick.clone(), line.clone(), self.report.lines.len() - 1));
-        self.choices.push(pick);
+        let Some(pick) = starfinder_pick(package, &[slug(key), slug(&format!("{} {key}", line.value()))], &self.choices) else { return false };
+        // A repeatable pick (`MULT:YES`) taken n times is one line whose `APPLIEDTO` holds n entries
+        // (`APPLIEDTO:,` is two): the save lists the option once per time it was taken.
+        let times = match line.get("APPLIEDTO") {
+            Some(entries) if package.rule(&pick.selection_id).is_some_and(|rule| rule.repeatable) => entries.split(',').count(),
+            _ => 1,
+        };
+        self.mapped(line, &format!("selectedChoices {} {}{}", pick.choice_set_id, pick.selection_id, if times > 1 { format!(" x{times}") } else { String::new() }));
+        for _ in 0..times {
+            self.picks.push((pick.clone(), line.clone(), self.report.lines.len() - 1));
+            self.choices.push(pick.clone());
+        }
         true
     }
 
@@ -1141,6 +1480,13 @@ impl<'a> Importer<'a> {
             self.mapped(line, "not held: 0 copies in the file");
             return;
         }
+        let places = self.placements.get(index).map_or(&[][..], Vec::as_slice);
+        // PCGen's NATURALATTACKS make an item (`Bite (Natural/Primary)`, set in a `Natural-*` entry):
+        // the attack is the race's or template's, which the rules hold, not a carried item.
+        if name.contains("(Natural/") || places.iter().any(|place| place.word.starts_with("Natural-")) {
+            self.note(line, Outcome::Derived, "not held: a natural attack of the race or template");
+            return;
+        }
         let (base_item, data) = customization(line);
         // Worn: a top-level place that is neither Carried nor Not Carried.
         let places = self.placements.get(index).map_or(&[][..], Vec::as_slice);
@@ -1238,7 +1584,11 @@ impl<'a> Importer<'a> {
         // A record the converter cannot resolve states nothing to differ from.
         if let Some((weight, cost)) = record_weight_and_cost(item_key) {
             let differs = |line_value: f64, record: Option<f64>| record.is_none_or(|record| (record - line_value).abs() > 1e-6);
-            if let Some(wt) = line.get("WT").and_then(|wt| wt.trim().parse::<f64>().ok()).filter(|wt| differs(*wt, weight)) {
+            // PCGen never reads `WT` back: it weighs the record and the line's eqmods. A plain line
+            // whose record states a weight is that record (`Amulet of Natural Armor +2|WT:0.02`, record
+            // 0, is a stale save); its `WT` fills only a record that states none.
+            let customised = line.tags.iter().any(|tag| tag.key == "CUSTOMIZATION");
+            if let Some(wt) = line.get("WT").and_then(|wt| wt.trim().parse::<f64>().ok()).filter(|wt| (customised || weight.is_none()) && differs(*wt, weight)) {
                 out.facts.weight_override_lbs = Some(wt);
             }
             if let Some(gp) = line.get("COST").and_then(|gp| gp.trim().parse::<f64>().ok()).filter(|gp| differs(*gp, cost)) {
@@ -1486,8 +1836,10 @@ impl<'a> Importer<'a> {
                 (SF_SOURCE_PACKAGE_ID, SF_SOURCE_PACKAGE_ID)
             }
             None => {
-                self.add_favored_class_bonus();
+                let imported = self.add_favored_class_bonus();
+                self.take_favored_alternates(&class_levels, imported);
                 self.keep_the_domains_the_engine_takes(&race_id, &class_levels, &ability_scores);
+                self.take_the_pool_picks(&race_id, &class_levels, &ability_scores);
                 self.add_engine_rows(&class_levels, &race_id);
                 self.keep_the_spells_the_engine_takes(&race_id, &class_levels, &ability_scores);
                 self.fit_the_fighter_bonus_pick(&race_id, &class_levels, &ability_scores);
@@ -1518,6 +1870,7 @@ impl<'a> Importer<'a> {
                     selected_choices: self.choices,
                     selected_traits: self.traits,
                     spells_selected: self.spells,
+                    ability_selections: self.selections,
                 },
             },
             bio: self.bio,
@@ -1557,8 +1910,8 @@ impl<'a> Importer<'a> {
     /// The favored class bonus (Pathfinder CRB Chapter 2): each level's +1 hit point is a
     /// `hit_points` grant, each +1 skill rank is the rank (added to the skill) and a `skill_points`
     /// grant that pays for it, so the skill point pool still balances. A grant holds at most 12
-    /// (`custom.json`'s limit), so a larger bonus is several grants.
-    fn add_favored_class_bonus(&mut self) {
+    /// (`custom.json`'s limit), so a larger bonus is several grants. Returns the levels so spent.
+    fn add_favored_class_bonus(&mut self) -> usize {
         let ranks = std::mem::take(&mut self.favored_skill_ranks);
         let mut paid = 0;
         for name in &ranks {
@@ -1592,6 +1945,7 @@ impl<'a> Importer<'a> {
                 });
             }
         }
+        usize::try_from(self.favored_hit_points.max(0) + paid).unwrap_or(0)
     }
 
     /// PCGen saves the score before the race's adjustment; Codex saves it after, as Create does.
@@ -1857,6 +2211,7 @@ impl<'a> Importer<'a> {
             selected_choices: self.choices.clone(),
             selected_traits: self.traits.clone(),
             spells_selected: self.spells.clone(),
+            ability_selections: self.selections.clone(),
         }
     }
 
@@ -1885,9 +2240,12 @@ pub fn starfinder_build(package: &SheetRulePackage, input: &CharacterInput) -> (
     let mut key_ability_choice = None;
     let mut choices: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let mut credits_adjustment = 0_i64;
+    let mut priced = Vec::new();
     for choice in &chosen.selected_choices {
         if choice.choice_set_id == SF_CREDITS_CHOICE {
             credits_adjustment += choice.selection_id.parse::<i64>().unwrap_or(0);
+        } else if choice.choice_set_id == sf_loadout::PRICED_ITEM_CHOICE {
+            priced.extend(sf_loadout::parse_priced(&choice.selection_id));
         } else if classes.iter().any(|(class, _)| *class == choice.choice_set_id) {
             key_ability_choice = match choice.selection_id.as_str() {
                 "STR" => Some(Ability::Str),
@@ -1931,7 +2289,7 @@ pub fn starfinder_build(package: &SheetRulePackage, input: &CharacterInput) -> (
         skill_ranks: chosen.skill_allocations.iter().map(|skill| (skill.skill_id.clone(), i64::from(skill.ranks))).collect(),
         choices,
     };
-    (build, SfLoadout { starting_credits: None, carried, applied, credits_adjustment })
+    (build, SfLoadout { starting_credits: None, carried, applied, credits_adjustment, priced })
 }
 
 /// The Starfinder engine's verdict on `input`: every total the app's Starfinder sheet computes
@@ -1956,6 +2314,7 @@ pub fn starfinder_verdict(package: &SheetRulePackage, input: &CharacterInput) ->
 /// wealth less the gear's prices (`sf_loadout`): the difference is the app's credits row, the one
 /// the Market writes ([`SF_CREDITS_CHOICE`]).
 fn hold_the_files_credits(package: &SheetRulePackage, file: &mut ImportFile) {
+    price_what_no_record_prices(package, file);
     let left = i64::try_from(file.money.total_copper / 100).unwrap_or(i64::MAX);
     let (build, mut loadout) = starfinder_build(package, &character_input_of(file));
     // Any amount that clears the budget check; the row is then what makes the remainder `left`.
@@ -1969,6 +2328,42 @@ fn hold_the_files_credits(package: &SheetRulePackage, file: &mut ImportFile) {
             from: format!("the file's {left} credits left"),
             outcome: Outcome::Added,
             to: format!("selectedChoices {SF_CREDITS_CHOICE} {adjustment}"),
+        });
+    }
+}
+
+/// What the file's gear cost that no held record prices, as the app's credits spent rows
+/// ([`sf_loadout::PRICED_ITEM_CHOICE`]): a Create item's own price (`COST`) times its pieces, and a
+/// record's price for each piece of a stack past the one its selection counts.
+// shortcut: the rows hold the import's credits and do not follow a later edit of the item or stack in the app; upgrade when the SF engine reads Create items and stack pieces itself.
+fn price_what_no_record_prices(package: &SheetRulePackage, file: &mut ImportFile) {
+    let chosen = &file.character_input.chosen;
+    let keys = copy_keys(chosen.equipment_selections.iter().map(|row| (row.item_id.as_str(), copy_bonus(&row.applied_modifiers))));
+    let pieces = |key: &CopyKey| file.equipment_sets.copies.get(&key.map_key()).and_then(|facts| facts.quantity).unwrap_or(1);
+    let mut rows: Vec<(String, f64)> = Vec::new();
+    for (row, key) in chosen.equipment_selections.iter().zip(&keys) {
+        let more = pieces(key).saturating_sub(1);
+        let Some(rule) = package.rule(&row.item_id).filter(|_| more > 0 && row.active_state != "Absent") else { continue };
+        let Ok(each) = sf_loadout::price(rule) else { continue };
+        rows.push((format!("{} × {more} more", rule.label), each as f64 * f64::from(more)));
+    }
+    for (map_key, facts) in &file.equipment_sets.copies {
+        let Some(id) = map_key.split('|').next().and_then(|item| item.strip_prefix("custom:")) else { continue };
+        let Some(record) = file.custom.equipment.iter().find(|record| record.id == id) else { continue };
+        let (Some(each), count) = (record.price_gp, facts.quantity.unwrap_or(1)) else { continue };
+        rows.push((format!("{} × {count}", record.name), each * f64::from(count)));
+    }
+    for (label, credits) in rows {
+        let credits = credits.round() as i64;
+        if credits == 0 {
+            continue;
+        }
+        file.character_input.chosen.selected_choices.push(ChoiceWire { choice_set_id: sf_loadout::PRICED_ITEM_CHOICE.to_owned(), selection_id: format!("{credits}{}{label}", sf_loadout::PRICED_ITEM_SEPARATOR) });
+        file.report.lines.push(ReportLine {
+            key: String::new(),
+            from: format!("{label}: {credits} credits no record prices"),
+            outcome: Outcome::Added,
+            to: format!("selectedChoices {} {credits}", sf_loadout::PRICED_ITEM_CHOICE),
         });
     }
 }
@@ -2045,7 +2440,17 @@ fn engine_input(chosen: &ChosenWire) -> CharacterInput {
                 })
                 .collect(),
             class_ability_activations: Vec::new(),
-            ability_selections: Vec::new(),
+            ability_selections: chosen
+                .ability_selections
+                .iter()
+                .map(|pick| AbilitySelection {
+                    subtab: pick.subtab.clone(),
+                    pool: pick.pool.clone(),
+                    record_key: pick.record_key.clone(),
+                    level: pick.level,
+                    target: pick.target.clone(),
+                })
+                .collect(),
         },
         selection_provenance: Vec::new(),
     }
@@ -2086,6 +2491,13 @@ pub fn blocking_reasons(input: &CharacterInput) -> BTreeSet<String> {
 /// The `selected_traits` id of the trait `name` when the engine computes it with no pick: a row of
 /// one of `trait_effects`'s tables. A trait whose bonus needs the player's pick (a skill of a
 /// choice) is not one: the file does not carry the pick.
+/// A name's words, lower-cased and sorted: `Staggered Mercy` and `Mercy (Staggered)` are one name.
+fn name_words(name: &str) -> Vec<String> {
+    let mut words: Vec<String> = name.split(|c: char| !c.is_alphanumeric()).filter(|word| !word.is_empty()).map(str::to_lowercase).collect();
+    words.sort();
+    words
+}
+
 fn held_trait_id(name: &str) -> Option<String> {
     use codex::rules_core::trait_effects as t;
     let id = format!("trait:trait_{}", slug(name));
@@ -2098,7 +2510,9 @@ fn held_trait_id(name: &str) -> Option<String> {
         t::SITUATIONAL_SKILL_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
         t::CASTER_LEVEL_SKILL_TRAIT_BONUSES.iter().map(|row| row.trait_id).collect(),
     ];
-    held.iter().flatten().any(|held| *held == id).then_some(id)
+    // A trait the Traits sub-tab offers (a converted `trait` record) is held too: the app saves it the same way.
+    let offered = || codex::rules_core::sheet_rule_package::package().as_ref().is_ok_and(|package| package.find("trait", &format!("trait_{}", slug(name))).is_some());
+    (held.iter().flatten().any(|held| *held == id) || offered()).then_some(id)
 }
 
 fn custom_record(kind: &str, index: usize, name: &str, description: &str, stats: Vec<CustomStat>) -> CustomRecord {

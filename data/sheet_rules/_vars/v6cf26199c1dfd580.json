@@ -1,0 +1,1 @@
+{"var":"v6cf26199c1dfd580","label":"Disable Dragon Base DR","declared_by":["bestiary_3:internal_flag:racial_traits_dragon_forest"],"contributions":[{"rule_id":"bestiary_3:internal_flag:racial_traits_dragon_forest","expr":{"Const":1},"when":"Always"}],"provenance":{}}

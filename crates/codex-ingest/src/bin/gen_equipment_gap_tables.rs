@@ -203,7 +203,27 @@ const EQUIPMENT_BOOK_BB: &str = "BB";
 // equipment-modifier unit of each is in `docs/work-inventory.pathfinder-1e-added.json`, from the
 // files below. Routed in `cache_gen::equipment_gap`'s `book_routing` alongside these constants.
 const EQUIPMENT_BOOK_AA2: &str = "AA2";
+// The first Adventurer's Armory, added the same way (its units are in the added inventory too).
+const EQUIPMENT_BOOK_AA: &str = "AA";
 const EQUIPMENT_BOOK_MTT: &str = "MTT";
+// Technology Guide, a Campaign Setting book added the same way.
+const EQUIPMENT_BOOK_TG: &str = "TG";
+// Monster Hunter's Handbook, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_MHH: &str = "MHH";
+// Animal Archive, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_ANAR: &str = "ANAR";
+// Martial Arts Handbook, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_MAH: &str = "MAH";
+// Advanced Class Origins, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_ACO: &str = "ACO";
+// Occult Origins, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_OO: &str = "OO";
+// Haunted Heroes Handbook, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_HHH: &str = "HHH";
+// heroes_of_golarion, a Player Companion book added the same way.
+const EQUIPMENT_BOOK_HEOG: &str = "HEOG";
+// Blood of the Beast, a Player Companion book added the same way (one equipment modifier, no items).
+const EQUIPMENT_BOOK_BOTB: &str = "BOTB";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -755,6 +775,15 @@ const BOOK_INPUTS: &[BookInput] = &[
         ],
     },
     BookInput {
+        code: EQUIPMENT_BOOK_AA,
+        slug: "adventurers_armory",
+        files: &[
+            "pathfinder/paizo/player_companion/adventurers_armory/aa_equip.lst",
+            "pathfinder/paizo/player_companion/adventurers_armory/aa_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/adventurers_armory/aa_equipmods.lst",
+        ],
+    },
+    BookInput {
         code: EQUIPMENT_BOOK_AA2,
         slug: "adventurers_armory_2",
         files: &[
@@ -772,6 +801,73 @@ const BOOK_INPUTS: &[BookInput] = &[
             "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equip_general.lst",
             "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equipmods.lst",
         ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_TG,
+        slug: "technology_guide",
+        files: &[
+            "pathfinder/paizo/campaign_setting/technology_guide/tg_equip.lst",
+            "pathfinder/paizo/campaign_setting/technology_guide/tg_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_MHH,
+        slug: "monster_hunters_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_general.lst",
+            "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_ANAR,
+        slug: "animal_archive",
+        files: &[
+            "pathfinder/paizo/player_companion/animal_archive/anar_equipment.lst",
+            "pathfinder/paizo/player_companion/animal_archive/anar_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_MAH,
+        slug: "martial_arts_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/martial_arts_handbook/mah_equipment.lst",
+            "pathfinder/paizo/player_companion/martial_arts_handbook/mah_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_ACO,
+        slug: "advanced_class_origins",
+        files: &[
+            "pathfinder/paizo/player_companion/advanced_class_origins/aco_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/advanced_class_origins/aco_equip_magic_items.lst",
+            "pathfinder/paizo/player_companion/advanced_class_origins/aco_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_OO,
+        slug: "occult_origins",
+        files: &[
+            "pathfinder/paizo/player_companion/occult_origins/oo_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_HHH,
+        slug: "haunted_heroes_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_equip_general.lst",
+            "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_HEOG,
+        slug: "heroes_of_golarion",
+        files: &["pathfinder/paizo/player_companion/heroes_of_golarion/heog_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_BOTB,
+        slug: "blood_of_the_beast",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_beast/botb_equipmods.lst"],
     },
 ];
 
@@ -905,7 +1001,7 @@ fn is_non_record_line(first: &str, fields: &[&str]) -> bool {
     {
         return true;
     }
-    if first.contains(".MOD") {
+    if first.contains(".MOD") || first.ends_with(".FORGET") {
         return true;
     }
     // `SD31-E6-F10-003`: a PFS organized-play legality OVERLAY row -- e.g.
@@ -1090,6 +1186,24 @@ fn parse_lst(text: &str, category: &'static str, base_fields: &HashMap<String, B
             name_pi_citation: None,
         });
     }
+    // A same-file `.MOD` row restates fields of a record above it (a copy's own price), and a
+    // `.FORGET` row removes a record (PCGen drops it once its copies are made).
+    for line in text.lines() {
+        let fields = tab_fields(line);
+        let Some(first) = fields.first().map(|f| f.trim()) else { continue };
+        if let Some(target) = first.strip_suffix(".FORGET") {
+            out.retain(|r| r.key != target && r.name != target);
+        } else if let Some(target) = first.strip_suffix(".MOD").filter(|t| !t.starts_with("CATEGORY=")) {
+            for record in out.iter_mut().filter(|r| r.key == target || r.name == target) {
+                if let Some(cost) = numeric(&fields, "COST:") {
+                    record.cost_gp = Some(cost);
+                }
+                if let Some(weight) = numeric(&fields, "WT:") {
+                    record.weight_lbs = Some(weight);
+                }
+            }
+        }
+    }
     out
 }
 
@@ -1268,7 +1382,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let package = package_dir();
-    for (id, rows) in &tables {
+    for (id, rows) in &mut tables {
+        let settled = settled_prices(&std::fs::read_to_string(package.join(format!("{id}.json"))).unwrap_or_default());
+        rows.iter_mut().for_each(|row| keep_settled_price(row, &settled));
         write_table(&package, id, rows)?;
     }
     println!("wrote {} package tables under {}/equipment_gap_tables/: {total} rows", tables.len(), package.display());
@@ -1287,6 +1403,53 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
          {blacklist_description_redacted} description(s) redacted to {REDACTED_PI_MARKER:?}"
     );
     Ok(())
+}
+
+/// The prices `settle_equipment_prices` wrote into table `id`'s committed file: key -> positive
+/// `cost_gp`. A regeneration keeps them where the corpus gives no price, so the generator alone
+/// does not undo the settle step (a positive price is never replaced, as in the settle step).
+fn settled_prices(committed: &str) -> std::collections::HashMap<String, f64> {
+    let Ok(table) = serde_json::from_str::<serde_json::Value>(committed) else { return Default::default() };
+    table["rows"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|row| Some((row["key"].as_str()?.to_string(), row["cost_gp"].as_f64().filter(|gp| *gp > 0.0)?)))
+        .collect()
+}
+
+fn keep_settled_price(row: &mut EquipmentGapRow, settled: &std::collections::HashMap<String, f64>) {
+    if row.cost_gp.is_none_or(|gp| gp <= 0.0)
+        && let Some(gp) = settled.get(row.key)
+    {
+        row.cost_gp = Some(*gp);
+    }
+}
+
+#[cfg(test)]
+mod settled_price_tests {
+    use super::*;
+
+    fn row(key: &'static str, cost_gp: Option<f64>) -> EquipmentGapRow {
+        EquipmentGapRow { book: "B2", key, name: key, category: "ArmsArmor", cost_gp, weight_lbs: None, description: None, name_pi_citation: None }
+    }
+
+    /// `BESTIARY_2_GAP_ROWS`: the corpus prices Leprechaun Shillelagh at nothing, the settle step
+    /// wrote 2300; a regeneration lost it (CODEX-105).
+    #[test]
+    fn a_regenerated_row_keeps_the_price_the_settle_step_wrote() {
+        let committed = r#"{"rows":[{"key":"Leprechaun Shillelagh","cost_gp":2300.0},{"key":"Club","cost_gp":0.0}]}"#;
+        let settled = settled_prices(committed);
+        let mut lost = row("Leprechaun Shillelagh", None);
+        keep_settled_price(&mut lost, &settled);
+        assert_eq!(lost.cost_gp, Some(2300.0));
+        let mut own = row("Leprechaun Shillelagh", Some(10.0));
+        keep_settled_price(&mut own, &settled);
+        assert_eq!(own.cost_gp, Some(10.0), "a price the corpus gives wins");
+        let mut zero = row("Club", Some(0.0));
+        keep_settled_price(&mut zero, &settled);
+        assert_eq!(zero.cost_gp, Some(0.0), "no positive price was settled");
+    }
 }
 
 #[cfg(test)]
@@ -1488,6 +1651,22 @@ mod chosen_selection_tests {
 #[cfg(test)]
 mod copy_inheritance_tests {
     use super::*;
+
+    /// A book prices its copies in a later `.MOD` row of the same file, and drops the base it copied
+    /// with `.FORGET` (the shape of the light-diffusing armour and grenades of one equipment file).
+    #[test]
+    fn a_same_file_mod_row_prices_its_copy_and_a_forget_row_drops_its_record() {
+        let text = "Suit\t\tCOST:0\t\tWT:5\t\tSPROP:Hazy\n\
+                     Suit.COPY=Suit (Red)\n\
+                     Suit.FORGET\n\
+                     Suit (Red).MOD\t\tCOST:1400\t\tSPROP:Touch AC Bonus +6\n";
+        let base_fields = collect_base_fields(&[text.to_string()]);
+        let records = parse_lst(text, "General", &base_fields);
+        let keys: Vec<&str> = records.iter().map(|r| r.key.as_str()).collect();
+        assert_eq!(keys, ["Suit (Red)"], "the forgotten base and the .FORGET line are not records");
+        assert_eq!(records[0].cost_gp, Some(1400.0), "the .MOD row's COST prices the copy");
+        assert_eq!(records[0].weight_lbs, Some(5.0), "a field the .MOD row leaves unstated stays inherited");
+    }
 
     /// The proof case, reproduced from the real corpus (`SD31-E6-F6-001`):
     /// `acg_equipmods.lst`'s "Answering" `.COPY=` row states only

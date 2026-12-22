@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Possessed Bloodline ~ Aggressive Possession",
+    "name": "Aggressive Possession",
+    "class": "Sorcerer",
+    "description": "You can make a melee touch attack as a standard action. The target must succeed at a Will save or be confused for 1 round. The save DC is %1. You can use this ability %2 times per day.|10+Sorcerer_Possessed_BloodlinePower1LVL/2+Sorcerer_Spells_StatBonus|Sorcerer_Possessed_BloodlinePower1Times",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Possessed Bloodline ~ Aggressive Possession"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Possessed Bloodline ~ Power LVL 01.Sorcerer Bloodline Power.SpecialAttack.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Possessed"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Possessed_BloodlineProgressionLVL,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower1LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Possessed_BloodlinePower1Times|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "You can make a melee touch attack as a standard action. The target must succeed at a Will save or be confused for 1 round. The save DC is %1. You can use this ability %2 times per day.|10+Sorcerer_Possessed_BloodlinePower1LVL/2+Sorcerer_Spells_StatBonus|Sorcerer_Possessed_BloodlinePower1Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_Possessed_BloodlinePower1Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|PossessedBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 190,
+    "record_key": "Possessed Bloodline ~ Aggressive Possession"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

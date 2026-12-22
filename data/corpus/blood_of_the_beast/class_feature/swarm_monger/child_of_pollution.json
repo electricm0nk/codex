@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Swarm Monger ~ Child of Pollution",
+    "name": "Child of Pollution",
+    "class": "Druid",
+    "description": "A swarm monger gains a +4 bonus on saving throws against disease and poisons, and she can eat spoiled or rotting food and drink without ill effect. %1 times per day a swarm monger can devour a handful of rotting food as a standard action to gain a number of temporary hit points equal to 1d8 + %2 that last for 1 hour.|DruidLVL/4|DruidLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Swarm Monger ~ Child of Pollution"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.SwarmMongerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A swarm monger gains a +4 bonus on saving throws against disease and poisons, and she can eat spoiled or rotting food and drink without ill effect. %1 times per day a swarm monger can devour a handful of rotting food as a standard action to gain a number of temporary hit points equal to 1d8 + %2 that last for 1 hour.|DruidLVL/4|DruidLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Save Bonus|+4 on saves vs. disease and poison"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 343,
+    "record_key": "Swarm Monger ~ Child of Pollution"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 8468,
+  "catalog_rows": 9415,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -16396,6 +16396,1371 @@
       "reason": "equipmods"
     },
     {
+      "book": "AA",
+      "key": "Area Map",
+      "list": "Gear",
+      "name": "Area Map",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Astrolabe",
+      "list": "Gear",
+      "name": "Astrolabe",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Backpack (Masterwork)",
+      "list": "Gear",
+      "name": "Backpack (Masterwork)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Blanket",
+      "list": "Gear",
+      "name": "Blanket",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Breakaway Chains",
+      "list": "Gear",
+      "name": "Breakaway Chains",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Chest (Small)",
+      "list": "Gear",
+      "name": "Chest (Small)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Chest (Medium)",
+      "list": "Gear",
+      "name": "Chest (Medium)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Chest (Large)",
+      "list": "Gear",
+      "name": "Chest (Large)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Chest (Huge)",
+      "list": "Gear",
+      "name": "Chest (Huge)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Collapsible Plank",
+      "list": "Gear",
+      "name": "Collapsible Plank",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Coffin (Common)",
+      "list": "Gear",
+      "name": "Coffin (Common)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Coffin (Ornate)",
+      "list": "Gear",
+      "name": "Coffin (Ornate)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Copy of a Key",
+      "list": "Gear",
+      "name": "Copy of a Key",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Earplugs",
+      "list": "Gear",
+      "name": "Earplugs",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "False-Bottomed Chest",
+      "list": "Gear",
+      "name": "False-Bottomed Chest",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "False-Bottomed Cup",
+      "list": "Gear",
+      "name": "False-Bottomed Cup",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "False-Bottomed Scabbard",
+      "list": "Gear",
+      "name": "False-Bottomed Scabbard",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Folding Chair",
+      "list": "Gear",
+      "name": "Folding Chair",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Folding Ladder",
+      "list": "Gear",
+      "name": "Folding Ladder",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Grappling Arrow",
+      "list": "Gear",
+      "name": "Grappling Arrow",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Grappling Bolt",
+      "list": "Gear",
+      "name": "Grappling Bolt",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Hammock",
+      "list": "Gear",
+      "name": "Hammock",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_32)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_32)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA",
+      "key": "Helmet Candle",
+      "list": "Gear",
+      "name": "Helmet Candle",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Hourglass (1 Hour)",
+      "list": "Gear",
+      "name": "Hourglass (1 Hour)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Hourglass (1 minute)",
+      "list": "Gear",
+      "name": "Hourglass (1 minute)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Hourglass (6 seconds)",
+      "list": "Gear",
+      "name": "Hourglass (6 seconds)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Iron Spike",
+      "list": "Gear",
+      "name": "Iron Spike",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Iron Vial",
+      "list": "Gear",
+      "name": "Iron Vial",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Magnet",
+      "list": "Gear",
+      "name": "Magnet",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Marbles",
+      "list": "Gear",
+      "name": "Marbles",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Perfume/Cologne",
+      "list": "Gear",
+      "name": "Perfume/Cologne",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Powder",
+      "list": "Gear",
+      "name": "Powder",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Rice Paper (Sheet)",
+      "list": "Gear",
+      "name": "Rice Paper (Sheet)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Sextant",
+      "list": "Gear",
+      "name": "Sextant",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Shaving Kit",
+      "list": "Gear",
+      "name": "Shaving Kit",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Shovel",
+      "list": "Gear",
+      "name": "Shovel",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Signal Horn",
+      "list": "Gear",
+      "name": "Signal Horn",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Skeleton Key",
+      "list": "Gear",
+      "name": "Skeleton Key",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Soap",
+      "list": "Gear",
+      "name": "Soap",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Traveling Spellbook",
+      "list": "Gear",
+      "name": "Traveling Spellbook",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Stove Can",
+      "list": "Gear",
+      "name": "Stove Can",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "String (50 ft.)",
+      "list": "Gear",
+      "name": "String (50 ft.)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Twine (50 ft.)",
+      "list": "Gear",
+      "name": "Twine (50 ft.)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Tent (Medium)",
+      "list": "Gear",
+      "name": "Tent (Medium)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Tent (Large)",
+      "list": "Gear",
+      "name": "Tent (Large)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Tent (Pavilion)",
+      "list": "Gear",
+      "name": "Tent (Pavilion)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Waterproof Bag",
+      "list": "Gear",
+      "name": "Waterproof Bag",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Wax Key Blank",
+      "list": "Gear",
+      "name": "Wax Key Blank",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Weapon Cord",
+      "list": "Gear",
+      "name": "Weapon Cord",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Whistle (Silent)",
+      "list": "Gear",
+      "name": "Whistle (Silent)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Wrist Sheath",
+      "list": "Gear",
+      "name": "Wrist Sheath",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Alchemical Grease",
+      "list": "Gear",
+      "name": "Alchemical Grease",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Alchemical Solvent (Vial)",
+      "list": "Gear",
+      "name": "Alchemical Solvent (Vial)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Antiplague (Vial)",
+      "list": "Gear",
+      "name": "Antiplague (Vial)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Bladeguard",
+      "list": "Gear",
+      "name": "Bladeguard",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Bloodblock",
+      "list": "Gear",
+      "name": "Bloodblock",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_108)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_108)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA",
+      "key": "Paper Candle (Firework)",
+      "list": "Gear",
+      "name": "Paper Candle (Firework)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Skyrocket (Firework)",
+      "list": "Gear",
+      "name": "Skyrocket (Firework)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Starfountain (Firework)",
+      "list": "Gear",
+      "name": "Starfountain (Firework)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Flash Powder",
+      "list": "Gear",
+      "name": "Flash Powder",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Fuse Grenade",
+      "list": "Gear",
+      "name": "Fuse Grenade",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Invisible Ink (Simple)",
+      "list": "Gear",
+      "name": "Invisible Ink (Simple)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Invisible Ink (Average)",
+      "list": "Gear",
+      "name": "Invisible Ink (Average)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Invisible Ink (Good)",
+      "list": "Gear",
+      "name": "Invisible Ink (Good)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Invisible Ink (Superior)",
+      "list": "Gear",
+      "name": "Invisible Ink (Superior)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Itching Powder",
+      "list": "Gear",
+      "name": "Itching Powder",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Keros Oil (Flask)",
+      "list": "Weapons",
+      "name": "Keros Oil (Flask)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Scent Cloak",
+      "list": "Gear",
+      "name": "Scent Cloak",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Smoke Pellet",
+      "list": "Gear",
+      "name": "Smoke Pellet",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Sneezing Powder",
+      "list": "Gear",
+      "name": "Sneezing Powder",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Vermin Repellent",
+      "list": "Gear",
+      "name": "Vermin Repellent",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Water Purification Sponge",
+      "list": "Gear",
+      "name": "Water Purification Sponge",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Abacus",
+      "list": "Gear",
+      "name": "Abacus",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Alchemist's Lab (Portable)",
+      "list": "Gear",
+      "name": "Alchemist's Lab (Portable)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Anvil (Blacksmith)",
+      "list": "Gear",
+      "name": "Anvil (Blacksmith)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Anvil (Farrier)",
+      "list": "Gear",
+      "name": "Anvil (Farrier)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Balancing Pole",
+      "list": "Gear",
+      "name": "Balancing Pole",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Bear Trap",
+      "list": "Gear",
+      "name": "Bear Trap",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Bellows",
+      "list": "Gear",
+      "name": "Bellows",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Compass",
+      "list": "Gear",
+      "name": "Compass",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Cooking Kit",
+      "list": "Gear",
+      "name": "Cooking Kit",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Drill",
+      "list": "Gear",
+      "name": "Drill",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Juggler's Kit",
+      "list": "Gear",
+      "name": "Juggler's Kit",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Portable Altar",
+      "list": "Gear",
+      "name": "Portable Altar",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_152)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_152)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA",
+      "key": "Saw",
+      "list": "Gear",
+      "name": "Saw",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Stretcher",
+      "list": "Gear",
+      "name": "Stretcher",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Surgeon's Tools",
+      "list": "Gear",
+      "name": "Surgeon's Tools",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Cleats",
+      "list": "Gear",
+      "name": "Cleats",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Furs",
+      "list": "Gear",
+      "name": "Furs",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Outfit (Hot Weather)",
+      "list": "Gear",
+      "name": "Outfit (Hot Weather)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Outfit (Pickpocket's)",
+      "list": "Gear",
+      "name": "Outfit (Pickpocket's)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Snowshoes",
+      "list": "Gear",
+      "name": "Snowshoes",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_185)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_185)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA",
+      "key": "Coffee (Cup)",
+      "list": "Gear",
+      "name": "Coffee (Cup)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Dwarven Stout (Mug)",
+      "list": "Gear",
+      "name": "Dwarven Stout (Mug)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Grog (Mug)",
+      "list": "Gear",
+      "name": "Grog (Mug)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Kahve (Cup)",
+      "list": "Gear",
+      "name": "Kahve (Cup)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_191)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_191)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_192)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_192)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA",
+      "key": "Oldlaw Whiskey (Bottle)",
+      "list": "Gear",
+      "name": "Oldlaw Whiskey (Bottle)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Tea (Cup)",
+      "list": "Gear",
+      "name": "Tea (Cup)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Tea (Ceremonial/Cup)",
+      "list": "Gear",
+      "name": "Tea (Ceremonial/Cup)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Animal Harness",
+      "list": "Gear",
+      "name": "Animal Harness",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Bat",
+      "list": "Gear",
+      "name": "Bat",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Diminutive)",
+      "list": "Gear",
+      "name": "Cage (Diminutive)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Fine)",
+      "list": "Gear",
+      "name": "Cage (Fine)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Huge)",
+      "list": "Gear",
+      "name": "Cage (Huge)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Large)",
+      "list": "Gear",
+      "name": "Cage (Large)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Small)",
+      "list": "Gear",
+      "name": "Cage (Small)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Medium)",
+      "list": "Gear",
+      "name": "Cage (Medium)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Cage (Tiny)",
+      "list": "Gear",
+      "name": "Cage (Tiny)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Cat",
+      "list": "Gear",
+      "name": "Cat",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_215)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_215)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA",
+      "key": "Dog Sled",
+      "list": "Gear",
+      "name": "Dog Sled",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Donkey Rat",
+      "list": "Gear",
+      "name": "Donkey Rat",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Elephant",
+      "list": "Gear",
+      "name": "Elephant",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Falcon",
+      "list": "Gear",
+      "name": "Falcon",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Falconry Gauntlet",
+      "list": "Gear",
+      "name": "Falconry Gauntlet",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Hawk",
+      "list": "Gear",
+      "name": "Hawk",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Lizard",
+      "list": "Gear",
+      "name": "Lizard",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_229)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_lst_229)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA",
+      "key": "Monkey",
+      "list": "Gear",
+      "name": "Monkey",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Pseudodragon",
+      "list": "Gear",
+      "name": "Pseudodragon",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Rat",
+      "list": "Gear",
+      "name": "Rat",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Raven",
+      "list": "Gear",
+      "name": "Raven",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Stirge",
+      "list": "Gear",
+      "name": "Stirge",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Toad",
+      "list": "Gear",
+      "name": "Toad",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Weasel",
+      "list": "Gear",
+      "name": "Weasel",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Loaded Dice (Average)",
+      "list": "Gear",
+      "name": "Loaded Dice (Average)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Loaded Dice (Superior)",
+      "list": "Gear",
+      "name": "Loaded Dice (Superior)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Marked Cards",
+      "list": "Gear",
+      "name": "Marked Cards",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Puzzle Box (Common)",
+      "list": "Gear",
+      "name": "Puzzle Box (Common)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Parade",
+      "list": "Armor",
+      "name": "Parade",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Field Plate",
+      "list": "Armor",
+      "name": "Field Plate",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Stoneplate",
+      "list": "Armor",
+      "name": "Stoneplate",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Klar",
+      "list": "Shields",
+      "name": "Klar",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Madu (Leather)",
+      "list": "Shields",
+      "name": "Madu (Leather)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Madu (Steel)",
+      "list": "Shields",
+      "name": "Madu (Steel)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Brass Knuckles",
+      "list": "Weapons",
+      "name": "Brass Knuckles",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Cestus",
+      "list": "Weapons",
+      "name": "Cestus",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Stake (Wood)",
+      "list": "Weapons",
+      "name": "Stake (Wood)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Mere Club",
+      "list": "Weapons",
+      "name": "Mere Club",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Bayonet",
+      "list": "Weapons",
+      "name": "Bayonet",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Dogslicer",
+      "list": "Weapons",
+      "name": "Dogslicer",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "War Razor",
+      "list": "Weapons",
+      "name": "War Razor",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Klar (as weapon)",
+      "list": "Weapons",
+      "name": "Klar (as weapon)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Scizore",
+      "list": "Weapons",
+      "name": "Scizore",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Terbutje",
+      "list": "Weapons",
+      "name": "Terbutje",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Bardiche",
+      "list": "Weapons",
+      "name": "Bardiche",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Bec de Corbin",
+      "list": "Weapons",
+      "name": "Bec de Corbin",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Bill",
+      "list": "Weapons",
+      "name": "Bill",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Earth Breaker",
+      "list": "Weapons",
+      "name": "Earth Breaker",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Glaive-Guisarme",
+      "list": "Weapons",
+      "name": "Glaive-Guisarme",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Lucerne Hammer",
+      "list": "Weapons",
+      "name": "Lucerne Hammer",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Ogre Hook",
+      "list": "Weapons",
+      "name": "Ogre Hook",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Chakram",
+      "list": "Weapons",
+      "name": "Chakram",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Hunga Munga",
+      "list": "Weapons",
+      "name": "Hunga Munga",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Pilum",
+      "list": "Weapons",
+      "name": "Pilum",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Aklys",
+      "list": "Weapons",
+      "name": "Aklys",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Sawtooth Sabre",
+      "list": "Weapons",
+      "name": "Sawtooth Sabre",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Sica",
+      "list": "Weapons",
+      "name": "Sica",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Swordbreaker (Dagger)",
+      "list": "Weapons",
+      "name": "Swordbreaker (Dagger)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_arms_armor_lst_86)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_adventurers_armory_aa_equip_arms_armor_lst_86)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AA",
+      "key": "Falcata",
+      "list": "Weapons",
+      "name": "Falcata",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Khopesh",
+      "list": "Weapons",
+      "name": "Khopesh",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Shotel",
+      "list": "Weapons",
+      "name": "Shotel",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Temple Sword",
+      "list": "Weapons",
+      "name": "Temple Sword",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Mancatcher",
+      "list": "Weapons",
+      "name": "Mancatcher",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Meteor Hammer",
+      "list": "Weapons",
+      "name": "Meteor Hammer",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Boomerang",
+      "list": "Weapons",
+      "name": "Boomerang",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Crossbow (Double)",
+      "list": "Weapons",
+      "name": "Crossbow, Double",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Lasso",
+      "list": "Weapons",
+      "name": "Lasso",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Throwing Shield",
+      "list": "Weapons",
+      "name": "Throwing Shield",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Horsechopper",
+      "list": "Weapons",
+      "name": "Horsechopper",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Poison Pill Ring ~ Ring",
+      "list": "(no list)",
+      "name": "Poison Pill Ring",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Sanctified Shield ~ Shield",
+      "list": "(no list)",
+      "name": "Sanctified Shield",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Throwing Shield ~ Shield",
+      "list": "(no list)",
+      "name": "Throwing Shield",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Consecrated Weapon ~ Weapon",
+      "list": "(no list)",
+      "name": "Consecrated Weapon",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Sawback ~ Sword",
+      "list": "(no list)",
+      "name": "Sawback Sword",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Tear-away Clothing ~ Clothing",
+      "list": "(no list)",
+      "name": "Tear-away Clothing",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Hollowed Pommel ~ Weapon",
+      "list": "(no list)",
+      "name": "Hollowed Pommel",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Waterproof Lantern ~ Lantern",
+      "list": "(no list)",
+      "name": "Waterproof Lantern",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AA",
+      "key": "Special Quality ~ Shield Sconce ~ Shield",
+      "list": "(no list)",
+      "name": "Shield Sconce",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "POISON_RING",
+      "list": "(no list)",
+      "name": "POISON_RING",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "SNCTFD",
+      "list": "(no list)",
+      "name": "SNCTFD",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "THRWNG",
+      "list": "(no list)",
+      "name": "THRWNG",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "CNSCRTD",
+      "list": "(no list)",
+      "name": "CNSCRTD",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "SAWBCK",
+      "list": "(no list)",
+      "name": "SAWBCK",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "TEARAWAY",
+      "list": "(no list)",
+      "name": "TEARAWAY",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "HLWPML",
+      "list": "(no list)",
+      "name": "HLWPML",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "LTNWTP",
+      "list": "(no list)",
+      "name": "LTNWTP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AA",
+      "key": "SHDSCO",
+      "list": "(no list)",
+      "name": "SHDSCO",
+      "reason": "equipmods"
+    },
+    {
       "book": "MTT",
       "key": "Special Ability ~ Channeling ~ Shield",
       "list": "(no list)",
@@ -16548,75 +17913,488 @@
       "list": "(no list)",
       "name": "STICKY",
       "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Armor / Light",
+      "list": "(no list)",
+      "name": "Horacalcum",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Armor / Medium",
+      "list": "(no list)",
+      "name": "Horacalcum",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Armor / Heavy",
+      "list": "(no list)",
+      "name": "Horacalcum",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Horacalcum ~ Weapon",
+      "list": "(no list)",
+      "name": "Horacalcum",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Inubrix ~ Ammunition",
+      "list": "(no list)",
+      "name": "Inubrix",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Inubrix ~ Weapon",
+      "list": "(no list)",
+      "name": "Inubrix",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Armor / Light",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Armor / Medium",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Armor / Heavy",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Shield",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Weapon",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Noqual ~ Item",
+      "list": "(no list)",
+      "name": "Noqual",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Hot ~ Armor",
+      "list": "(no list)",
+      "name": "Siccatite (Hot)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Hot ~ Weapon",
+      "list": "(no list)",
+      "name": "Siccatite (Hot)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Cold ~ Armor",
+      "list": "(no list)",
+      "name": "Siccatite (Cold)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Material ~ Siccatite / Cold ~ Weapon",
+      "list": "(no list)",
+      "name": "Siccatite (Cold)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 1",
+      "list": "(no list)",
+      "name": "Skillchip Skill",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 2",
+      "list": "(no list)",
+      "name": "Skillchip Skill",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 3",
+      "list": "(no list)",
+      "name": "Skillchip Skill",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 4",
+      "list": "(no list)",
+      "name": "Skillchip Skill",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Ability ~ Skillchip / Mark 5",
+      "list": "(no list)",
+      "name": "Skillchip Skill",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Quality ~ Timeworn ~ Item / Technological",
+      "list": "(no list)",
+      "name": "Timeworn",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "Special Quality ~ Laser Sight ~ Firearm",
+      "list": "(no list)",
+      "name": "Laser Sight",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_ARMR_LT",
+      "list": "(no list)",
+      "name": "HORACALCUM_ARMR_LT",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_ARMR_MED",
+      "list": "(no list)",
+      "name": "HORACALCUM_ARMR_MED",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_ARMR_HVY",
+      "list": "(no list)",
+      "name": "HORACALCUM_ARMR_HVY",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "HORACALCUM_WEAP",
+      "list": "(no list)",
+      "name": "HORACALCUM_WEAP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "INUBRIX_WEAP",
+      "list": "(no list)",
+      "name": "INUBRIX_WEAP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_ARMR_LT",
+      "list": "(no list)",
+      "name": "NOQUAL_ARMR_LT",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_ARMR_MED",
+      "list": "(no list)",
+      "name": "NOQUAL_ARMR_MED",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_ARMR_HVY",
+      "list": "(no list)",
+      "name": "NOQUAL_ARMR_HVY",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_SHLD",
+      "list": "(no list)",
+      "name": "NOQUAL_SHLD",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "NOQUAL_WEAP",
+      "list": "(no list)",
+      "name": "NOQUAL_WEAP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SICC_HOT_ARMR",
+      "list": "(no list)",
+      "name": "SICC_HOT_ARMR",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SICC_HOT_WEAP",
+      "list": "(no list)",
+      "name": "SICC_HOT_WEAP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SICC_COLD_ARMR",
+      "list": "(no list)",
+      "name": "SICC_COLD_ARMR",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SICC_COLD_WEAP",
+      "list": "(no list)",
+      "name": "SICC_COLD_WEAP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_1",
+      "list": "(no list)",
+      "name": "SKILLCHIP_1",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_2",
+      "list": "(no list)",
+      "name": "SKILLCHIP_2",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_3",
+      "list": "(no list)",
+      "name": "SKILLCHIP_3",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_4",
+      "list": "(no list)",
+      "name": "SKILLCHIP_4",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "SKILLCHIP_5",
+      "list": "(no list)",
+      "name": "SKILLCHIP_5",
+      "reason": "equipmods"
+    },
+    {
+      "book": "TG",
+      "key": "TIMEWORN",
+      "list": "(no list)",
+      "name": "TIMEWORN",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ANAR",
+      "key": "Special Quality ~ Combat-Trained ~ Animal",
+      "list": "(no list)",
+      "name": "Combat-Trained",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ANAR",
+      "key": "COMBAT_TRAINED",
+      "list": "(no list)",
+      "name": "COMBAT_TRAINED",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MAH",
+      "key": "Special Quality ~ Seax Strength",
+      "list": "(no list)",
+      "name": "Seax Strength",
+      "reason": "equipmods"
+    },
+    {
+      "book": "MAH",
+      "key": "Special Quality ~ Split-blade Dexterity",
+      "list": "(no list)",
+      "name": "Split-blade Dexterity",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_arms_armor_lst_10)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_arms_armor_lst_10)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_40)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_40)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_41)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_41)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_42)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_42)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_43)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_43)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_44)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_44)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ACO",
+      "key": "Special Ability ~ Corsair ~ Armor",
+      "list": "(no list)",
+      "name": "Corsair",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "Special Ability ~ Crusading ~ Armor",
+      "list": "(no list)",
+      "name": "Crusading",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "Special Ability ~ Skewering ~ Melee",
+      "list": "(no list)",
+      "name": "Skewering",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "CORSAIR",
+      "list": "(no list)",
+      "name": "CORSAIR",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "CRUSADING",
+      "list": "(no list)",
+      "name": "CRUSADING",
+      "reason": "equipmods"
+    },
+    {
+      "book": "ACO",
+      "key": "SKEWERING",
+      "list": "(no list)",
+      "name": "SKEWERING",
+      "reason": "equipmods"
     }
   ],
   "lists": [
     {
-      "dropped": 2014,
+      "dropped": 2085,
       "dropped_by_reason": {
-        "duplicate_key": 343,
-        "equipmods": 1671
+        "duplicate_key": 347,
+        "equipmods": 1738
       },
       "list": "(no list)",
       "shown": 0,
       "shown_with_no_type_tags": 0,
-      "source": 2014
+      "source": 2085
     },
     {
-      "dropped": 26,
+      "dropped": 29,
       "dropped_by_reason": {
-        "duplicate_key": 17,
+        "duplicate_key": 20,
         "template": 9
       },
       "list": "Armor",
-      "shown": 68,
+      "shown": 75,
       "shown_with_no_type_tags": 0,
-      "source": 94
+      "source": 104
     },
     {
-      "dropped": 75,
+      "dropped": 211,
       "dropped_by_reason": {
-        "codex_named_unit": 59,
-        "duplicate_key": 14,
+        "codex_named_unit": 69,
+        "duplicate_key": 140,
         "forget_directive": 2
       },
       "list": "Gear",
-      "shown": 1740,
-      "shown_with_no_type_tags": 204,
-      "source": 1815
+      "shown": 2221,
+      "shown_with_no_type_tags": 209,
+      "source": 2432
     },
     {
-      "dropped": 84,
+      "dropped": 89,
       "dropped_by_reason": {
-        "codex_named_unit": 19,
+        "codex_named_unit": 24,
         "duplicate_key": 65
       },
       "list": "Magic",
-      "shown": 3733,
+      "shown": 3869,
       "shown_with_no_type_tags": 0,
-      "source": 3817
+      "source": 3958
     },
     {
-      "dropped": 4,
+      "dropped": 7,
       "dropped_by_reason": {
-        "duplicate_key": 3,
+        "duplicate_key": 6,
         "template": 1
       },
       "list": "Shields",
-      "shown": 34,
+      "shown": 35,
       "shown_with_no_type_tags": 0,
-      "source": 38
+      "source": 42
     },
     {
-      "dropped": 161,
+      "dropped": 197,
       "dropped_by_reason": {
-        "duplicate_key": 116,
+        "duplicate_key": 152,
         "template": 45
       },
       "list": "Weapons",
-      "shown": 529,
+      "shown": 597,
       "shown_with_no_type_tags": 0,
-      "source": 690
+      "source": 794
     }
   ],
   "not_drop_reasons": {

@@ -1510,9 +1510,8 @@ pub(super) fn arcanist_spells_per_day(level: u8) -> [Option<i16>; 10] {
 
 /// Return the list of unmet conditions for this grounding's bounded
 /// prepared-spellbook posture. An empty list means the posture is fully
-/// supported: an Arcanist at a supported level, with at least one spell
-/// recorded (`AcquisitionMode::Known`) and at least one prepared today
-/// (`AcquisitionMode::Prepared`), every prepared spell already recorded,
+/// supported: an Arcanist at a supported level (its spellbook may be
+/// empty: blank spell lines, not a refusal), every prepared spell already recorded,
 /// and no spell level's prepared count exceeding that level's total slot
 /// budget (base table count + the Intelligence bonus). Mirrors
 /// `unmet_wizard_spellbook_conditions`'s own shape MINUS the school-
@@ -1549,14 +1548,7 @@ pub(super) fn unmet_arcanist_spellbook_conditions(
         .map(|s| s.spell_id.as_str())
         .collect();
 
-    if recorded.is_empty() {
-        unmet.push(
-            "no arcanist spells recorded in the spellbook (AcquisitionMode::Known)".to_owned(),
-        );
-    }
-    if prepared.is_empty() {
-        unmet.push("no arcanist spells prepared today (AcquisitionMode::Prepared)".to_owned());
-    }
+    // An empty spellbook is a sheet with blank spell lines, not a refusal.
 
     for spell_id in &prepared {
         if !recorded.contains(spell_id) {
@@ -1998,14 +1990,7 @@ pub(super) fn unmet_warpriest_spellbook_conditions(
         .map(|s| s.spell_id.as_str())
         .collect();
 
-    if recorded.is_empty() {
-        unmet.push(
-            "no warpriest spells recorded in the spellbook (AcquisitionMode::Known)".to_owned(),
-        );
-    }
-    if prepared.is_empty() {
-        unmet.push("no warpriest spells prepared today (AcquisitionMode::Prepared)".to_owned());
-    }
+    // An empty spellbook is a sheet with blank spell lines, not a refusal.
 
     for spell_id in &prepared {
         if !recorded.contains(spell_id) {

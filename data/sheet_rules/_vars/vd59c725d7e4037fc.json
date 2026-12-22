@@ -1,1 +1,1 @@
-{"var":"vd59c725d7e4037fc","label":"Halfling Bloodrager Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:183"]}}
+{"var":"vd59c725d7e4037fc","label":"Halfling Bloodrager Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:halfling_favored_class_bonus_dodge"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:halfling_favored_class_bonus_dodge","expr":{"Const":1},"when":"Always"}],"provenance":{}}

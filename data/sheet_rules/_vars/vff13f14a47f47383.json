@@ -1,0 +1,1 @@
+{"var":"vff13f14a47f47383","label":"Orc Racial Casterlevel","declared_by":["bestiary:ability:racial_traits_orc"],"contributions":[{"rule_id":"bestiary:ability:racial_traits_orc","expr":"Level","when":"Always"}],"provenance":{}}

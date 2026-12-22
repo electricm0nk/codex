@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wendo Domain ~ Monkey",
+    "name": "Monkey Domain",
+    "class": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wendo Domain ~ Monkey"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WendoDomainChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Monkey Domain ~ Familiar|Monkey Domain ~ Monkey Athletics"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainMonkeyLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainMonkeyDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainMonkeyTimes|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainMonkeyLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainMonkeyDC|10+(DomainMonkeyLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainMonkeyTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Medium=1|Beguiling Gift|Medium=2|Spider Climb|Medium=3|Cacophonous Call|Medium=4|Freedom of Movement|Medium=5|Summon Nature's Ally V (Dire Ape or Girallon Only)|Medium=6|Confusion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 120,
+    "record_key": "Wendo Domain ~ Monkey"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

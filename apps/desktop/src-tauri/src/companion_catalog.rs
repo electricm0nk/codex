@@ -105,6 +105,8 @@ fn book_wire_code(corpus_book: &str) -> &'static str {
         "advanced_race_guide" => "ARG",
         "advanced_players_guide" => "APG",
         "book_of_the_damned_volume_1" => "BOTD1",
+        // The code `equipment_catalog` already serves this book's items under.
+        "animal_archive" => "ANAR",
         other => panic!(
             "companion_catalog: no wire code for companion book {other:?}. Add one here and its \
              display label in the frontend's book map before registering the book."
@@ -389,7 +391,14 @@ fn serve_ability_description(
     book: &str,
     record: &companion_chassis::CompanionAbilityRecord,
 ) -> Option<String> {
-    crate::converted_prose::description_for(book, "companion", record.key)
+    crate::converted_prose::description_for(book, "companion", record.key).or_else(|| {
+        // A book added through the added-books inventory is converted under the kinds that
+        // inventory gives its rows (`Llama ~ Spit` is a monster ability there): the same book's
+        // record of the same key, under those kinds.
+        ["monster_ability", "race_trait"]
+            .iter()
+            .find_map(|kind| crate::converted_prose::description_in_book(book, kind, record.key))
+    })
 }
 
 

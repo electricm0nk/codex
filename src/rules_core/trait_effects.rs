@@ -1584,7 +1584,8 @@ pub struct TraitSituationalSkillBonus {
 /// The 3-of-59 `ultimate_campaign` `trait_content` records whose corpus
 /// `BONUS` token set includes a `BONUS:SITUATION` clause -- see the
 /// module doc comment's "Seventh slice" section for the exact filter and
-/// this cycle's re-derivation against the live corpus JSON.
+/// this cycle's re-derivation against the live corpus JSON -- and one
+/// campaign trait (Brigand) whose oracle row states its situational bonus in words.
 pub static SITUATIONAL_SKILL_TRAIT_BONUSES: &[TraitSituationalSkillBonus] = &[
     TraitSituationalSkillBonus {
         trait_id: "trait:trait_almost_human",
@@ -1612,6 +1613,22 @@ pub static SITUATIONAL_SKILL_TRAIT_BONUSES: &[TraitSituationalSkillBonus] = &[
         situational: &[("Bluff", "to fool someone", 1)],
         flat_skill: Some(("skill:diplomacy", 1)),
         description: "People find it easy to put their faith in you. You gain a +1 trait bonus on Bluff checks made to fool someone. You also gain a +1 trait bonus on Diplomacy checks, and Diplomacy is always a class skill for you.",
+    },
+    // A campaign trait of a player's guide the converter does not read (the pinned oracle's
+    // `kmpg_abilities.lst:9`, `TYPE:Trait.CampaignTrait`): its row states the bonus in its words
+    // only, transcribed here; the setting's place names are left out of the description.
+    TraitSituationalSkillBonus {
+        trait_id: "trait:trait_brigand",
+        corpus_key: "Brigand",
+        name: "Brigand",
+        situational: &[
+            ("Bluff", "when dealing with brigands, thieves, bandits, and their ilk", 1),
+            ("Diplomacy", "when dealing with brigands, thieves, bandits, and their ilk", 1),
+            ("Intimidate", "when dealing with brigands, thieves, bandits, and their ilk", 1),
+            ("Sense Motive", "when dealing with brigands, thieves, bandits, and their ilk", 1),
+        ],
+        flat_skill: None,
+        description: "You know how to ambush travelers, bully traders, avoid the law, and camp where no one might find you. You gain a +1 trait bonus on Bluff, Diplomacy, Intimidate, and Sense Motive checks when dealing with brigands, thieves, bandits, and their ilk.",
     },
 ];
 
@@ -3048,9 +3065,10 @@ mod tests {
 
     // -- Seventh slice: BONUS:SITUATION traits ------------------------
 
+    /// The three book records and the campaign trait Brigand.
     #[test]
-    fn situational_table_has_exactly_three_entries() {
-        assert_eq!(SITUATIONAL_SKILL_TRAIT_BONUSES.len(), 3);
+    fn situational_table_has_exactly_four_entries() {
+        assert_eq!(SITUATIONAL_SKILL_TRAIT_BONUSES.len(), 4);
     }
 
     /// No trait id in this table also appears in any earlier skill-shaped
@@ -3231,6 +3249,17 @@ mod tests {
             situational_skill_trait_magnitude_is_grounded_for_corpus_key("Trait ~ Trustworthy"),
             Some(2)
         );
+    }
+
+    /// The campaign trait Brigand (a player's guide the converter does not read; its oracle row
+    /// carries the +1 in its words only) is held: one situational fact per skill it names, +1 each.
+    #[test]
+    fn the_brigand_campaign_trait_holds_its_four_situational_skill_facts() {
+        let facts = situational_skill_facts_from_traits(&["trait:trait_brigand".to_string()]);
+        let skills: Vec<(&str, i16)> = facts.iter().map(|fact| (fact.skill_name, fact.bonus)).collect();
+        assert_eq!(skills, vec![("Bluff", 1), ("Diplomacy", 1), ("Intimidate", 1), ("Sense Motive", 1)]);
+        assert!(facts.iter().all(|fact| fact.circumstance == "when dealing with brigands, thieves, bandits, and their ilk"));
+        assert_eq!(situational_skill_trait_magnitude_is_grounded_for_corpus_key("Brigand"), Some(4));
     }
 
     /// A corpus key outside the table is honestly `None`.

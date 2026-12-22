@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Shared Quarry",
+    "category": "Combat",
+    "name": "Shared Quarry",
+    "description": "When working together, you and your companions are skilled at taking down particular targets. Allies sharing your favored enemy bonuses from hunter's bond gain an additional benefit against a creature you've denoted as your quarry. Affected allies gain a +1 insight bonus on attack rolls against your quarry; this bonus increases to +4 on attack rolls to confirm critical hits against your quarry. If your hunter's bond is with an animal companion, your companion gains the full benefits of your quarry class feature when you denote a quarry.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=Special Ability,Ranger ~ Hunter's Bond,Ranger ~ Quarry"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 38,
+    "record_key": "Shared Quarry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

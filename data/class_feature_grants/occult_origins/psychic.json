@@ -1,0 +1,152 @@
+[
+  {
+    "key": "Psychic Discipline Enlightenment ~ Bonus Spells",
+    "class": "Psychic",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 183
+    }
+  },
+  {
+    "key": "Psychic Discipline Enlightenment ~ Empty Mind",
+    "class": "Psychic",
+    "level": 13,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 183
+    }
+  },
+  {
+    "key": "Psychic Discipline Enlightenment ~ Expanded Awareness",
+    "class": "Psychic",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 183
+    }
+  },
+  {
+    "key": "Psychic Discipline Enlightenment ~ Focused Trance",
+    "class": "Psychic",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 183
+    }
+  },
+  {
+    "key": "Psychic Discipline Enlightenment ~ Patient Insight",
+    "class": "Psychic",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 183
+    }
+  },
+  {
+    "key": "Psychic Discipline Rebirth ~ Bonus Spells",
+    "class": "Psychic",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 184
+    }
+  },
+  {
+    "key": "Psychic Discipline Rebirth ~ Mnemonic Esoterica",
+    "class": "Psychic",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 184
+    }
+  },
+  {
+    "key": "Psychic Discipline Rebirth ~ Past-Life Memories",
+    "class": "Psychic",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 184
+    }
+  },
+  {
+    "key": "Psychic Discipline Rebirth ~ Physical Regression",
+    "class": "Psychic",
+    "level": 13,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 184
+    }
+  },
+  {
+    "key": "Psychic Discipline Rebirth ~ Resurgence",
+    "class": "Psychic",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 184
+    }
+  }
+]

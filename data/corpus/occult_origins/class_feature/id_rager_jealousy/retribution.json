@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Jealousy ~ Retribution",
+    "name": "Retribution",
+    "class": "Id Rager / Jealousy",
+    "description": "When the id rager is raging, each time a creature attacks her, whether that attack hits or misses, it enrages the id rager. Until the end of her next turn, any attack the id rager makes that hits the creature that has attacked her deals 2d8 extra points of damage. This extra damage is precision damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Jealousy ~ Retribution"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2f"
+      },
+      {
+        "key": "DESC",
+        "value": "When the id rager is raging, each time a creature attacks her, whether that attack hits or misses, it enrages the id rager. Until the end of her next turn, any attack the id rager makes that hits the creature that has attacked her deals 2d8 extra points of damage. This extra damage is precision damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 322,
+    "record_key": "Id Rager / Jealousy ~ Retribution"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

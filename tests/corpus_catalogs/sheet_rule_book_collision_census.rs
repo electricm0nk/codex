@@ -58,27 +58,37 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("class_feature", "tempest_druid_sodden_shore_sense"),
     ("class_feature", "verdant_bloodline"),
     ("equipment", "aklys"),
+    // adventurers_armory printed these first; the later printing's data states the bonus as a
+    // number (portable alchemist's lab, area map, juggler's kit) or words the rule more fully
+    // (fuse grenade, skyrocket). `find()` takes an equipment printing that states a number over
+    // one that states words only, so the first three keep their bonus; the last two print the
+    // first book's shorter words.
+    ("equipment", "alchemist_s_lab_portable"),
+    ("equipment", "area_map"),
     ("equipment", "binding_contract"),
     ("equipment", "cat_s_eye_crown"),
     ("equipment", "celestial_shield"),
     ("equipment", "corset_of_the_vishkanya"),
     ("equipment", "dawnflower_sash"),
     ("equipment", "dogslicer"),
-    ("equipment", "elysian_shield"),
+    ("equipment", "codex_named_unit_equipment_ultimate_equipment_ue_equip_arms_armor_lst_129"),
+    ("equipment", "fuse_grenade"),
     ("equipment", "halo_of_inner_calm"),
     ("equipment", "horsechopper"),
+    ("equipment", "juggler_s_kit"),
     ("equipment", "madu_leather"),
     ("equipment", "madu_steel"),
     ("equipment", "mammoth_hide"),
     ("equipment", "ring_of_rat_fangs"),
     ("equipment", "ring_of_the_sophisticate"),
+    ("equipment", "skyrocket_firework"),
     ("equipment", "slippers_of_the_triton"),
     ("equipment", "stonemist_cloak"),
     // Surfaced when the feat's redacted tokens kept a neutral name (both printings read
     // "requirement withheld" before, so they looked the same): the Inner Sea World Guide printing
     // carries a +2 line the Adventurer's Guide reprint states as words. `find()` picks
     // `adventurers_guide`, the newer printing.
-    ("feat", "aldori_dueling_mastery"),
+    ("feat", "codex_named_unit_feat_adventurers_guide_ag_feats_lst_15"),
     // melee_tactics_toolbox first printed it; the ultimate_wilderness reprint words the same rule
     // differently. `find()` picks `ultimate_wilderness`, the newer printing.
     ("feat", "aquatic_combatant"),
@@ -91,6 +101,14 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("feat", "sociable"),
     ("feat", "voice_of_the_sibyl"),
     ("feat", "warrior_priest"),
+    // Race alternate favored class bonuses the Advanced Player's Guide printed first as words only; the Advanced
+    // Race Guide reprint states the bonus (a pool or skill situation number). `find()` takes a race trait
+    // printing that states a number over one that states words only, so all five take the reprint.
+    ("race_trait", "favored_class_bonus_energy_resistance_druid"),
+    ("race_trait", "favored_class_bonus_skills_creature_attitude"),
+    ("race_trait", "favored_class_bonus_skills_feint_gather_information"),
+    ("race_trait", "favored_class_bonus_skills_intimidate_identify_creatures"),
+    ("race_trait", "favored_class_bonus_skills_social"),
 ];
 
 const HELD_KINDS: &[&str] = &["feat", "trait", "equipment", "spell", "skill", "race_trait", "class_feature"];

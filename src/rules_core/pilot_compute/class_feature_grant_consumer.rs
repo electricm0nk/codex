@@ -2425,9 +2425,14 @@ mod tests {
         // `samurai ~ Challenge@1`, `cavalier ~ Challenge@1`, `inquisitor ~ Bane@5`,
         // `alchemist ~ Mutagen@1`; `chain_unresolvable` +25 and `no_record_at_all` +1 are the
         // same new grants landing in the buckets this census already reports.
+        //
+        // (256, 56, 0, 68, 2) -> (255, 56, 0, 69, 2): the converter no longer folds an organized-play
+        // `_pfs/` `.MOD` row into a record's shipped tokens. `cavalier ~ Expert Trainer` had read the
+        // overlay's last-wins DESC ("not allowed in PFS ..."); it now states its own words, whose bonus
+        // is a term (`+<cavalier level / 2>`), so it moves from admitted to the chain bucket.
         assert_eq!(
             (already_admitted, newly_resolved, class_excluded_otherwise_resolvable, chain_unresolvable, no_record_at_all),
-            (256, 56, 0, 68, 2),
+            (255, 56, 0, 69, 2),
             "live scale moved -- already_admitted={already_admitted} newly_resolved={newly_resolved} \
              class_excluded_otherwise_resolvable={class_excluded_otherwise_resolvable} \
              chain_unresolvable={chain_unresolvable} no_record_at_all={no_record_at_all} \

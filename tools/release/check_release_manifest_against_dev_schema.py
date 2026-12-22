@@ -67,7 +67,7 @@ def _check(manifest_path: Path) -> int:
             print(f"  - {where}: {err.message}", file=sys.stderr)
         return 2
 
-    # The notes come from the release pointer; the update file's label is a fixed legacy string.
+    # The notes come from the release pointer; the update file carries no label it could name.
     notes_rel = read_pointer(REPO_ROOT).get("notes_path", "")
     coherence_errors = _coherence_check(REPO_ROOT, manifest, manifest_path, notes_rel)
     if coherence_errors:

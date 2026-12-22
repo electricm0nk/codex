@@ -200,7 +200,15 @@ mod tests {
         // live catalog, not incremented on faith.
         // + 46 gap rows of the two Player Companion books (adventurers_armory_2 15,
         // melee_tactics_toolbox 31): 2227 -> 2273.
-        assert_eq!(checked, 2273, "the whole ingested feat catalog must be checked");
+        // + 4 gap rows of adventurers_armory: 2273 -> 2277.
+        // + 10 gap rows of technology_guide: 2277 -> 2287.
+        // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324.
+        // + 13 gap rows of animal_archive: 2324 -> 2337.
+        // + 67 gap rows of martial_arts_handbook: 2337 -> 2404.
+        // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
+        // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451;
+        // + 21 of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
+        assert_eq!(checked, 2498, "the whole ingested feat catalog must be checked");
     }
 
     /// A longer feat whose name merely begins with a grounded key must not

@@ -5,6 +5,7 @@
     "cost_gp": 720.0,
     "description": "A tiny glass bead that transforms, on command, into a 2-foot-tall pile of burning logs lasting 8 hours.",
     "key": "Campfire Bead",
+    "weight_lbs": 0.0,
     "name": "Campfire Bead",
     "raw_bonus_chains": [],
     "raw_tokens": [

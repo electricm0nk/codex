@@ -616,28 +616,6 @@
     },
     {
       "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:aldori_swordlord",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 4 of: requires Dazzling Display, requires Exotic Weapon Proficiency and requires Aldori dueling sword chosen for Exotic Weapon Proficiency, requires Weapon Finesse, requires Weapon Focus and requires Aldori dueling sword chosen for Weapon Focus"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 4 of: Acrobatics ranks at least 3, Intimidate ranks at least 5, Knowledge (Nobility) ranks at least 3, Sense Motive ranks at least 3"
-        }
-      ],
-      "hitDie": 10,
-      "label": "Aldori Swordlord",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
       "book": "core_rulebook",
       "classId": "class:arcane_archer",
       "entryRequirements": [
@@ -766,33 +744,6 @@
     },
     {
       "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:aspis_agent",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 7 of: Appraise ranks at least 5, Bluff ranks at least 5, Craft (Traps) ranks at least 5, Disable Device ranks at least 5, Intimidate ranks at least 5, Knowledge (History) ranks at least 5, Perception ranks at least 5"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires proficiency with Whip"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 1 of: requires Trap Sense, requires Detect Secret Doors"
-        }
-      ],
-      "hitDie": 8,
-      "label": "Aspis Agent",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
       "book": "core_rulebook",
       "classId": "class:assassin",
       "entryRequirements": [
@@ -836,38 +787,6 @@
       ],
       "hitDie": 10,
       "label": "Battle Herald",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:bellflower_tiller",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires alignment CG"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 2 of: requires 1 Teamwork from feat"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 4 of: Disguise ranks at least 5, Knowledge (Local) ranks at least 3, Stealth ranks at least 5, Survival ranks at least 5"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 1 of: Sneak Attack Dice at least 2, at least 2 of: requires 1 Vigilante Talent from special ability"
-        }
-      ],
-      "hitDie": 8,
-      "label": "Bellflower Tiller",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -939,7 +858,494 @@
     {
       "blocker": null,
       "book": "adventurers_guide",
-      "classId": "class:cyphermage",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_136",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG or CG"
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "requires Armor Proficiency, Heavy"
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Diplomacy ranks at least 5, Intimidate ranks at least 5"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 136",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_170",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "met",
+          "text": "requires Armor Proficiency, Heavy"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or LN or LE"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Intimidate ranks at least 5, Knowledge (Planes) ranks at least 2"
+        },
+        {
+          "condition": "Must slay a devil with HD greater than your own. This must be witnessed by a Hellknight",
+          "status": "situational",
+          "text": "Must slay a devil with HD greater than your own. This must be witnessed by a Hellknight"
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "base attack bonus at least 5"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 170",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_186",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or LN or LE"
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "requires Armor Proficiency, Medium"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: requires Arcane Armor Training, requires Warrior Priest (Mythic)"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Intimidate ranks at least 2, Knowledge (Planes) ranks at least 5, Spellcraft ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest spell level at least 3"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 186",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_213",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG or CG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Knowledge (Dungeoneering) ranks at least 5, Knowledge (Nature) ranks at least 2, Survival ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires proficiency with Longbow, requires proficiency with Martial weapons"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 213",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_231",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG or CG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires Scholar, requires Spell Mastery"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Spellcraft ranks at least 5, Knowledge (Arcana) ranks at least 5, Knowledge (Nature) ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest arcane spell level at least 3"
+        },
+        {
+          "condition": "requires a prepared caster",
+          "status": "situational",
+          "text": "requires a prepared caster"
+        }
+      ],
+      "hitDie": 6,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 231",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_279",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 4 of: Acrobatics ranks at least 5, Disable Device ranks at least 4, Knowledge (History) ranks at least 4, Perception ranks at least 5"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 279",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_297",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Magical Aptitude (Spellcraft)"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires 1 ItemCreation from feat"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Knowledge (Arcana) ranks at least 5, Spellcraft ranks at least 5, Use Magic Device ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: highest arcane spell level at least 2, highest divine spell level at least 2"
+        }
+      ],
+      "hitDie": 6,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 297",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_3",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 4 of: requires Dazzling Display, requires Exotic Weapon Proficiency and requires Aldori dueling sword chosen for Exotic Weapon Proficiency, requires Weapon Finesse, requires Weapon Focus and requires Aldori dueling sword chosen for Weapon Focus"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 4 of: Acrobatics ranks at least 3, Intimidate ranks at least 5, Knowledge (Nobility) ranks at least 3, Sense Motive ranks at least 3"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 3",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_325",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 4 of: requires Alertness (Perception), requires Exotic Weapon Proficiency and requires Sawtooth sabre chosen for Exotic Weapon Proficiency, requires Two-Weapon Fighting (attack), requires Weapon Focus and requires Sawtooth sabre chosen for Weapon Focus"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LE"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Intimidate ranks at least 5, Perception ranks at least 5, Stealth ranks at least 5"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 325",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_360",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires Iron Will, requires Spirit Beacon from feat (no record in the corpus)"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Diplomacy ranks at least 5, Knowledge (Religion) ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "Familiar Master LVL at least 1"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 360",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_397",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG or CG or LN or TN or CN"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Iron Will"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 4 of: Diplomacy ranks at least 5, Knowledge (History) ranks at least 2, Knowledge (Local) ranks at least 2, Sense Motive ranks at least 5"
+        }
+      ],
+      "hitDie": 10,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 397",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_413",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment NG or LN or TN or CN or NE"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Storm-Lashed"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 4 of: Fly ranks at least 3, Knowledge (History) ranks at least 6, Knowledge (Nature) ranks at least 6, Swim ranks at least 3"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest spell level at least 2"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 413",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_460",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG or CG or LN or TN or CN"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires Catch Off-Guard, requires Twilight Tattoo (Disguise)"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 5 of: Bluff ranks at least 5, Disguise ranks at least 5, Knowledge (Local) ranks at least 2, Linguistics ranks at least 2, Stealth ranks at least 5"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 460",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_474",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment NG or CG or TN or CN or NE or CE"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "Has Weapon Finesse Feat exactly 1"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: requires Alertness (Perception), requires Athletic (Climb), requires Deceitful (Bluff), requires Deft Hands (Disable Device), requires Magical Aptitude (Spellcraft), requires Persuasive (Diplomacy), requires Stealthy (Escape Artist)"
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "not requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "Knowledge (Local) ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Acrobatics ranks at least 5, Bluff ranks at least 5, Climb ranks at least 5, Disable Device ranks at least 5, Knowledge (History) ranks at least 5, Knowledge (Nobility) ranks at least 5, Sense Motive ranks at least 5, Sleight of Hand ranks at least 5, Stealth ranks at least 5, Use Magic Device ranks at least 5"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 474",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_61",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 7 of: Appraise ranks at least 5, Bluff ranks at least 5, Craft (Traps) ranks at least 5, Disable Device ranks at least 5, Intimidate ranks at least 5, Knowledge (History) ranks at least 5, Perception ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires proficiency with Whip"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: requires Trap Sense, requires Detect Secret Doors"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 61",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_adventurers_guide_ag_classes_lst_76",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment CG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires 1 Teamwork from feat"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 4 of: Disguise ranks at least 5, Knowledge (Local) ranks at least 3, Stealth ranks at least 5, Survival ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: Sneak Attack Dice at least 2, at least 2 of: requires 1 Vigilante Talent from special ability"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Codex Named Unit Class Adventurers Guide Ag Classes Lst 76",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "adventurers_guide",
+      "classId": "class:codex_named_unit_class_inner_sea_magic_ism_classes_lst_62",
       "entryRequirements": [
         {
           "condition": null,
@@ -964,6 +1370,53 @@
       ],
       "hitDie": 6,
       "label": "Cyphermage",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "inner_sea_world_guide",
+      "classId": "class:codex_named_unit_class_inner_sea_world_guide_iswg_classes_lst_5",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Harrowed"
+        },
+        {
+          "condition": null,
+          "status": "met",
+          "text": "not requires alignment TN"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: Knowledge (Arcana) ranks at least 5, Knowledge (Religion) ranks at least 5"
+        },
+        {
+          "condition": "requires 5 ranks in a perform skill",
+          "status": "situational",
+          "text": "requires 5 ranks in a perform skill"
+        },
+        {
+          "condition": "requires 3 Divination school spells of level 0 or higher",
+          "status": "situational",
+          "text": "requires 3 Divination school spells of level 0 or higher"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: highest arcane spell level at least 3, highest divine spell level at least 3"
+        },
+        {
+          "condition": "Must own a Harrow deck",
+          "status": "situational",
+          "text": "Must own a Harrow deck"
+        }
+      ],
+      "hitDie": 6,
+      "label": "Codex Named Unit Class Inner Sea World Guide Iswg Classes Lst 5",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -1380,38 +1833,6 @@
     {
       "blocker": null,
       "book": "adventurers_guide",
-      "classId": "class:golden_legionnaire",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires alignment LG or NG or CG"
-        },
-        {
-          "condition": null,
-          "status": "met",
-          "text": "requires Armor Proficiency, Heavy"
-        },
-        {
-          "condition": null,
-          "status": "met",
-          "text": "base attack bonus at least 5"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 2 of: Diplomacy ranks at least 5, Intimidate ranks at least 5"
-        }
-      ],
-      "hitDie": 10,
-      "label": "Golden Legionnaire",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
       "classId": "class:gray_corsair",
       "entryRequirements": [
         {
@@ -1432,127 +1853,6 @@
       ],
       "hitDie": 8,
       "label": "Gray Corsair",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "inner_sea_world_guide",
-      "classId": "class:harrower",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires Harrowed"
-        },
-        {
-          "condition": null,
-          "status": "met",
-          "text": "not requires alignment TN"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 1 of: Knowledge (Arcana) ranks at least 5, Knowledge (Religion) ranks at least 5"
-        },
-        {
-          "condition": "requires 5 ranks in a perform skill",
-          "status": "situational",
-          "text": "requires 5 ranks in a perform skill"
-        },
-        {
-          "condition": "requires 3 Divination school spells of level 0 or higher",
-          "status": "situational",
-          "text": "requires 3 Divination school spells of level 0 or higher"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 1 of: highest arcane spell level at least 3, highest divine spell level at least 3"
-        },
-        {
-          "condition": "Must own a Harrow deck",
-          "status": "situational",
-          "text": "Must own a Harrow deck"
-        }
-      ],
-      "hitDie": 6,
-      "label": "Harrower",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:hellknight",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "met",
-          "text": "requires Armor Proficiency, Heavy"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires alignment LG or LN or LE"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 2 of: Intimidate ranks at least 5, Knowledge (Planes) ranks at least 2"
-        },
-        {
-          "condition": "Must slay a devil with HD greater than your own. This must be witnessed by a Hellknight",
-          "status": "situational",
-          "text": "Must slay a devil with HD greater than your own. This must be witnessed by a Hellknight"
-        },
-        {
-          "condition": null,
-          "status": "met",
-          "text": "base attack bonus at least 5"
-        }
-      ],
-      "hitDie": 10,
-      "label": "Hellknight",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:hellknight_signifer",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires alignment LG or LN or LE"
-        },
-        {
-          "condition": null,
-          "status": "met",
-          "text": "requires Armor Proficiency, Medium"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 1 of: requires Arcane Armor Training, requires Warrior Priest (Mythic)"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 3 of: Intimidate ranks at least 2, Knowledge (Planes) ranks at least 5, Spellcraft ranks at least 5"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "highest spell level at least 3"
-        }
-      ],
-      "hitDie": 8,
-      "label": "Hellknight Signifer",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -1612,33 +1912,6 @@
       ],
       "hitDie": 10,
       "label": "Horizon Walker",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:lantern_bearer",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires alignment LG or NG or CG"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 3 of: Knowledge (Dungeoneering) ranks at least 5, Knowledge (Nature) ranks at least 2, Survival ranks at least 5"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 2 of: requires proficiency with Longbow, requires proficiency with Martial weapons"
-        }
-      ],
-      "hitDie": 10,
-      "label": "Lantern Bearer",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -1757,43 +2030,6 @@
     {
       "blocker": null,
       "book": "adventurers_guide",
-      "classId": "class:magaambyan_arcanist",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires alignment LG or NG or CG"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 2 of: requires Scholar, requires Spell Mastery"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 3 of: Spellcraft ranks at least 5, Knowledge (Arcana) ranks at least 5, Knowledge (Nature) ranks at least 5"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "highest arcane spell level at least 3"
-        },
-        {
-          "condition": "requires a prepared caster",
-          "status": "situational",
-          "text": "requires a prepared caster"
-        }
-      ],
-      "hitDie": 6,
-      "label": "Magaambyan Arcanist",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
       "classId": "class:mammoth_rider",
       "entryRequirements": [
         {
@@ -1826,7 +2062,7 @@
         {
           "condition": null,
           "status": "unmet",
-          "text": "at least 2 of: requires Mutagen, at least 1 of: requires Bite damage die steps, requires Infuse Mutagen"
+          "text": "at least 2 of: requires Mutagen, at least 1 of: requires Feral Mutagen, requires Infuse Mutagen"
         },
         {
           "condition": null,
@@ -2052,55 +2288,6 @@
       ],
       "hitDie": 8,
       "label": "Pathfinder Chronicler",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:pathfinder_delver",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 4 of: Acrobatics ranks at least 5, Disable Device ranks at least 4, Knowledge (History) ranks at least 4, Perception ranks at least 5"
-        }
-      ],
-      "hitDie": 8,
-      "label": "Pathfinder Delver",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:pathfinder_savant",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires Magical Aptitude (Spellcraft)"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires 1 ItemCreation from feat"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 3 of: Knowledge (Arcana) ranks at least 5, Spellcraft ranks at least 5, Use Magic Device ranks at least 5"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 1 of: highest arcane spell level at least 2, highest divine spell level at least 2"
-        }
-      ],
-      "hitDie": 6,
-      "label": "Pathfinder Savant",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -2342,60 +2529,6 @@
     {
       "blocker": null,
       "book": "adventurers_guide",
-      "classId": "class:red_mantis_assassin",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 4 of: requires Alertness (Perception), requires Exotic Weapon Proficiency and requires Sawtooth sabre chosen for Exotic Weapon Proficiency, requires Two-Weapon Fighting (attack), requires Weapon Focus and requires Sawtooth sabre chosen for Weapon Focus"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires alignment LE"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 3 of: Intimidate ranks at least 5, Perception ranks at least 5, Stealth ranks at least 5"
-        }
-      ],
-      "hitDie": 8,
-      "label": "Red Mantis Assassin",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:rivethun_emissary",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 2 of: requires Iron Will, requires Spirit Beacon from feat (no record in the corpus)"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 2 of: Diplomacy ranks at least 5, Knowledge (Religion) ranks at least 5"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "Familiar Master LVL at least 1"
-        }
-      ],
-      "hitDie": 8,
-      "label": "Rivethun Emissary",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
       "classId": "class:sanguine_angel",
       "entryRequirements": [
         {
@@ -2573,70 +2706,6 @@
     {
       "blocker": null,
       "book": "adventurers_guide",
-      "classId": "class:steel_falcon",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires alignment LG or NG or CG or LN or TN or CN"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires Iron Will"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 4 of: Diplomacy ranks at least 5, Knowledge (History) ranks at least 2, Knowledge (Local) ranks at least 2, Sense Motive ranks at least 5"
-        }
-      ],
-      "hitDie": 10,
-      "label": "Steel Falcon",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:storm_kindler",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires alignment NG or LN or TN or CN or NE"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires a specific deity"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires Storm-Lashed"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 4 of: Fly ranks at least 3, Knowledge (History) ranks at least 6, Knowledge (Nature) ranks at least 6, Swim ranks at least 3"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "highest spell level at least 2"
-        }
-      ],
-      "hitDie": 8,
-      "label": "Storm Kindler",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
       "classId": "class:student_of_perfection",
       "entryRequirements": [
         {
@@ -2710,6 +2779,38 @@
     },
     {
       "blocker": null,
+      "book": "technology_guide",
+      "classId": "class:technomancer",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires Skill Focus and requires Knowledge engineering chosen for Skill Focus, requires Technologist"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 3 of: Disable Device ranks at least 6, Knowledge (Engineering) ranks at least 6, Spellcraft ranks at least 6"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest arcane spell level at least 3"
+        },
+        {
+          "condition": "Feats: Skill Focus (Knowledge [engineering]), Technologist. Skills: Disable Device 6 ranks, Knowledge (engineering) 6 ranks, Spellcraft 6 ranks. Special: Ability to cast 3rd-level arcane spells.",
+          "status": "situational",
+          "text": "Feats: Skill Focus (Knowledge [engineering]), Technologist. Skills: Disable Device 6 ranks, Knowledge (engineering) 6 ranks, Spellcraft 6 ranks. Special: Ability to cast 3rd-level arcane spells."
+        }
+      ],
+      "hitDie": 6,
+      "label": "Technomancer",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
       "book": "ultimate_psionics",
       "classId": "class:telekinetic_weaponmaster",
       "entryRequirements": [
@@ -2763,33 +2864,6 @@
       ],
       "hitDie": 6,
       "label": "Thrallherd",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:twilight_talon",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires alignment LG or NG or CG or LN or TN or CN"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 2 of: requires Catch Off-Guard, requires Twilight Tattoo (Disguise)"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 5 of: Bluff ranks at least 5, Disguise ranks at least 5, Knowledge (Local) ranks at least 2, Linguistics ranks at least 2, Stealth ranks at least 5"
-        }
-      ],
-      "hitDie": 8,
-      "label": "Twilight Talon",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -2854,48 +2928,6 @@
       ],
       "hitDie": 10,
       "label": "War Mind",
-      "maxLevel": 10,
-      "nextLevel": 1,
-      "requirementsAllMet": false
-    },
-    {
-      "blocker": null,
-      "book": "adventurers_guide",
-      "classId": "class:westcrown_devil",
-      "entryRequirements": [
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "requires alignment NG or CG or TN or CN or NE or CE"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "Has Weapon Finesse Feat exactly 1"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 1 of: requires Alertness (Perception), requires Athletic (Climb), requires Deceitful (Bluff), requires Deft Hands (Disable Device), requires Magical Aptitude (Spellcraft), requires Persuasive (Diplomacy), requires Stealthy (Escape Artist)"
-        },
-        {
-          "condition": null,
-          "status": "met",
-          "text": "not requires a specific deity"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "Knowledge (Local) ranks at least 5"
-        },
-        {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 3 of: Acrobatics ranks at least 5, Bluff ranks at least 5, Climb ranks at least 5, Disable Device ranks at least 5, Knowledge (History) ranks at least 5, Knowledge (Nobility) ranks at least 5, Sense Motive ranks at least 5, Sleight of Hand ranks at least 5, Stealth ranks at least 5, Use Magic Device ranks at least 5"
-        }
-      ],
-      "hitDie": 8,
-      "label": "Westcrown Devil",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false

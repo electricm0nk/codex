@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 400.0,
+    "description": "+4 on Survival checks to predict the weather or on Perception checks to notice haunts.",
+    "key": "Quicksilver Barometer",
+    "name": "Quicksilver Barometer",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools"
+      },
+      {
+        "key": "COST",
+        "value": "400"
+      },
+      {
+        "key": "WT",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "SPROP",
+        "value": " +4 on Survival checks to predict the weather or on Perception checks to notice haunts."
+      }
+    ],
+    "weight_lbs": 12.0
+  },
+  "ingested_at": "2026-12-15T17:53:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_equip_general.lst",
+    "record_key": "Quicksilver Barometer",
+    "sha256": "fe7a1c6cac4e31d092204d4d34067220d39eca789f710d4e002165800c49ee40"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

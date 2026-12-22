@@ -16,6 +16,8 @@ that no other place exists.
 Usage: book_onboarding_check.py [--repo DIR] [--corpus DIR] BOOK [BOOK ...]
 Output: one line per fault, `<book>\t<place>\t<path>\t<why>`; then, if any book had a fault, the
 count places, each line starting `count\t`.
+Stderr: a `note:` line for a book whose oracle lists race records while its data holds none (the
+race places then do not apply).
 Exit: 0 no fault; 1 a fault; 2 usage, a book with no folder in the oracle (or two), no oracle, or a
 place whose anchor is gone (a moved list must not look like a clean or a faulty book).
 """
@@ -55,7 +57,8 @@ PLACES = (
     Place("licence_matrix_row", "registration", "line", "docs/governance/license-matrix.md",
           r"^\| {book} \|", None, "always", "the book's own row of the per-book licence table"),
     Place("rules_catalog_module", "registration", "line", "src/rules_core/rules_catalog/mod.rs",
-          r"^pub mod {book};", None, "always", "the engine's compiled tables for the book"),
+          r"^pub mod {book};", None, "spell",
+          "the engine's compiled tables for the book (its spell list; equipment and feats live in the shared gap tables)"),
     Place("race_corpus_books", "registration", "block", "src/rules_core/race_resolver.rs",
           "pub const RACE_CORPUS_BOOKS: &[&str] = &[", r"^\];", "race",
           "the race resolver serves races only from these books"),
@@ -82,6 +85,15 @@ PLACES = (
           r"\b{book}::spell_list::SPELL_LIST\b", None, "spell", "the spell resolver reads the book's compiled spell list"),
     Place("race_trait_sources", "registration", "block", "crates/codex-ingest/src/bin/ingest_race_traits.rs",
           "const BOOK_SOURCES: &[BookSource] = &[", r"^\];", "race", "race traits are ingested from these books"),
+    Place("catalog_replaced_spell_list", "registration", "line", "src/rules_core/rules_catalog/control_tests.rs",
+          r'^\s*"{book}/spell_list/SPELL_LIST",', None, "spell",
+          "the catalog replacement list names the book's spell list table"),
+    Place("catalog_replaced_equipment_gap", "registration", "line", "src/rules_core/rules_catalog/control_tests.rs",
+          r'^\s*"equipment_gap_tables/{BOOK}_GAP_ROWS",', None, "equipment",
+          "the catalog replacement list names the book's equipment gap table"),
+    Place("catalog_replaced_feat_gap", "registration", "line", "src/rules_core/rules_catalog/control_tests.rs",
+          r'^\s*"feat_gap_tables/{BOOK}_FEAT_GAP_ROWS",', None, "feat",
+          "the catalog replacement list names the book's feat gap table"),
     Place("book_table_count", "count", "line", "crates/codex-ingest/src/pcgen_import/sheet_rule/closure.rs",
           r"assert_eq!\(table\.len\(\), \d+\);", None, "always", "the book table's row count"),
     Place("feat_gap_total", "count", "line", "apps/desktop/src-tauri/src/feat_catalog.rs",
@@ -107,9 +119,16 @@ def _word(book: str) -> re.Pattern:
     return re.compile(rf"(?<![A-Za-z0-9_]){re.escape(book)}(?![A-Za-z0-9_])")
 
 
+def _same_anchor(line: str, anchor: str) -> bool:
+    """A fixed-size list's length moves with every book it gains, so `[&str; N]` matches any N."""
+    def norm(text):
+        return re.sub(r"\[&str; \d+\]", "[&str; N]", text)
+    return norm(line.strip()) == norm(anchor)
+
+
 def _block(text: str, place: Place) -> str:
     lines = text.splitlines()
-    starts = [i for i, ln in enumerate(lines) if ln.strip() == place.anchor]
+    starts = [i for i, ln in enumerate(lines) if _same_anchor(ln, place.anchor)]
     if len(starts) != 1:
         raise Unusable(f"{place.id}: anchor {place.anchor!r} found {len(starts)} times in {place.path}")
     for j in range(starts[0] + 1, len(lines)):
@@ -142,7 +161,8 @@ def holds(repo: str, place: Place, book: str, inv_books) -> bool:
     if place.find == "block":
         return bool(_word(book).search(_block(text, place)))
     if place.find == "line":
-        return bool(re.search(place.anchor.replace("{book}", re.escape(book)), text, re.M))
+        return bool(re.search(place.anchor.replace("{book}", re.escape(book)).replace("{BOOK}", re.escape(book.upper())),
+                               text, re.M))
     raise Unusable(f"{place.id}: unknown find {place.find}")
 
 
@@ -155,7 +175,7 @@ def anchor_resolves(repo: str, place: Place) -> None:
     text = _read(repo, place.path)
     if place.find == "block":
         _block(text, place)
-    elif "{book}" not in place.anchor and not re.search(place.anchor, text, re.M):
+    elif "{book}" not in place.anchor and "{BOOK}" not in place.anchor and not re.search(place.anchor, text, re.M):
         raise Unusable(f"{place.id}: anchor {place.anchor!r} not found in {place.path}")
 
 
@@ -199,8 +219,14 @@ def check(repo: str, corpus: str | None, books: list[str]):
         if not corpus or not os.path.isdir(corpus):
             raise Unusable("NO ORACLE: set PCGEN_CORPUS_ROOT (scripts/fetch-pcgen-oracle.sh)")
         kinds = book_kinds(corpus, oracle_folder(repo, corpus, book), book)
-        if not os.path.isdir(os.path.join(repo, "data/corpus", book, "race")):
-            kinds.discard("race")  # a book whose data holds no race record is not a race book
+        if "race" in kinds and not os.path.isdir(os.path.join(repo, "data/corpus", book, "race")):
+            # A book whose data holds no race record is not a race book. Whether its
+            # conversion lost race records is not this check's question: book_census.py's pcgen_race
+            # and held_race columns answer it. Said, so a dropped kind is never silent.
+            kinds.discard("race")
+            print(f"note: {book}: the oracle lists race records and data/corpus/{book}/race holds none; "
+                  "a book with no race record in its data is not a race book, so the race places do not apply; compare pcgen_race and held_race in book_census.py",
+                  file=sys.stderr)
         for place in PLACES:
             if place.applies != "always" and place.applies not in kinds:
                 continue

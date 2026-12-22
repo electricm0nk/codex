@@ -192,6 +192,15 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("ultimate_psionics", "pathfinder/dreamscarred_press/ultimate_psionics", "up_abilities_class.lst"),
     ("pathfinder_unchained", "pathfinder/paizo/roleplaying_game/pathfinder_unchained", "pu_abilities_class.lst"),
     ("melee_tactics_toolbox", "pathfinder/paizo/player_companion/melee_tactics_toolbox", "mtt_abilities_class.lst"),
+    ("technology_guide", "pathfinder/paizo/campaign_setting/technology_guide", "tg_abilities_class.lst"),
+    ("monster_hunters_handbook", "pathfinder/paizo/player_companion/monster_hunters_handbook", "mhh_abilities_class.lst"),
+    ("animal_archive", "pathfinder/paizo/player_companion/animal_archive", "anar_abilities_class.lst"),
+    ("martial_arts_handbook", "pathfinder/paizo/player_companion/martial_arts_handbook", "mah_abilities_class.lst"),
+    ("advanced_class_origins", "pathfinder/paizo/player_companion/advanced_class_origins", "aco_abilities_class.lst"),
+    ("occult_origins", "pathfinder/paizo/player_companion/occult_origins", "oo_abilities_class.lst"),
+    ("haunted_heroes_handbook", "pathfinder/paizo/player_companion/haunted_heroes_handbook", "hhh_abilities_class.lst"),
+    ("heroes_of_golarion", "pathfinder/paizo/player_companion/heroes_of_golarion", "heog_abilities_class.lst"),
+    ("blood_of_the_beast", "pathfinder/paizo/player_companion/blood_of_the_beast", "botb_abilities_class.lst"),
 ];
 
 /// Substring every `class_feature` book's own `*abilities_class*.lst`
@@ -1777,8 +1786,11 @@ mod tests {
 
     #[test]
     fn book_primary_files_covers_the_23_in_scope_books() {
-        // 23 + melee_tactics_toolbox, a Player Companion book added through the one book table.
-        assert_eq!(BOOK_PRIMARY_FILES.len(), 24);
+        // 23 + melee_tactics_toolbox, a Player Companion book added through the one book table, and
+        // technology_guide, a Campaign Setting book added the same way, and monster_hunters_handbook,
+        // a Player Companion book, and animal_archive and martial_arts_handbook, two more, and advanced_class_origins
+        // and occult_origins and haunted_heroes_handbook and heroes_of_golarion.
+        assert_eq!(BOOK_PRIMARY_FILES.len(), 33); // + blood_of_the_beast
         // `ultimate_psionics` is back in scope this cycle -- the
         // `book_dir_of` 5-segment-path finding that excluded it went stale
         // once `book_dir_of` gained a 4-segment `dreamscarred_press`

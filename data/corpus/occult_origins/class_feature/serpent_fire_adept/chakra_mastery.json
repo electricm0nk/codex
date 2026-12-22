@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Serpent-Fire Adept ~ Chakra Mastery",
+    "name": "Chakra Mastery",
+    "class": "Monk",
+    "description": "The serpent-fire adept gains Chakra Master as a bonus feat. She need not meet the feat’s prerequisites. When maintaining her open chakras with chakra expertise, she can spend 1 point of ki to gain the benefits of two chakras rather than one in that round (or three chakras, if she has opened her crown chakra). The serpent-fire adept’s pool of serpent-fire ki increases to 7 points.|PRECLASS:1,Monk=14|!PRECLASS:1,Monk=18 The serpent-fire adept’s pool of serpent-fire ki increases to 9 points.|PRECLASS:1,Monk=18",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serpent-Fire Adept ~ Chakra Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.SerpentFireAdeptClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "The serpent-fire adept gains Chakra Master as a bonus feat. She need not meet the feat’s prerequisites. When maintaining her open chakras with chakra expertise, she can spend 1 point of ki to gain the benefits of two chakras rather than one in that round (or three chakras, if she has opened her crown chakra)."
+      },
+      {
+        "key": "DESC",
+        "value": "The serpent-fire adept’s pool of serpent-fire ki increases to 7 points.|PRECLASS:1,Monk=14|!PRECLASS:1,Monk=18"
+      },
+      {
+        "key": "DESC",
+        "value": "The serpent-fire adept’s pool of serpent-fire ki increases to 9 points.|PRECLASS:1,Monk=18"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Chakra Master"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 244,
+    "record_key": "Serpent-Fire Adept ~ Chakra Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

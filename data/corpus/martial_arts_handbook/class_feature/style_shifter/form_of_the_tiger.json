@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Style Shifter ~ Form of the Tiger",
+    "name": "Form of the Tiger",
+    "class": "Style Shifter",
+    "description": "On a successful bull rush, overrun, or trip combat maneuver, you deal %1 slashing damage to the target of the maneuver.|TigerFormDamage",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Style Shifter ~ Form of the Tiger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShifterClassFeatures.StyleShifterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TigerFormDamage|0"
+      },
+      {
+        "key": "DESC",
+        "value": "On a successful bull rush, overrun, or trip combat maneuver, you deal %1 slashing damage to the target of the maneuver.|TigerFormDamage"
+      },
+      {
+        "key": "DESC",
+        "value": "If you hit with two or more unarmed strikes and deal slashing damage on your turn, you also rend your target, dealing damage equal to your unarmed strike plus 1-1/2 your Strength bonus.|PREVARGTEQ:ShifterLVL,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TigerFormDamage|STR"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TigerFormDamage|STR|PREVARGTEQ:ShifterLVL,8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_uw.lst",
+    "sha256": "d18e9a19d8c8090bfd0a2e0efaa4e66302b7c5843c9779eab3bcfec0f89e5f4e",
+    "line": 27,
+    "record_key": "Style Shifter ~ Form of the Tiger"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

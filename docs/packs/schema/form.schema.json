@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-pack:rules-1.1:form",
+  "x-rules-version": "1.1",
+  "title": "Sheet form field map",
+  "description": "A pack's form/fields.json: what fills the fields of its sheet form (form/sheet.pdf). It holds at least one of three shapes: `fields` maps a text field's name to exactly one of an engine explanation row, a track (its current and maximum) or the records of named kinds the character has, and fills every widget of the field; `widgets` fills one widget of a text field, named by the field's name and the widget's index (its place in the field's /Kids, from 0); `groups` fills check boxes left to right up to an engine row's value or a track's current (a single box is a group of one). The map is data and computes nothing; a form field it does not name stays empty for the player to write in. sheet-layout.md describes it.",
+  "type": "object",
+  "properties": {
+    "fields": {
+      "description": "Form field name to what fills it.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/target"
+      }
+    },
+    "widgets": {
+      "description": "Entries that each fill one widget of a text field: its appearance only, not the field's value.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "widget",
+          "fill"
+        ],
+        "properties": {
+          "field": {
+            "$ref": "#/$defs/fieldName"
+          },
+          "widget": {
+            "$ref": "#/$defs/widgetIndex"
+          },
+          "fill": {
+            "$ref": "#/$defs/target"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "groups": {
+      "description": "Groups of check boxes, each filled left to right: box i (from 1) is on when i is at most the number, an engine row's value or a track's current.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "boxes",
+          "fill"
+        ],
+        "properties": {
+          "boxes": {
+            "description": "The group's boxes, left to right.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/box"
+            }
+          },
+          "fill": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/row"
+              },
+              {
+                "$ref": "#/$defs/track"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "target": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/row"
+        },
+        {
+          "$ref": "#/$defs/track"
+        },
+        {
+          "$ref": "#/$defs/kinds"
+        }
+      ]
+    },
+    "row": {
+      "type": "object",
+      "required": [
+        "row"
+      ],
+      "properties": {
+        "row": {
+          "description": "The id of the engine explanation row whose value fills the field.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "track": {
+      "type": "object",
+      "required": [
+        "track"
+      ],
+      "properties": {
+        "track": {
+          "description": "The track record whose current and maximum fill the field: a pointer to a record of kind track.",
+          "$ref": "urn:codex-pack:rules-1.0:record#/$defs/pointer",
+          "properties": {
+            "kind": {
+              "const": "track"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "kinds": {
+      "type": "object",
+      "required": [
+        "kinds"
+      ],
+      "properties": {
+        "kinds": {
+          "description": "The kinds whose records the character has fill the field, one line each.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "fieldName": {
+      "description": "A form field's full name (parent.child).",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "widgetIndex": {
+      "description": "A widget's place among the field's widgets in its /Kids, from 0; a field that is its own widget has widget 0 only.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "box": {
+      "description": "One check box: a field, and optionally one of its widgets (without it, the whole field and every widget).",
+      "type": "object",
+      "required": [
+        "field"
+      ],
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/fieldName"
+        },
+        "widget": {
+          "$ref": "#/$defs/widgetIndex"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "minProperties": 1
+}
