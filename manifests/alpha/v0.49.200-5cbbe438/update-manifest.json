@@ -1,0 +1,46 @@
+{
+  "channel": "alpha",
+  "eligibility": {
+    "appimage_install": true,
+    "deb_install": true,
+    "min_supported_version": "0.0.0",
+    "required_install_kind": "any"
+  },
+  "linux_appimage": {
+    "name": "Codex_0.49.200_amd64.AppImage",
+    "sha256": "c850f4114c3e4566f16d3069990dd761dd725b260983476b8b057907dafa07a7",
+    "size_bytes": 128403960,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.49.200-5cbbe438/Codex_0.49.200_amd64.AppImage"
+  },
+  "linux_deb": {
+    "name": "Codex_0.49.200_amd64.deb",
+    "sha256": "14e25b001cb73a0096c420396bd19053eede67e0372919b0607494506e6f9813",
+    "size_bytes": 60422710,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.49.200-5cbbe438/Codex_0.49.200_amd64.deb"
+  },
+  "macos_dmg": {
+    "name": "Codex_0.49.200_aarch64.dmg",
+    "sha256": "df87feffb5d3176c99f16fa28679d57042edfa51ed998d16049c798b784a23fa",
+    "size_bytes": 58087691,
+    "url": "https://github.com/electricm0nk/codex/releases/download/alpha-v0.49.200-5cbbe438/Codex_0.49.200_aarch64.dmg"
+  },
+  "promotion_lineage": {
+    "promoted_at": "2026-12-22T12:19:26Z",
+    "source_branch": "develop",
+    "source_commit": "5cbbe438556feca3ebe923858d144cc4b045865c"
+  },
+  "release_notes_hash": "53f5b6dcbd7ba2ba4f948908bed818e50d9b23a3839f8e6a852dc43ddbbed1ba",
+  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/5cbbe438556feca3ebe923858d144cc4b045865c/docs/stc/stc-48-paizo-books-first-ten/release-notes.md",
+  "schema_version": "1.2.0",
+  "signature": null,
+  "source_branch": "develop",
+  "source_commit": "5cbbe438556feca3ebe923858d144cc4b045865c",
+  "tag": "alpha/v0.49.200-5cbbe438",
+  "tranche_id": "codex-desktop",
+  "version": "0.49.200",
+  "workflow_provenance": {
+    "run_attempt": 1,
+    "run_id": "51014679100",
+    "workflow": ".github/workflows/publish-tester-release.yml"
+  }
+}
