@@ -106,15 +106,14 @@ check per batch (J card step 7).
 **Chassis rule overridden:** the per-cycle receipt schema of `stc-bundle-authoring`. Ruling: D-1 item 4 ("receipts are
 short"). A lane receipt has: what was converted, counts with commands, check result, todo entries, card id, commit.
 
-## D-12. Version: OPEN
+## D-12. Version: 0.50.0, set in J1 (operator, 2026-12-22)
 
-Proposal, as STC-48 D-27: change no version file. `develop` holds `0.49.0`
-(`git show origin/develop:apps/desktop/src-tauri/tauri.conf.json | grep '"version"'`); each batch ships as
-`0.49.<build>`. `docs/stc/current-release.json` moves to this package's release notes at the last merge.
-**OPEN for the operator:** (A) stay `0.49.<build>` (pick); (B) set `0.50.0` in J1, per the overlay §12 tranche-digit
-scheme.
+The operator: *"Otherwise 0.50.x."* J1 sets `0.50.0` in the version files (`grep -rn '"version": "0.49.0"' apps/desktop/package.json apps/desktop/src-tauri/tauri.conf.json`,
+and every other place the version check of the repo reads: J1 finds them with `git grep -n '0\.49\.0' -- . ':!docs'`), test first where a
+test pins the version. Each batch then ships as `0.50.<build>`. `docs/stc/current-release.json` moves to this
+package's release notes at J1, with `"tranche": 50`. (The lead's proposal to stay on `0.49.<build>` was not taken.)
 
-## D-13. Graph refresh at closure: no
+## D-13. Graph refresh at closure: no (operator, 2026-12-22: "No knowledge graph")
 
 Overlay §16 default. The operator was not asked at build (the brief came through the lead); the operator may flip it.
 If yes, the graph card is the last card, after the last merge.

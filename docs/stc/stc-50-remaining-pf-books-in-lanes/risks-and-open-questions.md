@@ -21,9 +21,9 @@ date: 2026-12-22
 
 ## Open questions for the operator
 
-- **OPEN-1. Version** (D-12): stay `0.49.<build>` (pick) or `0.50.0` in J1.
-- **OPEN-2. Graph refresh at closure** (D-13): no (default) or yes.
-- **OPEN-3. Cards waiting** (`forward-scope-register.md`): which, if any, join STC-50.
+- **OPEN-1. Version**: answered 2026-12-22: `0.50.0`, set in J1 (D-12).
+- **OPEN-2. Graph refresh at closure**: answered 2026-12-22: no (D-13).
+- **OPEN-3. Cards waiting**: answered 2026-12-22: none join ("Waiting cards out").
 - **OPEN-4. The card deck** (D-1 item 9): out (lead), or one more lane.
 - Intake Q3 (where lanes run) is answered by R-4 and D-9; Q4 (one-book converter) by `technical-design.md §2` (not
   needed: the join runs it); Q5 (tool changes) by B4, B5 and todo T-1.

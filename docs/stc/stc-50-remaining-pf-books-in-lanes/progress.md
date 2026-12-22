@@ -29,3 +29,8 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 ## Open blockers
 
 Questions for the operator only (D-2). Card lines go in the cycle log, never here.
+
+## Operator replies
+
+- 2026-12-22 (OPERATOR): version `0.50.x` (D-12: J1 sets `0.50.0`); waiting cards out; no knowledge graph. The operator asked what the card deck is; it stays out until the operator says otherwise (OPEN-4).
+- 2026-12-22 (lead): go. The operator answered the lead's start question with these rulings. Run 1: P0, B1, B4, B5 at once; B2 then B3 after B1.
