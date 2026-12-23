@@ -140,6 +140,10 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     // Two different traits under one key: inner_sea_races' Hag Magic (isr_abilities_race.lst:418, a witch
     // spell-like ability, words) and agents_of_evil's (aoe_abilities_race.lst:9, +1 to enchantment DCs, a number).
     ("race_trait", "changeling_hag_magic"),
+    // Batch 4: champions_of_corruption reprints the Raging Cannibal barbarian archetype (ultimate_wilderness),
+    // divine_anthology the Secret Keeper trait (inner_sea_races). Listed from this test's failing output.
+    ("class_feature", "barbarian_archetype_raging_cannibal"),
+    ("trait", "trait_secret_keeper"),
 ];
 
 const HELD_KINDS: &[&str] = &["feat", "trait", "equipment", "spell", "skill", "race_trait", "class_feature"];

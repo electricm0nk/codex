@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 10369,
+  "catalog_rows": 10556,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -20139,20 +20139,216 @@
       "list": "(no list)",
       "name": "Shadowshooting",
       "reason": "equipmods"
+    },
+    {
+      "book": "COP",
+      "key": "Special Ability ~ Compassionate ~ Weapon",
+      "list": "(no list)",
+      "name": "Compassionate",
+      "reason": "equipmods"
+    },
+    {
+      "book": "COP",
+      "key": "Special Ability ~ Redeemed ~ Weapon",
+      "list": "(no list)",
+      "name": "Redeemed",
+      "reason": "equipmods"
+    },
+    {
+      "book": "COP",
+      "key": "Compassionate",
+      "list": "(no list)",
+      "name": "Compassionate",
+      "reason": "equipmods"
+    },
+    {
+      "book": "COP",
+      "key": "Redeemed",
+      "list": "(no list)",
+      "name": "Redeemed",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DHH",
+      "key": "Codex-Named Unit (equipment_demon_hunters_handbook_dhh_equip_lst_28)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_demon_hunters_handbook_dhh_equip_lst_28)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "DTT",
+      "key": "Alchemical Pheromones (Aggression)",
+      "list": "Gear",
+      "name": "Alchemical Pheromones (Aggression)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "DTT",
+      "key": "Alchemical Pheromones (Arousal)",
+      "list": "Gear",
+      "name": "Alchemical Pheromones (Arousal)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "DTT",
+      "key": "Alchemical Pheromones (Susceptibility)",
+      "list": "Gear",
+      "name": "Alchemical Pheromones (Susceptibility)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Adamant ~ Armor",
+      "list": "(no list)",
+      "name": "Adamant",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Ghost Spike ~ Armor",
+      "list": "(no list)",
+      "name": "Ghost Spike",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Spellsink ~ Armor",
+      "list": "(no list)",
+      "name": "Spellsink",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Bewildering ~ Weapon",
+      "list": "(no list)",
+      "name": "Bewildering",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Dazzling Radiance ~ Melee",
+      "list": "(no list)",
+      "name": "Dazzling Radiance",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Gory ~ Melee",
+      "list": "(no list)",
+      "name": "Gory",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Sapping ~ Weapon",
+      "list": "(no list)",
+      "name": "Sapping",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Bewildering ~ Amulet of Mighty Fists",
+      "list": "(no list)",
+      "name": "Bewildering",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Dazzling Radiance ~ Amulet of Mighty Fists",
+      "list": "(no list)",
+      "name": "Dazzling Radiance",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Gory ~ Amulet of Mighty Fists",
+      "list": "(no list)",
+      "name": "Gory",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "ADMNT_ABILITY",
+      "list": "(no list)",
+      "name": "ADMNT_ABILITY",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "GHOST_SPIKE",
+      "list": "(no list)",
+      "name": "GHOST_SPIKE",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "SPELLSINK",
+      "list": "(no list)",
+      "name": "SPELLSINK",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "BEWILDER",
+      "list": "(no list)",
+      "name": "BEWILDER",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "DAZZL_RAD",
+      "list": "(no list)",
+      "name": "DAZZL_RAD",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "GORY",
+      "list": "(no list)",
+      "name": "GORY",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "SAPPING",
+      "list": "(no list)",
+      "name": "SAPPING",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "BEWILDER_AMF",
+      "list": "(no list)",
+      "name": "BEWILDER_AMF",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "DAZZL_RAD_AMF",
+      "list": "(no list)",
+      "name": "DAZZL_RAD_AMF",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "GORY_AMF",
+      "list": "(no list)",
+      "name": "GORY_AMF",
+      "reason": "equipmods"
     }
   ],
   "lists": [
     {
-      "dropped": 2246,
+      "dropped": 2270,
       "dropped_by_reason": {
         "codex_named_unit": 2,
         "duplicate_key": 356,
-        "equipmods": 1888
+        "equipmods": 1912
       },
       "list": "(no list)",
       "shown": 0,
       "shown_with_no_type_tags": 0,
-      "source": 2246
+      "source": 2270
     },
     {
       "dropped": 29,
@@ -20166,15 +20362,15 @@
       "source": 107
     },
     {
-      "dropped": 264,
+      "dropped": 268,
       "dropped_by_reason": {
-        "codex_named_unit": 109,
-        "duplicate_key": 155
+        "codex_named_unit": 110,
+        "duplicate_key": 158
       },
       "list": "Gear",
-      "shown": 2429,
-      "shown_with_no_type_tags": 234,
-      "source": 2693
+      "shown": 2497,
+      "shown_with_no_type_tags": 242,
+      "source": 2765
     },
     {
       "dropped": 133,
@@ -20183,9 +20379,9 @@
         "duplicate_key": 92
       },
       "list": "Magic",
-      "shown": 4296,
+      "shown": 4380,
       "shown_with_no_type_tags": 0,
-      "source": 4429
+      "source": 4513
     },
     {
       "dropped": 7,
@@ -20205,9 +20401,9 @@
         "template": 45
       },
       "list": "Weapons",
-      "shown": 653,
+      "shown": 660,
       "shown_with_no_type_tags": 0,
-      "source": 851
+      "source": 858
     }
   ],
   "not_drop_reasons": {

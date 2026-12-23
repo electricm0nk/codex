@@ -651,6 +651,13 @@
 {"category":"General","key":"Trip Bolt","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Bolt","Individual"]}
 {"category":"General","key":"Trip Dart","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Dart","Individual"]}
 {"category":"General","key":"Trip Shuriken","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Shuriken","Individual"]}
+{"category":"ArmsArmor","key":"Arachnid's Fang","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Ranged","Thrown","Simple","Standard","Piercing","Slashing","Dagger","BladeLight"]}
+{"category":"ArmsArmor","key":"Constrictor's Gauntlets","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Simple","Standard","Bludgeoning","Unarmed","Gauntlet","Close","Weapon Group Natural"]}
+{"category":"ArmsArmor","key":"Doppelganger's Sword","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Martial","Standard","Piercing","Sword","BladeLight"]}
+{"category":"ArmsArmor","key":"Nimble Whip","list":"Weapons","types":["Weapon","Resizable","GladiatorWeapon","Melee","Exotic","Slashing","Performance"]}
+{"category":"ArmsArmor","key":"Shade Bow","list":"Weapons","types":["Weapon","Resizable","Simple","Ranged","Standard","Piercing","Container","Projectile","Crossbow"]}
+{"category":"ArmsArmor","key":"Stirge Dart","list":"Weapons","types":["Weapon","Resizable","Simple","Ranged","Standard","Piercing","Thrown","Dart"]}
+{"category":"ArmsArmor","key":"Traitor's Blade","list":"Weapons","types":["Weapon","Resizable","Melee","Light","Finesseable","Ranged","Thrown","Simple","Standard","Piercing","Slashing","Dagger","BladeLight"]}
 {"category":"ArmsArmor","key":"Padded Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Leather Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Studded Leather (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit"]}
@@ -3194,6 +3201,74 @@
 {"category":"General","key":"Palm Paws","list":"Gear","types":["Boot"]}
 {"category":"General","key":"Silver Drops","list":"Gear","types":["Goods","Alchemical","Consumable","Liquid","Vial"]}
 {"category":"General","key":"Silvercloud Oil","list":"Gear","types":["Goods","Alchemical","Consumable","Liquid","Vial"]}
+{"category":"General","key":"Poison (Peasant's Woe)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Brain Blot)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Everwake Serum)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Drug (Euphoric Healing)","list":"Gear","types":["Goods","Drug","Consumable"]}
+{"category":"General","key":"Devil's Key","list":"Gear","types":[]}
+{"category":"General","key":"Field Medic's Breastplate","list":"Gear","types":[]}
+{"category":"General","key":"Phoenix Armor","list":"Gear","types":[]}
+{"category":"General","key":"Rythius (The Kyton Scourge)","list":"Gear","types":[]}
+{"category":"General","key":"Equalizer Shield","list":"Gear","types":[]}
+{"category":"General","key":"Bondbreaker's Boots","list":"Gear","types":["Feet","Boot","Footwear"]}
+{"category":"General","key":"Alchemy Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Armor Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Baskets Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Blacksmithing Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Books Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Bows Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Calligraphy Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Carpentry Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Cloth Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Clothing Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Gemcutting Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Glass Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Jewelry Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Leather Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Locks Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Paintings Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Pottery Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Sculptures Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Ships Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Shoes Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Stonemasonry Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Traps Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Weapons Mending Kit","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Rust Repellent","list":"Gear","types":["Goods","Tools","Consumable"]}
+{"category":"General","key":"Exorcism Kit","list":"Gear","types":["Gear","Kit"]}
+{"category":"General","key":"Interrogation Tools","list":"Gear","types":["Gear","Kit"]}
+{"category":"General","key":"Planar Traveler's Kit","list":"Gear","types":["Gear","Kit"]}
+{"category":"General","key":"Angel Quill Qrrowhead","list":"Gear","types":["Gear"]}
+{"category":"General","key":"Caltrops (Cold Iron)","list":"Gear","types":["Gear"]}
+{"category":"General","key":"Crusader's Cross (Standard)","list":"Gear","types":["Gear"]}
+{"category":"General","key":"Crusader's Cross (Masterwork)","list":"Gear","types":["Gear"]}
+{"category":"General","key":"Holy Fountain Firework","list":"Gear","types":["Gear"]}
+{"category":"General","key":"Portable Altar (Standard)","list":"Gear","types":["Gear"]}
+{"category":"General","key":"Portable Altar (Masterwork)","list":"Gear","types":["Gear"]}
+{"category":"General","key":"Sun Cinder","list":"Gear","types":["Gear"]}
+{"category":"General","key":"Slime Slow","list":"Gear","types":["Gear"]}
+{"category":"General","key":"Dagger of Repossession","list":"Gear","types":[]}
+{"category":"General","key":"Alchemical Candle Wax","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Angry Jack","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Burglar's Torc","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Hollow Caltrops","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Mithralbane Sap","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Serrated Caltrops","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Shrapnel Caltrops","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Spike Hilt","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Venom Trap","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Poison (Addlemind)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Laughing Gas)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Red Tears)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Snap Will)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Whisperwound)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Convocation Bells","list":"Gear","types":["Goods","Tools","Instrument","Percussion","Resizable"]}
+{"category":"General","key":"Disguised Holy Text","list":"Gear","types":["Goods","Tools","Book"]}
+{"category":"General","key":"Ritual Disk","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Spritual Leader's Vestments","list":"Gear","types":["Goods","Cloth","Clothing","Resizable"]}
+{"category":"General","key":"Storval's Fang","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Icon of Order","list":"Gear","types":[]}
+{"category":"General","key":"The Prying Eye","list":"Gear","types":["Goods","Tools","Book","Spellbook"]}
 {"category":"ArmsArmor","key":"Mattock of the Titans","list":"Magic","types":["Magic","Wondrous","Tool","Weapon","Melee","Martial","OneHanded","Bludgeoning","Hammer","Metal","Adamantine","Masterwork"]}
 {"category":"ArmsArmor","key":"Axe of the Dwarvish Lords","list":"Magic","types":["Artifact","Major"]}
 {"category":"General","key":"Potion","list":"Magic","types":["Potion","Consumable","Combat Gear"]}
@@ -7490,3 +7565,87 @@
 {"category":"MagicItems","key":"Pelt of the Beast (Tiger)","list":"Magic","types":["Magic","Wondrous","LesserMedium","SLOT_Shoulders","Shoulders"]}
 {"category":"MagicItems","key":"Pelt of the Beast (Wolf)","list":"Magic","types":["Magic","Wondrous","LesserMedium","SLOT_Shoulders","Shoulders"]}
 {"category":"MagicItems","key":"Spell Totem","list":"Magic","types":["Magic","Wondrous","LesserMedium"]}
+{"category":"General","key":"Bloodletting Thimble","list":"Magic","types":["Magic","Ring"]}
+{"category":"General","key":"Deadly Draught","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"General","key":"Dread Heart of Life","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Necklace of Fangs","list":"Magic","types":["Magic","Wondrous","Amulet"]}
+{"category":"General","key":"Force Net","list":"Magic","types":["Magic","Weapon","Resizable","Exotic","Ranged","Thrown","Specific","Net"]}
+{"category":"General","key":"Stake of the Righteous","list":"Magic","types":["Magic","Weapon","Resizable","Simple","Melee","Ranged","Light","Thrown","Specific","Piercing","Stake"]}
+{"category":"General","key":"Cloak of Moral Refraction","list":"Magic","types":["Magic","Wondrous","Cloak"]}
+{"category":"General","key":"Dimensional Acid (Basic Pit)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"General","key":"Dimensional Acid (Corrosive Pit)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"General","key":"Dimensional Acid (Jagged Pit)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"General","key":"Dimensional Acid (Living Pit)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"General","key":"Eye of Brokerage","list":"Magic","types":["Magic","Wondrous","Amulet"]}
+{"category":"General","key":"Gauntlets of the Unchained","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"General","key":"Liar's Robe","list":"Magic","types":["Magic","Wondrous","Robe"]}
+{"category":"General","key":"Judicial Hammer","list":"Magic","types":["Magic","Weapon","Resizable","Melee","Martial","TwoHanded","Bludgeoning","Specific","Hammer"]}
+{"category":"General","key":"Slaver's Cane","list":"Magic","types":["Magic","Weapon","Resizable","Melee","Light","Finesseable","Simple","Bludgeoning","Specific","Mace","Hammer"]}
+{"category":"General","key":"Traitorous Blaster","list":"Magic","types":["Magic","Weapon","Resizable","Ranged","Exotic","Firearm","Weapon Group Firearms","Piercing","Bludgeoning","Container","Projectile","OneHandedFireArm","Specific","Pistol"]}
+{"category":"General","key":"Amulet of Euphoric Healing","list":"Magic","types":["Magic","Wondrous","Amulet"]}
+{"category":"General","key":"Collar of Unliving Servitude","list":"Magic","types":["Magic","Wondrous","Amulet"]}
+{"category":"General","key":"Dark Life Ring","list":"Magic","types":["Magic","Ring"]}
+{"category":"General","key":"Dirgesinger's Choir","list":"Magic","types":["Magic","Wondrous","Instrument"]}
+{"category":"General","key":"Elixir of Repression","list":"Magic","types":["Magic","Wondrous","Elixir","Consumable"]}
+{"category":"General","key":"Hand of Hoarded Deaths","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"General","key":"Ring of Plagues","list":"Magic","types":["Magic","Ring"]}
+{"category":"General","key":"Shadow Piercing (Body/Minor)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Body/Major)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Body/Greater)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Chest/Minor)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Chest/Major)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Chest/Greater)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Eye/Minor)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Eye/Major)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Eye/Greater)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Head/Minor)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Head/Major)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Head/Greater)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Suspension/Minor)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Suspension/Major)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Shadow Piercing (Suspension/Greater)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Sinner's Wage","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Seraphic Pistol","list":"Magic","types":["Weapon","Magic"]}
+{"category":"General","key":"Mantle of the Protector","list":"Magic","types":["Shoulders","Magic","Cape"]}
+{"category":"General","key":"Staff of the Freed Man","list":"Magic","types":["Magic","Staff"]}
+{"category":"MagicItems","key":"Cage of Captivity","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Contract Rings (pair)","list":"Magic","types":["Magic","Wondrous","Ring"]}
+{"category":"MagicItems","key":"Elemental Ring (Air)","list":"Magic","types":["Magic","Wondrous","Ring"]}
+{"category":"MagicItems","key":"Elemental Ring (Earth)","list":"Magic","types":["Magic","Wondrous","Ring"]}
+{"category":"MagicItems","key":"Elemental Ring (Fire)","list":"Magic","types":["Magic","Wondrous","Ring"]}
+{"category":"MagicItems","key":"Elemental Ring (Water)","list":"Magic","types":["Magic","Wondrous","Ring"]}
+{"category":"MagicItems","key":"Rings of Friend-Finding (pair)","list":"Magic","types":["Magic","Wondrous","Ring"]}
+{"category":"MagicItems","key":"Assassin Vine","list":"Magic","types":["Magic","MagicalPlant"]}
+{"category":"MagicItems","key":"Treant","list":"Magic","types":["Magic","MagicalPlant"]}
+{"category":"MagicItems","key":"Viper Vine","list":"Magic","types":["Magic","MagicalPlant"]}
+{"category":"General","key":"Bastion Banner","list":"Magic","types":["Wondrous","SLOT_None","Magic"]}
+{"category":"General","key":"Caltrop Bead (Iron)","list":"Magic","types":["Wondrous","SLOT_None","Magic"]}
+{"category":"General","key":"Caltrop Bead (Cold Iron)","list":"Magic","types":["Wondrous","SLOT_None","Magic"]}
+{"category":"General","key":"Dawnflower's Light","list":"Magic","types":["Wondrous","SLOT_None","Magic"]}
+{"category":"General","key":"Deadlimb Pins","list":"Magic","types":["Wondrous","SLOT_None","Magic"]}
+{"category":"General","key":"Thorned Manacles","list":"Magic","types":["Wondrous","SLOT_Wrist","Magic","Bracer"]}
+{"category":"General","key":"Warding Lips","list":"Magic","types":["Wondrous","SLOT_None","Magic"]}
+{"category":"General","key":"Ashes of Unluck","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Bag of Rust","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Burdenstone","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Circlet of Petty Discord","list":"Magic","types":["Magic","Wondrous","Headband"]}
+{"category":"General","key":"Gloves of Pulverizing Disruption","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"General","key":"Rime-Stride Boots","list":"Magic","types":["Magic","Wondrous","Boot"]}
+{"category":"General","key":"Shadow Jumper's Tunic","list":"Magic","types":["Magic","Wondrous","Shirt"]}
+{"category":"General","key":"Radiant Tattoo","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"General","key":"Viper Tattoo","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Weapon Tattoo","list":"Magic","types":["Magic","Wondrous","Tattoo Wrist"]}
+{"category":"General","key":"Charlatan's Cope","list":"Magic","types":["Magic","Wondrous","Body","Robe"]}
+{"category":"General","key":"Cloak of Good Fortune","list":"Magic","types":["Magic","Wondrous","Shoulders","Cloak"]}
+{"category":"General","key":"Echo of Divinity's Promise","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Emblem of Lost Lives","list":"Magic","types":["Magic","Wondrous","Neck","Necklace"]}
+{"category":"General","key":"Foresight Quill","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Godstar","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Lanter of the Four Elements","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Lanter of the Four Elements (Greater)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Malleable Monument","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Numerology Cylinder","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Spectacles of Comprehension","list":"Magic","types":["Magic","Wondrous","Eyes"]}
+{"category":"General","key":"Tome of Forgotten Epithets","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Book of Written Whispers","list":"Magic","types":["Magic","Wondrous","Book"]}
+{"category":"MagicItems","key":"Amulet of Courage","list":"Magic","types":["Magic","Wondrous","Amulet"]}

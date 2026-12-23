@@ -1122,7 +1122,9 @@ fn a_folded_ability_focus_row_of_a_minor_hex_is_offered_by_the_ability_focus_fea
     // 34 = the `Ability Focus|Witch Hex ~ ...` lines found CODEX-176 took out of the register
     // (`git diff 35bca374a6~1 35bca374a6 -- data/sheet_rules/_defects/unresolved-references.json |
     // awk '/^-  "/ && /Ability Focus\|Witch Hex/{n++} END{print n}'`).
-    assert_eq!(by_minor_hex.len(), 34, "{by_minor_hex:?}");
+    // 36 with batch 3's blood_of_the_moon hexes Cursed Wound and Swamp's Grasp (this test's failing run; batch 3's join
+    // did not run it).
+    assert_eq!(by_minor_hex.len(), 36, "{by_minor_hex:?}");
     for hex in ["combat_hypnosis", "dark_apothecary", "minor_prophecy", "swine"] {
         let id = format!("heroes_of_golarion:class_feature:witch_hex_{hex}");
         assert!(by_minor_hex.contains(id.as_str()), "{id}");

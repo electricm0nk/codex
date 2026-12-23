@@ -491,7 +491,8 @@ mod tests {
             // stopped reading a `.MOD` row twice that the record already holds: 196 duplicate
             // situational rules (spell and mutagen bonuses) left the package.
             // + 1 with blood_of_the_beast (this test's own count).
-            ("Will", 64 + 2 + 1),
+            // + 1 with the batch 4 books (J4).
+            ("Will", 64 + 2 + 1 + 1),
             // + 1 with martial_arts_handbook (Brawling Blademaster ~ Nimble, a situational AC bonus:
             // `data/sheet_rules/martial_arts_handbook/class_feature/brawling_blademaster_nimble.json`).
             // + 8 with blood_of_the_beast (this test's own count).
@@ -517,7 +518,8 @@ mod tests {
             // + 35 with the STC-50 batch 1 books (J1; this test's failing-run count, 461 -> 496).
             // + 21 with the STC-50 batch 2 books (J2; this test's failing-run count, 496 -> 517).
             // + 28 with the batch 3 books (J3; this test's failing-run count, 517 -> 545).
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4 + 3 + 35 + 21 + 28),
+            // + 6 with the batch 4 books (J4; this test's failing-run count, 545 -> 551).
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4 + 3 + 35 + 21 + 28 + 6),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
             // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.
@@ -527,7 +529,8 @@ mod tests {
             // fcb_gnome_kineticist_ha.json`, combat maneuver checks in a substance infusion).
             // + 1 with the STC-50 batch 1 books (J1).
             // + 1 with the batch 3 books (J3).
-            ("combat maneuver entries", 22 + 10 + 21 + 1 + 1 + 1),
+            // + 1 with the batch 4 books (J4).
+            ("combat maneuver entries", 22 + 10 + 21 + 1 + 1 + 1 + 1),
             // SD-40 E2.28: the entries only `render_held_unprinted` reaches (the five ACG Vermin
             // Focus CombatBonus records; eight SaveBonus records), E2.19's receipt "Figures".
             ("combat maneuver entries on print: false rules", 5),

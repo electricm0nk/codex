@@ -293,6 +293,11 @@ mod tests {
                 ("Wolf Savage", RuleSetId::Uw, RuleSetId::BloodOfTheMoon),
                 ("Wolf Style", RuleSetId::Uw, RuleSetId::BloodOfTheMoon),
                 ("Wolf Trip", RuleSetId::Uw, RuleSetId::BloodOfTheMoon),
+                // Batch 4 (this test's failing run).
+                ("Vampiric Companion", RuleSetId::MonsterCodex, RuleSetId::BloodOfTheNight),
+                ("Ambush Awareness", RuleSetId::Uw, RuleSetId::DirtyTacticsToolbox),
+                ("Battle Cry", RuleSetId::Acg, RuleSetId::DirtyTacticsToolbox),
+                ("Equipment Trick", RuleSetId::PathfinderSocietyFieldGuide, RuleSetId::DirtyTacticsToolbox),
             ]
         );
 

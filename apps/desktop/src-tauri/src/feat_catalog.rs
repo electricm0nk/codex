@@ -774,7 +774,8 @@ mod tests {
         // + 26 with the STC-50 batch 1 gap rows (J1; their `_FEAT_GAP_ROWS.json`).
         // + 29 with the STC-50 batch 2 gap rows (J2; this test's failing run).
         // + 48 with the batch 3 gap rows (J3; this test's failing run).
-        assert_eq!(counts("General"), 1052);
+        // + 35 with the batch 4 gap rows (J4; this test's failing run).
+        assert_eq!(counts("General"), 1087);
         // CRB + APG + ACG + ARG 52 + UI 46 + UW 41 + UC 182 + UM 3 + UPsi 9,
         // and so on.
         // + 2 corpus gap rows + 65 SD31-E6-F8-002 gap rows (Ha 24, Isr 18,
@@ -795,13 +796,14 @@ mod tests {
         // + 10 with the STC-50 batch 1 gap rows (J1).
         // + 12 with the STC-50 batch 2 gap rows (J2; this test's failing run).
         // + 64 with the batch 3 gap rows (J3; this test's failing run).
-        assert_eq!(counts("Combat"), 920);
+        // + 24 with the batch 4 gap rows (J4; their `_FEAT_GAP_ROWS.json` categories).
+        assert_eq!(counts("Combat"), 944);
         // Brand-new category, present ONLY as SD-32 T9 onboarding gap rows
         // (card 11): `isc_abilities_feat.lst`'s 2 `TYPE:Monstrous Mount`
         // records (`Monstrous Mount`, `Monstrous Mount Mastery`).
         assert_eq!(counts("Monstrous Mount"), 2, "inner_sea_combat's own TYPE:Monstrous Mount feats");
         // melee_tactics_toolbox's gap rows whose TYPE names two categories (its `_FEAT_GAP_ROWS.json`).
-        assert_eq!(counts("Combat,Style"), 6);
+        assert_eq!(counts("Combat,Style"), 9); // + 3 batch 4 gap rows (J4)
         assert_eq!(counts("Combat,Teamwork"), 4);
         // + UW 1 + UM 2 + UPsi 3.
         // + 1 corpus gap row (`Craft Construct`, via core_essentials).
@@ -809,19 +811,19 @@ mod tests {
         // + 1 with haunted_heroes_handbook's 20 gap rows (Haunt Scavenger; its `_FEAT_GAP_ROWS.json`).
         // + 1 with heroes_of_golarion's 21 gap rows (1 carries category ItemCreation).
         // + 1 with the STC-50 batch 2 gap rows (J2; Craft Ooze, am_feats.lst).
-        assert_eq!(counts("ItemCreation"), 19);
+        assert_eq!(counts("ItemCreation"), 21); // + 2 batch 4 gap rows (J4)
         // + UI 4 + UW 2 + UM 9.
         // + 7 SD31-E6-F8-002 gap rows (Oa 6, Ha 1).
         // +1 with `SD31-E6-F2-007`'s 358 Mythic Adventures rows joined on
         // (`Ascendant Spell`, `TYPE:Metamagic`).
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
         // + 1 with animal_archive's gap rows (Familiar Spell).
-        assert_eq!(counts("Metamagic"), 66); // + 2 STC-50 batch 1 gap rows, + 3 batch 3 (J3, this test's failing run)
+        assert_eq!(counts("Metamagic"), 69); // + 2 STC-50 batch 1 gap rows, + 3 batch 3 (J3, this test's failing run), + 3 batch 4 (J4)
         // + UI 2 + UW 3 + UC 7 + UM 1.
         // + 29 SD31-E6-F8-002 gap rows (Isr 26, MonsterCodex 3).
         // + 1 with SD-32 Gate 0 book-onboarding precondition's 9
         // inner_sea_taverns rows joined on (`Drinking Buddy`, `TYPE:Teamwork`).
-        assert_eq!(counts("Teamwork"), 57); // + 4 batch 3 gap rows (J3)
+        assert_eq!(counts("Teamwork"), 62); // + 4 batch 3 gap rows (J3), + 5 batch 4 (J4)
         assert_eq!(counts("Panache"), 4);
         // PU's three `###Block:`-derived categories; no other book has them.
         assert_eq!(counts("Alignment"), 9);
@@ -831,7 +833,7 @@ mod tests {
         // `TYPE:Story`.
         // + 4 SD31-E6-F8-002 gap rows (horror_adventures, its own
         // `TYPE:Story` feats).
-        assert_eq!(counts("Story"), 35); // + 1 STC-50 batch 1 gap row, + 7 batch 2 (J2)
+        assert_eq!(counts("Story"), 37); // + 1 STC-50 batch 1 gap row, + 7 batch 2 (J2), + 2 batch 4 (J4)
         // `SD31-E6-F8-002` -- two brand-new categories, present ONLY as gap
         // rows (`category` is the corpus `TYPE:` token's first dot-segment
         // verbatim, never remapped to an existing book's enum spelling, so
@@ -849,7 +851,7 @@ mod tests {
         // appears (0 records; see `ultimate_combat::feat_tables`'s own
         // doc comment). UC + UM both carry a bare `Critical` facet
         // (1 + 3 = 4).
-        assert_eq!(counts("Grit"), 7);
+        assert_eq!(counts("Grit"), 11); // + 4 batch 4 gap rows (J4)
         assert_eq!(counts("CalledShot"), 2);
         assert_eq!(counts("Critical"), 4);
         // + 1 with martial_arts_handbook's gap rows (Style Shifter Wildcard, category Style).
@@ -858,8 +860,8 @@ mod tests {
         // and Wizard `Discovery`-as-feat records. No other book carries
         // either facet.
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
-        assert_eq!(counts("Masterpiece"), 24); // + 1 STC-50 batch 1 gap row, + 7 batch 3 (J3)
-        assert_eq!(counts("Discovery"), 11);
+        assert_eq!(counts("Masterpiece"), 26); // + 1 STC-50 batch 1 gap row, + 7 batch 3 (J3), + 2 batch 4 (J4)
+        assert_eq!(counts("Discovery"), 16); // + 5 batch 4 gap rows (J4)
         // UPsi's own new categories -- `Psionic` (this book's dominant
         // facet) and `Metapsionic` (its metamagic equivalent). No other
         // book carries either facet.
@@ -918,6 +920,12 @@ mod tests {
         // elven magic feat (the gap tables' categories).
         assert_eq!(counts("ArmorMastery"), 11);
         assert_eq!(counts("ElfMagic"), 1);
+        // Four categories new with the batch 4 gap rows (J4; the gap tables' categories): champions_of_corruption's
+        // betrayal and damnation feats, and two TYPE lines the generator keeps joined.
+        assert_eq!(counts("Betrayal"), 6);
+        assert_eq!(counts("Damnation"), 4);
+        assert_eq!(counts("Combat,Panache"), 1);
+        assert_eq!(counts("Combat,Critical"), 1);
 
         let categorised: usize = [
             "General",
@@ -977,6 +985,10 @@ mod tests {
             "Meditation",
             "ArmorMastery",
             "ElfMagic",
+            "Betrayal",
+            "Damnation",
+            "Combat,Panache",
+            "Combat,Critical",
         ]
         .iter()
         .map(|category| counts(category))
@@ -1242,7 +1254,8 @@ mod tests {
         // +1 with animal_archive's one `TYPE:Metamagic` gap row (Familiar Spell).
         // +2 with the STC-50 batch 1 Metamagic gap rows (J1).
         // +3 with the batch 3 Metamagic gap rows (J3; this test's failing run).
-        assert_eq!(response.entries.len(), 66);
+        // +3 with the batch 4 Metamagic gap rows (J4).
+        assert_eq!(response.entries.len(), 69);
         for entry in &response.entries {
             assert_eq!(entry.category, "Metamagic");
         }
