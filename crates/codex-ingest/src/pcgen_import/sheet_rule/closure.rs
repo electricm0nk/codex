@@ -1235,7 +1235,8 @@ pub(crate) mod tests {
     fn the_book_subtree_is_keyed_by_game_system() {
         assert_eq!(BOOKS_RELATIVE.books(GameSystem::Pathfinder1e), &["pathfinder/paizo/roleplaying_game"]);
         let table = system_books::BOOK_DIRS.books(GameSystem::Pathfinder1e);
-        assert_eq!(table.len(), 68); // + 11 STC-50 batch 1 books, + 7 batch 2 books; 42 + monster_hunters_handbook + animal_archive + martial_arts_handbook + advanced_class_origins
+        // + 8 batch 3 books.
+        assert_eq!(table.len(), 76); // + 11 STC-50 batch 1 books, + 7 batch 2 books; 42 + monster_hunters_handbook + animal_archive + martial_arts_handbook + advanced_class_origins
         // + occult_origins + haunted_heroes_handbook + heroes_of_golarion + blood_of_the_beast
         assert!(table.iter().all(|d| d.starts_with("pathfinder/")));
         let ids: Vec<&str> = table.iter().map(|d| d.rsplit('/').next().unwrap_or_default()).collect();

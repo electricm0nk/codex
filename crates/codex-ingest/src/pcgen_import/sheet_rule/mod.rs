@@ -2415,7 +2415,10 @@ mod term_level_refusal_gate {
         // 456 -> 433: the gate heads `PREREGION` (20 records), `PRESIZEGT` (2) and `PRELEGSGTEQ` (Sure-Footed) have
         // mapping rows (CODEX-160); `jq .degraded_records data/sheet_rules/_report.json`.
         // 433 -> 439 with the STC-50 batch 1 books (J1); 439 -> 537 with batch 2 (J2).
-        assert_eq!(degraded.len(), 537, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 537 -> 476 with batch 3 (J3): 74 seekers_of_secrets `ioun_resonant_*` modifiers leave (the record name with a
+        // colon is no longer read as a token, J2's fix round, whose converter output was not regenerated) and 13
+        // records join (12 of the batch 3 books, core_rulebook Survival through a batch 3 `.MOD` reading `SKILL.<name>.MISC`).
+        assert_eq!(degraded.len(), 476, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

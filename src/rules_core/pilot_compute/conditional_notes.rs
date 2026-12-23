@@ -485,7 +485,8 @@ mod tests {
             // + 3 Fortitude, + 2 Reflex, + 2 Will, + 2 Ac, + 9 aspect entries with heroes_of_golarion
             // (this test's own count).
             ("Fortitude", 41 + 3),
-            ("Reflex", 46 + 2),
+            // + 1 with the batch 3 books (J3).
+            ("Reflex", 46 + 2 + 1),
             // Hp, Fortitude, Reflex, Will and Ac fell (15, 52, 58, 77, 178 before) when the converter
             // stopped reading a `.MOD` row twice that the record already holds: 196 duplicate
             // situational rules (spell and mutagen bonuses) left the package.
@@ -497,7 +498,8 @@ mod tests {
             // + 1 with the race alternate favored class bonuses (`advanced_race_guide/race_trait/
             // favored_class_bonus_mutagen_natural_armor.json` #bonus0).
             // + 2 with the STC-50 batch 2 books (J2).
-            ("Ac", 164 + 2 + 8 + 1 + 2),
+            // + 6 with the batch 3 books (J3; this test's failing-run count).
+            ("Ac", 164 + 2 + 8 + 1 + 2 + 6),
             // 9 more aspect entries, all on `print: false` rules (the racial-traits rows of creature
             // races now convert, without a printed line).
             // + 1 with adventurers_armory (its Heirloom Weapon trait).
@@ -514,7 +516,8 @@ mod tests {
             // row: mythic_adventures feat `android_constructed`, `syrinx_pride`, `aquatic_elf_elven_immunities`.
             // + 35 with the STC-50 batch 1 books (J1; this test's failing-run count, 461 -> 496).
             // + 21 with the STC-50 batch 2 books (J2; this test's failing-run count, 496 -> 517).
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4 + 3 + 35 + 21),
+            // + 28 with the batch 3 books (J3; this test's failing-run count, 517 -> 545).
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4 + 3 + 35 + 21 + 28),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
             // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.
@@ -523,7 +526,8 @@ mod tests {
             // + 1 with the race alternate favored class bonuses (`horror_adventures/race_trait/
             // fcb_gnome_kineticist_ha.json`, combat maneuver checks in a substance infusion).
             // + 1 with the STC-50 batch 1 books (J1).
-            ("combat maneuver entries", 22 + 10 + 21 + 1 + 1),
+            // + 1 with the batch 3 books (J3).
+            ("combat maneuver entries", 22 + 10 + 21 + 1 + 1 + 1),
             // SD-40 E2.28: the entries only `render_held_unprinted` reaches (the five ACG Vermin
             // Focus CombatBonus records; eight SaveBonus records), E2.19's receipt "Figures".
             ("combat maneuver entries on print: false rules", 5),

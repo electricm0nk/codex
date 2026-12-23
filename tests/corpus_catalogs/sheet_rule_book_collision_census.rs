@@ -129,6 +129,14 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("race_trait", "favored_class_bonus_skills_feint_gather_information"),
     ("race_trait", "favored_class_bonus_skills_intimidate_identify_creatures"),
     ("race_trait", "favored_class_bonus_skills_social"),
+    // Third book lane batch, listed from this test's failing output: arcane_anthology reprints two neutral-named
+    // adventurers_guide class features; blood_of_shadows the shadow bloodline; blood_of_angels and black_markets
+    // two feats.
+    ("class_feature", "codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_600"),
+    ("class_feature", "codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_601"),
+    ("class_feature", "shadow_bloodline"),
+    ("feat", "inner_light"),
+    ("feat", "sahir_afiyun"),
     // Two different traits under one key: inner_sea_races' Hag Magic (isr_abilities_race.lst:418, a witch
     // spell-like ability, words) and agents_of_evil's (aoe_abilities_race.lst:9, +1 to enchantment DCs, a number).
     ("race_trait", "changeling_hag_magic"),

@@ -148,13 +148,14 @@ fn market_counts() {
     // heroes_of_golarion's 8 items: Magic +1, Weapons +7 (3868, 590 before; this test's own print).
     // STC-50 batch 1 (J1): Magic 3869 -> 4094, Gear 2221 -> 2276 (this test's own print).
     // STC-50 batch 2 (J2): Magic 4094 -> 4226, Gear 2276 -> 2382 (this test's own print).
-    assert_eq!(shown["Magic"], 4226);
+    // Batch 3 (J3): Magic 4226 -> 4296, Gear 2382 -> 2429, Armor 75 -> 78, Shields 35 -> 36 (this test's own print).
+    assert_eq!(shown["Magic"], 4296);
     // adventurers_armory's equipment: Gear +90, Weapons +24, Armor +2 (1740, 529, 68 before).
     // technology_guide's 238 items: Gear +200, Weapons +32, Armor +5, Shields +1 (1830, 553, 70, 34 before).
-    assert_eq!(shown["Gear"], 2382);
+    assert_eq!(shown["Gear"], 2429);
     assert_eq!(shown["Weapons"], 653); // + 56 with STC-50 batch 2 (J2, this test's own print)
-    assert_eq!(shown["Armor"], 75);
-    assert_eq!(shown["Shields"], 35);
+    assert_eq!(shown["Armor"], 78);
+    assert_eq!(shown["Shields"], 36);
 
     let out = repo_root().join("tests/fixtures/market/market-counts.json");
     std::fs::create_dir_all(out.parent().unwrap()).unwrap();
