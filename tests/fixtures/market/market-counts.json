@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 9415,
+  "catalog_rows": 9775,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -11741,20 +11741,6 @@
       "reason": "equipmods"
     },
     {
-      "book": "ACG",
-      "key": "Dust Knuckles.FORGET",
-      "list": "Gear",
-      "name": "Dust Knuckles.FORGET",
-      "reason": "forget_directive"
-    },
-    {
-      "book": "ACG",
-      "key": "False Face.FORGET",
-      "list": "Gear",
-      "name": "False Face.FORGET",
-      "reason": "forget_directive"
-    },
-    {
       "book": "ARG",
       "key": "DLEAF_CLOTH",
       "list": "(no list)",
@@ -18326,19 +18312,593 @@
       "list": "(no list)",
       "name": "SKEWERING",
       "reason": "equipmods"
+    },
+    {
+      "book": "BOTB",
+      "key": "Artisan's Tools (Clockwork)",
+      "list": "(no list)",
+      "name": "Clockwork",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AquA",
+      "key": "Special Ability ~ Aquadynamic ~ Armor",
+      "list": "(no list)",
+      "name": "Aquadynamic",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AquA",
+      "key": "Special Ability ~ Aquadynamic / Improved ~ Armor",
+      "list": "(no list)",
+      "name": "Aquadynamic (Improved)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AquA",
+      "key": "Special Ability ~ Aquadynamic / Greater ~ Armor",
+      "list": "(no list)",
+      "name": "Aquadynamic (Greater)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AquA",
+      "key": "Special Ability ~ Underwater ~ Weapon",
+      "list": "(no list)",
+      "name": "Underwater",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_14)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_14)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_16)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_16)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_18)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_18)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_19)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_19)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_20)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_20)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_21)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_21)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_22)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_22)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_23)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_23)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_24)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_24)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_37)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_37)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_39)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_39)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_17)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_17)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_18)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_18)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_19)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_19)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_20)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_20)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_21)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_21)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_28)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_28)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_31)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_31)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_54)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_54)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_57)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_57)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_59)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_59)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_60)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_60)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_148)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_148)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_149)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_149)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AandL",
+      "key": "Special Ability ~ Vesper's Rapier ~ Sword",
+      "list": "(no list)",
+      "name": "Vesper's Rapier",
+      "reason": "equipmods"
+    },
+    {
+      "book": "CotR",
+      "key": "Codex-Named Unit (equipment_chronicle_of_the_righteous_cotr_equip_general_lst_13)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_chronicle_of_the_righteous_cotr_equip_general_lst_13)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "CTR",
+      "key": "Helm of Electric Radiance",
+      "list": "Magic",
+      "name": "Helm of Electric Radiance",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "CTR",
+      "key": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_39)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_39)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "CTR",
+      "key": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_52)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_52)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "CTR",
+      "key": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_53)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_53)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "DW",
+      "key": "Codex-Named Unit (equipment_distant_worlds_dw_equip_lst_10)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_distant_worlds_dw_equip_lst_10)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Pathfinder's Kit",
+      "list": "Gear",
+      "name": "Pathfinder's Kit",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Spelunking Kit",
+      "list": "Gear",
+      "name": "Spelunking Kit",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Journal",
+      "list": "Gear",
+      "name": "Journal",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Powder",
+      "list": "Gear",
+      "name": "Powder",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "String (50 ft.)",
+      "list": "Gear",
+      "name": "String (50 ft.)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Twine (50 ft.)",
+      "list": "Gear",
+      "name": "Twine (50 ft.)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Bracelet of Second Chances",
+      "list": "Magic",
+      "name": "Bracelet of Second Chances",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Circlet of Mindsight",
+      "list": "Magic",
+      "name": "Circlet of Mindsight",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Eyes of the Owl",
+      "list": "Magic",
+      "name": "Eyes of the Owl",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (1st Level)",
+      "list": "Magic",
+      "name": "Runestone of Power (1st Level)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (2nd Level)",
+      "list": "Magic",
+      "name": "Runestone of Power (2nd Level)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (3rd Level)",
+      "list": "Magic",
+      "name": "Runestone of Power (3rd Level)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (4th Level)",
+      "list": "Magic",
+      "name": "Runestone of Power (4th Level)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (5th Level)",
+      "list": "Magic",
+      "name": "Runestone of Power (5th Level)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (6th Level)",
+      "list": "Magic",
+      "name": "Runestone of Power (6th Level)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (7th Level)",
+      "list": "Magic",
+      "name": "Runestone of Power (7th Level)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (8th Level)",
+      "list": "Magic",
+      "name": "Runestone of Power (8th Level)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (9th Level)",
+      "list": "Magic",
+      "name": "Runestone of Power (9th Level)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Sandals of the Lightest Step",
+      "list": "Magic",
+      "name": "Sandals of the Lightest Step",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Staff of Courage",
+      "list": "Magic",
+      "name": "Staff of Courage",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Staff of Radiance",
+      "list": "Magic",
+      "name": "Staff of Radiance",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Staff of Understanding",
+      "list": "Magic",
+      "name": "Staff of Understanding",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Trapspringer's Gloves",
+      "list": "Magic",
+      "name": "Trapspringer's Gloves",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Bitter ~ Armor",
+      "list": "(no list)",
+      "name": "Bitter",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Comfort ~ Armor",
+      "list": "(no list)",
+      "name": "Comfort",
+      "reason": "equipmods"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Trapwarding ~ Armor",
+      "list": "(no list)",
+      "name": "Trapwarding",
+      "reason": "equipmods"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Agile ~ Melee",
+      "list": "(no list)",
+      "name": "Agile",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Dueling / Luck Bonus ~ Melee",
+      "list": "(no list)",
+      "name": "Dueling",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Guardian ~ Melee",
+      "list": "(no list)",
+      "name": "Guardian",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Agile ~ Amulet of Mighty Fists",
+      "list": "(no list)",
+      "name": "Agile",
+      "reason": "equipmods"
+    },
+    {
+      "book": "PFSFG",
+      "key": "BITTER",
+      "list": "(no list)",
+      "name": "BITTER",
+      "reason": "equipmods"
+    },
+    {
+      "book": "PFSFG",
+      "key": "COMFORT",
+      "list": "(no list)",
+      "name": "COMFORT",
+      "reason": "equipmods"
+    },
+    {
+      "book": "PFSFG",
+      "key": "TRAPWARDING",
+      "list": "(no list)",
+      "name": "TRAPWARDING",
+      "reason": "equipmods"
+    },
+    {
+      "book": "PFSFG",
+      "key": "AGILE",
+      "list": "(no list)",
+      "name": "AGILE",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "DUELING",
+      "list": "(no list)",
+      "name": "DUELING",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PFSFG",
+      "key": "GUARDIAN",
+      "list": "(no list)",
+      "name": "GUARDIAN",
+      "reason": "equipmods"
+    },
+    {
+      "book": "PFSFG",
+      "key": "Agile_AMF",
+      "list": "(no list)",
+      "name": "Agile_AMF",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_11)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_11)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_12)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_12)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_13)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_13)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_14)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_14)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_15)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_15)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_16)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_16)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_17)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_17)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_43)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_43)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "DM",
+      "key": "Charm of Aluum Control",
+      "list": "Magic",
+      "name": "Charm of Aluum Control",
+      "reason": "duplicate_key"
     }
   ],
   "lists": [
     {
-      "dropped": 2085,
+      "dropped": 2105,
       "dropped_by_reason": {
-        "duplicate_key": 347,
-        "equipmods": 1738
+        "duplicate_key": 353,
+        "equipmods": 1752
       },
       "list": "(no list)",
       "shown": 0,
       "shown_with_no_type_tags": 0,
-      "source": 2085
+      "source": 2105
     },
     {
       "dropped": 29,
@@ -18352,27 +18912,26 @@
       "source": 104
     },
     {
-      "dropped": 211,
+      "dropped": 236,
       "dropped_by_reason": {
-        "codex_named_unit": 69,
-        "duplicate_key": 140,
-        "forget_directive": 2
+        "codex_named_unit": 90,
+        "duplicate_key": 146
       },
       "list": "Gear",
-      "shown": 2221,
-      "shown_with_no_type_tags": 209,
-      "source": 2432
+      "shown": 2276,
+      "shown_with_no_type_tags": 210,
+      "source": 2512
     },
     {
-      "dropped": 89,
+      "dropped": 124,
       "dropped_by_reason": {
-        "codex_named_unit": 24,
-        "duplicate_key": 65
+        "codex_named_unit": 40,
+        "duplicate_key": 84
       },
       "list": "Magic",
-      "shown": 3869,
+      "shown": 4094,
       "shown_with_no_type_tags": 0,
-      "source": 3958
+      "source": 4218
     },
     {
       "dropped": 7,

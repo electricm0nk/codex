@@ -748,7 +748,8 @@ mod tests {
         // + 16 with haunted_heroes_handbook's 20 gap rows (16 carry category General; its `_FEAT_GAP_ROWS.json`).
         // + 11 with heroes_of_golarion's 21 gap rows (11 carry category General; its `_FEAT_GAP_ROWS.json`).
         // + 12 with blood_of_the_beast's 26 gap rows (its `_FEAT_GAP_ROWS.json`).
-        assert_eq!(counts("General"), 949);
+        // + 26 with the STC-50 batch 1 gap rows (J1; their `_FEAT_GAP_ROWS.json`).
+        assert_eq!(counts("General"), 975);
         // CRB + APG + ACG + ARG 52 + UI 46 + UW 41 + UC 182 + UM 3 + UPsi 9,
         // and so on.
         // + 2 corpus gap rows + 65 SD31-E6-F8-002 gap rows (Ha 24, Isr 18,
@@ -766,7 +767,8 @@ mod tests {
         // + 3 with haunted_heroes_handbook's 20 gap rows (3 carry category Combat; its `_FEAT_GAP_ROWS.json`).
         // + 7 with heroes_of_golarion's 21 gap rows (7 carry category Combat).
         // + 10 with blood_of_the_beast's 26 gap rows (its `_FEAT_GAP_ROWS.json`).
-        assert_eq!(counts("Combat"), 834);
+        // + 10 with the STC-50 batch 1 gap rows (J1).
+        assert_eq!(counts("Combat"), 844);
         // Brand-new category, present ONLY as SD-32 T9 onboarding gap rows
         // (card 11): `isc_abilities_feat.lst`'s 2 `TYPE:Monstrous Mount`
         // records (`Monstrous Mount`, `Monstrous Mount Mastery`).
@@ -786,7 +788,7 @@ mod tests {
         // (`Ascendant Spell`, `TYPE:Metamagic`).
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
         // + 1 with animal_archive's gap rows (Familiar Spell).
-        assert_eq!(counts("Metamagic"), 61);
+        assert_eq!(counts("Metamagic"), 63); // + 2 STC-50 batch 1 gap rows
         // + UI 2 + UW 3 + UC 7 + UM 1.
         // + 29 SD31-E6-F8-002 gap rows (Isr 26, MonsterCodex 3).
         // + 1 with SD-32 Gate 0 book-onboarding precondition's 9
@@ -801,7 +803,7 @@ mod tests {
         // `TYPE:Story`.
         // + 4 SD31-E6-F8-002 gap rows (horror_adventures, its own
         // `TYPE:Story` feats).
-        assert_eq!(counts("Story"), 27);
+        assert_eq!(counts("Story"), 28); // + 1 STC-50 batch 1 gap row
         // `SD31-E6-F8-002` -- two brand-new categories, present ONLY as gap
         // rows (`category` is the corpus `TYPE:` token's first dot-segment
         // verbatim, never remapped to an existing book's enum spelling, so
@@ -828,7 +830,7 @@ mod tests {
         // and Wizard `Discovery`-as-feat records. No other book carries
         // either facet.
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
-        assert_eq!(counts("Masterpiece"), 16);
+        assert_eq!(counts("Masterpiece"), 17); // + 1 STC-50 batch 1 gap row
         assert_eq!(counts("Discovery"), 11);
         // UPsi's own new categories -- `Psionic` (this book's dominant
         // facet) and `Metapsionic` (its metamagic equivalent). No other
@@ -868,7 +870,7 @@ mod tests {
         // enumerator excludes — these are real records carrying an Internal
         // type facet, and `v06_work_inventory` counts them as units for the
         // same reason.
-        assert_eq!(counts("Internal"), 2);
+        assert_eq!(counts("Internal"), 3); // + 1 STC-50 batch 1 gap row
         assert_eq!(counts("Kobold Scale Color"), 5);
         assert_eq!(counts("MultitalentedMasteryBonus"), 2);
         assert_eq!(counts("OrcWeaponExpertise"), 6);
@@ -1204,7 +1206,8 @@ mod tests {
         // `SD31-E6-F2-007`'s Mythic `Ascendant Spell` (`TYPE:Metamagic`).
         // +1 with melee_tactics_toolbox's one `TYPE:Metamagic` gap row.
         // +1 with animal_archive's one `TYPE:Metamagic` gap row (Familiar Spell).
-        assert_eq!(response.entries.len(), 61);
+        // +2 with the STC-50 batch 1 Metamagic gap rows (J1).
+        assert_eq!(response.entries.len(), 63);
         for entry in &response.entries {
             assert_eq!(entry.category, "Metamagic");
         }

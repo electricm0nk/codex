@@ -2926,6 +2926,61 @@
 {"category":"General","key":"Quicksilver Barometer","list":"Gear","types":["Goods","Tools"]}
 {"category":"General","key":"Spirit Compass","list":"Gear","types":["Goods","Tools"]}
 {"category":"General","key":"Storm Glass","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Air Tank","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Air Tank (Pressurized)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Bottom-Walker's Anchor","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Hippocampus","list":"Gear","types":["Mount","Goods","Transportation","Container"]}
+{"category":"General","key":"Hippocampus (Combat-Trained)","list":"Gear","types":["Mount","Goods","Transportation","Container"]}
+{"category":"General","key":"Jellyfish (Luminous)","list":"Gear","types":["Goods","Lightsource"]}
+{"category":"General","key":"Masterwork Flippers","list":"Gear","types":["Goods","Clothing","Resizable","Boot","Masterwork"]}
+{"category":"General","key":"Poison Sealant","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Pressure Pill","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Scent Salts","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Sureseal Bladder","list":"Gear","types":["Goods","General","Consumable","Container"]}
+{"category":"General","key":"Sureseal Bladder (Potion)","list":"Gear","types":["Goods","General","Consumable","Container"]}
+{"category":"General","key":"Underwater Goggles","list":"Gear","types":["Goods","Clothing","Resizable","Eyegear"]}
+{"category":"General","key":"Wet Suit","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Poison (Heathensnuff)","list":"Gear","types":["Goods","Drug","Consumable"]}
+{"category":"General","key":"Body Fat","list":"Gear","types":[]}
+{"category":"General","key":"Pressure Suit","list":"Gear","types":["Slot_body","Uses_helm_Slot"]}
+{"category":"General","key":"Pressure Suit (Helm)","list":"Gear","types":["Helm","Headgear"]}
+{"category":"General","key":"Chirurgeon's Bag","list":"Gear","types":["Goods","Container","General"]}
+{"category":"General","key":"Chronicler's Supplies","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Dragonslayer's Kit (Fire)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Dragonslayer's Kit (Acid)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Dungeoneering Kit","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Dungeoneering Kit (Deluxe)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Pathfinder's Kit (Small)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Riding Tack","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Riding Tack (Exotic Mount)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Bottle (Stong Brandy)","list":"Gear","types":["Goods","Food","Consumable","Liquid"]}
+{"category":"General","key":"Lantern (Miner's)","list":"Gear","types":["Goods","General","Light Source","Lantern"]}
+{"category":"General","key":"Measuring Cord (10 ft.)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Thread (50 ft.)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Air Crystals","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Clockwork Prowler","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Clockwork Prowler (Advanced)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Weapon Blanch (Ghost salt)","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Outfit (Kaftan)","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Blood Ale","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Cinnamon Stout","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Fish Oil Whisky","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Goblin Turpentine","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Hair of the Dog","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Hammer Head","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Jerikal's Private Reserve","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Orange Peel Ale","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Morning Constitutional","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Pesh Brandy","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Purple Dragon Spit","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Rabid Squirrel","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Thileu Lager","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Wolfberry Wine","list":"Gear","types":["Goods","Liquid","Food"]}
+{"category":"General","key":"Purple Pesh","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Dhabba Spittle","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Insanity Pill","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Flayleaf Spider Venom","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Mage Bane","list":"Gear","types":["Goods","Poison","Consumable"]}
 {"category":"ArmsArmor","key":"Mattock of the Titans","list":"Magic","types":["Magic","Wondrous","Tool","Weapon","Melee","Martial","OneHanded","Bludgeoning","Hammer","Metal","Adamantine","Masterwork"]}
 {"category":"ArmsArmor","key":"Axe of the Dwarvish Lords","list":"Magic","types":["Artifact","Major"]}
 {"category":"General","key":"Potion","list":"Magic","types":["Potion","Consumable","Combat Gear"]}
@@ -6795,3 +6850,228 @@
 {"category":"MagicItems","key":"Shawl of the Lingering","list":"Magic","types":["Magic","Wondrous","Headgear"]}
 {"category":"MagicItems","key":"Siphoned Haunt Grenade","list":"Magic","types":["Magic","Wondrous","Consumable","Weapon","Ranged","Thrown","Splash"]}
 {"category":"General","key":"Dispelling Bullet","list":"Magic","types":["Ammunition","Resizable","FirearmGear","FirearmBullet","Magic"]}
+{"category":"General","key":"Apparatus of the Octopus","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Bag of Tricks (Aquamarine)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Figurine of Wondrous Power (Coral Hippocampus)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Elixir of Two Worlds","list":"Magic","types":["Magic","Wondrous","Elixir","Consumable"]}
+{"category":"General","key":"Rod (Murky/Lesser)","list":"Magic","types":["Magic","Rod"]}
+{"category":"General","key":"Rod (Murky)","list":"Magic","types":["Magic","Rod"]}
+{"category":"General","key":"Rod (Murky/Greater)","list":"Magic","types":["Magic","Rod"]}
+{"category":"General","key":"Rod (Steam/Lesser)","list":"Magic","types":["Magic","Rod"]}
+{"category":"General","key":"Rod (Steam)","list":"Magic","types":["Magic","Rod"]}
+{"category":"General","key":"Rod (Steam/Greater)","list":"Magic","types":["Magic","Rod"]}
+{"category":"General","key":"Staff of Waves (out of water)","list":"Magic","types":["Magic","Staff","Weapon","Resizable","Simple","Melee","Bludgeoning","Specific","Double","Quarterstaff"]}
+{"category":"General","key":"Staff of Waves (in water)","list":"Magic","types":["Magic","Staff","Weapon","Resizable","Simple","Melee","Bludgeoning","Specific","Double","Quarterstaff"]}
+{"category":"General","key":"Tidefinder","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Traveler's Wet Suit","list":"Magic","types":["Magic","Wondrous","Body"]}
+{"category":"General","key":"The Gasping Pearl","list":"Magic","types":["Artifact","Major"]}
+{"category":"ArmsArmor","key":"Armor of Skulls ~ AandL","list":"Magic","types":["Magic","Armor","ArmorProfMedium","Medium","Suit","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Axe of the Dwarvish Lords ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","OneHanded","Martial","Exotic","Standard","Dwarven","Slashing","Axe","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Blackaxe ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","TwoHanded","Martial","Standard","Slashing","Axe","Artifact","Major","Epic"]}
+{"category":"ArmsArmor","key":"Bound Blade ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","OneHanded","Martial","Exotic","Standard","Slashing","Sword","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Briar ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","OneHanded","Martial","Exotic","Standard","Slashing","Sword","BladeHeavy","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Scepter of Ages ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","OneHanded","Simple","Standard","Bludgeoning","Mace","Hammer","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Staff of the Slain ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","TwoHanded","Simple","Double","Standard","Bludgeoning","Quarterstaff","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Sword of Lust ~ Dormant ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","OneHanded","Martial","Standard","Slashing","Sword","BladeHeavy","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Sword of Pride ~ Dormant ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","OneHanded","Martial","Finesseable","Standard","Piercing","Sword","BladeLight","MeleePiercing","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Sword of Greed ~ Dormant ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","OneHanded","Martial","Standard","Slashing","Sword","BladeHeavy","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Sword of Wrath ~ Dormant ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","TwoHanded","Martial","Standard","Slashing","Sword","BladeHeavy","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Sword of Sloth ~ Dormant ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","Light","Finesseable","Martial","Standard","Piercing","Sword","BladeLight","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Sword of Envy ~ Dormant ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","OneHanded","Martial","Exotic","Standard","Slashing","Sword","BladeHeavy","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Sword of Gluttony ~ Dormant ~ AandL","list":"Magic","types":["Magic","Weapon","Melee","TwoHanded","Martial","Standard","Slashing","Sword","BladeHeavy","Artifact","Major"]}
+{"category":"ArmsArmor","key":"Mantis Blade ~ AandL","list":"Magic","types":["Magic","Weapon","Resizable","Melee","OneHanded","Exotic","Standard","Slashing","Artifact","Minor"]}
+{"category":"ArmsArmor","key":"Raven's Head ~ AandL","list":"Magic","types":["Magic","Weapon","Resizable","Melee","OneHanded","Simple","Standard","Bludgeoning","Mace","Hammer","Artifact","Minor"]}
+{"category":"MagicItems","key":"Figurine of the Concealed Companion","list":"Magic","types":["Artifact","Metagame"]}
+{"category":"MagicItems","key":"Hourglass of Transfiguration","list":"Magic","types":["Artifact","Metagame"]}
+{"category":"MagicItems","key":"Scar of Destiny","list":"Magic","types":["Artifact","Metagame"]}
+{"category":"MagicItems","key":"Sliver of the Amalgam Mind","list":"Magic","types":["Artifact","Metagame"]}
+{"category":"MagicItems","key":"Book of the Damned ~ AandL","list":"Magic","types":["Artifact","Major","Book"]}
+{"category":"MagicItems","key":"Bottle of the Bound ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Codex of the Infinite Planes ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Crown of Fangs ~ AandL","list":"Magic","types":["Artifact","Major","Headgear"]}
+{"category":"MagicItems","key":"Dancing Hut of Baba Yaga ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Harrow Deck of Many Things ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Howling Horn ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Invidian Eye ~ AandL","list":"Magic","types":["Artifact","Major","Amulet"]}
+{"category":"MagicItems","key":"Moaning Diamond ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Black ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Blue ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Brass ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Brine ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Bronze ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Cloud ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Copper ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Crystal ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Forest ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Gold ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Green ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Magma ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Red ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Sea ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Silver ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Sky ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Sovereign ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Umbral ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ Underworld ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Orb of Dragonkind ~ White ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Ring of Nine Facets ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Shadowstaff ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Shredskin ~ AandL","list":"Magic","types":["Artifact","Major","Shirt"]}
+{"category":"MagicItems","key":"Song of Extinction ~ Music Box ~ AandL","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Bone House ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Crown of the Simurgh ~ AandL","list":"Magic","types":["Artifact","Minor","Headgear"]}
+{"category":"MagicItems","key":"Decemvirate Helm ~ AandL","list":"Magic","types":["Artifact","Minor","Headgear"]}
+{"category":"MagicItems","key":"Deck of Harrowed Tales ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Hourglass of Shadows ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Id Portrait ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Id Portrait ~ Maleficus Spike","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Astral ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Black ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Blue ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Brass ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Brine ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Bronze ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Cloud ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Copper ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Crypt ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Crystal ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Dream ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Etheric ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Forest ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Gold ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Green ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Havoc ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Infernal ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Lunar ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Magma ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Nightmare ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Occult ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Paradise ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Rift ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Red ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Sea ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Silver ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Sky ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Solar ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Sovereign ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Time ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Umbral ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Underworld ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Void ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ Vortex ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragon Mastery ~ White ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Dragon Turtle ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Desert Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Ether Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Flame Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Forest Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Frost Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Jungle Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Lava Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Mist Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Rift Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ River Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Sea Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Shadow Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Spire Drake ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Faerie Dragon ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Gorynych ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Jabberwock ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Kongamato ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Cairn Linnorm ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Crag Linnorm ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Fjord Linnorm ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Ice Linnorm ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Taiga Linnorm ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Tarn Linnorm ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Tor Linnorm ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Pseudodragon ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Spine Dragon ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Tatzlwyrm ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonkin ~ Wyvern ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonshape ~ Black ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonshape ~ Blue ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonshape ~ Brass ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonshape ~ Bronze ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonshape ~ Copper ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonshape ~ Gold ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonshape ~ Green ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonshape ~ Red ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonshape ~ Silver ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Orb of Dragonshape ~ White ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Phylactery of the Failed ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Vernal Key ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Visionary Lens ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Warding Box ~ AandL","list":"Magic","types":["Artifact","Minor"]}
+{"category":"ArmsArmor","key":"Empyreal Armor","list":"Magic","types":["Armor","Magic","Heavy","ArmorProfHeavy","Suit","Specific"]}
+{"category":"ArmsArmor","key":"Starknife of the Void","list":"Magic","types":["Weapon","Magic","Resizable","Melee","Light","Finesseable","Ranged","Thrown","Martial","Specific","Piercing","BladeLight"]}
+{"category":"ArmsArmor","key":"Sword of Vengeance","list":"Magic","types":["Weapon","Magic","Resizable","Melee","TwoHanded","Martial","Specific","Slashing","Sword","BladeHeavy"]}
+{"category":"General","key":"Angel's Clarion","list":"Magic","types":["Magic","Wondrous","Instrument"]}
+{"category":"General","key":"Splendorous Ring","list":"Magic","types":["Magic","Ring"]}
+{"category":"General","key":"Staff of Wings","list":"Magic","types":["Magic","Staff"]}
+{"category":"General","key":"Death's Head Talisman (10 HD)","list":"Magic","types":["Magic","SLOT_Amulet","Amulet","Wondrous"]}
+{"category":"General","key":"Death's Head Talisman (14 HD)","list":"Magic","types":["Magic","SLOT_Amulet","Amulet","Wondrous"]}
+{"category":"General","key":"Death's Head Talisman (18 HD)","list":"Magic","types":["Magic","SLOT_Amulet","Amulet","Wondrous"]}
+{"category":"General","key":"Death's Head Talisman (24 HD)","list":"Magic","types":["Magic","SLOT_Amulet","Amulet","Wondrous"]}
+{"category":"General","key":"Halflight Charm","list":"Magic","types":["Magic","SLOT_Amulet","Amulet","Wondrous"]}
+{"category":"ArmsArmor","key":"Executioner's Hand","list":"Magic","types":["Weapon","Magic","Resizable","Melee","TwoHanded","Martial","Specific","Slashing","Sword","BladeHeavy"]}
+{"category":"ArmsArmor","key":"Frostkiss Whip","list":"Magic","types":["Weapon","Magic","Resizable","Melee","OneHanded","Exotic","Specific","Reach","Finesseable","Slashing","Flail"]}
+{"category":"ArmsArmor","key":"Jorngarl's Harm","list":"Magic","types":["Weapon","Magic","Melee","TwoHanded","Martial","Specific","Slashing","Axe"]}
+{"category":"MagicItems","key":"Aligned Horn of Valhalla","list":"Magic","types":["Magic","Wondrous","Instrument"]}
+{"category":"MagicItems","key":"Bag of Concealment (Type I)","list":"Magic","types":["Magic","Wondrous","Container"]}
+{"category":"MagicItems","key":"Bag of Concealment (Type II)","list":"Magic","types":["Magic","Wondrous","Container"]}
+{"category":"MagicItems","key":"Bag of Concealment (Type III)","list":"Magic","types":["Magic","Wondrous","Container"]}
+{"category":"MagicItems","key":"Bag of Concealment (Type IV)","list":"Magic","types":["Magic","Wondrous","Container"]}
+{"category":"MagicItems","key":"Bag of Holding (Minor)","list":"Magic","types":["Magic","Wondrous","Container"]}
+{"category":"MagicItems","key":"Corpse-Ferrying Bag","list":"Magic","types":["Magic","Wondrous","Container"]}
+{"category":"MagicItems","key":"Cube of Varied Force Walls","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Discriminating Cube","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Helm of Reclamation","list":"Magic","types":["Magic","Wondrous","Headgear"]}
+{"category":"MagicItems","key":"Independent Cube of Force","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Lesser Helm of Brilliance","list":"Magic","types":["Magic","Wondrous","Headgear"]}
+{"category":"MagicItems","key":"Rechargeable Cube of Force","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Remote Activation Cube","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Twinned Cubes of Force","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Liar's Well","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Shadow Well","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Well of Stars","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Well of the Welcome Respite","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Elder Decks","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Magi Staff of the Deep Black","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Magi Staff of the Mammoth","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Magi Staff of the Necromancer","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Magi Staff of the Scholar","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Rift-Born Sphere","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Sphere of Bleeding Snowflakes","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Twin Spheres","list":"Magic","types":["Artifact","Minor"]}
+{"category":"MagicItems","key":"Staff of Elemental Castigation","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Horn of Mayhem","list":"Magic","types":["Magic","Wondrous","Instrument","Cursed"]}
+{"category":"General","key":"Decemvirate Helm","list":"Magic","types":["Magic","Wondrous","Artifact","Minor"]}
+{"category":"General","key":"Dweomer's Essence","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Field Scrivener's Desk","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Fortifying Stone","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Fortunate Charm","list":"Magic","types":["Magic","Wondrous","Neck"]}
+{"category":"General","key":"Pathfinder's Coin","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Pipes of Shifting Tempo","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Ring of the Beast","list":"Magic","types":["Magic","Wondrous","Ring"]}
+{"category":"General","key":"Tyrant's Friend","list":"Magic","types":["Magic","Wondrous","Ring"]}
+{"category":"General","key":"Shining Wayfinder","list":"Magic","types":["Magic","Wondrous","Compass","Container"]}
+{"category":"General","key":"Tireless Wayfinder","list":"Magic","types":["Magic","Wondrous","Wayfinder","Compass","Container"]}
+{"category":"General","key":"Vanishing Wayfinder","list":"Magic","types":["Magic","Wondrous","Wayfinder","Compass","Container"]}
+{"category":"General","key":"Wayfinder of Revelation","list":"Magic","types":["Magic","Wondrous","Wayfinder","Compass","Container"]}
+{"category":"General","key":"Wayfinder of Spellbreaking","list":"Magic","types":["Magic","Wondrous","Wayfinder","Compass","Container"]}
+{"category":"ArmsArmor","key":"Blink Dog Hide","list":"Magic","types":["Armor","Light","ArmorProfLight","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Bone Mail","list":"Magic","types":["Armor","Medium","ArmorProfMedium","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Giant Scorpion Shell","list":"Magic","types":["Armor","Medium","ArmorProfMedium","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Gorgon Hide","list":"Magic","types":["Armor","Heavy","ArmorProfHeavy","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Gray Render Hide","list":"Magic","types":["Armor","Medium","ArmorProfMedium","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Naga Scale","list":"Magic","types":["Armor","Light","ArmorProfLight","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Turtle Shell","list":"Magic","types":["Armor","Heavy","ArmorProfHeavy","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Wood Lamellar","list":"Magic","types":["Armor","Heavy","ArmorProfHeavy","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"Wyvern Hide","list":"Magic","types":["Armor","Medium","ArmorProfMedium","Suit","Specific","Nonmetal"]}
+{"category":"ArmsArmor","key":"The Brazen Claw","list":"Magic","types":["Weapon","Resizable","Melee","Martial","Specific","Slashing","Sword"]}
+{"category":"General","key":"Acolyte Ale","list":"Magic","types":["Magic","Potion","Consumable"]}
+{"category":"General","key":"Little Bishop","list":"Magic","types":["Magic","Potion","Consumable"]}
+{"category":"General","key":"Blue Priest","list":"Magic","types":["Magic","Potion","Consumable"]}
+{"category":"General","key":"Night Light Stout","list":"Magic","types":["Magic","Potion","Consumable"]}
+{"category":"General","key":"Red Cardinal Wine","list":"Magic","types":["Magic","Potion","Consumable"]}
