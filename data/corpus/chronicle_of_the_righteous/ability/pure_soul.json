@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Ragathiel ~ Pure Soul",
+    "name": "Pure Soul",
+    "description": "If you have performed your daily obedience, you can cast holy aura on yourself once per day. In addition to the effects of the spell, you gain DR 10/good and cold iron and you treat any weapon in hand as a +5 holy weapon for the duration of the effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Ragathiel ~ Pure Soul"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, you can cast holy aura on yourself once per day. In addition to the effects of the spell, you gain DR 10/good and cold iron and you treat any weapon in hand as a +5 holy weapon for the duration of the effect."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 206,
+    "record_key": "Celestial Boon ~ Ragathiel ~ Pure Soul"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

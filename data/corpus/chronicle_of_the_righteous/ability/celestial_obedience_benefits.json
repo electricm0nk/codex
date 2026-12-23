@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Obedience Benefits",
+    "name": "Celestial Obedience Benefits",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Obedience Benefits"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CelestialObedienceActive|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CelestialBoonLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CelestialBoonLVL|TL"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|CelestialObedienceActive|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 14,
+    "record_key": "Celestial Obedience Benefits"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

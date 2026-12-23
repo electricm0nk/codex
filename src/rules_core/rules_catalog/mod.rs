@@ -555,5 +555,14 @@ pub enum RuleSetId {
     /// Blood of the Beast, a Player Companion book added through the one book table. Its feats come
     /// through `feat_gap_tables`, its spells through `rules_catalog::blood_of_the_beast::spell_list`.
     BloodOfTheBeast,
+    AndoranBirthplaceOfFreedom,
+    AquaticAdventures,
+    ArtifactsAndLegends,
+    ChronicleOfTheRighteous,
+    CitiesOfGolarion,
+    CityOfStrangers,
+    ClassicTreasuresRevisited,
+    DarkMarkets,
+    PathfinderSocietyFieldGuide,
     // END GENERATED book_registry rule_set_variant
 }

@@ -1,0 +1,261 @@
+{
+  "campaign": "Chronicle of the Righteous",
+  "generated_by": "scripts/book_lane.py",
+  "id": "chronicle_of_the_righteous",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 183,
+      "pcgen": 183
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "chronicle_of_the_righteous:class:mystery_cultist"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "chronicle_of_the_righteous:class_feature:mystery_cultist_blessed",
+          "chronicle_of_the_righteous:class_feature:mystery_cultist_brand_of_healing",
+          "chronicle_of_the_righteous:class_feature:mystery_cultist_celestial_boon",
+          "chronicle_of_the_righteous:class_feature:mystery_cultist_fervor",
+          "chronicle_of_the_righteous:class_feature:mystery_cultist_glorious_aura",
+          "chronicle_of_the_righteous:class_feature:mystery_cultist_incorruptible",
+          "chronicle_of_the_righteous:class_feature:mystery_cultist_obedience",
+          "chronicle_of_the_righteous:class_feature:mystery_cultist_sacred_haven",
+          "chronicle_of_the_righteous:class_feature:mystery_cultist_summon_celestial"
+        ]
+      },
+      "held": 0,
+      "pcgen": 9
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "chronicle_of_the_righteous:equipment:angel_s_clarion",
+          "chronicle_of_the_righteous:equipment:chronicle_of_the_righteous",
+          "chronicle_of_the_righteous:equipment:empyreal_armor",
+          "chronicle_of_the_righteous:equipment:splendorous_ring",
+          "chronicle_of_the_righteous:equipment:staff_of_wings",
+          "chronicle_of_the_righteous:equipment:starknife_of_the_void",
+          "chronicle_of_the_righteous:equipment:sword_of_vengeance"
+        ]
+      },
+      "held": 0,
+      "pcgen": 7
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "chronicle_of_the_righteous:feat:celestial_obedience"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "chronicle_of_the_righteous:monster:agathion_cervinal",
+          "chronicle_of_the_righteous:monster:angel_balisse",
+          "chronicle_of_the_righteous:monster:angel_choral",
+          "chronicle_of_the_righteous:monster:archon_spyglass",
+          "chronicle_of_the_righteous:monster:azata_veranallia"
+        ]
+      },
+      "held": 0,
+      "pcgen": 5
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "chronicle_of_the_righteous:monster_ability:balisse_brand_of_the_impenitent",
+          "chronicle_of_the_righteous:monster_ability:cervinal_detect_scrying",
+          "chronicle_of_the_righteous:monster_ability:cervinal_gallop",
+          "chronicle_of_the_righteous:monster_ability:cervinal_powerful_charge",
+          "chronicle_of_the_righteous:monster_ability:cervinal_stagger",
+          "chronicle_of_the_righteous:monster_ability:cervinal_undersized_weapons",
+          "chronicle_of_the_righteous:monster_ability:choral_angel_countersong",
+          "chronicle_of_the_righteous:monster_ability:choral_angel_harmonize",
+          "chronicle_of_the_righteous:monster_ability:choral_angel_piercing_hymn",
+          "chronicle_of_the_righteous:monster_ability:spyglass_archon_hone_senses",
+          "chronicle_of_the_righteous:monster_ability:veranallia_autumnal_embrace",
+          "chronicle_of_the_righteous:monster_ability:veranallia_detect_animals_or_plants",
+          "chronicle_of_the_righteous:monster_ability:veranallia_rebirth",
+          "chronicle_of_the_righteous:monster_ability:veranallia_speak_with_plants",
+          "chronicle_of_the_righteous:monster_ability:veranallia_transport_via_plants",
+          "chronicle_of_the_righteous:monster_ability:veranallia_undersized_weapons",
+          "chronicle_of_the_righteous:monster_ability:veranallia_winter_sickle"
+        ]
+      },
+      "held": 0,
+      "pcgen": 17
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "chronicle_of_the_righteous:spell:blood_of_the_martyr",
+          "chronicle_of_the_righteous:spell:charitable_impulse",
+          "chronicle_of_the_righteous:spell:elemental_assessor",
+          "chronicle_of_the_righteous:spell:sanctify_weapons",
+          "chronicle_of_the_righteous:spell:summon_stampede",
+          "chronicle_of_the_righteous:spell:vinetrap"
+        ]
+      },
+      "held": 0,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 14,
+    "isogl": true,
+    "records_processed": 183,
+    "records_redacted": 79,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 48,
+        "date": "2013-05"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 34,
+        "file": "cotr_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 39
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 52,
+        "variant": "ChronicleOfTheRighteous"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 52,
+        "variant": "ChronicleOfTheRighteous"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 52,
+        "variant": "ChronicleOfTheRighteous"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 33,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Chronicle of the Righteous",
+        "lst_rel": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_spells.lst",
+        "spell_id": "chronicle_of_the_righteous",
+        "table_id": "chronicle_of_the_righteous/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/chronicle_of_the_righteous/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
+      "what": "class_feature: 9 unit(s) not made in the lane",
+      "where": "data/corpus/chronicle_of_the_righteous/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
+      "what": "equipment: 7 unit(s) not made in the lane",
+      "where": "data/corpus/chronicle_of_the_righteous/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/chronicle_of_the_righteous/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
+      "what": "monster: 5 unit(s) not made in the lane",
+      "where": "data/corpus/chronicle_of_the_righteous/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
+      "what": "monster_ability: 17 unit(s) not made in the lane",
+      "where": "data/corpus/chronicle_of_the_righteous/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
+      "what": "spell: 6 unit(s) not made in the lane",
+      "where": "data/corpus/chronicle_of_the_righteous/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/chronicle_of_the_righteous\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/*.pcc"
+    }
+  ]
+}

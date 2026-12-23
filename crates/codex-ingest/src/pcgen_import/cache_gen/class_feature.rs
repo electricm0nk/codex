@@ -202,6 +202,11 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("haunted_heroes_handbook", "pathfinder/paizo/player_companion/haunted_heroes_handbook", "hhh_abilities_class.lst"),
     ("heroes_of_golarion", "pathfinder/paizo/player_companion/heroes_of_golarion", "heog_abilities_class.lst"),
     ("blood_of_the_beast", "pathfinder/paizo/player_companion/blood_of_the_beast", "botb_abilities_class.lst"),
+    ("aquatic_adventures", "pathfinder/paizo/campaign_setting/aquatic_adventures", "aqua_abilities_class.lst"),
+    ("chronicle_of_the_righteous", "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous", "cotr_abilities_class.lst"),
+    ("city_of_strangers", "pathfinder/paizo/campaign_setting/city_of_strangers", "cos_abilities_class.lst"),
+    ("dark_markets", "pathfinder/paizo/campaign_setting/dark_markets", "dm_abilities_class.lst"),
+    ("pathfinder_society_field_guide", "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide", "pfsfg_abilities_class.lst"),
     // END GENERATED book_registry class_feature_primary_files
 ];
 

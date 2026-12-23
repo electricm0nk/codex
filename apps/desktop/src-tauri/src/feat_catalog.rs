@@ -179,6 +179,15 @@ fn corpus_book_dir(rule_set: RuleSetId) -> &'static str {
         RuleSetId::HauntedHeroesHandbook => "haunted_heroes_handbook",
         RuleSetId::Heog => "heroes_of_golarion",
         RuleSetId::BloodOfTheBeast => "blood_of_the_beast",
+        RuleSetId::AndoranBirthplaceOfFreedom => "andoran_birthplace_of_freedom",
+        RuleSetId::AquaticAdventures => "aquatic_adventures",
+        RuleSetId::ArtifactsAndLegends => "artifacts_and_legends",
+        RuleSetId::ChronicleOfTheRighteous => "chronicle_of_the_righteous",
+        RuleSetId::CitiesOfGolarion => "cities_of_golarion",
+        RuleSetId::CityOfStrangers => "city_of_strangers",
+        RuleSetId::ClassicTreasuresRevisited => "classic_treasures_revisited",
+        RuleSetId::DarkMarkets => "dark_markets",
+        RuleSetId::PathfinderSocietyFieldGuide => "pathfinder_society_field_guide",
         // END GENERATED book_registry rule_set_book_feat_catalog
     }
 }

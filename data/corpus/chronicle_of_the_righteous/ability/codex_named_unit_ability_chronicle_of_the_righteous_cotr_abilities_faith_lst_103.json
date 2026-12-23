@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_103)",
+    "name": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_103)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Divine Boon Choice|TIMES=3|CASTERLEVEL=TL|Divine Favor|PREMULT:1,[PREVARGTEQ:CelestialBoonLVL,12],[PREVARGTEQ:MysteryCultistBoonLVL,3]"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Divine Boon Choice|TIMES=2|CASTERLEVEL=TL|Spiritual Weapon|PREMULT:1,[PREVARGTEQ:CelestialBoonLVL,12],[PREVARGTEQ:MysteryCultistBoonLVL,3]"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Divine Boon Choice|TIMES=1|CASTERLEVEL=TL|Magic Weapon (Greater)|PREMULT:1,[PREVARGTEQ:CelestialBoonLVL,12],[PREVARGTEQ:MysteryCultistBoonLVL,3]"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Divine Boon (spell variant)|CASTERLEVEL=TL|Crushing Hand|PREMULT:1,[PREVARGTEQ:CelestialBoonLVL,20],[PREVARGTEQ:MysteryCultistBoonLVL,9]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMD|4|TYPE=Sacred"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+4 sacred bonus on grapple checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 103,
+    "record_key": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_103)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "chronicle_of_the_righteous:cotr_abilities_faith.lst:103"
+  }
+}

@@ -575,6 +575,15 @@ fn main() {
         "haunted_heroes_handbook",
         "heroes_of_golarion",
         "blood_of_the_beast",
+        "aquatic_adventures",
+        "artifacts_and_legends",
+        "chronicle_of_the_righteous",
+        "cities_of_golarion",
+        "city_of_strangers",
+        "classic_treasures_revisited",
+        "dark_markets",
+        "distant_worlds",
+        "pathfinder_society_field_guide",
         // END GENERATED book_registry equipment_raw_token_books
     ];
 

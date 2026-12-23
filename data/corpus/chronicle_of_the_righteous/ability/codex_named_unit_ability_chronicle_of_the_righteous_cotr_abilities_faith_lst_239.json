@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_239)",
+    "name": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_239)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Divine Boon Choice|TIMES=3|CASTERLEVEL=TL|Longstrider|PREMULT:1,[PREVARGTEQ:CelestialBoonLVL,12],[PREVARGTEQ:MysteryCultistBoonLVL,3]"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Divine Boon Choice|TIMES=2|CASTERLEVEL=TL|Forest Friend|PREMULT:1,[PREVARGTEQ:CelestialBoonLVL,12],[PREVARGTEQ:MysteryCultistBoonLVL,3]"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Divine Boon Choice|TIMES=1|CASTERLEVEL=TL|Good Hope|PREMULT:1,[PREVARGTEQ:CelestialBoonLVL,12],[PREVARGTEQ:MysteryCultistBoonLVL,3]"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Divine Boon (spell variant)|CASTERLEVEL=TL|Word of Recall|PREMULT:1,[PREVARGTEQ:CelestialBoonLVL,20],[PREVARGTEQ:MysteryCultistBoonLVL,9]"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+4 sacred bonus on saves vs. spells and effects that would hinder your movement speed."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 239,
+    "record_key": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_239)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "chronicle_of_the_righteous:cotr_abilities_faith.lst:239"
+  }
+}

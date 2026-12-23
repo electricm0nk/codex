@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Jalaijatali ~ Waterform",
+    "name": "Waterform",
+    "description": "If you have performed your daily obedience, three times per day, you and %1 willing touched companions may meld into a body of flowing water (such as a river or creek) and travel up or downstream at a rate of 50 miles per hour. This transformation takes 1 minute to complete. You can wind through natural obstructions with ease as long as the body of water is still flowing, but not through largely impermeable barriers such as artificial dams. This effect lasts for %2 hours, and you cannot otherwise act or defend yourself while traveling in this way.|TL/2|TL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Jalaijatali ~ Waterform"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, three times per day, you and %1 willing touched companions may meld into a body of flowing water (such as a river or creek) and travel up or downstream at a rate of 50 miles per hour. This transformation takes 1 minute to complete. You can wind through natural obstructions with ease as long as the body of water is still flowing, but not through largely impermeable barriers such as artificial dams. This effect lasts for %2 hours, and you cannot otherwise act or defend yourself while traveling in this way.|TL/2|TL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 150,
+    "record_key": "Celestial Boon ~ Jalaijatali ~ Waterform"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

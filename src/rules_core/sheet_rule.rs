@@ -1195,6 +1195,17 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("ultimate_intrigue", "2016-04"),
     ("ultimate_magic", "2011-05"),
     ("ultimate_wilderness", "2017-11"),
+    ("andoran_birthplace_of_freedom", "2015-05"),
+    ("aquatic_adventures", "2017-06"),
+    ("artifacts_and_legends", "2012-10"),
+    ("chronicle_of_the_righteous", "2013-05"),
+    ("cities_of_golarion", "2009-11"),
+    ("city_of_strangers", "2010-01"),
+    ("classic_treasures_revisited", "2010-05"),
+    ("dark_markets", "2009-04"),
+    ("distant_worlds", "2014-08"),
+    ("dragon_empires_gazetteer", "2012-02"),
+    ("pathfinder_society_field_guide", "2011-08"),
     // END GENERATED book_registry book_source_dates
 ];
 

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Seramaydiel ~ Paralyzing Song",
+    "name": "Paralyzing Song",
+    "description": "If you have performed your daily obedience, you make music with such skill and pathos that all around you become frozen still. Once per day as a full-round action, you may attempt a Perform (keyboard instruments, percussion instruments, string instruments, wind instruments, or sing) check. All enemies within 30 feet who can hear you must make a successful Will save (DC equal to the result of your Perform check) or be affected as though by hold monster for as long as you continue playing.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Seramaydiel ~ Paralyzing Song"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, you make music with such skill and pathos that all around you become frozen still. Once per day as a full-round action, you may attempt a Perform (keyboard instruments, percussion instruments, string instruments, wind instruments, or sing) check. All enemies within 30 feet who can hear you must make a successful Will save (DC equal to the result of your Perform check) or be affected as though by hold monster for as long as you continue playing."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 222,
+    "record_key": "Celestial Boon ~ Seramaydiel ~ Paralyzing Song"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

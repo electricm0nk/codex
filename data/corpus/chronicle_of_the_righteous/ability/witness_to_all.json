@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Zohls ~ Witness to All",
+    "name": "Witness to All",
+    "description": "If you have performed your daily obedience, you become cognizant of your surroundings at all times. You gain improved uncanny dodge, using your total HD in place of rogue levels for determining creatures that can sneak attack you. You gain a +6 sacred bonus on Perception checks. Once per day, you can summon 1d4 magic eyes that can travel out to a range of 2 miles, as if you had cast enlarged greater prying eyes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Zohls ~ Witness to All"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, you become cognizant of your surroundings at all times. You gain improved uncanny dodge, using your total HD in place of rogue levels for determining creatures that can sneak attack you. You gain a +6 sacred bonus on Perception checks. Once per day, you can summon 1d4 magic eyes that can travel out to a range of 2 miles, as if you had cast enlarged greater prying eyes."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 304,
+    "record_key": "Celestial Boon ~ Zohls ~ Witness to All"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

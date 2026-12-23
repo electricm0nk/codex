@@ -1,0 +1,127 @@
+{
+  "campaign": "Cities of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "cities_of_golarion",
+  "kinds": {
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "cities_of_golarion:equipment:poison_heathensnuff"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "cities_of_golarion:feat:corsair_of_taldor",
+          "cities_of_golarion:feat:endure_pain",
+          "cities_of_golarion:feat:indomitable_mount",
+          "cities_of_golarion:feat:irrisen_icemage",
+          "cities_of_golarion:feat:master_delver",
+          "cities_of_golarion:feat:mounted_onslaught",
+          "cities_of_golarion:feat:wheeling_charge"
+        ]
+      },
+      "held": 0,
+      "pcgen": 7
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "cities_of_golarion:spell:irrisen_mirror_sight"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 0,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/cities_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 49,
+        "date": "2009-11"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 40
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 53,
+        "variant": "CitiesOfGolarion"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 53,
+        "variant": "CitiesOfGolarion"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 53,
+        "variant": "CitiesOfGolarion"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 34,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Cities of Golarion",
+        "lst_rel": "pathfinder/paizo/campaign_setting/cities_of_golarion/cog_spells.lst",
+        "spell_id": "cities_of_golarion",
+        "table_id": "cities_of_golarion/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id cities_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/cities_of_golarion (after the join's generators), then check",
+      "what": "equipment: 1 unit(s) not made in the lane",
+      "where": "data/corpus/cities_of_golarion/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id cities_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/cities_of_golarion (after the join's generators), then check",
+      "what": "feat: 7 unit(s) not made in the lane",
+      "where": "data/corpus/cities_of_golarion/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id cities_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/cities_of_golarion (after the join's generators), then check",
+      "what": "spell: 1 unit(s) not made in the lane",
+      "where": "data/corpus/cities_of_golarion/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/cities_of_golarion\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/cities_of_golarion/*.pcc"
+    }
+  ]
+}

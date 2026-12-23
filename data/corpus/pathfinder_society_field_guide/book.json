@@ -49,6 +49,58 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 55,
+        "date": "2011-08"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 37,
+        "file": "pfsfg_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 45
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 57,
+        "variant": "PathfinderSocietyFieldGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 57,
+        "variant": "PathfinderSocietyFieldGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 57,
+        "variant": "PathfinderSocietyFieldGuide"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 38,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Pathfinder Society Field Guide",
+        "lst_rel": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_spells.lst",
+        "spell_id": "pathfinder_society_field_guide",
+        "table_id": "pathfinder_society_field_guide/spell_list/SPELL_LIST"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

@@ -66,6 +66,17 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 54,
+        "date": "2012-02"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

@@ -1,0 +1,384 @@
+{
+  "campaign": "Aquatic Adventures",
+  "generated_by": "scripts/book_lane.py",
+  "id": "aquatic_adventures",
+  "kinds": {
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "aquatic_adventures:class_feature:alchemist_archetype_aquachymist",
+          "aquatic_adventures:class_feature:aquachymist_amphibious_mutagen",
+          "aquatic_adventures:class_feature:aquachymist_class_skills",
+          "aquatic_adventures:class_feature:aquachymist_sureseal_alchemy",
+          "aquatic_adventures:class_feature:aquachymist_underwater_bombs",
+          "aquatic_adventures:class_feature:aquadynamic_paragon_alter_buoyancy",
+          "aquatic_adventures:class_feature:aquadynamic_paragon_create_current",
+          "aquatic_adventures:class_feature:aquadynamic_paragon_damage_reduction",
+          "aquatic_adventures:class_feature:aquadynamic_paragon_whirlpool",
+          "aquatic_adventures:class_feature:aquakineticist_aquatic_focus",
+          "aquatic_adventures:class_feature:aquakineticist_basis_aquakinesis",
+          "aquatic_adventures:class_feature:aquakineticist_call_of_the_deep",
+          "aquatic_adventures:class_feature:aquakineticist_ocean_s_caress",
+          "aquatic_adventures:class_feature:aquanaut_aquadynamic_paragon",
+          "aquatic_adventures:class_feature:aquanaut_bludgeoning_training_i",
+          "aquatic_adventures:class_feature:aquanaut_bludgeoning_training_ii",
+          "aquatic_adventures:class_feature:aquanaut_piercing_focus",
+          "aquatic_adventures:class_feature:aquanaut_piercing_training_i",
+          "aquatic_adventures:class_feature:aquanaut_piercing_training_ii",
+          "aquatic_adventures:class_feature:aquanaut_slashing_training_i",
+          "aquatic_adventures:class_feature:aquanaut_slashing_training_ii",
+          "aquatic_adventures:class_feature:aquanaut_tidal_celerity",
+          "aquatic_adventures:class_feature:aquanaut_underwater_training",
+          "aquatic_adventures:class_feature:aquatic_bloodline",
+          "aquatic_adventures:class_feature:aquatic_bloodrager_bloodline_aquatic_adaptation",
+          "aquatic_adventures:class_feature:aquatic_bloodrager_bloodline_bloodline_powers",
+          "aquatic_adventures:class_feature:aquatic_bloodrager_bloodline_bonus_spells",
+          "aquatic_adventures:class_feature:aquatic_bloodrager_bloodline_currentcaller",
+          "aquatic_adventures:class_feature:aquatic_bloodrager_bloodline_deep_fury",
+          "aquatic_adventures:class_feature:aquatic_bloodrager_bloodline_feat_tracker",
+          "aquatic_adventures:class_feature:aquatic_bloodrager_bloodline_underwater_attacks",
+          "aquatic_adventures:class_feature:aquatic_bloodrager_bloodline_watersense",
+          "aquatic_adventures:class_feature:aquatic_bloodrager_bloodline_wavedarter",
+          "aquatic_adventures:class_feature:bloodrager_bloodline_aquatic",
+          "aquatic_adventures:class_feature:bloodrager_bloodline_feat_aquadynamic_focus",
+          "aquatic_adventures:class_feature:bloodrager_bloodline_feat_dodge",
+          "aquatic_adventures:class_feature:bloodrager_bloodline_feat_lightning_reflexes",
+          "aquatic_adventures:class_feature:bloodrager_bloodline_feat_mobility",
+          "aquatic_adventures:class_feature:bloodrager_bloodline_feat_steam_spell",
+          "aquatic_adventures:class_feature:bloodrager_bloodline_feat_toughness",
+          "aquatic_adventures:class_feature:bloodrager_bloodline_tracker",
+          "aquatic_adventures:class_feature:bloodrager_bonus_spell_l1_hydraulic_push",
+          "aquatic_adventures:class_feature:bloodrager_bonus_spell_l2_slipstream",
+          "aquatic_adventures:class_feature:bloodrager_bonus_spell_l3_hydraulic_torrent",
+          "aquatic_adventures:class_feature:bloodrager_bonus_spell_l4_control_water",
+          "aquatic_adventures:class_feature:cavalier_archetype_oceanrider",
+          "aquatic_adventures:class_feature:deep_shaman_deep_spirit",
+          "aquatic_adventures:class_feature:deep_shaman_spirit_hex_beckoning_chill",
+          "aquatic_adventures:class_feature:deep_shaman_spirit_hex_buoyancy_control",
+          "aquatic_adventures:class_feature:deep_shaman_spirit_hex_crashing_waves",
+          "aquatic_adventures:class_feature:deep_shaman_spirit_hex_deep_heart",
+          "aquatic_adventures:class_feature:deep_shaman_spirit_hex_fluid_magic",
+          "aquatic_adventures:class_feature:deep_shaman_spirit_waves",
+          "aquatic_adventures:class_feature:deep_shaman_waves_spirit_dragon_form",
+          "aquatic_adventures:class_feature:deep_shaman_waves_spirit_fluid_mastery",
+          "aquatic_adventures:class_feature:deep_shaman_waves_spirit_wave_strike",
+          "aquatic_adventures:class_feature:default",
+          "aquatic_adventures:class_feature:drowned_channeler_class_skills",
+          "aquatic_adventures:class_feature:drowned_channeler_drowned_phantom",
+          "aquatic_adventures:class_feature:drowned_channeler_drowned_powers",
+          "aquatic_adventures:class_feature:drowned_channeler_drowned_spells",
+          "aquatic_adventures:class_feature:fighter_archetype_aquanaut",
+          "aquatic_adventures:class_feature:hunter_archetype_pelagic_hunter",
+          "aquatic_adventures:class_feature:kineticist_archetype_aquakineticist",
+          "aquatic_adventures:class_feature:oceanrider_aquatic_mount",
+          "aquatic_adventures:class_feature:order_of_the_waves",
+          "aquatic_adventures:class_feature:order_of_the_waves_current_s_rush",
+          "aquatic_adventures:class_feature:order_of_the_waves_edicts",
+          "aquatic_adventures:class_feature:order_of_the_waves_explore_the_seas",
+          "aquatic_adventures:class_feature:order_of_the_waves_order_abilities",
+          "aquatic_adventures:class_feature:order_of_the_waves_skills",
+          "aquatic_adventures:class_feature:order_of_the_waves_waverider",
+          "aquatic_adventures:class_feature:paladin_archetype_pearl_seeker",
+          "aquatic_adventures:class_feature:pearl_seeker_aquatic_domain",
+          "aquatic_adventures:class_feature:pearl_seeker_class_skills",
+          "aquatic_adventures:class_feature:pearl_seeker_seek_impressions",
+          "aquatic_adventures:class_feature:pearl_seeker_vision_magic",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_aboleth",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_cetus",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_charybdis",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_deep_one",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_kraken",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_reefclaw",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_scylla",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_sea_serpent",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_selkie",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_shoggoth",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_siyokoy",
+          "aquatic_adventures:class_feature:pelagic_hunter_blood_to_water",
+          "aquatic_adventures:class_feature:pelagic_hunter_pelagic_companion",
+          "aquatic_adventures:class_feature:pelagic_hunter_pelagic_focus",
+          "aquatic_adventures:class_feature:ranger_combat_style_feat_aquadynamic_focus",
+          "aquatic_adventures:class_feature:ranger_combat_style_feat_aquadynamic_shot",
+          "aquatic_adventures:class_feature:ranger_combat_style_feat_dolphin_circle",
+          "aquatic_adventures:class_feature:ranger_combat_style_feat_dolphin_dart",
+          "aquatic_adventures:class_feature:ranger_combat_style_feat_dolphin_style",
+          "aquatic_adventures:class_feature:ranger_combat_style_feat_shark_leap",
+          "aquatic_adventures:class_feature:ranger_combat_style_feat_shark_style",
+          "aquatic_adventures:class_feature:ranger_combat_style_feat_shark_tear",
+          "aquatic_adventures:class_feature:ranger_combat_style_underwater",
+          "aquatic_adventures:class_feature:rogue_archetype_tidal_trickster",
+          "aquatic_adventures:class_feature:shaman_archetype_deep_shaman",
+          "aquatic_adventures:class_feature:spiritualist_archetype_drowned_channeler",
+          "aquatic_adventures:class_feature:tidal_trickster_liquid_disruption",
+          "aquatic_adventures:class_feature:tidal_trickster_tidal_distortion",
+          "aquatic_adventures:class_feature:tidal_trickster_wisdom_of_the_waves"
+        ],
+        "third-party COPYRIGHT line of the .pcc names it": [
+          "aquatic_adventures:class_feature:aquakineticist_ice_propagation",
+          "aquatic_adventures:class_feature:pearl_seeker_divine_hippocampus",
+          "aquatic_adventures:class_feature:pelagic_hunter_animal_focus_hippocampus"
+        ]
+      },
+      "held": 0,
+      "pcgen": 109
+    },
+    "companion": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "aquatic_adventures:companion:companion_advancement_dolphin_oceanrider_orca",
+          "aquatic_adventures:companion:companion_advancement_seahorse",
+          "aquatic_adventures:companion:companion_dolphin_oceanrider_orca",
+          "aquatic_adventures:companion:companion_seahorse",
+          "aquatic_adventures:companion:companion_seahorse_anchor",
+          "aquatic_adventures:companion:dolphin_oceanrider_orca_hold_breath",
+          "aquatic_adventures:companion:hippocampus_water_dependency"
+        ],
+        "third-party COPYRIGHT line of the .pcc names it": [
+          "aquatic_adventures:companion:companion_hippocampus_divine"
+        ]
+      },
+      "held": 0,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "aquatic_adventures:equipment:air_tank",
+          "aquatic_adventures:equipment:air_tank_pressurized",
+          "aquatic_adventures:equipment:apparatus_of_the_octopus",
+          "aquatic_adventures:equipment:bag_of_tricks_aquamarine",
+          "aquatic_adventures:equipment:bottom_walker_s_anchor",
+          "aquatic_adventures:equipment:elixir_of_two_worlds",
+          "aquatic_adventures:equipment:jellyfish_luminous",
+          "aquatic_adventures:equipment:masterwork_flippers",
+          "aquatic_adventures:equipment:poison_sealant",
+          "aquatic_adventures:equipment:pressure_pill",
+          "aquatic_adventures:equipment:rod_murky",
+          "aquatic_adventures:equipment:rod_murky_greater",
+          "aquatic_adventures:equipment:rod_murky_lesser",
+          "aquatic_adventures:equipment:rod_steam",
+          "aquatic_adventures:equipment:rod_steam_greater",
+          "aquatic_adventures:equipment:rod_steam_lesser",
+          "aquatic_adventures:equipment:scent_salts",
+          "aquatic_adventures:equipment:staff_of_waves_in_water",
+          "aquatic_adventures:equipment:staff_of_waves_out_of_water",
+          "aquatic_adventures:equipment:sureseal_bladder",
+          "aquatic_adventures:equipment:sureseal_bladder_potion",
+          "aquatic_adventures:equipment:the_gasping_pearl",
+          "aquatic_adventures:equipment:tidefinder",
+          "aquatic_adventures:equipment:traveler_s_wet_suit",
+          "aquatic_adventures:equipment:underwater_goggles",
+          "aquatic_adventures:equipment:wet_suit"
+        ],
+        "third-party COPYRIGHT line of the .pcc names it": [
+          "aquatic_adventures:equipment:figurine_of_wondrous_power_coral_hippocampus",
+          "aquatic_adventures:equipment:hippocampus",
+          "aquatic_adventures:equipment:hippocampus_combat_trained"
+        ]
+      },
+      "held": 0,
+      "pcgen": 29
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "aquatic_adventures:equipment_modifier:special_ability_aquadynamic_armor",
+          "aquatic_adventures:equipment_modifier:special_ability_aquadynamic_greater_armor",
+          "aquatic_adventures:equipment_modifier:special_ability_aquadynamic_improved_armor",
+          "aquatic_adventures:equipment_modifier:special_ability_underwater_weapon"
+        ]
+      },
+      "held": 0,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "aquatic_adventures:feat:aquadynamic_focus",
+          "aquatic_adventures:feat:aquadynamic_shot",
+          "aquatic_adventures:feat:child_of_two_worlds",
+          "aquatic_adventures:feat:deep_breath",
+          "aquatic_adventures:feat:dolphin_circle",
+          "aquatic_adventures:feat:dolphin_dart",
+          "aquatic_adventures:feat:dolphin_style",
+          "aquatic_adventures:feat:favor_of_the_empress_of_torrents",
+          "aquatic_adventures:feat:generic_swim_speed",
+          "aquatic_adventures:feat:master_swimmer",
+          "aquatic_adventures:feat:murky_spell",
+          "aquatic_adventures:feat:pressure_adept",
+          "aquatic_adventures:feat:shark_leap",
+          "aquatic_adventures:feat:shark_style",
+          "aquatic_adventures:feat:shark_tear",
+          "aquatic_adventures:feat:steam_spell",
+          "aquatic_adventures:feat:touch_of_the_brackish_emperor"
+        ]
+      },
+      "held": 0,
+      "pcgen": 17
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "aquatic_adventures:spell:aquatic_trail",
+          "aquatic_adventures:spell:extreme_buoyancy",
+          "aquatic_adventures:spell:free_swim",
+          "aquatic_adventures:spell:invisibility_bubble",
+          "aquatic_adventures:spell:invisibility_bubble_giant",
+          "aquatic_adventures:spell:invisibility_bubble_mass",
+          "aquatic_adventures:spell:lead_anchor",
+          "aquatic_adventures:spell:life_current",
+          "aquatic_adventures:spell:neutral_buoyancy",
+          "aquatic_adventures:spell:pressure_adaptation",
+          "aquatic_adventures:spell:stabilize_pressure",
+          "aquatic_adventures:spell:steam_ray_fusillade",
+          "aquatic_adventures:spell:unlife_current",
+          "aquatic_adventures:spell:wave_form"
+        ]
+      },
+      "held": 0,
+      "pcgen": 14
+    },
+    "template": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 9,
+    "isogl": true,
+    "records_processed": 2,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/aquatic_adventures",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 46,
+        "date": "2017-06"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 33,
+        "file": "aqua_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 37
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 50,
+        "variant": "AquaticAdventures"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 50,
+        "variant": "AquaticAdventures"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 50,
+        "variant": "AquaticAdventures"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 31,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Aquatic Adventures",
+        "lst_rel": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_spells.lst",
+        "spell_id": "aquatic_adventures",
+        "table_id": "aquatic_adventures/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id aquatic_adventures --pcgen-path pathfinder/paizo/campaign_setting/aquatic_adventures (after the join's generators), then check",
+      "what": "class_feature: 106 unit(s) not made in the lane",
+      "where": "data/corpus/aquatic_adventures/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id aquatic_adventures --pcgen-path pathfinder/paizo/campaign_setting/aquatic_adventures (after the join's generators), then check",
+      "what": "companion: 7 unit(s) not made in the lane",
+      "where": "data/corpus/aquatic_adventures/companion/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id aquatic_adventures --pcgen-path pathfinder/paizo/campaign_setting/aquatic_adventures (after the join's generators), then check",
+      "what": "equipment: 26 unit(s) not made in the lane",
+      "where": "data/corpus/aquatic_adventures/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id aquatic_adventures --pcgen-path pathfinder/paizo/campaign_setting/aquatic_adventures (after the join's generators), then check",
+      "what": "equipment_modifier: 4 unit(s) not made in the lane",
+      "where": "data/corpus/aquatic_adventures/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id aquatic_adventures --pcgen-path pathfinder/paizo/campaign_setting/aquatic_adventures (after the join's generators), then check",
+      "what": "feat: 17 unit(s) not made in the lane",
+      "where": "data/corpus/aquatic_adventures/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id aquatic_adventures --pcgen-path pathfinder/paizo/campaign_setting/aquatic_adventures (after the join's generators), then check",
+      "what": "spell: 14 unit(s) not made in the lane",
+      "where": "data/corpus/aquatic_adventures/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/aquatic_adventures\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/aquatic_adventures/*.pcc"
+    }
+  ]
+}

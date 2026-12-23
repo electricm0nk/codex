@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:30:21Z",
+  "data": {
+    "key": "Greater Ghul",
+    "name": "Greater Ghul",
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Genie Type Selection|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ghul ~ Bleed|Ghul ~ Cursed Claws|Ghul ~ Genie-Kin|Ghul ~ Rend|Ghul ~ Skills"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Greater Ghul ~ Bonus Feats|Greater Ghul ~ Change Shape|Greater Ghul ~ Create Spawn|Greater Ghul ~ DR|Greater Ghul ~ Greater Invisibility"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_templates.lst",
+    "sha256": "73d60e70dba0d6c75cbb4e4c5c88f56a5e8700429dd5a3a124866016c6ca3c44",
+    "line": 27,
+    "record_key": "Greater Ghul"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

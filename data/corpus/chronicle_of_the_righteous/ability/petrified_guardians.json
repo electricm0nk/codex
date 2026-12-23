@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Soralyon ~ Petrified Guardians",
+    "name": "Petrified Guardians",
+    "description": "If you have performed your daily obedience, you once per day, you can speak a divine utterance to turn one creature within 60 feet to solid marble as flesh to stone (Fort save negates; DC %1). You can then order your petrified victim to guard a clearly defined area or object as long as it remains turned to marble. Anyone who enters the area or touches the object triggers the petrified victim, who attacks as a stone golem with HD equal to the creature's original HD for 1d4 minutes before reverting back to flesh.|10+(TL/2)+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Soralyon ~ Petrified Guardians"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, you once per day, you can speak a divine utterance to turn one creature within 60 feet to solid marble as flesh to stone (Fort save negates; DC %1). You can then order your petrified victim to guard a clearly defined area or object as long as it remains turned to marble. Anyone who enters the area or touches the object triggers the petrified victim, who attacks as a stone golem with HD equal to the creature's original HD for 1d4 minutes before reverting back to flesh.|10+(TL/2)+INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 246,
+    "record_key": "Celestial Boon ~ Soralyon ~ Petrified Guardians"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
