@@ -331,6 +331,10 @@ def write_license(root: str, book: str, rel: str, lic: dict) -> None:
     if os.path.isfile(path):  # kept as written (a reviewed file stays reviewed); only the counts follow the folder
         old = json.load(open(path, encoding="utf-8"))
         if (old.get("records_processed"), old.get("records_redacted")) != (lic["records_processed"], lic["records_redacted"]):
+            note = old.get("screening_method_note", "")
+            if note.startswith(f"records_processed {old.get('records_processed')} = "):  # the tool's own note quotes the counts
+                note = re.sub(r"^records_processed \d+ = ", f"records_processed {lic['records_processed']} = ", note)
+                old["screening_method_note"] = re.sub(r"records_redacted \d+ = ", f"records_redacted {lic['records_redacted']} = ", note, count=1)
             old.update(records_processed=lic["records_processed"], records_redacted=lic["records_redacted"])
             write_json(path, old)
         return

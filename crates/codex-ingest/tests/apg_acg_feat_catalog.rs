@@ -324,6 +324,8 @@ fn cross_book_feat_key_repeats_are_exactly_the_known_set() {
             ("Demon Hunter", RuleSetId::Iswg, RuleSetId::BloodOfTheBeast),
             ("Combat Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
             ("Extra Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
+            // STC-50 batch 1: the pilot book carries a feat under the same key (pfsfg_feats.lst).
+            ("Equipment Trick", RuleSetId::AdventurersArmory2, RuleSetId::PathfinderSocietyFieldGuide),
         ]
     );
 
@@ -344,7 +346,8 @@ fn the_aggregate_catalog_spans_every_ingested_book() {
     // + TechnologyGuide + MonsterHuntersHandbook + AnimalArchive + MartialArtsHandbook
     // + AdvancedClassOrigins.
     // + OccultOrigins, HauntedHeroesHandbook, Heog (heroes_of_golarion), BloodOfTheBeast.
-    assert_eq!(books.len(), 35);
+    // + the 9 feat books of STC-50 batch 1 (J1).
+    assert_eq!(books.len(), 44);
 
     let entries_for = |rule_set: RuleSetId| {
         books

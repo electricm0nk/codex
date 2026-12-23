@@ -239,7 +239,7 @@ fn the_pre_kind_census_is_the_real_one() {
         // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT and
         // PREPROFWITHSHIELD, declared unmodelled in `pre_tokens.rs`).
         ("!PRERACE", 2),
-        ("PREABILITY", 1883),
+        ("PREABILITY", 1904),
         ("PREALIGN", 29),
         // heroes_of_golarion's 21 feats add PREATT +2 (new, modelled as a base-attack floor in `pre_tokens.rs`),
         // PREVARNEQ +1 (new, declared unmodelled), PREABILITY +15, PRECLASS +1, PREDEITY +2, PREFACT +13,
@@ -247,8 +247,8 @@ fn the_pre_kind_census_is_the_real_one() {
         // failing-run output, diffed per kind).
         ("PREATT", 2),
         ("PRECHECKBASE", 3),
-        ("PRECLASS", 157),
-        ("PREDEITY", 84),
+        ("PRECLASS", 163),
+        ("PREDEITY", 86),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
         ("PREDR", 1),
@@ -256,10 +256,10 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PREHANDSGTEQ", 1),
         ("PREHD", 9),
         ("PRELEGSGTEQ", 1),
-        ("PRELEVEL", 43),
+        ("PRELEVEL", 46),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 499),
+        ("PREMULT", 509),
         ("PREPCLEVEL", 15),
         ("PREPROFWITHARMOR", 7),
         ("PREPROFWITHSHIELD", 10),
@@ -272,20 +272,22 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESIZEGT", 1),
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
-        ("PRESKILL", 413),
+        // STC-50 batch 1 feats add PREREGION 3 (new, declared unmodelled) and move 11 kinds (this test's failing-run output).
+        ("PREREGION", 3),
+        ("PRESKILL", 428),
         ("PRESPELL", 40),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
         ("PRESPELLSCHOOL", 1),
         ("PRESPELLSCHOOLSUB", 2),
-        ("PRESPELLTYPE", 18),
+        ("PRESPELLTYPE", 19),
         ("PRESTAT", 277),
-        ("PRETEMPLATE", 34),
-        ("PRETEXT", 399),
-        ("PRETOTALAB", 454),
+        ("PRETEMPLATE", 38),
+        ("PRETEXT", 416),
+        ("PRETOTALAB", 463),
         ("PREVAREQ", 14),
         ("PREVARGT", 14),
-        ("PREVARGTEQ", 1166),
+        ("PREVARGTEQ", 1172),
         ("PREVARLT", 4),
         ("PREVARLTEQ", 2),
         ("PREVARNEQ", 1),
@@ -348,13 +350,15 @@ fn the_pre_kind_census_is_the_real_one() {
     // (all but PREDEITY's +2, PRETEXT's +3, PREVARNEQ's +1 and PREWEAPONPROF's +2).
     // 5930 -> 6019 (modelled 5234 -> 5297): blood_of_the_beast's feats, +89 clauses, 63 of them modelled
     // (all but PRESIZEGT's +1, PRETEXT's +24 and PREWEAPONPROF's +1).
-    assert_eq!(total, 6019);
+    // 6019 -> 6116 (modelled 5297 -> 5367): the STC-50 batch 1 feats, +97 clauses, 70 of them modelled
+    // (this test's own failing-run output).
+    assert_eq!(total, 6116);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 5297);
+    assert_eq!(modelled, 5367);
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
@@ -399,7 +403,8 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 13 of animal_archive's 13 (`feat_gap_prereq_tokens.rs`: every row carries one).
     // + 66 of martial_arts_handbook's 67 (Merciful Takedown carries none).
     // + 21 of heroes_of_golarion's 21 (`feat_gap_prereq_tokens.rs`: every row carries one).
-    assert_eq!(with_any, 2287, "of 2498"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
+    // + 37 of the STC-50 batch 1 feat gap rows (J1, this test's failing run).
+    assert_eq!(with_any, 2324, "of 2539"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
 }
 
 // ---------------------------------------------------------------------------

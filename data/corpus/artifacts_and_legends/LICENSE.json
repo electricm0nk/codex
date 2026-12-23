@@ -22,5 +22,5 @@
     "schema_preserving": true
   },
   "redistribution_posture": "ogl-notice-attached",
-  "screening_method_note": "records_processed 3 = find data/corpus/artifacts_and_legends -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 0 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 2 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review."
+  "screening_method_note": "records_processed 167 = find data/corpus/artifacts_and_legends -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 24 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 2 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review."
 }

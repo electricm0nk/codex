@@ -92,6 +92,17 @@
       ]
     },
     {
+      "class_id": "class:balanced_scale_of_abadar",
+      "display_name": "Balanced Scale of Abadar",
+      "source_book": "dark_markets",
+      "source_file": "pathfinder/paizo/campaign_setting/dark_markets/dm_classes.lst",
+      "pre_tokens": [
+        "PREDEITY:1,Abadar",
+        "PRESKILL:2,Appraise=4,Disable Device=4",
+        "PRESPELLTYPE:1,Divine=3"
+      ]
+    },
+    {
       "class_id": "class:battle_herald",
       "display_name": "Battle Herald",
       "source_book": "advanced_players_guide",
@@ -112,6 +123,17 @@
         "PREABILITY:2,CATEGORY=FEAT,TYPE=Teamwork",
         "PRESKILL:4,Disguise=5,Knowledge (local)=3,Stealth=5,Survival=5",
         "PREMULT:1,[PREVARGTEQ:SneakAttackDice,2],[PREABILITY:2,CATEGORY=Special Ability,TYPE=Vigilante Talent]"
+      ]
+    },
+    {
+      "class_id": "class:bloatmage",
+      "display_name": "Bloatmage",
+      "source_book": "city_of_strangers",
+      "source_file": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:2,CATEGORY=FEAT,Bloatmage Initiate,Spell Focus",
+        "PRESPELLTYPE:1,Arcane=3",
+        "PRETEXT:Feats: Bloatmage Initiate, Spell Focus (any school). Spells: Able to cast 3rd-level arcane spells."
       ]
     },
     {
@@ -508,6 +530,19 @@
         "PREABILITY:1,CATEGORY=FEAT,Improved Metamorphosis",
         "PRESKILL:2,Autohypnosis=5,Knowledge (Psionics)=5",
         "PRESPELL:1,Metamorphosis"
+      ]
+    },
+    {
+      "class_id": "class:mystery_cultist",
+      "display_name": "Mystery Cultist",
+      "source_book": "chronicle_of_the_righteous",
+      "source_file": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Celestial Obedience",
+        "PREALIGN:LG,NG,CG",
+        "PRELANG:1,Celestial",
+        "PRESKILL:1,Knowledge (Religion)=7",
+        "PRETEXT:Empyreal Lords"
       ]
     },
     {

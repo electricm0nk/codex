@@ -1797,7 +1797,7 @@ mod tests {
         // technology_guide, a Campaign Setting book added the same way, and monster_hunters_handbook,
         // a Player Companion book, and animal_archive and martial_arts_handbook, two more, and advanced_class_origins
         // and occult_origins and haunted_heroes_handbook and heroes_of_golarion.
-        assert_eq!(BOOK_PRIMARY_FILES.len(), 33); // + blood_of_the_beast
+        assert_eq!(BOOK_PRIMARY_FILES.len(), 38); // + blood_of_the_beast + 5 STC-50 batch 1 books
         // `ultimate_psionics` is back in scope this cycle -- the
         // `book_dir_of` 5-segment-path finding that excluded it went stale
         // once `book_dir_of` gained a 4-segment `dreamscarred_press`

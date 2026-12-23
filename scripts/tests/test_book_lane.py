@@ -43,6 +43,20 @@ class Parsing(unittest.TestCase):
                          "carrion_crown_players_guide")
 
 
+class LicenseRewrite(unittest.TestCase):
+    def test_a_kept_licence_note_follows_the_counts(self):
+        # The join reruns the lane after its generators: the counts move, and the tool's own note must quote them.
+        with tempfile.TemporaryDirectory() as tmp:
+            lic = {"records_processed": 2, "records_redacted": 0, "isogl": True, "copyright_lines": 1,
+                   "third_party_copyright_lines": []}
+            L.write_license(tmp, "b", "p", lic)
+            L.write_license(tmp, "b", "p", dict(lic, records_processed=10, records_redacted=1))
+            out = json.load(open(os.path.join(tmp, "LICENSE.json")))
+            self.assertEqual((out["records_processed"], out["records_redacted"]), (10, 1))
+            self.assertTrue(out["screening_method_note"].startswith("records_processed 10 = "))
+            self.assertIn("records_redacted 1 = ", out["screening_method_note"])
+
+
 class Needs(unittest.TestCase):
     """A scratch corpus: a held book's second .pcc names its campaign by `KEY:`; a needed name nowhere in the data."""
 

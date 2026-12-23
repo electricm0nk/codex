@@ -546,7 +546,8 @@ mod container_tests {
         // + adventurers_armory's equipment rules (15 files, 16 rows, 3 weapons): (243, 284, 126) -> (258, 300, 129).
         // + technology_guide's equipment rules: (258, 300, 129) -> (260, 302, 130).
         // + heroes_of_golarion's Air Repeater and Breech-Loader (two Container weapons): (260, 302, 130) -> (262, 304, 132).
-        assert_eq!((tagged_files, tagged_rows, weapon_rows), (262, 304, 132), "sheet-rule Container tag population");
+        // + STC-50 batch 1 (J1): (262, 304, 132) -> (279, 328, 133).
+        assert_eq!((tagged_files, tagged_rows, weapon_rows), (279, 328, 133), "sheet-rule Container tag population");
     }
 
     #[test]
@@ -573,7 +574,8 @@ mod container_tests {
             // + technology_guide's 1 CONTAINS record (unlimited): (233, 135, 98) -> (234, 135, 99).
             // + heroes_of_golarion's 2 CONTAINS records (Air Repeater, Breech-Loader; `CONTAINS:1|FirearmCartridge=..`,
             // a number first): (234, 135, 99) -> (236, 137, 99).
-            (236, 137, 99, 0, 0),
+            // + STC-50 batch 1 (J1): (236, 137, 99) -> (252, 147, 105).
+            (252, 147, 105, 0, 0),
             "CONTAINS records by first field, behind the weight flag (the 49 `*` records were unstated)"
         );
 
@@ -609,7 +611,8 @@ mod container_tests {
         // states no CONTAINS (False-Bottomed Chest, False-Bottomed Cup, Poison Pill Ring and its
         // POISON_RING twin): unstated, as the source says.
         // 153 -> 154: technology_guide's one container, unlimited +1.
-        assert_eq!(tally(&a), (154, 78, 72, 4), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
+        // 154 -> 170: the STC-50 batch 1 containers, lb +10, unlimited +6 (J1, this test's failing run).
+        assert_eq!(tally(&a), (170, 88, 78, 4), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
         // SD-42 E4.7: the weightless containers, settled (A) and by the source's flag (B).
         let flagged_a = settled.iter().filter(|(_, r)| r.is_container() && r.contents_weight_pct < 100).count();
         let flagged_b = maps
@@ -621,7 +624,8 @@ mod container_tests {
             .filter(|m| m.get("CONTAINS").is_some_and(|v| v.starts_with('*') || v.split('|').next().is_some_and(|f| f.contains('%'))))
             .count();
         // + 2 with adventurers_armory's Elephant and Pack Animal, Yak (CONTAINS:*690|Any; 48 before).
-        assert_eq!((flagged_a, flagged_b), (50, 50), "weightless containers: settled, source");
+        // 50 -> 58 with the STC-50 batch 1 containers (J1).
+        assert_eq!((flagged_a, flagged_b), (58, 58), "weightless containers: settled, source");
         assert!(
             settled.iter().all(|(_, r)| r.is_container() || r.capacity() == ContainerCapacity::Unstated),
             "capacity is settled only on containers"

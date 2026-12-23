@@ -511,7 +511,8 @@ mod tests {
             // `xeph_cryptic_fc_option`, `xeph_rogue_fc_option` (race_trait).
             // + 3 SaveBonus entries once a record converted from a `.MOD` row holds its plain race-ability
             // row: mythic_adventures feat `android_constructed`, `syrinx_pride`, `aquatic_elf_elven_immunities`.
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4 + 3),
+            // + 35 with the STC-50 batch 1 books (J1; this test's failing-run count, 461 -> 496).
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4 + 3 + 35),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
             // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.
@@ -519,12 +520,14 @@ mod tests {
             // combat maneuver entry each (`data/sheet_rules/advanced_class_origins/class_feature/beast_training_*.json`).
             // + 1 with the race alternate favored class bonuses (`horror_adventures/race_trait/
             // fcb_gnome_kineticist_ha.json`, combat maneuver checks in a substance infusion).
-            ("combat maneuver entries", 22 + 10 + 21 + 1),
+            // + 1 with the STC-50 batch 1 books (J1).
+            ("combat maneuver entries", 22 + 10 + 21 + 1 + 1),
             // SD-40 E2.28: the entries only `render_held_unprinted` reaches (the five ACG Vermin
             // Focus CombatBonus records; eight SaveBonus records), E2.19's receipt "Figures".
             ("combat maneuver entries on print: false rules", 5),
             // + 3 with advanced_class_origins (the three Scarab Stalker foci above).
-            ("aspect entries on print: false rules", 17 + 3),
+            // + 1 with the STC-50 batch 1 books (J1).
+            ("aspect entries on print: false rules", 17 + 3 + 1),
         ]
         .into_iter()
         .collect();
