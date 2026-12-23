@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 946 row(s) across 46 book(s).
+         /// 941 row(s) across 45 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -1002,10 +1002,4 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::AlchemyManual, 4, "Subtle Poisoner", &["PRESKILL:1,Slight of Hand=5", "PRETEXT:Slight of Hand 9 ranks."]),
     (RuleSetId::AlchemyManual, 5, "Sure-Handed Alchemy", &["PRESKILL:1,Craft (Alchemy)=3", "PRETEXT:Craft (alchemy) 3 ranks."]),
     (RuleSetId::AlchemyManual, 6, "Toxicological Timing", &["PRESKILL:1,Craft (Alchemy)=9", "PRETEXT:Craft (alchemy) 9 ranks."]),
-    // andoran_spirit_of_liberty — 5 of 5 gap row(s) carry at least one `PRE`-family token.
-    (RuleSetId::Asol, 0, "Chainbreaker ~ Feat", &["PRETEXT:Over the course of at least five different occasions, free a cumulative total of 50+ sentient being held in unjust captivity."]),
-    (RuleSetId::Asol, 1, "Devil's Foe", &["PRETEXT:Face 10 different devils in combat and take damage or suffer some other sort of injury from five or more attacks made by each one without falling unconscious, fleeing, or otherwise becoming unable to strike back at them."]),
-    (RuleSetId::Asol, 2, "Eagle Knight Candidate (Golden Legion)", &["PRELEVEL:MIN=5", "PRETEXT:[redacted PI]"]),
-    (RuleSetId::Asol, 3, "Eagle Knight Candidate (Steel Falcons)", &["PRELEVEL:MIN=5", "PRETEXT:[redacted PI]"]),
-    (RuleSetId::Asol, 4, "Eagle Knight Candidate (Twilight Talons)", &["PRELEVEL:MIN=5", "PRETEXT:[redacted PI]"]),
 ];

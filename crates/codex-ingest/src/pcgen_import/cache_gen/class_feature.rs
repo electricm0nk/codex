@@ -210,7 +210,6 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("seekers_of_secrets", "pathfinder/paizo/campaign_setting/seekers_of_secrets", "sos_abilities_class.lst"),
     ("agents_of_evil", "pathfinder/paizo/player_companion/agents_of_evil", "aoe_abilities_class.lst"),
     ("alchemy_manual", "pathfinder/paizo/player_companion/alchemy_manual", "am_abilities_class.lst"),
-    ("andoran_spirit_of_liberty", "pathfinder/paizo/player_companion/andoran_spirit_of_liberty", "asol_abilities_class.lst"),
     // END GENERATED book_registry class_feature_primary_files
 ];
 
@@ -1801,7 +1800,7 @@ mod tests {
         // technology_guide, a Campaign Setting book added the same way, and monster_hunters_handbook,
         // a Player Companion book, and animal_archive and martial_arts_handbook, two more, and advanced_class_origins
         // and occult_origins and haunted_heroes_handbook and heroes_of_golarion.
-        assert_eq!(BOOK_PRIMARY_FILES.len(), 42); // + blood_of_the_beast + 5 STC-50 batch 1 books + 4 batch 2 books
+        assert_eq!(BOOK_PRIMARY_FILES.len(), 41); // + blood_of_the_beast + 5 STC-50 batch 1 books + 3 batch 2 books
         // `ultimate_psionics` is back in scope this cycle -- the
         // `book_dir_of` 5-segment-path finding that excluded it went stale
         // once `book_dir_of` gained a 4-segment `dreamscarred_press`

@@ -937,11 +937,10 @@ mod tests {
             shared,
             vec![
                 ("codex_named_unit_class_adventurers_guide_ag_classes_lst_170", vec!["adventurers_guide", "inner_sea_world_guide"]),
-                // STC-50 batch 2 (J2): seekers_of_secrets and andoran_spirit_of_liberty print three classes
-                // adventurers_guide reprints (this test's failing-run print).
+                // STC-50 batch 2 (J2): seekers_of_secrets prints two classes adventurers_guide reprints
+                // (this test's failing-run print).
                 ("codex_named_unit_class_adventurers_guide_ag_classes_lst_279", vec!["adventurers_guide", "seekers_of_secrets"]),
                 ("codex_named_unit_class_adventurers_guide_ag_classes_lst_325", vec!["adventurers_guide", "inner_sea_world_guide"]),
-                ("codex_named_unit_class_adventurers_guide_ag_classes_lst_397", vec!["adventurers_guide", "andoran_spirit_of_liberty"]),
                 ("codex_named_unit_class_inner_sea_magic_ism_classes_lst_62", vec!["adventurers_guide", "inner_sea_magic"]),
                 ("student_of_war", vec!["adventurers_guide", "seekers_of_secrets"]),
             ],

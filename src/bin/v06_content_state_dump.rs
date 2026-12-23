@@ -906,7 +906,6 @@ fn main() {
             RuleSetId::SeekersOfSecrets => "seekers_of_secrets",
             RuleSetId::AgentsOfEvil => "agents_of_evil",
             RuleSetId::AlchemyManual => "alchemy_manual",
-            RuleSetId::Asol => "andoran_spirit_of_liberty",
             // END GENERATED book_registry rule_set_book_content_dump
         };
         let records = table.entries.len();

@@ -59,7 +59,6 @@ pub fn feat_gap_rows_for(rule_set: RuleSetId) -> &'static [FeatCatalogRecord] {
         RuleSetId::SeekersOfSecrets => &*SEEKERS_OF_SECRETS_FEAT_GAP_ROWS,
         RuleSetId::AgentsOfEvil => &*AGENTS_OF_EVIL_FEAT_GAP_ROWS,
         RuleSetId::AlchemyManual => &*ALCHEMY_MANUAL_FEAT_GAP_ROWS,
-        RuleSetId::Asol => &*ANDORAN_SPIRIT_OF_LIBERTY_FEAT_GAP_ROWS,
         // END GENERATED book_registry feat_gap_arm
         _ => &[],
     }
@@ -184,6 +183,4 @@ pub static AGENTS_OF_EVIL_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/AGENTS_OF_EVIL_FEAT_GAP_ROWS");
 pub static ALCHEMY_MANUAL_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ALCHEMY_MANUAL_FEAT_GAP_ROWS");
-pub static ANDORAN_SPIRIT_OF_LIBERTY_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
-    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ANDORAN_SPIRIT_OF_LIBERTY_FEAT_GAP_ROWS");
 // END GENERATED book_registry feat_gap_static

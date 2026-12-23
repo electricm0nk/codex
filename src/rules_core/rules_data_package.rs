@@ -832,7 +832,6 @@ rules_tables_registry! {
         "equipment_gap_tables/SEEKERS_OF_SECRETS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::SEEKERS_OF_SECRETS_GAP_ROWS);
         "equipment_gap_tables/AGENTS_OF_EVIL_GAP_ROWS" => of_table(&cat::equipment_gap_tables::AGENTS_OF_EVIL_GAP_ROWS);
         "equipment_gap_tables/ALCHEMY_MANUAL_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ALCHEMY_MANUAL_GAP_ROWS);
-        "equipment_gap_tables/ANDORAN_SPIRIT_OF_LIBERTY_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ANDORAN_SPIRIT_OF_LIBERTY_GAP_ROWS);
         // END GENERATED book_registry equipment_gap_package
         // BEGIN GENERATED book_registry feat_gap_package (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_RULEBOOK_FEAT_GAP_ROWS);
@@ -881,7 +880,6 @@ rules_tables_registry! {
         "feat_gap_tables/SEEKERS_OF_SECRETS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::SEEKERS_OF_SECRETS_FEAT_GAP_ROWS);
         "feat_gap_tables/AGENTS_OF_EVIL_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::AGENTS_OF_EVIL_FEAT_GAP_ROWS);
         "feat_gap_tables/ALCHEMY_MANUAL_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ALCHEMY_MANUAL_FEAT_GAP_ROWS);
-        "feat_gap_tables/ANDORAN_SPIRIT_OF_LIBERTY_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ANDORAN_SPIRIT_OF_LIBERTY_FEAT_GAP_ROWS);
         // END GENERATED book_registry feat_gap_package
         "simple_kind_tables/SEVEN_KIND_DIRS" => of_table(&cat::simple_kind_tables::SEVEN_KIND_DIRS);
         "beastiary1/companion_data/COMPANIONS" => of_table(&cat::beastiary1::companion_data::COMPANIONS);

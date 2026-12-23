@@ -1214,7 +1214,6 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("seekers_of_secrets", "2009-10"),
     ("agents_of_evil", "2015-12"),
     ("alchemy_manual", "2014-04"),
-    ("andoran_spirit_of_liberty", "2009-11"),
     // END GENERATED book_registry book_source_dates
 ];
 

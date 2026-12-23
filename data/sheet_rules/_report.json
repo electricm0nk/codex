@@ -1,23 +1,23 @@
 {
-  "records": 56790,
-  "converted": 56789,
+  "records": 56736,
+  "converted": 56735,
   "refused": 1,
-  "rules_written": 87872,
-  "var_tables": 7147,
+  "rules_written": 87787,
+  "var_tables": 7146,
   "by_kind": {
     "ability": {
-      "records": 5438,
-      "converted": 5438,
+      "records": 5431,
+      "converted": 5431,
       "refused": 0
     },
     "class": {
-      "records": 193,
-      "converted": 192,
+      "records": 192,
+      "converted": 191,
       "refused": 1
     },
     "class_feature": {
-      "records": 20224,
-      "converted": 20224,
+      "records": 20212,
+      "converted": 20212,
       "refused": 0
     },
     "companion": {
@@ -36,8 +36,8 @@
       "refused": 0
     },
     "equipment": {
-      "records": 8004,
-      "converted": 8004,
+      "records": 7995,
+      "converted": 7995,
       "refused": 0
     },
     "equipment_modifier": {
@@ -46,8 +46,8 @@
       "refused": 0
     },
     "feat": {
-      "records": 3162,
-      "converted": 3162,
+      "records": 3156,
+      "converted": 3156,
       "refused": 0
     },
     "language": {
@@ -56,8 +56,8 @@
       "refused": 0
     },
     "monster": {
-      "records": 1316,
-      "converted": 1316,
+      "records": 1315,
+      "converted": 1315,
       "refused": 0
     },
     "monster_ability": {
@@ -86,25 +86,25 @@
       "refused": 0
     },
     "spell": {
-      "records": 3043,
-      "converted": 3043,
+      "records": 3039,
+      "converted": 3039,
       "refused": 0
     },
     "template": {
-      "records": 2339,
-      "converted": 2339,
+      "records": 2335,
+      "converted": 2335,
       "refused": 0
     },
     "trait": {
-      "records": 596,
-      "converted": 596,
+      "records": 586,
+      "converted": 586,
       "refused": 0
     }
   },
   "refused_by_token_type": {
     "no_corpus_record": 1
   },
-  "degraded_records": 541,
+  "degraded_records": 537,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -119,7 +119,7 @@
     "BONUS\u003aSTAT (target BASESPELLSTAT;Class)": 8,
     "BONUS\u003aSTAT (target var(SPELLSTAT))": 1,
     "BONUS\u003a[redacted PI]": 4,
-    "FORMULA\u003aCL-no-owner": 17,
+    "FORMULA\u003aCL-no-owner": 16,
     "FORMULA\u003aCOUNT[FEATNAME]": 2,
     "FORMULA\u003aMOVE[WALK]": 2,
     "FORMULA\u003acount(CLASSES)": 1,
@@ -168,7 +168,7 @@
     "SIZE (formula)": 1,
     "SPELLS (PI-redacted token)": 78,
     "unmapped\u003aResonant Power": 74,
-    "unmapped\u003aSUBREGION": 25
+    "unmapped\u003aSUBREGION": 22
   },
   "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6",
   "converter_version": "sheet_rule_convert/0.16.0"

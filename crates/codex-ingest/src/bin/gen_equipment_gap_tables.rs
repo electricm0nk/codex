@@ -241,7 +241,6 @@ const EQUIPMENT_BOOK_RIVAL_GUIDE: &str = "RG";
 const EQUIPMENT_BOOK_SEEKERS_OF_SECRETS: &str = "SOS";
 const EQUIPMENT_BOOK_AGENTS_OF_EVIL: &str = "AoE";
 const EQUIPMENT_BOOK_ALCHEMY_MANUAL: &str = "AM";
-const EQUIPMENT_BOOK_ANDORAN_SPIRIT_OF_LIBERTY: &str = "ASoL";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -1014,11 +1013,6 @@ const BOOK_INPUTS: &[BookInput] = &[
         code: EQUIPMENT_BOOK_ALCHEMY_MANUAL,
         slug: "alchemy_manual",
         files: &["pathfinder/paizo/player_companion/alchemy_manual/am_equip.lst"],
-    },
-    BookInput {
-        code: EQUIPMENT_BOOK_ANDORAN_SPIRIT_OF_LIBERTY,
-        slug: "andoran_spirit_of_liberty",
-        files: &["pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_equip.lst"],
     },
 ];
 

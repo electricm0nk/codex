@@ -2414,8 +2414,8 @@ mod term_level_refusal_gate {
         // `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells` (Naga bloodline), `DruidLevel`, `HP` -- and one `BONUS:LOADMULT`).
         // 456 -> 433: the gate heads `PREREGION` (20 records), `PRESIZEGT` (2) and `PRELEGSGTEQ` (Sure-Footed) have
         // mapping rows (CODEX-160); `jq .degraded_records data/sheet_rules/_report.json`.
-        // 433 -> 439 with the STC-50 batch 1 books (J1); 439 -> 541 with batch 2 (J2).
-        assert_eq!(degraded.len(), 541, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 433 -> 439 with the STC-50 batch 1 books (J1); 439 -> 537 with batch 2 (J2).
+        assert_eq!(degraded.len(), 537, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);

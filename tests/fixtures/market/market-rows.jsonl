@@ -595,6 +595,62 @@
 {"category":"General","key":"Bullet (Screaming)","list":"Weapons","types":["Ammunition","Resizable","FirearmGear","FirearmBullet"]}
 {"category":"General","key":"Air Repeater","list":"Weapons","types":["Weapon","Resizable","Exotic","Ranged","Standard","Piercing","Bludgeoning","Container","Projectile","Firearm","Weapon Group Firearms","AirRepeater"]}
 {"category":"General","key":"Breech-Loader","list":"Weapons","types":["Weapon","Resizable","Exotic","Ranged","Standard","Piercing","Bludgeoning","Container","Projectile","Firearm","Weapon Group Firearms","Pistol"]}
+{"category":"General","key":"Blanch Bomb (Adamantine)","list":"Weapons","types":["Goods","Alchemical","Mythic","Consumable","Weapon","Ranged","Thrown","Splash"]}
+{"category":"General","key":"Blanch Bomb (Cold Iron)","list":"Weapons","types":["Goods","Alchemical","Mythic","Consumable","Weapon","Ranged","Thrown","Splash"]}
+{"category":"General","key":"Blanch Bomb (Silver)","list":"Weapons","types":["Goods","Alchemical","Mythic","Consumable","Weapon","Ranged","Thrown","Splash"]}
+{"category":"General","key":"Bleeding Arrow","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Arrow","Individual"]}
+{"category":"General","key":"Bleeding Bolt","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Bolt","Individual"]}
+{"category":"General","key":"Bleeding Dart","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Dart","Individual"]}
+{"category":"General","key":"Bleeding Shuriken","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Shuriken","Individual"]}
+{"category":"General","key":"Bloating Solution","list":"Weapons","types":["Goods","Alchemical","Consumable","Weapon","Ranged","Thrown","Acid","Splash"]}
+{"category":"General","key":"Congealer Spray","list":"Weapons","types":["Goods","Alchemical","Consumable","Weapon","Ranged"]}
+{"category":"General","key":"Dancing Peonies (Firework)","list":"Weapons","types":["Goods","Alchemical","Consumable","Weapon","Ranged","Thrown","Fire"]}
+{"category":"General","key":"Desiccating Lubricant","list":"Weapons","types":["Goods","Alchemical","Consumable","Weapon","Ranged","Thrown","Splash"]}
+{"category":"General","key":"Durable Arrow","list":"Weapons","types":["Goods","Alchemical","Ammunition","Arrow","Individual"]}
+{"category":"General","key":"Durable Bolt","list":"Weapons","types":["Goods","Alchemical","Ammunition","Bolt","Individual"]}
+{"category":"General","key":"Durable Dart","list":"Weapons","types":["Goods","Alchemical","Ammunition","Dart","Individual"]}
+{"category":"General","key":"Durable Shuriken","list":"Weapons","types":["Goods","Alchemical","Ammunition","Shuriken","Individual"]}
+{"category":"General","key":"Dye Arrow","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Arrow","Individual"]}
+{"category":"General","key":"Dye Bolt","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Bolt","Individual"]}
+{"category":"General","key":"Dye Dart","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Dart","Individual"]}
+{"category":"General","key":"Dye Shuriken","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Shuriken","Individual"]}
+{"category":"General","key":"Firecracker","list":"Weapons","types":["Goods","Alchemical","Consumable","Weapon","Ranged","Thrown"]}
+{"category":"General","key":"Firecracker (Spirit)","list":"Weapons","types":["Goods","Alchemical","Consumable","Weapon","Ranged","Thrown"]}
+{"category":"General","key":"Jumping Jenny (Firework)","list":"Weapons","types":["Goods","Alchemical","Consumable","Weapon","Ranged","Thrown","Fire"]}
+{"category":"General","key":"Lodestone Arrow","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Arrow","Individual"]}
+{"category":"General","key":"Lodestone Bolt","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Bolt","Individual"]}
+{"category":"General","key":"Lodestone Dart","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Dart","Individual"]}
+{"category":"General","key":"Lodestone Shuriken","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Shuriken","Individual"]}
+{"category":"General","key":"Pheromone Arrow","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Arrow","Individual"]}
+{"category":"General","key":"Pheromone Bolt","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Bolt","Individual"]}
+{"category":"General","key":"Pheromone Dart","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Dart","Individual"]}
+{"category":"General","key":"Pheromone Shuriken","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Shuriken","Individual"]}
+{"category":"General","key":"Raining Arrow","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Arrow","Individual"]}
+{"category":"General","key":"Raining Bolt","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Bolt","Individual"]}
+{"category":"General","key":"Raining Dart","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Dart","Individual"]}
+{"category":"General","key":"Raining Shuriken","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Shuriken","Individual"]}
+{"category":"General","key":"Shriek Bomb","list":"Weapons","types":["Goods","Alchemical","Consumable","Weapon","Ranged","Thrown","Sonic","Splash"]}
+{"category":"General","key":"Skydragon Firework","list":"Weapons","types":["Goods","Alchemical","Consumable","Weapon","Ranged","Fire"]}
+{"category":"General","key":"Slime Grenade","list":"Weapons","types":["Goods","Alchemical","Consumable","Weapon","Ranged","Thrown","Acid","Splash"]}
+{"category":"General","key":"Slow Burn Arrow","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Fire","Arrow","Individual"]}
+{"category":"General","key":"Slow Burn Bolt","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Fire","Bolt","Individual"]}
+{"category":"General","key":"Slow Burn Dart","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Fire","Dart","Individual"]}
+{"category":"General","key":"Slow Burn Shuriken","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Fire"]}
+{"category":"General","key":"Sparking Pinwheel (Firework)","list":"Weapons","types":["Goods","Alchemical","Consumable","Weapon","Melee","Fire"]}
+{"category":"General","key":"Splintercloud Arrow","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Arrow","Individual"]}
+{"category":"General","key":"Splintercloud Bolt","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Bolt","Individual"]}
+{"category":"General","key":"Splintercloud Dart","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Dart","Individual"]}
+{"category":"General","key":"Splintercloud Shuriken","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Shuriken","Individual"]}
+{"category":"General","key":"Stormstone","list":"Weapons","types":["Goods","Alchemical","Mythic","Consumable","Weapon","Ranged","Thrown","Sonic","Splash"]}
+{"category":"General","key":"Suffocating Powder","list":"Weapons","types":["Goods","Alchemical","Mythic","Consumable","Weapon","Ranged","Thrown","Splash"]}
+{"category":"General","key":"Tangleshot Arrow","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Arrow","Individual"]}
+{"category":"General","key":"Tangleshot Bolt","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Bolt","Individual"]}
+{"category":"General","key":"Tangleshot Dart","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Dart","Individual"]}
+{"category":"General","key":"Tangleshot Shuriken","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Shuriken","Individual"]}
+{"category":"General","key":"Trip Arrow","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Arrow","Individual"]}
+{"category":"General","key":"Trip Bolt","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Bolt","Individual"]}
+{"category":"General","key":"Trip Dart","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Dart","Individual"]}
+{"category":"General","key":"Trip Shuriken","list":"Weapons","types":["Goods","Alchemical","Consumable","Ammunition","Shuriken","Individual"]}
 {"category":"ArmsArmor","key":"Padded Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Leather Armor (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Nonmetal"]}
 {"category":"ArmsArmor","key":"Studded Leather (Base)","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit"]}
@@ -2981,6 +3037,112 @@
 {"category":"General","key":"Insanity Pill","list":"Gear","types":["Goods","Poison","Consumable"]}
 {"category":"General","key":"Flayleaf Spider Venom","list":"Gear","types":["Goods","Poison","Consumable"]}
 {"category":"General","key":"Mage Bane","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Tears of Perfection)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Aconite Root)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Baneberry)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Calotropis)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Shamweed)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Thornapple)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Spider Vine Posion)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Blackfingers Paste","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Poison (Cockatrice Spit)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Fiddleback Venom)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Hag Spit)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Rainbow Jellyfish Toxin)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Drug (Blood Sap)","list":"Gear","types":["Goods","Drug","Consumable"]}
+{"category":"General","key":"Drug (Dreamtime Tea)","list":"Gear","types":["Goods","Drug","Consumable"]}
+{"category":"General","key":"Drug (Harlot Sweets)","list":"Gear","types":["Goods","Drug","Consumable"]}
+{"category":"General","key":"Drug (Slaver's Drops)","list":"Gear","types":["Goods","Drug","Consumable"]}
+{"category":"ArmsArmor","key":"Closing Offer","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Fiend's Relief","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Grave Marker Arrow","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Snakebite","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Withershot","list":"Gear","types":[]}
+{"category":"General","key":"Poison (Bloodpyre)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Dreaming Death)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Ghost Syrup)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Gray Justice)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Ragespittle)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Scholarblight)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Widow's Kiss)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Memento Mori)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Black Powder","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Brimstone","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Dew of Lunary","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Ginger Extract","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Gold","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Magnesium","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Mugwort Extract","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Myrrh","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Phosphorus","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Quicksilver","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Realgar","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Salt","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Saltpeter","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Silver","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Spirit of Wine","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Urea","list":"Gear","types":["Goods","Alchemical","Consumable","Reagent"]}
+{"category":"General","key":"Brewer's Kit","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Brewer's Kit (Masterwork)","list":"Gear","types":["Goods","Tools","Masterwork"]}
+{"category":"General","key":"Crucible","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Crucible (Portable)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Filter","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Oozing Vat (Small)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Oozing Vat (Medium)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Oozing Vat (Large)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Oozing Vat (Huge)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Oozing Vat (Gargantuan)","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Retort","list":"Gear","types":["Goods","Tools"]}
+{"category":"General","key":"Acid Neutralizer","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Blood-Boiling Pill","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Blood-Chilling Pill","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Bloodgorge","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Chameleon Ointment","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Essence of Independence","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Eye Drops of the Unseen Master","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Insight Leaves","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Loyalty Transfusion","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Semblance Transfusion","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Surge Syrup","list":"Gear","types":["Goods","Alchemical","Mythic","Consumable"]}
+{"category":"General","key":"Tea of Transference","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Vapors of Easy Breath","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Vivifying Moxibustion Needles","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Amp","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Bunk","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Frightful War Paint","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Homunculus Clay","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Imposing War Paint","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Incense of Divinity","list":"Gear","types":["Goods","Alchemical","Mythic","Consumable"]}
+{"category":"General","key":"Instant Fertilizer","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Mimic Fibers","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Poison Diffuser","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Shaman's Paint","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Silence Dust","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Spirit of Glass","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Tunnel Creeper","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Vector Ink","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Boulderhead Bock","list":"Gear","types":["Goods","Alchemical","Consumable","Alcohol"]}
+{"category":"General","key":"Drug (Angel's Trumpet)","list":"Gear","types":["Goods","Drug","Consumable"]}
+{"category":"General","key":"Drug (Black Pesh)","list":"Gear","types":["Goods","Drug","Consumable"]}
+{"category":"General","key":"Drug (Golden Pesh)","list":"Gear","types":["Goods","Drug","Consumable"]}
+{"category":"General","key":"Icecap Ale","list":"Gear","types":["Goods","Alchemical","Consumable","Alcohol"]}
+{"category":"General","key":"Longbeard Lambic","list":"Gear","types":["Goods","Alchemical","Consumable","Alcohol"]}
+{"category":"General","key":"Wyrm's Breath Bitter","list":"Gear","types":["Goods","Alchemical","Consumable","Alcohol"]}
+{"category":"General","key":"Hookah","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Hookah (Premium)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Hookah (Traveler's)","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Pain Wheel","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Poison Belcher","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Purity Test","list":"Gear","types":["Goods","General"]}
+{"category":"General","key":"Fungal Eyes","list":"Gear","types":["Alchemical","Graft","Eyes"]}
+{"category":"General","key":"Reaching Vines","list":"Gear","types":["Alchemical","Graft","Bracer"]}
+{"category":"General","key":"Poison (Alchemical Isolation)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Confabulation Powder)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Flaming Doom)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Fury Gas)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Liquid Persuation)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Smell of Fear)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Vampire's Kiss)","list":"Gear","types":["Goods","Poison","Consumable"]}
 {"category":"ArmsArmor","key":"Mattock of the Titans","list":"Magic","types":["Magic","Wondrous","Tool","Weapon","Melee","Martial","OneHanded","Bludgeoning","Hammer","Metal","Adamantine","Masterwork"]}
 {"category":"ArmsArmor","key":"Axe of the Dwarvish Lords","list":"Magic","types":["Artifact","Major"]}
 {"category":"General","key":"Potion","list":"Magic","types":["Potion","Consumable","Combat Gear"]}
@@ -7075,3 +7237,138 @@
 {"category":"General","key":"Blue Priest","list":"Magic","types":["Magic","Potion","Consumable"]}
 {"category":"General","key":"Night Light Stout","list":"Magic","types":["Magic","Potion","Consumable"]}
 {"category":"General","key":"Red Cardinal Wine","list":"Magic","types":["Magic","Potion","Consumable"]}
+{"category":"ArmsArmor","key":"Deadflesh Waraxe","list":"Magic","types":["Magic","Cursed"]}
+{"category":"MagicItems","key":"Gem of Dreams","list":"Magic","types":["Artifact","Major"]}
+{"category":"MagicItems","key":"Raven Bracers","list":"Magic","types":["Magic","Wondrous","Wrist","Bracer"]}
+{"category":"ArmsArmor","key":"Crowcaller","list":"Magic","types":["Weapon","Magic","Resizable","Melee","TwoHanded","Martial","Specific","Slashing","Axe"]}
+{"category":"ArmsArmor","key":"Midsummer Sickle","list":"Magic","types":["Weapon","Magic","Resizable","Melee","Light","Finesseable","Simple","Specific","Slashing","Sickle","BladeLight"]}
+{"category":"General","key":"Beguiling Bangles","list":"Magic","types":["Magic","Wondrous","Amulet"]}
+{"category":"General","key":"Chest of Preparedness","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Daring Dancers","list":"Magic","types":["Magic","Wondrous","Boot"]}
+{"category":"General","key":"Disk of Ghol-Gan","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Guiding Vellum (1st Level)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Guiding Vellum (2nd Level)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Guiding Vellum (3rd Level)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Guiding Vellum (4th Level)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Guiding Vellum (5th Level)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Guiding Vellum (6th Level)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Guiding Vellum (7th Level)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Guiding Vellum (8th Level)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Guiding Vellum (9th Level)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Home Stone","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"General","key":"Ki Crystal","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"General","key":"Rod (Utilitarian)","list":"Magic","types":["Magic","Rod"]}
+{"category":"MagicItems","key":"Salve of the Second Chance","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Bivouac Banners","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Cockatrice Grit","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Desiccating Dust","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Firefoot Powder","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Marionette Crux","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Metamagic Gem (empowering topaz)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Metamagic Gem (enlarging amethyst)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Metamagic Gem (extending garnet)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Metamagic Gem (maximizing sapphire)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Metamagic Gem (quickening diamond)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Metamagic Gem (silent spinel)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Metamagic Gem (still amber)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Metamagic Gem (widening emerald)","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Pendant of the Blood Scarab","list":"Magic","types":["Magic","Wondrous","Neck","Scarab"]}
+{"category":"MagicItems","key":"Chomper","list":"Magic","types":["Artifact","Minor"]}
+{"category":"ArmsArmor","key":"Blade of the Willing Martyr","list":"Magic","types":["Weapon","Resizable","Melee","Ranged","Thrown","Simple","Specific","Piercing","Slashing","Dagger"]}
+{"category":"MagicItems","key":"Ioun Stone (Amber Spindle)","list":"Magic","types":["Magic","Minor Artifact"]}
+{"category":"MagicItems","key":"Ioun Stone (Amber Spindle - Cracked ~ Fortitude)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Amber Spindle - Cracked ~ Reflex)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Amber Spindle - Cracked ~ Will)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Amber Spindle - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Clear Spindle - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Clear Spindle - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Crimson Sphere)","list":"Magic","types":["Magic","Minor Artifact"]}
+{"category":"MagicItems","key":"Ioun Stone (Crimson Sphere - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Crimson Sphere - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Dark blue Rhomboid - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Dark blue Rhomboid - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Deep red Sphere - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Deep red Sphere - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Dull gray Stone)","list":"Magic","types":["Magic","Wondrous","Ioun"]}
+{"category":"MagicItems","key":"Ioun Stone (Dull gray Stone - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Dull gray Stone - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Dusty rose Prism - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Dusty rose Prism - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Emerald Ellipsoid)","list":"Magic","types":["Magic","Minor Artifact"]}
+{"category":"MagicItems","key":"Ioun Stone (Emerald Ellipsoid - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Emerald Ellipsoid - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Gamboge Nodule)","list":"Magic","types":["Magic","Wondrous","Ioun"]}
+{"category":"MagicItems","key":"Ioun Stone (Gamboge Nodule - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Gamboge Nodule - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Incandescent blue Sphere - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Incandescent blue Sphere - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Iridescent Spindle - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Iridescent Spindle - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Lavender and green Ellipsoid - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Lavender and green Ellipsoid - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Mossy Disk - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","IounKnow","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Mossy Disk - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","IounKnow","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Mulberry Pentacle)","list":"Magic","types":["Magic","Wondrous","Ioun"]}
+{"category":"MagicItems","key":"Ioun Stone (Mulberry Pentacle - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Mulberry Pentacle - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Nacreous gray Sphere)","list":"Magic","types":["Magic","Wondrous","Ioun"]}
+{"category":"MagicItems","key":"Ioun Stone (Nacreous gray Sphere - Cracked ~ Str)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Nacreous gray Sphere - Cracked ~ Dex)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Nacreous gray Sphere - Cracked ~ Con)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Nacreous gray Sphere - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Onyx Rhomboid)","list":"Magic","types":["Magic","Minor Artifact"]}
+{"category":"MagicItems","key":"Ioun Stone (Onyx Rhomboid - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Onyx Rhomboid - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Opalescent white Pyramid)","list":"Magic","types":["Magic","Wondrous","Ioun","IounWeapon"]}
+{"category":"MagicItems","key":"Ioun Stone (Opalescent white Pyramid - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","IounWpnFam","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Opalescent white Pyramid - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","IounWeapon","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Orange Prism - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Orange Prism - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Pale blue Rhomboid - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Pale blue Rhomboid - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Pale green Prism - Cracked ~ Attacks)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Pale green Prism - Cracked ~ Saves)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Pale green Prism - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Pale lavender Ellipsoid - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Pale lavender Ellipsoid - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Pale ruby Trillian)","list":"Magic","types":["Magic","Wondrous","Ioun"]}
+{"category":"MagicItems","key":"Ioun Stone (Pale ruby Trillian - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Pale ruby Trillian - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Pearly white Spindle - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Pearly white Spindle - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Pink and green Sphere - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Pink and green Sphere - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Pink Rhomboid - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Pink Rhomboid - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Scarlet and blue Sphere - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Scarlet and blue Sphere - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Scarlet and green Cabochon)","list":"Magic","types":["Magic","Wondrous","Ioun"]}
+{"category":"MagicItems","key":"Ioun Stone (Scarlet and green Cabochon - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Scarlet and green Cabochon - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Turquoise Sphere)","list":"Magic","types":["Magic","Wondrous","Ioun"]}
+{"category":"MagicItems","key":"Ioun Stone (Turquoise Sphere - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Turquoise Sphere - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Vermilion Rhomboid)","list":"Magic","types":["Magic","Wondrous","Ioun"]}
+{"category":"MagicItems","key":"Ioun Stone (Vermilion Rhomboid - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Vermilion Rhomboid - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Vibrant purple Prism - Cracked)","list":"Magic","types":["Magic","Wondrous","Ioun","Cracked"]}
+{"category":"MagicItems","key":"Ioun Stone (Vibrant purple Prism - Flawed)","list":"Magic","types":["Magic","Wondrous","Ioun","Flawed"]}
+{"category":"MagicItems","key":"Ioun Stone (Sepia Ellipsoid)","list":"Magic","types":["Magic","Wondrous","Ioun"]}
+{"category":"MagicItems","key":"Wayfinder of Passage","list":"Magic","types":["Magic","Wondrous","Wayfinder","Compass","Container"]}
+{"category":"MagicItems","key":"Wayfinder of the Sleeping Eye","list":"Magic","types":["Magic","Wondrous","Wayfinder","Compass","Container"]}
+{"category":"MagicItems","key":"Autonomous Cartographer","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Dead Man's Shroud","list":"Magic","types":["Magic","Wondrous","Cape"]}
+{"category":"MagicItems","key":"Eldritch Egress","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Horseshoes of Great Burden","list":"Magic","types":["Magic","Wondrous","Boot","Footwear"]}
+{"category":"MagicItems","key":"Pathfinder Pouch","list":"Magic","types":["Magic","Wondrous","Container"]}
+{"category":"MagicItems","key":"Versatile Vest","list":"Magic","types":["Magic","Wondrous","Shirt","Container"]}
+{"category":"MagicItems","key":"Ebony Bolero","list":"Magic","types":["Magic","Wondrous","Shoulders"]}
+{"category":"MagicItems","key":"Feller's Belt","list":"Magic","types":["Magic","Wondrous","Belt"]}
+{"category":"MagicItems","key":"Imperious Headband","list":"Magic","types":["Magic","Wondrous","Headband"]}
+{"category":"MagicItems","key":"Life-Reading Eyes","list":"Magic","types":["Magic","Wondrous","Eyes","Eyegear"]}
+{"category":"MagicItems","key":"Meduseion","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Mockingskull","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Focusing Flask","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Retort of Control","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Vial of Efficacious Medicine","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Winged Bottle","list":"Magic","types":["Magic","Wondrous"]}

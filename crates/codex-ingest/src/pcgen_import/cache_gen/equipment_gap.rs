@@ -279,7 +279,6 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         "SOS" => Some(("seekers_of_secrets", "pathfinder/paizo/campaign_setting/seekers_of_secrets")),
         "AoE" => Some(("agents_of_evil", "pathfinder/paizo/player_companion/agents_of_evil")),
         "AM" => Some(("alchemy_manual", "pathfinder/paizo/player_companion/alchemy_manual")),
-        "ASoL" => Some(("andoran_spirit_of_liberty", "pathfinder/paizo/player_companion/andoran_spirit_of_liberty")),
         // END GENERATED book_registry equipment_gap_routing
         _ => None,
     }

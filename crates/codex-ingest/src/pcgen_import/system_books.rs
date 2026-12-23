@@ -83,7 +83,6 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/player_companion/agents_of_evil",
     "pathfinder/paizo/player_companion/alchemy_manual",
     "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom",
-    "pathfinder/paizo/player_companion/andoran_spirit_of_liberty",
     "pathfinder/paizo/player_companion/animal_archive",
     "pathfinder/paizo/campaign_setting/aquatic_adventures",
     "pathfinder/paizo/campaign_setting/artifacts_and_legends",

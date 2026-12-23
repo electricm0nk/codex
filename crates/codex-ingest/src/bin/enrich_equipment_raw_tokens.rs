@@ -592,7 +592,6 @@ fn main() {
         "seekers_of_secrets",
         "agents_of_evil",
         "alchemy_manual",
-        "andoran_spirit_of_liberty",
         // END GENERATED book_registry equipment_raw_token_books
     ];
 

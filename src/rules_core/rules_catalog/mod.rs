@@ -570,6 +570,5 @@ pub enum RuleSetId {
     SeekersOfSecrets,
     AgentsOfEvil,
     AlchemyManual,
-    Asol,
     // END GENERATED book_registry rule_set_variant
 }

@@ -435,12 +435,6 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         dir: "pathfinder/paizo/player_companion/alchemy_manual",
         files: &["pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst"],
     },
-    BookSpec {
-        rule_set: RuleSetId::Asol,
-        book_id: "andoran_spirit_of_liberty",
-        dir: "pathfinder/paizo/player_companion/andoran_spirit_of_liberty",
-        files: &["pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_feats.lst"],
-    },
 ];
 
 /// Hoisted to `cache_gen` (R14-04).
@@ -723,8 +717,8 @@ mod tests {
     fn book_specs_matches_gen_feat_gap_tables_book_count() {
         // 19 + the three Player Companion books + Technology Guide + Monster Hunter's Handbook + Animal Archive + Martial Arts Handbook
         // + Advanced Class Origins + Occult Origins + Haunted Heroes Handbook + heroes_of_golarion.
-        // + 9 STC-50 batch 1 feat books, + 7 batch 2 feat books.
-        assert_eq!(BOOK_SPECS.len(), 47, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
+        // + 9 STC-50 batch 1 feat books, + 6 batch 2 feat books.
+        assert_eq!(BOOK_SPECS.len(), 46, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
     }
 
     #[test]

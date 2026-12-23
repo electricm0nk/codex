@@ -256,7 +256,7 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PREHANDSGTEQ", 1),
         ("PREHD", 9),
         ("PRELEGSGTEQ", 1),
-        ("PRELEVEL", 50),
+        ("PRELEVEL", 47),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
         ("PREMULT", 511),
@@ -284,7 +284,7 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESPELLTYPE", 19),
         ("PRESTAT", 278),
         ("PRETEMPLATE", 39),
-        ("PRETEXT", 455),
+        ("PRETEXT", 450),
         ("PRETOTALAB", 467),
         ("PREVAREQ", 15),
         ("PREVARGT", 18),
@@ -353,14 +353,14 @@ fn the_pre_kind_census_is_the_real_one() {
     // (all but PRESIZEGT's +1, PRETEXT's +24 and PREWEAPONPROF's +1).
     // 6019 -> 6116 (modelled 5297 -> 5367): the STC-50 batch 1 feats, +97 clauses, 70 of them modelled
     // (this test's own failing-run output).
-    // 6116 -> 6212: the STC-50 batch 2 feats, +96 clauses (J2, this test's own failing-run output).
-    assert_eq!(total, 6212);
+    // 6116 -> 6204: the STC-50 batch 2 feats (J2, this test's own failing-run output).
+    assert_eq!(total, 6204);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 5421); // 5367 -> 5421 with the STC-50 batch 2 feats (J2)
+    assert_eq!(modelled, 5418); // 5367 -> 5418 with the STC-50 batch 2 feats (J2)
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
@@ -406,8 +406,8 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 66 of martial_arts_handbook's 67 (Merciful Takedown carries none).
     // + 21 of heroes_of_golarion's 21 (`feat_gap_prereq_tokens.rs`: every row carries one).
     // + 37 of the STC-50 batch 1 feat gap rows (J1, this test's failing run).
-    // + 51 of the STC-50 batch 2 feat gap rows (J2, this test's failing run).
-    assert_eq!(with_any, 2375, "of 2593"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
+    // + 46 of the STC-50 batch 2 feat gap rows (J2, this test's failing run).
+    assert_eq!(with_any, 2370, "of 2588"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
 }
 
 // ---------------------------------------------------------------------------
@@ -616,7 +616,7 @@ fn every_ineligible_feat_states_a_reason_for_every_build() {
         let level = input.chosen.class_levels[0].level;
         let facts = prereq_facts(input);
         let reports = evaluate_every_catalog_feat(&facts);
-        assert_eq!(reports.len(), 2593); // + 26 of blood_of_the_beast: 2472 -> 2498; // + 21 of heroes_of_golarion: 2451 -> 2472; // + 20 of haunted_heroes_handbook: 2431 -> 2451; // + 13 of occult_origins: 2418 -> 2431; // + 14 of advanced_class_origins: 2404 -> 2418; // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
+        assert_eq!(reports.len(), 2588); // + 26 of blood_of_the_beast: 2472 -> 2498; // + 21 of heroes_of_golarion: 2451 -> 2472; // + 20 of haunted_heroes_handbook: 2431 -> 2451; // + 13 of occult_origins: 2418 -> 2431; // + 14 of advanced_class_origins: 2404 -> 2418; // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
         for report in &reports {
             if report.is_eligible {
                 assert_eq!(report.unavailable_reason(), None);

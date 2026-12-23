@@ -737,7 +737,7 @@ mod prerequisite_tests {
         // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
         // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451;
         // + 21 of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
-        assert_eq!(reports.len(), 2593);
+        assert_eq!(reports.len(), 2588);
         let eligible = reports.iter().filter(|report| report.is_eligible).count();
         // 211 (of the original 690) + all 23 UCA Story Feats: every one of
         // UCA's records carries only a `PRETEXT:` prose prerequisite, which
@@ -961,8 +961,8 @@ mod prerequisite_tests {
         // template held, `template:ishuman`): three feats gated on a human are open to this human Fighter, listed by a
         // one-off print of the eligible rows before and after: Barrage of Styles, Defiant Luck and Surge of Success.
         // **531 -> 544** when the STC-50 batch 1 feat gap rows joined (2498 -> 2539 records; this test's failing-run count).
-        // **544 -> 569** with the STC-50 batch 2 feat gap rows (J2, this test's failing-run count).
-        assert_eq!(eligible, 569, "a starting Fighter's real eligible-feat count");
+        // **544 -> 567** with the STC-50 batch 2 feat gap rows (J2, this test's failing-run count).
+        assert_eq!(eligible, 567, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

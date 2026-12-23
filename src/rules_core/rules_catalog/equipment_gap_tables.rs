@@ -97,7 +97,6 @@ pub fn equipment_gap_rows() -> impl Iterator<Item = &'static EquipmentGapRow> {
         &*SEEKERS_OF_SECRETS_GAP_ROWS,
         &*AGENTS_OF_EVIL_GAP_ROWS,
         &*ALCHEMY_MANUAL_GAP_ROWS,
-        &*ANDORAN_SPIRIT_OF_LIBERTY_GAP_ROWS,
         // END GENERATED book_registry equipment_gap_chain
     ]
     .into_iter()
@@ -237,6 +236,4 @@ pub static AGENTS_OF_EVIL_GAP_ROWS: crate::rules_core::rules_catalog::Table<Equi
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/AGENTS_OF_EVIL_GAP_ROWS");
 pub static ALCHEMY_MANUAL_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/ALCHEMY_MANUAL_GAP_ROWS");
-pub static ANDORAN_SPIRIT_OF_LIBERTY_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
-    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/ANDORAN_SPIRIT_OF_LIBERTY_GAP_ROWS");
 // END GENERATED book_registry equipment_gap_static

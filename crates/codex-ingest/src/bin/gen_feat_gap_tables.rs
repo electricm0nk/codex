@@ -437,11 +437,6 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "alchemy_manual",
         files: &["pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst"],
     },
-    BookInput {
-        rule_set: RuleSetId::Asol,
-        slug: "andoran_spirit_of_liberty",
-        files: &["pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_feats.lst"],
-    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.
