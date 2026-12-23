@@ -73,6 +73,21 @@ class BookCountsTest(unittest.TestCase):
             text = fh.read()
         self.assertIn('("ZZNEW", 2),', text)
 
+    def test_a_mixed_case_book_code_is_written_once_and_then_current(self):
+        # SOURCESHORT codes are not all upper case (AquA, CotR): the row must be read back after it is written.
+        root = scratch_repo()
+        self.addCleanup(shutil.rmtree, root)
+        src = os.path.join(root, "data", "rules_tables", "equipment_gap_tables", "BLOOD_OF_THE_BEAST_GAP_ROWS.json")
+        with open(src, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        doc["rows"] = [dict(doc["rows"][0], book="ZzNew")] * 2
+        with open(src.replace("BLOOD_OF_THE_BEAST", "ZZ_NEW_BOOK"), "w", encoding="utf-8") as fh:
+            json.dump(doc, fh)
+        BC.write(root)
+        self.assertEqual(BC.stale(root), [])
+        with open(os.path.join(root, BC.PER_BOOK_FILE), encoding="utf-8") as fh:
+            self.assertEqual(fh.read().count('("ZzNew", 2),'), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

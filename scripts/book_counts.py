@@ -70,7 +70,7 @@ PINS = [
     Pin("feat_catalog_total", "src/rules_core/feat_prereqs.rs", r"assert_eq!\(reports\.len\(\), (\d+)\);"),
 ]
 PER_BOOK_PIN = Pin("equipment_gap_per_book", PER_BOOK_FILE, r"const EXPECTED_PER_BOOK: &\[\(&str, usize\)\] = &\[(.*?)\n\];")
-PER_BOOK_ROW = re.compile(r'^(\s*)\("([A-Z0-9]+)", (\d+)\),$', re.M)
+PER_BOOK_ROW = re.compile(r'^(\s*)\("([A-Za-z0-9]+)", (\d+)\),$', re.M)
 
 # Aggregate generators: (what, write command, check command). Cargo steps are skipped by --pins-only.
 STEPS = [
