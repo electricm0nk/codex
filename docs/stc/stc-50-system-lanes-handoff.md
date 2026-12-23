@@ -64,3 +64,24 @@ land that change ONCE on a branch `system/_tool` and cut every system branch fro
 - Whether the lane tool reads other game systems correctly. Its check was written for PF kinds; a green check on
   another system proves less (AGENTS.md rule 7). The receipts must say what the check does not cover.
 - The cloud cannot reach YouTrack. Cards, if wanted, are made from the host afterwards.
+
+## Test lane result (2026-12-23, read from `origin/system/deadlands` commit `3161b56fd7`)
+
+Receipt: `git show origin/system/deadlands:docs/stc/system-lanes/deadlands.md`.
+
+- **The cloud path works.** Branch pushed about 6 minutes after the start (run `cse_01REZ5D2BfUJk1qndP82Le6B`,
+  created 21:45:17Z, last event 21:51:09Z). The helper built in 114 s, after one fix: `.cargo/config.toml` forces the
+  `mold` linker and the cloud box has none; `RUSTFLAGS="-C link-arg=-fuse-ld=lld"` works. Put that in every prompt.
+- **The lane wrote 0 records.** 4 of 5 books got a folder with `book.json` and `LICENSE.json` only. The lane tool makes
+  only a few kinds itself and finds them by PF file names; every other kind is left to the whole-tree generators "at
+  the join". For another game system that join does not exist. A green check here proves a manifest, not data.
+- One book refused: a file the census classifier cannot name (`scripts/book_inventory_producer.py`).
+- The lane changed `scripts/book_lane.py` in two small places and added no test for them.
+
+**So the wide run is not a copy of the test.** A system lane must first make the tools read that system: the file-kind
+classifier, the per-kind record writers, and a game-mode entry, then produce records, then count them against PCGen.
+That is code work with tests (TDD), one system per branch, and it is what uses the quota well. Order by likeness to
+PF, because the writers are PF-shaped: `35e` and `3e` first (same d20 kinds), then `modern`, then the small ones.
+Each system branch may change the tools on its own branch; that is why they stay parked. Expect merge conflicts
+between system branches in the tools later: the operator has accepted that ("sort out the mess").
+Per system: one opus lane makes the tools read it and proves it on 2 books; then sonnet lanes convert the rest.
