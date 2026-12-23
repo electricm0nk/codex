@@ -1254,6 +1254,8 @@ mod tests {
                 "occult_origins",
                 "haunted_heroes_handbook",
                 "blood_of_the_beast",
+                // BEGIN GENERATED book_registry spell_ingest_ids (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+                // END GENERATED book_registry spell_ingest_ids
             ]
         );
     }

@@ -1127,6 +1127,8 @@ pub fn build_corpus_ingest_diagnostic() -> Vec<BookIngestStatus> {
             spell_list_only_counts(botb::spell_list::SPELL_LIST.len()),
             &races,
         ),
+        // BEGIN GENERATED book_registry ingest_diagnostic_book (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+        // END GENERATED book_registry ingest_diagnostic_book
     ]
 }
 
@@ -1310,7 +1312,9 @@ mod tests {
                 "advanced_class_origins",
                 "occult_origins",
                 "haunted_heroes_handbook",
-                "blood_of_the_beast"
+                "blood_of_the_beast",
+                // BEGIN GENERATED book_registry ingest_diagnostic_order (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+                // END GENERATED book_registry ingest_diagnostic_order
             ]
         );
     }
