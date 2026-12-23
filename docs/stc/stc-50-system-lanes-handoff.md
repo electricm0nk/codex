@@ -85,3 +85,23 @@ PF, because the writers are PF-shaped: `35e` and `3e` first (same d20 kinds), th
 Each system branch may change the tools on its own branch; that is why they stay parked. Expect merge conflicts
 between system branches in the tools later: the operator has accepted that ("sort out the mess").
 Per system: one opus lane makes the tools read it and proves it on 2 books; then sonnet lanes convert the rest.
+
+## Finish before you start (operator, 2026-12-23)
+
+*"Let's make sure that we do this in such a way that if we run out of quota, we are not 20% of the way through 50
+things."* The quota is shared with the STC-50 session and may end without warning. Rules:
+
+1. **Few systems in flight, many lanes inside one.** At most 2 systems are open at once. A system is open from its
+   first lane until every open book of it has records and a green check, or a todo line. Go wide inside a system (its
+   books), not across systems. Order: `35e`, `3e`, `modern`, then the small ones, one at a time.
+2. **A book is the unit, and each book is pushed when it is done.** A lane commits and pushes after every book, not at
+   its end. A cut then costs at most one book per lane.
+3. **Every lane can be run again.** Its first step: skip each book whose folder is on the branch with a green check.
+   The same prompt, started again, picks up where the last one stopped.
+4. **The tool work of a system lands before its book lanes start**, as one commit on the system branch with its tests.
+   If the quota ends in the tool work, the branch holds no half-converted books.
+5. **One status file per system**, `docs/stc/system-lanes/<system>-status.md`, made by a command and never by hand
+   (a table: book, folder on branch yes/no, record count, check). The lead re-derives it after each wave; it is the
+   answer to "how far is this system".
+6. **Do not start the next system when less than a full system fits.** Before each new system look at the usage page
+   figure the operator reports; when in doubt, finish the open ones and stop.
