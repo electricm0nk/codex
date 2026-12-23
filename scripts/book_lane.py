@@ -3,7 +3,7 @@
 
   book_lane.py needs <pcgen path>                       the books the book's .pcc requires, one per line:
                                                         campaign name, PCGen path, status (held:<id>, lane:<id>,
-                                                        unresolved, ambiguous), tab-separated
+                                                        excluded: not in the pinned data, ambiguous), tab-separated
   book_lane.py run --id <id> --pcgen-path <path> [--repo <root>]
                                                         writes <repo>/data/corpus/<id>/book.json and LICENSE.json
   book_lane.py check --id <id> [--repo <root>]          the lane check (below); exit 0 = green
@@ -18,7 +18,7 @@ in book.json. Running `run` again after the join's generators wrote records reco
 `check` reads only the book's own folder and the PCGen oracle: book.json schema; per kind held plus excluded
 equals PCGen; the held count equals the records on disk; every record has a `license`; a redacted record's
 `pi_field` carries the marker; each needed book is held (its folder is in data/corpus) or is a PCGen book folder
-(a lane); every JSON file parses; the oracle is on the pin book.json names.
+(a lane), or is an excluded need with its reason (run writes a todo entry for it); every JSON file parses; the oracle is on the pin book.json names.
 
 Exit: 0 ok; 1 check failed or refused; 2 usage.
 """
@@ -88,6 +88,18 @@ def campaign_name(pcc: str):
     return None
 
 
+def campaign_keys(pcc: str) -> set[str]:
+    """Every name a `.pcc` answers to in an `INCLUDES=`: its `CAMPAIGN:` and its `KEY:` (a second .pcc of a book
+    folder, e.g. `_bestiary_for_players.pcc`, is named by `KEY:Bestiary ~ Player Options Only`)."""
+    out = set()
+    for line in pcc.splitlines():
+        first = line.split("\t", 1)[0].strip()
+        for tag in ("CAMPAIGN:", "KEY:"):
+            if first.startswith(tag):
+                out.add(first[len(tag):].strip())
+    return out
+
+
 def lane_id(rel: str) -> str:
     """decisions.md D-7: the folder name; an adventure path part is `<path folder>_<part folder>`."""
     parts = rel.strip("/").split("/")
@@ -97,14 +109,14 @@ def lane_id(rel: str) -> str:
 
 
 def campaign_dirs(corpus: str) -> dict[str, set[str]]:
-    """Campaign name -> the PCGen folders (relative to the corpus root) whose .pcc declares it."""
+    """Campaign name or key -> the PCGen folders (relative to the corpus root) whose .pcc declares it."""
     out: dict[str, set[str]] = {}
     for dirpath, _dirs, files in os.walk(os.path.join(corpus, "pathfinder")):
         for f in files:
             if f.endswith(".pcc"):
                 with open(os.path.join(dirpath, f), encoding="utf-8", errors="replace") as fh:
-                    name = campaign_name(fh.read())
-                if name:
+                    names = campaign_keys(fh.read())
+                for name in names:
                     out.setdefault(name, set()).add(os.path.relpath(dirpath, corpus))
     return out
 
@@ -119,13 +131,22 @@ def needs(corpus: str, rel: str) -> list[dict]:
                 continue
             seen.add(name)
             found = sorted(dirs.get(name, ()))
+            if not found:  # never resolved by pretence: recorded, and run writes a todo entry for it
+                out.append({"campaign": name, "path": None, "status": "excluded", "reason": "not in the pinned data"})
+                continue
             if len(found) != 1:
-                out.append({"campaign": name, "path": None, "status": "unresolved" if not found else "ambiguous"})
+                out.append({"campaign": name, "path": None, "status": "ambiguous"})
                 continue
             path = found[0]
             status = f"held:{held[path]}" if path in held else f"lane:{lane_id(path)}"
             out.append({"campaign": name, "path": path, "status": status})
     return out
+
+
+def needs_todo(rel: str, ns: list[dict]) -> list[dict]:
+    return [{"what": f"needed campaign {n['campaign']!r} excluded: {n['reason']}", "where": f"{rel}/*.pcc",
+             "command": f"grep -n -F 'INCLUDES={n['campaign']}' \"$PCGEN_CORPUS_ROOT/{rel}\"/*.pcc"}
+            for n in ns if n["status"] == "excluded"]
 
 
 def license_split(corpus: str, rel: str) -> tuple[dict, list[str]]:
@@ -221,6 +242,8 @@ def run(repo: str, book: str, rel: str) -> dict:
         todo.append({"what": f"third-party COPYRIGHT line(s) {lic['third_party_copyright_lines']} (1-based, among the "
                      "COPYRIGHT: lines): review the units they name before records ship", "where": f"{rel}/*.pcc",
                      "command": f"grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/{rel}\"/*.pcc"})
+    book_needs = needs(corpus, rel)
+    todo += needs_todo(rel, book_needs)
     os.makedirs(root, exist_ok=True)
     recs = list(records(root))
     redacted = 0
@@ -233,7 +256,7 @@ def run(repo: str, book: str, rel: str) -> dict:
         "campaign": next((campaign_name(t) for t in pcc_texts(os.path.join(corpus, rel)) if campaign_name(t)), None),
         "oracle_sha": sha,
         "license": {**lic, "records_processed": len(recs), "records_redacted": redacted},
-        "kinds": dict(sorted(kinds.items())), "needs": needs(corpus, rel), "todo": todo,
+        "kinds": dict(sorted(kinds.items())), "needs": book_needs, "todo": todo,
         "generated_by": "scripts/book_lane.py",
     }
     write_json(os.path.join(root, "book.json"), manifest)
@@ -412,6 +435,9 @@ def check(repo: str, book: str) -> list[str]:
         elif status.startswith("lane:"):
             if corpus and not any(f.endswith(".pcc") for f in os.listdir(os.path.join(corpus, n["path"]))):
                 errs.append(f"needs {n['campaign']!r}: {n['path']} is not a PCGen book folder")
+        elif status == "excluded":
+            if not n.get("reason"):
+                errs.append(f"needs {n['campaign']!r}: excluded without a reason")
         else:
             errs.append(f"needs {n['campaign']!r}: {status}")
     for t in m["todo"]:

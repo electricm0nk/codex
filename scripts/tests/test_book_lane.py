@@ -43,6 +43,36 @@ class Parsing(unittest.TestCase):
                          "carrion_crown_players_guide")
 
 
+class Needs(unittest.TestCase):
+    """A scratch corpus: a held book's second .pcc names its campaign by `KEY:`; a needed name nowhere in the data."""
+
+    def test_a_key_of_a_held_books_second_pcc_resolves_and_a_missing_name_is_excluded(self):
+        tmp = Path(tempfile.mkdtemp(prefix="book_lane_needs_"))
+        try:
+            held = tmp / "pathfinder/paizo/roleplaying_game/bestiary"
+            held.mkdir(parents=True)
+            (held / "bestiary.pcc").write_text("CAMPAIGN:Bestiary\n")
+            (held / "_bestiary_for_players.pcc").write_text(
+                "CAMPAIGN:Bestiary (Player Options Only)\nKEY:Bestiary ~ Player Options Only\n")
+            book = tmp / "pathfinder/paizo/player_companion/some_book"
+            book.mkdir(parents=True)
+            (book / "some_book.pcc").write_text("CAMPAIGN:Some Book\n"
+                                                "PRECAMPAIGN:1,INCLUDES=Bestiary,INCLUDES=Bestiary ~ Player Options Only\n"
+                                                "# |PRECAMPAIGN:1,INCLUDES=Gone Book\n")
+            got = L.needs(str(tmp), "pathfinder/paizo/player_companion/some_book")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        b = "pathfinder/paizo/roleplaying_game/bestiary"
+        self.assertEqual(got, [
+            {"campaign": "Bestiary", "path": b, "status": "held:bestiary"},
+            {"campaign": "Bestiary ~ Player Options Only", "path": b, "status": "held:bestiary"},
+            {"campaign": "Gone Book", "path": None, "status": "excluded", "reason": "not in the pinned data"}])
+        todo = L.needs_todo("pathfinder/paizo/player_companion/some_book", got)
+        self.assertEqual(len(todo), 1)
+        self.assertIn("Gone Book", todo[0]["what"])
+        self.assertTrue(all(todo[0][x] for x in ("what", "where", "command")))
+
+
 @unittest.skipUnless(shutil.which("node"), "node not on PATH")
 class BundleAcceptsTheManifest(unittest.TestCase):
     """`scripts/gen-corpus-bundle.mjs` (the verify.sh corpus-bundle stage) on a scratch corpus with a book.json at
@@ -124,6 +154,23 @@ class Lane(unittest.TestCase):
             r = self.check()
             self.assertEqual(r.returncode, 1)
             self.assertIn("!= pcgen", r.stderr)
+        finally:
+            p.write_text(good)
+
+    def test_check_takes_an_excluded_need_only_with_its_reason(self):
+        p = self.root / "book.json"
+        good = p.read_text()
+        try:
+            m = json.loads(good)
+            m["needs"].append({"campaign": "Gone Book", "path": None, "status": "excluded", "reason": "not in the pinned data"})
+            p.write_text(json.dumps(m))
+            r = self.check()
+            self.assertNotIn("Gone Book", r.stderr)
+            m["needs"][-1]["reason"] = ""
+            p.write_text(json.dumps(m))
+            r = self.check()
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("'Gone Book': excluded without a reason", r.stderr)
         finally:
             p.write_text(good)
 
