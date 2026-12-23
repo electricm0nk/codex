@@ -2360,6 +2360,10 @@ fn companion_book_corpus_root(spec: &CompanionBookSpec) -> PathBuf {
     if let Ok(v) = std::env::var(&override_var) {
         return PathBuf::from(v);
     }
+    // As `monster_book_corpus_root`: the pinned oracle's `PCGEN_CORPUS_ROOT` before the default checkout.
+    if let Ok(v) = std::env::var("PCGEN_CORPUS_ROOT") {
+        return PathBuf::from(v).join(spec.book_relative);
+    }
     let home = std::env::var("HOME")
         .expect("HOME must be set to locate the default PCGen corpus checkout");
     PathBuf::from(home).join("workspace/repos/pcgen/data").join(spec.book_relative)
@@ -2376,6 +2380,9 @@ fn companion_book_corpus_data_root(spec: &CompanionBookSpec) -> Option<PathBuf> 
     let override_var = format!("PCGEN_CORPUS_ROOT_{}", spec.corpus_book.to_uppercase());
     if std::env::var(&override_var).is_ok() {
         return None;
+    }
+    if let Ok(v) = std::env::var("PCGEN_CORPUS_ROOT") {
+        return Some(PathBuf::from(v));
     }
     let home = std::env::var("HOME")
         .expect("HOME must be set to locate the default PCGen corpus checkout");
@@ -2788,6 +2795,82 @@ fn monster_book_spec(book: &str) -> Option<&'static MonsterBookSpec> {
     MONSTER_BOOK_SPECS.iter().find(|s| s.corpus_book == book)
 }
 
+/// The PCGen folder and the `.lst` files of a book that has no hand-written spec row: a book a lane brought in,
+/// registered by its own `data/corpus/<id>/book.json` (`scripts/book_registry.py`). The folder is the book.json
+/// `pcgen_path`; the files are the files the book's transcribed table rows cite (each a stem, once, sorted),
+/// so every citation still names a file `verified_citation_line` re-reads. `None` without that book.json.
+struct DerivedBookFiles {
+    book_relative: &'static str,
+    races_lsts: &'static [&'static str],
+    abilities_lsts: &'static [&'static str],
+}
+
+fn derived_book_files<'a>(
+    repo: &Path,
+    book: &str,
+    races: impl IntoIterator<Item = &'a str>,
+    abilities: impl IntoIterator<Item = &'a str>,
+) -> Option<DerivedBookFiles> {
+    let raw = fs::read_to_string(repo.join("data/corpus").join(book).join("book.json")).ok()?;
+    let manifest: serde_json::Value = serde_json::from_str(&raw)
+        .unwrap_or_else(|e| panic!("data/corpus/{book}/book.json does not parse: {e}"));
+    let book_relative = manifest.get("pcgen_path")?.as_str()?.to_string();
+    fn files<'a>(stems: impl IntoIterator<Item = &'a str>) -> &'static [&'static str] {
+        let set: std::collections::BTreeSet<String> = stems.into_iter().map(cited_file).collect();
+        Box::leak(set.into_iter().map(|f| &*Box::leak(f.into_boxed_str())).collect::<Vec<_>>().into_boxed_slice())
+    }
+    Some(DerivedBookFiles {
+        book_relative: Box::leak(book_relative.into_boxed_str()),
+        races_lsts: files(races),
+        abilities_lsts: files(abilities),
+    })
+}
+
+// The declaration a derived spec carries only reaches a record when the book's LICENSE.json has none; a lane
+// writes one from the book's own .pcc (`scripts/book_lane.py`), so these words are its words.
+const DERIVED_OPEN_GAME_CONTENT: &str =
+    "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2";
+const DERIVED_PRODUCT_IDENTITY_SOURCE: &str =
+    "the book's OGL Section 15 Product Identity section (its .pcc COPYRIGHT block)";
+
+/// [`MonsterBookSpec`] of a book in `monster_chassis::MONSTER_BOOKS` with no row in [`MONSTER_BOOK_SPECS`].
+fn derived_monster_book_spec(book: &str) -> Option<&'static MonsterBookSpec> {
+    let table = codex::rules_core::rules_catalog::monster_chassis::monster_book(book)?;
+    let files = derived_book_files(
+        &codex_ingest::repo_root(),
+        book,
+        table.monsters.iter().map(|m| m.source_file),
+        table.monster_abilities.iter().map(|a| a.source_file),
+    )?;
+    Some(Box::leak(Box::new(MonsterBookSpec {
+        corpus_book: table.corpus_book,
+        book_relative: files.book_relative,
+        races_lsts: files.races_lsts,
+        abilities_lsts: files.abilities_lsts,
+        open_game_content: DERIVED_OPEN_GAME_CONTENT,
+        product_identity_source: DERIVED_PRODUCT_IDENTITY_SOURCE,
+    })))
+}
+
+/// [`CompanionBookSpec`] of a book in `companion_chassis::COMPANION_BOOKS` with no row in [`COMPANION_BOOK_SPECS`].
+fn derived_companion_book_spec(book: &str) -> Option<&'static CompanionBookSpec> {
+    let table = codex::rules_core::rules_catalog::companion_chassis::companion_book(book)?;
+    let files = derived_book_files(
+        &codex_ingest::repo_root(),
+        book,
+        table.companions.iter().map(|c| c.source_file),
+        table.companion_abilities.iter().map(|a| a.source_file),
+    )?;
+    Some(Box::leak(Box::new(CompanionBookSpec {
+        corpus_book: table.corpus_book,
+        book_relative: files.book_relative,
+        races_lsts: files.races_lsts,
+        abilities_lsts: files.abilities_lsts,
+        open_game_content: DERIVED_OPEN_GAME_CONTENT,
+        product_identity_source: DERIVED_PRODUCT_IDENTITY_SOURCE,
+    })))
+}
+
 fn monster_book_corpus_root(spec: &MonsterBookSpec) -> PathBuf {
     let override_var = format!(
         "PCGEN_CORPUS_ROOT_{}",
@@ -2909,7 +2992,7 @@ fn main() {
         // match arm reached first.
         other if other.starts_with("companion:") => {
             let book = &other["companion:".len()..];
-            match companion_book_spec(book) {
+            match companion_book_spec(book).or_else(|| derived_companion_book_spec(book)) {
                 Some(spec) => gen_companion_book(spec),
                 None => panic!(
                     "gen_book_cache: no companion generator wired for book {book:?} yet -- add a \
@@ -2917,7 +3000,7 @@ fn main() {
                 ),
             }
         }
-        other => match monster_book_spec(other) {
+        other => match monster_book_spec(other).or_else(|| derived_monster_book_spec(other)) {
             Some(spec) => gen_monster_book(spec),
             None => panic!(
                 "gen_book_cache: no generator wired for book {other:?} yet (pathfinder_unchained, \
@@ -2931,6 +3014,23 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // A book a lane brought in has no spec row: its folder comes from its own book.json and its files from the
+    // files its transcribed table rows cite (stems, each once, with the list extension back on).
+    #[test]
+    fn a_book_with_no_spec_row_takes_its_folder_from_book_json_and_its_files_from_its_citations() {
+        let repo = std::env::temp_dir().join(format!("gen_book_cache_derived_{}", std::process::id()));
+        let book_dir = repo.join("data/corpus/zz_book");
+        std::fs::create_dir_all(&book_dir).unwrap();
+        std::fs::write(book_dir.join("book.json"), r#"{"id": "zz_book", "pcgen_path": "pathfinder/x/zz_book"}"#).unwrap();
+        let files = derived_book_files(&repo, "zz_book", ["zz_races_b", "zz_races", "zz_races_b"], ["zz_abilities_race"])
+            .expect("a book.json with a pcgen_path");
+        assert_eq!(files.book_relative, "pathfinder/x/zz_book");
+        assert_eq!(files.races_lsts, ["zz_races.lst", "zz_races_b.lst"]);
+        assert_eq!(files.abilities_lsts, ["zz_abilities_race.lst"]);
+        assert!(derived_book_files(&repo, "no_such_book", ["a"], ["b"]).is_none(), "no book.json: no spec");
+        let _ = std::fs::remove_dir_all(&repo);
+    }
 
     // Code review finding SD30-E8-F3-002/003: `wiring_class_file_arg` must
     // preserve every path segment past the book's own `/{book_id}/` marker,

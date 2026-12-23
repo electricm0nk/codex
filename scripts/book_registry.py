@@ -80,6 +80,19 @@ LISTS = (
     Spec("feat_gap_package", "src/rules_core/rules_data_package.rs",
          '        "feat_gap_tables/{ID}_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::{ID}_FEAT_GAP_ROWS);', "at",
          (), (), "file:data/rules_tables/feat_gap_tables/{ID}_FEAT_GAP_ROWS.json"),
+    # The chassis tables a transcriber wrote (`transcribe_monster_tables.py`, `transcribe_companion_tables.py`):
+    # registered so the package normaliser keeps them; `gen_book_cache` then finds the book by its book.json.
+    Spec("monster_data_package", "src/rules_core/rules_data_package.rs",
+         '        "{id}/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;\n'
+         '        "{id}/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;',
+         "at", (), (), "file:data/rules_tables/{id}/monster_data/MONSTERS.json"),
+    Spec("companion_data_package", "src/rules_core/rules_data_package.rs",
+         '        "{id}/companion_data/COMPANIONS" => PhantomData::<cat::companion_chassis::CompanionRecord>;\n'
+         '        "{id}/companion_data/COMPANION_ABILITIES" => PhantomData::<cat::companion_chassis::CompanionAbilityRecord>;',
+         "at", (), (), "file:data/rules_tables/{id}/companion_data/COMPANIONS.json"),
+    Spec("companion_classes_package", "src/rules_core/rules_data_package.rs",
+         '        "{id}/companion_data/COMPANION_CLASSES" => PhantomData::<cat::companion_chassis::CompanionClassRecord>;',
+         "at", (), (), "file:data/rules_tables/{id}/companion_data/COMPANION_CLASSES.json"),
     Spec("equipment_gap_replaced", GAP + "control_tests.rs", '    "equipment_gap_tables/{ID}_GAP_ROWS",', "at",
          (), (), "file:data/rules_tables/equipment_gap_tables/{ID}_GAP_ROWS.json"),
     Spec("feat_gap_replaced", GAP + "control_tests.rs", '    "feat_gap_tables/{ID}_FEAT_GAP_ROWS",', "at",
