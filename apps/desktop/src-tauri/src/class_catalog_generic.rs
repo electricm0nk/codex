@@ -82,46 +82,18 @@ use codex::rules_core::rules_catalog::pathfinder_unchained::class_chassis::PuCla
 
 use crate::class_catalog::ClassCatalogEntryDto;
 
-/// The `classes`-family book directories that hold at least one conventional
-/// class. Shared, deliberately identical -- same books, same ORDER -- to
-/// `codex::rules_core::pilot_compute::generic_class_chassis`'s own list: the
-/// two modules serve the same population, one for the browser and one for
-/// character creation. SD-36 Epic F2a appended `core_rulebook` and
-/// `advanced_players_guide` LAST in both lists: their 18 prestige classes,
-/// CRB's NPC and `Ex-*` classes and APG's base and `Ex-*` classes join the
-/// browser; the ten CRB base classes the tabled catalog already prints are not
-/// re-listed (see [`generic_class_catalog_entries`]).
-const CLASS_FAMILY_BOOKS: [&str; 21] = [
-    "adventurers_guide",
-    "book_of_the_damned_volume_1",
-    "book_of_the_damned_volume_2",
-    "inner_sea_combat",
-    "inner_sea_gods",
-    "inner_sea_intrigue",
-    "inner_sea_magic",
-    "inner_sea_world_guide",
-    "occult_adventures",
-    "ultimate_combat",
-    "ultimate_intrigue",
-    "ultimate_magic",
-    "ultimate_wilderness",
-    "ultimate_psionics",
-    // A Campaign Setting book added through the one book table: one prestige class (Technomancer).
-    "technology_guide",
-    // Campaign Setting books of the first book lane batch: one prestige class each (Mystery Cultist,
-    // Bloatmage, Balanced Scale of Abadar).
-    "chronicle_of_the_righteous",
-    "city_of_strangers",
-    "dark_markets",
-    // Its class lines only modify other books' classes (no class record of its own today).
-    "melee_tactics_toolbox",
-    "core_rulebook",
-    "advanced_players_guide",
-];
+// The `classes`-family book directories that hold at least one conventional
+// class: the one list `codex::rules_core::pilot_compute::generic_class_chassis` holds (generated
+// from each book's `book.json` by `scripts/book_registry.py`), so the browser and character
+// creation read the same books in the same ORDER. SD-36 Epic F2a appended `core_rulebook` and
+// `advanced_players_guide` LAST: their 18 prestige classes, CRB's NPC and `Ex-*` classes and
+// APG's base and `Ex-*` classes join the browser; the ten CRB base classes the tabled catalog
+// already prints are not re-listed (see [`generic_class_catalog_entries`]).
+use codex::rules_core::pilot_compute::CLASS_FAMILY_BOOKS;
 
 /// [`CLASS_FAMILY_BOOKS`] keyed by game system (SD-37 E1.2): the list above is the
 /// [`GameSystem::Pathfinder1e`] entry; no other system registers a class-family book yet.
-const CLASS_FAMILY_BOOK_REGISTRY: BookRegistry<&str> = BookRegistry::pathfinder_only(&CLASS_FAMILY_BOOKS);
+const CLASS_FAMILY_BOOK_REGISTRY: BookRegistry<&str> = BookRegistry::pathfinder_only(CLASS_FAMILY_BOOKS);
 
 /// One conventional class's evaluated progression, still in the raw record
 /// form the module test suite checks before it is mapped into
@@ -252,9 +224,13 @@ mod tests {
     #[test]
     fn class_family_books_end_with_crb_then_apg_and_every_shadowed_slug_is_named() {
         let n = CLASS_FAMILY_BOOKS.len();
-        // 16 + melee_tactics_toolbox (no class record of its own today) + technology_guide + the first
-        // book lane batch's 3 books.
-        assert_eq!(n, 21);
+        // Every book whose book.json names the generated list, then the two core books.
+        let listed = std::fs::read_dir(repo().join("data/corpus"))
+            .expect("corpus")
+            .filter_map(|e| std::fs::read_to_string(e.ok()?.path().join("book.json")).ok())
+            .filter(|text| serde_json::from_str::<serde_json::Value>(text).is_ok_and(|m| m["registry"]["class_family_books"].is_array()))
+            .count();
+        assert_eq!(n, listed + 2);
         assert_eq!(&CLASS_FAMILY_BOOKS[n - 2..], &["core_rulebook", "advanced_players_guide"]);
         let (records, _) = load_generic_class_progressions(&repo());
         let mut first: std::collections::BTreeMap<String, String> = Default::default();

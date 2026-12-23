@@ -215,6 +215,11 @@
         "module": "ultimate_magic"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 11
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 3,

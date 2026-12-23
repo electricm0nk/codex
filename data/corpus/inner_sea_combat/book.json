@@ -90,6 +90,11 @@
         "module": "inner_sea_combat"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 3
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 11,

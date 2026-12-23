@@ -86,6 +86,9 @@ LISTS = (
          (), (), "file:data/rules_tables/feat_gap_tables/{ID}_FEAT_GAP_ROWS.json"),
     Spec("class_feature_primary_files", "crates/codex-ingest/src/pcgen_import/cache_gen/class_feature.rs",
          '    ("{id}", "{pcgen_path}", "{file}"),', "at", (), (), "kind:class_feature"),
+    # The books whose class records give a chassis (the core rulebook and its first follow-up stay last, by hand).
+    Spec("class_family_books", "src/rules_core/pilot_compute/generic_class_chassis.rs", '    "{id}",', "at", (), (),
+         "kind:class"),
     Spec("book_source_dates", "src/rules_core/sheet_rule.rs", '    ("{id}", "{date}"),', "at", (), (), ""),
     Spec("spell_ingest_books", "crates/codex-ingest/src/bin/ingest_spells.rs",
          "    BookInput {\n"

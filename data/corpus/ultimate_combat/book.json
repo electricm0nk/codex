@@ -421,6 +421,11 @@
         "module": "ultimate_combat"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 9
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 2,

@@ -212,6 +212,11 @@
         "module": "ultimate_intrigue"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 10
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 7,

@@ -65,7 +65,8 @@ use crate::rules_core::game_system::{BookRegistry, GameSystem};
 /// Their base classes also have their own, earlier dispatch arms in
 /// `compute_class_chassis`, so what the append newly reaches is their 18
 /// prestige classes' converted chassis rows.
-const CLASS_FAMILY_BOOKS: [&str; 21] = [
+pub const CLASS_FAMILY_BOOKS: &[&str] = &[
+    // BEGIN GENERATED book_registry class_family_books (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     "adventurers_guide",
     "book_of_the_damned_volume_1",
     "book_of_the_damned_volume_2",
@@ -82,20 +83,22 @@ const CLASS_FAMILY_BOOKS: [&str; 21] = [
     "ultimate_psionics",
     // A Campaign Setting book added through the one book table: one prestige class (Technomancer).
     "technology_guide",
+    // Its class lines only modify other books' classes (no class record of its own today).
+    "melee_tactics_toolbox",
     // Campaign Setting books of the first book lane batch: one prestige class each (Mystery Cultist,
     // Bloatmage, Balanced Scale of Abadar).
     "chronicle_of_the_righteous",
     "city_of_strangers",
     "dark_markets",
-    // Its class lines only modify other books' classes (no class record of its own today).
-    "melee_tactics_toolbox",
+    // END GENERATED book_registry class_family_books
+    // Last, kept by hand (a book the join adds goes before them).
     "core_rulebook",
     "advanced_players_guide",
 ];
 
 /// [`CLASS_FAMILY_BOOKS`] keyed by game system (SD-37 E1.2): the list above is the
 /// [`GameSystem::Pathfinder1e`] entry; no other system registers a class-family book yet.
-const CLASS_FAMILY_BOOK_REGISTRY: BookRegistry<&str> = BookRegistry::pathfinder_only(&CLASS_FAMILY_BOOKS);
+const CLASS_FAMILY_BOOK_REGISTRY: BookRegistry<&str> = BookRegistry::pathfinder_only(CLASS_FAMILY_BOOKS);
 
 pub(crate) struct GenericChassisRow {
     pub(crate) display_name: String,
@@ -478,7 +481,7 @@ mod tests {
         );
         let mut winner: BTreeMap<String, String> = BTreeMap::new();
         let mut shadowed: Vec<(String, String, String)> = Vec::new();
-        for book in CLASS_FAMILY_BOOKS {
+        for &book in CLASS_FAMILY_BOOKS {
             for ((_, slug), chassis) in class_chassis_sheet_rules::records(&[book]) {
                 if !chassis.is_conventional() {
                     continue;

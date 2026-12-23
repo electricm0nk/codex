@@ -84,7 +84,47 @@ class TestBookRegistry(unittest.TestCase):
         self.assertIn("    ZzNewBook,", BR.blocks(tmp, BR.LIST_BY_NAME["rule_set_variant"]))
         self.assertIn(f'        RuleSetId::ZzNewBook => "{book}",', BR.blocks(tmp, BR.LIST_BY_NAME["rule_set_book_feat_catalog"]))
         self.assertNotIn(book, BR.blocks(tmp, BR.LIST_BY_NAME["equipment_raw_token_books"]), "no equipment kind")
+        self.assertNotIn(book, BR.blocks(tmp, BR.LIST_BY_NAME["class_family_books"]), "no class kind")
         self.assertEqual(BR.check(tmp), [])
+
+    def test_join_gives_a_book_with_a_class_the_class_family_row_after_the_held_books(self):
+        tmp = scratch_repo()
+        self.addCleanup(shutil.rmtree, tmp)
+        book = "zz_class_book"
+        path = os.path.join(tmp, "data", "corpus", book, "book.json")
+        os.makedirs(os.path.dirname(path))
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"schema_version": 1, "id": book, "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
+                       "kinds": {"class": {"pcgen": 1, "held": 0, "excluded": {}}}}, fh)
+        with mock.patch.dict(os.environ):
+            os.environ.pop("PCGEN_CORPUS_ROOT", None)
+            BR.join(tmp, [book])
+        BR.write(tmp)
+        rows = BR.blocks(tmp, BR.LIST_BY_NAME["class_family_books"]).splitlines()
+        self.assertEqual(rows[-1], f'    "{book}",', "a new book goes last in the block (the core books stay after it)")
+        self.assertIn('    "dark_markets",', rows)
+        self.assertEqual(BR.check(tmp), [])
+
+    def test_join_of_the_last_joined_class_books_reproduces_the_class_family_list(self):
+        tmp = scratch_repo()
+        self.addCleanup(shutil.rmtree, tmp)
+        spec = BR.LIST_BY_NAME["class_family_books"]
+        rows = lambda: [r for r in BR.blocks(tmp, spec).splitlines() if not r.strip().startswith("//")]  # noqa: E731
+        before = rows()
+        books = ["chronicle_of_the_righteous", "city_of_strangers", "dark_markets"]
+        for book in books:
+            path = os.path.join(tmp, "data", "corpus", book, "book.json")
+            with open(path, encoding="utf-8") as fh:
+                m = json.load(fh)
+            del m["registry"]["class_family_books"]
+            BR.write_manifest(path, m)
+        BR.write(tmp)
+        self.assertEqual(len(rows()), len(before) - 3)
+        with mock.patch.dict(os.environ):
+            os.environ.pop("PCGEN_CORPUS_ROOT", None)
+            BR.join(tmp, books)
+        BR.write(tmp)
+        self.assertEqual(rows(), before, "the join gives the same rows in the same order (history comments aside)")
 
 
 if __name__ == "__main__":
