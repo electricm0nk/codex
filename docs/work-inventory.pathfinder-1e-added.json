@@ -447,34 +447,6 @@
    "units": 258
   },
   {
-   "dir": "pathfinder/paizo/player_companion/blood_of_the_ancients",
-   "dispositions": {
-    "class_level_line": 0,
-    "comment_or_disabled": 0,
-    "copy_template_row": 0,
-    "directive_line": 0,
-    "engine_config_file": 0,
-    "forget_directive": 0,
-    "internal_namespace": 0,
-    "missing_classifying_token": 0,
-    "mod_record": 0,
-    "not_enumerated_file": 0,
-    "pfs_legality_only_row": 0,
-    "race_choice_suboption_row": 0,
-    "race_favored_class_bonus_row": 0,
-    "race_trait_class_level_adjustment_row": 0,
-    "race_trait_pure_ability_pointer_row": 0,
-    "unit_row": 0
-   },
-   "duplicate_identity": 0,
-   "duplicate_mod_target": 0,
-   "files_not_enumerated": [],
-   "id": "blood_of_the_ancients",
-   "mod_only_rescue": 0,
-   "rows": 0,
-   "units": 0
-  },
-  {
    "dir": "pathfinder/paizo/player_companion/blood_of_the_beast",
    "dispositions": {
     "class_level_line": 0,
@@ -1197,7 +1169,7 @@
  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
  "schema_version": 1,
  "totals": {
-  "books": 39,
+  "books": 38,
   "by_kind": {
    "ability": 1343,
    "class": 7,

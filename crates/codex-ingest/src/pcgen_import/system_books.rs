@@ -99,7 +99,6 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/player_companion/blood_of_angels",
     "pathfinder/paizo/player_companion/blood_of_fiends",
     "pathfinder/paizo/player_companion/blood_of_shadows",
-    "pathfinder/paizo/player_companion/blood_of_the_ancients",
     "pathfinder/paizo/player_companion/blood_of_the_beast",
     "pathfinder/paizo/player_companion/blood_of_the_elements",
     "pathfinder/paizo/player_companion/blood_of_the_moon",

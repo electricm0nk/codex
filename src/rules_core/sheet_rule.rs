@@ -1219,7 +1219,6 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("blood_of_angels", "2012-07"),
     ("blood_of_fiends", "2012-04"),
     ("blood_of_shadows", "2016-02"),
-    ("blood_of_the_ancients", "2009-08"),
     ("blood_of_the_elements", "2014-06"),
     ("blood_of_the_moon", "2013-04"),
     // END GENERATED book_registry book_source_dates
