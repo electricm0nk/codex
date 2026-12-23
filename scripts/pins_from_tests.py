@@ -325,6 +325,27 @@ def changed(paths: tuple[str, ...]) -> list[str]:
     return [line[3:] for line in out.splitlines()]
 
 
+def move_all(root: str, failures: list[Failure], row: Row) -> tuple[list[Move], list[tuple[Failure, str]]]:
+    """Every move one run's failures allow; a place is moved once per run (one module can be in two test binaries)."""
+    moves, left, done = [], [], set()
+    for f in failures:
+        place = (os.path.normpath(os.path.join(row.paths_from, f.file)), f.line)
+        if place in done:
+            left.append((f, "moved already in this run"))
+            continue
+        if row.kind == "digest" and DIGEST_LINE.search(f.body):
+            got, why = move_digests(root, f)
+        else:
+            move, why = move_pin(root, f, row)
+            got = [move] if move else []
+        if got:
+            done.add(place)
+        moves += got
+        if not got:
+            left.append((f, why))
+    return moves, left
+
+
 def run_row(row: Row, log_dir: str) -> Result:
     res = Result(row)
     tag = re.sub(r"\W+", "_", row.name)
@@ -351,16 +372,7 @@ def run_row(row: Row, log_dir: str) -> Result:
         if row.kind in ("judgment", "writer"):
             res.left = [(f, row.kind) for f in failures]
             return res
-        moved_now, res.left = [], []
-        for f in failures:
-            if row.kind == "digest" and DIGEST_LINE.search(f.body):
-                moves, why = move_digests(REPO, f)
-            else:
-                move, why = move_pin(REPO, f, row)
-                moves = [move] if move else []
-            moved_now += moves
-            if not moves:
-                res.left.append((f, why))
+        moved_now, res.left = move_all(REPO, failures, row)
         for m in moved_now:
             print(f"  moved {m.file}:{m.line} {m.old} -> {m.new} | {m.test}", flush=True)
         res.moves += moved_now

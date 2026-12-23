@@ -158,6 +158,20 @@ class MovePinTest(unittest.TestCase):
         self.assertEqual(move.file, EQUIPMENT_FILE)
 
 
+class MoveAllTest(unittest.TestCase):
+    def test_a_failure_printed_twice_in_one_run_moves_once(self):
+        # The desktop crate compiles one module into two test binaries (`src/` and `tests/../src/`): one run prints the
+        # same failure twice. The second must not read the moved literal as the old one and move it back.
+        t = Tree(self)
+        t.put(EQUIPMENT_FILE, {2275: "        assert_eq!(cross_book.len(), 384);"})
+        f = P.Failure("t", "src/equipment_catalog.rs", 2275, 9, "", "412", "384")
+        g = P.Failure("t", "tests/../src/equipment_catalog.rs", 2275, 9, "", "412", "384")
+        moves, left = P.move_all(t.root, [f, g], ROW["desktop catalog pins"])
+        self.assertEqual([(m.old, m.new) for m in moves], [("384", "412")])
+        self.assertEqual([why for _, why in left], ["moved already in this run"])
+        self.assertIn("assert_eq!(cross_book.len(), 412);", t.read(EQUIPMENT_FILE))
+
+
 class DigestTest(unittest.TestCase):
     def test_each_moved_transcript_replaces_its_own_line(self):
         t = Tree(self)
