@@ -75,7 +75,7 @@ fn find_json_files(dir: &Path) -> Vec<PathBuf> {
                     continue;
                 }
                 stack.push(path);
-            } else if file_name == "LICENSE.json" {
+            } else if file_name == "LICENSE.json" || file_name == "book.json" {
                 continue;
             } else if path.extension().and_then(|e| e.to_str()) == Some("json") {
                 out.push(path);
@@ -254,7 +254,7 @@ mod tests {
         let files = find_json_files(&kind_dir);
         assert!(!files.is_empty(), "CRB states real equipment records");
         assert!(
-            files.iter().all(|p| p.file_name().is_some_and(|n| n != "LICENSE.json")),
+            files.iter().all(|p| p.file_name().is_some_and(|n| n != "LICENSE.json" && n != "book.json")),
             "LICENSE.json is not a corpus record"
         );
         assert!(

@@ -91,7 +91,7 @@ fn oracle_payloads() -> BTreeMap<(String, String), RaceTraitCacheData> {
                     }
                     continue;
                 }
-                if !name.ends_with(".json") || name == "LICENSE.json" {
+                if !name.ends_with(".json") || name == "LICENSE.json" || name == "book.json" {
                     continue;
                 }
                 let Ok(text) = std::fs::read_to_string(&path) else { continue };

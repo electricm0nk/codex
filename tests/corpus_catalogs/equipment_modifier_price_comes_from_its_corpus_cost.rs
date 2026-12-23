@@ -62,7 +62,7 @@ fn json_files(dir: &Path) -> Vec<PathBuf> {
                 if name != "_parity" {
                     stack.push(path);
                 }
-            } else if name != "LICENSE.json"
+            } else if name != "LICENSE.json" && name != "book.json"
                 && path.extension().and_then(|e| e.to_str()) == Some("json")
             {
                 out.push(path);

@@ -44,7 +44,7 @@ fn json_files(dir: &Path, out: &mut Vec<PathBuf>) {
     for path in entries {
         if path.is_dir() {
             json_files(&path, out);
-        } else if path.extension().is_some_and(|e| e == "json") && path.file_name().is_some_and(|n| n != "LICENSE.json") {
+        } else if path.extension().is_some_and(|e| e == "json") && path.file_name().is_some_and(|n| n != "LICENSE.json" && n != "book.json") {
             out.push(path);
         }
     }

@@ -195,7 +195,7 @@ fn walk_corpus(repo: &Path, system: GameSystem) -> Vec<CorpusEntry> {
                         continue;
                     }
                     stack.push(p);
-                } else if p.extension().is_some_and(|e| e == "json") && p.file_name().is_some_and(|n| n != "LICENSE.json") {
+                } else if p.extension().is_some_and(|e| e == "json") && p.file_name().is_some_and(|n| n != "LICENSE.json" && n != "book.json") {
                     let rel = p.strip_prefix(&bd).unwrap();
                     let kind = rel.components().next().map(|c| c.as_os_str().to_string_lossy().to_string()).unwrap_or_default();
                     let slug = p.file_stem().unwrap().to_string_lossy().to_string();
@@ -2512,7 +2512,7 @@ mod term_level_refusal_gate {
                     continue;
                 }
                 if path.extension().is_none_or(|e| e != "json")
-                    || path.file_name().is_some_and(|n| n == "LICENSE.json")
+                    || path.file_name().is_some_and(|n| n == "LICENSE.json" || n == "book.json")
                 {
                     continue;
                 }
@@ -2624,7 +2624,7 @@ mod term_level_refusal_gate {
                     continue;
                 }
                 if path.extension().is_none_or(|e| e != "json")
-                    || path.file_name().is_some_and(|n| n == "LICENSE.json")
+                    || path.file_name().is_some_and(|n| n == "LICENSE.json" || n == "book.json")
                 {
                     continue;
                 }

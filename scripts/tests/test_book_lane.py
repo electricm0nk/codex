@@ -1,0 +1,135 @@
+"""The lane tool (scripts/book_lane.py): a run on one unheld book writes only its own corpus folder, and the lane
+check fails on a broken folder.
+
+    python3 -m unittest -v scripts/tests/test_book_lane.py
+
+The run tests need the pinned PCGen checkout (`eval "$(bash scripts/fetch-pcgen-oracle.sh --quiet)"`) and skip
+without it. The agreement of `needs` with `required_campaigns` on every held book is the Rust test
+`the_lane_tool_reads_the_same_required_campaigns_on_every_held_book` (closure.rs).
+"""
+import json, os, shutil, subprocess, sys, tempfile, unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts"))
+import book_lane as L  # noqa: E402
+
+TOOL = [sys.executable, str(REPO / "scripts/book_lane.py")]
+BOOK, PATH = "distant_worlds", "pathfinder/paizo/campaign_setting/distant_worlds"
+CORPUS = os.environ.get("PCGEN_CORPUS_ROOT", "")
+HAVE_ORACLE = bool(CORPUS) and (Path(CORPUS) / PATH).is_dir()
+
+
+def status():
+    return subprocess.run(["git", "-C", str(REPO), "status", "--porcelain"], capture_output=True, text=True).stdout
+
+
+def files_under(root: Path):
+    return sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.is_file())
+
+
+class Parsing(unittest.TestCase):
+    def test_required_campaigns_matches_the_rust_fixture(self):
+        pcc = ("CAMPAIGN:Book A\nPRECAMPAIGN:1,INCLUDES=Core Book\n"
+               "ABILITY:support/botb_feats_bog.lst|PRECAMPAIGN:1,INCLUDES=Book B\n"
+               "ABILITY:support/x.lst|PRECAMPAIGN:2,INCLUDES=Book C,INCLUDES=Book D\n"
+               "ABILITY:support/y.lst|!PRECAMPAIGN:1,INCLUDES=Not Read")
+        self.assertEqual(L.required_campaigns(pcc), ["Core Book", "Book B", "Book C", "Book D"])
+        self.assertEqual(L.campaign_name("SOURCELONG:x\nCAMPAIGN:Book B\tRANK:5\n"), "Book B")
+
+    def test_lane_id_follows_d7(self):
+        self.assertEqual(L.lane_id(PATH), BOOK)
+        self.assertEqual(L.lane_id("pathfinder/paizo/adventure_path/carrion_crown/players_guide"),
+                         "carrion_crown_players_guide")
+
+
+@unittest.skipUnless(shutil.which("node"), "node not on PATH")
+class BundleAcceptsTheManifest(unittest.TestCase):
+    """`scripts/gen-corpus-bundle.mjs` (the verify.sh corpus-bundle stage) on a scratch corpus with a book.json at
+    the book root: the bundle holds the record and nothing of the manifest. The loaders' walk is the Rust test
+    `find_json_files_skips_the_book_manifest` (src/support/paths.rs)."""
+
+    def test_the_bundle_takes_records_only(self):
+        tmp = Path(tempfile.mkdtemp(prefix="book_lane_bundle_"))
+        try:
+            (tmp / "scripts").mkdir()
+            shutil.copy(REPO / "scripts/gen-corpus-bundle.mjs", tmp / "scripts")
+            book = tmp / "data/corpus/some_book"
+            (book / "spell").mkdir(parents=True)
+            (book / "book.json").write_text(json.dumps({"schema_version": 1, "id": "some_book"}))
+            (book / "LICENSE.json").write_text("{}")
+            (book / "spell/a.json").write_text(json.dumps({"data": {"name": "A"}, "license": "OGL"}))
+            r = subprocess.run(["node", str(tmp / "scripts/gen-corpus-bundle.mjs")], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            out = tmp / "apps/desktop/src-tauri/resources/corpus_bundle"
+            self.assertEqual(files_under(out), [".gitkeep", "some_book/spell/a.json"])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+@unittest.skipUnless(HAVE_ORACLE, "no pinned PCGen checkout (PCGEN_CORPUS_ROOT)")
+class Lane(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.before = status()
+        cls.tmp = Path(tempfile.mkdtemp(prefix="book_lane_test_"))
+        cls.run_out = subprocess.run(TOOL + ["run", "--id", BOOK, "--pcgen-path", PATH, "--repo", str(cls.tmp)],
+                                     capture_output=True, text=True)
+        cls.root = cls.tmp / "data/corpus" / BOOK
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def check(self):
+        return subprocess.run(TOOL + ["check", "--id", BOOK, "--repo", str(self.tmp)], capture_output=True, text=True)
+
+    def test_run_writes_only_the_books_folder(self):
+        self.assertEqual(self.run_out.returncode, 0, self.run_out.stderr)
+        self.assertEqual(files_under(self.tmp), [f"data/corpus/{BOOK}/LICENSE.json", f"data/corpus/{BOOK}/book.json"])
+        self.assertEqual(status(), self.before, "the run changed a file of the repo it was started from")
+
+    def test_manifest_accounts_every_unit_and_names_its_needs(self):
+        m = json.loads((self.root / "book.json").read_text())
+        self.assertEqual(m["id"], BOOK)
+        self.assertTrue(m["kinds"], "a book with .lst rows has kinds")
+        for kind, k in m["kinds"].items():
+            self.assertEqual(k["held"] + sum(len(v) for v in k["excluded"].values()), k["pcgen"], kind)
+        self.assertIn({"campaign": "Ultimate Combat", "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+                       "status": "held:ultimate_combat"}, m["needs"])
+        self.assertTrue(m["license"]["isogl"])
+        self.assertEqual(m["license"]["third_party_copyright_lines"], [3, 4, 5, 6], "the .pcc credits four third-party monsters")
+        self.assertNotIn("Games", (self.root / "book.json").read_text() + (self.root / "LICENSE.json").read_text())
+
+    def test_check_is_green_on_the_fresh_folder(self):
+        (self.tmp / "data/corpus/ultimate_combat").mkdir(exist_ok=True)  # a held book the scratch tree lacks
+        r = self.check()
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_check_fails_on_a_count_that_does_not_add_up(self):
+        p = self.root / "book.json"
+        good = p.read_text()
+        try:
+            m = json.loads(good)
+            next(iter(m["kinds"].values()))["pcgen"] += 1
+            p.write_text(json.dumps(m))
+            r = self.check()
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("!= pcgen", r.stderr)
+        finally:
+            p.write_text(good)
+
+    def test_check_fails_on_a_record_without_license(self):
+        rec = self.root / "feat" / "x.json"
+        rec.parent.mkdir(parents=True, exist_ok=True)
+        rec.write_text(json.dumps({"data": {}}))
+        try:
+            r = self.check()
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("no license field", r.stderr)
+        finally:
+            shutil.rmtree(rec.parent)
+
+
+if __name__ == "__main__":
+    unittest.main()
