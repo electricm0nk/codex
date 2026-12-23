@@ -34,11 +34,15 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 - 2026-12-23 05:13 B2 (CODEX-205) Done with leftovers: `f086f03890`; `scripts/book_registry.py` (`--join`, `--write`, `--check`) generates 20 lists (`git grep -c 'BEGIN GENERATED book_registry' -- '*.rs' | awk -F: '{s+=$2} END{print s}'`); 12 places per book stay by hand (T-4); all 51 held folders have a `book.json`. Correction of the scout: 32 places per book, not 23 (B2 receipt).
 - 2026-12-23 05:13 B3 (CODEX-206) Done: `d7e3baba8e`; `scripts/book_counts.py` (`--write`, `--check`): 3 aggregate generators and 13 count pins; the engine-computed pins stay by hand and are printed. Finding: `data/converted/record_vars.json` is stale since the pilot books landed; J1 writes it.
 - 2026-12-23 05:20 J1 (CODEX-209) started: batch 1 = 8 lanes and the 2 pilot books; version `0.50.0` (D-12). From here no docs push to `tranche-50` until J1's check is done: each push restarts the check.
+- 2026-12-23 07:25 J1 pushed: `b0fd6ab3ea` on `tranche-50` (9 lane books and the 2 pilot books; receipt `artifacts/joins/J1.md`). The join made equipment, equipment modifier, feat and class feature; spell, monster, monster ability, class and companion stay todo (T-6 to T-9). Pull request #461 into `develop` opened 07:27. Correction: batch 1 has 9 lane books, not 8 (`awk -F'|' '$4==1' ` on the book table of `content-unit-inventory.md` gives 10 rows, one is a pilot book).
+- 2026-12-23 07:30 J2 (CODEX-210) prepare started on top of the J1 head, branch `stc50/batch-2-prep` (epic-breakdown.md section 1 allows it); 9 lane books. Decision (lead): the prepare branch is never pushed to `tranche-50`; after #461 merges its commits move onto `origin/develop` under a new branch name, so no force push is needed.
+- 2026-12-23 07:40 #461 check, round 1: job "Classify changed files" failed at `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` (`string_or_data: 0 -> 214`): the lane tool and the held `book.json` files carry package names as data. GitHub skipped the root and desktop test jobs because of it. Fix round 1 started (one push). The join ran the guard's selftest but not the guard; the fix adds the guard to the section 6 list.
 
 ## Batches
 
 | Batch | Lanes Done | PR | Check | Merged | Alpha |
 |---|---|---|---|---|---|
+| 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), fix round 1 running | | |
 
 ## Open blockers
 
