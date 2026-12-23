@@ -1456,9 +1456,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let package = package_dir();
-    for (id, rows) in &mut tables {
+    let weights = settled_weights()?;
+    for ((id, rows), input) in tables.iter_mut().zip(BOOK_INPUTS) {
         let settled = settled_prices(&std::fs::read_to_string(package.join(format!("{id}.json"))).unwrap_or_default());
         rows.iter_mut().for_each(|row| keep_settled_price(row, &settled));
+        rows.iter_mut().for_each(|row| keep_settled_weight(row, input.slug, &weights));
         write_table(&package, id, rows)?;
     }
     println!("wrote {} package tables under {}/equipment_gap_tables/: {total} rows", tables.len(), package.display());
@@ -1492,6 +1494,26 @@ fn settled_prices(committed: &str) -> std::collections::HashMap<String, f64> {
         .collect()
 }
 
+/// Each corpus equipment record's `weight_lbs` by (book, key): `settle_equipment_prices` weighs a record as
+/// PCGen does (a `.MOD` `WT`, an eqmod's `WEIGHTDIV`) and copies that weight into these tables' non-eqmod rows.
+/// A regeneration keeps it, as it keeps a settled price, so the generator alone does not undo the settle step.
+fn settled_weights() -> Result<std::collections::HashMap<(String, String), f64>, String> {
+    let records = codex_ingest::pcgen_import::equipment_price_settle::load_kind(&codex_ingest::repo_root().join("data/corpus"), "equipment")?;
+    Ok(records
+        .iter()
+        .filter(|r| !r.is_eqmod())
+        .filter_map(|r| Some(((r.book.clone(), r.key().to_string()), r.data()["weight_lbs"].as_f64()?)))
+        .collect())
+}
+
+fn keep_settled_weight(row: &mut EquipmentGapRow, book: &str, weights: &std::collections::HashMap<(String, String), f64>) {
+    if !row.category.eq_ignore_ascii_case("equipmods")
+        && let Some(weight) = weights.get(&(book.to_string(), row.key.to_string()))
+    {
+        row.weight_lbs = Some(*weight);
+    }
+}
+
 fn keep_settled_price(row: &mut EquipmentGapRow, settled: &std::collections::HashMap<String, f64>) {
     if row.cost_gp.is_none_or(|gp| gp <= 0.0)
         && let Some(gp) = settled.get(row.key)
@@ -1523,6 +1545,24 @@ mod settled_price_tests {
         let mut zero = row("Club", Some(0.0));
         keep_settled_price(&mut zero, &settled);
         assert_eq!(zero.cost_gp, Some(0.0), "no positive price was settled");
+    }
+
+    /// `ULTIMATE_EQUIPMENT_GAP_ROWS`: PCGen states `WT:5` on the Mithral Heavy Shield's line and halves it
+    /// through the mithral eqmod (`ue_equip_arms_armor.lst:133`); the settle step wrote the record's 2.5 into
+    /// the table, and every regeneration wrote 5 again.
+    #[test]
+    fn a_regenerated_row_keeps_the_weight_the_settle_step_wrote() {
+        let weights: std::collections::HashMap<(String, String), f64> =
+            [(("ultimate_equipment".to_string(), "Mithral Heavy Shield".to_string()), 2.5)].into();
+        let mut lost = EquipmentGapRow { weight_lbs: Some(5.0), ..row("Mithral Heavy Shield", None) };
+        keep_settled_weight(&mut lost, "ultimate_equipment", &weights);
+        assert_eq!(lost.weight_lbs, Some(2.5));
+        let mut other_book = EquipmentGapRow { weight_lbs: Some(5.0), ..row("Mithral Heavy Shield", None) };
+        keep_settled_weight(&mut other_book, "core_rulebook", &weights);
+        assert_eq!(other_book.weight_lbs, Some(5.0), "a record of another book is not this row's");
+        let mut eqmod = EquipmentGapRow { category: "Equipmods", weight_lbs: Some(5.0), ..row("Mithral Heavy Shield", None) };
+        keep_settled_weight(&mut eqmod, "ultimate_equipment", &weights);
+        assert_eq!(eqmod.weight_lbs, Some(5.0), "the settle step leaves eqmod rows");
     }
 }
 

@@ -426,6 +426,16 @@ fn enrich_one(path: &Path, data_root: &Path) -> Outcome {
     }
 }
 
+/// `ENRICH_FORCE_MOD_REFRESH=1` over the whole corpus (no `ENRICH_TARGET_LIST`) re-applies every later
+/// closure rule to records enriched before it (371 held records take their `.COPY=` base's tokens), so
+/// a full forced sweep is refused: the mode is for a named list of records.
+fn forced_sweep_refusal(force: bool) -> Option<&'static str> {
+    force.then_some(
+        "REFUSED: ENRICH_FORCE_MOD_REFRESH=1 needs ENRICH_TARGET_LIST=<file of record paths>: a forced sweep of \
+         the whole corpus rewrites held records enriched before the .COPY= base fold (a join never sets it)",
+    )
+}
+
 fn main() {
     let data_root = pcgen_data_root();
 
@@ -494,6 +504,10 @@ fn main() {
         return;
     }
 
+    if let Some(refusal) = forced_sweep_refusal(env::var("ENRICH_FORCE_MOD_REFRESH").as_deref() == Ok("1")) {
+        eprintln!("{refusal}");
+        std::process::exit(2);
+    }
     let corpus_root = codex_ingest::repo_root().join("data/corpus");
     let books = [
         // BEGIN GENERATED book_registry equipment_raw_token_books (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
@@ -661,6 +675,17 @@ fn main() {
         for d in &dropped_pi {
             eprintln!("  {d}");
         }
+    }
+}
+
+#[cfg(test)]
+mod forced_sweep_tests {
+    use super::*;
+
+    #[test]
+    fn a_forced_refresh_of_the_whole_corpus_is_refused() {
+        assert!(forced_sweep_refusal(true).is_some_and(|m| m.contains("ENRICH_TARGET_LIST")));
+        assert_eq!(forced_sweep_refusal(false), None, "a normal sweep runs");
     }
 }
 
