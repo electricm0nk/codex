@@ -1,0 +1,101 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Innuendo Subdomain",
+    "name": "Innuendo Subdomain",
+    "class": "Inquisitor Domain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Innuendo Subdomain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Inquisitor Domain ~ Innuendo Subdomain],[PREABILITY:1,CATEGORY=Special Ability,Core Domain ~ Innuendo Subdomain],[PREVARLT:TrickeryDomain,1]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:BypassInquisititorDomain,1],[PREVARGTEQ:InquisitorDomainInnuendoSubdomain,1]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TrickeryDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainTrickeryLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainTrickeryDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainTrickeryTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainTrickeryAbilityTriggerLVL|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Fool's Privilege|PREVARGTEQ:DomainTrickeryAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Master's Illusion|PREVARGTEQ:DomainTrickeryAbilityTriggerLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrickeryDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainTrickeryLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainTrickeryDC|10+(DomainTrickeryLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainTrickeryTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainTrickeryAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 122,
+    "record_key": "Inquisitor Domain ~ Innuendo Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

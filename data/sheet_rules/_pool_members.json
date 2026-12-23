@@ -829,6 +829,13 @@
     ],
     "rules": []
   },
+  "divine_fighting_technique": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Divine Fighting Technique"
+    ],
+    "rules": []
+  },
   "diviner_scroll_scholar_skill": {
     "member_pool": "special_ability",
     "any_tags": [],
@@ -950,6 +957,14 @@
       "core_rulebook\u003afeat\u003afleet",
       "core_rulebook\u003afeat\u003arun"
     ]
+  },
+  "envoy_of_balance_endowment": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "Envoy of Balance Endowment",
+      "EoBEndowment"
+    ],
+    "rules": []
   },
   "evolved_companion": {
     "member_pool": "internal",
@@ -1295,6 +1310,16 @@
     "any_tags": [
       "Combat",
       "InsinuatorFeat"
+    ],
+    "rules": []
+  },
+  "instructor_bonus_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "WizardBonus",
+      "ItemCreation",
+      "Metamagic",
+      "Teamwork"
     ],
     "rules": []
   },

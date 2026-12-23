@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Seeker of Enlightenment ~ Karmic Insight",
+    "name": "Karmic Insight",
+    "class": "Seeker of Enlightenment",
+    "description": "A seeker of enlightenment gains the ability to understand which actions will push her toward ultimate understanding. She can cast augury as a spell-like ability %1 time(s) per day.|KarmicInsightTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Seeker of Enlightenment ~ Karmic Insight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpiritualistClassFeatures.SeekerOfEnlightenmentClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KarmicInsightTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A seeker of enlightenment gains the ability to understand which actions will push her toward ultimate understanding. She can cast augury as a spell-like ability %1 time(s) per day.|KarmicInsightTimes"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=KarmicInsightTimes|CASTERLEVEL=SpiritualistLvl|Augury"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KarmicInsightTimes|min((SpiritualistLvl-3)/4,4)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/support/dd_abilities_class_oa.lst",
+    "sha256": "a3659037d491cd4388465d2cbaf19f7737f2c801a8a6feff3de3330d381eb451",
+    "line": 38,
+    "record_key": "Seeker of Enlightenment ~ Karmic Insight"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,160 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Investigator Archetype ~ Dread Investigator",
+    "name": "Dread Investigator",
+    "class": "Investigator Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Investigator Archetype ~ Dread Investigator"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.InvestigatorArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Investigator=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Investigator Archetype ~ Dread Investigator],[!PREFACT:1,ABILITIES,Investigator_Archetype_Inspiration=True,Investigator_Archetype_StudiedCombat=True,Investigator_Archetype_StudiedStrike=True,Investigator_Archetype_PoisonLore=True,Investigator_Archetype_PoisonResistance=True,Investigator_Archetype_PoisonImmunity=True,Investigator_Archetype_Talent7=True,Investigator_Archetype_Talent13=True,Investigator_Archetype_Talent19=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Investigator ~ Inspiration|PRECLASS:1,Alchemist=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Investigator ~ Studied Combat|PRECLASS:1,Alchemist=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Investigator ~ Studied Strike|PRECLASS:1,Alchemist=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dread Investigator ~ Delayed Inspiration|PRECLASS:1,Alchemist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dread Investigator ~ Embalming Fluids|PRECLASS:1,Alchemist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dread Investigator ~ Negative Energy Resistance|PRECLASS:1,Alchemist=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dread Investigator ~ Reanimation Fluid|PRECLASS:1,Alchemist=7"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_Inspiration|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_StudiedCombat|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_StudiedStrike|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_PoisonLore|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_PoisonResistance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_PoisonImmunity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_Talent7|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_Talent13|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_Talent19|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_Inspiration|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_StudiedCombat|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_StudiedStrike|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_PoisonLore|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_PoisonResistance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_PoisonImmunity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_Talent7|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_Talent13|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_Talent19|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 45,
+    "record_key": "Investigator Archetype ~ Dread Investigator"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

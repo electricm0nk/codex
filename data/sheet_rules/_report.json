@@ -1,28 +1,28 @@
 {
-  "records": 58145,
-  "converted": 58142,
+  "records": 59323,
+  "converted": 59320,
   "refused": 3,
-  "rules_written": 89349,
-  "var_tables": 7251,
+  "rules_written": 90623,
+  "var_tables": 7341,
   "by_kind": {
     "ability": {
-      "records": 5680,
-      "converted": 5680,
+      "records": 5737,
+      "converted": 5737,
       "refused": 0
     },
     "class": {
-      "records": 192,
-      "converted": 191,
+      "records": 193,
+      "converted": 192,
       "refused": 1
     },
     "class_feature": {
-      "records": 20566,
-      "converted": 20566,
+      "records": 21069,
+      "converted": 21069,
       "refused": 0
     },
     "companion": {
-      "records": 1722,
-      "converted": 1722,
+      "records": 1737,
+      "converted": 1737,
       "refused": 0
     },
     "deity": {
@@ -31,23 +31,23 @@
       "refused": 0
     },
     "domain": {
-      "records": 198,
-      "converted": 198,
+      "records": 239,
+      "converted": 239,
       "refused": 0
     },
     "equipment": {
-      "records": 8125,
-      "converted": 8124,
+      "records": 8289,
+      "converted": 8288,
       "refused": 1
     },
     "equipment_modifier": {
-      "records": 1885,
-      "converted": 1885,
+      "records": 1909,
+      "converted": 1909,
       "refused": 0
     },
     "feat": {
-      "records": 3291,
-      "converted": 3291,
+      "records": 3414,
+      "converted": 3414,
       "refused": 0
     },
     "language": {
@@ -61,8 +61,8 @@
       "refused": 0
     },
     "monster_ability": {
-      "records": 3941,
-      "converted": 3941,
+      "records": 3942,
+      "converted": 3942,
       "refused": 0
     },
     "power": {
@@ -76,8 +76,8 @@
       "refused": 0
     },
     "race_trait": {
-      "records": 3660,
-      "converted": 3660,
+      "records": 3692,
+      "converted": 3692,
       "refused": 0
     },
     "skill": {
@@ -86,25 +86,25 @@
       "refused": 0
     },
     "spell": {
-      "records": 3147,
-      "converted": 3146,
+      "records": 3225,
+      "converted": 3224,
       "refused": 1
     },
     "template": {
-      "records": 2342,
-      "converted": 2342,
+      "records": 2370,
+      "converted": 2370,
       "refused": 0
     },
     "trait": {
-      "records": 709,
-      "converted": 709,
+      "records": 820,
+      "converted": 820,
       "refused": 0
     }
   },
   "refused_by_token_type": {
     "no_corpus_record": 3
   },
-  "degraded_records": 476,
+  "degraded_records": 481,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -146,7 +146,7 @@
     "FORMULA\u003aidentifier DEFINEd nowhere (SneakAttack inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (Sorcerer inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (level inside a function or under * /)": 1,
-    "FORMULA\u003amalformed (parser refusals)": 117,
+    "FORMULA\u003amalformed (parser refusals)": 121,
     "FORMULA\u003amalformed (parser refusals) (empty)": 2,
     "FORMULA\u003avar(<export token>) (ACCHECK\u003a equipment/encumbrance state)": 9,
     "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 2,
@@ -167,7 +167,7 @@
     "HITDIE (\u0025-step\u003a \u0025+1, \u0025/4)": 8,
     "NATURALATTACKS (die shape)": 7,
     "SIZE (formula)": 1,
-    "SPELLS (PI-redacted token)": 78,
+    "SPELLS (PI-redacted token)": 79,
     "unmapped\u003aSUBREGION": 22
   },
   "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6",

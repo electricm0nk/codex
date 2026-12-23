@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Witch Grand Hex ~ Curse of Nonviolence",
+    "name": "Curse of Nonviolence",
+    "class": "Witch Grand Hex",
+    "description": "The witch can curse a creature to prevent it from attacking innocents. If the target fails its Will save, it cannot take violent actions or do anything destructive against any creature with fewer Hit Dice than itself. If another creature takes hostile action against the cursed creature, the cursed creature can act normally in regard to that creature only. This is an abjuration effect. The curse is permanent but can be removed with a break enchantment, miracle, or wish spell. Whether or not the save is successful, a creature cannot be the target of this hex again for 1 day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Grand Hex ~ Curse of Nonviolence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.GrandHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchGrandHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,18]"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can curse a creature to prevent it from attacking innocents. If the target fails its Will save, it cannot take violent actions or do anything destructive against any creature with fewer Hit Dice than itself. If another creature takes hostile action against the cursed creature, the cursed creature can act normally in regard to that creature only. This is an abjuration effect. The curse is permanent but can be removed with a break enchantment, miracle, or wish spell. Whether or not the save is successful, a creature cannot be the target of this hex again for 1 day."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_abilities_class.lst",
+    "sha256": "d0b571d6765b2455ccd038a6096114b9c926d10d58f9d43c8c1acd60aeb7b212",
+    "line": 81,
+    "record_key": "Witch Grand Hex ~ Curse of Nonviolence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

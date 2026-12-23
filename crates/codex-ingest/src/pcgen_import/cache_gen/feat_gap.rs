@@ -483,6 +483,48 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         dir: "pathfinder/paizo/player_companion/blood_of_the_moon",
         files: &["pathfinder/paizo/player_companion/blood_of_the_moon/botm_feats.lst"],
     },
+    BookSpec {
+        rule_set: RuleSetId::BloodOfTheNight,
+        book_id: "blood_of_the_night",
+        dir: "pathfinder/paizo/player_companion/blood_of_the_night",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_night/botn_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::ChampionsOfBalance,
+        book_id: "champions_of_balance",
+        dir: "pathfinder/paizo/player_companion/champions_of_balance",
+        files: &["pathfinder/paizo/player_companion/champions_of_balance/cob_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::ChampionsOfCorruption,
+        book_id: "champions_of_corruption",
+        dir: "pathfinder/paizo/player_companion/champions_of_corruption",
+        files: &["pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::CohortsAndCompanions,
+        book_id: "cohorts_and_companions",
+        dir: "pathfinder/paizo/player_companion/cohorts_and_companions",
+        files: &["pathfinder/paizo/player_companion/cohorts_and_companions/cac_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::DemonHuntersHandbook,
+        book_id: "demon_hunters_handbook",
+        dir: "pathfinder/paizo/player_companion/demon_hunters_handbook",
+        files: &["pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::DirtyTacticsToolbox,
+        book_id: "dirty_tactics_toolbox",
+        dir: "pathfinder/paizo/player_companion/dirty_tactics_toolbox",
+        files: &["pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::DisciplesDoctrine,
+        book_id: "disciples_doctrine",
+        dir: "pathfinder/paizo/player_companion/disciples_doctrine",
+        files: &["pathfinder/paizo/player_companion/disciples_doctrine/dd_feats.lst"],
+    },
 ];
 
 /// Hoisted to `cache_gen` (R14-04).
@@ -765,8 +807,8 @@ mod tests {
     fn book_specs_matches_gen_feat_gap_tables_book_count() {
         // 19 + the three Player Companion books + Technology Guide + Monster Hunter's Handbook + Animal Archive + Martial Arts Handbook
         // + Advanced Class Origins + Occult Origins + Haunted Heroes Handbook + heroes_of_golarion.
-        // + 9 lane-batch-1 feat books, + 6 batch 2 feat books, + 8 batch 3 feat books.
-        assert_eq!(BOOK_SPECS.len(), 54, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
+        // + 9 lane-batch-1 feat books, + 6 batch 2 feat books, + 8 batch 3 feat books, + 7 batch 4 feat books.
+        assert_eq!(BOOK_SPECS.len(), 61, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
     }
 
     #[test]

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Flexible Foe",
+    "category": "Combat",
+    "name": "Flexible Foe",
+    "description": "Your expertise aids you against many similar foes. As a swift action times day, you can change the subtype of the humanoid or outsider you chose as your favored enemy. For example, you can change your favored enemy from humanoid (elf) to humanoid (dwarf). The bonus granted by favored enemy when used in this way is always +2, regardless of the original bonus. This change lasts for rounds. Special: You can gain this feat multiple times. Each time you take the feat, you can use this ability one additional time per day.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Basic Favored Enemy",
+      "PRETEXT:Base attack bonus +5, favored enemy (any humanoid or any outsider), favored enemy class feature.",
+      "PRETOTALAB:5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 27,
+    "record_key": "Flexible Foe"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

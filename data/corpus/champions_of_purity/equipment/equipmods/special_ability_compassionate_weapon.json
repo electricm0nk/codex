@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "A compassionate weapon has the power to save a foe from the brink of death. When a successful hit from a compassionate weapon would bring a creature to -1 or fewer hit points, that creature is automatically stabilized. This ability can be suppressed at will as a free action.",
+    "key": "Special Ability ~ Compassionate ~ Weapon",
+    "name": "Compassionate",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Compassionate ~ Weapon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Weapon,WeaponEnhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "A compassionate weapon has the power to save a foe from the brink of death. When a successful hit from a compassionate weapon would bring a creature to -1 or fewer hit points, that creature is automatically stabilized. This ability can be suppressed at will as a free action."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_equipmods.lst",
+    "record_key": "Special Ability ~ Compassionate ~ Weapon",
+    "sha256": "ebf51236f342fa29bceedbb5d5619a6b0de60dbb7d13fb1a5faa4bfbb06af645"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

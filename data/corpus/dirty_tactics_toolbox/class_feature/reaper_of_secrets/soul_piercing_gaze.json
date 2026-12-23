@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Reaper of Secrets ~ Soul-Piercing Gaze",
+    "name": "Soul-Piercing Gaze",
+    "class": "Inquisitor",
+    "description": "As a swift action, a reaper of secrets can focus on a single creature she can see. She then gains a +%1 insight bonus on Perception and Sense Motive checks against that creature. The effect ends if she focuses on a new target.|max(1,floor(InquisitorLVL/2))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reaper of Secrets ~ Soul-Piercing Gaze"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, a reaper of secrets can focus on a single creature she can see. She then gains a +%1 insight bonus on Perception and Sense Motive checks against that creature. The effect ends if she focuses on a new target.|max(1,floor(InquisitorLVL/2))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 114,
+    "record_key": "Reaper of Secrets ~ Soul-Piercing Gaze"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

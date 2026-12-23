@@ -617,7 +617,7 @@ fn every_ineligible_feat_states_a_reason_for_every_build() {
         let level = input.chosen.class_levels[0].level;
         let facts = prereq_facts(input);
         let reports = evaluate_every_catalog_feat(&facts);
-        assert_eq!(reports.len(), 2728); // + 26 of blood_of_the_beast: 2472 -> 2498; // + 21 of heroes_of_golarion: 2451 -> 2472; // + 20 of haunted_heroes_handbook: 2431 -> 2451; // + 13 of occult_origins: 2418 -> 2431; // + 14 of advanced_class_origins: 2404 -> 2418; // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
+        assert_eq!(reports.len(), 2825); // + 26 of blood_of_the_beast: 2472 -> 2498; // + 21 of heroes_of_golarion: 2451 -> 2472; // + 20 of haunted_heroes_handbook: 2431 -> 2451; // + 13 of occult_origins: 2418 -> 2431; // + 14 of advanced_class_origins: 2404 -> 2418; // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324; + 13 of animal_archive: 2324 -> 2337; + 67 of martial_arts_handbook: 2337 -> 2404.
         for report in &reports {
             if report.is_eligible {
                 assert_eq!(report.unavailable_reason(), None);

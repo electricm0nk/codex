@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Wild Flanking",
+    "category": "Betrayal",
+    "name": "Wild Flanking",
+    "description": "When flanking, you use your position to rain grievous blows upon a trapped foe, with little regard to the well-being of your flanking partner. When you are flanking an opponent with an ally who also possesses this feat, you can attack in such a way that your opponent takes extra damage, at the risk of these attacks striking your ally as well.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Power Attack",
+      "PRETEXT:Power Attack, base attack bonus +4.",
+      "PRETOTALAB:4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst",
+    "sha256": "8c192ddaa64e9a89fafcba66210d233a1ab0a29f5fa9bb24881b636843588e2b",
+    "line": 27,
+    "record_key": "Wild Flanking"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

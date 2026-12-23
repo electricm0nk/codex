@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Fist of the Godclaw ~ Blessings of the Godclaw",
+    "name": "Blessings of the Godclaw",
+    "class": "Fist of the Godclaw",
+    "description": "A fist of the Godclaw must select the Law blessing and the Godclaw blessing.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fist of the Godclaw ~ Blessings of the Godclaw"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WarpriestClassFeatures.FistOfTheGodclawClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A fist of the Godclaw must select the Law blessing and the Godclaw blessing."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blessings ~ Godclaw Blessing|Blessings ~ Law Blessing"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Warpriest Blessing|-2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 38,
+    "record_key": "Fist of the Godclaw ~ Blessings of the Godclaw"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

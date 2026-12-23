@@ -1,0 +1,226 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/DEMON_HUNTERS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "DHH",
+      "key": "Exorcism Kit",
+      "name": "Exorcism Kit",
+      "category": "General",
+      "cost_gp": 950.0,
+      "weight_lbs": 44.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Interrogation Tools",
+      "name": "Interrogation Tools",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Planar Traveler's Kit",
+      "name": "Planar Traveler's Kit",
+      "category": "General",
+      "cost_gp": 350.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Angel Quill Qrrowhead",
+      "name": "Angel Quill Arrowhead",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Caltrops (Cold Iron)",
+      "name": "Caltrops (Cold Iron)",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Crusader's Cross (Standard)",
+      "name": "Crusader's Cross, Standard",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Crusader's Cross (Masterwork)",
+      "name": "Crusader's Cross, Masterwork",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Holy Fountain Firework",
+      "name": "Holy Fountain Firework",
+      "category": "General",
+      "cost_gp": 110.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Portable Altar (Standard)",
+      "name": "Portable Altar, Standard",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Portable Altar (Masterwork)",
+      "name": "Portable Altar, Masterwork",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Sun Cinder",
+      "name": "Sun Cinder",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Slime Slow",
+      "name": "Slime Slow",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Dagger of Repossession",
+      "name": "Dagger of Repossession",
+      "category": "General",
+      "cost_gp": 14702.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Codex-Named Unit (equipment_demon_hunters_handbook_dhh_equip_lst_28)",
+      "name": "Codex-Named Unit (equipment_demon_hunters_handbook_dhh_equip_lst_28)",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": [
+        "dhh_equip",
+        28
+      ]
+    },
+    {
+      "book": "DHH",
+      "key": "Bastion Banner",
+      "name": "Bastion Banner",
+      "category": "General",
+      "cost_gp": 182000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Caltrop Bead (Iron)",
+      "name": "Caltrop Bead (Iron)",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Caltrop Bead (Cold Iron)",
+      "name": "Caltrop Bead (Cold Iron)",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Dawnflower's Light",
+      "name": "Dawnflower's Light",
+      "category": "General",
+      "cost_gp": 40000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Deadlimb Pins",
+      "name": "Deadlimb Pins",
+      "category": "General",
+      "cost_gp": 60000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Thorned Manacles",
+      "name": "Thorned Manacles",
+      "category": "General",
+      "cost_gp": 35600.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DHH",
+      "key": "Warding Lips",
+      "name": "Warding Lips",
+      "category": "General",
+      "cost_gp": 1900.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

@@ -66,7 +66,23 @@
           "max_dex": null,
           "spell_failure": null
         },
-        "stated_bonuses": [],
+        "stated_bonuses": [
+          {
+            "bonus_type": "Resistance",
+            "target": "save:fortitude",
+            "value": 1
+          },
+          {
+            "bonus_type": "Resistance",
+            "target": "save:reflex",
+            "value": 1
+          },
+          {
+            "bonus_type": "Resistance",
+            "target": "save:will",
+            "value": 1
+          }
+        ],
         "states_base_damage": false,
         "var_bonuses": [],
         "weapon_enhancement": null,

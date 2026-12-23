@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Planar Hunter",
+    "category": "General",
+    "name": "Planar Hunter",
+    "description": "After careful study of otherworldly environments, you can use your knowledge to guide your attacks and overcome an outsider's natural resistances. You gain a +2 bonus on weapon attack rolls against outsiders that you identify as being from native to one of your planar favored terrains, such as with a successful Knowledge (planes) check. You also ignore up to 5 points of damage reduction when making weapon attacks against outsiders native to that plane, except for damage reduction without a type (such as DR 10/-).",
+    "prerequisites": [
+      "PRESKILL:1,Knowledge (Planes)=5",
+      "PRETEXT:Knowledge (planes) 5 ranks, favored terrain (any plane) class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_feats.lst",
+    "sha256": "0ba88e206d721185b8d99a304e1b57a25741a1009a694d2d2692c9c914ddb8ed",
+    "line": 15,
+    "record_key": "Planar Hunter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

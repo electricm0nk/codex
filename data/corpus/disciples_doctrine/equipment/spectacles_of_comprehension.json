@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2500.0,
+    "description": "These spectacles bear no markings or decoration, but they are obviously sturdy and of high quality. The wearer of these spectacles gains the ability to better understand written material and unravel the language of contracts. The wearer gains a +5 bonus on Linguistics checks to decipher writing, detect forgeries, research in a library, research an infernal contract, or attempt similar types of examinations. Additionally, he is automatically aware if a contract he's examining has any deliberate obfuscations or loopholes, though he might not know exactly what they are.",
+    "key": "Spectacles of Comprehension",
+    "name": "Spectacles of Comprehension",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Eyes"
+      },
+      {
+        "key": "COST",
+        "value": "2500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "These spectacles bear no markings or decoration, but they are obviously sturdy and of high quality. The wearer of these spectacles gains the ability to better understand written material and unravel the language of contracts. The wearer gains a +5 bonus on Linguistics checks to decipher writing, detect forgeries, research in a library, research an infernal contract, or attempt similar types of examinations. Additionally, he is automatically aware if a contract he's examining has any deliberate obfuscations or loopholes, though he might not know exactly what they are."
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint enchantment"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|eyes"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|1,250 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, investigative mind"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 26,
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_equip_general.lst",
+    "record_key": "Spectacles of Comprehension",
+    "sha256": "c981284b0cfd4663b5be234f2af5d9e2c3a68bc7f723bad0211192062e311f0f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

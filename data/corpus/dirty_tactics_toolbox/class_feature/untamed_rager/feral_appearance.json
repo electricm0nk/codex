@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Untamed Rager ~ Feral Appearance",
+    "name": "Feral Appearance",
+    "class": "Barbarian",
+    "description": "The untamed rager gains a +%1 bonus on Intimidate checks.|UntamedRagerIntimidateBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Untamed Rager ~ Feral Appearance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Barbarian Class Feature.SpecialQuality.Extraordinary.BarbarianTrapSense"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UntamedRagerIntimidateBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The untamed rager gains a +%1 bonus on Intimidate checks.|UntamedRagerIntimidateBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|UntamedRagerIntimidateBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UntamedRagerIntimidateBonus|floor((BarbarianLVL+2)/3)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 41,
+    "record_key": "Untamed Rager ~ Feral Appearance"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

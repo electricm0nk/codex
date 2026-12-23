@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Waylayer ~ Staggering Reflexes",
+    "name": "Staggering Reflexes",
+    "class": "Rogue",
+    "description": "A waylayer gains a +%1 bonus on initiative checks if she acts in a surprise round, and is never flat-footed at the start of combat (even if she fails to act during the surprise round).|max(1,floor(RogueLVL/2))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Waylayer ~ Staggering Reflexes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A waylayer gains a +%1 bonus on initiative checks if she acts in a surprise round, and is never flat-footed at the start of combat (even if she fails to act during the surprise round).|max(1,floor(RogueLVL/2))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 150,
+    "record_key": "Waylayer ~ Staggering Reflexes"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

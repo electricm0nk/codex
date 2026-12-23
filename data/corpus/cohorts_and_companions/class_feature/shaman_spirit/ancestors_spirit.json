@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Shaman Spirit ~ Ancestors",
+    "name": "Ancestors (Spirit)",
+    "class": "Shaman",
+    "description": "Spirit Magic Spells: Unseen servant (2nd), spiritual weapon (4th), heroism (6th), spiritual ally (8th), telekinesis (10th), greater heroism (12th), ethereal jaunt (14th), vision (16th), astral projection (18th).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Spirit ~ Ancestors"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpirit.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanAncestorsSpirit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanAncestorsSpiritAnimal|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: Unseen servant (2nd), spiritual weapon (4th), heroism (6th), spiritual ally (8th), telekinesis (10th), greater heroism (12th), ethereal jaunt (14th), vision (16th), astral projection (18th)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ancestors Spirit ~ Ancestor's Council"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ancestors Spirit ~ Ancestral Weapon|PREVARGTEQ:ShamanSpiritGreater,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ancestors Spirit ~ Ancestral Guardian|PREVARGTEQ:ShamanSpiritTrue,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ancestors Spirit ~ Manifestation|PREVARGTEQ:Shaman Manifestation,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanAncestorsSpirit|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanAncestorsSpiritAnimal|FamiliarIsSpiritAnimal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 100,
+    "record_key": "Shaman Spirit ~ Ancestors"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

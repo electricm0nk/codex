@@ -12,7 +12,12 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Leather",
+          "Special Ability ~ +1 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "5000"
+        ],
         "identity": "Arachnid Harness",
         "intelligent_item": null,
         "is_modifier": false,
@@ -90,7 +95,12 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel",
+          "Special Ability ~ +1 ~ Shield",
+          "Special Ability ~ Enhancement Cost",
+          "4000"
+        ],
         "identity": "Challenging Shield",
         "intelligent_item": null,
         "is_modifier": false,
@@ -120,16 +130,24 @@
     },
     "clockwork_armor.json": {
       "record": {
-        "ability_score_bonus": null,
-        "armor_class_bonus_type": null,
-        "armor_class_chain_bonus": null,
+        "ability_score_bonus": {
+          "ability": "STR,DEX",
+          "bonus": 2
+        },
+        "armor_class_bonus_type": "Armor",
+        "armor_class_chain_bonus": 7,
         "base_damage_dice": null,
         "base_item": null,
         "cost_gp": 1200.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel",
+          "Special Ability ~ +2 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "28000"
+        ],
         "identity": "Clockwork Armor",
         "intelligent_item": null,
         "is_modifier": false,
@@ -139,12 +157,23 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
-          "armor_class_bonus": null,
-          "max_dex": null,
-          "spell_failure": null
+          "armor_check_penalty": -5,
+          "armor_class_bonus": 7,
+          "max_dex": 1,
+          "spell_failure": 35.0
         },
-        "stated_bonuses": [],
+        "stated_bonuses": [
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:strength",
+            "value": 2
+          },
+          {
+            "bonus_type": "Enhancement",
+            "target": "ability:dexterity",
+            "value": 2
+          }
+        ],
         "states_base_damage": false,
         "var_bonuses": [],
         "weapon_enhancement": null,
@@ -199,15 +228,19 @@
     "djezet_skin.json": {
       "record": {
         "ability_score_bonus": null,
-        "armor_class_bonus_type": null,
-        "armor_class_chain_bonus": null,
+        "armor_class_bonus_type": "Armor",
+        "armor_class_chain_bonus": 2,
         "base_damage_dice": null,
         "base_item": null,
         "cost_gp": 10.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ +1 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "2250"
+        ],
         "identity": "Djezet Skin",
         "intelligent_item": null,
         "is_modifier": false,
@@ -218,13 +251,18 @@
         "spell_resistance_bonus": null,
         "stat_effect": {
           "armor_check_penalty": null,
-          "armor_class_bonus": null,
-          "max_dex": null,
-          "spell_failure": null
+          "armor_class_bonus": 2,
+          "max_dex": 6,
+          "spell_failure": 0.0
         },
         "stated_bonuses": [],
         "states_base_damage": false,
-        "var_bonuses": [],
+        "var_bonuses": [
+          {
+            "bonus": 0,
+            "name": "ArmorCheckPenalty"
+          }
+        ],
         "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": 7.0,
@@ -246,7 +284,12 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel",
+          "Special Ability ~ +2 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "8000"
+        ],
         "identity": "Elemental Bulwark (Acid)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -285,7 +328,12 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel",
+          "Special Ability ~ +2 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "8000"
+        ],
         "identity": "Elemental Bulwark (Cold)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -324,7 +372,12 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel",
+          "Special Ability ~ +2 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "8000"
+        ],
         "identity": "Elemental Bulwark (Electricity)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -363,7 +416,12 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel",
+          "Special Ability ~ +2 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "8000"
+        ],
         "identity": "Elemental Bulwark (Fire)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -408,6 +466,18 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "grants": [
+            "Voidglass",
+            "Masterwork"
+          ],
+          "masterwork_quality": true,
+          "terms": [
+            {
+              "flat_gp": 4500.0
+            }
+          ]
+        },
         "name": "Voidglass",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -447,6 +517,18 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "grants": [
+            "Voidglass",
+            "Masterwork"
+          ],
+          "masterwork_quality": true,
+          "terms": [
+            {
+              "flat_gp": 1000.0
+            }
+          ]
+        },
         "name": "Voidglass",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -486,6 +568,18 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "grants": [
+            "Voidglass",
+            "Masterwork"
+          ],
+          "masterwork_quality": true,
+          "terms": [
+            {
+              "flat_gp": 2000.0
+            }
+          ]
+        },
         "name": "Voidglass",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -525,6 +619,18 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "grants": [
+            "Voidglass",
+            "Masterwork"
+          ],
+          "masterwork_quality": true,
+          "terms": [
+            {
+              "flat_gp": 3000.0
+            }
+          ]
+        },
         "name": "Voidglass",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -564,6 +670,18 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "grants": [
+            "Voidglass",
+            "Masterwork"
+          ],
+          "masterwork_quality": true,
+          "terms": [
+            {
+              "flat_gp": 1000.0
+            }
+          ]
+        },
         "name": "Voidglass",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -603,6 +721,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Advancing",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -642,6 +763,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 3
+        },
         "name": "Arrow-Collecting",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -680,7 +804,10 @@
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
-        "is_shield": false,
+        "is_shield": true,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Assiduous",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -720,6 +847,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Balanced (Fortitude)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -759,6 +889,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Balanced (Reflex)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -798,6 +931,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Balanced (Will)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -836,7 +972,10 @@
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
-        "is_shield": false,
+        "is_shield": true,
+        "modifier_price": {
+          "plus": 4
+        },
         "name": "Bastion",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -915,6 +1054,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 5
+        },
         "name": "Dread Wing",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -953,7 +1095,10 @@
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
-        "is_shield": false,
+        "is_shield": true,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Folding",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -992,7 +1137,10 @@
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
-        "is_shield": false,
+        "is_shield": true,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Heraldic",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1070,7 +1218,10 @@
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
-        "is_shield": false,
+        "is_shield": true,
+        "modifier_price": {
+          "plus": 2
+        },
         "name": "Mastering",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1149,6 +1300,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 2
+        },
         "name": "Phantasmal",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1266,6 +1420,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 2
+        },
         "name": "Rampaging",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1304,7 +1461,10 @@
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
-        "is_shield": false,
+        "is_shield": true,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Spellrending",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1383,6 +1543,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Terrain-Striding",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1461,6 +1624,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 5
+        },
         "name": "Unbowed",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1539,6 +1705,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Withstanding",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1564,15 +1733,20 @@
     "gale_armor.json": {
       "record": {
         "ability_score_bonus": null,
-        "armor_class_bonus_type": null,
-        "armor_class_chain_bonus": null,
+        "armor_class_bonus_type": "Armor",
+        "armor_class_chain_bonus": 1,
         "base_damage_dice": null,
         "base_item": null,
         "cost_gp": 30.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Cloth",
+          "Special Ability ~ +3 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "6000"
+        ],
         "identity": "Gale Armor",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1583,9 +1757,9 @@
         "spell_resistance_bonus": null,
         "stat_effect": {
           "armor_check_penalty": null,
-          "armor_class_bonus": null,
+          "armor_class_bonus": 1,
           "max_dex": null,
-          "spell_failure": null
+          "spell_failure": 0.0
         },
         "stated_bonuses": [],
         "states_base_damage": false,
@@ -1611,7 +1785,12 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Mithril ~ Shield",
+          "Special Ability ~ +1 ~ Shield",
+          "Special Ability ~ Enhancement Cost",
+          "8000"
+        ],
         "identity": "Gunner's Buckler",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1650,7 +1829,12 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel",
+          "Special Ability ~ +2 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "9000"
+        ],
         "identity": "Legion Armor",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1689,7 +1873,12 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Voidglass ~ Shield",
+          "Special Ability ~ +1 ~ Shield",
+          "Special Ability ~ Enhancement Cost",
+          "25000"
+        ],
         "identity": "Lens of the Dark Tapestry",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1728,7 +1917,11 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ +2 ~ Shield",
+          "Special Ability ~ Enhancement Cost",
+          "6900"
+        ],
         "identity": "Phalanx Shield",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1767,7 +1960,12 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel",
+          "Special Ability ~ +1 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "19000"
+        ],
         "identity": "Raiment of the Shining Crusade",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1806,7 +2004,11 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ +1 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "4800"
+        ],
         "identity": "Shifting Jerkin",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1845,7 +2047,11 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ +1 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "6000"
+        ],
         "identity": "Stone-Eater Armor",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1884,7 +2090,14 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Material ~ Steel",
+          "Material ~ Steel",
+          "Special Quality ~ Nonhumanoid ~ Armor",
+          "Special Ability ~ +2 ~ Armor",
+          "Special Ability ~ Enhancement Cost",
+          "4000"
+        ],
         "identity": "Trained Barding",
         "intelligent_item": null,
         "is_modifier": false,

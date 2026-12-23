@@ -914,6 +914,15 @@ fn main() {
             RuleSetId::BloodOfShadows => "blood_of_shadows",
             RuleSetId::BloodOfTheElements => "blood_of_the_elements",
             RuleSetId::BloodOfTheMoon => "blood_of_the_moon",
+            RuleSetId::BloodOfTheNight => "blood_of_the_night",
+            RuleSetId::ChampionsOfBalance => "champions_of_balance",
+            RuleSetId::ChampionsOfCorruption => "champions_of_corruption",
+            RuleSetId::ChampionsOfPurity => "champions_of_purity",
+            RuleSetId::CohortsAndCompanions => "cohorts_and_companions",
+            RuleSetId::DemonHuntersHandbook => "demon_hunters_handbook",
+            RuleSetId::DirtyTacticsToolbox => "dirty_tactics_toolbox",
+            RuleSetId::DisciplesDoctrine => "disciples_doctrine",
+            RuleSetId::DivineAnthology => "divine_anthology",
             // END GENERATED book_registry rule_set_book_content_dump
         };
         let records = table.entries.len();

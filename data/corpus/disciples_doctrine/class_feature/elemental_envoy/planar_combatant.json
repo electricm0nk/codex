@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Elemental Envoy ~ Planar Combatant",
+    "name": "Planar Combatant",
+    "class": "Elemental Envoy",
+    "description": "An elemental envoy must choose the elemental combat style. This modifies the ranger's combat style feat class feature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Envoy ~ Planar Combatant"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerClassFeatures.ElementalEnvoyClassFeature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "An elemental envoy must choose the elemental combat style. This modifies the ranger's combat style feat class feature."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ranger Combat Style ~ Elemental"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Combat Style|-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 27,
+    "record_key": "Elemental Envoy ~ Planar Combatant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

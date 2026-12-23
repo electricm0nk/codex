@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Mask of the Living God ~ Expurgate",
+    "name": "Expurgate",
+    "class": "Mask of the Living God",
+    "description": "The role of a mask of the Living God is to silence heretics and blasphemers, and he is an expert at rendering even the most glib of his foes into babbling fools. When he deals damage to a target, he can expend 1 point from his ki pool to affect that target as if he had cast fumbletongue at caster level %1.|NinjaLvl|PREVARLT:NinjaLvl,6 The target can attempt a Will saving throw (DC %1) to negate this effect.|10+(NinjaLvl/2)+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mask of the Living God ~ Expurgate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "NinjaClassFeatures.MaskOfTheLivingGodClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "The role of a mask of the Living God is to silence heretics and blasphemers, and he is an expert at rendering even the most glib of his foes into babbling fools. When he deals damage to a target, he can expend 1 point from his ki pool to"
+      },
+      {
+        "key": "DESC",
+        "value": "affect that target as if he had cast fumbletongue at caster level %1.|NinjaLvl|PREVARLT:NinjaLvl,6"
+      },
+      {
+        "key": " DESC",
+        "value": "strike them entirely mute for 1d4 rounds.|PREVARGTEQ:NinjaLvl,6"
+      },
+      {
+        "key": "DESC",
+        "value": "The target can attempt a Will saving throw (DC %1) to negate this effect.|10+(NinjaLvl/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 68,
+    "record_key": "Mask of the Living God ~ Expurgate"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

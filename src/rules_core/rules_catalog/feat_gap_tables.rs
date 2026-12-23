@@ -67,6 +67,13 @@ pub fn feat_gap_rows_for(rule_set: RuleSetId) -> &'static [FeatCatalogRecord] {
         RuleSetId::BloodOfShadows => &*BLOOD_OF_SHADOWS_FEAT_GAP_ROWS,
         RuleSetId::BloodOfTheElements => &*BLOOD_OF_THE_ELEMENTS_FEAT_GAP_ROWS,
         RuleSetId::BloodOfTheMoon => &*BLOOD_OF_THE_MOON_FEAT_GAP_ROWS,
+        RuleSetId::BloodOfTheNight => &*BLOOD_OF_THE_NIGHT_FEAT_GAP_ROWS,
+        RuleSetId::ChampionsOfBalance => &*CHAMPIONS_OF_BALANCE_FEAT_GAP_ROWS,
+        RuleSetId::ChampionsOfCorruption => &*CHAMPIONS_OF_CORRUPTION_FEAT_GAP_ROWS,
+        RuleSetId::CohortsAndCompanions => &*COHORTS_AND_COMPANIONS_FEAT_GAP_ROWS,
+        RuleSetId::DemonHuntersHandbook => &*DEMON_HUNTERS_HANDBOOK_FEAT_GAP_ROWS,
+        RuleSetId::DirtyTacticsToolbox => &*DIRTY_TACTICS_TOOLBOX_FEAT_GAP_ROWS,
+        RuleSetId::DisciplesDoctrine => &*DISCIPLES_DOCTRINE_FEAT_GAP_ROWS,
         // END GENERATED book_registry feat_gap_arm
         _ => &[],
     }
@@ -207,4 +214,18 @@ pub static BLOOD_OF_THE_ELEMENTS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_THE_ELEMENTS_FEAT_GAP_ROWS");
 pub static BLOOD_OF_THE_MOON_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_THE_MOON_FEAT_GAP_ROWS");
+pub static BLOOD_OF_THE_NIGHT_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_THE_NIGHT_FEAT_GAP_ROWS");
+pub static CHAMPIONS_OF_BALANCE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/CHAMPIONS_OF_BALANCE_FEAT_GAP_ROWS");
+pub static CHAMPIONS_OF_CORRUPTION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/CHAMPIONS_OF_CORRUPTION_FEAT_GAP_ROWS");
+pub static COHORTS_AND_COMPANIONS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/COHORTS_AND_COMPANIONS_FEAT_GAP_ROWS");
+pub static DEMON_HUNTERS_HANDBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DEMON_HUNTERS_HANDBOOK_FEAT_GAP_ROWS");
+pub static DIRTY_TACTICS_TOOLBOX_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DIRTY_TACTICS_TOOLBOX_FEAT_GAP_ROWS");
+pub static DISCIPLES_DOCTRINE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DISCIPLES_DOCTRINE_FEAT_GAP_ROWS");
 // END GENERATED book_registry feat_gap_static

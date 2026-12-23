@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Domain Power ~ Dragonbreath",
+    "name": "Dragonbreath",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Inquisitor",
+      "Paladin"
+    ],
+    "description": "At 4th level, you may use a breath weapon %3 times per day as a standard action. When you gain this ability, choose acid, cold, fire, or electricity-this determines what kind of damage your breath weapon deals. Once you make this choice, you cannot change it later. Your breath weapon fills a 15-foot cone, and deals %1d6 points of damage. A creature hit by your dragonbreath attack can attempt a Reflex save (DC %2) to take half damage.|1+DomainScalykindLVL/2|DomainScalykindDC|1+(DomainScalykindLVL>=9)+(DomainScalykindLVL>=14)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Dragonbreath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "At 4th level, you may use a breath weapon %3 times per day as a standard action. When you gain this ability, choose acid, cold, fire, or electricity-this determines what kind of damage your breath weapon deals. Once you make this choice, you cannot change it later. Your breath weapon fills a 15-foot cone, and deals %1d6 points of damage. A creature hit by your dragonbreath attack can attempt a Reflex save (DC %2) to take half damage.|1+DomainScalykindLVL/2|DomainScalykindDC|1+(DomainScalykindLVL>=9)+(DomainScalykindLVL>=14)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|1+(DomainScalykindLVL>=9)+(DomainScalykindLVL>=14)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_abilities_class.lst",
+    "sha256": "d0b571d6765b2455ccd038a6096114b9c926d10d58f9d43c8c1acd60aeb7b212",
+    "line": 18,
+    "record_key": "Domain Power ~ Dragonbreath"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_88)",
+    "name": "Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_88)",
+    "class": "Paladin",
+    "description": "You can call out to the powers of law to aid you in your struggle against chaos %1 times per day. As a swift action, you choose one target within sight to smite. If this target is chaotic, you add +%2 to your attack rolls and +%3 to all damage rolls made against the target of your smite. If the target of Smite Chaos is a chaotic-aligned aberration, outsider with the chaotic subtype, or fey creature, the bonus to damage on the first successful attack increases to +%4. Regardless of the target, Smite Chaos attacks automatically bypass any DR the creature might possess. In addition, while smite chaos is in effect, you gain a +%5 deflection bonus to your AC against attacks made by the target of the smite. If you target a creature that is not chaotic, the smite is wasted with no effect. The Smite Chaos effect remains until the target of the smite is dead or the next time you rest and regain your uses of this ability.|SmiteChaosTimes|SmiteChaosAttackBonus|SmiteChaosDamageBonus|SmiteChaosDamageBonus*2|SmiteChaosACBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_1an Enforcer ~ Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_88)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.codex_named_unit_term_pi_blacklist_pi_screening_rs_1anEnforcerClassFeatures.SpecialAttack.Supernatural.Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_88)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmiteChaosTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmiteChaosAttackBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmiteChaosDamageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmiteChaosACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmiteChaosLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteChaosTimes|min((SmiteChaosLVL+2)/3,7)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteChaosAttackBonus,SmiteChaosACBonus|max(CHA,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteChaosDamageBonus|SmiteChaosLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteChaosLVL|PaladinLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|SmiteChaosTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 88,
+    "record_key": "Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_88)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "divine_anthology:da_abilities_class.lst:88"
+  }
+}

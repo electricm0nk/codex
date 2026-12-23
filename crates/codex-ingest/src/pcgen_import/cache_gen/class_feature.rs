@@ -217,6 +217,13 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("blood_of_shadows", "pathfinder/paizo/player_companion/blood_of_shadows", "bos_abilities_class.lst"),
     ("blood_of_the_elements", "pathfinder/paizo/player_companion/blood_of_the_elements", "bote_abilities_class.lst"),
     ("blood_of_the_moon", "pathfinder/paizo/player_companion/blood_of_the_moon", "botm_abilities_class.lst"),
+    ("champions_of_balance", "pathfinder/paizo/player_companion/champions_of_balance", "cob_abilities_class.lst"),
+    ("champions_of_corruption", "pathfinder/paizo/player_companion/champions_of_corruption", "coc_abilities_class.lst"),
+    ("champions_of_purity", "pathfinder/paizo/player_companion/champions_of_purity", "cop_abilities_class.lst"),
+    ("cohorts_and_companions", "pathfinder/paizo/player_companion/cohorts_and_companions", "cac_abilities_class.lst"),
+    ("dirty_tactics_toolbox", "pathfinder/paizo/player_companion/dirty_tactics_toolbox", "dtt_abilities_class.lst"),
+    ("disciples_doctrine", "pathfinder/paizo/player_companion/disciples_doctrine", "dd_abilities_class.lst"),
+    ("divine_anthology", "pathfinder/paizo/player_companion/divine_anthology", "da_abilities_class.lst"),
     // END GENERATED book_registry class_feature_primary_files
 ];
 

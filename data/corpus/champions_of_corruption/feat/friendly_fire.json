@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Friendly Fire",
+    "category": "Betrayal",
+    "name": "Friendly Fire",
+    "description": "Your ranged attacks startle your enemies, partly because you're not even trying to avoid hitting your allies. As a standard action, you make a ranged attack against a foe engaged in melee with at least one abettor. You gain a +2 bonus on your attack roll if the attack passes through an abettor's space. If your shot misses the target, you must immediately make a second attack roll against the abettor. When the attack resolves (regardless of the result), the intended target's startled reaction provokes an attack of opportunity from the abettor.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Precise Shot",
+      "PRETEXT:Precise Shot."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst",
+    "sha256": "8c192ddaa64e9a89fafcba66210d233a1ab0a29f5fa9bb24881b636843588e2b",
+    "line": 18,
+    "record_key": "Friendly Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

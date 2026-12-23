@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Medicine Subdomain",
+    "name": "Medicine Subdomain",
+    "class": "Inquisitor Domain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Medicine Subdomain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Inquisitor Domain ~ Medicine Subdomain],[PREABILITY:1,CATEGORY=Special Ability,Core Domain ~ Medicine Subdomain],[PREVARLT:HealingDomain,1]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:BypassInquisititorDomain,1],[PREVARGTEQ:InquisitorSubdomainMedicine,1]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainHealingLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainHealingDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainHealingTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HealingDomain|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Blessed Surgery"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Healer's Blessing|PREVARGTEQ:DomainHealingLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainHealingLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainHealingDC|10+(DomainHealingLVL/2)+CHA|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainHealingTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HealingDomain|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_abilities_class_oa.lst",
+    "sha256": "9801c657c81254d040c773129f97bf4dd7172a33045cd145e56ab923637ceef9",
+    "line": 15,
+    "record_key": "Inquisitor Domain ~ Medicine Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

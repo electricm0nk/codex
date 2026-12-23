@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Coordinated Distraction",
+    "category": "Combat",
+    "name": "Coordinated Distraction",
+    "description": "When working in tandem, you can make it difficult for foes to use their magical abilities. When you and at least one ally with this feat threaten the same enemy, the enemy treats the DC to cast spells defensively as 2 higher for each threatening character with this feat. If you or your allies are incapable of taking an attack of opportunity against the target for any reason, the effects of this feat do not apply.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_feats.lst",
+    "sha256": "282b6828a48bdc8af4535a2dfe5510c6263ee2c061dc58a38dbbc2a610162141",
+    "line": 12,
+    "record_key": "Coordinated Distraction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

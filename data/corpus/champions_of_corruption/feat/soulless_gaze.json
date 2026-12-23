@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Soulless Gaze",
+    "category": "Damnation",
+    "name": "Soulless Gaze",
+    "description": "Otherworldly dread infuses your gaze. You can use the Intimidate skill to manipulate and terrify others.  The number of damnation feats you possess determines the exact benefit this feat provides.",
+    "prerequisites": [
+      "PRETEXT:The patronage of a powerful evil outsider."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst",
+    "sha256": "8c192ddaa64e9a89fafcba66210d233a1ab0a29f5fa9bb24881b636843588e2b",
+    "line": 23,
+    "record_key": "Soulless Gaze"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

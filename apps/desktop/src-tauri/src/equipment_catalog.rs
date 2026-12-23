@@ -258,6 +258,15 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         "BOS" => "blood_of_shadows",
         "BOTE" => "blood_of_the_elements",
         "BotM" => "blood_of_the_moon",
+        "BOTN" => "blood_of_the_night",
+        "COB" => "champions_of_balance",
+        "COC" => "champions_of_corruption",
+        "COP" => "champions_of_purity",
+        "CAC" => "cohorts_and_companions",
+        "DHH" => "demon_hunters_handbook",
+        "DTT" => "dirty_tactics_toolbox",
+        "DD" => "disciples_doctrine",
+        "DA" => "divine_anthology",
         // END GENERATED book_registry equipment_catalog_book
         _ => return None,
     })

@@ -246,6 +246,15 @@ const EQUIPMENT_BOOK_BLACK_MARKETS: &str = "BM";
 const EQUIPMENT_BOOK_BLOOD_OF_SHADOWS: &str = "BOS";
 const EQUIPMENT_BOOK_BLOOD_OF_THE_ELEMENTS: &str = "BOTE";
 const EQUIPMENT_BOOK_BLOOD_OF_THE_MOON: &str = "BotM";
+const EQUIPMENT_BOOK_BLOOD_OF_THE_NIGHT: &str = "BOTN";
+const EQUIPMENT_BOOK_CHAMPIONS_OF_BALANCE: &str = "COB";
+const EQUIPMENT_BOOK_CHAMPIONS_OF_CORRUPTION: &str = "COC";
+const EQUIPMENT_BOOK_CHAMPIONS_OF_PURITY: &str = "COP";
+const EQUIPMENT_BOOK_COHORTS_AND_COMPANIONS: &str = "CAC";
+const EQUIPMENT_BOOK_DEMON_HUNTERS_HANDBOOK: &str = "DHH";
+const EQUIPMENT_BOOK_DIRTY_TACTICS_TOOLBOX: &str = "DTT";
+const EQUIPMENT_BOOK_DISCIPLES_DOCTRINE: &str = "DD";
+const EQUIPMENT_BOOK_DIVINE_ANTHOLOGY: &str = "DA";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -1052,6 +1061,65 @@ const BOOK_INPUTS: &[BookInput] = &[
         files: &[
             "pathfinder/paizo/player_companion/blood_of_the_moon/botm_equip_general.lst",
             "pathfinder/paizo/player_companion/blood_of_the_moon/botm_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_BLOOD_OF_THE_NIGHT,
+        slug: "blood_of_the_night",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_night/botn_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CHAMPIONS_OF_BALANCE,
+        slug: "champions_of_balance",
+        files: &["pathfinder/paizo/player_companion/champions_of_balance/cob_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CHAMPIONS_OF_CORRUPTION,
+        slug: "champions_of_corruption",
+        files: &["pathfinder/paizo/player_companion/champions_of_corruption/coc_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CHAMPIONS_OF_PURITY,
+        slug: "champions_of_purity",
+        files: &[
+            "pathfinder/paizo/player_companion/champions_of_purity/cop_equip.lst",
+            "pathfinder/paizo/player_companion/champions_of_purity/cop_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_COHORTS_AND_COMPANIONS,
+        slug: "cohorts_and_companions",
+        files: &[
+            "pathfinder/paizo/player_companion/cohorts_and_companions/cac_equip_general.lst",
+            "pathfinder/paizo/player_companion/cohorts_and_companions/cac_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_DEMON_HUNTERS_HANDBOOK,
+        slug: "demon_hunters_handbook",
+        files: &["pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_DIRTY_TACTICS_TOOLBOX,
+        slug: "dirty_tactics_toolbox",
+        files: &[
+            "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_equip_general.lst",
+            "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_DISCIPLES_DOCTRINE,
+        slug: "disciples_doctrine",
+        files: &["pathfinder/paizo/player_companion/disciples_doctrine/dd_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_DIVINE_ANTHOLOGY,
+        slug: "divine_anthology",
+        files: &[
+            "pathfinder/paizo/player_companion/divine_anthology/da_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/divine_anthology/da_equip_general.lst",
+            "pathfinder/paizo/player_companion/divine_anthology/da_equip_magic_items.lst",
         ],
     },
 ];

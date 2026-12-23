@@ -284,6 +284,15 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         "BOS" => Some(("blood_of_shadows", "pathfinder/paizo/player_companion/blood_of_shadows")),
         "BOTE" => Some(("blood_of_the_elements", "pathfinder/paizo/player_companion/blood_of_the_elements")),
         "BotM" => Some(("blood_of_the_moon", "pathfinder/paizo/player_companion/blood_of_the_moon")),
+        "BOTN" => Some(("blood_of_the_night", "pathfinder/paizo/player_companion/blood_of_the_night")),
+        "COB" => Some(("champions_of_balance", "pathfinder/paizo/player_companion/champions_of_balance")),
+        "COC" => Some(("champions_of_corruption", "pathfinder/paizo/player_companion/champions_of_corruption")),
+        "COP" => Some(("champions_of_purity", "pathfinder/paizo/player_companion/champions_of_purity")),
+        "CAC" => Some(("cohorts_and_companions", "pathfinder/paizo/player_companion/cohorts_and_companions")),
+        "DHH" => Some(("demon_hunters_handbook", "pathfinder/paizo/player_companion/demon_hunters_handbook")),
+        "DTT" => Some(("dirty_tactics_toolbox", "pathfinder/paizo/player_companion/dirty_tactics_toolbox")),
+        "DD" => Some(("disciples_doctrine", "pathfinder/paizo/player_companion/disciples_doctrine")),
+        "DA" => Some(("divine_anthology", "pathfinder/paizo/player_companion/divine_anthology")),
         // END GENERATED book_registry equipment_gap_routing
         _ => None,
     }

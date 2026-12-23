@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Ninja Archetype ~ Mask of the Living God ",
+    "name": "Mask of the Living God",
+    "class": "Ninja Archetype",
+    "description": "When the Living God needs to silence the voices of those heretics who question too loudly, these enforcers are the tools he employs.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ninja Archetype ~ Mask of the Living God "
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.NinjaArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ninja=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Ninja Archetype ~ Mask of the Living God],[!PREFACT:1,ABILITIES,Ninja_Archetype_WeaponProficiencies=True,Ninja_Archetype_PoisonUse=True,Ninja_Archetype_KiPool=True,Ninja_Archetype_NoTrace=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "When the Living God needs to silence the voices of those heretics who question too loudly, these enforcers are the tools he employs."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Mask of the Living God ~ Weapon Proficiencies|Mask of the Living God ~ Mask|Mask of the Living God ~ Undercover Faith|PRECLASS:1,Ninja=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Mask of the Living God ~ Expurgate|PRECLASS:1,Ninja=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Mask of the Living God ~ Stern Gaze|PRECLASS:1,Ninja=3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "FACT",
+        "value": "Ninja_Archetype_WeaponProficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ninja_Archetype_PoisonUse|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ninja_Archetype_KiPool|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ninja_Archetype_NoTrace|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ninja_CF_PoisonUse|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ninja_CF_NoTrace|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 63,
+    "record_key": "Ninja Archetype ~ Mask of the Living God "
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

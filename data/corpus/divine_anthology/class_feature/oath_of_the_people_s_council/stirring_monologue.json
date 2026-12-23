@@ -1,0 +1,105 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Oath of the People's Council ~ Stirring Monologue",
+    "name": "Stirring Monologue",
+    "class": "Paladin",
+    "description": "The paladin can deliver a stirring monologue on the ideals of justice and fairness, motivating allies and persuading others. This functions as bardic performance as per a bard of her paladin level using Perform (oratory). All the effects are language-dependent even if they would not normally be. The paladin gains the following performances at the indicated levels: inspire courage (1st), fascinate (4th), inspire competence (5th), suggestion (7th), dirge of dread (10th), inspire greatness (13th), frightening tune (16th), and mass suggestion (19th).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oath of the People's Council ~ Stirring Monologue"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BardicPerformanceDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BardicPerformanceLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The paladin can deliver a stirring monologue on the ideals of justice and fairness, motivating allies and persuading others. This functions as bardic performance as per a bard of her paladin level using Perform (oratory). All the effects are language-dependent even if they would not normally be. The paladin gains the following performances at the indicated levels: inspire courage (1st), fascinate (4th), inspire competence (5th), suggestion (7th), dirge of dread (10th), inspire greatness (13th), frightening tune (16th), and mass suggestion (19th)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bardic Performance ~ Inspire Courage|PREVARGTEQ:BardicPerformanceLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bardic Performance ~ Fascinate|PREVARGTEQ:BardicPerformanceLVL,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bardic Performance ~ Suggestion|PREVARGTEQ:BardicPerformanceLVL,7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bardic Performance ~ Dirge of Doom|PREVAREQ:Bard_CF_DirgeOfDoom,0|PREVARGTEQ:BardicPerformanceLVL,10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bardic Performance ~ Inspire Greatness|PREVAREQ:Bard_CF_InspireGreatness,0|PREVARGTEQ:BardicPerformanceLVL,13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bardic Performance ~ Frightening Tune|PREVAREQ:Bard_CF_FrighteningTune,0|PREVARGTEQ:BardicPerformanceLVL,16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bardic Performance ~ Mass Suggestion|PREVAREQ:Bard_CF_MassSuggestion,0|PREVARGTEQ:BardicPerformanceLVL,19"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardicPerformanceDuration|2+CHA+(2*BardicPerformanceLVL)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardicPerformanceLVL|PaladinLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|BardicPerformanceDuration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per days"
+      },
+      {
+        "key": "ASPECT",
+        "value": "MasterAbility|Bardic Performance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 112,
+    "record_key": "Oath of the People's Council ~ Stirring Monologue"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

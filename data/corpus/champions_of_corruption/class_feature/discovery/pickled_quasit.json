@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Discovery ~ Pickled Quasit",
+    "name": "Pickled Quasit",
+    "class": "Alchemist",
+    "description": "You seal a quasit in a bottle, which you prepare for use as an extract. You activate the extract by throwing the bottle at a square within 30 feet, releasing the quasit. The quasit is not under the your control, but is otherwise treated as a summoned creature. The quasit remains for (CASTERLEVEL) rounds. Creating a pickled quasit requires a 4th-level extract.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Pickled Quasit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialAttack.AlchemistDiscovery"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DiscoveryQualifyLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "You seal a quasit in a bottle, which you prepare for use as an extract. You activate the extract by throwing the bottle at a square within 30 feet, releasing the quasit. The quasit is not under the your control, but is otherwise treated as a summoned creature. The quasit remains for (CASTERLEVEL) rounds. Creating a pickled quasit requires a 4th-level extract."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 45,
+    "record_key": "Discovery ~ Pickled Quasit"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

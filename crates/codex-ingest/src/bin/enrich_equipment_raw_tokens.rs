@@ -597,6 +597,15 @@ fn main() {
         "blood_of_shadows",
         "blood_of_the_elements",
         "blood_of_the_moon",
+        "blood_of_the_night",
+        "champions_of_balance",
+        "champions_of_corruption",
+        "champions_of_purity",
+        "cohorts_and_companions",
+        "demon_hunters_handbook",
+        "dirty_tactics_toolbox",
+        "disciples_doctrine",
+        "divine_anthology",
         // END GENERATED book_registry equipment_raw_token_books
     ];
 

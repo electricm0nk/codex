@@ -1,0 +1,152 @@
+[
+  {
+    "key": "Construct Rider ~ Class Skills",
+    "class": "Alchemist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 7
+    }
+  },
+  {
+    "key": "Construct Rider ~ Craft Mount",
+    "class": "Alchemist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 7
+    }
+  },
+  {
+    "key": "Construct Rider ~ Diminished Extracts",
+    "class": "Alchemist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 7
+    }
+  },
+  {
+    "key": "Dread Investigator ~ Delayed Inspiration",
+    "class": "Alchemist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 45
+    }
+  },
+  {
+    "key": "Dread Investigator ~ Embalming Fluids",
+    "class": "Alchemist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 45
+    }
+  },
+  {
+    "key": "Dread Investigator ~ Negative Energy Resistance",
+    "class": "Alchemist",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 45
+    }
+  },
+  {
+    "key": "Dread Investigator ~ Reanimation Fluid",
+    "class": "Alchemist",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 45
+    }
+  },
+  {
+    "key": "Investigator ~ Inspiration",
+    "class": "Alchemist",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 45
+    }
+  },
+  {
+    "key": "Investigator ~ Studied Combat",
+    "class": "Alchemist",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 45
+    }
+  },
+  {
+    "key": "Investigator ~ Studied Strike",
+    "class": "Alchemist",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 45
+    }
+  }
+]

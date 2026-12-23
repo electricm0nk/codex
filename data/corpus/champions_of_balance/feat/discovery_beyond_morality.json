@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Discovery (Beyond Morality)",
+    "category": "Discovery",
+    "name": "Discovery (Beyond Morality)",
+    "description": "As long as you are neutral, you may choose to be treated as the most favorable alignment when affected by spells whose effects vary based on alignment (such as holy word). If you are neutral in relation to evil and good, you may choose to be treated as good or evil. If you are neutral in relation to chaos and law, you may choose to be treated as lawful or chaotic. You may only choose to be treated as one alignment type along a single axis at a time.",
+    "prerequisites": [
+      "PREVARGTEQ:FeatQualifier_WizardLVL,9"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_feats.lst",
+    "sha256": "0ba88e206d721185b8d99a304e1b57a25741a1009a694d2d2692c9c914ddb8ed",
+    "line": 30,
+    "record_key": "Discovery (Beyond Morality)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

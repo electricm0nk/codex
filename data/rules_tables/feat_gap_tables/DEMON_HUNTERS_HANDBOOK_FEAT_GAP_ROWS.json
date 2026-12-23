@@ -1,0 +1,60 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/DEMON_HUNTERS_HANDBOOK_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 3,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "Demonic Nemesis",
+      "category": "Combat",
+      "name": "Demonic Nemesis",
+      "description": "You are well acquainted with the machinations of a particular demon lord. You're resistant to his tricks, and have no fear of his minions. When you take this feat, choose a demon lord. When fighting followers of that demon lord, including cultists or demons, you gain a +2 bonus on damage rolls and rolls to confirm critical hits against these creatures. Special: You can take this feat more than once. Each time you do, you must choose a new demon lord."
+    },
+    {
+      "key": "Exorcist's Rebuttal",
+      "category": "General",
+      "name": "Exorcist's Rebuttal",
+      "description": "You've experienced the suffocating grip of demonic possession. The event left you emotionally scarred, but it also tempered your mind against the prying magic of evil enchantments. If you use your Improved Iron Will feat to reroll a Will save against a compulsion effect and successfully save against the effect, the creature that created the effect (if it originated from a creature) takes id4 points of Wisdom damage."
+    },
+    {
+      "key": "Outer Planes Traveler",
+      "category": "General",
+      "name": "Outer Planes Traveler",
+      "description": "You have seen the outer reaches of the multiverse, and have gleaned knowledge from these alien realms. You have a special affinity for one of these realms in particular, and carry some of that plane's power within you. Choose one of the planes below. The alignment of the plane must be within one step of your alignment. You gain a +2 bonus on saves against spells and spelllike abilities with the associated descriptor, and you cast spells with that descriptor at +i caster level.; Heaven LG Light; Nirvana NG Good; Elysium CG Emotion; Axis LN Lawful; The Boneyard N Death; The Maelstrom CN Chaotic; Hell LE Pain; Abaddon NE Evil; The Abyss CE Fear"
+    },
+    {
+      "key": "Vengeful Banisher",
+      "category": "Story",
+      "name": "Vengeful Banisher",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Coordinated Distraction",
+      "category": "Combat",
+      "name": "Coordinated Distraction",
+      "description": "When working in tandem, you can make it difficult for foes to use their magical abilities. When you and at least one ally with this feat threaten the same enemy, the enemy treats the DC to cast spells defensively as 2 higher for each threatening character with this feat. If you or your allies are incapable of taking an attack of opportunity against the target for any reason, the effects of this feat do not apply."
+    },
+    {
+      "key": "Punch Through",
+      "category": "Combat",
+      "name": "Punch Through",
+      "description": "You and your allies are adept at bypassing enemy defenses. As a full-round action, you may make a single attack against a target. If the attack hits and deals damage to the target, all of your allies with this feat ignore up to 5 points of damage reduction against the same target for 1 round. This feat does not apply to damage reduction without a type (such as DR 10/-)."
+    },
+    {
+      "key": "Spell Chaln",
+      "category": "Teamwork",
+      "name": "Spell Chaln",
+      "description": "You help your allies bypass your foes' magical defenses. Whenever you make a successful caster level check to overcome a target's spell resistance, the next ally who also has this feat that attempts to overcome the same target's spell resistance can roll twice when attempting his own caster level check, taking the better result. This benefit must be used within l round or else it is lost."
+    }
+  ]
+}

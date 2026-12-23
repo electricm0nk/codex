@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Legend Subdomain",
+    "name": "Legend Subdomain",
+    "class": "Inquisitor Domain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Legend Subdomain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Inquisitor Domain ~ Legend Subdomain],[PREABILITY:1,CATEGORY=Special Ability,Core Domain ~ Legend Subdomain],[PREVARLT:GloryDomain,1]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:BypassInquisititorDomain,1],[PREVARGTEQ:InquisitorSubdomainLegend,1]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainGloryLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainGloryDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainGloryTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GloryDomain|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Touch of Glory"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Witness the Legend|PREVARGTEQ:DomainGloryLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Hero's Fortune|PREVAREQ:Heroic,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Marked for Glory|PREVARLT:Heroic,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainGloryLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainGloryDC|10+(DomainGloryLVL/2)+CHA|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainGloryTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GloryDomain|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_abilities_class_ma_oa.lst",
+    "sha256": "ff32a8e186bc9e13eff68e8963c24c17782c224eb89c6843c28f49f9be1bc2c6",
+    "line": 15,
+    "record_key": "Inquisitor Domain ~ Legend Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

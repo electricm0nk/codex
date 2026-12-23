@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Domain Power ~ Sacred Threshold",
+    "name": "Sacred Threshold",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Inquisitor",
+      "Paladin"
+    ],
+    "description": "As a standard action, you can bless a door, a window, or another portal with a touch. For 1 minute, you can increase or decrease the DC of any check to unlock or force open the portal by %1. In addition, your first ally to pass through the portal during this time gains 1d4+%1 temporary hit points. These temporary hit points last for 1 minute. You can use this ability %2 times per day.|DomainTravelLVL/2|DomainTravelTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Sacred Threshold"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can bless a door, a window, or another portal with a touch. For 1 minute, you can increase or decrease the DC of any check to unlock or force open the portal by %1. In addition, your first ally to pass through the portal during this time gains 1d4+%1 temporary hit points. These temporary hit points last for 1 minute. You can use this ability %2 times per day.|DomainTravelLVL/2|DomainTravelTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_abilities_class_ui.lst",
+    "sha256": "60d2add9e7c3db50da62b2f70ac028cc4c35762ba23c8ca3d667f30081d25edf",
+    "line": 26,
+    "record_key": "Domain Power ~ Sacred Threshold"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -477,6 +477,41 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "blood_of_the_moon",
         files: &["pathfinder/paizo/player_companion/blood_of_the_moon/botm_feats.lst"],
     },
+    BookInput {
+        rule_set: RuleSetId::BloodOfTheNight,
+        slug: "blood_of_the_night",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_night/botn_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ChampionsOfBalance,
+        slug: "champions_of_balance",
+        files: &["pathfinder/paizo/player_companion/champions_of_balance/cob_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ChampionsOfCorruption,
+        slug: "champions_of_corruption",
+        files: &["pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::CohortsAndCompanions,
+        slug: "cohorts_and_companions",
+        files: &["pathfinder/paizo/player_companion/cohorts_and_companions/cac_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DemonHuntersHandbook,
+        slug: "demon_hunters_handbook",
+        files: &["pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DirtyTacticsToolbox,
+        slug: "dirty_tactics_toolbox",
+        files: &["pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DisciplesDoctrine,
+        slug: "disciples_doctrine",
+        files: &["pathfinder/paizo/player_companion/disciples_doctrine/dd_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

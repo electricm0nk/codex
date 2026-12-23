@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Domain Power ~ Enduring Ritual",
+    "name": "Enduring Ritual",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Inquisitor",
+      "Paladin"
+    ],
+    "description": "As a swift action when you cast a spell with a duration of at least %1 minutes, you can increase the spell's effective caster level by %2 for the purpose of determining its duration and preventing attempts to dispel it. You can use this ability %3 times per day.|DomainMagicLVL|min(3,1+(DomainMagicLVL/10))|DomainMagicTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Enduring Ritual"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action when you cast a spell with a duration of at least %1 minutes, you can increase the spell's effective caster level by %2 for the purpose of determining its duration and preventing attempts to dispel it. You can use this ability %3 times per day.|DomainMagicLVL|min(3,1+(DomainMagicLVL/10))|DomainMagicTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 58,
+    "record_key": "Domain Power ~ Enduring Ritual"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

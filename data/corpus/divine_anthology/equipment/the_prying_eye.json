@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2200.0,
+    "description": "Level 7 Universalist",
+    "key": "The Prying Eye",
+    "name": "The Prying Eye",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Book.Spellbook"
+      },
+      {
+        "key": "NUMPAGES",
+        "value": "100"
+      },
+      {
+        "key": "PAGEUSAGE",
+        "value": "max(SPELLLEVEL,1)"
+      },
+      {
+        "key": "COST",
+        "value": "2200"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Preparation Ritual ~ Keen Perception"
+      },
+      {
+        "key": "SPROP",
+        "value": "Level 7 Universalist"
+      },
+      {
+        "key": "SPROP",
+        "value": "Spells - 4.arcane eye, eyes of the void, medusa's bane; 3.arcane sight, channel the gift, fractions of heal and harm; 2.darkvision, burning gaze, see invisibility, spell gauge; 1.countless eyes, detect secret doors, identify, invisibility alarm, see alignment, true strike"
+      },
+      {
+        "key": "SPROP",
+        "value": "Preparation Ritual - Keen Perception"
+      }
+    ],
+    "weight_lbs": 3.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_equip_general.lst",
+    "record_key": "The Prying Eye",
+    "sha256": "1bbc1d9c6d5119610a7bca36fc45b8cd650e1cb36ebb6646e3b62ec04725b9e0"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

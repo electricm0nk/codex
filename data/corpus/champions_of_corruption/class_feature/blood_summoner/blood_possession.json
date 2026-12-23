@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Blood Summoner ~ Blood Possession",
+    "name": "Blood Possession",
+    "class": "Blood Summoner",
+    "description": "as a full-round action, a blood summoner's eidolon can enter and control the body of any corporeal creature that has blood. This ability functions as marionette possession, except that the eidolon's body also enters the target and the target can be unwilling.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blood Summoner ~ Blood Possession"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SummonerClassFeatures.SpecialQuality.Supernatural.SummonerMergeForms"
+      },
+      {
+        "key": "DESC",
+        "value": "as a full-round action, a blood summoner's eidolon can enter and control the body of any corporeal creature that has blood. This ability functions as marionette possession, except that the eidolon's body also enters the target and the target can be unwilling."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 25,
+    "record_key": "Blood Summoner ~ Blood Possession"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 36730.0,
+    "description": null,
+    "key": "Phoenix Armor",
+    "name": "Phoenix Armor",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "36730"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +2 ~ Armor"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "Fire Resistance full plate"
+      }
+    ],
+    "weight_lbs": 50.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_equip.lst",
+    "record_key": "Phoenix Armor",
+    "sha256": "bc30432d4df42413eeeb9a1b28c71af2cc9c4d98ffda96def735dd5786ffa4ef"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

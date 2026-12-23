@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Domain Power ~ Entrancing Aura",
+    "name": "Entrancing Aura",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Inquisitor",
+      "Paladin"
+    ],
+    "description": "You can emit an imperceptible 30-foot aura of distraction as a standard action for %1 rounds. These rounds need not be consecutive. Enemies within this aura take a -5 penalty on Perception checks and are treated as though they had %2 fewer Hit Dice (minimum 1 Hit Die) for the purpose of your effects that would give them the fascinated condition.|DomainCharmLVL|EntrancingAuraPower",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Entrancing Aura"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EntrancingAuraPower|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can emit an imperceptible 30-foot aura of distraction as a standard action for %1 rounds. These rounds need not be consecutive. Enemies within this aura take a -5 penalty on Perception checks and are treated as though they had %2 fewer Hit Dice (minimum 1 Hit Die) for the purpose of your effects that would give them the fascinated condition.|DomainCharmLVL|EntrancingAuraPower"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EntrancingAuraPower|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EntrancingAuraPower|1|PREVARGTEQ:DomainCharmLVL,16"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 59,
+    "record_key": "Domain Power ~ Entrancing Aura"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

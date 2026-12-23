@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Construct Rider ~ Diminished Extracts",
+    "name": "Diminished Extracts",
+    "class": "Alchemist",
+    "description": "A construct rider may prepare one fewer extract of each level than normal. If this reduces the number to 0, he may prepare extracts of that level only if his Intelligence allows bonus extracts of that level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Construct Rider ~ Diminished Extracts"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Feature.ConstructRiderClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "A construct rider may prepare one fewer extract of each level than normal. If this reduces the number to 0, he may prepare extracts of that level only if his Intelligence allows bonus extracts of that level."
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Alchemist;LEVEL=1|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Alchemist;LEVEL=2|-1|PREVARGTEQ:AlchemistLVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Alchemist;LEVEL=3|-1|PREVARGTEQ:AlchemistLVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Alchemist;LEVEL=4|-1|PREVARGTEQ:AlchemistLVL,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Alchemist;LEVEL=5|-1|PREVARGTEQ:AlchemistLVL,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Alchemist;LEVEL=6|-1|PREVARGTEQ:AlchemistLVL,16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 11,
+    "record_key": "Construct Rider ~ Diminished Extracts"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

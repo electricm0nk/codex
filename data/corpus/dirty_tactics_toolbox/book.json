@@ -1,0 +1,233 @@
+{
+  "campaign": "Dirty Tactics Toolbox",
+  "generated_by": "scripts/book_lane.py",
+  "id": "dirty_tactics_toolbox",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 62,
+      "pcgen": 62
+    },
+    "companion": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dirty_tactics_toolbox:companion:calistrian_wasp_change_shape",
+          "dirty_tactics_toolbox:companion:calistrian_wasp_poison",
+          "dirty_tactics_toolbox:companion:familiar_wasp_calistrian",
+          "dirty_tactics_toolbox:companion:familiar_wasp_giant",
+          "dirty_tactics_toolbox:companion:giant_wasp_poison"
+        ]
+      },
+      "held": 0,
+      "pcgen": 5
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 34,
+      "pcgen": 34
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 20,
+      "pcgen": 20
+    },
+    "feat": {
+      "excluded": {},
+      "held": 39,
+      "pcgen": 39
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dirty_tactics_toolbox:spell:blend_with_surroundings",
+          "dirty_tactics_toolbox:spell:body_double",
+          "dirty_tactics_toolbox:spell:drain_poison",
+          "dirty_tactics_toolbox:spell:garden_of_peril",
+          "dirty_tactics_toolbox:spell:grasping_tentacles",
+          "dirty_tactics_toolbox:spell:grease_greater",
+          "dirty_tactics_toolbox:spell:hide_weapon",
+          "dirty_tactics_toolbox:spell:invigorating_poison",
+          "dirty_tactics_toolbox:spell:neutralize_poison_greater",
+          "dirty_tactics_toolbox:spell:poison_breath",
+          "dirty_tactics_toolbox:spell:selective_invisibility",
+          "dirty_tactics_toolbox:spell:sense_vitals",
+          "dirty_tactics_toolbox:spell:shifting_shadows",
+          "dirty_tactics_toolbox:spell:sword_to_snake",
+          "dirty_tactics_toolbox:spell:toxic_rupture",
+          "dirty_tactics_toolbox:spell:venomous_bite"
+        ]
+      },
+      "held": 0,
+      "pcgen": 16
+    },
+    "template": {
+      "excluded": {},
+      "held": 23,
+      "pcgen": 23
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dirty_tactics_toolbox:trait:trait_among_humans",
+          "dirty_tactics_toolbox:trait:trait_bauble_fascination",
+          "dirty_tactics_toolbox:trait:trait_business_venturer",
+          "dirty_tactics_toolbox:trait:trait_canopy_prowler",
+          "dirty_tactics_toolbox:trait:trait_fiendish_sniper",
+          "dirty_tactics_toolbox:trait:trait_illusion_obsession",
+          "dirty_tactics_toolbox:trait:trait_inquisitive_banterer",
+          "dirty_tactics_toolbox:trait:trait_nine_tailed_scion",
+          "dirty_tactics_toolbox:trait:trait_prankster"
+        ]
+      },
+      "held": 0,
+      "pcgen": 9
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 193,
+    "records_redacted": 10,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id dirty_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/dirty_tactics_toolbox (after the join's generators), then check",
+      "what": "companion: 5 unit(s) not made in the lane",
+      "where": "data/corpus/dirty_tactics_toolbox/companion/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id dirty_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/dirty_tactics_toolbox (after the join's generators), then check",
+      "what": "spell: 16 unit(s) not made in the lane",
+      "where": "data/corpus/dirty_tactics_toolbox/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id dirty_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/dirty_tactics_toolbox (after the join's generators), then check",
+      "what": "trait: 9 unit(s) not made in the lane",
+      "where": "data/corpus/dirty_tactics_toolbox/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id dirty_tactics_toolbox --pcgen-path pathfinder/paizo/player_companion/dirty_tactics_toolbox",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/dirty_tactics_toolbox/"
+    }
+  ],
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 80,
+        "date": "2015-09"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 53,
+        "file": "dtt_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 60,
+        "code": "DTT"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 70,
+        "code": "DTT"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 67
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 60,
+        "variant": "DirtyTacticsToolbox"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 60
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 60
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 60
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 79,
+        "variant": "DirtyTacticsToolbox"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 79,
+        "variant": "DirtyTacticsToolbox"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 79,
+        "variant": "DirtyTacticsToolbox"
+      }
+    ]
+  }
+}

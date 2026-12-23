@@ -837,6 +837,15 @@ rules_tables_registry! {
         "equipment_gap_tables/BLOOD_OF_SHADOWS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::BLOOD_OF_SHADOWS_GAP_ROWS);
         "equipment_gap_tables/BLOOD_OF_THE_ELEMENTS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::BLOOD_OF_THE_ELEMENTS_GAP_ROWS);
         "equipment_gap_tables/BLOOD_OF_THE_MOON_GAP_ROWS" => of_table(&cat::equipment_gap_tables::BLOOD_OF_THE_MOON_GAP_ROWS);
+        "equipment_gap_tables/BLOOD_OF_THE_NIGHT_GAP_ROWS" => of_table(&cat::equipment_gap_tables::BLOOD_OF_THE_NIGHT_GAP_ROWS);
+        "equipment_gap_tables/CHAMPIONS_OF_BALANCE_GAP_ROWS" => of_table(&cat::equipment_gap_tables::CHAMPIONS_OF_BALANCE_GAP_ROWS);
+        "equipment_gap_tables/CHAMPIONS_OF_CORRUPTION_GAP_ROWS" => of_table(&cat::equipment_gap_tables::CHAMPIONS_OF_CORRUPTION_GAP_ROWS);
+        "equipment_gap_tables/CHAMPIONS_OF_PURITY_GAP_ROWS" => of_table(&cat::equipment_gap_tables::CHAMPIONS_OF_PURITY_GAP_ROWS);
+        "equipment_gap_tables/COHORTS_AND_COMPANIONS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::COHORTS_AND_COMPANIONS_GAP_ROWS);
+        "equipment_gap_tables/DEMON_HUNTERS_HANDBOOK_GAP_ROWS" => of_table(&cat::equipment_gap_tables::DEMON_HUNTERS_HANDBOOK_GAP_ROWS);
+        "equipment_gap_tables/DIRTY_TACTICS_TOOLBOX_GAP_ROWS" => of_table(&cat::equipment_gap_tables::DIRTY_TACTICS_TOOLBOX_GAP_ROWS);
+        "equipment_gap_tables/DISCIPLES_DOCTRINE_GAP_ROWS" => of_table(&cat::equipment_gap_tables::DISCIPLES_DOCTRINE_GAP_ROWS);
+        "equipment_gap_tables/DIVINE_ANTHOLOGY_GAP_ROWS" => of_table(&cat::equipment_gap_tables::DIVINE_ANTHOLOGY_GAP_ROWS);
         // END GENERATED book_registry equipment_gap_package
         // BEGIN GENERATED book_registry feat_gap_package (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_RULEBOOK_FEAT_GAP_ROWS);
@@ -893,6 +902,13 @@ rules_tables_registry! {
         "feat_gap_tables/BLOOD_OF_SHADOWS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::BLOOD_OF_SHADOWS_FEAT_GAP_ROWS);
         "feat_gap_tables/BLOOD_OF_THE_ELEMENTS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::BLOOD_OF_THE_ELEMENTS_FEAT_GAP_ROWS);
         "feat_gap_tables/BLOOD_OF_THE_MOON_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::BLOOD_OF_THE_MOON_FEAT_GAP_ROWS);
+        "feat_gap_tables/BLOOD_OF_THE_NIGHT_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::BLOOD_OF_THE_NIGHT_FEAT_GAP_ROWS);
+        "feat_gap_tables/CHAMPIONS_OF_BALANCE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CHAMPIONS_OF_BALANCE_FEAT_GAP_ROWS);
+        "feat_gap_tables/CHAMPIONS_OF_CORRUPTION_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CHAMPIONS_OF_CORRUPTION_FEAT_GAP_ROWS);
+        "feat_gap_tables/COHORTS_AND_COMPANIONS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::COHORTS_AND_COMPANIONS_FEAT_GAP_ROWS);
+        "feat_gap_tables/DEMON_HUNTERS_HANDBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::DEMON_HUNTERS_HANDBOOK_FEAT_GAP_ROWS);
+        "feat_gap_tables/DIRTY_TACTICS_TOOLBOX_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::DIRTY_TACTICS_TOOLBOX_FEAT_GAP_ROWS);
+        "feat_gap_tables/DISCIPLES_DOCTRINE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::DISCIPLES_DOCTRINE_FEAT_GAP_ROWS);
         // END GENERATED book_registry feat_gap_package
         "simple_kind_tables/SEVEN_KIND_DIRS" => of_table(&cat::simple_kind_tables::SEVEN_KIND_DIRS);
         "beastiary1/companion_data/COMPANIONS" => of_table(&cat::beastiary1::companion_data::COMPANIONS);

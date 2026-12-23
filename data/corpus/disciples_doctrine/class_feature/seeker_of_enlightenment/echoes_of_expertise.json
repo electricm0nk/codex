@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Seeker of Enlightenment ~ Echoes of Expertise",
+    "name": "Echoes of Expertise",
+    "class": "Seeker of Enlightenment",
+    "description": "A seeker of enlightenment gains a +%1 bonus on checks attempted with the two skills determined by her phantom's emotional focus. When the phantom is confined to the seeker of enlightenment's consciousness, it grants a +%2 bonus on saving throws against mind-affecting effects. Once per day as a free action, the seeker of enlightenment can attempt a check with any Knowledge skill, including one in which she is not trained, and add %1 on the check.|SpiritualistLvl|ExpertiseEchoesBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Seeker of Enlightenment ~ Echoes of Expertise"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpiritualistClassFeatures.SeekerOfEnlightenmentClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ExpertiseEchoesBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PhantomEmotionalFocus_Anger|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PhantomEmotionalFocus_Dedication|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PhantomEmotionalFocus_Despair|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PhantomEmotionalFocus_Fear|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PhantomEmotionalFocus_Hatred|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PhantomEmotionalFocus_Jealousy|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PhantomEmotionalFocus_Zeal|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A seeker of enlightenment gains a +%1 bonus on checks attempted with the two skills determined by her phantom's emotional focus. When the phantom is confined to the seeker of enlightenment's consciousness, it grants a +%2 bonus on saving throws against mind-affecting effects. Once per day as a free action, the seeker of enlightenment can attempt a check with any Knowledge skill, including one in which she is not trained, and add %1 on the check.|SpiritualistLvl|ExpertiseEchoesBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Seeker Emotional Focus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ExpertiseEchoesBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ExpertiseEchoesBonus|2|PREVARGTEQ:SpiritualistLvl,12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/support/dd_abilities_class_oa.lst",
+    "sha256": "a3659037d491cd4388465d2cbaf19f7737f2c801a8a6feff3de3330d381eb451",
+    "line": 36,
+    "record_key": "Seeker of Enlightenment ~ Echoes of Expertise"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

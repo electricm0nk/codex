@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Divine Champion ~ Obedient Champion",
+    "name": "Obedient Champion",
+    "class": "Warpriest",
+    "description": "The divine champion gains Deific Obedience as a bonus feat, even if he doesn't meet the feat's prerequisites. When a divine champion gains boons from this feat, he gains the appropriate sentinel boon offered by his deity, rather than gaining the exalted boon.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Champion ~ Obedient Champion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warpriest Class Features.DivineChampionClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SentinelBoonLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The divine champion gains Deific Obedience as a bonus feat, even if he doesn't meet the feat's prerequisites. When a divine champion gains boons from this feat, he gains the appropriate sentinel boon offered by his deity, rather than gaining the exalted boon."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Deific Obedience"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeificBoonLVL|-TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SentinelBoonLVL|TL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_abilities_class_isg.lst",
+    "sha256": "c33a1db8a4ac5892fdf9ea3fccab120b48363ad8012e8433f5fce9020cf19625",
+    "line": 24,
+    "record_key": "Divine Champion ~ Obedient Champion"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

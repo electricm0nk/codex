@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "Boot Trick ~ Cleat Stomp",
+    "name": "Cleat Stomp",
+    "description": "When you make a successful unarmed strike against an opponent while wearing a pair of boots with cleats (UE p.88), the target takes 1 point of bleed damage. The bleed damage can be stopped by a successful DC 15 Heal skill check or by magical healing. The effects of this trick stack with other sources of bleed damage but not with other bleed damage dealt by this trick.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Boot Trick ~ Cleat Stomp"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When you make a successful unarmed strike against an opponent while wearing a pair of boots with cleats (UE p.88), the target takes 1 point of bleed damage. The bleed damage can be stopped by a successful DC 15 Heal skill check or by magical healing. The effects of this trick stack with other sources of bleed damage but not with other bleed damage dealt by this trick."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 19,
+    "record_key": "Boot Trick ~ Cleat Stomp"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -51,7 +51,10 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Charged Item / 10 Maximum",
+          "CHARGES[10]"
+        ],
         "identity": "Animal Disguise Kit",
         "intelligent_item": null,
         "is_modifier": false,
@@ -745,15 +748,19 @@
     "tiger_hide.json": {
       "record": {
         "ability_score_bonus": null,
-        "armor_class_bonus_type": null,
-        "armor_class_chain_bonus": null,
+        "armor_class_bonus_type": "Armor",
+        "armor_class_chain_bonus": 4,
         "base_damage_dice": null,
         "base_item": null,
         "cost_gp": 15.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Enhancement Cost",
+          "44950",
+          "Special Ability ~ +3 ~ Armor"
+        ],
         "identity": "Tiger Hide",
         "intelligent_item": null,
         "is_modifier": false,
@@ -763,14 +770,19 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
-          "armor_class_bonus": null,
-          "max_dex": null,
-          "spell_failure": null
+          "armor_check_penalty": -1,
+          "armor_class_bonus": 4,
+          "max_dex": 6,
+          "spell_failure": 10.0
         },
         "stated_bonuses": [],
         "states_base_damage": false,
-        "var_bonuses": [],
+        "var_bonuses": [
+          {
+            "bonus": 1,
+            "name": "ArmorCheckPenalty"
+          }
+        ],
         "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": 25.0,
@@ -786,20 +798,35 @@
         "ability_score_bonus": null,
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
-        "base_damage_dice": null,
+        "base_damage_dice": {
+          "count": 1,
+          "die_size": 8
+        },
         "base_item": null,
         "cost_gp": 15.0,
-        "critical_multiplier": null,
-        "critical_threat_range": null,
+        "critical_multiplier": 2,
+        "critical_threat_range": [
+          20,
+          20
+        ],
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Enhancement Cost",
+          "59350",
+          "Special Ability ~ +4 ~ Weapon",
+          "Special Ability ~ Shock ~ Weapon",
+          "Material ~ Steel"
+        ],
         "identity": "Trident of the Storm Captain",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
         "name": "Trident of the Storm Captain",
-        "skill_check_bonus": null,
+        "skill_check_bonus": {
+          "bonus": 4,
+          "skill": "Profession (Sailor),Swim"
+        },
         "spell_resistance_bonus": null,
         "stat_effect": {
           "armor_check_penalty": null,
@@ -807,13 +834,24 @@
           "max_dex": null,
           "spell_failure": null
         },
-        "stated_bonuses": [],
-        "states_base_damage": false,
+        "stated_bonuses": [
+          {
+            "bonus_type": "Competence",
+            "target": "skill:profession_sailor",
+            "value": 4
+          },
+          {
+            "bonus_type": "Competence",
+            "target": "skill:swim",
+            "value": 4
+          }
+        ],
+        "states_base_damage": true,
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": 4.0,
-        "wield_category": null
+        "wield_category": "OneHanded"
       },
       "source_ref": {
         "line": 1,

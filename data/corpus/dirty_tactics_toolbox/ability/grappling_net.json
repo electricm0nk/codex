@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "Net Trick ~ Grappling Net",
+    "name": "Grappling Net",
+    "description": "When you attempt a grapple combat maneuver check against a foe entangled by a net whose trailing rope you control, you do not take a penalty on the grapple combat maneuver check for not having two hands free, and you gain a +4 bonus on the check. If you successfully pin the target while it is still entangled by the net, you can use the net to tie up the target as a swift action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Net Trick ~ Grappling Net"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When you attempt a grapple combat maneuver check against a foe entangled by a net whose trailing rope you control, you do not take a penalty on the grapple combat maneuver check for not having two hands free, and you gain a +4 bonus on the check. If you successfully pin the target while it is still entangled by the net, you can use the net to tie up the target as a swift action."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 31,
+    "record_key": "Net Trick ~ Grappling Net"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

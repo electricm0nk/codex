@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Reckless Moves",
+    "category": "Betrayal",
+    "name": "Reckless Moves",
+    "description": "You and your teammates push and pull each other to maintain your balance in precarious circumstances. If you are adjacent to an ally who also has this feat, you can initiate this feat as a free action to use the ally as a counterweight to improve your balance. You gain a +4 bonus on Acrobatics, Climb, and Stealth checks while the abettor takes a -2 penalty on Acrobatics, Climb, and Stealth checks as long as this feat remains in effect.",
+    "prerequisites": [
+      "PRESKILL:1,Acrobatics=3",
+      "PRETEXT:Acrobatics 3 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst",
+    "sha256": "8c192ddaa64e9a89fafcba66210d233a1ab0a29f5fa9bb24881b636843588e2b",
+    "line": 21,
+    "record_key": "Reckless Moves"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -578,5 +578,14 @@ pub enum RuleSetId {
     BloodOfShadows,
     BloodOfTheElements,
     BloodOfTheMoon,
+    BloodOfTheNight,
+    ChampionsOfBalance,
+    ChampionsOfCorruption,
+    ChampionsOfPurity,
+    CohortsAndCompanions,
+    DemonHuntersHandbook,
+    DirtyTacticsToolbox,
+    DisciplesDoctrine,
+    DivineAnthology,
     // END GENERATED book_registry rule_set_variant
 }

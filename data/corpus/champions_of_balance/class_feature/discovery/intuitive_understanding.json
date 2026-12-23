@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Discovery ~ Intuitive Understanding",
+    "name": "Intuitive Understanding",
+    "class": "Alchemist",
+    "description": "If the alchemist drinks an extract of the divination school while under the effects of a cognatogen (UM p15), his effective caster level temporarily increases by 2. In addition, while under the effects of a cognatogen, the alchemist may use",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Intuitive Understanding"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.AlchemistDiscovery.SpellLike.AlchemistMutagenMod"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Discovery ~ Cognatogen"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DiscoveryQualifyLVL,4"
+      },
+      {
+        "key": "DESC",
+        "value": "If the alchemist drinks an extract of the divination school while under the effects of a cognatogen (UM p15), his effective caster level temporarily increases by 2. In addition, while under the effects of a cognatogen, the alchemist may use"
+      },
+      {
+        "key": "DESC",
+        "value": " augury |PREVARLT:AlchemistDiscoveryLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": " divination |PREVARGTEQ:AlchemistDiscoveryLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "once as a spell-like ability (caster level equal to his alchemist level)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 15,
+    "record_key": "Discovery ~ Intuitive Understanding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

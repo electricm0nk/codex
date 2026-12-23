@@ -12,12 +12,15 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Blinding ~ Shield",
+          "Special Ability ~ +1 ~ Shield"
+        ],
         "identity": "Brilliant Bulwark",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
-        "is_shield": false,
+        "is_shield": true,
         "name": "Brilliant Bulwark",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -52,11 +55,14 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "Beaming",
+        "identity": "Special Ability ~ Beaming ~ Ranged",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Beaming",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -96,6 +102,18 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "grants": [
+            "ShadowStuff",
+            "Masterwork",
+            "Magic"
+          ],
+          "terms": [
+            {
+              "flat_gp": 12500.0
+            }
+          ]
+        },
         "name": "Shadowcraft Weapon",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -130,11 +148,23 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "Shadow Stuff",
+        "identity": "Material ~ Shadowcraft",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "grants": [
+            "ShadowStuff",
+            "Masterwork",
+            "Magic"
+          ],
+          "terms": [
+            {
+              "flat_gp": 12500.0
+            }
+          ]
+        },
         "name": "Shadow Stuff",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -169,7 +199,7 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "Shadow Stuff Enervative",
+        "identity": "Special Quality ~ Shadowcraft / Enervative ~ Weapon",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
@@ -208,7 +238,7 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "Shadow Stuff Focused",
+        "identity": "Special Quality ~ Shadowcraft / Focused ~ Melee",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
@@ -247,7 +277,7 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "Shadow Stuff Lashing",
+        "identity": "Special Quality ~ Shadowcraft / Lashing ~ Melee",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
@@ -286,11 +316,14 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "Shadowshooting",
+        "identity": "Special Ability ~ Shadowshooting ~ Ranged",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Shadowshooting",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -330,6 +363,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Beaming",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -369,6 +405,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Shadowshooting",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -591,13 +630,25 @@
         "ability_score_bonus": null,
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
-        "base_damage_dice": null,
+        "base_damage_dice": {
+          "count": 1,
+          "die_size": 4
+        },
         "base_item": null,
         "cost_gp": 0.0,
-        "critical_multiplier": null,
-        "critical_threat_range": null,
+        "critical_multiplier": 2,
+        "critical_threat_range": [
+          19,
+          20
+        ],
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Enhancement Cost",
+          "14625",
+          "Special Ability ~ +1 ~ Weapon",
+          "Material ~ Shadowcraft",
+          "Special Ability ~ Stalking ~ Weapon"
+        ],
         "identity": "Feast of Rats",
         "intelligent_item": null,
         "is_modifier": false,
@@ -613,12 +664,12 @@
           "spell_failure": null
         },
         "stated_bonuses": [],
-        "states_base_damage": false,
+        "states_base_damage": true,
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": 1.0,
-        "wield_category": null
+        "wield_category": "Light"
       },
       "source_ref": {
         "line": 1,
@@ -630,11 +681,17 @@
         "ability_score_bonus": null,
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
-        "base_damage_dice": null,
+        "base_damage_dice": {
+          "count": 1,
+          "die_size": 6
+        },
         "base_item": null,
         "cost_gp": null,
-        "critical_multiplier": null,
-        "critical_threat_range": null,
+        "critical_multiplier": 2,
+        "critical_threat_range": [
+          20,
+          20
+        ],
         "damage_size_steps": 0,
         "eqmod_references": [],
         "identity": "Gloom",
@@ -652,7 +709,7 @@
           "spell_failure": null
         },
         "stated_bonuses": [],
-        "states_base_damage": false,
+        "states_base_damage": true,
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
@@ -865,7 +922,7 @@
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
-        "base_item": null,
+        "base_item": "Rod",
         "cost_gp": 35000.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
@@ -904,12 +961,15 @@
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
-        "base_item": null,
+        "base_item": "Rod",
         "cost_gp": 5500.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 3",
+          "CHARGES[3]"
+        ],
         "identity": "Rod (Eclipsed)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -943,12 +1003,15 @@
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
-        "base_item": null,
+        "base_item": "Rod",
         "cost_gp": 12250.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 3",
+          "CHARGES[3]"
+        ],
         "identity": "Rod (Eclipsed/Greater)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -982,12 +1045,15 @@
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
-        "base_item": null,
+        "base_item": "Rod",
         "cost_gp": 1500.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 3",
+          "CHARGES[3]"
+        ],
         "identity": "Rod (Eclipsed/Lesser)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1021,12 +1087,15 @@
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
-        "base_item": null,
+        "base_item": "Rod",
         "cost_gp": 32500.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 3",
+          "CHARGES[3]"
+        ],
         "identity": "Rod (Snuffing)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1060,12 +1129,15 @@
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
-        "base_item": null,
+        "base_item": "Rod",
         "cost_gp": 73000.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 3",
+          "CHARGES[3]"
+        ],
         "identity": "Rod (Snuffing/Greater)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1099,12 +1171,15 @@
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
-        "base_item": null,
+        "base_item": "Rod",
         "cost_gp": 9000.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 3",
+          "CHARGES[3]"
+        ],
         "identity": "Rod (Snuffing/Lesser)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1332,13 +1407,25 @@
         "ability_score_bonus": null,
         "armor_class_bonus_type": null,
         "armor_class_chain_bonus": null,
-        "base_damage_dice": null,
+        "base_damage_dice": {
+          "count": 1,
+          "die_size": 8
+        },
         "base_item": null,
         "cost_gp": 0.0,
-        "critical_multiplier": null,
-        "critical_threat_range": null,
+        "critical_multiplier": 3,
+        "critical_threat_range": [
+          20,
+          20
+        ],
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Enhancement Cost",
+          "43500",
+          "Special Ability ~ +1 ~ Weapon",
+          "Material ~ Shadowcraft",
+          "Special Ability ~ Vicious ~ Melee"
+        ],
         "identity": "Torment of the Midnight Lord",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1354,12 +1441,12 @@
           "spell_failure": null
         },
         "stated_bonuses": [],
-        "states_base_damage": false,
+        "states_base_damage": true,
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": 6.0,
-        "wield_category": null
+        "wield_category": "TwoHanded"
       },
       "source_ref": {
         "line": 1,
