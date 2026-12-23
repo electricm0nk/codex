@@ -120,8 +120,79 @@ batch (`git rm -r data/corpus/<id>`, regenerate), and is a todo entry. Never mer
 
 ## 6. The fixed quick-stage list (B5 writes it)
 
-Not written yet. B5 replaces this line with the stages, each with its measured time and the command. Until then no
-join starts.
+Measured by B5 (CODEX-208) on 2026-12-23, tree `stc50/B5` at `580809bad0` (origin/tranche-50), one stage at a time,
+each with `timeout 900 bash scripts/verify.sh --local --only <stage>`, `CARGO_TARGET_DIR=$HOME/cargo-target/stc50-B5`
+(a warm build folder, 1.6 G, from a stopped earlier run: the two cargo stages in the list will be slower from a cold folder),
+while one other card built on the host. Seconds are wall time of that command (`date +%s.%N` before and after). The raw
+table is in `artifacts/track-b/B5.md`.
+
+**How the candidates were picked.** `QUICK_STAGES` of `scripts/verify.sh` (line 158) less what a workflow runs
+(`grep -n -E 'cargo test|slow_tier|npm test|npm run typecheck|verify\.sh' .github/workflows/*.yml`, and the two
+`python3` steps of `pr-tests.yml` lines 65 and 69), plus `corpus-sweep`, `sheet-rules-check`, `supersession-gate`
+(`token-coverage`, `pi-sweep`, `declared-pi-audit`, `corpus-bundle` are already in `QUICK_STAGES`).
+
+**Left to GitHub (not in the list):** `root-lib` (`pr-tests.yml` `cargo test --locked --workspace`), `frontend-install`,
+`frontend-typecheck`, `frontend-test` (`pr-tests.yml` `npm ci`, `npm run typecheck`, `npm test`), `test-inventory`
+(`pr-tests.yml` line 65), `package-name-guard` (`pr-tests.yml` line 69).
+
+**Too slow for a join: left to GitHub or a todo entry (not in the list, not run again):**
+- `class-dump`: hit the 900 s timeout (exit 124) in `cargo run --locked --bin v06_class_state_dump`; no process of it
+  was left after the timeout. No workflow runs it.
+- `class-census`: not run, by the card (it can take hours). No workflow runs it.
+
+**The list: 36 stages, all passed, sum 1,643.2 s** (`awk -F'\t' '$3==0{s+=$2;n++} END{print n, s}'` over the B5
+timing table). Three stages build with cargo (`corpus-sweep`, `sheet-rules-check`, and the dropped `class-dump`):
+count them as one cargo lane. **No stage wrote a tracked file** (`git status --porcelain` empty after each one). What
+writes is `verify.sh` itself: every run appends one `verification` event to `docs/retro/events/<RETRO_ACTOR, lower case>.jsonl`
+(B5 set `RETRO_EVENTS_DIR` to a scratch folder); in a join tree, commit or restore that file
+(`git checkout -- <path>`, or delete it when the run made it new).
+
+One command for the whole list (stages run in the order given):
+
+```bash
+CARGO_TARGET_DIR=$HOME/cargo-target/stc50-J<n> bash scripts/verify.sh --local --only preflight-disk --only preflight-oracle --only oracle-pin-selftest --only producer-selftest --only doneness-selftest --only package-name-guard-selftest --only name-terms --only slow-list-check --only doc-links-selftest --only doc-links --only pi-redaction-selftest --only provenance-selftest --only reachability-audit-selftest --only reachability-audit --only groundtruth-guard-selftest --only supersession-gate-selftest --only shape-coverage-standing-gate-selftest --only shape-coverage-standing-gate --only cycle-scope-gate-selftest --only missing-engine-tables --only tauri-resources-tracked --only pcgen-residue-gate --only crate-wall --only token-coverage-selftest --only token-coverage --only audit-selftest --only reclaim-selftest --only driver-selftest --only corpus-sweep-selftest --only corpus-trap-audit-selftest --only pi-sweep --only declared-pi-audit --only corpus-bundle --only supersession-gate --only sheet-rules-check --only corpus-sweep
+```
+
+| stage | seconds | command | writes tracked files |
+|---|---:|---|---|
+| `preflight-disk` | 0.3 | `timeout 900 bash scripts/verify.sh --local --only preflight-disk` | no |
+| `preflight-oracle` | 0.4 | `timeout 900 bash scripts/verify.sh --local --only preflight-oracle` | no |
+| `oracle-pin-selftest` | 2.1 | `timeout 900 bash scripts/verify.sh --local --only oracle-pin-selftest` | no |
+| `producer-selftest` | 19.3 | `timeout 900 bash scripts/verify.sh --local --only producer-selftest` | no |
+| `doneness-selftest` | 0.5 | `timeout 900 bash scripts/verify.sh --local --only doneness-selftest` | no |
+| `package-name-guard-selftest` | 2.6 | `timeout 900 bash scripts/verify.sh --local --only package-name-guard-selftest` | no |
+| `name-terms` | 2.6 | `timeout 900 bash scripts/verify.sh --local --only name-terms` | no |
+| `slow-list-check` | 22.8 | `timeout 900 bash scripts/verify.sh --local --only slow-list-check` | no |
+| `doc-links-selftest` | 1.0 | `timeout 900 bash scripts/verify.sh --local --only doc-links-selftest` | no |
+| `doc-links` | 6.1 | `timeout 900 bash scripts/verify.sh --local --only doc-links` | no |
+| `pi-redaction-selftest` | 0.4 | `timeout 900 bash scripts/verify.sh --local --only pi-redaction-selftest` | no |
+| `provenance-selftest` | 0.3 | `timeout 900 bash scripts/verify.sh --local --only provenance-selftest` | no |
+| `reachability-audit-selftest` | 4.2 | `timeout 900 bash scripts/verify.sh --local --only reachability-audit-selftest` | no |
+| `reachability-audit` | 1.9 | `timeout 900 bash scripts/verify.sh --local --only reachability-audit` | no |
+| `groundtruth-guard-selftest` | 0.5 | `timeout 900 bash scripts/verify.sh --local --only groundtruth-guard-selftest` | no |
+| `supersession-gate-selftest` | 0.5 | `timeout 900 bash scripts/verify.sh --local --only supersession-gate-selftest` | no |
+| `shape-coverage-standing-gate-selftest` | 0.8 | `timeout 900 bash scripts/verify.sh --local --only shape-coverage-standing-gate-selftest` | no |
+| `shape-coverage-standing-gate` | 35.5 | `timeout 900 bash scripts/verify.sh --local --only shape-coverage-standing-gate` | no |
+| `cycle-scope-gate-selftest` | 1.4 | `timeout 900 bash scripts/verify.sh --local --only cycle-scope-gate-selftest` | no |
+| `missing-engine-tables` | 1.5 | `timeout 900 bash scripts/verify.sh --local --only missing-engine-tables` | no |
+| `tauri-resources-tracked` | 4.2 | `timeout 900 bash scripts/verify.sh --local --only tauri-resources-tracked` | no |
+| `pcgen-residue-gate` | 103.7 | `timeout 900 bash scripts/verify.sh --local --only pcgen-residue-gate` | no |
+| `crate-wall` | 89.1 | `timeout 900 bash scripts/verify.sh --local --only crate-wall` | no |
+| `token-coverage-selftest` | 0.6 | `timeout 900 bash scripts/verify.sh --local --only token-coverage-selftest` | no |
+| `token-coverage` | 9.9 | `timeout 900 bash scripts/verify.sh --local --only token-coverage` | no |
+| `audit-selftest` | 2.9 | `timeout 900 bash scripts/verify.sh --local --only audit-selftest` | no |
+| `reclaim-selftest` | 28.3 | `timeout 900 bash scripts/verify.sh --local --only reclaim-selftest` | no |
+| `driver-selftest` | 1.5 | `timeout 900 bash scripts/verify.sh --local --only driver-selftest` | no |
+| `corpus-sweep-selftest` | 18.6 | `timeout 900 bash scripts/verify.sh --local --only corpus-sweep-selftest` | no |
+| `corpus-trap-audit-selftest` | 1.6 | `timeout 900 bash scripts/verify.sh --local --only corpus-trap-audit-selftest` | no |
+| `pi-sweep` | 5.9 | `timeout 900 bash scripts/verify.sh --local --only pi-sweep` | no |
+| `declared-pi-audit` | 241.7 | `timeout 900 bash scripts/verify.sh --local --only declared-pi-audit` | no |
+| `corpus-bundle` | 97.6 | `timeout 900 bash scripts/verify.sh --local --only corpus-bundle` | no |
+| `supersession-gate` | 0.5 | `timeout 900 bash scripts/verify.sh --local --only supersession-gate` | no |
+| `sheet-rules-check` | 666.7 | `timeout 900 bash scripts/verify.sh --local --only sheet-rules-check` | no |
+| `corpus-sweep` | 265.7 | `timeout 900 bash scripts/verify.sh --local --only corpus-sweep` | no |
+
+`sheet-rules-check` (666.7 s) is most of the sum: it runs a debug `cargo run -p codex-ingest --bin sheet_rule_convert -- --check`.
 
 ## 7. Where each run goes
 
