@@ -1,0 +1,1 @@
+{"var":"vf35eff950072921d","label":"Ioun Stone DEXResonant Bonus","declared_by":["adventurers_guide:ability:equipment_bonus_ioun_stone_dex_bonus","seekers_of_secrets:ability:equipment_bonus_ioun_stone_dex_bonus"],"contributions":[{"rule_id":"seekers_of_secrets:ability:slotted_ioun_stone_resonant_power_03","expr":{"Const":2},"when":"Always"}],"provenance":{}}

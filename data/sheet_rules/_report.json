@@ -1,33 +1,33 @@
 {
-  "records": 55636,
-  "converted": 55636,
-  "refused": 0,
-  "rules_written": 86511,
-  "var_tables": 7109,
+  "records": 56790,
+  "converted": 56789,
+  "refused": 1,
+  "rules_written": 87872,
+  "var_tables": 7147,
   "by_kind": {
     "ability": {
-      "records": 5056,
-      "converted": 5056,
+      "records": 5438,
+      "converted": 5438,
       "refused": 0
     },
     "class": {
-      "records": 189,
-      "converted": 189,
-      "refused": 0
+      "records": 193,
+      "converted": 192,
+      "refused": 1
     },
     "class_feature": {
-      "records": 20130,
-      "converted": 20130,
+      "records": 20224,
+      "converted": 20224,
       "refused": 0
     },
     "companion": {
-      "records": 1720,
-      "converted": 1720,
+      "records": 1722,
+      "converted": 1722,
       "refused": 0
     },
     "deity": {
-      "records": 473,
-      "converted": 473,
+      "records": 475,
+      "converted": 475,
       "refused": 0
     },
     "domain": {
@@ -36,33 +36,33 @@
       "refused": 0
     },
     "equipment": {
-      "records": 7671,
-      "converted": 7671,
+      "records": 8004,
+      "converted": 8004,
       "refused": 0
     },
     "equipment_modifier": {
-      "records": 1744,
-      "converted": 1744,
+      "records": 1843,
+      "converted": 1843,
       "refused": 0
     },
     "feat": {
-      "records": 3102,
-      "converted": 3102,
+      "records": 3162,
+      "converted": 3162,
       "refused": 0
     },
     "language": {
-      "records": 166,
-      "converted": 166,
+      "records": 168,
+      "converted": 168,
       "refused": 0
     },
     "monster": {
-      "records": 1309,
-      "converted": 1309,
+      "records": 1316,
+      "converted": 1316,
       "refused": 0
     },
     "monster_ability": {
-      "records": 3915,
-      "converted": 3915,
+      "records": 3945,
+      "converted": 3945,
       "refused": 0
     },
     "power": {
@@ -76,8 +76,8 @@
       "refused": 0
     },
     "race_trait": {
-      "records": 3395,
-      "converted": 3395,
+      "records": 3402,
+      "converted": 3402,
       "refused": 0
     },
     "skill": {
@@ -86,23 +86,25 @@
       "refused": 0
     },
     "spell": {
-      "records": 3002,
-      "converted": 3002,
+      "records": 3043,
+      "converted": 3043,
       "refused": 0
     },
     "template": {
-      "records": 2304,
-      "converted": 2304,
+      "records": 2339,
+      "converted": 2339,
       "refused": 0
     },
     "trait": {
-      "records": 540,
-      "converted": 540,
+      "records": 596,
+      "converted": 596,
       "refused": 0
     }
   },
-  "refused_by_token_type": {},
-  "degraded_records": 439,
+  "refused_by_token_type": {
+    "no_corpus_record": 1
+  },
+  "degraded_records": 541,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
@@ -115,8 +117,9 @@
     "BONUS\u003aSTAT (target BASESPELLSTAT)": 2,
     "BONUS\u003aSTAT (target BASESPELLSTAT;CLASS)": 2,
     "BONUS\u003aSTAT (target BASESPELLSTAT;Class)": 8,
+    "BONUS\u003aSTAT (target var(SPELLSTAT))": 1,
     "BONUS\u003a[redacted PI]": 4,
-    "FORMULA\u003aCL-no-owner": 16,
+    "FORMULA\u003aCL-no-owner": 17,
     "FORMULA\u003aCOUNT[FEATNAME]": 2,
     "FORMULA\u003aMOVE[WALK]": 2,
     "FORMULA\u003acount(CLASSES)": 1,
@@ -142,7 +145,7 @@
     "FORMULA\u003aidentifier DEFINEd nowhere (SightedSeekeerPLStatScore inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (SneakAttack inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (Sorcerer inside a function or under * /)": 1,
-    "FORMULA\u003amalformed (parser refusals)": 111,
+    "FORMULA\u003amalformed (parser refusals)": 112,
     "FORMULA\u003amalformed (parser refusals) (empty)": 2,
     "FORMULA\u003avar(<export token>) (ACCHECK\u003a equipment/encumbrance state)": 8,
     "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 2,
@@ -163,7 +166,9 @@
     "HITDIE (\u0025-step\u003a \u0025+1, \u0025/4)": 8,
     "NATURALATTACKS (die shape)": 7,
     "SIZE (formula)": 1,
-    "SPELLS (PI-redacted token)": 78
+    "SPELLS (PI-redacted token)": 78,
+    "unmapped\u003aResonant Power": 74,
+    "unmapped\u003aSUBREGION": 25
   },
   "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6",
   "converter_version": "sheet_rule_convert/0.16.0"

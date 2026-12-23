@@ -1,7 +1,18 @@
 {
-  "records": 55636,
-  "converted": 55636,
-  "refused": 0,
-  "by_token_type": {},
-  "entries": []
+  "records": 56790,
+  "converted": 56789,
+  "refused": 1,
+  "by_token_type": {
+    "no_corpus_record": 1
+  },
+  "entries": [
+    {
+      "id": "seekers_of_secrets\u003aclass\u003acodex_named_unit_class_adventurers_guide_ag_classes_lst_297",
+      "book": "seekers_of_secrets",
+      "kind": "class",
+      "token_types": [
+        "no_corpus_record"
+      ]
+    }
+  ]
 }
