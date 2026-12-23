@@ -125,6 +125,8 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
+        "container": true,
+        "container_capacity": "Unlimited",
         "cost_gp": 0.5,
         "critical_multiplier": null,
         "critical_threat_range": null,
@@ -559,11 +561,14 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "AGILE",
+        "identity": "Special Ability ~ Agile ~ Melee",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "AGILE",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -598,11 +603,14 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "Agile_AMF",
+        "identity": "Special Ability ~ Agile ~ Amulet of Mighty Fists",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Agile_AMF",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -637,11 +645,14 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "BITTER",
+        "identity": "Special Ability ~ Bitter ~ Armor",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "BITTER",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -676,7 +687,7 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "COMFORT",
+        "identity": "Special Ability ~ Comfort ~ Armor",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
@@ -685,14 +696,19 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
+          "armor_check_penalty": 1,
           "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
         },
         "stated_bonuses": [],
         "states_base_damage": false,
-        "var_bonuses": [],
+        "var_bonuses": [
+          {
+            "bonus": -1,
+            "name": "ArmorCheckPenalty"
+          }
+        ],
         "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": null,
@@ -715,11 +731,14 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "DUELING",
+        "identity": "Special Ability ~ Dueling / Luck Bonus ~ Melee",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "DUELING",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -754,11 +773,14 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "GUARDIAN",
+        "identity": "Special Ability ~ Guardian ~ Melee",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "GUARDIAN",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -798,6 +820,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Agile",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -837,6 +862,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Agile",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -876,6 +904,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Bitter",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -919,14 +950,19 @@
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
         "stat_effect": {
-          "armor_check_penalty": null,
+          "armor_check_penalty": 1,
           "armor_class_bonus": null,
           "max_dex": null,
           "spell_failure": null
         },
         "stated_bonuses": [],
         "states_base_damage": false,
-        "var_bonuses": [],
+        "var_bonuses": [
+          {
+            "bonus": -1,
+            "name": "ArmorCheckPenalty"
+          }
+        ],
         "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": null,
@@ -954,6 +990,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Dueling",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -993,6 +1032,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Guardian",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1032,6 +1074,9 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "Trapwarding",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1066,11 +1111,14 @@
         "critical_threat_range": null,
         "damage_size_steps": 0,
         "eqmod_references": [],
-        "identity": "TRAPWARDING",
+        "identity": "Special Ability ~ Trapwarding ~ Armor",
         "intelligent_item": null,
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "modifier_price": {
+          "plus": 1
+        },
         "name": "TRAPWARDING",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -1121,7 +1169,12 @@
         },
         "stated_bonuses": [],
         "states_base_damage": false,
-        "var_bonuses": [],
+        "var_bonuses": [
+          {
+            "bonus": 1,
+            "name": "HasLowLightVision"
+          }
+        ],
         "weapon_enhancement": null,
         "weight_divisor": null,
         "weight_lbs": 0.01,
@@ -1689,7 +1742,10 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 1",
+          "CHARGES[1]"
+        ],
         "identity": "Runestone of Power (1st Level)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1728,7 +1784,10 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 1",
+          "CHARGES[1]"
+        ],
         "identity": "Runestone of Power (2nd Level)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1767,7 +1826,10 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 1",
+          "CHARGES[1]"
+        ],
         "identity": "Runestone of Power (3rd Level)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1806,7 +1868,10 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 1",
+          "CHARGES[1]"
+        ],
         "identity": "Runestone of Power (4th Level)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1845,7 +1910,10 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 1",
+          "CHARGES[1]"
+        ],
         "identity": "Runestone of Power (5th Level)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1884,7 +1952,10 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 1",
+          "CHARGES[1]"
+        ],
         "identity": "Runestone of Power (6th Level)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1923,7 +1994,10 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 1",
+          "CHARGES[1]"
+        ],
         "identity": "Runestone of Power (7th Level)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -1962,7 +2036,10 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 1",
+          "CHARGES[1]"
+        ],
         "identity": "Runestone of Power (8th Level)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -2001,7 +2078,10 @@
         "critical_multiplier": null,
         "critical_threat_range": null,
         "damage_size_steps": 0,
-        "eqmod_references": [],
+        "eqmod_references": [
+          "Special Ability ~ Uses per Day / 1",
+          "CHARGES[1]"
+        ],
         "identity": "Runestone of Power (9th Level)",
         "intelligent_item": null,
         "is_modifier": false,
@@ -2075,6 +2155,8 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
+        "container": true,
+        "container_capacity": "Unlimited",
         "cost_gp": 2000.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
@@ -2085,6 +2167,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "3",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Detect Evil",
+            "times": 0,
+            "uses": "at will"
+          },
+          {
+            "caster_level": "3",
+            "spell": "Protection from Evil",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Shining Wayfinder",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2348,6 +2450,8 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
+        "container": true,
+        "container_capacity": "Unlimited",
         "cost_gp": 5000.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
@@ -2358,6 +2462,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Tireless Wayfinder",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2504,6 +2616,8 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
+        "container": true,
+        "container_capacity": "Unlimited",
         "cost_gp": 8000.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
@@ -2514,6 +2628,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Vanishing Wayfinder",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2543,6 +2665,8 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
+        "container": true,
+        "container_capacity": "Unlimited",
         "cost_gp": 8000.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
@@ -2553,6 +2677,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "6",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Wayfinder of Revelation",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2582,6 +2714,8 @@
         "armor_class_chain_bonus": null,
         "base_damage_dice": null,
         "base_item": null,
+        "container": true,
+        "container_capacity": "Unlimited",
         "cost_gp": 8000.0,
         "critical_multiplier": null,
         "critical_threat_range": null,
@@ -2592,6 +2726,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "7",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Wayfinder of Spellbreaking",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,

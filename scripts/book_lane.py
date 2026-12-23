@@ -28,6 +28,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from collections import Counter
@@ -192,15 +193,18 @@ def run(repo: str, book: str, rel: str) -> dict:
     if en[book]["unknown"]:
         raise Refused("UNCLASSIFIED_FILES " + " ".join(en[book]["unknown"]))
     units = [u for u in units if u["source_book"] == book]
+    root = os.path.join(repo, "data", "corpus", book)
+    lane_todo = make_records(repo, corpus, book, rel, units, root)
     lic, third_lines = license_split(corpus, rel)
     tp_names = third_party_names(third_lines)
-    root = os.path.join(repo, "data", "corpus", book)
     held = held_sources(root)
     kinds: dict[str, dict] = {}
     for u in units:
         k = kinds.setdefault(u["kind"], {"pcgen": 0, "held": 0, "excluded": {}})
         k["pcgen"] += 1
-        if (u["file"], u["line"]) in held.get(u["kind"], ()):
+        # any folder: a kind's records may sit in another kind's folder (race_trait -> race_trait_generic/,
+        # equipment_modifier -> equipment/)
+        if any((u["file"], u["line"]) in v for v in held.values()):
             k["held"] += 1
             continue
         third = u["id"] in INV.THIRD_PARTY_LEFT_OUT or any(re.search(rf"\b{re.escape(n)}\b", u["name"].lower()) for n in tp_names)
@@ -212,6 +216,7 @@ def run(repo: str, book: str, rel: str) -> dict:
              "where": f"data/corpus/{book}/{kind}/", "command": f"python3 scripts/book_lane.py run --id {book} "
              f"--pcgen-path {rel} (after the join's generators), then check"}
             for kind, k in sorted(kinds.items()) if JOIN in k["excluded"]]
+    todo += lane_todo
     if lic["third_party_copyright_lines"]:
         todo.append({"what": f"third-party COPYRIGHT line(s) {lic['third_party_copyright_lines']} (1-based, among the "
                      "COPYRIGHT: lines): review the units they name before records ship", "where": f"{rel}/*.pcc",
@@ -236,18 +241,77 @@ def run(repo: str, book: str, rel: str) -> dict:
     return manifest
 
 
+PY_KINDS = ("template", "power", "domain", "language", "skill", "deity")  # ingest_simple_filename_kinds TARGET_KINDS
+
+
+def make_records(repo: str, corpus: str, book: str, rel: str, units: list[dict], root: str) -> list[dict]:
+    """The one-book record steps. The Python ingests read a work-inventory made in memory for this book only (a
+    temp file outside the repo) and write `<repo>/data/corpus/<book>/`; then `book_lane_data` (the prebuilt Rust
+    part, workflow-instruction.md 4.1) runs on that folder. Returns todo entries for steps that could not run."""
+    import contextlib
+    import importlib
+    import tempfile
+    inv_units = [{"id": u["id"], "book": book, "kind": u["kind"], "name": u["name"], "corpus_key": u["key"],
+                  "source_file": u["file"], "source_line": u["line"]}
+                 for u in units if u["id"] not in INV.THIRD_PARTY_LEFT_OUT]
+    held = {(f, l) for v in held_sources(root).values() for f, l in v}
+    todo = []
+    with tempfile.TemporaryDirectory(prefix=f"book_lane_{book}_") as tmp:
+        inv_path = os.path.join(tmp, "inventory.json")
+        write_json(inv_path, {"books": [{"id": book, "dir": rel}], "units": inv_units})
+        ledger = os.path.join(tmp, "ledger.json")
+        write_json(ledger, {"rows": [{"id": u["id"], "kind": u["kind"], "join_status": "no_record"}
+                                     for u in inv_units if (u["source_file"], u["source_line"]) not in held]})
+        out_root = os.path.join(repo, "data", "corpus")
+        with open(os.devnull, "w") as null, contextlib.redirect_stdout(null):
+            if any(u["kind"] in PY_KINDS for u in inv_units):
+                simple = importlib.import_module("ingest_simple_filename_kinds")
+                if simple.main(["--inventory", inv_path, "--pcgen-root", corpus, "--out-root", out_root,
+                                "--book", book]) != 0:
+                    raise Refused("ingest_simple_filename_kinds failed")
+            for mod, kind, argv in (("ingest_ability", "ability", []),
+                                    ("ingest_race_trait_generic", "race_trait", ["--ledger", ledger])):
+                if not any(u["kind"] == kind for u in inv_units):
+                    continue
+                m = importlib.import_module(mod)
+                m.REPO_ROOT, m.INVENTORY_PATH = repo, inv_path  # module globals: the lane's tree, this book only
+                saved, sys.argv = sys.argv, [mod] + argv
+                try:
+                    if m.main() != 0:
+                        raise Refused(f"{mod} failed")
+                finally:
+                    sys.argv = saved
+    tool = os.environ.get("BOOK_LANE_DATA") or shutil.which("book_lane_data")
+    if not tool:
+        todo.append({"what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+                     "where": f"data/corpus/{book}/", "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH"
+                     f"; python3 scripts/book_lane.py run --id {book} --pcgen-path {rel}"})
+    elif os.path.isdir(root):
+        r = subprocess.run([tool, "--repo", repo, "--book", book, "--pcgen-path", rel, "--out", root],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            raise Refused(f"book_lane_data exit {r.returncode}: {r.stderr.strip()}")
+        print(r.stdout.strip(), file=sys.stderr)
+    return todo
+
+
 def write_json(path: str, doc: dict) -> None:
     tmp = f"{path}.tmp{os.getpid()}"
     with open(tmp, "w", encoding="utf-8") as fh:
-        fh.write(json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+        fh.write(json.dumps(doc, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
     os.replace(tmp, path)
 
 
 def write_license(root: str, book: str, rel: str, lic: dict) -> None:
     """docs/governance/ogl-pi-blacklist.md section 5 shape; `classified_at` kept from an earlier run."""
     path = os.path.join(root, "LICENSE.json")
-    old = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
-    stamp = old.get("classified_at") or subprocess.run(["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"], capture_output=True,
+    if os.path.isfile(path):  # kept as written (a reviewed file stays reviewed); only the counts follow the folder
+        old = json.load(open(path, encoding="utf-8"))
+        if (old.get("records_processed"), old.get("records_redacted")) != (lic["records_processed"], lic["records_redacted"]):
+            old.update(records_processed=lic["records_processed"], records_redacted=lic["records_redacted"])
+            write_json(path, old)
+        return
+    stamp = subprocess.run(["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"], capture_output=True,
                                                        text=True).stdout.strip()
     ogl = "ISOGL:YES" if lic["isogl"] else "no ISOGL: line"
     write_json(path, {
@@ -257,7 +321,7 @@ def write_license(root: str, book: str, rel: str, lic: dict) -> None:
         "license_declaration": {
             "open_game_content": f"OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md "
                                  f"§2.2; the book's .pcc carries {ogl} and {lic['copyright_lines']} COPYRIGHT line(s)",
-            "product_identity_source": f"the book's OGL Section 15 Product Identity section ({rel} .pcc COPYRIGHT block)",
+            "product_identity_source": "the book's OGL Section 15 Product Identity section (its .pcc COPYRIGHT block)",
             "product_identity_note": "Named deities, NPCs and unique places are Product Identity; rules text is Open Game "
                                      "Content. Records are screened by the generators against the blacklist term list "
                                      "and the row's NAMEISPI:/DESCISPI: tokens.",
@@ -319,8 +383,6 @@ def check(repo: str, book: str) -> list[str]:
         excluded = sum(len(v) for v in k["excluded"].values())
         if k["held"] + excluded != k["pcgen"]:
             errs.append(f"{kind}: held {k['held']} + excluded {excluded} != pcgen {k['pcgen']}")
-        if k["held"] != on_disk.get(kind, 0):
-            errs.append(f"{kind}: book.json holds {k['held']}, {on_disk.get(kind, 0)} record(s) on disk")
         if not all(r for r in k["excluded"]):
             errs.append(f"{kind}: an excluded group has no reason")
     for kind, _p in records(root):
@@ -328,10 +390,17 @@ def check(repo: str, book: str) -> list[str]:
         rel = os.path.relpath(_p, repo)
         if "license" not in rec:
             errs.append(f"{rel}: no license field")
-        field = rec.get("pi_field")
-        if rec.get("pi_marker") == "redacted" and isinstance(field, str) and MARKER not in json.dumps(
-                (rec.get("data") or {}).get(field), ensure_ascii=False):
-            errs.append(f"{rel}: pi_field {field} does not carry {MARKER!r}")
+        # A redacted record is marked (pi_marker, a non-OGL license); a redacted name is a Codex name or the marker.
+        if rec.get("pi_field"):
+            fields = rec["pi_field"].split(",")
+            name = str((rec.get("data") or {}).get("name", ""))
+            if rec.get("pi_marker") != "redacted" or rec.get("license") == "OGL":
+                errs.append(f"{rel}: pi_field {rec['pi_field']} set but the record is not marked redacted")
+            elif "name" in fields and not (rec.get("codex_generated_name") or MARKER in name):
+                errs.append(f"{rel}: name is PI but neither a Codex name nor {MARKER!r}")
+    held_total = sum(k["held"] for k in m["kinds"].values())
+    if held_total > sum(on_disk.values()):
+        errs.append(f"book.json holds {held_total} unit(s), {sum(on_disk.values())} record(s) on disk")
     lic = m["license"]
     if lic.get("records_processed") != sum(on_disk.values()):
         errs.append(f"license.records_processed {lic.get('records_processed')} != {sum(on_disk.values())} on disk")

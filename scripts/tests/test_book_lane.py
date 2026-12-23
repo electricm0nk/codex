@@ -86,8 +86,16 @@ class Lane(unittest.TestCase):
 
     def test_run_writes_only_the_books_folder(self):
         self.assertEqual(self.run_out.returncode, 0, self.run_out.stderr)
-        self.assertEqual(files_under(self.tmp), [f"data/corpus/{BOOK}/LICENSE.json", f"data/corpus/{BOOK}/book.json"])
+        outside = [f for f in files_under(self.tmp) if not f.startswith(f"data/corpus/{BOOK}/")]
+        self.assertEqual(outside, [], "the run wrote outside data/corpus/<id>/ (decisions.md D-5)")
         self.assertEqual(status(), self.before, "the run changed a file of the repo it was started from")
+
+    def test_run_makes_the_records_of_the_python_kinds(self):
+        langs = sorted((self.root / "language").glob("*.json"))
+        self.assertEqual(len(langs), 2, "the book's two language rows become records")
+        m = json.loads((self.root / "book.json").read_text())
+        self.assertEqual(m["kinds"]["language"]["held"], 2)
+        self.assertEqual(m["kinds"]["language"]["excluded"], {})
 
     def test_manifest_accounts_every_unit_and_names_its_needs(self):
         m = json.loads((self.root / "book.json").read_text())
