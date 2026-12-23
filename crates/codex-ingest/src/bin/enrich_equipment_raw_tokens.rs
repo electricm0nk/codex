@@ -496,6 +496,7 @@ fn main() {
 
     let corpus_root = codex_ingest::repo_root().join("data/corpus");
     let books = [
+        // BEGIN GENERATED book_registry equipment_raw_token_books (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "core_rulebook",
         "advanced_players_guide",
         "advanced_class_guide",
@@ -574,6 +575,7 @@ fn main() {
         "haunted_heroes_handbook",
         "heroes_of_golarion",
         "blood_of_the_beast",
+        // END GENERATED book_registry equipment_raw_token_books
     ];
 
     let mut total_enriched = 0u32;

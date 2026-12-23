@@ -1,0 +1,208 @@
+{
+  "campaign": "Advanced Race Guide",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "advanced_race_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 352,
+      "pcgen": 352
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 708,
+      "pcgen": 708
+    },
+    "companion": {
+      "excluded": {},
+      "held": 32,
+      "pcgen": 32
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 186,
+      "pcgen": 186
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 29,
+      "pcgen": 29
+    },
+    "feat": {
+      "excluded": {},
+      "held": 236,
+      "pcgen": 236
+    },
+    "language": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "race": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 315,
+      "pcgen": 315
+    },
+    "spell": {
+      "excluded": {},
+      "held": 93,
+      "pcgen": 93
+    },
+    "template": {
+      "excluded": {},
+      "held": 47,
+      "pcgen": 47
+    }
+  },
+  "license": {
+    "copyright_lines": 11,
+    "isogl": true,
+    "records_processed": 2498,
+    "records_redacted": 11,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 2,
+        "date": "2012-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 5,
+        "module": "advanced_race_guide"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 9,
+        "file": "arg_abilities_class.lst"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 4
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 4
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 2
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 4,
+        "code": "ARG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 4,
+        "shape": 1
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 4
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 2,
+        "variant": "Arg"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 2
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 0
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 2,
+        "shape": 2
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 4,
+        "comment": [
+          "            // SD-27: `all_feat_tables()` now yields ARG and PU tables too."
+        ],
+        "variant": "Arg"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 4,
+        "variant": "Arg"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 4,
+        "variant": "Arg"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 3,
+        "code": "ARG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

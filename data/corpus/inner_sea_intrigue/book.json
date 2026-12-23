@@ -1,0 +1,230 @@
+{
+  "campaign": "Inner Sea Intrigue",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "inner_sea_intrigue",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 184,
+      "pcgen": 184
+    },
+    "companion": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 39,
+      "pcgen": 39
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "spell": {
+      "excluded": {},
+      "held": 26,
+      "pcgen": 26
+    },
+    "template": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 277,
+    "records_redacted": 58,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/inner_sea_intrigue",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 22,
+        "date": "2016-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 26,
+        "module": "inner_sea_intrigue"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 15,
+        "file": "isi_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 11,
+        "code": "ISI"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 21
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 21
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 26
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 18,
+        "code": "ISI"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 21,
+        "shape": 1
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 23
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 14,
+        "variant": "Isi"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 14
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 7
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 14,
+        "shape": 2
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 22,
+        "variant": "Isi"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 22,
+        "variant": "Isi"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 22,
+        "comment": [
+          "    /// Inner Sea Intrigue. SD-29 Epic 7 pilot round, extend half",
+          "    /// (`rules_catalog::inner_sea_intrigue`, 2 familiars + 9 abilities).",
+          "    ///",
+          "    /// Its 11 units are the ones the race-trait lane handed back: they were",
+          "    /// typed `race_trait` by `file_kind`'s `_abilities_race` substring until",
+          "    /// that lane's round-2 classifier fix moved them, which left them owned by",
+          "    /// no lane at all. This is the lane that owns them."
+        ],
+        "variant": "Isi"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 29,
+        "code": "ISI"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 14,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Inner Sea Intrigue",
+        "lst_rel": "pathfinder/paizo/campaign_setting/inner_sea_intrigue/isi_spells.lst",
+        "spell_id": "inner_sea_intrigue",
+        "table_id": "inner_sea_intrigue/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

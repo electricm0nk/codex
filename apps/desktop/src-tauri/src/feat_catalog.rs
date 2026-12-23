@@ -128,6 +128,7 @@ pub struct FeatCatalogResponse {
 /// not a second opinion about it.
 fn corpus_book_dir(rule_set: RuleSetId) -> &'static str {
     match rule_set {
+        // BEGIN GENERATED book_registry rule_set_book_feat_catalog (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         RuleSetId::Crb => "core_rulebook",
         RuleSetId::Apg => "advanced_players_guide",
         RuleSetId::Acg => "advanced_class_guide",
@@ -178,6 +179,7 @@ fn corpus_book_dir(rule_set: RuleSetId) -> &'static str {
         RuleSetId::HauntedHeroesHandbook => "haunted_heroes_handbook",
         RuleSetId::Heog => "heroes_of_golarion",
         RuleSetId::BloodOfTheBeast => "blood_of_the_beast",
+        // END GENERATED book_registry rule_set_book_feat_catalog
     }
 }
 

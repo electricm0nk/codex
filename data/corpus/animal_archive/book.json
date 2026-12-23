@@ -1,0 +1,264 @@
+{
+  "campaign": "Animal Archive",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "animal_archive",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "held": 124,
+      "pcgen": 124
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 133,
+      "pcgen": 133
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "monster": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "race": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "animal_archive:race:familiar_armadillo",
+          "animal_archive:race:familiar_platypus",
+          "animal_archive:race:familiar_rabbit",
+          "animal_archive:race:familiar_skunk",
+          "animal_archive:race:familiar_squirrel"
+        ]
+      },
+      "held": 2,
+      "pcgen": 7
+    },
+    "race_trait": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "animal_archive:race_trait:animal_training_air_support",
+          "animal_archive:race_trait:animal_training_burglar",
+          "animal_archive:race_trait:animal_training_liberator",
+          "animal_archive:race_trait:animal_training_servant",
+          "animal_archive:race_trait:animal_trick_aid",
+          "animal_archive:race_trait:animal_trick_bombard",
+          "animal_archive:race_trait:animal_trick_break_out",
+          "animal_archive:race_trait:animal_trick_bury",
+          "animal_archive:race_trait:animal_trick_deliver",
+          "animal_archive:race_trait:animal_trick_detect",
+          "animal_archive:race_trait:animal_trick_entertain",
+          "animal_archive:race_trait:animal_trick_exclusive",
+          "animal_archive:race_trait:animal_trick_flank",
+          "animal_archive:race_trait:animal_trick_flee",
+          "animal_archive:race_trait:animal_trick_get_help",
+          "animal_archive:race_trait:animal_trick_hunt",
+          "animal_archive:race_trait:animal_trick_maneuver",
+          "animal_archive:race_trait:animal_trick_menace",
+          "animal_archive:race_trait:animal_trick_serve",
+          "animal_archive:race_trait:animal_trick_sneak",
+          "animal_archive:race_trait:animal_trick_throw_rider",
+          "animal_archive:race_trait:animal_trick_watch",
+          "animal_archive:race_trait:armor",
+          "animal_archive:race_trait:belt",
+          "animal_archive:race_trait:body",
+          "animal_archive:race_trait:chest",
+          "animal_archive:race_trait:eqslot_tracker",
+          "animal_archive:race_trait:eyes",
+          "animal_archive:race_trait:feet",
+          "animal_archive:race_trait:hands",
+          "animal_archive:race_trait:head",
+          "animal_archive:race_trait:headband",
+          "animal_archive:race_trait:neck",
+          "animal_archive:race_trait:ring",
+          "animal_archive:race_trait:shield",
+          "animal_archive:race_trait:shoulders",
+          "animal_archive:race_trait:torso",
+          "animal_archive:race_trait:weapon",
+          "animal_archive:race_trait:wrist"
+        ]
+      },
+      "held": 7,
+      "pcgen": 46
+    },
+    "spell": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "template": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "animal_archive:template:body_type",
+          "animal_archive:template:body_type_avian",
+          "animal_archive:template:body_type_biped_claws_paws",
+          "animal_archive:template:body_type_biped_hands",
+          "animal_archive:template:body_type_not_determined",
+          "animal_archive:template:body_type_piscine",
+          "animal_archive:template:body_type_quadruped_claws_paws",
+          "animal_archive:template:body_type_quadruped_hexapod_feet",
+          "animal_archive:template:body_type_quadruped_hooves",
+          "animal_archive:template:body_type_quadruped_squat_body",
+          "animal_archive:template:body_type_saurian",
+          "animal_archive:template:body_type_serpentine",
+          "animal_archive:template:body_type_verminous"
+        ]
+      },
+      "held": 0,
+      "pcgen": 13
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 308,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/animal_archive",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 30,
+        "date": "2013-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 8,
+        "module": "animal_archive"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 26,
+        "file": "anar_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 20,
+        "code": "ANAR"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 33
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 33
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 9
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 33,
+        "code": "ANAR"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 33
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 30
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 24,
+        "variant": "AnimalArchive"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 21
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 14
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 24
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 42,
+        "variant": "AnimalArchive"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 42,
+        "variant": "AnimalArchive"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 42,
+        "comment": [
+          "    /// Animal Archive, a Player Companion book added through the one book table. Its feats come",
+          "    /// through `feat_gap_tables`, its spells through `rules_catalog::animal_archive::spell_list`."
+        ],
+        "variant": "AnimalArchive"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 15,
+        "code": "ANAR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 25,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Animal Archive",
+        "lst_rel": "pathfinder/paizo/player_companion/animal_archive/anar_spells.lst",
+        "spell_id": "animal_archive",
+        "table_id": "animal_archive/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

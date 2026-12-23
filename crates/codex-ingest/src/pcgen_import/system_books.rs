@@ -71,6 +71,7 @@ pub const BOOK_PCCS: BookRegistry<SystemBook> = PerSystem {
 /// book joins here first (`scripts/book_onboarding_check.py` lists the other places it joins).
 /// `scripts/supersession_register_gate.py` reads these rows from this file's text, so keep one quoted
 /// path per line between the opening line and `]);`.
+// BEGIN GENERATED book_registry book_dirs (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
 pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/roleplaying_game/advanced_class_guide",
     "pathfinder/paizo/player_companion/advanced_class_origins",
@@ -123,6 +124,7 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/dreamscarred_press/ultimate_psionics",
     "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
 ]);
+// END GENERATED book_registry book_dirs
 
 /// The books the sheet-rule converter and the corpus generator convert, per system: a subset of
 /// [`BOOK_PCCS`]. Starfinder was tuned on the Core Rulebook alone, then went wide in one batch

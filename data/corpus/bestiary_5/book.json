@@ -1,0 +1,160 @@
+{
+  "campaign": "Bestiary 5 (Only Player Options Implemented)",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "bestiary_5",
+  "kinds": {
+    "companion": {
+      "excluded": {},
+      "held": 57,
+      "pcgen": 57
+    },
+    "language": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 39,
+      "pcgen": 39
+    },
+    "race": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 63,
+      "pcgen": 63
+    }
+  },
+  "license": {
+    "copyright_lines": 16,
+    "isogl": true,
+    "records_processed": 344,
+    "records_redacted": 17,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Bestiary ~ Player Options Only",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Bestiary 2",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_2",
+      "status": "held:bestiary_2"
+    },
+    {
+      "campaign": "Bestiary 2 ~ Player Options Only",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Bestiary 3",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_3",
+      "status": "held:bestiary_3"
+    },
+    {
+      "campaign": "Bestiary 3 ~ Player Options Only",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/bestiary_5",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 11,
+        "date": "2015-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 15,
+        "module": "bestiary_5"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 23,
+        "comment": [
+          "            // SD-29 Epic 7 round 2. Same disposition as `Isc`/`Isi` above: no",
+          "            // feats file this repo compiles, so these three arms exist for",
+          "            // exhaustiveness only. Written in the same commit that adds the",
+          "            // variants, because a missing arm here is a compile error in this",
+          "            // bin and therefore `0 passed across 0 suites` for the entire",
+          "            // `root-full` stage."
+        ],
+        "variant": "B5"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 23,
+        "variant": "B5"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 23,
+        "comment": [
+          "    /// Bestiary 5. SD-29 Epic 7 round 2 (companion lane, extend;",
+          "    /// `rules_catalog::bestiary_5`, 35 companion creatures + 22 companion",
+          "    /// abilities — all 57 of the book's `companion` units). A \"bestiary\" with",
+          "    /// **zero** monsters — its pcc's `CAMPAIGN` line says \"Only Player",
+          "    /// Options Implemented\" — so this rule set exists for its companion rows",
+          "    /// and no other family.",
+          "    ///",
+          "    /// Row-19 desktop reach/catalog reds (SD-32, 2026-08-24): through",
+          "    /// 2026-08-23, `_bestiary_5.pcc:69`'s `support/b5_races_companion_oa`",
+          "    /// load under `PRECAMPAIGN:1,Occult Adventures` excluded `Familiar (Brain",
+          "    /// Mole)` and `Familiar (Chuspiki)` on the premise that Occult Adventures",
+          "    /// was an uningested book (the same ruling `RuleSetId::Ha` records for",
+          "    /// the same gate on `race_trait`, `decisions.md §47.2`). That premise is",
+          "    /// now false — Occult Adventures is ingested (`RuleSetId::Oa`) — and",
+          "    /// `decisions.md §27b` separately overturned this exact exclusion shape,",
+          "    /// so both rows are now transcribed."
+        ],
+        "variant": "B5"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

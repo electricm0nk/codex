@@ -1,0 +1,113 @@
+{
+  "campaign": "Pathfinder Unchained",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "pathfinder_unchained",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 365,
+      "pcgen": 365
+    },
+    "class_feature": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "pathfinder_unchained:class_feature:combat_trick_tracker"
+        ]
+      },
+      "held": 603,
+      "pcgen": 604
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 42,
+      "pcgen": 42
+    },
+    "feat": {
+      "excluded": {},
+      "held": 17,
+      "pcgen": 17
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 72,
+      "pcgen": 72
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 105,
+      "pcgen": 105
+    },
+    "skill": {
+      "excluded": {},
+      "held": 24,
+      "pcgen": 24
+    },
+    "template": {
+      "excluded": {},
+      "held": 12,
+      "pcgen": 12
+    }
+  },
+  "license": {
+    "copyright_lines": 7,
+    "isogl": true,
+    "records_processed": 1267,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "catalog_module": [
+      {
+        "at": 37,
+        "module": "pathfinder_unchained"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 22,
+        "file": "pu_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 5
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 5,
+        "variant": "Pu"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 5,
+        "variant": "Pu"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 5,
+        "variant": "Pu"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

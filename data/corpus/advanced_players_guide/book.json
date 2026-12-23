@@ -1,0 +1,337 @@
+{
+  "campaign": "Advanced Player's Guide",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "advanced_players_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 123,
+      "pcgen": 123
+    },
+    "class": {
+      "excluded": {},
+      "held": 18,
+      "pcgen": 18
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 2334,
+      "pcgen": 2334
+    },
+    "companion": {
+      "excluded": {},
+      "held": 212,
+      "pcgen": 212
+    },
+    "domain": {
+      "excluded": {},
+      "held": 71,
+      "pcgen": 71
+    },
+    "equipment": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "advanced_players_guide:equipment:hammer_ricochet"
+        ]
+      },
+      "held": 337,
+      "pcgen": 338
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 37,
+      "pcgen": 37
+    },
+    "feat": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "advanced_players_guide:feat:allied_spellcaster",
+          "advanced_players_guide:feat:arcane_blast",
+          "advanced_players_guide:feat:arcane_shield",
+          "advanced_players_guide:feat:bashing_finish",
+          "advanced_players_guide:feat:blood_of_heroes",
+          "advanced_players_guide:feat:bloody_assault",
+          "advanced_players_guide:feat:bodyguard",
+          "advanced_players_guide:feat:bouncing_spell",
+          "advanced_players_guide:feat:breadth_of_experience",
+          "advanced_players_guide:feat:bull_rush_strike",
+          "advanced_players_guide:feat:charge_through",
+          "advanced_players_guide:feat:childlike",
+          "advanced_players_guide:feat:cloud_step",
+          "advanced_players_guide:feat:combat_patrol",
+          "advanced_players_guide:feat:cooperative_crafting",
+          "advanced_players_guide:feat:coordinated_defense",
+          "advanced_players_guide:feat:coordinated_maneuvers",
+          "advanced_players_guide:feat:cosmopolitan",
+          "advanced_players_guide:feat:covering_defense",
+          "advanced_players_guide:feat:crippling_critical",
+          "advanced_players_guide:feat:crossbow_mastery",
+          "advanced_players_guide:feat:dastardly_finish",
+          "advanced_players_guide:feat:dazing_assault",
+          "advanced_players_guide:feat:dazing_spell",
+          "advanced_players_guide:feat:deep_drinker",
+          "advanced_players_guide:feat:deepsight",
+          "advanced_players_guide:feat:disarming_strike",
+          "advanced_players_guide:feat:disrupting_shot",
+          "advanced_players_guide:feat:disruptive_spell",
+          "advanced_players_guide:feat:diviner_s_delving",
+          "advanced_players_guide:feat:dreadful_carnage",
+          "advanced_players_guide:feat:duck_and_cover",
+          "advanced_players_guide:feat:eagle_eyes",
+          "advanced_players_guide:feat:ectoplasmic_spell",
+          "advanced_players_guide:feat:eldritch_claws",
+          "advanced_players_guide:feat:elemental_focus",
+          "advanced_players_guide:feat:elemental_spell",
+          "advanced_players_guide:feat:elemental_spell_acid",
+          "advanced_players_guide:feat:elemental_spell_cold",
+          "advanced_players_guide:feat:elemental_spell_electricity",
+          "advanced_players_guide:feat:elemental_spell_fire",
+          "advanced_players_guide:feat:elemental_spell_output",
+          "advanced_players_guide:feat:elven_accuracy",
+          "advanced_players_guide:feat:enforcer",
+          "advanced_players_guide:feat:fast_drinker",
+          "advanced_players_guide:feat:favored_defense",
+          "advanced_players_guide:feat:focused_spell",
+          "advanced_players_guide:feat:following_step",
+          "advanced_players_guide:feat:furious_focus",
+          "advanced_players_guide:feat:gang_up",
+          "advanced_players_guide:feat:go_unnoticed",
+          "advanced_players_guide:feat:greater_blind_fight",
+          "advanced_players_guide:feat:greater_elemental_focus",
+          "advanced_players_guide:feat:greater_shield_specialization",
+          "advanced_players_guide:feat:groundling",
+          "advanced_players_guide:feat:heroic_defiance",
+          "advanced_players_guide:feat:heroic_recovery",
+          "advanced_players_guide:feat:improved_blind_fight",
+          "advanced_players_guide:feat:improved_ki_throw",
+          "advanced_players_guide:feat:improved_second_chance",
+          "advanced_players_guide:feat:improved_share_spells",
+          "advanced_players_guide:feat:improved_sidestep",
+          "advanced_players_guide:feat:improved_stonecunning",
+          "advanced_players_guide:feat:in_harm_s_way",
+          "advanced_players_guide:feat:intensified_spell",
+          "advanced_players_guide:feat:ironguts",
+          "advanced_players_guide:feat:keen_scent",
+          "advanced_players_guide:feat:ki_throw",
+          "advanced_players_guide:feat:leaf_singer",
+          "advanced_players_guide:feat:light_step",
+          "advanced_players_guide:feat:lingering_performance",
+          "advanced_players_guide:feat:lingering_spell",
+          "advanced_players_guide:feat:lookout",
+          "advanced_players_guide:feat:low_profile",
+          "advanced_players_guide:feat:luck_of_heroes",
+          "advanced_players_guide:feat:lucky_halfling",
+          "advanced_players_guide:feat:major_spell_expertise",
+          "advanced_players_guide:feat:master_alchemist",
+          "advanced_players_guide:feat:merciful_spell",
+          "advanced_players_guide:feat:minor_spell_expertise",
+          "advanced_players_guide:feat:missile_shield",
+          "advanced_players_guide:feat:mounted_shield",
+          "advanced_players_guide:feat:mounted_skirmisher",
+          "advanced_players_guide:feat:outflank",
+          "advanced_players_guide:feat:paired_opportunists",
+          "advanced_players_guide:feat:parry_spell",
+          "advanced_players_guide:feat:parting_shot",
+          "advanced_players_guide:feat:pass_for_human",
+          "advanced_players_guide:feat:perfect_strike",
+          "advanced_players_guide:feat:persistent_spell",
+          "advanced_players_guide:feat:point_blank_master",
+          "advanced_players_guide:feat:practiced_tactician",
+          "advanced_players_guide:feat:precise_strike",
+          "advanced_players_guide:feat:preferred_spell",
+          "advanced_players_guide:feat:pushing_assault",
+          "advanced_players_guide:feat:ray_shield",
+          "advanced_players_guide:feat:reach_spell",
+          "advanced_players_guide:feat:rending_claws",
+          "advanced_players_guide:feat:repositioning_strike",
+          "advanced_players_guide:feat:saving_shield",
+          "advanced_players_guide:feat:second_chance",
+          "advanced_players_guide:feat:selective_spell",
+          "advanced_players_guide:feat:shadow_strike",
+          "advanced_players_guide:feat:sharp_senses",
+          "advanced_players_guide:feat:shield_of_swings",
+          "advanced_players_guide:feat:shield_specialization",
+          "advanced_players_guide:feat:shield_wall",
+          "advanced_players_guide:feat:shielded_caster",
+          "advanced_players_guide:feat:sickening_spell",
+          "advanced_players_guide:feat:sidestep",
+          "advanced_players_guide:feat:smash",
+          "advanced_players_guide:feat:smell_fear",
+          "advanced_players_guide:feat:spell_perfection",
+          "advanced_players_guide:feat:spider_step",
+          "advanced_players_guide:feat:stabbing_shot",
+          "advanced_players_guide:feat:steel_soul",
+          "advanced_players_guide:feat:step_up_and_strike",
+          "advanced_players_guide:feat:stone_faced",
+          "advanced_players_guide:feat:stone_sense",
+          "advanced_players_guide:feat:stone_singer",
+          "advanced_players_guide:feat:stunning_assault",
+          "advanced_players_guide:feat:summoner_s_call",
+          "advanced_players_guide:feat:sundering_strike",
+          "advanced_players_guide:feat:swap_places",
+          "advanced_players_guide:feat:swift_aid",
+          "advanced_players_guide:feat:taunt",
+          "advanced_players_guide:feat:team_up",
+          "advanced_players_guide:feat:teleport_tactician",
+          "advanced_players_guide:feat:tenacious_transmutation",
+          "advanced_players_guide:feat:thundering_spell",
+          "advanced_players_guide:feat:trick_riding",
+          "advanced_players_guide:feat:tripping_strike",
+          "advanced_players_guide:feat:under_and_over",
+          "advanced_players_guide:feat:underfoot",
+          "advanced_players_guide:feat:verminheart",
+          "advanced_players_guide:feat:war_singer",
+          "advanced_players_guide:feat:well_prepared"
+        ]
+      },
+      "held": 37,
+      "pcgen": 174
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 93,
+      "pcgen": 93
+    },
+    "spell": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "advanced_players_guide:spell:beast_shape_i_animals_only",
+          "advanced_players_guide:spell:blindness_deafness_only_cause_blindness",
+          "advanced_players_guide:spell:elemental_aura_cold_only",
+          "advanced_players_guide:spell:fester",
+          "advanced_players_guide:spell:fester_mass",
+          "advanced_players_guide:spell:fiery_body",
+          "advanced_players_guide:spell:heroic_fortune",
+          "advanced_players_guide:spell:heroic_fortune_mass",
+          "advanced_players_guide:spell:malediction",
+          "advanced_players_guide:spell:meteor_swarm_dealing_cold_damage",
+          "advanced_players_guide:spell:planar_ally_agathions_only",
+          "advanced_players_guide:spell:planar_ally_archon_only",
+          "advanced_players_guide:spell:planar_ally_azata_only",
+          "advanced_players_guide:spell:planar_binding_daemons_only",
+          "advanced_players_guide:spell:planar_binding_demons_only",
+          "advanced_players_guide:spell:planar_binding_devils_only",
+          "advanced_players_guide:spell:planar_binding_inevitables_only",
+          "advanced_players_guide:spell:planar_binding_proteans_only",
+          "advanced_players_guide:spell:severed_fate",
+          "advanced_players_guide:spell:summon_monster_iii_reptiles_only",
+          "advanced_players_guide:spell:summon_monster_v_summons_1d3_shadows",
+          "advanced_players_guide:spell:summon_monster_vii_reptiles_only",
+          "advanced_players_guide:spell:transmute_potion_to_poison",
+          "advanced_players_guide:spell:unravel_destiny"
+        ]
+      },
+      "held": 269,
+      "pcgen": 293
+    },
+    "template": {
+      "excluded": {},
+      "held": 38,
+      "pcgen": 38
+    },
+    "trait": {
+      "excluded": {},
+      "held": 90,
+      "pcgen": 90
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 4513,
+    "records_redacted": 39,
+    "third_party_copyright_lines": [
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Core Rulebook",
+      "path": "pathfinder/paizo/roleplaying_game/core_rulebook",
+      "status": "held:core_rulebook"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 1,
+        "date": "2010-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 9,
+        "module": "apg"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 1,
+        "file": "apg_abilities_class.lst"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 2
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 2
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 1
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 2,
+        "code": "APG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 2,
+        "shape": 2
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 1,
+        "variant": "Apg"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 1,
+        "variant": "Apg"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 1,
+        "variant": "Apg"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 1,
+        "code": "APG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

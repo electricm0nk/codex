@@ -1,0 +1,134 @@
+{
+  "campaign": "Princes of Darkness - Book of the Damned, Volume 1",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "book_of_the_damned_volume_1",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "companion": {
+      "excluded": {},
+      "held": 31,
+      "pcgen": 31
+    },
+    "monster": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 36,
+      "pcgen": 36
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "book_of_the_damned_volume_1:spell:greater_teleport_self_plus_50_lbs_of_objects_only"
+        ]
+      },
+      "held": 5,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 90,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 14,
+        "date": "2009-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 18,
+        "module": "book_of_the_damned_volume_1"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 19,
+        "file": "botd1_abilities_class.lst"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 19,
+        "variant": "Botd1"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 17,
+        "variant": "Botd1"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 17,
+        "comment": [
+          "    /// Princes of Darkness -- Book of the Damned, Volume 1. SD-29 Epic 5",
+          "    /// extend, round 2 (`rules_catalog::book_of_the_damned_volume_1`, 5",
+          "    /// monsters + 36 monster abilities). The first `campaign_setting/` book to",
+          "    /// carry the monster chassis, and one of only two remaining books in the",
+          "    /// lane whose ability rows are ALL owned by a monster row of the same book",
+          "    /// (`scripts/classify_monster_ability_rows.py`)."
+        ],
+        "variant": "Botd1"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 27,
+        "code": "BOTD1"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 17,
+        "comment": [
+          "    // The book's own `.pcc` loads `botd1_spells.lst` unconditionally; a",
+          "    // `_pfs/pfs_botd1_spells.lst` variant also exists but is the",
+          "    // Pathfinder-Society-legal restatement, not this pipeline's target",
+          "    // (every other book in this table ingests the base sourcebook file,",
+          "    // never its `_pfs/` counterpart)."
+        ],
+        "copy_variants": "true",
+        "dedup_within_book": "false",
+        "display_name": "Book of the Damned, Volume 1",
+        "lst_rel": "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1/botd1_spells.lst",
+        "spell_id": "book_of_the_damned_volume_1",
+        "table_id": "book_of_the_damned_volume_1/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

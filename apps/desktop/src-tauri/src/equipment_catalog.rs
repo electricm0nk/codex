@@ -205,6 +205,7 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         BOOK_UPSI => "ultimate_psionics",
         BOOK_UC => "ultimate_combat",
         // The corpus-gap lane's rows carry books the compiled tables never did.
+        // BEGIN GENERATED book_registry equipment_catalog_book (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "AA" => "adventurers_armory",
         "AA2" => "adventurers_armory_2",
         "AG" => "adventurers_guide",
@@ -235,6 +236,7 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         "MYTHIC" => "mythic_adventures",
         "OA" => "occult_adventures",
         "UW" => "ultimate_wilderness",
+        // END GENERATED book_registry equipment_catalog_book
         _ => return None,
     })
 }

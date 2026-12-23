@@ -1,0 +1,266 @@
+{
+  "campaign": "Monster Codex (Player Options Only)",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "monster_codex",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 72,
+      "pcgen": 72
+    },
+    "companion": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 45,
+      "pcgen": 45
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {},
+      "held": 32,
+      "pcgen": 32
+    },
+    "language": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "monster": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 14,
+      "pcgen": 14
+    },
+    "spell": {
+      "excluded": {},
+      "held": 24,
+      "pcgen": 24
+    }
+  },
+  "license": {
+    "copyright_lines": 7,
+    "isogl": true,
+    "records_processed": 216,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Bestiary ~ Player Options Only",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Bestiary 2",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_2",
+      "status": "held:bestiary_2"
+    },
+    {
+      "campaign": "Bestiary 2 ~ Player Options Only",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Bestiary 3",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_3",
+      "status": "held:bestiary_3"
+    },
+    {
+      "campaign": "Bestiary 3 ~ Player Options Only",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/monster_codex",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 37,
+        "date": "2014-11"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 34,
+        "module": "monster_codex"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 16,
+        "file": "mc_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 16,
+        "code": "MC"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 14
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 14
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 31
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 17,
+        "code": "MC"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 14
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 16
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 12,
+        "variant": "MonsterCodex"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 12
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 23
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 12
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 14,
+        "variant": "MonsterCodex"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 14,
+        "variant": "MonsterCodex"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 14,
+        "comment": [
+          "    /// Monster Codex. SD-29 Epic 6 pilot (race-trait lane, `decisions.md §43`)",
+          "    /// and Epic 5's second monster book (`rules_catalog::monster_codex`, 2",
+          "    /// monsters + 3 monster abilities).",
+          "    ///",
+          "    /// Its `race_trait` records are still served off disk from",
+          "    /// `data/corpus/monster_codex/race_trait/` rather than from a compiled",
+          "    /// table: `decisions.md §24` rules out the formula interpreter a compiled",
+          "    /// race-trait table would need. So this book is the one place where the two",
+          "    /// halves of \"the engine has compiled this book\" are visibly different",
+          "    /// kinds of thing -- a compiled monster table and a disk-served race-trait",
+          "    /// family -- and `COMPILED_RULE_SETS` answers for both."
+        ],
+        "variant": "MonsterCodex"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 32,
+        "code": "MC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 15,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Monster Codex",
+        "lst_rel": "pathfinder/paizo/roleplaying_game/monster_codex/mc_spells.lst",
+        "spell_id": "monster_codex",
+        "table_id": "monster_codex/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

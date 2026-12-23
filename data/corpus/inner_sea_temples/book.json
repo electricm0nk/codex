@@ -1,0 +1,173 @@
+{
+  "campaign": "Inner Sea Temples",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "inner_sea_temples",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 43,
+      "pcgen": 43
+    },
+    "language": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 65,
+    "records_redacted": 5,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/inner_sea_temples",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 26,
+        "date": "2015-11"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 29,
+        "module": "inner_sea_temples"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 14,
+        "code": "ISTEM"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 23
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 23
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 29
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 23,
+        "code": "ISTEM",
+        "comment": [
+          "        // SD-32 T9 residual (`decisions.md §20`): `gen_equipment_gap_tables.rs`'s",
+          "        // `BOOK_INPUTS` already declared `EQUIPMENT_BOOK_ISTEM`/`EQUIPMENT_BOOK_ISM`",
+          "        // and generated rows for both books (43 + 6, re-derived against the",
+          "        // pinned oracle), but this match had no arm for either code, so",
+          "        // `generate()`'s `let Some(..) = book_routing(book) else { continue }`",
+          "        // silently dropped every one of those rows before they ever reached",
+          "        // `data/corpus/` -- the config table and the cache writer had drifted",
+          "        // out of sync. Fixed at the root: both codes now route to their real",
+          "        // corpus directories."
+        ]
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 23
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 36,
+        "variant": "InnerSeaTemples"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 36,
+        "variant": "InnerSeaTemples"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 36,
+        "comment": [
+          "    /// Inner Sea Temples. SD-32 Gate 0 book-onboarding precondition",
+          "    /// (`gate-0-book-onboarding-precondition`, AT-32-G0-003) -- this",
+          "    /// book's FIRST compiled rule set of any kind, first record family:",
+          "    /// base spell records (`rules_catalog::inner_sea_temples::spell_list::",
+          "    /// SPELL_LIST`, transcribed from `istem_spells`). See",
+          "    /// `src/bin/ingest_inner_sea_setting_spells.rs` for the ingest path."
+        ],
+        "variant": "InnerSeaTemples"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 22,
+        "code": "ISTEM"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 9,
+        "copy_variants": "false",
+        "dedup_within_book": "true",
+        "display_name": "Inner Sea Temples",
+        "lst_rel": "pathfinder/paizo/campaign_setting/inner_sea_temples/istem_spells.lst",
+        "spell_id": "inner_sea_temples",
+        "table_id": "inner_sea_temples/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

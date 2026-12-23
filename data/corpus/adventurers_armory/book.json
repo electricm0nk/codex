@@ -1,0 +1,179 @@
+{
+  "campaign": "Adventurer's Armory",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "adventurers_armory",
+  "kinds": {
+    "ability": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "adventurers_armory:ability:heavy_blade_scabbard_trick_capture_weapon",
+          "adventurers_armory:ability:heavy_blade_scabbard_trick_find_the_hidden",
+          "adventurers_armory:ability:heavy_blade_scabbard_trick_grab_purchase",
+          "adventurers_armory:ability:heavy_blade_scabbard_trick_hurl_scabbard",
+          "adventurers_armory:ability:heavy_blade_scabbard_trick_steer_opponent",
+          "adventurers_armory:ability:heavy_blade_scabbard_trick_tangle_leg",
+          "adventurers_armory:ability:heirloom_weapon_attack_of_opportunity",
+          "adventurers_armory:ability:heirloom_weapon_combat_manuever_bull_rush",
+          "adventurers_armory:ability:heirloom_weapon_combat_manuever_dirty_tricks",
+          "adventurers_armory:ability:heirloom_weapon_combat_manuever_disarm",
+          "adventurers_armory:ability:heirloom_weapon_combat_manuever_drag",
+          "adventurers_armory:ability:heirloom_weapon_combat_manuever_grapple",
+          "adventurers_armory:ability:heirloom_weapon_combat_manuever_overrun",
+          "adventurers_armory:ability:heirloom_weapon_combat_manuever_reposition",
+          "adventurers_armory:ability:heirloom_weapon_combat_manuever_steal",
+          "adventurers_armory:ability:heirloom_weapon_combat_manuever_sunder",
+          "adventurers_armory:ability:heirloom_weapon_combat_manuever_trip",
+          "adventurers_armory:ability:heirloom_weapon_proficiency",
+          "adventurers_armory:ability:shield_trick_break_ground",
+          "adventurers_armory:ability:shield_trick_hurl_shield",
+          "adventurers_armory:ability:shield_trick_keen_eye",
+          "adventurers_armory:ability:shield_trick_little_wall",
+          "adventurers_armory:ability:shield_trick_release_shield",
+          "adventurers_armory:ability:shield_trick_ricochet_shield",
+          "adventurers_armory:ability:shield_trick_shield_gag"
+        ]
+      },
+      "held": 0,
+      "pcgen": 25
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 293,
+      "pcgen": 293
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 18,
+      "pcgen": 18
+    },
+    "feat": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "trait": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "adventurers_armory:trait:trait_augmented_disguise",
+          "adventurers_armory:trait:trait_dealmaker",
+          "adventurers_armory:trait:trait_extremely_fashionable",
+          "adventurers_armory:trait:trait_heirloom_weapon",
+          "adventurers_armory:trait:trait_improvisational_equipment",
+          "adventurers_armory:trait:trait_iron_liver",
+          "adventurers_armory:trait:trait_power_of_suggestion",
+          "adventurers_armory:trait:trait_prehensile_whip",
+          "adventurers_armory:trait:trait_quick_learner",
+          "adventurers_armory:trait:trait_rough_and_ready",
+          "adventurers_armory:trait:trait_stage_magic",
+          "adventurers_armory:trait:trait_stealthy_escape",
+          "adventurers_armory:trait:trait_thrown_together_fashion"
+        ]
+      },
+      "held": 0,
+      "pcgen": 13
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 315,
+    "records_redacted": 11,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/adventurers_armory",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 3,
+        "date": "2010-04"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 0,
+        "code": "AA"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 29
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 29
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 16
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 28,
+        "code": "AA"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 30
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 26
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 21,
+        "variant": "AdventurersArmory"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 28
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 21
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 21
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 39,
+        "variant": "AdventurersArmory"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 39,
+        "variant": "AdventurersArmory"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 39,
+        "comment": [
+          "    /// Adventurer's Armory, a Player Companion book added through the one book table. Its feats",
+          "    /// come through `feat_gap_tables`; it has no spells."
+        ],
+        "variant": "AdventurersArmory"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

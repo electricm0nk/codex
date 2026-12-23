@@ -1,0 +1,352 @@
+{
+  "campaign": "Ultimate Magic",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "ultimate_magic",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 511,
+      "pcgen": 511
+    },
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 1778,
+      "pcgen": 1778
+    },
+    "companion": {
+      "excluded": {},
+      "held": 170,
+      "pcgen": 170
+    },
+    "domain": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 26,
+      "pcgen": 26
+    },
+    "feat": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "ultimate_magic:feat:abundant_revelations",
+          "ultimate_magic:feat:accursed_critical",
+          "ultimate_magic:feat:accursed_hex",
+          "ultimate_magic:feat:advanced_ranger_trap",
+          "ultimate_magic:feat:antagonize",
+          "ultimate_magic:feat:blighted_critical",
+          "ultimate_magic:feat:blighted_critical_mastery",
+          "ultimate_magic:feat:burning_spell",
+          "ultimate_magic:feat:concussive_spell",
+          "ultimate_magic:feat:create_reliquary_arms_and_shields",
+          "ultimate_magic:feat:create_sanguine_elixir",
+          "ultimate_magic:feat:defending_eidolon",
+          "ultimate_magic:feat:deny_death",
+          "ultimate_magic:feat:die_for_your_master",
+          "ultimate_magic:feat:discovery_arcane_builder",
+          "ultimate_magic:feat:discovery_fast_study",
+          "ultimate_magic:feat:discovery_feral_speech",
+          "ultimate_magic:feat:discovery_golem_constructor",
+          "ultimate_magic:feat:discovery_greater_true_name",
+          "ultimate_magic:feat:discovery_immortality",
+          "ultimate_magic:feat:discovery_multimorph",
+          "ultimate_magic:feat:discovery_staff_like_wand",
+          "ultimate_magic:feat:discovery_true_name",
+          "ultimate_magic:feat:divine_interference",
+          "ultimate_magic:feat:dragonbane_aura",
+          "ultimate_magic:feat:echoing_spell",
+          "ultimate_magic:feat:ensemble",
+          "ultimate_magic:feat:exploit_lore",
+          "ultimate_magic:feat:eyes_of_judgment",
+          "ultimate_magic:feat:fast_empathy",
+          "ultimate_magic:feat:favored_judgment",
+          "ultimate_magic:feat:fearless_aura",
+          "ultimate_magic:feat:fire_music",
+          "ultimate_magic:feat:flaring_spell",
+          "ultimate_magic:feat:focused_eidolon",
+          "ultimate_magic:feat:gliding_steps",
+          "ultimate_magic:feat:grant_initiative",
+          "ultimate_magic:feat:greater_blighted_critical",
+          "ultimate_magic:feat:greater_mercy",
+          "ultimate_magic:feat:greater_spell_specialization",
+          "ultimate_magic:feat:insightful_gaze",
+          "ultimate_magic:feat:intimidating_gaze",
+          "ultimate_magic:feat:ki_stand",
+          "ultimate_magic:feat:masterpiece_at_the_heart_of_it_all",
+          "ultimate_magic:feat:masterpiece_cat_step",
+          "ultimate_magic:feat:masterpiece_dance_of_23_steps",
+          "ultimate_magic:feat:masterpiece_depths_of_the_mountain",
+          "ultimate_magic:feat:masterpiece_dumbshow_of_gorroc",
+          "ultimate_magic:feat:masterpiece_house_of_imaginary_walls",
+          "ultimate_magic:feat:masterpiece_legato_piece_on_the_infernal_bargain",
+          "ultimate_magic:feat:masterpiece_lullaby_of_ember_the_ancient",
+          "ultimate_magic:feat:masterpiece_minuet_of_the_midnight_ivy",
+          "ultimate_magic:feat:masterpiece_quickening_pulse",
+          "ultimate_magic:feat:masterpiece_requiem_of_the_fallen_priest_king",
+          "ultimate_magic:feat:masterpiece_stone_face",
+          "ultimate_magic:feat:masterpiece_toccata_and_fugue_of_the_danse_macabre",
+          "ultimate_magic:feat:masterpiece_triple_time",
+          "ultimate_magic:feat:masterpiece_winds_of_the_five_heavens",
+          "ultimate_magic:feat:moonlight_summons",
+          "ultimate_magic:feat:mystic_stride",
+          "ultimate_magic:feat:piercing_spell",
+          "ultimate_magic:feat:planar_preservationist",
+          "ultimate_magic:feat:powerful_shape",
+          "ultimate_magic:feat:prophetic_visionary",
+          "ultimate_magic:feat:pure_faith",
+          "ultimate_magic:feat:quick_channel",
+          "ultimate_magic:feat:quick_wild_shape",
+          "ultimate_magic:feat:reward_of_grace",
+          "ultimate_magic:feat:ricochet_splash_weapon",
+          "ultimate_magic:feat:rime_spell",
+          "ultimate_magic:feat:sacred_summons",
+          "ultimate_magic:feat:sense_link",
+          "ultimate_magic:feat:sin_seer",
+          "ultimate_magic:feat:skeleton_summoner",
+          "ultimate_magic:feat:sorcerous_bloodstrike",
+          "ultimate_magic:feat:spell_bluff",
+          "ultimate_magic:feat:spellsong",
+          "ultimate_magic:feat:split_hex",
+          "ultimate_magic:feat:split_major_hex",
+          "ultimate_magic:feat:spontaneous_metafocus",
+          "ultimate_magic:feat:starlight_summons",
+          "ultimate_magic:feat:sunlight_summons",
+          "ultimate_magic:feat:superior_summoning",
+          "ultimate_magic:feat:thanatopic_spell",
+          "ultimate_magic:feat:theurgy",
+          "ultimate_magic:feat:thoughtful_discernment",
+          "ultimate_magic:feat:threnodic_spell",
+          "ultimate_magic:feat:toppling_spell",
+          "ultimate_magic:feat:tripping_staff",
+          "ultimate_magic:feat:tripping_twirl",
+          "ultimate_magic:feat:ultimate_mercy",
+          "ultimate_magic:feat:unsanctioned_detection",
+          "ultimate_magic:feat:vigilant_eidolon",
+          "ultimate_magic:feat:witch_knife",
+          "ultimate_magic:feat:word_of_healing"
+        ]
+      },
+      "held": 60,
+      "pcgen": 155
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "spell": {
+      "excluded": {},
+      "held": 291,
+      "pcgen": 291
+    },
+    "template": {
+      "excluded": {},
+      "held": 23,
+      "pcgen": 23
+    }
+  },
+  "license": {
+    "copyright_lines": 29,
+    "isogl": true,
+    "records_processed": 3068,
+    "records_redacted": 10,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 43,
+        "date": "2011-05"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 42,
+        "module": "ultimate_magic"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 3,
+        "file": "um_abilities_class.lst"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 26
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 26
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 37
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 7,
+        "code": "UM"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 26
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 11,
+        "comment": [
+          "        // SD-31 SD31-E6-F5-003: `gen_cache_hand_authored_equipment`",
+          "        // (`cache_gen::hand_authored_equipment`) landed 620 real",
+          "        // `lst_token` equipment records this cycle across Ultimate",
+          "        // Psionics/Combat/Intrigue/Magic's already-compiled but never-",
+          "        // dumped `equipment_tables()`. The first three books were already",
+          "        // in this list (their `equipmods` residue landed via",
+          "        // `SD31-E6-F5-002`); Ultimate Magic was not -- add it now or its",
+          "        // 18 new records stay at the thin KEY:-token-only fallback, same",
+          "        // reasoning as every entry above."
+        ]
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 5,
+        "variant": "Um"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 5
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 28
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 5,
+        "shape": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 11,
+        "variant": "Um"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 11,
+        "variant": "Um"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 11,
+        "comment": [
+          "    /// Ultimate Magic. SD-28 Epic 28 -- first record family (feats)."
+        ],
+        "variant": "Um"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 5,
+        "code": "UM",
+        "code2": "UMWP",
+        "shape": 1
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 4,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Ultimate Magic",
+        "lst_rel": "pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells.lst",
+        "spell_id": "ultimate_magic",
+        "table_id": "ultimate_magic/spell_list/SPELL_LIST"
+      },
+      {
+        "already_ingested": "None",
+        "at": 5,
+        "comment": [
+          "    // SD-32 `decisions.md §20`, no_record-to-zero wave: `ultimate_magic`'s",
+          "    // SECOND source file -- the Words of Power variant subsystem's three",
+          "    // \"Example Word Spells\" (`um_spells_wordsofpower.lst`), each a normal",
+          "    // base spell declaration. A prior cycle's receipt speculated this was",
+          "    // the same \"missing config row over an already-compiled table\" shape",
+          "    // as `bestiary_6`; re-derived (`decisions.md §17a`) and found wrong --",
+          "    // no compiled table existed for this file at all, so this is a real",
+          "    // new `BookInput`/module, not a one-line config addition."
+        ],
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Ultimate Magic (Words of Power examples)",
+        "lst_rel": "pathfinder/paizo/roleplaying_game/ultimate_magic/um_spells_wordsofpower.lst",
+        "spell_id": "ultimate_magic_wordsofpower",
+        "table_id": "ultimate_magic_wordsofpower/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

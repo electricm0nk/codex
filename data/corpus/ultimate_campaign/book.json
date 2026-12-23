@@ -1,0 +1,77 @@
+{
+  "campaign": "Ultimate Campaign",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "ultimate_campaign",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 88,
+      "pcgen": 88
+    },
+    "feat": {
+      "excluded": {},
+      "held": 23,
+      "pcgen": 23
+    },
+    "trait": {
+      "excluded": {},
+      "held": 154,
+      "pcgen": 154
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 419,
+    "records_redacted": 10,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/ultimate_campaign",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 39,
+        "date": "2013-05"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 38,
+        "module": "ultimate_campaign"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 6,
+        "variant": "Uca"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 6,
+        "variant": "Uca"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 6,
+        "variant": "Uca"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

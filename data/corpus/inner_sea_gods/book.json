@@ -1,0 +1,280 @@
+{
+  "campaign": "Inner Sea Gods",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "inner_sea_gods",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 387,
+      "pcgen": 387
+    },
+    "class": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "deity": {
+      "excluded": {},
+      "held": 296,
+      "pcgen": 296
+    },
+    "domain": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 150,
+      "pcgen": 150
+    },
+    "feat": {
+      "excluded": {},
+      "held": 86,
+      "pcgen": 86
+    },
+    "monster": {
+      "excluded": {},
+      "held": 39,
+      "pcgen": 39
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 164,
+      "pcgen": 164
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 25,
+      "pcgen": 25
+    },
+    "spell": {
+      "excluded": {},
+      "held": 96,
+      "pcgen": 96
+    },
+    "template": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "trait": {
+      "excluded": {},
+      "held": 115,
+      "pcgen": 115
+    }
+  },
+  "license": {
+    "copyright_lines": 18,
+    "isogl": true,
+    "records_processed": 1500,
+    "records_redacted": 850,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Bestiary 4",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_4",
+      "status": "held:bestiary_4"
+    },
+    {
+      "campaign": "Reign of Winter Player's Guide",
+      "path": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide",
+      "status": "lane:reign_of_winter_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 21,
+        "date": "2014-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 25,
+        "module": "inner_sea_gods"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 10,
+        "code": "ISG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 18
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 18
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 25
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 10,
+        "code": "ISG",
+        "comment": [
+          "        // SD31-E6-F10-003: 13 further already-compiled books, same shape as",
+          "        // `UW` above -- each carries its own real equipment `.lst` files",
+          "        // directly in its own corpus directory (no shared-library `B1`-style",
+          "        // host-discovery hazard), confirmed against `v06_work_inventory.rs`'s",
+          "        // `COMPILED_RULE_SETS` before routing."
+        ]
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 18
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 20,
+        "comment": [
+          "        // SD31-E6-F10-004: `gen_equipment_gap_tables` extended to 5 further",
+          "        // already-compiled books this cycle (`OPEN-ISSUES.md` row 186's own",
+          "        // named follow-on -- a per-record blacklist pre-filter now reaches",
+          "        // them without weakening the whole-file hard stop). Same reasoning",
+          "        // as every entry above: omitting them here leaves their new records",
+          "        // at the thin KEY:-token-only fallback and ineligible for",
+          "        // `corpus_literal_sweep`'s `literal-verified` done rung."
+        ]
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 18,
+        "variant": "Isg"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 30
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 6
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 18,
+        "shape": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 29,
+        "variant": "Isg"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 29,
+        "variant": "Isg"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 29,
+        "comment": [
+          "    /// Inner Sea Gods. SD-29 Epic 5 extend, round 9 (monster lane;",
+          "    /// `rules_catalog::inner_sea_gods`, 39 monsters + 77 monster abilities) —",
+          "    /// the first book in this lane whose corpus rows do NOT all live in the",
+          "    /// book's root directory.",
+          "    ///",
+          "    /// **This rule set compiles the book's `monster` and `monster_ability`",
+          "    /// families.** 3 of its 39 monster rows and 16 of its 161 ability rows sit",
+          "    /// under `support/`, loaded by `_inner_sea_gods.pcc:68`/`:70` under",
+          "    /// `PRECAMPAIGN:1,INCLUDES=Bestiary 4` — a gate this repo satisfies since",
+          "    /// round 6 registered `bestiary_4`, so those rows are in scope rather than",
+          "    /// excluded. The work inventory records every unit's `source_file` as a",
+          "    /// bare basename, so both the transcriber and the generator resolve a",
+          "    /// citation by searching the book directory rather than joining onto its",
+          "    /// root; see `rules_catalog::inner_sea_gods`'s header for the derivation and",
+          "    /// for the 16-row `Race Traits ~` bundle finding it records."
+        ],
+        "variant": "Isg"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 8,
+        "code": "ISG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 1,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Inner Sea Gods",
+        "lst_rel": "pathfinder/paizo/campaign_setting/inner_sea_gods/isg_spells.lst",
+        "spell_id": "inner_sea_gods",
+        "table_id": "inner_sea_gods/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

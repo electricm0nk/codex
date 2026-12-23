@@ -136,6 +136,7 @@ fn already_ingested_uc() -> BTreeSet<&'static str> {
 }
 
 const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
+    // BEGIN GENERATED book_registry spell_ingest_books (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     BookInput {
         id: "adventurers_guide",
         display_name: "Adventurer's Guide (AG)",
@@ -460,6 +461,7 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
+    // END GENERATED book_registry spell_ingest_books
 ]);
 
 /// Referenced so `cargo build`/`clippy` see these modules as used -- their

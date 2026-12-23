@@ -39,6 +39,7 @@ pub struct EquipmentGapRow {
 }
 pub fn equipment_gap_rows() -> impl Iterator<Item = &'static EquipmentGapRow> {
     [
+        // BEGIN GENERATED book_registry equipment_gap_chain (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         &*CORE_RULEBOOK_GAP_ROWS,
         &*BESTIARY_GAP_ROWS,
         &*ADVANCED_PLAYERS_GUIDE_GAP_ROWS,
@@ -79,10 +80,12 @@ pub fn equipment_gap_rows() -> impl Iterator<Item = &'static EquipmentGapRow> {
         &*HAUNTED_HEROES_HANDBOOK_GAP_ROWS,
         &*HEROES_OF_GOLARION_GAP_ROWS,
         &*BLOOD_OF_THE_BEAST_GAP_ROWS,
+        // END GENERATED book_registry equipment_gap_chain
     ]
     .into_iter()
     .flat_map(|rows| rows.iter())
 }
+// BEGIN GENERATED book_registry equipment_gap_static (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
 pub static CORE_RULEBOOK_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/CORE_RULEBOOK_GAP_ROWS");
 pub static BESTIARY_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
@@ -182,3 +185,4 @@ pub static HEROES_OF_GOLARION_GAP_ROWS: crate::rules_core::rules_catalog::Table<
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/HEROES_OF_GOLARION_GAP_ROWS");
 pub static BLOOD_OF_THE_BEAST_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/BLOOD_OF_THE_BEAST_GAP_ROWS");
+// END GENERATED book_registry equipment_gap_static

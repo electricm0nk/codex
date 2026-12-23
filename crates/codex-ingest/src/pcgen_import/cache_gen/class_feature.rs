@@ -168,6 +168,7 @@ use codex::rules_core::pi_screening::{self, DeclaredProductIdentity, PI_BLACKLIS
 /// book at a time: `find "$PCGEN_CORPUS_ROOT/pathfinder" -iname '<book>'
 /// -type d` then `ls` that directory for its own `*_abilities_class*.lst`.
 pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
+    // BEGIN GENERATED book_registry class_feature_primary_files (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     ("advanced_class_guide", "pathfinder/paizo/roleplaying_game/advanced_class_guide", "acg_abilities_class.lst"),
     ("advanced_players_guide", "pathfinder/paizo/roleplaying_game/advanced_players_guide", "apg_abilities_class.lst"),
     ("ultimate_combat", "pathfinder/paizo/roleplaying_game/ultimate_combat", "uc_abilities_class.lst"),
@@ -201,6 +202,7 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("haunted_heroes_handbook", "pathfinder/paizo/player_companion/haunted_heroes_handbook", "hhh_abilities_class.lst"),
     ("heroes_of_golarion", "pathfinder/paizo/player_companion/heroes_of_golarion", "heog_abilities_class.lst"),
     ("blood_of_the_beast", "pathfinder/paizo/player_companion/blood_of_the_beast", "botb_abilities_class.lst"),
+    // END GENERATED book_registry class_feature_primary_files
 ];
 
 /// Substring every `class_feature` book's own `*abilities_class*.lst`

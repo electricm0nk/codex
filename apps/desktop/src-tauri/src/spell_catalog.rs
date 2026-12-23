@@ -310,6 +310,7 @@ fn components_line(rule: &codex::rules_core::sheet_rule::SheetRule) -> Option<St
 /// it resolves to that book's directory.
 fn corpus_book_dir(short_code: &str) -> &'static str {
     match short_code {
+        // BEGIN GENERATED book_registry spell_catalog_book (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "CRB" => "core_rulebook",
         "APG" => "advanced_players_guide",
         "ACG" => "advanced_class_guide",
@@ -346,6 +347,7 @@ fn corpus_book_dir(short_code: &str) -> &'static str {
         "MYTHIC" => "mythic_adventures",
         "UE" => "ultimate_equipment",
         "UP" => "ultimate_psionics",
+        // END GENERATED book_registry spell_catalog_book
         other => panic!(
             "spell_resolver::spell_catalog_rows() carries an unmapped book code {other:?} -- \
              add it to corpus_book_dir so the catalog does not silently serve no prose"

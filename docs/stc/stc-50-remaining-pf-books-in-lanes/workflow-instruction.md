@@ -103,11 +103,18 @@ time, and the tokens the agent call reports. Write them in the P0 receipt.
 ```bash
 # .worktrees/stc50-J<n>, branch stc50/batch-<n> from origin/tranche-50 (J1) or origin/develop (J2 on)
 for id in <the batch's ids whose card is Done>; do git checkout origin/stc50/book/$id -- data/corpus/$id; done
-<B2 generator> --write                       # registration lists from every book.json
+python3 scripts/book_registry.py --join <the batch's ids>   # each new book.json gets the rows it needs and can derive
+                                             # (oracle env set); prints one `todo` line per row a person writes
+                                             # into that book.json `registry` (artifacts/track-b/B2.md, "by hand")
+python3 scripts/book_registry.py --write     # registration lists from every book.json
 # the whole-tree generators and the converter, once, in the order of
 # docs/stc/stc-48-paizo-books-first-ten/technical-design.md §3, then the enrichers and rules_tables_package --write
+python3 scripts/book_registry.py --join <the batch's ids> && python3 scripts/book_registry.py --write
+                                             # again: the gap tables the generators wrote admit the books to the
+                                             # gap lists; then gen_cache_equipment_gap and gen_cache_feat_gap (they read the compiled gap tables) run once more
 cargo run --locked --release -p codex-ingest --bin sheet_rule_convert -- --write
 <B3 count command> --write
+python3 scripts/book_registry.py --check     # exit 0 (also the verify.sh stage book-registry)
 bash scripts/verify.sh --local --only <each stage of section 6>
 ```
 

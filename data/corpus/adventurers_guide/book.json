@@ -1,0 +1,221 @@
+{
+  "campaign": "Adventurer's Guide",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "adventurers_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 137,
+      "pcgen": 137
+    },
+    "class": {
+      "excluded": {},
+      "held": 25,
+      "pcgen": 25
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 755,
+      "pcgen": 755
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 115,
+      "pcgen": 115
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {},
+      "held": 81,
+      "pcgen": 81
+    },
+    "race": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "spell": {
+      "excluded": {},
+      "held": 49,
+      "pcgen": 49
+    },
+    "template": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 1176,
+    "records_redacted": 398,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/adventurers_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 5,
+        "date": "2017-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 7,
+        "module": "adventurers_guide"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 8,
+        "file": "ag_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 2,
+        "code": "AG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 25
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 25
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 3
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 25,
+        "code": "AG",
+        "comment": [
+          "        // SD-32 T9 residual: `adventurers_guide` had no `BOOK_INPUTS` entry at",
+          "        // all (115 `engine-does-not-hold` equipment units, none captured). Added",
+          "        // alongside this routing arm; see `gen_equipment_gap_tables.rs`'s",
+          "        // `EQUIPMENT_BOOK_AG` `BookInput`."
+        ]
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 25
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 32,
+        "comment": [
+          "            // SD-31 wave-29 (`lane5-book-onboard` lane). Adventurer's Guide",
+          "            // has no feats file this repo compiles yet (its first record",
+          "            // family is `spell_list`, not a feat table); the arm exists",
+          "            // for exhaustiveness only, exactly as `Oa`'s above does --",
+          "            // `all_feat_tables()` never yields an `AdventurersGuide` table."
+        ],
+        "variant": "AdventurersGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 32,
+        "variant": "AdventurersGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 32,
+        "comment": [
+          "    /// Adventurer's Guide. SD-31 wave-29 (`lane5-book-onboard` lane) -- this",
+          "    /// book's FIRST compiled rule set of any kind, first record family: base",
+          "    /// spell records (`rules_catalog::adventurers_guide::spell_list::",
+          "    /// SPELL_LIST`, transcribed from `ag_spells`).",
+          "    ///",
+          "    /// Same book-level gate `RuleSetId::Oa`/`RuleSetId::Mythic` record",
+          "    /// above: without this variant, every `adventurers_guide` corpus unit",
+          "    /// (class_feature, spell, feat, equipment alike) reads `not-started`/",
+          "    /// `no_compiled_rule_set_for_book` regardless of what any per-kind",
+          "    /// table ships -- `THE-BOX.md` §2.1's G4 finding (`adventurers_guide`",
+          "    /// 699 `class_feature` units) is this exact gate."
+        ],
+        "variant": "AdventurersGuide"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 10,
+        "code": "AG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 0,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Adventurer's Guide (AG)",
+        "lst_rel": "pathfinder/paizo/roleplaying_game/adventurers_guide/ag_spells.lst",
+        "spell_id": "adventurers_guide",
+        "table_id": "adventurers_guide/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

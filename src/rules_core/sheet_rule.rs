@@ -1149,6 +1149,7 @@ pub struct SheetRulePackage {
 /// same-named record is another object (a mythic version), not a reprint; and another
 /// publisher's book (`ultimate_psionics`), whose same-named feat is another feat.
 const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
+    // BEGIN GENERATED book_registry book_source_dates (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     ("advanced_class_guide", "2014-08"),
     ("advanced_players_guide", "2010-08"),
     ("advanced_race_guide", "2012-06"),
@@ -1194,6 +1195,7 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("ultimate_intrigue", "2016-04"),
     ("ultimate_magic", "2011-05"),
     ("ultimate_wilderness", "2017-11"),
+    // END GENERATED book_registry book_source_dates
 ];
 
 /// `book`'s printing date from [`BOOK_SOURCE_DATES`]; `None` for an undated or unknown book.

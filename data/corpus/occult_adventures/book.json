@@ -1,0 +1,275 @@
+{
+  "campaign": "Occult Adventures",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "occult_adventures",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "class_feature": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "occult_adventures:class_feature:occult_skill_unlock"
+        ]
+      },
+      "held": 1029,
+      "pcgen": 1030
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 119,
+      "pcgen": 119
+    },
+    "feat": {
+      "excluded": {},
+      "held": 68,
+      "pcgen": 68
+    },
+    "language": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "race": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 71,
+      "pcgen": 71
+    },
+    "spell": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "occult_adventures:spell:repulsion"
+        ]
+      },
+      "held": 472,
+      "pcgen": 473
+    },
+    "template": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 7,
+    "isogl": true,
+    "records_processed": 2917,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Mythic Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/mythic_adventures",
+      "status": "held:mythic_adventures"
+    },
+    {
+      "campaign": "Monster Codex",
+      "path": null,
+      "status": "unresolved"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 38,
+        "date": "2015-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 36,
+        "module": "occult_adventures"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 4,
+        "file": "oa_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 28,
+        "code": "OA"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 10
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 10
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 33
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 11,
+        "code": "OA"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 10
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 12,
+        "comment": [
+          "        // SD31-E6-F10-003: `gen_cache_equipment_gap` extended to 8 further",
+          "        // already-compiled books this cycle (none has a hand-authored",
+          "        // `equipment_tables` module; every row comes from the gap lane,",
+          "        // same shape as the `ultimate_*` entries above) -- same reasoning:",
+          "        // omitting them here leaves their new records at the thin",
+          "        // KEY:-token-only fallback and, critically, never eligible for",
+          "        // `corpus_literal_sweep`'s `literal-verified` done rung, which is",
+          "        // the reason this list exists at all."
+        ]
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 10,
+        "variant": "Oa"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 10
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 25
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 10,
+        "shape": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 30,
+        "comment": [
+          "            // SD31-E6-F2-003. Occult Adventures has no feats file this repo",
+          "            // compiles either; the arm exists for exhaustiveness, exactly as",
+          "            // `Isg`'s and `Isb`'s above do -- `all_feat_tables()` never",
+          "            // yields an `Oa` table."
+        ],
+        "variant": "Oa"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 30,
+        "variant": "Oa"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 30,
+        "comment": [
+          "    /// Occult Adventures. SD31-E6-F2-003 -- the book's FIRST compiled rule",
+          "    /// set of any kind (no prior lane has ingested any of its content), first",
+          "    /// record family: 144 base spells (`rules_catalog::occult_adventures::",
+          "    /// spell_list`).",
+          "    ///",
+          "    /// **Without this variant, `v06_work_inventory::classify`'s book-level",
+          "    /// gate (`engine_book_for` -> `rule_set_for` -> `None`) short-circuits",
+          "    /// every one of this book's units to `not-started`/",
+          "    /// `no_compiled_rule_set_for_book` before the per-kind `Kind::Spell` arm",
+          "    /// ever runs its own `spell_levels` lookup** -- discovered via this",
+          "    /// cycle's own guarded regen (a real before/after measurement, not",
+          "    /// assumed): shipping `spell_resolver::spell_catalog_rows()` alone left",
+          "    /// every OA spell unit reading `not-started` unchanged. This is the",
+          "    /// SAME book-level gate `RuleSetId::Um` already crossed for Ultimate",
+          "    /// Magic's spells -- UM's variant just happened to exist already, from",
+          "    /// an EARLIER, unrelated feat-catalog cycle (SD-28 Epic 28), which is",
+          "    /// why this gate's existence was easy to miss until traced."
+        ],
+        "variant": "Oa"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 6,
+        "code": "OA"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "Some(already_ingested_oa)",
+        "at": 2,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Occult Adventures",
+        "lst_rel": "pathfinder/paizo/roleplaying_game/occult_adventures/oa_spells.lst",
+        "spell_id": "occult_adventures",
+        "table_id": "occult_adventures/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

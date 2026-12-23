@@ -1,0 +1,312 @@
+{
+  "campaign": "Horror Adventures",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "horror_adventures",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 551,
+      "pcgen": 551
+    },
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 431,
+      "pcgen": 431
+    },
+    "companion": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "domain": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 115,
+      "pcgen": 115
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {},
+      "held": 78,
+      "pcgen": 78
+    },
+    "language": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "monster": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 71,
+      "pcgen": 71
+    },
+    "race": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 92,
+      "pcgen": 92
+    },
+    "spell": {
+      "excluded": {},
+      "held": 72,
+      "pcgen": 72
+    },
+    "template": {
+      "excluded": {},
+      "held": 28,
+      "pcgen": 28
+    }
+  },
+  "license": {
+    "copyright_lines": 19,
+    "isogl": true,
+    "records_processed": 1475,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Bestiary ~ Player Options Only",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Wilderness",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
+      "status": "held:ultimate_wilderness"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/horror_adventures",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 17,
+        "date": "2016-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 21,
+        "module": "horror_adventures"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 10,
+        "file": "ha_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 8,
+        "code": "HA"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 11
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 11
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 23
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 12,
+        "code": "HA"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 11
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 13
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 8,
+        "variant": "Ha"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 8
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 4
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 8,
+        "shape": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 16,
+        "comment": [
+          "            // Horror Adventures has no feats file this repo compiles either;",
+          "            // the arm exists for exhaustiveness, as `Isr`'s and `Ue`'s do."
+        ],
+        "variant": "Ha"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 16,
+        "variant": "Ha"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 16,
+        "comment": [
+          "    /// Horror Adventures. SD-29 Epic 6 round 3 (race-trait lane, extend).",
+          "    /// Like `MonsterCodex` and `Isr`, its one ingested family is `race_trait`,",
+          "    /// served off disk from `data/corpus/horror_adventures/race_trait/` rather",
+          "    /// than from a compiled table (`decisions.md §24` rules out the formula",
+          "    /// interpreter a compiled race-trait table would need).",
+          "    ///",
+          "    /// **Only the book's main `ha_abilities_race` is ingested.** Its",
+          "    /// `support/ha_abilities_race_oa` is loaded by the pcc under",
+          "    /// `PRECAMPAIGN:1,INCLUDES=Occult Adventures`, a book this repo has not",
+          "    /// ingested, so that file's one further in-scope row is out of this rule",
+          "    /// set's scope by construction rather than by omission."
+        ],
+        "variant": "Ha"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 23,
+        "code": "HA"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 10,
+        "comment": [
+          "    // SD-32 card 11 (T9 onboarding, decisions.md §19 sign-off): Horror",
+          "    // Adventures, the 11th book in this config -- this book's SECOND",
+          "    // compiled record family (`RuleSetId::Ha` already exists for its",
+          "    // `companion`/`monster`/`monster_ability` tables; see",
+          "    // `rules_catalog::horror_adventures::mod.rs`'s own doc comment). All 72",
+          "    // base declarations in `ha_spells.lst` are clear per the T9 PI",
+          "    // disposition (`t9-pi-signoff-application_cycle-1_cycle_receipt.md`);",
+          "    // `pi_screen` still runs on every row rather than trusting that",
+          "    // disposition blindly."
+        ],
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Horror Adventures",
+        "lst_rel": "pathfinder/paizo/roleplaying_game/horror_adventures/ha_spells.lst",
+        "spell_id": "horror_adventures",
+        "table_id": "horror_adventures/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

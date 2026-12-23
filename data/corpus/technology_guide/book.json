@@ -1,0 +1,213 @@
+{
+  "campaign": "Technology Guide",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "technology_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "technology_guide:ability:exotic_weapon_proficiency",
+          "technology_guide:ability:exotic_weapon_proficiency_firearms",
+          "technology_guide:ability:exotic_weapon_proficiency_heavy_weaponry"
+        ]
+      },
+      "held": 0,
+      "pcgen": 3
+    },
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 42,
+      "pcgen": 42
+    },
+    "equipment": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "technology_guide:equipment:scatterlight_suit"
+        ]
+      },
+      "held": 238,
+      "pcgen": 239
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "technology_guide:equipment_modifier:laser_sight"
+        ]
+      },
+      "held": 43,
+      "pcgen": 44
+    },
+    "feat": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "skill": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "technology_guide:skill:craft_mechanical"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 16,
+      "pcgen": 16
+    },
+    "template": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "technology_guide:template:aggregate"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 350,
+    "records_redacted": 5,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/technology_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 36,
+        "date": "2014-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 33,
+        "module": "technology_guide"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 24,
+        "file": "tg_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 18,
+        "code": "TG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 31
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 31
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 7
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 31,
+        "code": "TG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 31
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 28
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 22,
+        "variant": "TechnologyGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 19
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 12
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 22
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 40,
+        "variant": "TechnologyGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 40,
+        "variant": "TechnologyGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 40,
+        "comment": [
+          "    /// Technology Guide, a Campaign Setting book added through the one book table. Its feats come",
+          "    /// through `feat_gap_tables`, its spells through `rules_catalog::technology_guide::spell_list`."
+        ],
+        "variant": "TechnologyGuide"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 13,
+        "code": "TG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 23,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Technology Guide",
+        "lst_rel": "pathfinder/paizo/campaign_setting/technology_guide/tg_spells.lst",
+        "spell_id": "technology_guide",
+        "table_id": "technology_guide/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

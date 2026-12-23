@@ -790,6 +790,7 @@ fn main() {
     let tables = all_feat_tables();
     for (i, table) in tables.iter().enumerate() {
         let book_id = match table.rule_set {
+            // BEGIN GENERATED book_registry rule_set_book_content_dump (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
             RuleSetId::Crb => "core_rulebook",
             RuleSetId::Apg => "advanced_players_guide",
             RuleSetId::Acg => "advanced_class_guide",
@@ -890,6 +891,7 @@ fn main() {
             RuleSetId::HauntedHeroesHandbook => "haunted_heroes_handbook",
             RuleSetId::Heog => "heroes_of_golarion",
             RuleSetId::BloodOfTheBeast => "blood_of_the_beast",
+            // END GENERATED book_registry rule_set_book_content_dump
         };
         let records = table.entries.len();
         let wired_here = table

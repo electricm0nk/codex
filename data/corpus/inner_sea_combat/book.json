@@ -1,0 +1,200 @@
+{
+  "campaign": "Inner Sea Combat",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "inner_sea_combat",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "class": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 316,
+      "pcgen": 316
+    },
+    "companion": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 72,
+      "pcgen": 72
+    },
+    "feat": {
+      "excluded": {},
+      "held": 24,
+      "pcgen": 24
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 7,
+    "isogl": true,
+    "records_processed": 429,
+    "records_redacted": 65,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/inner_sea_combat",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 19,
+        "date": "2014-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 23,
+        "module": "inner_sea_combat"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 11,
+        "file": "isc_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 9,
+        "code": "ISC"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 20
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 20
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 24
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 14,
+        "code": "ISC"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 20
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 22
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 17,
+        "variant": "Isc"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 29
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 5
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 17,
+        "shape": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 21,
+        "comment": [
+          "            // SD-29 Epic 7 (companion lane). Neither book has a feats file this",
+          "            // repo compiles; both arms exist for exhaustiveness, exactly as",
+          "            // `Ha`'s, `Isr`'s and `Ue`'s above do. This match going red is the",
+          "            // enum doing its designed job -- `decisions.md §45.2` records the",
+          "            // same thing happening when `Isr` was added.",
+          "            //",
+          "            // **They were missing on `origin/tranche/9` at `bac2f569`**, which",
+          "            // is a compile error in this bin and therefore `0 passed across 0",
+          "            // suites` for the whole `root-full` stage -- the failure mode",
+          "            // `AGENTS.md` records as \"one broken bin meant 0 of 502 suites",
+          "            // ran\". Both lanes found it and both wrote these arms; the merge",
+          "            // keeps one copy and both reasons (`§46.6` rule 1)."
+        ],
+        "variant": "Isc"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 21,
+        "variant": "Isc"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 21,
+        "comment": [
+          "    /// Inner Sea Combat. SD-29 Epic 7 pilot (companion lane,",
+          "    /// `rules_catalog::inner_sea_combat`, 4 companion creatures + 6 companion",
+          "    /// abilities). The first book whose ONLY ingested family is `companion`, and",
+          "    /// therefore the first proof that the companion chassis stands on its own",
+          "    /// rather than riding a book some other lane had already compiled."
+        ],
+        "variant": "Isc"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

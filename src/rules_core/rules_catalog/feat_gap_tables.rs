@@ -12,6 +12,7 @@ use super::RuleSetId;
 use super::feats_all::FeatCatalogRecord;
 pub fn feat_gap_rows_for(rule_set: RuleSetId) -> &'static [FeatCatalogRecord] {
     match rule_set {
+        // BEGIN GENERATED book_registry feat_gap_arm (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         RuleSetId::Crb => &*CORE_RULEBOOK_FEAT_GAP_ROWS,
         RuleSetId::Ce => &*CORE_ESSENTIALS_FEAT_GAP_ROWS,
         RuleSetId::Arg => &*ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS,
@@ -43,9 +44,11 @@ pub fn feat_gap_rows_for(rule_set: RuleSetId) -> &'static [FeatCatalogRecord] {
         RuleSetId::HauntedHeroesHandbook => &*HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS,
         RuleSetId::Heog => &*HEROES_OF_GOLARION_FEAT_GAP_ROWS,
         RuleSetId::BloodOfTheBeast => &*BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS,
+        // END GENERATED book_registry feat_gap_arm
         _ => &[],
     }
 }
+// BEGIN GENERATED book_registry feat_gap_static (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
 pub static CORE_RULEBOOK_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS");
 pub static CORE_ESSENTIALS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<
@@ -135,3 +138,4 @@ pub static HEROES_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::T
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HEROES_OF_GOLARION_FEAT_GAP_ROWS");
 pub static BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS");
+// END GENERATED book_registry feat_gap_static

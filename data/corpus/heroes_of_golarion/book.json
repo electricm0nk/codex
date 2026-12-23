@@ -1,0 +1,273 @@
+{
+  "campaign": "Heroes of Golarion",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "heroes_of_golarion",
+  "kinds": {
+    "ability": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "heroes_of_golarion:ability:beast_speaker_companion_basilisk",
+          "heroes_of_golarion:ability:beast_speaker_companion_behir",
+          "heroes_of_golarion:ability:beast_speaker_companion_bulette",
+          "heroes_of_golarion:ability:beast_speaker_companion_death_worm",
+          "heroes_of_golarion:ability:beast_speaker_companion_sun_falcon",
+          "heroes_of_golarion:ability:dual_path",
+          "heroes_of_golarion:ability:mythic_ability_mythic_medium",
+          "heroes_of_golarion:ability:mythic_path_ability_binding_ritual",
+          "heroes_of_golarion:ability:mythic_path_ability_borrow_mythic_power",
+          "heroes_of_golarion:ability:mythic_path_ability_bottled_talent",
+          "heroes_of_golarion:ability:mythic_path_ability_coupled_phenomena",
+          "heroes_of_golarion:ability:mythic_path_ability_energy_conduit",
+          "heroes_of_golarion:ability:mythic_path_ability_expanded_implement_knowledge",
+          "heroes_of_golarion:ability:mythic_path_ability_free_your_mind",
+          "heroes_of_golarion:ability:mythic_path_ability_guarded_gathering",
+          "heroes_of_golarion:ability:mythic_path_ability_interplanar_prestige",
+          "heroes_of_golarion:ability:mythic_path_ability_kinetic_font",
+          "heroes_of_golarion:ability:mythic_path_ability_mythic_amplification",
+          "heroes_of_golarion:ability:mythic_path_ability_mythic_burn",
+          "heroes_of_golarion:ability:mythic_path_ability_mythic_contact",
+          "heroes_of_golarion:ability:mythic_path_ability_mythic_treatment",
+          "heroes_of_golarion:ability:mythic_path_ability_occult_mastery",
+          "heroes_of_golarion:ability:mythic_path_ability_opportunistic_blast",
+          "heroes_of_golarion:ability:mythic_path_ability_overcharged_blast",
+          "heroes_of_golarion:ability:mythic_path_ability_phantom_possession",
+          "heroes_of_golarion:ability:mythic_path_ability_psychic_healing",
+          "heroes_of_golarion:ability:mythic_path_ability_quick_trick",
+          "heroes_of_golarion:ability:mythic_path_ability_rebounding_stare",
+          "heroes_of_golarion:ability:mythic_path_ability_returning_flasks",
+          "heroes_of_golarion:ability:mythic_path_ability_shielding_phantom",
+          "heroes_of_golarion:ability:mythic_path_ability_spirit_influence",
+          "heroes_of_golarion:ability:mythic_path_ability_splash_back",
+          "heroes_of_golarion:ability:mythic_path_ability_unfettered_spirit",
+          "heroes_of_golarion:ability:mythic_path_ability_unorthodox_infusion"
+        ]
+      },
+      "held": 0,
+      "pcgen": 34
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 236,
+      "pcgen": 236
+    },
+    "companion": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "heroes_of_golarion:companion:beast_speaker_mastery_basilisk",
+          "heroes_of_golarion:companion:beast_speaker_mastery_behir",
+          "heroes_of_golarion:companion:beast_speaker_mastery_bulette",
+          "heroes_of_golarion:companion:beast_speaker_mastery_death_worm",
+          "heroes_of_golarion:companion:beast_speaker_mastery_sun_falcon",
+          "heroes_of_golarion:companion:bulette_leap",
+          "heroes_of_golarion:companion:companion_advancement_basilisk",
+          "heroes_of_golarion:companion:companion_advancement_sun_falcon",
+          "heroes_of_golarion:companion:companion_basilisk",
+          "heroes_of_golarion:companion:companion_behir",
+          "heroes_of_golarion:companion:companion_bulette",
+          "heroes_of_golarion:companion:companion_death_worm",
+          "heroes_of_golarion:companion:companion_sun_falcon",
+          "heroes_of_golarion:companion:spirit_animal_frost"
+        ]
+      },
+      "held": 0,
+      "pcgen": 14
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "feat": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    },
+    "monster_ability": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "heroes_of_golarion:monster_ability:phantom_mythmaker_archmage",
+          "heroes_of_golarion:monster_ability:phantom_mythmaker_champion",
+          "heroes_of_golarion:monster_ability:phantom_mythmaker_guardian",
+          "heroes_of_golarion:monster_ability:phantom_mythmaker_hierophant",
+          "heroes_of_golarion:monster_ability:phantom_mythmaker_marshal",
+          "heroes_of_golarion:monster_ability:phantom_mythmaker_trickster"
+        ]
+      },
+      "held": 0,
+      "pcgen": 6
+    },
+    "race_trait": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "heroes_of_golarion:race_trait:wyrwood_experimental_body",
+          "heroes_of_golarion:race_trait:wyrwood_living_machine"
+        ]
+      },
+      "held": 0,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": false,
+    "records_processed": 275,
+    "records_redacted": 6,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Alchemy Manual",
+      "path": "pathfinder/paizo/player_companion/alchemy_manual",
+      "status": "lane:alchemy_manual"
+    },
+    {
+      "campaign": "Cohorts and Companions",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions",
+      "status": "lane:cohorts_and_companions"
+    },
+    {
+      "campaign": "Mythic Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/mythic_adventures",
+      "status": "held:mythic_adventures"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Ultimate Wilderness",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
+      "status": "held:ultimate_wilderness"
+    },
+    {
+      "campaign": "Inner Sea Races",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_races",
+      "status": "held:inner_sea_races"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/heroes_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 31,
+        "file": "heog_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 25,
+        "code": "HEOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 38
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 38
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 14
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 38,
+        "code": "HEOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 38
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 35
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 29,
+        "variant": "Heog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 26
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 19
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 29
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 47,
+        "variant": "Heog"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 47,
+        "variant": "Heog"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 47,
+        "comment": [
+          "    /// The Player Companion book `heroes_of_golarion` (`SOURCESHORT:HEOG`), added through the one book",
+          "    /// table; named by its book code because its title holds a Product Identity term. Its feats come",
+          "    /// through `feat_gap_tables`; it has no spells."
+        ],
+        "variant": "Heog"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

@@ -148,6 +148,16 @@ impl<'a, T: Send + Sync + 'static> IntoIterator for &'a Derived<T> {
     }
 }
 
+pub mod archetype_swap;
+pub mod class_spell_levels;
+pub mod companion_chassis;
+pub mod equipment_gap_tables;
+pub mod feat_gap_tables;
+pub mod feats_all;
+pub mod monster_chassis;
+pub mod simple_kind_tables;
+pub mod ultimate_magic_wordsofpower;
+// BEGIN GENERATED book_registry catalog_module (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
 pub mod acg;
 pub mod advanced_class_origins;
 pub mod occult_origins;
@@ -158,7 +168,6 @@ pub mod adventurers_armory_2;
 pub mod adventurers_guide;
 pub mod animal_archive;
 pub mod apg;
-pub mod archetype_swap;
 pub mod beastiary1;
 pub mod bestiary;
 pub mod bestiary_2;
@@ -169,12 +178,7 @@ pub mod bestiary_6;
 pub mod bonus_bestiary;
 pub mod book_of_the_damned_volume_1;
 pub mod book_of_the_damned_volume_2;
-pub mod class_spell_levels;
-pub mod companion_chassis;
 pub mod crb;
-pub mod equipment_gap_tables;
-pub mod feat_gap_tables;
-pub mod feats_all;
 pub mod horror_adventures;
 pub mod inner_sea_bestiary;
 pub mod inner_sea_combat;
@@ -188,25 +192,24 @@ pub mod inner_sea_world_guide;
 pub mod melee_tactics_toolbox;
 pub mod monster_hunters_handbook;
 pub mod technology_guide;
-pub mod monster_chassis;
 pub mod monster_codex;
 pub mod mythic_adventures;
 pub mod occult_adventures;
 pub mod pathfinder_unchained;
-pub mod simple_kind_tables;
 pub mod ultimate_campaign;
 pub mod ultimate_combat;
 pub mod ultimate_equipment;
 pub mod ultimate_intrigue;
 pub mod ultimate_magic;
-pub mod ultimate_magic_wordsofpower;
 pub mod ultimate_psionics;
 pub mod ultimate_wilderness;
+// END GENERATED book_registry catalog_module
 /// Identifies which Paizo rule book a table cell or resolved corpus
 /// record belongs to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 pub enum RuleSetId {
+    // BEGIN GENERATED book_registry rule_set_variant (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     Crb,
     Apg,
     Acg,
@@ -552,4 +555,5 @@ pub enum RuleSetId {
     /// Blood of the Beast, a Player Companion book added through the one book table. Its feats come
     /// through `feat_gap_tables`, its spells through `rules_catalog::blood_of_the_beast::spell_list`.
     BloodOfTheBeast,
+    // END GENERATED book_registry rule_set_variant
 }

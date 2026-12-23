@@ -1,0 +1,206 @@
+{
+  "campaign": "Core Rulebook",
+  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "id": "core_rulebook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 464,
+      "pcgen": 464
+    },
+    "class": {
+      "excluded": {},
+      "held": 28,
+      "pcgen": 28
+    },
+    "class_feature": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "core_rulebook:class_feature:arcane_school_tracker",
+          "core_rulebook:class_feature:bloodline_tracker",
+          "core_rulebook:class_feature:cmb",
+          "core_rulebook:class_feature:monk_bonus_feat_default"
+        ]
+      },
+      "held": 1513,
+      "pcgen": 1517
+    },
+    "companion": {
+      "excluded": {},
+      "held": 170,
+      "pcgen": 170
+    },
+    "deity": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    },
+    "domain": {
+      "excluded": {},
+      "held": 34,
+      "pcgen": 34
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 2319,
+      "pcgen": 2319
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 676,
+      "pcgen": 676
+    },
+    "feat": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "core_rulebook:feat:sylvan_scimitar_cleave"
+        ]
+      },
+      "held": 185,
+      "pcgen": 186
+    },
+    "language": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 130,
+      "pcgen": 130
+    },
+    "skill": {
+      "excluded": {},
+      "held": 110,
+      "pcgen": 110
+    },
+    "spell": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+          "core_rulebook:spell:magic_vestment_shield_use"
+        ]
+      },
+      "held": 664,
+      "pcgen": 665
+    },
+    "template": {
+      "excluded": {},
+      "held": 240,
+      "pcgen": 240
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 6727,
+    "records_redacted": 24,
+    "third_party_copyright_lines": [
+      4,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/core_rulebook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 16,
+        "date": "2009-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 20,
+        "module": "crb"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 5,
+        "file": "cr_abilities_class.lst"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 0
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 0
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 22
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 0,
+        "code": "CRB"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 0
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 0
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 0,
+        "variant": "Crb"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 0
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 3
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 0
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 0,
+        "variant": "Crb"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 0,
+        "variant": "Crb"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 0,
+        "variant": "Crb"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 0,
+        "code": "CRB"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

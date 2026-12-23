@@ -412,6 +412,7 @@ const REPLACED: &[&str] = &[
     "crb/wizard_spell_list/WIZARD_SPELL_LIST",
     "crb/wizard_spell_list/wizard_school_zero_level_spells",
     "crb/wizard_spell_list/wizard_spell_level",
+    // BEGIN GENERATED book_registry equipment_gap_replaced (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     "equipment_gap_tables/ADVANCED_CLASS_GUIDE_GAP_ROWS",
     "equipment_gap_tables/ADVANCED_PLAYERS_GUIDE_GAP_ROWS",
     "equipment_gap_tables/ADVANCED_RACE_GUIDE_GAP_ROWS",
@@ -452,7 +453,9 @@ const REPLACED: &[&str] = &[
     "equipment_gap_tables/ULTIMATE_MAGIC_GAP_ROWS",
     "equipment_gap_tables/ULTIMATE_PSIONICS_GAP_ROWS",
     "equipment_gap_tables/ULTIMATE_WILDERNESS_GAP_ROWS",
+    // END GENERATED book_registry equipment_gap_replaced
     "equipment_gap_tables/equipment_gap_rows",
+    // BEGIN GENERATED book_registry feat_gap_replaced (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     "feat_gap_tables/ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS",
     "feat_gap_tables/BOOK_OF_THE_DAMNED_VOLUME_2_FEAT_GAP_ROWS",
     "feat_gap_tables/CORE_ESSENTIALS_FEAT_GAP_ROWS",
@@ -484,6 +487,7 @@ const REPLACED: &[&str] = &[
     "feat_gap_tables/ULTIMATE_MAGIC_FEAT_GAP_ROWS",
     "feat_gap_tables/ULTIMATE_PSIONICS_FEAT_GAP_ROWS",
     "feat_gap_tables/ULTIMATE_WILDERNESS_FEAT_GAP_ROWS",
+    // END GENERATED book_registry feat_gap_replaced
     "feat_gap_tables/feat_gap_rows_for",
     "feats_all/acg_records",
     "feats_all/all_feat_tables",

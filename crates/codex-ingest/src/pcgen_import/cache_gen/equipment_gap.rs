@@ -177,6 +177,7 @@ pub struct EquipmentData {
 
 pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static str)> {
     match short_code {
+        // BEGIN GENERATED book_registry equipment_gap_routing (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "CRB" => Some(("core_rulebook", "pathfinder/paizo/roleplaying_game/core_rulebook")),
         // `decisions.md §9`: B1's 3 gap rows cite the shared `core_essentials`
         // library directory, not a `bestiary`-named directory -- the corpus
@@ -261,6 +262,7 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         "HHH" => Some(("haunted_heroes_handbook", "pathfinder/paizo/player_companion/haunted_heroes_handbook")),
         "HEOG" => Some(("heroes_of_golarion", "pathfinder/paizo/player_companion/heroes_of_golarion")),
         "BOTB" => Some(("blood_of_the_beast", "pathfinder/paizo/player_companion/blood_of_the_beast")),
+        // END GENERATED book_registry equipment_gap_routing
         _ => None,
     }
 }
