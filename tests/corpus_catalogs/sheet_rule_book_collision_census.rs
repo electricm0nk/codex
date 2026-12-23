@@ -57,6 +57,9 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("class_feature", "sabre_fighting"),
     ("class_feature", "tempest_druid_sodden_shore_sense"),
     ("class_feature", "verdant_bloodline"),
+    // aquatic_adventures prints the bloodline again with a number line (Const 0); the two older printings
+    // state words only.
+    ("class_feature", "aquatic_bloodline"),
     ("equipment", "aklys"),
     // adventurers_armory printed these first; the later printing's data states the bonus as a
     // number (portable alchemist's lab, area map, juggler's kit) or words the rule more fully
@@ -84,6 +87,12 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("equipment", "skyrocket_firework"),
     ("equipment", "slippers_of_the_triton"),
     ("equipment", "stonemist_cloak"),
+    // pathfinder_society_field_guide prints these four items first as words only; the ultimate_equipment
+    // reprint states the bonus as a number, and `find()` takes the printing that states a number.
+    ("equipment", "staff_of_courage"),
+    ("equipment", "staff_of_radiance"),
+    ("equipment", "staff_of_understanding"),
+    ("equipment", "trapspringer_s_gloves"),
     // Surfaced when the feat's redacted tokens kept a neutral name (both printings read
     // "requirement withheld" before, so they looked the same): the Inner Sea World Guide printing
     // carries a +2 line the Adventurer's Guide reprint states as words. `find()` picks
@@ -101,6 +110,10 @@ const KNOWN_UNRESOLVED_BOOK_COLLISIONS: &[(&str, &str)] = &[
     ("feat", "sociable"),
     ("feat", "voice_of_the_sibyl"),
     ("feat", "warrior_priest"),
+    // andoran_birthplace_of_freedom printed both first as words only; the adventurers_guide reprint states
+    // the +2. `find()` picks `adventurers_guide`.
+    ("feat", "expert_boarder"),
+    ("feat", "twilight_tattoo"),
     // Race alternate favored class bonuses the Advanced Player's Guide printed first as words only; the Advanced
     // Race Guide reprint states the bonus (a pool or skill situation number). `find()` takes a race trait
     // printing that states a number over one that states words only, so all five take the reprint.

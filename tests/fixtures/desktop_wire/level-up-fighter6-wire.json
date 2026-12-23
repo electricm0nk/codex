@@ -766,6 +766,33 @@
     },
     {
       "blocker": null,
+      "book": "dark_markets",
+      "classId": "class:balanced_scale_of_abadar",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires a specific deity"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Appraise ranks at least 4, Disable Device ranks at least 4"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest divine spell level at least 3"
+        }
+      ],
+      "hitDie": 6,
+      "label": "Balanced Scale of Abadar",
+      "maxLevel": 6,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
       "book": "advanced_players_guide",
       "classId": "class:battle_herald",
       "entryRequirements": [
@@ -787,6 +814,33 @@
       ],
       "hitDie": 10,
       "label": "Battle Herald",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "city_of_strangers",
+      "classId": "class:bloatmage",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: requires Bloatmage Initiate, requires Spell Focus"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "highest arcane spell level at least 3"
+        },
+        {
+          "condition": "Feats: Bloatmage Initiate, Spell Focus (any school). Spells: Able to cast 3rd-level arcane spells.",
+          "status": "situational",
+          "text": "Feats: Bloatmage Initiate, Spell Focus (any school). Spells: Able to cast 3rd-level arcane spells."
+        }
+      ],
+      "hitDie": 6,
+      "label": "Bloatmage",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false
@@ -2170,6 +2224,43 @@
       ],
       "hitDie": 8,
       "label": "Metamorph",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
+      "book": "chronicle_of_the_righteous",
+      "classId": "class:mystery_cultist",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires Celestial Obedience"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment LG or NG or CG"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires the Celestial language"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "Knowledge (Religion) ranks at least 7"
+        },
+        {
+          "condition": "Empyreal Lords",
+          "status": "situational",
+          "text": "Empyreal Lords"
+        }
+      ],
+      "hitDie": 8,
+      "label": "Mystery Cultist",
       "maxLevel": 10,
       "nextLevel": 1,
       "requirementsAllMet": false

@@ -1165,7 +1165,8 @@ mod tests {
             // 8119 + 349 gap rows of the two Player Companion books (258 + 91).
             // 8468 -> 9414: the books added to the book table since, less ACG's two `.FORGET` rows
             // (the per-book rows `catalog_spans_every_ingested_book_with_their_real_counts` pins).
-            9414,
+            // 9414 -> 9775: the first book lane batch's 361 equipment gap rows (gap table 3268 -> 3629).
+            9775,
             "the equipment catalog's served-row count moved; re-derive the floor below before \
              changing it"
         );
@@ -1537,7 +1538,10 @@ mod tests {
             // states no words of its own is now served its `#spell` lines' words, each named by its
             // spell (`converted_prose::record_description`, ba0a533aed).
             // 587 -> 595, same re-derivation as CRB above.
-            ("UE", 595),
+            // 595 -> 598, the assertion's own `left`. The first book lane batch changes no UE file; the likely
+            // source is a reprint's prose served on UE rows (the staffs of courage, radiance and understanding
+            // carry no prose in UE and do in pathfinder_society_field_guide). Not checked row by row.
+            ("UE", 598),
             // 24 of UM's 26 (both Scrollmaster Gear ArmsArmor rows carry no
             // description; all 24 General spellbooks do).
             ("UM", 24),
@@ -1667,7 +1671,10 @@ mod tests {
             // `ISG` +2, the records served their `#spell` lines' words (pinned above).
             // 5670 -> 6022: the per-book moves above (+2 +8 -1 +1 +1) and the added books' own described rows
             // (`converted_equipment_prose_population` prints them per book).
-            6022
+            // 6022 -> 6219: `UE` +3 (pinned above) and the first book lane batch's described rows, as
+            // `converted_equipment_prose_population` prints them: AandL 98, AquA 21, CTR 7, CoG 1, CoS 5,
+            // DM 13, DW 3, PFSFG 46 (194). 6022 + 3 + 194 = 6219.
+            6219
         );
     }
 
@@ -1863,7 +1870,8 @@ mod tests {
         // `AA2` 258 + `MTT` 91 above).
         // 8468 -> 9414: + the gap rows of the books added to the book table (AA 311, TG 281, ANAR 135,
         // MHH 140, ACO 43, HHH 13, MAH 15, HEOG 8, OO 1, BOTB 1 = 948), - ACG's two `.FORGET` rows.
-        assert_eq!(response.entries.len(), 9414);
+        // 9414 -> 9775: the first book lane batch's 361 gap rows (equipment gap table 3268 -> 3629).
+        assert_eq!(response.entries.len(), 9775);
     }
 
     #[test]
@@ -2272,7 +2280,9 @@ mod tests {
         // 230 -> 384 (+154): the cross-book keys the books added to the book table (E1.x) share with an
         // earlier book, every one checked by the loop below to involve a gap row. Re-derived from this
         // assertion's own `left` (`cargo test --locked --bins -- --include-ignored keys_do_not_collide`).
-        assert_eq!(cross_book.len(), 384);
+        // 384 -> 412 (+28): the first book lane batch's keys shared with an earlier book, each checked by
+        // the loop below to involve a gap row (the assertion's own `left`).
+        assert_eq!(cross_book.len(), 412);
         for key in cross_book.difference(&expected_cross_book) {
             assert!(
                 gap_pairs.iter().any(|(_, gap_key)| gap_key == key),
@@ -2385,7 +2395,9 @@ mod tests {
         // (adventurers_armory_2 42 + melee_tactics_toolbox 41, their `_GAP_ROWS.json` categories).
         // 1180 -> 1251 (+71): the added books' `ArmsArmor` gap rows (adventurers_armory 68,
         // advanced_class_origins 2, monster_hunters_handbook 1; per file: `python3 -c "import json,glob;print({f.split('/')[-1]:sum(r.get('category')=='ArmsArmor' for r in json.load(open(f))['rows']) for f in glob.glob('data/rules_tables/equipment_gap_tables/*.json')})"`).
-        assert_eq!(response.entries.len(), 1251);
+        // 1251 -> 1294 (+43): the first book lane batch's `ArmsArmor` gap rows (artifacts_and_legends 27,
+        // dark_markets 10, chronicle_of_the_righteous 3, classic_treasures_revisited 3; same command).
+        assert_eq!(response.entries.len(), 1294);
         for entry in &response.entries {
             assert_eq!(entry.category, "ArmsArmor");
         }

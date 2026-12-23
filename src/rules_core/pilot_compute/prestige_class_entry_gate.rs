@@ -358,8 +358,9 @@ mod prestige_class_entry_gate_tests {
         // this file's own module doc comment ("62 -> 74, a REAL script-bug
         // fix") for the ingested-book-collision bug the script's own
         // extract() function had, and its fix.
-        // 74 -> 75: technology_guide's Technomancer.
-        assert_eq!(entries.len(), 75, "population drifted from the fixture the script wrote");
+        // 74 -> 75: technology_guide's Technomancer. 75 -> 78: the 3 prestige classes of the first book
+        // lane batch (chronicle_of_the_righteous, city_of_strangers, dark_markets).
+        assert_eq!(entries.len(), 78, "population drifted from the fixture the script wrote");
         assert!(entries.iter().all(|e| e.class_id.starts_with("class:")));
         // SD-35 `AT-35-E6-001`: the gate decides the CONVERTED record, so a registry row
         // whose record the package does not carry is a row this gate silently stops

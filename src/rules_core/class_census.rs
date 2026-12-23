@@ -2510,8 +2510,9 @@ mod tests {
         let entries = census();
         // 137 since SD-36 Epic F2a: the published 135 plus the two
         // `GenericOnly` APG `Ex-*` classes (see `every_registry_is_swept_once`).
-        // 138 since technology_guide's Technomancer joined the prestige family.
-        assert_eq!(entries.len(), 138, "merged census id set moved off 138 (135 + 2 GenericOnly + the Technomancer)");
+        // 138 since technology_guide's Technomancer joined the prestige family; 141 with the first book lane
+        // batch's 3 prestige classes.
+        assert_eq!(entries.len(), 141, "merged census id set moved off 141 (135 + 2 GenericOnly + the Technomancer + 3 lane prestige classes)");
 
         let mut by_family: BTreeMap<ClassFamily, BTreeSet<String>> = BTreeMap::new();
         for entry in entries.values() {
@@ -2525,8 +2526,8 @@ mod tests {
         assert_eq!(non_prestige_total, 63, "non-prestige id SET moved off 31+3+20+7+2 GenericOnly=63");
         assert_eq!(
             by_family.get(&ClassFamily::Prestige).map(BTreeSet::len).unwrap_or(0),
-            75,
-            "prestige id SET moved off 75 (the published 74 + the Technomancer)"
+            78,
+            "prestige id SET moved off 78 (the published 74 + the Technomancer + 3 lane prestige classes)"
         );
         // The SET-level check the count-only test does not make: summing
         // each family's own de-duplicated SET size must still reach the 138
@@ -2538,8 +2539,8 @@ mod tests {
         // either, since both would still read off the same underlying map.
         let union_of_family_sets: usize = by_family.values().map(BTreeSet::len).sum();
         assert_eq!(
-            union_of_family_sets, 138,
-            "family id sets do not partition the full 138 -- {by_family:?}"
+            union_of_family_sets, 141,
+            "family id sets do not partition the full 141 -- {by_family:?}"
         );
 
         // The real, engine-derived half of review finding 12d's pin:
@@ -3413,7 +3414,8 @@ mod tests {
         let entries = census();
         let prestige = prestige_entries(&entries);
         // Each entry is swept once below, so this pins the swept population too.
-        assert_eq!(prestige.len(), 75, "measured prestige population moved off 75");
+        // 75 -> 78: the first book lane batch's 3 prestige classes.
+        assert_eq!(prestige.len(), 78, "measured prestige population moved off 78");
         let fixture = load_sweep_fixture().expect("shared deterministic fixture must load cleanly");
         let mut missing: Vec<String> = Vec::new();
         for entry in &prestige {
@@ -3848,7 +3850,8 @@ mod tests {
         let fixture = load_sweep_fixture().expect("shared fixture loads");
         let entries = census();
         let rows = roster_reasons(&fixture, &entries);
-        assert_eq!(rows.len(), 138, "census id count moved off 138");
+        // 138 -> 141: the first book lane batch's 3 prestige classes.
+        assert_eq!(rows.len(), 141, "census id count moved off 141");
 
         let mut by_reason: BTreeMap<RosterReason, Vec<String>> = BTreeMap::new();
         for (entry, sweep, reason) in &rows {
@@ -3874,7 +3877,7 @@ mod tests {
         let count = |reason: RosterReason| by_reason.get(&reason).map_or(0, Vec::len);
         let summary = format!("{by_reason:?}");
         assert_eq!(count(RosterReason::Offered), 59, "offered: {summary}");
-        assert_eq!(count(RosterReason::Prestige), 75, "prestige: {summary}");
+        assert_eq!(count(RosterReason::Prestige), 78, "prestige: {summary}");
         assert_eq!(count(RosterReason::ExState), 4, "ex_state: {summary}");
         assert_eq!(count(RosterReason::NotComputed), 0, "not_computed: {summary}");
         assert_eq!(count(RosterReason::HitDieAbsent), 0, "hit_die_absent: {summary}");

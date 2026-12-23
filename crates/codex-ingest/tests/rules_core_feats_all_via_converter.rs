@@ -280,6 +280,9 @@ mod tests {
                 ("Demon Hunter", RuleSetId::Iswg, RuleSetId::BloodOfTheBeast),
                 ("Combat Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
                 ("Extra Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
+                // Reprint: pathfinder_society_field_guide restates adventurers_armory's feat with the same gate and
+                // DESC (pfsfg_feats.lst:7 vs aa_feats.lst:13, `PRETOTALAB:1`).
+                ("Equipment Trick", RuleSetId::AdventurersArmory, RuleSetId::PathfinderSocietyFieldGuide),
             ]
         );
 

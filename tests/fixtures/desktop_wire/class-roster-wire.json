@@ -701,12 +701,28 @@
       "skillRanksPerLevel": 4
     },
     {
+      "classId": "class:balanced_scale_of_abadar",
+      "hitDie": 6,
+      "hitPointsDie": 6,
+      "label": "Balanced Scale of Abadar",
+      "reason": "prestige",
+      "skillRanksPerLevel": 2
+    },
+    {
       "classId": "class:battle_herald",
       "hitDie": 10,
       "hitPointsDie": 10,
       "label": "Battle Herald",
       "reason": "prestige",
       "skillRanksPerLevel": 4
+    },
+    {
+      "classId": "class:bloatmage",
+      "hitDie": 6,
+      "hitPointsDie": 6,
+      "label": "Bloatmage",
+      "reason": "prestige",
+      "skillRanksPerLevel": 2
     },
     {
       "classId": "class:body_snatcher",
@@ -1089,6 +1105,14 @@
       "hitDie": 8,
       "hitPointsDie": 8,
       "label": "Metamorph",
+      "reason": "prestige",
+      "skillRanksPerLevel": 2
+    },
+    {
+      "classId": "class:mystery_cultist",
+      "hitDie": 8,
+      "hitPointsDie": 8,
+      "label": "Mystery Cultist",
       "reason": "prestige",
       "skillRanksPerLevel": 2
     },
