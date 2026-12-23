@@ -584,6 +584,13 @@
     ],
     "rules": []
   },
+  "cleric_scroll_scholar_skill": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "pathfinder_society_field_guide\u003aclass_feature\u003achoose_knowledge_skill_cleric_scroll_scholar"
+    ]
+  },
   "clockwork_familiar_tinkering_choice": {
     "member_pool": "internal",
     "any_tags": [
@@ -789,6 +796,13 @@
       "MonkBonusFeat"
     ],
     "rules": []
+  },
+  "diviner_scroll_scholar_skill": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "pathfinder_society_field_guide\u003aclass_feature\u003achoose_knowledge_skill_diviner_scroll_scholar"
+    ]
   },
   "drakainia_spawn_stat_bonus": {
     "member_pool": "internal",
@@ -1627,6 +1641,13 @@
       "core_rulebook\u003afeat\u003arapid_reload"
     ]
   },
+  "region_languages": {
+    "member_pool": "choice",
+    "any_tags": [
+      "Regional Language"
+    ],
+    "rules": []
+  },
   "reincarnated_oracle_revelation": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -1736,6 +1757,678 @@
     "rules": [
       "core_rulebook\u003afeat\u003askill_focus"
     ]
+  },
+  "skill_specialization_acrobatics_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Acrobatics"
+    ],
+    "rules": []
+  },
+  "skill_specialization_appraise_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Appraise"
+    ],
+    "rules": []
+  },
+  "skill_specialization_bluff_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Bluff"
+    ],
+    "rules": []
+  },
+  "skill_specialization_climb_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Climb"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_alchemy_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Alchemy"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_armor_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Armor"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_baskets_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Baskets"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_blacksmithing_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Blacksmithing"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_books_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Books"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_bows_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Bows"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_calligraphy_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Calligraphy"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_carpentry_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Carpentry"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_cloth_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Cloth"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_clothing_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Clothing"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_gemcutting_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Gemcutting"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_glass_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Glass"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_jewelry_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Jewelry"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_leather_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Leather"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_locks_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Locks"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_paintings_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Paintings"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_pottery_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Pottery"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_sculptures_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Sculptures"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_ships_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Ships"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_shoes_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Shoes"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_stonemasonry_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Stonemasonry"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_traps_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Traps"
+    ],
+    "rules": []
+  },
+  "skill_specialization_craft_weapons_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Craft_Weapons"
+    ],
+    "rules": []
+  },
+  "skill_specialization_diplomacy_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Diplomacy"
+    ],
+    "rules": []
+  },
+  "skill_specialization_disable_device_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_DisableDevice"
+    ],
+    "rules": []
+  },
+  "skill_specialization_disguise_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Disguise"
+    ],
+    "rules": []
+  },
+  "skill_specialization_escape_artist_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_EscapeArtist"
+    ],
+    "rules": []
+  },
+  "skill_specialization_fly_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Fly"
+    ],
+    "rules": []
+  },
+  "skill_specialization_handle_animal_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_HandleAnimal"
+    ],
+    "rules": []
+  },
+  "skill_specialization_heal_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Heal"
+    ],
+    "rules": []
+  },
+  "skill_specialization_intimidate_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Intimidate"
+    ],
+    "rules": []
+  },
+  "skill_specialization_knowledge_arcana_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Knowledge_Arcana"
+    ],
+    "rules": []
+  },
+  "skill_specialization_knowledge_dungeoneering_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Knowledge_Dungeoneering"
+    ],
+    "rules": []
+  },
+  "skill_specialization_knowledge_engineering_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Knowledge_Engineering"
+    ],
+    "rules": []
+  },
+  "skill_specialization_knowledge_geography_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Knowledge_Geography"
+    ],
+    "rules": []
+  },
+  "skill_specialization_knowledge_history_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Knowledge_History"
+    ],
+    "rules": []
+  },
+  "skill_specialization_knowledge_local_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Knowledge_Local"
+    ],
+    "rules": []
+  },
+  "skill_specialization_knowledge_nature_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Knowledge_Nature"
+    ],
+    "rules": []
+  },
+  "skill_specialization_knowledge_nobility_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Knowledge_Nobility"
+    ],
+    "rules": []
+  },
+  "skill_specialization_knowledge_planes_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Knowledge_Planes"
+    ],
+    "rules": []
+  },
+  "skill_specialization_knowledge_religion_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Knowledge_Religion"
+    ],
+    "rules": []
+  },
+  "skill_specialization_linguistics_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Linguistics"
+    ],
+    "rules": []
+  },
+  "skill_specialization_perception_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Perception"
+    ],
+    "rules": []
+  },
+  "skill_specialization_perform_act_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Perform_Act"
+    ],
+    "rules": []
+  },
+  "skill_specialization_perform_comedy_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Perform_Comedy"
+    ],
+    "rules": []
+  },
+  "skill_specialization_perform_dance_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Perform_Dance"
+    ],
+    "rules": []
+  },
+  "skill_specialization_perform_keyboard_instruments_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Perform_KeyboardInstruments"
+    ],
+    "rules": []
+  },
+  "skill_specialization_perform_oratory_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Perform_Oratory"
+    ],
+    "rules": []
+  },
+  "skill_specialization_perform_percussion_instruments_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Perform_PercussionInstruments"
+    ],
+    "rules": []
+  },
+  "skill_specialization_perform_sing_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Perform_Sing"
+    ],
+    "rules": []
+  },
+  "skill_specialization_perform_string_instruments_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Perform_StringInstruments"
+    ],
+    "rules": []
+  },
+  "skill_specialization_perform_wind_instruments_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Perform_WindInstruments"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_architect_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Architect"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_baker_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Baker"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_barrister_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Barrister"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_brewer_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Brewer"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_butcher_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Butcher"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_clerk_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Clerk"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_cook_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Cook"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_courtesan_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Courtesan"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_driver_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Driver"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_engineer_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Engineer"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_farmer_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Farmer"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_fisherman_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Fisherman"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_fortune_teller_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Fortuneteller"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_gambler_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Gambler"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_gardener_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Gardener"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_herbalist_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Herbalist"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_innkeeper_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Innkeeper"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_librarian_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Librarian"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_merchant_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Merchant"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_midwife_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Midwife"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_miller_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Miller"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_miner_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Miner"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_porter_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Porter"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_sailor_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Sailor"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_scribe_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Scribe"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_shepherd_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Shepherd"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_soldier_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Soldier"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_soothsayer_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Soothsayer"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_stable_master_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_StableMaster"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_tanner_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Tanner"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_trapper_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Trapper"
+    ],
+    "rules": []
+  },
+  "skill_specialization_profession_woodcutter_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Profession_Woodcutter"
+    ],
+    "rules": []
+  },
+  "skill_specialization_ride_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Ride"
+    ],
+    "rules": []
+  },
+  "skill_specialization_sense_motive_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_SenseMotive"
+    ],
+    "rules": []
+  },
+  "skill_specialization_sleight_of_hand_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_SleightOfHand"
+    ],
+    "rules": []
+  },
+  "skill_specialization_spellcraft_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Spellcraft"
+    ],
+    "rules": []
+  },
+  "skill_specialization_stealth_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Stealth"
+    ],
+    "rules": []
+  },
+  "skill_specialization_survival_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Survival"
+    ],
+    "rules": []
+  },
+  "skill_specialization_swim_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_Swim"
+    ],
+    "rules": []
+  },
+  "skill_specialization_use_magic_device_choice": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "SkillSpecialization_UseMagicDevice"
+    ],
+    "rules": []
   },
   "slotted_ioun_rule": {
     "member_pool": "special_ability",
@@ -1921,6 +2614,13 @@
       "UnchainedRagePower"
     ],
     "rules": []
+  },
+  "universalist_scroll_scholar_skill": {
+    "member_pool": "special_ability",
+    "any_tags": [],
+    "rules": [
+      "pathfinder_society_field_guide\u003aclass_feature\u003achoose_knowledge_skill_universalist_scroll_scholar"
+    ]
   },
   "unlocked_talent_feat": {
     "member_pool": "feat",

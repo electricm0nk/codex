@@ -1,0 +1,1 @@
+{"var":"v80ef35ccb6819399","label":"Ranger Combat Style Underwater Allowed","declared_by":["aquatic_adventures:class_feature:default"],"contributions":[{"rule_id":"aquatic_adventures:class_feature:default","expr":{"Var":"v7ba0a5aa6292a7bf"},"when":"Always"},{"rule_id":"aquatic_adventures:class_feature:default","expr":{"Var":"v7ba0a5aa6292a7bf"},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,1 @@
+{"var":"v2ef68b44652eb97d","label":"Mystery Cultist LVL","declared_by":["chronicle_of_the_righteous:class:mystery_cultist"],"contributions":[{"rule_id":"chronicle_of_the_righteous:class:mystery_cultist","expr":{"ClassLevel":"mystery_cultist"},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,1 @@
+{"var":"v35c0e63c33d02ac3","label":"Bloatmage LVL","declared_by":["city_of_strangers:class:bloatmage"],"contributions":[{"rule_id":"city_of_strangers:class:bloatmage","expr":{"ClassLevel":"bloatmage"},"when":"Always"}],"provenance":{}}
