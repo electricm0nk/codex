@@ -58,6 +58,15 @@ operator has a usage quota that ends on Friday 2026-12-25 and wants to use as mu
 9. **The card deck folder is out (lead, 2026-12-22; the operator did not answer this one).** `gamemastery_cards/critical_fumble_deck`
    is not a rule book. If the operator wants it, it is one more lane.
 
+10. **Other open game systems go in this repo, one parked branch per system (operator, 2026-12-23).** *"if they are open,
+    they belong in core. We could refrain from merging them into develop at the end. Just give each game system it's
+    own branch and leave it parked that way."* Branch `system/<folder>`, cut from `tranche-50` (it holds the lane tool),
+    data only, no pull request, no merge. The lanes run in the cloud, because the host is full
+    (`uptime`: load 37 on 24 cores, 2026-12-23). Sizes (`find <folder> -name '*.pcc' | wc -l` under `$PCGEN_CORPUS_ROOT`):
+    `35e` 142, `3e` 86, `modern` 55, `deadlands` 5, and 8 folders with 1 or 2. First: one cloud test lane on
+    `deadlands` (cloud task `trig_0133m9Wyc3BRiLkN1zVFjXcg`). These systems have no engine in the app: the result is
+    checked data that waits.
+
 ## Facts looked up at intake (2026-12-22)
 
 - Paizo book folders in the pinned PCGen data: `find "$PCGEN_REPO_DIR/data/pathfinder/paizo" -mindepth 2 -maxdepth 2 -type d | wc -l`
