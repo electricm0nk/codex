@@ -138,5 +138,22 @@ class DivergenceEntryNeverCarriesTheOriginalStringTest(unittest.TestCase):
             self.assertNotIn("Placeholder-Name-One", str(value))
 
 
+class BookIdHoldingABlacklistTermTest(unittest.TestCase):
+    """A book id can hold a blacklisted term (`<x>_of_<term>`); the neutral name is built from the id, so the
+    term is replaced by `pi` there. An id with no term keeps its name byte for byte."""
+
+    def test_no_blacklisted_term_survives_in_the_neutral_name(self):
+        import pi_scrub
+        for book in ("dungeons_of_golarion", "bastards_of_golarion", "cheliax_empire_of_devils"):
+            name = cnn.neutral_name("language", book, "x_languages.lst", 3)
+            self.assertIsNone(pi_scrub.blacklist_term_hit_including_concatenated(name), name)
+        self.assertEqual(cnn.neutral_name("template", "cheliax_empire_of_devils", "ceod_templates.lst", 12),
+                         "Codex-Named Unit (template_pi_empire_of_devils_ceod_templates_lst_12)")
+
+    def test_a_book_id_with_no_term_is_unchanged(self):
+        self.assertEqual(cnn.neutral_coordinate_id("class", "adventurers_guide", "a/ag_classes.lst", 136),
+                         "class_adventurers_guide_ag_classes_lst_136")
+
+
 if __name__ == "__main__":
     unittest.main()
