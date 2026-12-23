@@ -61,11 +61,13 @@ Every `Agent`/`agent()` call sets `model` (D-10): lanes and P0 `sonnet`; B1–B5
 
 ```bash
 # in .worktrees/stc50-lane-<id>, branch stc50/book/<id>
-bash scripts/fetch-pcgen-oracle.sh
-export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH        # the shared lane tool (4.1)
+eval "$(bash scripts/fetch-pcgen-oracle.sh --quiet)"            # exports PCGEN_CORPUS_ROOT, PCGEN_REPO_DIR
+export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH        # the shared lane tool book_lane_data (4.1)
 python3 scripts/book_lane.py needs "<path>"                      # the books it needs
 python3 scripts/book_lane.py run --id <id> --pcgen-path "<path>" # writes data/corpus/<id>/ only
 python3 scripts/book_lane.py check --id <id>                     # the lane check: exit 0
+python3 -c "import json;[print(t['what'],'|',t['where'],'|',t['command']) for t in json.load(open('data/corpus/<id>/book.json'))['todo']]"
+                                                                 # the todo entries: copy them into the receipt
 git diff --name-only origin/tranche-50...HEAD; git status --porcelain   # scope check: only the D-5 paths
 git add data/corpus/<id> docs/stc/stc-50-remaining-pf-books-in-lanes/artifacts/lanes/<id>.md docs/retro/events/stc50-lane-<id>.jsonl
 ```
@@ -78,7 +80,14 @@ books it needs are held or are lanes; all JSON parses. It runs in seconds to min
 ### 4.1 The shared lane tool
 
 B1 builds `book_lane_data` once into `$HOME/cargo-target/stc50-lane-tool/` and copies it to `bin/`, read-only. The
-lead rebuilds it only when B1's code changes, never per lane. **Fallback** if B1's Rust part is not `Done` when the
+lead rebuilds it only when B1's code changes, never per lane. What `run` makes in the lane (B1 receipt,
+`artifacts/track-b/B1.md`): the units of the book in memory; the records of `template`, `power`, `domain`, `language`,
+`skill`, `deity`, `ability` and `race_trait` (the Python ingests); `data.member_types` and the `_settled/` bundles
+(`book_lane_data`); `LICENSE.json` (kept if it exists, counts updated) and `book.json`. Every other kind (equipment,
+equipment modifier, feat, spell, class feature, monster, monster ability, race, class, ...) is made at the join by the
+whole-tree generators: `run` names each such unit `join: ...` in `book.json` and writes one todo entry per kind. This is
+the fallback below, kind by kind; the lane does not write those entries itself, it copies them to its receipt.
+A `run` without `book_lane_data` on `PATH` still works and adds one todo entry for it. **Fallback** if B1's Rust part is not `Done` when the
 pilot is: lanes run the Python steps only (inventory, census, needs, license, manifest), and the per-kind records of
 that batch are made at its join with the whole-tree generators; each such lane writes one todo entry per kind left.
 
