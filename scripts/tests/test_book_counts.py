@@ -88,6 +88,16 @@ class BookCountsTest(unittest.TestCase):
         with open(os.path.join(root, BC.PER_BOOK_FILE), encoding="utf-8") as fh:
             self.assertEqual(fh.read().count('("ZzNew", 2),'), 1)
 
+    def test_a_desktop_by_hand_command_names_a_target_the_crate_has(self):
+        # The desktop crate is a bin (src/main.rs), no lib: `cargo test --lib` there fails "no library targets".
+        crate = os.path.join(REPO, "apps", "desktop", "src-tauri")
+        with open(os.path.join(crate, "Cargo.toml"), encoding="utf-8") as fh:
+            has_lib = "[lib]" in fh.read() or os.path.isfile(os.path.join(crate, "src", "lib.rs"))
+        for what, _where, cmd in BC.BY_HAND:
+            for part in cmd.split(";"):
+                if "cd apps/desktop/src-tauri" in part and not has_lib:
+                    self.assertNotIn(" --lib", part, what)
+
 
 if __name__ == "__main__":
     unittest.main()
