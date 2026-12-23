@@ -2621,8 +2621,18 @@ mod tests {
 
         let listed_keys: BTreeSet<&str> = seen.keys().map(String::as_str).collect();
         let lost: Vec<&str> = all_keys.difference(&listed_keys).copied().collect();
+        // A key whose first catalog row is a modifier: the Market and the buy read that first row, so the
+        // item under the same key is not sold. Pinned, so a new one fails here (STC-50 batch 2: two
+        // alchemy_manual reagents share the core rulebook's material modifier keys; todo entry in J2).
+        let shadowed: BTreeSet<&str> = lost
+            .iter()
+            .copied()
+            .filter(|key| catalog.entries.iter().find(|e| e.key == *key).is_some_and(|first| first.category == "Equipmods"))
+            .collect();
+        assert_eq!(shadowed, BTreeSet::from(["Cold Iron", "Darkwood"]), "items shadowed by a same-key modifier");
         let unexplained: Vec<&&str> = lost
             .iter()
+            .filter(|key| !shadowed.contains(**key))
             .filter(|key| {
                 !items.iter().find(|e| e.key == **key).is_some_and(|first| hidden_from_market(first))
             })
@@ -2632,7 +2642,7 @@ mod tests {
 
         // A hidden template names its twin, and the twin is on sale (a retirement row has none). An item of its own that only
         // shares the base's name stays on the shelf.
-        for key in lost.iter().filter(|key| !key.starts_with("Codex-Named Unit") && !key.ends_with(".FORGET")) {
+        for key in lost.iter().filter(|key| !key.starts_with("Codex-Named Unit") && !key.ends_with(".FORGET") && !shadowed.contains(**key)) {
             let twin = format!("{key} (Base)");
             assert!(listed_keys.contains(twin.as_str()), "{key}'s twin {twin} is not listed");
         }

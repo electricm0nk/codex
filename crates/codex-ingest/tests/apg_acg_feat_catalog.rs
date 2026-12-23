@@ -326,6 +326,8 @@ fn cross_book_feat_key_repeats_are_exactly_the_known_set() {
             ("Extra Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
             // STC-50 batch 1: the pilot book carries a feat under the same key (pfsfg_feats.lst).
             ("Equipment Trick", RuleSetId::AdventurersArmory2, RuleSetId::PathfinderSocietyFieldGuide),
+            // STC-50 batch 2: seekers_of_secrets carries a feat under the same key (sos_feats.lst).
+            ("Boon Companion", RuleSetId::Uw, RuleSetId::SeekersOfSecrets),
         ]
     );
 
@@ -346,8 +348,8 @@ fn the_aggregate_catalog_spans_every_ingested_book() {
     // + TechnologyGuide + MonsterHuntersHandbook + AnimalArchive + MartialArtsHandbook
     // + AdvancedClassOrigins.
     // + OccultOrigins, HauntedHeroesHandbook, Heog (heroes_of_golarion), BloodOfTheBeast.
-    // + the 9 feat books of STC-50 batch 1 (J1).
-    assert_eq!(books.len(), 44);
+    // + the 9 feat books of STC-50 batch 1 (J1), + the 7 of batch 2 (J2).
+    assert_eq!(books.len(), 51);
 
     let entries_for = |rule_set: RuleSetId| {
         books

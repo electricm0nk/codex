@@ -790,11 +790,12 @@ mod tests {
         // + heroes_of_golarion's 8 equipment rules (8 records, no `#` rows): 8947 -> 8955, tagged 3562 -> 3564,
         // resolved 3480 -> 3482, principals 2486 -> 2488 (this test's own F-12/F-13 print).
         // + STC-50 batch 1 (J1): 8955 -> 9485, tagged 3564 -> 3733, resolved 3482 -> 3650, principals 2488 -> 2566 (this test's own print).
-        assert_eq!(rules.len(), 9485);
-        assert_eq!(with_tag, 3733);
-        assert_eq!(with_line, 1617);
-        assert_eq!(resolved(&all), 3650);
-        assert_eq!(resolved(&principals), 2566);
+        // + STC-50 batch 2 (J2): 9485 -> 9830, tagged 3733 -> 3777, line 1617 -> 1619, resolved 3650 -> 3694, principals 2566 -> 2608 (this test's own print).
+        assert_eq!(rules.len(), 9830);
+        assert_eq!(with_tag, 3777);
+        assert_eq!(with_line, 1619);
+        assert_eq!(resolved(&all), 3694);
+        assert_eq!(resolved(&principals), 2608);
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");
     }

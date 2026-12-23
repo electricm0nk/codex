@@ -594,20 +594,21 @@
     {
       "class_id": "class:pathfinder_delver",
       "display_name": "Pathfinder Delver",
-      "source_book": "adventurers_guide",
-      "source_file": "pathfinder/paizo/roleplaying_game/adventurers_guide/ag_classes.lst",
+      "source_book": "seekers_of_secrets",
+      "source_file": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_classes.lst",
       "pre_tokens": [
-        "PRESKILL:4,Acrobatics=5,Disable Device=4,Knowledge (History)=4,Perception=5"
+        "PRESKILL:4,Acrobatics=5,Disable Device=4,Knowledge (History)=4,Perception=5",
+        "PRETEXT:Must have recovered an object of historical significance from an ancient ruin or similar location"
       ]
     },
     {
       "class_id": "class:pathfinder_savant",
       "display_name": "Pathfinder Savant",
-      "source_book": "adventurers_guide",
-      "source_file": "pathfinder/paizo/roleplaying_game/adventurers_guide/ag_classes.lst",
+      "source_book": "seekers_of_secrets",
+      "source_file": "pathfinder/paizo/campaign_setting/seekers_of_secrets/_pfs/pfs_sos_classes.lst",
       "pre_tokens": [
         "PREABILITY:1,CATEGORY=FEAT,Magical Aptitude",
-        "PREABILITY:1,CATEGORY=FEAT,TYPE=ItemCreation",
+        "PREABILITY:1,CATEGORY=FEAT,SpellFocus",
         "PRESKILL:3,Knowledge (Arcana)=5,Spellcraft=5,Use Magic Device=5",
         "PRESPELLTYPE:1,Arcane=2,Divine=2"
       ]
@@ -792,12 +793,13 @@
     {
       "class_id": "class:steel_falcon",
       "display_name": "Steel Falcon",
-      "source_book": "adventurers_guide",
-      "source_file": "pathfinder/paizo/roleplaying_game/adventurers_guide/ag_classes.lst",
+      "source_book": "andoran_spirit_of_liberty",
+      "source_file": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_classes.lst",
       "pre_tokens": [
-        "PREALIGN:LG,NG,CG,LN,TN,CN",
         "PREABILITY:1,CATEGORY=FEAT,Iron Will",
-        "PRESKILL:4,Diplomacy=5,Knowledge (history)=2,Knowledge (local)=2,Sense Motive=5"
+        "PREALIGN:LG,NG,CG",
+        "PRESKILL:4,Diplomacy=5,Knowledge (History)=2,Knowledge (Local)=2,Sense Motive=5",
+        "PRETOTALAB:2"
       ]
     },
     {
@@ -828,13 +830,13 @@
     {
       "class_id": "class:student_of_war",
       "display_name": "Student of War",
-      "source_book": "adventurers_guide",
-      "source_file": "pathfinder/paizo/roleplaying_game/adventurers_guide/ag_classes.lst",
+      "source_book": "seekers_of_secrets",
+      "source_file": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_classes.lst",
       "pre_tokens": [
-        "PRETOTALAB:5",
         "PREABILITY:2,CATEGORY=FEAT,Combat Expertise,Dodge",
         "PREABILITY:1,CATEGORY=FEAT,Skill Focus (Knowledge%)",
         "PRESKILL:2,TYPE.Knowledge=4",
+        "PRETEXT:Must have made successful Knowledge checks against five distinct creatures prior to defeating them",
         "PREWEAPONPROF:2,TYPE.Martial,TYPE.Martial"
       ]
     },

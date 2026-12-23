@@ -756,7 +756,8 @@ mod tests {
         // + 11 with heroes_of_golarion's 21 gap rows (11 carry category General; its `_FEAT_GAP_ROWS.json`).
         // + 12 with blood_of_the_beast's 26 gap rows (its `_FEAT_GAP_ROWS.json`).
         // + 26 with the STC-50 batch 1 gap rows (J1; their `_FEAT_GAP_ROWS.json`).
-        assert_eq!(counts("General"), 975);
+        // + 29 with the STC-50 batch 2 gap rows (J2; this test's failing run).
+        assert_eq!(counts("General"), 1004);
         // CRB + APG + ACG + ARG 52 + UI 46 + UW 41 + UC 182 + UM 3 + UPsi 9,
         // and so on.
         // + 2 corpus gap rows + 65 SD31-E6-F8-002 gap rows (Ha 24, Isr 18,

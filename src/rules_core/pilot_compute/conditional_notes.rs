@@ -496,7 +496,8 @@ mod tests {
             // + 8 with blood_of_the_beast (this test's own count).
             // + 1 with the race alternate favored class bonuses (`advanced_race_guide/race_trait/
             // favored_class_bonus_mutagen_natural_armor.json` #bonus0).
-            ("Ac", 164 + 2 + 8 + 1),
+            // + 2 with the STC-50 batch 2 books (J2).
+            ("Ac", 164 + 2 + 8 + 1 + 2),
             // 9 more aspect entries, all on `print: false` rules (the racial-traits rows of creature
             // races now convert, without a printed line).
             // + 1 with adventurers_armory (its Heirloom Weapon trait).
@@ -512,7 +513,8 @@ mod tests {
             // + 3 SaveBonus entries once a record converted from a `.MOD` row holds its plain race-ability
             // row: mythic_adventures feat `android_constructed`, `syrinx_pride`, `aquatic_elf_elven_immunities`.
             // + 35 with the STC-50 batch 1 books (J1; this test's failing-run count, 461 -> 496).
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4 + 3 + 35),
+            // + 23 with the STC-50 batch 2 books (J2; this test's failing-run count, 496 -> 519).
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4 + 3 + 35 + 23),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
             // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.

@@ -238,8 +238,8 @@ fn the_pre_kind_census_is_the_real_one() {
         // PREPROFWITHSHIELD +1, PRERACE +3, PRESKILL +8, PRETEXT +35, PRETOTALAB +34 and PREVARGTEQ +49
         // (this test's own failing-run output; 236 clauses, every kind already modelled except PRETEXT and
         // PREPROFWITHSHIELD, declared unmodelled in `pre_tokens.rs`).
-        ("!PRERACE", 2),
-        ("PREABILITY", 1904),
+        ("!PRERACE", 3),
+        ("PREABILITY", 1921),
         ("PREALIGN", 29),
         // heroes_of_golarion's 21 feats add PREATT +2 (new, modelled as a base-attack floor in `pre_tokens.rs`),
         // PREVARNEQ +1 (new, declared unmodelled), PREABILITY +15, PRECLASS +1, PREDEITY +2, PREFACT +13,
@@ -247,23 +247,23 @@ fn the_pre_kind_census_is_the_real_one() {
         // failing-run output, diffed per kind).
         ("PREATT", 2),
         ("PRECHECKBASE", 3),
-        ("PRECLASS", 163),
+        ("PRECLASS", 168),
         ("PREDEITY", 86),
         ("PREDEITYALIGN", 2),
         ("PREDOMAIN", 5),
         ("PREDR", 1),
-        ("PREFACT", 257),
+        ("PREFACT", 260),
         ("PREHANDSGTEQ", 1),
         ("PREHD", 9),
         ("PRELEGSGTEQ", 1),
-        ("PRELEVEL", 46),
+        ("PRELEVEL", 50),
         ("PRELEVELMAX", 2),
         ("PREMOVE", 5),
-        ("PREMULT", 509),
+        ("PREMULT", 511),
         ("PREPCLEVEL", 15),
         ("PREPROFWITHARMOR", 7),
         ("PREPROFWITHSHIELD", 10),
-        ("PRERACE", 57),
+        ("PRERACE", 59),
         ("PRERULE", 4),
         ("PRESIZEEQ", 2),
         // blood_of_the_beast's 26 feats add PRESIZEGT +1 (new, declared unmodelled), !PREABILITY +1, PREABILITY +27,
@@ -273,26 +273,27 @@ fn the_pre_kind_census_is_the_real_one() {
         ("PRESIZEGTEQ", 3),
         ("PRESIZELTEQ", 7),
         // STC-50 batch 1 feats add PREREGION 3 (new, declared unmodelled) and move 11 kinds (this test's failing-run output).
+        // STC-50 batch 2 feats move 16 kinds (J2, this test's failing-run output).
         ("PREREGION", 3),
-        ("PRESKILL", 428),
+        ("PRESKILL", 438),
         ("PRESPELL", 40),
         ("PRESPELLCAST", 13),
         ("PRESPELLDESCRIPTOR", 2),
         ("PRESPELLSCHOOL", 1),
         ("PRESPELLSCHOOLSUB", 2),
         ("PRESPELLTYPE", 19),
-        ("PRESTAT", 277),
-        ("PRETEMPLATE", 38),
-        ("PRETEXT", 416),
-        ("PRETOTALAB", 463),
-        ("PREVAREQ", 14),
-        ("PREVARGT", 14),
-        ("PREVARGTEQ", 1172),
+        ("PRESTAT", 278),
+        ("PRETEMPLATE", 39),
+        ("PRETEXT", 455),
+        ("PRETOTALAB", 467),
+        ("PREVAREQ", 15),
+        ("PREVARGT", 18),
+        ("PREVARGTEQ", 1173),
         ("PREVARLT", 4),
         ("PREVARLTEQ", 2),
         ("PREVARNEQ", 1),
         ("PREVISION", 2),
-        ("PREWEAPONPROF", 27),
+        ("PREWEAPONPROF", 28),
     ]
     .into_iter()
     .map(|(kind, count)| (kind.to_owned(), count))
@@ -352,13 +353,14 @@ fn the_pre_kind_census_is_the_real_one() {
     // (all but PRESIZEGT's +1, PRETEXT's +24 and PREWEAPONPROF's +1).
     // 6019 -> 6116 (modelled 5297 -> 5367): the STC-50 batch 1 feats, +97 clauses, 70 of them modelled
     // (this test's own failing-run output).
-    assert_eq!(total, 6116);
+    // 6116 -> 6212: the STC-50 batch 2 feats, +96 clauses (J2, this test's own failing-run output).
+    assert_eq!(total, 6212);
     let modelled: usize = expected
         .iter()
         .filter(|(kind, _)| MODELLED_KINDS.contains(&kind.trim_start_matches('!')))
         .map(|(_, count)| *count)
         .sum();
-    assert_eq!(modelled, 5367);
+    assert_eq!(modelled, 5421); // 5367 -> 5421 with the STC-50 batch 2 feats (J2)
 }
 
 /// 599 of the catalog's 690 records carry at least one prerequisite -- the
@@ -404,7 +406,8 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 66 of martial_arts_handbook's 67 (Merciful Takedown carries none).
     // + 21 of heroes_of_golarion's 21 (`feat_gap_prereq_tokens.rs`: every row carries one).
     // + 37 of the STC-50 batch 1 feat gap rows (J1, this test's failing run).
-    assert_eq!(with_any, 2324, "of 2539"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
+    // + 51 of the STC-50 batch 2 feat gap rows (J2, this test's failing run).
+    assert_eq!(with_any, 2375, "of 2593"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
 }
 
 // ---------------------------------------------------------------------------

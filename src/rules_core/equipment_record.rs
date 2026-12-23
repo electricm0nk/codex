@@ -547,7 +547,8 @@ mod container_tests {
         // + technology_guide's equipment rules: (258, 300, 129) -> (260, 302, 130).
         // + heroes_of_golarion's Air Repeater and Breech-Loader (two Container weapons): (260, 302, 130) -> (262, 304, 132).
         // + STC-50 batch 1 (J1): (262, 304, 132) -> (279, 328, 133).
-        assert_eq!((tagged_files, tagged_rows, weapon_rows), (279, 328, 133), "sheet-rule Container tag population");
+        // + STC-50 batch 2 (J2): (279, 328, 133) -> (286, 343, 133).
+        assert_eq!((tagged_files, tagged_rows, weapon_rows), (286, 343, 133), "sheet-rule Container tag population");
     }
 
     #[test]
@@ -575,7 +576,8 @@ mod container_tests {
             // + heroes_of_golarion's 2 CONTAINS records (Air Repeater, Breech-Loader; `CONTAINS:1|FirearmCartridge=..`,
             // a number first): (234, 135, 99) -> (236, 137, 99).
             // + STC-50 batch 1 (J1): (236, 137, 99) -> (252, 147, 105).
-            (252, 147, 105, 0, 0),
+            // + STC-50 batch 2 (J2): (252, 147, 105) -> (259, 149, 110).
+            (259, 149, 110, 0, 0),
             "CONTAINS records by first field, behind the weight flag (the 49 `*` records were unstated)"
         );
 
@@ -663,7 +665,8 @@ mod container_tests {
         // records: (91, 80, 248, 41) -> (93, 82, 254, 41) (this test's failing-run output).
         // + the two APG corrosive burst eqmods (`CRRSVE_BRST_M`, `_R`, `TYPE:Weapon.Ammunition`), whose raw tokens the
         // equipment enricher wrote once (CODEX-105): (93, 82, 254, 41) -> (93, 82, 256, 41).
-        assert_eq!(a, (93, 82, 256, 41), "uses ammunition, names a family, is ammunition, states BASEQTY");
+        // + STC-50 batch 2 (J2): (93, 82, 256, 41) -> (93, 82, 296, 41).
+        assert_eq!(a, (93, 82, 296, 41), "uses ammunition, names a family, is ammunition, states BASEQTY");
     }
 
     #[test]

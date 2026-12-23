@@ -147,10 +147,11 @@ fn market_counts() {
     // haunted_heroes_handbook's 13 items: Magic +5, Gear +7, Weapons +1 (3863, 2214, 589 before; this test's own print).
     // heroes_of_golarion's 8 items: Magic +1, Weapons +7 (3868, 590 before; this test's own print).
     // STC-50 batch 1 (J1): Magic 3869 -> 4094, Gear 2221 -> 2276 (this test's own print).
-    assert_eq!(shown["Magic"], 4094);
+    // STC-50 batch 2 (J2): Magic 4094 -> 4234, Gear 2276 -> 2384 (this test's own print).
+    assert_eq!(shown["Magic"], 4234);
     // adventurers_armory's equipment: Gear +90, Weapons +24, Armor +2 (1740, 529, 68 before).
     // technology_guide's 238 items: Gear +200, Weapons +32, Armor +5, Shields +1 (1830, 553, 70, 34 before).
-    assert_eq!(shown["Gear"], 2276);
+    assert_eq!(shown["Gear"], 2384);
     assert_eq!(shown["Weapons"], 597);
     assert_eq!(shown["Armor"], 75);
     assert_eq!(shown["Shields"], 35);
