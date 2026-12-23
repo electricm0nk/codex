@@ -52,6 +52,7 @@ use std::fmt::Write as _;
 use std::path::PathBuf;
 
 use codex_ingest::pcgen_import::pcgen_desc;
+use codex::rules_core::codex_neutral_name::neutral_key;
 use codex::rules_core::pi_screening::{self, declared_product_identity};
 use codex::rules_core::pi_table_sweep::screen_generated_table;
 use codex::rules_core::rules_catalog::feats_all::FeatCatalogRecord;
@@ -421,6 +422,19 @@ struct ParsedRecord {
     /// at all -- its identity cannot be redacted -- so a caller must drop
     /// the whole record rather than emit it.
     name_is_pi: bool,
+    /// The record's 1-based line in its `.lst` file: a coordinate of its neutral name.
+    line: u32,
+}
+
+/// Renames a record whose key or name holds a blacklisted term under the neutral name of its
+/// coordinates (`decisions.md §24`: never derived from the name). Returns whether it did.
+fn rename_blacklisted(record: &mut ParsedRecord, book: &str, rel: &str) -> bool {
+    if pi_screening::any_term_hit(&record.key).or_else(|| pi_screening::any_term_hit(&record.name)).is_none() {
+        return false;
+    }
+    record.key = neutral_key("feat", book, rel, record.line);
+    record.name = record.key.clone();
+    true
 }
 
 fn tab_fields(line: &str) -> Vec<&str> {
@@ -442,7 +456,7 @@ fn has_token(fields: &[&str], token: &str) -> bool {
 /// testable rather than asserted.
 fn parse_lst(text: &str) -> Vec<ParsedRecord> {
     let mut out = Vec::new();
-    for line in text.lines() {
+    for (at, line) in text.lines().enumerate() {
         let fields = tab_fields(line);
         let Some(first) = fields.first() else { continue };
         let first = first.trim();
@@ -600,7 +614,7 @@ fn parse_lst(text: &str) -> Vec<ParsedRecord> {
             })
             .collect();
 
-        out.push(ParsedRecord { key, name, category, description, prerequisites, name_is_pi });
+        out.push(ParsedRecord { key, name, category, description, prerequisites, name_is_pi, line: at as u32 + 1 });
     }
     out
 }
@@ -673,6 +687,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut prereq_books: std::collections::BTreeSet<&'static str> = std::collections::BTreeSet::new();
     let mut totals: Vec<(&str, usize)> = Vec::new();
     let mut name_pi_dropped: usize = 0;
+    let mut renamed: usize = 0;
 
     for input in BOOK_INPUTS {
         let mut rows: Vec<ParsedRecord> = Vec::new();
@@ -685,7 +700,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let path = root.join(rel);
             let text =
                 std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
-            for record in parse_lst(&text) {
+            for mut record in parse_lst(&text) {
                 let already = held
                     .get(&format!("{:?}", input.rule_set))
                     .map(|s| s.contains(&record.key) || s.contains(&record.name))
@@ -702,6 +717,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     name_pi_dropped += 1;
                     continue;
                 }
+                renamed += usize::from(rename_blacklisted(&mut record, input.slug, rel));
                 rows.push(record);
             }
         }
@@ -744,6 +760,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let total: usize = totals.iter().map(|(_, n)| *n).sum();
     if name_pi_dropped > 0 {
         eprintln!("gen_feat_gap_tables: {name_pi_dropped} record(s) dropped -- NAMEISPI:YES declared");
+    }
+    if renamed > 0 {
+        eprintln!("gen_feat_gap_tables: {renamed} record(s) renamed under a neutral name -- blacklisted term in key or name");
     }
 
     let prereq_generated = format!(
@@ -795,6 +814,22 @@ mod pi_screen_tests {
         let records = parse_lst(text);
         assert_eq!(records.len(), 1);
         assert!(records[0].name_is_pi, "a NAMEISPI:YES row must be flagged for the caller to drop");
+    }
+
+    /// A feat whose key or name holds a blacklisted term cannot ship under it, and the generated
+    /// file's screen is a HARD STOP. It ships under the neutral name of its coordinates (book, file,
+    /// line), as the equipment gap generator does.
+    #[test]
+    fn a_feat_whose_name_holds_a_blacklisted_term_ships_under_its_neutral_name() {
+        let text = "# a comment\nWorldwound Strider\tTYPE:General\tDESC:You know the wastes.\n";
+        let mut records = parse_lst(text);
+        assert_eq!(records[0].line, 2);
+        assert!(rename_blacklisted(&mut records[0], "champions_of_purity", "pathfinder/x/cop_feats.lst"));
+        assert_eq!(records[0].key, "Codex-Named Unit (feat_champions_of_purity_cop_feats_lst_2)");
+        assert_eq!(records[0].name, records[0].key);
+        let mut clean = parse_lst("Ordinary Trick\tTYPE:General\n");
+        assert!(!rename_blacklisted(&mut clean[0], "champions_of_purity", "cop_feats.lst"));
+        assert_eq!(clean[0].key, "Ordinary Trick");
     }
 
     #[test]

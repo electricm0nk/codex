@@ -80,6 +80,7 @@ use std::path::{Path, PathBuf};
 use serde::Serialize;
 
 use crate::pcgen_import::cache_gen::WiringClassIndex;
+use codex::rules_core::codex_neutral_name::neutral_key;
 use codex::rules_core::pi_screening::{self, DeclaredProductIdentity};
 use crate::pcgen_import::feat_prereq_tokens::feat_gap_prereq_tokens;
 use codex::rules_core::rules_catalog::feat_gap_tables::feat_gap_rows_for;
@@ -404,6 +405,13 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
 /// Hoisted to `cache_gen` (R14-04).
 use super::sha256_file;
 
+/// `(file, line)` of a row `gen_feat_gap_tables` renamed under its neutral name: the file and line
+/// whose neutral key it is (its real name is not in the row to search the file for).
+pub(crate) fn find_neutral_citation(spec_files: &[&str], book: &str, key: &str) -> Option<(String, u32)> {
+    let line: u32 = key.strip_suffix(')')?.rsplit('_').next()?.parse().ok()?;
+    spec_files.iter().find(|rel| neutral_key("feat", book, rel, line) == key).map(|rel| ((*rel).to_string(), line))
+}
+
 /// Finds a line carrying the exact tab-delimited field `KEY:<record_key>`.
 fn find_by_key_field(lst_path: &Path, record_key: &str) -> Option<u32> {
     let content = std::fs::read_to_string(lst_path).ok()?;
@@ -556,7 +564,9 @@ pub fn generate(
         }
 
         for (record_index, entry) in feat_gap_rows_for(spec.rule_set).iter().enumerate() {
-            let Some((corpus_rel_path, line)) = find_citation(corpus_root, spec.files, entry.key, entry.name) else {
+            let Some((corpus_rel_path, line)) = find_neutral_citation(spec.files, spec.book_id, entry.key)
+                .or_else(|| find_citation(corpus_root, spec.files, entry.key, entry.name))
+            else {
                 report.unresolved_citations.push(format!("{}:{}", spec.book_id, entry.key));
                 continue;
             };
@@ -717,6 +727,17 @@ mod tests {
         let found = find_citation(&dir, &["book_feats.lst"], "Widget Feat Output", "Widget Feat");
         assert_eq!(found, Some(("book_feats.lst".to_string(), 1)));
         std::fs::remove_dir_all(&dir).ok();
+    }
+
+    /// A row `gen_feat_gap_tables` renamed under its neutral name carries no real name to search the
+    /// file for; its key names its file and line.
+    #[test]
+    fn a_neutral_named_row_is_cited_at_the_file_and_line_its_key_names() {
+        let files = ["pathfinder/x/cop_traits.lst", "pathfinder/x/cop_feats.lst"];
+        let key = "Codex-Named Unit (feat_champions_of_purity_cop_feats_lst_11)";
+        assert_eq!(find_neutral_citation(&files, "champions_of_purity", key), Some((files[1].to_string(), 11)));
+        assert_eq!(find_neutral_citation(&files, "another_book", key), None);
+        assert_eq!(find_neutral_citation(&files, "champions_of_purity", "Widget"), None);
     }
 
     #[test]
