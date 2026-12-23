@@ -785,7 +785,8 @@ mod tests {
         // + 10 with blood_of_the_beast's 26 gap rows (its `_FEAT_GAP_ROWS.json`).
         // + 10 with the STC-50 batch 1 gap rows (J1).
         // + 12 with the STC-50 batch 2 gap rows (J2; this test's failing run).
-        assert_eq!(counts("Combat"), 856);
+        // + 64 with the batch 3 gap rows (J3; this test's failing run).
+        assert_eq!(counts("Combat"), 920);
         // Brand-new category, present ONLY as SD-32 T9 onboarding gap rows
         // (card 11): `isc_abilities_feat.lst`'s 2 `TYPE:Monstrous Mount`
         // records (`Monstrous Mount`, `Monstrous Mount Mastery`).
@@ -806,12 +807,12 @@ mod tests {
         // (`Ascendant Spell`, `TYPE:Metamagic`).
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
         // + 1 with animal_archive's gap rows (Familiar Spell).
-        assert_eq!(counts("Metamagic"), 63); // + 2 STC-50 batch 1 gap rows
+        assert_eq!(counts("Metamagic"), 66); // + 2 STC-50 batch 1 gap rows, + 3 batch 3 (J3, this test's failing run)
         // + UI 2 + UW 3 + UC 7 + UM 1.
         // + 29 SD31-E6-F8-002 gap rows (Isr 26, MonsterCodex 3).
         // + 1 with SD-32 Gate 0 book-onboarding precondition's 9
         // inner_sea_taverns rows joined on (`Drinking Buddy`, `TYPE:Teamwork`).
-        assert_eq!(counts("Teamwork"), 53);
+        assert_eq!(counts("Teamwork"), 57); // + 4 batch 3 gap rows (J3)
         assert_eq!(counts("Panache"), 4);
         // PU's three `###Block:`-derived categories; no other book has them.
         assert_eq!(counts("Alignment"), 9);
@@ -828,7 +829,7 @@ mod tests {
         // `Item Creation` (with a space) is a distinct string from the
         // hand-authored tables' own `ItemCreation`).
         assert_eq!(counts("Monster"), 12, "horror_adventures' own TYPE:Monster feats");
-        assert_eq!(counts("Item Creation"), 1, "horror_adventures, one TYPE:Item Creation feat");
+        assert_eq!(counts("Item Creation"), 2, "horror_adventures, one TYPE:Item Creation feat; + 1 batch 3 gap row (J3)");
         // UW's category -- Companion/animal-focused feats (UW 11); animal_archive is the
         // other book that carries it.
         // + 11 with animal_archive's 13 gap rows (its `_FEAT_GAP_ROWS.json` category Animal).
@@ -848,7 +849,7 @@ mod tests {
         // and Wizard `Discovery`-as-feat records. No other book carries
         // either facet.
         // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
-        assert_eq!(counts("Masterpiece"), 17); // + 1 STC-50 batch 1 gap row
+        assert_eq!(counts("Masterpiece"), 24); // + 1 STC-50 batch 1 gap row, + 7 batch 3 (J3)
         assert_eq!(counts("Discovery"), 11);
         // UPsi's own new categories -- `Psionic` (this book's dominant
         // facet) and `Metapsionic` (its metamagic equivalent). No other
@@ -894,7 +895,7 @@ mod tests {
         assert_eq!(counts("OrcWeaponExpertise"), 6);
         assert_eq!(counts("SaurianShamanBonus"), 1);
         assert_eq!(counts("SharkShamanBonus"), 1);
-        assert_eq!(counts("Special"), 1);
+        assert_eq!(counts("Special"), 2); // + 1 batch 3 gap row (J3)
         assert_eq!(counts("SpecialQuality"), 4);
         assert_eq!(counts("Supernatural"), 6);
         assert_eq!(counts("Umbral Scion Spell"), 3);
@@ -904,6 +905,10 @@ mod tests {
         // blood_of_the_beast's four `TYPE:Meditation` feats (`jq -r '.rows[].category'
         // data/rules_tables/feat_gap_tables/BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS.json | sort | uniq -c`).
         assert_eq!(counts("Meditation"), 4);
+        // Two categories new with the batch 3 gap rows (J3): armor_masters_handbook's armor mastery feats and one
+        // elven magic feat (the gap tables' categories).
+        assert_eq!(counts("ArmorMastery"), 11);
+        assert_eq!(counts("ElfMagic"), 1);
 
         let categorised: usize = [
             "General",
@@ -961,6 +966,8 @@ mod tests {
             "Stare",
             // blood_of_the_beast's gap rows.
             "Meditation",
+            "ArmorMastery",
+            "ElfMagic",
         ]
         .iter()
         .map(|category| counts(category))

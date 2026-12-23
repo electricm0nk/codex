@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 10193,
+  "catalog_rows": 10369,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -19754,20 +19754,405 @@
       "list": "Gear",
       "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_199)",
       "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_12)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_12)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_14)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_14)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_15)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_15)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_16)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_16)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_17)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_17)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_18)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_18)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_19)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_19)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_21)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_21)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_22)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_22)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_25)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_25)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_26)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_26)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_27)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_27)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AMH",
+      "key": "Codex-Named Unit (equipment_armor_masters_handbook_amh_equip_arms_armor_lst_6)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_armor_masters_handbook_amh_equip_arms_armor_lst_6)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Armor / Light",
+      "list": "(no list)",
+      "name": "Voidglass",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Armor / Medium",
+      "list": "(no list)",
+      "name": "Voidglass",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Armor / Heavy",
+      "list": "(no list)",
+      "name": "Voidglass",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Shield",
+      "list": "(no list)",
+      "name": "Voidglass",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Weapon",
+      "list": "(no list)",
+      "name": "Voidglass",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Advancing ~ Armor",
+      "list": "(no list)",
+      "name": "Advancing",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Arrow-Collecting ~ Armor",
+      "list": "(no list)",
+      "name": "Arrow-Collecting",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Assiduous ~ Shield",
+      "list": "(no list)",
+      "name": "Assiduous",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Balanced / Fortitude ~ Armor",
+      "list": "(no list)",
+      "name": "Balanced (Fortitude)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Balanced / Reflex ~ Armor",
+      "list": "(no list)",
+      "name": "Balanced (Reflex)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Balanced / Will ~ Armor",
+      "list": "(no list)",
+      "name": "Balanced (Will)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Bastion ~ Shield",
+      "list": "(no list)",
+      "name": "Bastion",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Cushioned ~ Armor",
+      "list": "(no list)",
+      "name": "Cushioned",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Dread Wing ~ Armor",
+      "list": "(no list)",
+      "name": "Dread Wing",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Folding ~ Shield",
+      "list": "(no list)",
+      "name": "Folding",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Heraldic ~ Shield",
+      "list": "(no list)",
+      "name": "Heraldic",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Locksmith ~ Armor",
+      "list": "(no list)",
+      "name": "Locksmith",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Mastering ~ Shield",
+      "list": "(no list)",
+      "name": "Mastering",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Mental Focus ~ Armor",
+      "list": "(no list)",
+      "name": "Mental Focus",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Phantasmal ~ Armor",
+      "list": "(no list)",
+      "name": "Phantasmal",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Phase Lurching ~ Armor",
+      "list": "(no list)",
+      "name": "Phase Lurching",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Radiant Flight ~ Armor",
+      "list": "(no list)",
+      "name": "Radiant Flight",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Rampaging ~ Armor",
+      "list": "(no list)",
+      "name": "Rampaging",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Spellrending ~ Shield",
+      "list": "(no list)",
+      "name": "Spellrending",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Spirit-Bonded ~ Armor",
+      "list": "(no list)",
+      "name": "Spirit-Bonded",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Terrain-Striding ~ Armor",
+      "list": "(no list)",
+      "name": "Terrain-Striding",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Unbowed ~ Armor",
+      "list": "(no list)",
+      "name": "Unbowed",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Venom-Eating ~ Armor",
+      "list": "(no list)",
+      "name": "Venom-Eating",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Withstanding ~ Armor",
+      "list": "(no list)",
+      "name": "Withstanding",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Trained Armored Coat",
+      "list": "(no list)",
+      "name": "Trained Armored Coat",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Material ~ Shadowcraft",
+      "list": "(no list)",
+      "name": "Shadowcraft Weapon",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Special Ability ~ Beaming ~ Ranged",
+      "list": "(no list)",
+      "name": "Beaming",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Special Quality ~ Shadowcraft / Enervative ~ Weapon",
+      "list": "(no list)",
+      "name": "Enervative Shadowcraft Weapon",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Special Quality ~ Shadowcraft / Focused ~ Melee",
+      "list": "(no list)",
+      "name": "Focused Shadowcraft Weapon",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Special Quality ~ Shadowcraft / Lashing ~ Melee",
+      "list": "(no list)",
+      "name": "Lashing Shadowcraft Weapon",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Special Ability ~ Shadowshooting ~ Ranged",
+      "list": "(no list)",
+      "name": "Shadowshooting",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff",
+      "list": "(no list)",
+      "name": "Shadow Stuff",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Beaming",
+      "list": "(no list)",
+      "name": "Beaming",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff Enervative",
+      "list": "(no list)",
+      "name": "Shadow Stuff Enervative",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff Focused",
+      "list": "(no list)",
+      "name": "Shadow Stuff Focused",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff Lashing",
+      "list": "(no list)",
+      "name": "Shadow Stuff Lashing",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Shadowshooting",
+      "list": "(no list)",
+      "name": "Shadowshooting",
+      "reason": "equipmods"
     }
   ],
   "lists": [
     {
-      "dropped": 2204,
+      "dropped": 2246,
       "dropped_by_reason": {
         "codex_named_unit": 2,
         "duplicate_key": 356,
-        "equipmods": 1846
+        "equipmods": 1888
       },
       "list": "(no list)",
       "shown": 0,
       "shown_with_no_type_tags": 0,
-      "source": 2204
+      "source": 2246
     },
     {
       "dropped": 29,
@@ -19776,20 +20161,20 @@
         "template": 9
       },
       "list": "Armor",
-      "shown": 75,
+      "shown": 78,
       "shown_with_no_type_tags": 0,
-      "source": 104
+      "source": 107
     },
     {
-      "dropped": 251,
+      "dropped": 264,
       "dropped_by_reason": {
-        "codex_named_unit": 96,
+        "codex_named_unit": 109,
         "duplicate_key": 155
       },
       "list": "Gear",
-      "shown": 2382,
-      "shown_with_no_type_tags": 215,
-      "source": 2633
+      "shown": 2429,
+      "shown_with_no_type_tags": 234,
+      "source": 2693
     },
     {
       "dropped": 133,
@@ -19798,9 +20183,9 @@
         "duplicate_key": 92
       },
       "list": "Magic",
-      "shown": 4226,
+      "shown": 4296,
       "shown_with_no_type_tags": 0,
-      "source": 4359
+      "source": 4429
     },
     {
       "dropped": 7,
@@ -19809,9 +20194,9 @@
         "template": 1
       },
       "list": "Shields",
-      "shown": 35,
+      "shown": 36,
       "shown_with_no_type_tags": 0,
-      "source": 42
+      "source": 43
     },
     {
       "dropped": 198,

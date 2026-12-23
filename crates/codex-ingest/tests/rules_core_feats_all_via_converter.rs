@@ -280,12 +280,19 @@ mod tests {
                 ("Demon Hunter", RuleSetId::Iswg, RuleSetId::BloodOfTheBeast),
                 ("Combat Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
                 ("Extra Stamina", RuleSetId::Pu, RuleSetId::BloodOfTheBeast),
-                // Reprint: pathfinder_society_field_guide restates adventurers_armory's feat with the same gate and
-                // DESC (pfsfg_feats.lst:7 vs aa_feats.lst:13, `PRETOTALAB:1`).
+                // The lane books reprint held books' feats under the same key (this test's failing run). The first
+                // two come from batches 1 and 2, whose joins did not run this test; the rest from batch 3.
                 ("Equipment Trick", RuleSetId::AdventurersArmory, RuleSetId::PathfinderSocietyFieldGuide),
-                // Reprint: seekers_of_secrets printed it first (sos_feats.lst:7); animal_archive restates it with the
-                // same PREMULT gate plus the later Huntmaster Companion arm and the same DESC (anar_feats.lst:5).
                 ("Boon Companion", RuleSetId::AnimalArchive, RuleSetId::SeekersOfSecrets),
+                ("Pesh Euphoria", RuleSetId::DarkMarkets, RuleSetId::BlackMarkets),
+                ("Pesh Healing", RuleSetId::DarkMarkets, RuleSetId::BlackMarkets),
+                ("Pesh Rejuvenation", RuleSetId::DarkMarkets, RuleSetId::BlackMarkets),
+                ("Sahir-Afiyun", RuleSetId::DarkMarkets, RuleSetId::BlackMarkets),
+                ("Inner Light", RuleSetId::Uw, RuleSetId::BloodOfAngels),
+                ("Psychic Sensitivity", RuleSetId::Oa, RuleSetId::BloodOfShadows),
+                ("Wolf Savage", RuleSetId::Uw, RuleSetId::BloodOfTheMoon),
+                ("Wolf Style", RuleSetId::Uw, RuleSetId::BloodOfTheMoon),
+                ("Wolf Trip", RuleSetId::Uw, RuleSetId::BloodOfTheMoon),
             ]
         );
 

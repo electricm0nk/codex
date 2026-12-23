@@ -1242,7 +1242,8 @@ pub(crate) mod tests {
         let ids: Vec<&str> = table.iter().map(|d| d.rsplit('/').next().unwrap_or_default()).collect();
         assert!(ids.windows(2).all(|w| w[0] < w[1]), "rows sorted by book id, no id twice: {ids:?}");
         let outside = table.iter().filter(|d| !d.starts_with("pathfinder/paizo/roleplaying_game/")).count();
-        assert_eq!(outside, 43); // + 11 STC-50 batch 1 books (campaign_setting), + 7 batch 2 books; + advanced_class_origins, occult_origins, haunted_heroes_handbook, heroes_of_golarion, blood_of_the_beast (player_companion)
+        // + 8 batch 3 books (player_companion).
+        assert_eq!(outside, 51); // + 11 STC-50 batch 1 books (campaign_setting), + 7 batch 2 books; + advanced_class_origins, occult_origins, haunted_heroes_handbook, heroes_of_golarion, blood_of_the_beast (player_companion)
         for other in GameSystem::ALL.into_iter().filter(|s| *s != GameSystem::Pathfinder1e) {
             assert!(system_books::BOOK_DIRS.books(other).is_empty(), "{other}");
         }

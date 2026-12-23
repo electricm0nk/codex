@@ -726,6 +726,9 @@
 {"category":"General","key":"Gravity Suit","list":"Armor","types":["Light","Armor","Technological","ArmorProfLight","Slot_Armor"]}
 {"category":"General","key":"Spacesuit","list":"Armor","types":["Heavy","Technological","Armor","ArmorProfHeavy"]}
 {"category":"General","key":"Powered Armor","list":"Armor","types":["Technological Artifact","Armor","Light","ArmorProfHeavy"]}
+{"category":"ArmsArmor","key":"Clockwork Armor","list":"Armor","types":["Armor","Heavy","ArmorProfHeavy","Suit","Standard"]}
+{"category":"ArmsArmor","key":"Djezet Skin","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Standard","Metal","Djezet"]}
+{"category":"ArmsArmor","key":"Gale Armor","list":"Armor","types":["Armor","Light","ArmorProfLight","Suit","Standard"]}
 {"category":"ArmsArmor","key":"Buckler (Base)","list":"Shields","types":["Shield","Buckler"]}
 {"category":"ArmsArmor","key":"Light Wooden Shield (Base)","list":"Shields","types":["Shield","Light","Weapon","Resizable","Melee","ShieldBash","Close","Weapon Group Close","Nonmetal"]}
 {"category":"ArmsArmor","key":"Light Steel Shield (Base)","list":"Shields","types":["Shield","Light","Weapon","Resizable","Melee","ShieldBash","Close","Weapon Group Close"]}
@@ -761,6 +764,7 @@
 {"category":"ArmsArmor","key":"Snarlshield (Wooden)","list":"Shields","types":["Shield","Heavy","Standard","Close","Weapon","Resizable","Melee","ShieldBash"]}
 {"category":"ArmsArmor","key":"War-Shield (Dwarven/as Shield)","list":"Shields","types":["Shield","Light","Standard","Close","Weapon","Resizable","Melee","ShieldBash","Dwarven"]}
 {"category":"General","key":"Hard Light Shield","list":"Shields","types":["Shield","Heavy","Technological","Bracelet","Slot_Wrist"]}
+{"category":"ArmsArmor","key":"Gloom","list":"Shields","types":["Armor","Shield"]}
 {"category":"ArmsArmor","key":"Padded Barding (Base)","list":"Gear","types":["Barding","Mount"]}
 {"category":"ArmsArmor","key":"Leather Barding (Base)","list":"Gear","types":["Barding","Mount"]}
 {"category":"ArmsArmor","key":"Studded Leather Barding (Base)","list":"Gear","types":["Barding","Mount"]}
@@ -3143,6 +3147,53 @@
 {"category":"General","key":"Poison (Liquid Persuation)","list":"Gear","types":["Goods","Poison","Consumable"]}
 {"category":"General","key":"Poison (Smell of Fear)","list":"Gear","types":["Goods","Poison","Consumable"]}
 {"category":"General","key":"Poison (Vampire's Kiss)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Arrowsong's Sorrow","list":"Gear","types":[]}
+{"category":"General","key":"Cold Irony","list":"Gear","types":[]}
+{"category":"General","key":"Runes of Wealth","list":"Gear","types":[]}
+{"category":"General","key":"The Swordsmans Analects","list":"Gear","types":[]}
+{"category":"General","key":"Tome of Stone Wards","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Legion Armor","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Trained Barding","list":"Gear","types":["Barding","Mount"]}
+{"category":"ArmsArmor","key":"Elemental Bulwark (Acid)","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Elemental Bulwark (Cold)","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Elemental Bulwark (Electricity)","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Elemental Bulwark (Fire)","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Raiment of the Shining Crusade","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Arachnid Harness","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Armor of the Pure Legion","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Shifting Jerkin","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Stone-Eater Armor","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Gunner's Buckler","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Challenging Shield","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Lens of the Dark Tapestry","list":"Gear","types":[]}
+{"category":"ArmsArmor","key":"Phalanx Shield","list":"Gear","types":[]}
+{"category":"General","key":"Alchemical Tar Paper","list":"Gear","types":["Goods","Tools","Traps"]}
+{"category":"General","key":"Autosniper","list":"Gear","types":["Goods","Tools","Traps"]}
+{"category":"General","key":"Flask Launcher","list":"Gear","types":["Goods","Tools","Traps"]}
+{"category":"General","key":"Net Rigging","list":"Gear","types":["Goods","Tools","Traps"]}
+{"category":"General","key":"Poison Latch Needle","list":"Gear","types":["Goods","Tools","Traps"]}
+{"category":"General","key":"Pull-Cord Grenade","list":"Gear","types":["Goods","Tools","Traps"]}
+{"category":"General","key":"Poison (Abyssal Arsenic)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Burning Heart)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Dust of Eox)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Entropic Dust)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Lazurite Flakes)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Liquid Influence)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Quick Rot)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Poison (Xensh Spores)","list":"Gear","types":["Goods","Poison","Consumable"]}
+{"category":"General","key":"Drug (Pesh)","list":"Gear","types":["Goods","Drug","Consumable"]}
+{"category":"General","key":"Dead Air Vial","list":"Gear","types":["Goods","Alchemical","Vial","Consumable"]}
+{"category":"General","key":"Elemental Brine","list":"Gear","types":["Goods","Alchemical","Flask","Consumable"]}
+{"category":"General","key":"Planar Alchemical Catalyst","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Stagnant Fog Sack","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Thunder Kettle","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Emissary's Sash","list":"Gear","types":["Goods","Clothing","Resizable"]}
+{"category":"General","key":"Drug (Fireskin Elixir)","list":"Gear","types":["Goods","Drug","Consumable"]}
+{"category":"General","key":"Animal Disguise Kit","list":"Gear","types":["Goods","Tools","Masterwork","Resizable"]}
+{"category":"General","key":"Memory Incense","list":"Gear","types":["Goods","Alchemical","Consumable"]}
+{"category":"General","key":"Palm Paws","list":"Gear","types":["Boot"]}
+{"category":"General","key":"Silver Drops","list":"Gear","types":["Goods","Alchemical","Consumable","Liquid","Vial"]}
+{"category":"General","key":"Silvercloud Oil","list":"Gear","types":["Goods","Alchemical","Consumable","Liquid","Vial"]}
 {"category":"ArmsArmor","key":"Mattock of the Titans","list":"Magic","types":["Magic","Wondrous","Tool","Weapon","Melee","Martial","OneHanded","Bludgeoning","Hammer","Metal","Adamantine","Masterwork"]}
 {"category":"ArmsArmor","key":"Axe of the Dwarvish Lords","list":"Magic","types":["Artifact","Major"]}
 {"category":"General","key":"Potion","list":"Magic","types":["Potion","Consumable","Combat Gear"]}
@@ -7369,3 +7420,73 @@
 {"category":"General","key":"Retort of Control","list":"Magic","types":["Magic","Wondrous"]}
 {"category":"General","key":"Vial of Efficacious Medicine","list":"Magic","types":["Magic","Wondrous"]}
 {"category":"General","key":"Winged Bottle","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Aspergillum Cloak","list":"Magic","types":["Magic","Wondrous","Cloak"]}
+{"category":"MagicItems","key":"Congregant's Compass","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Dissident's Gloves","list":"Magic","types":["Magic","Wondrous","Glove"]}
+{"category":"MagicItems","key":"Effulgent Geode","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"False Flag Tabard","list":"Magic","types":["Magic","Wondrous","Bodywear"]}
+{"category":"MagicItems","key":"Portable Pit (Acid)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Portable Pit (Blunt)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Portable Pit (Hungry)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Portable Pit (Persistent)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Portable Pit (Spiked)","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Recondite Holy Symbol","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"MagicItems","key":"Uplifting Boots","list":"Magic","types":["Magic","Wondrous","Boot"]}
+{"category":"MagicItems","key":"Circlet of Spell-Eating I","list":"Magic","types":["Magic","Wondrous","Cursed","Headgear"]}
+{"category":"MagicItems","key":"Circlet of Spell-Eating II","list":"Magic","types":["Magic","Wondrous","Cursed","Headgear"]}
+{"category":"MagicItems","key":"Circlet of Spell-Eating III","list":"Magic","types":["Magic","Wondrous","Cursed","Headgear"]}
+{"category":"MagicItems","key":"Circlet of Spell-Eating IV","list":"Magic","types":["Magic","Wondrous","Cursed","Headgear"]}
+{"category":"MagicItems","key":"Spendthrift Spectacles","list":"Magic","types":["Magic","Wondrous","Cursed","Eyegear"]}
+{"category":"MagicItems","key":"Style-Stealing Vambrace","list":"Magic","types":["Magic","Wondrous","Cursed","Bracer"]}
+{"category":"MagicItems","key":"Talisman of Spying","list":"Magic","types":["Magic","Wondrous","Cursed"]}
+{"category":"MagicItems","key":"Necrocraft (Ghoulgut)","list":"Magic","types":["Magic","Wondrous","Necrocraft"]}
+{"category":"MagicItems","key":"Necrocraft (Gravespawn Gland)","list":"Magic","types":["Magic","Wondrous","Necrocraft"]}
+{"category":"MagicItems","key":"Necrocraft (Necrograft Arm)","list":"Magic","types":["Magic","Wondrous","Necrocraft"]}
+{"category":"MagicItems","key":"Necrocraft (Necrograft Leg)","list":"Magic","types":["Magic","Wondrous","Necrocraft"]}
+{"category":"MagicItems","key":"Necrocraft (Sallowflesh)","list":"Magic","types":["Magic","Wondrous","Necrocraft"]}
+{"category":"MagicItems","key":"Necrocraft (Strangler's Tongue)","list":"Magic","types":["Magic","Wondrous","Necrocraft"]}
+{"category":"ArmsArmor","key":"Brilliant Bulwark","list":"Magic","types":["Shield","Buckler","Magic","Specific"]}
+{"category":"ArmsArmor","key":"Feast of Rats","list":"Magic","types":["Weapon","Resizable","Melee","Light","Finesseable","Magic","Simple","ShadowStuff","Specific"]}
+{"category":"ArmsArmor","key":"Torment of the Midnight Lord","list":"Magic","types":["Weapon","Resizable","Melee","TwoHanded","Finesseable","Magic","Simple","ShadowStuff","Specific"]}
+{"category":"General","key":"Eye-Stealing Locket","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Faithful Lantern","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Luminous Lockpicks","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Mesmerizing Tattoo","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Palelight Torch","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Penumbra Tattoo","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Radiant Panel","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Rod (Delumination)","list":"Magic","types":["Magic","Rod"]}
+{"category":"General","key":"Rod (Eclipsed/Lesser)","list":"Magic","types":["Magic","Rod","Metamagic"]}
+{"category":"General","key":"Rod (Eclipsed)","list":"Magic","types":["Magic","Rod","Metamagic"]}
+{"category":"General","key":"Rod (Eclipsed/Greater)","list":"Magic","types":["Magic","Rod","Metamagic"]}
+{"category":"General","key":"Rod (Snuffing/Lesser)","list":"Magic","types":["Magic","Rod","Metamagic"]}
+{"category":"General","key":"Rod (Snuffing)","list":"Magic","types":["Magic","Rod","Metamagic"]}
+{"category":"General","key":"Rod (Snuffing/Greater)","list":"Magic","types":["Magic","Rod","Metamagic"]}
+{"category":"General","key":"Shadowbond Tunic","list":"Magic","types":["Magic","Wondrous","Shirt"]}
+{"category":"General","key":"Shawl of Shadowy Disguise","list":"Magic","types":["Magic","Wondrous","Headgear"]}
+{"category":"General","key":"Soles of the Silent Stride","list":"Magic","types":["Magic","Wondrous","Boot"]}
+{"category":"General","key":"Swirling Smoke Tattoo","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Tome of Dissolution","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Voidlight Lantern","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Phlogiston Vial","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"General","key":"Lamp of Fiery Visions","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Sandstorm Dust","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Snowfall Orb","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Windsong Lute","list":"Magic","types":["Magic","Wondrous"]}
+{"category":"General","key":"Wintertide Candle","list":"Magic","types":["Magic","Wondrous","Consumable"]}
+{"category":"MagicItems","key":"Nose Ring of Unearthly Scent","list":"Magic","types":["Magic","Wondrous","SLOT_Head","Helm","Headgear","LesserMedium"]}
+{"category":"MagicItems","key":"Trident of the Storm Captain","list":"Magic","types":["Weapon","Resizable","Melee","Ranged","Thrown","Martial","Standard","Piercing","Trident"]}
+{"category":"MagicItems","key":"Tiger Hide","list":"Magic","types":["Armor","Medium","ArmorProfMedium","Suit","Specific","Nonmetal"]}
+{"category":"MagicItems","key":"Amulet of the True Form","list":"Magic","types":["Magic","Wondrous","Amulet","GreaterMinor","SLOT_NECK"]}
+{"category":"MagicItems","key":"Corpse Puppet","list":"Magic","types":["Magic","Wondrous","LeastMinor","Consumable"]}
+{"category":"MagicItems","key":"Globe of Moonlight","list":"Magic","types":["Magic","Wondrous","LeastMinor","Consumable"]}
+{"category":"MagicItems","key":"Moon Clock","list":"Magic","types":["Magic","Wondrous","LesserMinor","Consumable"]}
+{"category":"MagicItems","key":"Pelt of the Beast (Bat)","list":"Magic","types":["Magic","Wondrous","LesserMedium","SLOT_Shoulders","Shoulders"]}
+{"category":"MagicItems","key":"Pelt of the Beast (Bear)","list":"Magic","types":["Magic","Wondrous","LesserMedium","SLOT_Shoulders","Shoulders"]}
+{"category":"MagicItems","key":"Pelt of the Beast (Boar)","list":"Magic","types":["Magic","Wondrous","LesserMedium","SLOT_Shoulders","Shoulders"]}
+{"category":"MagicItems","key":"Pelt of the Beast (Crocodile)","list":"Magic","types":["Magic","Wondrous","LesserMedium","SLOT_Shoulders","Shoulders"]}
+{"category":"MagicItems","key":"Pelt of the Beast (Rat)","list":"Magic","types":["Magic","Wondrous","LesserMedium","SLOT_Shoulders","Shoulders"]}
+{"category":"MagicItems","key":"Pelt of the Beast (Shark)","list":"Magic","types":["Magic","Wondrous","LesserMedium","SLOT_Shoulders","Shoulders"]}
+{"category":"MagicItems","key":"Pelt of the Beast (Tiger)","list":"Magic","types":["Magic","Wondrous","LesserMedium","SLOT_Shoulders","Shoulders"]}
+{"category":"MagicItems","key":"Pelt of the Beast (Wolf)","list":"Magic","types":["Magic","Wondrous","LesserMedium","SLOT_Shoulders","Shoulders"]}
+{"category":"MagicItems","key":"Spell Totem","list":"Magic","types":["Magic","Wondrous","LesserMedium"]}

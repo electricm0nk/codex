@@ -348,8 +348,8 @@ fn the_aggregate_catalog_spans_every_ingested_book() {
     // + TechnologyGuide + MonsterHuntersHandbook + AnimalArchive + MartialArtsHandbook
     // + AdvancedClassOrigins.
     // + OccultOrigins, HauntedHeroesHandbook, Heog (heroes_of_golarion), BloodOfTheBeast.
-    // + the 9 feat books of STC-50 batch 1 (J1), + the 6 of batch 2 (J2).
-    assert_eq!(books.len(), 50);
+    // + the 9 feat books of STC-50 batch 1 (J1), + the 6 of batch 2 (J2), + the 8 of batch 3 (J3).
+    assert_eq!(books.len(), 58);
 
     let entries_for = |rule_set: RuleSetId| {
         books

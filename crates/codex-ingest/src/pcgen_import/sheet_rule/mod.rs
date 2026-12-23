@@ -2450,8 +2450,9 @@ mod term_level_refusal_gate {
         // companion 8, feats 4, traits 3; the loop above over `data/sheet_rules/blood_of_the_beast`).
         // 573 -> 564: the 23 records that left the degraded count (CODEX-160's mapping rows) take their 9 numbered
         // lines with them (this test's own failing-run output).
-        // 564 -> 569: the STC-50 batch 1 degraded records (J1, this test's own failing-run output); 569 -> 570 batch 2 (J2).
-        assert_eq!(numbered_count, 570, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 564 -> 569: the STC-50 batch 1 degraded records (J1, this test's own failing-run output); 569 -> 570 batch 2 (J2);
+        // 570 -> 576 batch 3 (J3, this test's own failing-run output).
+        assert_eq!(numbered_count, 576, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape

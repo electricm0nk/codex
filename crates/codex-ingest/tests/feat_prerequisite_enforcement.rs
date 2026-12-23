@@ -407,7 +407,8 @@ fn the_number_of_records_carrying_any_prerequisite_is_the_real_one() {
     // + 21 of heroes_of_golarion's 21 (`feat_gap_prereq_tokens.rs`: every row carries one).
     // + 37 of the STC-50 batch 1 feat gap rows (J1, this test's failing run).
     // + 46 of the STC-50 batch 2 feat gap rows (J2, this test's failing run).
-    assert_eq!(with_any, 2370, "of 2588"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
+    // + 129 of the batch 3 feat gap rows (J3, this test's failing run).
+    assert_eq!(with_any, 2499, "of 2728"); // + 26 of blood_of_the_beast's 26; // + 15 of haunted_heroes_handbook's 20; // + 13 of occult_origins (every row carries one); // + 14 of advanced_class_origins (every row carries one)
 }
 
 // ---------------------------------------------------------------------------
