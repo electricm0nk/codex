@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 400.0,
+    "description": "Contact, injury; Fort DC 14; Frequency 1 rnd (2); Effect staggered 1d6 rnds/paralyzed 1d6 minutes; Cure 1 save",
+    "key": "Poison (Rainbow Jellyfish Toxin)",
+    "name": "Poison (Rainbow Jellyfish Toxin)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "400"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      },
+      {
+        "key": "SPROP",
+        "value": "Contact, injury; Fort DC 14; Frequency 1 rnd (2); Effect staggered 1d6 rnds/paralyzed 1d6 minutes; Cure 1 save"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_equip_general.lst",
+    "record_key": "Poison (Rainbow Jellyfish Toxin)",
+    "sha256": "31798296224db27c12905615fb195d0d5a23ce8a1c4f85abdaa1e92b962c6d3f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

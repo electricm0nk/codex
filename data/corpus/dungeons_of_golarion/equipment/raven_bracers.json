@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 16600.0,
+    "description": "While worn, these bracers can be used as a swift action to grant the throwing and returning magic weapon qualities to any held melee weapon; these qualities persist for 1 round. This ability can be used three times a day. In addition, the bracers may be removed and tossed into the air as a standard action, where they transform into a pair of identical black metallic ravens similar to silver raven figurines of wondrous power. Like those items, these ravens obey the wearer, and may each bear a message as if affected by the animal messenger spell. The ravens can only take this shape once per week, retaining the form continuously for up to 24 hours. Once both of these ravens have delivered their messages (or once the 24-hour limt is reached), they both vanish in a cloud of smoke and return unerringly to the owner's hands via teleportation.",
+    "key": "Raven Bracers",
+    "name": "Raven Bracers",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Raven Bracers"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Wrist.Bracer"
+      },
+      {
+        "key": "COST",
+        "value": "16600"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      },
+      {
+        "key": "DESC",
+        "value": "While worn, these bracers can be used as a swift action to grant the throwing and returning magic weapon qualities to any held melee weapon; these qualities persist for 1 round. This ability can be used three times a day. In addition, the bracers may be removed and tossed into the air as a standard action, where they transform into a pair of identical black metallic ravens similar to silver raven figurines of wondrous power. Like those items, these ravens obey the wearer, and may each bear a message as if affected by the animal messenger spell. The ravens can only take this shape once per week, retaining the form continuously for up to 24 hours. Once both of these ravens have delivered their messages (or once the 24-hour limt is reached), they both vanish in a cloud of smoke and return unerringly to the owner's hands via teleportation."
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_equip_magic_items.lst",
+    "record_key": "Raven Bracers",
+    "sha256": "fa68c00dc6697b2c8e9a68ae522c9f7e24cd69624d13141d32757cbfb3f8af78"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "key": "Rage Power ~ Bloody Bite",
+    "name": "Bloody Bite",
+    "class": "Barbarian",
+    "description": "The barbarian’s bite attack deals 1d6 points of bleed damage in addition to its other effects. The barbarian must have the animal fury rage power or a natural bite attack before selecting this power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rage Power ~ Bloody Bite"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BarbarianClassFeatures.ClassFeatures.RagePower.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Rage Power ~ Animal Fury],[PREABILITY:1,CATEGORY=Internal,Bite]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "The barbarian’s bite attack deals 1d6 points of bleed damage in addition to its other effects. The barbarian must have the animal fury rage power or a natural bite attack before selecting this power."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+    "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+    "line": 59,
+    "record_key": "Rage Power ~ Bloody Bite"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1500.0,
+    "description": "Injury, ingested; Fort DC 16; Frequency 1 rnd (6); Effect blindness 1d10 rnds/1d4 Wis damage; Cure 2 saves",
+    "key": "Poison (Hag Spit)",
+    "name": "Poison (Hag Spit)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "1500"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury, ingested; Fort DC 16; Frequency 1 rnd (6); Effect blindness 1d10 rnds/1d4 Wis damage; Cure 2 saves"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_equip_general.lst",
+    "record_key": "Poison (Hag Spit)",
+    "sha256": "31798296224db27c12905615fb195d0d5a23ce8a1c4f85abdaa1e92b962c6d3f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Dilettante",
+    "category": "General",
+    "name": "Dilettante",
+    "description": "You gain a +2 bonus on Knowledge checks if you have 1 to 5 ranks in that skill. This bonus does not stack with Skill Focus. You can make untrained Knowledge checks with DCs up to 15.",
+    "prerequisites": [
+      "PRESKILL:5,TYPE.Knowledge=2"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_feats.lst",
+    "sha256": "3e72418b20638f742110f0741052e5bf37b06682d3239a7d024515f900cecc60",
+    "line": 8,
+    "record_key": "Dilettante"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

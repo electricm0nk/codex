@@ -4,53 +4,13 @@
   "id": "rival_guide",
   "kinds": {
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "rival_guide:equipment:aegis_of_recovery",
-          "rival_guide:equipment:bivouac_banners",
-          "rival_guide:equipment:blackfingers_paste",
-          "rival_guide:equipment:chomper",
-          "rival_guide:equipment:cockatrice_grit",
-          "rival_guide:equipment:desiccating_dust",
-          "rival_guide:equipment:drug_blood_sap",
-          "rival_guide:equipment:drug_dreamtime_tea",
-          "rival_guide:equipment:drug_harlot_sweets",
-          "rival_guide:equipment:drug_slaver_s_drops",
-          "rival_guide:equipment:firefoot_powder",
-          "rival_guide:equipment:marionette_crux",
-          "rival_guide:equipment:metamagic_gem_empowering_topaz",
-          "rival_guide:equipment:metamagic_gem_enlarging_amethyst",
-          "rival_guide:equipment:metamagic_gem_extending_garnet",
-          "rival_guide:equipment:metamagic_gem_maximizing_sapphire",
-          "rival_guide:equipment:metamagic_gem_quickening_diamond",
-          "rival_guide:equipment:metamagic_gem_silent_spinel",
-          "rival_guide:equipment:metamagic_gem_still_amber",
-          "rival_guide:equipment:metamagic_gem_widening_emerald",
-          "rival_guide:equipment:pendant_of_the_blood_scarab",
-          "rival_guide:equipment:poison_cockatrice_spit",
-          "rival_guide:equipment:poison_fiddleback_venom",
-          "rival_guide:equipment:poison_hag_spit",
-          "rival_guide:equipment:poison_rainbow_jellyfish_toxin",
-          "rival_guide:equipment:soulbound_eye"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 26,
       "pcgen": 26
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "rival_guide:feat:circling_offense",
-          "rival_guide:feat:footslasher",
-          "rival_guide:feat:greater_serpent_lash",
-          "rival_guide:feat:jackal_heritage",
-          "rival_guide:feat:serpent_lash",
-          "rival_guide:feat:slaying_sprint",
-          "rival_guide:feat:topple_foe",
-          "rival_guide:feat:vampiric_animal_companion"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 8,
       "pcgen": 8
     },
     "monster_ability": {
@@ -99,7 +59,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 5,
+    "records_processed": 39,
     "records_redacted": 0,
     "third_party_copyright_lines": []
   },
@@ -117,6 +77,19 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/rival_guide",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
+      "what": "monster_ability: 8 unit(s) not made in the lane",
+      "where": "data/corpus/rival_guide/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
+      "what": "spell: 8 unit(s) not made in the lane",
+      "where": "data/corpus/rival_guide/spell/"
+    }
+  ],
   "registry": {
     "book_dirs": [
       {}
@@ -127,9 +100,62 @@
         "date": "2011-05"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 44,
+        "code": "RG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 54,
+        "code": "RG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 54
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 50
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 43,
+        "variant": "RivalGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 43
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 43
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 43
       }
     ],
     "rule_set_book_content_dump": [
@@ -150,28 +176,5 @@
         "variant": "RivalGuide"
       }
     ]
-  },
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
-      "what": "equipment: 26 unit(s) not made in the lane",
-      "where": "data/corpus/rival_guide/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
-      "what": "feat: 8 unit(s) not made in the lane",
-      "where": "data/corpus/rival_guide/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
-      "what": "monster_ability: 8 unit(s) not made in the lane",
-      "where": "data/corpus/rival_guide/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
-      "what": "spell: 8 unit(s) not made in the lane",
-      "where": "data/corpus/rival_guide/spell/"
-    }
-  ]
+  }
 }

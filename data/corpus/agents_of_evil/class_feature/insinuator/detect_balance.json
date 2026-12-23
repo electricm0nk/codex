@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "key": "Insinuator ~ Detect Balance",
+    "name": "Detect Balance",
+    "class": "Insinuator",
+    "description": "At will, an insinuator can detect strong moral leanings. This functions as detect evil or detect good, but does not actually reveal the target’s alignment, only whether the target is neutral (rather than good or evil) and the relative strength of that aura. This ability alters detect good.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Insinuator ~ Detect Balance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Antipaladin Class Feature.InsinuatorClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "At will, an insinuator can detect strong moral leanings. This functions as detect evil or detect good, but does not actually reveal the target’s alignment, only whether the target is neutral (rather than good or evil) and the relative strength of that aura. This ability alters detect good."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+    "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+    "line": 17,
+    "record_key": "Insinuator ~ Detect Balance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

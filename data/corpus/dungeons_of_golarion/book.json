@@ -4,16 +4,8 @@
   "id": "dungeons_of_golarion",
   "kinds": {
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dungeons_of_golarion:equipment:deadflesh_waraxe",
-          "dungeons_of_golarion:equipment:gem_of_dreams",
-          "dungeons_of_golarion:equipment:horns_of_naraga",
-          "dungeons_of_golarion:equipment:norgir_s_ruin",
-          "dungeons_of_golarion:equipment:raven_bracers"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 5,
       "pcgen": 5
     },
     "language": {
@@ -69,8 +61,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 5,
-    "records_redacted": 1,
+    "records_processed": 10,
+    "records_redacted": 4,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -87,29 +79,8 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion",
-  "registry": {
-    "book_dirs": [
-      {}
-    ],
-    "book_source_dates": [
-      {
-        "at": 56,
-        "date": "2011-07"
-      }
-    ],
-    "equipment_raw_token_books": [
-      {
-        "at": 46
-      }
-    ]
-  },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id dungeons_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/dungeons_of_golarion (after the join's generators), then check",
-      "what": "equipment: 5 unit(s) not made in the lane",
-      "where": "data/corpus/dungeons_of_golarion/equipment/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id dungeons_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/dungeons_of_golarion (after the join's generators), then check",
       "what": "monster: 1 unit(s) not made in the lane",
@@ -125,5 +96,53 @@
       "what": "spell: 2 unit(s) not made in the lane",
       "where": "data/corpus/dungeons_of_golarion/spell/"
     }
-  ]
+  ],
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 56,
+        "date": "2011-07"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 40,
+        "code": "DUNG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 50
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 50
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 50
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 50,
+        "code": "DUNG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 50
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 46
+      }
+    ]
+  }
 }

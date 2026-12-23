@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_dungeons_of_golarion_dung_equip_arms_armor_lst_6)",
+    "category": "ArmsArmor",
+    "name": "Codex-Named Unit (equipment_dungeons_of_golarion_dung_equip_arms_armor_lst_6)",
+    "cost_gp": null,
+    "weight_lbs": null,
+    "description": "Intelligent; LE; Ego 13; Int 12, Wis 5, Cha 16; Senses 60 ft, darkvision 60 ft.; Speech - Dwarven, Undercommon;Knowledge (dungeoneering) +14;Purpose Defeat dwarves (Norgir's Ruin can detect dwarves within 60 feet, and can cast earthquake once per day in any area that includes structures built by dwarves)"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_equip_arms_armor.lst",
+    "sha256": "529327743f7e3c3819db615bb786a21f25329a0423f5549d3d6be51135e9f4e1",
+    "line": 6,
+    "record_key": "Codex-Named Unit (equipment_dungeons_of_golarion_dung_equip_arms_armor_lst_6)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dungeons_of_golarion:dung_equip_arms_armor.lst:6"
+  }
+}

@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 895 row(s) across 39 book(s).
+         /// 946 row(s) across 46 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -950,4 +950,62 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::DarkMarkets, 4, "Sahir-Afiyun", &["PREABILITY:1,CATEGORY=FEAT,Spell Focus (Enchantment),Spell Focus (Necromancy)", "PRESPELLTYPE:1,Arcane=2,Divine=2", "PRETEMPLATE:1,Pesh User"]),
     // pathfinder_society_field_guide — 1 of 1 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::PathfinderSocietyFieldGuide, 0, "Equipment Trick", &["PRETOTALAB:1"]),
+    // faction_guide — 17 of 18 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::FactionGuide, 0, "Advanced Defensive Combat Training", &["PREABILITY:1,CATEGORY=FEAT,Defensive Combat Training", "PRETEXT:Defensive Combat Training, Bellflower Network 10 TPA."]),
+    (RuleSetId::FactionGuide, 1, "Bloodstone Manhunter", &["PRETEXT:Bloodstone Swords 10 TPA."]),
+    (RuleSetId::FactionGuide, 2, "Calm Disposition", &["PRETEXT:Prophets of Kalistrade 10 TPA."]),
+    (RuleSetId::FactionGuide, 3, "Death's Suitor", &["PRETEXT:Risen Guard 20 TPA."]),
+    (RuleSetId::FactionGuide, 4, "Disassemble Magic Item", &["PREABILITY:1,Category=Feat,TYPE.ItemCreation", "PRETEXT:Any item creation feat, Aspis Consortium 20 TPA."]),
+    (RuleSetId::FactionGuide, 5, "Divine Deception", &["PRESKILL:2,Knowledge (religion)=5,Use Magic Device=5", "PRETEXT:Knowledge (religion) 5 ranks, Use Magic Device 5 ranks."]),
+    (RuleSetId::FactionGuide, 7, "Fearsome Barricade", &["PRESKILL:1,Intimidate=5", "PRETEXT:Intimidate 5 ranks, Ulfen Guard TPA 20."]),
+    (RuleSetId::FactionGuide, 8, "Grand Master Performer", &["PREABILITY:1,CATEGORY=FEAT,Master Performer", "PRECLASS:1,Bard=8", "PRETEXT:Bardic performance class feature, Extra Performance, Master Performer, bard level 8th, Kitharodian Academy 20 TPA."]),
+    (RuleSetId::FactionGuide, 9, "Ki Diversity", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.Ki Pool", "PRESTAT:1,WIS=13", "PRETEXT:Ki pool class feature, Wis 13, Kusari-Gama 25 TPA."]),
+    (RuleSetId::FactionGuide, 10, "Let Them Come", &["PREFACT:1,TEMPLATES,IsDwarf=true", "PRETEXT:Dwarf, Ninth Battalion TPA 25."]),
+    (RuleSetId::FactionGuide, 11, "Nameless Servitor", &["PRETEXT:Risen Guard rank, Risen Guard 10 TPA."]),
+    (RuleSetId::FactionGuide, 12, "Old Cults Awakener", &["PRETEXT:Old Cults 20 TPA."]),
+    (RuleSetId::FactionGuide, 13, "Ominous Mien", &["PRETEXT:Hellknight rank, Hellknight 10 TPA."]),
+    (RuleSetId::FactionGuide, 14, "Silent Performer", &["PREABILITY:1,CATEGORY=FEAT,Master Performer", "PRECLASS:1,Bard=12", "PRETEXT:Bardic performance class feature, Extra Performance, Master Performer, bard level 12th, Kitharodian Academy 15 TPA."]),
+    (RuleSetId::FactionGuide, 15, "Touched by Sacred Fire", &["PREABILITY:1,CATEGORY=FEAT,Endurance", "PRETEXT:Endurance, Risen Guard rank, Risen Guard 15 TPA."]),
+    (RuleSetId::FactionGuide, 16, "Verbose Performer", &["PREABILITY:1,CATEGORY=FEAT,Master Performer", "PRECLASS:1,Bard=8", "PRETEXT:Bardic performance class feature, Extra Performance, Master Performer, bard level 8th, Kitharodian Academy 15 TPA."]),
+    (RuleSetId::FactionGuide, 17, "Whispered Knowledge", &["PRERACE:1,RACETYPE=Undead", "!PRERACE:1,RACESUBTYPE=Incorporeal", "PRETEXT:Corporeal undead, Whispering Way 15 TPA."]),
+    // guide_to_the_river_kingdoms — 1 of 1 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::GuideToTheRiverKingdoms, 0, "Touvette Defender", &["PRETEXT:Touvette affinity"]),
+    // rival_guide — 7 of 8 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::RivalGuide, 0, "Circling Offense", &["PREABILITY:2,CATEGORY=FEAT,Dodge,Mobility", "PRETOTALAB:3"]),
+    (RuleSetId::RivalGuide, 2, "Greater Serpent Lash", &["PREABILITY:1,CATEGORY=FEAT,Serpent Lash", "PRETOTALAB:4"]),
+    (RuleSetId::RivalGuide, 3, "Jackal Heritage", &["PREMULT:1,[PRERACE:1,RACETYPE=Humanoid],[PREFACT:1,TEMPLATES,IsHumanoid=True]", "PRELEVEL:MAX=1"]),
+    (RuleSetId::RivalGuide, 4, "Serpent Lash", &["PREVAREQ:HasWeaponFinesseFeat,1", "PREWEAPONPROF:1,Whip"]),
+    (RuleSetId::RivalGuide, 5, "Slaying Sprint", &["PREABILITY:3,CATEGORY=FEAT,Dodge,Mobility,Spring Attack", "PRETOTALAB:13"]),
+    (RuleSetId::RivalGuide, 6, "Topple Foe", &["PREABILITY:2,CATEGORY=FEAT,Combat Expertise,Improved Trip"]),
+    (RuleSetId::RivalGuide, 7, "Vampiric Animal Companion", &["PREABILITY:1,CATEGORY=Special Ability,TYPE.Animal Companion", "PRETEMPLATE:1,Vampire", "PREVARGTEQ:PreStatScore_CHA,18", "PRETEXT:Sufficiently high level; see text"]),
+    // seekers_of_secrets — 3 of 3 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::SeekersOfSecrets, 0, "Boon Companion", &["PREMULT:1,[PREVARGT:AnimalCompanionLVL,0],[PREVARGT:FamiliarLVL,0],[PREVARGT:SpecialMountLVL,0],[PREVARGT:CavalierMountLVL,0],[PREABILITY:1,CATEGORY=Special Ability,TYPE.Animal Companion,TYPE.Familiar,TYPE.Mount,TYPE.Special Mount]"]),
+    (RuleSetId::SeekersOfSecrets, 1, "Dilettante", &["PRESKILL:5,TYPE.Knowledge=2"]),
+    (RuleSetId::SeekersOfSecrets, 2, "Friendly Switch", &["PRETOTALAB:1"]),
+    // agents_of_evil — 11 of 12 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::AgentsOfEvil, 0, "Associate", &["PRETEXT:Maintain a positive relationship with an organization for at least 6 months or achieve a major accomplishment on behalf of an organization."]),
+    (RuleSetId::AgentsOfEvil, 1, "Coven Caster", &["PREFACT:1,TEMPLATES,IsChangeling=true"]),
+    (RuleSetId::AgentsOfEvil, 2, "Smiting Reversal", &["PREABILITY:2,CATEGORY=FEAT,Power Attack,Toughness"]),
+    (RuleSetId::AgentsOfEvil, 3, "Sunder Blessing", &["PREABILITY:1,CATEGORY=FEAT,Disruptive", "PRECLASS:1,Fighter=8"]),
+    (RuleSetId::AgentsOfEvil, 5, "Betrayed", &["PRETEXT:You must have had a valuable item (worth at least 1,000 gp per character level) stolen by a former ally, have been left for dead by a former ally, or have the Wrong Enemy background."]),
+    (RuleSetId::AgentsOfEvil, 6, "Cursed Love", &["PRETEXT:You must have a romantic interest who has fallen to some dark influence and rejects you out of shame or fear of newfound capabilities, or must have the Bad Romance or Temptation background."]),
+    (RuleSetId::AgentsOfEvil, 7, "Dead Inside", &["PRETEXT:You must have failed your saving throws against at least five different emotion-manipulating spells or your saving throw against a supernatural creature’s fear effect (such as a dragon’s frightful presence), or you have the Sunless or Sole Survivor background."]),
+    (RuleSetId::AgentsOfEvil, 8, "Gruesome Butcher", &["PRETEXT:You must have been rendered unconscious and left for dead on a battlefield between warring factions or have the Child Soldier or Drafted background."]),
+    (RuleSetId::AgentsOfEvil, 9, "Otherworldy Influence", &["PRETEXT:You must have refused an evil creature with at least 15 Hit Dice who offered gifts or assistance, have refused an evil creature offering to cast a spell of 7th-level or higher on your behalf, or have the Planar Offering background."]),
+    (RuleSetId::AgentsOfEvil, 10, "Overachiever", &["PRETEXT:You must have been defeated by the same individual, organization, or creature type at least four times, or have the Boarding School or Humiliated background."]),
+    (RuleSetId::AgentsOfEvil, 11, "Wretched Curator", &["PRETEXT:You must have purchased a scroll or spellbook containing a spell with the evil descriptor in a place where such dealings are illegal, or must have the Secret Society Inductee or Diabolical Upbringing background."]),
+    // alchemy_manual — 7 of 7 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::AlchemyManual, 0, "Craft Ooze", &["PREABILITY:2,CATEGORY=FEAT,Brew Potion,Craft Wondrous Item", "PRECLASS:1,SPELLCASTER=5", "PRESKILL:1,Craft (Alchemy)=3", "PRETEXT:Brew Potion, Craft Wondrous Item, Craft (alchemy) 3 ranks, caster level 5th."]),
+    (RuleSetId::AlchemyManual, 1, "Improved Toxicological Timing", &["PREABILITY:1,CATEGORY=FEAT,Toxicological Timing", "PRESKILL:1,Craft (Alchemy)=11", "PRETEXT:Craft (alchemy) 11 ranks, Toxicological Timing."]),
+    (RuleSetId::AlchemyManual, 2, "Instant Alchemy", &["PRESKILL:1,Craft (Alchemy)=1", "PRETEXT:Craft (alchemy) 1 rank."]),
+    (RuleSetId::AlchemyManual, 3, "Poison Focus", &["PRESKILL:1,Craft (Alchemy)=1", "PRETEXT:Craft (alchemy) 1 rank."]),
+    (RuleSetId::AlchemyManual, 4, "Subtle Poisoner", &["PRESKILL:1,Slight of Hand=5", "PRETEXT:Slight of Hand 9 ranks."]),
+    (RuleSetId::AlchemyManual, 5, "Sure-Handed Alchemy", &["PRESKILL:1,Craft (Alchemy)=3", "PRETEXT:Craft (alchemy) 3 ranks."]),
+    (RuleSetId::AlchemyManual, 6, "Toxicological Timing", &["PRESKILL:1,Craft (Alchemy)=9", "PRETEXT:Craft (alchemy) 9 ranks."]),
+    // andoran_spirit_of_liberty — 5 of 5 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::Asol, 0, "Chainbreaker ~ Feat", &["PRETEXT:Over the course of at least five different occasions, free a cumulative total of 50+ sentient being held in unjust captivity."]),
+    (RuleSetId::Asol, 1, "Devil's Foe", &["PRETEXT:Face 10 different devils in combat and take damage or suffer some other sort of injury from five or more attacks made by each one without falling unconscious, fleeing, or otherwise becoming unable to strike back at them."]),
+    (RuleSetId::Asol, 2, "Eagle Knight Candidate (Golden Legion)", &["PRELEVEL:MIN=5", "PRETEXT:[redacted PI]"]),
+    (RuleSetId::Asol, 3, "Eagle Knight Candidate (Steel Falcons)", &["PRELEVEL:MIN=5", "PRETEXT:[redacted PI]"]),
+    (RuleSetId::Asol, 4, "Eagle Knight Candidate (Twilight Talons)", &["PRELEVEL:MIN=5", "PRETEXT:[redacted PI]"]),
 ];

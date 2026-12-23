@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 25.0,
+    "description": "DC 25 Perception check to notice writing",
+    "key": "Ghost Ink",
+    "name": "Ghost Ink",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Craft DC|20"
+      },
+      {
+        "key": "SPROP",
+        "value": "DC 25 Perception check to notice writing"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equip_general.lst",
+    "record_key": "Ghost Ink",
+    "sha256": "6e5a69dc733a4c63ca5bf59948d85649119b6c912d055f4ca7fce57f7991965a"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

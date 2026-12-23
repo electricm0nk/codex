@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 3000.0,
+    "description": "If you are reduced to 0 or fewer hit points, once per day the epaulets automatically activate a sanctuary spell (Will DC 11) on you.",
+    "key": "Golden Eagle Epaulets",
+    "name": "Golden Eagle Epaulets",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "ABILITYPOOL",
+          "Golden Eagle Epaulets Skill Choice",
+          "1"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Shoulders"
+      },
+      {
+        "key": "COST",
+        "value": "3000"
+      },
+      {
+        "key": "WT",
+        "value": "0.02"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=1|Bless,11"
+      },
+      {
+        "key": "SPROP",
+        "value": "If you are reduced to 0 or fewer hit points, once per day the epaulets automatically activate a sanctuary spell (Will DC 11) on you."
+      }
+    ],
+    "weight_lbs": 0.02
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 16,
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_equip.lst",
+    "record_key": "Golden Eagle Epaulets",
+    "sha256": "af12b29308a5b8322fd792ff9b6bf03c925edb617c86a6048a8dcf0df49cf43c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

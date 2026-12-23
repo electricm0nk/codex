@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "key": "Devil Impostor ~ Bond Alignment",
+    "name": "Bond Alignment",
+    "class": "Summoner",
+    "description": "A devil impostor and her eidolon both radiate alignment auras of lawful evil for the purpose of divination spells that reveal auras (such as detect evil), as long as they remain within 1,000 feet of one another. This does not affect other abilities that depend on alignment (such as smite evil). The devil impostor can suppress this effect for 1 minute as a standard action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Devil Impostor ~ Bond Alignment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Summoner Class Feature.DevilImpostorClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "A devil impostor and her eidolon both radiate alignment auras of lawful evil for the purpose of divination spells that reveal auras (such as detect evil), as long as they remain within 1,000 feet of one another. This does not affect other abilities that depend on alignment (such as smite evil). The devil impostor can suppress this effect for 1 minute as a standard action."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/support/aoe_abilities_class_pu.lst",
+    "sha256": "d5a54422ce99b2c07eab3686e021f9e0e173949a85ffa8939f864e585ca6c7de",
+    "line": 10,
+    "record_key": "Devil Impostor ~ Bond Alignment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

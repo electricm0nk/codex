@@ -9,77 +9,22 @@
       "pcgen": 10
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faction_guide:equipment:beguiling_bangles",
-          "faction_guide:equipment:chest_of_preparedness",
-          "faction_guide:equipment:crowcaller",
-          "faction_guide:equipment:daring_dancers",
-          "faction_guide:equipment:darkflare",
-          "faction_guide:equipment:disk_of_ghol_gan",
-          "faction_guide:equipment:eye_of_the_mantis",
-          "faction_guide:equipment:guiding_vellum_1st_level",
-          "faction_guide:equipment:guiding_vellum_2nd_level",
-          "faction_guide:equipment:guiding_vellum_3rd_level",
-          "faction_guide:equipment:guiding_vellum_4th_level",
-          "faction_guide:equipment:guiding_vellum_5th_level",
-          "faction_guide:equipment:guiding_vellum_6th_level",
-          "faction_guide:equipment:guiding_vellum_7th_level",
-          "faction_guide:equipment:guiding_vellum_8th_level",
-          "faction_guide:equipment:guiding_vellum_9th_level",
-          "faction_guide:equipment:home_stone",
-          "faction_guide:equipment:ki_crystal",
-          "faction_guide:equipment:midsummer_sickle",
-          "faction_guide:equipment:poison_tears_of_perfection",
-          "faction_guide:equipment:rod_utilitarian"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 21,
       "pcgen": 21
     },
     "equipment_modifier": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faction_guide:equipment_modifier:deflecting",
-          "faction_guide:equipment_modifier:drowscourge",
-          "faction_guide:equipment_modifier:jarring",
-          "faction_guide:equipment_modifier:material_nexavaran_steel",
-          "faction_guide:equipment_modifier:nexavaran_steel",
-          "faction_guide:equipment_modifier:special_quality_deflecting_armor",
-          "faction_guide:equipment_modifier:special_quality_drowscourge_weapon",
-          "faction_guide:equipment_modifier:special_quality_jarring_armor",
-          "faction_guide:equipment_modifier:special_quality_vital_guard_armor",
-          "faction_guide:equipment_modifier:vital_guard"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 10,
       "pcgen": 10
     },
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faction_guide:feat:advanced_defensive_combat_training",
-          "faction_guide:feat:bloodstone_manhunter",
-          "faction_guide:feat:calm_disposition",
-          "faction_guide:feat:death_s_suitor",
-          "faction_guide:feat:disassemble_magic_item",
-          "faction_guide:feat:divine_deception",
-          "faction_guide:feat:fast_crawl",
-          "faction_guide:feat:fearsome_barricade",
-          "faction_guide:feat:grand_master_performer",
-          "faction_guide:feat:ki_diversity",
-          "faction_guide:feat:let_them_come",
-          "faction_guide:feat:master_performer_kitharodian_academy",
-          "faction_guide:feat:nameless_servitor",
-          "faction_guide:feat:old_cults_awakener",
-          "faction_guide:feat:ominous_mien",
-          "faction_guide:feat:silent_performer",
-          "faction_guide:feat:touched_by_sacred_fire",
-          "faction_guide:feat:verbose_performer",
-          "faction_guide:feat:whispered_knowledge"
+          "faction_guide:feat:master_performer_kitharodian_academy"
         ]
       },
-      "held": 0,
+      "held": 18,
       "pcgen": 19
     },
     "spell": {
@@ -140,8 +85,8 @@
   "license": {
     "copyright_lines": 13,
     "isogl": true,
-    "records_processed": 10,
-    "records_redacted": 0,
+    "records_processed": 59,
+    "records_redacted": 15,
     "third_party_copyright_lines": [
       4,
       5,
@@ -163,6 +108,29 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/faction_guide",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/faction_guide/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
+      "what": "spell: 9 unit(s) not made in the lane",
+      "where": "data/corpus/faction_guide/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
+      "what": "trait: 29 unit(s) not made in the lane",
+      "where": "data/corpus/faction_guide/trait/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/faction_guide\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/faction_guide/*.pcc"
+    }
+  ],
   "registry": {
     "book_dirs": [
       {}
@@ -173,9 +141,62 @@
         "date": "2010-06"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 41,
+        "code": "PCFG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 51
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 51,
+        "code": "PCFG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 51
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 47
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 41,
+        "variant": "FactionGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 41
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 41
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 41
       }
     ],
     "rule_set_book_content_dump": [
@@ -196,38 +217,5 @@
         "variant": "FactionGuide"
       }
     ]
-  },
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
-      "what": "equipment: 21 unit(s) not made in the lane",
-      "where": "data/corpus/faction_guide/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
-      "what": "equipment_modifier: 10 unit(s) not made in the lane",
-      "where": "data/corpus/faction_guide/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
-      "what": "feat: 19 unit(s) not made in the lane",
-      "where": "data/corpus/faction_guide/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
-      "what": "spell: 9 unit(s) not made in the lane",
-      "where": "data/corpus/faction_guide/spell/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
-      "what": "trait: 29 unit(s) not made in the lane",
-      "where": "data/corpus/faction_guide/trait/"
-    },
-    {
-      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/faction_guide\"/*.pcc",
-      "what": "third-party COPYRIGHT line(s) [4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
-      "where": "pathfinder/paizo/campaign_setting/faction_guide/*.pcc"
-    }
-  ]
+  }
 }

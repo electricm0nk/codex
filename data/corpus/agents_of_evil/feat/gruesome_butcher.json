@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Gruesome Butcher",
+    "category": "Story",
+    "name": "Gruesome Butcher",
+    "description": "[redacted PI]",
+    "prerequisites": [
+      "PRETEXT:You must have been rendered unconscious and left for dead on a battlefield between warring factions or have the Child Soldier or Drafted background."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_feats.lst",
+    "sha256": "5dc104f35a0309d87f35a4fb23340b18f0ea533a9ad75d9c1edaed87e5acaa75",
+    "line": 20,
+    "record_key": "Gruesome Butcher"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

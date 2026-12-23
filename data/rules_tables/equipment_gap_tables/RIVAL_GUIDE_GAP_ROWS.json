@@ -1,0 +1,273 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/RIVAL_GUIDE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "RG",
+      "key": "Blackfingers Paste",
+      "name": "Blackfingers Paste",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "Protects accidental poisoning oneself when applying poison to a weapon. Lasts 1d6 hours.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Poison (Cockatrice Spit)",
+      "name": "Poison (Cockatrice Spit)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "Contact, injury, ingested; Fort DC 12; Frequency 1 rnd (4); Effect 1d2 Dex damage (if equal to its Dexterity score, victim becomes petrified; each day, can attempt new save to recover); Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Poison (Fiddleback Venom)",
+      "name": "Poison (Fiddleback Venom)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Injury, ingested; Fort DC 13; Onset 1 minute; Frequency 1 min (6); Effect nauseated 1d4 rounds/1d3 Str and 1d4 Con damage; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Poison (Hag Spit)",
+      "name": "Poison (Hag Spit)",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": "Injury, ingested; Fort DC 16; Frequency 1 rnd (6); Effect blindness 1d10 rnds/1d4 Wis damage; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Poison (Rainbow Jellyfish Toxin)",
+      "name": "Poison (Rainbow Jellyfish Toxin)",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": null,
+      "description": "Contact, injury; Fort DC 14; Frequency 1 rnd (2); Effect staggered 1d6 rnds/paralyzed 1d6 minutes; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Drug (Blood Sap)",
+      "name": "Drug (Blood Sap)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": null,
+      "description": "Ingested; Addiction moderate, Fortitude DC 20; Effect 30 minutes; +1d4 Str and +1d3 Dex, then slowed (as per the spell slow) for 3 hours; Damage 1d4 Con",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Drug (Dreamtime Tea)",
+      "name": "Drug (Dreamtime Tea)",
+      "category": "General",
+      "cost_gp": 120.0,
+      "weight_lbs": null,
+      "description": "Ingested; Addiction moderate, Fortitude DC 20; Effect 2d12 minutes; unconscious, gain vivid dreams acting as the augury spell, but with only a 60% chance of receiving a meaningful reply; Damage 1d3 Wis damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Drug (Harlot Sweets)",
+      "name": "Drug (Harlot Sweets)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": "Ingested; Addiction moderate, Fortitude DC 18; Effect 1 hour; +1d4 Cha and +1 Dex; Damage 1d2 Int damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Drug (Slaver's Drops)",
+      "name": "Drug (Slaver's Drops)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": null,
+      "description": "Ingested; Addiction minor, Fortitude DC 13; Effect 3 hours; -3 on Will saves, +3 on Perception checks; Damage 1d2 Str damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Aegis of Recovery",
+      "name": "Aegis of Recovery",
+      "category": "MagicItems",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": "+2 on all saves made to recover from an effect. This does not help against preliminary saves against such effects. If wearer drops below 0 hp, it cures 2d8+3 points of damage then crumbles, becoming useless.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Bivouac Banners",
+      "name": "Bivouac Banners",
+      "category": "MagicItems",
+      "cost_gp": 3200.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Cockatrice Grit",
+      "name": "Cockatrice Grit",
+      "category": "MagicItems",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Desiccating Dust",
+      "name": "Desiccating Dust",
+      "category": "MagicItems",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Firefoot Powder",
+      "name": "Firefoot Powder",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Marionette Crux",
+      "name": "Marionette Crux",
+      "category": "MagicItems",
+      "cost_gp": 36000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Metamagic Gem (empowering topaz)",
+      "name": "Metamagic Gem (empowering topaz)",
+      "category": "MagicItems",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Metamagic Gem (enlarging amethyst)",
+      "name": "Metamagic Gem (enlarging amethyst)",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Metamagic Gem (extending garnet)",
+      "name": "Metamagic Gem (extending garnet)",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Metamagic Gem (maximizing sapphire)",
+      "name": "Metamagic Gem (maximizing sapphire)",
+      "category": "MagicItems",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Metamagic Gem (quickening diamond)",
+      "name": "Metamagic Gem (quickening diamond)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Metamagic Gem (silent spinel)",
+      "name": "Metamagic Gem (silent spinel)",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Metamagic Gem (still amber)",
+      "name": "Metamagic Gem (still amber)",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Metamagic Gem (widening emerald)",
+      "name": "Metamagic Gem (widening emerald)",
+      "category": "MagicItems",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Pendant of the Blood Scarab",
+      "name": "Pendant of the Blood Scarab",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "1/day, as an immediate action, when the wearer threatens a critical hit, he may automatically confirm the critical hit. When the user activates this ability, the pendant deals 1d6 points of damage to wearer.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Soulbound Eye",
+      "name": "Soulbound Eye",
+      "category": "MagicItems",
+      "cost_gp": 30000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RG",
+      "key": "Chomper",
+      "name": "Chomper",
+      "category": "MagicItems",
+      "cost_gp": null,
+      "weight_lbs": 15.0,
+      "description": "Intelligent Bag of Devouring; CE; 13 (17 against any non-demon); Int 10, Wis 14, Cha 13; Senses 30 ft, blindsense; Speech - Abyssal; Has a bite attack and can curse non-demons who attempt to carry it.",
+      "name_pi_citation": null
+    }
+  ]
+}

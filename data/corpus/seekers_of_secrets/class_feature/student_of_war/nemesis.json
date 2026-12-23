@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures",
+      "Student of War Class Feature"
+    ],
+    "key": "Student of War ~ Nemesis",
+    "name": "Nemesis",
+    "class": "Student of War",
+    "description": "You can focus upon a held weapon 1/day as a swift action, rendering it anathema to your studied creature. The weapon gains the bane property against the creature for 1 minute, or until you use know your enemy against a different foe.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Student of War ~ Nemesis"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can focus upon a held weapon 1/day as a swift action, rendering it anathema to your studied creature. The weapon gains the bane property against the creature for 1 minute, or until you use know your enemy against a different foe."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 46,
+    "record_key": "Student of War ~ Nemesis"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

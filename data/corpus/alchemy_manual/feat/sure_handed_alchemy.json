@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Sure-Handed Alchemy",
+    "category": "General",
+    "name": "Sure-Handed Alchemy",
+    "description": "Your steady hand increases your chances of success with spontaneous alchemy and reduces your number of mishaps. When attempting Craft (alchemy) checks to create items using spontaneous alchemy, you gain a cumulative +1 circumstance bonus for each distinct reagent called for by the recipe. A failed Craft (alchemy) check results in a mishap only on a natural 1 . Finally, you take no penalties on Craft (alchemy) checks when using improvised equipment to create items using spontaneous alchemy.",
+    "prerequisites": [
+      "PRESKILL:1,Craft (Alchemy)=3",
+      "PRETEXT:Craft (alchemy) 3 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst",
+    "sha256": "5e4af5b4894781559e38893e404f8d6edc1312891de3fc110e18106496b74077",
+    "line": 15,
+    "record_key": "Sure-Handed Alchemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

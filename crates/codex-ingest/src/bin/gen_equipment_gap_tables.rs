@@ -233,6 +233,15 @@ const EQUIPMENT_BOOK_CLASSIC_TREASURES_REVISITED: &str = "CTR";
 const EQUIPMENT_BOOK_DARK_MARKETS: &str = "DM";
 const EQUIPMENT_BOOK_DISTANT_WORLDS: &str = "DW";
 const EQUIPMENT_BOOK_PATHFINDER_SOCIETY_FIELD_GUIDE: &str = "PFSFG";
+const EQUIPMENT_BOOK_DUNGEONS_OF_GOLARION: &str = "DUNG";
+const EQUIPMENT_BOOK_FACTION_GUIDE: &str = "PCFG";
+const EQUIPMENT_BOOK_GUIDE_TO_THE_RIVER_KINGDOMS: &str = "GTTRK";
+const EQUIPMENT_BOOK_HEART_OF_THE_JUNGLE: &str = "HOTJ";
+const EQUIPMENT_BOOK_RIVAL_GUIDE: &str = "RG";
+const EQUIPMENT_BOOK_SEEKERS_OF_SECRETS: &str = "SOS";
+const EQUIPMENT_BOOK_AGENTS_OF_EVIL: &str = "AoE";
+const EQUIPMENT_BOOK_ALCHEMY_MANUAL: &str = "AM";
+const EQUIPMENT_BOOK_ANDORAN_SPIRIT_OF_LIBERTY: &str = "ASoL";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -942,6 +951,74 @@ const BOOK_INPUTS: &[BookInput] = &[
             "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equip.lst",
             "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equipmods.lst",
         ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_DUNGEONS_OF_GOLARION,
+        slug: "dungeons_of_golarion",
+        files: &[
+            "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_equip_arms_armor.lst",
+            "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_FACTION_GUIDE,
+        slug: "faction_guide",
+        files: &[
+            "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equip_arms_armor.lst",
+            "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equip_general.lst",
+            "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_GUIDE_TO_THE_RIVER_KINGDOMS,
+        slug: "guide_to_the_river_kingdoms",
+        files: &[
+            "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_equip_general.lst",
+            "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_HEART_OF_THE_JUNGLE,
+        slug: "heart_of_the_jungle",
+        files: &["pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_RIVAL_GUIDE,
+        slug: "rival_guide",
+        files: &[
+            "pathfinder/paizo/campaign_setting/rival_guide/rg_equip_general.lst",
+            "pathfinder/paizo/campaign_setting/rival_guide/rg_equip_magic.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_SEEKERS_OF_SECRETS,
+        slug: "seekers_of_secrets",
+        files: &[
+            "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equip_arms_armor.lst",
+            "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equip_general.lst",
+            "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equip_magic_items.lst",
+            "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_AGENTS_OF_EVIL,
+        slug: "agents_of_evil",
+        files: &[
+            "pathfinder/paizo/player_companion/agents_of_evil/aoe_equip_arms_armor.lst",
+            "pathfinder/paizo/player_companion/agents_of_evil/aoe_equip_general.lst",
+            "pathfinder/paizo/player_companion/agents_of_evil/aoe_equip_magic_items.lst",
+            "pathfinder/paizo/player_companion/agents_of_evil/aoe_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_ALCHEMY_MANUAL,
+        slug: "alchemy_manual",
+        files: &["pathfinder/paizo/player_companion/alchemy_manual/am_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_ANDORAN_SPIRIT_OF_LIBERTY,
+        slug: "andoran_spirit_of_liberty",
+        files: &["pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_equip.lst"],
     },
 ];
 

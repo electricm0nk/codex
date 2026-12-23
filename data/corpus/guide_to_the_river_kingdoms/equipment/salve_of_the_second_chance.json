@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 1600.0,
+    "description": "Apply for Reincarnate effect",
+    "key": "Salve of the Second Chance",
+    "name": "Salve of the Second Chance",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "1600"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "62"
+      },
+      {
+        "key": "SPROP",
+        "value": "Apply for Reincarnate effect"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 5,
+    "path": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_equip_magic_items.lst",
+    "record_key": "Salve of the Second Chance",
+    "sha256": "7f096ad4a6407480631c7fcc5fdeb99f2dca9836c35c87d76e435327e9b09d04"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

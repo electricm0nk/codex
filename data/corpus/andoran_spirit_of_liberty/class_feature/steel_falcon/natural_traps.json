@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures",
+      "Steel Falcon Class Feature"
+    ],
+    "key": "Steel Falcon ~ Natural Traps",
+    "name": "Natural Traps",
+    "class": "Steel Falcon",
+    "description": "As part of your guerilla warfare activities, you learn how to use the natural environment to create simple traps. You can use the Craft (traps) skill untrained to create any of the following traps in a natural environment: arrow trap (CR 1), camouflaged pit trap (CR 3), camouflaged spiked pit trap (CR 8), falling tree trap (CR 4, as falling block trap but only affecting a 5-foot-by-10-foot area), hail of arrows trap (CR 9), javelin trap (CR 2), pit trap (CR 1), poisoned pit trap (CR 12), or spiked pit trap (CR 2). The GM is the final arbiter of what sort of trap you can build in a particular environment (a barren desert landscape can support a pit trap but not a falling tree trap, while an overgrown swamp can have a falling tree trap but a pit trap is more difficult). Preparing a trap takes approximately 1 day of work per CR value of the trap, though the GM may rule that certain traps take more or less time depending on the environment, resources available, and number of creatures assisting in the construction.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Steel Falcon ~ Natural Traps"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "As part of your guerilla warfare activities, you learn how to use the natural environment to create simple traps. You can use the Craft (traps) skill untrained to create any of the following traps in a natural environment: arrow trap (CR 1), camouflaged pit trap (CR 3), camouflaged spiked pit trap (CR 8), falling tree trap (CR 4, as falling block trap but only affecting a 5-foot-by-10-foot area), hail of arrows trap (CR 9), javelin trap (CR 2), pit trap (CR 1), poisoned pit trap (CR 12), or spiked pit trap (CR 2). The GM is the final arbiter of what sort of trap you can build in a particular environment (a barren desert landscape can support a pit trap but not a falling tree trap, while an overgrown swamp can have a falling tree trap but a pit trap is more difficult). Preparing a trap takes approximately 1 day of work per CR value of the trap, though the GM may rule that certain traps take more or less time depending on the environment, resources available, and number of creatures assisting in the construction."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_abilities_class.lst",
+    "sha256": "c4c794552447e103939d946ee7e64faaf4825d20aee0f20d45292e1d9f7e898c",
+    "line": 19,
+    "record_key": "Steel Falcon ~ Natural Traps"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -399,6 +399,48 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         dir: "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide",
         files: &["pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_feats.lst"],
     },
+    BookSpec {
+        rule_set: RuleSetId::FactionGuide,
+        book_id: "faction_guide",
+        dir: "pathfinder/paizo/campaign_setting/faction_guide",
+        files: &["pathfinder/paizo/campaign_setting/faction_guide/pcfg_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::GuideToTheRiverKingdoms,
+        book_id: "guide_to_the_river_kingdoms",
+        dir: "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms",
+        files: &["pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::RivalGuide,
+        book_id: "rival_guide",
+        dir: "pathfinder/paizo/campaign_setting/rival_guide",
+        files: &["pathfinder/paizo/campaign_setting/rival_guide/rg_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::SeekersOfSecrets,
+        book_id: "seekers_of_secrets",
+        dir: "pathfinder/paizo/campaign_setting/seekers_of_secrets",
+        files: &["pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::AgentsOfEvil,
+        book_id: "agents_of_evil",
+        dir: "pathfinder/paizo/player_companion/agents_of_evil",
+        files: &["pathfinder/paizo/player_companion/agents_of_evil/aoe_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::AlchemyManual,
+        book_id: "alchemy_manual",
+        dir: "pathfinder/paizo/player_companion/alchemy_manual",
+        files: &["pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::Asol,
+        book_id: "andoran_spirit_of_liberty",
+        dir: "pathfinder/paizo/player_companion/andoran_spirit_of_liberty",
+        files: &["pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_feats.lst"],
+    },
 ];
 
 /// Hoisted to `cache_gen` (R14-04).

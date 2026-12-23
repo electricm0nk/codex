@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures",
+      "Steel Falcon Class Feature"
+    ],
+    "key": "Steel Falcon ~ Comrade's Bond",
+    "name": "Comrade's Bond",
+    "class": "Steel Falcon",
+    "description": "A Steel Falcon's love of freedom and hatred of slavery is so great that he evokes similar feelings in his companions. As a move action, he can grant his allies half his enemy of slavers bonus against all appropriate targets in sight; the allies must be within 30 feet and able to see or hear him. This bonus lasts for %1 round(s). This bonus does not stack with any favored enemy bonuses possessed by his allies; they use whichever bonus is higher.|max(1,CHA)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Steel Falcon ~ Comrade's Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.AttackOption"
+      },
+      {
+        "key": "DESC",
+        "value": "A Steel Falcon's love of freedom and hatred of slavery is so great that he evokes similar feelings in his companions. As a move action, he can grant his allies half his enemy of slavers bonus against all appropriate targets in sight; the allies must be within 30 feet and able to see or hear him. This bonus lasts for %1 round(s). This bonus does not stack with any favored enemy bonuses possessed by his allies; they use whichever bonus is higher.|max(1,CHA)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_abilities_class.lst",
+    "sha256": "c4c794552447e103939d946ee7e64faaf4825d20aee0f20d45292e1d9f7e898c",
+    "line": 22,
+    "record_key": "Steel Falcon ~ Comrade's Bond"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

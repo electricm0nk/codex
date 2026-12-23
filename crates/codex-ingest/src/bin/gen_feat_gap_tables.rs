@@ -407,6 +407,41 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "pathfinder_society_field_guide",
         files: &["pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_feats.lst"],
     },
+    BookInput {
+        rule_set: RuleSetId::FactionGuide,
+        slug: "faction_guide",
+        files: &["pathfinder/paizo/campaign_setting/faction_guide/pcfg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::GuideToTheRiverKingdoms,
+        slug: "guide_to_the_river_kingdoms",
+        files: &["pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::RivalGuide,
+        slug: "rival_guide",
+        files: &["pathfinder/paizo/campaign_setting/rival_guide/rg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SeekersOfSecrets,
+        slug: "seekers_of_secrets",
+        files: &["pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::AgentsOfEvil,
+        slug: "agents_of_evil",
+        files: &["pathfinder/paizo/player_companion/agents_of_evil/aoe_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::AlchemyManual,
+        slug: "alchemy_manual",
+        files: &["pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Asol,
+        slug: "andoran_spirit_of_liberty",
+        files: &["pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

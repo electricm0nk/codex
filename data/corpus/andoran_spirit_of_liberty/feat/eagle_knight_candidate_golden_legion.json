@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Eagle Knight Candidate (Golden Legion)",
+    "category": "Achievement",
+    "name": "Eagle Knight Candidate (Golden Legion)",
+    "description": "Each round as a move action, you may issue commands to all allies within 30 feet who can see and hear you. Each affected ally who obeys your orders gains a +1 bonus on attack rolls, Armor Class, and saving throws during that round.",
+    "prerequisites": [
+      "PRELEVEL:MIN=5",
+      "PRETEXT:[redacted PI]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_feats.lst",
+    "sha256": "265757f65c1da50c529945cbf7437f1f56f574ce0966cbfe562d111212ff498a",
+    "line": 12,
+    "record_key": "Eagle Knight Candidate (Golden Legion)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

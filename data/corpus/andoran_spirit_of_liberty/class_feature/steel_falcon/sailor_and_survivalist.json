@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures",
+      "Steel Falcon Class Feature"
+    ],
+    "key": "Steel Falcon ~ Sailor and Survivalist",
+    "name": "Sailor and Survivalist",
+    "class": "Steel Falcon",
+    "description": "You add your level to Profession (sailor) checks and Survival checks to get along in the wild and navigate in the wilderness.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Steel Falcon ~ Sailor and Survivalist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SailorAndSurvivalistSteelFalconBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You add your level to Profession (sailor) checks and Survival checks to get along in the wild and navigate in the wilderness."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Survival=Get along in the wild|SailorAndSurvivalistSteelFalconBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Survival=Navigate|SailorAndSurvivalistSteelFalconBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Sailor)|SailorAndSurvivalistSteelFalconBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SailorAndSurvivalistSteelFalconBonus|classlevel(\"SteelFalcon\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_abilities_class.lst",
+    "sha256": "c4c794552447e103939d946ee7e64faaf4825d20aee0f20d45292e1d9f7e898c",
+    "line": 11,
+    "record_key": "Steel Falcon ~ Sailor and Survivalist"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

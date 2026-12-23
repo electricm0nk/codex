@@ -245,6 +245,15 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         "DW" => "distant_worlds",
         "PFSFG" => "pathfinder_society_field_guide",
         "DM" => "dark_markets",
+        "DUNG" => "dungeons_of_golarion",
+        "PCFG" => "faction_guide",
+        "GTTRK" => "guide_to_the_river_kingdoms",
+        "HOTJ" => "heart_of_the_jungle",
+        "RG" => "rival_guide",
+        "SOS" => "seekers_of_secrets",
+        "AoE" => "agents_of_evil",
+        "AM" => "alchemy_manual",
+        "ASoL" => "andoran_spirit_of_liberty",
         // END GENERATED book_registry equipment_catalog_book
         _ => return None,
     })

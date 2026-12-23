@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "Resonant Power: If the bearer is holding the wayfinder, he may use the stone's absorption ability as an immediate action instead of a readied action.",
+    "key": "Special Ability ~ Ioun Resonant Power / Lavender and green Ellipsoid",
+    "name": "Resonant Power: Lavender and green Ellipsoid",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "Resonant Power",
+        "value": " Lavender and green Ellipsoid"
+      },
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Ioun Resonant Power / Lavender and green Ellipsoid"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NONAME"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ioun"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "IounResonantPower"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,EQMODTYPE=IounResonantPower"
+      },
+      {
+        "key": "SPROP",
+        "value": "Resonant Power: If the bearer is holding the wayfinder, he may use the stone's absorption ability as an immediate action instead of a readied action."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 30,
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equipmods.lst",
+    "record_key": "Special Ability ~ Ioun Resonant Power / Lavender and green Ellipsoid",
+    "sha256": "f6ab7f19ae00f1c3fcc6ed2ec5e640b8ad03cb8589b5b451111b0609be62f148"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -20,253 +20,23 @@
       "pcgen": 3
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "seekers_of_secrets:class_feature:flawed_gamboge_nodule_ability",
-          "seekers_of_secrets:class_feature:padfe_construct",
-          "seekers_of_secrets:class_feature:padfe_ooze",
-          "seekers_of_secrets:class_feature:padfe_undead",
-          "seekers_of_secrets:class_feature:pathfinder_delver_fortunate_soul",
-          "seekers_of_secrets:class_feature:pathfinder_delver_guardbreaker",
-          "seekers_of_secrets:class_feature:pathfinder_delver_left_for_dead",
-          "seekers_of_secrets:class_feature:pathfinder_delver_master_explorer",
-          "seekers_of_secrets:class_feature:pathfinder_delver_nick_of_time",
-          "seekers_of_secrets:class_feature:pathfinder_delver_resourceful_disabler",
-          "seekers_of_secrets:class_feature:pathfinder_delver_surefooted",
-          "seekers_of_secrets:class_feature:pathfinder_delver_thrilling_escape",
-          "seekers_of_secrets:class_feature:pathfinder_delver_true_seeing",
-          "seekers_of_secrets:class_feature:pathfinder_delver_vigilant_combatant",
-          "seekers_of_secrets:class_feature:pathfinder_savant_adept_activation",
-          "seekers_of_secrets:class_feature:pathfinder_savant_analyze_dweomer",
-          "seekers_of_secrets:class_feature:pathfinder_savant_dispelling_master",
-          "seekers_of_secrets:class_feature:pathfinder_savant_esoteric_magic",
-          "seekers_of_secrets:class_feature:pathfinder_savant_esoteric_spell",
-          "seekers_of_secrets:class_feature:pathfinder_savant_glyph_finding",
-          "seekers_of_secrets:class_feature:pathfinder_savant_master_scholar",
-          "seekers_of_secrets:class_feature:pathfinder_savant_quick_identification",
-          "seekers_of_secrets:class_feature:pathfinder_savant_scroll_master",
-          "seekers_of_secrets:class_feature:pathfinder_savant_sigil_master",
-          "seekers_of_secrets:class_feature:pathfinder_savant_silence_master",
-          "seekers_of_secrets:class_feature:pathfinder_savant_silence_master_metamagic",
-          "seekers_of_secrets:class_feature:stances_sow",
-          "seekers_of_secrets:class_feature:student_of_war_anticipate",
-          "seekers_of_secrets:class_feature:student_of_war_deadly_blow",
-          "seekers_of_secrets:class_feature:student_of_war_defensive_stance",
-          "seekers_of_secrets:class_feature:student_of_war_know_your_enemy",
-          "seekers_of_secrets:class_feature:student_of_war_martial_stance",
-          "seekers_of_secrets:class_feature:student_of_war_mind_over_metal",
-          "seekers_of_secrets:class_feature:student_of_war_nemesis",
-          "seekers_of_secrets:class_feature:student_of_war_tactical_stance",
-          "seekers_of_secrets:class_feature:student_of_war_telling_blow"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 36,
       "pcgen": 36
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "seekers_of_secrets:equipment:adventurer_s_sash",
-          "seekers_of_secrets:equipment:autonomous_cartographer",
-          "seekers_of_secrets:equipment:beast_scent",
-          "seekers_of_secrets:equipment:blade_of_the_willing_martyr",
-          "seekers_of_secrets:equipment:charcoal_1_stick",
-          "seekers_of_secrets:equipment:dead_man_s_shroud",
-          "seekers_of_secrets:equipment:eldritch_egress",
-          "seekers_of_secrets:equipment:ghost_ink",
-          "seekers_of_secrets:equipment:horseshoes_of_great_burden",
-          "seekers_of_secrets:equipment:ioun_stone_amber_spindle",
-          "seekers_of_secrets:equipment:ioun_stone_amber_spindle_cracked_fortitude",
-          "seekers_of_secrets:equipment:ioun_stone_amber_spindle_cracked_reflex",
-          "seekers_of_secrets:equipment:ioun_stone_amber_spindle_cracked_will",
-          "seekers_of_secrets:equipment:ioun_stone_amber_spindle_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_clear_spindle_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_clear_spindle_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_crimson_sphere",
-          "seekers_of_secrets:equipment:ioun_stone_crimson_sphere_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_crimson_sphere_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_dark_blue_rhomboid_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_dark_blue_rhomboid_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_deep_red_sphere_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_deep_red_sphere_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_dull_gray_stone",
-          "seekers_of_secrets:equipment:ioun_stone_dull_gray_stone_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_dull_gray_stone_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_dusty_rose_prism_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_dusty_rose_prism_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_emerald_ellipsoid",
-          "seekers_of_secrets:equipment:ioun_stone_emerald_ellipsoid_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_emerald_ellipsoid_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_gamboge_nodule",
-          "seekers_of_secrets:equipment:ioun_stone_gamboge_nodule_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_gamboge_nodule_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_incandescent_blue_sphere_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_incandescent_blue_sphere_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_iridescent_spindle_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_iridescent_spindle_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_lavender_and_green_ellipsoid_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_lavender_and_green_ellipsoid_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_mossy_disk",
-          "seekers_of_secrets:equipment:ioun_stone_mossy_disk_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_mossy_disk_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_mulberry_pentacle",
-          "seekers_of_secrets:equipment:ioun_stone_mulberry_pentacle_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_mulberry_pentacle_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_nacreous_gray_sphere",
-          "seekers_of_secrets:equipment:ioun_stone_nacreous_gray_sphere_cracked_con",
-          "seekers_of_secrets:equipment:ioun_stone_nacreous_gray_sphere_cracked_dex",
-          "seekers_of_secrets:equipment:ioun_stone_nacreous_gray_sphere_cracked_str",
-          "seekers_of_secrets:equipment:ioun_stone_nacreous_gray_sphere_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_onyx_rhomboid",
-          "seekers_of_secrets:equipment:ioun_stone_onyx_rhomboid_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_onyx_rhomboid_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_opalescent_white_pyramid",
-          "seekers_of_secrets:equipment:ioun_stone_opalescent_white_pyramid_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_opalescent_white_pyramid_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_orange_prism_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_orange_prism_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_pale_blue_rhomboid_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_pale_blue_rhomboid_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_pale_green_prism_cracked_attacks",
-          "seekers_of_secrets:equipment:ioun_stone_pale_green_prism_cracked_saves",
-          "seekers_of_secrets:equipment:ioun_stone_pale_green_prism_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_pale_lavender_ellipsoid_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_pale_lavender_ellipsoid_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_pale_ruby_trillian",
-          "seekers_of_secrets:equipment:ioun_stone_pale_ruby_trillian_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_pale_ruby_trillian_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_pearly_white_spindle_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_pearly_white_spindle_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_pink_and_green_sphere_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_pink_and_green_sphere_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_pink_rhomboid_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_pink_rhomboid_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_scarlet_and_blue_sphere_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_scarlet_and_blue_sphere_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_scarlet_and_green_cabochon",
-          "seekers_of_secrets:equipment:ioun_stone_scarlet_and_green_cabochon_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_scarlet_and_green_cabochon_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_sepia_ellipsoid",
-          "seekers_of_secrets:equipment:ioun_stone_turquoise_sphere",
-          "seekers_of_secrets:equipment:ioun_stone_turquoise_sphere_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_turquoise_sphere_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_vermilion_rhomboid",
-          "seekers_of_secrets:equipment:ioun_stone_vermilion_rhomboid_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_vermilion_rhomboid_flawed",
-          "seekers_of_secrets:equipment:ioun_stone_vibrant_purple_prism_cracked",
-          "seekers_of_secrets:equipment:ioun_stone_vibrant_purple_prism_flawed",
-          "seekers_of_secrets:equipment:pantograph",
-          "seekers_of_secrets:equipment:pathfinder_pouch",
-          "seekers_of_secrets:equipment:troll_styptic",
-          "seekers_of_secrets:equipment:versatile_vest",
-          "seekers_of_secrets:equipment:wayfinder",
-          "seekers_of_secrets:equipment:wayfinder_ebon",
-          "seekers_of_secrets:equipment:wayfinder_of_passage",
-          "seekers_of_secrets:equipment:wayfinder_of_the_sleeping_eye"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 97,
       "pcgen": 97
     },
     "equipment_modifier": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "seekers_of_secrets:equipment_modifier:ioun_knw",
-          "seekers_of_secrets:equipment_modifier:ioun_mb",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_age",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_ame",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_ams",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_cls",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_crs",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_dbr",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_dgs",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_drp",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_drs",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_eme",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_gan",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_gon",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_ibs",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_irs",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_lge",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_map",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_mod",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_mup",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_ngs",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_onr",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_orp",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_owp",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_pbr",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_pgp",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_pgs",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_pir",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_ple",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_por",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_prt",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_pws",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_sbs",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_sgc",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_sis",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_tos",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_tus",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_ver",
-          "seekers_of_secrets:equipment_modifier:ioun_resonant_vpp",
-          "seekers_of_secrets:equipment_modifier:ioun_wfam",
-          "seekers_of_secrets:equipment_modifier:ioun_wpn",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_knowledge_bonus",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_mindborer",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_agate_ellipsoid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_amber_spindle",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_amethyst_ellipsoid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_clear_spindle",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_crimson_sphere",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_dark_blue_rhomboid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_deep_red_sphere",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_dull_gray_stone",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_dusty_rose_prism",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_emerald_ellipsoid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_gamboge_nodule",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_gold_nodule",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_incandescent_blue_sphere",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_iridescent_spindle",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_lavender_and_green_ellipsoid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_magenta_prism",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_mossy_disk",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_mulberry_pentacle",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_nacreous_gray_sphere",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_onyx_rhomboid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_opalescent_white_pyramid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_orange_prism",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_pale_blue_rhomboid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_pale_green_prism",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_pale_lavender_ellipsoid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_pale_orange_rhomboid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_pale_ruby_trillian",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_pearly_white_spindle",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_pink_and_green_sphere",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_pink_rhomboid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_scarlet_and_blue_sphere",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_scarlet_and_green_cabochon",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_silver_spindle",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_tourmaline_sphere",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_turquoise_sphere",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_vermilion_rhomboid",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_resonant_power_vibrant_purple_prism",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_weapon_familiarity",
-          "seekers_of_secrets:equipment_modifier:special_ability_ioun_weapon_proficiency"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 82,
       "pcgen": 82
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "seekers_of_secrets:feat:boon_companion",
-          "seekers_of_secrets:feat:dilettante",
-          "seekers_of_secrets:feat:friendly_switch"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 3,
       "pcgen": 3
     },
     "spell": {
@@ -286,7 +56,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 330,
+    "records_processed": 548,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3
@@ -295,6 +65,24 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/seekers_of_secrets",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id seekers_of_secrets --pcgen-path pathfinder/paizo/campaign_setting/seekers_of_secrets (after the join's generators), then check",
+      "what": "class: 3 unit(s) not made in the lane",
+      "where": "data/corpus/seekers_of_secrets/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id seekers_of_secrets --pcgen-path pathfinder/paizo/campaign_setting/seekers_of_secrets (after the join's generators), then check",
+      "what": "spell: 5 unit(s) not made in the lane",
+      "where": "data/corpus/seekers_of_secrets/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/seekers_of_secrets\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/seekers_of_secrets/*.pcc"
+    }
+  ],
   "registry": {
     "book_dirs": [
       {}
@@ -311,9 +99,62 @@
         "file": "sos_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 45,
+        "code": "SOS"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 55
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 55
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 55
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 55,
+        "code": "SOS"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 55
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 51
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 44,
+        "variant": "SeekersOfSecrets"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 44
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 44
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 44
       }
     ],
     "rule_set_book_content_dump": [
@@ -334,43 +175,5 @@
         "variant": "SeekersOfSecrets"
       }
     ]
-  },
-  "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id seekers_of_secrets --pcgen-path pathfinder/paizo/campaign_setting/seekers_of_secrets (after the join's generators), then check",
-      "what": "class: 3 unit(s) not made in the lane",
-      "where": "data/corpus/seekers_of_secrets/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id seekers_of_secrets --pcgen-path pathfinder/paizo/campaign_setting/seekers_of_secrets (after the join's generators), then check",
-      "what": "class_feature: 36 unit(s) not made in the lane",
-      "where": "data/corpus/seekers_of_secrets/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id seekers_of_secrets --pcgen-path pathfinder/paizo/campaign_setting/seekers_of_secrets (after the join's generators), then check",
-      "what": "equipment: 97 unit(s) not made in the lane",
-      "where": "data/corpus/seekers_of_secrets/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id seekers_of_secrets --pcgen-path pathfinder/paizo/campaign_setting/seekers_of_secrets (after the join's generators), then check",
-      "what": "equipment_modifier: 82 unit(s) not made in the lane",
-      "where": "data/corpus/seekers_of_secrets/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id seekers_of_secrets --pcgen-path pathfinder/paizo/campaign_setting/seekers_of_secrets (after the join's generators), then check",
-      "what": "feat: 3 unit(s) not made in the lane",
-      "where": "data/corpus/seekers_of_secrets/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id seekers_of_secrets --pcgen-path pathfinder/paizo/campaign_setting/seekers_of_secrets (after the join's generators), then check",
-      "what": "spell: 5 unit(s) not made in the lane",
-      "where": "data/corpus/seekers_of_secrets/spell/"
-    },
-    {
-      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/seekers_of_secrets\"/*.pcc",
-      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
-      "where": "pathfinder/paizo/campaign_setting/seekers_of_secrets/*.pcc"
-    }
-  ]
+  }
 }

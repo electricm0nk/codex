@@ -407,6 +407,35 @@ pub fn hand_authored_feat_tables() -> &'static [BookFeatTable] {
                 rule_set: RuleSetId::PathfinderSocietyFieldGuide,
                 entries: &[],
             },
+            // STC-50 batch 2: books whose feats come only from the feat gap tables.
+            BookFeatTable {
+                rule_set: RuleSetId::FactionGuide,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::GuideToTheRiverKingdoms,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::RivalGuide,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::SeekersOfSecrets,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::AgentsOfEvil,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::AlchemyManual,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::Asol,
+                entries: &[],
+            },
         ]
     })
 }
@@ -623,7 +652,7 @@ mod tests {
     #[test]
     fn spans_every_ingested_book_with_their_real_counts() {
         let books = hand_authored_feat_tables();
-        assert_eq!(books.len(), 44); // + Advanced Class Origins, Occult Origins, Haunted Heroes Handbook, heroes_of_golarion, blood_of_the_beast, 9 STC-50 batch 1 books
+        assert_eq!(books.len(), 51); // + Advanced Class Origins, Occult Origins, Haunted Heroes Handbook, heroes_of_golarion, blood_of_the_beast, 9 STC-50 batch 1 books, 7 batch 2 books
         assert_eq!(books[0].rule_set, RuleSetId::Crb);
         assert_eq!(books[0].entries.len(), 185);
         assert_eq!(books[1].rule_set, RuleSetId::Apg);
@@ -734,6 +763,20 @@ mod tests {
         assert_eq!(books[42].entries.len(), 0);
         assert_eq!(books[43].rule_set, RuleSetId::PathfinderSocietyFieldGuide);
         assert_eq!(books[43].entries.len(), 0);
+        assert_eq!(books[44].rule_set, RuleSetId::FactionGuide);
+        assert_eq!(books[44].entries.len(), 0);
+        assert_eq!(books[45].rule_set, RuleSetId::GuideToTheRiverKingdoms);
+        assert_eq!(books[45].entries.len(), 0);
+        assert_eq!(books[46].rule_set, RuleSetId::RivalGuide);
+        assert_eq!(books[46].entries.len(), 0);
+        assert_eq!(books[47].rule_set, RuleSetId::SeekersOfSecrets);
+        assert_eq!(books[47].entries.len(), 0);
+        assert_eq!(books[48].rule_set, RuleSetId::AgentsOfEvil);
+        assert_eq!(books[48].entries.len(), 0);
+        assert_eq!(books[49].rule_set, RuleSetId::AlchemyManual);
+        assert_eq!(books[49].entries.len(), 0);
+        assert_eq!(books[50].rule_set, RuleSetId::Asol);
+        assert_eq!(books[50].entries.len(), 0);
 
         let total: usize = books.iter().map(|book| book.entries.len()).sum();
         assert_eq!(

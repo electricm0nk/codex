@@ -19,13 +19,8 @@
       "pcgen": 2
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heart_of_the_jungle:equipment:poison_spider_vine_posion",
-          "heart_of_the_jungle:equipment:rock_large"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 2,
       "pcgen": 2
     },
     "language": {
@@ -68,7 +63,7 @@
   "license": {
     "copyright_lines": 13,
     "isogl": true,
-    "records_processed": 13,
+    "records_processed": 15,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       4,
@@ -85,33 +80,12 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle",
-  "registry": {
-    "book_dirs": [
-      {}
-    ],
-    "book_source_dates": [
-      {
-        "at": 59,
-        "date": "2010-07"
-      }
-    ],
-    "equipment_raw_token_books": [
-      {
-        "at": 49
-      }
-    ]
-  },
   "schema_version": 1,
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
       "what": "companion: 2 unit(s) not made in the lane",
       "where": "data/corpus/heart_of_the_jungle/companion/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
-      "what": "equipment: 2 unit(s) not made in the lane",
-      "where": "data/corpus/heart_of_the_jungle/equipment/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
@@ -128,5 +102,53 @@
       "what": "third-party COPYRIGHT line(s) [4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
       "where": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/*.pcc"
     }
-  ]
+  ],
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 59,
+        "date": "2010-07"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 43,
+        "code": "HOTJ"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 53,
+        "code": "HOTJ"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 49
+      }
+    ]
+  }
 }

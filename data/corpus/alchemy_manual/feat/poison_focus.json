@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Poison Focus",
+    "category": "General",
+    "name": "Poison Focus",
+    "description": "You know the secrets of creating especially vicious poisons. The save DC of any poison you craft with Craft (alchemy) and any spells you cast with the poison descriptor (UM p138) increases by 1. This bonus doesn't stack with the bonus granted by Spell Focus.",
+    "prerequisites": [
+      "PRESKILL:1,Craft (Alchemy)=1",
+      "PRETEXT:Craft (alchemy) 1 rank."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst",
+    "sha256": "5e4af5b4894781559e38893e404f8d6edc1312891de3fc110e18106496b74077",
+    "line": 13,
+    "record_key": "Poison Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}
