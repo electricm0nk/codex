@@ -106,15 +106,29 @@ for id in <the batch's ids whose card is Done>; do git checkout origin/stc50/boo
 for id in <the batch's ids>; do sed -i 's|"classified_by_cycle": "STC-50 lane (scripts/book_lane.py run)"|"classified_by_cycle": "book lane (scripts/book_lane.py run)"|' data/corpus/$id/LICENSE.json; done
                                              # lane branches made before fix round 1 of J1 carry the package name in
                                              # LICENSE.json (the only package-name line on all 127 of them); lanes are not re-run
+for id in <the batch's ids>; do python3 scripts/book_lane.py check --id $id 2>&1 | grep -q '^FAIL zero records' \
+  && { echo "LEFT OUT $id: zero records on disk and none to make"; rm -rf data/corpus/$id; }; done
+                                             # a book with nothing to make (blood_of_the_ancients: only a .pcc) leaves
+                                             # before the generators; the corpus license test refuses an empty book
 python3 scripts/book_registry.py --join <the batch's ids>   # each new book.json gets the rows it needs and can derive
                                              # (oracle env set); prints one `todo` line per row a person writes
                                              # into that book.json `registry` (artifacts/track-b/B2.md, "by hand")
 python3 scripts/book_registry.py --write     # registration lists from every book.json
-# the whole-tree generators and the converter, once, in the order of
-# docs/stc/stc-48-paizo-books-first-ten/technical-design.md §3, then the enrichers and rules_tables_package --write
+# the whole-tree generators, release build, in this order (cargo run --locked --release -p codex-ingest --bin <name>):
+#   gen_settled_corpus, gen_cache_equipment_gap, gen_equipment_gap_tables, gen_feat_gap_tables,
+#   gen_cache_class_feature --coordinates (CLASS_FEATURE_INVENTORY_JSON = the added inventory),
 python3 scripts/book_registry.py --join <the batch's ids> && python3 scripts/book_registry.py --write
                                              # again: the gap tables the generators wrote admit the books to the
-                                             # gap lists; then gen_cache_equipment_gap and gen_cache_feat_gap (they read the compiled gap tables) run once more
+                                             # gap lists; rebuild, then
+#   gen_cache_equipment_gap, gen_cache_feat_gap (they read the compiled gap tables; a run that finds every
+#   record on disk still exits 1 "zero records written": not a failure), enrich_equipment_raw_tokens (never
+#   with ENRICH_FORCE_MOD_REFRESH: a whole-corpus forced sweep rewrites held records enriched before the
+#   .COPY= base fold), enrich_class_raw_tokens, gen_class_feature_grants,
+#   gen_settled_corpus AFTER the enrichers (the settled file reads the enriched raw tokens; before them
+#   `gen_settled_corpus --check` stays drifted), rules_tables_package --write and --check
+for id in <the batch's ids>; do python3 scripts/book_lane.py run --id $id --pcgen-path <path>   # keeps registry and
+  python3 scripts/book_lane.py check --id $id --after-join; done   # unchanged records; an empty book fails here:
+                                             # it leaves the batch (git rm -r data/corpus/<id>, --write, inventory)
 cargo run --locked --release -p codex-ingest --bin sheet_rule_convert -- --write
 python3 scripts/book_counts.py --write      # B3: the added inventory, token coverage and record_vars generators,
                                              # then the 13 count pins from data/rules_tables rows; prints each moved
