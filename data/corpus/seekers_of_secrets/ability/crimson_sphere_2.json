@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Wayfinder Ioun Stone / Crimson Sphere",
+    "name": "Crimson Sphere",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wayfinder Ioun Stone / Crimson Sphere"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wayfinder Ioun Stone.Crimson Sphere.Ioun"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ioun Stone / Crimson Sphere"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WayfinderIounStonesUsed|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 184,
+    "record_key": "Wayfinder Ioun Stone / Crimson Sphere"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,315 @@
+{
+  "campaign": "Agents of Evil",
+  "generated_by": "scripts/book_lane.py",
+  "id": "agents_of_evil",
+  "kinds": {
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "agents_of_evil:class_feature:antipaladin_archetype_insinuator",
+          "agents_of_evil:class_feature:appeaser_aura",
+          "agents_of_evil:class_feature:appeaser_channel_utility",
+          "agents_of_evil:class_feature:appeaser_divine_apologist",
+          "agents_of_evil:class_feature:appeaser_mollified_domain",
+          "agents_of_evil:class_feature:cleric_archetype_appeaser",
+          "agents_of_evil:class_feature:devil_impostor_bond_alignment",
+          "agents_of_evil:class_feature:devil_impostor_deceptive_eidolon",
+          "agents_of_evil:class_feature:devil_impostor_devil_s_flesh",
+          "agents_of_evil:class_feature:devil_impostor_devil_s_tongue",
+          "agents_of_evil:class_feature:devil_impostor_fiendish_appearance",
+          "agents_of_evil:class_feature:devil_impostor_fiendish_summons",
+          "agents_of_evil:class_feature:devil_impostor_skills",
+          "agents_of_evil:class_feature:discovery_hellfire_bomb",
+          "agents_of_evil:class_feature:insinuator_ambitious_bond",
+          "agents_of_evil:class_feature:insinuator_aura_of_ambition",
+          "agents_of_evil:class_feature:insinuator_aura_of_belief",
+          "agents_of_evil:class_feature:insinuator_aura_of_ego",
+          "agents_of_evil:class_feature:insinuator_aura_of_glory",
+          "agents_of_evil:class_feature:insinuator_aura_of_indomitability",
+          "agents_of_evil:class_feature:insinuator_bonded_weapon",
+          "agents_of_evil:class_feature:insinuator_bonus_feats",
+          "agents_of_evil:class_feature:insinuator_channel_energy",
+          "agents_of_evil:class_feature:insinuator_code_of_conduct",
+          "agents_of_evil:class_feature:insinuator_detect_balance",
+          "agents_of_evil:class_feature:insinuator_ex_insinuators",
+          "agents_of_evil:class_feature:insinuator_greeds",
+          "agents_of_evil:class_feature:insinuator_invocation",
+          "agents_of_evil:class_feature:insinuator_outsider_servant",
+          "agents_of_evil:class_feature:insinuator_personal_champion",
+          "agents_of_evil:class_feature:insinuator_selfish_healing",
+          "agents_of_evil:class_feature:insinuator_smite_impudence",
+          "agents_of_evil:class_feature:insinuator_stubborn_health",
+          "agents_of_evil:class_feature:magus_arcana_vision_clouding_strike",
+          "agents_of_evil:class_feature:no_spellcasting_antipaladin",
+          "agents_of_evil:class_feature:rage_power_bloody_bite",
+          "agents_of_evil:class_feature:rage_power_feasting_bite",
+          "agents_of_evil:class_feature:rogue_talent_grazing_shot",
+          "agents_of_evil:class_feature:unchained_rogue_talent_grazing_shot",
+          "agents_of_evil:class_feature:unchained_summoner_devil_impostor"
+        ]
+      },
+      "held": 0,
+      "pcgen": 40
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "agents_of_evil:equipment:anaphexis_robe",
+          "agents_of_evil:equipment:closing_offer",
+          "agents_of_evil:equipment:ebony_bolero",
+          "agents_of_evil:equipment:feller_s_belt",
+          "agents_of_evil:equipment:fiend_s_relief",
+          "agents_of_evil:equipment:grave_marker_arrow",
+          "agents_of_evil:equipment:imperious_headband",
+          "agents_of_evil:equipment:ioun_spite_bracers",
+          "agents_of_evil:equipment:life_reading_eyes",
+          "agents_of_evil:equipment:mantis_embrace",
+          "agents_of_evil:equipment:meduseion",
+          "agents_of_evil:equipment:mockingskull",
+          "agents_of_evil:equipment:poison_bloodpyre",
+          "agents_of_evil:equipment:poison_dreaming_death",
+          "agents_of_evil:equipment:poison_ghost_syrup",
+          "agents_of_evil:equipment:poison_gray_justice",
+          "agents_of_evil:equipment:poison_memento_mori",
+          "agents_of_evil:equipment:poison_ragespittle",
+          "agents_of_evil:equipment:poison_scholarblight",
+          "agents_of_evil:equipment:poison_widow_s_kiss",
+          "agents_of_evil:equipment:snakebite",
+          "agents_of_evil:equipment:withershot"
+        ]
+      },
+      "held": 0,
+      "pcgen": 22
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "agents_of_evil:equipment_modifier:special_ability_bloodthirsty_armor",
+          "agents_of_evil:equipment_modifier:special_ability_deceiving_armor",
+          "agents_of_evil:equipment_modifier:special_ability_injecting_weapon",
+          "agents_of_evil:equipment_modifier:special_ability_malevolent_armor",
+          "agents_of_evil:equipment_modifier:special_ability_miserable_weapon",
+          "agents_of_evil:equipment_modifier:special_ability_toxic_weapon",
+          "agents_of_evil:equipment_modifier:special_ability_weeping_shield"
+        ]
+      },
+      "held": 0,
+      "pcgen": 7
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "agents_of_evil:feat:aspis_partner",
+          "agents_of_evil:feat:associate",
+          "agents_of_evil:feat:betrayed",
+          "agents_of_evil:feat:coven_caster",
+          "agents_of_evil:feat:cursed_love",
+          "agents_of_evil:feat:dead_inside",
+          "agents_of_evil:feat:gruesome_butcher",
+          "agents_of_evil:feat:otherworldy_influence",
+          "agents_of_evil:feat:overachiever",
+          "agents_of_evil:feat:pathfinder_society_ally",
+          "agents_of_evil:feat:red_mantis_collaborator",
+          "agents_of_evil:feat:smiting_reversal",
+          "agents_of_evil:feat:sunder_blessing",
+          "agents_of_evil:feat:sycophant",
+          "agents_of_evil:feat:whispering_way_disciple",
+          "agents_of_evil:feat:wretched_curator"
+        ]
+      },
+      "held": 0,
+      "pcgen": 16
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "agents_of_evil:spell:blood_tentacles",
+          "agents_of_evil:spell:caustic_safeguard",
+          "agents_of_evil:spell:coward_s_cowl",
+          "agents_of_evil:spell:detect_fiendish_presence",
+          "agents_of_evil:spell:devil_snare",
+          "agents_of_evil:spell:dream_dalliance",
+          "agents_of_evil:spell:enticing_adulation",
+          "agents_of_evil:spell:furious_fire_barrage",
+          "agents_of_evil:spell:golden_guise",
+          "agents_of_evil:spell:punishing_armor",
+          "agents_of_evil:spell:shadow_endurance",
+          "agents_of_evil:spell:unholy_ward"
+        ]
+      },
+      "held": 0,
+      "pcgen": 12
+    },
+    "template": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "agents_of_evil:trait:trait_arcane_prodigy",
+          "agents_of_evil:trait:trait_back_for_more",
+          "agents_of_evil:trait:trait_bitter_heart",
+          "agents_of_evil:trait:trait_broken_not_beaten",
+          "agents_of_evil:trait:trait_carnal_attraction",
+          "agents_of_evil:trait:trait_cruel_rager",
+          "agents_of_evil:trait:trait_enduring_heritage",
+          "agents_of_evil:trait:trait_for_the_money",
+          "agents_of_evil:trait:trait_lasting_ferociousness",
+          "agents_of_evil:trait:trait_less_effort",
+          "agents_of_evil:trait:trait_low_blow",
+          "agents_of_evil:trait:trait_magic_in_the_blood",
+          "agents_of_evil:trait:trait_malign_instrument",
+          "agents_of_evil:trait:trait_poisonous_upbringing",
+          "agents_of_evil:trait:trait_shadow_stalker",
+          "agents_of_evil:trait:trait_unbalanced_insight",
+          "agents_of_evil:trait:trait_weathered"
+        ]
+      },
+      "held": 0,
+      "pcgen": 17
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 7,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Bestiary ~ Player Options Only",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Bestiary 2",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_2",
+      "status": "held:bestiary_2"
+    },
+    {
+      "campaign": "Bestiary 2 ~ Player Options Only",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_2",
+      "status": "held:bestiary_2"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/agents_of_evil",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 62,
+        "date": "2015-12"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 39,
+        "file": "aoe_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 52
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 62,
+        "variant": "AgentsOfEvil"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 62,
+        "variant": "AgentsOfEvil"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 62,
+        "variant": "AgentsOfEvil"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id agents_of_evil --pcgen-path pathfinder/paizo/player_companion/agents_of_evil (after the join's generators), then check",
+      "what": "class_feature: 40 unit(s) not made in the lane",
+      "where": "data/corpus/agents_of_evil/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id agents_of_evil --pcgen-path pathfinder/paizo/player_companion/agents_of_evil (after the join's generators), then check",
+      "what": "equipment: 22 unit(s) not made in the lane",
+      "where": "data/corpus/agents_of_evil/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id agents_of_evil --pcgen-path pathfinder/paizo/player_companion/agents_of_evil (after the join's generators), then check",
+      "what": "equipment_modifier: 7 unit(s) not made in the lane",
+      "where": "data/corpus/agents_of_evil/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id agents_of_evil --pcgen-path pathfinder/paizo/player_companion/agents_of_evil (after the join's generators), then check",
+      "what": "feat: 16 unit(s) not made in the lane",
+      "where": "data/corpus/agents_of_evil/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id agents_of_evil --pcgen-path pathfinder/paizo/player_companion/agents_of_evil (after the join's generators), then check",
+      "what": "spell: 12 unit(s) not made in the lane",
+      "where": "data/corpus/agents_of_evil/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id agents_of_evil --pcgen-path pathfinder/paizo/player_companion/agents_of_evil (after the join's generators), then check",
+      "what": "trait: 17 unit(s) not made in the lane",
+      "where": "data/corpus/agents_of_evil/trait/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/agents_of_evil\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/agents_of_evil/*.pcc"
+    }
+  ]
+}

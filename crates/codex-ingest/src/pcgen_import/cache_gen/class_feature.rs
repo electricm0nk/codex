@@ -207,6 +207,10 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("city_of_strangers", "pathfinder/paizo/campaign_setting/city_of_strangers", "cos_abilities_class.lst"),
     ("dark_markets", "pathfinder/paizo/campaign_setting/dark_markets", "dm_abilities_class.lst"),
     ("pathfinder_society_field_guide", "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide", "pfsfg_abilities_class.lst"),
+    ("seekers_of_secrets", "pathfinder/paizo/campaign_setting/seekers_of_secrets", "sos_abilities_class.lst"),
+    ("agents_of_evil", "pathfinder/paizo/player_companion/agents_of_evil", "aoe_abilities_class.lst"),
+    ("alchemy_manual", "pathfinder/paizo/player_companion/alchemy_manual", "am_abilities_class.lst"),
+    ("andoran_spirit_of_liberty", "pathfinder/paizo/player_companion/andoran_spirit_of_liberty", "asol_abilities_class.lst"),
     // END GENERATED book_registry class_feature_primary_files
 ];
 

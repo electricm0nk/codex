@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Ioun Stone / Amber Spindle - Cracked ~ Reflex",
+    "name": "Amber Spindle - Cracked ~ Reflex",
+    "description": "Adds a +1 Reflex Resistance bonus.  Multiple stones stack up to +5 bonus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ioun Stone / Amber Spindle - Cracked ~ Reflex"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ioun Stone.Equipment.Amber Spindle.Ioun.Amber Spindle Cracked"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AmberStoneStack|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Adds a +1 Reflex Resistance bonus.  Multiple stones stack up to +5 bonus."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Equipment Bonus ~ Ioun Stone Save Bonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IounStoneReflexSaveBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IounStoneReflexSaveBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 96,
+    "record_key": "Ioun Stone / Amber Spindle - Cracked ~ Reflex"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

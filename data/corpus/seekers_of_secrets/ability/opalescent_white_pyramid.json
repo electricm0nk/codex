@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Ioun Stone / Opalescent white Pyramid",
+    "name": "Opalescent white Pyramid",
+    "description": "Proficiency with one weapon",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ioun Stone / Opalescent white Pyramid"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ioun Stone.Equipment.Onyx Rhomboid.Ioun.IounWeapon"
+      },
+      {
+        "key": "DESC",
+        "value": "Proficiency with one weapon"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Weapon Proficiency Granted|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 139,
+    "record_key": "Ioun Stone / Opalescent white Pyramid"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

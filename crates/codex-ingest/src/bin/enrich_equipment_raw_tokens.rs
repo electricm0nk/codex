@@ -584,6 +584,15 @@ fn main() {
         "dark_markets",
         "distant_worlds",
         "pathfinder_society_field_guide",
+        "dungeons_of_golarion",
+        "faction_guide",
+        "guide_to_the_river_kingdoms",
+        "heart_of_the_jungle",
+        "rival_guide",
+        "seekers_of_secrets",
+        "agents_of_evil",
+        "alchemy_manual",
+        "andoran_spirit_of_liberty",
         // END GENERATED book_registry equipment_raw_token_books
     ];
 

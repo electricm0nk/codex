@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Slotted Ioun Stone Resonant Power ~ 65",
+    "name": "65",
+    "description": "+1 competence bonus on three skills (chosen by the stone's creator).*",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slotted Ioun Stone Resonant Power ~ 65"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slotted Ioun Stone Resonant Power.SpecialQuality.Dynamic"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 competence bonus on three skills (chosen by the stone's creator).*"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Base"
+      },
+      {
+        "key": "SELECT",
+        "value": "3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%LIST|1|TYPE=Competence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 379,
+    "record_key": "Slotted Ioun Stone Resonant Power ~ 65"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

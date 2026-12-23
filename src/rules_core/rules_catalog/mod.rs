@@ -564,5 +564,12 @@ pub enum RuleSetId {
     ClassicTreasuresRevisited,
     DarkMarkets,
     PathfinderSocietyFieldGuide,
+    FactionGuide,
+    GuideToTheRiverKingdoms,
+    RivalGuide,
+    SeekersOfSecrets,
+    AgentsOfEvil,
+    AlchemyManual,
+    Asol,
     // END GENERATED book_registry rule_set_variant
 }

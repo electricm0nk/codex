@@ -1206,6 +1206,15 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("distant_worlds", "2014-08"),
     ("dragon_empires_gazetteer", "2012-02"),
     ("pathfinder_society_field_guide", "2011-08"),
+    ("dungeons_of_golarion", "2011-07"),
+    ("faction_guide", "2010-06"),
+    ("guide_to_the_river_kingdoms", "2010-03"),
+    ("heart_of_the_jungle", "2010-07"),
+    ("rival_guide", "2011-05"),
+    ("seekers_of_secrets", "2009-10"),
+    ("agents_of_evil", "2015-12"),
+    ("alchemy_manual", "2014-04"),
+    ("andoran_spirit_of_liberty", "2009-11"),
     // END GENERATED book_registry book_source_dates
 ];
 

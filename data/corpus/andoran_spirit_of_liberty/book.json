@@ -1,0 +1,217 @@
+{
+  "campaign": "Andoran, Spirit of Liberty",
+  "generated_by": "scripts/book_lane.py",
+  "id": "andoran_spirit_of_liberty",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "andoran_spirit_of_liberty:class:steel_falcon"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_chainbreaker",
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_comrade_s_bond",
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_enemy_of_slavers",
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_heart_of_freedom",
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_heroic_speech",
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_luck_of_the_eagle",
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_natural_traps",
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_sailor_and_survivalist",
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_subtle_manipulator",
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_superior_aid",
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_talmandor_s_blessing",
+          "andoran_spirit_of_liberty:class_feature:steel_falcon_talmandor_s_fury"
+        ]
+      },
+      "held": 0,
+      "pcgen": 12
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "andoran_spirit_of_liberty:equipment:feather_token_floating_feather",
+          "andoran_spirit_of_liberty:equipment:feather_token_lance",
+          "andoran_spirit_of_liberty:equipment:feather_token_returning_raven",
+          "andoran_spirit_of_liberty:equipment:feather_token_sky_hook",
+          "andoran_spirit_of_liberty:equipment:feather_token_tar_and_feathers",
+          "andoran_spirit_of_liberty:equipment:figurine_of_wondrous_power_serpentine_eagle",
+          "andoran_spirit_of_liberty:equipment:golden_eagle_epaulets",
+          "andoran_spirit_of_liberty:equipment:talon_sword",
+          "andoran_spirit_of_liberty:equipment:talonstrike_sword"
+        ]
+      },
+      "held": 0,
+      "pcgen": 9
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "andoran_spirit_of_liberty:feat:chainbreaker_feat",
+          "andoran_spirit_of_liberty:feat:devil_s_foe",
+          "andoran_spirit_of_liberty:feat:eagle_knight_candidate_golden_legion",
+          "andoran_spirit_of_liberty:feat:eagle_knight_candidate_steel_falcons",
+          "andoran_spirit_of_liberty:feat:eagle_knight_candidate_twilight_talons",
+          "andoran_spirit_of_liberty:feat:talmandor_s_lifting"
+        ]
+      },
+      "held": 0,
+      "pcgen": 6
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "andoran_spirit_of_liberty:monster:avoral"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "andoran_spirit_of_liberty:spell:detect_charm",
+          "andoran_spirit_of_liberty:spell:liberating_command",
+          "andoran_spirit_of_liberty:spell:summon_flight_of_eagles",
+          "andoran_spirit_of_liberty:spell:suppress_charms_and_compulsions"
+        ]
+      },
+      "held": 0,
+      "pcgen": 4
+    },
+    "template": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "andoran_spirit_of_liberty:trait:bellis_axe_master",
+          "andoran_spirit_of_liberty:trait:bellis_honey_harvester",
+          "andoran_spirit_of_liberty:trait:bellis_log_roller",
+          "andoran_spirit_of_liberty:trait:carpenden_lobber",
+          "andoran_spirit_of_liberty:trait:carpenden_roof_runner",
+          "andoran_spirit_of_liberty:trait:kobold_s_neighbor",
+          "andoran_spirit_of_liberty:trait:oregent_desperation",
+          "andoran_spirit_of_liberty:trait:oregent_timing",
+          "andoran_spirit_of_liberty:trait:oregent_vandal",
+          "andoran_spirit_of_liberty:trait:prismati_player"
+        ]
+      },
+      "held": 0,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 11,
+    "records_redacted": 8,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 64,
+        "date": "2009-11"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 41,
+        "file": "asol_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 54
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 64,
+        "variant": "Asol"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 64,
+        "variant": "Asol"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 64,
+        "variant": "Asol"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id andoran_spirit_of_liberty --pcgen-path pathfinder/paizo/player_companion/andoran_spirit_of_liberty (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/andoran_spirit_of_liberty/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id andoran_spirit_of_liberty --pcgen-path pathfinder/paizo/player_companion/andoran_spirit_of_liberty (after the join's generators), then check",
+      "what": "class_feature: 12 unit(s) not made in the lane",
+      "where": "data/corpus/andoran_spirit_of_liberty/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id andoran_spirit_of_liberty --pcgen-path pathfinder/paizo/player_companion/andoran_spirit_of_liberty (after the join's generators), then check",
+      "what": "equipment: 9 unit(s) not made in the lane",
+      "where": "data/corpus/andoran_spirit_of_liberty/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id andoran_spirit_of_liberty --pcgen-path pathfinder/paizo/player_companion/andoran_spirit_of_liberty (after the join's generators), then check",
+      "what": "feat: 6 unit(s) not made in the lane",
+      "where": "data/corpus/andoran_spirit_of_liberty/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id andoran_spirit_of_liberty --pcgen-path pathfinder/paizo/player_companion/andoran_spirit_of_liberty (after the join's generators), then check",
+      "what": "monster: 1 unit(s) not made in the lane",
+      "where": "data/corpus/andoran_spirit_of_liberty/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id andoran_spirit_of_liberty --pcgen-path pathfinder/paizo/player_companion/andoran_spirit_of_liberty (after the join's generators), then check",
+      "what": "spell: 4 unit(s) not made in the lane",
+      "where": "data/corpus/andoran_spirit_of_liberty/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id andoran_spirit_of_liberty --pcgen-path pathfinder/paizo/player_companion/andoran_spirit_of_liberty (after the join's generators), then check",
+      "what": "trait: 10 unit(s) not made in the lane",
+      "where": "data/corpus/andoran_spirit_of_liberty/trait/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/andoran_spirit_of_liberty\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/*.pcc"
+    }
+  ]
+}

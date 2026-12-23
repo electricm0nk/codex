@@ -1,0 +1,124 @@
+{
+  "campaign": "Guide to the River Kingdoms",
+  "generated_by": "scripts/book_lane.py",
+  "id": "guide_to_the_river_kingdoms",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 23,
+      "pcgen": 23
+    },
+    "deity": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "guide_to_the_river_kingdoms:equipment:poison_aconite_root",
+          "guide_to_the_river_kingdoms:equipment:poison_baneberry",
+          "guide_to_the_river_kingdoms:equipment:poison_calotropis",
+          "guide_to_the_river_kingdoms:equipment:poison_shamweed",
+          "guide_to_the_river_kingdoms:equipment:poison_thornapple",
+          "guide_to_the_river_kingdoms:equipment:salve_of_the_second_chance"
+        ]
+      },
+      "held": 0,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "guide_to_the_river_kingdoms:feat:touvette_defender"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "guide_to_the_river_kingdoms:spell:silverlight"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 47,
+    "records_redacted": 46,
+    "third_party_copyright_lines": [
+      4,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 58,
+        "date": "2010-03"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 48
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 59,
+        "variant": "GuideToTheRiverKingdoms"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 59,
+        "variant": "GuideToTheRiverKingdoms"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 59,
+        "variant": "GuideToTheRiverKingdoms"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id guide_to_the_river_kingdoms --pcgen-path pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms (after the join's generators), then check",
+      "what": "equipment: 6 unit(s) not made in the lane",
+      "where": "data/corpus/guide_to_the_river_kingdoms/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id guide_to_the_river_kingdoms --pcgen-path pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/guide_to_the_river_kingdoms/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id guide_to_the_river_kingdoms --pcgen-path pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms (after the join's generators), then check",
+      "what": "spell: 1 unit(s) not made in the lane",
+      "where": "data/corpus/guide_to_the_river_kingdoms/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/*.pcc"
+    }
+  ]
+}

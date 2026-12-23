@@ -900,6 +900,13 @@ fn main() {
             RuleSetId::ClassicTreasuresRevisited => "classic_treasures_revisited",
             RuleSetId::DarkMarkets => "dark_markets",
             RuleSetId::PathfinderSocietyFieldGuide => "pathfinder_society_field_guide",
+            RuleSetId::FactionGuide => "faction_guide",
+            RuleSetId::GuideToTheRiverKingdoms => "guide_to_the_river_kingdoms",
+            RuleSetId::RivalGuide => "rival_guide",
+            RuleSetId::SeekersOfSecrets => "seekers_of_secrets",
+            RuleSetId::AgentsOfEvil => "agents_of_evil",
+            RuleSetId::AlchemyManual => "alchemy_manual",
+            RuleSetId::Asol => "andoran_spirit_of_liberty",
             // END GENERATED book_registry rule_set_book_content_dump
         };
         let records = table.entries.len();

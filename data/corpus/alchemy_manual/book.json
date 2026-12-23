@@ -1,0 +1,289 @@
+{
+  "campaign": "Alchemy Manual",
+  "generated_by": "scripts/book_lane.py",
+  "id": "alchemy_manual",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "alchemy_manual:class_feature:barbarian_archetype_drunken_rager",
+          "alchemy_manual:class_feature:drunken_rager_drunken_rage",
+          "alchemy_manual:class_feature:drunken_rager_drunken_swing",
+          "alchemy_manual:class_feature:drunken_rager_improved_staggering_evasion",
+          "alchemy_manual:class_feature:drunken_rager_staggering_evasion",
+          "alchemy_manual:class_feature:drunken_rager_tolerance"
+        ]
+      },
+      "held": 0,
+      "pcgen": 6
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "alchemy_manual:equipment:acid_neutralizer",
+          "alchemy_manual:equipment:amp",
+          "alchemy_manual:equipment:artokus_s_fire",
+          "alchemy_manual:equipment:black_powder",
+          "alchemy_manual:equipment:blanch_bomb_adamantine",
+          "alchemy_manual:equipment:blanch_bomb_cold_iron",
+          "alchemy_manual:equipment:blanch_bomb_silver",
+          "alchemy_manual:equipment:bleeding_arrow",
+          "alchemy_manual:equipment:bleeding_bolt",
+          "alchemy_manual:equipment:bleeding_dart",
+          "alchemy_manual:equipment:bleeding_shuriken",
+          "alchemy_manual:equipment:bloating_solution",
+          "alchemy_manual:equipment:blood_boiling_pill",
+          "alchemy_manual:equipment:blood_chilling_pill",
+          "alchemy_manual:equipment:bloodgorge",
+          "alchemy_manual:equipment:boulderhead_bock",
+          "alchemy_manual:equipment:brewer_s_kit",
+          "alchemy_manual:equipment:brewer_s_kit_masterwork",
+          "alchemy_manual:equipment:brimstone",
+          "alchemy_manual:equipment:bunk",
+          "alchemy_manual:equipment:chameleon_ointment",
+          "alchemy_manual:equipment:cold_iron",
+          "alchemy_manual:equipment:congealer_spray",
+          "alchemy_manual:equipment:crucible",
+          "alchemy_manual:equipment:crucible_portable",
+          "alchemy_manual:equipment:cytillesh_spores",
+          "alchemy_manual:equipment:dancing_peonies_firework",
+          "alchemy_manual:equipment:darkwood",
+          "alchemy_manual:equipment:desiccating_lubricant",
+          "alchemy_manual:equipment:dew_of_lunary",
+          "alchemy_manual:equipment:drug_angel_s_trumpet",
+          "alchemy_manual:equipment:drug_black_pesh",
+          "alchemy_manual:equipment:drug_golden_pesh",
+          "alchemy_manual:equipment:durable_arrow",
+          "alchemy_manual:equipment:durable_bolt",
+          "alchemy_manual:equipment:durable_dart",
+          "alchemy_manual:equipment:durable_shuriken",
+          "alchemy_manual:equipment:dye_arrow",
+          "alchemy_manual:equipment:dye_bolt",
+          "alchemy_manual:equipment:dye_dart",
+          "alchemy_manual:equipment:dye_shuriken",
+          "alchemy_manual:equipment:essence_of_independence",
+          "alchemy_manual:equipment:eye_drops_of_the_unseen_master",
+          "alchemy_manual:equipment:filter",
+          "alchemy_manual:equipment:firecracker",
+          "alchemy_manual:equipment:firecracker_spirit",
+          "alchemy_manual:equipment:focusing_flask",
+          "alchemy_manual:equipment:frightful_war_paint",
+          "alchemy_manual:equipment:fungal_eyes",
+          "alchemy_manual:equipment:ginger_extract",
+          "alchemy_manual:equipment:gold",
+          "alchemy_manual:equipment:homunculus_clay",
+          "alchemy_manual:equipment:hookah",
+          "alchemy_manual:equipment:hookah_premium",
+          "alchemy_manual:equipment:hookah_traveler_s",
+          "alchemy_manual:equipment:icecap_ale",
+          "alchemy_manual:equipment:imposing_war_paint",
+          "alchemy_manual:equipment:incense_of_divinity",
+          "alchemy_manual:equipment:insight_leaves",
+          "alchemy_manual:equipment:instant_fertilizer",
+          "alchemy_manual:equipment:jumping_jenny_firework",
+          "alchemy_manual:equipment:lodestone_arrow",
+          "alchemy_manual:equipment:lodestone_bolt",
+          "alchemy_manual:equipment:lodestone_dart",
+          "alchemy_manual:equipment:lodestone_shuriken",
+          "alchemy_manual:equipment:longbeard_lambic",
+          "alchemy_manual:equipment:loyalty_transfusion",
+          "alchemy_manual:equipment:lyddric_essence",
+          "alchemy_manual:equipment:magnesium",
+          "alchemy_manual:equipment:mimic_fibers",
+          "alchemy_manual:equipment:mugwort_extract",
+          "alchemy_manual:equipment:myrrh",
+          "alchemy_manual:equipment:oozing_vat_gargantuan",
+          "alchemy_manual:equipment:oozing_vat_huge",
+          "alchemy_manual:equipment:oozing_vat_large",
+          "alchemy_manual:equipment:oozing_vat_medium",
+          "alchemy_manual:equipment:oozing_vat_small",
+          "alchemy_manual:equipment:pain_wheel",
+          "alchemy_manual:equipment:pesh",
+          "alchemy_manual:equipment:pheromone_arrow",
+          "alchemy_manual:equipment:pheromone_bolt",
+          "alchemy_manual:equipment:pheromone_dart",
+          "alchemy_manual:equipment:pheromone_shuriken",
+          "alchemy_manual:equipment:phosphorus",
+          "alchemy_manual:equipment:poison_alchemical_isolation",
+          "alchemy_manual:equipment:poison_belcher",
+          "alchemy_manual:equipment:poison_confabulation_powder",
+          "alchemy_manual:equipment:poison_count_ambras_s_punishment",
+          "alchemy_manual:equipment:poison_cytillesh_extract",
+          "alchemy_manual:equipment:poison_diffuser",
+          "alchemy_manual:equipment:poison_flaming_doom",
+          "alchemy_manual:equipment:poison_fury_gas",
+          "alchemy_manual:equipment:poison_liquid_persuation",
+          "alchemy_manual:equipment:poison_smell_of_fear",
+          "alchemy_manual:equipment:poison_vampire_s_kiss",
+          "alchemy_manual:equipment:purity_test",
+          "alchemy_manual:equipment:quicksilver",
+          "alchemy_manual:equipment:raining_arrow",
+          "alchemy_manual:equipment:raining_bolt",
+          "alchemy_manual:equipment:raining_dart",
+          "alchemy_manual:equipment:raining_shuriken",
+          "alchemy_manual:equipment:reaching_vines",
+          "alchemy_manual:equipment:realgar",
+          "alchemy_manual:equipment:retort",
+          "alchemy_manual:equipment:retort_of_control",
+          "alchemy_manual:equipment:salt",
+          "alchemy_manual:equipment:saltpeter",
+          "alchemy_manual:equipment:semblance_transfusion",
+          "alchemy_manual:equipment:shaman_s_paint",
+          "alchemy_manual:equipment:shriek_bomb",
+          "alchemy_manual:equipment:silence_dust",
+          "alchemy_manual:equipment:silver",
+          "alchemy_manual:equipment:skydragon_firework",
+          "alchemy_manual:equipment:slime_grenade",
+          "alchemy_manual:equipment:slow_burn_arrow",
+          "alchemy_manual:equipment:slow_burn_bolt",
+          "alchemy_manual:equipment:slow_burn_dart",
+          "alchemy_manual:equipment:slow_burn_shuriken",
+          "alchemy_manual:equipment:sparking_pinwheel_firework",
+          "alchemy_manual:equipment:spirit_of_glass",
+          "alchemy_manual:equipment:spirit_of_wine",
+          "alchemy_manual:equipment:splintercloud_arrow",
+          "alchemy_manual:equipment:splintercloud_bolt",
+          "alchemy_manual:equipment:splintercloud_dart",
+          "alchemy_manual:equipment:splintercloud_shuriken",
+          "alchemy_manual:equipment:stormstone",
+          "alchemy_manual:equipment:suffocating_powder",
+          "alchemy_manual:equipment:surge_syrup",
+          "alchemy_manual:equipment:tangleshot_arrow",
+          "alchemy_manual:equipment:tangleshot_bolt",
+          "alchemy_manual:equipment:tangleshot_dart",
+          "alchemy_manual:equipment:tangleshot_shuriken",
+          "alchemy_manual:equipment:tea_of_transference",
+          "alchemy_manual:equipment:trip_arrow",
+          "alchemy_manual:equipment:trip_bolt",
+          "alchemy_manual:equipment:trip_dart",
+          "alchemy_manual:equipment:trip_shuriken",
+          "alchemy_manual:equipment:tunnel_creeper",
+          "alchemy_manual:equipment:urea",
+          "alchemy_manual:equipment:vapors_of_easy_breath",
+          "alchemy_manual:equipment:vector_ink",
+          "alchemy_manual:equipment:vial_of_efficacious_medicine",
+          "alchemy_manual:equipment:vivifying_moxibustion_needles",
+          "alchemy_manual:equipment:winged_bottle",
+          "alchemy_manual:equipment:wyrm_s_breath_bitter"
+        ]
+      },
+      "held": 0,
+      "pcgen": 145
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "alchemy_manual:feat:improved_toxicological_timing",
+          "alchemy_manual:feat:instant_alchemy",
+          "alchemy_manual:feat:poison_focus",
+          "alchemy_manual:feat:subtle_poisoner",
+          "alchemy_manual:feat:sure_handed_alchemy",
+          "alchemy_manual:feat:toxicological_timing"
+        ],
+        "third-party COPYRIGHT line of the .pcc names it": [
+          "alchemy_manual:feat:craft_ooze"
+        ]
+      },
+      "held": 0,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 7,
+    "isogl": true,
+    "records_processed": 2,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/alchemy_manual",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 63,
+        "date": "2014-04"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 40,
+        "file": "am_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 53
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 63,
+        "variant": "AlchemyManual"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 63,
+        "variant": "AlchemyManual"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 63,
+        "variant": "AlchemyManual"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id alchemy_manual --pcgen-path pathfinder/paizo/player_companion/alchemy_manual (after the join's generators), then check",
+      "what": "class_feature: 6 unit(s) not made in the lane",
+      "where": "data/corpus/alchemy_manual/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id alchemy_manual --pcgen-path pathfinder/paizo/player_companion/alchemy_manual (after the join's generators), then check",
+      "what": "equipment: 145 unit(s) not made in the lane",
+      "where": "data/corpus/alchemy_manual/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id alchemy_manual --pcgen-path pathfinder/paizo/player_companion/alchemy_manual (after the join's generators), then check",
+      "what": "feat: 6 unit(s) not made in the lane",
+      "where": "data/corpus/alchemy_manual/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/alchemy_manual\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/alchemy_manual/*.pcc"
+    }
+  ]
+}
