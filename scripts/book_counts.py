@@ -4,6 +4,7 @@
     python3 scripts/book_counts.py --check   # exit 1 on a stale pin or a stale aggregate file
     python3 scripts/book_counts.py --write   # run the aggregate generators, then rewrite every stale pin
     python3 scripts/book_counts.py --pins-only --check|--write   # the pins alone (seconds, no cargo, no oracle)
+    python3 scripts/book_counts.py --pins-from-tests   # BY_HAND pins a test failure names, moved (scripts/pins_from_tests.py)
 
 Run it after the whole-tree generators, the converter and `rules_tables_package --write` (workflow-instruction.md
 section 5). Three parts, in this order:
@@ -241,8 +242,13 @@ def main() -> int:
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--write", action="store_true")
+    mode.add_argument("--pins-from-tests", action="store_true",
+                      help="run the BY_HAND tests and move each pin their failure names (scripts/pins_from_tests.py)")
     ap.add_argument("--pins-only", action="store_true", help="skip STEPS (the generators); pins only")
     args = ap.parse_args()
+    if args.pins_from_tests:
+        import pins_from_tests
+        return pins_from_tests.main([])
 
     failed = 0 if args.pins_only else run_steps("write" if args.write else "check")
     found = write(REPO) if args.write else stale(REPO)
