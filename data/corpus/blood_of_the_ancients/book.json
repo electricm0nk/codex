@@ -1,0 +1,18 @@
+{
+  "campaign": "Blood of the Ancients",
+  "generated_by": "scripts/book_lane.py",
+  "id": "blood_of_the_ancients",
+  "kinds": {},
+  "license": {
+    "copyright_lines": 0,
+    "isogl": true,
+    "records_processed": 0,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/blood_of_the_ancients",
+  "schema_version": 1,
+  "todo": []
+}
