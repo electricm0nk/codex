@@ -98,7 +98,7 @@ BY_HAND = [
     ("cache_gen feat gap and class feature census pins", "crates/codex-ingest/src/pcgen_import/cache_gen/feat_gap.rs, crates/codex-ingest/src/pcgen_import/cache_gen/class_feature.rs",
      "cargo test --locked -p codex-ingest --lib -- pcgen_import::cache_gen::"),
     ("desktop spell and equipment catalog counts, feat categories", "apps/desktop/src-tauri/src/spell_catalog.rs, apps/desktop/src-tauri/src/equipment_catalog.rs, apps/desktop/src-tauri/src/feat_catalog.rs",
-     "cd apps/desktop/src-tauri && cargo test --locked --lib -- spell_catalog:: equipment_catalog:: feat_catalog::"),
+     "cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- spell_catalog:: equipment_catalog:: feat_catalog::"),
     ("market fixtures (the test writes them: its run is the switch)", "tests/fixtures/market/market-counts.json, tests/fixtures/market/market-rows.jsonl",
      "cd apps/desktop/src-tauri && cargo test --locked --test market_counts"),
     ("ui smoke spec figures", "apps/desktop/scripts/ui-smoke/spec.json", "the screen tests, apps/desktop/scripts/ui-smoke (run by the join, not here)"),

@@ -6,7 +6,8 @@
                                                         excluded: not in the pinned data, ambiguous), tab-separated
   book_lane.py run --id <id> --pcgen-path <path> [--repo <root>]
                                                         writes <repo>/data/corpus/<id>/book.json and LICENSE.json
-  book_lane.py check --id <id> [--repo <root>]          the lane check (below); exit 0 = green
+  book_lane.py check --id <id> [--repo <root>] [--after-join]
+                                                        the lane check (below); exit 0 = green
 
 `run` counts the book's units with the work-inventory rules (`book_inventory_producer.enumerate_corpus`, the
 book added in memory beside the `BOOK_DIRS` rows, so no shared file is edited), reads the license split from the
@@ -18,7 +19,8 @@ in book.json. Running `run` again after the join's generators wrote records reco
 `check` reads only the book's own folder and the PCGen oracle: book.json schema; per kind held plus excluded
 equals PCGen; the held count equals the records on disk; every record has a `license`; a redacted record's
 `pi_field` carries the marker; each needed book is held (its folder is in data/corpus) or is a PCGen book folder
-(a lane), or is an excluded need with its reason (run writes a todo entry for it); every JSON file parses; the oracle is on the pin book.json names.
+(a lane), or is an excluded need with its reason (run writes a todo entry for it); every JSON file parses; the oracle is on the pin book.json names;
+the folder holds a record, unless units still wait for the join (with `--after-join`, the join is done: none may wait).
 
 Exit: 0 ok; 1 check failed or refused; 2 usage.
 """
@@ -215,7 +217,9 @@ def run(repo: str, book: str, rel: str) -> dict:
         raise Refused("UNCLASSIFIED_FILES " + " ".join(en[book]["unknown"]))
     units = [u for u in units if u["source_book"] == book]
     root = os.path.join(repo, "data", "corpus", book)
+    before = {p: open(p, "rb").read() for _k, p in records(root)}
     lane_todo = make_records(repo, corpus, book, rel, units, root)
+    keep_unchanged_stamps(before)
     lic, third_lines = license_split(corpus, rel)
     tp_names = third_party_names(third_lines)
     held = held_sources(root)
@@ -259,7 +263,11 @@ def run(repo: str, book: str, rel: str) -> dict:
         "kinds": dict(sorted(kinds.items())), "needs": book_needs, "todo": todo,
         "generated_by": "scripts/book_lane.py",
     }
-    write_json(os.path.join(root, "book.json"), manifest)
+    path = os.path.join(root, "book.json")
+    if os.path.isfile(path):  # keys run does not make (`registry`, written by book_registry.py --join) stay
+        old = json.load(open(path, encoding="utf-8"))
+        manifest.update({k: v for k, v in old.items() if k not in manifest})
+    write_json(path, manifest)
     write_license(root, book, rel, manifest["license"])
     return manifest
 
@@ -318,6 +326,22 @@ def make_records(repo: str, corpus: str, book: str, rel: str, units: list[dict],
     return todo
 
 
+def keep_unchanged_stamps(before: dict[str, bytes]) -> None:
+    """A rerun re-stamps `ingested_at` on every record it rewrites; a record that differs in nothing else keeps
+    its old bytes, so a rerun changes only the records it really changed."""
+    def unstamped(raw: bytes) -> dict:
+        d = json.loads(raw)
+        d.pop("ingested_at", None)
+        return d
+    for p, old in before.items():
+        if not os.path.isfile(p):
+            continue
+        new = open(p, "rb").read()
+        if new != old and unstamped(new) == unstamped(old):
+            with open(p, "wb") as fh:
+                fh.write(old)
+
+
 def write_json(path: str, doc: dict) -> None:
     tmp = f"{path}.tmp{os.getpid()}"
     with open(tmp, "w", encoding="utf-8") as fh:
@@ -373,7 +397,7 @@ def write_license(root: str, book: str, rel: str, lic: dict) -> None:
 
 # --- the check ----------------------------------------------------------------------------------------
 
-def check(repo: str, book: str) -> list[str]:
+def check(repo: str, book: str, after_join: bool = False) -> list[str]:
     root = os.path.join(repo, "data", "corpus", book)
     errs: list[str] = []
     for dirpath, _d, files in os.walk(root):
@@ -428,6 +452,10 @@ def check(repo: str, book: str) -> list[str]:
     held_total = sum(k["held"] for k in m["kinds"].values())
     if held_total > sum(on_disk.values()):
         errs.append(f"book.json holds {held_total} unit(s), {sum(on_disk.values())} record(s) on disk")
+    waits = sum(len(v) for k in m["kinds"].values() for r, v in k["excluded"].items() if r == JOIN)
+    if not on_disk and (after_join or not waits):  # an empty folder is a book the corpus license test refuses
+        errs.append(f"zero records on disk ({waits} unit(s) wait for the join): the corpus license test refuses a "
+                    "book with no record; the join leaves this book out (workflow-instruction.md section 5)")
     lic = m["license"]
     if lic.get("records_processed") != sum(on_disk.values()):
         errs.append(f"license.records_processed {lic.get('records_processed')} != {sum(on_disk.values())} on disk")
@@ -462,6 +490,7 @@ def main(argv=None) -> int:
     c = sub.add_parser("check")
     c.add_argument("--id", required=True)
     c.add_argument("--repo", default=REPO)
+    c.add_argument("--after-join", action="store_true", help="the join's generators have run: an empty book fails")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "needs":
@@ -474,7 +503,7 @@ def main(argv=None) -> int:
             print(f"{a.id}: " + ", ".join(f"{k} {v['pcgen']} pcgen / {v['held']} held" for k, v in m["kinds"].items())
                   + f"; {len(m['needs'])} need(s); {len(m['todo'])} todo entr(ies)")
             return 0
-        errs = check(os.path.abspath(a.repo), a.id)
+        errs = check(os.path.abspath(a.repo), a.id, a.after_join)
     except (Refused, INV.Refused) as e:
         print(f"REFUSED {e}", file=sys.stderr)
         return 1

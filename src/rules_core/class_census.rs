@@ -2431,6 +2431,18 @@ mod tests {
         format!("measured total={} ({})", entries.len(), parts.join(", "))
     }
 
+    /// The prestige population of the entry-requirement fixture (`python3
+    /// scripts/census_prestige_class_entry_requirements.py` writes it;
+    /// `prestige_list_matches_the_entry_requirement_fixture` holds the census to it). The slow
+    /// tests read it, so a batch that adds prestige classes moves the fixture, not them.
+    fn fixture_prestige() -> usize {
+        crate::rules_core::pilot_compute::prestige_class_entry_gate::prestige_class_entry_requirements().len()
+    }
+
+    /// The non-prestige id set (31+3+20+7+2 GenericOnly), pinned by
+    /// `census_id_set_matches_the_published_partition`.
+    const NON_PRESTIGE: usize = 63;
+
     #[test]
     fn every_registry_is_swept_once() {
         let entries = census();
@@ -2512,7 +2524,7 @@ mod tests {
         // `GenericOnly` APG `Ex-*` classes (see `every_registry_is_swept_once`).
         // 138 since technology_guide's Technomancer joined the prestige family; 141 with the first book lane
         // batch's 3 prestige classes.
-        assert_eq!(entries.len(), 141, "merged census id set moved off 141 (135 + 2 GenericOnly + the Technomancer + 3 lane prestige classes)");
+        assert_eq!(entries.len(), NON_PRESTIGE + fixture_prestige(), "merged census id set is not the non-prestige set plus the fixture's prestige classes");
 
         let mut by_family: BTreeMap<ClassFamily, BTreeSet<String>> = BTreeMap::new();
         for entry in entries.values() {
@@ -2523,15 +2535,15 @@ mod tests {
             .filter(|(family, _)| **family != ClassFamily::Prestige)
             .map(|(_, ids)| ids.len())
             .sum();
-        assert_eq!(non_prestige_total, 63, "non-prestige id SET moved off 31+3+20+7+2 GenericOnly=63");
+        assert_eq!(non_prestige_total, NON_PRESTIGE, "non-prestige id SET moved off 31+3+20+7+2 GenericOnly=63");
         assert_eq!(
             by_family.get(&ClassFamily::Prestige).map(BTreeSet::len).unwrap_or(0),
-            78,
-            "prestige id SET moved off 78 (the published 74 + the Technomancer + 3 lane prestige classes)"
+            fixture_prestige(),
+            "prestige id SET is not the fixture's prestige population"
         );
         // The SET-level check the count-only test does not make: summing
-        // each family's own de-duplicated SET size must still reach the 138
-        // the census holds (`entries.len()` above; 137 -> 138 with the Technomancer) --
+        // each family's own de-duplicated SET size must still reach the total
+        // the census holds (`entries.len()` above) --
         // a duplicate class id inside one family's `BTreeSet` would
         // silently undercount only THAT family's own set without this
         // line, while `every_registry_is_swept_once`'s literal per-family
@@ -2539,8 +2551,8 @@ mod tests {
         // either, since both would still read off the same underlying map.
         let union_of_family_sets: usize = by_family.values().map(BTreeSet::len).sum();
         assert_eq!(
-            union_of_family_sets, 141,
-            "family id sets do not partition the full 141 -- {by_family:?}"
+            union_of_family_sets, entries.len(),
+            "family id sets do not partition the census -- {by_family:?}"
         );
 
         // The real, engine-derived half of review finding 12d's pin:
@@ -3414,8 +3426,7 @@ mod tests {
         let entries = census();
         let prestige = prestige_entries(&entries);
         // Each entry is swept once below, so this pins the swept population too.
-        // 75 -> 78: the first book lane batch's 3 prestige classes.
-        assert_eq!(prestige.len(), 78, "measured prestige population moved off 78");
+        assert_eq!(prestige.len(), fixture_prestige(), "measured prestige population is not the fixture's");
         let fixture = load_sweep_fixture().expect("shared deterministic fixture must load cleanly");
         let mut missing: Vec<String> = Vec::new();
         for entry in &prestige {
@@ -3850,8 +3861,7 @@ mod tests {
         let fixture = load_sweep_fixture().expect("shared fixture loads");
         let entries = census();
         let rows = roster_reasons(&fixture, &entries);
-        // 138 -> 141: the first book lane batch's 3 prestige classes.
-        assert_eq!(rows.len(), 141, "census id count moved off 141");
+        assert_eq!(rows.len(), NON_PRESTIGE + fixture_prestige(), "census id count is not the non-prestige set plus the fixture's prestige classes");
 
         let mut by_reason: BTreeMap<RosterReason, Vec<String>> = BTreeMap::new();
         for (entry, sweep, reason) in &rows {
