@@ -13,8 +13,8 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 
 | Value | Start (lead's estimate) | Set after the pilot | Source |
 |---|---|---|---|
-| Time box per lane | 45 min | | P0 receipt |
-| Lanes in flight | 8 | | P0 receipt (peak memory) |
+| Time box per lane | 45 min | 20 min | P0 receipt |
+| Lanes in flight | 8 | 12 | P0 receipt (peak memory) |
 | Join fix time box | 2 h | | |
 
 ## Cycle log
@@ -25,6 +25,8 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 - 2026-12-23 04:05 resume (new lead, run 2). Preflight ok: tree clean, `df -h $HOME` 1.1T free, `bash scripts/fetch-pcgen-oracle.sh` exit 0, `subtask of: CODEX-201` 149 cards. Started: B1 (CODEX-204) from WIP `74491fd9d6`, B5 (CODEX-208) from zero; one workflow each, opus. B2, B3 and the lanes wait for B1.
 - 2026-12-23 (lead, without the operator; card CODEX-204, tag `todd-review`): B1 has a time box of 2 hours. If it is not Done then, no lane starts by another way; the block goes in `HANDOFF.md` and here.
 - 2026-12-23 (lead): lanes skip the two pilot books (held since `8e7eb99e3b`); a lane edits no shared file, not this file and not `todo.md`; a lane runs no cargo.
+- 2026-12-23 04:26 B1 (CODEX-204) Done: `113d2517f5` on `tranche-50`, receipt `artifacts/track-b/B1.md`; shared tool `$HOME/cargo-target/stc50-lane-tool/bin/book_lane_data` built from that commit. The lane makes the Python kinds, member typing, the `_settled/` bundles, `LICENSE.json` and `book.json`; the other kinds are made at the join (one todo entry per kind in `book.json`).
+- 2026-12-23 04:27 (lead, D-9 set): time box 20 minutes per lane; 12 lanes in flight. Source: B1 receipt proof (`/usr/bin/time -f '%e s %M KB'` on `distant_worlds`: about 18 s and 105 MB per run, two at once) and the P0 receipt (about 7 minutes per book on the old tools); host at the start: `uptime` load 1.9, `free -g` 109 G available. Started: 127 book lanes in table order (the 2 pilot books are held), sonnet; B2 then B3, opus.
 
 ## Batches
 

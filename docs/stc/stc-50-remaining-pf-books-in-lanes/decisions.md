@@ -95,6 +95,10 @@ Set after the pilot (P0 receipt). **Starting value: 45 minutes per lane (lead's 
 2 hours, not counting the wait for the check (lead's estimate). Lanes in flight at once: set after the pilot from its
 peak memory; starting value 8 (lead's estimate).
 
+**Set 2026-12-23 (lead, after P0 and B1): 20 minutes per lane, 12 lanes in flight.** One lane run on the B1 tool took about
+18 s and 105 MB (`artifacts/track-b/B1.md`, proof on `distant_worlds`); the box is for the agent's whole turn. The lead
+raises or lowers the lane count between waves from `uptime` and `free -g`.
+
 ## D-10. Models, set on every agent call
 
 Lanes and P0: `sonnet`. Track B, batch joins, Z1: `opus`. **Chassis/overlay rule overridden:** overlay §14 "Opus for
