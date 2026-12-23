@@ -22,6 +22,9 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 - 2026-12-22 package built (`tranche-50`). No card started.
 - 2026-12-22 B4 (CODEX-207) Done: root sweep `--no-fail-fast` in `pr-tests.yml`; `concurrency` with `cancel-in-progress: true` keyed per PR on the 7 pull request workflows that lacked it; test `scripts/tests/test_pr_tests_workflow.py` (class `Concurrency`).
 - 2026-12-22 P0 (CODEX-203) Done: pilot on today's tools, two books (`dragon_empires_gazetteer` 42 records, `pathfinder_society_field_guide` 518); about 14 min wall for both, cold cargo build 201 s and 2.3 GB, largest generator run 471 MB; the 14-row list of shared-file touches for B1 is at the top of `artifacts/lanes/p0-pilot.md`.
+- 2026-12-23 04:05 resume (new lead, run 2). Preflight ok: tree clean, `df -h $HOME` 1.1T free, `bash scripts/fetch-pcgen-oracle.sh` exit 0, `subtask of: CODEX-201` 149 cards. Started: B1 (CODEX-204) from WIP `74491fd9d6`, B5 (CODEX-208) from zero; one workflow each, opus. B2, B3 and the lanes wait for B1.
+- 2026-12-23 (lead, without the operator; card CODEX-204, tag `todd-review`): B1 has a time box of 2 hours. If it is not Done then, no lane starts by another way; the block goes in `HANDOFF.md` and here.
+- 2026-12-23 (lead): lanes skip the two pilot books (held since `8e7eb99e3b`); a lane edits no shared file, not this file and not `todo.md`; a lane runs no cargo.
 
 ## Batches
 
@@ -36,3 +39,4 @@ Questions for the operator only (D-2). Card lines go in the cycle log, never her
 
 - 2026-12-22 (OPERATOR): version `0.50.x` (D-12: J1 sets `0.50.0`); waiting cards out; no knowledge graph. The operator asked what the card deck is; it stays out until the operator says otherwise (OPEN-4).
 - 2026-12-22 (lead): go. The operator answered the lead's start question with these rulings. Run 1: P0, B1, B4, B5 at once; B2 then B3 after B1.
+- 2026-12-22 evening (OPERATOR, to the new lead): start at 04:05 America/New_York with the widest parallel run; race rules (D-2); sonnet for lanes, opus for track B and joins; the lead opens and merges each batch pull request into `develop`, never `develop` to `test` or `test` to `main`; if the lane tool cannot be finished, no lanes by another way. "i have no other instructions for this run."
