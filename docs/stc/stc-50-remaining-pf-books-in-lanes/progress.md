@@ -37,12 +37,16 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 - 2026-12-23 07:25 J1 pushed: `b0fd6ab3ea` on `tranche-50` (9 lane books and the 2 pilot books; receipt `artifacts/joins/J1.md`). The join made equipment, equipment modifier, feat and class feature; spell, monster, monster ability, class and companion stay todo (T-6 to T-9). Pull request #461 into `develop` opened 07:27. Correction: batch 1 has 9 lane books, not 8 (`awk -F'|' '$4==1' ` on the book table of `content-unit-inventory.md` gives 10 rows, one is a pilot book).
 - 2026-12-23 07:30 J2 (CODEX-210) prepare started on top of the J1 head, branch `stc50/batch-2-prep` (epic-breakdown.md section 1 allows it); 9 lane books. Decision (lead): the prepare branch is never pushed to `tranche-50`; after #461 merges its commits move onto `origin/develop` under a new branch name, so no force push is needed.
 - 2026-12-23 07:40 #461 check, round 1: job "Classify changed files" failed at `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` (`string_or_data: 0 -> 214`): the lane tool and the held `book.json` files carry package names as data. GitHub skipped the root and desktop test jobs because of it. Fix round 1 started (one push). The join ran the guard's selftest but not the guard; the fix adds the guard to the section 6 list.
+- 2026-12-23 14:35 #461 fix round 2 pushed: `bd00293914` (6 root tests, 3 desktop jobs, one real defect: 3 prestige classes had no chassis; receipt `artifacts/joins/J1.md` "Fix round 2"). Third check started.
+- 2026-12-23 J2, J3, J4 prepared on their own branches on top of the first J1 head: `stc50/batch-2-prep` `3db600fead` (7 of 9 books), `stc50/batch-3-prep` `a019581dbe` (8 of 10), `stc50/batch-4-prep` `cecdb2acac` (9 of 10). Left out, each a todo entry in its receipt: `andoran_spirit_of_liberty` (class differs from a later printing), `dungeons_of_golarion`, `bastards_of_golarion`, `cheliax_empire_of_devils` (book id holds a blacklisted term), `blood_of_the_ancients` (zero records). Decision (lead): the prepare steps are chained; the pull requests stay one at a time (D-4).
+- 2026-12-23 15:50 J2 land started: batch 2 moves onto `bd00293914` as branch `stc50/batch-2`. Decision (lead): no more prepare steps on the old head; each later batch lands on the one before it.
+- 2026-12-23 16:40 run 3 started after the operator's direction (D-15): 7 tool fixes and 9 triage agents.
 
 ## Batches
 
 | Batch | Lanes Done | PR | Check | Merged | Alpha |
 |---|---|---|---|---|---|
-| 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), fix round 1 running | | |
+| 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), round 2 red (root and desktop tests), round 3 running on `bd00293914` | | |
 
 ## Open blockers
 
@@ -53,3 +57,4 @@ Questions for the operator only (D-2). Card lines go in the cycle log, never her
 - 2026-12-22 (OPERATOR): version `0.50.x` (D-12: J1 sets `0.50.0`); waiting cards out; no knowledge graph. The operator asked what the card deck is; it stays out until the operator says otherwise (OPEN-4).
 - 2026-12-22 (lead): go. The operator answered the lead's start question with these rulings. Run 1: P0, B1, B4, B5 at once; B2 then B3 after B1.
 - 2026-12-22 evening (OPERATOR, to the new lead): start at 04:05 America/New_York with the widest parallel run; race rules (D-2); sonnet for lanes, opus for track B and joins; the lead opens and merges each batch pull request into `develop`, never `develop` to `test` or `test` to `main`; if the lane tool cannot be finished, no lanes by another way. "i have no other instructions for this run."
+- 2026-12-23 16:30 (OPERATOR): "we are hardly making a dent in our quota - we need to be throwing more at it!" Recorded as D-15.

@@ -127,3 +127,19 @@ If yes, the graph card is the last card, after the last merge.
 Lane check and batch-join quick stages: local. Wide check: GitHub (`pr-tests.yml`). The test broker owns the two test
 machines; no direct ssh. `scripts/run_tests.sh` cannot lease yet: that is todo entry T-1, since no card of track B needs
 a leased machine.
+
+## D-15. More work at the same time (operator, 2026-12-23 16:30)
+
+Operator: "we are hardly making a dent in our quota - we need to be throwing more at it!"
+
+Lead's reading (decision of the lead, the operator may correct it): the batch pull requests stay one at a time (D-4), so
+more agents go to work that does not need the pull request line:
+
+- 7 tool fixes at once, each in its own tree and branch `stc50/fix-<name>`: neutral names, spells, monsters and
+  companions, classes, traits, join tools, pins set by one command. They close todo rows T-6 to T-9, T-11 to T-13, T-15
+  and let the dropped books join.
+- A triage with no build of the books of batches 5 to 13, one sonnet agent per batch: which books join, which need a
+  tool fix first.
+
+The limit is the host, not the quota: builds share 24 cores and the cargo slot limit of `scripts/run_tests.sh`
+(`nproc`; `grep -n MAX_CARGO scripts/run_tests.sh`).

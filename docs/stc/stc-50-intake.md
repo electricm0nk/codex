@@ -135,3 +135,8 @@ The first proposal, kept for the record:
 
 `CODEX-193`, `CODEX-150`, `CODEX-135`, `CODEX-101` (tag `next-package-intake`), `CODEX-178` (tag `STC-49-intake`).
 The operator decides which move to STC-50.
+
+## Operator direction, 2026-12-23 16:30 (during the run)
+
+"we are hardly making a dent in our quota - we need to be throwing more at it!"
+The lead reads it as: use more agents at the same time. It changes no earlier ruling. Record: decisions.md D-15.
