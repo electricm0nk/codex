@@ -131,6 +131,36 @@ pub fn newest_printings(
     candidates.iter().filter_map(|(pair, ids)| newest_printing(tree, by_id, ids).map(|w| (pair.clone(), w))).collect()
 }
 
+/// One class principal's printing, as [`newest_class_printing`] reads it.
+pub struct ClassPrinting {
+    pub id: RuleId,
+    /// The principal's `CLASS:` row: its name and its `KEY:` (else the name), upper case; `None`
+    /// when the principal's first row is no class row in the pinned tree.
+    pub identity: Option<(String, String)>,
+    pub tags: Vec<String>,
+    pub source_date: Option<String>,
+    pub variant_line: bool,
+}
+
+/// The newest printing of a class several books print, when the reference resolver gave no
+/// verdict: a later printing may revise the class's numbers (Steel Falcon, `asol_classes.lst:10`
+/// 5 levels and a poor Will save, `ag_classes.lst:397` 10 levels and a good Will save), so the
+/// rows cannot be compared token for token, and a class row states no `DESC:`. PCGen keys a class
+/// by its `KEY:` (else its name), so printings under one name and key, in no variant-line book,
+/// with the same `TYPE:` tags (a base class is never a prestige class's reprint), are one class;
+/// every book must have a `SOURCEDATE:` and exactly one carries the latest.
+pub fn newest_class_printing(printings: &[ClassPrinting]) -> Option<RuleId> {
+    let first = printings.first()?;
+    if printings.len() < 2 || printings.iter().any(|p| p.variant_line || p.identity.is_none() || p.identity != first.identity || p.tags != first.tags) {
+        return None;
+    }
+    let dates: Vec<&String> = printings.iter().map(|p| p.source_date.as_ref()).collect::<Option<_>>()?;
+    let latest = dates.iter().max()?;
+    let mut newest = printings.iter().zip(&dates).filter(|(_, d)| *d == latest);
+    let (winner, _) = newest.next()?;
+    newest.next().is_none().then(|| winner.id.clone())
+}
+
 /// SD-36 F6c: the supersession reading, exported where the runtime reads it. Every class principal
 /// (`<book>:class:<slug>`) whose slug another book's class principal also states gets
 /// `provenance.printing`: its book's `SOURCEDATE:`, the sorted list of those printings, and the
@@ -162,10 +192,33 @@ pub fn stamp_class_printings(
             })
             .find(|winner| ids.contains(winner))
     };
+    let principals: BTreeMap<&str, &SheetRule> = files.values().filter_map(|rules| rules.first()).map(|r| (r.id.as_str(), r)).collect();
+    let class_printing = |id: &RuleId| -> ClassPrinting {
+        let rule = principals.get(id.as_str());
+        let book = rule.map_or("", |r| r.provenance.book.as_str());
+        let row = rule.and_then(|r| r.provenance.closure_rows.first()).and_then(|row| {
+            let (path, line) = row.rsplit_once(':')?;
+            let line: usize = line.parse().ok()?;
+            let file = tree.file_index(path)?;
+            (line > 0 && line <= tree.files[file].lines.len()).then(|| tree.row_text(RowRef { file, line }))
+        });
+        let identity = row.map(tokenize_row).filter(|(name, _)| name.starts_with("CLASS:")).map(|(name, tokens)| {
+            let name = name.to_ascii_uppercase();
+            let key = tokens.iter().find(|(k, _)| k == "KEY").map_or_else(|| name.clone(), |(_, v)| v.trim().to_ascii_uppercase());
+            (name, key)
+        });
+        ClassPrinting {
+            id: id.clone(),
+            identity,
+            tags: rule.map(|r| r.tags.clone()).unwrap_or_default(),
+            source_date: tree.source_dates.get(book).cloned(),
+            variant_line: VARIANT_LINE_BOOKS.books(tree.system).contains(&book),
+        }
+    };
     let mut readings: BTreeMap<RuleId, (Vec<RuleId>, Option<RuleId>)> = BTreeMap::new();
     for ids in groups.values_mut() {
         ids.sort();
-        let newest = verdict(ids);
+        let newest = verdict(ids).or_else(|| newest_class_printing(&ids.iter().map(&class_printing).collect::<Vec<_>>()));
         for id in ids.iter() {
             readings.insert(id.clone(), (ids.clone(), newest.clone()));
         }
@@ -183,4 +236,43 @@ pub fn stamp_class_printings(
     }
     stamped.sort();
     stamped
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn printing(id: &str, name: &str, tags: &[&str], date: Option<&str>) -> ClassPrinting {
+        ClassPrinting {
+            id: id.to_owned(),
+            identity: Some((name.to_owned(), name.to_owned())),
+            tags: tags.iter().map(|t| t.to_string()).collect(),
+            source_date: date.map(str::to_owned),
+            variant_line: false,
+        }
+    }
+
+    #[test]
+    fn a_class_two_books_print_resolves_to_its_newest_printing_whatever_its_numbers() {
+        let older = printing("companion:class:steel_falcon", "CLASS:STEEL FALCON", &["PC", "Prestige"], Some("2011-08"));
+        let newer = printing("guide:class:steel_falcon", "CLASS:STEEL FALCON", &["PC", "Prestige"], Some("2017-06"));
+        let winner = Some("guide:class:steel_falcon".to_owned());
+        assert_eq!(newest_class_printing(&[older, newer]), winner);
+        let older = printing("companion:class:steel_falcon", "CLASS:STEEL FALCON", &["PC", "Prestige"], Some("2011-08"));
+        let newer = printing("guide:class:steel_falcon", "CLASS:STEEL FALCON", &["PC", "Prestige"], Some("2017-06"));
+        assert_eq!(newest_class_printing(&[newer, older]), winner, "in any order");
+    }
+
+    #[test]
+    fn a_class_printing_is_not_resolved_without_one_identity_one_latest_date_and_no_variant_line() {
+        let a = || printing("a:class:x", "CLASS:X", &["PC", "Prestige"], Some("2011-08"));
+        let b = || printing("b:class:x", "CLASS:X", &["PC", "Prestige"], Some("2017-06"));
+        assert_eq!(newest_class_printing(&[a()]), None, "one printing");
+        assert_eq!(newest_class_printing(&[a(), ClassPrinting { identity: Some(("CLASS:Y".into(), "CLASS:Y".into())), ..b() }]), None, "two names");
+        assert_eq!(newest_class_printing(&[a(), ClassPrinting { identity: None, ..b() }]), None, "no class row");
+        assert_eq!(newest_class_printing(&[a(), ClassPrinting { tags: vec!["PC".into(), "Base".into()], ..b() }]), None, "base vs prestige");
+        assert_eq!(newest_class_printing(&[a(), ClassPrinting { source_date: None, ..b() }]), None, "an undated book");
+        assert_eq!(newest_class_printing(&[a(), ClassPrinting { source_date: Some("2011-08".into()), ..b() }]), None, "a tie");
+        assert_eq!(newest_class_printing(&[a(), ClassPrinting { variant_line: true, ..b() }]), None, "a variant line");
+    }
 }

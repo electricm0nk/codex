@@ -80,6 +80,14 @@
         "module": "melee_tactics_toolbox"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 15,
+        "comment": [
+          "    // Its class lines only modify other books' classes (no class record of its own today)."
+        ]
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 23,

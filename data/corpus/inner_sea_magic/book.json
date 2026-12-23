@@ -89,6 +89,11 @@
         "module": "inner_sea_magic"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 6
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 12,

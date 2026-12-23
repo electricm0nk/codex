@@ -146,6 +146,11 @@
         "module": "inner_sea_gods"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 4
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 10,

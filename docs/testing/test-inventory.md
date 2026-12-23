@@ -14,7 +14,7 @@ tier (`scripts/slow-tier.tsv`); `run_cost` is seconds, the sum of the unit's per
 `cargo test` sweep, `-` where no per-test time was measured (every non-Rust unit); `renamed_from` is the unit's
 earlier path, `-` if it kept its name.
 
-1448 units.
+1449 units.
 
 | path | kind | purpose | verdict | evidence | tier | run_cost | renamed_from |
 |---|---|---|---|---|---|---|---|
@@ -430,6 +430,7 @@ earlier path, `-` if it kept its name.
 | crates/codex-ingest/src/pcgen_import/sheet_rule/always_held.rs | rust-src | Checks that only unconditional AUTOMATIC ability grants on stat and save rows are treated as held by every character. | KEEP | Asserts only an unconditional AUTOMATIC grant is global; gated, virtual and TYPE= grants are not. | default | 0.0 | - |
 | crates/codex-ingest/src/pcgen_import/sheet_rule/attest.rs | rust-src | Checks that a class rule's closure-complete attestation turns false when any rule in its grant closure carries a defect. | KEEP | 2 tests assert closure-complete attestation is false when any closure rule has a defect, including inherited base-class defects. | default | 0.0 | - |
 | crates/codex-ingest/src/pcgen_import/sheet_rule/closure.rs | rust-src | Checks that the converter's pinned source tree indexes record closures, class level lines, category parents and variable contributors correctly. | KEEP | 14 tests pin pinned-tree closure indexes: system subtree, row identity, file family, class anchoring, ability-category parents, variable rows. | default | 0.0 | - |
+| crates/codex-ingest/src/pcgen_import/sheet_rule/reprint.rs | rust-src | Checks that a class several books print resolves to its newest printing when the printings share a class name, key and type, and to none on two names, a base-or-prestige mismatch, an undated book, a tie or a variant line. | KEEP | 2 tests pin the class newest-printing rule: the revised reprint in any order, and the six refusals. | default | 0.0 | - |
 | crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs | rust-src | Checks that a record's closure converts to sheet rules with grants, folded facets, Starfinder stat rows, a firearm's misfire and capacity (its FUMBLERANGE where no special property states one), and named defects, and a class-level variable the oracle misspells reads the class level. | KEEP | 14 tests across 6 modules pin ADD/type-selector grants, MOD facet folding, Starfinder text and stat rows, two-TYPE lines, a firearm's misfire (special property or FUMBLERANGE) and capacity lines ability-pool defect repair and the misspelt class-level variable repair. | default | 0.0 | - |
 | crates/codex-ingest/src/pcgen_import/sheet_rule/ctx.rs | rust-src | Checks that the conversion context resolves category references through parents, reports ambiguity, and folds typed bonuses by stacking rule. | KEEP | 10 tests pin parent-category retry, ambiguity reporting, var id folding, gate splitting and typed stacking fold. | default | 0.0 | - |
 | crates/codex-ingest/src/pcgen_import/sheet_rule/formula.rs | rust-src | Checks that source formulas parse and lower to exact expressions with comparisons encoded in the Min/Max form. | KEEP | 3 tests pin the source formula parser, exact rational literals and the Min/Max comparison encoding. | default | 0.0 | - |

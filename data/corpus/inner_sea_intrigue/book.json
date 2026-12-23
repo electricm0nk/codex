@@ -113,6 +113,11 @@
         "module": "inner_sea_intrigue"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 5
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 15,

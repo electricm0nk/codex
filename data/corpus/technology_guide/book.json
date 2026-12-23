@@ -103,6 +103,14 @@
         "module": "technology_guide"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 14,
+        "comment": [
+          "    // A Campaign Setting book added through the one book table: one prestige class (Technomancer)."
+        ]
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 24,

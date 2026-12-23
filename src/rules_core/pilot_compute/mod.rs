@@ -268,6 +268,8 @@ use domain_power::*;
 /// the merged census; this is the one seam that lets it in without widening
 /// anything else this module's own private items rely on staying private.
 pub(crate) use generic_class_chassis::covered_classes as generic_class_chassis_covered_classes;
+/// The class-family book list (`scripts/book_registry.py` writes it); the desktop class browser reads the same one.
+pub use generic_class_chassis::CLASS_FAMILY_BOOKS;
 
 // SD-36 Epic C1 (`docs/stc/stc-36-consolidation/technical-design.md` §3):
 // this file used to hold ~88,800 lines of per-class dispatch, per-class

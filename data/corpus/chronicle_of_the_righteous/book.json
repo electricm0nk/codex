@@ -147,6 +147,15 @@
         "date": "2013-05"
       }
     ],
+    "class_family_books": [
+      {
+        "at": 16,
+        "comment": [
+          "    // Campaign Setting books of the first book lane batch: one prestige class each (Mystery Cultist,",
+          "    // Bloatmage, Balanced Scale of Abadar)."
+        ]
+      }
+    ],
     "class_feature_primary_files": [
       {
         "at": 34,
