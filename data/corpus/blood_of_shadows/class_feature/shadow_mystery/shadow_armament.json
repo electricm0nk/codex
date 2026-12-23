@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Shadow Mystery ~ Shadow Armament",
+    "name": "Shadow Armament",
+    "class": "Oracle",
+    "description": "You can create a quasi-real simple or martial masterwork weapon appropriate for your current size. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes only 1 point of damage from the weapon's attacks. The weapon deals only 1 point of damage to objects.|!PRECLASS:1,Oracle=3 You can create a quasi-real simple or martial +1 magical weapon appropriate for your current size. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes only 1 point of damage from the weapon's attacks. The weapon deals only 1 point of damage to objects.|!PRECLASS:1,Oracle=7 You can create a quasi-real simple or martial +1 magical weapon appropriate for your current size. The weapon gains either the frost or keen weapon special ability, chosen when the weapon is created. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes only 1 point of damage from the weapon's attacks. The frost or keen abilities don't function against a target that succeeds at its Will save. The weapon deals only 1 point of damage to objects.|!PRECLASS:1,Oracle=11 You can create a quasi-real simple or martial +2 magical weapon appropriate for your current size. The weapon gains either the frost or keen weapon special ability, chosen when the weapon is created. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes only 1 point of damage from the weapon's attacks. The frost or keen abilities don't function against a target that succeeds at its Will save. The weapon deals only 1 point of damage to objects.|!PRECLASS:1,Oracle=15 You can create a quasi-real simple or martial +2 magical weapon appropriate for your current size. The weapon gains either the frost or keen weapon special ability, chosen when the weapon is created. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes minimum damage (as if it had rolled a 1 on each of its damage dice) from the weapon's attacks. The frost or keen abilities don't function against a target that succeeds at its Will save. The weapon deals only 1 point of damage to objects.|!PRECLASS:1,Oracle=19 DESC:You can create a quasi-real simple or martial +2 magical weapon appropriate for your current size. The weapon gains either the frost or keen weapon special ability, chosen when the weapon is created. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes minimum damage (as if it had rolled a 1 on each of its damage dice) from the weapon's attacks. The frost or keen abilities don't function against a target that succeeds at its Will save. The weapon deals only 1 point of damage to objects. You can use this ability for %1 minutes per day.  This duration does not need to be consecutive, but it must be spent in 1-minute intervals. The weapon disappears after 1 round if it leaves your grasp.|ShadowArmamentDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Mystery ~ Shadow Armament"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ShadowRevelation.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShadowArmamentDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create a quasi-real simple or martial masterwork weapon appropriate for your current size. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes only 1 point of damage from the weapon's attacks. The weapon deals only 1 point of damage to objects.|!PRECLASS:1,Oracle=3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create a quasi-real simple or martial +1 magical weapon appropriate for your current size. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes only 1 point of damage from the weapon's attacks. The weapon deals only 1 point of damage to objects.|!PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create a quasi-real simple or martial +1 magical weapon appropriate for your current size. The weapon gains either the frost or keen weapon special ability, chosen when the weapon is created. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes only 1 point of damage from the weapon's attacks. The frost or keen abilities don't function against a target that succeeds at its Will save. The weapon deals only 1 point of damage to objects.|!PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create a quasi-real simple or martial +2 magical weapon appropriate for your current size. The weapon gains either the frost or keen weapon special ability, chosen when the weapon is created. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes only 1 point of damage from the weapon's attacks. The frost or keen abilities don't function against a target that succeeds at its Will save. The weapon deals only 1 point of damage to objects.|!PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create a quasi-real simple or martial +2 magical weapon appropriate for your current size. The weapon gains either the frost or keen weapon special ability, chosen when the weapon is created. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes minimum damage (as if it had rolled a 1 on each of its damage dice) from the weapon's attacks. The frost or keen abilities don't function against a target that succeeds at its Will save. The weapon deals only 1 point of damage to objects.|!PRECLASS:1,Oracle=19 DESC:You can create a quasi-real simple or martial +2 magical weapon appropriate for your current size. The weapon gains either the frost or keen weapon special ability, chosen when the weapon is created. You are considered proficient with this weapon. The first time you hit a creature with this weapon, that creature can attempt a Will save to disbelieve; failure means the weapon deals damage normally, while success means the creature takes minimum damage (as if it had rolled a 1 on each of its damage dice) from the weapon's attacks. The frost or keen abilities don't function against a target that succeeds at its Will save. The weapon deals only 1 point of damage to objects."
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability for %1 minutes per day.  This duration does not need to be consecutive, but it must be spent in 1-minute intervals. The weapon disappears after 1 round if it leaves your grasp.|ShadowArmamentDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShadowArmamentDuration|OracleLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 95,
+    "record_key": "Shadow Mystery ~ Shadow Armament"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

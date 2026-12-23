@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Puppetmaster ~ Scene Stealer",
+    "name": "Scene Stealer",
+    "class": "Puppetmaster",
+    "description": "At 20th level, if a puppetmaster successfully disbelieves an illusion, he can expend 1 point from his arcane pool to try to negate or steal control of the illusion. The puppetmaster attempts a caster level check as if he were dispelling the effect with dispel magic. If he succeeds, he can either end the effect or alter it as if he were the spell's caster. If the spell's duration is concentration, the puppetmaster must concentrate on the new effect (or transfer it to an enchanted target using the show must go on) or it ends. This ability replaces true magus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Puppetmaster ~ Scene Stealer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.MagusClassFeatures.SpecialQuality.MagusTrueMagus"
+      },
+      {
+        "key": "DESC",
+        "value": "At 20th level, if a puppetmaster successfully disbelieves an illusion, he can expend 1 point from his arcane pool to try to negate or steal control of the illusion. The puppetmaster attempts a caster level check as if he were dispelling the effect with dispel magic. If he succeeds, he can either end the effect or alter it as if he were the spell's caster. If the spell's duration is concentration, the puppetmaster must concentrate on the new effect (or transfer it to an enchanted target using the show must go on) or it ends. This ability replaces true magus."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 88,
+    "record_key": "Puppetmaster ~ Scene Stealer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

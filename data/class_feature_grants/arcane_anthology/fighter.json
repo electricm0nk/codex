@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Child of Acavna and Amaznen ~ Eldritch Armor Training",
+    "class": "Fighter",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 10
+    }
+  },
+  {
+    "key": "Child of Acavna and Amaznen ~ Eldritch Lore",
+    "class": "Fighter",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 10
+    }
+  },
+  {
+    "key": "Child of Acavna and Amaznen ~ Lore of Acavna and Amaznen",
+    "class": "Fighter",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": false,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 10
+    }
+  },
+  {
+    "key": "Child of Acavna and Amaznen ~ Spells",
+    "class": "Fighter",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 10
+    }
+  },
+  {
+    "key": "Child of Acavna and Amaznen ~ Weapon and Armor Proficiency",
+    "class": "Fighter",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 10
+    }
+  }
+]

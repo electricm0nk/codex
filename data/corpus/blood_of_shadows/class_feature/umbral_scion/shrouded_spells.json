@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Umbral Scion ~ Shrouded Spells",
+    "name": "Shrouded Spells",
+    "class": "Sorcerer",
+    "description": "An umbral scion is enveloped by wisps of shadow whenever she casts a spell. The DC to identify spells cast by an umbral scion increases by  2. If the spell is being cast within an area of dim light or darkness, the DC increases by 5 instead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Umbral Scion ~ Shrouded Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sorcerer Class Feature.Umbral Scion Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An umbral scion is enveloped by wisps of shadow whenever she casts a spell. The DC to identify spells cast by an umbral scion increases by  2. If the spell is being cast within an area of dim light or darkness, the DC increases by 5 instead."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 195,
+    "record_key": "Umbral Scion ~ Shrouded Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

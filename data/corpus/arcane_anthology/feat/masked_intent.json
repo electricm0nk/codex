@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Masked Intent",
+    "category": "General",
+    "name": "Masked Intent",
+    "description": "While benefiting from the Nameless One feat, your intentions become especially difficult to read. You gain a +4 circumstance bonus on opposed Bluff checks, and increase the DC by 4 to gather information about you using Diplomacy, to answer questions about you or your weaknesses or abilities using the appropriate Knowledge skill, or to identify any spells or spell-like abilities that you cast using Spellcraft. If you have 10 or more ranks in any of these skills, the bonus for that skill increases to +8. Your masked face makes your intentions nearly impossible to discern.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Nameless One"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_feats.lst",
+    "sha256": "ff135a19a689fb0a25a2cc47dd491e6c76a94270fad2ceaedec8b60827d8ea73",
+    "line": 13,
+    "record_key": "Masked Intent"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

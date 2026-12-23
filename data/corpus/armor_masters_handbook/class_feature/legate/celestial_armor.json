@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Legate ~ Celestial Armor",
+    "name": "Celestial Armor",
+    "class": "Paladin",
+    "description": "A legate can conjure armor as a standard action. This ability acts as the spell instant armor (Advanced Player's Guide 229), using her paladin level as her caster level, except as follows. The armor gains an additional +%1 enhancement bonus. These bonuses can be used to add any of the following armor special abilities: champion, fortification (heavy, light, or medium), invulnerability, or spell resistance (13, 15, 17, or 19). In addition, the legate can grant her armor the energy resistance special ability at the cost of a +3 bonus, the improved energy resistance special ability at the cost of a +5 bonus, or the righteous special ability at a cost of a +4 bonus. The armor must have least a +1 enhancement bonus before any special abilities can be added. The bonus and special abilities granted are determined when this ability is used and cannot be changed until this ability is used again.|(PaladinLVL-3)/3|PRECLASS:1,Paladin=6 If the legate has a steed bond and is riding her steed, she can include her steed when summoning celestial armor, granting the steed barding with the same bonuses and special abilities as her own. The legate can use this ability %1 times per day.|WIS+PaladinLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Legate ~ Celestial Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.LegateClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "A legate can conjure armor as a standard action. This ability acts as the spell instant armor (Advanced Player's Guide 229), using her paladin level as her caster level, except as follows."
+      },
+      {
+        "key": "DESC",
+        "value": "The armor gains an additional +%1 enhancement bonus. These bonuses can be used to add any of the following armor special abilities: champion, fortification (heavy, light, or medium), invulnerability, or spell resistance (13, 15, 17, or 19). In addition, the legate can grant her armor the energy resistance special ability at the cost of a +3 bonus, the improved energy resistance special ability at the cost of a +5 bonus, or the righteous special ability at a cost of a +4 bonus. The armor must have least a +1 enhancement bonus before any special abilities can be added. The bonus and special abilities granted are determined when this ability is used and cannot be changed until this ability is used again.|(PaladinLVL-3)/3|PRECLASS:1,Paladin=6"
+      },
+      {
+        "key": "DESC",
+        "value": "If the legate has a steed bond and is riding her steed, she can include her steed when summoning celestial armor, granting the steed barding with the same bonuses and special abilities as her own. The legate can use this ability %1 times per day.|WIS+PaladinLVL/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+    "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+    "line": 63,
+    "record_key": "Legate ~ Celestial Armor"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -9,100 +9,18 @@
       "pcgen": 77
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_the_moon:class_feature:arcane_discovery_werewolf_shape",
-          "blood_of_the_moon:class_feature:discovery_psychoactive_bomb",
-          "blood_of_the_moon:class_feature:lunar_mysteries_class_skills",
-          "blood_of_the_moon:class_feature:lunar_mystery_eye_of_the_moon",
-          "blood_of_the_moon:class_feature:lunar_mystery_final_revelation",
-          "blood_of_the_moon:class_feature:lunar_mystery_form_of_the_beast",
-          "blood_of_the_moon:class_feature:lunar_mystery_gift_of_claw_and_horn",
-          "blood_of_the_moon:class_feature:lunar_mystery_mantle_of_moonlight",
-          "blood_of_the_moon:class_feature:lunar_mystery_moonbeam",
-          "blood_of_the_moon:class_feature:lunar_mystery_moonlight_bridge",
-          "blood_of_the_moon:class_feature:lunar_mystery_moonlit_script",
-          "blood_of_the_moon:class_feature:lunar_mystery_primal_companion",
-          "blood_of_the_moon:class_feature:lunar_mystery_prophetic_armor",
-          "blood_of_the_moon:class_feature:lunar_mystery_touch_of_the_moon",
-          "blood_of_the_moon:class_feature:magus_arcana_aquatic_agility",
-          "blood_of_the_moon:class_feature:magus_arcana_arcane_scent",
-          "blood_of_the_moon:class_feature:magus_arcana_natural_spell_combat",
-          "blood_of_the_moon:class_feature:magus_arcana_spell_scars",
-          "blood_of_the_moon:class_feature:magus_arcana_spell_trickery",
-          "blood_of_the_moon:class_feature:oracle_lunar_mystery",
-          "blood_of_the_moon:class_feature:rage_power_armor_ripper",
-          "blood_of_the_moon:class_feature:rage_power_boar_s_charge",
-          "blood_of_the_moon:class_feature:rage_power_deathless_frenzy",
-          "blood_of_the_moon:class_feature:rage_power_disemboweling_tusks",
-          "blood_of_the_moon:class_feature:rage_power_fueled_by_vengeance",
-          "blood_of_the_moon:class_feature:rage_power_savage_intuition",
-          "blood_of_the_moon:class_feature:rogue_talent_disease_use",
-          "blood_of_the_moon:class_feature:rogue_talent_face_in_the_crowd",
-          "blood_of_the_moon:class_feature:rogue_talent_quick_scrounge",
-          "blood_of_the_moon:class_feature:rogue_talent_scavenger",
-          "blood_of_the_moon:class_feature:witch_hex_animal_skin",
-          "blood_of_the_moon:class_feature:witch_hex_cursed_wound",
-          "blood_of_the_moon:class_feature:witch_hex_delicious_fright",
-          "blood_of_the_moon:class_feature:witch_hex_swamp_s_grasp",
-          "blood_of_the_moon:class_feature:witch_major_hex_animal_skin",
-          "blood_of_the_moon:class_feature:witch_major_hex_delicious_fright"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 36,
       "pcgen": 36
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_the_moon:equipment:amulet_of_the_true_form",
-          "blood_of_the_moon:equipment:animal_disguise_kit",
-          "blood_of_the_moon:equipment:corpse_puppet",
-          "blood_of_the_moon:equipment:globe_of_moonlight",
-          "blood_of_the_moon:equipment:memory_incense",
-          "blood_of_the_moon:equipment:moon_clock",
-          "blood_of_the_moon:equipment:nose_ring_of_unearthly_scent",
-          "blood_of_the_moon:equipment:palm_paws",
-          "blood_of_the_moon:equipment:pelt_of_the_beast_bat",
-          "blood_of_the_moon:equipment:pelt_of_the_beast_bear",
-          "blood_of_the_moon:equipment:pelt_of_the_beast_boar",
-          "blood_of_the_moon:equipment:pelt_of_the_beast_crocodile",
-          "blood_of_the_moon:equipment:pelt_of_the_beast_rat",
-          "blood_of_the_moon:equipment:pelt_of_the_beast_shark",
-          "blood_of_the_moon:equipment:pelt_of_the_beast_tiger",
-          "blood_of_the_moon:equipment:pelt_of_the_beast_wolf",
-          "blood_of_the_moon:equipment:silver_drops",
-          "blood_of_the_moon:equipment:silvercloud_oil",
-          "blood_of_the_moon:equipment:spell_totem",
-          "blood_of_the_moon:equipment:tiger_hide",
-          "blood_of_the_moon:equipment:trident_of_the_storm_captain"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 21,
       "pcgen": 21
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_the_moon:feat:bat_shape",
-          "blood_of_the_moon:feat:bear_hug",
-          "blood_of_the_moon:feat:beartrap_bite",
-          "blood_of_the_moon:feat:bloodmarked_flight",
-          "blood_of_the_moon:feat:dire_bat_shape",
-          "blood_of_the_moon:feat:extra_feature",
-          "blood_of_the_moon:feat:fast_change",
-          "blood_of_the_moon:feat:ferocious_loyalty",
-          "blood_of_the_moon:feat:motivating_display",
-          "blood_of_the_moon:feat:surprising_combatant",
-          "blood_of_the_moon:feat:swarm_scatter",
-          "blood_of_the_moon:feat:swarm_strike",
-          "blood_of_the_moon:feat:violent_display",
-          "blood_of_the_moon:feat:wolf_savage",
-          "blood_of_the_moon:feat:wolf_style",
-          "blood_of_the_moon:feat:wolf_trip"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 16,
       "pcgen": 16
     },
     "race_trait": {
@@ -152,7 +70,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 78,
+    "records_processed": 151,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3
@@ -193,9 +111,62 @@
         "file": "botm_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 53,
+        "code": "BotM"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 63
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 63,
+        "code": "BotM"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 63
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 60
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 54,
+        "variant": "BloodOfTheMoon"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 54
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 54
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 54
       }
     ],
     "rule_set_book_content_dump": [
@@ -221,21 +192,6 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id blood_of_the_moon --pcgen-path pathfinder/paizo/player_companion/blood_of_the_moon (after the join's generators), then check",
-      "what": "class_feature: 36 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_the_moon/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_the_moon --pcgen-path pathfinder/paizo/player_companion/blood_of_the_moon (after the join's generators), then check",
-      "what": "equipment: 21 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_the_moon/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_the_moon --pcgen-path pathfinder/paizo/player_companion/blood_of_the_moon (after the join's generators), then check",
-      "what": "feat: 16 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_the_moon/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_the_moon --pcgen-path pathfinder/paizo/player_companion/blood_of_the_moon (after the join's generators), then check",
       "what": "spell: 3 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_the_moon/spell/"
     },
@@ -243,6 +199,11 @@
       "command": "python3 scripts/book_lane.py run --id blood_of_the_moon --pcgen-path pathfinder/paizo/player_companion/blood_of_the_moon (after the join's generators), then check",
       "what": "trait: 19 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_the_moon/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id blood_of_the_moon --pcgen-path pathfinder/paizo/player_companion/blood_of_the_moon",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/blood_of_the_moon/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_the_moon\"/*.pcc",

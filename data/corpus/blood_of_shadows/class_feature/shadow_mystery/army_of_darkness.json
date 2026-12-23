@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Shadow Mystery ~ Army of Darkness",
+    "name": "Army of Darkness",
+    "class": "Oracle",
+    "description": "Whenever you cast a summon monster spell and summon a creature that normally has the celestial or fiendish template, you can instead summon it with the shadow creature template (Bestiary 4 p.238). This revelation counts as having the Spell Focus (conjuration) feat for the purpose of meeting the prerequisites of the Augment Summoning feat, as well as any feat that lists Augment Summoning as a prerequisite.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Mystery ~ Army of Darkness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialAttack.OracleRevelation.ShadowRevelation.Supernatural.RevelationTargetOneOnly"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=FEAT|Spell Focus (Conjuration)"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you cast a summon monster spell and summon a creature that normally has the celestial or fiendish template, you can instead summon it with the shadow creature template (Bestiary 4 p.238). This revelation counts as having the Spell Focus (conjuration) feat for the purpose of meeting the prerequisites of the Augment Summoning feat, as well as any feat that lists Augment Summoning as a prerequisite."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 90,
+    "record_key": "Shadow Mystery ~ Army of Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Dual-Cursed Oracle ~ Legalistic",
+    "name": "Legalistic",
+    "class": "Dual-Cursed Oracle",
+    "description": "The shackles of Hell impose savage consequences should you violate a covenant, but also imbue you with remarkable guile. Whenever you break your word (either purposefully or unintentionally), you become sickened for 24 hours or until you meet your obligation, whichever comes first. However, once per day, you can make a vow to yourself that grants a +4 morale bonus on any one roll you make while trying to fulfill a promise made to another individual.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dual-Cursed Oracle ~ Legalistic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.OracleSecondCurse"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Oracle ~ Legalistic"
+      },
+      {
+        "key": "DESC",
+        "value": "The shackles of Hell impose savage consequences should you violate a covenant, but also imbue you with remarkable guile. Whenever you break your word (either purposefully or unintentionally), you become sickened for 24 hours or until you meet your obligation, whichever comes first. However, once per day, you can make a vow to yourself that grants a +4 morale bonus on any one roll you make while trying to fulfill a promise made to another individual."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 47,
+    "record_key": "Dual-Cursed Oracle ~ Legalistic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

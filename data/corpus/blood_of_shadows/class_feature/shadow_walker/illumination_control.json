@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Shadow Walker ~ Illumination Control",
+    "name": "Illumination Control",
+    "class": "Rogue",
+    "description": "A shadow walker can manipulate nearby illumination. At the start of each day, a shadow walker gains %1 illumination points and can spend illumination points to use certain spell-like abilities. As long as she has at least 1 illumination point, she can cast light at will. She can spend 2 illumination points to cast darkness, and 3 illumination points to cast daylight, deeper darkness, or motes of dusk and dawn. These spell-like abilities have a caster level of %2. Using these spell-like abilities does not hamper the shadow walker's vision; for example, she can see through the deeper darkness she creates, and does not take penalties for light sensitivity in the area of her own daylight.|floor(RogueLVL/2)|RogueLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Walker ~ Illumination Control"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Feature.Shadow Walker Class Feature.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "A shadow walker can manipulate nearby illumination. At the start of each day, a shadow walker gains %1 illumination points and can spend illumination points to use certain spell-like abilities. As long as she has at least 1 illumination point, she can cast light at will. She can spend 2 illumination points to cast darkness, and 3 illumination points to cast daylight, deeper darkness, or motes of dusk and dawn. These spell-like abilities have a caster level of %2. Using these spell-like abilities does not hamper the shadow walker's vision; for example, she can see through the deeper darkness she creates, and does not take penalties for light sensitivity in the area of her own daylight.|floor(RogueLVL/2)|RogueLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 133,
+    "record_key": "Shadow Walker ~ Illumination Control"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

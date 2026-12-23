@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Terrifying Mask",
+    "category": "General",
+    "name": "Terrifying Mask",
+    "description": "Your fiendish visage has made you a truly terrifying spectacle to behold, and you can force others to betray their feelings with a single look. Anytime you can make a Sense Motive check to get a hunch or detect whether someone is trustworthy or not, you can choose to instead make an Intimidate check at a -2 penalty. This ability only works on creatures of the humanoid type.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Monstrous Mask",
+      "PRERACE:1,Tiefling%,RACESUBTYPE=Tiefling",
+      "PRESTAT:1,CHA=13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst",
+    "sha256": "a7901fb330fba1c5eafff5f166b5bec676885066b29375df8c6ab974534cd231",
+    "line": 24,
+    "record_key": "Terrifying Mask"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

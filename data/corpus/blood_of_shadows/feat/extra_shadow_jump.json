@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Extra Shadow Jump",
+    "category": "General",
+    "name": "Extra Shadow Jump",
+    "description": "You have an improved ability to leap through shadow. Add 10 feet to the total distance you can jump each day using the shadow jump ability. The extra distance provided by this feat doubles whenever the distance that you can jump doubles (20 feet at 6th, 40 feet at 8th, and 80 feet at 10th level). Special: This feat can be selected up to four times. Its effects stack.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Shadowdancer ~ Shadow Jump",
+      "PRETEXT:Shadow jump shadowdancer class feature"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst",
+    "sha256": "83ca7c2a06fb0b54c4a6becca508de3fdb0bab555a21ed7fc89d5e0fd1b8cdb2",
+    "line": 21,
+    "record_key": "Extra Shadow Jump"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

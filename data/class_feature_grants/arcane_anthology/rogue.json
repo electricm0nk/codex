@@ -1,0 +1,92 @@
+[
+  {
+    "key": "Eldritch Scoundrel ~ Alarm Sense",
+    "class": "Rogue",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 12
+    }
+  },
+  {
+    "key": "Eldritch Scoundrel ~ Armor Proficiencies",
+    "class": "Rogue",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 12
+    }
+  },
+  {
+    "key": "Eldritch Scoundrel ~ Class Skills",
+    "class": "Rogue",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 12
+    }
+  },
+  {
+    "key": "Eldritch Scoundrel ~ Rogue Talents",
+    "class": "Rogue",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 12
+    }
+  },
+  {
+    "key": "Eldritch Scoundrel ~ Sneak Attack",
+    "class": "Rogue",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 12
+    }
+  },
+  {
+    "key": "Eldritch Scoundrel ~ Spells",
+    "class": "Rogue",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 12
+    }
+  }
+]

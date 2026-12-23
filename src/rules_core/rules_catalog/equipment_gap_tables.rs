@@ -96,6 +96,12 @@ pub fn equipment_gap_rows() -> impl Iterator<Item = &'static EquipmentGapRow> {
         &*SEEKERS_OF_SECRETS_GAP_ROWS,
         &*AGENTS_OF_EVIL_GAP_ROWS,
         &*ALCHEMY_MANUAL_GAP_ROWS,
+        &*ARCANE_ANTHOLOGY_GAP_ROWS,
+        &*ARMOR_MASTERS_HANDBOOK_GAP_ROWS,
+        &*BLACK_MARKETS_GAP_ROWS,
+        &*BLOOD_OF_SHADOWS_GAP_ROWS,
+        &*BLOOD_OF_THE_ELEMENTS_GAP_ROWS,
+        &*BLOOD_OF_THE_MOON_GAP_ROWS,
         // END GENERATED book_registry equipment_gap_chain
     ]
     .into_iter()
@@ -233,4 +239,16 @@ pub static AGENTS_OF_EVIL_GAP_ROWS: crate::rules_core::rules_catalog::Table<Equi
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/AGENTS_OF_EVIL_GAP_ROWS");
 pub static ALCHEMY_MANUAL_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/ALCHEMY_MANUAL_GAP_ROWS");
+pub static ARCANE_ANTHOLOGY_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/ARCANE_ANTHOLOGY_GAP_ROWS");
+pub static ARMOR_MASTERS_HANDBOOK_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/ARMOR_MASTERS_HANDBOOK_GAP_ROWS");
+pub static BLACK_MARKETS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/BLACK_MARKETS_GAP_ROWS");
+pub static BLOOD_OF_SHADOWS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/BLOOD_OF_SHADOWS_GAP_ROWS");
+pub static BLOOD_OF_THE_ELEMENTS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/BLOOD_OF_THE_ELEMENTS_GAP_ROWS");
+pub static BLOOD_OF_THE_MOON_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/BLOOD_OF_THE_MOON_GAP_ROWS");
 // END GENERATED book_registry equipment_gap_static

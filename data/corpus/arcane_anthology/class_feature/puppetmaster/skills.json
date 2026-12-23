@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Puppetmaster ~ Skills",
+    "name": "Skills",
+    "class": "Puppetmaster",
+    "description": "A puppetmaster gains 4 skill points per level. He adds Knowledge (history, local, religion) and all Perform skills to his list of class skills. He does not gain Climb, Ride, and Swim as class skills. This alters the magus's skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Puppetmaster ~ Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.MagusClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A puppetmaster gains 4 skill points per level. He adds Knowledge (history, local, religion) and all Perform skills to his list of class skills. He does not gain Climb, Ride, and Swim as class skills. This alters the magus's skills."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 82,
+    "record_key": "Puppetmaster ~ Skills"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

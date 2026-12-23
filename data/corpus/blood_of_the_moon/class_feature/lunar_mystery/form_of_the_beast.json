@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Lunar Mystery ~ Form of the Beast",
+    "name": "Form of the Beast",
+    "class": "Oracle",
+    "description": "As a standard action, you can assume the form of a Small or Medium animal, as beast shape I. At 9th level, you can assume the form of a Tiny or Large animal, as beast shape II. At 11th level, you can assume the form of a Diminutive or Huge animal or a Small or Medium magical beast, as beast shape III. At 13th level, you can assume the form of a Tiny or Large magical beast, as beast shape IV. You can use this ability once per day, but the duration is 1 hour/level. You must be at least 7th level to select this revelation.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lunar Mystery ~ Form of the Beast"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.LunarRevelation.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can assume the form of a Small or Medium animal, as beast shape I. At 9th level, you can assume the form of a Tiny or Large animal, as beast shape II. At 11th level, you can assume the form of a Diminutive or Huge animal or a Small or Medium magical beast, as beast shape III. At 13th level, you can assume the form of a Tiny or Large magical beast, as beast shape IV. You can use this ability once per day, but the duration is 1 hour/level. You must be at least 7th level to select this revelation."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_abilities_class.lst",
+    "sha256": "b527d5c1a0d395d2de6ecebc6ae710e214a038fe141e7c67f689f7c7ae90e637",
+    "line": 57,
+    "record_key": "Lunar Mystery ~ Form of the Beast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

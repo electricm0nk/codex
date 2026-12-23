@@ -1,0 +1,92 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 15.0,
+    "description": "1/day can use command word to create Vortex or Control Weather effect.  If the wielder uses a polymorph or supernatural effect to assume a form with a bite attack, the Trident vanishes to add a +4 enhancement bonus to bite attacks, but negating the other benefits.  The trident reappears when the shape change ends.",
+    "key": "Trident of the Storm Captain",
+    "name": "Trident of the Storm Captain",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SKILL",
+          "Profession (Sailor),Swim",
+          "4",
+          "TYPE=Competence"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Trident"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Ranged.Thrown.Martial.Standard.Piercing.Trident"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|59350.Special Ability ~ +4 ~ Weapon.Special Ability ~ Shock ~ Weapon.Material ~ Steel"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SPROP",
+        "value": "1/day can use command word to create Vortex or Control Weather effect.  If the wielder uses a polymorph or supernatural effect to assume a form with a bite attack, the Trident vanishes to add a +4 enhancement bonus to bite attacks, but negating the other benefits.  The trident reappears when the shape change ends."
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_equip_magic_items.lst",
+    "record_key": "Trident of the Storm Captain",
+    "sha256": "f5c22ad249f9cb91493f54dd1895a424fc2ce824a52fbae4b25afbf9b9885b91"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

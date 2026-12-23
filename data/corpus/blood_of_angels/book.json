@@ -23,24 +23,8 @@
       "pcgen": 3
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_angels:feat:archon_diversion",
-          "blood_of_angels:feat:archon_justice",
-          "blood_of_angels:feat:archon_style",
-          "blood_of_angels:feat:banishing_critical",
-          "blood_of_angels:feat:blinding_light",
-          "blood_of_angels:feat:consecrate_spell",
-          "blood_of_angels:feat:inner_light",
-          "blood_of_angels:feat:masterpiece_pallavi_of_nirvana_s_blossoming",
-          "blood_of_angels:feat:masterpiece_rondeau_of_heavenly_order",
-          "blood_of_angels:feat:masterpiece_symphony_of_the_elysian_heart",
-          "blood_of_angels:feat:revered_guidance",
-          "blood_of_angels:feat:sunlit_strike",
-          "blood_of_angels:feat:supernal_feast"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 13,
       "pcgen": 13
     },
     "monster_ability": {
@@ -111,7 +95,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 143,
+    "records_processed": 156,
     "records_redacted": 0,
     "third_party_copyright_lines": []
   },
@@ -144,6 +128,27 @@
         "date": "2012-07"
       }
     ],
+    "feat_gap_arm": [
+      {
+        "at": 50,
+        "variant": "BloodOfAngels"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 50
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 50
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 50
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 68,
@@ -172,11 +177,6 @@
     },
     {
       "command": "python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels (after the join's generators), then check",
-      "what": "feat: 13 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_angels/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels (after the join's generators), then check",
       "what": "monster_ability: 2 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_angels/monster_ability/"
     },
@@ -189,6 +189,11 @@
       "command": "python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels (after the join's generators), then check",
       "what": "trait: 20 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_angels/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/blood_of_angels/"
     }
   ]
 }

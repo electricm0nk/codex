@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Psychic Discipline Shadow ~ Adumbration",
+    "class": "Psychic",
+    "level": 13,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+      "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+      "line": 119
+    }
+  },
+  {
+    "key": "Psychic Discipline Shadow ~ Bonus Spells",
+    "class": "Psychic",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+      "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+      "line": 119
+    }
+  },
+  {
+    "key": "Psychic Discipline Shadow ~ Dark Defense",
+    "class": "Psychic",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+      "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+      "line": 119
+    }
+  },
+  {
+    "key": "Psychic Discipline Shadow ~ Twilight Influence",
+    "class": "Psychic",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+      "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+      "line": 119
+    }
+  }
+]

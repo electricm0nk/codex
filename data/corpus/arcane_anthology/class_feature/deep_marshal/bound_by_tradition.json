@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Deep Marshal ~ Bound by Tradition",
+    "name": "Bound by Tradition",
+    "class": "Deep Marshal",
+    "description": "A deep marshal is limited in how she can use her arcane powers. Her arcane pool has a number of points equal to 1/3 her magus level (minimum 1) + her Intelligence modifier. Furthermore, she cannot use her arcane pool to grant an enhancement bonus or weapon special ability to a weapon she is holding unless it is a battleaxe, heavy pick, warhammer, or weapon with the word dwarven in its name. She can use her spell combat or spellstrike abilities only with such weapons. This alters arcane pool, spell combat, and spellstrike.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Marshal ~ Bound by Tradition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.MagusClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A deep marshal is limited in how she can use her arcane powers. Her arcane pool has a number of points equal to 1/3 her magus level (minimum 1) + her Intelligence modifier. Furthermore, she cannot use her arcane pool to grant an enhancement bonus or weapon special ability to a weapon she is holding unless it is a battleaxe, heavy pick, warhammer, or weapon with the word dwarven in its name. She can use her spell combat or spellstrike abilities only with such weapons. This alters arcane pool, spell combat, and spellstrike."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagusArcanePool|-1|PRECLASS:1,Magus=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagusArcanePool|-1|PRECLASS:1,Magus=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagusArcanePool|1|PRECLASS:1,Magus=9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagusArcanePool|-1|PRECLASS:1,Magus=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagusArcanePool|-1|PRECLASS:1,Magus=14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagusArcanePool|1|PRECLASS:1,Magus=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MagusArcanePool|-1|PRECLASS:1,Magus=20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 42,
+    "record_key": "Deep Marshal ~ Bound by Tradition"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

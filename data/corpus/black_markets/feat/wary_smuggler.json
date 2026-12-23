@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Wary Smuggler",
+    "category": "General",
+    "name": "Wary Smuggler",
+    "description": "You are skilled at trading without the government’s approval. You gain a +5 bonus on Sleight of Hand checks to conceal small, non-weapon objects on your body, or on a single animal or vehicle with which you are traveling. While in urban areas, you can always take 10 on Perception checks, Sleight of Hand checks, and Stealth checks.",
+    "prerequisites": [
+      "PRESKILL:3,Perception=5,Sleight of Hand=5,Stealth=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_feats.lst",
+    "sha256": "f23977e3470a42fdd507ebbf267b336174acae250117290531ba48050207cdbb",
+    "line": 11,
+    "record_key": "Wary Smuggler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

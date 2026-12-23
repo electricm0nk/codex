@@ -9,49 +9,18 @@
       "pcgen": 24
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_the_elements:class_feature:lifewater_bloodline_bloodline_arcana",
-          "blood_of_the_elements:class_feature:lifewater_bloodline_bloodline_powers",
-          "blood_of_the_elements:class_feature:lifewater_bloodline_lifewater_stream",
-          "blood_of_the_elements:class_feature:shahzada_bloodline_bloodline_arcana",
-          "blood_of_the_elements:class_feature:shahzada_bloodline_bloodline_powers",
-          "blood_of_the_elements:class_feature:shahzada_bloodline_sweeping_waves",
-          "blood_of_the_elements:class_feature:wildblooded_lifewater",
-          "blood_of_the_elements:class_feature:wildblooded_shahzada"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 8,
       "pcgen": 8
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_the_elements:equipment:dead_air_vial",
-          "blood_of_the_elements:equipment:drug_fireskin_elixir",
-          "blood_of_the_elements:equipment:elemental_brine",
-          "blood_of_the_elements:equipment:emissary_s_sash",
-          "blood_of_the_elements:equipment:lamp_of_fiery_visions",
-          "blood_of_the_elements:equipment:phlogiston_vial",
-          "blood_of_the_elements:equipment:planar_alchemical_catalyst",
-          "blood_of_the_elements:equipment:sandstorm_dust",
-          "blood_of_the_elements:equipment:snowfall_orb",
-          "blood_of_the_elements:equipment:stagnant_fog_sack",
-          "blood_of_the_elements:equipment:thunder_kettle",
-          "blood_of_the_elements:equipment:windsong_lute",
-          "blood_of_the_elements:equipment:wintertide_candle"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 13,
       "pcgen": 13
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_the_elements:feat:elemental_commixture"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 1,
       "pcgen": 1
     },
     "race_trait": {
@@ -113,7 +82,7 @@
   "license": {
     "copyright_lines": 6,
     "isogl": true,
-    "records_processed": 32,
+    "records_processed": 54,
     "records_redacted": 2,
     "third_party_copyright_lines": [
       3,
@@ -155,9 +124,62 @@
         "file": "bote_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 52,
+        "code": "BOTE"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 62
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 62,
+        "code": "BOTE"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 62
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 59
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 53,
+        "variant": "BloodOfTheElements"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 53
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 53
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 53
       }
     ],
     "rule_set_book_content_dump": [
@@ -183,21 +205,6 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id blood_of_the_elements --pcgen-path pathfinder/paizo/player_companion/blood_of_the_elements (after the join's generators), then check",
-      "what": "class_feature: 8 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_the_elements/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_the_elements --pcgen-path pathfinder/paizo/player_companion/blood_of_the_elements (after the join's generators), then check",
-      "what": "equipment: 13 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_the_elements/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_the_elements --pcgen-path pathfinder/paizo/player_companion/blood_of_the_elements (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_the_elements/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_the_elements --pcgen-path pathfinder/paizo/player_companion/blood_of_the_elements (after the join's generators), then check",
       "what": "spell: 2 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_the_elements/spell/"
     },
@@ -205,6 +212,11 @@
       "command": "python3 scripts/book_lane.py run --id blood_of_the_elements --pcgen-path pathfinder/paizo/player_companion/blood_of_the_elements (after the join's generators), then check",
       "what": "trait: 24 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_the_elements/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id blood_of_the_elements --pcgen-path pathfinder/paizo/player_companion/blood_of_the_elements",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/blood_of_the_elements/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_the_elements\"/*.pcc",

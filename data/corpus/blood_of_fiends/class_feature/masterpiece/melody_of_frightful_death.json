@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Masterpiece ~ Melody of Frightful Death",
+    "name": "Melody of Frightful Death",
+    "class": "Masterpiece",
+    "description": "You produce a sound that causes creatures to believe they are suffering a particularly ghastly and terrifying death, such as immolation, freezing to death, or being eaten alive by insects. When you complete this performance, all creatures within 30 feet who can hear your performance must make a successful Will saving throw (DC %1) or take 1d6 points of energy damage. The energy type can be either acid, cold, or fire (your choice, chosen when you begin performing the masterpiece). Affected creatures that fail their saving throws take damage on the round you begin the performance and each round you continue the performance as long as they remain in range. Abilities that extend the duration of a bardic performance affect this masterpiece. Use: 1 bardic performance round per round. Action: 1 standard action.|MelodyOfFrightfulDeathDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Melody of Frightful Death"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MelodyOfFrightfulDeathDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You produce a sound that causes creatures to believe they are suffering a particularly ghastly and terrifying death, such as immolation, freezing to death, or being eaten alive by insects. When you complete this performance, all creatures within 30 feet who can hear your performance must make a successful Will saving throw (DC %1) or take 1d6 points of energy damage. The energy type can be either acid, cold, or fire (your choice, chosen when you begin performing the masterpiece). Affected creatures that fail their saving throws take damage on the round you begin the performance and each round you continue the performance as long as they remain in range. Abilities that extend the duration of a bardic performance affect this masterpiece. Use: 1 bardic performance round per round. Action: 1 standard action.|MelodyOfFrightfulDeathDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MelodyOfFrightfulDeathDC|10+(MasterpieceLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 10,
+    "record_key": "Masterpiece ~ Melody of Frightful Death"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

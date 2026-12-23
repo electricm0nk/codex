@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_14)",
+    "name": "Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_14)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_14) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_57 Initiate"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.ArcanistArchetype.ArcanistExploitLvl1.ArcanistExploitLvl9.ArcanistExploitLvl17.ArcanistExploitLvl5"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Arcanist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_14) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_57 Initiate],[!PREABILITY:1,CATEGORY=Archetype,TYPE.ArcanistExploitLvl1,TYPE.ArcanistExploitLvl9,TYPE.ArcanistExploitLvl17,TYPE.ArcanistExploitLvl5]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Arcanist Class Feature|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_57 Initiate ~ Aura of Good|PRECLASS:1,Arcanist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Arcanist Class Feature|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_57 Initiate ~ Halcyon Spell Lore|PRECLASS:1,Arcanist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Arcanist Class Feature|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_57 Initiate ~ Spell Mastery|PRECLASS:1,Arcanist=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Arcanist"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_14) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_57 Initiate],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_14)_ArcanistExploit1=True,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_14)_ArcanistExploit9=True,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_14)_ArcanistExploit17=True,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_14)_ArcanistExploit5=True]"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_CF_ArcanistExploit1|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_CF_ArcanistExploit9|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_CF_ArcanistExploit17|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_CF_ArcanistExploit5|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_Archetype_ArcanistExploit1|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_Archetype_ArcanistExploit9|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_Archetype_ArcanistExploit17|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Arcanist_Archetype_ArcanistExploit5|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 14,
+    "record_key": "Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_14)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "arcane_anthology:arca_abilities_class.lst:14"
+  }
+}

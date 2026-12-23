@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Extra Ninja Trick",
+    "category": "General",
+    "name": "Extra Ninja Trick",
+    "description": "You have honed your shadowy skills further than most. You gain one additional ninja trick. You must meet all of the prerequisites for this ninja trick.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Ninja ~ Ninja Trick",
+      "PRETEXT:Ninja trick class feature"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst",
+    "sha256": "83ca7c2a06fb0b54c4a6becca508de3fdb0bab555a21ed7fc89d5e0fd1b8cdb2",
+    "line": 20,
+    "record_key": "Extra Ninja Trick"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

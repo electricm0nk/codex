@@ -469,6 +469,12 @@ const REPLACED: &[&str] = &[
     "equipment_gap_tables/SEEKERS_OF_SECRETS_GAP_ROWS",
     "equipment_gap_tables/AGENTS_OF_EVIL_GAP_ROWS",
     "equipment_gap_tables/ALCHEMY_MANUAL_GAP_ROWS",
+    "equipment_gap_tables/ARCANE_ANTHOLOGY_GAP_ROWS",
+    "equipment_gap_tables/ARMOR_MASTERS_HANDBOOK_GAP_ROWS",
+    "equipment_gap_tables/BLACK_MARKETS_GAP_ROWS",
+    "equipment_gap_tables/BLOOD_OF_SHADOWS_GAP_ROWS",
+    "equipment_gap_tables/BLOOD_OF_THE_ELEMENTS_GAP_ROWS",
+    "equipment_gap_tables/BLOOD_OF_THE_MOON_GAP_ROWS",
     // END GENERATED book_registry equipment_gap_replaced
     "equipment_gap_tables/equipment_gap_rows",
     // BEGIN GENERATED book_registry feat_gap_replaced (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
@@ -518,6 +524,14 @@ const REPLACED: &[&str] = &[
     "feat_gap_tables/SEEKERS_OF_SECRETS_FEAT_GAP_ROWS",
     "feat_gap_tables/AGENTS_OF_EVIL_FEAT_GAP_ROWS",
     "feat_gap_tables/ALCHEMY_MANUAL_FEAT_GAP_ROWS",
+    "feat_gap_tables/ARCANE_ANTHOLOGY_FEAT_GAP_ROWS",
+    "feat_gap_tables/ARMOR_MASTERS_HANDBOOK_FEAT_GAP_ROWS",
+    "feat_gap_tables/BLACK_MARKETS_FEAT_GAP_ROWS",
+    "feat_gap_tables/BLOOD_OF_ANGELS_FEAT_GAP_ROWS",
+    "feat_gap_tables/BLOOD_OF_FIENDS_FEAT_GAP_ROWS",
+    "feat_gap_tables/BLOOD_OF_SHADOWS_FEAT_GAP_ROWS",
+    "feat_gap_tables/BLOOD_OF_THE_ELEMENTS_FEAT_GAP_ROWS",
+    "feat_gap_tables/BLOOD_OF_THE_MOON_FEAT_GAP_ROWS",
     // END GENERATED book_registry feat_gap_replaced
     "feat_gap_tables/feat_gap_rows_for",
     "feats_all/acg_records",

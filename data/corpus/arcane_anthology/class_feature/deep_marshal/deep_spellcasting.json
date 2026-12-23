@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Deep Marshal ~ Deep Spellcasting",
+    "name": "Deep Spellcasting",
+    "class": "Deep Marshal",
+    "description": "[NOT IMPLEMENTED] A deep marshal learns numerous arcane secrets involving the shaping and warding of earth and stone. She adds the following sorcerer/wizard spells to her magus spell list as magus spells of the same level: crafter's curseAPG, crafter's fortune, erase, expeditious excavation, fabricate, greater make whole (Technology Guide 10), knock, major creation, make whole, mending, minor creation, move earth, passwall, stone shape, transmute mud to rock, transmute rock to mud, and all 0- through 6th-level sorcerer/wizard spells of the abjuration school. She must still add such spells to her spellbook to prepare them. If a spell appears on both the magus and sorcerer/wizard spell lists, the magus uses the lower of the two spell levels listed for the spell. A deep marshal cannot cast spells from the enchantment, illusion, or necromancy school and she cannot activate spellcompletion or spell-trigger magic items that use spells from those schools (without making a successful Use Magic Device check). This alters the magus's spellcasting.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Marshal ~ Deep Spellcasting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.MagusClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "[NOT IMPLEMENTED] A deep marshal learns numerous arcane secrets involving the shaping and warding of earth and stone. She adds the following sorcerer/wizard spells to her magus spell list as magus spells of the same level: crafter's curseAPG, crafter's fortune, erase, expeditious excavation, fabricate, greater make whole (Technology Guide 10), knock, major creation, make whole, mending, minor creation, move earth, passwall, stone shape, transmute mud to rock, transmute rock to mud, and all 0- through 6th-level sorcerer/wizard spells of the abjuration school. She must still add such spells to her spellbook to prepare them. If a spell appears on both the magus and sorcerer/wizard spell lists, the magus uses the lower of the two spell levels listed for the spell. A deep marshal cannot cast spells from the enchantment, illusion, or necromancy school and she cannot activate spellcompletion or spell-trigger magic items that use spells from those schools (without making a successful Use Magic Device check). This alters the magus's spellcasting."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 41,
+    "record_key": "Deep Marshal ~ Deep Spellcasting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

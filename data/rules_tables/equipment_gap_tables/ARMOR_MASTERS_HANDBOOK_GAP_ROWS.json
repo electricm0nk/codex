@@ -1,0 +1,506 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/ARMOR_MASTERS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AMH",
+      "key": "Codex-Named Unit (equipment_armor_masters_handbook_amh_equip_arms_armor_lst_6)",
+      "name": "Codex-Named Unit (equipment_armor_masters_handbook_amh_equip_arms_armor_lst_6)",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "amh_equip_arms_armor",
+        6
+      ]
+    },
+    {
+      "book": "AMH",
+      "key": "Legion Armor",
+      "name": "Legion Armor",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Trained Barding",
+      "name": "Trained Barding",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Grants the wearing animal two additional tricks or one general purpose, determined at the time the armor is created.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Elemental Bulwark (Acid)",
+      "name": "Elemental Bulwark (Acid)",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Elemental Bulwark (Cold)",
+      "name": "Elemental Bulwark (Cold)",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Elemental Bulwark (Electricity)",
+      "name": "Elemental Bulwark (Electricity)",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Elemental Bulwark (Fire)",
+      "name": "Elemental Bulwark (Fire)",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Raiment of the Shining Crusade",
+      "name": "Raiment of the Shining Crusade",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Arachnid Harness",
+      "name": "Arachnid Harness",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Armor of the Pure Legion",
+      "name": "Armor of the Pure Legion",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Shifting Jerkin",
+      "name": "Shifting Jerkin",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Stone-Eater Armor",
+      "name": "Stone-Eater Armor",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Clockwork Armor",
+      "name": "Clockwork Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 1200.0,
+      "weight_lbs": 0.0,
+      "description": "If woulnd, grants +4 bonus to Strength and Dexterity, weight does not count toward encumberance, can be modified to hold a projectile weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Djezet Skin",
+      "name": "Djezet Skin",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 7.0,
+      "description": "Liquid metal ball when not worn, +5 bonus on Diplomacy checks to make requests of creatures with an attitude of friendly or helpful.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Gale Armor",
+      "name": "Gale Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 30.0,
+      "weight_lbs": 0.0,
+      "description": "Wearer can use air walk up to 10 rounds/day, permanently under the effect of glide, if flying, increases maneuverability by one category.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Gunner's Buckler",
+      "name": "Gunner's Buckler",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Challenging Shield",
+      "name": "Challenging Shield",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Lens of the Dark Tapestry",
+      "name": "Lens of the Dark Tapestry",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Phalanx Shield",
+      "name": "Phalanx Shield",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Armor / Light",
+      "name": "Voidglass",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "+1 resistance bonus on all saving throws against mind-affecting magic.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Armor / Medium",
+      "name": "Voidglass",
+      "category": "Equipmods",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": "+2 resistance bonus on all saving throws against mind-affecting magic.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Armor / Heavy",
+      "name": "Voidglass",
+      "category": "Equipmods",
+      "cost_gp": 4500.0,
+      "weight_lbs": null,
+      "description": "+3 resistance bonus on all saving throws against mind-affecting magic.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Shield",
+      "name": "Voidglass",
+      "category": "Equipmods",
+      "cost_gp": 3000.0,
+      "weight_lbs": null,
+      "description": "+1 resistance bonus on all saving throws against mind-affecting magic.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Weapon",
+      "name": "Voidglass",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "+1 damage on piercing and slashing attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Advancing ~ Armor",
+      "name": "Advancing",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "When wearer brings an enemy to 0 hit points, he may immediately move up to 10 feet as a free action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Arrow-Collecting ~ Armor",
+      "name": "Arrow-Collecting",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Ranged projectiles have a 20% miss chance. Those that miss orbit the wearer, can be launched to attack a target within 30 feet.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Assiduous ~ Shield",
+      "name": "Assiduous",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Protects against gaze attacks, chance to reflect gaze back to source.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Balanced / Fortitude ~ Armor",
+      "name": "Balanced (Fortitude)",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Wearer can reduce armor's enhancement bonus and add same amount to his Fortitude save as an immediate action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Balanced / Reflex ~ Armor",
+      "name": "Balanced (Reflex)",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Wearer can reduce armor's enhancement bonus and add same amount to his Reflex save as an immediate action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Balanced / Will ~ Armor",
+      "name": "Balanced (Will)",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Wearer can reduce armor's enhancement bonus and add same amount to his Will save as an immediate action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Bastion ~ Shield",
+      "name": "Bastion",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Wielder can shrug off mind-affecting effects for a limited time.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Cushioned ~ Armor",
+      "name": "Cushioned",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "Reduces fall damage as if fall was 20 feet shorter.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Dread Wing ~ Armor",
+      "name": "Dread Wing",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Armor reconfigures itself into bladed wings.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Folding ~ Shield",
+      "name": "Folding",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Can transform between buckler, heavy shield, and tower shield on command.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Heraldic ~ Shield",
+      "name": "Heraldic",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Can act as a cavalier's banner or as a holy symbol for a weilder with a deity.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Locksmith ~ Armor",
+      "name": "Locksmith",
+      "category": "Equipmods",
+      "cost_gp": 6500.0,
+      "weight_lbs": null,
+      "description": "Produces masterwork thieves' tools at will. Armor's enhancement bonus can be added to Disable Device checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Mastering ~ Shield",
+      "name": "Mastering",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Can apply weapon training bonus to shield bash, those with close weapon group training can apply feats to shield attacks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Mental Focus ~ Armor",
+      "name": "Mental Focus",
+      "category": "Equipmods",
+      "cost_gp": 3000.0,
+      "weight_lbs": null,
+      "description": "+2 enhancement bonus on concentration checks, occultists can gain 1 point of mental focus",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Phantasmal ~ Armor",
+      "name": "Phantasmal",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Creates illusory double of wearer in a passed through square 3/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Phase Lurching ~ Armor",
+      "name": "Phase Lurching",
+      "category": "Equipmods",
+      "cost_gp": 9100.0,
+      "weight_lbs": null,
+      "description": "1/day wearer can walk through walls or material obstacles.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Radiant Flight ~ Armor",
+      "name": "Radiant Flight",
+      "category": "Equipmods",
+      "cost_gp": 15000.0,
+      "weight_lbs": null,
+      "description": "Conjures wings, fly speed 30 (poor), 10 minutes/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Rampaging ~ Armor",
+      "name": "Rampaging",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Ignore difficult terrain during charges or bull rush attempts, can create difficult terrain along path of charge or bull rush 1/day",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Spellrending ~ Shield",
+      "name": "Spellrending",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Spells stopped by resistance absorbed for 1 rnd/spell level, can be spent as bonus to attack and damage on shield bash attempt.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Spirit-Bonded ~ Armor",
+      "name": "Spirit-Bonded",
+      "category": "Equipmods",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "+1 on saves vs. psychic spells and effects originating from incorporeal creatures, mediums can gain +1 spirit bonus.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Terrain-Striding ~ Armor",
+      "name": "Terrain-Striding",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "+10 foot enhancement to move and armor check penalty to Acrobatics, Climb, and Stealth checks ignored in terrain",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Unbowed ~ Armor",
+      "name": "Unbowed",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "If an attack reduces wearer to 0 or less hit points, wearer can negate damage and have armor explode (10-ft. radius, 1d6 damage/point of armor bonus, DC 20 Reflex for half)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Venom-Eating ~ Armor",
+      "name": "Venom-Eating",
+      "category": "Equipmods",
+      "cost_gp": 15000.0,
+      "weight_lbs": null,
+      "description": "Stores poison from successful saves for later use on a weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Withstanding ~ Armor",
+      "name": "Withstanding",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "+ 2 on Knowledge checks about , 50% chance to negate sneak attacks and critical hits",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Trained Armored Coat",
+      "name": "Trained Armored Coat",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Wearer is trained to wear an armored coat as Light armor when they choose to do so.",
+      "name_pi_citation": null
+    }
+  ]
+}

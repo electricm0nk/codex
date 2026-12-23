@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Discovery ~ Tailored Toxin",
+    "name": "Tailored Toxin",
+    "class": "Alchemist",
+    "description": "Choose one creature type (and subtype, for humanoids or outsiders). The eldritch poisoner’s arcanotoxin is particularly effective against such creatures, increasing the save DC by 2. This discovery can be selected more than once; each time it applies to a different creature type (or subtype).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Tailored Toxin"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialQuality.AlchemistDiscovery.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Alchemist Archetype ~ Eldritch Poisoner"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose one creature type (and subtype, for humanoids or outsiders). The eldritch poisoner’s arcanotoxin is particularly effective against such creatures, increasing the save DC by 2. This discovery can be selected more than once; each time it applies to a different creature type (or subtype)."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Aberration|Animal|Construct|Dragon|Fey|Aquatic Humanoid|Dwarf|Elf|Giant|Gnoll|Gnome|Goblinoid|Halfling|Human|Reptilian|Orc|Magical Beast|Monstrous Humanoid|Ooze|Air Outsider|Chaotic Outsider|Earth Outsider|Evil Outsider|Fire Outsider|Good Outsider|Lawful Outsider|Water Outsider|Plant|Undead|Vermin"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 46,
+    "record_key": "Discovery ~ Tailored Toxin"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

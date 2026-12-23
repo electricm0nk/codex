@@ -4,44 +4,8 @@
   "id": "blood_of_fiends",
   "kinds": {
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_fiends:class_feature:daemon_bloodline",
-          "blood_of_fiends:class_feature:daemon_bloodline_age_out",
-          "blood_of_fiends:class_feature:daemon_bloodline_bloodline_arcana",
-          "blood_of_fiends:class_feature:daemon_bloodline_bloodline_powers",
-          "blood_of_fiends:class_feature:daemon_bloodline_bonus_spells",
-          "blood_of_fiends:class_feature:daemon_bloodline_daemonic_resistances",
-          "blood_of_fiends:class_feature:daemon_bloodline_feat_tracker",
-          "blood_of_fiends:class_feature:daemon_bloodline_one_with_abaddon",
-          "blood_of_fiends:class_feature:daemon_bloodline_wasting_ray",
-          "blood_of_fiends:class_feature:daemon_bloodline_wound_warp",
-          "blood_of_fiends:class_feature:damnation_domain_collector_of_souls",
-          "blood_of_fiends:class_feature:damnation_domain_fear_the_flames",
-          "blood_of_fiends:class_feature:dual_cursed_oracle_consumed",
-          "blood_of_fiends:class_feature:dual_cursed_oracle_legalistic",
-          "blood_of_fiends:class_feature:dual_cursed_oracle_wrecker",
-          "blood_of_fiends:class_feature:entropy_subdomain_hasten_the_end",
-          "blood_of_fiends:class_feature:fear_subdomain_feed_on_fear",
-          "blood_of_fiends:class_feature:inquisitor_domain_damnation_inquisition",
-          "blood_of_fiends:class_feature:inquisitor_domain_possession_inquisition",
-          "blood_of_fiends:class_feature:inquisitor_domain_sin_inquisition",
-          "blood_of_fiends:class_feature:masterpiece_dance_of_kindled_desires",
-          "blood_of_fiends:class_feature:masterpiece_melody_of_frightful_death",
-          "blood_of_fiends:class_feature:masterpiece_rheumy_refrain",
-          "blood_of_fiends:class_feature:oracle_consumed",
-          "blood_of_fiends:class_feature:oracle_legalistic",
-          "blood_of_fiends:class_feature:oracle_wrecker",
-          "blood_of_fiends:class_feature:possession_domain_beast_ride",
-          "blood_of_fiends:class_feature:possession_domain_body_snatch",
-          "blood_of_fiends:class_feature:possession_domain_self_control",
-          "blood_of_fiends:class_feature:sin_domain_indulge",
-          "blood_of_fiends:class_feature:sin_domain_sin_sense",
-          "blood_of_fiends:class_feature:sorcerer_bloodline_daemon",
-          "blood_of_fiends:class_feature:tyranny_subdomain_delayed_lash"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 33,
       "pcgen": 33
     },
     "domain": {
@@ -50,30 +14,8 @@
       "pcgen": 3
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_fiends:feat:ancestral_scorn",
-          "blood_of_fiends:feat:banner_of_doom",
-          "blood_of_fiends:feat:blinding_sneak_attack",
-          "blood_of_fiends:feat:fiendish_darkness",
-          "blood_of_fiends:feat:fiendish_facade",
-          "blood_of_fiends:feat:fiendish_resilience_cold",
-          "blood_of_fiends:feat:fiendish_resilience_electricity",
-          "blood_of_fiends:feat:fiendish_resilience_fire",
-          "blood_of_fiends:feat:fury_of_the_tainted",
-          "blood_of_fiends:feat:improved_fiendish_darkness",
-          "blood_of_fiends:feat:improved_fiendish_sorcery",
-          "blood_of_fiends:feat:improved_fury_of_the_tainted",
-          "blood_of_fiends:feat:masterpiece_dance_of_kindled_desires",
-          "blood_of_fiends:feat:masterpiece_melody_of_frightful_death",
-          "blood_of_fiends:feat:masterpiece_rheumy_refrain",
-          "blood_of_fiends:feat:monstrous_mask",
-          "blood_of_fiends:feat:reckless_aim",
-          "blood_of_fiends:feat:terrifying_mask",
-          "blood_of_fiends:feat:wicked_valor"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 19,
       "pcgen": 19
     },
     "race_trait": {
@@ -145,8 +87,8 @@
   "license": {
     "copyright_lines": 6,
     "isogl": true,
-    "records_processed": 107,
-    "records_redacted": 0,
+    "records_processed": 159,
+    "records_redacted": 1,
     "third_party_copyright_lines": [
       3,
       4,
@@ -188,6 +130,27 @@
         "file": "bof_abilities_class.lst"
       }
     ],
+    "feat_gap_arm": [
+      {
+        "at": 51,
+        "variant": "BloodOfFiends"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 51
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 51
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 51
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 69,
@@ -211,16 +174,6 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id blood_of_fiends --pcgen-path pathfinder/paizo/player_companion/blood_of_fiends (after the join's generators), then check",
-      "what": "class_feature: 33 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_fiends/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_fiends --pcgen-path pathfinder/paizo/player_companion/blood_of_fiends (after the join's generators), then check",
-      "what": "feat: 19 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_fiends/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_fiends --pcgen-path pathfinder/paizo/player_companion/blood_of_fiends (after the join's generators), then check",
       "what": "spell: 3 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_fiends/spell/"
     },
@@ -228,6 +181,11 @@
       "command": "python3 scripts/book_lane.py run --id blood_of_fiends --pcgen-path pathfinder/paizo/player_companion/blood_of_fiends (after the join's generators), then check",
       "what": "trait: 36 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_fiends/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id blood_of_fiends --pcgen-path pathfinder/paizo/player_companion/blood_of_fiends",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/blood_of_fiends/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_fiends\"/*.pcc",

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Shielded Stand",
+    "category": "Combat",
+    "name": "Shielded Stand",
+    "description": "You can cover an effort to regain your feet. As a swift action, you can prevent yourself or an adjacent ally from provoking an attack of opportunity when standing from prone or when picking up an object from the ground.",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Shield Focus],[PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training]",
+      "PREMULT:1,[PRETOTALAB:3],[PRECLASS:1,Fighter=1],[PREVARGTEQ:ImprovedShieldFocusBonus,3]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 51,
+    "record_key": "Shielded Stand"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 450.0,
+    "description": "Injury; Fort DC 14; Freq 1 rd (4); Effect 1d2 Con dmg, until the Con damage is healed, victim gains the stench monster ability (DC 14 or sickened for 1d6+4 min, victim not immune; Cure 1 save",
+    "key": "Poison (Quick Rot)",
+    "name": "Poison (Quick Rot)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "450"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury; Fort DC 14; Freq 1 rd (4); Effect 1d2 Con dmg, until the Con damage is healed, victim gains the stench monster ability (DC 14 or sickened for 1d6+4 min, victim not immune; Cure 1 save"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 24,
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_equip_general.lst",
+    "record_key": "Poison (Quick Rot)",
+    "sha256": "99d50986c49d581f0d1536ecf60d79d17887026ad84772af1c6e32ca514da3c7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

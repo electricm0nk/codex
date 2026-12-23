@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Bulette Rampage",
+    "category": "Combat",
+    "name": "Bulette Rampage",
+    "description": "You are able to channel your enhanced momentum to deal While you're using Bulette Charge Style, whenever you succeed at an overrun combat maneuver check against a foe, that foe takes an amount of damage equal to 1d8 (if you're Medium) or 1d6 (if you're Small) + 1/2 your armor bonus to AC + 1-1/2 times your Strength bonus.",
+    "prerequisites": [
+      "PREABILITY:4,CATEGORY=FEAT,Bulette Charge Style,Bulette Leap,Improved Overrun,Power Attack",
+      "PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Heavy)",
+      "PREVARGTEQ:PreStatScore_STR,15"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 12,
+    "record_key": "Bulette Rampage"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

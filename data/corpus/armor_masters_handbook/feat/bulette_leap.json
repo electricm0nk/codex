@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Bulette Leap",
+    "category": "Combat",
+    "name": "Bulette Leap",
+    "description": "You can shove aside multiple opponents while leaping into the air. While using Bulette Charge Style, you gain a bonus on Acrobatics checks to jump equal to your Strength bonus. Additionally, when you perform an overrun combat maneuver, you can attempt to overrun multiple foes, but you take a cumulative -2 penalty on each successive overrun attempt in the same round. If an overrun attempt fails, you cannot make any further attempts until your next round.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Bulette Charge Style,Improved Overrun,Power Attack",
+      "PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Heavy)",
+      "PREVARGTEQ:PreStatScore_STR,15"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 11,
+    "record_key": "Bulette Leap"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

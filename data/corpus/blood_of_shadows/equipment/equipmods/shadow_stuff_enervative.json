@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 23500.0,
+    "description": "Deals negative level on critical hit with failed Will save",
+    "key": "Shadow Stuff Enervative",
+    "name": "Shadow Stuff Enervative",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Shadowcraft / Enervative ~ Weapon"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=Enervative"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "COST",
+        "value": "23500"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,WeaponEnhancement,Weapon,ShadowStuff"
+      },
+      {
+        "key": "SPROP",
+        "value": "Deals negative level on critical hit with failed Will save"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 31,
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_equipmods.lst",
+    "record_key": "Shadow Stuff Enervative",
+    "sha256": "ce404cbb58a372ec306c5051211ce4b0a31685a8c6624c6123495e8d8a1c0ac5"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

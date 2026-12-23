@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Daemon Bloodline ~ Daemonic Resistances",
+    "name": "Daemonic Resistances",
+    "class": "Sorcerer",
+    "description": "You gain resist acid %1 and a +%2 bonus on saving throws made against poison and death effects.|Sorcerer_DaemonDaemonicResistances_ResistanceBonus|Sorcerer_DaemonDaemonicResistances_SaveBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Daemon Bloodline ~ Daemonic Resistances"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Daemon Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Daemon"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Daemon_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Daemon_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_DaemonDaemonicResistances_ResistanceBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_DaemonDaemonicResistances_SaveBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain resist acid %1 and a +%2 bonus on saving throws made against poison and death effects.|Sorcerer_DaemonDaemonicResistances_ResistanceBonus|Sorcerer_DaemonDaemonicResistances_SaveBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DaemonDaemonicResistances_ResistanceBonus|min(floor((Sorcerer_Daemon_BloodlinePower3LVL+3)/6),2)*5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_DaemonDaemonicResistances_SaveBonus|min(floor((Sorcerer_Daemon_BloodlinePower3LVL+3)/6*2),4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus|Sorcerer_DaemonDaemonicResistances_ResistanceBonus|TYPE=Resistance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 vs. poison and death effects|Sorcerer_DaemonDaemonicResistances_SaveBonus|!PREABILITY:2,CATEGORY=Special Ability,Immunity to Death Effects,Immunity to Poison"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|DaemonBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 65,
+    "record_key": "Daemon Bloodline ~ Daemonic Resistances"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

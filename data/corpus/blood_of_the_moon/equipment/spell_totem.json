@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 12000.0,
+    "description": "This small carving can hold up to 3 levels of spells as a Minor Ring of Spell Storing. When the wearer changes to the animal or magical beast form corresponding to the totem it can cast one of these spells as a swift action.  The spell must be able to affect the wearer at the time of casting and ends when the wearer changes shape again.",
+    "key": "Spell Totem",
+    "name": "Spell Totem",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.LesserMedium"
+      },
+      {
+        "key": "COST",
+        "value": "12000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "This small carving can hold up to 3 levels of spells as a Minor Ring of Spell Storing. When the wearer changes to the animal or magical beast form corresponding to the totem it can cast one of these spells as a swift action.  The spell must be able to affect the wearer at the time of casting and ends when the wearer changes shape again."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 23,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_equip_magic_items.lst",
+    "record_key": "Spell Totem",
+    "sha256": "f5c22ad249f9cb91493f54dd1895a424fc2ce824a52fbae4b25afbf9b9885b91"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

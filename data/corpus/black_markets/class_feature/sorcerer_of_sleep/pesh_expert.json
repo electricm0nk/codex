@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Sorcerer of Sleep ~ Pesh Expert",
+    "name": "Pesh Expert",
+    "class": "Sorcerer",
+    "description": "A sorcerer of sleep adds +%1 on Appraise, Craft (alchemy), Heal, and Knowledge (local) checks related to pesh and other drugs.|PeshExpertBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sorcerer of Sleep ~ Pesh Expert"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sorcerer Class Feature.SorcererOfSleepClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PeshExpertBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "A sorcerer of sleep adds +%1 on Appraise, Craft (alchemy), Heal, and Knowledge (local) checks related to pesh and other drugs.|PeshExpertBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PeshExpertBonus|max(1,SorcererLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Appraise=Pesh and other drugs|PeshExpertBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Craft (alchemy)=Pesh and other drugs|PeshExpertBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Heal=Pesh and other drugs|PeshExpertBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Knowledge (local)=Pesh and other drugs|PeshExpertBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 112,
+    "record_key": "Sorcerer of Sleep ~ Pesh Expert"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

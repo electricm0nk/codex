@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Inner Light",
+    "category": "General",
+    "name": "Inner Light",
+    "description": "Even when your innate powers over light fail you, you and your allies prove vigilant against dark forces, fighting until the end. Even when your innate powers over light fail you, you and your allies prove vigilant against dark forces, fighting until the end. Whenever you cast your daylight spell-like ability, you do so as if your caster level were one higher. Whenever an enemy successfully counters or dispels your daylight spell-like ability, you and any allies within a 20-foot radius gain darkvision 60 feet for rounds. This is a supernatural effect.",
+    "prerequisites": [
+      "PREMULT:2,[PREFACT:1,TEMPLATES,IsAasimar=true],[PREABILITY:1,CATEGORY=Special Ability,Spell-Like Ability ~ Aasimar]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst",
+    "sha256": "6adb6498049441bfbcfe0be0b218ba14bd03abfe2016ac11ad4792d4de4fccce",
+    "line": 15,
+    "record_key": "Inner Light"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

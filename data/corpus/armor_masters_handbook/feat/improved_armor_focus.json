@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Improved Armor Focus",
+    "category": "Combat",
+    "name": "Improved Armor Focus",
+    "description": "Your mastery makes the most of your armor. The armor check penalty of the selected armor decreases by 1 (to a minimum of 0). You also use your character level in place of your base attack bonus for the purpose of armor mastery feat prerequisites. [Special] You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of armor.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Armor Focus",
+      "PRETEXT:Proficiency with selected armor.",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 16,
+    "record_key": "Improved Armor Focus"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

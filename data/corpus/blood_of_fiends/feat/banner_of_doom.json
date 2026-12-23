@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Banner of Doom",
+    "category": "Combat",
+    "name": "Banner of Doom",
+    "description": "The mere sight of your fiendish banner is enough to send ripples of fear through your enemies. As long your banner is clearly visible, all enemies within 60 feet take a -2 penalty on saving throws against fear. This penalty does not stack with other effects that provide enemies with penalties on saving throws against fear.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Banner ~ Cavalier",
+      "PRERACE:1,Tiefling%,RACESUBTYPE=Tiefling",
+      "PRETOTALAB:8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst",
+    "sha256": "a7901fb330fba1c5eafff5f166b5bec676885066b29375df8c6ab974534cd231",
+    "line": 11,
+    "record_key": "Banner of Doom"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

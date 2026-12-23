@@ -252,6 +252,12 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         "SOS" => "seekers_of_secrets",
         "AoE" => "agents_of_evil",
         "AM" => "alchemy_manual",
+        "ArcA" => "arcane_anthology",
+        "AMH" => "armor_masters_handbook",
+        "BM" => "black_markets",
+        "BOS" => "blood_of_shadows",
+        "BOTE" => "blood_of_the_elements",
+        "BotM" => "blood_of_the_moon",
         // END GENERATED book_registry equipment_catalog_book
         _ => return None,
     })

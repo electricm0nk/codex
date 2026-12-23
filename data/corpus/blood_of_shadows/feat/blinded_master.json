@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Blinded Master",
+    "category": "Combat",
+    "name": "Blinded Master",
+    "description": "Your skill at arms while unable to see is astounding. While you are using Blinded Blade Style and you are blinded or unable to see, your ability to pinpoint creatures' locations using Blinded Competence improves to function like blindsight rather than blindsense, and the range increases to 30 feet. In addition, you add half your character level to the DCs of Bluff checks to feint you in combat.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Blinded Competence,Greater Blind-Fight",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Blinded Competence],[PRESKILL:1,Perception=15]",
+      "PRETEXT:Blind-Fight, Blinded Competence, Blinded Blade Style, Greater Blind-Fight, Improved Blind-Fight, Perception 15 ranks"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst",
+    "sha256": "83ca7c2a06fb0b54c4a6becca508de3fdb0bab555a21ed7fc89d5e0fd1b8cdb2",
+    "line": 15,
+    "record_key": "Blinded Master"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

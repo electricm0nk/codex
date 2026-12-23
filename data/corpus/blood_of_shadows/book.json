@@ -9,120 +9,8 @@
       "pcgen": 10
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_shadows:class_feature:alchemist_archetype_gloom_chymist",
-          "blood_of_shadows:class_feature:blessings_shadow_blessing",
-          "blood_of_shadows:class_feature:bloodrager_bloodline_shadow",
-          "blood_of_shadows:class_feature:bloodrager_bloodline_tracker",
-          "blood_of_shadows:class_feature:bloodrager_bonus_spell_l1_ray_of_enfeeblement",
-          "blood_of_shadows:class_feature:bloodrager_bonus_spell_l2_darkvision",
-          "blood_of_shadows:class_feature:bloodrager_bonus_spell_l3_deeper_darkness",
-          "blood_of_shadows:class_feature:bloodrager_bonus_spell_l4_shadow_conjuration",
-          "blood_of_shadows:class_feature:discovery_bounding_gloom",
-          "blood_of_shadows:class_feature:discovery_debilitating_gloom",
-          "blood_of_shadows:class_feature:discovery_draining_gloom",
-          "blood_of_shadows:class_feature:discovery_glutinous_gloom",
-          "blood_of_shadows:class_feature:discovery_grasping_gloom",
-          "blood_of_shadows:class_feature:discovery_greater_draining_gloom",
-          "blood_of_shadows:class_feature:discovery_mucilaginous_gloom",
-          "blood_of_shadows:class_feature:discovery_rime_bound_gloom",
-          "blood_of_shadows:class_feature:domain_power_whispering_shadows",
-          "blood_of_shadows:class_feature:dusk_knight_class_skills",
-          "blood_of_shadows:class_feature:dusk_knight_cloak_of_shadow",
-          "blood_of_shadows:class_feature:dusk_knight_clouding_smite",
-          "blood_of_shadows:class_feature:dusk_knight_illuminating_zeal",
-          "blood_of_shadows:class_feature:dusk_knight_shadow_s_embrace",
-          "blood_of_shadows:class_feature:dusk_knight_shadow_smite",
-          "blood_of_shadows:class_feature:gloom_chymist_bonus_feat",
-          "blood_of_shadows:class_feature:gloom_chymist_gloom",
-          "blood_of_shadows:class_feature:gloom_chymist_skill_focus_craft_alchemy",
-          "blood_of_shadows:class_feature:gloom_chymist_skill_focus_knowledge_planes",
-          "blood_of_shadows:class_feature:gloom_chymist_umbral_gloom",
-          "blood_of_shadows:class_feature:oracle_shadow_mystery",
-          "blood_of_shadows:class_feature:paladin_archetype_dusk_knight",
-          "blood_of_shadows:class_feature:psychic_discipline_shadow",
-          "blood_of_shadows:class_feature:psychic_discipline_shadow_adumbration",
-          "blood_of_shadows:class_feature:psychic_discipline_shadow_bonus_spells",
-          "blood_of_shadows:class_feature:psychic_discipline_shadow_dark_defense",
-          "blood_of_shadows:class_feature:psychic_discipline_shadow_twilight_influence",
-          "blood_of_shadows:class_feature:rogue_archetype_shadow_walker",
-          "blood_of_shadows:class_feature:rogue_talent_aligned_disguise",
-          "blood_of_shadows:class_feature:rogue_talent_blinding_strike",
-          "blood_of_shadows:class_feature:rogue_talent_cloying_shades",
-          "blood_of_shadows:class_feature:rogue_talent_dance_of_disorienting_shadows",
-          "blood_of_shadows:class_feature:rogue_talent_emboldening_strike",
-          "blood_of_shadows:class_feature:rogue_talent_extinguishing_strike",
-          "blood_of_shadows:class_feature:rogue_talent_feint_from_shadows",
-          "blood_of_shadows:class_feature:rogue_talent_focusing_attack",
-          "blood_of_shadows:class_feature:rogue_talent_gloom_magic",
-          "blood_of_shadows:class_feature:rogue_talent_greater_gloom_magic",
-          "blood_of_shadows:class_feature:rogue_talent_improved_shadow_s_chill",
-          "blood_of_shadows:class_feature:rogue_talent_mien_of_despair",
-          "blood_of_shadows:class_feature:rogue_talent_obscuring_blow",
-          "blood_of_shadows:class_feature:rogue_talent_poison_use",
-          "blood_of_shadows:class_feature:rogue_talent_reflexive_shadow_shield",
-          "blood_of_shadows:class_feature:rogue_talent_see_in_darkness",
-          "blood_of_shadows:class_feature:rogue_talent_shadow_duplicate",
-          "blood_of_shadows:class_feature:rogue_talent_shadow_s_chill",
-          "blood_of_shadows:class_feature:rogue_talent_umbral_gear",
-          "blood_of_shadows:class_feature:rogue_talent_underhanded_trick",
-          "blood_of_shadows:class_feature:shadow_blessing_flicker_of_shadows",
-          "blood_of_shadows:class_feature:shadow_blessing_swift_as_shadow",
-          "blood_of_shadows:class_feature:shadow_bloodline",
-          "blood_of_shadows:class_feature:shadow_bloodrager_bloodline_bloodline_powers",
-          "blood_of_shadows:class_feature:shadow_bloodrager_bloodline_bonus_spells",
-          "blood_of_shadows:class_feature:shadow_bloodrager_bloodline_feat_tracker",
-          "blood_of_shadows:class_feature:shadow_bloodrager_bloodline_shades_of_rage",
-          "blood_of_shadows:class_feature:shadow_bloodrager_bloodline_shadow_door",
-          "blood_of_shadows:class_feature:shadow_bloodrager_bloodline_shadow_vision",
-          "blood_of_shadows:class_feature:shadow_bloodrager_bloodline_shadow_warrior",
-          "blood_of_shadows:class_feature:shadow_bloodrager_bloodline_strength_of_shadows",
-          "blood_of_shadows:class_feature:shadow_bloodrager_bloodline_strike_through_shadow",
-          "blood_of_shadows:class_feature:shadow_mysteries_class_skills",
-          "blood_of_shadows:class_feature:shadow_mystery_army_of_darkness",
-          "blood_of_shadows:class_feature:shadow_mystery_cloak_of_darkness",
-          "blood_of_shadows:class_feature:shadow_mystery_dark_secrets",
-          "blood_of_shadows:class_feature:shadow_mystery_final_revelation",
-          "blood_of_shadows:class_feature:shadow_mystery_living_shadow",
-          "blood_of_shadows:class_feature:shadow_mystery_pierce_the_shadows",
-          "blood_of_shadows:class_feature:shadow_mystery_shadow_armament",
-          "blood_of_shadows:class_feature:shadow_mystery_shadow_mastery",
-          "blood_of_shadows:class_feature:shadow_mystery_shadow_projection",
-          "blood_of_shadows:class_feature:shadow_mystery_stealth_mastery",
-          "blood_of_shadows:class_feature:shadow_mystery_wings_of_darkness",
-          "blood_of_shadows:class_feature:shadow_walker_expanded_sight",
-          "blood_of_shadows:class_feature:shadow_walker_favored_illumination",
-          "blood_of_shadows:class_feature:shadow_walker_illumination_control",
-          "blood_of_shadows:class_feature:slayer_talent_aligned_disguise",
-          "blood_of_shadows:class_feature:slayer_talent_blinding_strike",
-          "blood_of_shadows:class_feature:slayer_talent_cloying_shades",
-          "blood_of_shadows:class_feature:slayer_talent_dance_of_disorienting_shadows",
-          "blood_of_shadows:class_feature:slayer_talent_emboldening_strike",
-          "blood_of_shadows:class_feature:slayer_talent_extinguishing_strike",
-          "blood_of_shadows:class_feature:slayer_talent_feint_from_shadows",
-          "blood_of_shadows:class_feature:slayer_talent_focusing_attack",
-          "blood_of_shadows:class_feature:slayer_talent_gloom_magic",
-          "blood_of_shadows:class_feature:slayer_talent_greater_gloom_magic",
-          "blood_of_shadows:class_feature:slayer_talent_improved_shadow_s_chill",
-          "blood_of_shadows:class_feature:slayer_talent_mien_of_despair",
-          "blood_of_shadows:class_feature:slayer_talent_obscuring_blow",
-          "blood_of_shadows:class_feature:slayer_talent_poison_use",
-          "blood_of_shadows:class_feature:slayer_talent_reflexive_shadow_shield",
-          "blood_of_shadows:class_feature:slayer_talent_see_in_darkness",
-          "blood_of_shadows:class_feature:slayer_talent_shadow_duplicate",
-          "blood_of_shadows:class_feature:slayer_talent_shadow_s_chill",
-          "blood_of_shadows:class_feature:slayer_talent_umbral_gear",
-          "blood_of_shadows:class_feature:slayer_talent_underhanded_trick",
-          "blood_of_shadows:class_feature:sorcerer_archetype_umbral_scion",
-          "blood_of_shadows:class_feature:umbral_scion_crippling_darkness",
-          "blood_of_shadows:class_feature:umbral_scion_diminished_spellcasting",
-          "blood_of_shadows:class_feature:umbral_scion_encroaching_darkness",
-          "blood_of_shadows:class_feature:umbral_scion_potent_shadows",
-          "blood_of_shadows:class_feature:umbral_scion_shrouded_spells"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 109,
       "pcgen": 109
     },
     "domain": {
@@ -131,83 +19,18 @@
       "pcgen": 2
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_shadows:equipment:brilliant_bulwark",
-          "blood_of_shadows:equipment:eye_stealing_locket",
-          "blood_of_shadows:equipment:faithful_lantern",
-          "blood_of_shadows:equipment:feast_of_rats",
-          "blood_of_shadows:equipment:gloom",
-          "blood_of_shadows:equipment:luminous_lockpicks",
-          "blood_of_shadows:equipment:mesmerizing_tattoo",
-          "blood_of_shadows:equipment:palelight_torch",
-          "blood_of_shadows:equipment:penumbra_tattoo",
-          "blood_of_shadows:equipment:radiant_panel",
-          "blood_of_shadows:equipment:rod_delumination",
-          "blood_of_shadows:equipment:rod_eclipsed",
-          "blood_of_shadows:equipment:rod_eclipsed_greater",
-          "blood_of_shadows:equipment:rod_eclipsed_lesser",
-          "blood_of_shadows:equipment:rod_snuffing",
-          "blood_of_shadows:equipment:rod_snuffing_greater",
-          "blood_of_shadows:equipment:rod_snuffing_lesser",
-          "blood_of_shadows:equipment:shadowbond_tunic",
-          "blood_of_shadows:equipment:shawl_of_shadowy_disguise",
-          "blood_of_shadows:equipment:soles_of_the_silent_stride",
-          "blood_of_shadows:equipment:swirling_smoke_tattoo",
-          "blood_of_shadows:equipment:tome_of_dissolution",
-          "blood_of_shadows:equipment:torment_of_the_midnight_lord",
-          "blood_of_shadows:equipment:voidlight_lantern"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 24,
       "pcgen": 24
     },
     "equipment_modifier": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_shadows:equipment_modifier:beaming",
-          "blood_of_shadows:equipment_modifier:material_shadowcraft",
-          "blood_of_shadows:equipment_modifier:shadow_stuff",
-          "blood_of_shadows:equipment_modifier:shadow_stuff_enervative",
-          "blood_of_shadows:equipment_modifier:shadow_stuff_focused",
-          "blood_of_shadows:equipment_modifier:shadow_stuff_lashing",
-          "blood_of_shadows:equipment_modifier:shadowshooting",
-          "blood_of_shadows:equipment_modifier:special_ability_beaming_ranged",
-          "blood_of_shadows:equipment_modifier:special_ability_shadowshooting_ranged",
-          "blood_of_shadows:equipment_modifier:special_quality_shadowcraft_enervative_weapon",
-          "blood_of_shadows:equipment_modifier:special_quality_shadowcraft_focused_melee",
-          "blood_of_shadows:equipment_modifier:special_quality_shadowcraft_lashing_melee"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 12,
       "pcgen": 12
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_shadows:feat:blinded_blade_style",
-          "blood_of_shadows:feat:blinded_competence",
-          "blood_of_shadows:feat:blinded_master",
-          "blood_of_shadows:feat:cloak_and_dagger_style",
-          "blood_of_shadows:feat:cloak_and_dagger_subterfuge",
-          "blood_of_shadows:feat:cloak_and_dagger_tactics",
-          "blood_of_shadows:feat:crepuscular_cowl",
-          "blood_of_shadows:feat:drow_spirit",
-          "blood_of_shadows:feat:eclipsed_spell",
-          "blood_of_shadows:feat:extra_light_and_dark",
-          "blood_of_shadows:feat:extra_ninja_trick",
-          "blood_of_shadows:feat:extra_shadow_jump",
-          "blood_of_shadows:feat:flexible_shadow_jump",
-          "blood_of_shadows:feat:half_elf_drow_spell_like_abilities",
-          "blood_of_shadows:feat:improved_shadowy_resistance",
-          "blood_of_shadows:feat:psychic_sensitivity",
-          "blood_of_shadows:feat:shadow_magic_defense",
-          "blood_of_shadows:feat:snuffing_spell",
-          "blood_of_shadows:feat:surface_scout",
-          "blood_of_shadows:feat:wayang_soothsayer"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 20,
       "pcgen": 20
     },
     "monster_ability": {
@@ -275,8 +98,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 61,
-    "records_redacted": 3,
+    "records_processed": 226,
+    "records_redacted": 6,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -339,9 +162,62 @@
         "file": "bos_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 51,
+        "code": "BOS"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 61
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 61
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 61
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 61,
+        "code": "BOS"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 61
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 58
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 52,
+        "variant": "BloodOfShadows"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 52
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 52
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 52
       }
     ],
     "rule_set_book_content_dump": [
@@ -367,26 +243,6 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
-      "what": "class_feature: 109 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_shadows/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
-      "what": "equipment: 24 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_shadows/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
-      "what": "equipment_modifier: 12 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_shadows/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
-      "what": "feat: 20 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_shadows/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
       "what": "monster_ability: 6 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_shadows/monster_ability/"
     },
@@ -399,6 +255,11 @@
       "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
       "what": "spell: 24 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_shadows/spell/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/blood_of_shadows/"
     }
   ]
 }

@@ -9,136 +9,18 @@
       "pcgen": 2
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "black_markets:class_feature:alchemist_archetype_eldritch_poisoner",
-          "black_markets:class_feature:arcanotoxin_charisma_damage",
-          "black_markets:class_feature:arcanotoxin_consecutive_saves",
-          "black_markets:class_feature:arcanotoxin_damage_die",
-          "black_markets:class_feature:arcanotoxin_damage_type",
-          "black_markets:class_feature:arcanotoxin_dexterity_damage",
-          "black_markets:class_feature:arcanotoxin_frequency",
-          "black_markets:class_feature:arcanotoxin_initial_dexterity_damage",
-          "black_markets:class_feature:arcanotoxin_initial_strength_damage",
-          "black_markets:class_feature:arcanotoxin_intelligence_damage",
-          "black_markets:class_feature:arcanotoxin_onset_time",
-          "black_markets:class_feature:arcanotoxin_output",
-          "black_markets:class_feature:arcanotoxin_strength_damage",
-          "black_markets:class_feature:arcanotoxin_wisdom_damage",
-          "black_markets:class_feature:bard_archetype_hoaxer",
-          "black_markets:class_feature:discovery_antidote",
-          "black_markets:class_feature:discovery_apothecary",
-          "black_markets:class_feature:discovery_combine_toxins",
-          "black_markets:class_feature:discovery_contact_toxin",
-          "black_markets:class_feature:discovery_envenom",
-          "black_markets:class_feature:discovery_lethal_toxin",
-          "black_markets:class_feature:discovery_mind_altering_toxin",
-          "black_markets:class_feature:discovery_paralytic_toxin",
-          "black_markets:class_feature:discovery_sickening_toxin",
-          "black_markets:class_feature:discovery_tailored_toxin",
-          "black_markets:class_feature:discovery_toxic_fumes",
-          "black_markets:class_feature:eldritch_poisoner_arcanotoxin",
-          "black_markets:class_feature:eldritch_poisoner_careful_injection",
-          "black_markets:class_feature:eldritch_poisoner_sneak_attack",
-          "black_markets:class_feature:eldritch_poisoner_toxicologist",
-          "black_markets:class_feature:extradimension_school_reshape_space",
-          "black_markets:class_feature:fighter_archetype_pack_mule",
-          "black_markets:class_feature:focused_arcane_school_extradimension_school",
-          "black_markets:class_feature:hoaxer_bad_deal",
-          "black_markets:class_feature:hoaxer_bardic_performance",
-          "black_markets:class_feature:hoaxer_buyer_beware",
-          "black_markets:class_feature:hoaxer_counterfeiter",
-          "black_markets:class_feature:hoaxer_curse_breaker",
-          "black_markets:class_feature:hoaxer_curse_crafter",
-          "black_markets:class_feature:hoaxer_misery",
-          "black_markets:class_feature:hoaxer_personal_guarantee",
-          "black_markets:class_feature:hoaxer_versed_in_curses",
-          "black_markets:class_feature:pack_mule_efficient_packer",
-          "black_markets:class_feature:pack_mule_healthy_as_a_mule",
-          "black_markets:class_feature:pack_mule_unobtrusive",
-          "black_markets:class_feature:pack_mule_weight_training",
-          "black_markets:class_feature:relic_raider_curse_sense",
-          "black_markets:class_feature:relic_raider_disable_curse",
-          "black_markets:class_feature:rogue_archetype_relic_raider",
-          "black_markets:class_feature:rogue_talent_cursed_strike",
-          "black_markets:class_feature:rogue_talent_etheric_strike",
-          "black_markets:class_feature:sorcerer_archetype_sorcerer_of_sleep",
-          "black_markets:class_feature:sorcerer_bloodline_feat_pesh_euphoria",
-          "black_markets:class_feature:sorcerer_bloodline_feat_pesh_healing",
-          "black_markets:class_feature:sorcerer_bloodline_feat_pesh_rejuvenation",
-          "black_markets:class_feature:sorcerer_bloodline_feat_sahir_afiyun",
-          "black_markets:class_feature:sorcerer_of_sleep_pesh_expert",
-          "black_markets:class_feature:sorcerer_of_sleep_pesh_touch",
-          "black_markets:class_feature:sorcerer_of_sleep_sahir_afiyun",
-          "black_markets:class_feature:weight_training_heavy_load"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 60,
       "pcgen": 60
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "black_markets:equipment:alchemical_tar_paper",
-          "black_markets:equipment:aspergillum_cloak",
-          "black_markets:equipment:autosniper",
-          "black_markets:equipment:circlet_of_spell_eating_i",
-          "black_markets:equipment:circlet_of_spell_eating_ii",
-          "black_markets:equipment:circlet_of_spell_eating_iii",
-          "black_markets:equipment:circlet_of_spell_eating_iv",
-          "black_markets:equipment:congregant_s_compass",
-          "black_markets:equipment:dissident_s_gloves",
-          "black_markets:equipment:drug_pesh",
-          "black_markets:equipment:effulgent_geode",
-          "black_markets:equipment:false_flag_tabard",
-          "black_markets:equipment:flask_launcher",
-          "black_markets:equipment:necrocraft_ghoulgut",
-          "black_markets:equipment:necrocraft_gravespawn_gland",
-          "black_markets:equipment:necrocraft_necrograft_arm",
-          "black_markets:equipment:necrocraft_necrograft_leg",
-          "black_markets:equipment:necrocraft_sallowflesh",
-          "black_markets:equipment:necrocraft_strangler_s_tongue",
-          "black_markets:equipment:net_rigging",
-          "black_markets:equipment:poison_abyssal_arsenic",
-          "black_markets:equipment:poison_burning_heart",
-          "black_markets:equipment:poison_dust_of_eox",
-          "black_markets:equipment:poison_entropic_dust",
-          "black_markets:equipment:poison_latch_needle",
-          "black_markets:equipment:poison_lazurite_flakes",
-          "black_markets:equipment:poison_liquid_influence",
-          "black_markets:equipment:poison_quick_rot",
-          "black_markets:equipment:poison_xensh_spores",
-          "black_markets:equipment:portable_pit_acid",
-          "black_markets:equipment:portable_pit_blunt",
-          "black_markets:equipment:portable_pit_hungry",
-          "black_markets:equipment:portable_pit_persistent",
-          "black_markets:equipment:portable_pit_spiked",
-          "black_markets:equipment:pull_cord_grenade",
-          "black_markets:equipment:recondite_holy_symbol",
-          "black_markets:equipment:spendthrift_spectacles",
-          "black_markets:equipment:style_stealing_vambrace",
-          "black_markets:equipment:talisman_of_spying",
-          "black_markets:equipment:uplifting_boots"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 40,
       "pcgen": 40
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "black_markets:feat:black_market_dealings",
-          "black_markets:feat:black_market_sleuth",
-          "black_markets:feat:connected_criminal",
-          "black_markets:feat:infuse_poison",
-          "black_markets:feat:pesh_euphoria",
-          "black_markets:feat:pesh_healing",
-          "black_markets:feat:pesh_rejuvenation",
-          "black_markets:feat:sahir_afiyun",
-          "black_markets:feat:wary_smuggler"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 9,
       "pcgen": 9
     },
     "spell": {
@@ -194,7 +76,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 2,
+    "records_processed": 111,
     "records_redacted": 0,
     "third_party_copyright_lines": []
   },
@@ -253,9 +135,62 @@
         "file": "bm_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 50,
+        "code": "BM"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 60
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 60
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 60
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 60,
+        "code": "BM"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 60
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 57
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 49,
+        "variant": "BlackMarkets"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 49
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 49
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 49
       }
     ],
     "rule_set_book_content_dump": [
@@ -281,21 +216,6 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
-      "what": "class_feature: 60 unit(s) not made in the lane",
-      "where": "data/corpus/black_markets/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
-      "what": "equipment: 40 unit(s) not made in the lane",
-      "where": "data/corpus/black_markets/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
-      "what": "feat: 9 unit(s) not made in the lane",
-      "where": "data/corpus/black_markets/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
       "what": "spell: 26 unit(s) not made in the lane",
       "where": "data/corpus/black_markets/spell/"
     },
@@ -303,6 +223,11 @@
       "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
       "what": "trait: 7 unit(s) not made in the lane",
       "where": "data/corpus/black_markets/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/black_markets/"
     }
   ]
 }

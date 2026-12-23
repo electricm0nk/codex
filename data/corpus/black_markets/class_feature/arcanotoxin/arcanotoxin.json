@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Arcanotoxin Output",
+    "name": "Arcanotoxin",
+    "class": null,
+    "description": "Type poison, injury; Save Fortitude DC %1; Frequency 1/rd (%2); Effect 1d%3|ArcanotoxinDC|2+ArcanotoxinFrequency|2+ArcanotoxinDamageDie",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcanotoxin Output"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Type poison, injury; Save Fortitude DC %1; Frequency 1/rd (%2); Effect 1d%3|ArcanotoxinDC|2+ArcanotoxinFrequency|2+ArcanotoxinDamageDie"
+      },
+      {
+        "key": "DESC",
+        "value": "CHA,|PREVAREQ:ArcanotoxinCharisma,1"
+      },
+      {
+        "key": "DESC",
+        "value": "INT,|PREVAREQ:ArcanotoxinIntelligence,1"
+      },
+      {
+        "key": "DESC",
+        "value": "WIS,|PREVAREQ:ArcanotoxinWisdom,1"
+      },
+      {
+        "key": "DESC",
+        "value": "DEX,|PREMULT:1,[PREVAREQ:ArcanotoxinDexterity,1],[PREVAREQ:ArcanotoxinDamageTypes,0]"
+      },
+      {
+        "key": "DESC",
+        "value": "STR,|PREMULT:1,[PREVAREQ:ArcanotoxinStrength,1],[PREVAREQ:ArcanotoxinDamageTypes,0]"
+      },
+      {
+        "key": "DESC",
+        "value": "or DEX|PREMULT:2,[PREVAREQ:ArcanotoxinDexterity,2],[PREVARGTEQ:ArcanotoxinDamageTypes,1]"
+      },
+      {
+        "key": "DESC",
+        "value": "or STR|PREMULT:2,[PREVAREQ:ArcanotoxinStrength,2],[PREVARGTEQ:ArcanotoxinDamageTypes,1]"
+      },
+      {
+        "key": "DESC",
+        "value": "dmg; Cure 1 save|PREVAREQ:ArcanotoxinConsecutiveSaves,0"
+      },
+      {
+        "key": "DESC",
+        "value": "dmg; Cure %1 consecutive saves|1+ArcanotoxinConsecutiveSaves|PREVARGT:ArcanotoxinConsecutiveSaves,0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 18,
+    "record_key": "Arcanotoxin Output"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

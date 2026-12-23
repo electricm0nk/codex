@@ -9,131 +9,26 @@
       "pcgen": 16
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "arcane_anthology:class_feature:anointing_eldritch_enhancement",
-          "arcane_anthology:class_feature:anointing_essence_booster",
-          "arcane_anthology:class_feature:anointing_mercurial_oil",
-          "arcane_anthology:class_feature:anointing_orichalcum_dust",
-          "arcane_anthology:class_feature:arcanist_archetype_magaambyan_initiate",
-          "arcane_anthology:class_feature:arcanist_exploit_arcane_discovery",
-          "arcane_anthology:class_feature:arcanist_exploit_philanthropic_magic",
-          "arcane_anthology:class_feature:arcanist_exploit_primal_magic",
-          "arcane_anthology:class_feature:arrowsong_minstrel_arcane_archery",
-          "arcane_anthology:class_feature:arrowsong_minstrel_arrowsong_strike",
-          "arcane_anthology:class_feature:arrowsong_minstrel_diminished_spellcasting",
-          "arcane_anthology:class_feature:arrowsong_minstrel_precise_minstrel",
-          "arcane_anthology:class_feature:arrowsong_minstrel_weapon_proficiency",
-          "arcane_anthology:class_feature:artifice_domain_choice_anointing",
-          "arcane_anthology:class_feature:artifice_domain_choice_dancing_weapons",
-          "arcane_anthology:class_feature:augur_monster_insight",
-          "arcane_anthology:class_feature:augur_predictive_strike",
-          "arcane_anthology:class_feature:augur_signs_and_portents",
-          "arcane_anthology:class_feature:bard_archetype_arrowsong_minstrel",
-          "arcane_anthology:class_feature:bloodrager_archetype_enlightenend_bloodrager",
-          "arcane_anthology:class_feature:child_of_acavna_and_amaznen_eldritch_armor_training",
-          "arcane_anthology:class_feature:child_of_acavna_and_amaznen_eldritch_lore",
-          "arcane_anthology:class_feature:child_of_acavna_and_amaznen_lore_of_acavna_and_amaznen",
-          "arcane_anthology:class_feature:child_of_acavna_and_amaznen_spells",
-          "arcane_anthology:class_feature:child_of_acavna_and_amaznen_weapon_and_armor_proficiency",
-          "arcane_anthology:class_feature:deep_marshal_bound_by_tradition",
-          "arcane_anthology:class_feature:deep_marshal_deep_spellcasting",
-          "arcane_anthology:class_feature:deep_marshal_miner_s_focus",
-          "arcane_anthology:class_feature:deep_marshal_weapon_and_armor_proficiency",
-          "arcane_anthology:class_feature:discovery_anointing",
-          "arcane_anthology:class_feature:eldritch_scoundrel_alarm_sense",
-          "arcane_anthology:class_feature:eldritch_scoundrel_armor_proficiencies",
-          "arcane_anthology:class_feature:eldritch_scoundrel_class_skills",
-          "arcane_anthology:class_feature:eldritch_scoundrel_improved_uncanny_dodge",
-          "arcane_anthology:class_feature:eldritch_scoundrel_rogue_talents",
-          "arcane_anthology:class_feature:eldritch_scoundrel_sneak_attack",
-          "arcane_anthology:class_feature:eldritch_scoundrel_spells",
-          "arcane_anthology:class_feature:eldritch_scoundrel_uncanny_dodge",
-          "arcane_anthology:class_feature:eldritch_scoundrel_uncanny_training",
-          "arcane_anthology:class_feature:enlightened_bloodrager_bloodline_feat",
-          "arcane_anthology:class_feature:enlightened_bloodrager_bloodline_powers",
-          "arcane_anthology:class_feature:enlightened_bloodrager_enlightened_bloodrage",
-          "arcane_anthology:class_feature:enlightened_bloodrager_enlightened_spellcasting",
-          "arcane_anthology:class_feature:fighter_archetype_child_of_acavna_and_amaznen",
-          "arcane_anthology:class_feature:investigator_discovery_anointing",
-          "arcane_anthology:class_feature:magaambyan_initiate_aura_of_good",
-          "arcane_anthology:class_feature:magaambyan_initiate_halcyon_spell_lore",
-          "arcane_anthology:class_feature:magaambyan_initiate_spell_mastery",
-          "arcane_anthology:class_feature:magus_archetype_deep_marshal",
-          "arcane_anthology:class_feature:magus_archetype_puppetmaster",
-          "arcane_anthology:class_feature:major_hex_anointing",
-          "arcane_anthology:class_feature:masterpiece_arrowsong_s_lament",
-          "arcane_anthology:class_feature:puppetmaster_arcane_pool",
-          "arcane_anthology:class_feature:puppetmaster_charmstrike",
-          "arcane_anthology:class_feature:puppetmaster_puppet_combat",
-          "arcane_anthology:class_feature:puppetmaster_scene_stealer",
-          "arcane_anthology:class_feature:puppetmaster_skills",
-          "arcane_anthology:class_feature:puppetmaster_spells",
-          "arcane_anthology:class_feature:puppetmaster_the_show_must_go_on",
-          "arcane_anthology:class_feature:rhetorician_debater",
-          "arcane_anthology:class_feature:rhetorician_eldritch_glibness",
-          "arcane_anthology:class_feature:rhetorician_public_speaker",
-          "arcane_anthology:class_feature:rogue_archetype_eldritch_scoundrel",
-          "arcane_anthology:class_feature:skald_archetype_augur",
-          "arcane_anthology:class_feature:sorcerer_archetype_stone_warder",
-          "arcane_anthology:class_feature:stone_warder_blood_of_the_earth",
-          "arcane_anthology:class_feature:stone_warder_power_of_stone",
-          "arcane_anthology:class_feature:stone_warder_rune_of_warding",
-          "arcane_anthology:class_feature:sword_binder_arcane_bond",
-          "arcane_anthology:class_feature:sword_binder_arcane_bond_selection",
-          "arcane_anthology:class_feature:sword_binder_sword_of_the_mage",
-          "arcane_anthology:class_feature:sword_binder_telekinetic_sword",
-          "arcane_anthology:class_feature:witch_archetype_rhetorician",
-          "arcane_anthology:class_feature:wizard_archetype_sword_binder",
-          "arcane_anthology:class_feature:wizardbonus_anointing"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 75,
       "pcgen": 75
     },
     "equipment": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "arcane_anthology:equipment:arrowsong_s_sorrow",
-          "arcane_anthology:equipment:calamaes_fragment",
-          "arcane_anthology:equipment:cold_irony",
-          "arcane_anthology:equipment:cyrusian_codex",
-          "arcane_anthology:equipment:erages_journeyman_s_manual",
-          "arcane_anthology:equipment:galtan_cookbook",
-          "arcane_anthology:equipment:nyzames_remedies",
-          "arcane_anthology:equipment:runes_of_wealth",
-          "arcane_anthology:equipment:sarinis_workbook",
-          "arcane_anthology:equipment:songs_of_the_linnorm_kings",
-          "arcane_anthology:equipment:the_guides_analects",
-          "arcane_anthology:equipment:the_last_azlanti_s_analects",
-          "arcane_anthology:equipment:the_last_azlantis_analects",
-          "arcane_anthology:equipment:the_swordsmans_analects",
-          "arcane_anthology:equipment:tome_of_stone_wards",
-          "arcane_anthology:equipment:wisdom_of_jatembe_nine_warriors_edition",
-          "arcane_anthology:equipment:wisdom_of_jatembe_six_warriors_edition",
-          "arcane_anthology:equipment:wisdom_of_jatembe_three_warriors_edition"
+          "arcane_anthology:equipment:the_last_azlanti_s_analects"
         ]
       },
-      "held": 0,
+      "held": 17,
       "pcgen": 18
     },
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "arcane_anthology:feat:avid_spellbook_reader",
-          "arcane_anthology:feat:extra_spontaneous_spell_mastery",
-          "arcane_anthology:feat:mask_focus",
-          "arcane_anthology:feat:masked_by_fear",
-          "arcane_anthology:feat:masked_intent",
-          "arcane_anthology:feat:masterpiece_arrowsong_s_lament",
-          "arcane_anthology:feat:nameless_one",
-          "arcane_anthology:feat:painful_blow",
-          "arcane_anthology:feat:ritual_mask",
-          "arcane_anthology:feat:ritualistic_preparation",
-          "arcane_anthology:feat:spell_denial"
+          "arcane_anthology:feat:extra_spontaneous_spell_mastery"
         ]
       },
-      "held": 0,
+      "held": 10,
       "pcgen": 11
     },
     "spell": {
@@ -213,8 +108,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 17,
-    "records_redacted": 3,
+    "records_processed": 119,
+    "records_redacted": 35,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -273,9 +168,62 @@
         "file": "arca_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 48,
+        "code": "ArcA"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 58
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 58
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 58
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 58,
+        "code": "ArcA"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 58
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 54
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 47,
+        "variant": "ArcaneAnthology"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 47
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 47
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 47
       }
     ],
     "rule_set_book_content_dump": [
@@ -301,17 +249,12 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology (after the join's generators), then check",
-      "what": "class_feature: 75 unit(s) not made in the lane",
-      "where": "data/corpus/arcane_anthology/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology (after the join's generators), then check",
-      "what": "equipment: 18 unit(s) not made in the lane",
+      "what": "equipment: 1 unit(s) not made in the lane",
       "where": "data/corpus/arcane_anthology/equipment/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology (after the join's generators), then check",
-      "what": "feat: 11 unit(s) not made in the lane",
+      "what": "feat: 1 unit(s) not made in the lane",
       "where": "data/corpus/arcane_anthology/feat/"
     },
     {
@@ -323,6 +266,11 @@
       "command": "python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology (after the join's generators), then check",
       "what": "trait: 7 unit(s) not made in the lane",
       "where": "data/corpus/arcane_anthology/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/arcane_anthology/"
     },
     {
       "command": "grep -n -F 'INCLUDES=Paths of Prestige' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/arcane_anthology\"/*.pcc",

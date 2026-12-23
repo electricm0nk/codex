@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Samurai Archetype ~ Yojimbo",
+    "name": "Yojimbo",
+    "class": "Samurai Archetype",
+    "description": "Yojimbo are highly trained bodyguards favored by the nobles and warlords of distant Minkai. Yojimbo who follow the order of the warrior loyally guard a single master, while ronin serve whoever can pay for their protection.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Samurai Archetype ~ Yojimbo"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SamuraiArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Samurai=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Samurai Archetype ~ Yojimbo],[!PREFACT:1,ABILITIES,Samurai_Archetype_Mount=True,Samurai_Archetype_WeaponExpertise=True,Samurai_Archetype_MountedArcher=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Yojimbo are highly trained bodyguards favored by the nobles and warlords of distant Minkai. Yojimbo who follow the order of the warrior loyally guard a single master, while ronin serve whoever can pay for their protection."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Yojimbo ~ Resolute Defense|PRECLASS:1,Samurai=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Yojimbo ~ Armor Expertise|PRECLASS:1,Samurai=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Yojimbo ~ Intercept|PRECLASS:1,Samurai=4"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_Mount|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_WeaponExpertise|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_MountedArcher|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_Mount|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_WeaponExpertise|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_MountedArcher|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+    "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+    "line": 69,
+    "record_key": "Samurai Archetype ~ Yojimbo"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

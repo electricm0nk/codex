@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Archon Style",
+    "category": "Combat",
+    "name": "Archon Style",
+    "description": "You have trained thoroughly to protect your allies from harm, even if it means temporarily sacrificing your own safety in the process. You have trained thoroughly to protect your allies from harm, even if it means temporarily sacrificing your own safety in the process. While using this style, as a standard action, you can actively protect adjacent allies from a single opponent that you are currently adjacent to. This grants any adjacent allies a +2 dodge bonus to AC against that opponent's next melee attack (as long as that attack comes before the beginning of your next turn), but causes you to take a -2 penalty to AC against that opponent until your next turn. The dodge bonus persists even if your allies move away from you, but still only applies against attacks made by the opponent that you designated upon first using this ability.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:2,CATEGORY=FEAT,Combat Expertise,Improved Unarmed Strike],[PREMULT:1,[PRETOTALAB:2],[PREVARGTEQ:MonkFeatQualify,2]]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst",
+    "sha256": "6adb6498049441bfbcfe0be0b218ba14bd03abfe2016ac11ad4792d4de4fccce",
+    "line": 11,
+    "record_key": "Archon Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

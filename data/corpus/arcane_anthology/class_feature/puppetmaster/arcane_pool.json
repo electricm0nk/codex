@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Puppetmaster ~ Arcane Pool",
+    "name": "Arcane Pool",
+    "class": "Puppetmaster",
+    "description": "A puppetmaster cannot expend points from his arcane pool to grant enhancement bonuses or weapon special abilities to a weapon he is holding. As a swift action whenever the puppetmaster casts a spell of the enchantment or illusion school, he can expend 1 point from his arcane pool to increase the spell's save DC or caster level by 1. At 7th level, the increase to the spell's save DC or caster level changes to 2, at 13th level to 3, and at 19th to 4. This alters the magus's arcane pool ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Puppetmaster ~ Arcane Pool"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.MagusClassFeatures.SpecialQuality.MagusArcanePool"
+      },
+      {
+        "key": "DESC",
+        "value": "A puppetmaster cannot expend points from his arcane pool to grant enhancement bonuses or weapon special abilities to a weapon he is holding. As a swift action whenever the puppetmaster casts a spell of the enchantment or illusion school, he can expend 1 point from his arcane pool to increase the spell's save DC or caster level by 1. At 7th level, the increase to the spell's save DC or caster level changes to 2, at 13th level to 3, and at 19th to 4. This alters the magus's arcane pool ability."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 84,
+    "record_key": "Puppetmaster ~ Arcane Pool"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}
