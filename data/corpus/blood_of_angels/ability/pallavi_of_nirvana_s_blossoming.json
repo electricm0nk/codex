@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Masterpiece ~ Pallavi of Nirvanas Blossoming",
+    "name": "Pallavi of Nirvana's Blossoming",
+    "description": "You begin your dance slowly, focusing on exact posture, the position of your limbs, even the direction of your gaze, then build to a blur of motion. Upon completing the performance, you summon a fixed aura of divine sunlight that glows in a 100-foot-radius circle centered on you. The divine sunlight acts as true daylight and affects creatures damaged or destroyed by such light. The light is as bright as sunlight at full noon and counters or dispels any darkness spells of 4th level or lower. If the dance is performed in an area of more powerful magical darkness, both the divine sunlight and darkness are temporarily negated so that otherwise prevailing light conditions exist in the overlapping areas of effect. Within the area of the sunlight, plants grow and blossom rapidly, becoming a overgrown tangle. This effect mimics the overgrowth version of plant growth. You and one ally per three bard levels are immune to the movement-impairing effects of the overgrowth. The divine sunlight and all its associated effects last for 1 minute per bard level you possess. Use: 3 bardic performance rounds. Action: 3 full rounds.|PallaviOfNirDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Pallavi of Nirvanas Blossoming"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PallaviOfNirDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You begin your dance slowly, focusing on exact posture, the position of your limbs, even the direction of your gaze, then build to a blur of motion. Upon completing the performance, you summon a fixed aura of divine sunlight that glows in a 100-foot-radius circle centered on you. The divine sunlight acts as true daylight and affects creatures damaged or destroyed by such light. The light is as bright as sunlight at full noon and counters or dispels any darkness spells of 4th level or lower. If the dance is performed in an area of more powerful magical darkness, both the divine sunlight and darkness are temporarily negated so that otherwise prevailing light conditions exist in the overlapping areas of effect. Within the area of the sunlight, plants grow and blossom rapidly, becoming a overgrown tangle. This effect mimics the overgrowth version of plant growth. You and one ally per three bard levels are immune to the movement-impairing effects of the overgrowth. The divine sunlight and all its associated effects last for 1 minute per bard level you possess. Use: 3 bardic performance rounds. Action: 3 full rounds.|PallaviOfNirDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PallaviOfNirDC|10+(MasterpieceLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities.lst",
+    "sha256": "afff69d81c3cc28e56cc123168c660c11b6ff88421e51e4c143308aa6a2c7f65",
+    "line": 75,
+    "record_key": "Masterpiece ~ Pallavi of Nirvanas Blossoming"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

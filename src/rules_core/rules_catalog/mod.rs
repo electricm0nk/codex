@@ -570,5 +570,13 @@ pub enum RuleSetId {
     SeekersOfSecrets,
     AgentsOfEvil,
     AlchemyManual,
+    ArcaneAnthology,
+    ArmorMastersHandbook,
+    BlackMarkets,
+    BloodOfAngels,
+    BloodOfFiends,
+    BloodOfShadows,
+    BloodOfTheElements,
+    BloodOfTheMoon,
     // END GENERATED book_registry rule_set_variant
 }

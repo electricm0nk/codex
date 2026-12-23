@@ -432,6 +432,39 @@ pub fn hand_authored_feat_tables() -> &'static [BookFeatTable] {
                 rule_set: RuleSetId::AlchemyManual,
                 entries: &[],
             },
+            // Third batch of lane books: feats only from the feat gap tables.
+            BookFeatTable {
+                rule_set: RuleSetId::ArcaneAnthology,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::ArmorMastersHandbook,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::BlackMarkets,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::BloodOfAngels,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::BloodOfFiends,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::BloodOfShadows,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::BloodOfTheElements,
+                entries: &[],
+            },
+            BookFeatTable {
+                rule_set: RuleSetId::BloodOfTheMoon,
+                entries: &[],
+            },
         ]
     })
 }
@@ -648,7 +681,7 @@ mod tests {
     #[test]
     fn spans_every_ingested_book_with_their_real_counts() {
         let books = hand_authored_feat_tables();
-        assert_eq!(books.len(), 50); // + Advanced Class Origins, Occult Origins, Haunted Heroes Handbook, heroes_of_golarion, blood_of_the_beast, 9 STC-50 batch 1 books, 6 batch 2 books
+        assert_eq!(books.len(), 58); // + Advanced Class Origins, Occult Origins, Haunted Heroes Handbook, heroes_of_golarion, blood_of_the_beast, 9 lane-batch-1 books, 6 batch 2 books, 8 batch 3 books
         assert_eq!(books[0].rule_set, RuleSetId::Crb);
         assert_eq!(books[0].entries.len(), 185);
         assert_eq!(books[1].rule_set, RuleSetId::Apg);
@@ -771,6 +804,22 @@ mod tests {
         assert_eq!(books[48].entries.len(), 0);
         assert_eq!(books[49].rule_set, RuleSetId::AlchemyManual);
         assert_eq!(books[49].entries.len(), 0);
+        assert_eq!(books[50].rule_set, RuleSetId::ArcaneAnthology);
+        assert_eq!(books[50].entries.len(), 0);
+        assert_eq!(books[51].rule_set, RuleSetId::ArmorMastersHandbook);
+        assert_eq!(books[51].entries.len(), 0);
+        assert_eq!(books[52].rule_set, RuleSetId::BlackMarkets);
+        assert_eq!(books[52].entries.len(), 0);
+        assert_eq!(books[53].rule_set, RuleSetId::BloodOfAngels);
+        assert_eq!(books[53].entries.len(), 0);
+        assert_eq!(books[54].rule_set, RuleSetId::BloodOfFiends);
+        assert_eq!(books[54].entries.len(), 0);
+        assert_eq!(books[55].rule_set, RuleSetId::BloodOfShadows);
+        assert_eq!(books[55].entries.len(), 0);
+        assert_eq!(books[56].rule_set, RuleSetId::BloodOfTheElements);
+        assert_eq!(books[56].entries.len(), 0);
+        assert_eq!(books[57].rule_set, RuleSetId::BloodOfTheMoon);
+        assert_eq!(books[57].entries.len(), 0);
 
         let total: usize = books.iter().map(|book| book.entries.len()).sum();
         assert_eq!(

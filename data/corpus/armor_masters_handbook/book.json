@@ -1,0 +1,346 @@
+{
+  "campaign": "Armor Master's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "armor_masters_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 85,
+      "pcgen": 85
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "armor_masters_handbook:class_feature:antipaladin_archetype_iron_tyrant",
+          "armor_masters_handbook:class_feature:armored_battlemage_arcane_pool",
+          "armor_masters_handbook:class_feature:armored_battlemage_armor_training",
+          "armor_masters_handbook:class_feature:armored_battlemage_expanded_arcane_pool",
+          "armor_masters_handbook:class_feature:armored_battlemage_heavy_armor",
+          "armor_masters_handbook:class_feature:armored_battlemage_medium_armor",
+          "armor_masters_handbook:class_feature:cavalier_archetype_knight_of_arnisant",
+          "armor_masters_handbook:class_feature:fighter_archetype_molthuni_defender",
+          "armor_masters_handbook:class_feature:iron_tyrant_bonus_feats",
+          "armor_masters_handbook:class_feature:iron_tyrant_fiendish_bond",
+          "armor_masters_handbook:class_feature:iron_tyrant_iron_fist",
+          "armor_masters_handbook:class_feature:iron_tyrant_unstoppable",
+          "armor_masters_handbook:class_feature:knight_of_arnisant_defensive_challenge",
+          "armor_masters_handbook:class_feature:knight_of_arnisant_deflective_shield",
+          "armor_masters_handbook:class_feature:knight_of_arnisant_heart_shield",
+          "armor_masters_handbook:class_feature:knight_of_arnisant_heraldic_banner",
+          "armor_masters_handbook:class_feature:knight_of_arnisant_shield_expertise",
+          "armor_masters_handbook:class_feature:knight_of_arnisant_soul_shield",
+          "armor_masters_handbook:class_feature:legate_celestial_armor",
+          "armor_masters_handbook:class_feature:magus_archetype_armored_battlemage",
+          "armor_masters_handbook:class_feature:molthuni_defender_armored_defense",
+          "armor_masters_handbook:class_feature:molthuni_defender_bull_rush",
+          "armor_masters_handbook:class_feature:molthuni_defender_dirty_trick",
+          "armor_masters_handbook:class_feature:molthuni_defender_drag",
+          "armor_masters_handbook:class_feature:molthuni_defender_grapple",
+          "armor_masters_handbook:class_feature:molthuni_defender_overrun",
+          "armor_masters_handbook:class_feature:molthuni_defender_reposition",
+          "armor_masters_handbook:class_feature:molthuni_defender_trip",
+          "armor_masters_handbook:class_feature:paladin_archetype_legate",
+          "armor_masters_handbook:class_feature:samurai_archetype_yojimbo",
+          "armor_masters_handbook:class_feature:shieldbearer_channel_energy",
+          "armor_masters_handbook:class_feature:shieldbearer_sacred_shield",
+          "armor_masters_handbook:class_feature:shieldbearer_sacred_weapon",
+          "armor_masters_handbook:class_feature:shieldbearer_shield_adept",
+          "armor_masters_handbook:class_feature:warpriest_archetype_shieldbearer",
+          "armor_masters_handbook:class_feature:yojimbo_armor_expertise",
+          "armor_masters_handbook:class_feature:yojimbo_intercept",
+          "armor_masters_handbook:class_feature:yojimbo_resolute_defense"
+        ]
+      },
+      "held": 0,
+      "pcgen": 38
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "armor_masters_handbook:equipment:aldori_dueling_armor",
+          "armor_masters_handbook:equipment:arachnid_harness",
+          "armor_masters_handbook:equipment:armor_of_the_pure_legion",
+          "armor_masters_handbook:equipment:challenging_shield",
+          "armor_masters_handbook:equipment:clockwork_armor",
+          "armor_masters_handbook:equipment:djezet_skin",
+          "armor_masters_handbook:equipment:elemental_bulwark_acid",
+          "armor_masters_handbook:equipment:elemental_bulwark_cold",
+          "armor_masters_handbook:equipment:elemental_bulwark_electricity",
+          "armor_masters_handbook:equipment:elemental_bulwark_fire",
+          "armor_masters_handbook:equipment:gale_armor",
+          "armor_masters_handbook:equipment:gunner_s_buckler",
+          "armor_masters_handbook:equipment:legion_armor",
+          "armor_masters_handbook:equipment:lens_of_the_dark_tapestry",
+          "armor_masters_handbook:equipment:phalanx_shield",
+          "armor_masters_handbook:equipment:raiment_of_the_shining_crusade",
+          "armor_masters_handbook:equipment:shifting_jerkin",
+          "armor_masters_handbook:equipment:stone_eater_armor",
+          "armor_masters_handbook:equipment:trained_barding"
+        ]
+      },
+      "held": 0,
+      "pcgen": 19
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "armor_masters_handbook:equipment_modifier:material_voidglass_armor_heavy",
+          "armor_masters_handbook:equipment_modifier:material_voidglass_armor_light",
+          "armor_masters_handbook:equipment_modifier:material_voidglass_armor_medium",
+          "armor_masters_handbook:equipment_modifier:material_voidglass_shield",
+          "armor_masters_handbook:equipment_modifier:material_voidglass_weapon",
+          "armor_masters_handbook:equipment_modifier:special_ability_advancing_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_arrow_collecting_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_assiduous_shield",
+          "armor_masters_handbook:equipment_modifier:special_ability_balanced_fortitude_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_balanced_reflex_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_balanced_will_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_bastion_shield",
+          "armor_masters_handbook:equipment_modifier:special_ability_cushioned_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_dread_wing_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_folding_shield",
+          "armor_masters_handbook:equipment_modifier:special_ability_heraldic_shield",
+          "armor_masters_handbook:equipment_modifier:special_ability_locksmith_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_mastering_shield",
+          "armor_masters_handbook:equipment_modifier:special_ability_mental_focus_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_phantasmal_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_phase_lurching_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_radiant_flight_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_rampaging_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_spellrending_shield",
+          "armor_masters_handbook:equipment_modifier:special_ability_spirit_bonded_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_terrain_striding_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_trained_armored_coat",
+          "armor_masters_handbook:equipment_modifier:special_ability_unbowed_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_venom_eating_armor",
+          "armor_masters_handbook:equipment_modifier:special_ability_withstanding_armor"
+        ]
+      },
+      "held": 0,
+      "pcgen": 30
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "armor_masters_handbook:feat:advanced_armor_training",
+          "armor_masters_handbook:feat:advanced_armor_training_replacement",
+          "armor_masters_handbook:feat:armor_focus",
+          "armor_masters_handbook:feat:armor_material_expertise",
+          "armor_masters_handbook:feat:armor_material_mastery",
+          "armor_masters_handbook:feat:armor_trick",
+          "armor_masters_handbook:feat:bulette_charge_style",
+          "armor_masters_handbook:feat:bulette_leap",
+          "armor_masters_handbook:feat:bulette_rampage",
+          "armor_masters_handbook:feat:cushioning_armor",
+          "armor_masters_handbook:feat:cushioning_shield",
+          "armor_masters_handbook:feat:defended_movement",
+          "armor_masters_handbook:feat:feint_defender",
+          "armor_masters_handbook:feat:greater_ironclad_reactions",
+          "armor_masters_handbook:feat:greater_ray_shield",
+          "armor_masters_handbook:feat:guarded_charge",
+          "armor_masters_handbook:feat:imposing_bearing",
+          "armor_masters_handbook:feat:improved_armor_focus",
+          "armor_masters_handbook:feat:improved_shield_focus",
+          "armor_masters_handbook:feat:intense_blows",
+          "armor_masters_handbook:feat:ironclad_reactions",
+          "armor_masters_handbook:feat:knocking_blows",
+          "armor_masters_handbook:feat:mobile_bulwark_style",
+          "armor_masters_handbook:feat:mobile_fortress",
+          "armor_masters_handbook:feat:mobile_stronghold",
+          "armor_masters_handbook:feat:poised_bearing",
+          "armor_masters_handbook:feat:secured_armor",
+          "armor_masters_handbook:feat:shield_brace",
+          "armor_masters_handbook:feat:shield_gauntlet_master",
+          "armor_masters_handbook:feat:shield_gauntlet_style",
+          "armor_masters_handbook:feat:shield_material_expertise",
+          "armor_masters_handbook:feat:shield_material_mastery",
+          "armor_masters_handbook:feat:shielded_gauntlet_attack",
+          "armor_masters_handbook:feat:shielded_mage",
+          "armor_masters_handbook:feat:shielded_stand",
+          "armor_masters_handbook:feat:sprightly_armor",
+          "armor_masters_handbook:feat:spring_heeled_reaping",
+          "armor_masters_handbook:feat:spring_heeled_sprint",
+          "armor_masters_handbook:feat:spring_heeled_style",
+          "armor_masters_handbook:feat:stumbling_bash",
+          "armor_masters_handbook:feat:swift_iron_style",
+          "armor_masters_handbook:feat:swift_refuge",
+          "armor_masters_handbook:feat:swift_sprint",
+          "armor_masters_handbook:feat:toppling_bash",
+          "armor_masters_handbook:feat:tower_shield_specialist",
+          "armor_masters_handbook:feat:unhindering_shield",
+          "armor_masters_handbook:feat:upsetting_shield_style",
+          "armor_masters_handbook:feat:upsetting_strike",
+          "armor_masters_handbook:feat:upsetting_vengeance",
+          "armor_masters_handbook:feat:vanguard_hustle",
+          "armor_masters_handbook:feat:vanguard_style",
+          "armor_masters_handbook:feat:vanguard_ward"
+        ]
+      },
+      "held": 0,
+      "pcgen": 52
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "armor_masters_handbook:spell:guardian_armor",
+          "armor_masters_handbook:spell:revenant_armor",
+          "armor_masters_handbook:spell:shield_of_shards",
+          "armor_masters_handbook:spell:spiritual_squire"
+        ]
+      },
+      "held": 0,
+      "pcgen": 4
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "armor_masters_handbook:trait:trait_armored_rider",
+          "armor_masters_handbook:trait:trait_armored_soul",
+          "armor_masters_handbook:trait:trait_crimson_carapace",
+          "armor_masters_handbook:trait:trait_devil_fighter",
+          "armor_masters_handbook:trait:trait_dragon_armor",
+          "armor_masters_handbook:trait:trait_jacket_training",
+          "armor_masters_handbook:trait:trait_permanent_scars",
+          "armor_masters_handbook:trait:trait_promising",
+          "armor_masters_handbook:trait:trait_to_the_last"
+        ]
+      },
+      "held": 0,
+      "pcgen": 9
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 85,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    },
+    {
+      "campaign": "Dragonslayer's Handbook",
+      "path": "pathfinder/paizo/player_companion/dragonslayers_handbook",
+      "status": "lane:dragonslayers_handbook"
+    },
+    {
+      "campaign": "Magical Marketplace",
+      "path": "pathfinder/paizo/player_companion/magical_marketplace",
+      "status": "lane:magical_marketplace"
+    },
+    {
+      "campaign": "Melee Tactics Toolbox",
+      "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox",
+      "status": "held:melee_tactics_toolbox"
+    },
+    {
+      "campaign": "Ranged Tactics Toolbox",
+      "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox",
+      "status": "lane:ranged_tactics_toolbox"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/armor_masters_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 65,
+        "date": "2016-05"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 42,
+        "file": "amh_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 55
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 65,
+        "variant": "ArmorMastersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 65,
+        "variant": "ArmorMastersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 65,
+        "variant": "ArmorMastersHandbook"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id armor_masters_handbook --pcgen-path pathfinder/paizo/player_companion/armor_masters_handbook (after the join's generators), then check",
+      "what": "class_feature: 38 unit(s) not made in the lane",
+      "where": "data/corpus/armor_masters_handbook/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id armor_masters_handbook --pcgen-path pathfinder/paizo/player_companion/armor_masters_handbook (after the join's generators), then check",
+      "what": "equipment: 19 unit(s) not made in the lane",
+      "where": "data/corpus/armor_masters_handbook/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id armor_masters_handbook --pcgen-path pathfinder/paizo/player_companion/armor_masters_handbook (after the join's generators), then check",
+      "what": "equipment_modifier: 30 unit(s) not made in the lane",
+      "where": "data/corpus/armor_masters_handbook/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id armor_masters_handbook --pcgen-path pathfinder/paizo/player_companion/armor_masters_handbook (after the join's generators), then check",
+      "what": "feat: 52 unit(s) not made in the lane",
+      "where": "data/corpus/armor_masters_handbook/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id armor_masters_handbook --pcgen-path pathfinder/paizo/player_companion/armor_masters_handbook (after the join's generators), then check",
+      "what": "spell: 4 unit(s) not made in the lane",
+      "where": "data/corpus/armor_masters_handbook/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id armor_masters_handbook --pcgen-path pathfinder/paizo/player_companion/armor_masters_handbook (after the join's generators), then check",
+      "what": "trait: 9 unit(s) not made in the lane",
+      "where": "data/corpus/armor_masters_handbook/trait/"
+    }
+  ]
+}

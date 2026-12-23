@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:18Z",
+  "data": {
+    "key": "Light Armor Trick ~ Combat Acrobatics",
+    "name": "Combat Acrobatics",
+    "description": "You have trained yourself to expose only armored sections of your body when performing flips and rolls, leaving you less distracted by concerns about being struck in combat. You are not considered flat-footed when using Acrobatics to move on narrow surfaces and uneven ground without falling, and do not lose your Dexterity bonus to AC while doing so. Additionally, if you use Combat Expertise to increase your AC, the DC for you to use Acrobatics to move through a threatened square at full speed without provoking an attack of opportunity by 10 does not increase.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Light Armor Trick ~ Combat Acrobatics"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You have trained yourself to expose only armored sections of your body when performing flips and rolls, leaving you less distracted by concerns about being struck in combat. You are not considered flat-footed when using Acrobatics to move on narrow surfaces and uneven ground without falling, and do not lose your Dexterity bonus to AC while doing so. Additionally, if you use Combat Expertise to increase your AC, the DC for you to use Acrobatics to move through a threatened square at full speed without provoking an attack of opportunity by 10 does not increase."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities.lst",
+    "sha256": "8ed30bdbad1d9b2b374650c2ae65d45e182ddd201827e0a6ea8f9b5dbc9f1bde",
+    "line": 56,
+    "record_key": "Light Armor Trick ~ Combat Acrobatics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

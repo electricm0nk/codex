@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:42Z",
+  "data": {
+    "key": "Equipment ~ Pelt of the Beast / Werecrocodile",
+    "name": "Equipment ~ Pelt of the Beast / Werecrocodile",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PeltOfTheBeastBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PeltOfTheBeastBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PeltOfTheBeastBonus|1|PRETEMPLATE:1,Skinwalker (Werecrocodile-Kin)"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|CMB_Sunder|PeltOfTheBeastBonus|TYPE=Competence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_abilities.lst",
+    "sha256": "4dcde38414982646b7411f9efb7068165c50ebbd4e547c8c6b37111925489045",
+    "line": 42,
+    "record_key": "Equipment ~ Pelt of the Beast / Werecrocodile"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

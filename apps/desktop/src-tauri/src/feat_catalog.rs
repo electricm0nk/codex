@@ -194,6 +194,14 @@ fn corpus_book_dir(rule_set: RuleSetId) -> &'static str {
         RuleSetId::SeekersOfSecrets => "seekers_of_secrets",
         RuleSetId::AgentsOfEvil => "agents_of_evil",
         RuleSetId::AlchemyManual => "alchemy_manual",
+        RuleSetId::ArcaneAnthology => "arcane_anthology",
+        RuleSetId::ArmorMastersHandbook => "armor_masters_handbook",
+        RuleSetId::BlackMarkets => "black_markets",
+        RuleSetId::BloodOfAngels => "blood_of_angels",
+        RuleSetId::BloodOfFiends => "blood_of_fiends",
+        RuleSetId::BloodOfShadows => "blood_of_shadows",
+        RuleSetId::BloodOfTheElements => "blood_of_the_elements",
+        RuleSetId::BloodOfTheMoon => "blood_of_the_moon",
         // END GENERATED book_registry rule_set_book_feat_catalog
     }
 }

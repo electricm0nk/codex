@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Drow ~ Shade Magic",
+    "name": "Shade Magic",
+    "description": "Drow with this trait can cast cloak of shade, dust of twilight, and ghost sound as spell-like abilities each once per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drow ~ Shade Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Drow Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Drow ~ Shade Magic],[!PREFACT:1,ABILITIES,Drow_ReplaceSpellLikeAbilities=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Drow with this trait can cast cloak of shade, dust of twilight, and ghost sound as spell-like abilities each once per day."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces a drow's normal spell-like abilities.|!PREABILITY:1,CATEGORY=Special Ability,Drow ~ Shade Magic"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spell-Like Ability|AUTOMATIC|Racial SLA ~ Cloak of Shade|Racial SLA ~ Dust of Twilight|Racial SLA ~ Ghost Sound"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "FACT",
+        "value": "Drow_ReplaceSpellLikeAbilities|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 55,
+    "record_key": "Drow ~ Shade Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

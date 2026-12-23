@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:18Z",
+  "data": {
+    "key": "Advanced Armor Training ~ Unmoving",
+    "name": "Unmoving",
+    "description": "Select one combat maneuver (except sunder). Whether using his armor as leverage against a grappling foe or using its weight to help him stop a bull rush, a fighter can use his armor to protect him from the chosen combat maneuver. While wearing armor or wielding a shield, the fighter gains a bonus to his CMD against the chosen combat maneuver based on the type of armor worn. Mithral armor provides a bonus 1 lower than normal for armor of its type.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Advanced Armor Training ~ Unmoving"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdvancedArmorTrainingOption.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnmovingCMDBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Select one combat maneuver (except sunder). Whether using his armor as leverage against a grappling foe or using its weight to help him stop a bull rush, a fighter can use his armor to protect him from the chosen combat maneuver. While wearing armor or wielding a shield, the fighter gains a bonus to his CMD against the chosen combat maneuver based on the type of armor worn. Mithral armor provides a bonus 1 lower than normal for armor of its type."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Unmoving Armor Training Type|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnmovingCMDBonus|1|PREEQUIP:1,TYPE=Armor.Light"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnmovingCMDBonus|2|PREEQUIP:1,TYPE=Armor.Medium"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnmovingCMDBonus|3|PREEQUIP:1,TYPE=Armor.Heavy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnmovingCMDBonus|min(4,(FighterLVL-3)/4)|PREMULT:1,[PREEQUIP:1,TYPE=Armor],[PREEQUIP:1,TYPE=Shield]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnmovingCMDBonus|-1|PREEQUIP:1,TYPE=Armor.Mithral"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities.lst",
+    "sha256": "8ed30bdbad1d9b2b374650c2ae65d45e182ddd201827e0a6ea8f9b5dbc9f1bde",
+    "line": 22,
+    "record_key": "Advanced Armor Training ~ Unmoving"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,194 @@
+{
+  "campaign": "Blood of Angels",
+  "generated_by": "scripts/book_lane.py",
+  "id": "blood_of_angels",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 35,
+      "pcgen": 35
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "blood_of_angels:class_feature:martyred_bloodline"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "domain": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "blood_of_angels:feat:archon_diversion",
+          "blood_of_angels:feat:archon_justice",
+          "blood_of_angels:feat:archon_style",
+          "blood_of_angels:feat:banishing_critical",
+          "blood_of_angels:feat:blinding_light",
+          "blood_of_angels:feat:consecrate_spell",
+          "blood_of_angels:feat:inner_light",
+          "blood_of_angels:feat:masterpiece_pallavi_of_nirvana_s_blossoming",
+          "blood_of_angels:feat:masterpiece_rondeau_of_heavenly_order",
+          "blood_of_angels:feat:masterpiece_symphony_of_the_elysian_heart",
+          "blood_of_angels:feat:revered_guidance",
+          "blood_of_angels:feat:sunlit_strike",
+          "blood_of_angels:feat:supernal_feast"
+        ]
+      },
+      "held": 0,
+      "pcgen": 13
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "blood_of_angels:monster_ability:variant_aasimar_ability_breath_weapon",
+          "blood_of_angels:monster_ability:variant_aasimar_ability_channel_positive_energy"
+        ]
+      },
+      "held": 0,
+      "pcgen": 2
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 103,
+      "pcgen": 103
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "blood_of_angels:spell:masterpiece_pallavi_of_nirvana_s_blossoming",
+          "blood_of_angels:spell:masterpiece_rondeau_of_heavenly_order",
+          "blood_of_angels:spell:masterpiece_symphony_of_the_elysian_heart"
+        ]
+      },
+      "held": 0,
+      "pcgen": 3
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "blood_of_angels:trait:aasimar_adrift",
+          "blood_of_angels:trait:aasimar_clergy_member",
+          "blood_of_angels:trait:aasimar_ethical_leader",
+          "blood_of_angels:trait:aasimar_faith_healer",
+          "blood_of_angels:trait:aasimar_innocent",
+          "blood_of_angels:trait:aasimar_planar_negotiator",
+          "blood_of_angels:trait:aasimar_selective_health",
+          "blood_of_angels:trait:aasimar_wary",
+          "blood_of_angels:trait:agathionblooded_enlightened_warrior",
+          "blood_of_angels:trait:agathionblooded_speech_of_the_wilds",
+          "blood_of_angels:trait:angelblooded_celestial_tracker",
+          "blood_of_angels:trait:angelblooded_planetar_s_visions",
+          "blood_of_angels:trait:archonblooded_good_influence",
+          "blood_of_angels:trait:archonblooded_lantern_spirit",
+          "blood_of_angels:trait:azatablooded_bralani_s_step",
+          "blood_of_angels:trait:azatablooded_lillend_s_harp",
+          "blood_of_angels:trait:garudablooded_snake_hater",
+          "blood_of_angels:trait:garudablooded_toxophilite",
+          "blood_of_angels:trait:periblooded_burnished_skin",
+          "blood_of_angels:trait:periblooded_pyronmancer"
+        ]
+      },
+      "held": 0,
+      "pcgen": 20
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 143,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/blood_of_angels",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 68,
+        "date": "2012-07"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 68,
+        "variant": "BloodOfAngels"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 68,
+        "variant": "BloodOfAngels"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 68,
+        "variant": "BloodOfAngels"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels (after the join's generators), then check",
+      "what": "class_feature: 1 unit(s) not made in the lane",
+      "where": "data/corpus/blood_of_angels/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels (after the join's generators), then check",
+      "what": "feat: 13 unit(s) not made in the lane",
+      "where": "data/corpus/blood_of_angels/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels (after the join's generators), then check",
+      "what": "monster_ability: 2 unit(s) not made in the lane",
+      "where": "data/corpus/blood_of_angels/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels (after the join's generators), then check",
+      "what": "spell: 3 unit(s) not made in the lane",
+      "where": "data/corpus/blood_of_angels/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels (after the join's generators), then check",
+      "what": "trait: 20 unit(s) not made in the lane",
+      "where": "data/corpus/blood_of_angels/trait/"
+    }
+  ]
+}

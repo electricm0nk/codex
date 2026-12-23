@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:33Z",
+  "data": {
+    "key": "Order of the Flame ~ Blaze of Glory",
+    "name": "Blaze of Glory",
+    "description": "The cavalier can declare a blaze of glory as a standard action. For a number of rounds equal to his Charisma modifier, the cavalier increases his base speed by 10 feet, can ignore difficult terrain while charging, and gains a +4 bonus on his attack rolls (instead of +2). A cavalier can use this ability only once per combat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Flame ~ Blaze of Glory"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.CavalierOrderAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier can declare a blaze of glory as a standard action. For a number of rounds equal to his Charisma modifier, the cavalier increases his base speed by 10 feet, can ignore difficult terrain while charging, and gains a +4 bonus on his attack rolls (instead of +2). A cavalier can use this ability only once per combat."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities.lst",
+    "sha256": "6ad37392d1b7ff2381242fddd8e82110e89eac5464e90e99e49ed84d77a0c3e9",
+    "line": 55,
+    "record_key": "Order of the Flame ~ Blaze of Glory"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

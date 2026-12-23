@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:18Z",
+  "data": {
+    "key": "Combat Trick ~ Cushioning Shield",
+    "name": "Combat Trick / Cushioning Shield",
+    "description": "You can spend 5 stamina points to utilize your shield's hardness when directing falling damage to it.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Combat Trick ~ Cushioning Shield"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Combat Trick"
+      },
+      {
+        "key": "DESC",
+        "value": "You can spend 5 stamina points to utilize your shield's hardness when directing falling damage to it."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/support/amh_abilities_pu.lst",
+    "sha256": "3764dccf574fcc174a86a1e66a884ad91abf257061f2fc06f3157577bb2e19f9",
+    "line": 19,
+    "record_key": "Combat Trick ~ Cushioning Shield"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

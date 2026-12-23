@@ -591,6 +591,12 @@ fn main() {
         "seekers_of_secrets",
         "agents_of_evil",
         "alchemy_manual",
+        "arcane_anthology",
+        "armor_masters_handbook",
+        "black_markets",
+        "blood_of_shadows",
+        "blood_of_the_elements",
+        "blood_of_the_moon",
         // END GENERATED book_registry equipment_raw_token_books
     ];
 

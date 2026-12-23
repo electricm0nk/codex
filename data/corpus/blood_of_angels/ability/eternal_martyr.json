@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Martyred Bloodline ~ Eternal Martyr",
+    "name": "Eternal Martyr",
+    "description": "Your ancestor's act of martyrdom infuses your spirit. You become immune to death effects. Material components for spells and effects to bring you back to life (such as raise dead or resurrection) cost half as much as normal. Your body cannot be turned into an undead creature, as though you were affected by a permanent hallow effect (caster level %1).|Sorcerer_MartyredEternalMartyr_CL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martyred Bloodline ~ Eternal Martyr"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Martyred Bloodline ~ Power LVL 20.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Martyred"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Martyred_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Martyred_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_MartyredEternalMartyr_CL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your ancestor's act of martyrdom infuses your spirit. You become immune to death effects. Material components for spells and effects to bring you back to life (such as raise dead or resurrection) cost half as much as normal. Your body cannot be turned into an undead creature, as though you were affected by a permanent hallow effect (caster level %1).|Sorcerer_MartyredEternalMartyr_CL"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Death Effects"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_MartyredEternalMartyr_CL|Sorcerer_Martyred_BloodlinePower20LVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|MartyredBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities.lst",
+    "sha256": "afff69d81c3cc28e56cc123168c660c11b6ff88421e51e4c143308aa6a2c7f65",
+    "line": 113,
+    "record_key": "Martyred Bloodline ~ Eternal Martyr"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

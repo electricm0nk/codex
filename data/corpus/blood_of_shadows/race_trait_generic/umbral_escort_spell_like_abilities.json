@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Umbral Escort ~ Spell-Like Abilities",
+    "name": "Spell-Like Abilities",
+    "description": "When an umbral escort fetchling reaches 9th level in any combination of classes, it gains shadow walk as a spell-like ability usable once per day, and at 13th level, it gains plane shift (to the Plane of Shadow or the Material Plane only) usable once per day. A fetchling's caster level is equal to its total Hit Dice.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Umbral Escort ~ Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Fetchling Racial Trait.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "When an umbral escort fetchling reaches 9th level in any combination of classes, it gains shadow walk as a spell-like ability usable once per day, and at 13th level, it gains plane shift (to the Plane of Shadow or the Material Plane only) usable once per day. A fetchling's caster level is equal to its total Hit Dice."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spell-Like Ability|AUTOMATIC|Racial SLA ~ Shadow Walk|PRELEVEL:MIN=9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spell-Like Ability|AUTOMATIC|Racial SLA ~ Plane Shift (to Shadow or Material Plane)|PRELEVEL:MIN=13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 39,
+    "record_key": "Umbral Escort ~ Spell-Like Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

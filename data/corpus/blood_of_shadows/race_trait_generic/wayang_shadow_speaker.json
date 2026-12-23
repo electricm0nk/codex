@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Wayang ~ Shadow Speaker",
+    "name": "Shadow Speaker",
+    "description": "Countless whispers of powerful beings from the Shadow Plane--long since dead or deeply dreaming--echo in the minds of wayangs with strong spiritual connections to the darkness. These faint voices hint at revelations of things to come and suggest actions for receptive listeners to undertake. Three times per day as a free action, but no more than once per turn, a wayang with this racial trait can heed these uncanny whispers to gain a +2 insight bonus on an ability check, attack roll, caster level check, concentration check, saving throw, or skill check. The wayang must choose to use this ability before making the appropriate die roll.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wayang ~ Shadow Speaker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Wayang Racial Trait.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Wayang ~ Shadow Speaker],[!PREFACT:1,ABILITIES,Wayang_ReplaceShadowMagic=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Countless whispers of powerful beings from the Shadow Plane--long since dead or deeply dreaming--echo in the minds of wayangs with strong spiritual connections to the darkness. These faint voices hint at revelations of things to come and suggest actions for receptive listeners to undertake. Three times per day as a free action, but no more than once per turn, a wayang with this racial trait can heed these uncanny whispers to gain a +2 insight bonus on an ability check, attack roll, caster level check, concentration check, saving throw, or skill check. The wayang must choose to use this ability before making the appropriate die roll."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces shadow magic.|!PREABILITY:1,CATEGORY=Special Ability,Wayang ~ Shadow Speaker"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|3"
+      },
+      {
+        "key": "FACT",
+        "value": "Wayang_ReplaceShadowMagic|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 45,
+    "record_key": "Wayang ~ Shadow Speaker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

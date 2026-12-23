@@ -437,6 +437,46 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "alchemy_manual",
         files: &["pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst"],
     },
+    BookInput {
+        rule_set: RuleSetId::ArcaneAnthology,
+        slug: "arcane_anthology",
+        files: &["pathfinder/paizo/player_companion/arcane_anthology/arca_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ArmorMastersHandbook,
+        slug: "armor_masters_handbook",
+        files: &["pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BlackMarkets,
+        slug: "black_markets",
+        files: &["pathfinder/paizo/player_companion/black_markets/bm_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BloodOfAngels,
+        slug: "blood_of_angels",
+        files: &["pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BloodOfFiends,
+        slug: "blood_of_fiends",
+        files: &["pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BloodOfShadows,
+        slug: "blood_of_shadows",
+        files: &["pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BloodOfTheElements,
+        slug: "blood_of_the_elements",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_elements/bote_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BloodOfTheMoon,
+        slug: "blood_of_the_moon",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_moon/botm_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

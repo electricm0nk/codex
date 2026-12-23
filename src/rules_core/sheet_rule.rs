@@ -1213,6 +1213,15 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("seekers_of_secrets", "2009-10"),
     ("agents_of_evil", "2015-12"),
     ("alchemy_manual", "2014-04"),
+    ("arcane_anthology", "2016-01"),
+    ("armor_masters_handbook", "2016-05"),
+    ("black_markets", "2015-10"),
+    ("blood_of_angels", "2012-07"),
+    ("blood_of_fiends", "2012-04"),
+    ("blood_of_shadows", "2016-02"),
+    ("blood_of_the_ancients", "2009-08"),
+    ("blood_of_the_elements", "2014-06"),
+    ("blood_of_the_moon", "2013-04"),
     // END GENERATED book_registry book_source_dates
 ];
 

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:18Z",
+  "data": {
+    "key": "Advanced Armor Training ~ Armored Juggernaut",
+    "name": "Armored Juggernaut",
+    "description": "The fighter gains DR %1/-.The DR from this ability stacks with that provided by adamantine armor, but not with other forms of damage reduction. This damage reduction does not apply if the fighter is helpless, stunned, or unconscious.|ArmoredJuggernautBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Advanced Armor Training ~ Armored Juggernaut"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdvancedArmorTrainingOption.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArmoredJuggernautBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The fighter gains DR %1/-.The DR from this ability stacks with that provided by adamantine armor, but not with other forms of damage reduction. This damage reduction does not apply if the fighter is helpless, stunned, or unconscious.|ArmoredJuggernautBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmoredJuggernautBonus|1|PREEQUIP:1,TYPE=Armor.Heavy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmoredJuggernautBonus|1|PREMULT:2,[PRECLASS:1,Fighter=7],[PREEQUIP:1,TYPE=Armor.Heavy,TYPE=Armor.Medium]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmoredJuggernautBonus|1|PREMULT:2,[PRECLASS:1,Fighter=11],[PREEQUIP:1,TYPE=Armor]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmoredJuggernautBonus|5|PREMULT:2,[PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Mastery],[PREEQUIP:1,TYPE=Armor]"
+      },
+      {
+        "key": "DR",
+        "value": "ArmoredJuggernautBonus/-"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities.lst",
+    "sha256": "8ed30bdbad1d9b2b374650c2ae65d45e182ddd201827e0a6ea8f9b5dbc9f1bde",
+    "line": 14,
+    "record_key": "Advanced Armor Training ~ Armored Juggernaut"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

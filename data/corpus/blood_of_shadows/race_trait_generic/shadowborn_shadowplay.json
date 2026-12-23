@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Shadowborn ~ Shadowplay",
+    "name": "Shadowplay",
+    "description": "Some illusionists are experts in manipulating light and darkness. Characters with this trait cast spells with the darkness, light, or shadow descriptor at +1 caster level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadowborn ~ Shadowplay"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Dwarf Racial Trait.Elf Racial Trait.Gnome Racial Trait.Half-Orc Racial Trait.Halfling Racial Trait.SpecialQuality.Special Quality.Elven Magic.BuilderMagicalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Shadowborn ~ Shadowplay],[PREMULT:1,[PREMULT:2,[PREFACT:1,TEMPLATES,IsDwarf=true],[!PREFACT:1,ABILITIES,Dwarf_ReplaceGreed=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsElf=true],[!PREFACT:1,ABILITIES,Elf_ReplaceElvenMagic=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsGnome=true],[!PREFACT:1,ABILITIES,Gnome_ReplaceGnomeMagic=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfOrc=true],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceIntimidating=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfling=true],[!PREFACT:1,ABILITIES,Halfling_ReplaceWeaponFamiliarity=True]]]"
+      },
+      {
+        "key": "DESC",
+        "value": "Some illusionists are experts in manipulating light and darkness. Characters with this trait cast spells with the darkness, light, or shadow descriptor at +1 caster level."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Dwarves can take this trait in place of greed. Elves can take this trait in place of elven magic, also gaining the fetchling's spell-like abilities racial trait. Gnomes can take this trait in place of gnome magic. Halflings can take this trait in place of weapon familiarity. Half-orcs can take this trait in place of intimidating, also gaining the gnome's illusion resistance racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Shadowborn ~ Shadowplay"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fetchling Racial Trait|AUTOMATIC|Fetchling ~ Spell-Like Abilities|PREFACT:1,TEMPLATES,IsElf=true"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gnome Racial Trait|AUTOMATIC|Gnome ~ Illusion Resistance|PREFACT:1,TEMPLATES,IsHalfOrc=true"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|DESCRIPTOR.Darkness|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|DESCRIPTOR.Light|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|DESCRIPTOR.Shadow|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|1"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceGreed|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceElvenMagic|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceGnomeMagic|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceIntimidating|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Halfling_ReplaceWeaponFamiliarity|True"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 17,
+    "record_key": "Shadowborn ~ Shadowplay"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

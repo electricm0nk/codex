@@ -210,6 +210,13 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("seekers_of_secrets", "pathfinder/paizo/campaign_setting/seekers_of_secrets", "sos_abilities_class.lst"),
     ("agents_of_evil", "pathfinder/paizo/player_companion/agents_of_evil", "aoe_abilities_class.lst"),
     ("alchemy_manual", "pathfinder/paizo/player_companion/alchemy_manual", "am_abilities_class.lst"),
+    ("arcane_anthology", "pathfinder/paizo/player_companion/arcane_anthology", "arca_abilities_class.lst"),
+    ("armor_masters_handbook", "pathfinder/paizo/player_companion/armor_masters_handbook", "amh_abilities_class.lst"),
+    ("black_markets", "pathfinder/paizo/player_companion/black_markets", "bm_abilities_class.lst"),
+    ("blood_of_fiends", "pathfinder/paizo/player_companion/blood_of_fiends", "bof_abilities_class.lst"),
+    ("blood_of_shadows", "pathfinder/paizo/player_companion/blood_of_shadows", "bos_abilities_class.lst"),
+    ("blood_of_the_elements", "pathfinder/paizo/player_companion/blood_of_the_elements", "bote_abilities_class.lst"),
+    ("blood_of_the_moon", "pathfinder/paizo/player_companion/blood_of_the_moon", "botm_abilities_class.lst"),
     // END GENERATED book_registry class_feature_primary_files
 ];
 

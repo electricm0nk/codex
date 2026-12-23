@@ -1,0 +1,308 @@
+{
+  "campaign": "Black Markets",
+  "generated_by": "scripts/book_lane.py",
+  "id": "black_markets",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "black_markets:class_feature:alchemist_archetype_eldritch_poisoner",
+          "black_markets:class_feature:arcanotoxin_charisma_damage",
+          "black_markets:class_feature:arcanotoxin_consecutive_saves",
+          "black_markets:class_feature:arcanotoxin_damage_die",
+          "black_markets:class_feature:arcanotoxin_damage_type",
+          "black_markets:class_feature:arcanotoxin_dexterity_damage",
+          "black_markets:class_feature:arcanotoxin_frequency",
+          "black_markets:class_feature:arcanotoxin_initial_dexterity_damage",
+          "black_markets:class_feature:arcanotoxin_initial_strength_damage",
+          "black_markets:class_feature:arcanotoxin_intelligence_damage",
+          "black_markets:class_feature:arcanotoxin_onset_time",
+          "black_markets:class_feature:arcanotoxin_output",
+          "black_markets:class_feature:arcanotoxin_strength_damage",
+          "black_markets:class_feature:arcanotoxin_wisdom_damage",
+          "black_markets:class_feature:bard_archetype_hoaxer",
+          "black_markets:class_feature:discovery_antidote",
+          "black_markets:class_feature:discovery_apothecary",
+          "black_markets:class_feature:discovery_combine_toxins",
+          "black_markets:class_feature:discovery_contact_toxin",
+          "black_markets:class_feature:discovery_envenom",
+          "black_markets:class_feature:discovery_lethal_toxin",
+          "black_markets:class_feature:discovery_mind_altering_toxin",
+          "black_markets:class_feature:discovery_paralytic_toxin",
+          "black_markets:class_feature:discovery_sickening_toxin",
+          "black_markets:class_feature:discovery_tailored_toxin",
+          "black_markets:class_feature:discovery_toxic_fumes",
+          "black_markets:class_feature:eldritch_poisoner_arcanotoxin",
+          "black_markets:class_feature:eldritch_poisoner_careful_injection",
+          "black_markets:class_feature:eldritch_poisoner_sneak_attack",
+          "black_markets:class_feature:eldritch_poisoner_toxicologist",
+          "black_markets:class_feature:extradimension_school_reshape_space",
+          "black_markets:class_feature:fighter_archetype_pack_mule",
+          "black_markets:class_feature:focused_arcane_school_extradimension_school",
+          "black_markets:class_feature:hoaxer_bad_deal",
+          "black_markets:class_feature:hoaxer_bardic_performance",
+          "black_markets:class_feature:hoaxer_buyer_beware",
+          "black_markets:class_feature:hoaxer_counterfeiter",
+          "black_markets:class_feature:hoaxer_curse_breaker",
+          "black_markets:class_feature:hoaxer_curse_crafter",
+          "black_markets:class_feature:hoaxer_misery",
+          "black_markets:class_feature:hoaxer_personal_guarantee",
+          "black_markets:class_feature:hoaxer_versed_in_curses",
+          "black_markets:class_feature:pack_mule_efficient_packer",
+          "black_markets:class_feature:pack_mule_healthy_as_a_mule",
+          "black_markets:class_feature:pack_mule_unobtrusive",
+          "black_markets:class_feature:pack_mule_weight_training",
+          "black_markets:class_feature:relic_raider_curse_sense",
+          "black_markets:class_feature:relic_raider_disable_curse",
+          "black_markets:class_feature:rogue_archetype_relic_raider",
+          "black_markets:class_feature:rogue_talent_cursed_strike",
+          "black_markets:class_feature:rogue_talent_etheric_strike",
+          "black_markets:class_feature:sorcerer_archetype_sorcerer_of_sleep",
+          "black_markets:class_feature:sorcerer_bloodline_feat_pesh_euphoria",
+          "black_markets:class_feature:sorcerer_bloodline_feat_pesh_healing",
+          "black_markets:class_feature:sorcerer_bloodline_feat_pesh_rejuvenation",
+          "black_markets:class_feature:sorcerer_bloodline_feat_sahir_afiyun",
+          "black_markets:class_feature:sorcerer_of_sleep_pesh_expert",
+          "black_markets:class_feature:sorcerer_of_sleep_pesh_touch",
+          "black_markets:class_feature:sorcerer_of_sleep_sahir_afiyun",
+          "black_markets:class_feature:weight_training_heavy_load"
+        ]
+      },
+      "held": 0,
+      "pcgen": 60
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "black_markets:equipment:alchemical_tar_paper",
+          "black_markets:equipment:aspergillum_cloak",
+          "black_markets:equipment:autosniper",
+          "black_markets:equipment:circlet_of_spell_eating_i",
+          "black_markets:equipment:circlet_of_spell_eating_ii",
+          "black_markets:equipment:circlet_of_spell_eating_iii",
+          "black_markets:equipment:circlet_of_spell_eating_iv",
+          "black_markets:equipment:congregant_s_compass",
+          "black_markets:equipment:dissident_s_gloves",
+          "black_markets:equipment:drug_pesh",
+          "black_markets:equipment:effulgent_geode",
+          "black_markets:equipment:false_flag_tabard",
+          "black_markets:equipment:flask_launcher",
+          "black_markets:equipment:necrocraft_ghoulgut",
+          "black_markets:equipment:necrocraft_gravespawn_gland",
+          "black_markets:equipment:necrocraft_necrograft_arm",
+          "black_markets:equipment:necrocraft_necrograft_leg",
+          "black_markets:equipment:necrocraft_sallowflesh",
+          "black_markets:equipment:necrocraft_strangler_s_tongue",
+          "black_markets:equipment:net_rigging",
+          "black_markets:equipment:poison_abyssal_arsenic",
+          "black_markets:equipment:poison_burning_heart",
+          "black_markets:equipment:poison_dust_of_eox",
+          "black_markets:equipment:poison_entropic_dust",
+          "black_markets:equipment:poison_latch_needle",
+          "black_markets:equipment:poison_lazurite_flakes",
+          "black_markets:equipment:poison_liquid_influence",
+          "black_markets:equipment:poison_quick_rot",
+          "black_markets:equipment:poison_xensh_spores",
+          "black_markets:equipment:portable_pit_acid",
+          "black_markets:equipment:portable_pit_blunt",
+          "black_markets:equipment:portable_pit_hungry",
+          "black_markets:equipment:portable_pit_persistent",
+          "black_markets:equipment:portable_pit_spiked",
+          "black_markets:equipment:pull_cord_grenade",
+          "black_markets:equipment:recondite_holy_symbol",
+          "black_markets:equipment:spendthrift_spectacles",
+          "black_markets:equipment:style_stealing_vambrace",
+          "black_markets:equipment:talisman_of_spying",
+          "black_markets:equipment:uplifting_boots"
+        ]
+      },
+      "held": 0,
+      "pcgen": 40
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "black_markets:feat:black_market_dealings",
+          "black_markets:feat:black_market_sleuth",
+          "black_markets:feat:connected_criminal",
+          "black_markets:feat:infuse_poison",
+          "black_markets:feat:pesh_euphoria",
+          "black_markets:feat:pesh_healing",
+          "black_markets:feat:pesh_rejuvenation",
+          "black_markets:feat:sahir_afiyun",
+          "black_markets:feat:wary_smuggler"
+        ]
+      },
+      "held": 0,
+      "pcgen": 9
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "black_markets:spell:absorbing_inhalation",
+          "black_markets:spell:adroit_retrieval",
+          "black_markets:spell:alleviate_addiction",
+          "black_markets:spell:arcane_pocket",
+          "black_markets:spell:authenticating_gaze",
+          "black_markets:spell:codespeak",
+          "black_markets:spell:compel_tongue",
+          "black_markets:spell:compel_tongue_mass",
+          "black_markets:spell:contact_high",
+          "black_markets:spell:curse_of_keeping",
+          "black_markets:spell:euphoric_cloud",
+          "black_markets:spell:evaluator_s_lens",
+          "black_markets:spell:fleeting_defect",
+          "black_markets:spell:fleeting_memory",
+          "black_markets:spell:fleeting_memory_mass",
+          "black_markets:spell:imbue_with_addiction",
+          "black_markets:spell:incendiary_runes",
+          "black_markets:spell:night_blindness",
+          "black_markets:spell:peerless_integrity",
+          "black_markets:spell:pesh_vigor",
+          "black_markets:spell:remarkable_legerdemain",
+          "black_markets:spell:secret_coffer",
+          "black_markets:spell:secret_sign",
+          "black_markets:spell:secret_vault",
+          "black_markets:spell:vacuous_vessel",
+          "black_markets:spell:venomous_promise"
+        ]
+      },
+      "held": 0,
+      "pcgen": 26
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "black_markets:trait:trait_covert_channeler",
+          "black_markets:trait:trait_dusk_market_bribery",
+          "black_markets:trait:trait_gesture_expertise",
+          "black_markets:trait:trait_hex_proof",
+          "black_markets:trait:trait_nightstalls_navigator",
+          "black_markets:trait:trait_red_silk_frankness",
+          "black_markets:trait:trait_tarnished_halls_runner"
+        ]
+      },
+      "held": 0,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 2,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/black_markets",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 67,
+        "date": "2015-10"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 44,
+        "file": "bm_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 57
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 67,
+        "variant": "BlackMarkets"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 67,
+        "variant": "BlackMarkets"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 67,
+        "variant": "BlackMarkets"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
+      "what": "class_feature: 60 unit(s) not made in the lane",
+      "where": "data/corpus/black_markets/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
+      "what": "equipment: 40 unit(s) not made in the lane",
+      "where": "data/corpus/black_markets/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
+      "what": "feat: 9 unit(s) not made in the lane",
+      "where": "data/corpus/black_markets/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
+      "what": "spell: 26 unit(s) not made in the lane",
+      "where": "data/corpus/black_markets/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id black_markets --pcgen-path pathfinder/paizo/player_companion/black_markets (after the join's generators), then check",
+      "what": "trait: 7 unit(s) not made in the lane",
+      "where": "data/corpus/black_markets/trait/"
+    }
+  ]
+}

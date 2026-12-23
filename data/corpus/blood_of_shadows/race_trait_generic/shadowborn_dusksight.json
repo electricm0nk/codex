@@ -1,0 +1,106 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Shadowborn ~ Dusksight",
+    "name": "Dusksight",
+    "description": "Characters who operate below canopies or fight in dimly lit caves and shadowy planes of existence learn to use their low-light vision to deduce a foe's position from the flickers of shadows around a target. When making ranged attacks, characters with this trait can reroll the miss chance granted by cover to any target in dim light, and take the better of the two rolls. The miss chance for total concealment applies normally.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadowborn ~ Dusksight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Dwarf Racial Trait.Elf Racial Trait.Gnome Racial Trait.Half-Elf Racial Trait.Half-Orc Racial Trait.Halfling Racial Trait.SpecialQuality.Special Quality.BuilderSensesTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Shadowborn ~ Dusksight],[PREMULT:1,[PREMULT:2,[PREFACT:1,TEMPLATES,IsDwarf=true],[!PREFACT:1,ABILITIES,Dwarf_ReplaceHatred=True,Dwarf_ReplaceVision=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsElf=true],[!PREFACT:1,ABILITIES,Elf_ReplaceKeenSenses=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsGnome=true],[!PREFACT:1,ABILITIES,Gnome_ReplaceKeenSenses=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfElf=true],[!PREFACT:1,ABILITIES,HalfElf_ReplaceKeenSenses=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfOrc=true],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceWeaponFamiliarity=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfling=true],[!PREFACT:1,ABILITIES,Halfling_ReplaceKeenSenses=True]]]"
+      },
+      {
+        "key": "DESC",
+        "value": "Characters who operate below canopies or fight in dimly lit caves and shadowy planes of existence learn to use their low-light vision to deduce a foe's position from the flickers of shadows around a target. When making ranged attacks, characters with this trait can reroll the miss chance granted by cover to any target in dim light, and take the better of the two rolls. The miss chance for total concealment applies normally."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Dwarves can take this trait in place of hatred and darkvision, also gaining low-light vision. Elves, gnomes, half-elves, and halflings can take this trait in place of keen senses. Half-orcs can take this trait in place of weapon familiarity, also gaining low-light vision.|!PREABILITY:1,CATEGORY=Special Ability,Shadowborn ~ Dusksight"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-2"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision|PREFACT:1,TEMPLATES,IsDwarf=true,IsHalfOrc=true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|2"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|When making ranged attacks, reroll the miss chance granted by cover to any target in dim light, and take the better of the two rolls."
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceHatred|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceVision|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceWeaponFamiliarity|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Halfling_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 15,
+    "record_key": "Shadowborn ~ Dusksight"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}
