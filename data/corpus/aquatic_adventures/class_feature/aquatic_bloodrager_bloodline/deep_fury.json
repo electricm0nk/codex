@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquatic Bloodrager Bloodline ~ Deep Fury",
+    "name": "Deep Fury",
+    "class": "Bloodrager",
+    "description": "You gain tremorsense 120 feet in water, as well as evasion and immunity to cold and pressure damage. You have these benefts constantly, even when not in bloodrage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquatic Bloodrager Bloodline ~ Deep Fury"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Aquatic Bloodrager Bloodline ~ Power LVL 20.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Aquatic"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Aquatic_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Aquatic_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain tremorsense 120 feet in water, as well as evasion and immunity to cold and pressure damage. You have these benefts constantly, even when not in bloodrage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|AquaticBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 67,
+    "record_key": "Aquatic Bloodrager Bloodline ~ Deep Fury"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

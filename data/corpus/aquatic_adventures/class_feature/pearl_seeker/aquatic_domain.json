@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Pearl Seeker ~ Aquatic Domain",
+    "name": "Aquatic Domain",
+    "class": "Paladin",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pearl Seeker ~ Aquatic Domain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.Pearl SeekerClassFeatures.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainAquaticDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainAquaticTimes|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aquatic Domain ~ Sealord"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aquatic Domain ~ Seastrike|PRECLASS:1,Paladin=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainAquaticDC|10+(PaladinLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainAquaticTimes|3+WIS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 38,
+    "record_key": "Pearl Seeker ~ Aquatic Domain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -262,6 +262,15 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         "HHH" => Some(("haunted_heroes_handbook", "pathfinder/paizo/player_companion/haunted_heroes_handbook")),
         "HEOG" => Some(("heroes_of_golarion", "pathfinder/paizo/player_companion/heroes_of_golarion")),
         "BOTB" => Some(("blood_of_the_beast", "pathfinder/paizo/player_companion/blood_of_the_beast")),
+        "AquA" => Some(("aquatic_adventures", "pathfinder/paizo/campaign_setting/aquatic_adventures")),
+        "AandL" => Some(("artifacts_and_legends", "pathfinder/paizo/campaign_setting/artifacts_and_legends")),
+        "CotR" => Some(("chronicle_of_the_righteous", "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous")),
+        "CoG" => Some(("cities_of_golarion", "pathfinder/paizo/campaign_setting/cities_of_golarion")),
+        "CoS" => Some(("city_of_strangers", "pathfinder/paizo/campaign_setting/city_of_strangers")),
+        "CTR" => Some(("classic_treasures_revisited", "pathfinder/paizo/campaign_setting/classic_treasures_revisited")),
+        "DW" => Some(("distant_worlds", "pathfinder/paizo/campaign_setting/distant_worlds")),
+        "PFSFG" => Some(("pathfinder_society_field_guide", "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide")),
+        "DM" => Some(("dark_markets", "pathfinder/paizo/campaign_setting/dark_markets")),
         // END GENERATED book_registry equipment_gap_routing
         _ => None,
     }

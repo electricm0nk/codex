@@ -1,0 +1,111 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 0.0,
+    "description": "Intelligent; LE; Ego 16; Int 10, Wis 12, Cha 14; Senses 60 ft, darkvision; Telepathy; Special Purpose-slay all; 1/day when wounding a creature, the wielder can activate the Bane special ability as a swift action (only against the creature type wounded, lasts 10 min)",
+    "key": "Mantis Blade ~ AandL",
+    "name": "Mantis Blade",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "VAR",
+          "SneakAttackDice",
+          "1"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mantis Blade ~ AandL"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sawtooth Sabre"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Resizable.Melee.OneHanded.Exotic.Standard.Slashing.Artifact.Minor"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +2 ~ Weapon.Special Ability ~ Axiomatic ~ Weapon"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sneak Attack"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Mantis Blade|TIMES=3|CASTERLEVEL=20|Alter Self|Darkness|Spider Climb|True Strike"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Mantis Blade|CASTERLEVEL=20|Clairaudience/Clairvoyance|Deeper Darkness|Dimension Door|Invisibility (Greater)"
+      },
+      {
+        "key": "SPROP",
+        "value": "Intelligent; LE; Ego 16; Int 10, Wis 12, Cha 14; Senses 60 ft, darkvision; Telepathy; Special Purpose-slay all; 1/day when wounding a creature, the wielder can activate the Bane special ability as a swift action (only against the creature type wounded, lasts 10 min)"
+      },
+      {
+        "key": "SPROP",
+        "value": "A Red Mantis assassin gains a +2 to the DC of her prayer attack, and may use her red shroud and fading abilities each an additional time per day|PRECLASS:1,Red Mantis Assassin=1"
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 36,
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_arms_armor.lst",
+    "record_key": "Mantis Blade ~ AandL",
+    "sha256": "180b0b5a0b033fcfd807bc5a0a2b8e2822107f8843ac431b9dcef706dcb13fd4"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

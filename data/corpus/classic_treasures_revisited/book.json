@@ -4,57 +4,13 @@
   "id": "classic_treasures_revisited",
   "kinds": {
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "classic_treasures_revisited:equipment:aligned_horn_of_valhalla",
-          "classic_treasures_revisited:equipment:bag_of_concealment_type_i",
-          "classic_treasures_revisited:equipment:bag_of_concealment_type_ii",
-          "classic_treasures_revisited:equipment:bag_of_concealment_type_iii",
-          "classic_treasures_revisited:equipment:bag_of_concealment_type_iv",
-          "classic_treasures_revisited:equipment:bag_of_holding_minor",
-          "classic_treasures_revisited:equipment:corpse_ferrying_bag",
-          "classic_treasures_revisited:equipment:cube_of_varied_force_walls",
-          "classic_treasures_revisited:equipment:discriminating_cube",
-          "classic_treasures_revisited:equipment:elder_decks",
-          "classic_treasures_revisited:equipment:executioner_s_hand",
-          "classic_treasures_revisited:equipment:frostkiss_whip",
-          "classic_treasures_revisited:equipment:haykali_s_house_of_cards",
-          "classic_treasures_revisited:equipment:helm_of_electric_radiance",
-          "classic_treasures_revisited:equipment:helm_of_reclamation",
-          "classic_treasures_revisited:equipment:horn_of_mayhem",
-          "classic_treasures_revisited:equipment:independent_cube_of_force",
-          "classic_treasures_revisited:equipment:jorngarl_s_harm",
-          "classic_treasures_revisited:equipment:lesser_helm_of_brilliance",
-          "classic_treasures_revisited:equipment:liar_s_well",
-          "classic_treasures_revisited:equipment:linnorm_s_lament",
-          "classic_treasures_revisited:equipment:magi_staff_of_the_deep_black",
-          "classic_treasures_revisited:equipment:magi_staff_of_the_mammoth",
-          "classic_treasures_revisited:equipment:magi_staff_of_the_necromancer",
-          "classic_treasures_revisited:equipment:magi_staff_of_the_scholar",
-          "classic_treasures_revisited:equipment:rechargeable_cube_of_force",
-          "classic_treasures_revisited:equipment:remote_activation_cube",
-          "classic_treasures_revisited:equipment:rift_born_sphere",
-          "classic_treasures_revisited:equipment:shadow_well",
-          "classic_treasures_revisited:equipment:shelana_the_mother_deck",
-          "classic_treasures_revisited:equipment:sphere_of_bleeding_snowflakes",
-          "classic_treasures_revisited:equipment:staff_of_elemental_castigation",
-          "classic_treasures_revisited:equipment:twin_spheres",
-          "classic_treasures_revisited:equipment:twinned_cubes_of_force",
-          "classic_treasures_revisited:equipment:well_of_stars",
-          "classic_treasures_revisited:equipment:well_of_the_welcome_respite"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 36,
       "pcgen": 36
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "classic_treasures_revisited:feat:companion_figurine",
-          "classic_treasures_revisited:feat:instrumental"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 2,
       "pcgen": 2
     },
     "spell": {
@@ -71,8 +27,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 0,
-    "records_redacted": 0,
+    "records_processed": 38,
+    "records_redacted": 3,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -94,9 +50,62 @@
         "date": "2010-05"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 35,
+        "code": "CTR"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 45
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 45
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 45
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 45,
+        "code": "CTR"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 45
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 42
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 37,
+        "variant": "ClassicTreasuresRevisited"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 37
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 37
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 37
       }
     ],
     "rule_set_book_content_dump": [
@@ -116,32 +125,10 @@
         "at": 55,
         "variant": "ClassicTreasuresRevisited"
       }
-    ],
-    "spell_ingest_books": [
-      {
-        "already_ingested": "None",
-        "at": 35,
-        "copy_variants": "false",
-        "dedup_within_book": "false",
-        "display_name": "Classic Treasures Revisited",
-        "lst_rel": "pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_spells.lst",
-        "spell_id": "classic_treasures_revisited",
-        "table_id": "classic_treasures_revisited/spell_list/SPELL_LIST"
-      }
     ]
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id classic_treasures_revisited --pcgen-path pathfinder/paizo/campaign_setting/classic_treasures_revisited (after the join's generators), then check",
-      "what": "equipment: 36 unit(s) not made in the lane",
-      "where": "data/corpus/classic_treasures_revisited/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id classic_treasures_revisited --pcgen-path pathfinder/paizo/campaign_setting/classic_treasures_revisited (after the join's generators), then check",
-      "what": "feat: 2 unit(s) not made in the lane",
-      "where": "data/corpus/classic_treasures_revisited/feat/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id classic_treasures_revisited --pcgen-path pathfinder/paizo/campaign_setting/classic_treasures_revisited (after the join's generators), then check",
       "what": "spell: 2 unit(s) not made in the lane",

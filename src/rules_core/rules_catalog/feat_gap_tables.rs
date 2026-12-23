@@ -44,6 +44,15 @@ pub fn feat_gap_rows_for(rule_set: RuleSetId) -> &'static [FeatCatalogRecord] {
         RuleSetId::HauntedHeroesHandbook => &*HAUNTED_HEROES_HANDBOOK_FEAT_GAP_ROWS,
         RuleSetId::Heog => &*HEROES_OF_GOLARION_FEAT_GAP_ROWS,
         RuleSetId::BloodOfTheBeast => &*BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS,
+        RuleSetId::Abof => &*ANDORAN_BIRTHPLACE_OF_FREEDOM_FEAT_GAP_ROWS,
+        RuleSetId::AquaticAdventures => &*AQUATIC_ADVENTURES_FEAT_GAP_ROWS,
+        RuleSetId::ArtifactsAndLegends => &*ARTIFACTS_AND_LEGENDS_FEAT_GAP_ROWS,
+        RuleSetId::ChronicleOfTheRighteous => &*CHRONICLE_OF_THE_RIGHTEOUS_FEAT_GAP_ROWS,
+        RuleSetId::Cog => &*CITIES_OF_GOLARION_FEAT_GAP_ROWS,
+        RuleSetId::CityOfStrangers => &*CITY_OF_STRANGERS_FEAT_GAP_ROWS,
+        RuleSetId::ClassicTreasuresRevisited => &*CLASSIC_TREASURES_REVISITED_FEAT_GAP_ROWS,
+        RuleSetId::PathfinderSocietyFieldGuide => &*PATHFINDER_SOCIETY_FIELD_GUIDE_FEAT_GAP_ROWS,
+        RuleSetId::DarkMarkets => &*DARK_MARKETS_FEAT_GAP_ROWS,
         // END GENERATED book_registry feat_gap_arm
         _ => &[],
     }
@@ -138,4 +147,22 @@ pub static HEROES_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::T
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/HEROES_OF_GOLARION_FEAT_GAP_ROWS");
 pub static BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
     crate::rules_core::rules_catalog::Table::new("feat_gap_tables/BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS");
+pub static ANDORAN_BIRTHPLACE_OF_FREEDOM_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ANDORAN_BIRTHPLACE_OF_FREEDOM_FEAT_GAP_ROWS");
+pub static AQUATIC_ADVENTURES_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/AQUATIC_ADVENTURES_FEAT_GAP_ROWS");
+pub static ARTIFACTS_AND_LEGENDS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/ARTIFACTS_AND_LEGENDS_FEAT_GAP_ROWS");
+pub static CHRONICLE_OF_THE_RIGHTEOUS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/CHRONICLE_OF_THE_RIGHTEOUS_FEAT_GAP_ROWS");
+pub static CITIES_OF_GOLARION_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/CITIES_OF_GOLARION_FEAT_GAP_ROWS");
+pub static CITY_OF_STRANGERS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/CITY_OF_STRANGERS_FEAT_GAP_ROWS");
+pub static CLASSIC_TREASURES_REVISITED_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/CLASSIC_TREASURES_REVISITED_FEAT_GAP_ROWS");
+pub static PATHFINDER_SOCIETY_FIELD_GUIDE_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/PATHFINDER_SOCIETY_FIELD_GUIDE_FEAT_GAP_ROWS");
+pub static DARK_MARKETS_FEAT_GAP_ROWS: crate::rules_core::rules_catalog::Table<FeatCatalogRecord> =
+    crate::rules_core::rules_catalog::Table::new("feat_gap_tables/DARK_MARKETS_FEAT_GAP_ROWS");
 // END GENERATED book_registry feat_gap_static

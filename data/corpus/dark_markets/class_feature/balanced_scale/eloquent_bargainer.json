@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Balanced Scale ~ Eloquent Bargainer",
+    "name": "Eloquent Bargainer",
+    "class": "Balanced Scale",
+    "description": "Getting permission to enter treasure-laden ruins sometimes requires talking to the right people and handing around a few coins for bribes, \"finder's fees,\" and so on. You know which palms to grease and what promises to make, gaining a +2 bonus to Diplomacy and Gather Information checks when you offer an appropriate bribe  (minimum 10 gp x the level of the recipient) during the interaction. In addition, you receive a +2 sacred bonus on Charisma checks made to compel a bound creature to perform a service when using the Lesser Planar Binding and Greater Planar Binding spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Balanced Scale ~ Eloquent Bargainer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Getting permission to enter treasure-laden ruins sometimes requires talking to the right people and handing around a few coins for bribes, \"finder's fees,\" and so on. You know which palms to grease and what promises to make, gaining a +2 bonus to Diplomacy and Gather Information checks when you offer an appropriate bribe  (minimum 10 gp x the level of the recipient) during the interaction. In addition, you receive a +2 sacred bonus on Charisma checks made to compel a bound creature to perform a service when using the Lesser Planar Binding and Greater Planar Binding spells."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_class.lst",
+    "sha256": "bf4d0309f9d937fc21817da1d6977b64bc61e54329919ec966a43b24dafc5480",
+    "line": 12,
+    "record_key": "Balanced Scale ~ Eloquent Bargainer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

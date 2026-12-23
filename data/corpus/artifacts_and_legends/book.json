@@ -9,191 +9,18 @@
       "pcgen": 2
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "artifacts_and_legends:equipment:apollyon_ring_aandl",
-          "artifacts_and_legends:equipment:armor_of_skulls_aandl",
-          "artifacts_and_legends:equipment:axe_of_the_dwarvish_lords_aandl",
-          "artifacts_and_legends:equipment:blackaxe_aandl",
-          "artifacts_and_legends:equipment:bloodstones_of_arazni_heart_aandl",
-          "artifacts_and_legends:equipment:bloodstones_of_arazni_liver_aandl",
-          "artifacts_and_legends:equipment:bloodstones_of_arazni_lung_aandl",
-          "artifacts_and_legends:equipment:bloodstones_of_arazni_spleen_aandl",
-          "artifacts_and_legends:equipment:bone_house_aandl",
-          "artifacts_and_legends:equipment:book_of_the_damned_aandl",
-          "artifacts_and_legends:equipment:bottle_of_the_bound_aandl",
-          "artifacts_and_legends:equipment:bound_blade_aandl",
-          "artifacts_and_legends:equipment:briar_aandl",
-          "artifacts_and_legends:equipment:codex_of_the_infinite_planes_aandl",
-          "artifacts_and_legends:equipment:crown_of_fangs_aandl",
-          "artifacts_and_legends:equipment:crown_of_the_simurgh_aandl",
-          "artifacts_and_legends:equipment:dancing_hut_of_baba_yaga_aandl",
-          "artifacts_and_legends:equipment:decemvirate_helm_aandl",
-          "artifacts_and_legends:equipment:deck_of_harrowed_tales_aandl",
-          "artifacts_and_legends:equipment:figurine_of_the_concealed_companion",
-          "artifacts_and_legends:equipment:harrow_deck_of_many_things_aandl",
-          "artifacts_and_legends:equipment:horns_of_naraga_aandl",
-          "artifacts_and_legends:equipment:hourglass_of_shadows_aandl",
-          "artifacts_and_legends:equipment:hourglass_of_transfiguration",
-          "artifacts_and_legends:equipment:howling_horn_aandl",
-          "artifacts_and_legends:equipment:id_portrait_aandl",
-          "artifacts_and_legends:equipment:id_portrait_maleficus_spike",
-          "artifacts_and_legends:equipment:invidian_eye_aandl",
-          "artifacts_and_legends:equipment:lens_of_galundari_aandl",
-          "artifacts_and_legends:equipment:mantis_blade_aandl",
-          "artifacts_and_legends:equipment:moaning_diamond_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_astral_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_black_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_blue_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_brass_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_brine_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_bronze_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_cloud_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_copper_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_crypt_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_crystal_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_dream_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_etheric_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_forest_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_gold_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_green_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_havoc_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_infernal_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_lunar_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_magma_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_nightmare_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_occult_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_paradise_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_red_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_rift_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_sea_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_silver_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_sky_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_solar_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_sovereign_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_time_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_umbral_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_underworld_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_void_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_vortex_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragon_mastery_white_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_cairn_linnorm_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_crag_linnorm_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_desert_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_dragon_turtle_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_ether_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_faerie_dragon_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_fjord_linnorm_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_flame_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_forest_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_frost_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_gorynych_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_ice_linnorm_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_jabberwock_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_jungle_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_kongamato_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_lava_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_mist_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_pseudodragon_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_rift_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_river_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_sea_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_shadow_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_spine_dragon_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_spire_drake_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_taiga_linnorm_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_tarn_linnorm_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_tatzlwyrm_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_tor_linnorm_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkin_wyvern_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_black_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_blue_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_brass_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_brine_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_bronze_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_cloud_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_copper_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_crystal_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_forest_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_gold_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_green_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_magma_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_red_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_sea_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_silver_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_sky_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_sovereign_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_umbral_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_underworld_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonkind_white_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonshape_black_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonshape_blue_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonshape_brass_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonshape_bronze_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonshape_copper_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonshape_gold_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonshape_green_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonshape_red_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonshape_silver_aandl",
-          "artifacts_and_legends:equipment:orb_of_dragonshape_white_aandl",
-          "artifacts_and_legends:equipment:ovinrbaane_aandl",
-          "artifacts_and_legends:equipment:phylactery_of_the_failed_aandl",
-          "artifacts_and_legends:equipment:raven_s_head_aandl",
-          "artifacts_and_legends:equipment:ring_of_nine_facets_aandl",
-          "artifacts_and_legends:equipment:saint_cuthbert_s_mace_aandl",
-          "artifacts_and_legends:equipment:scar_of_destiny",
-          "artifacts_and_legends:equipment:scepter_of_ages_aandl",
-          "artifacts_and_legends:equipment:scroll_of_kakishon_aandl",
-          "artifacts_and_legends:equipment:serithtial_aandl",
-          "artifacts_and_legends:equipment:shadowstaff_aandl",
-          "artifacts_and_legends:equipment:shield_of_aroden_aandl",
-          "artifacts_and_legends:equipment:shredskin_aandl",
-          "artifacts_and_legends:equipment:skull_of_ydersius_aandl",
-          "artifacts_and_legends:equipment:sliver_of_the_amalgam_mind",
-          "artifacts_and_legends:equipment:song_of_extinction_music_box_aandl",
-          "artifacts_and_legends:equipment:staff_of_the_slain_aandl",
-          "artifacts_and_legends:equipment:sword_of_envy_aandl",
-          "artifacts_and_legends:equipment:sword_of_envy_dormant_aandl",
-          "artifacts_and_legends:equipment:sword_of_gluttony_aandl",
-          "artifacts_and_legends:equipment:sword_of_gluttony_dormant_aandl",
-          "artifacts_and_legends:equipment:sword_of_greed_aandl",
-          "artifacts_and_legends:equipment:sword_of_greed_dormant_aandl",
-          "artifacts_and_legends:equipment:sword_of_lust_aandl",
-          "artifacts_and_legends:equipment:sword_of_lust_dormant_aandl",
-          "artifacts_and_legends:equipment:sword_of_pride_aandl",
-          "artifacts_and_legends:equipment:sword_of_pride_dormant_aandl",
-          "artifacts_and_legends:equipment:sword_of_sloth_aandl",
-          "artifacts_and_legends:equipment:sword_of_sloth_dormant_aandl",
-          "artifacts_and_legends:equipment:sword_of_wrath_aandl",
-          "artifacts_and_legends:equipment:sword_of_wrath_dormant_aandl",
-          "artifacts_and_legends:equipment:thorncrown_of_iomedae_aandl",
-          "artifacts_and_legends:equipment:throne_of_nalt_aandl",
-          "artifacts_and_legends:equipment:torc_of_kostchtchie_aandl",
-          "artifacts_and_legends:equipment:totem_of_angazhan_aandl",
-          "artifacts_and_legends:equipment:vernal_key_aandl",
-          "artifacts_and_legends:equipment:visionary_lens_aandl",
-          "artifacts_and_legends:equipment:warding_box_aandl"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 162,
       "pcgen": 162
     },
     "equipment_modifier": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "artifacts_and_legends:equipment_modifier:special_ability_vesper_s_rapier_sword"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 1,
       "pcgen": 1
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "artifacts_and_legends:feat:masterpiece_song_of_extinction"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 1,
       "pcgen": 1
     },
     "spell": {
@@ -214,8 +41,8 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 3,
-    "records_redacted": 0,
+    "records_processed": 167,
+    "records_redacted": 24,
     "third_party_copyright_lines": [
       3,
       4
@@ -260,9 +87,62 @@
         "date": "2012-10"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 31,
+        "code": "AandL"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 41
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 41
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 41
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 41,
+        "code": "AandL"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 41
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 38
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 33,
+        "variant": "ArtifactsAndLegends"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 33
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 33
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 33
       }
     ],
     "rule_set_book_content_dump": [
@@ -282,37 +162,10 @@
         "at": 51,
         "variant": "ArtifactsAndLegends"
       }
-    ],
-    "spell_ingest_books": [
-      {
-        "already_ingested": "None",
-        "at": 32,
-        "copy_variants": "false",
-        "dedup_within_book": "false",
-        "display_name": "Artifacts and Legends",
-        "lst_rel": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_spells.lst",
-        "spell_id": "artifacts_and_legends",
-        "table_id": "artifacts_and_legends/spell_list/SPELL_LIST"
-      }
     ]
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id artifacts_and_legends --pcgen-path pathfinder/paizo/campaign_setting/artifacts_and_legends (after the join's generators), then check",
-      "what": "equipment: 162 unit(s) not made in the lane",
-      "where": "data/corpus/artifacts_and_legends/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id artifacts_and_legends --pcgen-path pathfinder/paizo/campaign_setting/artifacts_and_legends (after the join's generators), then check",
-      "what": "equipment_modifier: 1 unit(s) not made in the lane",
-      "where": "data/corpus/artifacts_and_legends/equipment_modifier/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id artifacts_and_legends --pcgen-path pathfinder/paizo/campaign_setting/artifacts_and_legends (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/artifacts_and_legends/feat/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id artifacts_and_legends --pcgen-path pathfinder/paizo/campaign_setting/artifacts_and_legends (after the join's generators), then check",
       "what": "spell: 1 unit(s) not made in the lane",

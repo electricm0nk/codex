@@ -1,0 +1,109 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Pearl Seeker ~ Divine Hippocampus",
+    "name": "Divine Hippocampus",
+    "class": "Paladin",
+    "description": "A pearl seeker must choose a mount as her divine bond, gaining a hippocampus mount. This ability alters divine bond.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pearl Seeker ~ Divine Hippocampus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.Pearl SeekerClassFeatures"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpecialMountLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpecialMountSpellLevel|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpecialMountSR|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Divine_Bond_Mount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionDisable_PaladinMount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionMasterLVL_Paladin|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A pearl seeker must choose a mount as her divine bond, gaining a hippocampus mount. This ability alters divine bond."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpecialMountSpellLevel|DivineBondLVL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpecialMountSR|DivineBondLVL+11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Divine_Bond_Mount|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpecialMountLVL|CompanionMasterLVL_Paladin|PREVAREQ:CompanionDisable_PaladinMount,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CompanionMasterLVL_Paladin|DivineBondLVL"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Special Mount|Companion (Hippocampus (Divine))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DivineBondTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 40,
+    "record_key": "Pearl Seeker ~ Divine Hippocampus"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

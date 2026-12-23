@@ -4,27 +4,18 @@
   "id": "cities_of_golarion",
   "kinds": {
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "cities_of_golarion:equipment:poison_heathensnuff"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 1,
       "pcgen": 1
     },
     "feat": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
           "cities_of_golarion:feat:corsair_of_taldor",
-          "cities_of_golarion:feat:endure_pain",
-          "cities_of_golarion:feat:indomitable_mount",
-          "cities_of_golarion:feat:irrisen_icemage",
-          "cities_of_golarion:feat:master_delver",
-          "cities_of_golarion:feat:mounted_onslaught",
-          "cities_of_golarion:feat:wheeling_charge"
+          "cities_of_golarion:feat:irrisen_icemage"
         ]
       },
-      "held": 0,
+      "held": 5,
       "pcgen": 7
     },
     "spell": {
@@ -40,8 +31,8 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 0,
-    "records_redacted": 0,
+    "records_processed": 6,
+    "records_redacted": 4,
     "third_party_copyright_lines": [
       3
     ]
@@ -65,39 +56,80 @@
         "date": "2009-11"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 33,
+        "code": "CoG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 43
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 43
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 43
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 43,
+        "code": "CoG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 43
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 40
       }
     ],
+    "feat_gap_arm": [
+      {
+        "at": 35,
+        "variant": "Cog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 35
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 35
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 35
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 53,
-        "variant": "CitiesOfGolarion"
+        "variant": "Cog"
       }
     ],
     "rule_set_book_feat_catalog": [
       {
         "at": 53,
-        "variant": "CitiesOfGolarion"
+        "variant": "Cog"
       }
     ],
     "rule_set_variant": [
       {
         "at": 53,
-        "variant": "CitiesOfGolarion"
-      }
-    ],
-    "spell_ingest_books": [
-      {
-        "already_ingested": "None",
-        "at": 34,
-        "copy_variants": "false",
-        "dedup_within_book": "false",
-        "display_name": "Cities of Golarion",
-        "lst_rel": "pathfinder/paizo/campaign_setting/cities_of_golarion/cog_spells.lst",
-        "spell_id": "cities_of_golarion",
-        "table_id": "cities_of_golarion/spell_list/SPELL_LIST"
+        "variant": "Cog"
       }
     ]
   },
@@ -105,12 +137,7 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id cities_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/cities_of_golarion (after the join's generators), then check",
-      "what": "equipment: 1 unit(s) not made in the lane",
-      "where": "data/corpus/cities_of_golarion/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id cities_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/cities_of_golarion (after the join's generators), then check",
-      "what": "feat: 7 unit(s) not made in the lane",
+      "what": "feat: 2 unit(s) not made in the lane",
       "where": "data/corpus/cities_of_golarion/feat/"
     },
     {

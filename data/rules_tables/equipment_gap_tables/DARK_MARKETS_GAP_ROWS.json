@@ -1,0 +1,477 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/DARK_MARKETS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "DM",
+      "key": "Blink Dog Hide",
+      "name": "Blink Dog Hide",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Bone Mail",
+      "name": "Bone Mail",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Giant Scorpion Shell",
+      "name": "Giant Scorpion Shell",
+      "category": "ArmsArmor",
+      "cost_gp": 100.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Gorgon Hide",
+      "name": "Gorgon Hide",
+      "category": "ArmsArmor",
+      "cost_gp": 200.0,
+      "weight_lbs": 35.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Gray Render Hide",
+      "name": "Gray Render Hide",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Naga Scale",
+      "name": "Naga Scale",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Turtle Shell",
+      "name": "Turtle Shell",
+      "category": "ArmsArmor",
+      "cost_gp": 1850.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Wood Lamellar",
+      "name": "Wood Lamellar",
+      "category": "ArmsArmor",
+      "cost_gp": 100.0,
+      "weight_lbs": 45.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Wyvern Hide",
+      "name": "Wyvern Hide",
+      "category": "ArmsArmor",
+      "cost_gp": 100.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "The Brazen Claw",
+      "name": "The Brazen Claw",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 4.0,
+      "description": "If a gnoll wields the brazen claw, he takes no damage from the sword's vicious ability.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Outfit (Kaftan)",
+      "name": "Outfit (Kaftan)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_11)",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_11)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "dm_equip_general",
+        11
+      ]
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_12)",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_12)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "dm_equip_general",
+        12
+      ]
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_13)",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_13)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "dm_equip_general",
+        13
+      ]
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_14)",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_14)",
+      "category": "General",
+      "cost_gp": 125.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "dm_equip_general",
+        14
+      ]
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_15)",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_15)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "dm_equip_general",
+        15
+      ]
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_16)",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_16)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "dm_equip_general",
+        16
+      ]
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_17)",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_17)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "dm_equip_general",
+        17
+      ]
+    },
+    {
+      "book": "DM",
+      "key": "Blood Ale",
+      "name": "Blood Ale",
+      "category": "General",
+      "cost_gp": 0.04,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Cinnamon Stout",
+      "name": "Cinnamon Stout",
+      "category": "General",
+      "cost_gp": 0.04,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Fish Oil Whisky",
+      "name": "Fish Oil Whisky",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Goblin Turpentine",
+      "name": "Goblin Turpentine",
+      "category": "General",
+      "cost_gp": 0.04,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Hair of the Dog",
+      "name": "Hair of the Dog",
+      "category": "General",
+      "cost_gp": 0.05,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Hammer Head",
+      "name": "Hammer Head",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Jerikal's Private Reserve",
+      "name": "Jerikal's Private Reserve",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Orange Peel Ale",
+      "name": "Orange Peel Ale",
+      "category": "General",
+      "cost_gp": 0.05,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Morning Constitutional",
+      "name": "Morning Constitutional",
+      "category": "General",
+      "cost_gp": 0.04,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Pesh Brandy",
+      "name": "Pesh Brandy",
+      "category": "General",
+      "cost_gp": 0.2,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Purple Dragon Spit",
+      "name": "Purple Dragon Spit",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Rabid Squirrel",
+      "name": "Rabid Squirrel",
+      "category": "General",
+      "cost_gp": 0.08,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Thileu Lager",
+      "name": "Thileu Lager",
+      "category": "General",
+      "cost_gp": 0.15,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Wolfberry Wine",
+      "name": "Wolfberry Wine",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Acolyte Ale",
+      "name": "Acolyte Ale",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 1.0,
+      "description": "Cures 1d8+1 points of damage, 5 doses",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Little Bishop",
+      "name": "Little Bishop",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": 1.0,
+      "description": "Frees target from temporary paralysis or related magical effects, 3 doses",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Blue Priest",
+      "name": "Blue Priest",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 1.0,
+      "description": "Cures 2d8+3 points of damage, 5 doses",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Night Light Stout",
+      "name": "Night Light Stout",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 1.0,
+      "description": "Suppresses existing fear effect, +4 morale bonus on saves against fear, or for 10 minutes, 5 doses",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Red Cardinal Wine",
+      "name": "Red Cardinal Wine",
+      "category": "General",
+      "cost_gp": 3750.0,
+      "weight_lbs": 1.0,
+      "description": "Cures 3d8+5 points of damage, 5 doses",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_43)",
+      "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_43)",
+      "category": "General",
+      "cost_gp": 2250.0,
+      "weight_lbs": 1.0,
+      "description": "Removes curses with a caster level check at +5, 3 doses",
+      "name_pi_citation": [
+        "dm_equip_general",
+        43
+      ]
+    },
+    {
+      "book": "DM",
+      "key": "Purple Pesh",
+      "name": "Purple Pesh",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested; Fort DC 18; Initial Effect 1d2 Con and Str damage; Secondary Effect unconsciousness for 1 hour; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Dhabba Spittle",
+      "name": "Dhabba Spittle",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": "Injury; Fort DC 12; Initial Effect 1d6 acid damage and nauseated; Secondary Effect 1d4 Dex damage; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Insanity Pill",
+      "name": "Insanity Pill",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested; Fort DC 14; Effect confusion spell for 1 minute; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Flayleaf Spider Venom",
+      "name": "Flayleaf Spider Venom",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.0,
+      "description": "Injury; Fort DC 11; Initial Effect 1d3 Con damage; Secondary Effect 1d3 Con damage; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Mage Bane",
+      "name": "Mage Bane",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 0.0,
+      "description": "Contact; Fort DC 20; Initial Effect +10 to all Concentration DCs for 1 hour; Secondary Effect +10 to all Concentration DCs for 1 hour; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DM",
+      "key": "Charm of Aluum Control",
+      "name": "Charm of Aluum Control",
+      "category": "MagicItems",
+      "cost_gp": 20000.0,
+      "weight_lbs": 0.0,
+      "description": "You may give orders to any generic aluum within 100 feet; the construct obeys you as if you were using dominate person on a humanoid creature-",
+      "name_pi_citation": null
+    }
+  ]
+}

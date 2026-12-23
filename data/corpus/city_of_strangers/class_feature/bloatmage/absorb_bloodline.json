@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Bloatmage ~ Absorb Bloodline",
+    "name": "Absorb Bloodline",
+    "class": "Bloatmage",
+    "description": "At 10th level, a bloatmage can temporarily access all of the bloodline powers of a given sorcerer bloodline as if she were a sorcerer of a level equaling her total arcane spellcaster level (including bloatmage levels) by consuming blood tied to that bloodline. By drinking 1 pint of fresh blood (which inflicts 1 point of Constitution damage) from a sorcerer with the given bloodline or from a creature affiliated with that bloodline, the bloatmage gains the ability to use the bloodline powers (but not bonus spells, prof iciencies, and so on) as appropriate to her level for 1 hour. This ability is usable once per day and drinking the blood normally requires a full minute, but bloatmages with the Brew Potion feat can distill the blood into a potion-sized draught that can be stored and consumed as a standard action. Any bloodlines absorbed are in addition to the original bloodline of a bloatmage with sorcerer levels. Though the bloatmage gains no physical nourishment from drinking blood, this practice is likely responsible for many of the stories linking bloatmages and vampires. In addition to sorcerers of the given bloodline, the following list presents a few examples of creatures whose blood is considered affiliated to a bloodline. There may be others who work equally well, at the GM's discretion. &nl; Aberrant: any aberration. &nl; Abyssal: any chaotic evil outsider. &nl; Arcane: any arcane caster, or any creature with an arcane spell or spell-like ability of at least 3rd-level. &nl; Celestial: any good outsider. &nl; Destined: any creature able to cast divination spells. &nl; Draconic: any dragon or creature with the dragon type. &nl; Elemental: any creature with an elemental or energy subtype (air, cold, earth, fire, water), provided it has flesh and blood (such as a salamander, but not a fire elemental). &nl; Fey: any fey or gnome. &nl; Infernal: any lawful evil outsider. &nl; Undead: any undead creature with flesh and blood (such as vampires or ghouls, but not skeletons).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloatmage ~ Absorb Bloodline"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloatmage Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 10th level, a bloatmage can temporarily access all of the bloodline powers of a given sorcerer bloodline as if she were a sorcerer of a level equaling her total arcane spellcaster level (including bloatmage levels) by consuming blood tied to that bloodline. By drinking 1 pint of fresh blood (which inflicts 1 point of Constitution damage) from a sorcerer with the given bloodline or from a creature affiliated with that bloodline, the bloatmage gains the ability to use the bloodline powers (but not bonus spells, prof iciencies, and so on) as appropriate to her level for 1 hour. This ability is usable once per day and drinking the blood normally requires a full minute, but bloatmages with the Brew Potion feat can distill the blood into a potion-sized draught that can be stored and consumed as a standard action. Any bloodlines absorbed are in addition to the original bloodline of a bloatmage with sorcerer levels. Though the bloatmage gains no physical nourishment from drinking blood, this practice is likely responsible for many of the stories linking bloatmages and vampires. In addition to sorcerers of the given bloodline, the following list presents a few examples of creatures whose blood is considered affiliated to a bloodline. There may be others who work equally well, at the GM's discretion."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Aberrant: any aberration."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Abyssal: any chaotic evil outsider."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Arcane: any arcane caster, or any creature with an arcane spell or spell-like ability of at least 3rd-level."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Celestial: any good outsider."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Destined: any creature able to cast divination spells."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Draconic: any dragon or creature with the dragon type."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Elemental: any creature with an elemental or energy subtype (air, cold, earth, fire, water), provided it has flesh and blood (such as a salamander, but not a fire elemental)."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Fey: any fey or gnome."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Infernal: any lawful evil outsider."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Undead: any undead creature with flesh and blood (such as vampires or ghouls, but not skeletons)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_abilities_class.lst",
+    "sha256": "fa1d14430990d74f87372c8b81a40d83af0453f627fed3d4164820f12852254c",
+    "line": 12,
+    "record_key": "Bloatmage ~ Absorb Bloodline"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

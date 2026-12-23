@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquanaut ~ Aquadynamic Paragon",
+    "name": "Aquadynamic Paragon",
+    "class": "Fighter",
+    "description": "An aquanaut gains a swim speed equal to his unmodifed base land speed (if he has a racial swim speed, he instead increases it by 10 feet) and can choose to have a neutral buoyancy once per turn as a free action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquanaut ~ Aquadynamic Paragon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Aquadynamic Paragon 0"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Features.AquanautClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An aquanaut gains a swim speed equal to his unmodifed base land speed (if he has a racial swim speed, he instead increases it by 10 feet) and can choose to have a neutral buoyancy once per turn as a free action."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Add Swim Speed|Increase Swim Speed"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aquadynamic Paragon ~ Alter Buoyancy|PREVARGTEQ:FighterLVL,7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aquadynamic Paragon ~ Create Current|PREVARGTEQ:FighterLVL,11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aquadynamic Paragon ~ Whirlpool|PREVARGTEQ:FighterLVL,15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aquadynamic Paragon ~ Damage Reduction|PREVARGTEQ:FighterLVL,19"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 26,
+    "record_key": "Aquanaut ~ Aquadynamic Paragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

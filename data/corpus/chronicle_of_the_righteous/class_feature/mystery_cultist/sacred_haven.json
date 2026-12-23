@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Mystery Cultist ~ Sacred Haven",
+    "name": "Sacred Haven",
+    "class": "Mystery Cultist",
+    "description": "The mystery cultist earns a place at the side ofher celestial patron. A room is set aside for her at her patron's place of residence on the celestial planes (if her patron has no permanent residence, the room stands alone in a quiet spot on the celestial planes). Once per day, the mystery cultist can teleport herself and %1 willing creatures to this sacred haven as per plane shift, except she always arrives exactly at the threshold of her haven. The room is outfitted with comfortable beds for everyone, a small research library, a shrine, and a chest or cupboard that functions as a portable hole but that cannot be removed from the room. The mystery cultist can teleport herself and her allies out of the sacred haven at will, but can only return to the spot from which they last left.|MysteryCultistLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mystery Cultist ~ Sacred Haven"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysteryCultistClassFeatures.Mystery Cultist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The mystery cultist earns a place at the side ofher celestial patron. A room is set aside for her at her patron's place of residence on the celestial planes (if her patron has no permanent residence, the room stands alone in a quiet spot on the celestial planes). Once per day, the mystery cultist can teleport herself and %1 willing creatures to this sacred haven as per plane shift, except she always arrives exactly at the threshold of her haven. The room is outfitted with comfortable beds for everyone, a small research library, a shrine, and a chest or cupboard that functions as a portable hole but that cannot be removed from the room. The mystery cultist can teleport herself and her allies out of the sacred haven at will, but can only return to the spot from which they last left.|MysteryCultistLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_class.lst",
+    "sha256": "89b04441fac772df9deb9ef407f7614f74d7de8b4ee3d436b8872254e163dbf0",
+    "line": 20,
+    "record_key": "Mystery Cultist ~ Sacred Haven"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

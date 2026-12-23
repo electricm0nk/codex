@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 8.0,
+    "description": "This relatively aquadynamic wet suit is designed for surfacedwellers exploring the deeps, with waterproof pockets to help keep important items dry.",
+    "key": "Wet Suit",
+    "name": "Wet Suit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Clothing.Resizable"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "SPROP",
+        "value": "This relatively aquadynamic wet suit is designed for surfacedwellers exploring the deeps, with waterproof pockets to help keep important items dry."
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 21,
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_equip.lst",
+    "record_key": "Wet Suit",
+    "sha256": "54974241736867c007f2165c88e46fb5012a0c39ef710bfd4d02cb335d617594"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

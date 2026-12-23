@@ -1,0 +1,83 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 1.0,
+    "description": "Deals lethal damage, and it can deal damage even against creatures with armor bonuses greater than +1 or natural armor bonuses higher than +3.",
+    "key": "Frostkiss Whip",
+    "name": "Frostkiss Whip",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Whip"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Magic.Resizable.Melee.OneHanded.Exotic.Specific.Reach.Finesseable.Slashing.Flail"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|29999.Special Quality ~ Disarm.Material ~ Leather.Special Quality ~ Nonlethal.Special Quality ~ Trip.Special Ability ~ Vorpal ~ Melee.Special Ability ~ Frost ~ Weapon.Special Ability ~ +1 ~ Weapon"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "REACH",
+        "value": "15"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      },
+      {
+        "key": "SPROP",
+        "value": "Deals lethal damage, and it can deal damage even against creatures with armor bonuses greater than +1 or natural armor bonuses higher than +3."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_equip_arms_armor.lst",
+    "record_key": "Frostkiss Whip",
+    "sha256": "bf4eb1c6a6f4e972124e026815aa88d228362a406824a3c94a93121d257e8634"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

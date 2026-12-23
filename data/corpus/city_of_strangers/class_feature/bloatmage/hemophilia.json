@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Bloatmage ~ Hemophilia",
+    "name": "Hemophilia",
+    "class": "Bloatmage",
+    "description": "Bloatmages are particularly susceptible to bleed effects, and the DC of any Heal check made to stop a bleed effect is 5 higher than normal. In addition, anytime a bleeding wound is inf licted on a bloatmage, she loses 1 blood point. This loss of blood points is cumulative for multiple bleed attacks, but not each time she takes damage from the same attack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloatmage ~ Hemophilia"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloatmage Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BloatTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Bloatmages are particularly susceptible to bleed effects, and the DC of any Heal check made to stop a bleed effect is 5 higher than normal. In addition, anytime a bleeding wound is inf licted on a bloatmage, she loses 1 blood point. This loss of blood points is cumulative for multiple bleed attacks, but not each time she takes damage from the same attack."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloatTimes|1+(BloatmageLVL>=4)+(BloatmageLVL>=8)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Bloat (%1/day)|BloatTimes"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_abilities_class.lst",
+    "sha256": "fa1d14430990d74f87372c8b81a40d83af0453f627fed3d4164820f12852254c",
+    "line": 10,
+    "record_key": "Bloatmage ~ Hemophilia"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

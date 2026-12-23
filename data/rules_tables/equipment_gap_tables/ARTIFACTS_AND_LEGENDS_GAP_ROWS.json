@@ -1,0 +1,1720 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/ARTIFACTS_AND_LEGENDS_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 26,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "book": "AandL",
+      "key": "Armor of Skulls ~ AandL",
+      "name": "Armor of Skulls",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 35.0,
+      "description": "Intelligent; LE; Ego 10; Int 10, Wis 12, Cha 10; Senses 30 ft; Empathy; 1/day unleash either a 120-ft. line of electricity (24d8 dmg, Ref DC 37 for half) or 30 ft. burst of electricity (6d8 dmg, Ref DC 37 for half)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Axe of the Dwarvish Lords ~ AandL",
+      "name": "Axe of the Dwarvish Lords",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Blackaxe ~ AandL",
+      "name": "Blackaxe",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 50.0,
+      "description": "Epic weapon, +1d6 acid (additional +2d10 on crit), Heal 1/min by striking living tree",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Bound Blade ~ AandL",
+      "name": "Bound Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 6.0,
+      "description": "Intelligent; LE; Ego 10; Int 10, Wis 10, Cha 12; Senses 30 ft; Empathy; When reducing target to 0 hp, weilder may cast soul bind (DC 25) to trap target's soul",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Briar ~ AandL",
+      "name": "Briar",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 6.0,
+      "description": "Intelligent; CN; Ego 23; Int 10, Wis 10, Cha 16; Darkvision 120 ft; Empathy, speech, telepathy; Aklo, Common, Sylvan; Special Purpose-defeat denizens of the First World",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_14)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_14)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 8.0,
+      "description": "Evil wielders damaged by Searing Light every round they hold the weapon; Every year on the 20th of Pharast, the mace disappears to aid another",
+      "name_pi_citation": [
+        "aandl_equip_arms_armor",
+        14
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Scepter of Ages ~ AandL",
+      "name": "Scepter of Ages",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 8.0,
+      "description": "Creatues struck age 1 year/point of dmg (x2 on a crit), constructs, outsiders, and undead are immune to this, this effect does not affect mental abilities due to new age, only physical abilities; wielder can open a portal in time (see text)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_16)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_16)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 10.0,
+      "description": "1/day can invoke a modified version of fire shield; wielder can redirect one melee or ranged attack against adjacent ally to himself; Allies within 100 ft gain effects of bless and prayer as well as status regarding wielder; Shield absorcs any attack that would kill the wielder, shattering itself to protect them",
+      "name_pi_citation": [
+        "aandl_equip_arms_armor",
+        16
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Staff of the Slain ~ AandL",
+      "name": "Staff of the Slain",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 6.0,
+      "description": "Dual Intelligent; NG and LE; Ego 10; Senses 30 ft; Int 12, Wis 10, Cha 10; Empathy; Wielder may change energy type of spells he casts to electricity",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_18)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_18)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Wielder is immune to all enchantment effects, caster not aware effect failed; creatures struck affected by Charm Monster (DC 20, 25 on a crit), only one creature may be charmed at a time",
+      "name_pi_citation": [
+        "aandl_equip_arms_armor",
+        18
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_19)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_19)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": "Blade (but not hilt) is invisible, grants +5 on Bluff to fient if opponent cannot see through invisibility; on critical hit casts Weird on target and target's allies within 30 ft",
+      "name_pi_citation": [
+        "aandl_equip_arms_armor",
+        19
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_20)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_20)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Foes struck are affected by Slow (DC 20 Fort negates), or on a critical hit, transformed into a crystalline statue as by flesh to stone (DC 25 Fort to negate)",
+      "name_pi_citation": [
+        "aandl_equip_arms_armor",
+        20
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_21)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_21)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 8.0,
+      "description": "Deals additional 5d6 fire dmg on a hit (DC 20 Ref to negate); On a critical hit, explodes into a fireball, 10d6 dmg to all within 20 ft (DC 25 Ref for half)",
+      "name_pi_citation": [
+        "aandl_equip_arms_armor",
+        21
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_22)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_22)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": "After striking a creature, gains the Bane weapon special ability matching creature struck, persists until end of day or different creature type is struck; Casts Dimension Door on Large or smaller foes when struck (DC 20 Will negates), or Teleport on a critical hit (DC 25 Will negates), wielder determines where foe is sent",
+      "name_pi_citation": [
+        "aandl_equip_arms_armor",
+        22
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_23)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_23)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 6.0,
+      "description": "When used to augment Armor Class, the sword does not cease augmenting attacks and damage [AC added automatically by PCGen]; Creatures struck must save (DC 20 Will) or lose highest level active spell effect (if any); On critical hit save (DC 25 WILL) or target loses all active spell effects",
+      "name_pi_citation": [
+        "aandl_equip_arms_armor",
+        23
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_24)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_24)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 8.0,
+      "description": "Glows green when within 50 feet of an undead creature; anytime the wielder takes damage from the vicious special ability he adds an amount equal to that damage to his next attack roll; Targets struck must save (DC 20 Fort) or take an additional 1d6 dmg, which wielder gains as bonus hp for 1 hour; on a critical, target must save (DC 25 Fort) or be slain, half of remaining hp gained by wielder; Creatures killed by sword rise as juju zombies (Bestiary 2) 1d4 rounds later, sword can control 32 HD of zombies",
+      "name_pi_citation": [
+        "aandl_equip_arms_armor",
+        24
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Sword of Lust ~ Dormant ~ AandL",
+      "name": "Sword of Lust (Dormant)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "This weapon is dormant until while there is no active Runelord of Lust",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Sword of Pride ~ Dormant ~ AandL",
+      "name": "Sword of Pride (Dormant)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": "Blade (but not hilt) is invisible, grants +5 on Bluff to fient if opponent cannot see through invisibility; This weapon is dormant until while there is no active Runelord of Pride",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Sword of Greed ~ Dormant ~ AandL",
+      "name": "Sword of Greed (Dormant)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "This weapon is dormant until while there is no active Runelord of Greed",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Sword of Wrath ~ Dormant ~ AandL",
+      "name": "Sword of Wrath (Dormant)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 8.0,
+      "description": "This weapon is dormant until while there is no active Runelord of Wrath",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Sword of Sloth ~ Dormant ~ AandL",
+      "name": "Sword of Sloth (Dormant)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": "This weapon is dormant until while there is no active Runelord of Sloth",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Sword of Envy ~ Dormant ~ AandL",
+      "name": "Sword of Envy (Dormant)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 6.0,
+      "description": "This weapon is dormant until while there is no active Runelord of Envy",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Sword of Gluttony ~ Dormant ~ AandL",
+      "name": "Sword of Gluttony (Dormant)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 8.0,
+      "description": "This weapon is dormant until while there is no active Runelord of Gluttony",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Mantis Blade ~ AandL",
+      "name": "Mantis Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": "Intelligent; LE; Ego 16; Int 10, Wis 12, Cha 14; Senses 60 ft, darkvision; Telepathy; Special Purpose-slay all; 1/day when wounding a creature, the wielder can activate the Bane special ability as a swift action (only against the creature type wounded, lasts 10 min)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_37)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_37)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 8.0,
+      "description": "Intelligent; CN; Ego 25; Int 11, Wis 12, Cha 15; Senses 60 ft; Empathy; Special Purpose-defeat/slay all; Dedicated Power-wielder gains freedom of movement and dispel magic (CL 20th) against opposing attacks and effects; After winning a contest of will, it uses modify memory to mislead its wielder into believing he's a barbarian warlord and slowly changes the features of the wielder to match",
+      "name_pi_citation": [
+        "aandl_equip_arms_armor",
+        37
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Raven's Head ~ AandL",
+      "name": "Raven's Head",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 8.0,
+      "description": "Undead hit must make Will save (DC 14) or be destroyed; The wielder can use the Channel Smite feat as if she were a cleric of four levels higher (+2 on the DC and +2d6 damage) and an extra three times per day",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_39)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_39)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 6.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": [
+        "aandl_equip_arms_armor",
+        39
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Figurine of the Concealed Companion",
+      "name": "Figurine of the Concealed Companion",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Hourglass of Transfiguration",
+      "name": "Hourglass of Transfiguration",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Scar of Destiny",
+      "name": "Scar of Destiny",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Sliver of the Amalgam Mind",
+      "name": "Sliver of the Amalgam Mind",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_17)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_17)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        17
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_18)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_18)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        18
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_19)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_19)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        19
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_20)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_20)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        20
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_21)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_21)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        21
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Book of the Damned ~ AandL",
+      "name": "Book of the Damned (Complete)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 40.0,
+      "description": "+5 bonus on all Charisma-based skills and checks made when interacting with evil outsiders",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Bottle of the Bound ~ AandL",
+      "name": "Bottle of the Bound",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex of the Infinite Planes ~ AandL",
+      "name": "Codex of the Infinite Planes",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 300.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Crown of Fangs ~ AandL",
+      "name": "Crown of Fangs",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Intelligent; LE; Ego 10; Int 10, Wis 10, Cha 12; Senses 30 ft; Empathy; Only certain holy attacks can deal lethal damage to the wearer, wearer is never surprised or flat-footed",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Dancing Hut of Baba Yaga ~ AandL",
+      "name": "Dancing Hut of Baba Yaga",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 3500.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Harrow Deck of Many Things ~ AandL",
+      "name": "Harrow Deck of Many Things",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_28)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_28)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 8.0,
+      "description": "Wearer deals 5d6 negative energy damage to living creatures with a touch, gaining them himself; immune to acid; see in darkness; undead wearers take half damage from positive energy; helm can trandform into a black dragon 1/day",
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        28
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Howling Horn ~ AandL",
+      "name": "Howling Horn",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 12.0,
+      "description": "Intelligent; LE; Ego 10; Int 10, Wis 10, Cha 12; Senses 30 ft; Empathy; Sounding deafens nonevil creatures within 40 ft for 2d6 rnds (DC 25 Fort negates); DC 20 Perform (wind) check deals 20d6 sonic dmg, deafens for 4d6 rnds (DC 25 Fort halves dmg, negates deafness), double dmg to crystalline objects, nonevil within 10 ft affected by insanity (DC 25 Will negates)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Invidian Eye ~ AandL",
+      "name": "Invidian Eye",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_31)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_31)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        31
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Moaning Diamond ~ AandL",
+      "name": "Moaning Diamond",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Black ~ AandL",
+      "name": "Orb of Dragonkind (Black)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (120-ft. line, 24d6 acid, DC 31); Grants AC 41, Fort +23, Ref +14, and Will +21 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Blue ~ AandL",
+      "name": "Orb of Dragonkind (Blue)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (140-ft. line, 24d8 electricity, DC 32); Grants AC 38, Fort +24, Ref +14, and Will +22 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Brass ~ AandL",
+      "name": "Orb of Dragonkind (Brass)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (120-ft. line, 24d4 fire, DC 31); Grants AC 41, Fort +23, Ref +14, and Will +21 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Brine ~ AandL",
+      "name": "Orb of Dragonkind (Brine)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (120-ft. line, 24d6 acid, DC 30); Grants AC 40, Fort +22, Ref +15, and Will +21 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Bronze ~ AandL",
+      "name": "Orb of Dragonkind (Bronze)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (140-ft. line, 24d6 electricity, DC 32); Grants AC 38, Fort +24, Ref +16, and Will +24 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Cloud ~ AandL",
+      "name": "Orb of Dragonkind (Cloud)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (70-ft. cone, 24d8 electricity, DC 32); Grants AC 37, Fort +24, Ref +13, and Will +24 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Copper ~ AandL",
+      "name": "Orb of Dragonkind (Copper)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (120-ft. line, 24d6 acid, DC 31); Grants AC 42, Fort +23, Ref +16, and Will +22 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Crystal ~ AandL",
+      "name": "Orb of Dragonkind (Crystal)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (60-ft. cone, 24d4 sonic, DC 30); Grants AC 40, Fort +24, Ref +15, and Will +20 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Forest ~ AandL",
+      "name": "Orb of Dragonkind (Forest)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (70-ft. cone, 24d6 piercing damage, DC 33); Grants AC 41, Fort +25, Ref +14, and Will +24 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Gold ~ AandL",
+      "name": "Orb of Dragonkind (Gold)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (70-ft. cone, 24d10 fire, DC 34); Grants AC 40, Fort +26, Ref +15, and Will +27 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Green ~ AandL",
+      "name": "Orb of Dragonkind (Green)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (70-ft. cone, 24d6 acid, DC 31); Grants AC 37, Fort +23, Ref +13, and Will +23 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Magma ~ AandL",
+      "name": "Orb of Dragonkind (Magma)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (60-ft. cone, 24d6 fire, DC 31); Grants AC 42, Fort +25, Ref +14, and Will +24 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Red ~ AandL",
+      "name": "Orb of Dragonkind (Red)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (70-ft. cone, 24d10 fire, DC 33); Grants AC 39, Fort +25, Ref +14, and Will +24 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Sea ~ AandL",
+      "name": "Orb of Dragonkind (Sea)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (70-ft. cone, 24d6 fire damage, DC 31); Grants AC 38, Fort +25, Ref +15, and Will +23 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Silver ~ AandL",
+      "name": "Orb of Dragonkind (Silver)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (70-ft. cone, 24d8 cold, DC 32); Grants AC 39, Fort +24, Ref +16, and Will +26 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Sky ~ AandL",
+      "name": "Orb of Dragonkind (Sky)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (70-ft. cone, 24d8 electricity, DC 32); Grants AC 39, Fort +24, Ref +16, and Will +26 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Sovereign ~ AandL",
+      "name": "Orb of Dragonkind (Sovereign)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (70-ft. cone, 24d6 sonic damage, DC 34); Grants AC 40, Fort +26, Ref +17, and Will +27 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Umbral ~ AandL",
+      "name": "Orb of Dragonkind (Umbral)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (70-ft. cone, 24d8 neg. energy, DC 32); Grants AC 39, Fort +24, Ref +14, and Will +24 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ Underworld ~ AandL",
+      "name": "Orb of Dragonkind (Underworld)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (120-ft. line, 24d6 fire damage, DC 31); Grants AC 42, Fort +23, Ref +13, and Will +21 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkind ~ White ~ AandL",
+      "name": "Orb of Dragonkind (White)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": "3/day-breath weapon (60-ft. cone, 24d4 cold, DC 30); Grants AC 40, Fort +22, Ref +15, and Will +19 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Ring of Nine Facets ~ AandL",
+      "name": "Ring of Nine Facets",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_54)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_54)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        54
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Shadowstaff ~ AandL",
+      "name": "Shadowstaff",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": "+4 on AC and Reflex saves in anything but bright light or total darkness; Shadow Bolt ~ ray attack-range 100 ft. 10d6 cold damage 3/day; Shadow Form ~ wielder can become a living shadow 3/day; Summon Nightshade ~ wielder can summon a nightcrawler nightshade (Bestiary 2 ) 1/month; Summon Shadows ~ wielder can summon 2d4 shadows 1/day",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Shredskin ~ AandL",
+      "name": "Shredskin",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 20.0,
+      "description": "Intelligent; LE; Ego 10; Int 10, Wis 12, Cha 10; Senses 30 ft; Empathy; wearer can speak with any shadow",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_57)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_57)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 150.0,
+      "description": "Reptilian creatures within 160 ft gain SR 25 and fast healing 10; unhallow effect within 80 ft grants worshippers death ward and freedom of movement, non-worshippers bane and dimensional anchor; 1/day commune to speak to Ydersius",
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        57
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Song of Extinction ~ Music Box ~ AandL",
+      "name": "Song of Extinction (Music Box)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 3.0,
+      "description": "1/week wielder can command the music box to perform the Song of Extinction masterpiece",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_59)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_59)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 3475.0,
+      "description": "Intelligent; LE; Ego 10; Int 10, Wis 12, Cha 10; Senses 30 ft; Empathy; Creatures with the evil subtype take a -6 penalty on saves to resist the Geas/Quest ability",
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        59
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_60)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_60)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": "Functions as a major crown of blasting",
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        60
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Bone House ~ AandL",
+      "name": "Bone House",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Crown of the Simurgh ~ AandL",
+      "name": "Crown of the Simurgh",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": "Constant Protection from Evil effect on wearer",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Decemvirate Helm ~ AandL",
+      "name": "Decemvirate Helm",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 3.0,
+      "description": "Function as helm of telepathy combined with amulet of proof against detection and location; wearer can use disguise self at will and benefits from discern lies and true seeing",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Deck of Harrowed Tales ~ AandL",
+      "name": "Deck of Harrowed Tales",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Hourglass of Shadows ~ AandL",
+      "name": "Hourglass of Shadows",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 350.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Id Portrait ~ AandL",
+      "name": "Id Portrait",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Id Portrait ~ Maleficus Spike",
+      "name": "Maleficus Spike",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 16.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Astral ~ AandL",
+      "name": "Orb of Dragon Mastery (Astral)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Black ~ AandL",
+      "name": "Orb of Dragon Mastery (Black)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Blue ~ AandL",
+      "name": "Orb of Dragon Mastery (Blue)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Brass ~ AandL",
+      "name": "Orb of Dragon Mastery (Brass)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Brine ~ AandL",
+      "name": "Orb of Dragon Mastery (Brine)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Bronze ~ AandL",
+      "name": "Orb of Dragon Mastery (Bronze)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Cloud ~ AandL",
+      "name": "Orb of Dragon Mastery (Cloud)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Copper ~ AandL",
+      "name": "Orb of Dragon Mastery (Copper)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Crypt ~ AandL",
+      "name": "Orb of Dragon Mastery (Crypt)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Crystal ~ AandL",
+      "name": "Orb of Dragon Mastery (Crystal)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Dream ~ AandL",
+      "name": "Orb of Dragon Mastery (Dream)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Etheric ~ AandL",
+      "name": "Orb of Dragon Mastery (Etheric)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Forest ~ AandL",
+      "name": "Orb of Dragon Mastery (Forest)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Gold ~ AandL",
+      "name": "Orb of Dragon Mastery (Gold)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Green ~ AandL",
+      "name": "Orb of Dragon Mastery (Green)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Havoc ~ AandL",
+      "name": "Orb of Dragon Mastery (Havoc)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Infernal ~ AandL",
+      "name": "Orb of Dragon Mastery (Infernal)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Lunar ~ AandL",
+      "name": "Orb of Dragon Mastery (Lunar)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Magma ~ AandL",
+      "name": "Orb of Dragon Mastery (Magma)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Nightmare ~ AandL",
+      "name": "Orb of Dragon Mastery (Nightmare)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Occult ~ AandL",
+      "name": "Orb of Dragon Mastery (Occult)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Paradise ~ AandL",
+      "name": "Orb of Dragon Mastery (Paradise)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Rift ~ AandL",
+      "name": "Orb of Dragon Mastery (Rift)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Red ~ AandL",
+      "name": "Orb of Dragon Mastery (Red)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Sea ~ AandL",
+      "name": "Orb of Dragon Mastery (Sea)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Silver ~ AandL",
+      "name": "Orb of Dragon Mastery (Silver)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Sky ~ AandL",
+      "name": "Orb of Dragon Mastery (Sky)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Solar ~ AandL",
+      "name": "Orb of Dragon Mastery (Solar)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Sovereign ~ AandL",
+      "name": "Orb of Dragon Mastery (Sovereign)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Time ~ AandL",
+      "name": "Orb of Dragon Mastery (Time)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Umbral ~ AandL",
+      "name": "Orb of Dragon Mastery (Umbral)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Underworld ~ AandL",
+      "name": "Orb of Dragon Mastery (Underworld)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Void ~ AandL",
+      "name": "Orb of Dragon Mastery (Void)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ Vortex ~ AandL",
+      "name": "Orb of Dragon Mastery (Vortex)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragon Mastery ~ White ~ AandL",
+      "name": "Orb of Dragon Mastery (White)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Dragon Turtle ~ AandL",
+      "name": "Orb of Dragonkin (Dragon Turtle)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 23, Fort +12, Ref +8, and Will +9 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Desert Drake ~ AandL",
+      "name": "Orb of Dragonkin (Desert Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 21, Fort +11, Ref +8, and Will +8 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Ether Drake ~ AandL",
+      "name": "Orb of Dragonkin (Ether Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 23, Fort +13, Ref +10, and Will +12 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Flame Drake ~ AandL",
+      "name": "Orb of Dragonkin (Flame Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 18, Fort +8, Ref +6, and Will +6 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Forest Drake ~ AandL",
+      "name": "Orb of Dragonkin (Forest Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 17, Fort +6, Ref +6, and Will +4 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Frost Drake ~ AandL",
+      "name": "Orb of Dragonkin (Frost Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 20, Fort +10, Ref +7, and Will +5 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Jungle Drake ~ AandL",
+      "name": "Orb of Dragonkin (Jungle Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 19, Fort +9, Ref +8, and Will +6 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Lava Drake ~ AandL",
+      "name": "Orb of Dragonkin (Lava Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 22, Fort +11, Ref +10, and Will +8 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Mist Drake ~ AandL",
+      "name": "Orb of Dragonkin (Mist Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 19, Fort +8, Ref +7, and Will +6 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Rift Drake ~ AandL",
+      "name": "Orb of Dragonkin (Rift Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 23, Fort +12, Ref +10, and Will +8 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ River Drake ~ AandL",
+      "name": "Orb of Dragonkin (River Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 16, Fort +6, Ref +7, and Will +4 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Sea Drake ~ AandL",
+      "name": "Orb of Dragonkin (Sea Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 19, Fort +9, Ref +9, Will +5 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Shadow Drake ~ AandL",
+      "name": "Orb of Dragonkin (Shadow Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 18, Fort +4, Ref +8, Will +4 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Spire Drake ~ AandL",
+      "name": "Orb of Dragonkin (Spire Drake)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 20, Fort +10, Ref +7, Will +6 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Faerie Dragon ~ AandL",
+      "name": "Orb of Dragonkin (Faerie Dragon)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 18, Fort +4, Ref +6, Will +5 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Gorynych ~ AandL",
+      "name": "Orb of Dragonkin (Gorynych)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 28, Fort +16, Ref +14, Will +15 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Jabberwock ~ AandL",
+      "name": "Orb of Dragonkin (Jabberwock)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 40, Fort +26, Ref +20, Will +24 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Kongamato ~ AandL",
+      "name": "Orb of Dragonkin (Kongamato)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 29, Fort +19, Ref +16, Will +13 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Cairn Linnorm ~ AandL",
+      "name": "Orb of Dragonkin (Cairn Linnorm)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 35, Fort +20, Ref +21, Will +17 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Crag Linnorm ~ AandL",
+      "name": "Orb of Dragonkin (Crag Linnorm)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 29, Fort +16, Ref +15, Will +13 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Fjord Linnorm ~ AandL",
+      "name": "Orb of Dragonkin (Fjord Linnorm)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 30, Fort +19, Ref +18, Will +15 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Ice Linnorm ~ AandL",
+      "name": "Orb of Dragonkin (Ice Linnorm)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 32, Fort +20, Ref +19, Will +16 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Taiga Linnorm ~ AandL",
+      "name": "Orb of Dragonkin (Taiga Linnorm)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 34, Fort +22, Ref +21, Will +18 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Tarn Linnorm ~ AandL",
+      "name": "Orb of Dragonkin (Tarn Linnorm)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 36, Fort +24, Ref +23, Will +20 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Tor Linnorm ~ AandL",
+      "name": "Orb of Dragonkin (Tor Linnorm)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 37, Fort +25, Ref +26, Will +21 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Pseudodragon ~ AandL",
+      "name": "Orb of Dragonkin (Pseudodragon)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 16, Fort +4, Ref +5, Will +4 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Spine Dragon ~ AandL",
+      "name": "Orb of Dragonkin (Spine Dragon)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 31, Fort +19, Ref +12, Will +16 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Tatzlwyrm ~ AandL",
+      "name": "Orb of Dragonkin (Tatzlwyrm)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 15, Fort +4, Ref +5, Will +5 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonkin ~ Wyvern ~ AandL",
+      "name": "Orb of Dragonkin (Wyvern)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Grants AC 19, Fort +9, Ref +6, Will +8 (these replace existing values)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonshape ~ Black ~ AandL",
+      "name": "Orb of Dragonshape (Black)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Once/day bearer can transform into a Huge Black dragon (as Form of the Dragon III); gains SR 21 and can cast Darkness 3/day (CL 19) while transformed. Lasts 10 minutes, cannot end earlier",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonshape ~ Blue ~ AandL",
+      "name": "Orb of Dragonshape (Blue)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Once/day bearer can transform into a Huge Blue dragon (as Form of the Dragon III); gains SR 21 and can cast Ghost Sound (DC 10), Minor Image (DC 13), and Ventriloquism (DC 11) 3/day (CL 19) while transformed. Lasts 10 minutes, cannot end earlier",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonshape ~ Brass ~ AandL",
+      "name": "Orb of Dragonshape (Brass)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Once/day bearer can transform into a Huge Brass dragon (as Form of the Dragon III); gains SR 21 and can cast Endure Elements, Speak with Animals, and Suggestion (DC 14) 3/day (CL 19) while transformed. Lasts 10 minutes, cannot end earlier",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonshape ~ Bronze ~ AandL",
+      "name": "Orb of Dragonshape (Bronze)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Once/day bearer can transform into a Huge Bronze dragon (as Form of the Dragon III); gains SR 21 and can cast Create Food and Water, Fog Cloud, and Speak with animals 3/day (CL 19) while transformed. Lasts 10 minutes, cannot end earlier",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonshape ~ Copper ~ AandL",
+      "name": "Orb of Dragonshape (Copper)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Once/day bearer can transform into a Huge Copper dragon (as Form of the Dragon III); gains SR 21 and can cast Grease (DC 11), Hideous Laughter (DC 13), and Stone Shape 3/day (CL 19) while transformed. Lasts 10 minutes, cannot end earlier",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonshape ~ Gold ~ AandL",
+      "name": "Orb of Dragonshape (Gold)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Once/day bearer can transform into a Huge Gold dragon (as Form of the Dragon III); gains SR 21 and can cast Bless, Daylight, and Detect Evil 3/day (CL 19) while transformed. Lasts 10 minutes, cannot end earlier",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonshape ~ Green ~ AandL",
+      "name": "Orb of Dragonshape (Green)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Once/day bearer can transform into a Huge Green dragon (as Form of the Dragon III); gains SR 21 and can cast Charm Person (DC 11), Entangle (DC 11), and Suggestion (DC 14) 3/day (CL 19) while transformed. Lasts 10 minutes, cannot end earlier",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonshape ~ Red ~ AandL",
+      "name": "Orb of Dragonshape (Red)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Once/day bearer can transform into a Huge Red dragon (as Form of the Dragon III); gains SR 21 and can cast Detect Magic, Pyrotechnics (DC 13), and Suggestion (DC 14) 3/day (CL 19) while transformed. Lasts 10 minutes, cannot end earlier",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonshape ~ Silver ~ AandL",
+      "name": "Orb of Dragonshape (Silver)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Once/day bearer can transform into a Huge Silver dragon (as Form of the Dragon III); gains SR 21 and can cast Detect Evil, Feather Fall, and Fog cloud 3/day (CL 19) while transformed. Lasts 10 minutes, cannot end earlier",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Orb of Dragonshape ~ White ~ AandL",
+      "name": "Orb of Dragonshape (White)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "Once/day bearer can transform into a Huge White dragon (as Form of the Dragon III); gains SR 21 and can cast Fog Cloud and Gust of Wind (DC 13) 3/day (CL 19) while transformed. Lasts 10 minutes, cannot end earlier",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Phylactery of the Failed ~ AandL",
+      "name": "Phylactery of the Failed",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_148)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_148)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        148
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_149)",
+      "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_149)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 150.0,
+      "description": null,
+      "name_pi_citation": [
+        "aandl_equip_magic_items",
+        149
+      ]
+    },
+    {
+      "book": "AandL",
+      "key": "Vernal Key ~ AandL",
+      "name": "Vernal Key",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Visionary Lens ~ AandL",
+      "name": "Visionary Lens",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Warding Box ~ AandL",
+      "name": "Warding Box",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AandL",
+      "key": "Special Ability ~ Vesper's Rapier ~ Sword",
+      "name": "Vesper's Rapier",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Wielder can use the sword like a compass to point to the closest collection of gems, silver, or drinkable water at will; Can cast Dimension Door (at will, 3 uses drains all powers), Dimensional Lock (1/day, drains all powers), or Greater Teleport (1/day, drains all powers), powers restored at midnight each day (see text)",
+      "name_pi_citation": null
+    }
+  ]
+}

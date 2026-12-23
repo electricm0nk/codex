@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Sahir-Afiyun",
+    "category": "General",
+    "name": "Sahir-Afiyun",
+    "description": "You have intertwined your familiarity with pesh and magic to unlock strange powers of enchantment and necromancy.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Spell Focus (Enchantment),Spell Focus (Necromancy)",
+      "PRESPELLTYPE:1,Arcane=2,Divine=2",
+      "PRETEMPLATE:1,Pesh User"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_feats.lst",
+    "sha256": "fc09fb03236c1903f8eb852224abc90e829886196a1d2c6e23aa24d3cd340a91",
+    "line": 13,
+    "record_key": "Sahir-Afiyun"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

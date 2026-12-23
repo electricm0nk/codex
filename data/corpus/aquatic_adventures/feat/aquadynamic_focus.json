@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Aquadynamic Focus",
+    "category": "Combat",
+    "name": "Aquadynamic Focus",
+    "description": "Your skill with your chosen weapons is so great that you can use them underwater without impediment. You don't take additional penalties on attack and damage rolls for fighting underwater with bludgeoning and slashing melee weapons for which you have taken the Weapon Focus feat.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_feats.lst",
+    "sha256": "42912bf3d86bceab1f9b5d9306e8e8dceec4139732c98fd4815ae199ace586f2",
+    "line": 8,
+    "record_key": "Aquadynamic Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

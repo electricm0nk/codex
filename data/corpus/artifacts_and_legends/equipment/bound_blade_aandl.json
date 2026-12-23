@@ -1,0 +1,119 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 0.0,
+    "description": "Intelligent; LE; Ego 10; Int 10, Wis 10, Cha 12; Senses 30 ft; Empathy; When reducing target to 0 hp, weilder may cast soul bind (DC 25) to trap target's soul",
+    "key": "Bound Blade ~ AandL",
+    "name": "Bound Blade",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "STAT",
+          "STR",
+          "6",
+          "TYPE=Enhancement"
+        ]
+      },
+      {
+        "qualifiers": [
+          "VAR",
+          "SLA_CL",
+          "20"
+        ]
+      },
+      {
+        "qualifiers": [
+          "WEAPON",
+          "WIELDCATEGORY",
+          "-1",
+          "PREVARGTEQ:BastardSwordExoticUse,1"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bound Blade ~ AandL"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sword (Bastard)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Melee.OneHanded.Martial.Exotic.Standard.Slashing.Sword.Artifact.Major"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Adamantine ~ Weapon.Special Ability ~ +3 ~ Weapon.Special Ability ~ Unholy ~ Weapon"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Deathwatch ~ Constant"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Bound Blade|TIMES=3|CASTERLEVEL=20|Deeper Darkness|Rage|Slow,14"
+      },
+      {
+        "key": "SPROP",
+        "value": "Intelligent; LE; Ego 10; Int 10, Wis 10, Cha 12; Senses 30 ft; Empathy; When reducing target to 0 hp, weilder may cast soul bind (DC 25) to trap target's soul"
+      }
+    ],
+    "weight_lbs": 6.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_arms_armor.lst",
+    "record_key": "Bound Blade ~ AandL",
+    "sha256": "180b0b5a0b033fcfd807bc5a0a2b8e2822107f8843ac431b9dcef706dcb13fd4"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

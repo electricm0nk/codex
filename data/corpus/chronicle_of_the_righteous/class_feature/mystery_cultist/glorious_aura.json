@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Mystery Cultist ~ Glorious Aura",
+    "name": "Glorious Aura",
+    "class": "Mystery Cultist",
+    "description": "A mystery cultist can shroud herself in a glorious aura for %1 rounds. These rounds need not be consecutive. Her features radiate with divine beauty, but the force of her presence can be frightening to others. The mystery cultist gains a +4 sacred bonus to her Charisma score and radiates a 10-foot aura of terrible awe. Creatures within the aura must succeed at a Will save (DC %2) or become frightened for id4 rounds. Regardless of whether the save is successful, a creature cannot be affected by a mystery cultist's glorious aura more than once in 24 hours. This is a fear effect.|MysteryCultistLVL|12+MysteryCultistLVL+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mystery Cultist ~ Glorious Aura"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysteryCultistClassFeatures.Mystery Cultist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A mystery cultist can shroud herself in a glorious aura for %1 rounds. These rounds need not be consecutive. Her features radiate with divine beauty, but the force of her presence can be frightening to others. The mystery cultist gains a +4 sacred bonus to her Charisma score and radiates a 10-foot aura of terrible awe. Creatures within the aura must succeed at a Will save (DC %2) or become frightened for id4 rounds. Regardless of whether the save is successful, a creature cannot be affected by a mystery cultist's glorious aura more than once in 24 hours. This is a fear effect.|MysteryCultistLVL|12+MysteryCultistLVL+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_class.lst",
+    "sha256": "89b04441fac772df9deb9ef407f7614f74d7de8b4ee3d436b8872254e163dbf0",
+    "line": 14,
+    "record_key": "Mystery Cultist ~ Glorious Aura"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

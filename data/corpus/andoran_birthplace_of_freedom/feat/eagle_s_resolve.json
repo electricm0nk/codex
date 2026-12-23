@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Eagle's Resolve",
+    "category": "General",
+    "name": "Eagle's Resolve",
+    "description": "You are resolute in your opposition to slavery and oppression, and the very thought of mental control disgusts you. You receive a +1 bonus on saving throws against mind-affecting effects. When you succeed at such a saving throw, you gain a +2 morale bonus on all attack rolls, damage rolls, and saving throws for a number of rounds equal to the effect's spell's level, or if the effect is not a spell, one-third the Hit Dice of the creature behind the effect.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Iron Will",
+      "PRETEXT:Member of the Eagle Knights."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_feats.lst",
+    "sha256": "e3620f2161ce79aa06a6503e8550b5b240096292582dced7550c73f58ae5678a",
+    "line": 10,
+    "record_key": "Eagle's Resolve"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

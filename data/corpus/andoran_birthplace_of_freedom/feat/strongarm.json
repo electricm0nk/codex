@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Strongarm",
+    "category": "General",
+    "name": "Strongarm",
+    "description": "You are experienced at long-term intimidation of those you wish to exploit, and strike fear into the hearts of those you bully. When you use the Intimidate skill to improve a target's attitude, if your check result exceeds the DC by 5 or more, the target's attitude is improved for 5d6 hours. During this time, should it attack you, the target immediately becomes shaken for 1d6+1 rounds, as though it had been demoralized.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Intimidating Prowess",
+      "PRETEXT:Member of the Lumber Consortium."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_feats.lst",
+    "sha256": "e3620f2161ce79aa06a6503e8550b5b240096292582dced7550c73f58ae5678a",
+    "line": 16,
+    "record_key": "Strongarm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

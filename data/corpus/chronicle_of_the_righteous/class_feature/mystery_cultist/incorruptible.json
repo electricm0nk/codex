@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Mystery Cultist ~ Incorruptible",
+    "name": "Incorruptible",
+    "class": "Mystery Cultist",
+    "description": "The mystery cultist gains a +2 bonus on saving throws versus disease and poison. If the mystery cultist is killed, her body does not decompose, but stays pure and whole as if targeted by a permanent gentle repose spell. This effectively extends the period in which she can be affected by a raise dead  spell indefinitely. Finally, this ability prevents the mystery cultist from ever being transformed into an undead creature by any means short of a wish or miracle.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mystery Cultist ~ Incorruptible"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysteryCultistClassFeatures.Mystery Cultist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The mystery cultist gains a +2 bonus on saving throws versus disease and poison. If the mystery cultist is killed, her body does not decompose, but stays pure and whole as if targeted by a permanent gentle repose spell. This effectively extends the period in which she can be affected by a raise dead  spell indefinitely. Finally, this ability prevents the mystery cultist from ever being transformed into an undead creature by any means short of a wish or miracle."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 bonus on saves vs. disease and poison."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_class.lst",
+    "sha256": "89b04441fac772df9deb9ef407f7614f74d7de8b4ee3d436b8872254e163dbf0",
+    "line": 19,
+    "record_key": "Mystery Cultist ~ Incorruptible"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

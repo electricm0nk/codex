@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Pelagic Hunter Animal Focus ~ Kraken",
+    "name": "Kraken",
+    "class": "Hunter",
+    "description": "Gains the jet ability (Pathfnder RPG Bestiary 2 298).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pelagic Hunter Animal Focus ~ Kraken"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PelagicHunterFocusAbility"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PelagicHunterKrakenBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Gains the jet ability (Pathfnder RPG Bestiary 2 298)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Jet"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|JetSpeed|max(BaseMove_Walk,PelagicHunterKrakenBonus)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterKrakenBonus|4*(BaseMove_Swim)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterKrakenBonus|BaseMove_Swim|PREVARGTEQ:HunterAnimalFocusLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterKrakenBonus|2*(BaseMove_Swim)|PREVARGTEQ:HunterAnimalFocusLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 157,
+    "record_key": "Pelagic Hunter Animal Focus ~ Kraken"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Spiritualist Archetype ~ Drowned Channeler",
+    "name": "Drowned Channeler",
+    "class": "Spiritualist Archetype",
+    "description": "When a drowned spirit doomed to a watery grave descends toward the evil of undeath and seeks refuge in a mortal shell, the result is an unusual spiritualist with powers that resonate with the drowned spirit's demise.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spiritualist Archetype ~ Drowned Channeler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SpiritualistArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Spiritualist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Drowned Channeler],[!PREFACT:1,ABILITIES,Spiritualist_Archetype_ClassSkills=True,Spiritualist_Archetype_Phantom=True,Spiritualist_Archetype_SharedConsciousness=True,Spiritualist_Archetype_EthericTether=True,Spiritualist_Archetype_BondedManifestation=True,Spiritualist_Archetype_BondedSenses=True,Spiritualist_Archetype_DetectUndead=True,Spiritualist_Archetype_CalmSpirit=True,Spiritualist_Archetype_SeeInvisibility=True,Spiritualist_Archetype_CallSpirit=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "When a drowned spirit doomed to a watery grave descends toward the evil of undeath and seeks refuge in a mortal shell, the result is an unusual spiritualist with powers that resonate with the drowned spirit's demise."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Drowned Channeler ~ Class Skills|PRECLASS:1,Spiritualist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Drowned Channeler ~ Drowned Phantom|PRECLASS:1,Spiritualist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Drowned Channeler ~ Drowned Spells|PRECLASS:1,Spiritualist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Drowned Channeler ~ Drowned Powers|PRECLASS:1,Spiritualist=5"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_Phantom|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_SharedConsciousness|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_EthericTether|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_BondedManifestation|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_BondedSenses|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_DetectUndead|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_CalmSpirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_SeeInvisibility|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_CallSpirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_BondedSenses|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_DetectUndead|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_CalmSpirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_SeeInvisibility|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_CallSpirit|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 23,
+    "record_key": "Spiritualist Archetype ~ Drowned Channeler"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

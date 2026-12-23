@@ -14,7 +14,7 @@ use codex::rules_core::rules_catalog::RuleSetId;
 /// The tokens the corpus gap rows carried, addressed by each record's index
          /// in `feat_gap_tables::feat_gap_rows_for(rule_set)`.
 ///
-         /// 858 row(s) across 30 book(s).
+         /// 895 row(s) across 39 book(s).
          pub static FEAT_GAP_PREREQ_TOKENS: &[FeatPrereqRow] = &[
     // core_essentials — 15 of 15 gap row(s) carry at least one `PRE`-family token.
     (RuleSetId::Ce, 0, "Ability Focus", &["PREABILITY:1,CATEGORY=Ability Focus,TYPE.Ability Focus"]),
@@ -904,4 +904,50 @@ use codex::rules_core::rules_catalog::RuleSetId;
     (RuleSetId::BloodOfTheBeast, 23, "Mindfulness Mastery", &["PREABILITY:2,CATEGORY=FEAT,Meditation Master,Mindful Meditation", "PRELEVEL:MIN=13", "PRETEXT:Wis 19, Meditation Master, Mindful Meditation, character level 13th.", "PREVARGTEQ:PreStatScore_WIS,19"]),
     (RuleSetId::BloodOfTheBeast, 24, "Sensory Control", &["PREABILITY:2,CATEGORY=FEAT,Blind-Fight,Mindful Meditation", "PRETEXT:Wis 15, Blind-Fight, Meditation Master.", "PREVARGTEQ:PreStatScore_WIS,15"]),
     (RuleSetId::BloodOfTheBeast, 25, "Fox Shape", &["PRERACE:1,Kitsune,RACESUBTYPE=Kitsune", "PRETOTALAB:3", "PREVARGTEQ:PreStatScore_CHA,13"]),
+    // andoran_birthplace_of_freedom — 8 of 8 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::Abof, 0, "Eagle's Resolve", &["PREABILITY:1,CATEGORY=FEAT,Iron Will", "PRETEXT:Member of the Eagle Knights."]),
+    (RuleSetId::Abof, 1, "Expert Boarder", &["PRETEXT:Member of the Gray Corsairs."]),
+    (RuleSetId::Abof, 2, "Falcon's Cry", &["PRETEXT:Member of the Steel Falcons.", "PREVARGTEQ:PreStatScore_CHA,13"]),
+    (RuleSetId::Abof, 3, "Legionnaire's Inspiration", &["PRETEXT:Member of the Golden Legion."]),
+    (RuleSetId::Abof, 4, "Primal Ancestry", &["PRETEXT:Member of the Primordial Ones.", "PREVARGTEQ:PreStatScore_WIS,13"]),
+    (RuleSetId::Abof, 5, "Secret Capital", &["PRETEXT:Member of the Seven Houses.", "PREVARGTEQ:PreStatScore_INT,13"]),
+    (RuleSetId::Abof, 6, "Strongarm", &["PREABILITY:1,CATEGORY=FEAT,Intimidating Prowess", "PRETEXT:Member of the Lumber Consortium."]),
+    (RuleSetId::Abof, 7, "Twilight Tattoo", &["PRETEXT:Member of the Twilight Talons.", "PREVARGTEQ:PreStatScore_WIS,13"]),
+    // aquatic_adventures — 14 of 17 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::AquaticAdventures, 0, "Aquadynamic Focus", &["PREABILITY:1,CATEGORY=FEAT,Weapon Focus", "PRETOTALAB:1"]),
+    (RuleSetId::AquaticAdventures, 1, "Aquadynamic Shot", &["PREABILITY:2,CATEGORY=FEAT,Far Shot,Point Blank Shot", "PRETOTALAB:4"]),
+    (RuleSetId::AquaticAdventures, 2, "Deep Breath", &["PREVARGTEQ:PreStatScore_CON,15"]),
+    (RuleSetId::AquaticAdventures, 3, "Dolphin Circle", &["PREABILITY:3,CATEGORY=FEAT,Dolphin Dart,Dolphin Style,Improved Unarmed Strike", "PREMULT:1,[PRETOTALAB:10],[PRECLASS:1,Monk=10]", "PRESKILL:1,Swim=10"]),
+    (RuleSetId::AquaticAdventures, 4, "Dolphin Dart", &["PREABILITY:2,CATEGORY=FEAT,Dolphin Style,Improved Unarmed Strike", "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Monk=6]", "PRESKILL:1,Swim=6"]),
+    (RuleSetId::AquaticAdventures, 5, "Dolphin Style", &["PREABILITY:1,CATEGORY=FEAT,Improved Unarmed Strike", "PREMULT:1,[PRETOTALAB:3],[PRECLASS:1,Monk=3]", "PRESKILL:1,Swim=3"]),
+    (RuleSetId::AquaticAdventures, 6, "Favor of the Empress of Torrents", &["PRELEVEL:MIN=5", "PREMULT:1,[PREDEITY:1,Lysianassa],[PREABILITY:1,CATEGORY=Archetype,Paladin Archetype ~ Pearl Seeker]"]),
+    (RuleSetId::AquaticAdventures, 7, "Master Swimmer", &["PREABILITY:1,CATEGORY=FEAT,Skill Focus (Swim)", "PRESKILL:1,Swim=10"]),
+    (RuleSetId::AquaticAdventures, 9, "Pressure Adept", &["PRESKILL:1,Swim=5"]),
+    (RuleSetId::AquaticAdventures, 10, "Shark Leap", &["PREABILITY:3,CATEGORY=FEAT,Shart Tear,Shark Style,Improved Unarmed Strike", "PREMULT:1,[PRETOTALAB:10],[PRECLASS:1,Monk=10]", "PRESKILL:1,Swim=10"]),
+    (RuleSetId::AquaticAdventures, 11, "Shark Style", &["PREABILITY:1,CATEGORY=FEAT,Improved Unarmed Strike", "PREMULT:1,[PRETOTALAB:3],[PRECLASS:1,Monk=3]", "PRESKILL:1,Swim=3"]),
+    (RuleSetId::AquaticAdventures, 12, "Shark Tear", &["PREABILITY:2,CATEGORY=FEAT,Shark Style,Improved Unarmed Strike", "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Monk=6]", "PRESKILL:1,Swim=6"]),
+    (RuleSetId::AquaticAdventures, 14, "Touch of the Brackish Emperor", &["PREDEITY:1,Kelizandri", "PRELEVEL:MIN=5"]),
+    (RuleSetId::AquaticAdventures, 15, "Child of Two Worlds", &["PRELEVEL:MAX=1", "PRETEXT:Prerequisite:Whether through an elixir of two worlds (Aquatic Adventures page 62) or other means, one of your parents was aquatic and the other was a land-dweller. You are mostly a normal member of your race, except as stated in this feat. You must select this feat at 1st level, and you can't have other feats, traits, or abilities that specify your bloodline such as Racial HeritageAPG. Thematically appropriate backgrounds include Adopted Outside Your Race, Bastard Born, Death in the Family, One of a Kind, and The Relative. These backgrounds are found in Pathfinder RPG Ultimate Intrigue."]),
+    // artifacts_and_legends — 1 of 1 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::ArtifactsAndLegends, 0, "Masterpiece (Song of Extinction)", &["PRESKILL:1,Perform (Sing)=15,Perform (String Instruments)=15,Perform (Wind Instruments)=15", "PREVARGTEQ:MasterpieceLVL,1"]),
+    // chronicle_of_the_righteous — 1 of 1 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::ChronicleOfTheRighteous, 0, "Celestial Obedience", &["PRESKILL:1,Knowledge (religion)=3", "PRETEXT:Prerequisites: Knowledge (religion) 3 ranks, must worship an empyreal lord."]),
+    // cities_of_golarion — 5 of 5 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::Cog, 0, "Endure Pain", &["PRETEXT:Survived being tortured 10 or more times."]),
+    (RuleSetId::Cog, 1, "Indomitable Mount", &["PREABILITY:1,CATEGORY=FEAT,Mounted Combat", "PREREGION:[redacted PI]", "PRESKILL:2,Handle Animal=5,Ride=5", "PRETEXT:[redacted PI]"]),
+    (RuleSetId::Cog, 2, "Master Delver", &["PRETEXT:Explored part of Cassomir's locker."]),
+    (RuleSetId::Cog, 3, "Mounted Onslaught", &["PREABILITY:2,CATEGORY=FEAT,Mounted Combat,Trample", "PREREGION:[redacted PI]", "PRESKILL:1,Ride=5", "PRETEXT:[redacted PI]"]),
+    (RuleSetId::Cog, 4, "Wheeling Charge", &["PREABILITY:2,CATEGORY=FEAT,Mounted Combat,Ride-By Attack", "PREREGION:[redacted PI]", "PRESKILL:1,Ride=5", "PRETEXT:[redacted PI]"]),
+    // city_of_strangers — 1 of 1 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::CityOfStrangers, 0, "Bloatmage Initiate", &["PREABILITY:1,CATEGORY=FEAT,Spell Focus"]),
+    // classic_treasures_revisited — 2 of 2 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::ClassicTreasuresRevisited, 0, "Companion Figurine", &["PRESKILL:1,Handle Animal=1", "PRETEXT:Animal Handling 1 rank, own a figurine of wondrous power."]),
+    (RuleSetId::ClassicTreasuresRevisited, 1, "Instrumental", &["PREABILITY:1,CATEGORY=Special Ability,Bard ~ Bardic Performance", "PRESKILL:1,Perform (Keyboard Instruments)=3,Perform (Percussion Instruments)=3,Perform (String Instruments)=3,Perform (Wind Instruments)=3", "PRETEXT:Bardic Performance class feature, Perform (any instrument) 3 ranks."]),
+    // dark_markets — 4 of 5 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::DarkMarkets, 1, "Pesh Euphoria", &["PREMULT:1,[PRETEMPLATE:1,Pesh Addict],[PREABILITY:1,CATEGORY=FEAT,Sahir-Afiyun]"]),
+    (RuleSetId::DarkMarkets, 2, "Pesh Healing", &["PREMULT:1,[PRETEMPLATE:1,Pesh Addict],[PREABILITY:1,CATEGORY=FEAT,Sahir-Afiyun]"]),
+    (RuleSetId::DarkMarkets, 3, "Pesh Rejuvenation", &["PREMULT:1,[PRETEMPLATE:1,Pesh Addict],[PREABILITY:1,CATEGORY=FEAT,Sahir-Afiyun]"]),
+    (RuleSetId::DarkMarkets, 4, "Sahir-Afiyun", &["PREABILITY:1,CATEGORY=FEAT,Spell Focus (Enchantment),Spell Focus (Necromancy)", "PRESPELLTYPE:1,Arcane=2,Divine=2", "PRETEMPLATE:1,Pesh User"]),
+    // pathfinder_society_field_guide — 1 of 1 gap row(s) carry at least one `PRE`-family token.
+    (RuleSetId::PathfinderSocietyFieldGuide, 0, "Equipment Trick", &["PRETOTALAB:1"]),
 ];

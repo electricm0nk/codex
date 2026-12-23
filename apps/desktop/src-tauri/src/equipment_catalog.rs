@@ -236,6 +236,15 @@ fn corpus_book_dir_opt(short_code: &str) -> Option<&'static str> {
         "MYTHIC" => "mythic_adventures",
         "OA" => "occult_adventures",
         "UW" => "ultimate_wilderness",
+        "AquA" => "aquatic_adventures",
+        "AandL" => "artifacts_and_legends",
+        "CotR" => "chronicle_of_the_righteous",
+        "CoG" => "cities_of_golarion",
+        "CoS" => "city_of_strangers",
+        "CTR" => "classic_treasures_revisited",
+        "DW" => "distant_worlds",
+        "PFSFG" => "pathfinder_society_field_guide",
+        "DM" => "dark_markets",
         // END GENERATED book_registry equipment_catalog_book
         _ => return None,
     })

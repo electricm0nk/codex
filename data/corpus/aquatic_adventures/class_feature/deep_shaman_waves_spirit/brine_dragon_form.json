@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Deep Shaman Waves Spirit ~ Dragon Form",
+    "name": "Brine Dragon Form",
+    "class": "Shaman",
+    "description": "When a deep shaman gains access to the true version of the waves spirit, she can assume the form of a",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Shaman Waves Spirit ~ Dragon Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "When a deep shaman gains access to the true version of the waves spirit, she can assume the form of a"
+      },
+      {
+        "key": "DESC",
+        "value": "Large (or smaller) brine dragon as per form of the dragon II,|PREVARLT:ShamanSpiritLVL,18"
+      },
+      {
+        "key": "DESC",
+        "value": "Huge or smaller brine dragon as per form of the dragon III,|PREVARGTEQ:ShamanSpiritLVL,18"
+      },
+      {
+        "key": "DESC",
+        "value": "with a line of acid breath weapon, acid resistance 20, and a swim speed of 60 feet. She can use this ability for 1 hour per shaman level each day, divided any way she chooses in 1 hour increments, though the spell's breath weapon limit applies across the whole day. Time she spends underwater doesn't count against this limit, but every minute (or fraction thereof) that she spends flying expends 1 hour of her daily uses."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 118,
+    "record_key": "Deep Shaman Waves Spirit ~ Dragon Form"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

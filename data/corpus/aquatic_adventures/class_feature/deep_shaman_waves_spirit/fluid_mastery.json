@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Deep Shaman Waves Spirit ~ Fluid Mastery",
+    "name": "Fluid Mastery",
+    "class": "Shaman",
+    "description": "The shaman gains tremorsense with a range of 30 feet while in the water. In addition, she can unleash a torrent of ice and water from her hands in a 15-foot cone as a standard action. This torrent deals %1d4 points of cold damage, and pushes affected creatures back 5 feet directly away from the shaman. When underwater, this torrent deals %2d6 points of damage in a 30-foot cone. A successful Reflex saving throw (DC %3) halves this damage and negates the push. The shaman can use this ability three times per day, but she must wait 1d4 rounds between each use.|ShamanFluidMasteryDice|ShamanLVL|ShamanFluidMasteryDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Shaman Waves Spirit ~ Fluid Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanFluidMasteryDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanFluidMasteryDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman gains tremorsense with a range of 30 feet while in the water. In addition, she can unleash a torrent of ice and water from her hands in a 15-foot cone as a standard action. This torrent deals %1d4 points of cold damage, and pushes affected creatures back 5 feet directly away from the shaman. When underwater, this torrent deals %2d6 points of damage in a 30-foot cone. A successful Reflex saving throw (DC %3) halves this damage and negates the push. The shaman can use this ability three times per day, but she must wait 1d4 rounds between each use.|ShamanFluidMasteryDice|ShamanLVL|ShamanFluidMasteryDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanFluidMasteryDice|ShamanSpiritLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanFluidMasteryDC|ShamanHexDC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 117,
+    "record_key": "Deep Shaman Waves Spirit ~ Fluid Mastery"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

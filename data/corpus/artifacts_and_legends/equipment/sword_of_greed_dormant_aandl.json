@@ -1,0 +1,97 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 0.0,
+    "description": "This weapon is dormant until while there is no active Runelord of Greed",
+    "key": "Sword of Greed ~ Dormant ~ AandL",
+    "name": "Sword of Greed (Dormant)",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "WEAPON",
+          "WIELDCATEGORY",
+          "-1",
+          "PRESTAT:1,STR=18"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sword of Greed ~ Dormant ~ AandL"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Scimitar"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Melee.OneHanded.Martial.Standard.Slashing.Sword.BladeHeavy.Artifact.Major"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "3"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Adamantine ~ Weapon.Special Ability ~ +2 ~ Weapon.Special Ability ~ Keen ~ Weapon"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "SPROP",
+        "value": "This weapon is dormant until while there is no active Runelord of Greed"
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 27,
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_arms_armor.lst",
+    "record_key": "Sword of Greed ~ Dormant ~ AandL",
+    "sha256": "180b0b5a0b033fcfd807bc5a0a2b8e2822107f8843ac431b9dcef706dcb13fd4"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

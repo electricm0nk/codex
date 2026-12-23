@@ -1,0 +1,115 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/AQUATIC_ADVENTURES_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Aquadynamic Focus",
+      "category": "Combat",
+      "name": "Aquadynamic Focus",
+      "description": "Your skill with your chosen weapons is so great that you can use them underwater without impediment. You don't take additional penalties on attack and damage rolls for fighting underwater with bludgeoning and slashing melee weapons for which you have taken the Weapon Focus feat."
+    },
+    {
+      "key": "Aquadynamic Shot",
+      "category": "Combat",
+      "name": "Aquadynamic Shot",
+      "description": "You use projectiles and special trick shots that lose less accuracy when underwater. Your projectile attacks take a -1 penalty per 5 feet of water between you and the target. You still can't use thrown weapons effectively underwater except in special circumstances (see Aquatic Adventures page 44)."
+    },
+    {
+      "key": "Deep Breath",
+      "category": "General",
+      "name": "Deep Breath",
+      "description": "You can hold your breath for twice as long. You can hold your breath for twice as long as usual (4 rounds times your Constitution score instead of 2)."
+    },
+    {
+      "key": "Dolphin Circle",
+      "category": "Combat",
+      "name": "Dolphin Circle",
+      "description": "You circle your foes like dolphins, forcing them to play into your attacks. While in Dolphin Style, as a full-round action underwater you can choose a circular path starting and ending in your current space whose length is no longer than you could swim with a single move action. You circle around that path until your next turn, and this movement doesn't provoke attacks of opportunity. You are considered to be in every space along the path for the purpose of threatening squares and providing flanking for other allies (but not yourself), as well as whether you are in the area of an area effect. Other creatures can attack you (and touch you with beneficial touch spells) as if you were in every space along the path. However, you don't count as being in any of the spaces for the purpose of other creatures moving through an occupied space. At the beginning of your next turn, choose any space along the path to stop circling."
+    },
+    {
+      "key": "Dolphin Dart",
+      "category": "Combat",
+      "name": "Dolphin Dart",
+      "description": "Like a dolphin, you can quickly dart at a foe and retreat. While in Dolphin Style, as a standard action underwater you can move up to half your swim speed, make a single melee attack against a creature within your reach, and then retreat back to your previous position. Your movement and attack don't provoke attacks of opportunity, even if your foe has an ability that allows attacks of opportunity with triggers other than moving out of a threatened area."
+    },
+    {
+      "key": "Dolphin Style",
+      "category": "Combat",
+      "name": "Dolphin Style",
+      "description": "You fight like a dolphin, bunching your enemies up together to make it easier to pick them off. You gain a +1 bonus on melee attack rolls against any creature adjacent to at least two of its other allies as long as you aren't flanking that creature, and your melee attacks ignore any bonus to AC gained by use of the aid another action."
+    },
+    {
+      "key": "Favor of the Empress of Torrents",
+      "category": "General",
+      "name": "Favor of the Empress of Torrents",
+      "description": "You can unleash powerful watery torrents to push back your foes underwater. times per day while underwater, you can use hydraulic torrent as a spell-like ability"
+    },
+    {
+      "key": "Master Swimmer",
+      "category": "General",
+      "name": "Master Swimmer",
+      "description": "You've trained at swimming in combat and over long distances for so long that you can move through the water like a native."
+    },
+    {
+      "key": "Murky Spell",
+      "category": "Metamagic",
+      "name": "Murky Spell",
+      "description": "You can call upon murky sediments in the water to transform a mist spell underwater. You can apply Murky Spell only to a mist or fog spell that normally doesn't work underwater, such as cloudkill, fog cloud, mind fog, obscuring mist, or solid fog. When cast underwater, a murky spell clouds the water with sediments, producing roughly the same effects as the normal spell would above water except as follows. Due to the dilution, a murky spell has only one-tenth of the duration of a normal spell (generally 1 minute per level, though mind fog lasts 3 minutes), but this reduction doesn't affect the duration of secondary effects like mind fog's mental penalties. Abilities that see through mist and fog can't see through a murky spell unless they also specifically see through murky water (like the mistsight universal monster rule). Instead of wind, currents can disperse a murky spell; any current with a speed of at least 10 feet disperses a murky spell in 1 round. A murky spell has no effect above the water. A murky spell uses up a slot the same spell level as the spell's actual level."
+    },
+    {
+      "key": "Pressure Adept",
+      "category": "General",
+      "name": "Pressure Adept",
+      "description": "You've spent so much time at unusual pressures that you've extended your native range beyond the norms of your species. Add one oceanic zone to your native range when calculating pressure (meaning that you don't take pressure damage in that range unless instantaneously transported up or down, and even then you adapt to the change all at once rather than 100 feet at a time). Surfacedwellers taking this feat must select the sunlight zone, and aquatic creatures can select any zone either directly above or directly below their native range."
+    },
+    {
+      "key": "Shark Leap",
+      "category": "General",
+      "name": "Shark Leap",
+      "description": "Like a deadly predator, you bolt at unsuspecting foes from below. While in Shark Style, when you're underwater with neutral, rising, or swiftly rising buoyancy, you can perform a terrifying leap to attack opponents directly above you. This works similarly to the charge action, except you can move only straight up, and you make a single piercing unarmed strike or bite attack. If the attack hits, it deals double damage; if the attack roll's result is also higher than 11 + the target's Swim modifier, the attack knocks the target off-balance until its next turn. Like with a charge, you can perform a partial version when limited to a single standard action (such as in the surprise round); in addition to moving half as far as normal for a partial charge, the attack doubles only the damage dice (as per Vital Strike) rather than the full damage roll."
+    },
+    {
+      "key": "Shark Style",
+      "category": "Combat",
+      "name": "Shark Style",
+      "description": "You fight like a shark, shredding your foes. You can deal piercing or bludgeoning damage with your unarmed strikes. Your piercing unarmed strikes and bite attacks deal an additional 1d6 points of bleed damage."
+    },
+    {
+      "key": "Shark Tear",
+      "category": "General",
+      "name": "Shark Tear",
+      "description": "You tear into bleeding foes and can smell their blood in the water. While in Shark Style, you gain scent while in water, but only against bleeding creatures. You also gain a +1 bonus on attack and damage rolls against bleeding creatures."
+    },
+    {
+      "key": "Steam Spell",
+      "category": "Metamagic",
+      "name": "Steam Spell",
+      "description": "You've built off of some of the closely-guarded secrets of the undine steamcasters, allowing you to use fire magic underwater easily. You can apply Steam Spell only to a spell with the fire descriptor. A steam spell works underwater without a caster level check, but it requires a caster level check to function above water. A steam spell uses up a slot the same spell level as the spell's actual level."
+    },
+    {
+      "key": "Touch of the Brackish Emperor",
+      "category": "General",
+      "name": "Touch of the Brackish Emperor",
+      "description": "Your touch can suppress spells that aid in breathing water. times per day while underwater, you can touch a creature in order to suppress any spells that allow the creature to breathe underwater (air bubble, life bubble, water breathing, and so on) for 5 minutes. Suppressing the spells requires you to roll 1d20 + ; the DC for each spell is 11 + the spell's caster level (if the spells affecting the creature have differing caster levels, you might dispel some but not the others) This is a spell-like ability."
+    },
+    {
+      "key": "Child of Two Worlds",
+      "category": "Story",
+      "name": "Child of Two Worlds",
+      "description": null
+    },
+    {
+      "key": "Generic ~ Swim Speed",
+      "category": "Internal",
+      "name": "Generic Swim Speed",
+      "description": "You gain a swim speed of %1; your racial bonus on Swim checks for having a swim speed is +2, instead of +8.|SwimSpeed"
+    }
+  ]
+}

@@ -362,6 +362,51 @@ const BOOK_INPUTS: &[BookInput] = &[
             "pathfinder/paizo/player_companion/blood_of_the_beast/support/dep_feats_botb.lst",
         ],
     },
+    BookInput {
+        rule_set: RuleSetId::Abof,
+        slug: "andoran_birthplace_of_freedom",
+        files: &["pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::AquaticAdventures,
+        slug: "aquatic_adventures",
+        files: &["pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ArtifactsAndLegends,
+        slug: "artifacts_and_legends",
+        files: &["pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ChronicleOfTheRighteous,
+        slug: "chronicle_of_the_righteous",
+        files: &["pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::Cog,
+        slug: "cities_of_golarion",
+        files: &["pathfinder/paizo/campaign_setting/cities_of_golarion/cog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::CityOfStrangers,
+        slug: "city_of_strangers",
+        files: &["pathfinder/paizo/campaign_setting/city_of_strangers/cos_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ClassicTreasuresRevisited,
+        slug: "classic_treasures_revisited",
+        files: &["pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DarkMarkets,
+        slug: "dark_markets",
+        files: &["pathfinder/paizo/campaign_setting/dark_markets/dm_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::PathfinderSocietyFieldGuide,
+        slug: "pathfinder_society_field_guide",
+        files: &["pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

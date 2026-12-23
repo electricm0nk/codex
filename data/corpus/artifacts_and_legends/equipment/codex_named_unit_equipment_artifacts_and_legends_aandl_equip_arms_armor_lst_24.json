@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_24)",
+    "category": "ArmsArmor",
+    "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_24)",
+    "cost_gp": 0.0,
+    "weight_lbs": 8.0,
+    "description": "Glows green when within 50 feet of an undead creature; anytime the wielder takes damage from the vicious special ability he adds an amount equal to that damage to his next attack roll; Targets struck must save (DC 20 Fort) or take an additional 1d6 dmg, which wielder gains as bonus hp for 1 hour; on a critical, target must save (DC 25 Fort) or be slain, half of remaining hp gained by wielder; Creatures killed by sword rise as juju zombies (Bestiary 2) 1d4 rounds later, sword can control 32 HD of zombies"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_arms_armor.lst",
+    "sha256": "180b0b5a0b033fcfd807bc5a0a2b8e2822107f8843ac431b9dcef706dcb13fd4",
+    "line": 24,
+    "record_key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_24)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "artifacts_and_legends:aandl_equip_arms_armor.lst:24"
+  }
+}

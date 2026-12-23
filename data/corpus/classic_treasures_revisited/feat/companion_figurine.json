@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Companion Figurine",
+    "category": "General",
+    "name": "Companion Figurine",
+    "description": "You've developed an especially close bond with the creature summoned by your figurine of wondrous power. You may select the creature summoned by your figurine of wondrous power as an animal companion or familiar, or as appropriate. The figurine has the standard abilities of a familiar or animal companion of its type, plus additional abilities related to its figurine type (see full text). The main advantage of this is that if your familiar or companion is killed in creature form, it merely reverts to statue form and can be used again later. The standard figurines available as animal companions or familiars are detailed in the main text body.",
+    "prerequisites": [
+      "PRESKILL:1,Handle Animal=1",
+      "PRETEXT:Animal Handling 1 rank, own a figurine of wondrous power."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_feats.lst",
+    "sha256": "0bc2f5906f3a4628bbaa29b8690f209b7853cbeb25eec5158519dc4c3f7225f4",
+    "line": 12,
+    "record_key": "Companion Figurine"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

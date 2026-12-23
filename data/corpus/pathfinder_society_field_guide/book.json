@@ -65,9 +65,62 @@
         "file": "pfsfg_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 38,
+        "code": "PFSFG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 48
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 48
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 48
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 48,
+        "code": "PFSFG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 48
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 45
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 39,
+        "variant": "PathfinderSocietyFieldGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 39
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 39
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 39
       }
     ],
     "rule_set_book_content_dump": [
@@ -86,18 +139,6 @@
       {
         "at": 57,
         "variant": "PathfinderSocietyFieldGuide"
-      }
-    ],
-    "spell_ingest_books": [
-      {
-        "already_ingested": "None",
-        "at": 38,
-        "copy_variants": "false",
-        "dedup_within_book": "false",
-        "display_name": "Pathfinder Society Field Guide",
-        "lst_rel": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_spells.lst",
-        "spell_id": "pathfinder_society_field_guide",
-        "table_id": "pathfinder_society_field_guide/spell_list/SPELL_LIST"
       }
     ]
   },

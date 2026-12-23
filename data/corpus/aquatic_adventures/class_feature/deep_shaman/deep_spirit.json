@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Deep Shaman ~ Deep Spirit",
+    "name": "Deep Spirit",
+    "class": "Shaman",
+    "description": "A deep shaman must choose the waves spirit. The deep shaman must choose a spirit animal with the aquatic subtype, and it gains the amphibious special quality instead of gaining the ability to breathe in water. A deep shaman gains Swim as a class skill. This alters spirit, spirit animal, and the shaman's class skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Shaman ~ Deep Spirit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.DeepShamanClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A deep shaman must choose the waves spirit. The deep shaman must choose a spirit animal with the aquatic subtype, and it gains the amphibious special quality instead of gaining the ability to breathe in water. A deep shaman gains Swim as a class skill. This alters spirit, spirit animal, and the shaman's class skills."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Deep Shaman Spirit ~ Waves"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Shaman Spirit|-1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Swim"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 106,
+    "record_key": "Deep Shaman ~ Deep Spirit"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Shark Tear",
+    "category": "General",
+    "name": "Shark Tear",
+    "description": "You tear into bleeding foes and can smell their blood in the water. While in Shark Style, you gain scent while in water, but only against bleeding creatures. You also gain a +1 bonus on attack and damage rolls against bleeding creatures.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Shark Style,Improved Unarmed Strike",
+      "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Monk=6]",
+      "PRESKILL:1,Swim=6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_feats.lst",
+    "sha256": "42912bf3d86bceab1f9b5d9306e8e8dceec4139732c98fd4815ae199ace586f2",
+    "line": 23,
+    "record_key": "Shark Tear"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

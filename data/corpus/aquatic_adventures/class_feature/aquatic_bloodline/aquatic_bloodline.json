@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquatic Bloodline",
+    "name": "Aquatic Bloodline",
+    "class": "Sorcerer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Bloodrager Bloodline"
+      },
+      {
+        "key": "TYPE",
+        "value": "BloodragerBloodlineChoice"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Aquatic_BloodlineLVL|BloodragerBloodlineLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Aquatic_BloodlineProgressionLVL|BloodragerBloodlineProgressionLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Aquatic_BloodlineSpells1|if(Bloodrager_CF_BloodlineSpells==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Aquatic_BloodlinePowers|if(Bloodrager_CF_BloodlinePowers==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Aquatic_BloodlinePower1|if(Bloodrager_CF_BloodlinePower1==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Aquatic_BloodlinePower4|if((Bloodrager_CF_BloodlinePower4==0&&Bloodrager_Aquatic_BloodlineProgressionLVL>=4),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Aquatic_BloodlinePower8|if((Bloodrager_CF_BloodlinePower8==0&&Bloodrager_Aquatic_BloodlineProgressionLVL>=8),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Aquatic_BloodlinePower12|if((Bloodrager_CF_BloodlinePower12==0&&Bloodrager_Aquatic_BloodlineProgressionLVL>=12),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Aquatic_BloodlinePower16|if((Bloodrager_CF_BloodlinePower16==0&&Bloodrager_Aquatic_BloodlineProgressionLVL>=16),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Aquatic_BloodlinePower20|if((Bloodrager_CF_BloodlinePower20==0&&Bloodrager_Aquatic_BloodlineProgressionLVL>=20),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Aquatic_BloodlinePower1Times|BloodragerBloodlinePowerTimes+BloodragerBloodlinePower1TimesBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Aquatic Bloodrager Bloodline ~ Feat Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Bloodrager Bloodline Feat|BloodragerBloodlineFeatCount"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodrager Bloodline ~ Aquatic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 48,
+    "record_key": "Aquatic Bloodline"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

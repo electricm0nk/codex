@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 6000.0,
+    "description": "Can be used three times per week for up to 12 hours per use.",
+    "key": "Figurine of Wondrous Power (Coral Hippocampus)",
+    "name": "Figurine of Wondrous Power (Coral Hippocampus)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Figurine of Wondrous Power, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "6000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      },
+      {
+        "key": "SPROP",
+        "value": "Can be used three times per week for up to 12 hours per use."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 30,
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_equip.lst",
+    "record_key": "Figurine of Wondrous Power (Coral Hippocampus)",
+    "sha256": "54974241736867c007f2165c88e46fb5012a0c39ef710bfd4d02cb335d617594"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

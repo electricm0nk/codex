@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Indomitable Mount",
+    "category": "Combat",
+    "name": "Indomitable Mount",
+    "description": "[redacted PI]",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Mounted Combat",
+      "PREREGION:[redacted PI]",
+      "PRESKILL:2,Handle Animal=5,Ride=5",
+      "PRETEXT:[redacted PI]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/cities_of_golarion/cog_feats.lst",
+    "sha256": "a7dd91467ce352b77f795fc20bcfab9f9430b016682065c3561608b2d53dbdfe",
+    "line": 14,
+    "record_key": "Indomitable Mount"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

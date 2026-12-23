@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Kineticist Archetype ~ Aquakineticist",
+    "name": "Aquakineticist",
+    "class": "Kineticist Archetype",
+    "description": "While all hydrokineticists have the ability to control water, aquakineticists' powers are tied to their determination to explore the world beneath the waves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kineticist Archetype ~ Aquakineticist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.KineticistArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Kineticist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Kineticist Archetype ~ Aquakineticist],[!PREFACT:1,ABILITIES,Kineticist_Archetype_ElementalFocus=True,Kineticist_Archetype_ExpandedElement=True,Kineticist_Archetype_BasicUtilityWildTalent=True,Kineticist_Archetype_UtilityWildTalent2=True,Kineticist_Archetype_UtilityWildTalent6=True,Kineticist_Archetype_ElementalDefense=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "While all hydrokineticists have the ability to control water, aquakineticists' powers are tied to their determination to explore the world beneath the waves."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aquakineticist ~ Aquatic Focus|PRECLASS:1,Kineticist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aquakineticist ~ Basis Aquakinesis|PRECLASS:1,Kineticist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aquakineticist ~ Call of the Deep|PRECLASS:1,Kineticist=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aquakineticist ~ Ocean's Caress|PRECLASS:1,Kineticist=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aquakineticist ~ Ice Propagation|PRECLASS:1,Kineticist=7"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "FACT",
+        "value": "Kineticist_Archetype_ElementalFocus|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Kineticist_Archetype_ExpandedElement|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Kineticist_Archetype_BasicUtilityWildTalent|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Kineticist_Archetype_UtilityWildTalent2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Kineticist_Archetype_UtilityWildTalent6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Kineticist_Archetype_ElementalDefense|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Kineticist_CF_BasicUtilityWildTalent|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Kineticist_CF_UtilityWildTalent2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Kineticist_CF_UtilityWildTalent6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Kineticist_CF_ElementalDefense|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 11,
+    "record_key": "Kineticist Archetype ~ Aquakineticist"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

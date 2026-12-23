@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Balanced Scale ~ Bypass Ward",
+    "name": "Bypass Ward",
+    "class": "Balanced Scale",
+    "description": "You can pick the lock of even a magically locked door (such as one sealed by Arcane Lock or Hold Portal). The Open Lock DC for the door is considered 10 higher than normal due to the effect of the warding spell. You also gains a +2 sacred bonus to Open Lock checks. As a full-round action, you can make an Open Lock check to disable a magical trap (such as a Glyph of Warding) for 1 minute.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Balanced Scale ~ Bypass Ward"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You can pick the lock of even a magically locked door (such as one sealed by Arcane Lock or Hold Portal). The Open Lock DC for the door is considered 10 higher than normal due to the effect of the warding spell. You also gains a +2 sacred bonus to Open Lock checks. As a full-round action, you can make an Open Lock check to disable a magical trap (such as a Glyph of Warding) for 1 minute."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_class.lst",
+    "sha256": "bf4d0309f9d937fc21817da1d6977b64bc61e54329919ec966a43b24dafc5480",
+    "line": 7,
+    "record_key": "Balanced Scale ~ Bypass Ward"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

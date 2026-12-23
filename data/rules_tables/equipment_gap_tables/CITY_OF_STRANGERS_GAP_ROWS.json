@@ -1,0 +1,73 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CITY_OF_STRANGERS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "CoS",
+      "key": "Death's Head Talisman (10 HD)",
+      "name": "Death's Head Talisman (10 HD)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 0.0,
+      "description": "Command up to 10 HD of undead skeletons and zombies keyed to the amulet on their creation",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CoS",
+      "key": "Death's Head Talisman (14 HD)",
+      "name": "Death's Head Talisman (14 HD)",
+      "category": "General",
+      "cost_gp": 1400.0,
+      "weight_lbs": 0.0,
+      "description": "Command up to 14 HD of undead skeletons and zombies keyed to the amulet on their creation",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CoS",
+      "key": "Death's Head Talisman (18 HD)",
+      "name": "Death's Head Talisman (18 HD)",
+      "category": "General",
+      "cost_gp": 1800.0,
+      "weight_lbs": 0.0,
+      "description": "Command up to 18 HD of undead skeletons and zombies keyed to the amulet on their creation",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CoS",
+      "key": "Death's Head Talisman (24 HD)",
+      "name": "Death's Head Talisman (24 HD)",
+      "category": "General",
+      "cost_gp": 2400.0,
+      "weight_lbs": 0.0,
+      "description": "Command up to 24 HD of undead skeletons and zombies keyed to the amulet on their creation",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CoS",
+      "key": "Halflight Charm",
+      "name": "Halflight Charm",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": 0.0,
+      "description": "Releases light equivalent to a torch, 1/Day contact 3 closest Halflight members within 1 mile giving them your location",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CoS",
+      "key": "Body Fat",
+      "name": "Body Fat",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

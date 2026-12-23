@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Default",
+    "name": "Default",
+    "class": null,
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "RangerCombatStyleUnderwaterAllowed|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerCombatStyleUnderwaterAllowed|RangerDefaultCombatStyle"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerCombatStyleUnderwaterAllowed|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerCombatStyleUnderwaterAllowed|RangerDefaultCombatStyle"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Ranger_Combat_Style_Feat_Aquadynamic_Focus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Ranger_Combat_Style_Feat_Aquadynamic_Shot|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Ranger_Combat_Style_Feat_Dolphin_Style|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Ranger_Combat_Style_Feat_Shark_Style|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Ranger_Combat_Style_Feat_Dolphin_Dart|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Ranger_Combat_Style_Feat_Shark_Tear|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Ranger_Combat_Style_Feat_Dolphin_Circle|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Ranger_Combat_Style_Feat_Shark_Leap|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 180,
+    "record_key": "Default"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquatic Bloodrager Bloodline ~ Watersense",
+    "name": "Watersense",
+    "class": "Bloodrager",
+    "description": "You gain tremorsense with a range of 30 feet in water.|PREVARLT:Bloodrager_Aquatic_BloodlineProgressionLVL,12",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquatic Bloodrager Bloodline ~ Watersense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Aquatic Bloodrager Bloodline ~ Power LVL 08.Bloodrager Bloodline Power.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Aquatic"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Aquatic_BloodlineProgressionLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Aquatic_BloodlinePower8LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain tremorsense with a range of 30 feet in water.|PREVARLT:Bloodrager_Aquatic_BloodlineProgressionLVL,12"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain tremorsense with a range of 60 feet when in water.PREVARGTEQ:Bloodrager_Aquatic_BloodlineProgressionLVL,12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|AquaticBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 64,
+    "record_key": "Aquatic Bloodrager Bloodline ~ Watersense"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

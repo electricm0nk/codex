@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Drowned Channeler ~ Drowned Powers",
+    "name": "Drowned Powers",
+    "class": "Drowned Channeler",
+    "description": "SPELLS:Innate|TIMES=(SpiritualistLVL-1)/4|CASTERLEVEL=SpiritualistLVL|Hydraulic Push",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drowned Channeler ~ Drowned Powers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.DrownedChannelerClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=(SpiritualistLVL-3)/4|CASTERLEVEL=SpiritualistLVL|Slipstream|PRECLASS:1,Spiritualist=7"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=SpiritualistLVL|Ride the Waves|PRECLASS:1,Spiritualist=9"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=SpiritualistLVL|Fluid Form|PRECLASS:1,Spiritualist=16"
+      },
+      {
+        "key": "DESC",
+        "value": "SPELLS:Innate|TIMES=(SpiritualistLVL-1)/4|CASTERLEVEL=SpiritualistLVL|Hydraulic Push"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 28,
+    "record_key": "Drowned Channeler ~ Drowned Powers"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

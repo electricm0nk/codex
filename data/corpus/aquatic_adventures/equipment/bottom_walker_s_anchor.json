@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 5.0,
+    "description": "This dense anchor is attached to a sturdy but easily detachable chain (removing the chain is a move action). Wearing a bottomwalker's anchor all but guarantees an undersea explorer a swiftly sinking buoyancy, though it also increases her armor check penalty by 1 and decreases her maximum Dexterity bonus by 1 (or sets it at +6, if the wearer didn't have a maximum Dexterity bonus). Compared to simply carrying plenty of dense items, it's unwieldy, but the advantage is that the undersea explorer can detach the anchor in a hurry in order to float to the surface, while unloading a number of dense objects might be a slow process (and could deprive the explorer of valuable gear).",
+    "key": "Bottom-Walker's Anchor",
+    "name": "Bottom-Walker's Anchor",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      },
+      {
+        "key": "SPROP",
+        "value": "This dense anchor is attached to a sturdy but easily detachable chain (removing the chain is a move action). Wearing a bottomwalker's anchor all but guarantees an undersea explorer a swiftly sinking buoyancy, though it also increases her armor check penalty by 1 and decreases her maximum Dexterity bonus by 1 (or sets it at +6, if the wearer didn't have a maximum Dexterity bonus). Compared to simply carrying plenty of dense items, it's unwieldy, but the advantage is that the undersea explorer can detach the anchor in a hurry in order to float to the surface, while unloading a number of dense objects might be a slow process (and could deprive the explorer of valuable gear)."
+      }
+    ],
+    "weight_lbs": 50.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_equip.lst",
+    "record_key": "Bottom-Walker's Anchor",
+    "sha256": "54974241736867c007f2165c88e46fb5012a0c39ef710bfd4d02cb335d617594"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

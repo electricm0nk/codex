@@ -13,82 +13,18 @@
       "pcgen": 1
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dark_markets:class_feature:balanced_scale_access_the_vault",
-          "dark_markets:class_feature:balanced_scale_appraising_eye",
-          "dark_markets:class_feature:balanced_scale_bottomless_bag",
-          "dark_markets:class_feature:balanced_scale_bypass_ward",
-          "dark_markets:class_feature:balanced_scale_eloquent_bargainer",
-          "dark_markets:class_feature:balanced_scale_vault_jump"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 6,
       "pcgen": 6
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dark_markets:equipment:abadaran_business_license",
-          "dark_markets:equipment:abadaran_complex_contract",
-          "dark_markets:equipment:abadaran_document_a_magic_item_s_power",
-          "dark_markets:equipment:abadaran_identify_spell",
-          "dark_markets:equipment:abadaran_notarization_of_documents",
-          "dark_markets:equipment:abadaran_scale_certification",
-          "dark_markets:equipment:abadaran_simple_contract",
-          "dark_markets:equipment:acolyte_ale",
-          "dark_markets:equipment:blink_dog_hide",
-          "dark_markets:equipment:blood_ale",
-          "dark_markets:equipment:blue_priest",
-          "dark_markets:equipment:bone_mail",
-          "dark_markets:equipment:charm_of_aluum_control",
-          "dark_markets:equipment:cinnamon_stout",
-          "dark_markets:equipment:dhabba_spittle",
-          "dark_markets:equipment:fish_oil_whisky",
-          "dark_markets:equipment:flayleaf_spider_venom",
-          "dark_markets:equipment:giant_scorpion_shell",
-          "dark_markets:equipment:goblin_turpentine",
-          "dark_markets:equipment:gorgon_hide",
-          "dark_markets:equipment:gray_render_hide",
-          "dark_markets:equipment:hair_of_the_dog",
-          "dark_markets:equipment:hammer_head",
-          "dark_markets:equipment:insanity_pill",
-          "dark_markets:equipment:jerikal_s_private_reserve",
-          "dark_markets:equipment:little_bishop",
-          "dark_markets:equipment:mage_bane",
-          "dark_markets:equipment:morning_constitutional",
-          "dark_markets:equipment:naga_scale",
-          "dark_markets:equipment:night_light_stout",
-          "dark_markets:equipment:orange_peel_ale",
-          "dark_markets:equipment:outfit_kaftan",
-          "dark_markets:equipment:pesh_brandy",
-          "dark_markets:equipment:purple_dragon_spit",
-          "dark_markets:equipment:purple_pesh",
-          "dark_markets:equipment:rabid_squirrel",
-          "dark_markets:equipment:red_cardinal_wine",
-          "dark_markets:equipment:shelyn_s_nectar",
-          "dark_markets:equipment:the_brazen_claw",
-          "dark_markets:equipment:thileu_lager",
-          "dark_markets:equipment:turtle_shell",
-          "dark_markets:equipment:wolfberry_wine",
-          "dark_markets:equipment:wood_lamellar",
-          "dark_markets:equipment:wyvern_hide"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 44,
       "pcgen": 44
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dark_markets:feat:jackal_blood",
-          "dark_markets:feat:pesh_euphoria",
-          "dark_markets:feat:pesh_healing",
-          "dark_markets:feat:pesh_rejuvenation",
-          "dark_markets:feat:sahir_afiyun"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 5,
       "pcgen": 5
     },
     "monster": {
@@ -156,8 +92,8 @@
   "license": {
     "copyright_lines": 6,
     "isogl": true,
-    "records_processed": 11,
-    "records_redacted": 0,
+    "records_processed": 66,
+    "records_redacted": 2,
     "third_party_copyright_lines": [
       3,
       4
@@ -182,9 +118,62 @@
         "file": "dm_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 39,
+        "code": "DM"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 49
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 49
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 49
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 49,
+        "code": "DM"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 49
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 43
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 40,
+        "variant": "DarkMarkets"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 40
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 40
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 40
       }
     ],
     "rule_set_book_content_dump": [
@@ -204,18 +193,6 @@
         "at": 56,
         "variant": "DarkMarkets"
       }
-    ],
-    "spell_ingest_books": [
-      {
-        "already_ingested": "None",
-        "at": 36,
-        "copy_variants": "false",
-        "dedup_within_book": "false",
-        "display_name": "Dark Markets - A Guide to Katapesh (Conversion)",
-        "lst_rel": "pathfinder/paizo/campaign_setting/dark_markets/dm_spells.lst",
-        "spell_id": "dark_markets",
-        "table_id": "dark_markets/spell_list/SPELL_LIST"
-      }
     ]
   },
   "schema_version": 1,
@@ -224,21 +201,6 @@
       "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
       "what": "class: 1 unit(s) not made in the lane",
       "where": "data/corpus/dark_markets/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
-      "what": "class_feature: 6 unit(s) not made in the lane",
-      "where": "data/corpus/dark_markets/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
-      "what": "equipment: 44 unit(s) not made in the lane",
-      "where": "data/corpus/dark_markets/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
-      "what": "feat: 5 unit(s) not made in the lane",
-      "where": "data/corpus/dark_markets/feat/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",

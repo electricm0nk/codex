@@ -1,0 +1,94 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "Wielder can use the sword like a compass to point to the closest collection of gems, silver, or drinkable water at will; Can cast Dimension Door (at will, 3 uses drains all powers), Dimensional Lock (1/day, drains all powers), or Greater Teleport (1/day, drains all powers), powers restored at midnight each day (see text)",
+    "key": "Special Ability ~ Vesper's Rapier ~ Sword",
+    "name": "Vesper's Rapier",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SITUATION",
+          "Bluff=Influence humanoids,Diplomacy=Influence humanoids",
+          "4"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQMWEAPON",
+          "CRITRANGEDOUBLE",
+          "1",
+          "TYPE=NONSTACKINGCRIT"
+        ]
+      },
+      {
+        "qualifiers": [
+          "WEAPON",
+          "DAMAGE,TOHIT",
+          "3",
+          "TYPE=Enhancement"
+        ]
+      },
+      {
+        "qualifiers": [
+          "WEAPON",
+          "ATTACKS",
+          "1"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Vesper's Rapier ~ Sword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Sword.Artifact.Major"
+      },
+      {
+        "key": "PLUS",
+        "value": "10"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "Special Quality ~ Masterwork ~ Weapon"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRETYPE:2,Sword,EQMOD=Material ~ Steel],[!PRETYPE:1,WeaponEnhancement,Magic]"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wielder can use the sword like a compass to point to the closest collection of gems, silver, or drinkable water at will; Can cast Dimension Door (at will, 3 uses drains all powers), Dimensional Lock (1/day, drains all powers), or Greater Teleport (1/day, drains all powers), powers restored at midnight each day (see text)"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 5,
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equipmods.lst",
+    "record_key": "Special Ability ~ Vesper's Rapier ~ Sword",
+    "sha256": "ff593a16ce91384d3b398e7d150882bde2629e6ec20bbf26968906af778a0dc2"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

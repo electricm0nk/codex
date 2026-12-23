@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Primal Ancestry",
+    "category": "General",
+    "name": "Primal Ancestry",
+    "description": "You have a deep connection to the primal First World and can channel this link into powerful effects once a day. Once per day as a move action, you can tap into the essence of the First World, and gain DR 5/cold iron for 1 minute. If you have 11 or more Hit Dice, this increases to DR 10/cold iron. Additionally, while under this effect, enchantment spells you cast gain a +1 bonus to caster level.",
+    "prerequisites": [
+      "PRETEXT:Member of the Primordial Ones.",
+      "PREVARGTEQ:PreStatScore_WIS,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_feats.lst",
+    "sha256": "e3620f2161ce79aa06a6503e8550b5b240096292582dced7550c73f58ae5678a",
+    "line": 14,
+    "record_key": "Primal Ancestry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

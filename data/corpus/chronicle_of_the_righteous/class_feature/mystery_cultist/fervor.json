@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Mystery Cultist ~ Fervor",
+    "name": "Fervor",
+    "class": "Mystery Cultist",
+    "description": "The mystery cultist can enter a religious fervor for %1 rounds per day, and can enter a fervor or end it as a free action. While in this fervor, the mystery cultist gains a +2 sacred bonus on all weapon attack and damage rolls, DR 5/evil, and a +2 bonus to her caster level for the purposes of determining the range, duration, and level-dependent effects of spells. In addition, her base speed increases by 10 feet. A mystery cultist takes a -4 penalty on Charisma checks and Charisma-based skill checks during the fervor and for a number of minutes afterward equal to 2x the number of rounds spent in the religious fervor.|MysteryCultistLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mystery Cultist ~ Fervor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysteryCultistClassFeatures.Mystery Cultist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The mystery cultist can enter a religious fervor for %1 rounds per day, and can enter a fervor or end it as a free action. While in this fervor, the mystery cultist gains a +2 sacred bonus on all weapon attack and damage rolls, DR 5/evil, and a +2 bonus to her caster level for the purposes of determining the range, duration, and level-dependent effects of spells. In addition, her base speed increases by 10 feet. A mystery cultist takes a -4 penalty on Charisma checks and Charisma-based skill checks during the fervor and for a number of minutes afterward equal to 2x the number of rounds spent in the religious fervor.|MysteryCultistLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_class.lst",
+    "sha256": "89b04441fac772df9deb9ef407f7614f74d7de8b4ee3d436b8872254e163dbf0",
+    "line": 18,
+    "record_key": "Mystery Cultist ~ Fervor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

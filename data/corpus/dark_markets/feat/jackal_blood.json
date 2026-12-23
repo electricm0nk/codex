@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Jackal Blood",
+    "category": "General",
+    "name": "Jackal Blood",
+    "description": "A jackalwere crouches somewhere in your family tree. A jackalwere crouches somewhere in your family tree. You gain a +4 bonus on saving throws to resist spells or effects that would cause you to fall asleep. You also gain a +2 bonus on Listen checks.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_feats.lst",
+    "sha256": "fc09fb03236c1903f8eb852224abc90e829886196a1d2c6e23aa24d3cd340a91",
+    "line": 7,
+    "record_key": "Jackal Blood"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

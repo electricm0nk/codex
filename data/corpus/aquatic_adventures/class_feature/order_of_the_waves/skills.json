@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Order of the Waves ~ Skills",
+    "name": "Skills",
+    "class": "Order of the Waves",
+    "description": "An order of the waves cavalier adds Knowledge (geography) and Perception to his class skills. He can attempt Knowledge (geography) checks untrained, but if he has ranks in the skill, he adds +%1 to all Knowledge (geography) checks that involve finding an underwater location.|(max(1,(CavalierLVL/2)))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Waves ~ Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An order of the waves cavalier adds Knowledge (geography) and Perception to his class skills. He can attempt Knowledge (geography) checks untrained, but if he has ranks in the skill, he adds +%1 to all Knowledge (geography) checks that involve finding an underwater location.|(max(1,(CavalierLVL/2)))"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Knowledge (Geography)=Find underwater location|(max(1,(CavalierLVL/2)))|PRESKILL:1,Knowledge (Geography)=1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Geography)|Perception"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 136,
+    "record_key": "Order of the Waves ~ Skills"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,136 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 0.0,
+    "description": "Dual Intelligent; NG and LE; Ego 10; Senses 30 ft; Int 12, Wis 10, Cha 10; Empathy; Wielder may change energy type of spells he casts to electricity",
+    "key": "Staff of the Slain ~ AandL",
+    "name": "Staff of the Slain",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "STAT",
+          "INT",
+          "4",
+          "TYPE=Enhancement"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Staff of the Slain ~ AandL"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Quarterstaff"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Melee.TwoHanded.Simple.Double.Standard.Bludgeoning.Quarterstaff.Artifact.Major"
+      },
+      {
+        "key": "ALTTYPE",
+        "value": "Magic.Weapon.Resizable.Melee.Bludgeoning"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "ALTCRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "ALTCRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "ALTDAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +5 ~ Weapon.Special Ability ~ Spell Storing ~ Melee.Special Ability ~ Shock ~ Weapon"
+      },
+      {
+        "key": "ALTEQMOD",
+        "value": "Special Ability ~ +5 ~ Weapon.Special Ability ~ Shock ~ Weapon"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff of the Slain|TIMES=ATWILL|CASTERLEVEL=20|Detect Magic|Ventriloquism,11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff of the Slain|TIMES=3|CASTERLEVEL=20|Create Water|Major Image,14|Veil,19"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff of the Slain (day only)|TIMES=3|CASTERLEVEL=20|Dimension Door"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff of the Slain (night only)|TIMES=3|CASTERLEVEL=20|Lightning Bolt,14"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff of the Slain|CASTERLEVEL=20|Hallucinatory Terrain,16|Mirage Arcana,17"
+      },
+      {
+        "key": "SPROP",
+        "value": "Dual Intelligent; NG and LE; Ego 10; Senses 30 ft; Int 12, Wis 10, Cha 10; Empathy; Wielder may change energy type of spells he casts to electricity"
+      }
+    ],
+    "weight_lbs": 6.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 17,
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_arms_armor.lst",
+    "record_key": "Staff of the Slain ~ AandL",
+    "sha256": "180b0b5a0b033fcfd807bc5a0a2b8e2822107f8843ac431b9dcef706dcb13fd4"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

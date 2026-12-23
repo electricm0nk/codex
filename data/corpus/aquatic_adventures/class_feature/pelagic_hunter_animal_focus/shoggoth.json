@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Pelagic Hunter Animal Focus ~ Shoggoth",
+    "name": "Shoggoth",
+    "class": "Hunter",
+    "description": "Get +%1 competence bonus on Perception checks|PelagicHunterShoggothBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pelagic Hunter Animal Focus ~ Shoggoth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PelagicHunterFocusAbility"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PelagicHunterShoggothBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Get +%1 competence bonus on Perception checks|PelagicHunterShoggothBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "and reduce the flanking bonuses of creatures flanking it by 1.|PREVARLT:HunterAnimalFocusLVL,12"
+      },
+      {
+        "key": "DESC",
+        "value": "and can't be flanked.|PREVARGTEQ:HunterAnimalFocusLVL,12"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Acrobatics|PelagicHunterShoggothBonus|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterShoggothBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterShoggothBonus|1|PREVARGTEQ:HunterAnimalFocusLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterShoggothBonus|1|PREVARGTEQ:HunterAnimalFocusLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 162,
+    "record_key": "Pelagic Hunter Animal Focus ~ Shoggoth"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

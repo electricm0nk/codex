@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Pesh Euphoria",
+    "category": "General",
+    "name": "Pesh Euphoria",
+    "description": "Your pesh-addled mind is difficult to influence. Your pesh-addled mind is difficult to influence. You gain a +2 bonus to Will saves if you have used pesh in the past hour. If you fail a saving throw against an enchantment effect while you are under the effects of pesh, you can attempt it again 1 round later at the same DC; this feat only gives you one extra chance to succeed on the saving throw.",
+    "prerequisites": [
+      "PREMULT:1,[PRETEMPLATE:1,Pesh Addict],[PREABILITY:1,CATEGORY=FEAT,Sahir-Afiyun]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_feats.lst",
+    "sha256": "fc09fb03236c1903f8eb852224abc90e829886196a1d2c6e23aa24d3cd340a91",
+    "line": 10,
+    "record_key": "Pesh Euphoria"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

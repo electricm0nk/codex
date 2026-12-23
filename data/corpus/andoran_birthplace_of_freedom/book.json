@@ -4,19 +4,8 @@
   "id": "andoran_birthplace_of_freedom",
   "kinds": {
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "andoran_birthplace_of_freedom:feat:eagle_s_resolve",
-          "andoran_birthplace_of_freedom:feat:expert_boarder",
-          "andoran_birthplace_of_freedom:feat:falcon_s_cry",
-          "andoran_birthplace_of_freedom:feat:legionnaire_s_inspiration",
-          "andoran_birthplace_of_freedom:feat:primal_ancestry",
-          "andoran_birthplace_of_freedom:feat:secret_capital",
-          "andoran_birthplace_of_freedom:feat:strongarm",
-          "andoran_birthplace_of_freedom:feat:twilight_tattoo"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 8,
       "pcgen": 8
     },
     "monster": {
@@ -104,7 +93,7 @@
   "license": {
     "copyright_lines": 11,
     "isogl": true,
-    "records_processed": 2,
+    "records_processed": 10,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3,
@@ -160,44 +149,48 @@
         "date": "2015-05"
       }
     ],
+    "feat_gap_arm": [
+      {
+        "at": 31,
+        "variant": "Abof"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 31
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 31
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 31
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 49,
-        "variant": "AndoranBirthplaceOfFreedom"
+        "variant": "Abof"
       }
     ],
     "rule_set_book_feat_catalog": [
       {
         "at": 49,
-        "variant": "AndoranBirthplaceOfFreedom"
+        "variant": "Abof"
       }
     ],
     "rule_set_variant": [
       {
         "at": 49,
-        "variant": "AndoranBirthplaceOfFreedom"
-      }
-    ],
-    "spell_ingest_books": [
-      {
-        "already_ingested": "None",
-        "at": 30,
-        "copy_variants": "false",
-        "dedup_within_book": "false",
-        "display_name": "Andoran, Birthplace of Freedom",
-        "lst_rel": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_spells.lst",
-        "spell_id": "andoran_birthplace_of_freedom",
-        "table_id": "andoran_birthplace_of_freedom/spell_list/SPELL_LIST"
+        "variant": "Abof"
       }
     ]
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id andoran_birthplace_of_freedom --pcgen-path pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom (after the join's generators), then check",
-      "what": "feat: 8 unit(s) not made in the lane",
-      "where": "data/corpus/andoran_birthplace_of_freedom/feat/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id andoran_birthplace_of_freedom --pcgen-path pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom (after the join's generators), then check",
       "what": "monster: 8 unit(s) not made in the lane",

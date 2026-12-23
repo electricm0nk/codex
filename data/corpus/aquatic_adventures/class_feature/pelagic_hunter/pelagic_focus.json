@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Pelagic Hunter ~ Pelagic Focus",
+    "name": "Pelagic Focus",
+    "class": "Hunter",
+    "description": "Unlike with a normal hunter's animal focus, pelagic focus allows the hunter to contact magical deep sea creatures instead of animals. This alters animal focus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pelagic Hunter ~ Pelagic Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hunter Class Features.PelagicHunterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PelagicHunterFocusPool|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Unlike with a normal hunter's animal focus, pelagic focus allows the hunter to contact magical deep sea creatures instead of animals. This alters animal focus."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Pelagic Hunter Focus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Hunter Animal Focus|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Hunter Animal Focus|-1|PRECLASS:1,Hunter=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterFocusPool|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterFocusPool|1|PRECLASS:1,Hunter=8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 149,
+    "record_key": "Pelagic Hunter ~ Pelagic Focus"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

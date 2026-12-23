@@ -224,6 +224,15 @@ const EQUIPMENT_BOOK_HHH: &str = "HHH";
 const EQUIPMENT_BOOK_HEOG: &str = "HEOG";
 // Blood of the Beast, a Player Companion book added the same way (one equipment modifier, no items).
 const EQUIPMENT_BOOK_BOTB: &str = "BOTB";
+const EQUIPMENT_BOOK_AQUATIC_ADVENTURES: &str = "AquA";
+const EQUIPMENT_BOOK_ARTIFACTS_AND_LEGENDS: &str = "AandL";
+const EQUIPMENT_BOOK_CHRONICLE_OF_THE_RIGHTEOUS: &str = "CotR";
+const EQUIPMENT_BOOK_CITIES_OF_GOLARION: &str = "CoG";
+const EQUIPMENT_BOOK_CITY_OF_STRANGERS: &str = "CoS";
+const EQUIPMENT_BOOK_CLASSIC_TREASURES_REVISITED: &str = "CTR";
+const EQUIPMENT_BOOK_DARK_MARKETS: &str = "DM";
+const EQUIPMENT_BOOK_DISTANT_WORLDS: &str = "DW";
+const EQUIPMENT_BOOK_PATHFINDER_SOCIETY_FIELD_GUIDE: &str = "PFSFG";
 
 /// Refuses to ship a description whose rendering the player would see as
 /// broken PCGen syntax -- an unsubstituted `%N`/`%<KEYWORD>` reference or a
@@ -868,6 +877,71 @@ const BOOK_INPUTS: &[BookInput] = &[
         code: EQUIPMENT_BOOK_BOTB,
         slug: "blood_of_the_beast",
         files: &["pathfinder/paizo/player_companion/blood_of_the_beast/botb_equipmods.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_AQUATIC_ADVENTURES,
+        slug: "aquatic_adventures",
+        files: &[
+            "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_equip.lst",
+            "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_ARTIFACTS_AND_LEGENDS,
+        slug: "artifacts_and_legends",
+        files: &[
+            "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_arms_armor.lst",
+            "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_magic_items.lst",
+            "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equipmods.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CHRONICLE_OF_THE_RIGHTEOUS,
+        slug: "chronicle_of_the_righteous",
+        files: &[
+            "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_equip_arms_armor.lst",
+            "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_equip_general.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CITIES_OF_GOLARION,
+        slug: "cities_of_golarion",
+        files: &["pathfinder/paizo/campaign_setting/cities_of_golarion/cog_equip_general.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CITY_OF_STRANGERS,
+        slug: "city_of_strangers",
+        files: &["pathfinder/paizo/campaign_setting/city_of_strangers/cos_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_CLASSIC_TREASURES_REVISITED,
+        slug: "classic_treasures_revisited",
+        files: &[
+            "pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_equip_arms_armor.lst",
+            "pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_DARK_MARKETS,
+        slug: "dark_markets",
+        files: &[
+            "pathfinder/paizo/campaign_setting/dark_markets/dm_equip_arms_armor.lst",
+            "pathfinder/paizo/campaign_setting/dark_markets/dm_equip_general.lst",
+            "pathfinder/paizo/campaign_setting/dark_markets/dm_equip_magic_items.lst",
+        ],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_DISTANT_WORLDS,
+        slug: "distant_worlds",
+        files: &["pathfinder/paizo/campaign_setting/distant_worlds/dw_equip.lst"],
+    },
+    BookInput {
+        code: EQUIPMENT_BOOK_PATHFINDER_SOCIETY_FIELD_GUIDE,
+        slug: "pathfinder_society_field_guide",
+        files: &[
+            "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equip.lst",
+            "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equipmods.lst",
+        ],
     },
 ];
 

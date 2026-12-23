@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Bloatmage ~ Corpulence",
+    "name": "Corpulence",
+    "class": "Bloatmage",
+    "description": "At 3rd level, a bloatmage becomes so massive that her rolls of fatty, blood-laden flesh grant her a +1 natural armor bonus. At 7th level, this bonus increases to +2 but reduces her speed by 10 feet. This penalty stacks with the penalty from the Bloatmage Initiate feat. This reduction in speed can never reduce the bloatmage's speed below 5 feet, nor does it affect magical flying effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloatmage ~ Corpulence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloatmage Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, a bloatmage becomes so massive that her rolls of fatty, blood-laden flesh grant her a +1 natural armor bonus. At 7th level, this bonus increases to +2 but reduces her speed by 10 feet. This penalty stacks with the penalty from the Bloatmage Initiate feat. This reduction in speed can never reduce the bloatmage's speed below 5 feet, nor does it affect magical flying effects."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AC_NaturalArmor|1+(BloatmageLVL>=7)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_abilities_class.lst",
+    "sha256": "fa1d14430990d74f87372c8b81a40d83af0453f627fed3d4164820f12852254c",
+    "line": 11,
+    "record_key": "Bloatmage ~ Corpulence"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -18,44 +18,18 @@
       "pcgen": 1
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "chronicle_of_the_righteous:class_feature:mystery_cultist_blessed",
-          "chronicle_of_the_righteous:class_feature:mystery_cultist_brand_of_healing",
-          "chronicle_of_the_righteous:class_feature:mystery_cultist_celestial_boon",
-          "chronicle_of_the_righteous:class_feature:mystery_cultist_fervor",
-          "chronicle_of_the_righteous:class_feature:mystery_cultist_glorious_aura",
-          "chronicle_of_the_righteous:class_feature:mystery_cultist_incorruptible",
-          "chronicle_of_the_righteous:class_feature:mystery_cultist_obedience",
-          "chronicle_of_the_righteous:class_feature:mystery_cultist_sacred_haven",
-          "chronicle_of_the_righteous:class_feature:mystery_cultist_summon_celestial"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 9,
       "pcgen": 9
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "chronicle_of_the_righteous:equipment:angel_s_clarion",
-          "chronicle_of_the_righteous:equipment:chronicle_of_the_righteous",
-          "chronicle_of_the_righteous:equipment:empyreal_armor",
-          "chronicle_of_the_righteous:equipment:splendorous_ring",
-          "chronicle_of_the_righteous:equipment:staff_of_wings",
-          "chronicle_of_the_righteous:equipment:starknife_of_the_void",
-          "chronicle_of_the_righteous:equipment:sword_of_vengeance"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 7,
       "pcgen": 7
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "chronicle_of_the_righteous:feat:celestial_obedience"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 1,
       "pcgen": 1
     },
     "monster": {
@@ -114,8 +88,8 @@
   "license": {
     "copyright_lines": 14,
     "isogl": true,
-    "records_processed": 183,
-    "records_redacted": 79,
+    "records_processed": 200,
+    "records_redacted": 80,
     "third_party_copyright_lines": [
       3,
       4,
@@ -179,9 +153,62 @@
         "file": "cotr_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 32,
+        "code": "CotR"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 42
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 42
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 42
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 42,
+        "code": "CotR"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 42
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 39
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 34,
+        "variant": "ChronicleOfTheRighteous"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 34
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 34
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 34
       }
     ],
     "rule_set_book_content_dump": [
@@ -201,18 +228,6 @@
         "at": 52,
         "variant": "ChronicleOfTheRighteous"
       }
-    ],
-    "spell_ingest_books": [
-      {
-        "already_ingested": "None",
-        "at": 33,
-        "copy_variants": "false",
-        "dedup_within_book": "false",
-        "display_name": "Chronicle of the Righteous",
-        "lst_rel": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_spells.lst",
-        "spell_id": "chronicle_of_the_righteous",
-        "table_id": "chronicle_of_the_righteous/spell_list/SPELL_LIST"
-      }
     ]
   },
   "schema_version": 1,
@@ -221,21 +236,6 @@
       "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
       "what": "class: 1 unit(s) not made in the lane",
       "where": "data/corpus/chronicle_of_the_righteous/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
-      "what": "class_feature: 9 unit(s) not made in the lane",
-      "where": "data/corpus/chronicle_of_the_righteous/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
-      "what": "equipment: 7 unit(s) not made in the lane",
-      "where": "data/corpus/chronicle_of_the_righteous/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/chronicle_of_the_righteous/feat/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",

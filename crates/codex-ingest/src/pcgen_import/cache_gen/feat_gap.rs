@@ -345,6 +345,60 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
             "pathfinder/paizo/player_companion/blood_of_the_beast/support/dep_feats_botb.lst",
         ],
     },
+    BookSpec {
+        rule_set: RuleSetId::Abof,
+        book_id: "andoran_birthplace_of_freedom",
+        dir: "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom",
+        files: &["pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::AquaticAdventures,
+        book_id: "aquatic_adventures",
+        dir: "pathfinder/paizo/campaign_setting/aquatic_adventures",
+        files: &["pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::ArtifactsAndLegends,
+        book_id: "artifacts_and_legends",
+        dir: "pathfinder/paizo/campaign_setting/artifacts_and_legends",
+        files: &["pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::ChronicleOfTheRighteous,
+        book_id: "chronicle_of_the_righteous",
+        dir: "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous",
+        files: &["pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::Cog,
+        book_id: "cities_of_golarion",
+        dir: "pathfinder/paizo/campaign_setting/cities_of_golarion",
+        files: &["pathfinder/paizo/campaign_setting/cities_of_golarion/cog_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::CityOfStrangers,
+        book_id: "city_of_strangers",
+        dir: "pathfinder/paizo/campaign_setting/city_of_strangers",
+        files: &["pathfinder/paizo/campaign_setting/city_of_strangers/cos_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::ClassicTreasuresRevisited,
+        book_id: "classic_treasures_revisited",
+        dir: "pathfinder/paizo/campaign_setting/classic_treasures_revisited",
+        files: &["pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::DarkMarkets,
+        book_id: "dark_markets",
+        dir: "pathfinder/paizo/campaign_setting/dark_markets",
+        files: &["pathfinder/paizo/campaign_setting/dark_markets/dm_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::PathfinderSocietyFieldGuide,
+        book_id: "pathfinder_society_field_guide",
+        dir: "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide",
+        files: &["pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_feats.lst"],
+    },
 ];
 
 /// Hoisted to `cache_gen` (R14-04).

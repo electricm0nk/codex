@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Pearl Seeker ~ Vision Magic",
+    "name": "Vision Magic",
+    "class": "Paladin",
+    "description": "[NOT IMPLEMENTED] A pearl seeker casts divine spells spontaneously, using the spells known and spells per day from the bloodrager progression table. At 7th level, she gains slipstream as a bonus 1st-level spell known; at 10th level, she gains ride the waves as a bonus 2nd-level spell known; at 13th level, she gains fluid form as a bonus 3rd-level spell known; and at 16th level, she gains seamantle as a bonus 4th-level spell known. She also adds hydraulic push and hydraulic torrent (as a 1st and 3rd level spells, respectively) to her paladin spell list (but must learn these spells as normal). This ability alters the paladin's spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pearl Seeker ~ Vision Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.Pearl SeekerClassFeatures"
+      },
+      {
+        "key": "DESC",
+        "value": "[NOT IMPLEMENTED] A pearl seeker casts divine spells spontaneously, using the spells known and spells per day from the bloodrager progression table. At 7th level, she gains slipstream as a bonus 1st-level spell known; at 10th level, she gains ride the waves as a bonus 2nd-level spell known; at 13th level, she gains fluid form as a bonus 3rd-level spell known; and at 16th level, she gains seamantle as a bonus 4th-level spell known. She also adds hydraulic push and hydraulic torrent (as a 1st and 3rd level spells, respectively) to her paladin spell list (but must learn these spells as normal). This ability alters the paladin's spells."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 39,
+    "record_key": "Pearl Seeker ~ Vision Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

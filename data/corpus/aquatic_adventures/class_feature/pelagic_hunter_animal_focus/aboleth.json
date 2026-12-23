@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Pelagic Hunter Animal Focus ~ Aboleth",
+    "name": "Aboleth",
+    "class": "Hunter",
+    "description": "Get +%1 morale bonus on saves against divine spells and spell-like abilities.|PelagicHunterAbolethBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pelagic Hunter Animal Focus ~ Aboleth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PelagicHunterFocusAbility"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PelagicHunterAbolethBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Get +%1 morale bonus on saves against divine spells and spell-like abilities.|PelagicHunterAbolethBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterAbolethBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterAbolethBonus|1|PREVARGTEQ:HunterAnimalFocusLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterAbolethBonus|1|PREVARGTEQ:HunterAnimalFocusLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 on saves vs. divine spells and spell-like abilities.|PelagicHunterAbolethBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 152,
+    "record_key": "Pelagic Hunter Animal Focus ~ Aboleth"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

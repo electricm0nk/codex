@@ -13,41 +13,18 @@
       "pcgen": 1
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "city_of_strangers:class_feature:bloatmage_absorb_bloodline",
-          "city_of_strangers:class_feature:bloatmage_bloat",
-          "city_of_strangers:class_feature:bloatmage_blood_pool",
-          "city_of_strangers:class_feature:bloatmage_corpulence",
-          "city_of_strangers:class_feature:bloatmage_hemophilia",
-          "city_of_strangers:class_feature:bloatmage_spells_per_day_spells_known",
-          "city_of_strangers:class_feature:bloatmage_weapon_and_armor_proficiency"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 7,
       "pcgen": 7
     },
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "city_of_strangers:equipment:body_fat",
-          "city_of_strangers:equipment:death_s_head_talisman_10_hd",
-          "city_of_strangers:equipment:death_s_head_talisman_14_hd",
-          "city_of_strangers:equipment:death_s_head_talisman_18_hd",
-          "city_of_strangers:equipment:death_s_head_talisman_24_hd",
-          "city_of_strangers:equipment:halflight_charm"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 6,
       "pcgen": 6
     },
     "feat": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "city_of_strangers:feat:bloatmage_initiate"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 1,
       "pcgen": 1
     },
     "monster": {
@@ -78,7 +55,7 @@
   "license": {
     "copyright_lines": 12,
     "isogl": true,
-    "records_processed": 0,
+    "records_processed": 14,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       4,
@@ -110,9 +87,62 @@
         "file": "cos_abilities_class.lst"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 34,
+        "code": "CoS"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 44
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 44
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 44
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 44,
+        "code": "CoS"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 44
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 41
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 36,
+        "variant": "CityOfStrangers"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 36
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 36
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 36
       }
     ],
     "rule_set_book_content_dump": [
@@ -140,21 +170,6 @@
       "command": "python3 scripts/book_lane.py run --id city_of_strangers --pcgen-path pathfinder/paizo/campaign_setting/city_of_strangers (after the join's generators), then check",
       "what": "class: 1 unit(s) not made in the lane",
       "where": "data/corpus/city_of_strangers/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id city_of_strangers --pcgen-path pathfinder/paizo/campaign_setting/city_of_strangers (after the join's generators), then check",
-      "what": "class_feature: 7 unit(s) not made in the lane",
-      "where": "data/corpus/city_of_strangers/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id city_of_strangers --pcgen-path pathfinder/paizo/campaign_setting/city_of_strangers (after the join's generators), then check",
-      "what": "equipment: 6 unit(s) not made in the lane",
-      "where": "data/corpus/city_of_strangers/equipment/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id city_of_strangers --pcgen-path pathfinder/paizo/campaign_setting/city_of_strangers (after the join's generators), then check",
-      "what": "feat: 1 unit(s) not made in the lane",
-      "where": "data/corpus/city_of_strangers/feat/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id city_of_strangers --pcgen-path pathfinder/paizo/campaign_setting/city_of_strangers (after the join's generators), then check",

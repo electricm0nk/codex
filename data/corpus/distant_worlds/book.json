@@ -4,14 +4,8 @@
   "id": "distant_worlds",
   "kinds": {
     "equipment": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "distant_worlds:equipment:pressure_suit",
-          "distant_worlds:equipment:pressure_suit_helm",
-          "distant_worlds:equipment:shobhad_longrifle"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "held": 3,
       "pcgen": 3
     },
     "language": {
@@ -69,8 +63,8 @@
   "license": {
     "copyright_lines": 8,
     "isogl": true,
-    "records_processed": 2,
-    "records_redacted": 0,
+    "records_processed": 5,
+    "records_redacted": 1,
     "third_party_copyright_lines": [
       3,
       4,
@@ -97,31 +91,46 @@
         "date": "2014-08"
       }
     ],
+    "equipment_catalog_book": [
+      {
+        "at": 37,
+        "code": "DW"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 47
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 47
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 47
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 47,
+        "code": "DW"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 47
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 44
-      }
-    ],
-    "spell_ingest_books": [
-      {
-        "already_ingested": "None",
-        "at": 37,
-        "copy_variants": "false",
-        "dedup_within_book": "false",
-        "display_name": "Pathfinder Campaign Setting: Distant Worlds",
-        "lst_rel": "pathfinder/paizo/campaign_setting/distant_worlds/dw_spells.lst",
-        "spell_id": "distant_worlds",
-        "table_id": "distant_worlds/spell_list/SPELL_LIST"
       }
     ]
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id distant_worlds --pcgen-path pathfinder/paizo/campaign_setting/distant_worlds (after the join's generators), then check",
-      "what": "equipment: 3 unit(s) not made in the lane",
-      "where": "data/corpus/distant_worlds/equipment/"
-    },
     {
       "command": "python3 scripts/book_lane.py run --id distant_worlds --pcgen-path pathfinder/paizo/campaign_setting/distant_worlds (after the join's generators), then check",
       "what": "monster: 6 unit(s) not made in the lane",

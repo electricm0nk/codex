@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Order of the Waves ~ Edicts",
+    "name": "Edicts",
+    "class": "Order of the Waves",
+    "description": "The cavalier must perpetually seek out and explore new places and secrets under the sea, stopping only to fight to protect his newfound treasures and his people from undersea threats (typically evil undersea races like sahuagin, but alternatively goodly or neutral enemy races for cavaliers from evil races).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Waves ~ Edicts"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier must perpetually seek out and explore new places and secrets under the sea, stopping only to fight to protect his newfound treasures and his people from undersea threats (typically evil undersea races like sahuagin, but alternatively goodly or neutral enemy races for cavaliers from evil races)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 135,
+    "record_key": "Order of the Waves ~ Edicts"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

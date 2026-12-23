@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquakineticist ~ Ocean's Caress",
+    "name": "Ocean's Caress",
+    "class": "Alchemist",
+    "description": "An aquakineticist can breathe underwater as easily as she breathes air, and she gains cold adaptation as a bonus utility wild talent, adding half her kineticist level to her cold resistance from cold adaptation. By accepting 1 point of burn, she can increase her cold resistance by an additional 3, stacking with the resistance she gains from cold adaptation. If her total cold resistance from this ability would ever be 40 or higher, she gains cold immunity instead. All cold resistance and immunity from this ability also applies to pressure damage, and she adjusts to a new pressure all at once afer making five Fortitude saves, rather than 100 feet at a time (see Pressure on page 48). Whenever she accepts burn while using a water wild talent, the water coalescing around her doubles her cold resistance for 1 round (which might trigger cold immunity). She can dismiss or restore this effect as an immediate action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquakineticist ~ Ocean's Caress"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.AquakineticistClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An aquakineticist can breathe underwater as easily as she breathes air, and she gains cold adaptation as a bonus utility wild talent, adding half her kineticist level to her cold resistance from cold adaptation. By accepting 1 point of burn, she can increase her cold resistance by an additional 3, stacking with the resistance she gains from cold adaptation. If her total cold resistance from this ability would ever be 40 or higher, she gains cold immunity instead. All cold resistance and immunity from this ability also applies to pressure damage, and she adjusts to a new pressure all at once afer making five Fortitude saves, rather than 100 feet at a time (see Pressure on page 48). Whenever she accepts burn while using a water wild talent, the water coalescing around her doubles her cold resistance for 1 round (which might trigger cold immunity). She can dismiss or restore this effect as an immediate action."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wild Talent ~ Cold Adaptation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 16,
+    "record_key": "Aquakineticist ~ Ocean's Caress"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

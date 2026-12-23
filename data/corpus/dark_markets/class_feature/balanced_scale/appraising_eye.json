@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Balanced Scale ~ Appraising Eye",
+    "name": "Appraising Eye",
+    "class": "Balanced Scale",
+    "description": "You gain a +2 sacred bonus to all Appraise checks, and can appraise an item with 1 full-round action, instead of 1 minute, if you take a -10 penalty.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Balanced Scale ~ Appraising Eye"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 sacred bonus to all Appraise checks, and can appraise an item with 1 full-round action, instead of 1 minute, if you take a -10 penalty."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Appraise|2|TYPE=Sacred"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_class.lst",
+    "sha256": "bf4d0309f9d937fc21817da1d6977b64bc61e54329919ec966a43b24dafc5480",
+    "line": 9,
+    "record_key": "Balanced Scale ~ Appraising Eye"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}
