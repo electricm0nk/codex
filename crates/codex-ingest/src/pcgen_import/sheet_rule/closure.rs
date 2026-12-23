@@ -1235,13 +1235,13 @@ pub(crate) mod tests {
     fn the_book_subtree_is_keyed_by_game_system() {
         assert_eq!(BOOKS_RELATIVE.books(GameSystem::Pathfinder1e), &["pathfinder/paizo/roleplaying_game"]);
         let table = system_books::BOOK_DIRS.books(GameSystem::Pathfinder1e);
-        assert_eq!(table.len(), 69); // + 11 STC-50 batch 1 books, + 8 batch 2 books; 42 + monster_hunters_handbook + animal_archive + martial_arts_handbook + advanced_class_origins
+        assert_eq!(table.len(), 68); // + 11 STC-50 batch 1 books, + 7 batch 2 books; 42 + monster_hunters_handbook + animal_archive + martial_arts_handbook + advanced_class_origins
         // + occult_origins + haunted_heroes_handbook + heroes_of_golarion + blood_of_the_beast
         assert!(table.iter().all(|d| d.starts_with("pathfinder/")));
         let ids: Vec<&str> = table.iter().map(|d| d.rsplit('/').next().unwrap_or_default()).collect();
         assert!(ids.windows(2).all(|w| w[0] < w[1]), "rows sorted by book id, no id twice: {ids:?}");
         let outside = table.iter().filter(|d| !d.starts_with("pathfinder/paizo/roleplaying_game/")).count();
-        assert_eq!(outside, 44); // + 11 STC-50 batch 1 books (campaign_setting), + 8 batch 2 books; + advanced_class_origins, occult_origins, haunted_heroes_handbook, heroes_of_golarion, blood_of_the_beast (player_companion)
+        assert_eq!(outside, 43); // + 11 STC-50 batch 1 books (campaign_setting), + 7 batch 2 books; + advanced_class_origins, occult_origins, haunted_heroes_handbook, heroes_of_golarion, blood_of_the_beast (player_companion)
         for other in GameSystem::ALL.into_iter().filter(|s| *s != GameSystem::Pathfinder1e) {
             assert!(system_books::BOOK_DIRS.books(other).is_empty(), "{other}");
         }

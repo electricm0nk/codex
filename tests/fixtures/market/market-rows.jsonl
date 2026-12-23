@@ -7237,9 +7237,6 @@
 {"category":"General","key":"Blue Priest","list":"Magic","types":["Magic","Potion","Consumable"]}
 {"category":"General","key":"Night Light Stout","list":"Magic","types":["Magic","Potion","Consumable"]}
 {"category":"General","key":"Red Cardinal Wine","list":"Magic","types":["Magic","Potion","Consumable"]}
-{"category":"ArmsArmor","key":"Deadflesh Waraxe","list":"Magic","types":["Magic","Cursed"]}
-{"category":"MagicItems","key":"Gem of Dreams","list":"Magic","types":["Artifact","Major"]}
-{"category":"MagicItems","key":"Raven Bracers","list":"Magic","types":["Magic","Wondrous","Wrist","Bracer"]}
 {"category":"ArmsArmor","key":"Crowcaller","list":"Magic","types":["Weapon","Magic","Resizable","Melee","TwoHanded","Martial","Specific","Slashing","Axe"]}
 {"category":"ArmsArmor","key":"Midsummer Sickle","list":"Magic","types":["Weapon","Magic","Resizable","Melee","Light","Finesseable","Simple","Specific","Slashing","Sickle","BladeLight"]}
 {"category":"General","key":"Beguiling Bangles","list":"Magic","types":["Magic","Wondrous","Amulet"]}

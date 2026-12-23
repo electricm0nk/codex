@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 10198,
+  "catalog_rows": 10193,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -18888,20 +18888,6 @@
       "reason": "duplicate_key"
     },
     {
-      "book": "DUNG",
-      "key": "Codex-Named Unit (equipment_dungeons_of_golarion_dung_equip_arms_armor_lst_6)",
-      "list": "Gear",
-      "name": "Codex-Named Unit (equipment_dungeons_of_golarion_dung_equip_arms_armor_lst_6)",
-      "reason": "codex_named_unit"
-    },
-    {
-      "book": "DUNG",
-      "key": "Codex-Named Unit (equipment_dungeons_of_golarion_dung_equip_magic_items_lst_4)",
-      "list": "Magic",
-      "name": "Codex-Named Unit (equipment_dungeons_of_golarion_dung_equip_magic_items_lst_4)",
-      "reason": "codex_named_unit"
-    },
-    {
       "book": "PCFG",
       "key": "Darkflare",
       "list": "Gear",
@@ -19795,26 +19781,26 @@
       "source": 104
     },
     {
-      "dropped": 252,
+      "dropped": 251,
       "dropped_by_reason": {
-        "codex_named_unit": 97,
+        "codex_named_unit": 96,
         "duplicate_key": 155
       },
       "list": "Gear",
       "shown": 2382,
       "shown_with_no_type_tags": 215,
-      "source": 2634
+      "source": 2633
     },
     {
-      "dropped": 134,
+      "dropped": 133,
       "dropped_by_reason": {
-        "codex_named_unit": 42,
+        "codex_named_unit": 41,
         "duplicate_key": 92
       },
       "list": "Magic",
-      "shown": 4229,
+      "shown": 4226,
       "shown_with_no_type_tags": 0,
-      "source": 4363
+      "source": 4359
     },
     {
       "dropped": 7,

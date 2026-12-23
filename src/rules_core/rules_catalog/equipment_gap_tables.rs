@@ -89,7 +89,6 @@ pub fn equipment_gap_rows() -> impl Iterator<Item = &'static EquipmentGapRow> {
         &*DISTANT_WORLDS_GAP_ROWS,
         &*PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS,
         &*DARK_MARKETS_GAP_ROWS,
-        &*DUNGEONS_OF_GOLARION_GAP_ROWS,
         &*FACTION_GUIDE_GAP_ROWS,
         &*GUIDE_TO_THE_RIVER_KINGDOMS_GAP_ROWS,
         &*HEART_OF_THE_JUNGLE_GAP_ROWS,
@@ -220,8 +219,6 @@ pub static PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS: crate::rules_core::rules_cat
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS");
 pub static DARK_MARKETS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/DARK_MARKETS_GAP_ROWS");
-pub static DUNGEONS_OF_GOLARION_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
-    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/DUNGEONS_OF_GOLARION_GAP_ROWS");
 pub static FACTION_GUIDE_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/FACTION_GUIDE_GAP_ROWS");
 pub static GUIDE_TO_THE_RIVER_KINGDOMS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =

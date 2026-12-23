@@ -584,7 +584,6 @@ fn main() {
         "dark_markets",
         "distant_worlds",
         "pathfinder_society_field_guide",
-        "dungeons_of_golarion",
         "faction_guide",
         "guide_to_the_river_kingdoms",
         "heart_of_the_jungle",

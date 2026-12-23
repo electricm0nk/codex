@@ -1206,7 +1206,6 @@ const BOOK_SOURCE_DATES: &[(&str, &str)] = &[
     ("distant_worlds", "2014-08"),
     ("dragon_empires_gazetteer", "2012-02"),
     ("pathfinder_society_field_guide", "2011-08"),
-    ("dungeons_of_golarion", "2011-07"),
     ("faction_guide", "2010-06"),
     ("guide_to_the_river_kingdoms", "2010-03"),
     ("heart_of_the_jungle", "2010-07"),

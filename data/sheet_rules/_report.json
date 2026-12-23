@@ -1,8 +1,8 @@
 {
-  "records": 56736,
-  "converted": 56735,
+  "records": 56711,
+  "converted": 56710,
   "refused": 1,
-  "rules_written": 87787,
+  "rules_written": 87740,
   "var_tables": 7146,
   "by_kind": {
     "ability": {
@@ -36,8 +36,8 @@
       "refused": 0
     },
     "equipment": {
-      "records": 7995,
-      "converted": 7995,
+      "records": 7990,
+      "converted": 7990,
       "refused": 0
     },
     "equipment_modifier": {
@@ -51,18 +51,18 @@
       "refused": 0
     },
     "language": {
-      "records": 168,
-      "converted": 168,
+      "records": 167,
+      "converted": 167,
       "refused": 0
     },
     "monster": {
-      "records": 1315,
-      "converted": 1315,
+      "records": 1314,
+      "converted": 1314,
       "refused": 0
     },
     "monster_ability": {
-      "records": 3945,
-      "converted": 3945,
+      "records": 3933,
+      "converted": 3933,
       "refused": 0
     },
     "power": {
@@ -86,13 +86,13 @@
       "refused": 0
     },
     "spell": {
-      "records": 3039,
-      "converted": 3039,
+      "records": 3037,
+      "converted": 3037,
       "refused": 0
     },
     "template": {
-      "records": 2335,
-      "converted": 2335,
+      "records": 2331,
+      "converted": 2331,
       "refused": 0
     },
     "trait": {

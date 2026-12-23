@@ -106,7 +106,6 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/campaign_setting/dark_markets",
     "pathfinder/paizo/campaign_setting/distant_worlds",
     "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
-    "pathfinder/paizo/campaign_setting/dungeons_of_golarion",
     "pathfinder/paizo/campaign_setting/faction_guide",
     "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms",
     "pathfinder/paizo/player_companion/haunted_heroes_handbook",

@@ -462,7 +462,6 @@ const REPLACED: &[&str] = &[
     "equipment_gap_tables/DISTANT_WORLDS_GAP_ROWS",
     "equipment_gap_tables/PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS",
     "equipment_gap_tables/DARK_MARKETS_GAP_ROWS",
-    "equipment_gap_tables/DUNGEONS_OF_GOLARION_GAP_ROWS",
     "equipment_gap_tables/FACTION_GUIDE_GAP_ROWS",
     "equipment_gap_tables/GUIDE_TO_THE_RIVER_KINGDOMS_GAP_ROWS",
     "equipment_gap_tables/HEART_OF_THE_JUNGLE_GAP_ROWS",

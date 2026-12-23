@@ -233,7 +233,6 @@ const EQUIPMENT_BOOK_CLASSIC_TREASURES_REVISITED: &str = "CTR";
 const EQUIPMENT_BOOK_DARK_MARKETS: &str = "DM";
 const EQUIPMENT_BOOK_DISTANT_WORLDS: &str = "DW";
 const EQUIPMENT_BOOK_PATHFINDER_SOCIETY_FIELD_GUIDE: &str = "PFSFG";
-const EQUIPMENT_BOOK_DUNGEONS_OF_GOLARION: &str = "DUNG";
 const EQUIPMENT_BOOK_FACTION_GUIDE: &str = "PCFG";
 const EQUIPMENT_BOOK_GUIDE_TO_THE_RIVER_KINGDOMS: &str = "GTTRK";
 const EQUIPMENT_BOOK_HEART_OF_THE_JUNGLE: &str = "HOTJ";
@@ -949,14 +948,6 @@ const BOOK_INPUTS: &[BookInput] = &[
         files: &[
             "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equip.lst",
             "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equipmods.lst",
-        ],
-    },
-    BookInput {
-        code: EQUIPMENT_BOOK_DUNGEONS_OF_GOLARION,
-        slug: "dungeons_of_golarion",
-        files: &[
-            "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_equip_arms_armor.lst",
-            "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_equip_magic_items.lst",
         ],
     },
     BookInput {

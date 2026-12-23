@@ -271,7 +271,6 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         "DW" => Some(("distant_worlds", "pathfinder/paizo/campaign_setting/distant_worlds")),
         "PFSFG" => Some(("pathfinder_society_field_guide", "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide")),
         "DM" => Some(("dark_markets", "pathfinder/paizo/campaign_setting/dark_markets")),
-        "DUNG" => Some(("dungeons_of_golarion", "pathfinder/paizo/campaign_setting/dungeons_of_golarion")),
         "PCFG" => Some(("faction_guide", "pathfinder/paizo/campaign_setting/faction_guide")),
         "GTTRK" => Some(("guide_to_the_river_kingdoms", "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms")),
         "HOTJ" => Some(("heart_of_the_jungle", "pathfinder/paizo/campaign_setting/heart_of_the_jungle")),
