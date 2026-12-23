@@ -58,3 +58,4 @@ Questions for the operator only (D-2). Card lines go in the cycle log, never her
 - 2026-12-22 (lead): go. The operator answered the lead's start question with these rulings. Run 1: P0, B1, B4, B5 at once; B2 then B3 after B1.
 - 2026-12-22 evening (OPERATOR, to the new lead): start at 04:05 America/New_York with the widest parallel run; race rules (D-2); sonnet for lanes, opus for track B and joins; the lead opens and merges each batch pull request into `develop`, never `develop` to `test` or `test` to `main`; if the lane tool cannot be finished, no lanes by another way. "i have no other instructions for this run."
 - 2026-12-23 16:30 (OPERATOR): "we are hardly making a dent in our quota - we need to be throwing more at it!" Recorded as D-15.
+- 2026-12-23 16:50 (OPERATOR): "1": batches 2, 3 and 4 go in one pull request. Recorded as D-16.

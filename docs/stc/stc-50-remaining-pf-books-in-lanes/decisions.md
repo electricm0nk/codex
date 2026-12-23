@@ -143,3 +143,9 @@ more agents go to work that does not need the pull request line:
 
 The limit is the host, not the quota: builds share 24 cores and the cargo slot limit of `scripts/run_tests.sh`
 (`nproc`; `grep -n MAX_CARGO scripts/run_tests.sh`).
+
+## D-16. Batches 2, 3 and 4 go in one pull request (operator, 2026-12-23 16:50)
+
+The lead asked: one pull request per batch (D-4), batches 2 to 4 in one, or all remaining books in one. Operator: "1"
+(batches 2, 3 and 4 in one pull request). It changes D-4 for these three batches only: one branch, one check, one merge.
+The receipts stay one per batch. Later batches stay one per pull request until the operator says otherwise.
