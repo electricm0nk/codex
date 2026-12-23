@@ -891,6 +891,8 @@ rules_tables_registry! {
         "occult_origins/spell_list/SPELL_LIST" => of_table(&cat::occult_origins::spell_list::SPELL_LIST);
         "haunted_heroes_handbook/spell_list/SPELL_LIST" => of_table(&cat::haunted_heroes_handbook::spell_list::SPELL_LIST);
         "blood_of_the_beast/spell_list/SPELL_LIST" => of_table(&cat::blood_of_the_beast::spell_list::SPELL_LIST);
+        // BEGIN GENERATED book_registry spell_list_package (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+        // END GENERATED book_registry spell_list_package
         "acg/bloodrager_spell_list/BLOODRAGER_SPELL_LIST" => of_table(&cat::acg::bloodrager_spell_list::BLOODRAGER_SPELL_LIST);
         "acg/shaman_spell_list/SHAMAN_SPELL_LIST" => of_table(&cat::acg::shaman_spell_list::SHAMAN_SPELL_LIST);
         "acg/shaman_spell_list/SHAMAN_SPELLS_NOT_INGESTED" => of_table(&cat::acg::shaman_spell_list::SHAMAN_SPELLS_NOT_INGESTED);

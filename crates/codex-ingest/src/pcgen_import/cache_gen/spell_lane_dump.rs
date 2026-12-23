@@ -704,6 +704,8 @@ fn book_specs() -> Vec<BookSpec> {
                 })
                 .collect(),
         },
+        // BEGIN GENERATED book_registry spell_lane_books (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+        // END GENERATED book_registry spell_lane_books
     ]
 }
 

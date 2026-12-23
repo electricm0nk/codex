@@ -1308,6 +1308,8 @@ mod tests {
             .chain(occult_origins::spell_list::SPELL_LIST.iter().map(map_oo_entry))
             .chain(haunted_heroes_handbook::spell_list::SPELL_LIST.iter().map(map_hhh_entry))
             .chain(blood_of_the_beast::spell_list::SPELL_LIST.iter().map(map_botb_entry))
+            // BEGIN GENERATED book_registry spell_catalog_expected (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+            // END GENERATED book_registry spell_catalog_expected
             // `inner_sea_races`'s own table restates "Elemental Mastery" 5
             // times and `bestiary_4`'s own table restates two keys twice
             // each (confirmed real: `grep -oP 'key: "\K[^"]+'` on each
@@ -1457,6 +1459,8 @@ mod tests {
                     BOOK_B4, BOOK_BOTD1, BOOK_BOTD2, BOOK_ISI, BOOK_ISR, BOOK_ISWG, BOOK_MC,
                     BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP, BOOK_AA2, BOOK_MTT, BOOK_TG,
                     BOOK_MHH, BOOK_ANAR, BOOK_ACO, BOOK_OO, BOOK_HHH, BOOK_BOTB,
+                    // BEGIN GENERATED book_registry spell_catalog_known_book (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+                    // END GENERATED book_registry spell_catalog_known_book
                 ]
                 .contains(&entry.book.as_str())
             );

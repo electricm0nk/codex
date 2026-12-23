@@ -558,6 +558,8 @@ pub fn spell_catalog_rows() -> &'static [SpellCatalogRow] {
             .chain(oo_rows)
             .chain(hhh_rows)
             .chain(botb_rows)
+            // BEGIN GENERATED book_registry spell_resolver_rows (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+            // END GENERATED book_registry spell_resolver_rows
             .collect();
         // SD-31 wave-24 (integration cycle, W24-INTEGRATE): a later-chained
         // book can genuinely reprint an earlier book's spell verbatim (e.g.

@@ -35,6 +35,9 @@ def scratch_repo() -> str:
         if os.path.isfile(src):
             os.makedirs(os.path.join(tmp, "data", "corpus", book))
             shutil.copyfile(src, os.path.join(tmp, "data", "corpus", book, "book.json"))
+    for _name, rel, _text in BR.module_files(BR.manifests(REPO)):
+        os.makedirs(os.path.dirname(os.path.join(tmp, rel)), exist_ok=True)
+        shutil.copyfile(os.path.join(REPO, rel), os.path.join(tmp, rel))
     return tmp
 
 
@@ -85,6 +88,52 @@ class TestBookRegistry(unittest.TestCase):
         self.assertIn(f'        RuleSetId::ZzNewBook => "{book}",', BR.blocks(tmp, BR.LIST_BY_NAME["rule_set_book_feat_catalog"]))
         self.assertNotIn(book, BR.blocks(tmp, BR.LIST_BY_NAME["equipment_raw_token_books"]), "no equipment kind")
         self.assertEqual(BR.check(tmp), [])
+
+    def test_join_gives_a_spell_book_its_module_and_every_spell_list(self):
+        tmp = scratch_repo()
+        self.addCleanup(shutil.rmtree, tmp)
+        oracle = tempfile.mkdtemp(prefix="book_registry_oracle_")
+        self.addCleanup(shutil.rmtree, oracle)
+        book, rel = "zz_new_book", "pathfinder/paizo/campaign_setting/zz_new_book"
+        os.makedirs(os.path.join(oracle, rel))
+        with open(os.path.join(oracle, rel, "zz.pcc"), "w", encoding="utf-8") as fh:
+            fh.write("SOURCESHORT:ZzB\nSOURCEDATE:2011-08\n")
+        open(os.path.join(oracle, rel, "zz_spells.lst"), "w").close()
+        path = os.path.join(tmp, "data", "corpus", book, "book.json")
+        os.makedirs(os.path.dirname(path))
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"schema_version": 1, "id": book, "pcgen_path": rel, "campaign": "Zz New Book",
+                       "kinds": {"spell": {"pcgen": 2, "held": 2, "excluded": {}}}}, fh)
+        with mock.patch.dict(os.environ, {"PCGEN_CORPUS_ROOT": oracle}):
+            self.assertEqual(BR.join(tmp, [book]), {book: []})
+        BR.write(tmp)
+        module = os.path.join(tmp, "src", "rules_core", "rules_catalog", book)
+        with open(os.path.join(module, "spell_list.rs"), encoding="utf-8") as fh:
+            spell_list = fh.read()
+        self.assertIn(f'Table::new("{book}/spell_list/SPELL_LIST")', spell_list)
+        self.assertIn(f'schemars(rename = "{book}__spell_list__SpellListEntry")', spell_list)
+        with open(os.path.join(module, "mod.rs"), encoding="utf-8") as fh:
+            self.assertIn("pub mod spell_list;", fh.read())
+        block = lambda name: BR.blocks(tmp, BR.LIST_BY_NAME[name])  # noqa: E731
+        self.assertIn(f"pub mod {book};", block("catalog_module"))
+        self.assertIn(f'        "ZzB" => "{book}",', block("spell_catalog_book"))
+        self.assertIn(f'        lst_rel: "{rel}/zz_spells.lst",', block("spell_ingest_books"))
+        self.assertIn("        copy_variants: false,", block("spell_ingest_books"), "a .COPY= row would lose its base's NAMEISPI")
+        self.assertIn(f'                "{book}",', block("spell_ingest_ids"))
+        self.assertIn('            spell_file: "zz_spells.lst",', block("spell_lane_books"))
+        self.assertIn(f"rules_catalog::{book}::spell_list::SPELL_LIST", block("spell_lane_books"))
+        self.assertIn('                book: "ZzB",', block("spell_resolver_rows"))
+        self.assertIn('                description: serve_description("ZzB", entry.key),', block("spell_catalog_expected"))
+        self.assertIn('                    "ZzB",', block("spell_catalog_known_book"))
+        self.assertIn(f'        "{book}/spell_list/SPELL_LIST" => of_table(&cat::{book}::spell_list::SPELL_LIST);',
+                      block("spell_list_package"))
+        self.assertIn(f'    "{book}/spell_list/SPELL_LIST",', block("spell_list_replaced"))
+        self.assertIn(f'            "data/rules_tables/{book}",', block("ingest_diagnostic_book"))
+        self.assertIn(f'                "{book}",', block("ingest_diagnostic_order"))
+        self.assertEqual(BR.check(tmp), [])
+        with open(os.path.join(module, "mod.rs"), "a", encoding="utf-8") as fh:
+            fh.write("// edited by hand\n")
+        self.assertEqual([s.split(":")[0] for s in BR.check(tmp)], ["spell_module"])
 
 
 if __name__ == "__main__":
