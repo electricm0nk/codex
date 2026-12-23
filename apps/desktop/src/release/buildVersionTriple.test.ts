@@ -76,7 +76,7 @@ function verifiesAllThreeVersionFilesAgreeAndFollowTripleShape() {
   // tranche promotion lands — update alongside the version bump (all of
   // package.json, tauri.conf.json, src-tauri/Cargo.toml + Cargo.lock, and
   // the workflow stamp, in ONE commit), not as a follow-on fix.
-  assert(pkg.startsWith('0.49.'), `version "${pkg}" must keep major=0, minor=49 (the release number) on this branch`);
+  assert(pkg.startsWith('0.50.'), `version "${pkg}" must keep major=0, minor=50 (the release number) on this branch`);
 }
 
 // The invariant is a *relationship*, not two independent literals: the
