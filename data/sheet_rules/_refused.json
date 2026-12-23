@@ -1,11 +1,27 @@
 {
-  "records": 56711,
-  "converted": 56710,
-  "refused": 1,
+  "records": 58145,
+  "converted": 58142,
+  "refused": 3,
   "by_token_type": {
-    "no_corpus_record": 1
+    "no_corpus_record": 3
   },
   "entries": [
+    {
+      "id": "arcane_anthology\u003aspell\u003ajatembe_s_ire",
+      "book": "arcane_anthology",
+      "kind": "spell",
+      "token_types": [
+        "no_corpus_record"
+      ]
+    },
+    {
+      "id": "arcane_anthology\u003aequipment\u003athe_last_azlanti_s_analects",
+      "book": "arcane_anthology",
+      "kind": "equipment",
+      "token_types": [
+        "no_corpus_record"
+      ]
+    },
     {
       "id": "seekers_of_secrets\u003aclass\u003acodex_named_unit_class_adventurers_guide_ag_classes_lst_297",
       "book": "seekers_of_secrets",

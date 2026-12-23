@@ -1,0 +1,1 @@
+{"var":"vd2d17410a7976864","label":"Arcanotoxin Wisdom","declared_by":["black_markets:class_feature:arcanotoxin_wisdom_damage"],"contributions":[{"rule_id":"black_markets:class_feature:arcanotoxin_wisdom_damage","expr":{"Const":1},"when":"Always"}],"provenance":{}}

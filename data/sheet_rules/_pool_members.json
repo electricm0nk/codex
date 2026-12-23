@@ -389,6 +389,16 @@
     ],
     "rules": []
   },
+  "advanced_eldritch_scoundrel_talent": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "RogueTalent",
+      "Ninjatrick",
+      "RogueAdvancedTalent",
+      "AdvancedNinjaTrick"
+    ],
+    "rules": []
+  },
   "advanced_masked_performer_talent": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -473,6 +483,14 @@
     "any_tags": [
       "Combat",
       "Hellknight"
+    ],
+    "rules": []
+  },
+  "armored_master_bonus_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "ArmorMastery",
+      "ShieldMastery"
     ],
     "rules": []
   },
@@ -891,6 +909,14 @@
     ],
     "rules": []
   },
+  "eldritch_scoundrel_talent": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "RogueTalent",
+      "Ninjatrick"
+    ],
+    "rules": []
+  },
   "elemental_fist_choice": {
     "member_pool": "internal",
     "any_tags": [
@@ -1301,6 +1327,14 @@
     ],
     "rules": []
   },
+  "iron_tyrant_bonus_feat": {
+    "member_pool": "feat",
+    "any_tags": [
+      "Combat",
+      "ArmorMastery"
+    ],
+    "rules": []
+  },
   "kensai_chosen_weapon": {
     "member_pool": "special_ability",
     "any_tags": [],
@@ -1409,6 +1443,14 @@
     ],
     "rules": []
   },
+  "lunar_mystery_revelation": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "LunarRevelation",
+      "GeneralRevelation"
+    ],
+    "rules": []
+  },
   "magic_in_the_blood_sla": {
     "member_pool": "special_ability",
     "any_tags": [
@@ -1422,6 +1464,14 @@
       "Combat",
       "ItemCreation",
       "Metamagic"
+    ],
+    "rules": []
+  },
+  "major_hoaxer_hex": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "HoaxerHex",
+      "MajorHoaxerHex"
     ],
     "rules": []
   },
@@ -1662,6 +1712,13 @@
     ],
     "rules": []
   },
+  "race_size_selection": {
+    "member_pool": "racial_size",
+    "any_tags": [
+      "Race Size"
+    ],
+    "rules": []
+  },
   "racial_heritage_choice": {
     "member_pool": "internal",
     "any_tags": [],
@@ -1720,6 +1777,51 @@
       "bestiary_3\u003amonster_ability\u003agraveknight_ruinous_revivification"
     ]
   },
+  "sahir_afiyun_spell_2nd_level_maximum": {
+    "member_pool": "internal",
+    "any_tags": [
+      "SahirAfiyunSpellL1"
+    ],
+    "rules": []
+  },
+  "sahir_afiyun_spell_3nd_level_maximum": {
+    "member_pool": "internal",
+    "any_tags": [
+      "SahirAfiyunSpellL2",
+      "SahirAfiyunSpellL1"
+    ],
+    "rules": []
+  },
+  "sahir_afiyun_spell_4nd_level_maximum": {
+    "member_pool": "internal",
+    "any_tags": [
+      "SahirAfiyunSpellL3",
+      "SahirAfiyunSpellL2",
+      "SahirAfiyunSpellL1"
+    ],
+    "rules": []
+  },
+  "sahir_afiyun_spell_5nd_level_maximum": {
+    "member_pool": "internal",
+    "any_tags": [
+      "SahirAfiyunSpellL4",
+      "SahirAfiyunSpellL3",
+      "SahirAfiyunSpellL2",
+      "SahirAfiyunSpellL1"
+    ],
+    "rules": []
+  },
+  "sahir_afiyun_spell_any_level": {
+    "member_pool": "internal",
+    "any_tags": [
+      "SahirAfiyunSpellL5",
+      "SahirAfiyunSpellL4",
+      "SahirAfiyunSpellL3",
+      "SahirAfiyunSpellL2",
+      "SahirAfiyunSpellL1"
+    ],
+    "rules": []
+  },
   "samsaran_shards_of_the_past_skills": {
     "member_pool": "special_ability",
     "any_tags": [],
@@ -1762,6 +1864,14 @@
     "rules": [
       "ultimate_magic\u003aclass_feature\u003asecrets_of_the_grave_spell_choice"
     ]
+  },
+  "shadow_mystery_revelation": {
+    "member_pool": "special_ability",
+    "any_tags": [
+      "ShadowRevelation",
+      "GeneralRevelation"
+    ],
+    "rules": []
   },
   "shaman_battle_wandering_hex": {
     "member_pool": "special_ability",
