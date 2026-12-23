@@ -336,6 +336,12 @@ def derived_fields(m: dict) -> dict:
                 f[key] = hits[0] if key == "file" else f"{m['pcgen_path']}/{hits[0]}"
                 if key == "lst_rel":
                     f["spell_file"] = hits[0]
+    # The class feature anchor from the files the book's class feature units come from (book_lane.py writes them,
+    # sub-folder included): the generator reads every abilities_class file of the book; this one anchors it.
+    cf = sorted(((p.count("/"), p) for p in ((m.get("kinds") or {}).get("class_feature") or {}).get("files", [])
+                 if "abilities_class" in os.path.basename(p)))
+    if cf:
+        f["file"] = cf[0][1]
     return f
 
 

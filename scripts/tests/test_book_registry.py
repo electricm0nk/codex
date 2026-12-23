@@ -201,5 +201,28 @@ class TestBookRegistry(unittest.TestCase):
         self.assertEqual([s.split(":")[0] for s in BR.check(tmp)], ["spell_module"])
 
 
+class PrimaryFileFromTheManifest(unittest.TestCase):
+    """The class feature anchor file comes from book.json `kinds.class_feature.files` (written by the lane tool):
+    a book whose abilities_class files all sit in a sub-folder still gets one, with its folder."""
+
+    def derive(self, files):
+        m = {"id": "zz_book", "pcgen_path": "pathfinder/zz/zz_book",
+             "kinds": {"class_feature": {"pcgen": 1, "held": 0, "excluded": {}, "files": files}}}
+        with mock.patch.dict(os.environ):
+            os.environ.pop("PCGEN_CORPUS_ROOT", None)
+            return BR.derived_fields(m).get("file")
+
+    def test_a_sub_folder_file_is_the_anchor_with_its_folder(self):
+        self.assertEqual(self.derive(["support/boa_abilities_class_acg.lst", "support/boa_abilities_class_um.lst"]),
+                         "support/boa_abilities_class_acg.lst")
+
+    def test_the_top_level_file_wins_over_the_sub_folder_ones(self):
+        self.assertEqual(self.derive(["support/dd_abilities_class_aqua.lst", "dd_abilities_class.lst"]),
+                         "dd_abilities_class.lst")
+
+    def test_a_book_with_no_abilities_class_file_gets_none(self):
+        self.assertIsNone(self.derive(["zz_abilities_race.lst"]))
+
+
 if __name__ == "__main__":
     unittest.main()
