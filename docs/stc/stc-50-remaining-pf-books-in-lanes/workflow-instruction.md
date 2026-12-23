@@ -113,7 +113,13 @@ python3 scripts/book_registry.py --join <the batch's ids> && python3 scripts/boo
                                              # again: the gap tables the generators wrote admit the books to the
                                              # gap lists; then gen_cache_equipment_gap and gen_cache_feat_gap (they read the compiled gap tables) run once more
 cargo run --locked --release -p codex-ingest --bin sheet_rule_convert -- --write
-<B3 count command> --write
+python3 scripts/book_counts.py --write      # B3: the added inventory, token coverage and record_vars generators,
+                                             # then the 13 count pins from data/rules_tables rows; prints each moved
+                                             # pin with its derive command, and the "by hand" pins (engine-computed:
+                                             # run each named test, its failure prints the new value). The new ids
+                                             # must already be in the added inventory before the converter:
+                                             # python3 scripts/book_inventory_producer.py --out docs/work-inventory.pathfinder-1e-added.json --book <ids>
+python3 scripts/book_counts.py --check      # exit 0 (artifacts/track-b/B3.md)
 python3 scripts/book_registry.py --check     # exit 0 (also the verify.sh stage book-registry)
 bash scripts/verify.sh --local --only <each stage of section 6>
 ```

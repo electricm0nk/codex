@@ -1,0 +1,78 @@
+"""The count pins move with the records: `scripts/book_counts.py --check` fails when a record count changed.
+
+- On the tree as committed, every pin equals the count derived from `data/rules_tables/`.
+- One more feat gap row (a joined book's record) makes `--check` fail on the feat gap and feat catalog pins; `--write`
+  moves them, and the check passes again.
+- A new book's equipment gap rows add its row to `EXPECTED_PER_BOOK` and move the total.
+"""
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+SCRIPTS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, SCRIPTS)
+import book_counts as BC  # noqa: E402
+
+REPO = os.path.dirname(SCRIPTS)
+
+
+def scratch_repo() -> str:
+    """A temp tree with the pinned files and the two gap table folders: enough for the pins."""
+    tmp = tempfile.mkdtemp(prefix="book_counts_")
+    for rel in sorted({p.file for p in BC.PINS} | {BC.PER_BOOK_FILE}):
+        os.makedirs(os.path.dirname(os.path.join(tmp, rel)), exist_ok=True)
+        shutil.copyfile(os.path.join(REPO, rel), os.path.join(tmp, rel))
+    for kind in BC.GAP_KINDS:
+        shutil.copytree(os.path.join(REPO, "data", "rules_tables", kind), os.path.join(tmp, "data", "rules_tables", kind))
+    return tmp
+
+
+def add_row(root: str, kind: str, table: str, book: str) -> None:
+    path = os.path.join(root, "data", "rules_tables", kind, table)
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    doc["rows"].append(dict(doc["rows"][0], book=book, key="Scratch Row"))
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh)
+
+
+class BookCountsTest(unittest.TestCase):
+    def test_committed_pins_equal_the_counts_of_the_tables(self):
+        self.assertEqual(BC.stale(REPO), [])
+
+    def test_one_more_feat_gap_row_fails_the_check_until_write(self):
+        root = scratch_repo()
+        self.addCleanup(shutil.rmtree, root)
+        before = BC.derive(root)
+        add_row(root, "feat_gap_tables", "BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS.json", "BOTB")
+        names = {s.pin.name for s in BC.stale(root)}
+        self.assertIn("feat_gap_total", names)
+        self.assertIn("feat_catalog_total", names)
+        self.assertNotIn("equipment_gap_total", names)
+        BC.write(root)
+        self.assertEqual(BC.stale(root), [])
+        self.assertEqual(BC.derive(root)["feat_gap_total"], before["feat_gap_total"] + 1)
+
+    def test_a_new_books_equipment_rows_add_its_per_book_row(self):
+        root = scratch_repo()
+        self.addCleanup(shutil.rmtree, root)
+        src = os.path.join(root, "data", "rules_tables", "equipment_gap_tables", "BLOOD_OF_THE_BEAST_GAP_ROWS.json")
+        with open(src, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        doc["rows"] = [dict(doc["rows"][0], book="ZZNEW")] * 2
+        with open(src.replace("BLOOD_OF_THE_BEAST", "ZZ_NEW_BOOK"), "w", encoding="utf-8") as fh:
+            json.dump(doc, fh)
+        names = {s.pin.name for s in BC.stale(root)}
+        self.assertEqual(names, {"equipment_gap_total", "equipment_gap_per_book"})
+        BC.write(root)
+        self.assertEqual(BC.stale(root), [])
+        with open(os.path.join(root, BC.PER_BOOK_FILE), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn('("ZZNEW", 2),', text)
+
+
+if __name__ == "__main__":
+    unittest.main()
