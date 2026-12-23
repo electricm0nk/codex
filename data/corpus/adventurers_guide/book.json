@@ -1,6 +1,6 @@
 {
   "campaign": "Adventurer's Guide",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "adventurers_guide",
   "kinds": {
     "ability": {
@@ -147,7 +147,7 @@
         "at": 25,
         "code": "AG",
         "comment": [
-          "        // SD-32 T9 residual: `adventurers_guide` had no `BOOK_INPUTS` entry at",
+          "        // T9 residual: `adventurers_guide` had no `BOOK_INPUTS` entry at",
           "        // all (115 `engine-does-not-hold` equipment units, none captured). Added",
           "        // alongside this routing arm; see `gen_equipment_gap_tables.rs`'s",
           "        // `EQUIPMENT_BOOK_AG` `BookInput`."
@@ -163,7 +163,7 @@
       {
         "at": 32,
         "comment": [
-          "            // SD-31 wave-29 (`lane5-book-onboard` lane). Adventurer's Guide",
+          "            // wave-29 (`lane5-book-onboard` lane). Adventurer's Guide",
           "            // has no feats file this repo compiles yet (its first record",
           "            // family is `spell_list`, not a feat table); the arm exists",
           "            // for exhaustiveness only, exactly as `Oa`'s above does --",
@@ -182,7 +182,7 @@
       {
         "at": 32,
         "comment": [
-          "    /// Adventurer's Guide. SD-31 wave-29 (`lane5-book-onboard` lane) -- this",
+          "    /// Adventurer's Guide. wave-29 (`lane5-book-onboard` lane) -- this",
           "    /// book's FIRST compiled rule set of any kind, first record family: base",
           "    /// spell records (`rules_catalog::adventurers_guide::spell_list::",
           "    /// SPELL_LIST`, transcribed from `ag_spells`).",

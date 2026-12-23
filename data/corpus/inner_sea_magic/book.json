@@ -1,6 +1,6 @@
 {
   "campaign": "Inner Sea Magic",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "inner_sea_magic",
   "kinds": {
     "ability": {
@@ -143,7 +143,7 @@
       {
         "at": 34,
         "comment": [
-          "    /// Inner Sea Magic. SD-32 Gate 0 book-onboarding precondition",
+          "    /// Inner Sea Magic. Gate 0 book-onboarding precondition",
           "    /// (`gate-0-book-onboarding-precondition`, AT-32-G0-003) -- this",
           "    /// book's FIRST compiled rule set of any kind, first record family:",
           "    /// base spell records (`rules_catalog::inner_sea_magic::spell_list::",

@@ -1,6 +1,6 @@
 {
   "campaign": "Inner Sea Gods",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "inner_sea_gods",
   "kinds": {
     "ability": {
@@ -172,7 +172,7 @@
         "at": 10,
         "code": "ISG",
         "comment": [
-          "        // SD31-E6-F10-003: 13 further already-compiled books, same shape as",
+          "        // 13 further already-compiled books, same shape as",
           "        // `UW` above -- each carries its own real equipment `.lst` files",
           "        // directly in its own corpus directory (no shared-library `B1`-style",
           "        // host-discovery hazard), confirmed against `v06_work_inventory.rs`'s",
@@ -189,7 +189,7 @@
       {
         "at": 20,
         "comment": [
-          "        // SD31-E6-F10-004: `gen_equipment_gap_tables` extended to 5 further",
+          "        // `gen_equipment_gap_tables` extended to 5 further",
           "        // already-compiled books this cycle (`OPEN-ISSUES.md` row 186's own",
           "        // named follow-on -- a per-record blacklist pre-filter now reaches",
           "        // them without weakening the whole-file hard stop). Same reasoning",
@@ -237,7 +237,7 @@
       {
         "at": 29,
         "comment": [
-          "    /// Inner Sea Gods. SD-29 Epic 5 extend, round 9 (monster lane;",
+          "    /// Inner Sea Gods. Epic 5 extend, round 9 (monster lane;",
           "    /// `rules_catalog::inner_sea_gods`, 39 monsters + 77 monster abilities) —",
           "    /// the first book in this lane whose corpus rows do NOT all live in the",
           "    /// book's root directory.",

@@ -795,7 +795,7 @@ fn main() {
             RuleSetId::Apg => "advanced_players_guide",
             RuleSetId::Acg => "advanced_class_guide",
             RuleSetId::Bestiary1 => "bestiary_1",
-            // SD-27: `all_feat_tables()` now yields ARG and PU tables too.
+            // `all_feat_tables()` now yields ARG and PU tables too.
             RuleSetId::Arg => "advanced_race_guide",
             RuleSetId::Pu => "pathfinder_unchained",
             RuleSetId::Uca => "ultimate_campaign",
@@ -820,13 +820,13 @@ fn main() {
             RuleSetId::Iswg => "inner_sea_world_guide",
             RuleSetId::Botd1 => "book_of_the_damned_volume_1",
             RuleSetId::Botd2 => "book_of_the_damned_volume_2",
-            // SD-29 Epic 7 (companion lane). Neither book has a feats file this
+            // Epic 7 (companion lane). Neither book has a feats file this
             // repo compiles; both arms exist for exhaustiveness, exactly as
             // `Ha`'s, `Isr`'s and `Ue`'s above do. This match going red is the
             // enum doing its designed job -- `decisions.md §45.2` records the
             // same thing happening when `Isr` was added.
             //
-            // **They were missing on `origin/tranche/9` at `bac2f569`**, which
+            // **They were missing on an older branch at `bac2f569`**, which
             // is a compile error in this bin and therefore `0 passed across 0
             // suites` for the whole `root-full` stage -- the failure mode
             // `AGENTS.md` records as "one broken bin meant 0 of 502 suites
@@ -834,7 +834,7 @@ fn main() {
             // keeps one copy and both reasons (`§46.6` rule 1).
             RuleSetId::Isc => "inner_sea_combat",
             RuleSetId::Isi => "inner_sea_intrigue",
-            // SD-29 Epic 7 round 2. Same disposition as `Isc`/`Isi` above: no
+            // Epic 7 round 2. Same disposition as `Isc`/`Isi` above: no
             // feats file this repo compiles, so these three arms exist for
             // exhaustiveness only. Written in the same commit that adds the
             // variants, because a missing arm here is a compile error in this
@@ -845,27 +845,27 @@ fn main() {
             RuleSetId::B2 => "bestiary_2",
             RuleSetId::B3 => "bestiary_3",
             RuleSetId::B4 => "bestiary_4",
-            // SD-29 Epic 5 extend, round 7. No feats file this repo compiles;
+            // Epic 5 extend, round 7. No feats file this repo compiles;
             // the arm exists for exhaustiveness, as `B4`'s above does.
             RuleSetId::Isb => "inner_sea_bestiary",
             RuleSetId::Isg => "inner_sea_gods",
-            // SD31-E6-F2-003. Occult Adventures has no feats file this repo
+            // Occult Adventures has no feats file this repo
             // compiles either; the arm exists for exhaustiveness, exactly as
             // `Isg`'s and `Isb`'s above do -- `all_feat_tables()` never
             // yields an `Oa` table.
             RuleSetId::Oa => "occult_adventures",
-            // SD31-E6-F2-007 -- this book's first compiled rule set of any
+            // this book's first compiled rule set of any
             // kind. Unlike `Oa` above, `all_feat_tables()` DOES yield a
             // `Mythic` table (358 gap rows from `ma_feats.lst`), so this arm
             // is real, not exhaustiveness-only.
             RuleSetId::Mythic => "mythic_adventures",
-            // SD-31 wave-29 (`lane5-book-onboard` lane). Adventurer's Guide
+            // wave-29 (`lane5-book-onboard` lane). Adventurer's Guide
             // has no feats file this repo compiles yet (its first record
             // family is `spell_list`, not a feat table); the arm exists
             // for exhaustiveness only, exactly as `Oa`'s above does --
             // `all_feat_tables()` never yields an `AdventurersGuide` table.
             RuleSetId::AdventurersGuide => "adventurers_guide",
-            // SD-32 Gate 0 book-onboarding precondition (`gate-0-book-
+            // Gate 0 book-onboarding precondition (`gate-0-book-
             // onboarding-precondition`, AT-32-G0-003). Inner Sea Faiths,
             // Inner Sea Magic and Inner Sea Temples have no feats file this
             // repo compiles (their first record family is `spell_list`,

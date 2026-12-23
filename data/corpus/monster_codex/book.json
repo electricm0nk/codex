@@ -1,6 +1,6 @@
 {
   "campaign": "Monster Codex (Player Options Only)",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "monster_codex",
   "kinds": {
     "ability": {
@@ -227,7 +227,7 @@
       {
         "at": 14,
         "comment": [
-          "    /// Monster Codex. SD-29 Epic 6 pilot (race-trait lane, `decisions.md §43`)",
+          "    /// Monster Codex. Epic 6 pilot (race-trait lane, `decisions.md §43`)",
           "    /// and Epic 5's second monster book (`rules_catalog::monster_codex`, 2",
           "    /// monsters + 3 monster abilities).",
           "    ///",

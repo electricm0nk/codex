@@ -1,6 +1,6 @@
 {
   "campaign": "Inner Sea Taverns",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "inner_sea_taverns",
   "kinds": {
     "class_feature": {
@@ -108,10 +108,10 @@
       {
         "at": 35,
         "comment": [
-          "    /// Inner Sea Taverns. SD-32 Gate 0 book-onboarding precondition",
+          "    /// Inner Sea Taverns. Gate 0 book-onboarding precondition",
           "    /// (`gate-0-book-onboarding-precondition`, AT-32-G0-003) -- this",
           "    /// book's FIRST compiled rule set of any kind. Unlike the other three",
-          "    /// SD-32 Gate 0 books, this one has no `*_spells` at all, so its",
+          "    /// Gate 0 books, this one has no `*_spells` at all, so its",
           "    /// first record family is `feat` instead: `istav_feats`'s 9 base",
           "    /// declarations, joined via the same `feat_gap_tables` mechanism",
           "    /// `RuleSetId::Mythic` above uses (an empty `hand_authored_feat_tables`",

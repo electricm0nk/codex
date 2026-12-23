@@ -1,11 +1,11 @@
 {
   "campaign": "Heroes of Golarion",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "heroes_of_golarion",
   "kinds": {
     "ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "heroes_of_golarion:ability:beast_speaker_companion_basilisk",
           "heroes_of_golarion:ability:beast_speaker_companion_behir",
           "heroes_of_golarion:ability:beast_speaker_companion_bulette",
@@ -52,7 +52,7 @@
     },
     "companion": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "heroes_of_golarion:companion:beast_speaker_mastery_basilisk",
           "heroes_of_golarion:companion:beast_speaker_mastery_behir",
           "heroes_of_golarion:companion:beast_speaker_mastery_bulette",
@@ -84,7 +84,7 @@
     },
     "monster_ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "heroes_of_golarion:monster_ability:phantom_mythmaker_archmage",
           "heroes_of_golarion:monster_ability:phantom_mythmaker_champion",
           "heroes_of_golarion:monster_ability:phantom_mythmaker_guardian",
@@ -98,7 +98,7 @@
     },
     "race_trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "heroes_of_golarion:race_trait:wyrwood_experimental_body",
           "heroes_of_golarion:race_trait:wyrwood_living_machine"
         ]

@@ -195,7 +195,7 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         "UM" => Some(("ultimate_magic", "pathfinder/paizo/roleplaying_game/ultimate_magic")),
         "UPSI" => Some(("ultimate_psionics", "pathfinder/dreamscarred_press/ultimate_psionics")),
         "UW" => Some(("ultimate_wilderness", "pathfinder/paizo/roleplaying_game/ultimate_wilderness")),
-        // SD31-E6-F10-003: 13 further already-compiled books, same shape as
+        // 13 further already-compiled books, same shape as
         // `UW` above -- each carries its own real equipment `.lst` files
         // directly in its own corpus directory (no shared-library `B1`-style
         // host-discovery hazard), confirmed against `v06_work_inventory.rs`'s
@@ -213,7 +213,7 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         "B3" => Some(("bestiary_3", "pathfinder/paizo/roleplaying_game/bestiary_3")),
         "B4" => Some(("bestiary_4", "pathfinder/paizo/roleplaying_game/bestiary_4")),
         "BOTD2" => Some(("book_of_the_damned_volume_2", "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2")),
-        // SD-32 T9 residual (`decisions.md §20`): `gen_equipment_gap_tables.rs`'s
+        // T9 residual (`decisions.md §20`): `gen_equipment_gap_tables.rs`'s
         // `BOOK_INPUTS` already declared `EQUIPMENT_BOOK_ISTEM`/`EQUIPMENT_BOOK_ISM`
         // and generated rows for both books (43 + 6, re-derived against the
         // pinned oracle), but this match had no arm for either code, so
@@ -224,12 +224,12 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         // corpus directories.
         "ISTEM" => Some(("inner_sea_temples", "pathfinder/paizo/campaign_setting/inner_sea_temples")),
         "ISM" => Some(("inner_sea_magic", "pathfinder/paizo/campaign_setting/inner_sea_magic")),
-        // SD-32 T9 residual: `adventurers_guide` had no `BOOK_INPUTS` entry at
+        // T9 residual: `adventurers_guide` had no `BOOK_INPUTS` entry at
         // all (115 `engine-does-not-hold` equipment units, none captured). Added
         // alongside this routing arm; see `gen_equipment_gap_tables.rs`'s
         // `EQUIPMENT_BOOK_AG` `BookInput`.
         "AG" => Some(("adventurers_guide", "pathfinder/paizo/roleplaying_game/adventurers_guide")),
-        // SD-32 T9 residual (`decisions.md §20`): `"UE"` was deliberately
+        // T9 residual (`decisions.md §20`): `"UE"` was deliberately
         // absent here on the assumption `cache_gen::ultimate_equipment`
         // "owns" the book -- true for the 1,613 keys its own hand-authored
         // `equipment_tables`/`equipmod_tables` modules hold, but that
@@ -244,7 +244,7 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         // UE additive-only: no already-shipped UE record is touched or
         // duplicated, only the residue nobody wrote gets a corpus record.
         "UE" => Some(("ultimate_equipment", "pathfinder/paizo/roleplaying_game/ultimate_equipment")),
-        // SD-32 `sd32-beginner-box-ingest` (`decisions.md §27b`):
+        // (`decisions.md §27b`):
         // `beginner_box` had no routing at all (no `RuleSetId`, no
         // `BOOK_INPUTS` entry -- an inherited "will not be brought in"
         // carve-out `§27b` overturns). See `gen_equipment_gap_tables.rs`'s

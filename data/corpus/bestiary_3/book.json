@@ -1,6 +1,6 @@
 {
   "campaign": "Bestiary 3 (Player Options Only)",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "bestiary_3",
   "kinds": {
     "companion": {
@@ -195,7 +195,7 @@
       {
         "at": 26,
         "comment": [
-          "    /// Bestiary 3. SD-29 Epic 5 extend, round 5 (monster lane;",
+          "    /// Bestiary 3. Epic 5 extend, round 5 (monster lane;",
           "    /// `rules_catalog::bestiary_3`, 261 monsters + 27 monster abilities). The",
           "    /// cleanest book the lane has taken: no Product Identity row, no `.COPY=`",
           "    /// delta, and every one of its 261 corpus monster rows ships.",

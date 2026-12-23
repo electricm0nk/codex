@@ -1,11 +1,11 @@
 {
   "campaign": "Bestiary (Player Options Only)",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "bestiary",
   "kinds": {
     "ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:ability:rabies"
         ]
       },
@@ -14,7 +14,7 @@
     },
     "class": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:class:couatl_outsider",
           "bestiary:class:drider",
           "bestiary:class:guardian_naga",
@@ -27,7 +27,7 @@
     },
     "companion": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:companion:ankylosaurus_stun",
           "bestiary:companion:companion_advancement_bat_dire",
           "bestiary:companion:companion_advancement_dinosaur_ankylosaurus",
@@ -94,7 +94,7 @@
     },
     "equipment": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:equipment:aklys",
           "bestiary:equipment:heartstone_night_hag",
           "bestiary:equipment:poison_black_smear",
@@ -106,7 +106,7 @@
     },
     "language": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:language:aboleth",
           "bestiary:language:boggard",
           "bestiary:language:cyclops",
@@ -124,7 +124,7 @@
     },
     "monster": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:monster:aboleth",
           "bestiary:monster:angel_astral_deva",
           "bestiary:monster:angel_planetar",
@@ -462,7 +462,7 @@
     },
     "monster_ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:monster_ability:aboleth_mucus_cloud",
           "bestiary:monster_ability:aboleth_slime",
           "bestiary:monster_ability:afflicted_lycanthrope",
@@ -1002,7 +1002,7 @@
     },
     "race": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:race:drow_noble",
           "bestiary:race:hydra_cryohydra",
           "bestiary:race:hydra_pyrohydra",
@@ -1019,7 +1019,7 @@
     },
     "race_trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:race_trait:drow_noble_ability_scores",
           "bestiary:race_trait:drow_noble_spell_like_abilities",
           "bestiary:race_trait:drow_noble_spell_resistance",
@@ -1039,7 +1039,7 @@
     },
     "template": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:template:advanced_creature_pegasus",
           "bestiary:template:afflicted_wererat",
           "bestiary:template:afflicted_werewolf",

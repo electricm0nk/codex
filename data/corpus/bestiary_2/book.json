@@ -1,6 +1,6 @@
 {
   "campaign": "Bestiary 2 (Player Options Only)",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "bestiary_2",
   "kinds": {
     "companion": {
@@ -256,7 +256,7 @@
       {
         "at": 25,
         "comment": [
-          "    /// Bestiary 2. SD-29 Epic 7 round 2 (companion lane, extend;",
+          "    /// Bestiary 2. Epic 7 round 2 (companion lane, extend;",
           "    /// `rules_catalog::bestiary_2`, 15 familiars + 1 ability). The lane's first",
           "    /// FAMILIAR book: its creature rows are `*_races_familiar`",
           "    /// `TYPE:Companion.Familiar.Animal` rows rather than animal companions.",

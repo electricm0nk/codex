@@ -1,6 +1,6 @@
 {
   "campaign": "Princes of Darkness - Book of the Damned, Volume 1",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "book_of_the_damned_volume_1",
   "kinds": {
     "class": {
@@ -35,7 +35,7 @@
     },
     "spell": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "book_of_the_damned_volume_1:spell:greater_teleport_self_plus_50_lbs_of_objects_only"
         ]
       },
@@ -93,7 +93,7 @@
       {
         "at": 17,
         "comment": [
-          "    /// Princes of Darkness -- Book of the Damned, Volume 1. SD-29 Epic 5",
+          "    /// Princes of Darkness -- Book of the Damned, Volume 1. Epic 5",
           "    /// extend, round 2 (`rules_catalog::book_of_the_damned_volume_1`, 5",
           "    /// monsters + 36 monster abilities). The first `campaign_setting/` book to",
           "    /// carry the monster chassis, and one of only two remaining books in the",

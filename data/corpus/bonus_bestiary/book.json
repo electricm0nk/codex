@@ -1,6 +1,6 @@
 {
   "campaign": "Bonus Bestiary",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "bonus_bestiary",
   "kinds": {
     "class": {
@@ -70,7 +70,7 @@
       {
         "at": 13,
         "comment": [
-          "    /// Bonus Bestiary. SD-29 Epic 5 pilot -- first book to ingest the merged",
+          "    /// Bonus Bestiary. Epic 5 pilot -- first book to ingest the merged",
           "    /// `monster` + `monster_ability` chassis (`corpus-work-channels.md §9.2`)."
         ],
         "variant": "BonusBestiary"

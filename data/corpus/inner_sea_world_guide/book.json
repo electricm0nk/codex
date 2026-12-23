@@ -1,6 +1,6 @@
 {
   "campaign": "Inner Sea World Guide",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "inner_sea_world_guide",
   "kinds": {
     "ability": {
@@ -221,7 +221,7 @@
       {
         "at": 19,
         "comment": [
-          "    /// Inner Sea World Guide. SD-29 Epic 5 extend, round 3",
+          "    /// Inner Sea World Guide. Epic 5 extend, round 3",
           "    /// (`rules_catalog::inner_sea_world_guide`, 14 monsters + 25 LINKED monster",
           "    /// abilities). The first book in this lane that is not orphan-free -- 5",
           "    /// further ability rows are namespaced to an `iswg_templates` template",

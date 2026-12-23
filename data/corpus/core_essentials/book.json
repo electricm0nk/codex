@@ -1,11 +1,11 @@
 {
   "campaign": "Core Essentials",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "core_essentials",
   "kinds": {
     "ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:ability:aasimar",
           "bestiary:ability:aasimar_agathion_blooded",
           "bestiary:ability:aasimar_angel_blooded",
@@ -97,7 +97,7 @@
     },
     "class": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:class:aberration",
           "bestiary:class:animal",
           "bestiary:class:construct",
@@ -128,7 +128,7 @@
     },
     "companion": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_players_guide:companion:familiar_centipede_house",
           "advanced_players_guide:companion:familiar_crab_giant_king",
           "advanced_players_guide:companion:familiar_fox",
@@ -281,7 +281,7 @@
     },
     "equipment": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:equipment:poison_violet_venom",
           "bestiary:equipment:rock_medium",
           "bestiary:equipment:rock_small"
@@ -297,7 +297,7 @@
     },
     "language": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:language:drow_sign_language",
           "bestiary:language:goblin",
           "bestiary:language:orc",
@@ -320,7 +320,7 @@
     },
     "monster_ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:monster_ability:aberration_traits_output",
           "bestiary:monster_ability:ability_damage_ex",
           "bestiary:monster_ability:ability_damage_su",
@@ -699,7 +699,7 @@
     },
     "race": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_race_guide:race:aasimar",
           "advanced_race_guide:race:catfolk",
           "advanced_race_guide:race:dhampir",
@@ -750,7 +750,7 @@
     },
     "race_trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:race_trait:aasimar",
           "bestiary:race_trait:aasimar_ability_scores",
           "bestiary:race_trait:aasimar_agathion_blooded",
@@ -1524,7 +1524,7 @@
     },
     "spell": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary:spell:blur_self_only",
           "bestiary:spell:charm_monster_elementals_only",
           "bestiary:spell:commune_six_questions",
@@ -1641,7 +1641,7 @@
     },
     "template": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_race_guide:template:half_construct",
           "advanced_race_guide:template:half_undead",
           "advanced_race_guide:template:strix",
@@ -2911,7 +2911,7 @@
       {
         "at": 20,
         "comment": [
-          "    /// Core Essentials. SD-29 Epic 6 round 4 (race-trait lane, extend). Like",
+          "    /// Core Essentials. Epic 6 round 4 (race-trait lane, extend). Like",
           "    /// `MonsterCodex`, `Isr` and `Ha`, its one ingested family is `race_trait`,",
           "    /// served off disk from `data/corpus/core_essentials/race_trait/` rather",
           "    /// than from a compiled table (`decisions.md §24` rules out the formula",
@@ -2939,7 +2939,7 @@
         "already_ingested": "None",
         "at": 11,
         "comment": [
-          "    // SD-32 `decisions.md §20`, card 11 next-cycle-plan item 1: a prior",
+          "    // `decisions.md §20`, card 11 next-cycle-plan item 1: a prior",
           "    // cycle reported `bestiary`'s 109 and `bestiary_4`'s 56 `no_record`",
           "    // `spell` units as \"monster-intrinsic with no dedicated `.lst`\" without",
           "    // re-verifying. Re-derived: BOTH books carry a real, dedicated spell",

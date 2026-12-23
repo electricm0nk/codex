@@ -1,11 +1,11 @@
 {
   "campaign": "Monster Hunter's Handbook",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "monster_hunters_handbook",
   "kinds": {
     "ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "monster_hunters_handbook:ability:trait_monster_challenger_aberrations",
           "monster_hunters_handbook:ability:trait_monster_challenger_animals",
           "monster_hunters_handbook:ability:trait_monster_challenger_dragons",
@@ -40,7 +40,7 @@
     },
     "trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "monster_hunters_handbook:trait:trait_monster_challenger",
           "monster_hunters_handbook:trait:trait_monster_scholar",
           "monster_hunters_handbook:trait:trait_monster_stalker",

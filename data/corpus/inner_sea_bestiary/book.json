@@ -1,6 +1,6 @@
 {
   "campaign": "Inner Sea Bestiary",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "inner_sea_bestiary",
   "kinds": {
     "monster": {
@@ -92,7 +92,7 @@
       {
         "at": 28,
         "comment": [
-          "            // SD-29 Epic 5 extend, round 7. No feats file this repo compiles;",
+          "            // Epic 5 extend, round 7. No feats file this repo compiles;",
           "            // the arm exists for exhaustiveness, as `B4`'s above does."
         ],
         "variant": "Isb"
@@ -108,7 +108,7 @@
       {
         "at": 28,
         "comment": [
-          "    /// Inner Sea Bestiary. SD-29 Epic 5 extend, round 7 (monster lane;",
+          "    /// Inner Sea Bestiary. Epic 5 extend, round 7 (monster lane;",
           "    /// `rules_catalog::inner_sea_bestiary`, 38 monsters + 152 monster",
           "    /// abilities) — the first `campaign_setting/` book in this lane that is a",
           "    /// bestiary in its own right rather than a setting book with creatures in",

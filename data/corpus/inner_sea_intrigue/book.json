@@ -1,6 +1,6 @@
 {
   "campaign": "Inner Sea Intrigue",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "inner_sea_intrigue",
   "kinds": {
     "class": {
@@ -195,7 +195,7 @@
       {
         "at": 22,
         "comment": [
-          "    /// Inner Sea Intrigue. SD-29 Epic 7 pilot round, extend half",
+          "    /// Inner Sea Intrigue. Epic 7 pilot round, extend half",
           "    /// (`rules_catalog::inner_sea_intrigue`, 2 familiars + 9 abilities).",
           "    ///",
           "    /// Its 11 units are the ones the race-trait lane handed back: they were",

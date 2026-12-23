@@ -1,6 +1,6 @@
 {
   "campaign": "Inner Sea Combat",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "inner_sea_combat",
   "kinds": {
     "ability": {
@@ -159,13 +159,13 @@
       {
         "at": 21,
         "comment": [
-          "            // SD-29 Epic 7 (companion lane). Neither book has a feats file this",
+          "            // Epic 7 (companion lane). Neither book has a feats file this",
           "            // repo compiles; both arms exist for exhaustiveness, exactly as",
           "            // `Ha`'s, `Isr`'s and `Ue`'s above do. This match going red is the",
           "            // enum doing its designed job -- `decisions.md §45.2` records the",
           "            // same thing happening when `Isr` was added.",
           "            //",
-          "            // **They were missing on `origin/tranche/9` at `bac2f569`**, which",
+          "            // **They were missing on an older branch at `bac2f569`**, which",
           "            // is a compile error in this bin and therefore `0 passed across 0",
           "            // suites` for the whole `root-full` stage -- the failure mode",
           "            // `AGENTS.md` records as \"one broken bin meant 0 of 502 suites",
@@ -185,7 +185,7 @@
       {
         "at": 21,
         "comment": [
-          "    /// Inner Sea Combat. SD-29 Epic 7 pilot (companion lane,",
+          "    /// Inner Sea Combat. Epic 7 pilot (companion lane,",
           "    /// `rules_catalog::inner_sea_combat`, 4 companion creatures + 6 companion",
           "    /// abilities). The first book whose ONLY ingested family is `companion`, and",
           "    /// therefore the first proof that the companion chassis stands on its own",

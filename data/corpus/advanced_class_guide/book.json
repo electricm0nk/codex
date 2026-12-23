@@ -1,6 +1,6 @@
 {
   "campaign": "Advanced Class Guide",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "advanced_class_guide",
   "kinds": {
     "ability": {
@@ -15,7 +15,7 @@
     },
     "class_feature": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_class_guide:class_feature:aberrant_bloodrager_bloodline_feat_tracker",
           "advanced_class_guide:class_feature:abyssal_bloodrager_bloodline_feat_tracker",
           "advanced_class_guide:class_feature:arcane_bloodrager_bloodline_feat_tracker",

@@ -1,6 +1,6 @@
 {
   "campaign": "Animal Archive",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "animal_archive",
   "kinds": {
     "class_feature": {
@@ -35,7 +35,7 @@
     },
     "race": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "animal_archive:race:familiar_armadillo",
           "animal_archive:race:familiar_platypus",
           "animal_archive:race:familiar_rabbit",
@@ -48,7 +48,7 @@
     },
     "race_trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "animal_archive:race_trait:animal_training_air_support",
           "animal_archive:race_trait:animal_training_burglar",
           "animal_archive:race_trait:animal_training_liberator",
@@ -100,7 +100,7 @@
     },
     "template": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "animal_archive:template:body_type",
           "animal_archive:template:body_type_avian",
           "animal_archive:template:body_type_biped_claws_paws",

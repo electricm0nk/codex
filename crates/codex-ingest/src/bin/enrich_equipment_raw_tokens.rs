@@ -503,7 +503,7 @@ fn main() {
         "beastiary",
         "advanced_race_guide",
         "pathfinder_unchained",
-        // SD-31 SD31-E6-F5-001: Ultimate Equipment's cache
+        // Ultimate Equipment's cache
         // (`data/corpus/ultimate_equipment/equipment/*.json`,
         // `gen_cache_ultimate_equipment`) is real `lst_token` records now
         // and needs the same `raw_tokens`/`raw_bonus_chains` enrichment
@@ -513,7 +513,7 @@ fn main() {
         // `equipment_record_from_json`), never wiring a single
         // `BONUS:STAT` effect despite the cache existing on disk.
         "ultimate_equipment",
-        // SD-31 SD31-E6-F5-002: `gen_cache_equipment_gap` (`cache_gen::
+        // `gen_cache_equipment_gap` (`cache_gen::
         // equipment_gap`) landed real `lst_token` equipment/equipment_modifier
         // records for these 4 books' `engine-does-not-hold` gap residue this cycle --
         // same reasoning as the `ultimate_equipment` entry above, these need
@@ -523,17 +523,17 @@ fn main() {
         "ultimate_intrigue",
         "ultimate_psionics",
         "ultimate_wilderness",
-        // SD-31 SD31-E6-F5-003: `gen_cache_hand_authored_equipment`
+        // `gen_cache_hand_authored_equipment`
         // (`cache_gen::hand_authored_equipment`) landed 620 real
         // `lst_token` equipment records this cycle across Ultimate
         // Psionics/Combat/Intrigue/Magic's already-compiled but never-
         // dumped `equipment_tables()`. The first three books were already
         // in this list (their `equipmods` residue landed via
-        // `SD31-E6-F5-002`); Ultimate Magic was not -- add it now or its
+        // an earlier card); Ultimate Magic was not -- add it now or its
         // 18 new records stay at the thin KEY:-token-only fallback, same
         // reasoning as every entry above.
         "ultimate_magic",
-        // SD31-E6-F10-003: `gen_cache_equipment_gap` extended to 8 further
+        // `gen_cache_equipment_gap` extended to 8 further
         // already-compiled books this cycle (none has a hand-authored
         // `equipment_tables` module; every row comes from the gap lane,
         // same shape as the `ultimate_*` entries above) -- same reasoning:
@@ -549,7 +549,7 @@ fn main() {
         "bestiary_2",
         "bestiary_3",
         "bestiary_4",
-        // SD31-E6-F10-004: `gen_equipment_gap_tables` extended to 5 further
+        // `gen_equipment_gap_tables` extended to 5 further
         // already-compiled books this cycle (`OPEN-ISSUES.md` row 186's own
         // named follow-on -- a per-record blacklist pre-filter now reaches
         // them without weakening the whole-file hard stop). Same reasoning

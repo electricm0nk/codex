@@ -1,6 +1,6 @@
 {
   "campaign": "Ultimate Combat",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "ultimate_combat",
   "kinds": {
     "ability": {
@@ -15,7 +15,7 @@
     },
     "class_feature": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "ultimate_combat:class_feature:crusader_spellcasting_reduction",
           "ultimate_combat:class_feature:magus_spellcasting_reduction"
         ]
@@ -35,7 +35,7 @@
     },
     "feat": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "ultimate_combat:feat:adder_strike",
           "ultimate_combat:feat:adept_champion",
           "ultimate_combat:feat:back_to_back",
@@ -268,7 +268,7 @@
     },
     "spell": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "ultimate_combat:spell:share_language_communal"
         ]
       },
@@ -457,7 +457,7 @@
       {
         "at": 7,
         "comment": [
-          "        // SD-31 SD31-E6-F5-002: `gen_cache_equipment_gap` (`cache_gen::",
+          "        // `gen_cache_equipment_gap` (`cache_gen::",
           "        // equipment_gap`) landed real `lst_token` equipment/equipment_modifier",
           "        // records for these 4 books' `engine-does-not-hold` gap residue this cycle --",
           "        // same reasoning as the `ultimate_equipment` entry above, these need",
@@ -504,7 +504,7 @@
       {
         "at": 10,
         "comment": [
-          "    /// Ultimate Combat. SD-28 Epic 27 -- first record family (feats)."
+          "    /// Ultimate Combat. Epic 27 -- first record family (feats)."
         ],
         "variant": "Uc"
       }

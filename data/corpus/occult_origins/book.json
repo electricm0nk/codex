@@ -1,6 +1,6 @@
 {
   "campaign": "Occult Origins",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "occult_origins",
   "kinds": {
     "class_feature": {
@@ -20,7 +20,7 @@
     },
     "race_trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "occult_origins:race_trait:emotional_focus_remorse",
           "occult_origins:race_trait:emotional_focus_remorse_antagonistic",
           "occult_origins:race_trait:emotional_focus_remorse_aura_of_regret",

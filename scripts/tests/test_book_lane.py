@@ -56,6 +56,15 @@ class LicenseRewrite(unittest.TestCase):
             self.assertTrue(out["screening_method_note"].startswith("records_processed 10 = "))
             self.assertIn("records_redacted 1 = ", out["screening_method_note"])
 
+    def test_a_new_licence_names_no_package(self):
+        # Data names a tool by function, never by package (the package-name guard counts strings in data).
+        import package_name_guard
+        with tempfile.TemporaryDirectory() as tmp:
+            L.write_license(tmp, "b", "p", {"records_processed": 1, "records_redacted": 0, "isogl": True,
+                                            "copyright_lines": 1, "third_party_copyright_lines": []})
+            text = open(os.path.join(tmp, "LICENSE.json"), encoding="utf-8").read()
+            self.assertIsNone(package_name_guard.NAME_RE.search(text), text)
+
 
 class Needs(unittest.TestCase):
     """A scratch corpus: a held book's second .pcc names its campaign by `KEY:`; a needed name nowhere in the data."""

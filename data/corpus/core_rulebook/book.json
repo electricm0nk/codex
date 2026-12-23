@@ -1,6 +1,6 @@
 {
   "campaign": "Core Rulebook",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "core_rulebook",
   "kinds": {
     "ability": {
@@ -15,7 +15,7 @@
     },
     "class_feature": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "core_rulebook:class_feature:arcane_school_tracker",
           "core_rulebook:class_feature:bloodline_tracker",
           "core_rulebook:class_feature:cmb",
@@ -52,7 +52,7 @@
     },
     "feat": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "core_rulebook:feat:sylvan_scimitar_cleave"
         ]
       },
@@ -76,7 +76,7 @@
     },
     "spell": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "core_rulebook:spell:magic_vestment_shield_use"
         ]
       },

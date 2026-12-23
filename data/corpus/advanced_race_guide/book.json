@@ -1,6 +1,6 @@
 {
   "campaign": "Advanced Race Guide",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "advanced_race_guide",
   "kinds": {
     "ability": {
@@ -179,7 +179,7 @@
       {
         "at": 4,
         "comment": [
-          "            // SD-27: `all_feat_tables()` now yields ARG and PU tables too."
+          "            // `all_feat_tables()` now yields ARG and PU tables too."
         ],
         "variant": "Arg"
       }

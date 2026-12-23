@@ -1,11 +1,11 @@
 {
   "campaign": "Adventurer's Armory 2",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "adventurers_armory_2",
   "kinds": {
     "ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "adventurers_armory_2:ability:brutally_weighted_weapon_tracker",
           "adventurers_armory_2:ability:burnished_armor_tracker",
           "adventurers_armory_2:ability:deflecting_armor_tracker",
@@ -78,7 +78,7 @@
     },
     "monster": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "adventurers_armory_2:monster:familiar_small_poppet",
           "adventurers_armory_2:monster:familiar_tiny_poppet",
           "adventurers_armory_2:monster:poppet_small",
@@ -95,7 +95,7 @@
     },
     "template": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "adventurers_armory_2:template:agile_poppet_acrobatic",
           "adventurers_armory_2:template:agile_poppet_athletic",
           "adventurers_armory_2:template:agile_poppet_stealthy",
@@ -117,7 +117,7 @@
     },
     "trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "adventurers_armory_2:trait:trait_amiable_briber",
           "adventurers_armory_2:trait:trait_bountiful_herb_lore",
           "adventurers_armory_2:trait:trait_eye_for_the_wondrous",

@@ -103,6 +103,9 @@ time, and the tokens the agent call reports. Write them in the P0 receipt.
 ```bash
 # .worktrees/stc50-J<n>, branch stc50/batch-<n> from origin/tranche-50 (J1) or origin/develop (J2 on)
 for id in <the batch's ids whose card is Done>; do git checkout origin/stc50/book/$id -- data/corpus/$id; done
+for id in <the batch's ids>; do sed -i 's|"classified_by_cycle": "STC-50 lane (scripts/book_lane.py run)"|"classified_by_cycle": "book lane (scripts/book_lane.py run)"|' data/corpus/$id/LICENSE.json; done
+                                             # lane branches made before fix round 1 of J1 carry the package name in
+                                             # LICENSE.json (the only package-name line on all 127 of them); lanes are not re-run
 python3 scripts/book_registry.py --join <the batch's ids>   # each new book.json gets the rows it needs and can derive
                                              # (oracle env set); prints one `todo` line per row a person writes
                                              # into that book.json `registry` (artifacts/track-b/B2.md, "by hand")
@@ -145,15 +148,18 @@ table is in `artifacts/track-b/B5.md`.
 (`token-coverage`, `pi-sweep`, `declared-pi-audit`, `corpus-bundle` are already in `QUICK_STAGES`).
 
 **Left to GitHub (not in the list):** `root-lib` (`pr-tests.yml` `cargo test --locked --workspace`), `frontend-install`,
-`frontend-typecheck`, `frontend-test` (`pr-tests.yml` `npm ci`, `npm run typecheck`, `npm test`), `test-inventory`
-(`pr-tests.yml` line 65), `package-name-guard` (`pr-tests.yml` line 69).
+`frontend-typecheck`, `frontend-test` (`pr-tests.yml` `npm ci`, `npm run typecheck`, `npm test`).
+
+**Added by J1 fix round 1:** `test-inventory` and `package-name-guard`. They are the two steps of the PR job
+"Classify changed files" (`pr-tests.yml` lines 65 and 69); when either fails, GitHub skips every test job. J1 ran
+only the guard's selftest, and its PR check failed on the guard (`string_or_data: 0 -> 214`). Both take seconds.
 
 **Too slow for a join: left to GitHub or a todo entry (not in the list, not run again):**
 - `class-dump`: hit the 900 s timeout (exit 124) in `cargo run --locked --bin v06_class_state_dump`; no process of it
   was left after the timeout. No workflow runs it.
 - `class-census`: not run, by the card (it can take hours). No workflow runs it.
 
-**The list: 36 stages, all passed, sum 1,643.2 s** (`awk -F'\t' '$3==0{s+=$2;n++} END{print n, s}'` over the B5
+**The list: 36 stages, all passed, sum 1,643.2 s** (B5's 36; J1 fix round 1 added 2 (22.6 s and 3.9 s, timed alone on the J1 tree), now 38) (`awk -F'\t' '$3==0{s+=$2;n++} END{print n, s}'` over the B5
 timing table). Three stages build with cargo (`corpus-sweep`, `sheet-rules-check`, and the dropped `class-dump`):
 count them as one cargo lane. **No stage wrote a tracked file** (`git status --porcelain` empty after each one). What
 writes is `verify.sh` itself: every run appends one `verification` event to `docs/retro/events/<RETRO_ACTOR, lower case>.jsonl`
@@ -163,7 +169,7 @@ writes is `verify.sh` itself: every run appends one `verification` event to `doc
 One command for the whole list (stages run in the order given):
 
 ```bash
-CARGO_TARGET_DIR=$HOME/cargo-target/stc50-J<n> bash scripts/verify.sh --local --only preflight-disk --only preflight-oracle --only oracle-pin-selftest --only producer-selftest --only doneness-selftest --only package-name-guard-selftest --only name-terms --only slow-list-check --only doc-links-selftest --only doc-links --only pi-redaction-selftest --only provenance-selftest --only reachability-audit-selftest --only reachability-audit --only groundtruth-guard-selftest --only supersession-gate-selftest --only shape-coverage-standing-gate-selftest --only shape-coverage-standing-gate --only cycle-scope-gate-selftest --only missing-engine-tables --only tauri-resources-tracked --only pcgen-residue-gate --only crate-wall --only token-coverage-selftest --only token-coverage --only audit-selftest --only reclaim-selftest --only driver-selftest --only corpus-sweep-selftest --only corpus-trap-audit-selftest --only pi-sweep --only declared-pi-audit --only corpus-bundle --only supersession-gate --only sheet-rules-check --only corpus-sweep
+CARGO_TARGET_DIR=$HOME/cargo-target/stc50-J<n> bash scripts/verify.sh --local --only preflight-disk --only preflight-oracle --only oracle-pin-selftest --only producer-selftest --only doneness-selftest --only package-name-guard-selftest --only package-name-guard --only test-inventory --only name-terms --only slow-list-check --only doc-links-selftest --only doc-links --only pi-redaction-selftest --only provenance-selftest --only reachability-audit-selftest --only reachability-audit --only groundtruth-guard-selftest --only supersession-gate-selftest --only shape-coverage-standing-gate-selftest --only shape-coverage-standing-gate --only cycle-scope-gate-selftest --only missing-engine-tables --only tauri-resources-tracked --only pcgen-residue-gate --only crate-wall --only token-coverage-selftest --only token-coverage --only audit-selftest --only reclaim-selftest --only driver-selftest --only corpus-sweep-selftest --only corpus-trap-audit-selftest --only pi-sweep --only declared-pi-audit --only corpus-bundle --only supersession-gate --only sheet-rules-check --only corpus-sweep
 ```
 
 | stage | seconds | command | writes tracked files |
@@ -174,6 +180,8 @@ CARGO_TARGET_DIR=$HOME/cargo-target/stc50-J<n> bash scripts/verify.sh --local --
 | `producer-selftest` | 19.3 | `timeout 900 bash scripts/verify.sh --local --only producer-selftest` | no |
 | `doneness-selftest` | 0.5 | `timeout 900 bash scripts/verify.sh --local --only doneness-selftest` | no |
 | `package-name-guard-selftest` | 2.6 | `timeout 900 bash scripts/verify.sh --local --only package-name-guard-selftest` | no |
+| `package-name-guard` | 22.6 | `timeout 900 bash scripts/verify.sh --local --only package-name-guard` | no |
+| `test-inventory` | 3.9 | `timeout 900 bash scripts/verify.sh --local --only test-inventory` | no |
 | `name-terms` | 2.6 | `timeout 900 bash scripts/verify.sh --local --only name-terms` | no |
 | `slow-list-check` | 22.8 | `timeout 900 bash scripts/verify.sh --local --only slow-list-check` | no |
 | `doc-links-selftest` | 1.0 | `timeout 900 bash scripts/verify.sh --local --only doc-links-selftest` | no |

@@ -1,11 +1,11 @@
 {
   "campaign": "Blood of the Beast",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "blood_of_the_beast",
   "kinds": {
     "ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "blood_of_the_beast:ability:adherent_of_ancient_osirion_support",
           "blood_of_the_beast:ability:lucky_bonus_black_cat",
           "blood_of_the_beast:ability:lucky_bonus_defiant_luck",
@@ -24,7 +24,7 @@
     },
     "companion": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "blood_of_the_beast:companion:companion_advancement_snake_riding_constrictor",
           "blood_of_the_beast:companion:companion_snake_riding_constrictor"
         ]
@@ -39,7 +39,7 @@
     },
     "feat": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "blood_of_the_beast:feat:archon_diversion",
           "blood_of_the_beast:feat:archon_justice",
           "blood_of_the_beast:feat:archon_style",
@@ -59,7 +59,7 @@
     },
     "language": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "blood_of_the_beast:language:common",
           "blood_of_the_beast:language:dtang",
           "blood_of_the_beast:language:erutaki",
@@ -88,7 +88,7 @@
     },
     "monster_ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "blood_of_the_beast:monster_ability:ancestor_unchained_eidolon_lvl01",
           "blood_of_the_beast:monster_ability:ancestor_unchained_eidolon_lvl04",
           "blood_of_the_beast:monster_ability:ancestor_unchained_eidolon_lvl08",
@@ -102,7 +102,7 @@
     },
     "race_trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "blood_of_the_beast:race_trait:eidolon_subtype_ancestor",
           "blood_of_the_beast:race_trait:keen_kitsune_kitsune_ability_scores",
           "blood_of_the_beast:race_trait:kitsune_keen_kitsune",
@@ -120,7 +120,7 @@
     },
     "skill": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "blood_of_the_beast:skill:bluff_perform_dance",
           "blood_of_the_beast:skill:bluff_perform_keyboard_instruments",
           "blood_of_the_beast:skill:bluff_perform_oratory",
@@ -190,7 +190,7 @@
     },
     "template": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "blood_of_the_beast:template:multilingual_kitsune"
         ]
       },
@@ -199,7 +199,7 @@
     },
     "trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "blood_of_the_beast:trait:trait_adherent_of_ancient_osirion",
           "blood_of_the_beast:trait:trait_caravan_nomad",
           "blood_of_the_beast:trait:trait_fortune_found",

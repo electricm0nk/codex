@@ -1,6 +1,6 @@
 {
   "campaign": "Ultimate Campaign",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "ultimate_campaign",
   "kinds": {
     "ability": {

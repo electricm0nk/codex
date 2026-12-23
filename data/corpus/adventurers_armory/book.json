@@ -1,11 +1,11 @@
 {
   "campaign": "Adventurer's Armory",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "adventurers_armory",
   "kinds": {
     "ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "adventurers_armory:ability:heavy_blade_scabbard_trick_capture_weapon",
           "adventurers_armory:ability:heavy_blade_scabbard_trick_find_the_hidden",
           "adventurers_armory:ability:heavy_blade_scabbard_trick_grab_purchase",
@@ -53,7 +53,7 @@
     },
     "trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "adventurers_armory:trait:trait_augmented_disguise",
           "adventurers_armory:trait:trait_dealmaker",
           "adventurers_armory:trait:trait_extremely_fashionable",

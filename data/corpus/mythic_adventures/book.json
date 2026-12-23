@@ -1,6 +1,6 @@
 {
   "campaign": "Mythic Adventures",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "mythic_adventures",
   "kinds": {
     "ability": {
@@ -20,7 +20,7 @@
     },
     "feat": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "mythic_adventures:feat:mythic_feat_output_drink_is_life",
           "mythic_adventures:feat:mythic_feat_output_dual_path",
           "mythic_adventures:feat:mythic_feat_output_extra_mythic_power",
@@ -160,7 +160,7 @@
       {
         "at": 31,
         "comment": [
-          "            // SD31-E6-F2-007 -- this book's first compiled rule set of any",
+          "            // this book's first compiled rule set of any",
           "            // kind. Unlike `Oa` above, `all_feat_tables()` DOES yield a",
           "            // `Mythic` table (358 gap rows from `ma_feats.lst`), so this arm",
           "            // is real, not exhaustiveness-only."
@@ -178,7 +178,7 @@
       {
         "at": 31,
         "comment": [
-          "    /// Mythic Adventures. `SD31-E6-F2-007` -- the book's FIRST compiled rule",
+          "    /// Mythic Adventures. the book's FIRST compiled rule",
           "    /// set of any kind, first record family: 358 base feat records",
           "    /// (`rules_catalog::feat_gap_tables::MYTHIC_ADVENTURES_FEAT_GAP_ROWS`).",
           "    ///",

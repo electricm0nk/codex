@@ -1,6 +1,6 @@
 {
   "campaign": "Ultimate Intrigue",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "ultimate_intrigue",
   "kinds": {
     "class": {
@@ -25,7 +25,7 @@
     },
     "feat": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "ultimate_intrigue:feat:acrobatic_spellcaster",
           "ultimate_intrigue:feat:agent_of_fear",
           "ultimate_intrigue:feat:blustering_bluff",
@@ -287,7 +287,7 @@
       {
         "at": 7,
         "comment": [
-          "    /// Ultimate Intrigue. SD-28 Epic 24 -- first record family (feats)."
+          "    /// Ultimate Intrigue. Epic 24 -- first record family (feats)."
         ],
         "variant": "Ui"
       }

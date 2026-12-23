@@ -1,6 +1,6 @@
 {
   "campaign": "Pathfinder Unchained",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "pathfinder_unchained",
   "kinds": {
     "ability": {
@@ -10,7 +10,7 @@
     },
     "class_feature": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "pathfinder_unchained:class_feature:combat_trick_tracker"
         ]
       },

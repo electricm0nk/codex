@@ -1,6 +1,6 @@
 {
   "campaign": "Inner Sea Races",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "inner_sea_races",
   "kinds": {
     "ability": {
@@ -194,7 +194,7 @@
       {
         "at": 15,
         "comment": [
-          "    /// Inner Sea Races. SD-29 Epic 6 round 2 (race-trait lane, extend). Like",
+          "    /// Inner Sea Races. Epic 6 round 2 (race-trait lane, extend). Like",
           "    /// `MonsterCodex`, its one ingested family is `race_trait`, served off disk",
           "    /// from `data/corpus/inner_sea_races/race_trait/` rather than from a",
           "    /// compiled table (`decisions.md §24` rules out the formula interpreter a",
@@ -215,7 +215,7 @@
         "already_ingested": "None",
         "at": 13,
         "comment": [
-          "    // SD-32 `decisions.md §20`, no_record-to-zero wave: eight more books",
+          "    // `decisions.md §20`, no_record-to-zero wave: eight more books",
           "    // with a real, dedicated spell `.lst` and zero corpus coverage,",
           "    // re-derived directly against the pinned oracle (`find ... -iname",
           "    // '*spell*.lst'` under each book's directory) rather than assumed --",

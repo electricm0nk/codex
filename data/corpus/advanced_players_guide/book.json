@@ -1,6 +1,6 @@
 {
   "campaign": "Advanced Player's Guide",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "advanced_players_guide",
   "kinds": {
     "ability": {
@@ -30,7 +30,7 @@
     },
     "equipment": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_players_guide:equipment:hammer_ricochet"
         ]
       },
@@ -44,7 +44,7 @@
     },
     "feat": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_players_guide:feat:allied_spellcaster",
           "advanced_players_guide:feat:arcane_blast",
           "advanced_players_guide:feat:arcane_shield",
@@ -194,7 +194,7 @@
     },
     "spell": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_players_guide:spell:beast_shape_i_animals_only",
           "advanced_players_guide:spell:blindness_deafness_only_cause_blindness",
           "advanced_players_guide:spell:elemental_aura_cold_only",

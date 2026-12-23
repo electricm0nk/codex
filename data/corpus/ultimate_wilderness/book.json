@@ -1,6 +1,6 @@
 {
   "campaign": "Ultimate Wilderness",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "ultimate_wilderness",
   "kinds": {
     "class": {
@@ -10,7 +10,7 @@
     },
     "class_feature": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "ultimate_wilderness:class_feature:exotic_heritage",
           "ultimate_wilderness:class_feature:verdant_bloodrager_bloodline_feat_tracker"
         ]
@@ -45,7 +45,7 @@
     },
     "feat": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "ultimate_wilderness:feat:ambush_awareness",
           "ultimate_wilderness:feat:animal_call",
           "ultimate_wilderness:feat:animal_disguise",
@@ -400,7 +400,7 @@
       {
         "at": 9,
         "comment": [
-          "    /// Ultimate Wilderness. SD-28 Epic 26 -- first record family (feats)."
+          "    /// Ultimate Wilderness. Epic 26 -- first record family (feats)."
         ],
         "variant": "Uw"
       }

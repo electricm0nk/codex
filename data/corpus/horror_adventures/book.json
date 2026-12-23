@@ -1,6 +1,6 @@
 {
   "campaign": "Horror Adventures",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "horror_adventures",
   "kinds": {
     "ability": {
@@ -262,7 +262,7 @@
       {
         "at": 16,
         "comment": [
-          "    /// Horror Adventures. SD-29 Epic 6 round 3 (race-trait lane, extend).",
+          "    /// Horror Adventures. Epic 6 round 3 (race-trait lane, extend).",
           "    /// Like `MonsterCodex` and `Isr`, its one ingested family is `race_trait`,",
           "    /// served off disk from `data/corpus/horror_adventures/race_trait/` rather",
           "    /// than from a compiled table (`decisions.md §24` rules out the formula",
@@ -288,7 +288,7 @@
         "already_ingested": "None",
         "at": 10,
         "comment": [
-          "    // SD-32 card 11 (T9 onboarding, decisions.md §19 sign-off): Horror",
+          "    // card 11 (T9 onboarding, decisions.md §19 sign-off): Horror",
           "    // Adventures, the 11th book in this config -- this book's SECOND",
           "    // compiled record family (`RuleSetId::Ha` already exists for its",
           "    // `companion`/`monster`/`monster_ability` tables; see",

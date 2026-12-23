@@ -1,7 +1,7 @@
 {
   "book": "inner_sea_temples",
   "classified_at": "2026-12-23T09:35:01Z",
-  "classified_by_cycle": "STC-50 B2: held folder without a licence record (scripts/book_lane.py write_license)",
+  "classified_by_cycle": "held folder without a licence record, made before the book lanes (scripts/book_lane.py write_license)",
   "license_declaration": {
     "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's .pcc carries ISOGL:YES and 6 COPYRIGHT line(s)",
     "product_identity_note": "Named deities, NPCs and unique places are Product Identity; rules text is Open Game Content. Records are screened by the generators against the blacklist term list and the row's NAMEISPI:/DESCISPI: tokens.",

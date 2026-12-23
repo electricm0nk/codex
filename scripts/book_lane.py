@@ -344,7 +344,7 @@ def write_license(root: str, book: str, rel: str, lic: dict) -> None:
     write_json(path, {
         "book": book,
         "classified_at": stamp,
-        "classified_by_cycle": "STC-50 lane (scripts/book_lane.py run)",
+        "classified_by_cycle": "book lane (scripts/book_lane.py run)",
         "license_declaration": {
             "open_game_content": f"OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md "
                                  f"§2.2; the book's .pcc carries {ogl} and {lic['copyright_lines']} COPYRIGHT line(s)",

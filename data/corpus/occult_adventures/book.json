@@ -1,6 +1,6 @@
 {
   "campaign": "Occult Adventures",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "occult_adventures",
   "kinds": {
     "class": {
@@ -10,7 +10,7 @@
     },
     "class_feature": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "occult_adventures:class_feature:occult_skill_unlock"
         ]
       },
@@ -54,7 +54,7 @@
     },
     "spell": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "occult_adventures:spell:repulsion"
         ]
       },
@@ -175,7 +175,7 @@
       {
         "at": 12,
         "comment": [
-          "        // SD31-E6-F10-003: `gen_cache_equipment_gap` extended to 8 further",
+          "        // `gen_cache_equipment_gap` extended to 8 further",
           "        // already-compiled books this cycle (none has a hand-authored",
           "        // `equipment_tables` module; every row comes from the gap lane,",
           "        // same shape as the `ultimate_*` entries above) -- same reasoning:",
@@ -212,7 +212,7 @@
       {
         "at": 30,
         "comment": [
-          "            // SD31-E6-F2-003. Occult Adventures has no feats file this repo",
+          "            // Occult Adventures has no feats file this repo",
           "            // compiles either; the arm exists for exhaustiveness, exactly as",
           "            // `Isg`'s and `Isb`'s above do -- `all_feat_tables()` never",
           "            // yields an `Oa` table."
@@ -230,7 +230,7 @@
       {
         "at": 30,
         "comment": [
-          "    /// Occult Adventures. SD31-E6-F2-003 -- the book's FIRST compiled rule",
+          "    /// Occult Adventures. the book's FIRST compiled rule",
           "    /// set of any kind (no prior lane has ingested any of its content), first",
           "    /// record family: 144 base spells (`rules_catalog::occult_adventures::",
           "    /// spell_list`).",
@@ -245,7 +245,7 @@
           "    /// every OA spell unit reading `not-started` unchanged. This is the",
           "    /// SAME book-level gate `RuleSetId::Um` already crossed for Ultimate",
           "    /// Magic's spells -- UM's variant just happened to exist already, from",
-          "    /// an EARLIER, unrelated feat-catalog cycle (SD-28 Epic 28), which is",
+          "    /// an EARLIER, unrelated feat-catalog cycle (Epic 28), which is",
           "    /// why this gate's existence was easy to miss until traced."
         ],
         "variant": "Oa"

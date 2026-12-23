@@ -1,11 +1,11 @@
 {
   "campaign": "Advanced Class Origins",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "advanced_class_origins",
   "kinds": {
     "ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_class_origins:ability:crown_of_the_world"
         ]
       },
@@ -29,7 +29,7 @@
     },
     "feat": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_class_origins:feat:daggermark_lore"
         ]
       },
@@ -38,7 +38,7 @@
     },
     "language": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_class_origins:language:erutaki"
         ]
       },
@@ -52,7 +52,7 @@
     },
     "template": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_class_origins:template:regional_affinity_crown_of_the_world"
         ]
       },
@@ -61,7 +61,7 @@
     },
     "trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "advanced_class_origins:trait:trait_absalom_bouncer",
           "advanced_class_origins:trait:trait_analytical",
           "advanced_class_origins:trait:trait_bekyar_slave_maestro",

@@ -1,11 +1,11 @@
 {
   "campaign": "Martial Arts Handbook",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "martial_arts_handbook",
   "kinds": {
     "ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "martial_arts_handbook:ability:weapon_trick_block_and_counter",
           "martial_arts_handbook:ability:weapon_trick_grab_and_stab",
           "martial_arts_handbook:ability:weapon_trick_one_handed_lunge",

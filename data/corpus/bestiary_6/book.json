@@ -1,6 +1,6 @@
 {
   "campaign": "Bestiary 6 (Player Options Only)",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "bestiary_6",
   "kinds": {
     "class_feature": {
@@ -142,7 +142,7 @@
       {
         "at": 24,
         "comment": [
-          "    /// Bestiary 6. SD-29 Epic 7 round 2 (companion lane, extend;",
+          "    /// Bestiary 6. Epic 7 round 2 (companion lane, extend;",
           "    /// `rules_catalog::bestiary_6`, 14 companion creatures + 12 companion",
           "    /// abilities). The second monster-less bestiary, and the book on which both",
           "    /// of the chassis's `named` and `prerace` ownership shapes fire on all",

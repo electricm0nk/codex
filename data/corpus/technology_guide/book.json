@@ -1,11 +1,11 @@
 {
   "campaign": "Technology Guide",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "technology_guide",
   "kinds": {
     "ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "technology_guide:ability:exotic_weapon_proficiency",
           "technology_guide:ability:exotic_weapon_proficiency_firearms",
           "technology_guide:ability:exotic_weapon_proficiency_heavy_weaponry"
@@ -26,7 +26,7 @@
     },
     "equipment": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "technology_guide:equipment:scatterlight_suit"
         ]
       },
@@ -35,7 +35,7 @@
     },
     "equipment_modifier": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "technology_guide:equipment_modifier:laser_sight"
         ]
       },
@@ -49,7 +49,7 @@
     },
     "skill": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "technology_guide:skill:craft_mechanical"
         ]
       },
@@ -63,7 +63,7 @@
     },
     "template": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "technology_guide:template:aggregate"
         ]
       },

@@ -1,6 +1,6 @@
 {
   "campaign": "Bestiary 4",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "bestiary_4",
   "kinds": {
     "class_feature": {
@@ -55,7 +55,7 @@
     },
     "spell": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "bestiary_4:spell:summon_swarm_rat_swarm_only"
         ]
       },
@@ -201,7 +201,7 @@
       {
         "at": 27,
         "comment": [
-          "    /// Bestiary 4. SD-29 Epic 5 extend, round 6 (monster lane;",
+          "    /// Bestiary 4. Epic 5 extend, round 6 (monster lane;",
           "    /// `rules_catalog::bestiary_4`, 206 monsters + 543 monster abilities) — the",
           "    /// largest reachable book left in the lane when round 6 took it.",
           "    ///",

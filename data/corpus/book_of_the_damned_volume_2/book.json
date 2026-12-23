@@ -1,6 +1,6 @@
 {
   "campaign": "Lords of Chaos - Book of the Damned, Volume 2",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "book_of_the_damned_volume_2",
   "kinds": {
     "ability": {
@@ -30,7 +30,7 @@
     },
     "feat": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "book_of_the_damned_volume_2:feat:demonic_obedience_abraxas",
           "book_of_the_damned_volume_2:feat:demonic_obedience_aldinach",
           "book_of_the_damned_volume_2:feat:demonic_obedience_andirifkhu",
@@ -93,7 +93,7 @@
     },
     "spell": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "book_of_the_damned_volume_2:spell:summon_demons_nascent_demon_lord"
         ]
       },
@@ -234,7 +234,7 @@
       {
         "at": 18,
         "comment": [
-          "    /// Lords of Chaos -- Book of the Damned, Volume 2. SD-29 Epic 5 extend,",
+          "    /// Lords of Chaos -- Book of the Damned, Volume 2. Epic 5 extend,",
           "    /// round 2 (`rules_catalog::book_of_the_damned_volume_2`, 4 monsters + 17",
           "    /// monster abilities). The book that found the two-`DESC:`-token row shape",
           "    /// -- see its module doc."

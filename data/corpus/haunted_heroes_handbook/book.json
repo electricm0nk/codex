@@ -1,11 +1,11 @@
 {
   "campaign": "Haunted Heroes Handbook",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "haunted_heroes_handbook",
   "kinds": {
     "ability": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "haunted_heroes_handbook:ability:feat_support_hand_s_knowledge",
           "haunted_heroes_handbook:ability:feat_support_hand_s_skill"
         ]
@@ -20,7 +20,7 @@
     },
     "companion": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "haunted_heroes_handbook:companion:familiar_possessed_hand",
           "haunted_heroes_handbook:companion:possessed_hand_grab"
         ]
@@ -30,7 +30,7 @@
     },
     "domain": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "haunted_heroes_handbook:domain:chaos_cayden_cailean",
           "haunted_heroes_handbook:domain:death_urgathoa",
           "haunted_heroes_handbook:domain:healing_irori",
@@ -49,7 +49,7 @@
     },
     "feat": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "haunted_heroes_handbook:feat:rahadoumi_exorcist"
         ]
       },
@@ -63,7 +63,7 @@
     },
     "template": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "haunted_heroes_handbook:template:gain_darkvision",
           "haunted_heroes_handbook:template:improve_darkvision"
         ]
@@ -73,7 +73,7 @@
     },
     "trait": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "haunted_heroes_handbook:trait:trait_guiding_spirit",
           "haunted_heroes_handbook:trait:trait_rivethun_adherent",
           "haunted_heroes_handbook:trait:trait_spiritual_attachment"

@@ -1,6 +1,6 @@
 {
   "campaign": "Ultimate Psionics",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "ultimate_psionics",
   "kinds": {
     "ability": {
@@ -220,7 +220,7 @@
       {
         "at": 12,
         "comment": [
-          "    /// Ultimate Psionics. SD-28 Epic 29 -- first record family (feats).",
+          "    /// Ultimate Psionics. Epic 29 -- first record family (feats).",
           "    /// Dreamscarred Press, not Paizo -- the last Ultimate book."
         ],
         "variant": "Upsi"

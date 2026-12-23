@@ -1,6 +1,6 @@
 {
   "campaign": "Inner Sea Temples",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "inner_sea_temples",
   "kinds": {
     "equipment": {
@@ -106,7 +106,7 @@
         "at": 23,
         "code": "ISTEM",
         "comment": [
-          "        // SD-32 T9 residual (`decisions.md §20`): `gen_equipment_gap_tables.rs`'s",
+          "        // T9 residual (`decisions.md §20`): `gen_equipment_gap_tables.rs`'s",
           "        // `BOOK_INPUTS` already declared `EQUIPMENT_BOOK_ISTEM`/`EQUIPMENT_BOOK_ISM`",
           "        // and generated rows for both books (43 + 6, re-derived against the",
           "        // pinned oracle), but this match had no arm for either code, so",
@@ -139,7 +139,7 @@
       {
         "at": 36,
         "comment": [
-          "    /// Inner Sea Temples. SD-32 Gate 0 book-onboarding precondition",
+          "    /// Inner Sea Temples. Gate 0 book-onboarding precondition",
           "    /// (`gate-0-book-onboarding-precondition`, AT-32-G0-003) -- this",
           "    /// book's FIRST compiled rule set of any kind, first record family:",
           "    /// base spell records (`rules_catalog::inner_sea_temples::spell_list::",

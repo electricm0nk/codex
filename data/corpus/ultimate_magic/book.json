@@ -1,6 +1,6 @@
 {
   "campaign": "Ultimate Magic",
-  "generated_by": "scripts/book_lane.py schema; held folder (STC-50 B2)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
   "id": "ultimate_magic",
   "kinds": {
     "ability": {
@@ -35,7 +35,7 @@
     },
     "feat": {
       "excluded": {
-        "not held: no record of this unit in the folder (held book, made before STC-50)": [
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
           "ultimate_magic:feat:abundant_revelations",
           "ultimate_magic:feat:accursed_critical",
           "ultimate_magic:feat:accursed_hex",
@@ -251,13 +251,13 @@
       {
         "at": 11,
         "comment": [
-          "        // SD-31 SD31-E6-F5-003: `gen_cache_hand_authored_equipment`",
+          "        // `gen_cache_hand_authored_equipment`",
           "        // (`cache_gen::hand_authored_equipment`) landed 620 real",
           "        // `lst_token` equipment records this cycle across Ultimate",
           "        // Psionics/Combat/Intrigue/Magic's already-compiled but never-",
           "        // dumped `equipment_tables()`. The first three books were already",
           "        // in this list (their `equipmods` residue landed via",
-          "        // `SD31-E6-F5-002`); Ultimate Magic was not -- add it now or its",
+          "        // an earlier card); Ultimate Magic was not -- add it now or its",
           "        // 18 new records stay at the thin KEY:-token-only fallback, same",
           "        // reasoning as every entry above."
         ]
@@ -301,7 +301,7 @@
       {
         "at": 11,
         "comment": [
-          "    /// Ultimate Magic. SD-28 Epic 28 -- first record family (feats)."
+          "    /// Ultimate Magic. Epic 28 -- first record family (feats)."
         ],
         "variant": "Um"
       }
@@ -329,7 +329,7 @@
         "already_ingested": "None",
         "at": 5,
         "comment": [
-          "    // SD-32 `decisions.md §20`, no_record-to-zero wave: `ultimate_magic`'s",
+          "    // `decisions.md §20`, no_record-to-zero wave: `ultimate_magic`'s",
           "    // SECOND source file -- the Words of Power variant subsystem's three",
           "    // \"Example Word Spells\" (`um_spells_wordsofpower.lst`), each a normal",
           "    // base spell declaration. A prior cycle's receipt speculated this was",
