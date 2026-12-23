@@ -1628,7 +1628,7 @@ def strip_citation_extension_value(value):
     return value
 
 
-def write_book(book: str, repo_root: str = package_out.REPO_ROOT) -> list[str]:
+def write_book(book: str, repo_root: str = package_out.REPO_ROOT, normalise: bool = True) -> list[str]:
     """Transcribe `book` and write its tables into the `rules_tables` data
     package (`data/rules_tables/<module dir>/companion_data/<TABLE>.json`,
     SD-37 E4a.4a), then normalise the package.
@@ -1647,9 +1647,29 @@ def write_book(book: str, repo_root: str = package_out.REPO_ROOT) -> list[str]:
     for note in transcription.notes:
         print(note)
     written = package_out.write_tables(tables, repo_root)
-    normalise_package()
-    package_out.check_written(written)
+    if normalise:
+        normalise_package()
+        package_out.check_written(written)
     return written
+
+
+def ensure_index_row(book: str, repo_root: str = package_out.REPO_ROOT) -> bool:
+    """Add the book's row to `companion_chassis/COMPANION_BOOKS` if it has none; True when it was added. The
+    class table is named only when the book's `COMPANION_CLASSES` table is on disk."""
+    path = package_out.table_path("companion_chassis/COMPANION_BOOKS", repo_root)
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    if any(row["corpus_book"] == book for row in doc["rows"]):
+        return False
+    base = f"{module_dir(book)}/companion_data"
+    classes = f"{base}/COMPANION_CLASSES"
+    doc["rows"].append({"corpus_book": book, "companions": f"{base}/COMPANIONS",
+                        "companion_abilities": f"{base}/COMPANION_ABILITIES",
+                        "companion_classes": classes if os.path.exists(package_out.table_path(classes, repo_root)) else ""})
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    return True
 
 
 def normalise_package() -> None:
@@ -1657,11 +1677,19 @@ def normalise_package() -> None:
     package_out.normalise_package()
 
 
-def main() -> None:
-    if len(sys.argv) != 2:
-        raise SystemExit(f"usage: {sys.argv[0]} <book>")
-    for path in write_book(sys.argv[1]):
-        print(f"wrote {path}")
+def main(argv: list[str] | None = None) -> None:
+    """`<book> [<book> ...] [--no-normalise]`; each book also gets its chassis book row if it has none.
+    `--no-normalise`: as `transcribe_monster_tables.py` (a batch join normalises once, after registering)."""
+    args = sys.argv[1:] if argv is None else argv
+    normalise = "--no-normalise" not in args
+    books = [a for a in args if a != "--no-normalise"]
+    if not books:
+        raise SystemExit(f"usage: {sys.argv[0]} <book>... [--no-normalise]")
+    for book in books:
+        for path in write_book(book, normalise=normalise):
+            print(f"wrote {path}")
+        if ensure_index_row(book):
+            print(f"added {book} to companion_chassis/COMPANION_BOOKS")
 
 
 if __name__ == "__main__":

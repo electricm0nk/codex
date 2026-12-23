@@ -170,15 +170,15 @@ def _added_inventory() -> dict:
 
 
 def companion_units(book: str) -> list[dict]:
-    """The book's `companion` units: from `docs/work-inventory.json`, and for a book in
-    `ADDED_BOOK_COMPANION_FILES`, the added-books inventory's rows of the named files."""
+    """The book's `companion` units: from `docs/work-inventory.json`, the added-books inventory's own
+    `companion` units, and for a book in `ADDED_BOOK_COMPANION_FILES`, its rows of the named files."""
     with open(INVENTORY, encoding="utf-8") as fh:
         units = [u for u in json.load(fh)["units"] if u["book"] == book and u["kind"] == "companion"]
     files = ADDED_BOOK_COMPANION_FILES.get(book, ())
     units += [
         dict(u, kind="companion")
         for u in _added_inventory().get("units", [])
-        if u["book"] == book and u["source_file"] in files
+        if u["book"] == book and (u["kind"] == "companion" or u["source_file"] in files)
     ]
     return units
 

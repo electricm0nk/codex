@@ -86,6 +86,31 @@ class TestBookRegistry(unittest.TestCase):
         self.assertNotIn(book, BR.blocks(tmp, BR.LIST_BY_NAME["equipment_raw_token_books"]), "no equipment kind")
         self.assertEqual(BR.check(tmp), [])
 
+    def test_join_registers_the_monster_and_companion_tables_a_transcriber_wrote(self):
+        tmp = scratch_repo()
+        self.addCleanup(shutil.rmtree, tmp)
+        book = "zz_new_book"
+        path = os.path.join(tmp, "data", "corpus", book, "book.json")
+        os.makedirs(os.path.dirname(path))
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"schema_version": 1, "id": book, "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
+                       "kinds": {"monster": {"pcgen": 1, "held": 0, "excluded": {}}}}, fh)
+        with mock.patch.dict(os.environ):
+            os.environ.pop("PCGEN_CORPUS_ROOT", None)
+            self.assertNotIn("monster_data_package", BR.join(tmp, [book])[book], "no table on disk: nothing to register")
+            for table in ("monster_data/MONSTERS", "companion_data/COMPANIONS"):
+                os.makedirs(os.path.join(tmp, "data", "rules_tables", book, os.path.dirname(table)), exist_ok=True)
+                open(os.path.join(tmp, "data", "rules_tables", book, table + ".json"), "w").close()
+            BR.join(tmp, [book])
+        BR.write(tmp)
+        monster = BR.blocks(tmp, BR.LIST_BY_NAME["monster_data_package"])
+        self.assertIn(f'"{book}/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;', monster)
+        self.assertIn(f'"{book}/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;', monster)
+        companion = BR.blocks(tmp, BR.LIST_BY_NAME["companion_data_package"])
+        self.assertIn(f'"{book}/companion_data/COMPANIONS" => PhantomData::<cat::companion_chassis::CompanionRecord>;', companion)
+        self.assertNotIn(book, BR.blocks(tmp, BR.LIST_BY_NAME["companion_classes_package"]), "no class table on disk")
+        self.assertEqual(BR.check(tmp), [])
+
 
 if __name__ == "__main__":
     unittest.main()

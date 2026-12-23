@@ -867,6 +867,12 @@ rules_tables_registry! {
         "feat_gap_tables/PATHFINDER_SOCIETY_FIELD_GUIDE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::PATHFINDER_SOCIETY_FIELD_GUIDE_FEAT_GAP_ROWS);
         "feat_gap_tables/DARK_MARKETS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::DARK_MARKETS_FEAT_GAP_ROWS);
         // END GENERATED book_registry feat_gap_package
+        // BEGIN GENERATED book_registry monster_data_package (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+        // END GENERATED book_registry monster_data_package
+        // BEGIN GENERATED book_registry companion_data_package (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+        // END GENERATED book_registry companion_data_package
+        // BEGIN GENERATED book_registry companion_classes_package (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+        // END GENERATED book_registry companion_classes_package
         "simple_kind_tables/SEVEN_KIND_DIRS" => of_table(&cat::simple_kind_tables::SEVEN_KIND_DIRS);
         "beastiary1/companion_data/COMPANIONS" => of_table(&cat::beastiary1::companion_data::COMPANIONS);
         "beastiary1/companion_data/COMPANION_ABILITIES" => of_table(&cat::beastiary1::companion_data::COMPANION_ABILITIES);
