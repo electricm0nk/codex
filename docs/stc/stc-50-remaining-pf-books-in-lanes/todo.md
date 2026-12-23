@@ -14,3 +14,5 @@ this file: a lane puts its entries in `book.json` and its receipt; the batch joi
 | # | What | Where | Command that shows it | Card | From |
 |---|---|---|---|---|---|
 | T-1 | The test door cannot lease a machine from the test broker | `scripts/run_tests.sh` | `grep -c lab_lease scripts/run_tests.sh` prints 0 | CODEX-345 | intake; STC-48 retro §3 item 7 |
+| T-2 | Verify stage `class-dump` is too slow for a batch join and no workflow runs it | `scripts/verify.sh` stage `class-dump` | `timeout 900 bash scripts/verify.sh --local --only class-dump` (exit 124 at 900 s) | CODEX-353 | B5 receipt |
+| T-3 | Verify stage `class-census` is in no join list and no workflow runs it; B5 did not measure it | `scripts/verify.sh` stage `class-census` | `grep -n class-census .github/workflows/*.yml` prints nothing | CODEX-354 | B5 receipt |
