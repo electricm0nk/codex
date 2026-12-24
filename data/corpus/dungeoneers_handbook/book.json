@@ -1,0 +1,224 @@
+{
+  "campaign": "Dungeoneer's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "dungeoneers_handbook",
+  "kinds": {
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dungeoneers_handbook:class_feature:alchemist_archetype_blazing_torchbearer",
+          "dungeoneers_handbook:class_feature:alchemist_archetype_trap_breaker",
+          "dungeoneers_handbook:class_feature:blazing_torchbearer_everburning_flame",
+          "dungeoneers_handbook:class_feature:blazing_torchbearer_explosive_torch",
+          "dungeoneers_handbook:class_feature:blazing_torchbearer_intense_light",
+          "dungeoneers_handbook:class_feature:discovery_demolition_charge",
+          "dungeoneers_handbook:class_feature:discovery_grease_bomb",
+          "dungeoneers_handbook:class_feature:discovery_malignant_poison",
+          "dungeoneers_handbook:class_feature:dungeon_rover_class_skills",
+          "dungeoneers_handbook:class_feature:dungeon_rover_dungeon_ally",
+          "dungeoneers_handbook:class_feature:dungeon_rover_improved_stone_scouting",
+          "dungeoneers_handbook:class_feature:dungeon_rover_stone_scouting",
+          "dungeoneers_handbook:class_feature:dungeon_rover_subterranean_stride",
+          "dungeoneers_handbook:class_feature:dungeon_rover_vermin_affinity",
+          "dungeoneers_handbook:class_feature:groom_hide_the_horses",
+          "dungeoneers_handbook:class_feature:groom_horse_whisperer",
+          "dungeoneers_handbook:class_feature:groom_scout_the_area",
+          "dungeoneers_handbook:class_feature:monk_archetype_terra_cotta_monk",
+          "dungeoneers_handbook:class_feature:ranger_archetype_dungeon_rover",
+          "dungeoneers_handbook:class_feature:ranger_archetype_groom",
+          "dungeoneers_handbook:class_feature:rogue_archetype_sapper",
+          "dungeoneers_handbook:class_feature:sapper_destructive_dismantle",
+          "dungeoneers_handbook:class_feature:sapper_fence",
+          "dungeoneers_handbook:class_feature:sapper_sapping",
+          "dungeoneers_handbook:class_feature:terra_cotta_monk_class_skills",
+          "dungeoneers_handbook:class_feature:terra_cotta_monk_petrifying_strike",
+          "dungeoneers_handbook:class_feature:terra_cotta_monk_rainmaker",
+          "dungeoneers_handbook:class_feature:terra_cotta_monk_stone_grip",
+          "dungeoneers_handbook:class_feature:terra_cotta_monk_sudden_adit",
+          "dungeoneers_handbook:class_feature:terra_cotta_monk_trap_dodge",
+          "dungeoneers_handbook:class_feature:terra_cotta_monk_trap_intuition",
+          "dungeoneers_handbook:class_feature:trap_breaker_explosive_disarm",
+          "dungeoneers_handbook:class_feature:trap_breaker_land_mine",
+          "dungeoneers_handbook:class_feature:trap_breaker_mine_engineering",
+          "dungeoneers_handbook:class_feature:trap_breaker_trapfinding"
+        ]
+      },
+      "files": [
+        "dh_abilities_class.lst"
+      ],
+      "held": 0,
+      "pcgen": 35
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dungeoneers_handbook:equipment:bone_paste_container",
+          "dungeoneers_handbook:equipment:cardice_oil",
+          "dungeoneers_handbook:equipment:coral_boulder",
+          "dungeoneers_handbook:equipment:discerning_goggles",
+          "dungeoneers_handbook:equipment:evidentiary_dust",
+          "dungeoneers_handbook:equipment:insomnia_powder",
+          "dungeoneers_handbook:equipment:ioun_stone_dark_green_rhomboid",
+          "dungeoneers_handbook:equipment:ioun_stone_deep_brown_sphere",
+          "dungeoneers_handbook:equipment:jetcaster",
+          "dungeoneers_handbook:equipment:key_wound_rattler",
+          "dungeoneers_handbook:equipment:lantern_of_concealment",
+          "dungeoneers_handbook:equipment:litmus_strip",
+          "dungeoneers_handbook:equipment:luminous_facet",
+          "dungeoneers_handbook:equipment:metal_glove",
+          "dungeoneers_handbook:equipment:petrified_ooze",
+          "dungeoneers_handbook:equipment:phosphorescent_gel",
+          "dungeoneers_handbook:equipment:pomander_merchant_s",
+          "dungeoneers_handbook:equipment:pomander_noble_s",
+          "dungeoneers_handbook:equipment:shrieking_paste",
+          "dungeoneers_handbook:equipment:smear_of_seeing",
+          "dungeoneers_handbook:equipment:specialty_smoke_pellet_pepper",
+          "dungeoneers_handbook:equipment:specialty_smoke_pellet_smog",
+          "dungeoneers_handbook:equipment:teleporting_climbing_rig",
+          "dungeoneers_handbook:equipment:thieves_ring",
+          "dungeoneers_handbook:equipment:thieves_tool_extenders_common",
+          "dungeoneers_handbook:equipment:thieves_tool_extenders_mithral",
+          "dungeoneers_handbook:equipment:tinker_s_cap",
+          "dungeoneers_handbook:equipment:toxin_sponge",
+          "dungeoneers_handbook:equipment:vigil_cap"
+        ]
+      },
+      "files": [
+        "dh_equip_general.lst",
+        "dh_equip_magic_items.lst"
+      ],
+      "held": 0,
+      "pcgen": 29
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dungeoneers_handbook:equipment_modifier:breaking",
+          "dungeoneers_handbook:equipment_modifier:shatter",
+          "dungeoneers_handbook:equipment_modifier:special_ability_breaking_weapon",
+          "dungeoneers_handbook:equipment_modifier:special_ability_shattering_weapon"
+        ]
+      },
+      "files": [
+        "dh_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dungeoneers_handbook:feat:arcane_trap_suppressor",
+          "dungeoneers_handbook:feat:close_call",
+          "dungeoneers_handbook:feat:coaxing_spell",
+          "dungeoneers_handbook:feat:cursed_item_detection",
+          "dungeoneers_handbook:feat:dampen_presence",
+          "dungeoneers_handbook:feat:ostentatious_display",
+          "dungeoneers_handbook:feat:tactical_reposition",
+          "dungeoneers_handbook:feat:torch_handling",
+          "dungeoneers_handbook:feat:torchbearer"
+        ]
+      },
+      "files": [
+        "dh_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 9
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dungeoneers_handbook:spell:conjure_deadfall",
+          "dungeoneers_handbook:spell:create_holds",
+          "dungeoneers_handbook:spell:determine_depth",
+          "dungeoneers_handbook:spell:discern_value",
+          "dungeoneers_handbook:spell:nature_s_ravages",
+          "dungeoneers_handbook:spell:nature_s_ravages_greater"
+        ]
+      },
+      "files": [
+        "dh_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 6
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "dh_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "dh_abilities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 5,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/dungeoneers_handbook",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id dungeoneers_handbook --pcgen-path pathfinder/paizo/player_companion/dungeoneers_handbook (after the join's generators), then check",
+      "what": "class_feature: 35 unit(s) not made in the lane",
+      "where": "data/corpus/dungeoneers_handbook/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id dungeoneers_handbook --pcgen-path pathfinder/paizo/player_companion/dungeoneers_handbook (after the join's generators), then check",
+      "what": "equipment: 29 unit(s) not made in the lane",
+      "where": "data/corpus/dungeoneers_handbook/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id dungeoneers_handbook --pcgen-path pathfinder/paizo/player_companion/dungeoneers_handbook (after the join's generators), then check",
+      "what": "equipment_modifier: 4 unit(s) not made in the lane",
+      "where": "data/corpus/dungeoneers_handbook/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id dungeoneers_handbook --pcgen-path pathfinder/paizo/player_companion/dungeoneers_handbook (after the join's generators), then check",
+      "what": "feat: 9 unit(s) not made in the lane",
+      "where": "data/corpus/dungeoneers_handbook/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id dungeoneers_handbook --pcgen-path pathfinder/paizo/player_companion/dungeoneers_handbook (after the join's generators), then check",
+      "what": "spell: 6 unit(s) not made in the lane",
+      "where": "data/corpus/dungeoneers_handbook/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/dungeoneers_handbook\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/dungeoneers_handbook/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:40:54Z",
+  "data": {
+    "key": "Juju Mystery ~ Spiritual Defense",
+    "name": "Spiritual Defense",
+    "description": "Your chanting grants protection against your enemies. As a move action, you can begin chanting to gain the benefit of a protection spell (such as protection from evil) using your oracle level as your caster level. This protection lasts until you stop chanting or for the spell's normal duration, whichever comes first. Chanting after the initial round of the effect is a free action, and you can incorporate verbal components and communication into the chant; magical silence ends a chant and its protection effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Juju Mystery ~ Spiritual Defense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.JujuRevelation.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "Your chanting grants protection against your enemies. As a move action, you can begin chanting to gain the benefit of a protection spell (such as protection from evil) using your oracle level as your caster level. This protection lasts until you stop chanting or for the spell's normal duration, whichever comes first. Chanting after the initial round of the effect is a free action, and you can incorporate verbal components and communication into the chant; magical silence ends a chant and its protection effect."
+      },
+      {
+        "key": "DESC",
+        "value": "You can chant aloud to create a magic circle effect (such as magic circle against evil). |PREVARGTEQ:OracleLVL,6"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability %1 times per day.|CHA+3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities.lst",
+    "sha256": "1ac61601dc753354aa5cad06f38baeba3437024b98d0629c36ac17fcd4011850",
+    "line": 23,
+    "record_key": "Juju Mystery ~ Spiritual Defense"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

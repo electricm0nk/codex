@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:02Z",
+  "data": {
+    "key": "Trait ~ Snake Bleeder",
+    "name": "Snake Bleeder",
+    "description": "You were a nagaji vassal of knowledgeable nagas, and they taught you much regarding how they concoct their various poisons. You gain a +2 trait bonus on Craft (Alchemy) checks when brewing poisons, and Craft (Alchemy) becomes a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Snake Bleeder"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Snake Bleeder],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Nagajor"
+      },
+      {
+        "key": "DESC",
+        "value": "You were a nagaji vassal of knowledgeable nagas, and they taught you much regarding how they concoct their various poisons. You gain a +2 trait bonus on Craft (Alchemy) checks when brewing poisons, and Craft (Alchemy) becomes a class skill for you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Craft (Alchemy)=Brew Poisons|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Craft (Alchemy)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities.lst",
+    "sha256": "d1fa5898c65b8fb1a471adc400266e2e020bff6af031430a3bffdbcd4199ff5f",
+    "line": 106,
+    "record_key": "Trait ~ Snake Bleeder"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

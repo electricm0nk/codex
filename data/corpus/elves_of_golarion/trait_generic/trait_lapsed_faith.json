@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:06:18Z",
+  "data": {
+    "key": "Trait ~ Lapsed Faith",
+    "name": "Lapsed Faith",
+    "description": "You still remember a few prayers from your past experience serving in a temple. Once per day you may cast cure minor wounds as a spell-like ability at caster level 1. The save DC is Wisdom-based.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Lapsed Faith"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RaceTrait.Elf Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Lapsed Faith],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsElf=true"
+      },
+      {
+        "key": "DESC",
+        "value": "You still remember a few prayers from your past experience serving in a temple. Once per day you may cast cure minor wounds as a spell-like ability at caster level 1. The save DC is Wisdom-based."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Lapsed Faith|TIMES=1|TIMEUNIT=DAY|CASTERLEVEL=1|Cure Light Wounds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities.lst",
+    "sha256": "079d28fd3390344d59a022a54f52c8fa74b552338bc90415a6c96d6f0dc92cdb",
+    "line": 7,
+    "record_key": "Trait ~ Lapsed Faith"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

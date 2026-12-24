@@ -1,0 +1,79 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:40:54Z",
+  "data": {
+    "key": "Vulture",
+    "name": "Vulture",
+    "raw_tokens": [
+      {
+        "key": "PRECLASS",
+        "value": "1,Druid=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Vulture Domain ~ Death's Companion|PREVARGTEQ:DomainVultureAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Vulture Domain ~ Agent of Rebirth|PREVARGTEQ:DomainVultureAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainVultureLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainVultureDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainVultureTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainVultureAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainVultureLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainVultureDC|10+(DomainVultureLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainVultureTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainVultureAbilityTriggerLVL|DomainAbilityTriggerLVL|TYPE=Domain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Vulture=1|Deathwatch|Vulture=2|Glide|Vulture=3|Death Knell|Vulture=4|Death Ward|Vulture=5|Breath of Life|Vulture=6|Circle of Death|Vulture=7|Resurrection|Vulture=8|Finger of Death|Vulture=9|Winds of Vengeance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_domains.lst",
+    "sha256": "e701ccd1d19b79c49d0e24d1f3922aac022d11d86d8904a4c349a5cc6797a795",
+    "line": 15,
+    "record_key": "Vulture"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

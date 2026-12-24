@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:09:19Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_dwarves_of_pi_dog_deities_lst_9)",
+    "name": "Codex-Named Unit (deity_dwarves_of_pi_dog_deities_lst_9)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Charm,Good,Healing|PREALIGN:LG,NG,TN"
+      },
+      {
+        "key": "DESC",
+        "value": "Goddess"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Pathfinder Chronicles|Dwarven"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Race|Dwarf"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Mace (Light)|Mace (Heavy)"
+      },
+      {
+        "key": "ALIGN",
+        "value": "NG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Front Inside Cover"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_deities.lst",
+    "sha256": "45f0d71630aa73665fdf6fd431f15f0fbe6d6e3361ae2d7ea7ab923a69fb1e1c",
+    "line": 9,
+    "record_key": "Codex-Named Unit (deity_dwarves_of_pi_dog_deities_lst_9)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dwarves_of_golarion:dog_deities.lst:9"
+  }
+}

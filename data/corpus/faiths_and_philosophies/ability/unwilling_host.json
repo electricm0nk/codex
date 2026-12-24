@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:40:54Z",
+  "data": {
+    "key": "Juju Mystery ~ Unwilling Host",
+    "name": "Unwilling Host",
+    "description": "You command spirits to invade the bodies of your enemies. Once per day as a standard action you may target %1 creatures within lOO feet, no two of which can be more than 30 feet apart. Targeted creatures must make a Will save or suffer the effects of a confusion spell as the spirits possess them and cause them to behave erratically for %2 rounds.|CHA|OracleLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Juju Mystery ~ Unwilling Host"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.JujuRevelation.SpellLike"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "You command spirits to invade the bodies of your enemies. Once per day as a standard action you may target %1 creatures within lOO feet, no two of which can be more than 30 feet apart. Targeted creatures must make a Will save or suffer the effects of a confusion spell as the spirits possess them and cause them to behave erratically for %2 rounds.|CHA|OracleLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities.lst",
+    "sha256": "1ac61601dc753354aa5cad06f38baeba3437024b98d0629c36ac17fcd4011850",
+    "line": 25,
+    "record_key": "Juju Mystery ~ Unwilling Host"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

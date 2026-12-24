@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:56Z",
+  "data": {
+    "key": "Genie Eidolon ~ Fire Resistance",
+    "name": "Fire Resistance",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Genie Eidolon ~ Fire Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GenieEidolonEnergyResistance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Unchained Eidolon Evolution|AUTOMATIC|Unchained Evolution ~ Resistance|PREVAREQ:RemoveEidolonResistanceForImmunity,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Unchained Eidolon Resistance|AUTOMATIC|Eidolon Resistance to fire|PREVAREQ:RemoveEidolonResistanceForImmunity,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Unchained Eidolon Immunity|AUTOMATIC|Eidolon Immunity to fire|PREVAREQ:RemoveEidolonResistanceForImmunity,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_EidolonResistance|-1|PREVARGTEQ:RemoveEidolonResistanceForImmunity,0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_abilities_race_pu.lst",
+    "sha256": "f257340b4cc55d59766a9c3e17e0e3505a29875673d221c4a174e14adcd48a3b",
+    "line": 24,
+    "record_key": "Genie Eidolon ~ Fire Resistance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:45Z",
+  "data": {
+    "key": "Trait ~ Dungeon Dweller",
+    "name": "Trait ~ Dungeon Dweller",
+    "raw_tokens": [
+      {
+        "key": "CHOOSE",
+        "value": "LANG|Aklo|Dark Folk|Draconic|Goblin|Necril|Orc|Undercommon"
+      },
+      {
+        "key": "SELECT",
+        "value": "1"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|%LIST"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_templates.lst",
+    "sha256": "7b30745f6ed732b90b97cbc6f1f1b48b6d5bc12f922ed17fb9e48e11b5c214ce",
+    "line": 6,
+    "record_key": "Trait ~ Dungeon Dweller"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

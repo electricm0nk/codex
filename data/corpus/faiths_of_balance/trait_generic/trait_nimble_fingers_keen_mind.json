@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:43Z",
+  "data": {
+    "key": "Trait ~ Nimble Fingers (Keen Mind)",
+    "name": "Nimble Fingers, Keen Mind",
+    "description": "Your study of clockwork mechanisms and other mechanical wonders grants  you a +1 trait bonus on Disable Device checks, and Disable Device becomes a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Nimble Fingers (Keen Mind)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Brigh"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Nimble Fingers Keen Mind ~ Trait],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your study of clockwork mechanisms and other mechanical wonders grants  you a +1 trait bonus on Disable Device checks, and Disable Device becomes a class skill for you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Disable Device"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_balance/fob_abilities.lst",
+    "sha256": "3a4a922760130f4ab871cfc6b5a1943c0d3913262cbe67e2f518e1133f941ec0",
+    "line": 38,
+    "record_key": "Trait ~ Nimble Fingers (Keen Mind)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

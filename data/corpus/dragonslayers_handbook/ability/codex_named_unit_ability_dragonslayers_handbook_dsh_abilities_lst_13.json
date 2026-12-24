@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:35Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_dragonslayers_handbook_dsh_abilities_lst_13)",
+    "name": "Codex-Named Unit (ability_dragonslayers_handbook_dsh_abilities_lst_13)",
+    "description": "The wilderness northeast of civilized lands",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Region"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "The wilderness northeast of civilized lands"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "[redacted PI]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities.lst",
+    "sha256": "e1c3c215dea52d9c8075997af7fa04d093764d335dd27e4bb397b0b750e9794f",
+    "line": 13,
+    "record_key": "Codex-Named Unit (ability_dragonslayers_handbook_dsh_abilities_lst_13)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dragonslayers_handbook:dsh_abilities.lst:13"
+  }
+}

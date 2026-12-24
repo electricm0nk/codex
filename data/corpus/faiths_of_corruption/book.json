@@ -1,0 +1,92 @@
+{
+  "campaign": "Faiths of Corruption",
+  "generated_by": "scripts/book_lane.py",
+  "id": "faiths_of_corruption",
+  "kinds": {
+    "deity": {
+      "excluded": {},
+      "files": [
+        "foc_deities.lst"
+      ],
+      "held": 47,
+      "pcgen": 47
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "faiths_of_corruption:feat:bloodletting",
+          "faiths_of_corruption:feat:destroy_identity",
+          "faiths_of_corruption:feat:fearsome_finish",
+          "faiths_of_corruption:feat:firebrand",
+          "faiths_of_corruption:feat:merciless_rush",
+          "faiths_of_corruption:feat:ordered_mind",
+          "faiths_of_corruption:feat:reject_poison",
+          "faiths_of_corruption:feat:shadow_dodge",
+          "faiths_of_corruption:feat:shatter_resolve",
+          "faiths_of_corruption:feat:squash_flat",
+          "faiths_of_corruption:feat:welcome_pain"
+        ]
+      },
+      "files": [
+        "foc_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 11
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "faiths_of_corruption:spell:brittle_portal",
+          "faiths_of_corruption:spell:lose_the_trail",
+          "faiths_of_corruption:spell:monstrous_extremities",
+          "faiths_of_corruption:spell:night_of_blades",
+          "faiths_of_corruption:spell:shared_sacrifice",
+          "faiths_of_corruption:spell:touch_of_bloodletting",
+          "faiths_of_corruption:spell:vampiric_hunger"
+        ]
+      },
+      "files": [
+        "foc_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 7
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "foc_abilities.lst"
+      ],
+      "held": 24,
+      "pcgen": 24
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 71,
+    "records_redacted": 60,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/faiths_of_corruption",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id faiths_of_corruption --pcgen-path pathfinder/paizo/player_companion/faiths_of_corruption (after the join's generators), then check",
+      "what": "feat: 11 unit(s) not made in the lane",
+      "where": "data/corpus/faiths_of_corruption/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id faiths_of_corruption --pcgen-path pathfinder/paizo/player_companion/faiths_of_corruption (after the join's generators), then check",
+      "what": "spell: 7 unit(s) not made in the lane",
+      "where": "data/corpus/faiths_of_corruption/spell/"
+    }
+  ]
+}

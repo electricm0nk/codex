@@ -1,0 +1,102 @@
+{
+  "campaign": "Faiths of Purity",
+  "generated_by": "scripts/book_lane.py",
+  "id": "faiths_of_purity",
+  "kinds": {
+    "deity": {
+      "excluded": {},
+      "files": [
+        "fop_deities.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "faiths_of_purity:feat:bestow_hope",
+          "faiths_of_purity:feat:bullseye_shot",
+          "faiths_of_purity:feat:butterfly_s_sting",
+          "faiths_of_purity:feat:charge_of_the_righteous",
+          "faiths_of_purity:feat:divination_guide",
+          "faiths_of_purity:feat:drunken_brawler",
+          "faiths_of_purity:feat:glorious_heat",
+          "faiths_of_purity:feat:nimble_natural_summons",
+          "faiths_of_purity:feat:protector_s_strike",
+          "faiths_of_purity:feat:spear_dancer",
+          "faiths_of_purity:feat:stone_read",
+          "faiths_of_purity:feat:undermining_exploit"
+        ]
+      },
+      "files": [
+        "fop_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 12
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "faiths_of_purity:spell:deadeye_s_lore",
+          "faiths_of_purity:spell:enhance_water",
+          "faiths_of_purity:spell:hairline_fractures",
+          "faiths_of_purity:spell:haze_of_dreams",
+          "faiths_of_purity:spell:sun_metal",
+          "faiths_of_purity:spell:tap_inner_beauty",
+          "faiths_of_purity:spell:trail_of_the_rose",
+          "faiths_of_purity:spell:weapons_against_evil"
+        ]
+      },
+      "files": [
+        "fop_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 8
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "_pfs/pfs_fop_abilities.lst",
+        "fop_abilities.lst"
+      ],
+      "held": 22,
+      "pcgen": 22
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 31,
+    "records_redacted": 25,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/faiths_of_purity",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id faiths_of_purity --pcgen-path pathfinder/paizo/player_companion/faiths_of_purity (after the join's generators), then check",
+      "what": "feat: 12 unit(s) not made in the lane",
+      "where": "data/corpus/faiths_of_purity/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id faiths_of_purity --pcgen-path pathfinder/paizo/player_companion/faiths_of_purity (after the join's generators), then check",
+      "what": "spell: 8 unit(s) not made in the lane",
+      "where": "data/corpus/faiths_of_purity/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/faiths_of_purity\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/faiths_of_purity/*.pcc"
+    }
+  ]
+}

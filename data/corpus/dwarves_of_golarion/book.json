@@ -1,0 +1,127 @@
+{
+  "campaign": "Dwarves of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "dwarves_of_golarion",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "dog_abilities.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "deity": {
+      "excluded": {},
+      "files": [
+        "dog_deities.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dwarves_of_golarion:equipment:dorn_dergar_dwarven"
+        ]
+      },
+      "files": [
+        "dog_equip_arms_armor.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dwarves_of_golarion:feat:bounding_hammer",
+          "dwarves_of_golarion:feat:darting_viper",
+          "dwarves_of_golarion:feat:dorn_dergar_master",
+          "dwarves_of_golarion:feat:sliding_axe_throw",
+          "dwarves_of_golarion:feat:stance_of_the_xorn"
+        ]
+      },
+      "files": [
+        "dog_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 5
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dwarves_of_golarion:spell:ancestral_communion",
+          "dwarves_of_golarion:spell:ancestral_gift",
+          "dwarves_of_golarion:spell:bloodsworn_retribution",
+          "dwarves_of_golarion:spell:dwarven_veil",
+          "dwarves_of_golarion:spell:invigorating_repose",
+          "dwarves_of_golarion:spell:mighty_strength",
+          "dwarves_of_golarion:spell:oath_of_justice",
+          "dwarves_of_golarion:spell:peacemakers_parley",
+          "dwarves_of_golarion:spell:planned_assault",
+          "dwarves_of_golarion:spell:rune_of_durability",
+          "dwarves_of_golarion:spell:rune_of_warding",
+          "dwarves_of_golarion:spell:see_through_stone",
+          "dwarves_of_golarion:spell:summon_ancestral_guardian",
+          "dwarves_of_golarion:spell:tactical_formation",
+          "dwarves_of_golarion:spell:watchful_eye"
+        ]
+      },
+      "files": [
+        "dog_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 15
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "dog_templates.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "dog_abilities.lst"
+      ],
+      "held": 24,
+      "pcgen": 24
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 48,
+    "records_redacted": 20,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/dwarves_of_golarion",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id dwarves_of_golarion --pcgen-path pathfinder/paizo/player_companion/dwarves_of_golarion (after the join's generators), then check",
+      "what": "equipment: 1 unit(s) not made in the lane",
+      "where": "data/corpus/dwarves_of_golarion/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id dwarves_of_golarion --pcgen-path pathfinder/paizo/player_companion/dwarves_of_golarion (after the join's generators), then check",
+      "what": "feat: 5 unit(s) not made in the lane",
+      "where": "data/corpus/dwarves_of_golarion/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id dwarves_of_golarion --pcgen-path pathfinder/paizo/player_companion/dwarves_of_golarion (after the join's generators), then check",
+      "what": "spell: 15 unit(s) not made in the lane",
+      "where": "data/corpus/dwarves_of_golarion/spell/"
+    }
+  ]
+}
