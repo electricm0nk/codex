@@ -28,6 +28,11 @@ the F1c-3 table it listed 45 rows; F3b2 closed 33 of them.
 
 ## Measured
 
+- **2026-12-24 (STC-50, 128 lane books):** `census classes: 171; with a static row: 42; walked by the reader: 129;
+  Known at every level: 124; Unknown: 5` (`cargo test --locked -p codex --lib -- --ignored --exact --nocapture
+  rules_core::rules_catalog::crb::weapon_tables::class_weapon_proficiency_tests::every_census_class_has_a_known_proficiency_answer`).
+  devoted_muse, lion_blade and stargazer join the remainder; evidence by `closure_defects.py devoted_muse lion_blade
+  stargazer`. The figures below are the earlier measures.
 - Census classes: **137** (63 non-prestige + 74 prestige; F2a added the two APG Ex-* ids). With a
   static row: **42** (all non-prestige). Walked by the reader: **95** (21 non-prestige + 74 prestige).
 - Known at every level: **93 of 95** (21 of the 21 non-prestige; 72 of the 74 prestige).
@@ -200,3 +205,6 @@ None of the remainder is closed by a per-class special case in live code or a ne
 |---|---|---|---|
 | class:diabolist | prestige | G-U: target declared nowhere in the pinned tree | `unresolved-references`: `diabolist_imp_companion` names `Special Ability\|Hunter's Bond ~ Companion` |
 | class:codex_named_unit_class_adventurers_guide_ag_classes_lst_360 | prestige | G-K: a key no record declares | `unresolved-references`: `FEAT\|Spirit Beacon` on the class record (`ag_classes.lst:362`) |
+| class:devoted_muse | prestige | G-K: a reference the converter does not resolve (STC-50 land) | `unresolved-references`: `FEAT\|Weapon Finesse` on `paths_of_the_righteous:class:devoted_muse` |
+| class:lion_blade | prestige | G-A: a category target two printings declare (STC-50 land; `inner_sea_intrigue` over `taldor_echoes_of_glory`) | `ambiguous-parent-category-target`, 10 rows: `Lion Blade Class Feature\|Lion Blade ~ <feature>` on `taldor_echoes_of_glory:class:lion_blade` |
+| class:stargazer | prestige | G-U: target declared nowhere in the pinned tree (STC-50 land) | `unresolved-references`: `bestiary_4:domain:stars_subdomain` names `Internal\|DisableDomainLVL1 (Void)` |

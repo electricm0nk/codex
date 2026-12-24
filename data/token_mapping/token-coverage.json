@@ -20,7 +20,7 @@
  },
  "unmapped_token_types": [
   "BONUS:LOADMULT",
-  "unmapped:FAVCLASS"
+  "FAVCLASS"
  ],
  "token_types": {
   "TYPE": {
@@ -2115,6 +2115,16 @@
    "refused_because_of_this_token_non_done": 0,
    "refusal_shapes": {}
   },
+  "FAVCLASS": {
+   "mapping_row": null,
+   "carrying": 4,
+   "carrying_non_done": 4,
+   "converted_non_done": 4,
+   "refused_non_done": 0,
+   "refused_because_of_this_token": 0,
+   "refused_because_of_this_token_non_done": 0,
+   "refusal_shapes": {}
+  },
   "PREMOVE": {
    "mapping_row": {
     "family": "prereq",
@@ -2134,16 +2144,6 @@
     "maps_to": "Text"
    },
    "carrying": 28,
-   "carrying_non_done": 4,
-   "converted_non_done": 4,
-   "refused_non_done": 0,
-   "refused_because_of_this_token": 0,
-   "refused_because_of_this_token_non_done": 0,
-   "refusal_shapes": {}
-  },
-  "unmapped:FAVCLASS": {
-   "mapping_row": null,
-   "carrying": 4,
    "carrying_non_done": 4,
    "converted_non_done": 4,
    "refused_non_done": 0,

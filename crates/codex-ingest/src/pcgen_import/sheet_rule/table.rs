@@ -249,6 +249,8 @@ pub const ROWS: &[Row] = &[
     Row { token_type: "STACK", family: Family::Prereq, maps_to: MapsTo::Metadata },
     Row { token_type: "LANGBONUS", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "STARTFEATS", family: Family::Prereq, maps_to: MapsTo::Metadata },
+    // A race or monster line's favored class (`FAVCLASS:`): the character's own pick, no sheet term.
+    Row { token_type: "FAVCLASS", family: Family::Prereq, maps_to: MapsTo::Metadata },
     Row { token_type: "LEVELSPERFEAT", family: Family::Prereq, maps_to: MapsTo::Metadata },
     Row { token_type: "class LEVEL grants (CLASS .lst level lines)", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: ".MOD / .COPY closure rows", family: Family::Prereq, maps_to: MapsTo::Metadata },

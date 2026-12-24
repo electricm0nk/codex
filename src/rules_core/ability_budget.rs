@@ -2378,7 +2378,9 @@ mod tests {
             .filter(|g| g["subtab"] == "Class Features")
             .map(|g| (g["pool"].as_str().expect("pool"), g["sentence"].as_str().expect("sentence")))
             .collect();
-        let holders = [("Canny Foe", "bard_archetype_daredevil"), ("Swift Powder Choice", "cavalier_archetype_musketeer"), ("Viking Bonus Feat", "fighter_archetype_viking")];
+        let holders = [("Canny Foe", "bard_archetype_daredevil"), ("Swift Powder Choice", "cavalier_archetype_musketeer"), ("Viking Bonus Feat", "ultimate_wilderness:class_feature:fighter_archetype_viking")];
+        // The Viking by its full id: people_of_the_north reprints it (an older printing, and its record grants no
+        // `viking_bonus_feat` pool), and a bare slug finds that one first.
         for (pool, sentence) in gaps {
             let (_, holder) = holders.iter().find(|(name, _)| *name == pool).expect("a holder for the gap");
             let (selection, rule) = archetype_records(package(), &archetype_keys()).into_iter().find(|(_, rule)| rule.id.ends_with(holder)).expect("archetype record");
