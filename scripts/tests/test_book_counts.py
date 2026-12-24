@@ -4,6 +4,8 @@
 - One more feat gap row (a joined book's record) makes `--check` fail on the feat gap and feat catalog pins; `--write`
   moves them, and the check passes again.
 - A new book's equipment gap rows add its row to `EXPECTED_PER_BOOK` and move the total.
+- One more unit in the added-books work inventory makes `--check` fail on the converter gate's record pin; `--write`
+  moves it.
 """
 import json
 import os
@@ -27,6 +29,10 @@ def scratch_repo() -> str:
         shutil.copyfile(os.path.join(REPO, rel), os.path.join(tmp, rel))
     for kind in BC.GAP_KINDS:
         shutil.copytree(os.path.join(REPO, "data", "rules_tables", kind), os.path.join(tmp, "data", "rules_tables", kind))
+    for rel in BC.INVENTORIES:
+        os.makedirs(os.path.dirname(os.path.join(tmp, rel)), exist_ok=True)
+        shutil.copyfile(os.path.join(REPO, rel), os.path.join(tmp, rel))
+    os.symlink(os.path.join(REPO, "data", "corpus"), os.path.join(tmp, "data", "corpus"))  # read only
     return tmp
 
 
@@ -87,6 +93,21 @@ class BookCountsTest(unittest.TestCase):
         self.assertEqual(BC.stale(root), [])
         with open(os.path.join(root, BC.PER_BOOK_FILE), encoding="utf-8") as fh:
             self.assertEqual(fh.read().count('("ZzNew", 2),'), 1)
+
+    def test_one_more_added_inventory_unit_moves_the_converter_record_pin(self):
+        root = scratch_repo()
+        self.addCleanup(shutil.rmtree, root)
+        before = BC.derive(root)["sheet_rule_records"]
+        path = os.path.join(root, BC.INVENTORIES[1])
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        doc["units"].append(doc["units"][0])
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh)
+        self.assertEqual({s.pin.name for s in BC.stale(root)}, {"sheet_rule_records"})
+        BC.write(root)
+        self.assertEqual(BC.stale(root), [])
+        self.assertEqual(BC.derive(root)["sheet_rule_records"], before + 1)
 
 
 if __name__ == "__main__":

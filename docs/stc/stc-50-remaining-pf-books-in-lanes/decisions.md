@@ -127,3 +127,39 @@ If yes, the graph card is the last card, after the last merge.
 Lane check and batch-join quick stages: local. Wide check: GitHub (`pr-tests.yml`). The test broker owns the two test
 machines; no direct ssh. `scripts/run_tests.sh` cannot lease yet: that is todo entry T-1, since no card of track B needs
 a leased machine.
+
+## D-15. More work at the same time (operator, 2026-12-23 16:30)
+
+Operator: "we are hardly making a dent in our quota - we need to be throwing more at it!"
+
+Lead's reading (decision of the lead, the operator may correct it): the batch pull requests stay one at a time (D-4), so
+more agents go to work that does not need the pull request line:
+
+- 7 tool fixes at once, each in its own tree and branch `stc50/fix-<name>`: neutral names, spells, monsters and
+  companions, classes, traits, join tools, pins set by one command. They close todo rows T-6 to T-9, T-11 to T-13, T-15
+  and let the dropped books join.
+- A triage with no build of the books of batches 5 to 13, one sonnet agent per batch: which books join, which need a
+  tool fix first.
+
+The limit is the host, not the quota: builds share 24 cores and the cargo slot limit of `scripts/run_tests.sh`
+(`nproc`; `grep -n MAX_CARGO scripts/run_tests.sh`).
+
+## D-16. Batches 2, 3 and 4 go in one pull request (operator, 2026-12-23 16:50)
+
+The lead asked: one pull request per batch (D-4), batches 2 to 4 in one, or all remaining books in one. Operator: "1"
+(batches 2, 3 and 4 in one pull request). It changes D-4 for these three batches only: one branch, one check, one merge.
+The receipts stay one per batch. Later batches stay one per pull request until the operator says otherwise.
+
+## D-17. Cargo runs go to the test broker first (operator, 2026-12-23 19:05)
+
+Operator: "Remember to use our test-broker". This replaces the first sentence of D-14 (local only) for cargo test runs.
+
+- How: the broker's client `lab_lease.py run --no-local --image codex --kind cargo-test -- <command>` (repo
+  `electricm0nk/trantor.test-broker`), with the broker address in `LAB_LEASE_URL` and the token of
+  `~/.config/codex/test-broker.token` in `LAB_LEASE_TOKEN`. On this host the lead made a wrapper outside the repo,
+  `~/.local/bin/stc50-lease <command>`, that also points `CARGO_TARGET_DIR` at the machine's warm build.
+- Measured by the lead, 2026-12-23: a leased machine has 4 cores and 15 GB (`nproc`, `free -g` on the machine); a tiny
+  command took 3 min 58 s end to end; a filtered `cargo test -p codex-ingest --lib` took 10 min 57 s end to end with a
+  cold build folder (390 s of it the build). The warm build folder was not timed.
+- Limits: only the HEAD commit is sent; files written on the machine are lost; no direct ssh.
+- The door `scripts/run_tests.sh` still cannot lease (todo T-1): agents call the wrapper. Local cargo is the fallback.
