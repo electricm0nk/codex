@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:02Z",
+  "data": {
+    "key": "Trait ~ Chosen Child",
+    "name": "Chosen Child",
+    "description": "The oracles of Po Li smiled upon you when your parents claimed you were of divine right, and you were raised with privileges few Po Lians can fathom. Your starting money increases by 900 gp.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Chosen Child"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Chosen Child],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Po Li"
+      },
+      {
+        "key": "DESC",
+        "value": "The oracles of Po Li smiled upon you when your parents claimed you were of divine right, and you were raised with privileges few Po Lians can fathom. Your starting money increases by 900 gp."
+      },
+      {
+        "key": "KIT",
+        "value": "1|Chosen Child"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities.lst",
+    "sha256": "d1fa5898c65b8fb1a471adc400266e2e020bff6af031430a3bffdbcd4199ff5f",
+    "line": 108,
+    "record_key": "Trait ~ Chosen Child"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

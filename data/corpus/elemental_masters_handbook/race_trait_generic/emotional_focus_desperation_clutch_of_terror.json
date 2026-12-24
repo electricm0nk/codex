@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:56Z",
+  "data": {
+    "key": "Emotional Focus / Desperation ~ Clutch of Terror",
+    "name": "Clutch of Terror",
+    "description": "The phantom can summon a mass of hands to grapple an enemy within 60 feet as a standard action. The hands immediately attempt a grapple combat maneuver against the target using the phantom's statistics (including the phantom's CMB), except the hands are collectively considered to be the same size as the target. On following rounds, the hands attempt to maintain the grapple (the hands cannot pin the target, however). Each round that the hands successfully grapple a target, the hands also deal the phantom's normal slam damage to the target. The hands immediately disappear and the effect ends if the hands fail to grapple their target, if the target escapes the grapple or dies, or if the phantom ceases to be manifested. The effect also ends if the phantom uses this ability against a different target. The phantom can use this ability three times per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Emotional Focus / Desperation ~ Clutch of Terror"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Emotional Focus 2f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Emotional Focus / Desperation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The phantom can summon a mass of hands to grapple an enemy within 60 feet as a standard action. The hands immediately attempt a grapple combat maneuver against the target using the phantom's statistics (including the phantom's CMB), except the hands are collectively considered to be the same size as the target. On following rounds, the hands attempt to maintain the grapple (the hands cannot pin the target, however). Each round that the hands successfully grapple a target, the hands also deal the phantom's normal slam damage to the target. The hands immediately disappear and the effect ends if the hands fail to grapple their target, if the target escapes the grapple or dies, or if the phantom ceases to be manifested. The effect also ends if the phantom uses this ability against a different target. The phantom can use this ability three times per day."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_race.lst",
+    "sha256": "274f3c80397c041c2b15e899d296eb3fa2dfa6656abf52bdf029632682b0ab47",
+    "line": 17,
+    "record_key": "Emotional Focus / Desperation ~ Clutch of Terror"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

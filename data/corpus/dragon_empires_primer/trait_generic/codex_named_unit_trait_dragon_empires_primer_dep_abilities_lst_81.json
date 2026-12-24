@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:02Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_dragon_empires_primer_dep_abilities_lst_81)",
+    "name": "Codex-Named Unit (trait_dragon_empires_primer_dep_abilities_lst_81)",
+    "description": "You belong to one of the nomadic groups of horseback riders that range throughout Hongal. You gain a +1 trait bonus on Handle Animal and Ride checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Hongal"
+      },
+      {
+        "key": "DESC",
+        "value": "You belong to one of the nomadic groups of horseback riders that range throughout Hongal. You gain a +1 trait bonus on Handle Animal and Ride checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal,Ride|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities.lst",
+    "sha256": "d1fa5898c65b8fb1a471adc400266e2e020bff6af031430a3bffdbcd4199ff5f",
+    "line": 81,
+    "record_key": "Codex-Named Unit (trait_dragon_empires_primer_dep_abilities_lst_81)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dragon_empires_primer:dep_abilities.lst:81"
+  }
+}

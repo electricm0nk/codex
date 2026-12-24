@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:40:54Z",
+  "data": {
+    "key": "Juju Mystery ~ Final Revelation",
+    "name": "Final Revelation",
+    "description": "At 20th level, you become a master of the connections between the mortal world and the spirit world. Your knowledge enables you to gain incredible insight and control over others by manipulating spiritual energy. You gain a +%1 insight bonus to your AC and on all saving throws and Knowledge checks. Additionally, once per day, you may cast extended dominate monster as a spell-like ability. With this ability, you may dominate %2 creatures.|CHA|CHA*2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Juju Mystery ~ Final Revelation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "JujuRevelation.SpecialQuality.FinalRevelation"
+      },
+      {
+        "key": "DESC",
+        "value": "At 20th level, you become a master of the connections between the mortal world and the spirit world. Your knowledge enables you to gain incredible insight and control over others by manipulating spiritual energy. You gain a +%1 insight bonus to your AC and on all saving throws and Knowledge checks. Additionally, once per day, you may cast extended dominate monster as a spell-like ability. With this ability, you may dominate %2 creatures.|CHA|CHA*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|CHA|TYPE=Insight"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|CHA|TYPE=Insight"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Knowledge|CHA|TYPE=Insight"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities.lst",
+    "sha256": "1ac61601dc753354aa5cad06f38baeba3437024b98d0629c36ac17fcd4011850",
+    "line": 26,
+    "record_key": "Juju Mystery ~ Final Revelation"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

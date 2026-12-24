@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:10:16Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_elves_of_pi_eog_abilities_lst_24)",
+    "name": "Codex-Named Unit (trait_elves_of_pi_eog_abilities_lst_24)",
+    "description": "You helped maintain the elf gates and are familiar with the operation of teleportation magic. You gain a +1 trait bonus on Spellcraft checks to identify teleportation magic and a +1 trait bonus to caster level checks when casting teleportation spells. You know the proper commands to operate a particular elf gate (most likely an often used elf gate, but at the GM's discretion it may be a less popular or out-of-the-way elf gate).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You helped maintain the elf gates and are familiar with the operation of teleportation magic. You gain a +1 trait bonus on Spellcraft checks to identify teleportation magic and a +1 trait bonus to caster level checks when casting teleportation spells. You know the proper commands to operate a particular elf gate (most likely an often used elf gate, but at the GM's discretion it may be a less popular or out-of-the-way elf gate)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+1 trait bonus on Spellcraft checks to identify teleportation magic"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|SUBSCHOOL.Teleportation|1|TYPE=Trait"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities.lst",
+    "sha256": "079d28fd3390344d59a022a54f52c8fa74b552338bc90415a6c96d6f0dc92cdb",
+    "line": 24,
+    "record_key": "Codex-Named Unit (trait_elves_of_pi_eog_abilities_lst_24)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "elves_of_golarion:eog_abilities.lst:24"
+  }
+}

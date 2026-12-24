@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:41:49Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_faiths_of_purity_fop_deities_lst_14)",
+    "name": "Codex-Named Unit (deity_faiths_of_purity_fop_deities_lst_14)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Good,Knowledge,Law,Protection|PREALIGN:LG,LN,NG"
+      },
+      {
+        "key": "DESC",
+        "value": "Empyreal lord of consolation, respect, security"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Empyreal Lords"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Quarterstaff"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_deities.lst",
+    "sha256": "dd93c9c435827b987041f2c4386af545f00e3f427804409b1aae7bd5a8dbdc54",
+    "line": 14,
+    "record_key": "Codex-Named Unit (deity_faiths_of_purity_fop_deities_lst_14)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "faiths_of_purity:fop_deities.lst:14"
+  }
+}

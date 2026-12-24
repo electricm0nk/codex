@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:10:16Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_elves_of_pi_eog_abilities_lst_32)",
+    "name": "Codex-Named Unit (ability_elves_of_pi_eog_abilities_lst_32)",
+    "description": "Honoring Your Debt: The Savored Sting scorns those who prove unable to finish a task the first time they try it. Once a particular opponent suffers damage from your sneak attack, you cannot use your sneak attack against that foe again for the remainder of the battle. You can still continue to make attacks against that foe, but if you strike him in circumstances that would normally allow you to deal extra damage from your sneak attack, you deal normal damage instead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pact.SpecialQuality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Requirement: Sneak attack."
+      },
+      {
+        "key": "DESC",
+        "value": "Honoring Your Debt: The Savored Sting scorns those who prove unable to finish a task the first time they try it. Once a particular opponent suffers damage from your sneak attack, you cannot use your sneak attack against that foe again for the remainder of the battle. You can still continue to make attacks against that foe, but if you strike him in circumstances that would normally allow you to deal extra damage from your sneak attack, you deal normal damage instead."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Pact Ability ~ Sudden Sting"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities.lst",
+    "sha256": "079d28fd3390344d59a022a54f52c8fa74b552338bc90415a6c96d6f0dc92cdb",
+    "line": 32,
+    "record_key": "Codex-Named Unit (ability_elves_of_pi_eog_abilities_lst_32)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "elves_of_golarion:eog_abilities.lst:32"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:25Z",
+  "data": {
+    "key": "Codex-Named Unit (template_dragon_empires_primer_dep_templates_lst_23)",
+    "name": "Codex-Named Unit (template_dragon_empires_primer_dep_templates_lst_23)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Senzar,Tien"
+      },
+      {
+        "key": "REGION",
+        "value": "Forest of Spirits"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_templates.lst",
+    "sha256": "e0806de282ecea75b9c48ce30e6bbf0ceb130d425a6edc08a785d3e11e042b06",
+    "line": 23,
+    "record_key": "Codex-Named Unit (template_dragon_empires_primer_dep_templates_lst_23)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dragon_empires_primer:dep_templates.lst:23"
+  }
+}

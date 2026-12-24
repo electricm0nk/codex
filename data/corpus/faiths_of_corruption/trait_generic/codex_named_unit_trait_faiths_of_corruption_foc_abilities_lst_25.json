@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:16Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_faiths_of_corruption_foc_abilities_lst_25)",
+    "name": "Codex-Named Unit (trait_faiths_of_corruption_foc_abilities_lst_25)",
+    "description": "You gain a +4 trait bonus on Concentration checks when casting spells with the darkness, pain, or shadow descriptors.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +4 trait bonus on Concentration checks when casting spells with the darkness, pain, or shadow descriptors."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_abilities.lst",
+    "sha256": "9c49ace529a355837bee1ebcdd3ff3555ffa8904910ac609064dcd506cf63f1b",
+    "line": 25,
+    "record_key": "Codex-Named Unit (trait_faiths_of_corruption_foc_abilities_lst_25)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "faiths_of_corruption:foc_abilities.lst:25"
+  }
+}

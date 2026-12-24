@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:43Z",
+  "data": {
+    "key": "Trait ~ Empty Heart (Full Heart)",
+    "name": "Empty Heart, Full Heart",
+    "description": "Because of the strength of your forbidden love, you gain a +1 trait bonus on all saves against charm effects, and any targets of your own charm spells suffer a -1 on their saves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Empty Heart (Full Heart)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait.SaveBonus"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Naderi"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Empty Heart Full Heart ~ Trait],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Because of the strength of your forbidden love, you gain a +1 trait bonus on all saves against charm effects, and any targets of your own charm spells suffer a -1 on their saves."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+1 trait bonus vs. charm effects."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_balance/fob_abilities.lst",
+    "sha256": "3a4a922760130f4ab871cfc6b5a1943c0d3913262cbe67e2f518e1133f941ec0",
+    "line": 44,
+    "record_key": "Trait ~ Empty Heart (Full Heart)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

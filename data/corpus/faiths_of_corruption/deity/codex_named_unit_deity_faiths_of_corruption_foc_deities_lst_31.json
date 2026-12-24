@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:41:18Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_faiths_of_corruption_foc_deities_lst_31)",
+    "name": "Codex-Named Unit (deity_faiths_of_corruption_foc_deities_lst_31)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Animal,Chaos,Evil,Strength|PREALIGN:NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Demon lord of beasts, labyrinths, minotaurs"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Demon Lords"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Glaive"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_deities.lst",
+    "sha256": "696ee2be50ad3ada72b994713aa9f10464c9038e3e9350da7ea798fd0c8f91f4",
+    "line": 31,
+    "record_key": "Codex-Named Unit (deity_faiths_of_corruption_foc_deities_lst_31)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "faiths_of_corruption:foc_deities.lst:31"
+  }
+}

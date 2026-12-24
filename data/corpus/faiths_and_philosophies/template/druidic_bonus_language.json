@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:40:54Z",
+  "data": {
+    "key": "Druidic Bonus Language",
+    "name": "Druidic Bonus Language",
+    "raw_tokens": [
+      {
+        "key": "LANGBONUS",
+        "value": "Druidic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_templates.lst",
+    "sha256": "77dc8a6c3312d629595c793e7c139a7fe21852d371c7655048e30c1a350ea9a8",
+    "line": 5,
+    "record_key": "Druidic Bonus Language"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
