@@ -390,8 +390,15 @@ impl PrereqFacts {
     /// Why a character of `alignment` (`"LG"`) may not hold this feat, or `None`, including when the
     /// feat has no converted record to read.
     pub fn feat_alignment_unmet(&self, feat_key: &str, alignment: &str) -> Option<String> {
-        let id = self.feat_index.get(&crate::rules_core::feat_identity::fold(feat_key))?;
+        let id = self.feat_rule_id(feat_key)?;
         self.rule_alignment_unmet(id, alignment)
+    }
+
+    /// The converted feat rule a catalog key or engine token (`"Torch Bearer"`, `"feat:torch_bearer"`)
+    /// means: its words as a slug first, so two feats whose names fold to one identity
+    /// (`torch_bearer`, `torchbearer`) stay two; else its fold.
+    fn feat_rule_id(&self, feat_key: &str) -> Option<&crate::rules_core::sheet_rule::RuleId> {
+        self.feat_index.get(&feat_words(feat_key)).or_else(|| self.feat_index.get(&crate::rules_core::feat_identity::fold(feat_key)))
     }
 
     /// The same for a class, by its slug (`paladin`).
@@ -444,6 +451,11 @@ fn feat_rule_index(
     let mut out = std::collections::BTreeMap::new();
     let records: Vec<_> = package.rules_of_kind("feat").filter(|rule| !rule.id.contains('#')).collect();
     let printing = |rule: &SheetRule| package.find("feat", split_rule_id(&rule.id).2).cloned().unwrap_or_else(|| rule.id.clone());
+    // Each slug's words first (`torch_bearer`; a fold key holds no `_`), so a one-word slug keeps
+    // its own key when another slug folds to it (`torchbearer`); [`PrereqFacts::feat_rule_id`].
+    for rule in &records {
+        out.entry(feat_words(split_rule_id(&rule.id).2)).or_insert_with(|| printing(rule));
+    }
     // Slugs first, so another record's label never takes a feat's own slug key.
     for rule in &records {
         out.entry(feat_identity::fold(split_rule_id(&rule.id).2)).or_insert_with(|| printing(rule));
@@ -463,13 +475,18 @@ fn feat_rule_index(
     out
 }
 
+/// A feat key's words in slug form: `"feat:torch_bearer"` and `"Torch Bearer"` -> `torch_bearer`.
+fn feat_words(feat_key: &str) -> String {
+    let token = feat_key.strip_prefix("feat:").unwrap_or(feat_key);
+    crate::rules_core::sheet_rule::slug(token.split(':').next().unwrap_or(""))
+}
+
 /// The converted rule for one catalog record, or `None` when the package carries none.
 fn converted_feat_rule<'a>(
     facts: &'a PrereqFacts,
     feat_key: &str,
 ) -> Option<&'a SheetRule> {
-    use crate::rules_core::feat_identity;
-    let id = facts.feat_index.get(&feat_identity::fold(feat_key))?;
+    let id = facts.feat_rule_id(feat_key)?;
     facts.package.rule(id)
 }
 
@@ -637,11 +654,28 @@ mod prerequisite_tests {
             .filter_map(|rule| {
                 let (_, _, slug) = split_rule_id(&rule.id);
                 let found = package.find("feat", slug)?;
-                let kept = facts.feat_index.get(&crate::rules_core::feat_identity::fold(slug))?;
+                let kept = facts.feat_rule_id(slug)?;
                 (kept != found).then(|| (slug.to_owned(), kept.clone(), found.clone()))
             })
             .collect();
         assert!(wrong.is_empty(), "index keeps another printing than find: {wrong:?}");
+    }
+
+    /// Two feats whose names fold to one identity stay two (`torch_bearer` of inner_sea_gods, a
+    /// combat feat; `torchbearer` of dungeoneers_handbook, a hireling): the words before the fold
+    /// pick the record, in either key shape.
+    #[test]
+    fn two_feats_whose_names_fold_together_keep_their_own_records() {
+        let facts = character_prereq_facts(&character(1, 13, &[])).expect("data/sheet_rules/ must be loadable in a repo checkout");
+        let id = |key: &str| facts.feat_rule_id(key).map(String::as_str);
+        assert_eq!(id("Torch Bearer"), Some("inner_sea_gods:feat:torch_bearer"));
+        assert_eq!(id("feat:torch_bearer"), Some("inner_sea_gods:feat:torch_bearer"));
+        assert_eq!(id("Torchbearer"), Some("dungeoneers_handbook:feat:torchbearer"));
+        assert_eq!(id("feat:torchbearer"), Some("dungeoneers_handbook:feat:torchbearer"));
+        // A key whose words are no slug still resolves by its fold (the engine token drops the
+        // apostrophe the slug `gorgon_s_fist` keeps).
+        assert!(id("feat:gorgons_fist").is_some());
+        assert_eq!(id("feat:gorgons_fist"), id("Gorgon's Fist"));
     }
 
     /// A name means the record that carries it: the slug of a feat is never taken by another
