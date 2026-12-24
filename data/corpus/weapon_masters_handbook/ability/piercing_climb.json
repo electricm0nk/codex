@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:50:42Z",
+  "data": {
+    "key": "Weapon Trick ~ Piercing Climb",
+    "name": "Piercing Climb",
+    "description": "You can use piercing weapons to climb as if your hands were free. You take a -4 penalty on Stealth checks while doing so. You can take 10 on such Climb checks even while distracted or endangered.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Weapon Trick ~ Piercing Climb"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon Trick.SpecialQuality.Two-Weapon Trick"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use piercing weapons to climb as if your hands were free. You take a -4 penalty on Stealth checks while doing so. You can take 10 on such Climb checks even while distracted or endangered."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_abilities.lst",
+    "sha256": "9ce6b11fbf4374c28cbed4da7a91d353503ddfb54a74a01cdd0c691b1a267d64",
+    "line": 109,
+    "record_key": "Weapon Trick ~ Piercing Climb"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

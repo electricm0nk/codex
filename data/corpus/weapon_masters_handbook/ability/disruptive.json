@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:50:42Z",
+  "data": {
+    "key": "Tempered Champion ~ Disruptive",
+    "name": "Disruptive",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tempered Champion ~ Disruptive"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "TemperedChampionFeat"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Paladin=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Disruptive"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DisruptiveQualify|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_abilities.lst",
+    "sha256": "9ce6b11fbf4374c28cbed4da7a91d353503ddfb54a74a01cdd0c691b1a267d64",
+    "line": 52,
+    "record_key": "Tempered Champion ~ Disruptive"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

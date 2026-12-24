@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:50:42Z",
+  "data": {
+    "key": "Advanced Weapon Training ~ Weapon Sacrifice",
+    "name": "Weapon Sacrifice",
+    "description": "When damage would cause the fighter or an adjacent ally to be knocked unconscious or killed, as a swift or immediate action the fighter can instead direct the damage to a weapon from the associated weapon group that he is wielding. The original target takes no damage, but the weapon receives only half its normal hardness. The fighter can use this option a number of times per day equal to the fighter's weapon training bonus with the associated weapon group. He cannot use this option with unarmed attacks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Advanced Weapon Training ~ Weapon Sacrifice"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WeaponTraining.Advanced Weapon Training.WeaponTraining2.WeaponTraining3.WeaponTraining4.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:FighterLVL,9],[PREVARGTEQ:AdvancedWeaponTrainingQualify,1]"
+      },
+      {
+        "key": "DESC",
+        "value": "When damage would cause the fighter or an adjacent ally to be knocked unconscious or killed, as a swift or immediate action the fighter can instead direct the damage to a weapon from the associated weapon group that he is wielding. The original target takes no damage, but the weapon receives only half its normal hardness. The fighter can use this option a number of times per day equal to the fighter's weapon training bonus with the associated weapon group. He cannot use this option with unarmed attacks."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITYSELECTION|Special Ability|PC,TYPE=Fighter Weapon Training"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_abilities.lst",
+    "sha256": "9ce6b11fbf4374c28cbed4da7a91d353503ddfb54a74a01cdd0c691b1a267d64",
+    "line": 146,
+    "record_key": "Advanced Weapon Training ~ Weapon Sacrifice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

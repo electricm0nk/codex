@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:50:10Z",
+  "data": {
+    "key": "Trait ~ Serpent Runner ~ Two Weapon",
+    "name": "Serpent Runner / Two Weapon",
+    "description": "When fighting with two weapons, the penalty imposed on your primary weapon is reduced by 1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Serpent Runner ~ Two Weapon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TraitCampaignChoice"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Trait ~ Serpent Runner"
+      },
+      {
+        "key": "DESC",
+        "value": "When fighting with two weapons, the penalty imposed on your primary weapon is reduced by 1."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-PRIMARY|1|PREMULT:2,[PREEQUIPPRIMARY:1,TYPE=Melee],[PREEQUIPSECONDARY:1,TYPE=Melee]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities.lst",
+    "sha256": "807d0d7405744c9b5c61ccb6044ff158dd4b7f11ec6e5ae21bfca79cce3f1766",
+    "line": 123,
+    "record_key": "Trait ~ Serpent Runner ~ Two Weapon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:16Z",
+  "data": {
+    "key": "Social Talent ~ Intrigue Feats",
+    "name": "Intrigue Feats",
+    "description": "The vigilante gains one of the following feats as a bonus feat: Blustering Bluff, But a Scratch, Call Truce, Confabulist, Criminal Reputation, Cutting Humiliation, Esoteric Linguistics, Intoxicating Flattery, Ironclad Logic, Nerve-Racking Negotiator, Orator, Persuasive Bribery, Play to the Crowd, Quick Favor, Rhetorical Flourish, Sense Assumptions, Sense Relationships, or Street Smarts. He must meet the feat's prerequisites. This talent can be selected multiple times; each time, the vigilante gains a new feat from the above list.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Social Talent ~ Intrigue Feats"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Social Talent.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The vigilante gains one of the following feats as a bonus feat: Blustering Bluff, But a Scratch, Call Truce, Confabulist, Criminal Reputation, Cutting Humiliation, Esoteric Linguistics, Intoxicating Flattery, Ironclad Logic, Nerve-Racking Negotiator, Orator, Persuasive Bribery, Play to the Crowd, Quick Favor, Rhetorical Flourish, Sense Assumptions, Sense Relationships, or Street Smarts. He must meet the feat's prerequisites. This talent can be selected multiple times; each time, the vigilante gains a new feat from the above list."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Intrigue Feat|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_abilities.lst",
+    "sha256": "1ece96e9956121eed5f3d2437716760b3f5a164c4c2e65aa448983fba69fa6b1",
+    "line": 104,
+    "record_key": "Social Talent ~ Intrigue Feats"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:38Z",
+  "data": {
+    "key": "Trait ~ Fixer of Odds",
+    "name": "Fixer of Odds",
+    "description": "You're going to win the Golden Goblin's upcoming \"Cheat the Devil and Take His Gold\" tournament one way or the other. You gain a +1 trait bonus on Profession (gambling) checks, and creatures searching you for objects hidden on your body don't gain the usual +4 bonus on their Perception checks. Additionally, you begin play with a \"fixed\" six-sided die (it has two \"6s\" and no \"1\") and a dagger.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Fixer of Odds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Fixer of Odds],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You're going to win the Golden Goblin's upcoming \"Cheat the Devil and Take His Gold\" tournament one way or the other. You gain a +1 trait bonus on Profession (gambling) checks, and creatures searching you for objects hidden on your body don't gain the usual +4 bonus on their Perception checks. Additionally, you begin play with a \"fixed\" six-sided die (it has two \"6s\" and no \"1\") and a dagger."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Gambler)|1|Type=TRAIT"
+      },
+      {
+        "key": "KIT",
+        "value": "1|Fixer of Odds"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities.lst",
+    "sha256": "807d0d7405744c9b5c61ccb6044ff158dd4b7f11ec6e5ae21bfca79cce3f1766",
+    "line": 92,
+    "record_key": "Trait ~ Fixer of Odds"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

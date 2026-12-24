@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:11Z",
+  "data": {
+    "key": "Trait ~ Born to the Water",
+    "name": "Born to the Water",
+    "description": "You were born on the shore, and you easily live on and under the water. You gain a +1 bonus on Swim checks and only need to make Swim checks once every 2 hours to avoid fatigue, instead of once each hour.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Born to the Water"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Background,Ijo"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Born on the Water],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsHuman=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Human]"
+      },
+      {
+        "key": "DESC",
+        "value": "You were born on the shore, and you easily live on and under the water. You gain a +1 bonus on Swim checks and only need to make Swim checks once every 2 hours to avoid fatigue, instead of once each hour."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_abilities.lst",
+    "sha256": "bd5e2e27981c7ab0acad61d0e5a7f28bd11616a02e2f79e7a91295b0c7c1b3d2",
+    "line": 63,
+    "record_key": "Trait ~ Born to the Water"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

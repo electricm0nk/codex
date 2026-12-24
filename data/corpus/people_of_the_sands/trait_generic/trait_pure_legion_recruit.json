@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:44Z",
+  "data": {
+    "key": "Trait ~ Pure Legion Recruit",
+    "name": "Pure Legion Recruit",
+    "description": "You gain a +2 trait bonus on Perception checks to see through disguises and mundane attempts to conceal religious iconography or dress. You also gain a +2 trait bonus on Sense Motive checks to see through lies about a target's religious beliefs and to understand secret messages relating to the gods.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Pure Legion Recruit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Pure Legion Recruit]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 trait bonus on Perception checks to see through disguises and mundane attempts to conceal religious iconography or dress. You also gain a +2 trait bonus on Sense Motive checks to see through lies about a target's religious beliefs and to understand secret messages relating to the gods."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Perception=Pentrate disguises|2|TYPE=Trait"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Perception=Notice hidden religious iconography or dress|2|TYPE=Trait"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Sense Motive=Penetrate lies regarding religion|2|TYPE=Trait"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Sense Motive=Understand secret messages about gods|2|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities.lst",
+    "sha256": "50cbba18dffb66d208142aece1ad42ac23cee1670e1f7b3f64fcf803792cdfbf",
+    "line": 40,
+    "record_key": "Trait ~ Pure Legion Recruit"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

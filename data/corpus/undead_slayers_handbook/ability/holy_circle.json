@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:31Z",
+  "data": {
+    "key": "Holy Water Assault ~ Holy Circle",
+    "name": "Holy Circle",
+    "description": "You can replace the silver material component of a magic circle against evil spell with a vial of holy water. When you do so, the duration of the spell increases to %1 minutes, and the Spellcraft DC to add a special diagram to the circle is 15 instead of 20.|(CASTERLEVEL*20)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Holy Water Assault ~ Holy Circle"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You can replace the silver material component of a magic circle against evil spell with a vial of holy water. When you do so, the duration of the spell increases to %1 minutes, and the Spellcraft DC to add a special diagram to the circle is 15 instead of 20.|(CASTERLEVEL*20)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities.lst",
+    "sha256": "7b5f33309c787bbcc115431ddf22600ed80e34cda5762323ddacfbc540490054",
+    "line": 18,
+    "record_key": "Holy Water Assault ~ Holy Circle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

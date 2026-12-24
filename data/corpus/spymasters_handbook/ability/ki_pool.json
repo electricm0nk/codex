@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:16Z",
+  "data": {
+    "key": "Teisatsu ~ Ki Pool",
+    "name": "Ki Pool",
+    "description": "DESC:A teisatsu with this ability has a pool of %1 ki points, supernatural energy she can use to accomplish amazing feats. As long as she has at least 1 point in her ki pool, she treats any Acrobatics skill check made to jump as if she had a running start.|KiPoints",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Teisatsu ~ Ki Pool"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vigilante Class Features.TeisatsuClassFeatures.SpecialQuality.Supernatural.Ki Pool"
+      },
+      {
+        "key": "DESC",
+        "value": "DESC:A teisatsu with this ability has a pool of %1 ki points, supernatural energy she can use to accomplish amazing feats. As long as she has at least 1 point in her ki pool, she treats any Acrobatics skill check made to jump as if she had a running start.|KiPoints"
+      },
+      {
+        "key": "DESC",
+        "value": "At 10th level, she also reduces the DC of Acrobatics skill checks made to jump by 1/2 (although she still cannot move farther than her speed allows).|PREVARGTEQ:VigilanteLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "By spending 1 point from her ki pool, a teisatsu can make one additional attack at her highest attack bonus, but she can do so only when making a full attack. In addition, she can spend 1 point to increase her speed by 20 feet for 1 round. Finally, a teisatsu can spend 1 point from her ki pool to give herself a +4 insight bonus on Stealth checks for 1 round. Each of these powers is activated as a swift action. A teisatsu can gain additional powers that consume points from her ki pool by selecting certain teisatsu tricks. The ki pool is replenished each morning after 8 hours of rest or meditation; these hours do not need to be consecutive. The teisatsu can now use ki points from this pool to power the abilities of every class she possesses that grants a ki pool."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Ki Pool Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KiPoolLVL|VigilanteLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "ASPECT",
+        "value": "KiPoints|Ki points"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_abilities.lst",
+    "sha256": "1ece96e9956121eed5f3d2437716760b3f5a164c4c2e65aa448983fba69fa6b1",
+    "line": 93,
+    "record_key": "Teisatsu ~ Ki Pool"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

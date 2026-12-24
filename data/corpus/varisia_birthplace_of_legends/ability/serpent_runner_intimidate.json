@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:50:10Z",
+  "data": {
+    "key": "Trait ~ Serpent Runner ~ Intimidate",
+    "name": "Serpent Runner / Intimidate",
+    "description": "You gain a +2 trait bonus on Intimidate checks to demoralize opponents.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Serpent Runner ~ Intimidate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TraitCampaignChoice"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Trait ~ Serpent Runner"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 trait bonus on Intimidate checks to demoralize opponents."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Intimidate=to demoralize|2|TYPE=TRAIT"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities.lst",
+    "sha256": "807d0d7405744c9b5c61ccb6044ff158dd4b7f11ec6e5ae21bfca79cce3f1766",
+    "line": 124,
+    "record_key": "Trait ~ Serpent Runner ~ Intimidate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

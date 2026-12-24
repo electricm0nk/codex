@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:50:42Z",
+  "data": {
+    "key": "Tempered Champion ~ Divine Weapon Specialization",
+    "name": "Divine Weapon Specialization",
+    "description": "At 4th level and every 4 levels thereafter, a tempered champion gains a bonus feat from the following list: Disruptive, Divine Fighting Technique (see page 10), Greater Penetrating Strike, Greater Weapon Focus, Greater Weapon Specialization, Penetrating Strike, Weapon Focus, Weapon Specialization, and Weapon Trick (see page 8). If a feat requires choosing a weapon or weapon group, the tempered champion must choose her deity's favored weapon, or its group. The tempered champion must meet the feat's prerequisites, but treats her tempered champion levels as fighter levels for this purpose. In addition, the 4th-level tempered champion gains the increased base weapon damage of the warpriest's sacred weapon abilityACG at her tempered champion level. Divine weapons (including his deities favored weapon and all weapons with Weapon Focus) can do base %1d%2 damage instead of the weapons normal base damage.|TemperedChampionDivineWeaponBaseDice|TemperedChampionDivineWeaponBaseDiceSize",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tempered Champion ~ Divine Weapon Specialization"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Feature.Tempered Champion Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TemperedChampionDivineWeaponBaseDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TemperedChampionDivineWeaponBaseDiceSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TemperedChampionDivineWeaponLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 4th level and every 4 levels thereafter, a tempered champion gains a bonus feat from the following list: Disruptive, Divine Fighting Technique (see page 10), Greater Penetrating Strike, Greater Weapon Focus, Greater Weapon Specialization, Penetrating Strike, Weapon Focus, Weapon Specialization, and Weapon Trick (see page 8). If a feat requires choosing a weapon or weapon group, the tempered champion must choose her deity's favored weapon, or its group. The tempered champion must meet the feat's prerequisites, but treats her tempered champion levels as fighter levels for this purpose. In addition, the 4th-level tempered champion gains the increased base weapon damage of the warpriest's sacred weapon abilityACG at her tempered champion level. Divine weapons (including his deities favored weapon and all weapons with Weapon Focus) can do base %1d%2 damage instead of the weapons normal base damage.|TemperedChampionDivineWeaponBaseDice|TemperedChampionDivineWeaponBaseDiceSize"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Tempered Champion Feat Choice|PaladinLVL/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TemperedChampionDivineWeaponBaseDice|1+min(1,TemperedChampionDivineWeaponLVL/20)|PREBASESIZELT:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TemperedChampionDivineWeaponBaseDice|1+min(1,TemperedChampionDivineWeaponLVL/15)|PREBASESIZEEQ:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TemperedChampionDivineWeaponBaseDice|1+min(2,((TemperedChampionDivineWeaponLVL+5)/10))|PREBASESIZEGT:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TemperedChampionDivineWeaponBaseDiceSize|if(TemperedChampionDivineWeaponLVL<5,4,if(TemperedChampionDivineWeaponLVL<10,6,if(TemperedChampionDivineWeaponLVL<15,8,if(TemperedChampionDivineWeaponLVL<20,10,6))))|PREBASESIZELT:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TemperedChampionDivineWeaponBaseDiceSize|if(TemperedChampionDivineWeaponLVL<5,6,if(TemperedChampionDivineWeaponLVL<10,8,if(TemperedChampionDivineWeaponLVL<15,10,if(TemperedChampionDivineWeaponLVL<20,6,8))))|PREBASESIZEEQ:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TemperedChampionDivineWeaponBaseDiceSize|if(TemperedChampionDivineWeaponLVL<5,8,if(TemperedChampionDivineWeaponLVL<10,6,if(TemperedChampionDivineWeaponLVL<15,8,if(TemperedChampionDivineWeaponLVL<20,6,8))))|PREBASESIZEGT:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TemperedChampionDivineWeaponLVL|PaladinLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_abilities.lst",
+    "sha256": "9ce6b11fbf4374c28cbed4da7a91d353503ddfb54a74a01cdd0c691b1a267d64",
+    "line": 49,
+    "record_key": "Tempered Champion ~ Divine Weapon Specialization"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
