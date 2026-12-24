@@ -11671,7 +11671,8 @@ mod tests {
         // 125 -> 126: `technology_guide` joined `CLASS_FAMILY_BOOKS` with its Technomancer (the same
         // `load_generic_class_progressions` count `class_catalog_generic`'s own test pins at 126).
         // 126 -> 129: the first book lane batch's 3 books joined `CLASS_FAMILY_BOOKS`, one prestige class each.
-        assert_eq!(names.len(), 129, "must cover all 129, not a partial sweep");
+        // 129 -> 130: champions_of_balance joined with its Envoy of Balance (the land of batches 2 to 4).
+        assert_eq!(names.len(), 130, "must cover all 130, not a partial sweep");
 
         let mut checked = 0usize;
         for (name, slug) in &names {
