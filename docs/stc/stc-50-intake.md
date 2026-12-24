@@ -144,3 +144,7 @@ The lead reads it as: use more agents at the same time. It changes no earlier ru
 ## Operator ruling, 2026-12-23 16:50
 
 Batches 2, 3 and 4 go in one pull request (the operator chose option 1 of 3). Record: decisions.md D-16.
+
+## Operator direction, 2026-12-23 19:05
+
+"Remember to use our test-broker". Record: decisions.md D-17.
