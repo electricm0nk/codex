@@ -443,7 +443,11 @@ fn safe_description(description: Option<String>, choose: Option<&str>) -> Option
         return None;
     }
     if carries_an_unresolved_magnitude(&description, &rendered) {
-        return Some(description);
+        // A `|PRE...:` tail is the condition the row's SPROP applies under, never words of it.
+        return Some(match description.find("|PRE") {
+            Some(at) => description[..at].to_string(),
+            None => description,
+        });
     }
     Some(trim_dangling_connective(&rendered.text))
 }
@@ -2139,6 +2143,11 @@ mod safe_description_tests {
     #[test]
     fn none_stays_none() {
         assert_eq!(safe_description(None, None), None);
+        // A bare `%` keeps the raw words; a `|PRE` condition tail after them is not shipped.
+        assert_eq!(
+            safe_description(Some("concealment (20% miss chance) within.|PREVARLTEQ:ScaleCount,1".to_string()), None).as_deref(),
+            Some("concealment (20% miss chance) within.")
+        );
     }
 
     /// Empirical check, not assumed: a bare `%CHOICE` keyword reference
