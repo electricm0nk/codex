@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Speak with Animals birds only ~ Constant",
+    "name": "Speak with Animals (birds only)",
+    "description": "You can use Speak with Animals (birds only), as per the spell, as a constant ability.|!PRERULE:1,DisplayFullAbility",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Speak with Animals birds only ~ Constant"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Communicate.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SLA_CL|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=SLA_CL|Speak with Animals (birds only)"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use Speak with Animals (birds only), as per the spell, as a constant ability.|!PRERULE:1,DisplayFullAbility"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use Speak with Animals (birds only), as per the spell, as a constant ability. Constant spell-like abilities function at all times but can be dispelled. Constant spell-like abilities can be reactivated as a swift action.|PRERULE:1,DisplayFullAbility"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_abilities.lst",
+    "sha256": "adc2a10f7a1bfd14832fb00d0504da97e631c0f4d241bda4c35367333440c2f3",
+    "line": 62,
+    "record_key": "Speak with Animals birds only ~ Constant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

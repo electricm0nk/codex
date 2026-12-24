@@ -1,0 +1,143 @@
+{
+  "campaign": "Reign of Winter, Part 1: The Snows of Summer",
+  "generated_by": "scripts/book_lane.py",
+  "id": "reign_of_winter_ap67",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "ap67_abilities.lst"
+      ],
+      "held": 20,
+      "pcgen": 20
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "reign_of_winter_ap67:equipment:attentive_mirror",
+          "reign_of_winter_ap67:equipment:cauldron_of_overwhelming_allies",
+          "reign_of_winter_ap67:equipment:cloak_of_the_yeti",
+          "reign_of_winter_ap67:equipment:icicle_wand",
+          "reign_of_winter_ap67:equipment:icicle_wand_cl_7th",
+          "reign_of_winter_ap67:equipment:pitchfork",
+          "reign_of_winter_ap67:equipment:snowshoes_of_northern_pursuit",
+          "reign_of_winter_ap67:equipment:spear_of_manhunting",
+          "reign_of_winter_ap67:equipment:spiteful_cookie",
+          "reign_of_winter_ap67:equipment:suggestive_tea"
+        ],
+        "third-party COPYRIGHT line of the .pcc names it": [
+          "reign_of_winter_ap67:equipment:ice_floe_elixir"
+        ]
+      },
+      "files": [
+        "ap67_equip_arms_armor.lst",
+        "ap67_equip_magic_items.lst"
+      ],
+      "held": 0,
+      "pcgen": 11
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "reign_of_winter_ap67:monster:bear_polar",
+          "reign_of_winter_ap67:monster:frost_fir",
+          "reign_of_winter_ap67:monster:house_spirit_domovoi",
+          "reign_of_winter_ap67:monster:house_spirit_dvorovoi",
+          "reign_of_winter_ap67:monster:house_spirit_ovinnik",
+          "reign_of_winter_ap67:monster:weasel_giant",
+          "reign_of_winter_ap67:monster:witchcrow",
+          "reign_of_winter_ap67:monster:witchcrow_greater",
+          "reign_of_winter_ap67:monster:wolf_timber"
+        ]
+      },
+      "files": [
+        "ap67_races.lst"
+      ],
+      "held": 0,
+      "pcgen": 9
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "reign_of_winter_ap67:spell:flurry_of_snowballs",
+          "reign_of_winter_ap67:spell:irriseni_mirror_sight",
+          "reign_of_winter_ap67:spell:snowball",
+          "reign_of_winter_ap67:spell:speak_with_animals_birds_only"
+        ],
+        "third-party COPYRIGHT line of the .pcc names it": [
+          "reign_of_winter_ap67:spell:ice_spears"
+        ]
+      },
+      "files": [
+        "ap67_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 5
+    },
+    "template": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "reign_of_winter_ap67:template:boreal_creature",
+          "reign_of_winter_ap67:template:boreal_creature_animal_or_vermin",
+          "reign_of_winter_ap67:template:winter_touched_fey"
+        ]
+      },
+      "files": [
+        "ap67_templates.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 9,
+    "isogl": true,
+    "records_processed": 20,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id reign_of_winter_ap67 --pcgen-path pathfinder/paizo/adventure_path/reign_of_winter/ap67 (after the join's generators), then check",
+      "what": "equipment: 10 unit(s) not made in the lane",
+      "where": "data/corpus/reign_of_winter_ap67/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id reign_of_winter_ap67 --pcgen-path pathfinder/paizo/adventure_path/reign_of_winter/ap67 (after the join's generators), then check",
+      "what": "monster: 9 unit(s) not made in the lane",
+      "where": "data/corpus/reign_of_winter_ap67/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id reign_of_winter_ap67 --pcgen-path pathfinder/paizo/adventure_path/reign_of_winter/ap67 (after the join's generators), then check",
+      "what": "spell: 4 unit(s) not made in the lane",
+      "where": "data/corpus/reign_of_winter_ap67/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id reign_of_winter_ap67 --pcgen-path pathfinder/paizo/adventure_path/reign_of_winter/ap67 (after the join's generators), then check",
+      "what": "template: 3 unit(s) not made in the lane",
+      "where": "data/corpus/reign_of_winter_ap67/template/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/reign_of_winter/ap67\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/*.pcc"
+    }
+  ]
+}

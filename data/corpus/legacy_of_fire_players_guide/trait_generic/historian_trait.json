@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:21Z",
+  "data": {
+    "key": "Historian_Trait",
+    "name": "Historian",
+    "description": "Your parents were scholars of history, whether genealogists of your own family tree, sages on the subject of ancient empires, or simply hobbyists with a deep and abiding love for the past.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Historian_Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Historian_Trait],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsHuman=true"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your parents were scholars of history, whether genealogists of your own family tree, sages on the subject of ancient empires, or simply hobbyists with a deep and abiding love for the past."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (History)|1|TYPE=Trait"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardicKnowledge|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (History)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide/lofpg_abilities.lst",
+    "sha256": "c58579f0c30652c95c228d1d9106c50fd1437f2bb711fba45b842dcb35d9141f",
+    "line": 30,
+    "record_key": "Historian_Trait"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

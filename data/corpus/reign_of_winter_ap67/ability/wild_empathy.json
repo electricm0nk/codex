@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Dvorovoi ~ Wild Empathy",
+    "name": "Wild Empathy",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dvorovoi ~ Wild Empathy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wild Empathy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildEmpathyLVL|TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildEmpathyLVL|8|TYPE=Racial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_abilities.lst",
+    "sha256": "adc2a10f7a1bfd14832fb00d0504da97e631c0f4d241bda4c35367333440c2f3",
+    "line": 57,
+    "record_key": "Dvorovoi ~ Wild Empathy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Domovoi ~ Change Shape",
+    "name": "Change Shape",
+    "description": "A domovoi can assume the appearance of a cat or dog, but retains most of its own physical qualities. This ability functions as Beast Form I, but the domovoi does not adjust its ability scores.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domovoi ~ Change Shape"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A domovoi can assume the appearance of a cat or dog, but retains most of its own physical qualities. This ability functions as Beast Form I, but the domovoi does not adjust its ability scores."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(cat or dog; Beast Form I)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_abilities.lst",
+    "sha256": "adc2a10f7a1bfd14832fb00d0504da97e631c0f4d241bda4c35367333440c2f3",
+    "line": 55,
+    "record_key": "Domovoi ~ Change Shape"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Witchcrow ~ Hexes",
+    "name": "Hexes",
+    "description": "A greater witchcrow uses hexes as a 5th-level witch. Invariably, these abilities include the cackle, evil eye, and misfortune hexes, and require a successful DC %1 Will save to negate or resist. Witchcrow cackling proves especially unnerving as it sounds like extremely mocking cawing.|WitchHexDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witchcrow ~ Hexes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexStat|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexAbilityLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchIntelligenceScore|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A greater witchcrow uses hexes as a 5th-level witch. Invariably, these abilities include the cackle, evil eye, and misfortune hexes, and require a successful DC %1 Will save to negate or resist. Witchcrow cackling proves especially unnerving as it sounds like extremely mocking cawing.|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Witch Hex|floor((WitchHexAbilityLVL+1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchIntelligenceScore|INTSCORE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexStat|INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexAbilityLVL|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC|10+WitchHexStat+(WitchHexAbilityLVL/2)|TYPE=Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_abilities.lst",
+    "sha256": "adc2a10f7a1bfd14832fb00d0504da97e631c0f4d241bda4c35367333440c2f3",
+    "line": 64,
+    "record_key": "Witchcrow ~ Hexes"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

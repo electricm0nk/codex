@@ -1,0 +1,140 @@
+{
+  "campaign": "Legacy of Fire Player's Guide (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "legacy_of_fire_players_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "lofpg_abilities.lst"
+      ],
+      "held": 13,
+      "pcgen": 13
+    },
+    "deity": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "legacy_of_fire_players_guide:deity:abadar",
+          "legacy_of_fire_players_guide:deity:besmara",
+          "legacy_of_fire_players_guide:deity:gozreh",
+          "legacy_of_fire_players_guide:deity:iomedae",
+          "legacy_of_fire_players_guide:deity:irori",
+          "legacy_of_fire_players_guide:deity:lamashtu",
+          "legacy_of_fire_players_guide:deity:nethys",
+          "legacy_of_fire_players_guide:deity:rovagug",
+          "legacy_of_fire_players_guide:deity:sarenrae",
+          "legacy_of_fire_players_guide:deity:sivanah"
+        ]
+      },
+      "files": [
+        "lofpg_deities.lst"
+      ],
+      "held": 0,
+      "pcgen": 10
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "legacy_of_fire_players_guide:equipment:battle_poi",
+          "legacy_of_fire_players_guide:equipment:madu_leather",
+          "legacy_of_fire_players_guide:equipment:madu_shield_bash",
+          "legacy_of_fire_players_guide:equipment:madu_steel",
+          "legacy_of_fire_players_guide:equipment:meteor_hammer",
+          "legacy_of_fire_players_guide:equipment:rope_gauntlets",
+          "legacy_of_fire_players_guide:equipment:scorpion_whip",
+          "legacy_of_fire_players_guide:equipment:sling_glove"
+        ]
+      },
+      "files": [
+        "lofpg_equip_general.lst"
+      ],
+      "held": 0,
+      "pcgen": 8
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "legacy_of_fire_players_guide:feat:all_gnolls_must_die",
+          "legacy_of_fire_players_guide:feat:flame_tested_survivor",
+          "legacy_of_fire_players_guide:feat:gifted_mesmerist",
+          "legacy_of_fire_players_guide:feat:graverisen",
+          "legacy_of_fire_players_guide:feat:healer_s_touch",
+          "legacy_of_fire_players_guide:feat:history_of_scars",
+          "legacy_of_fire_players_guide:feat:relentless_butcher",
+          "legacy_of_fire_players_guide:feat:sandwalker"
+        ]
+      },
+      "files": [
+        "lofpg_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 8
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "legacy_of_fire_players_guide:monster:bustard",
+          "legacy_of_fire_players_guide:monster:familiar_bustard",
+          "legacy_of_fire_players_guide:monster:familiar_fennec_brushtail",
+          "legacy_of_fire_players_guide:monster:familiar_jerboa",
+          "legacy_of_fire_players_guide:monster:familiar_scorpion_lashtail",
+          "legacy_of_fire_players_guide:monster:familiar_solifugid",
+          "legacy_of_fire_players_guide:monster:fennec_brushtail",
+          "legacy_of_fire_players_guide:monster:jerboa"
+        ]
+      },
+      "files": [
+        "lofpg_races.lst"
+      ],
+      "held": 0,
+      "pcgen": 8
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "lofpg_abilities.lst"
+      ],
+      "held": 38,
+      "pcgen": 38
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 51,
+    "records_redacted": 24,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id legacy_of_fire_players_guide --pcgen-path pathfinder/paizo/adventure_path/legacy_of_fire/players_guide (after the join's generators), then check",
+      "what": "deity: 10 unit(s) not made in the lane",
+      "where": "data/corpus/legacy_of_fire_players_guide/deity/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id legacy_of_fire_players_guide --pcgen-path pathfinder/paizo/adventure_path/legacy_of_fire/players_guide (after the join's generators), then check",
+      "what": "equipment: 8 unit(s) not made in the lane",
+      "where": "data/corpus/legacy_of_fire_players_guide/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id legacy_of_fire_players_guide --pcgen-path pathfinder/paizo/adventure_path/legacy_of_fire/players_guide (after the join's generators), then check",
+      "what": "feat: 8 unit(s) not made in the lane",
+      "where": "data/corpus/legacy_of_fire_players_guide/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id legacy_of_fire_players_guide --pcgen-path pathfinder/paizo/adventure_path/legacy_of_fire/players_guide (after the join's generators), then check",
+      "what": "monster: 8 unit(s) not made in the lane",
+      "where": "data/corpus/legacy_of_fire_players_guide/monster/"
+    }
+  ]
+}

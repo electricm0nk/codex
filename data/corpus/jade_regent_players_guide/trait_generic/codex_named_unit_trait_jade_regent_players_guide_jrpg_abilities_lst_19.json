@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:24Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_19)",
+    "name": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_19)",
+    "description": "At some point in the past, you had a terrifyingly close brush with death. Maybe a goblin nearly killed you during an attack on the town, or perhaps a building struck by a giant's boulder collapsed around you. Whatever the peril was, you would have certainly died if not for the swift actions of Shalelu, who intervened just in time to save your life. You've never forgotten this, and remain fiercely loyal to her. Perhaps even more importantly, the method in which she saved you seems to have had an impact on your own skills. Shalelu saved you by pulling you to safety while simultaneously defeating the peril that almost did you in, and as a result, you gain a +1 trait bonus on Acrobatics checks and Acrobatics is a class skill for you. In addition, you gain a +1 trait bonus on all attack rolls against foes that threaten your savior.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait.Shalelu"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "At some point in the past, you had a terrifyingly close brush with death. Maybe a goblin nearly killed you during an attack on the town, or perhaps a building struck by a giant's boulder collapsed around you. Whatever the peril was, you would have certainly died if not for the swift actions of Shalelu, who intervened just in time to save your life. You've never forgotten this, and remain fiercely loyal to her. Perhaps even more importantly, the method in which she saved you seems to have had an impact on your own skills. Shalelu saved you by pulling you to safety while simultaneously defeating the peril that almost did you in, and as a result, you gain a +1 trait bonus on Acrobatics checks and Acrobatics is a class skill for you. In addition, you gain a +1 trait bonus on all attack rolls against foes that threaten your savior."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Acrobatics|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Acrobatics"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/jade_regent/players_guide/jrpg_abilities.lst",
+    "sha256": "ab4204ef0ddc866956687f5148ce058106976076f6dcd5f937bd60e37205923c",
+    "line": 19,
+    "record_key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_19)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "jade_regent_players_guide:jrpg_abilities.lst:19"
+  }
+}

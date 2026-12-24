@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:52Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_kingmaker_players_guide_kmpg_abilities_lst_20)",
+    "name": "Codex-Named Unit (ability_kingmaker_players_guide_kmpg_abilities_lst_20)",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "NobleBorn"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Noble Born"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Swim"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/kingmaker/players_guide/kmpg_abilities.lst",
+    "sha256": "8a2bf1c8e0791746ba84e07d669c92f055c4d083f5eb12593f2baffb29876c60",
+    "line": 20,
+    "record_key": "Codex-Named Unit (ability_kingmaker_players_guide_kmpg_abilities_lst_20)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "kingmaker_players_guide:kmpg_abilities.lst:20"
+  }
+}
