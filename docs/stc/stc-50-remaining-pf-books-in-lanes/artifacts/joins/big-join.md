@@ -443,3 +443,88 @@ had run over 30 minutes without a result (`land2/ingest-lib.log`).
   the wire; the later commits change prices and feat pins, which it does not read), the slow tier, the full workspace and
   desktop suites, the frontend beyond the two wire readers: the PR check.
 - No row was added to `price-unknown.json`, so no d20pfsrd search was run in this round.
+
+## Land, fix round 2 (CODEX-213)
+
+Tree `.worktrees/stc50-big`, branch `stc50/big-join`, from 0d88ef8a21. Logs in
+`/tmp/claude-1000/s/494601503006/scratchpad/land3/`. Commits `git log --oneline 0d88ef8a21..HEAD`.
+
+### corpus-trap-audit: green
+
+Audit at three heads, on the broker, in scratch trees (`.worktrees/stc50-trap-base` at origin/develop~1 5cbbe43855,
+before the lanes; `.worktrees/stc50-trap-dev` at origin/develop 4d8403e04d, after batch 1; this tree), each
+`stc50-lease bash -c 'cargo run --locked --quiet -p codex-ingest --bin v06_corpus_trap_report -- --audit --json'`,
+counted by `land3/count.py` (DEFECT findings by kind):
+
+| head | key-differs-from-name | mod-record | wiring-class-mismatch |
+|---|---|---|---|
+| 5cbbe43855, before the lanes | 650 | 2124 | 0 |
+| 4d8403e04d, after batch 1 (#461) | 778 | 2126 | 144 |
+| 0d88ef8a21, big join | 1089 | 2290 | 1626 |
+
+So the pins held exactly before the lanes; every move is the lanes', and develop has been red on this stage since #461
+(the stage is not in the PR check). The other two kinds (disabled-line 165, shared-name 251) did not move.
+
+**wiring-class-mismatch** (zero tolerance: `scripts/corpus_trap_audit_baseline.py` header; a stored class that
+disagrees with the audit's own fresh computation "reads as done forever", `corpus_traps.rs`). The 1626, by
+`land3/wcm.py`: 104 books (most seekers_of_secrets 218, pathfinder_society_field_guide 82, blood_of_angels 69); kinds
+ability 745, trait_generic 539, race_trait_generic 234, template 61, domain 46, skill 1; stored -> computed static ->
+computed 1030, display -> computed 292, display -> derived 114, display -> static 92, static -> derived 53, display ->
+ambiguous 45. Every one is a record made by the lane's Python ingests (`book_lane.py make_records`), whose
+`static`/`display` heuristic (`static:has_magnitude_token`, `display:no_magnitude_token`,
+`display:simple_filename_kind_ingest`) cannot agree with the audit; the repo's fix for that is
+`restamp_wiring_class` (its header names these same scripts), and no lane or join step ran it. A defect of the join,
+not of old books (0 before the lanes). Fix: `restamp_wiring_class <the 104 books>` (local), then the rewritten files
+put back in their own key order with only `wiring_class` and `wiring_class_signals` set (the tool writes sorted keys);
+a python compare of every changed file against HEAD: 1626 class changed, 799 signals only, 0 with any other field
+changed (cba3a789ee, 2425 files, `git show --stat cba3a789ee | tail -1`).
+**For the next join:** run `restamp_wiring_class` over the joined books after `book_lane.py run` (the phase helper
+has no such step); without it each batch repeats this.
+
+**key-differs-from-name** +439 and **mod-record** +166 (`land3/newf.py`: findings at the head minus those before the
+lanes, by file, line and record; 0 gone). All new rows checked against their PCGen rows, 20 of each printed:
+
+- key-differs: 439 of 439 are a `NAMEISPI:YES` row filed as `Codex-Named Unit (...)` with `rename.reason`
+  `name_pi_blocked`, the cited line holding the stated KEY; all 650 registered ones are this shape. 46 books, most
+  chronicle_of_the_righteous 76, divine_anthology 32; 128 of them came with batch 1.
+- mod-record: 166 of 166 are `.MOD` rows; the base is declared in another PF file for 148 (e.g.
+  core_essentials/races/skinwalker, core_rulebook) and in none for 18 (blood_of_shadows `_pfs` overlays on keys like
+  `Dwarf ~ Dimdweller`); the registered 2124 hold both shapes (1479 and 645, same walk over the oracle). 28 books, most
+  blood_of_the_moon 69, blood_of_the_night 21, blood_of_shadows 19; 2 came with batch 1.
+
+Pins moved with that comment (b02b43f5ac): 650 -> 1089, 2124 -> 2290, in `scripts/corpus_trap_audit_baseline.py` and
+its self-test `scripts/tests/test_corpus_trap_audit_baseline.sh`.
+
+Stages on the broker (`stc50-lease bash -c "RETRO_EVENTS_DIR=/tmp/retro-scratch bash scripts/verify.sh --local --only
+<stage> ..."`): at b02b43f5ac corpus-trap-audit PASS (wiring-class-mismatch 0, all kinds at their counts),
+corpus-trap-audit-selftest 14 of 14, declared-pi-audit, supersession-gate, token-coverage PASS; at cba3a789ee
+corpus-sweep (62,997 records, 0 findings), sheet-rules-check (67,290 records, 4 refused), rules-schema-check,
+corpus-bundle, pi-sweep PASS; `gen_settled_corpus -- --check`: 162 bundles, drifted 0.
+
+### The three pcg_import fixtures tests: slow, not stuck; cause not found
+
+- On develop, in the PR check of #461 (job 159073746604, `gh api repos/electricm0nk/codex/actions/jobs/159073746604/logs`):
+  the `codex_ingest` lib suite started 01:11:41 and the three passed at 01:16:43, 01:17:58, 01:18:37 (302 s, 377 s,
+  416 s from the suite start, next to the other 855 tests); the suite: 846 passed in 457.07 s.
+- Local, this branch, `scripts/run_tests.sh -- cargo test --locked -p codex-ingest --lib -- <the three> --nocapture`
+  (40 minute limit): rc 124, cut. The local oracle checkout is a full one: the fixture walk reads `characters/` and
+  `build/install/pcgen/characters/` too (8 files the PR check never sees, its sparse cone is
+  `PCGEN_ORACLE_SPARSE_PATHS` in `scripts/pcgen-oracle-pin.env`), and the run printed nothing for 35 minutes after
+  `build/install/pcgen/characters/CodeMonkey.pcg`, so it sat on that tree's `Everything.pcg`. That is a local-only
+  input; whether develop also sits on it locally was not measured.
+- Same test, same broker image, timed per file (`stc50-lease bash -c 'timeout 560 cargo test --locked -p codex-ingest
+  --lib -- pcg_import::fixtures_tests::pcg_import_fixtures_a_file_of_held_classes_computes --nocapture'`, a time
+  stamp per line, `land3/held-*.log`): develop 4d8403e04d passed in 204.53 s; this branch took 11, 34, 22, 17 s for
+  35e_Alice, 35e_Bard, 35e_Ivan, 35e_L10 where develop took 3, 7, 4, 3 s: about 4 to 5 times slower per file, and the
+  run was cut at 560 s at the 15th file. So the 128 books make the import of one file about 4 to 5 times slower; the
+  PR check of #462 can expect these three tests near 20 to 35 minutes (an estimate from that ratio, not a measure).
+- Cause: not found in the time box. The work per file grows faster than the corpus did (57,262 -> 68,922 JSON files
+  under `data/corpus`, 1.2 times: `git ls-tree -r --name-only <head> data/corpus | awk '/\.json$/{n++} END{print n}'`
+  at 4d8403e04d and HEAD), which points at a lookup that grows worse than linearly; the place was not found
+  (no profiler here: `perf` is refused, `perf_event_paranoid` 4). Todo: time `convert` of 35e_Bard.pcg at both heads
+  and bisect which catalog lookup grew.
+- Local again with the PR check's fixture set (`PCGEN_REPO_DIR` set to a scratch view holding only
+  `code/testsuite/PCGfiles`, `data`, `system` of the oracle), the three tests, 900 s limit: rc 124, no result in
+  900 s, where the PR check of develop had all three by 416 s. Consistent with the 4 to 5 times above.
+- Status: these three tests are not stuck but much slower on this branch; red for time only if the PR check has a
+  limit under their run time. Not fixed.
