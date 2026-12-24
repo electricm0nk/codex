@@ -308,6 +308,10 @@ pub fn token_closure(
     if let Some(row) = copy_base_row {
         closure.extend(tab_tokens(row).into_iter().map(str::to_string));
     }
+    // PCGen reads a token without the spaces that end it (`DESC:... ` before a tab); a writer that ships it trimmed
+    // matches the trimmed form. The untrimmed form stays, for a record that kept the spaces.
+    let trimmed: Vec<String> = closure.iter().filter(|t| t.trim_end() != t.as_str()).map(|t| t.trim_end().to_string()).collect();
+    closure.extend(trimmed);
     closure
 }
 
@@ -955,6 +959,14 @@ mod tests {
     }
 
     // ---- the detection cases: each of these MUST go red on a corrupted record
+
+    #[test]
+    fn a_token_that_ends_in_spaces_matches_its_trimmed_value_and_its_own() {
+        let closure = token_closure("Row\tDESC:Heal checks. \tTYPE:Trait", &BTreeSet::new(), &BTreeMap::new(), None);
+        assert!(closure.contains("DESC:Heal checks."));
+        assert!(closure.contains("DESC:Heal checks. "));
+        assert!(closure.contains("TYPE:Trait"));
+    }
 
     #[test]
     fn a_value_that_drifted_by_one_byte_is_a_finding() {
