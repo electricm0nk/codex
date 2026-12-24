@@ -687,3 +687,60 @@ Counts: `grep -h '^test result' scratchpad/slow4/run<X>*.log | awk '{p+=$4; f+=$
 - The root rows of A, B, D, F that passed were not rerun on the final head; the files changed after them are the pins
   and the converter row (they read the converter only through the package, unchanged but for `_report.json` and
   `_tokens.json`).
+
+## Land, fix round 5: desktop slow rows (CODEX-213)
+
+Tree `.worktrees/stc50-big-slow`, branch `stc50/big-join-slow`, from origin/stc50/big-join 5a65103895. Build folder
+`$HOME/cargo-target/stc50-big-slow-desktop` (cold). Logs in `/tmp/claude-1000/s/494601503006/scratchpad/slow5/`
+(`runA.log`, `runB-hash.log`, `runB.log`, `runC.log`; `todo.txt` the row list). Every run local, through
+`scripts/run_tests.sh` (no guest configured). Race rules D-2: no full suite, no wide `verify.sh`.
+
+### Rows
+
+The desktop rows round 4 did not run: 192 (`awk -F'\t' '$1=="desktop"{print $3}' scripts/slow-tier.tsv | sort -u >
+all.txt`; `cat slow4/run{C,I,J,K,L,M}*.log | awk '/^test .* \.\.\. /{print $2}' | sort -u > ran.txt`;
+`comm -23 all.txt ran.txt | wc -l`): 191 in `--bin codex-desktop`, 1 in `--test packaged_resources`.
+
+| run | head | command (after `scripts/run_tests.sh --`) | result |
+|---|---|---|---|
+| A | 5a65103895 | `cargo test --locked --no-fail-fast --manifest-path apps/desktop/src-tauri/Cargo.toml --bin codex-desktop --test packaged_resources -- --ignored --exact <the 192 names>` | bin 190 passed, 1 failed (8430 s); packaged_resources 1 passed |
+| B | this commit's content, companion part | `... --bin codex-desktop -- --include-ignored companion_catalog:: pf_catalog_dump_hash::` | 15 passed, 1 failed (the hash test, now at the monster catalog) |
+| C | this commit's content | `... --bin codex-desktop -- --include-ignored companion_catalog:: monster_catalog:: pf_catalog_dump_hash::` | 41 passed, 2 failed (below); the hash test green |
+
+Counts: `grep -h '^test result' slow5/run<X>.log`. 191 of 192 rows green in A; the one red row
+(`pf_catalog_dump_hash::pf_catalog_dump_hash_renders_every_catalog_deterministically`) is green in C. So 192 of 192
+desktop rows have now run, all green on this commit's content: A for 191, C for the hash row. No pin was stale.
+
+### Fixed (not a pin; a real defect)
+
+`pf_catalog_dump_hash` panicked: `companion_catalog: no wire code for companion book
+"curse_of_the_crimson_throne_players_guide"`, then (after that fix) `monster_catalog: no wire code for chassis book
+"andoran_spirit_of_liberty"`. The big join registered 8 companion books and 35 monster books with no wire code, so the
+companion screen and the monster screen panicked for every player. Fixed:
+
+- `companion_catalog.rs` `book_wire_code`: 8 rows (COTCTPG, KMPG, AP55, FF, LoD, DTT, HOTJ, AquA), each the book's
+  `SOURCESHORT:` and the code `equipment_catalog` or `spell_catalog` already serves it under (KMPG from the pinned
+  oracle's `.pcc`); `CompanionCatalogScreen.tsx` labels and its test's served list.
+- `monster_catalog.rs` `book_display_name` and `book_wire_code`: 35 rows each, derived by a script from
+  `data/corpus/<book>/book.json` (`campaign`, less " (Conversion)" and the setting prefix; the code from its
+  `registry` `equipment_catalog_book` / `spell_catalog_book` / `spell_resolver_rows` rows; AP7 from the `.pcc`); no
+  code repeats and none clashes with a `BOOK_*` constant. `MonsterCatalogScreen.tsx` labels and its test's served list.
+- `node scripts/run-tests.mjs MonsterCatalogScreen CompanionCatalogScreen` (in `apps/desktop`): 2 of 2 files pass.
+
+### Red on this commit (fast tests the panic had hidden)
+
+- `monster_catalog::tests::bonus_bestiary_ability_keys_carry_the_namespace`: owner-less record pin `left: 1210,
+  right: 1126`. A pin, but its message asks for `reach_gate.rs`'s matching entries to move with it, re-derived by
+  `scripts/transcribe_monster_tables.py <book>`; not done in the time box.
+- `monster_catalog::tests::every_row_carries_the_fields_the_screen_renders`: `skull_and_shackles_ap55:monster:dodo`
+  has no source page and is not in `NO_SOURCE_PAGE`. The test asks for the row to be checked before it is listed;
+  not checked in the time box.
+
+Both ran with `cargo test ... --bin codex-desktop -- --include-ignored monster_catalog::` (run C). They are not slow
+rows; before this commit every monster catalog test that builds the catalog panicked at the wire code.
+
+### Not run
+
+- No desktop slow row is left unrun. Root rows: not rerun (round 4 ran 98 of 98).
+- The other `book_wire_code`-style registries of the desktop catalogs were not swept for the big-join books beyond
+  what the hash test reaches.

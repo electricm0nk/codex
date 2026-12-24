@@ -61,6 +61,14 @@ export const BOOK_LABELS: Record<string, string> = {
   APG: "Advanced Player's Guide",
   BOTD1: 'Book of the Damned, Volume 1',
   ANAR: 'Animal Archive',
+  COTCTPG: "Curse of the Crimson Throne Player's Guide",
+  KMPG: "Kingmaker Player's Guide",
+  AP55: 'The Wormwood Mutiny',
+  FF: 'Familiar Folio',
+  LoD: 'Legacy of Dragons',
+  DTT: 'Dirty Tactics Toolbox',
+  HOTJ: 'Heart of the Jungle',
+  AquA: 'Aquatic Adventures',
 };
 
 /** `'ISC'` -> `'Inner Sea Combat'`; an unmapped code falls through as itself. */
