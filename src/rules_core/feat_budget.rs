@@ -896,6 +896,11 @@ mod tests {
         let river = package().rule("guide_to_the_river_kingdoms:ability:default").unwrap();
         assert!(repeats_the_line(river, world));
         assert!(repeats_the_line(world, river));
+        // The same `Default.MOD` in a class abilities file (`isp_abilities_class.lst:33`) is filed as a
+        // class feature by its file's name; it is still the one object, and its line counts once.
+        let primer = package().rule("inner_sea_primer:class_feature:default").unwrap();
+        assert!(repeats_the_line(primer, world));
+        assert!(repeats_the_line(world, primer));
     }
 
     #[test]
