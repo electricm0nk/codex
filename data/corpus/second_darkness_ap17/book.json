@@ -1,0 +1,139 @@
+{
+  "campaign": "Second Darkness, Chapter 5 - A Memory of Darkness (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "second_darkness_ap17",
+  "kinds": {
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap17:equipment:blackaxe",
+          "second_darkness_ap17:equipment:maleficus_spike"
+        ]
+      },
+      "files": [
+        "ap17_equip_arms_armor.lst",
+        "ap17_equip_magic_items.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap17:feat:spell_stowaway"
+        ]
+      },
+      "files": [
+        "ap17_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap17:monster:banshee",
+          "second_darkness_ap17:monster:leucrotta",
+          "second_darkness_ap17:monster:mandragora",
+          "second_darkness_ap17:monster:menotherian",
+          "second_darkness_ap17:monster:treerazer"
+        ]
+      },
+      "files": [
+        "ap17_races.lst"
+      ],
+      "held": 0,
+      "pcgen": 5
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap17:monster_ability:alluring_scent",
+          "second_darkness_ap17:monster_ability:alternate_form_menotherian",
+          "second_darkness_ap17:monster_ability:aura_of_corruption",
+          "second_darkness_ap17:monster_ability:banshee_fear",
+          "second_darkness_ap17:monster_ability:banshee_hear_heartbeat",
+          "second_darkness_ap17:monster_ability:banshee_sunlight_powerlessness",
+          "second_darkness_ap17:monster_ability:banshee_unholy_fortitude",
+          "second_darkness_ap17:monster_ability:banshee_wail",
+          "second_darkness_ap17:monster_ability:blood_drain_mandragora",
+          "second_darkness_ap17:monster_ability:defoliation",
+          "second_darkness_ap17:monster_ability:freedom_of_movement_treerazer",
+          "second_darkness_ap17:monster_ability:implant_swarm",
+          "second_darkness_ap17:monster_ability:lure",
+          "second_darkness_ap17:monster_ability:mind_control",
+          "second_darkness_ap17:monster_ability:powerful_bite",
+          "second_darkness_ap17:monster_ability:shriek_mandragora",
+          "second_darkness_ap17:monster_ability:summon_demon_treerazer",
+          "second_darkness_ap17:monster_ability:unholy_aura",
+          "second_darkness_ap17:monster_ability:voice_mimicry",
+          "second_darkness_ap17:monster_ability:vulnerability_to_darkness"
+        ]
+      },
+      "files": [
+        "ap17_abilities_race.lst"
+      ],
+      "held": 0,
+      "pcgen": 20
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap17:spell:lover_s_vengeance",
+          "second_darkness_ap17:spell:secret_speech"
+        ]
+      },
+      "files": [
+        "ap17_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 0,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/ap17",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap17 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap17 (after the join's generators), then check",
+      "what": "equipment: 2 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap17/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap17 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap17 (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap17/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap17 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap17 (after the join's generators), then check",
+      "what": "monster: 5 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap17/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap17 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap17 (after the join's generators), then check",
+      "what": "monster_ability: 20 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap17/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap17 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap17 (after the join's generators), then check",
+      "what": "spell: 2 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap17/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/second_darkness/ap17\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/second_darkness/ap17/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:48Z",
+  "data": {
+    "key": "Trait ~ Skillful",
+    "name": "Skillful",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "Trait ~ Skillful"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Skillful],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|Once per day when you fail an Acrobatics, Climb, Spellcraft, Stealth, or Use Magic Device check, you can immediately reroll that check as a free action. You must take the second result, even if it's worse."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ruins_of_azlant/players_guide/roapg_abilities.lst",
+    "sha256": "406437ea4070f18ee385c03307b77d4b6eca6e92bd68d1532306110b4ee5a134",
+    "line": 19,
+    "record_key": "Trait ~ Skillful"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

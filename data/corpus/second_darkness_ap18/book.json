@@ -1,0 +1,152 @@
+{
+  "campaign": "Second Darkness, Chapter 6 - Descent into Midnight (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "second_darkness_ap18",
+  "kinds": {
+    "deity": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap18:deity:aldinach",
+          "second_darkness_ap18:deity:angazhan",
+          "second_darkness_ap18:deity:baphomet",
+          "second_darkness_ap18:deity:dagon",
+          "second_darkness_ap18:deity:deskari",
+          "second_darkness_ap18:deity:gogunta",
+          "second_darkness_ap18:deity:jezelda",
+          "second_darkness_ap18:deity:kabriri",
+          "second_darkness_ap18:deity:kostchtchie",
+          "second_darkness_ap18:deity:lamashtu",
+          "second_darkness_ap18:deity:mestama",
+          "second_darkness_ap18:deity:orcus",
+          "second_darkness_ap18:deity:pazuzu",
+          "second_darkness_ap18:deity:sifkesh",
+          "second_darkness_ap18:deity:urxehl",
+          "second_darkness_ap18:deity:xoveron",
+          "second_darkness_ap18:deity:zevgavizeb"
+        ]
+      },
+      "files": [
+        "ap18_deities.lst"
+      ],
+      "held": 0,
+      "pcgen": 17
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap18:equipment:lash_of_abraxas"
+        ]
+      },
+      "files": [
+        "ap18_equip_arms_armor.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap18:monster:charda",
+          "second_darkness_ap18:monster:shaitan",
+          "second_darkness_ap18:monster:xacarba"
+        ]
+      },
+      "files": [
+        "ap18_races.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap18:monster_ability:aura_of_voices",
+          "second_darkness_ap18:monster_ability:bile_blast",
+          "second_darkness_ap18:monster_ability:bile_spray",
+          "second_darkness_ap18:monster_ability:black_bile",
+          "second_darkness_ap18:monster_ability:black_blooded_breath_weapon",
+          "second_darkness_ap18:monster_ability:blood_bite",
+          "second_darkness_ap18:monster_ability:blood_born",
+          "second_darkness_ap18:monster_ability:blood_rain",
+          "second_darkness_ap18:monster_ability:body_slam",
+          "second_darkness_ap18:monster_ability:cold_damage",
+          "second_darkness_ap18:monster_ability:immunity_to_black_blood",
+          "second_darkness_ap18:monster_ability:metalmorph",
+          "second_darkness_ap18:monster_ability:serpentine_mask",
+          "second_darkness_ap18:monster_ability:stone_curse",
+          "second_darkness_ap18:monster_ability:stone_glide",
+          "second_darkness_ap18:monster_ability:tainted_life",
+          "second_darkness_ap18:monster_ability:tri_venom",
+          "second_darkness_ap18:monster_ability:xacarba_summon_demon"
+        ]
+      },
+      "files": [
+        "ap18_abilities_race.lst"
+      ],
+      "held": 0,
+      "pcgen": 18
+    },
+    "template": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap18:template:black_blooded"
+        ]
+      },
+      "files": [
+        "ap18_templates.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 10,
+    "isogl": true,
+    "records_processed": 0,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/ap18",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap18 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap18 (after the join's generators), then check",
+      "what": "deity: 17 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap18/deity/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap18 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap18 (after the join's generators), then check",
+      "what": "equipment: 1 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap18/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap18 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap18 (after the join's generators), then check",
+      "what": "monster: 3 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap18/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap18 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap18 (after the join's generators), then check",
+      "what": "monster_ability: 18 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap18/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap18 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap18 (after the join's generators), then check",
+      "what": "template: 1 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap18/template/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/second_darkness/ap18\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/second_darkness/ap18/*.pcc"
+    }
+  ]
+}

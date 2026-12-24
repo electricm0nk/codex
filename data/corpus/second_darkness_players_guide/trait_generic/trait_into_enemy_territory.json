@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:17Z",
+  "data": {
+    "key": "Trait ~ Into Enemy Territory",
+    "name": "Into Enemy Territory",
+    "description": "Your long life of self-sustenance has toughened you and made you more resistant to hardship, in any event-pick one of the three categories of saving throw. You gain a +1 trait bonus on all saving throws of that type.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Into Enemy Territory"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait"
+      },
+      {
+        "key": "DESC",
+        "value": "Your long life of self-sustenance has toughened you and made you more resistant to hardship, in any event-pick one of the three categories of saving throw. You gain a +1 trait bonus on all saving throws of that type."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|Fortitude|Reflex|Will"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|%LIST|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_abilities.lst",
+    "sha256": "b62a8ed9d3918e55e3fe14315031edbcdcb022638f17fea12c777a3e4ff2c1dd",
+    "line": 59,
+    "record_key": "Trait ~ Into Enemy Territory"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

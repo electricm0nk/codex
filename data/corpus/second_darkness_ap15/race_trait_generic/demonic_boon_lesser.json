@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:14Z",
+  "data": {
+    "key": "Demonic Boon (Lesser)",
+    "name": "Demonic Boon (Lesser)",
+    "description": "You can cast augury, identify, and illusory script as spell-like abilities once per day.|PREDEITY:1,Abraxas",
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=classlevel(\"Demonic Initiate\")|Augury,10+CHA|Identify,10+CHA|Illusory Script,10+CHA|PREDEITY:1,Abraxas"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast augury, identify, and illusory script as spell-like abilities once per day.|PREDEITY:1,Abraxas"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_abilities_race.lst",
+    "sha256": "dc3f7647931797c6a66d1584b0d45bc25a4a1eca44bbfe13ca7832120c31fb48",
+    "line": 53,
+    "record_key": "Demonic Boon (Lesser)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}
