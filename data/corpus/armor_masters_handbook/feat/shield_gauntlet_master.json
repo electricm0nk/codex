@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Shield Gauntlet Master",
+    "category": "Combat",
+    "name": "Shield Gauntlet Master",
+    "description": "Your can effectively attack and defend with your gauntlet. While using Shield Gauntlet Style, you no longer lose your shield bonus to AC when you attack with your gauntlet (or spiked gauntlet) or use it to hold aweapon. In addition, you add your gauntlet's enhancement bonus to the shield bonus to AC granted by this feat as if it were a shield enhancement bonus.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Shield Gauntlet Style,Shielded Gauntlet Attack",
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus (Gauntlet),Weapon Focus (Gauntlet (Spiked))",
+      "PREABILITY:1,CATEGORY=FEAT,Shield Proficiency"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 27,
+    "record_key": "Shield Gauntlet Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

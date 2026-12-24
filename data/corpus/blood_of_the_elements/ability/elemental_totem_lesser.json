@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:33Z",
+  "data": {
+    "key": "Rage Power ~ Elemental Totem (Lesser)",
+    "name": "Elemental Totem, Lesser",
+    "description": "The barbarian selects one elemental type (air, earth, fire, or water). Once selected, this choice cannot be changed. While raging, the barbarian gains a +%1 bonus on saving throws against spells with the selected elemental descriptor. The barbarian gains access to the elemental totem rage power matching the element she selected.|1+MIN(5,floor(level/4))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rage Power ~ Elemental Totem (Lesser)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BarbarianClassFeatures.RagePower.SpecialAttack.Supernatural.BarbarianTotemRagePower"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE=BarbarianTotemRagePower],[PREABILITY:1,CATEGORY=Special Ability,Rage Power ~ Elemental Totem (Lesser)]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageTotemAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageTotemEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageTotemFire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageTotemWater|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The barbarian selects one elemental type (air, earth, fire, or water). Once selected, this choice cannot be changed. While raging, the barbarian gains a +%1 bonus on saving throws against spells with the selected elemental descriptor. The barbarian gains access to the elemental totem rage power matching the element she selected.|1+MIN(5,floor(level/4))"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|Air|Earth|Fire|Water"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageTotem%List|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Rage"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|You gain a +%1 bonus on saving throws against spells with the %2 descriptor.|1+MIN(5,floor(level/4))|%LIST"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities.lst",
+    "sha256": "6ad37392d1b7ff2381242fddd8e82110e89eac5464e90e99e49ed84d77a0c3e9",
+    "line": 62,
+    "record_key": "Rage Power ~ Elemental Totem (Lesser)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

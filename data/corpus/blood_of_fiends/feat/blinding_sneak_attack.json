@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Blinding Sneak Attack",
+    "category": "Combat",
+    "name": "Blinding Sneak Attack",
+    "description": "When you strike from the cover of darkness, you inject foes with a fraction of your foul magic. When you successfully deal sneak attack damage to a foe while you are within an area of magical darkness, you temporarily blind your opponent for 1 round. A successful Fortitude save (DC 10 + the amount of sneak attack damage dealt) negates this effect.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Sneak Attack",
+      "PRERACE:1,Tiefling%,RACESUBTYPE=Tiefling",
+      "PRETEXT:Darkness Spell-Like Ability",
+      "PRETOTALAB:5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst",
+    "sha256": "a7901fb330fba1c5eafff5f166b5bec676885066b29375df8c6ab974534cd231",
+    "line": 12,
+    "record_key": "Blinding Sneak Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:05Z",
+  "data": {
+    "key": "Tiefling ~ Variant Ability",
+    "name": "Variant Tiefling Ability",
+    "description": "Some tieflings are blessed or cursed with unusual abilities. GMs may customize their tiefling NPCs using the following chart, or allow their players to do so by rolling a d%%. Players with a particular character concept in mind may consult their GM if they want to select a specific variant ability. &nl;The abilities presented here replace an tiefling's spell-like ability racial trait. Any abilities that grant spells or spell-like abilities are treated as having a caster level equal to the tiefling's character level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tiefling ~ Variant Ability"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Tiefling Racial Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Tiefling ~ Variant Ability],[!PREFACT:1,ABILITIES,Tiefling_ReplaceSpellLikeAbility=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "Some tieflings are blessed or cursed with unusual abilities. GMs may customize their tiefling NPCs using the following chart, or allow their players to do so by rolling a d%%. Players with a particular character concept in mind may consult their GM if they want to select a specific variant ability. &nl;The abilities presented here replace an tiefling's spell-like ability racial trait. Any abilities that grant spells or spell-like abilities are treated as having a caster level equal to the tiefling's character level."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Tiefling Variant Ability|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "ASPECT",
+        "value": "MasterAbility|Variant Tiefling Ability"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Variant Tiefling Ability"
+      },
+      {
+        "key": "FACT",
+        "value": "Tiefling_ReplaceSpellLikeAbility|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_race.lst",
+    "sha256": "e5f1c1a596559946aa9b3fbb9c50b2c9a9291262b75592848fd175f55d04d960",
+    "line": 186,
+    "record_key": "Tiefling ~ Variant Ability"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

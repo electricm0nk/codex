@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Advanced Armor Training Replacement",
+    "category": "Special",
+    "name": "Advanced Armor Training Replacement",
+    "description": "You may replace a level of armor training for an advance armor training option. Select one advanced armor training option. [Special] This feat will replace a level of armor training. If you do so, you still gains the ability to move at your normal speed while wearing medium armor at 3rd level, and while wearing heavy armor at 7th level.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training",
+      "PRECLASS:1,Fighter=7",
+      "PREVARGTEQ:ArmorTrainingTier,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 74,
+    "record_key": "Advanced Armor Training Replacement"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

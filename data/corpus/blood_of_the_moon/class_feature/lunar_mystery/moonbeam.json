@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Lunar Mystery ~ Moonbeam",
+    "name": "Moonbeam",
+    "class": "Oracle",
+    "description": "You can fire a ray of moonlight as a ranged touch attack at any creature within 30 feet. This ray deals id6 points of damage + 1 for every 2 oracle levels you possess. In addition, the target must succeed at a Fortitude save or become blinded for 1 round. You can use this ability a number of times per day equal to your Charisma modifier (minimum 1).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lunar Mystery ~ Moonbeam"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialAttack.OracleRevelation.LunarRevelation.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can fire a ray of moonlight as a ranged touch attack at any creature within 30 feet. This ray deals id6 points of damage + 1 for every 2 oracle levels you possess. In addition, the target must succeed at a Fortitude save or become blinded for 1 round. You can use this ability a number of times per day equal to your Charisma modifier (minimum 1)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_abilities_class.lst",
+    "sha256": "b527d5c1a0d395d2de6ecebc6ae710e214a038fe141e7c67f689f7c7ae90e637",
+    "line": 61,
+    "record_key": "Lunar Mystery ~ Moonbeam"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

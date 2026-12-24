@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 250.0,
+    "description": null,
+    "key": "Net Rigging",
+    "name": "Net Rigging",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Traps"
+      },
+      {
+        "key": "COST",
+        "value": "250"
+      },
+      {
+        "key": "WT",
+        "value": "40"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ],
+    "weight_lbs": 40.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_equip_general.lst",
+    "record_key": "Net Rigging",
+    "sha256": "99d50986c49d581f0d1536ecf60d79d17887026ad84772af1c6e32ca514da3c7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

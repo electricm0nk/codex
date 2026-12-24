@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Proselytizer ~ Sacred Subdual",
+    "name": "Sacred Subdual",
+    "class": "Warpriest",
+    "description": "When a proselytizer uses his sacred weapon damage in place of his normal weapon damage, all damage he deals with that weapon is nonlethal damage. This ability modifies sacred weapon.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Proselytizer ~ Sacred Subdual"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warpriest Class Feature.ProselytizerClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "When a proselytizer uses his sacred weapon damage in place of his normal weapon damage, all damage he deals with that weapon is nonlethal damage. This ability modifies sacred weapon."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 131,
+    "record_key": "Proselytizer ~ Sacred Subdual"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

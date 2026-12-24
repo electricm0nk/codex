@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Armored Battlemage ~ Arcane Pool",
+    "name": "Arcane Pool",
+    "class": "Armored Battlemage",
+    "description": "An armored battlemage cannot spend points from his arcane pool to enhance weapons. Instead, he can expend 1 point from his arcane pool as a swift action to grant armor he is wearing a +%1 enhancement bonus for 1 minute. These bonuses stack with existing armor enhancement bonuses to a maximum of +5. Multiple uses of this ability do not stack with themselves.|MagusArcanePoolBonus These bonuses can be used to add any of the following armor special abilities: balanced, bitter, fortification (heavy, light, or medium), ghost touch, invulnerability, spell resistance (13, 15, 17, or 19), or spell storing. Adding these special abilities consumes an amount of bonus equal to the ability's base price modifier. In addition, the armored battlemage can grant his armor the energy resistance special ability at the cost of a +3 bonus or the improved energy resistance special ability at the cost of a +5 bonus. These special abilities are added to any the armor already has, but duplicates do not stack. If the armor is not magical, at least a +1 enhancement bonus must be added before any other special abilities can be added. These bonuses and special abilities are decided when the arcane pool point is spent and cannot be changed until the next time the armored battlemage uses this ability.|PRECLASS:1,Magus=5 These bonuses do not function if the armor is worn by anyone other than the magus. An armored battlemage can enhance only one suit of armor in this way at one time. If he uses this ability again, the first use immediately ends. This ability alters arcane pool.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Armored Battlemage ~ Arcane Pool"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magus Class Features.ArmoredBattlemageClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An armored battlemage cannot spend points from his arcane pool to enhance weapons. Instead, he can expend 1 point from his arcane pool as a swift action to grant armor he is wearing a +%1 enhancement bonus for 1 minute. These bonuses stack with existing armor enhancement bonuses to a maximum of +5. Multiple uses of this ability do not stack with themselves.|MagusArcanePoolBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "These bonuses can be used to add any of the following armor special abilities: balanced, bitter, fortification (heavy, light, or medium), ghost touch, invulnerability, spell resistance (13, 15, 17, or 19), or spell storing. Adding these special abilities consumes an amount of bonus equal to the ability's base price modifier. In addition, the armored battlemage can grant his armor the energy resistance special ability at the cost of a +3 bonus or the improved energy resistance special ability at the cost of a +5 bonus. These special abilities are added to any the armor already has, but duplicates do not stack. If the armor is not magical, at least a +1 enhancement bonus must be added before any other special abilities can be added. These bonuses and special abilities are decided when the arcane pool point is spent and cannot be changed until the next time the armored battlemage uses this ability.|PRECLASS:1,Magus=5"
+      },
+      {
+        "key": "DESC",
+        "value": "These bonuses do not function if the armor is worn by anyone other than the magus. An armored battlemage can enhance only one suit of armor in this way at one time. If he uses this ability again, the first use immediately ends. This ability alters arcane pool."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+    "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+    "line": 52,
+    "record_key": "Armored Battlemage ~ Arcane Pool"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

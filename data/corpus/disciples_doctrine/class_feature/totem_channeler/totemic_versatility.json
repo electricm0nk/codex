@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Totem Channeler ~ Totemic Versatility",
+    "name": "Totemic Versatility",
+    "class": "Totem Channeler",
+    "description": "When a totem channeler learns a new rage power, he can select from more than one group of totem rage powers, even though he normally could not do so. When the totem channeler starts an inspired rage raging song, he can add totem rage powers from only one group at a time. He can change the group of added totem rage powers by ending the current inspired rage and starting a new one.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Totem Channeler ~ Totemic Versatility"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SkaldClassFeatures.TotemChannelerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When a totem channeler learns a new rage power, he can select from more than one group of totem rage powers, even though he normally could not do so. When the totem channeler starts an inspired rage raging song, he can add totem rage powers from only one group at a time. He can change the group of added totem rage powers by ending the current inspired rage and starting a new one."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 79,
+    "record_key": "Totem Channeler ~ Totemic Versatility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

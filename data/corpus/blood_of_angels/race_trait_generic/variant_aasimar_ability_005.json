@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:18Z",
+  "data": {
+    "key": "Variant Aasimar Ability 005",
+    "name": "Knowledge About Deity",
+    "description": "You gain a +4 racial bonus on Knowledge (religion) checks pertaining to a deity of your choice.|!PREABILITY:1,CATEGORY=Special Ability,Variant Aasimar Ability 005",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Variant Aasimar Ability 005"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Variant Aasimar Ability 005"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Aasimar Racial Trait.Variant Aasimar Ability.SpecialQuality"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Aasimar ~ Variant Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +4 racial bonus on Knowledge (religion) checks pertaining to a deity of your choice.|!PREABILITY:1,CATEGORY=Special Ability,Variant Aasimar Ability 005"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +4 racial bonus on Knowledge (religion) checks pertaining to %1.|%LIST|PREABILITY:1,CATEGORY=Special Ability,Variant Aasimar Ability 005"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "DEITY|ANY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Variant Aasimar Ability"
+      },
+      {
+        "key": "ASPECT",
+        "value": "RacialSkillModifier|+4 Knowledge (Religion) about %1|%LIST"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities_race.lst",
+    "sha256": "1851f5b0689f07b521ff383a441c5ab90125fc0d605fca6c6b29f5e29e01449a",
+    "line": 142,
+    "record_key": "Variant Aasimar Ability 005"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

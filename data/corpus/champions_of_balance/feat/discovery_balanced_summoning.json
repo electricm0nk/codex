@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Discovery (Balanced Summoning)",
+    "category": "Discovery",
+    "name": "Discovery (Balanced Summoning)",
+    "description": "You maintain balance by calling on opposing forces when summoning. Whenever you cast a summon monster spell, you can summon two creatures from a single list 1 or more levels lower than the level of the spell. The two creatures must have alignments that are opposite along at least one axis (chaotic and lawful or evil and good).",
+    "prerequisites": [
+      "PREVARGTEQ:FeatQualifier_WizardLVL,5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_feats.lst",
+    "sha256": "0ba88e206d721185b8d99a304e1b57a25741a1009a694d2d2692c9c914ddb8ed",
+    "line": 29,
+    "record_key": "Discovery (Balanced Summoning)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

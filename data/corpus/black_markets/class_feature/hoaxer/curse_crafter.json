@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Hoaxer ~ Curse Crafter",
+    "name": "Curse Crafter",
+    "class": "Bard",
+    "description": "A hoaxer learns how to craft cursed items. He gains one item creation feat as a bonus feat at 5th level, plus an additional item creation feat every 6 levels thereafter. He can use these feats only to craft cursed items. In addition, he can craft items that appear magical but have no true magical propertiesas if permanently affected by the magic aura spellfor 50 gp.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hoaxer ~ Curse Crafter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Feature.HoaxerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "A hoaxer learns how to craft cursed items. He gains one item creation feat as a bonus feat at 5th level, plus an additional item creation feat every 6 levels thereafter. He can use these feats only to craft cursed items. In addition, he can craft items that appear magical but have no true magical propertiesas if permanently affected by the magic aura spellfor 50 gp."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Hexer Item Creation Feat|(BardLVL+1)/6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 63,
+    "record_key": "Hoaxer ~ Curse Crafter"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

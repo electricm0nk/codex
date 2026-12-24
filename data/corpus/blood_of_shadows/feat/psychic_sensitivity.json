@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Psychic Sensitivity",
+    "category": "General",
+    "name": "Psychic Sensitivity",
+    "description": "You unlock the secrets of the occult world. You gain access to occult skill unlocks (OA 194) for any skills in which you have ranks. If you have no ranks in the appropriate skill, you can't use the occult skill unlock, even if that skill can be used untrained. Normal: You must have the ability to cast psychic spells in order to use occult skill unlocks.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst",
+    "sha256": "83ca7c2a06fb0b54c4a6becca508de3fdb0bab555a21ed7fc89d5e0fd1b8cdb2",
+    "line": 38,
+    "record_key": "Psychic Sensitivity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

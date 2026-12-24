@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:32:47Z",
+  "data": {
+    "key": "Boot Soup",
+    "name": "Boot Soup",
+    "description": "Disease (fungus), contact; Fortitude DC 16; Onset 1 day; Frequency 1/day; Effect speed reduced by 5 feet and 1d3 Dex damage, creatures reduced to speed 0 feet are permanently paralyzed; Cure 2 consecutive saves, or completely skinning or burning the affected area (inflicting 1d8 points of damage)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Afflictions"
+      },
+      {
+        "key": "TYPE",
+        "value": "Disease.Affliction"
+      },
+      {
+        "key": "DESC",
+        "value": "Disease (fungus), contact; Fortitude DC 16; Onset 1 day; Frequency 1/day; Effect speed reduced by 5 feet and 1d3 Dex damage, creatures reduced to speed 0 feet are permanently paralyzed; Cure 2 consecutive saves, or completely skinning or burning the affected area (inflicting 1d8 points of damage)"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_abilities.lst",
+    "sha256": "0b2e30542a21088e48218e8f7cc182f9e52a07d3c37c34b01b71901307fbfe29",
+    "line": 8,
+    "record_key": "Boot Soup"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

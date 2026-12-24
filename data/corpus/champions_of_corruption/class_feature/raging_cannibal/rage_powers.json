@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Raging Cannibal ~ Rage Powers",
+    "name": "Rage Powers",
+    "class": "Raging Cannibal",
+    "description": "The following rage powers complement the raging cannibal archetype: animal fury, internal fortitude, intimidating glare, primal scent, scent, and terrifying howl.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Raging Cannibal ~ Rage Powers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BarbarianClassFeatures.ArchetypeAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The following rage powers complement the raging cannibal archetype: animal fury, internal fortitude, intimidating glare, primal scent, scent, and terrifying howl."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 36,
+    "record_key": "Raging Cannibal ~ Rage Powers"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

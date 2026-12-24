@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Totem Channeler ~ Tandem Totems",
+    "name": "Tandem Totems",
+    "class": "Totem Channeler",
+    "description": "When a totem channeler starts an inspired rage raging song and adds a totem rage power, he can add totem rage powers from a different group. Adding or maintaining totem rage powers from the additional group requires spending 1 additional round of raging song each round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Totem Channeler ~ Tandem Totems"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SkaldClassFeatures.TotemChannelerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TandemTotemExtras|0"
+      },
+      {
+        "key": "DESC",
+        "value": "When a totem channeler starts an inspired rage raging song and adds a totem rage power, he can add totem rage powers from a different group. Adding or maintaining totem rage powers from the additional group requires spending 1 additional round of raging song each round."
+      },
+      {
+        "key": "DESC",
+        "value": " He can activate up to %1 additional totem groups and must spend 1 additional round of raging song each round for each additional totem group. If the totem channeler does not have enough rounds of raging song remaining to maintain his inspired rage, the song ends.|TandemTotemExtras|PREVARGTEQ:SkaldLvl,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TandemTotemExtras|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TandemTotemExtras|1|PREVARGTEQ:SkaldLvl,17"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 80,
+    "record_key": "Totem Channeler ~ Tandem Totems"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

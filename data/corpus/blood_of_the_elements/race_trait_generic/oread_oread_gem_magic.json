@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:33Z",
+  "data": {
+    "key": "Oread ~ Oread Gem Magic",
+    "name": "Oread Gem Magic",
+    "description": "Oreads' proclivity for long spans of study and concentration makes them natural wizards, witches, and oracles. Oreads with this racial trait can augment their earth-related spells and spell-like abilities through the use of precious and semiprecious gemstones as additional material components. The gems are destroyed in the process, granting the spell the listed effects in addition to its normal effects unless otherwise noted. Only one instance of oread gem magic can be applied to a spell at a time; excess expended gems do not stack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oread ~ Oread Gem Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Oread Racial Trait.SpecialQuality.Special Quality.BuilderMagicalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Oread ~ Gem Magic],[!PREFACT:1,ABILITIES,Oread_ReplaceEarthAffinity=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Oreads' proclivity for long spans of study and concentration makes them natural wizards, witches, and oracles. Oreads with this racial trait can augment their earth-related spells and spell-like abilities through the use of precious and semiprecious gemstones as additional material components. The gems are destroyed in the process, granting the spell the listed effects in addition to its normal effects unless otherwise noted. Only one instance of oread gem magic can be applied to a spell at a time; excess expended gems do not stack."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|1"
+      },
+      {
+        "key": "FACT",
+        "value": "Oread_ReplaceEarthAffinity|True"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities_race.lst",
+    "sha256": "1bf90e769d765fdbcee1643160785894231c70eea7d21e717560268f6e3f9377",
+    "line": 13,
+    "record_key": "Oread ~ Oread Gem Magic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

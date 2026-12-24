@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Discovery ~ Mucilaginous Gloom",
+    "name": "Mucilaginous Gloom**",
+    "class": "Alchemist",
+    "description": "The gloom leaves a chilly gray residue that turns each square in its splash radius into difficult terrain. This effect lasts for %1 rounds.|AlchemistDiscoveryLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Mucilaginous Gloom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialAttack.AlchemistDiscovery.AlchemistGloomModifier"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Gloom Chymist ~ Gloom"
+      },
+      {
+        "key": "DESC",
+        "value": "The gloom leaves a chilly gray residue that turns each square in its splash radius into difficult terrain. This effect lasts for %1 rounds.|AlchemistDiscoveryLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 18,
+    "record_key": "Discovery ~ Mucilaginous Gloom"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

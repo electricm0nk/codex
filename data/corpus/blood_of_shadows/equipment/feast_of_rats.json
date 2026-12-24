@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 0.0,
+    "description": "Damage and crit as by specific weapon form used. Can be thrown on ground to create a damaging fog cloud.",
+    "key": "Feast of Rats",
+    "name": "Feast of Rats",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Dagger"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Light.Finesseable.Magic.Simple.ShadowStuff.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|14625.Special Ability ~ +1 ~ Weapon.Material ~ Shadowcraft.Special Ability ~ Stalking ~ Weapon"
+      },
+      {
+        "key": "WIELD",
+        "value": "Light"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPROP",
+        "value": "Damage and crit as by specific weapon form used. Can be thrown on ground to create a damaging fog cloud."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 19,
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_equip_arms_armor.lst",
+    "record_key": "Feast of Rats",
+    "sha256": "97d5709f642d0a46335f0806fcc846bc0ac2e9cff841cf1d231644c84f4b9c15"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

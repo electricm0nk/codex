@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_87)",
+    "name": "Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_87)",
+    "class": "Paladin",
+    "description": "At will, you can use Detect Chaos, as the Spell. You can, as a move action, concentrate on a single individual or item within 60 feet and determine if it is chaotic, learning the strength of its aura as if having studied it for 3 rounds. While focusing on one individual or object, you do not detect evil in any other object or individual within range.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_1an Enforcer ~ Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_87)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.codex_named_unit_term_pi_blacklist_pi_screening_rs_1anEnforcerClassFeatures.SpecialQuality.SpellLike.Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_87)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DetectChaosLVL|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DetectChaosLVL|PaladinLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 87,
+    "record_key": "Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_87)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "divine_anthology:da_abilities_class.lst:87"
+  }
+}

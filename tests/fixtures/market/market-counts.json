@@ -1,5 +1,5 @@
 {
-  "catalog_rows": 9775,
+  "catalog_rows": 10556,
   "dropped_rows": [
     {
       "book": "CRB",
@@ -18886,19 +18886,1469 @@
       "list": "Magic",
       "name": "Charm of Aluum Control",
       "reason": "duplicate_key"
+    },
+    {
+      "book": "PCFG",
+      "key": "Darkflare",
+      "list": "Gear",
+      "name": "Darkflare",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PCFG",
+      "key": "Eye of the Mantis",
+      "list": "Magic",
+      "name": "Eye of the Mantis",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PCFG",
+      "key": "Codex-Named Unit (equipment_modifier_faction_guide_pcfg_equipmods_lst_12)",
+      "list": "(no list)",
+      "name": "Codex-Named Unit (equipment_modifier_faction_guide_pcfg_equipmods_lst_12)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "PCFG",
+      "key": "Special Quality ~ Deflecting ~ Armor",
+      "list": "(no list)",
+      "name": "Deflecting",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PCFG",
+      "key": "Special Quality ~ Drowscourge ~ Weapon",
+      "list": "(no list)",
+      "name": "Drowscourge",
+      "reason": "equipmods"
+    },
+    {
+      "book": "PCFG",
+      "key": "Special Quality ~ Jarring ~ Armor",
+      "list": "(no list)",
+      "name": "Jarring",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PCFG",
+      "key": "Special Quality ~ Vital Guard ~ Armor",
+      "list": "(no list)",
+      "name": "Vital Guard",
+      "reason": "equipmods"
+    },
+    {
+      "book": "PCFG",
+      "key": "Codex-Named Unit (equipment_modifier_faction_guide_pcfg_equipmods_lst_27)",
+      "list": "(no list)",
+      "name": "Codex-Named Unit (equipment_modifier_faction_guide_pcfg_equipmods_lst_27)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "PCFG",
+      "key": "Deflecting",
+      "list": "(no list)",
+      "name": "Deflecting",
+      "reason": "equipmods"
+    },
+    {
+      "book": "PCFG",
+      "key": "Drowscourge",
+      "list": "(no list)",
+      "name": "Drowscourge",
+      "reason": "equipmods"
+    },
+    {
+      "book": "PCFG",
+      "key": "Jarring",
+      "list": "(no list)",
+      "name": "Jarring",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "PCFG",
+      "key": "Vital Guard",
+      "list": "(no list)",
+      "name": "Vital Guard",
+      "reason": "equipmods"
+    },
+    {
+      "book": "HOTJ",
+      "key": "Rock (Large)",
+      "list": "Weapons",
+      "name": "Rock (Large)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "RG",
+      "key": "Aegis of Recovery",
+      "list": "Magic",
+      "name": "Aegis of Recovery",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "RG",
+      "key": "Soulbound Eye",
+      "list": "Magic",
+      "name": "Soulbound Eye",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "SOS",
+      "key": "Adventurer's Sash",
+      "list": "Gear",
+      "name": "Adventurer's Sash",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "SOS",
+      "key": "Charcoal (1 stick)",
+      "list": "Gear",
+      "name": "Charcoal (1 stick)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "SOS",
+      "key": "Pantograph",
+      "list": "Gear",
+      "name": "Pantograph",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "SOS",
+      "key": "Beast-Scent",
+      "list": "Gear",
+      "name": "Beast-Scent",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "SOS",
+      "key": "Ghost Ink",
+      "list": "Gear",
+      "name": "Ghost Ink",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "SOS",
+      "key": "Troll Styptic",
+      "list": "Gear",
+      "name": "Troll Styptic",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "SOS",
+      "key": "Ioun Stone (Mossy Disk)",
+      "list": "Magic",
+      "name": "Ioun Stone (Mossy Disk)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "SOS",
+      "key": "Wayfinder",
+      "list": "Magic",
+      "name": "Wayfinder",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "SOS",
+      "key": "Wayfinder (Ebon)",
+      "list": "Magic",
+      "name": "Wayfinder (Ebon)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Knowledge Bonus",
+      "list": "(no list)",
+      "name": "|Ioun Knowledge Bonus",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Weapon Proficiency",
+      "list": "(no list)",
+      "name": "|Ioun Weapon Proficiency",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Weapon Familiarity",
+      "list": "(no list)",
+      "name": "|Ioun Weapon Familiarity",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Mindborer",
+      "list": "(no list)",
+      "name": "|Ioun Mindborer",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Agate Ellipsoid",
+      "list": "(no list)",
+      "name": "Resonant Power: Agate Ellipsoid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Amber Spindle",
+      "list": "(no list)",
+      "name": "Resonant Power: Amber Spindle",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Amethyst Ellipsoid",
+      "list": "(no list)",
+      "name": "Resonant Power: Amethyst Ellipsoid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Clear Spindle",
+      "list": "(no list)",
+      "name": "Resonant Power: Clear Spindle",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Crimson Sphere",
+      "list": "(no list)",
+      "name": "Resonant Power: Crimson Sphere",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Dark blue Rhomboid",
+      "list": "(no list)",
+      "name": "Resonant Power: Dark blue Rhomboid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Deep red Sphere",
+      "list": "(no list)",
+      "name": "Resonant Power: Deep red Sphere",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Dull gray Stone",
+      "list": "(no list)",
+      "name": "Resonant Power: Dull gray Stone",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Dusty rose Prism",
+      "list": "(no list)",
+      "name": "Resonant Power: Dusty rose Prism",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Emerald Ellipsoid",
+      "list": "(no list)",
+      "name": "Resonant Power: Emerald Ellipsoid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Gamboge Nodule",
+      "list": "(no list)",
+      "name": "Resonant Power: Gamboge Nodule",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Gold Nodule",
+      "list": "(no list)",
+      "name": "Resonant Power: Gold Nodule",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Incandescent blue Sphere",
+      "list": "(no list)",
+      "name": "Resonant Power: Incandescent blue Sphere",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Iridescent Spindle",
+      "list": "(no list)",
+      "name": "Resonant Power: Iridescent Spindle",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Lavender and green Ellipsoid",
+      "list": "(no list)",
+      "name": "Resonant Power: Lavender and green Ellipsoid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Magenta Prism",
+      "list": "(no list)",
+      "name": "Resonant Power: Magenta Prism",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Mossy Disk",
+      "list": "(no list)",
+      "name": "Resonant Power: Mossy Disk",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Mulberry Pentacle",
+      "list": "(no list)",
+      "name": "Resonant Power: Mulberry Pentacle",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Nacreous gray Sphere",
+      "list": "(no list)",
+      "name": "Resonant Power: Nacreous gray Sphere",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Onyx Rhomboid",
+      "list": "(no list)",
+      "name": "Resonant Power: Onyx Rhomboid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Opalescent white Pyramid",
+      "list": "(no list)",
+      "name": "Resonant Power: Opalescent white Pyramid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Orange Prism",
+      "list": "(no list)",
+      "name": "Resonant Power: Orange Prism",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Pale blue Rhomboid",
+      "list": "(no list)",
+      "name": "Resonant Power: Pale blue Rhomboid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Pale green Prism",
+      "list": "(no list)",
+      "name": "Resonant Power: Pale green Prism",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Pale lavender Ellipsoid",
+      "list": "(no list)",
+      "name": "Resonant Power: Pale lavender Ellipsoid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Pale orange Rhomboid",
+      "list": "(no list)",
+      "name": "Resonant Power: Pale orange Rhomboid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Pale ruby Trillian",
+      "list": "(no list)",
+      "name": "Resonant Power: Pale ruby Trillian",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Pearly white Spindle",
+      "list": "(no list)",
+      "name": "Resonant Power: Pearly white Spindle",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Pink and green Sphere",
+      "list": "(no list)",
+      "name": "Resonant Power: Pink and green Sphere",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Pink Rhomboid",
+      "list": "(no list)",
+      "name": "Resonant Power: Pink Rhomboid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Scarlet and blue Sphere",
+      "list": "(no list)",
+      "name": "Resonant Power: Scarlet and blue Sphere",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Scarlet and green Cabochon",
+      "list": "(no list)",
+      "name": "Resonant Power: Scarlet and green Cabochon",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Silver Spindle",
+      "list": "(no list)",
+      "name": "Resonant Power: Silver Spindle",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Tourmaline sphere",
+      "list": "(no list)",
+      "name": "Resonant Power: Tourmaline sphere",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Turquoise Sphere",
+      "list": "(no list)",
+      "name": "Resonant Power: Turquoise Sphere",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Vermilion Rhomboid",
+      "list": "(no list)",
+      "name": "Resonant Power: Vermilion Rhomboid",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "Special Ability ~ Ioun Resonant Power / Vibrant purple Prism",
+      "list": "(no list)",
+      "name": "Resonant Power: Vibrant purple Prism",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_KNW",
+      "list": "(no list)",
+      "name": "IOUN_KNW",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_WPN",
+      "list": "(no list)",
+      "name": "IOUN_WPN",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_WFAM",
+      "list": "(no list)",
+      "name": "IOUN_WFAM",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_MB",
+      "list": "(no list)",
+      "name": "IOUN_MB",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_AGE",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_AGE",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_AMS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_AMS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_AME",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_AME",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_CLS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_CLS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_CRS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_CRS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_DBR",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_DBR",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_DRS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_DRS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_DGS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_DGS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_DRP",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_DRP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_EME",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_EME",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_GAN",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_GAN",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_GON",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_GON",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_IBS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_IBS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_IRS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_IRS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_LGE",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_LGE",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_MAP",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_MAP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_MOD",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_MOD",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_MUP",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_MUP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_NGS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_NGS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_ONR",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_ONR",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_OWP",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_OWP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_ORP",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_ORP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_PBR",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_PBR",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_PGP",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_PGP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_PLE",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_PLE",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_POR",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_POR",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_PRT",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_PRT",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_PWS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_PWS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_PGS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_PGS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_PIR",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_PIR",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_SBS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_SBS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_SGC",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_SGC",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_SIS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_SIS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_TOS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_TOS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_TUS",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_TUS",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_VER",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_VER",
+      "reason": "equipmods"
+    },
+    {
+      "book": "SOS",
+      "key": "IOUN_RESONANT_VPP",
+      "list": "(no list)",
+      "name": "IOUN_RESONANT_VPP",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AoE",
+      "key": "Codex-Named Unit (equipment_agents_of_evil_aoe_equip_magic_items_lst_3)",
+      "list": "Magic",
+      "name": "Codex-Named Unit (equipment_agents_of_evil_aoe_equip_magic_items_lst_3)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AoE",
+      "key": "Ioun Spite Bracers",
+      "list": "Magic",
+      "name": "Ioun Spite Bracers",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AoE",
+      "key": "Mantis Embrace",
+      "list": "Magic",
+      "name": "Mantis Embrace",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Bloodthirsty ~ Armor",
+      "list": "(no list)",
+      "name": "Bloodthirsty",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Deceiving ~ Armor",
+      "list": "(no list)",
+      "name": "Deceiving",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Malevolent ~ Armor",
+      "list": "(no list)",
+      "name": "Malevolent",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Weeping ~ Shield",
+      "list": "(no list)",
+      "name": "Weeping",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Injecting ~ Weapon",
+      "list": "(no list)",
+      "name": "Injecting",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Miserable ~ Weapon",
+      "list": "(no list)",
+      "name": "Miserable",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Toxic ~ Weapon",
+      "list": "(no list)",
+      "name": "Toxic",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AM",
+      "key": "Cold Iron",
+      "list": "Gear",
+      "name": "Cold Iron",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_13)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_13)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AM",
+      "key": "Darkwood",
+      "list": "Gear",
+      "name": "Darkwood",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_21)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_21)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_89)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_89)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_116)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_116)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_193)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_193)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_199)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_199)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_12)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_12)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_14)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_14)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_15)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_15)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_16)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_16)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_17)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_17)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_18)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_18)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_19)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_19)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_21)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_21)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_22)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_22)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_25)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_25)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_26)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_26)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "ArcA",
+      "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_27)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_27)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AMH",
+      "key": "Codex-Named Unit (equipment_armor_masters_handbook_amh_equip_arms_armor_lst_6)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_armor_masters_handbook_amh_equip_arms_armor_lst_6)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Armor / Light",
+      "list": "(no list)",
+      "name": "Voidglass",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Armor / Medium",
+      "list": "(no list)",
+      "name": "Voidglass",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Armor / Heavy",
+      "list": "(no list)",
+      "name": "Voidglass",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Shield",
+      "list": "(no list)",
+      "name": "Voidglass",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Material ~ Voidglass ~ Weapon",
+      "list": "(no list)",
+      "name": "Voidglass",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Advancing ~ Armor",
+      "list": "(no list)",
+      "name": "Advancing",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Arrow-Collecting ~ Armor",
+      "list": "(no list)",
+      "name": "Arrow-Collecting",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Assiduous ~ Shield",
+      "list": "(no list)",
+      "name": "Assiduous",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Balanced / Fortitude ~ Armor",
+      "list": "(no list)",
+      "name": "Balanced (Fortitude)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Balanced / Reflex ~ Armor",
+      "list": "(no list)",
+      "name": "Balanced (Reflex)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Balanced / Will ~ Armor",
+      "list": "(no list)",
+      "name": "Balanced (Will)",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Bastion ~ Shield",
+      "list": "(no list)",
+      "name": "Bastion",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Cushioned ~ Armor",
+      "list": "(no list)",
+      "name": "Cushioned",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Dread Wing ~ Armor",
+      "list": "(no list)",
+      "name": "Dread Wing",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Folding ~ Shield",
+      "list": "(no list)",
+      "name": "Folding",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Heraldic ~ Shield",
+      "list": "(no list)",
+      "name": "Heraldic",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Locksmith ~ Armor",
+      "list": "(no list)",
+      "name": "Locksmith",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Mastering ~ Shield",
+      "list": "(no list)",
+      "name": "Mastering",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Mental Focus ~ Armor",
+      "list": "(no list)",
+      "name": "Mental Focus",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Phantasmal ~ Armor",
+      "list": "(no list)",
+      "name": "Phantasmal",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Phase Lurching ~ Armor",
+      "list": "(no list)",
+      "name": "Phase Lurching",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Radiant Flight ~ Armor",
+      "list": "(no list)",
+      "name": "Radiant Flight",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Rampaging ~ Armor",
+      "list": "(no list)",
+      "name": "Rampaging",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Spellrending ~ Shield",
+      "list": "(no list)",
+      "name": "Spellrending",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Spirit-Bonded ~ Armor",
+      "list": "(no list)",
+      "name": "Spirit-Bonded",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Terrain-Striding ~ Armor",
+      "list": "(no list)",
+      "name": "Terrain-Striding",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Unbowed ~ Armor",
+      "list": "(no list)",
+      "name": "Unbowed",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Venom-Eating ~ Armor",
+      "list": "(no list)",
+      "name": "Venom-Eating",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Withstanding ~ Armor",
+      "list": "(no list)",
+      "name": "Withstanding",
+      "reason": "equipmods"
+    },
+    {
+      "book": "AMH",
+      "key": "Special Ability ~ Trained Armored Coat",
+      "list": "(no list)",
+      "name": "Trained Armored Coat",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Material ~ Shadowcraft",
+      "list": "(no list)",
+      "name": "Shadowcraft Weapon",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Special Ability ~ Beaming ~ Ranged",
+      "list": "(no list)",
+      "name": "Beaming",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Special Quality ~ Shadowcraft / Enervative ~ Weapon",
+      "list": "(no list)",
+      "name": "Enervative Shadowcraft Weapon",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Special Quality ~ Shadowcraft / Focused ~ Melee",
+      "list": "(no list)",
+      "name": "Focused Shadowcraft Weapon",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Special Quality ~ Shadowcraft / Lashing ~ Melee",
+      "list": "(no list)",
+      "name": "Lashing Shadowcraft Weapon",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Special Ability ~ Shadowshooting ~ Ranged",
+      "list": "(no list)",
+      "name": "Shadowshooting",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff",
+      "list": "(no list)",
+      "name": "Shadow Stuff",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Beaming",
+      "list": "(no list)",
+      "name": "Beaming",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff Enervative",
+      "list": "(no list)",
+      "name": "Shadow Stuff Enervative",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff Focused",
+      "list": "(no list)",
+      "name": "Shadow Stuff Focused",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Shadow Stuff Lashing",
+      "list": "(no list)",
+      "name": "Shadow Stuff Lashing",
+      "reason": "equipmods"
+    },
+    {
+      "book": "BOS",
+      "key": "Shadowshooting",
+      "list": "(no list)",
+      "name": "Shadowshooting",
+      "reason": "equipmods"
+    },
+    {
+      "book": "COP",
+      "key": "Special Ability ~ Compassionate ~ Weapon",
+      "list": "(no list)",
+      "name": "Compassionate",
+      "reason": "equipmods"
+    },
+    {
+      "book": "COP",
+      "key": "Special Ability ~ Redeemed ~ Weapon",
+      "list": "(no list)",
+      "name": "Redeemed",
+      "reason": "equipmods"
+    },
+    {
+      "book": "COP",
+      "key": "Compassionate",
+      "list": "(no list)",
+      "name": "Compassionate",
+      "reason": "equipmods"
+    },
+    {
+      "book": "COP",
+      "key": "Redeemed",
+      "list": "(no list)",
+      "name": "Redeemed",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DHH",
+      "key": "Codex-Named Unit (equipment_demon_hunters_handbook_dhh_equip_lst_28)",
+      "list": "Gear",
+      "name": "Codex-Named Unit (equipment_demon_hunters_handbook_dhh_equip_lst_28)",
+      "reason": "codex_named_unit"
+    },
+    {
+      "book": "DTT",
+      "key": "Alchemical Pheromones (Aggression)",
+      "list": "Gear",
+      "name": "Alchemical Pheromones (Aggression)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "DTT",
+      "key": "Alchemical Pheromones (Arousal)",
+      "list": "Gear",
+      "name": "Alchemical Pheromones (Arousal)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "DTT",
+      "key": "Alchemical Pheromones (Susceptibility)",
+      "list": "Gear",
+      "name": "Alchemical Pheromones (Susceptibility)",
+      "reason": "duplicate_key"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Adamant ~ Armor",
+      "list": "(no list)",
+      "name": "Adamant",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Ghost Spike ~ Armor",
+      "list": "(no list)",
+      "name": "Ghost Spike",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Spellsink ~ Armor",
+      "list": "(no list)",
+      "name": "Spellsink",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Bewildering ~ Weapon",
+      "list": "(no list)",
+      "name": "Bewildering",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Dazzling Radiance ~ Melee",
+      "list": "(no list)",
+      "name": "Dazzling Radiance",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Gory ~ Melee",
+      "list": "(no list)",
+      "name": "Gory",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Sapping ~ Weapon",
+      "list": "(no list)",
+      "name": "Sapping",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Bewildering ~ Amulet of Mighty Fists",
+      "list": "(no list)",
+      "name": "Bewildering",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Dazzling Radiance ~ Amulet of Mighty Fists",
+      "list": "(no list)",
+      "name": "Dazzling Radiance",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "Special Ability ~ Gory ~ Amulet of Mighty Fists",
+      "list": "(no list)",
+      "name": "Gory",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "ADMNT_ABILITY",
+      "list": "(no list)",
+      "name": "ADMNT_ABILITY",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "GHOST_SPIKE",
+      "list": "(no list)",
+      "name": "GHOST_SPIKE",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "SPELLSINK",
+      "list": "(no list)",
+      "name": "SPELLSINK",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "BEWILDER",
+      "list": "(no list)",
+      "name": "BEWILDER",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "DAZZL_RAD",
+      "list": "(no list)",
+      "name": "DAZZL_RAD",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "GORY",
+      "list": "(no list)",
+      "name": "GORY",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "SAPPING",
+      "list": "(no list)",
+      "name": "SAPPING",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "BEWILDER_AMF",
+      "list": "(no list)",
+      "name": "BEWILDER_AMF",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "DAZZL_RAD_AMF",
+      "list": "(no list)",
+      "name": "DAZZL_RAD_AMF",
+      "reason": "equipmods"
+    },
+    {
+      "book": "DTT",
+      "key": "GORY_AMF",
+      "list": "(no list)",
+      "name": "GORY_AMF",
+      "reason": "equipmods"
     }
   ],
   "lists": [
     {
-      "dropped": 2105,
+      "dropped": 2270,
       "dropped_by_reason": {
-        "duplicate_key": 353,
-        "equipmods": 1752
+        "codex_named_unit": 2,
+        "duplicate_key": 356,
+        "equipmods": 1912
       },
       "list": "(no list)",
       "shown": 0,
       "shown_with_no_type_tags": 0,
-      "source": 2105
+      "source": 2270
     },
     {
       "dropped": 29,
@@ -18907,31 +20357,31 @@
         "template": 9
       },
       "list": "Armor",
-      "shown": 75,
+      "shown": 78,
       "shown_with_no_type_tags": 0,
-      "source": 104
+      "source": 107
     },
     {
-      "dropped": 236,
+      "dropped": 268,
       "dropped_by_reason": {
-        "codex_named_unit": 90,
-        "duplicate_key": 146
+        "codex_named_unit": 110,
+        "duplicate_key": 158
       },
       "list": "Gear",
-      "shown": 2276,
-      "shown_with_no_type_tags": 210,
-      "source": 2512
+      "shown": 2497,
+      "shown_with_no_type_tags": 242,
+      "source": 2765
     },
     {
-      "dropped": 124,
+      "dropped": 133,
       "dropped_by_reason": {
-        "codex_named_unit": 40,
-        "duplicate_key": 84
+        "codex_named_unit": 41,
+        "duplicate_key": 92
       },
       "list": "Magic",
-      "shown": 4094,
+      "shown": 4380,
       "shown_with_no_type_tags": 0,
-      "source": 4218
+      "source": 4513
     },
     {
       "dropped": 7,
@@ -18940,20 +20390,20 @@
         "template": 1
       },
       "list": "Shields",
-      "shown": 35,
+      "shown": 36,
       "shown_with_no_type_tags": 0,
-      "source": 42
+      "source": 43
     },
     {
-      "dropped": 197,
+      "dropped": 198,
       "dropped_by_reason": {
-        "duplicate_key": 152,
+        "duplicate_key": 153,
         "template": 45
       },
       "list": "Weapons",
-      "shown": 597,
+      "shown": 660,
       "shown_with_no_type_tags": 0,
-      "source": 794
+      "source": 858
     }
   ],
   "not_drop_reasons": {

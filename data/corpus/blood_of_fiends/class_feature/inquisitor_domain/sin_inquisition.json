@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Sin Inquisition",
+    "name": "Sin Inquisition",
+    "class": "Inquisitor Domain",
+    "description": "You know how to stoke the seven sins in others (envy, gluttony, greed, lust, pride, sloth, and wrath), and twist their dark desires to suit your own purposes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Sin Inquisition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain.Inquisition"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainSinLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainSinDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainSinTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You know how to stoke the seven sins in others (envy, gluttony, greed, lust, pride, sloth, and wrath), and twist their dark desires to suit your own purposes."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sin Domain ~ Sin Sense"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sin Domain ~ Indulge|PREVARGTEQ:DomainSinLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainSinLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainSinDC|10+(DomainSinLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainSinTimes|DomainPowerTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 23,
+    "record_key": "Inquisitor Domain ~ Sin Inquisition"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

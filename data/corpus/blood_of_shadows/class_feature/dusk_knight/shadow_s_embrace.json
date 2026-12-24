@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Dusk Knight ~ Shadow's Embrace",
+    "name": "Shadow's Embrace",
+    "class": "Paladin",
+    "description": "A dusk knight learns to fight effectively in areas of darkness. She gains Blind-Fight as a bonus feat and darkvision with a range of 60 feet. If she already has darkvision, the range increases by 30 feet instead. At 10th level, a dusk knight gains Improved Blind-Fight as a bonus feat. At 15th level, a dusk knight gains the see in darkness ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dusk Knight ~ Shadow's Embrace"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Feature.Dusk Knight Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A dusk knight learns to fight effectively in areas of darkness. She gains Blind-Fight as a bonus feat and darkvision with a range of 60 feet. If she already has darkvision, the range increases by 30 feet instead. At 10th level, a dusk knight gains Improved Blind-Fight as a bonus feat. At 15th level, a dusk knight gains the see in darkness ability."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Blind-Fight"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Blind-Fight|PRECLASS:1,Paladin=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|See in Darkness|PRECLASS:1,Paladin=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|Darkvision|30|PREVISION:1,Blindsight=ANY"
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|Darkvision|60|!PREVISION:1,Blindsight=ANY"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 111,
+    "record_key": "Dusk Knight ~ Shadow's Embrace"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

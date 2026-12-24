@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Counterpoint to Inspiration",
+    "category": "Teamwork",
+    "name": "Counterpoint to Inspiration",
+    "description": "As your allies' morale swells, your enemies falter. When an ally with this feat is within 60 feet and uses a bardic performance or raging song that grants allies a morale bonus or competence bonus, you may perform the same bardic performance or raging song to increase those bonuses by +1. This increase only lasts as long as you and your ally each maintain the same performance, and cannot be extended with effects like Lingering Performance. Additional bards with this feat beyond the second don't increase the bonuses further.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Bardic Performance,TYPE.BardicPerformance",
+      "PREABILITY:2,CATEGORY=FEAT,Basic Harmony,Compelling Harmony",
+      "PRESKILL:1,Perform (Keyboard Instruments)=10,Perform (Percussion Instruments)=10,Perform (Sing)=10,Perform (String Instruments)=10,Perform (Wind Instruments)=10"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_feats.lst",
+    "sha256": "0a70e255e0294e262c62504b01d94f965b789837a46a11dffd6ce72584f0c9a1",
+    "line": 13,
+    "record_key": "Counterpoint to Inspiration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

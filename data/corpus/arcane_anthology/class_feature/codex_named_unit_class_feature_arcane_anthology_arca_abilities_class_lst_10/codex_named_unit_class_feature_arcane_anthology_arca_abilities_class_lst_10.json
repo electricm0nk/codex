@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)",
+    "name": "Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.FighterArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Fighter=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Fighter Archetypr ~ Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)_TowerShieldProficiency=True,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)_Proficiencies=True,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)_BonusFeat1=True,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)_BonusFeat2=True,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)_ArmorTraining=True,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)_BonusFeat8=True,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)_BonusFeat12=True,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)_BonusFeat16=True,Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)_BonusFeat20=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10) ~ Weapon and Armor Proficiency|PRECLASS:1,Fighter=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10) ~ Eldritch Lore|PRECLASS:1,Fighter=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10) ~ Lore of Acavna and Amaznen|PRECLASS:1,Fighter=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10) ~ Eldritch Armor Training|PRECLASS:1,Fighter=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10) ~ Spells|PRECLASS:1,Fighter=5"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Fighter"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_TowerShieldProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_Proficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_BonusFeat1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_BonusFeat2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_ArmorTraining|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_BonusFeat8|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_BonusFeat12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_BonusFeat16|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_Archetype_BonusFeat20|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_TowerShieldProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_Proficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_BonusFeat1|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_BonusFeat2|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_BonusFeat8|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_BonusFeat12|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_BonusFeat16|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Fighter_CF_BonusFeat20|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 10,
+    "record_key": "Codex-Named Unit (class_feature_arcane_anthology_arca_abilities_class_lst_10)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "arcane_anthology:arca_abilities_class.lst:10"
+  }
+}

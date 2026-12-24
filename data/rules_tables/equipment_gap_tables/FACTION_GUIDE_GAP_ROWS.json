@@ -1,0 +1,329 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/FACTION_GUIDE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "PCFG",
+      "key": "Crowcaller",
+      "name": "Crowcaller",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 12.0,
+      "description": "Speak with dead 5/day on foes slain with this weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Midsummer Sickle",
+      "name": "Midsummer Sickle",
+      "category": "ArmsArmor",
+      "cost_gp": 6.0,
+      "weight_lbs": 1.0,
+      "description": "Druids may use as a divine focus. Can only store spells on the druid spell list or from the Air, Earth, Fire, or Water domains or nature bond domain lists.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Darkflare",
+      "name": "Darkflare",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": "Creatures in the same square as a darkflare when it explodes must make a DC 15 Fortitude save or be unable to see with darkvision for 1d10 rounds. Can still see in normal light with no penalty. Craft (alchemy) DC 20 to create.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Poison (Tears of Perfection)",
+      "name": "Poison (Tears of Perfection)",
+      "category": "General",
+      "cost_gp": 600.0,
+      "weight_lbs": null,
+      "description": "Injury; Fort DC 18; Onset 1 round; Freq 1 round (4); Effect 1d2 Wis dmg and blindness 1 round; Secondary effect blindness for 24 hours; Cure 1 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Beguiling Bangles",
+      "name": "Beguiling Bangles",
+      "category": "General",
+      "cost_gp": 11000.0,
+      "weight_lbs": null,
+      "description": "Immunity to magical effects that detect lies; +2 on Will saves vs. magic that would compel wearer to tell the truth, +5 bonus on Bluff checks made to deceive (but not create a diversion or feint).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Chest of Preparedness",
+      "name": "Chest of Preparedness",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Daring Dancers",
+      "name": "Daring Dancers",
+      "category": "General",
+      "cost_gp": 16000.0,
+      "weight_lbs": null,
+      "description": "Wearer may take a 5-foot step even in difficult terrain. If wearer has 5 or more ranks in Perform (dance), may use dimension door on self 1/day (up to 700 ft.)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Disk of Ghol-Gan",
+      "name": "Disk of Ghol-Gan",
+      "category": "General",
+      "cost_gp": 24000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Eye of the Mantis",
+      "name": "Eye of the Mantis",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Guiding Vellum (1st Level)",
+      "name": "Guiding Vellum (1st Level)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Guiding Vellum (2nd Level)",
+      "name": "Guiding Vellum (2nd Level)",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Guiding Vellum (3rd Level)",
+      "name": "Guiding Vellum (3rd Level)",
+      "category": "General",
+      "cost_gp": 4500.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Guiding Vellum (4th Level)",
+      "name": "Guiding Vellum (4th Level)",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Guiding Vellum (5th Level)",
+      "name": "Guiding Vellum (5th Level)",
+      "category": "General",
+      "cost_gp": 12500.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Guiding Vellum (6th Level)",
+      "name": "Guiding Vellum (6th Level)",
+      "category": "General",
+      "cost_gp": 18000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Guiding Vellum (7th Level)",
+      "name": "Guiding Vellum (7th Level)",
+      "category": "General",
+      "cost_gp": 24500.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Guiding Vellum (8th Level)",
+      "name": "Guiding Vellum (8th Level)",
+      "category": "General",
+      "cost_gp": 32000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Guiding Vellum (9th Level)",
+      "name": "Guiding Vellum (9th Level)",
+      "category": "General",
+      "cost_gp": 40500.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Home Stone",
+      "name": "Home Stone",
+      "category": "General",
+      "cost_gp": 2250.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Ki Crystal",
+      "name": "Ki Crystal",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Rod (Utilitarian)",
+      "name": "Rod (Utilitarian)",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Codex-Named Unit (equipment_modifier_faction_guide_pcfg_equipmods_lst_12)",
+      "name": "Codex-Named Unit (equipment_modifier_faction_guide_pcfg_equipmods_lst_12)",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Treat as cold iron.",
+      "name_pi_citation": [
+        "pcfg_equipmods",
+        12
+      ]
+    },
+    {
+      "book": "PCFG",
+      "key": "Special Quality ~ Deflecting ~ Armor",
+      "name": "Deflecting",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "If attacked by a bludgeoning or slashing melee weapon that misses by 5 or less, wearer gains +1 on his next melee attack roll against that opponent if made in the next round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Special Quality ~ Drowscourge ~ Weapon",
+      "name": "Drowscourge",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Against driders, creatures of drow subtype, the weapon's enhancement bonus is +1 better. The bearer is able to detect drow 1/day and gain darkvision (as the spell) 1/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Special Quality ~ Jarring ~ Armor",
+      "name": "Jarring",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "If attacked by Power Attack with a melee weapon that misses by 5 or less, attacker must make a Fortitude (DC 10 plus bonus Power Attack would have applied to damage).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Special Quality ~ Vital Guard ~ Armor",
+      "name": "Vital Guard",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat the wearer's armor bonus as +2 higher than normal for the confirmation roll against critical threats.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Codex-Named Unit (equipment_modifier_faction_guide_pcfg_equipmods_lst_27)",
+      "name": "Codex-Named Unit (equipment_modifier_faction_guide_pcfg_equipmods_lst_27)",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Treat as cold iron.",
+      "name_pi_citation": [
+        "pcfg_equipmods",
+        27
+      ]
+    },
+    {
+      "book": "PCFG",
+      "key": "Deflecting",
+      "name": "Deflecting",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "If attacked by a bludgeoning or slashing melee weapon that misses by 5 or less, wearer gains +1 on his next melee attack roll against that opponent if made in the next round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Drowscourge",
+      "name": "Drowscourge",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Against driders, creatures of drow subtype, the weapon's enhancement bonus is +1 better. The bearer is able to detect drow 1/day and gain darkvision (as the spell) 1/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Jarring",
+      "name": "Jarring",
+      "category": "Equipmods",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "If attacked by Power Attack with a melee weapon that misses by 5 or less, attacker must make a Fortitude (DC 10 plus bonus Power Attack would have applied to damage).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PCFG",
+      "key": "Vital Guard",
+      "name": "Vital Guard",
+      "category": "Equipmods",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": "Treat the wearer's armor bonus as +2 higher than normal for the confirmation roll against critical threats.",
+      "name_pi_citation": null
+    }
+  ]
+}

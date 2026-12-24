@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Domain Power ~ Hateful Aura",
+    "name": "Hateful Aura",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Paladin"
+    ],
+    "description": "You can emit a 30-foot aura of hatred %1 rounds per day. These rounds need not be consecutive. Enemies within this aura must attempt a Will save (DC %2). Characters who fail their save are filled with hatred, and cannot consider other characters allies for the purpose of any actions or use any teamwork feats. The effect ends immediately if the creature leaves the aura, you end the aura as a free action, or you expend all rounds of this ability.|DomainDestructionLVL|DomainDestructionDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Hateful Aura"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "You can emit a 30-foot aura of hatred %1 rounds per day. These rounds need not be consecutive. Enemies within this aura must attempt a Will save (DC %2). Characters who fail their save are filled with hatred, and cannot consider other characters allies for the purpose of any actions or use any teamwork feats. The effect ends immediately if the creature leaves the aura, you end the aura as a free action, or you expend all rounds of this ability.|DomainDestructionLVL|DomainDestructionDC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DomainDestructionLVL"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 57,
+    "record_key": "Domain Power ~ Hateful Aura"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

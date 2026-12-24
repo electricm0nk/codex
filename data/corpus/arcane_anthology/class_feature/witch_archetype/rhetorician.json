@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Witch Archetype ~ Rhetorician",
+    "name": "Rhetorician",
+    "class": "Witch Archetype",
+    "description": "Rhetoricians feel driven to engage in debate, learn as much as they can about their potential foes, and seek ways to use information and quick talking to handle problems before resorting to raw violence. Regardless of their shadowy patrons, rhetoricians are granted a series of spells through their familiars that boost their ability to outtalk and outthink their foes, leading some to believe they are destined to be emissaries for their patrons once some long-term plans of their patrons' come to fruition.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Archetype ~ Rhetorician"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.WitchArchetype.WitchHexLvl1.WitchPatronSpells"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Witch=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Witch Archetype ~ Rhetorician],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WitchHexLvl1,TYPE.WitchPatronSpells]"
+      },
+      {
+        "key": "DESC",
+        "value": "Rhetoricians feel driven to engage in debate, learn as much as they can about their potential foes, and seek ways to use information and quick talking to handle problems before resorting to raw violence. Regardless of their shadowy patrons, rhetoricians are granted a series of spells through their familiars that boost their ability to outtalk and outthink their foes, leading some to believe they are destined to be emissaries for their patrons once some long-term plans of their patrons' come to fruition."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Witch Class Feature|AUTOMATIC|Rhetorician ~ Debater|PRECLASS:1,Witch=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Witch Class Feature|AUTOMATIC|Rhetorician ~ Eldritch Glibness|PRECLASS:1,Witch=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Witch Class Feature|AUTOMATIC|Rhetorician ~ Public Speaker|PRECLASS:1,Witch=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Witch"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Witch Archetype ~ Rhetorician],[!PREFACT:1,ABILITIES,Witch_Archetype_PatronSpell=True,Witch_Archetype_Hex1=True]"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell2|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell4|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell6|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell8|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell10|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell12|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell14|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell6|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_PatronSpell18|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_CF_Hex1|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_Hex1|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Witch_Archetype_PatronSpell|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 16,
+    "record_key": "Witch Archetype ~ Rhetorician"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

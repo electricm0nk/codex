@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Maleficium",
+    "category": "Damnation",
+    "name": "Maleficium",
+    "description": "You are a master of dark magic. You cast spells with the evil descriptor with increased potency. The number of damnation feats you possess determines the exact benefit this feat provides.",
+    "prerequisites": [
+      "PRETEXT:The patronage of a powerful evil outsider."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst",
+    "sha256": "8c192ddaa64e9a89fafcba66210d233a1ab0a29f5fa9bb24881b636843588e2b",
+    "line": 19,
+    "record_key": "Maleficium"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

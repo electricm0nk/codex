@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Darkborn ~ Darklands Guide",
+    "name": "Darklands Guide",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darkborn ~ Darklands Guide"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.Drow Racial Trait.Tiefling Racial Trait.SpecialQuality.Special Quality.BuilderDefenseTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Darklands Guide],[PREMULT:1,[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfElf=true],[!PREFACT:1,ABILITIES,HalfElf_ReplaceKeenSenses=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsDrow=true],[!PREFACT:1,ABILITIES,Drow_ReplaceKeenSenses=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsTiefling=true],[!PREFACT:1,ABILITIES,Tiefling_ReplaceSpellLikeAbility=True]]]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SaveBonus_vs_TrapsUnderground|2|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|2"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 bonus on saves against traps and hazards when underground."
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Drow_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Tiefling_ReplaceSpellLikeAbility|True"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 22,
+    "record_key": "Darkborn ~ Darklands Guide"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

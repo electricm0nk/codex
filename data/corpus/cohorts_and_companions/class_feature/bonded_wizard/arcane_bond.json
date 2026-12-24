@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Bonded Wizard ~ Arcane Bond",
+    "name": "Arcane Bond",
+    "class": "Wizard",
+    "description": "A bonded wizard must select an item as her arcane bond. The bonded object's hit point and hardness increase by +%1.|WizardLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bonded Wizard ~ Arcane Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wizard Class Feature.BondedWizardClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "A bonded wizard must select an item as her arcane bond. The bonded object's hit point and hardness increase by +%1.|WizardLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 143,
+    "record_key": "Bonded Wizard ~ Arcane Bond"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

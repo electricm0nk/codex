@@ -149,3 +149,17 @@ The limit is the host, not the quota: builds share 24 cores and the cargo slot l
 The lead asked: one pull request per batch (D-4), batches 2 to 4 in one, or all remaining books in one. Operator: "1"
 (batches 2, 3 and 4 in one pull request). It changes D-4 for these three batches only: one branch, one check, one merge.
 The receipts stay one per batch. Later batches stay one per pull request until the operator says otherwise.
+
+## D-17. Cargo runs go to the test broker first (operator, 2026-12-23 19:05)
+
+Operator: "Remember to use our test-broker". This replaces the first sentence of D-14 (local only) for cargo test runs.
+
+- How: the broker's client `lab_lease.py run --no-local --image codex --kind cargo-test -- <command>` (repo
+  `electricm0nk/trantor.test-broker`), with the broker address in `LAB_LEASE_URL` and the token of
+  `~/.config/codex/test-broker.token` in `LAB_LEASE_TOKEN`. On this host the lead made a wrapper outside the repo,
+  `~/.local/bin/stc50-lease <command>`, that also points `CARGO_TARGET_DIR` at the machine's warm build.
+- Measured by the lead, 2026-12-23: a leased machine has 4 cores and 15 GB (`nproc`, `free -g` on the machine); a tiny
+  command took 3 min 58 s end to end; a filtered `cargo test -p codex-ingest --lib` took 10 min 57 s end to end with a
+  cold build folder (390 s of it the build). The warm build folder was not timed.
+- Limits: only the HEAD commit is sent; files written on the machine are lost; no direct ssh.
+- The door `scripts/run_tests.sh` still cannot lease (todo T-1): agents call the wrapper. Local cargo is the fallback.

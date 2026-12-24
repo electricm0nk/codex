@@ -1,0 +1,255 @@
+{
+  "campaign": "Disciple's Doctrine",
+  "generated_by": "scripts/book_lane.py",
+  "id": "disciples_doctrine",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 107,
+      "pcgen": 107
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 17,
+      "pcgen": 17
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "disciples_doctrine:feat:blessings_godclaw_blessing",
+          "disciples_doctrine:feat:variant_channeling_duty",
+          "disciples_doctrine:feat:variant_channeling_flying_creatures",
+          "disciples_doctrine:feat:variant_channeling_journeys",
+          "disciples_doctrine:feat:variant_channeling_monuments",
+          "disciples_doctrine:feat:variant_channeling_moonlight",
+          "disciples_doctrine:feat:variant_channeling_sexuality"
+        ]
+      },
+      "held": 2,
+      "pcgen": 9
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "disciples_doctrine:spell:debilitating_speech",
+          "disciples_doctrine:spell:fastidiousness",
+          "disciples_doctrine:spell:fortune_s_path",
+          "disciples_doctrine:spell:hallucinatory_decor",
+          "disciples_doctrine:spell:litany_of_admonition",
+          "disciples_doctrine:spell:litany_of_dependability",
+          "disciples_doctrine:spell:litany_of_duty",
+          "disciples_doctrine:spell:litany_of_order",
+          "disciples_doctrine:spell:masterpiece_kaminari_drums",
+          "disciples_doctrine:spell:masterpiece_spirit_of_the_horse",
+          "disciples_doctrine:spell:prophetic_lore",
+          "disciples_doctrine:spell:unflappable_mien"
+        ]
+      },
+      "held": 0,
+      "pcgen": 12
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "disciples_doctrine:trait:trait_aspect_of_the_quah_cliff",
+          "disciples_doctrine:trait:trait_aspect_of_the_quah_emberstorm",
+          "disciples_doctrine:trait:trait_aspect_of_the_quah_horse",
+          "disciples_doctrine:trait:trait_aspect_of_the_quah_star",
+          "disciples_doctrine:trait:trait_aspect_of_the_quah_storm",
+          "disciples_doctrine:trait:trait_aspect_of_the_quah_storm_roc",
+          "disciples_doctrine:trait:trait_aspect_of_the_quah_will_o_wisp",
+          "disciples_doctrine:trait:trait_dogged",
+          "disciples_doctrine:trait:trait_ecumenical",
+          "disciples_doctrine:trait:trait_heretic_s_caution",
+          "disciples_doctrine:trait:trait_imperfect_recall",
+          "disciples_doctrine:trait:trait_natural_ritualist",
+          "disciples_doctrine:trait:trait_self_sustaining"
+        ]
+      },
+      "held": 0,
+      "pcgen": 13
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 134,
+    "records_redacted": 5,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Aquatic Adventures",
+      "path": "pathfinder/paizo/campaign_setting/aquatic_adventures",
+      "status": "held:aquatic_adventures"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/disciples_doctrine",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id disciples_doctrine --pcgen-path pathfinder/paizo/player_companion/disciples_doctrine (after the join's generators), then check",
+      "what": "feat: 7 unit(s) not made in the lane",
+      "where": "data/corpus/disciples_doctrine/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id disciples_doctrine --pcgen-path pathfinder/paizo/player_companion/disciples_doctrine (after the join's generators), then check",
+      "what": "spell: 12 unit(s) not made in the lane",
+      "where": "data/corpus/disciples_doctrine/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id disciples_doctrine --pcgen-path pathfinder/paizo/player_companion/disciples_doctrine (after the join's generators), then check",
+      "what": "trait: 13 unit(s) not made in the lane",
+      "where": "data/corpus/disciples_doctrine/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id disciples_doctrine --pcgen-path pathfinder/paizo/player_companion/disciples_doctrine",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/disciples_doctrine/"
+    }
+  ],
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 81,
+        "date": "2018-01"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 54,
+        "file": "dd_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 61,
+        "code": "DD"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 71
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 71
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 71
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 71,
+        "code": "DD"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 71
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 68
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 61,
+        "variant": "DisciplesDoctrine"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 61
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 61
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 61
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 80,
+        "variant": "DisciplesDoctrine"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 80,
+        "variant": "DisciplesDoctrine"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 80,
+        "variant": "DisciplesDoctrine"
+      }
+    ]
+  }
+}

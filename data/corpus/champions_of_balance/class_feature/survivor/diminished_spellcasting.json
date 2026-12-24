@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Survivor ~ Diminished Spellcasting",
+    "name": "Diminished Spellcasting",
+    "class": "Survivor",
+    "description": "A survivor's number of spells per day for each spell level is one less than normal (for example, a 4th-level survivor can cast three cantrips, two 2nd-level spells, and one 1st-level spell per day). If this reduces the number of spells for a level to 0, she gains only the bonus spells for that level she would be entitled to based on her Wisdom score.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Survivor ~ Diminished Spellcasting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DruidClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A survivor's number of spells per day for each spell level is one less than normal (for example, a 4th-level survivor can cast three cantrips, two 2nd-level spells, and one 1st-level spell per day). If this reduces the number of spells for a level to 0, she gains only the bonus spells for that level she would be entitled to based on her Wisdom score."
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Druid;LEVEL=0|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Druid;LEVEL=1|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Druid;LEVEL=2|-1|PREVARGTEQ:DruidLVL,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Druid;LEVEL=3|-1|PREVARGTEQ:DruidLVL,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Druid;LEVEL=4|-1|PREVARGTEQ:DruidLVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Druid;LEVEL=5|-1|PREVARGTEQ:DruidLVL,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Druid;LEVEL=6|-1|PREVARGTEQ:DruidLVL,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Druid;LEVEL=7|-1|PREVARGTEQ:DruidLVL,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Druid;LEVEL=8|-1|PREVARGTEQ:DruidLVL,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Druid;LEVEL=9|-1|PREVARGTEQ:DruidLVL,17"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 49,
+    "record_key": "Survivor ~ Diminished Spellcasting"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

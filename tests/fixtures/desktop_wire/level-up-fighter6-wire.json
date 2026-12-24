@@ -1817,6 +1817,43 @@
     },
     {
       "blocker": null,
+      "book": "champions_of_balance",
+      "classId": "class:envoy_of_balance",
+      "entryRequirements": [
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: requires Augment Summoning, requires Improved Counterspell, requires Versatile Channeler"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "requires alignment TN"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 2 of: Knowledge (Planes) ranks at least 5, Spellcraft ranks at least 5"
+        },
+        {
+          "condition": null,
+          "status": "unmet",
+          "text": "at least 1 of: highest arcane spell level at least 3, highest divine spell level at least 3"
+        },
+        {
+          "condition": "If the character gains spells from a deity, this deity's alignment must be neutral and it must be able to grant followers the ability to channel both positive and negative energy.",
+          "status": "situational",
+          "text": "If the character gains spells from a deity, this deity's alignment must be neutral and it must be able to grant followers the ability to channel both positive and negative energy."
+        }
+      ],
+      "hitDie": 6,
+      "label": "Envoy of Balance",
+      "maxLevel": 10,
+      "nextLevel": 1,
+      "requirementsAllMet": false
+    },
+    {
+      "blocker": null,
       "book": "inner_sea_gods",
       "classId": "class:evangelist",
       "entryRequirements": [

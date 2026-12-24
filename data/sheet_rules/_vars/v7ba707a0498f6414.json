@@ -1,0 +1,1 @@
+{"var":"v7ba707a0498f6414","label":"Improved Shield Focus Bonus","declared_by":["armor_masters_handbook:feat:improved_shield_focus"],"contributions":[{"rule_id":"armor_masters_handbook:feat:improved_shield_focus","expr":"Level","when":"Always"}],"provenance":{}}

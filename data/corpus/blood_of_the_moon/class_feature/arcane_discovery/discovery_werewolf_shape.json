@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Arcane Discovery ~ Werewolf Shape",
+    "name": "Discovery (Werewolf Shape)",
+    "class": "Alchemist",
+    "description": "When you cast beast shape IV or shapechange, you can choose to take the shape of a werewolf in addition to the other shapes available. While in werewolf shape, you gain all the effects of the werewolf template instead of the spell's normal benefits. You act in all respects as a natural lycanthrope for the duration of the spell, including the ability to inflict the curse of lycanthropy using the spell's save DC. You must be at least a 15th-level wizard to select this arcane discovery.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Discovery ~ Werewolf Shape"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Discovery.WizardBonus"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Wizard=15"
+      },
+      {
+        "key": "DESC",
+        "value": "When you cast beast shape IV or shapechange, you can choose to take the shape of a werewolf in addition to the other shapes available. While in werewolf shape, you gain all the effects of the werewolf template instead of the spell's normal benefits. You act in all respects as a natural lycanthrope for the duration of the spell, including the ability to inflict the curse of lycanthropy using the spell's save DC. You must be at least a 15th-level wizard to select this arcane discovery."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_abilities_class.lst",
+    "sha256": "b527d5c1a0d395d2de6ecebc6ae710e214a038fe141e7c67f689f7c7ae90e637",
+    "line": 48,
+    "record_key": "Arcane Discovery ~ Werewolf Shape"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

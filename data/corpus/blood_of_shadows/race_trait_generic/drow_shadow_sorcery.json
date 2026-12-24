@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Drow ~ Shadow Sorcery",
+    "name": "Shadow Sorcery",
+    "description": "Drow with this trait have a supernatural affinity for shadow. A drow sorcerer with the shadow bloodline treats her Charisma score as 2 points higher for all sorcerer class abilities and for spells with the shadow descriptor she casts.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drow ~ Shadow Sorcery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Drow Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Drow ~ Shadow Sorcery],[!PREFACT:1,ABILITIES,Drow_ReplacePoisonUse=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Drow with this trait have a supernatural affinity for shadow. A drow sorcerer with the shadow bloodline treats her Charisma score as 2 points higher for all sorcerer class abilities and for spells with the shadow descriptor she casts."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces poison use.|!PREABILITY:1,CATEGORY=Special Ability,Drow ~ Shadow Sorcery"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "FACT",
+        "value": "Drow_ReplacePoisonUse|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 56,
+    "record_key": "Drow ~ Shadow Sorcery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -2414,8 +2414,15 @@ mod term_level_refusal_gate {
         // `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells` (Naga bloodline), `DruidLevel`, `HP` -- and one `BONUS:LOADMULT`).
         // 456 -> 433: the gate heads `PREREGION` (20 records), `PRESIZEGT` (2) and `PRELEGSGTEQ` (Sure-Footed) have
         // mapping rows (CODEX-160); `jq .degraded_records data/sheet_rules/_report.json`.
-        // 433 -> 439 with the STC-50 batch 1 books (J1).
-        assert_eq!(degraded.len(), 439, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 433 -> 439 with the STC-50 batch 1 books (J1); 439 -> 537 with batch 2 (J2).
+        // 537 -> 476 with batch 3 (J3): 74 seekers_of_secrets `ioun_resonant_*` modifiers leave (the record name with a
+        // colon is no longer read as a token, J2's fix round, whose converter output was not regenerated) and 13
+        // records join (12 of the batch 3 books, core_rulebook Survival through a batch 3 `.MOD` reading `SKILL.<name>.MISC`).
+        // 476 -> 481 with batch 4 (J4): `degraded_by_token_type` of `_report.json` moves `FORMULA:malformed` 117 -> 121 and
+        // `SPELLS (PI-redacted token)` 78 -> 79 (this test's failing run).
+        // 481 -> 459 (land of batches 2 to 4): the 22 guide_to_the_river_kingdoms templates leave degraded, their
+        // `SUBREGION` now reads under the REGION metadata row (`unmapped:SUBREGION` 22 in `_report.json` before).
+        assert_eq!(degraded.len(), 459, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);
@@ -2447,8 +2454,9 @@ mod term_level_refusal_gate {
         // companion 8, feats 4, traits 3; the loop above over `data/sheet_rules/blood_of_the_beast`).
         // 573 -> 564: the 23 records that left the degraded count (CODEX-160's mapping rows) take their 9 numbered
         // lines with them (this test's own failing-run output).
-        // 564 -> 569: the STC-50 batch 1 degraded records (J1, this test's own failing-run output).
-        assert_eq!(numbered_count, 569, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 564 -> 569: the STC-50 batch 1 degraded records (J1, this test's own failing-run output); 569 -> 570 batch 2 (J2);
+        // 570 -> 576 batch 3 (J3, this test's own failing-run output).
+        assert_eq!(numbered_count, 576, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape

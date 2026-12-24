@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Advanced Defensive Combat Training",
+    "category": "Combat",
+    "name": "Advanced Defensive Combat Training",
+    "description": "[redacted PI]",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Defensive Combat Training",
+      "PRETEXT:Defensive Combat Training, Bellflower Network 10 TPA."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_feats.lst",
+    "sha256": "0665b07b05c3a26e24010e5d3d15bd33e0870ee2e41137356f346ce9a6e88728",
+    "line": 12,
+    "record_key": "Advanced Defensive Combat Training"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

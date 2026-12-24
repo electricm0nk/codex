@@ -394,11 +394,11 @@ mod tests {
         // `resolve` -- the LAST arm of `compute_class_chassis` -- never answers
         // for them; the remaining 2 (Ex-Antipaladin, Ex-Inquisitor) no other
         // registry claims. 78 + 18 + 24 + 2 = 122; + 1, technology_guide's Technomancer: 123; + 3, the
-        // first book lane batch's prestige classes (Mystery Cultist, Bloatmage, Balanced Scale of Abadar): 126.
+        // first book lane batch's prestige classes (Mystery Cultist, Bloatmage, Balanced Scale of Abadar): 126; + 1, the fourth batch's Envoy of Balance: 127.
         // Re-derive: `generic_class_records().len()`.
         assert_eq!(
             generic_class_records().len(),
-            126,
+            127,
             "the converted chassis population over CLASS_FAMILY_BOOKS"
         );
         let mut resolved = 0usize;
@@ -407,7 +407,7 @@ mod tests {
             assert!(resolve(&class_id, 1).is_some(), "{bare} must resolve a real chassis at level 1");
             resolved += 1;
         }
-        assert_eq!(resolved, 126, "every conventional class must resolve a real chassis");
+        assert_eq!(resolved, 127, "every conventional class must resolve a real chassis");
     }
 
     #[test]

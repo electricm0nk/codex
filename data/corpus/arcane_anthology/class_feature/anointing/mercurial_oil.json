@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Anointing ~ Mercurial Oil",
+    "name": "Mercurial Oil",
+    "class": "Anointing",
+    "description": "This gleaming silver fluid sinks into a magical metal weapon or suit of armor and temporarily liquefies the interior. An affected weapon gains momentum as its center of gravity moves outward during a swing, dealing damage as if it were one size category larger than it actually is. Affected armor resists impact and provides the wearer DR 2/-.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Anointing ~ Mercurial Oil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Anointing.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "This gleaming silver fluid sinks into a magical metal weapon or suit of armor and temporarily liquefies the interior. An affected weapon gains momentum as its center of gravity moves outward during a swing, dealing damage as if it were one size category larger than it actually is. Affected armor resists impact and provides the wearer DR 2/-."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 122,
+    "record_key": "Anointing ~ Mercurial Oil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Monsoon Subdomain",
+    "name": "Monsoon Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Monsoon Subdomain],[PREVARLT:WeatherDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Monsoon Subdomain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Monsoon Subdomain=1|Obscuring Mist|Monsoon Subdomain=2|Fog Cloud|Monsoon Subdomain=3|Hydraulic Torrent|Monsoon Subdomain=4|Control Water|Monsoon Subdomain=5|Fickle Winds|Monsoon Subdomain=6|Control Winds|Monsoon Subdomain=7|Control Weather|Monsoon Subdomain=8|Whirlwind|Monsoon Subdomain=9|Tsunami"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_domains.lst",
+    "sha256": "0c242ba51790e129964f4169510f574efbaf738e72c56b4950eea1f18156d23e",
+    "line": 10,
+    "record_key": "Monsoon Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

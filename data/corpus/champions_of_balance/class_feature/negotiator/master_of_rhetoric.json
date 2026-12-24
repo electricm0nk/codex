@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Negotiator ~ Master of Rhetoric",
+    "name": "Master of Rhetoric",
+    "class": "Negotiator",
+    "description": "The negotiator can take 10 on any Bluff, Diplomacy, Intimidate, Knowledge (local), or Sense Motive check if he has ranks in that skill. In addition, the negotiator can take 20 on one of those skill checks (without spending any additional time). The negotiator can do this",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Negotiator ~ Master of Rhetoric"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BardClassFeatures.SpecialQuality.Extraordinary.BardLoreMaster"
+      },
+      {
+        "key": "DESC",
+        "value": "The negotiator can take 10 on any Bluff, Diplomacy, Intimidate, Knowledge (local), or Sense Motive check if he has ranks in that skill. In addition, the negotiator can take 20 on one of those skill checks (without spending any additional time). The negotiator can do this"
+      },
+      {
+        "key": "DESC",
+        "value": " once per day.|PREVARLT:BardLVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": " twice per day.|PREVARGTEQ:BardLVL,11|PREVARLT:BardLVL,17"
+      },
+      {
+        "key": "DESC",
+        "value": " three times per day.|PREVARGTEQ:BardLVL,17"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 27,
+    "record_key": "Negotiator ~ Master of Rhetoric"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

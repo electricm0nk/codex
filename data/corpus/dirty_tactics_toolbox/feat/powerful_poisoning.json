@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Powerful Poisoning",
+    "category": "General",
+    "name": "Powerful Poisoning",
+    "description": "You can make powerful attacks that place more of your weapon's poison into a target's wounds. When you damage an opponent with a Power Attack while using a poisoned weapon, you can forgo the bonus damage from Power Attack to increase the save DC of the poison by 1. When your base attack bonus reaches +4, and every +4 thereafter, the bonus to the poison's save DC increases by an additional 1. This can't cause the save DC to exceed .",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Power Attack",
+      "PREMULT:1,[PRESKILL:1,Craft (Poison)=3],[PREABILITY:1,CATEGORY=Special Ability,TYPE.Poison Use]",
+      "PRETEXT:Power Attack; Craft (poison) 3 ranks or poison use class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 39,
+    "record_key": "Powerful Poisoning"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

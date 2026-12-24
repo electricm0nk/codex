@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Shrapnel Strike",
+    "category": "Combat",
+    "name": "Shrapnel Strike",
+    "description": "You can bash things to damage nearby opponents. When you break an object that can shatter (nothing made of soft, pliable material), you can send shards of its material flying out in all directions, dealing an amount of piercing, slashing, and bludgeoning damage equal to all creatures within 10 feet of the object, including yourself. A successful Reflex save halves the damage.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Improved Sunder,Power Attack",
+      "PRESTAT:1,STR=15",
+      "PRETEXT:Str 15, Improved Sunder, Power Attack."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst",
+    "sha256": "8c192ddaa64e9a89fafcba66210d233a1ab0a29f5fa9bb24881b636843588e2b",
+    "line": 22,
+    "record_key": "Shrapnel Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

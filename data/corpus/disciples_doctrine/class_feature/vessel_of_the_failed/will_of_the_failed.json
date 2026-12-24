@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Vessel of the Failed ~ Will of the Failed",
+    "name": "Will of the Failed",
+    "class": "Vessel of the Failed",
+    "description": "A vessel of the failed is intimately familiar with the supernatural stubbornness of the brash heroes who have met their demise pursuing the Test of the Starstone, and he can tap into this strength when he needs it the most. When a spirit attains 5 or more points of influence over the vessel of the failed, the vessel can attempt a Will saving throw (DC %1) to avoid completely losing control to the spirit. The first time in a single 24-hour seance period that the vessel succeeds at this saving throw, he is deafened until he awakens the next day with the spirit gone. The second time the vessel succeeds at this saving throw during that period, he is also blinded. The third time, he is also staggered. These conditions are unavoidable and cannot be removed through magic or any other method. (If he wishes, the vessel of the failed can choose to forgo this saving throw and lose control to the spirit as normal.) The fourth time in a single seance period that a spirit gains 5 or more influence points over the vessel of the failed, the vessel must succeed at a Will save or he loses control to the spirit and effectively becomes an NPC under the GM's control until after he awakens the next day with the spirit gone. If a spirit ever attains 7 or more points of influence over the vessel, the vessel automatically loses control to the spirit and effectively becomes an NPC under the GM's control until after he awakens the next day with the spirit gone. A vessel of the failed cannot channel a weaker spirit. This alters spirit and spirit mastery.|15+(MediumLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vessel of the Failed ~ Will of the Failed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.VesseloftheFailedClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A vessel of the failed is intimately familiar with the supernatural stubbornness of the brash heroes who have met their demise pursuing the Test of the Starstone, and he can tap into this strength when he needs it the most. When a spirit attains 5 or more points of influence over the vessel of the failed, the vessel can attempt a Will saving throw (DC %1) to avoid completely losing control to the spirit. The first time in a single 24-hour seance period that the vessel succeeds at this saving throw, he is deafened until he awakens the next day with the spirit gone. The second time the vessel succeeds at this saving throw during that period, he is also blinded. The third time, he is also staggered. These conditions are unavoidable and cannot be removed through magic or any other method. (If he wishes, the vessel of the failed can choose to forgo this saving throw and lose control to the spirit as normal.) The fourth time in a single seance period that a spirit gains 5 or more influence points over the vessel of the failed, the vessel must succeed at a Will save or he loses control to the spirit and effectively becomes an NPC under the GM's control until after he awakens the next day with the spirit gone. If a spirit ever attains 7 or more points of influence over the vessel, the vessel automatically loses control to the spirit and effectively becomes an NPC under the GM's control until after he awakens the next day with the spirit gone. A vessel of the failed cannot channel a weaker spirit. This alters spirit and spirit mastery.|15+(MediumLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/support/dd_abilities_class_oa.lst",
+    "sha256": "a3659037d491cd4388465d2cbaf19f7737f2c801a8a6feff3de3330d381eb451",
+    "line": 12,
+    "record_key": "Vessel of the Failed ~ Will of the Failed"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

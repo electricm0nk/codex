@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Hoaxer ~ Personal Guarantee",
+    "name": "Personal Guarantee",
+    "class": "Bard",
+    "description": "A hoaxer can prevent his hexed wares from afflicting a target until he is safely out of sight. He can spend up to %1 rounds of bardic performance while hexing an object. For every round expended, the object’s hex is delayed for 1 minute before triggering and hexing its current owner.|BardLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hoaxer ~ Personal Guarantee"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Feature.HoaxerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "A hoaxer can prevent his hexed wares from afflicting a target until he is safely out of sight. He can spend up to %1 rounds of bardic performance while hexing an object. For every round expended, the object’s hex is delayed for 1 minute before triggering and hexing its current owner.|BardLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 59,
+    "record_key": "Hoaxer ~ Personal Guarantee"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

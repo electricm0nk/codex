@@ -753,6 +753,130 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         book_id: "weapon_masters_handbook",
         dir: "pathfinder/paizo/player_companion/weapon_masters_handbook",
         files: &["pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst"],
+        rule_set: RuleSetId::FactionGuide,
+        book_id: "faction_guide",
+        dir: "pathfinder/paizo/campaign_setting/faction_guide",
+        files: &["pathfinder/paizo/campaign_setting/faction_guide/pcfg_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::GuideToTheRiverKingdoms,
+        book_id: "guide_to_the_river_kingdoms",
+        dir: "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms",
+        files: &["pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::RivalGuide,
+        book_id: "rival_guide",
+        dir: "pathfinder/paizo/campaign_setting/rival_guide",
+        files: &["pathfinder/paizo/campaign_setting/rival_guide/rg_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::SeekersOfSecrets,
+        book_id: "seekers_of_secrets",
+        dir: "pathfinder/paizo/campaign_setting/seekers_of_secrets",
+        files: &["pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::AgentsOfEvil,
+        book_id: "agents_of_evil",
+        dir: "pathfinder/paizo/player_companion/agents_of_evil",
+        files: &["pathfinder/paizo/player_companion/agents_of_evil/aoe_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::AlchemyManual,
+        book_id: "alchemy_manual",
+        dir: "pathfinder/paizo/player_companion/alchemy_manual",
+        files: &["pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::ArcaneAnthology,
+        book_id: "arcane_anthology",
+        dir: "pathfinder/paizo/player_companion/arcane_anthology",
+        files: &["pathfinder/paizo/player_companion/arcane_anthology/arca_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::ArmorMastersHandbook,
+        book_id: "armor_masters_handbook",
+        dir: "pathfinder/paizo/player_companion/armor_masters_handbook",
+        files: &["pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::BlackMarkets,
+        book_id: "black_markets",
+        dir: "pathfinder/paizo/player_companion/black_markets",
+        files: &["pathfinder/paizo/player_companion/black_markets/bm_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::BloodOfAngels,
+        book_id: "blood_of_angels",
+        dir: "pathfinder/paizo/player_companion/blood_of_angels",
+        files: &["pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::BloodOfFiends,
+        book_id: "blood_of_fiends",
+        dir: "pathfinder/paizo/player_companion/blood_of_fiends",
+        files: &["pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::BloodOfShadows,
+        book_id: "blood_of_shadows",
+        dir: "pathfinder/paizo/player_companion/blood_of_shadows",
+        files: &["pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::BloodOfTheElements,
+        book_id: "blood_of_the_elements",
+        dir: "pathfinder/paizo/player_companion/blood_of_the_elements",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_elements/bote_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::BloodOfTheMoon,
+        book_id: "blood_of_the_moon",
+        dir: "pathfinder/paizo/player_companion/blood_of_the_moon",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_moon/botm_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::BloodOfTheNight,
+        book_id: "blood_of_the_night",
+        dir: "pathfinder/paizo/player_companion/blood_of_the_night",
+        files: &["pathfinder/paizo/player_companion/blood_of_the_night/botn_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::ChampionsOfBalance,
+        book_id: "champions_of_balance",
+        dir: "pathfinder/paizo/player_companion/champions_of_balance",
+        files: &["pathfinder/paizo/player_companion/champions_of_balance/cob_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::ChampionsOfCorruption,
+        book_id: "champions_of_corruption",
+        dir: "pathfinder/paizo/player_companion/champions_of_corruption",
+        files: &["pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::CohortsAndCompanions,
+        book_id: "cohorts_and_companions",
+        dir: "pathfinder/paizo/player_companion/cohorts_and_companions",
+        files: &["pathfinder/paizo/player_companion/cohorts_and_companions/cac_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::DemonHuntersHandbook,
+        book_id: "demon_hunters_handbook",
+        dir: "pathfinder/paizo/player_companion/demon_hunters_handbook",
+        files: &["pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::DirtyTacticsToolbox,
+        book_id: "dirty_tactics_toolbox",
+        dir: "pathfinder/paizo/player_companion/dirty_tactics_toolbox",
+        files: &["pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst"],
+    },
+    BookSpec {
+        rule_set: RuleSetId::DisciplesDoctrine,
+        book_id: "disciples_doctrine",
+        dir: "pathfinder/paizo/player_companion/disciples_doctrine",
+        files: &["pathfinder/paizo/player_companion/disciples_doctrine/dd_feats.lst"],
     },
 ];
 
@@ -1045,8 +1169,8 @@ mod tests {
     fn book_specs_matches_gen_feat_gap_tables_book_count() {
         // 19 + the three Player Companion books + Technology Guide + Monster Hunter's Handbook + Animal Archive + Martial Arts Handbook
         // + Advanced Class Origins + Occult Origins + Haunted Heroes Handbook + heroes_of_golarion.
-        // + 9 STC-50 batch 1 feat books.
-        assert_eq!(BOOK_SPECS.len(), 40, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
+        // + 9 lane-batch-1 feat books, + 6 batch 2 feat books, + 8 batch 3 feat books, + 7 batch 4 feat books.
+        assert_eq!(BOOK_SPECS.len(), 61, "BOOK_SPECS must mirror gen_feat_gap_tables.rs's BOOK_INPUTS 1:1");
     }
 
     #[test]

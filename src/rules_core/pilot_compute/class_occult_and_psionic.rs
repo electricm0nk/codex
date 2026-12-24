@@ -4653,7 +4653,8 @@ mod prestige_alone_tests {
             checked += 1;
         }
         // 74 -> 75: the Technomancer joined the prestige family (`class_census` pins its prestige set at 75).
-        assert_eq!(checked, 75, "census prestige ids (denominator)");
+        // 75 -> 79: the first book lane batch's 3 prestige classes and the fourth batch's Envoy of Balance.
+        assert_eq!(checked, 79, "census prestige ids (denominator)");
         assert!(failures.is_empty(), "{} failure(s):\n{}", failures.len(), failures.join("\n"));
     }
 

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Instant Alchemy",
+    "category": "General",
+    "name": "Instant Alchemy",
+    "description": "You can perform simple alchemical tasks with preternatural speed. When performing spontaneous alchemy, you can craft an alchemical item as a standard action if its total crafting time is 10 minutes or less and you have all the equipment and materials required in hand. Items that require 1 hour to create with spontaneous alchemy take you only 10 minutes, and items that require 1 day take you only 1 hour. If you have the alchemy class feature, you can identify a potion using the Craft (alchemy) skill as if using detect magic as a swift action rather than a standard action.",
+    "prerequisites": [
+      "PRESKILL:1,Craft (Alchemy)=1",
+      "PRETEXT:Craft (alchemy) 1 rank."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst",
+    "sha256": "5e4af5b4894781559e38893e404f8d6edc1312891de3fc110e18106496b74077",
+    "line": 12,
+    "record_key": "Instant Alchemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

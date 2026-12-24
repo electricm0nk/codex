@@ -1,0 +1,1 @@
+{"var":"v1bf3bd19967f0ede","label":"Alchemist Gloom Dice Size","declared_by":["blood_of_shadows:class_feature:gloom_chymist_gloom"],"contributions":[{"rule_id":"blood_of_shadows:class_feature:gloom_chymist_gloom","expr":{"Const":6},"when":"Always"}],"provenance":{}}

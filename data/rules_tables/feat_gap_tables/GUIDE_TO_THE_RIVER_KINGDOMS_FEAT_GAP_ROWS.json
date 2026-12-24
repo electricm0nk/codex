@@ -1,0 +1,19 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/GUIDE_TO_THE_RIVER_KINGDOMS_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Touvette Defender",
+      "category": "General",
+      "name": "Touvette Defender",
+      "description": "For your kingdom and the General, you may strike down enemies who threaten your homeland."
+    }
+  ]
+}

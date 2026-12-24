@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Banishing Critical",
+    "category": "Combat",
+    "name": "Banishing Critical",
+    "description": "With your combination of combat and spellcasting prowess, you send otherworldly monsters back to their place of origin. With your combination of combat and spellcasting prowess, you send otherworldly monsters back to their place of origin. When you confirm a critical hit with a slashing or bludgeoning weapon, you may cast dismissal or banishment on that target as an immediate action, and the target takes a -4 penalty on its Will save to resist the spell's effect.  You must have dismissal or banishment prepared or otherwise available to cast, and using this ability casts the corresponding spell.",
+    "prerequisites": [
+      "PREMULT:3,[PREABILITY:1,CATEGORY=FEAT,Critical Focus],[PRESPELL:1,Dismissal,Banishment],[PREMULT:1,[PRECLASS:1,SPELLCASTER=9],[PREVARGTEQ:CasterLevel_Highest,9]]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst",
+    "sha256": "6adb6498049441bfbcfe0be0b218ba14bd03abfe2016ac11ad4792d4de4fccce",
+    "line": 12,
+    "record_key": "Banishing Critical"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

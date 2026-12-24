@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Divine Guardian ~ Bonus Feat",
+    "name": "Bonus Feat",
+    "class": "Paladin",
+    "description": "A divine guardian gains a bonus feat at 7th level, and additional bonus feats at 10th and 13th level. She must meet these feats' prerequisites, but for purposes of meeting the prerequisites of these bonus feats, she treats her paladin level as her fighter level, may use her Charisma score as her Dexterity score, and is considered to have the Spellbreaker feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Guardian ~ Bonus Feat"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Feature.DivineGuardianClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "A divine guardian gains a bonus feat at 7th level, and additional bonus feats at 10th and 13th level. She must meet these feats' prerequisites, but for purposes of meeting the prerequisites of these bonus feats, she treats her paladin level as her fighter level, may use her Charisma score as her Dexterity score, and is considered to have the Spellbreaker feat."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Divine Guardian Bonus Feat|1+(PaladinLVL>=10)+(PaladinLVL>=13)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 66,
+    "record_key": "Divine Guardian ~ Bonus Feat"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

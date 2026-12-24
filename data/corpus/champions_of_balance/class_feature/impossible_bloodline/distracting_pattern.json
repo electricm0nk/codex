@@ -1,0 +1,121 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Impossible Bloodline ~ Distracting Pattern",
+    "name": "Distracting Pattern",
+    "class": "Sorcerer",
+    "description": "You can distort the scenery around you for %1 rounds. This ability provides a 20%% miss chance on ranged attacks made against you and grants you a +%2 bonus on Stealth checks.|Sorcerer_ImpossibleDistractingPattern_Duration|Sorcerer_ImpossibleDistractingPattern_SkillBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Impossible Bloodline ~ Distracting Pattern"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Impossible Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Impossible"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Impossible_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Impossible_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_ImpossibleDistractingPattern_Duration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_ImpossibleDistractingPattern_SkillBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_ImpossibleDistractingPattern_Times|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can distort the scenery around you for %1 rounds. This ability provides a 20%% miss chance on ranged attacks made against you and grants you a +%2 bonus on Stealth checks.|Sorcerer_ImpossibleDistractingPattern_Duration|Sorcerer_ImpossibleDistractingPattern_SkillBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability once per day.|PREVAREQ:Sorcerer_ImpossibleDistractingPattern_Times,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability twice per day.|PREVAREQ:Sorcerer_ImpossibleDistractingPattern_Times,2"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability three times per day.|PREVAREQ:Sorcerer_ImpossibleDistractingPattern_Times,3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability %1 times per day.|PREVARGTEQ:Sorcerer_ImpossibleDistractingPattern_Times,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Stealth|Sorcerer_ImpossibleDistractingPattern_SkillBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_ImpossibleDistractingPattern_Duration|Sorcerer_Impossible_BloodlinePower9LVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_ImpossibleDistractingPattern_SkillBonus|Sorcerer_Impossible_BloodlinePower9LVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_ImpossibleDistractingPattern_Times|max(floor((Sorcerer_Impossible_BloodlinePower9LVL-11)/3),1)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1 rounds, %2/day)|Sorcerer_ImpossibleDistractingPattern_Duration|Sorcerer_ImpossibleDistractingPattern_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_ImpossibleDistractingPattern_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|ImpossibleBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 110,
+    "record_key": "Impossible Bloodline ~ Distracting Pattern"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

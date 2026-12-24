@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Puppetmaster ~ The Show Must Go On",
+    "name": "The Show Must Go On",
+    "class": "Puppetmaster",
+    "description": "When a puppetmaster has a creature under the effects of an enchantment spell and that creature has line of sight to an illusion spell the puppetmaster has cast with a duration of concentration, the puppetmaster can link the illusion spell to the enchanted target. As long as the target has line of sight to the illusion and is enchanted, and the puppetmaster has line of sight to both the target and the illusion, the puppetmaster can maintain the illusion as a free action each round. The puppetmaster can maintain only one illusion spell in this way. At 13th level, the puppetmaster can maintain two illusion spells in this way, requiring a separate enchanted target for each illusion. This ability replaces medium armor and heavy armor.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Puppetmaster ~ The Show Must Go On"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.MagusClassFeatures.SpecialQuality.MagusArmorProficiency"
+      },
+      {
+        "key": "DESC",
+        "value": "When a puppetmaster has a creature under the effects of an enchantment spell and that creature has line of sight to an illusion spell the puppetmaster has cast with a duration of concentration, the puppetmaster can link the illusion spell to the enchanted target. As long as the target has line of sight to the illusion and is enchanted, and the puppetmaster has line of sight to both the target and the illusion, the puppetmaster can maintain the illusion as a free action each round. The puppetmaster can maintain only one illusion spell in this way. At 13th level, the puppetmaster can maintain two illusion spells in this way, requiring a separate enchanted target for each illusion. This ability replaces medium armor and heavy armor."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 87,
+    "record_key": "Puppetmaster ~ The Show Must Go On"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

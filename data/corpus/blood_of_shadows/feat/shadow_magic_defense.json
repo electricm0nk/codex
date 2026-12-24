@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Shadow Magic Defense",
+    "category": "General",
+    "name": "Shadow Magic Defense",
+    "description": "Your mastery of shadow allows you to defend against shadow magic used against you. You gain a +2 bonus on saving throws against spells and spell-like abilities with the shadow descriptor or spells and spell-like abilities of the illusion (shadow) subschool. If you succeed at a saving throw against an illusion (shadow) spell that deals a percentage of its damage or effect against creatures that successfully save against it, reduce the amount of damage it deals to you by 20% (to a minimum of 0%).",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Shadowdancer ~ Shadow Illusion,Svirfneblin ~ Svirfneblin Magic,Fetchling ~ Spell-Like Abilities",
+      "PRETEXT:Disguise self racial spell-like ability or shadow illusion shadowdancer prestige class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst",
+    "sha256": "83ca7c2a06fb0b54c4a6becca508de3fdb0bab555a21ed7fc89d5e0fd1b8cdb2",
+    "line": 33,
+    "record_key": "Shadow Magic Defense"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

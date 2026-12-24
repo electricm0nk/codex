@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Blood Summoner ~ Fiendish Calling",
+    "name": "Fiendish Calling",
+    "class": "Blood Summoner",
+    "description": "The blood summoner's summon monster ability can additionally be used as one of the planar binding spells, his level determining which version, but only to call evil outsiders.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blood Summoner ~ Fiendish Calling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SummonerClassFeatures.SpecialQuality.Supernatural.SummonerGreaterShieldAlly"
+      },
+      {
+        "key": "DESC",
+        "value": "The blood summoner's summon monster ability can additionally be used as one of the planar binding spells, his level determining which version, but only to call evil outsiders."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 24,
+    "record_key": "Blood Summoner ~ Fiendish Calling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

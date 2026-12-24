@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:17Z",
+  "data": {
+    "key": "Cold Iron Warden ~ Favored Judgment",
+    "name": "Favored Judgment",
+    "description": "At 3rd level, the inquisitor gains Favored Judgment (Pathfinder RPG Ultimate Ma9ic i50) as a bonus feat but must choose either outsider (chaotic) or outsider (evil). At 9th level, she gains Favored Judgment as a bonus feat a second time and must choose either outsider (chaotic) or outsider (evil). This ability replaces the teamwork feats gained at 3rd and 9th level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cold Iron Warden ~ Favored Judgment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.Cold Iron Warden Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, the inquisitor gains Favored Judgment (Pathfinder RPG Ultimate Ma9ic i50) as a bonus feat but must choose either outsider (chaotic) or outsider (evil). At 9th level, she gains Favored Judgment as a bonus feat a second time and must choose either outsider (chaotic) or outsider (evil). This ability replaces the teamwork feats gained at 3rd and 9th level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_abilities.lst",
+    "sha256": "02379ccdbdf4b0a8aa06e128e229bbfb242a6a021cf26714f2367a57d9947e12",
+    "line": 21,
+    "record_key": "Cold Iron Warden ~ Favored Judgment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

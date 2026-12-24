@@ -1,0 +1,1 @@
+{"var":"vfcb75892e9168556","label":"Ioun Stone INTResonant Bonus","declared_by":["adventurers_guide:ability:equipment_bonus_ioun_stone_int_bonus","seekers_of_secrets:ability:equipment_bonus_ioun_stone_int_bonus"],"contributions":[{"rule_id":"seekers_of_secrets:ability:slotted_ioun_stone_resonant_power_04","expr":{"Const":2},"when":"Always"}],"provenance":{}}

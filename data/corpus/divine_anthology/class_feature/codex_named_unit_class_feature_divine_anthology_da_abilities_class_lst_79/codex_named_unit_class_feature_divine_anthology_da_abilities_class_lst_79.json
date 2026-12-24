@@ -1,0 +1,144 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_79)",
+    "name": "Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_79)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_79) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_1an Enforcer"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.PaladinArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Paladin=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_79) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_1an Enforcer],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_79)_ClassSkills=True,Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_79)_DetectEvil=True,Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_79)_SmiteEvil=True,Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_79)_AuraOfFaith=True,Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_79)_AuraOfRighteousness=True,Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_79)_HolyChampion=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_1an Enforcer ~ Class Skills|PRECLASS:1,Paladin=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_1an Enforcer ~ Detect Chaos|PRECLASS:1,Paladin=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_1an Enforcer ~ Smite Chaos|PRECLASS:1,Paladin=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_1an Enforcer ~ Aura of Order|PRECLASS:1,Paladin=14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_1an Enforcer ~ Armor of Law|PRECLASS:1,Paladin=17"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_1an Enforcer ~ Holy Champion|PRECLASS:1,Paladin=20"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_DetectEvil|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_SmiteEvil|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_AuraOfFaith|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_AuraOfRighteousness|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_Archetype_HolyChampion|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_DetectEvil|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_SmiteEvil|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_AuraOfFaith|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_AuraOfRighteousness|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Paladin_CF_HolyChampion|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 79,
+    "record_key": "Codex-Named Unit (class_feature_divine_anthology_da_abilities_class_lst_79)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "divine_anthology:da_abilities_class.lst:79"
+  }
+}

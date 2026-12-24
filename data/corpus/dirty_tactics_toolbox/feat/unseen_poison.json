@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Unseen Poison",
+    "category": "General",
+    "name": "Unseen Poison",
+    "description": "You can conceal the magic auras of poisons that you carry. Whenever a creature attempts to magically detect poison you are carrying, the creature must succeed at a caster level check with a DC . On a failed check, that spell or magic ability fails to detect any poison you possess for the duration of the spell.",
+    "prerequisites": [
+      "PRESKILL:2,Craft (Poison)=5,Bluff=5",
+      "PRESPELL:1,Nondetection",
+      "PRETEXT:Bluff 5 ranks, Craft (poison) 5 ranks, ability to cast nondetection."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 48,
+    "record_key": "Unseen Poison"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Mask Focus",
+    "category": "General",
+    "name": "Mask Focus",
+    "description": "While benefiting from the Nameless One feat, the mask that you wear in order to gain the benefits of that feat satisfies the focus component of any spell you cast that requires a mask, such as eyeless vision. In addition, once per day you can apply the Extend Spell metamagic feat to an arcane spell without increasing the spell's level by adding your mask as a focus component. When Extend Spell is applied in this manner, its increase to duration applies only to effects that target you; other creatures use the spell's normal duration. For example, if you use this ability on the haste spell, the spell's effects last twice as long for you, but not for any other creature that you target with the spell. You can use your mask as an additional focus for your arcane spells, enhancing their power.",
+    "prerequisites": [
+      "PREMULT:3,[PREABILITY:1,CATEGORY=FEAT,Extend Spell],[PREABILITY:1,CATEGORY=FEAT,Nameless One],[PRESPELLTYPE:1,Arcane=3]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_feats.lst",
+    "sha256": "ff135a19a689fb0a25a2cc47dd491e6c76a94270fad2ceaedec8b60827d8ea73",
+    "line": 11,
+    "record_key": "Mask Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

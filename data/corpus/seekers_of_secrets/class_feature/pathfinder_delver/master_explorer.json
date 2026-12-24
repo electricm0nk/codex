@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Pathfinder Delver ~ Master Explorer",
+    "name": "Master Explorer",
+    "class": "Pathfinder Delver",
+    "description": "You add %1 to all Disable Device and Perception checks. You can disable traps in half the normal amount of time (minimum 1 round) and open a lock as a standard action. You can always take 10 on Disable Device and Stealth checks. You can use Disable Device to disarm magical traps.|PaDSkillBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Delver ~ Master Explorer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PaDSkillBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You add %1 to all Disable Device and Perception checks. You can disable traps in half the normal amount of time (minimum 1 round) and open a lock as a standard action. You can always take 10 on Disable Device and Stealth checks. You can use Disable Device to disarm magical traps.|PaDSkillBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device,Perception|PaDSkillBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 7,
+    "record_key": "Pathfinder Delver ~ Master Explorer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

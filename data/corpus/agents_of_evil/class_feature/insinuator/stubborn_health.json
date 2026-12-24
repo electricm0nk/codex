@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "key": "Insinuator ~ Stubborn Health",
+    "name": "Stubborn Health",
+    "class": "Insinuator",
+    "description": "An insinuator takes only half damage from diseases and poisons, and none of his ability scores can be reduced below 1 by these effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Insinuator ~ Stubborn Health"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Antipaladin Class Feature.InsinuatorClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "An insinuator takes only half damage from diseases and poisons, and none of his ability scores can be reduced below 1 by these effects."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+    "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+    "line": 21,
+    "record_key": "Insinuator ~ Stubborn Health"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

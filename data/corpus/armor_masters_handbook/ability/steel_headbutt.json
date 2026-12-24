@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:18Z",
+  "data": {
+    "key": "Advanced Armor Training ~ Steel Headbutt",
+    "name": "Steel Headbutt",
+    "description": "While wearing medium or heavy armor, a fighter can deliver a headbutt with his helm as part of a full attack action. This headbutt is in addition to his normal attacks, and is made using the fighter's base attack bonus - 5. A helmet headbutt deals 1d%1+%2 points of damage. Treat this attack as a weapon attack made using the same special material (if any) as the armor. The armor's enhancement bonus does not modify the headbutt attack, but the helm can be enchanted as a separate weapon.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Advanced Armor Training ~ Steel Headbutt"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdvancedArmorTrainingOption.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SteelHeadbuttDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SteelHeadbuttBonusDam|0"
+      },
+      {
+        "key": "DESC",
+        "value": "While wearing medium or heavy armor, a fighter can deliver a headbutt with his helm as part of a full attack action. This headbutt is in addition to his normal attacks, and is made using the fighter's base attack bonus - 5. A helmet headbutt deals 1d%1+%2 points of damage. Treat this attack as a weapon attack made using the same special material (if any) as the armor. The armor's enhancement bonus does not modify the headbutt attack, but the helm can be enchanted as a separate weapon."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SteelHeadbuttDie|2|PREMULT:2,[PRESIZEEQ:S],[PREEQUIP:1,TYPE=Armor.Medium]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SteelHeadbuttDie|3|PREMULT:2,[PRESIZEEQ:S],[PREEQUIP:1,TYPE=Armor.Heavy]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SteelHeadbuttDie|3|PREMULT:2,[PRESIZEEQ:M],[PREEQUIP:1,TYPE=Armor.Medium]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SteelHeadbuttDie|4|PREMULT:2,[PRESIZEEQ:S],[PREEQUIP:1,TYPE=Armor.Heavy]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SteelHeadbuttDie|4|PREMULT:2,[PRESIZEEQ:S],[PREEQUIP:1,TYPE=Armor.Medium]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SteelHeadbuttDie|6|PREMULT:2,[PRESIZEEQ:S],[PREEQUIP:1,TYPE=Armor.Heavy]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SteelHeadbuttBonusDam|STR/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities.lst",
+    "sha256": "8ed30bdbad1d9b2b374650c2ae65d45e182ddd201827e0a6ea8f9b5dbc9f1bde",
+    "line": 21,
+    "record_key": "Advanced Armor Training ~ Steel Headbutt"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

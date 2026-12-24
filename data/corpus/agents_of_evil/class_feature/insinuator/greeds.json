@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "key": "Insinuator ~ Greeds",
+    "name": "Greeds",
+    "class": "Insinuator",
+    "description": "An insinuator can heal himself of certain conditions. This functions as the mercy paladin class ability, but these mercies can only be applied to the insinuator himself.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Insinuator ~ Greeds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Antipaladin Class Feature.InsinuatorClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "An insinuator can heal himself of certain conditions. This functions as the mercy paladin class ability, but these mercies can only be applied to the insinuator himself."
+      },
+      {
+        "key": "DEFINE",
+        "value": "Mercies|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MercyLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Mercy|Mercies"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mercies|min(MercyLVL/3,6)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MercyLVL|AntipaladinLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+    "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+    "line": 22,
+    "record_key": "Insinuator ~ Greeds"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

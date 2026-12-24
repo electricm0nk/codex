@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Black Market Sleuth",
+    "category": "General",
+    "name": "Black Market Sleuth",
+    "description": "You track the dealings of criminals with an expert eye. You roll twice and take the better result on Diplomacy checks to access black markets or learn about anyone who has contact with black markets. You can roll twice and take the better result on Knowledge (local) checks to recall information about black markets, criminals, and people directly connected to either. You can search for people trying to disappear in a community, attempting a Diplomacy check to track a target rather than a Survival check, but only within an urban environment.",
+    "prerequisites": [
+      "PRESKILL:2,Diplomacy=1,Knowledge (local)=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_feats.lst",
+    "sha256": "f23977e3470a42fdd507ebbf267b336174acae250117290531ba48050207cdbb",
+    "line": 4,
+    "record_key": "Black Market Sleuth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

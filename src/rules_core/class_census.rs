@@ -2491,7 +2491,7 @@ mod tests {
         assert_eq!(counts.get(&ClassFamily::UntabledExoticBase).copied().unwrap_or(0), 20, "{message}");
         assert_eq!(counts.get(&ClassFamily::CrbNpcEx).copied().unwrap_or(0), 7, "{message}");
         // + 1 Prestige: technology_guide's Technomancer (the book joined `CLASS_FAMILY_BOOKS`): 74 -> 75.
-        assert_eq!(counts.get(&ClassFamily::Prestige).copied().unwrap_or(0), 78, "{message}");
+        assert_eq!(counts.get(&ClassFamily::Prestige).copied().unwrap_or(0), 79, "{message}");
         // SD-36 Epic F2a (2026-09-24): +2, `GenericOnly`. Appending
         // `core_rulebook` and `advanced_players_guide` to `generic_class_
         // chassis`'s `CLASS_FAMILY_BOOKS` brought APG's two `Ex-*` variant
@@ -2501,7 +2501,7 @@ mod tests {
         // every one of the 135 earlier ids keeps its family (the per-family
         // asserts above are unchanged). Logged as a scripts/retro.py correction.
         assert_eq!(counts.get(&ClassFamily::GenericOnly).copied().unwrap_or(0), 2, "{message}");
-        assert_eq!(entries.len(), 141, "measured census total moved off 141 (135 + F2a's 2 GenericOnly + the Technomancer) -- {message}");
+        assert_eq!(entries.len(), 142, "measured census total moved off 142 (135 + F2a's 2 GenericOnly + the Technomancer + 4 lane prestige classes) -- {message}");
     }
 
     #[test]
@@ -2654,7 +2654,7 @@ mod tests {
             only_in_census,
             only_in_fixture,
         );
-        assert_eq!(census_prestige.len(), 78, "measured prestige-tagged class count, of the fixture's own 78");
+        assert_eq!(census_prestige.len(), 79, "measured prestige-tagged class count, of the fixture's own 79");
     }
 
     #[test]
@@ -2904,7 +2904,7 @@ mod tests {
     fn prestige_carrier_is_deterministic() {
         let entries = census();
         let prestige = prestige_entries(&entries);
-        assert_eq!(prestige.len(), 78, "measured prestige population moved off 78");
+        assert_eq!(prestige.len(), 79, "measured prestige population moved off 79");
         for entry in &prestige {
             let first = carrier_assignment(entry);
             let second = carrier_assignment(entry);
@@ -2920,7 +2920,7 @@ mod tests {
     fn every_prestige_class_gets_a_carrier_or_is_named_unknown() {
         let entries = census();
         let prestige = prestige_entries(&entries);
-        assert_eq!(prestige.len(), 78, "measured prestige population moved off 78");
+        assert_eq!(prestige.len(), 79, "measured prestige population moved off 79");
 
         // `carrier_assignment`'s `Err` covers two distinct root causes, kept
         // apart here by their own distinguishable message shape: a LOAD
@@ -3170,8 +3170,8 @@ mod tests {
         }
         assert_eq!(
             wizard_only + cleric_only + dual + fighter + unknown + named,
-            78,
-            "carrier buckets must partition all 78 prestige classes"
+            79,
+            "carrier buckets must partition all 79 prestige classes"
         );
         // F0-check finding 7(b): §2's own review-finding-14 evidence
         // (23 BAB-term + 43 neither = 66 fighter-carrier, 2 dual, 6
@@ -3194,7 +3194,8 @@ mod tests {
         // fighter 50 -> 52 (+evangelist, +pure_legion_enforcer).
         // + technology_guide's Technomancer (PRESPELLTYPE Arcane): wizard 15 -> 16.
         // + the STC-50 batch 1 bloatmage (arcane): wizard 16 -> 17.
-        assert_eq!(wizard_only, 17, "measured wizard-only prestige carrier count moved off 17");
+        // + the fourth batch's Envoy of Balance (PRESPELLTYPE:1,Arcane=3,Divine=3, an `Any` gate): wizard 17 -> 18.
+        assert_eq!(wizard_only, 18, "measured wizard-only prestige carrier count moved off 18");
         // + the STC-50 batch 1 mystery cultist (divine): cleric 5 -> 6.
         assert_eq!(cleric_only, 6, "measured cleric-only prestige carrier count moved off 6");
         // + the STC-50 batch 1 balanced scale of abadar: fighter 52 -> 53.
@@ -3957,7 +3958,7 @@ mod tests {
         for line in &raw {
             println!("  RAW {line}");
         }
-        assert_eq!(gates, 78, "the census prestige population moved");
+        assert_eq!(gates, 79, "the census prestige population moved");
         assert!(raw.is_empty(), "{} of {lines} printed requirement lines print a raw id:\n{}", raw.len(), raw.join("\n"));
         let archer_line = archer_line.expect("arcane archer's Weapon Focus (longbow) line");
         assert!(archer_line.contains("requires Longbow chosen for Weapon Focus"), "{archer_line}");
@@ -4025,7 +4026,7 @@ mod tests {
         for line in &examples {
             println!("  EXAMPLE {line}");
         }
-        assert_eq!(gates, 78, "the census prestige population moved");
+        assert_eq!(gates, 79, "the census prestige population moved");
         assert!(terms > 0, "the scan found no skill term");
         assert!(slugs.is_empty(), "{} of {terms} skill terms print a slug:\n{}", slugs.len(), slugs.join("\n"));
     }

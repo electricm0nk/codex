@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Ioun Stone / Emerald Ellipsoid - Flawed",
+    "name": "Emerald Ellipsoid - Flawed",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ioun Stone / Emerald Ellipsoid - Flawed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ioun Stone.Equipment.Emerald Ellipsoid.Ioun.Emerald Ellipsoid Flawed"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EmeraldStoneStack|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Negative Levels"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|min(25,5*EmeraldStoneStack)|TYPE=Temporary"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NegLevels|EmeraldStoneStack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EmeraldStoneStack|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 115,
+    "record_key": "Ioun Stone / Emerald Ellipsoid - Flawed"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

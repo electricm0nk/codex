@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Divine Paragon ~ Evangelist Boons",
+    "name": "Evangelist Boons",
+    "class": "Divine Paragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Paragon ~ Evangelist Boons"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "DivineParagonBoonChoice"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EvangelistBoonLVL|3|PRECLASS:1,Cleric=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EvangelistBoonLVL|3|PRECLASS:1,Cleric=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EvangelistBoonLVL|3|PRECLASS:1,Cleric=15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_abilities_class_isg.lst",
+    "sha256": "c33a1db8a4ac5892fdf9ea3fccab120b48363ad8012e8433f5fce9020cf19625",
+    "line": 14,
+    "record_key": "Divine Paragon ~ Evangelist Boons"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

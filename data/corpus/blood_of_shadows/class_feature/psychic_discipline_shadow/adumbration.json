@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Psychic Discipline Shadow ~ Adumbration",
+    "name": "Adumbration",
+    "class": "Psychic Discipline Shadow",
+    "description": "At 13th level, shadows move to conceal you. You gain a +%1 bonus on Stealth checks. In addition, you can use the Stealth skill even while being observed and without cover or concealment, as long as you are within 10 feet of a shadow other than your own. You gain no benefit from adumbration in areas of bright light.|TL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Shadow ~ Adumbration"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 13th level, shadows move to conceal you. You gain a +%1 bonus on Stealth checks. In addition, you can use the Stealth skill even while being observed and without cover or concealment, as long as you are within 10 feet of a shadow other than your own. You gain no benefit from adumbration in areas of bright light.|TL/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 124,
+    "record_key": "Psychic Discipline Shadow ~ Adumbration"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

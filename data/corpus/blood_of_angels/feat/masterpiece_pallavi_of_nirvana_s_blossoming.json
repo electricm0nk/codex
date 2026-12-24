@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Masterpiece (Pallavi of Nirvana's Blossoming)",
+    "category": "Masterpiece",
+    "name": "Masterpiece (Pallavi of Nirvana's Blossoming)",
+    "description": "You learn the masterpiece Pallavi of Nirvana's Blossoming.",
+    "prerequisites": [
+      "PRESKILL:1,Perform (Dance)=11",
+      "PREVARGTEQ:MasterpieceLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst",
+    "sha256": "6adb6498049441bfbcfe0be0b218ba14bd03abfe2016ac11ad4792d4de4fccce",
+    "line": 25,
+    "record_key": "Masterpiece (Pallavi of Nirvana's Blossoming)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

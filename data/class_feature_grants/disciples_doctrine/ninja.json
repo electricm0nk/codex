@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Mask of the Living God ~ Expurgate",
+    "class": "Ninja",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 63
+    }
+  },
+  {
+    "key": "Mask of the Living God ~ Mask",
+    "class": "Ninja",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 63
+    }
+  },
+  {
+    "key": "Mask of the Living God ~ Stern Gaze",
+    "class": "Ninja",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 63
+    }
+  },
+  {
+    "key": "Mask of the Living God ~ Undercover Faith",
+    "class": "Ninja",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 63
+    }
+  },
+  {
+    "key": "Mask of the Living God ~ Weapon Proficiencies",
+    "class": "Ninja",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 63
+    }
+  }
+]

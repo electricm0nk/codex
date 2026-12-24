@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Endowment ~ Aligned Counter",
+    "name": "Aligned Counter",
+    "class": "Endowment",
+    "description": "The envoy of balance can counterspell a spell with an alignment descriptor using a spell with the opposite alignment descriptor. The spell used must be higher level than the spell being countered. If the envoy of balance has the Improved Counterspell feat the spell can be the same level or she counter as an immediate action with an appopriate spell at least 2 levels higher than the spell to be countered.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Endowment ~ Aligned Counter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.EoBEndowment"
+      },
+      {
+        "key": "DESC",
+        "value": "The envoy of balance can counterspell a spell with an alignment descriptor using a spell with the opposite alignment descriptor. The spell used must be higher level than the spell being countered. If the envoy of balance has the Improved Counterspell feat the spell can be the same level or she counter as an immediate action with an appopriate spell at least 2 levels higher than the spell to be countered."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 68,
+    "record_key": "Endowment ~ Aligned Counter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

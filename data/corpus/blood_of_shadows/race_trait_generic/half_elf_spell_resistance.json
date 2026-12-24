@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Half-Elf ~ Spell Resistance",
+    "name": "Spell Resistance",
+    "description": "Some drow-blooded half-elves share the drow resistance to magic. A half-elf with this racial trait gains spell resistance equal to 6 + her character level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Spell Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Spell Resistance],[!PREFACT:1,ABILITIES,HalfElf_ReplaceKeenSenses=True,HalfElf_ReplaceAdaptability=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Some drow-blooded half-elves share the drow resistance to magic. A half-elf with this racial trait gains spell resistance equal to 6 + her character level."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces adaptability and keen senses.|!PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Spell Resistance"
+      },
+      {
+        "key": "SR",
+        "value": "6+TL"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceAdaptability|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 57,
+    "record_key": "Half-Elf ~ Spell Resistance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

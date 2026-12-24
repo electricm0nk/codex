@@ -437,16 +437,19 @@ fn no_fifth_multi_label_weapon_set_family_appears_silently() {
     // commit before them and at their head.
     // 64 -> 68: martial_arts_handbook's Softstrike monk (Weapon Group Monk.Bludgeoning) and technology_guide's
     // Exotic Weapon Proficiency (Firearms), (Heavy Weaponry) and Savage Technologist (Firearm) grant a set each.
-    assert_eq!(total_ws_grants, 68, "WeaponSet grant count moved -- re-derive this test's denominator");
+    // 68 -> 71: arcane_anthology's Arrowsong Minstrel (1) and Child of Acavna and Amaznen (2) weapon proficiencies.
+    assert_eq!(total_ws_grants, 71, "WeaponSet grant count moved -- re-derive this test's denominator");
     // 27 -> 28: the Pale Stranger grant names a member set no earlier record names (one label, so no new
     // multi-label family; the multi-label count below is unchanged).
     // 28 -> 30: the four added-book grants above bring two member sets no earlier record names, each under one
     // label, so the multi-label count below is unchanged (counted by walking every `WeaponSet` grant of
     // data/sheet_rules and keying it by its sorted members).
     assert_eq!(sets.len(), 30, "distinct WeaponSet member-set count moved -- re-derive this test's denominator");
+    // 3 -> 4: arcane_anthology tags the 23-member light martial set `Martial.Light` where every other book
+    // writes `Light.Martial`; `pretty_weapon_set_label` reads it in the other books' order (the loop below).
     assert_eq!(
         multi.len(),
-        3,
+        4,
         "a new multi-label member set appeared: {:?}",
         multi.iter().map(|(_, l)| l).collect::<Vec<_>>()
     );
@@ -505,7 +508,9 @@ fn package_on_disk_is_fresh_and_clean() {
     // TYPE holds `FavoredClassBonus`:
     // `python3 -c "import json,glob;print(sum(any(t.get('key')=='TYPE' and 'FavoredClassBonus' in str(t.get('value','')).split('.') for t in json.load(open(p)).get('data',{}).get('raw_tokens',[])) for p in glob.glob('data/corpus/*/race_trait_generic/*.json')))"`).
     // 49,450 + 4,037 + 754 = 54,241.
-    assert_eq!(r.report.records, 54_241, "records = every docs/work-inventory.json unit + the added books' units + the favored class bonus records");
+    // **54,241 -> 59,323**: the book lane batches 1 to 4 bring the added-books inventory to 9,119 units
+    // (same command): 49,450 + 9,119 + 754.
+    assert_eq!(r.report.records, 59_323, "records = every docs/work-inventory.json unit + the added books' units + the favored class bonus records");
     assert_eq!(r.report.converted + r.report.refused, r.report.records);
     if let Err(problems) = check(&repo().join("data/sheet_rules"), &r) {
         panic!("{} problem(s), e.g. {:?}", problems.len(), problems.iter().take(8).collect::<Vec<_>>());
@@ -1122,7 +1127,9 @@ fn a_folded_ability_focus_row_of_a_minor_hex_is_offered_by_the_ability_focus_fea
     // 34 = the `Ability Focus|Witch Hex ~ ...` lines found CODEX-176 took out of the register
     // (`git diff 35bca374a6~1 35bca374a6 -- data/sheet_rules/_defects/unresolved-references.json |
     // awk '/^-  "/ && /Ability Focus\|Witch Hex/{n++} END{print n}'`).
-    assert_eq!(by_minor_hex.len(), 34, "{by_minor_hex:?}");
+    // 36 with batch 3's blood_of_the_moon hexes Cursed Wound and Swamp's Grasp (this test's failing run; batch 3's join
+    // did not run it).
+    assert_eq!(by_minor_hex.len(), 36, "{by_minor_hex:?}");
     for hex in ["combat_hypnosis", "dark_apothecary", "minor_prophecy", "swine"] {
         let id = format!("heroes_of_golarion:class_feature:witch_hex_{hex}");
         assert!(by_minor_hex.contains(id.as_str()), "{id}");

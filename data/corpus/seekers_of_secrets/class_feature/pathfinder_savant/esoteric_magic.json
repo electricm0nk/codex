@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Pathfinder Savant ~ Esoteric Magic",
+    "name": "Esoteric Magic",
+    "class": "Pathfinder Savant",
+    "description": "You treat %1 spells from any class's spell list as if they were on the spell list of your base spellcasting classes; if your base class could not normally cast that spell, it is treated as 1 level higher.|PaSEsotericSpells",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Savant ~ Esoteric Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PaSEsotericSpells|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You treat %1 spells from any class's spell list as if they were on the spell list of your base spellcasting classes; if your base class could not normally cast that spell, it is treated as 1 level higher.|PaSEsotericSpells"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Esoteric Magic Spell|PaSEsotericSpells"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 27,
+    "record_key": "Pathfinder Savant ~ Esoteric Magic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

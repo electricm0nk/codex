@@ -297,6 +297,19 @@
       ]
     },
     {
+      "class_id": "class:envoy_of_balance",
+      "display_name": "Envoy of Balance",
+      "source_book": "champions_of_balance",
+      "source_file": "pathfinder/paizo/player_companion/champions_of_balance/cob_classes.lst",
+      "pre_tokens": [
+        "PREABILITY:1,CATEGORY=FEAT,Augment Summoning,Improved Counterspell,Versatile Channeler",
+        "PREALIGN:TN",
+        "PRESKILL:2,Knowledge (Planes)=5,Spellcraft=5",
+        "PRESPELLTYPE:1,Arcane=3,Divine=3",
+        "PRETEXT:If the character gains spells from a deity, this deity's alignment must be neutral and it must be able to grant followers the ability to channel both positive and negative energy."
+      ]
+    },
+    {
       "class_id": "class:evangelist",
       "display_name": "Evangelist",
       "source_book": "inner_sea_gods",
@@ -594,20 +607,21 @@
     {
       "class_id": "class:pathfinder_delver",
       "display_name": "Pathfinder Delver",
-      "source_book": "adventurers_guide",
-      "source_file": "pathfinder/paizo/roleplaying_game/adventurers_guide/ag_classes.lst",
+      "source_book": "seekers_of_secrets",
+      "source_file": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_classes.lst",
       "pre_tokens": [
-        "PRESKILL:4,Acrobatics=5,Disable Device=4,Knowledge (History)=4,Perception=5"
+        "PRESKILL:4,Acrobatics=5,Disable Device=4,Knowledge (History)=4,Perception=5",
+        "PRETEXT:Must have recovered an object of historical significance from an ancient ruin or similar location"
       ]
     },
     {
       "class_id": "class:pathfinder_savant",
       "display_name": "Pathfinder Savant",
-      "source_book": "adventurers_guide",
-      "source_file": "pathfinder/paizo/roleplaying_game/adventurers_guide/ag_classes.lst",
+      "source_book": "seekers_of_secrets",
+      "source_file": "pathfinder/paizo/campaign_setting/seekers_of_secrets/_pfs/pfs_sos_classes.lst",
       "pre_tokens": [
         "PREABILITY:1,CATEGORY=FEAT,Magical Aptitude",
-        "PREABILITY:1,CATEGORY=FEAT,TYPE=ItemCreation",
+        "PREABILITY:1,CATEGORY=FEAT,SpellFocus",
         "PRESKILL:3,Knowledge (Arcana)=5,Spellcraft=5,Use Magic Device=5",
         "PRESPELLTYPE:1,Arcane=2,Divine=2"
       ]
@@ -828,13 +842,13 @@
     {
       "class_id": "class:student_of_war",
       "display_name": "Student of War",
-      "source_book": "adventurers_guide",
-      "source_file": "pathfinder/paizo/roleplaying_game/adventurers_guide/ag_classes.lst",
+      "source_book": "seekers_of_secrets",
+      "source_file": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_classes.lst",
       "pre_tokens": [
-        "PRETOTALAB:5",
         "PREABILITY:2,CATEGORY=FEAT,Combat Expertise,Dodge",
         "PREABILITY:1,CATEGORY=FEAT,Skill Focus (Knowledge%)",
         "PRESKILL:2,TYPE.Knowledge=4",
+        "PRETEXT:Must have made successful Knowledge checks against five distinct creatures prior to defeating them",
         "PREWEAPONPROF:2,TYPE.Martial,TYPE.Martial"
       ]
     },

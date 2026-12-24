@@ -1,0 +1,311 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/AGENTS_OF_EVIL_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 13,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "book": "AoE",
+      "key": "Closing Offer",
+      "name": "Closing Offer",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Fiend's Relief",
+      "name": "Fiend's Relief",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Grave Marker Arrow",
+      "name": "Grave Marker Arrow",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Snakebite",
+      "name": "Snakebite",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Withershot",
+      "name": "Withershot",
+      "category": "ArmsArmor",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Poison (Bloodpyre)",
+      "name": "Poison (Bloodpyre)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "Contact; Fort DC 14; Freq 1 rd (6); Effect 1 Cha, Int, and Wis, 2d6 fire dmg, see text; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Poison (Dreaming Death)",
+      "name": "Poison (Dreaming Death)",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": null,
+      "description": "Inhaled; Fort DC 16; Onset 10 min; Freq 10 min (6); Effect sleep 10 min, see text; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Poison (Ghost Syrup)",
+      "name": "Poison (Ghost Syrup)",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 20; Onset 1 min; Freq 1 rnd (6); Effect 1d3 Str dmg, 50% chance of dropping one held item; Cure 2 consecutive saves; If Strength reduced to 0, victim becomes permanently incorporeal, carried and worn equipment is unaffected",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Poison (Gray Justice)",
+      "name": "Poison (Gray Justice)",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": null,
+      "description": "Injury; Fort DC 18; Freq 1 min (10); Effect 1d2 Wis, see text; Cure 2 consecutive saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Poison (Ragespittle)",
+      "name": "Poison (Ragespittle)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "Contact; Fort DC 17; Onset 1 min; Freq 1 min (6); Effect 1d2 Dex, see text; Cure 2 consecutive saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Poison (Scholarblight)",
+      "name": "Poison (Scholarblight)",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": "Inhaled; Fort DC 15; Freq 1 min (6); Effect 1d3 Int, see text; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Poison (Widow's Kiss)",
+      "name": "Poison (Widow's Kiss)",
+      "category": "General",
+      "cost_gp": 7000.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 24; Onset 1d4 days (1/day); Effect 1d3 Con, see text; Cure 3 consecutive saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Poison (Memento Mori)",
+      "name": "Poison (Memento Mori)",
+      "category": "General",
+      "cost_gp": 3700.0,
+      "weight_lbs": null,
+      "description": "Inhaled; Fort DC 19; Freq 1 min (6); Effect 1d3 Wis dmg, see text; Cure 2 consecutive saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Codex-Named Unit (equipment_agents_of_evil_aoe_equip_magic_items_lst_3)",
+      "name": "Codex-Named Unit (equipment_agents_of_evil_aoe_equip_magic_items_lst_3)",
+      "category": "MagicItems",
+      "cost_gp": 16000.0,
+      "weight_lbs": 1.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": [
+        "aoe_equip_magic_items",
+        3
+      ]
+    },
+    {
+      "book": "AoE",
+      "key": "Ebony Bolero",
+      "name": "Ebony Bolero",
+      "category": "MagicItems",
+      "cost_gp": 18000.0,
+      "weight_lbs": 5.0,
+      "description": "5 charges/day; wearer can target enemy within 60 ft with variety of effects",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Feller's Belt",
+      "name": "Feller's Belt",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": 1.0,
+      "description": "+4 on combat maneuver checks to sunder wooden objects, ignores any hardness possessed by wooden objects, and bypasses the damage reduction of any creatures of the plant or fey type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Imperious Headband",
+      "name": "Imperious Headband",
+      "category": "MagicItems",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": "+4 AC vs. attacks by sentient creatures in wearer's employ. Such creatures must save or treat wearer as if under sanctuary spell.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Ioun Spite Bracers",
+      "name": "Ioun Spite Bracers",
+      "category": "MagicItems",
+      "cost_gp": 15000.0,
+      "weight_lbs": 2.0,
+      "description": "Wearer can attempt a steal maneuver against another person's ioun stone. Bracers can hold up to 4 stones, and stones provide standard benefit. Stones can also be temporarily drained to fire magic missiles.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Life-Reading Eyes",
+      "name": "Life-Reading Eyes",
+      "category": "MagicItems",
+      "cost_gp": 15000.0,
+      "weight_lbs": null,
+      "description": "The wearer can read the emotion and health auras of any creature as per analyze aura (OA).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Mantis Embrace",
+      "name": "Mantis Embrace",
+      "category": "MagicItems",
+      "cost_gp": 50000.0,
+      "weight_lbs": 1.0,
+      "description": "Wearer can attempt specil coup de grace attack when opponent is pinned.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Meduseion",
+      "name": "Meduseion",
+      "category": "MagicItems",
+      "cost_gp": 45000.0,
+      "weight_lbs": 10.0,
+      "description": "All living creatures within 100 feet to take a –2 penalty on saving throws to resist poison or petrification effects. 3/day as a standard action, eyes can make ranged touch attack, 100 ft. range, DC 19 Fort or target transformed to stone.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Mockingskull",
+      "name": "Mockingskull",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Bloodthirsty ~ Armor",
+      "name": "Bloodthirsty",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "+1 to AC enhancement bonus on a round that wearer deals damage with natural or melee weapon; +3 bonus if wearer is raging.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Deceiving ~ Armor",
+      "name": "Deceiving",
+      "category": "Equipmods",
+      "cost_gp": 5000.0,
+      "weight_lbs": null,
+      "description": "Wearer appears to radiate an aura of for the purpose of divination spells that reveal auras, though other spells and effects that target creatures with such an aura have no additional effect.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Malevolent ~ Armor",
+      "name": "Malevolent",
+      "category": "Equipmods",
+      "cost_gp": 5000.0,
+      "weight_lbs": null,
+      "description": "+2 on Bluff and Intimidate checks during combat, adds enhancement bonus to attacks vs.flat-footed or prone targets.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Weeping ~ Shield",
+      "name": "Weeping",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "When activated as a move action, each good-aligned creature within 10 feet takes a –1 penalty on attack rolls, saving throws, ability checks, skill checks, and weapon damage rolls. This mind-affecting effect lasts for 10 minutes or until ended.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Injecting ~ Weapon",
+      "name": "Injecting",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Can hold up to 3 doses of injury poison, a swift action can coat the weapon with 1 dose.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Miserable ~ Weapon",
+      "name": "Miserable",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Each time it deals damage to foes of the type, the creatures' natural energy resistance is halved for 1 round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AoE",
+      "key": "Special Ability ~ Toxic ~ Weapon",
+      "name": "Toxic",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "The save DC of a poison applied to the weapon and delivered via an attack increases by 2. In addition, there is a 25% chance that the poison dose is not expended and can be used for a second attack.",
+      "name_pi_citation": null
+    }
+  ]
+}

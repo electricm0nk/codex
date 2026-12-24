@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Rogue Talent ~ Cursed Strike",
+    "name": "Cursed Strike*",
+    "class": "Rogue",
+    "description": "Once|PREVARLT:RogueTalentLVL,15",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue Talent ~ Cursed Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RogueClassFeatures.SpecialAttack.Extraordinary.RogueAdvancedTalent.AttackOption"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "RogueTalentLVL,10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "Once|PREVARLT:RogueTalentLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": "Twice|PREVARGTEQ:RogueTalentLVL,15|PREVARLT:1,RogueTalentLVL=20"
+      },
+      {
+        "key": "DESC",
+        "value": "Three times|PREVARGTEQ:RogueTalentLVL,20"
+      },
+      {
+        "key": "DESC",
+        "value": "per day, when the relic raider would normally deal sneak attack damage, she can instead forgo all bonus damage to attempt to curse her target (as per the spell bestow curse). The save is DC %1.|10+RogueLVL/2+INT"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rogue Talent ~ Major Magic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Rogue Archetype ~ Relic Raider"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 103,
+    "record_key": "Rogue Talent ~ Cursed Strike"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

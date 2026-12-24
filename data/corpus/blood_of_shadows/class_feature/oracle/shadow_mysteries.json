@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Oracle ~ Shadow Mystery",
+    "name": "Shadow Mysteries",
+    "class": "Oracle",
+    "description": "You draw upon the divine mystery of Shadows to grant your spells and powers.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oracle ~ Shadow Mystery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.OracleMystery.OracleClassFeatures"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShadowMysteriesQualify|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You draw upon the divine mystery of Shadows to grant your spells and powers."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shadow Mystery ~ Final Revelation|PREMULT:2,[PRECLASS:1,Oracle=20],[!PREFACT:1,ABILITIES,Oracle_CF_FinalRevelation=true]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Shadow Mysteries Class Skills|!PREABILITY:1,CATEGORY=Archetype,TYPE.OracleMysterySkills"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Shadow Mystery Revelation|OracleMysteryLevel"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShadowMysteriesQualify|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=1|Blurred Movement|PREMULT:2,[PRECLASS:1,Oracle=2],[!PREABILITY:1,CATEGORY=Archetype,TYPE.OracleMysterySpell2]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=2|Invisibility|PREMULT:2,[PRECLASS:1,Oracle=4],[!PREABILITY:1,CATEGORY=Archetype,TYPE.OracleMysterySpell4]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=3|Deeper Darkness|PREMULT:2,[PRECLASS:1,Oracle=6],[!PREABILITY:1,CATEGORY=Archetype,TYPE.OracleMysterySpell6]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=4|Shadow Step|PREMULT:2,[PRECLASS:1,Oracle=8],[!PREABILITY:1,CATEGORY=Archetype,TYPE.OracleMysterySpell8]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=5|Vampiric Shadow Shield|PREMULT:2,[PRECLASS:1,Oracle=10],[!PREABILITY:1,CATEGORY=Archetype,TYPE.OracleMysterySpell10]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=6|Shadow Walk|PREMULT:2,[PRECLASS:1,Oracle=12],[!PREABILITY:1,CATEGORY=Archetype,TYPE.OracleMysterySpell12]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=7|Invisibility (Mass)|PREMULT:2,[PRECLASS:1,Oracle=14],[!PREABILITY:1,CATEGORY=Archetype,TYPE.OracleMysterySpell14]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=8|Shadow Evocation (Greater)|PREMULT:2,[PRECLASS:1,Oracle=16],[!PREABILITY:1,CATEGORY=Archetype,TYPE.OracleMysterySpell16]"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=9|Shades|PREMULT:2,[PRECLASS:1,Oracle=18],[!PREABILITY:1,CATEGORY=Archetype,TYPE.OracleMysterySpell18]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 87,
+    "record_key": "Oracle ~ Shadow Mystery"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

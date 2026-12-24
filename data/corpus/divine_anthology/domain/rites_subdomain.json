@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Rites Subdomain",
+    "name": "Rites Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Rites Subdomain],[PREVARLT:MagicDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Rites Subdomain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Rites Subdomain=1|Sanctify Corpse|Rites Subdomain=2|Magic Mouth|Rites Subdomain=3|Dispel Magic|Rites Subdomain=4|Imbue with Spell Ability|Rites Subdomain=5|Permanency|Rites Subdomain=6|Antimagic Field|Rites Subdomain=7|Spell Turning|Rites Subdomain=8|Binding|Rites Subdomain=9|Mage's Disjunction"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_domains.lst",
+    "sha256": "0c242ba51790e129964f4169510f574efbaf738e72c56b4950eea1f18156d23e",
+    "line": 12,
+    "record_key": "Rites Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

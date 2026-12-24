@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Kraken Caller ~ Dauntless Swimmer",
+    "name": "Dauntless Swimmer",
+    "class": "Druid",
+    "description": "A kraken caller can always take 10 on Swim checks, even if she is rushed or threatened.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kraken Caller ~ Dauntless Swimmer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Feature.SpecialQuality.Extraordinary.DruidWoodlandStride"
+      },
+      {
+        "key": "DESC",
+        "value": "A kraken caller can always take 10 on Swim checks, even if she is rushed or threatened."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 64,
+    "record_key": "Kraken Caller ~ Dauntless Swimmer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

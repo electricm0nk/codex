@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:01Z",
+  "data": {
+    "key": "Hunter Animal Focus ~ Bear",
+    "name": "Hunter Animal Focus ~ Bear",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "AnimalFocusBearDisabled|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "AnimalFocusBearDisabled,0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities.lst",
+    "sha256": "c3051a5b224d38c2b98a90e5a162878f6641d7186b5c90f279c5aba3fd00a69d",
+    "line": 19,
+    "record_key": "Hunter Animal Focus ~ Bear"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

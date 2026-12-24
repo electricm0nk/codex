@@ -1,0 +1,245 @@
+{
+  "campaign": "Champions of Balance",
+  "generated_by": "scripts/book_lane.py",
+  "id": "champions_of_balance",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "champions_of_balance:class:envoy_of_balance"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 66,
+      "pcgen": 66
+    },
+    "domain": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "feat": {
+      "excluded": {},
+      "held": 12,
+      "pcgen": 12
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "champions_of_balance:monster_ability:counterpoised_creature_smite_bias"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "champions_of_balance:spell:antithetical_constraint",
+          "champions_of_balance:spell:arbitrament",
+          "champions_of_balance:spell:ardor_s_onslaught",
+          "champions_of_balance:spell:counterbalancing_aura",
+          "champions_of_balance:spell:dispel_balance",
+          "champions_of_balance:spell:explosion_of_rot",
+          "champions_of_balance:spell:recentering_drone"
+        ]
+      },
+      "held": 0,
+      "pcgen": 7
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "champions_of_balance:trait:trait_amiable_blunder",
+          "champions_of_balance:trait:trait_balancer_s_banishing",
+          "champions_of_balance:trait:trait_commercial_savvy",
+          "champions_of_balance:trait:trait_elemental_endowment",
+          "champions_of_balance:trait:trait_evident_supporter",
+          "champions_of_balance:trait:trait_inexorable_authority",
+          "champions_of_balance:trait:trait_justiciar",
+          "champions_of_balance:trait:trait_no_escape",
+          "champions_of_balance:trait:trait_unabashed_gall",
+          "champions_of_balance:trait:trait_unpredictable_reactions"
+        ]
+      },
+      "held": 0,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 108,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Dragon Empires Gazetteer",
+      "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
+      "status": "held:dragon_empires_gazetteer"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/champions_of_balance",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_balance --pcgen-path pathfinder/paizo/player_companion/champions_of_balance (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_balance/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_balance --pcgen-path pathfinder/paizo/player_companion/champions_of_balance (after the join's generators), then check",
+      "what": "monster_ability: 1 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_balance/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_balance --pcgen-path pathfinder/paizo/player_companion/champions_of_balance (after the join's generators), then check",
+      "what": "spell: 7 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_balance/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id champions_of_balance --pcgen-path pathfinder/paizo/player_companion/champions_of_balance (after the join's generators), then check",
+      "what": "trait: 10 unit(s) not made in the lane",
+      "where": "data/corpus/champions_of_balance/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id champions_of_balance --pcgen-path pathfinder/paizo/player_companion/champions_of_balance",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/champions_of_balance/"
+    }
+  ],
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 75,
+        "date": "2014-03"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 49,
+        "file": "cob_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 55,
+        "code": "COB"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 65
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 65
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 65
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 65,
+        "code": "COB"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 65
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 62
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 56,
+        "variant": "ChampionsOfBalance"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 56
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 56
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 56
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 74,
+        "variant": "ChampionsOfBalance"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 74,
+        "variant": "ChampionsOfBalance"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 74,
+        "variant": "ChampionsOfBalance"
+      }
+    ]
+  }
+}

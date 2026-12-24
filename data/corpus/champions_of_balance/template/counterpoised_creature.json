@@ -1,0 +1,83 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:48Z",
+  "data": {
+    "key": "Counterpoised Creature",
+    "name": "Counterpoised Creature",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DR",
+        "value": "5/Adamantine|PRELEVEL:MIN=5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CounterpoisedResistanceBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|Adamantine|5|PRELEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PRELEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CounterpoisedResistanceBonus|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus,ColdResistanceBonus,ElectricityResistanceBonus|CounterpoisedResistanceBonus|TYPE=Resistance"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CounterpoisedResistanceBonus|5|PRELEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CounterpoisedResistanceBonus|5|PRELEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Counterpoised Creature ~ Smite Bias|Resistance to Fire|Resistance to Cold|Resistance to Electricity"
+      },
+      {
+        "key": "SR",
+        "value": "CR+5"
+      },
+      {
+        "key": "FACT",
+        "value": "AppliedName|Counterpoised"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_templates.lst",
+    "sha256": "991e99c75bf98e9723b107a3b35a2aa02563810129f8a03e9eba133535951b05",
+    "line": 8,
+    "record_key": "Counterpoised Creature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

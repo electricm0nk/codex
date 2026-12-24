@@ -254,8 +254,8 @@ mod tests {
         .collect();
         assert_eq!(shadowed, expected, "(slug, first book, shadowed book)");
         // Distinct slugs: the same 126 `generic_class_chassis` resolves (122 + the Technomancer + the
-        // first book lane batch's 3 prestige classes).
-        assert_eq!(first.len(), 126);
+        // first book lane batch's 3 prestige classes + the fourth batch's Envoy of Balance).
+        assert_eq!(first.len(), 127);
     }
 
     #[test]
@@ -303,8 +303,8 @@ mod tests {
         // `advanced_players_guide` (+17: 6 base, Antipaladin, 2 `Ex-*`, 8
         // prestige; Eidolon is `Monster`) appended -- the same +44 as
         // `generic_class_chassis`'s 78 -> 122, since neither book repeats a slug.
-        // + technology_guide's Technomancer: 126. + the first book lane batch's 3 prestige classes: 129.
-        assert_eq!(records.len(), 129);
+        // + technology_guide's Technomancer: 126. + the first book lane batch's 3 prestige classes: 129. + Envoy of Balance: 130.
+        assert_eq!(records.len(), 130);
     }
 
     #[test]
@@ -391,8 +391,8 @@ mod tests {
         // + technology_guide's Technomancer: 113.
         // + 1: the two Cyphermage printings now share a neutral slug, and only one book declares
         // the name product identity, so one prints the name and the other the neutral name: 114.
-        // + the first book lane batch's 3 prestige classes: 117.
-        assert_eq!(distinct.len(), 117);
+        // + the first book lane batch's 3 prestige classes: 117. + the fourth batch's Envoy of Balance: 118.
+        assert_eq!(distinct.len(), 118);
         // None shares a display name with an existing CRB/PU row (would
         // silently merge into an unrelated progression otherwise).
         let crb_pu_names = [

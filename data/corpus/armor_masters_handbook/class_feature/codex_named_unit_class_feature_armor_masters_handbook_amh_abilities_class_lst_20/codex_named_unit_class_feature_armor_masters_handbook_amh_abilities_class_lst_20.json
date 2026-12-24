@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20)",
+    "name": "Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.CavalierArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cavalier=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20)_Tactician=True,Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20)_ExpertTrainer=True,Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20)_Banner=True,Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20)_GreaterTactician=True,Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20)_DemandingChallenge=True,Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20)_MasterTactician=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20) ~ Shield Expertise|PRECLASS:1,Cavalier=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20) ~ Deflective Shield|PRECLASS:1,Cavalier=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20) ~ Heraldic Banner|PRECLASS:1,Cavalier=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20) ~ Soul Shield|PRECLASS:1,Cavalier=9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20) ~ Defensive Challenge|PRECLASS:1,Cavalier=12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20) ~ Heart Shield|PRECLASS:1,Cavalier=17"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_Tactician|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_ExpertTrainer|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_Banner|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_GreaterTactician|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_DemandingChallenge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_Archetype_MasterTactician|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_CF_Tactician|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_CF_ExpertTrainer|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_CF_GreaterTactician|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_CF_DemandingChallenge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Cavalier_CF_MasterTactician|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+    "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+    "line": 20,
+    "record_key": "Codex-Named Unit (class_feature_armor_masters_handbook_amh_abilities_class_lst_20)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "armor_masters_handbook:amh_abilities_class.lst:20"
+  }
+}

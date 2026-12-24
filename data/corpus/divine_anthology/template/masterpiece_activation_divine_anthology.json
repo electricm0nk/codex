@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Masterpiece Activation Divine Anthology",
+    "name": "Masterpiece Activation Divine Anthology",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Exhilarating Prayer of Grace|PREMULT:1,[PRESPELL:1,Masterpiece (Exhilarating Prayer of Grace)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Exhilarating Prayer of Grace)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Hymn of Restorative Harmonics|PREMULT:1,[PRESPELL:1,Masterpiece (Hymn of Restorative Harmonics)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Hymn of Restorative Harmonics)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Stirring Discourse of the Mind|PREMULT:1,[PRESPELL:1,Masterpiece (Stirring Discourse of the Mind)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Stirring Discourse of the Mind)]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_templates.lst",
+    "sha256": "ba3103b2c03184d2e47500ffe99ec3d0b5d29de4649952cf257e388a06808f67",
+    "line": 5,
+    "record_key": "Masterpiece Activation Divine Anthology"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

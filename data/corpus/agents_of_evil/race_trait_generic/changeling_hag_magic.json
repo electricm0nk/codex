@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:21Z",
+  "data": {
+    "key": "Changeling ~ Hag Magic",
+    "name": "Hag Magic",
+    "description": "Some changelings develop a gift for spellcasting instead of their mothers' overtly fearsome traits. A changeling with this trait displays one or more stark white streaks in her hair as a child. The DCs of any saving throws against enchantment spells she casts increase by 1, and if her Charisma score is 11 or higher, she also gains the following spell-like abilities, usable once per day each: dancing lights, detect magic, disguise self, and pass without trace. The caster level of these spell-like abilities is equal to the changeling's character level. The DC for these spell-like abilities is equal to 10 + the spell's level + the changeling's Charisma modifier.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Changeling ~ Hag Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Changeling Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Changeling ~ Hag Magic],[!PREFACT:1,ABILITIES,Changeling_ReplaceClaws=True,Changeling_ReplaceNaturalArmor=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Some changelings develop a gift for spellcasting instead of their mothers' overtly fearsome traits. A changeling with this trait displays one or more stark white streaks in her hair as a child. The DCs of any saving throws against enchantment spells she casts increase by 1, and if her Charisma score is 11 or higher, she also gains the following spell-like abilities, usable once per day each: dancing lights, detect magic, disguise self, and pass without trace. The caster level of these spell-like abilities is equal to the changeling's character level. The DC for these spell-like abilities is equal to 10 + the spell's level + the changeling's Charisma modifier."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the claws and natural armor racial abilities.|!PREABILITY:1,CATEGORY=Special Ability,Changeling ~ Hag Magic"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spell-Like Ability|AUTOMATIC|Racial SLA ~ Dancing Lights|Racial SLA ~ Detect Magic|Racial SLA ~ Disguise Self|Racial SLA ~ Pass without Trace|PRESTAT:1,CHA=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.Enchantment|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "FACT",
+        "value": "Changeling_ReplaceClaws|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Changeling_ReplaceNaturalArmor|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_race.lst",
+    "sha256": "55d5e6cafea90a62130145a4d5f336ae0e12c88bf67e697813a3fb240d6003c3",
+    "line": 9,
+    "record_key": "Changeling ~ Hag Magic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Umbral Scion ~ Crippling Darkness",
+    "class": "Sorcerer",
+    "level": 13,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+      "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+      "line": 192
+    }
+  },
+  {
+    "key": "Umbral Scion ~ Diminished Spellcasting",
+    "class": "Sorcerer",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+      "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+      "line": 192
+    }
+  },
+  {
+    "key": "Umbral Scion ~ Encroaching Darkness",
+    "class": "Sorcerer",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+      "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+      "line": 192
+    }
+  },
+  {
+    "key": "Umbral Scion ~ Potent Shadows",
+    "class": "Sorcerer",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+      "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+      "line": 192
+    }
+  },
+  {
+    "key": "Umbral Scion ~ Shrouded Spells",
+    "class": "Sorcerer",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+      "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+      "line": 192
+    }
+  }
+]

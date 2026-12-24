@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Alchemy Subdomain (Artifice)",
+    "name": "Alchemy Subdomain (Artifice)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "2,[PREMULT:1,[PREDOMAIN:1,Alchemy Subdomain (Artifice)],[PREVARLT:ArtificeDomain,1]],[!PREDOMAIN:1,Alchemy Subdomain (Magic)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Alchemy Subdomain (Artifice)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Alchemy Subdomain (Artifice)=1|Animate Rope|Alchemy Subdomain (Artifice)=2|Touch Injection|Alchemy Subdomain (Artifice)=3|Stone Shape|Alchemy Subdomain (Artifice)=4|Amplify Elixir|Alchemy Subdomain (Artifice)=5|Fabricate|Alchemy Subdomain (Artifice)=6|Delayed Consumption|Alchemy Subdomain (Artifice)=7|Wall of Iron|Alchemy Subdomain (Artifice)=8|Statue|Alchemy Subdomain (Artifice)=9|Prismatic Sphere"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_domains.lst",
+    "sha256": "0c242ba51790e129964f4169510f574efbaf738e72c56b4950eea1f18156d23e",
+    "line": 5,
+    "record_key": "Alchemy Subdomain (Artifice)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

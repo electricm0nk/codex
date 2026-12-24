@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 600.0,
+    "description": "Injury; Fort DC 18; Onset 1 round; Freq 1 round (4); Effect 1d2 Wis dmg and blindness 1 round; Secondary effect blindness for 24 hours; Cure 1 saves",
+    "key": "Poison (Tears of Perfection)",
+    "name": "Poison (Tears of Perfection)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "600"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury; Fort DC 18; Onset 1 round; Freq 1 round (4); Effect 1d2 Wis dmg and blindness 1 round; Secondary effect blindness for 24 hours; Cure 1 saves"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 18,
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equip_general.lst",
+    "record_key": "Poison (Tears of Perfection)",
+    "sha256": "5bfb0c4810dda96ca975c5c4a5698c783101b2cbf1c8e2fa96ea091b0b90013e"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

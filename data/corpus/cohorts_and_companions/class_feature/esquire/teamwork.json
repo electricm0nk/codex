@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Esquire ~ Teamwork",
+    "name": "Teamwork",
+    "class": "Cavalier",
+    "description": "As long as an esquire and his aide-de-camp are adjacent, the aide-de-camp is treated as having any teamwork feats the esquire has. They also share any teamwork feats that function when two or more allies threaten the same target, as long as they both threaten the same target. ",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Esquire ~ Teamwork"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.EsquireClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "As long as an esquire and his aide-de-camp are adjacent, the aide-de-camp is treated as having any teamwork feats the esquire has. They also share any teamwork feats that function when two or more allies threaten the same target, as long as they both threaten the same target. "
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 35,
+    "record_key": "Esquire ~ Teamwork"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

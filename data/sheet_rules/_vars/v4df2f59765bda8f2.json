@@ -1,0 +1,1 @@
+{"var":"v4df2f59765bda8f2","label":"Alchemist Gloom Additional Dice","declared_by":["blood_of_shadows:class_feature:gloom_chymist_gloom"],"contributions":[{"rule_id":"blood_of_shadows:class_feature:gloom_chymist_gloom","expr":{"Div":[{"Sum":[{"Var":"v7b298b65a6bc1dfa"},{"Const":-1}]},{"Const":2}]},"when":"Always"}],"provenance":{}}

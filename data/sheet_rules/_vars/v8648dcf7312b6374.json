@@ -1,0 +1,1 @@
+{"var":"v8648dcf7312b6374","label":"Arcanotoxin Frequency","declared_by":["black_markets:class_feature:arcanotoxin_frequency"],"contributions":[{"rule_id":"black_markets:class_feature:arcanotoxin_frequency","expr":{"Const":2},"when":"Always"}],"provenance":{}}

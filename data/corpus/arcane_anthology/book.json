@@ -1,0 +1,281 @@
+{
+  "campaign": "Arcane Anthology",
+  "generated_by": "scripts/book_lane.py",
+  "id": "arcane_anthology",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 16,
+      "pcgen": 16
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 75,
+      "pcgen": 75
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "arcane_anthology:equipment:the_last_azlanti_s_analects"
+        ]
+      },
+      "held": 17,
+      "pcgen": 18
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "arcane_anthology:feat:extra_spontaneous_spell_mastery"
+        ]
+      },
+      "held": 10,
+      "pcgen": 11
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "arcane_anthology:spell:aroden_s_magic_army",
+          "arcane_anthology:spell:aroden_s_magic_army_cleric",
+          "arcane_anthology:spell:aroden_s_spellsword",
+          "arcane_anthology:spell:aroden_s_spellsword_cleric_warpriest",
+          "arcane_anthology:spell:artificer_s_curse",
+          "arcane_anthology:spell:banishing_blade",
+          "arcane_anthology:spell:banishing_blade_cleric",
+          "arcane_anthology:spell:celestial_healing",
+          "arcane_anthology:spell:celestial_healing_greater",
+          "arcane_anthology:spell:create_armaments",
+          "arcane_anthology:spell:cyclic_reincarnation",
+          "arcane_anthology:spell:deft_digits",
+          "arcane_anthology:spell:dissolution",
+          "arcane_anthology:spell:emblem_of_greed",
+          "arcane_anthology:spell:expeditious_construction",
+          "arcane_anthology:spell:find_fault",
+          "arcane_anthology:spell:fool_s_gold",
+          "arcane_anthology:spell:force_sword",
+          "arcane_anthology:spell:foretell_failure",
+          "arcane_anthology:spell:full_pouch",
+          "arcane_anthology:spell:grand_destiny",
+          "arcane_anthology:spell:guardian_monument_greater",
+          "arcane_anthology:spell:guardian_monument_lesser",
+          "arcane_anthology:spell:heckle",
+          "arcane_anthology:spell:human_potential",
+          "arcane_anthology:spell:human_potential_mass",
+          "arcane_anthology:spell:jatambe_s_ire",
+          "arcane_anthology:spell:jatembe_s_ire",
+          "arcane_anthology:spell:last_azlanti_s_defending_sword",
+          "arcane_anthology:spell:last_azlanti_s_defending_sword_mass",
+          "arcane_anthology:spell:legendary_proportions",
+          "arcane_anthology:spell:linked_legacy",
+          "arcane_anthology:spell:liquefy",
+          "arcane_anthology:spell:mask_from_divination",
+          "arcane_anthology:spell:open_arms",
+          "arcane_anthology:spell:perfect_placement",
+          "arcane_anthology:spell:planar_inquiry",
+          "arcane_anthology:spell:rags_to_riches",
+          "arcane_anthology:spell:rune_of_ruin",
+          "arcane_anthology:spell:splinter_spell_resistance",
+          "arcane_anthology:spell:stage_fright",
+          "arcane_anthology:spell:tears_to_wine",
+          "arcane_anthology:spell:tough_crowd",
+          "arcane_anthology:spell:transmutation",
+          "arcane_anthology:spell:transmute_golem"
+        ]
+      },
+      "held": 0,
+      "pcgen": 45
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "arcane_anthology:trait:trait_arodenite_historian",
+          "arcane_anthology:trait:trait_arodenite_sword_training",
+          "arcane_anthology:trait:trait_founder_s_heritage",
+          "arcane_anthology:trait:trait_reassuring_advice",
+          "arcane_anthology:trait:trait_scholar_of_the_analects",
+          "arcane_anthology:trait:trait_siege_defender",
+          "arcane_anthology:trait:trait_stabbing_spells"
+        ]
+      },
+      "held": 0,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 119,
+    "records_redacted": 35,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Paths of Prestige",
+      "path": null,
+      "reason": "not in the pinned data",
+      "status": "excluded"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/arcane_anthology",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 64,
+        "date": "2016-01"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 41,
+        "file": "arca_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 48,
+        "code": "ArcA"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 58
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 58
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 58
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 58,
+        "code": "ArcA"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 58
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 54
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 47,
+        "variant": "ArcaneAnthology"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 47
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 47
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 47
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 64,
+        "variant": "ArcaneAnthology"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 64,
+        "variant": "ArcaneAnthology"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 64,
+        "variant": "ArcaneAnthology"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology (after the join's generators), then check",
+      "what": "equipment: 1 unit(s) not made in the lane",
+      "where": "data/corpus/arcane_anthology/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/arcane_anthology/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology (after the join's generators), then check",
+      "what": "spell: 45 unit(s) not made in the lane",
+      "where": "data/corpus/arcane_anthology/spell/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology (after the join's generators), then check",
+      "what": "trait: 7 unit(s) not made in the lane",
+      "where": "data/corpus/arcane_anthology/trait/"
+    },
+    {
+      "command": "export PATH=$HOME/cargo-target/stc50-lane-tool/bin:$PATH; python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology",
+      "what": "book_lane_data not on PATH: member typing and the _settled bundles not made",
+      "where": "data/corpus/arcane_anthology/"
+    },
+    {
+      "command": "grep -n -F 'INCLUDES=Paths of Prestige' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/arcane_anthology\"/*.pcc",
+      "what": "needed campaign 'Paths of Prestige' excluded: not in the pinned data",
+      "where": "pathfinder/paizo/player_companion/arcane_anthology/*.pcc"
+    }
+  ]
+}

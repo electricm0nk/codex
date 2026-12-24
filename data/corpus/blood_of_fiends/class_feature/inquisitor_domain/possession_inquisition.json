@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Possession Inquisition",
+    "name": "Possession Inquisition",
+    "class": "Inquisitor Domain",
+    "description": "You can invade the bodies of lesser beings and command them to bend to your will.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Possession Inquisition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain.Inquisition"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPossessionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPossessionDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPossessionTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can invade the bodies of lesser beings and command them to bend to your will."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Possession Domain ~ Self-Control"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Possession Domain ~ Beast Ride|PREVARGTEQ:DomainPossessionLVL,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Possession Domain ~ Body Snatch|PREVARGTEQ:DomainPossessionLVL,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPossessionLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPossessionDC|10+(DomainPossessionLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPossessionTimes|DomainPowerTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 22,
+    "record_key": "Inquisitor Domain ~ Possession Inquisition"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

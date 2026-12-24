@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Revered Guidance",
+    "category": "General",
+    "name": "Revered Guidance",
+    "description": "You were selected by your celestial ancestor to be a guide for a chosen people, and serve as a beacon of hope in times of despair. You were selected by your celestial ancestor to be a guide for a chosen people, and serve as a beacon of hope in times of despair. Select one of the following creature subtypes: dwarf, elf, gnome, halfling, human, or orc. You gain a +4 racial bonus on Diplomacy checks made to influence creatures of the selected subtype.",
+    "prerequisites": [
+      "PREMULT:2,[PREFACT:1,TEMPLATES,IsAasimar=true],[!PRECLASS:1,TYPE.PC=2]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst",
+    "sha256": "6adb6498049441bfbcfe0be0b218ba14bd03abfe2016ac11ad4792d4de4fccce",
+    "line": 16,
+    "record_key": "Revered Guidance"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

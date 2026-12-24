@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Fetchling ~ Deep Shadow Explorer",
+    "name": "Deep Shadow Explorer",
+    "description": "Fetchlings who widely explore the Shadow Plane learn to confront fearsome things best left undescribed. Fetchlings with this racial trait gain a +2 racial bonus on all saves against fear effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fetchling ~ Deep Shadow Explorer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Fetchling Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Fetchling ~ Deep Shadow Explorer],[!PREFACT:1,ABILITIES,Fetchling_ReplaceSkilled=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Fetchlings who widely explore the Shadow Plane learn to confront fearsome things best left undescribed. Fetchlings with this racial trait gain a +2 racial bonus on all saves against fear effects."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the skilled racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Fetchling ~ Deep Shadow Explorer"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SaveBonus_vs_Fear|2|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 racial bonus on all saves against fear effects."
+      },
+      {
+        "key": "FACT",
+        "value": "Fetchling_ReplaceSkilled|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 31,
+    "record_key": "Fetchling ~ Deep Shadow Explorer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

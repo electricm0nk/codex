@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:37:02Z",
+  "data": {
+    "key": "Dragon Subdomain",
+    "name": "Dragon Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Dragon Subdomain],[PREVARLT:ScalykindDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Venomous Stare|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Scalykind)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Dragonbreath|PREVARGTEQ:DomainScalykindLVL,4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ScalykindDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainScalykindLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainScalykindDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainScalykindTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainScalykindAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ScalykindDomain|1|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainScalykindLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainScalykindDC|10+(DomainScalykindLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainScalykindTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainScalykindAbilityTriggerLVL|DomainAbilityTriggerLVL|TYPE=Domain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Dragon Subdomain=1|Magic Fang|Dragon Subdomain=2|Animal Trance|Dragon Subdomain=3|Draconic Reservoir|Dragon Subdomain=4|Dragon's Breath|Dragon Subdomain=5|Animal Growth (Reptiles Only)|Dragon Subdomain=6|Form Of The Dragon I|Dragon Subdomain=7|Creeping Doom|Dragon Subdomain=8|Animal Shapes (Reptiles Only)|Dragon Subdomain=9|Shapechange"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Scalykind"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_domains.lst",
+    "sha256": "fe06c0e9323defeaf613f068ccf40ff24d8ca3e6b32752ed2ea9d484ff6e6dfb",
+    "line": 9,
+    "record_key": "Dragon Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

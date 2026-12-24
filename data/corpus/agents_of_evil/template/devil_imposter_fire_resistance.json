@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:33:21Z",
+  "data": {
+    "key": "Devil Imposter Fire Resistance",
+    "name": "Devil Imposter Fire Resistance",
+    "raw_tokens": [
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Unchained Eidolon Evolution,Unchained Evolution ~ Resistance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Unchained Eidolon Evolution|AUTOMATIC|Unchained Evolution ~ Resistance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Unchained Eidolon Resistance|AUTOMATIC|Eidolon Resistance to fire"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_EidolonResistance|-1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/support/aoe_templates_pu.lst",
+    "sha256": "9859f3b98edd78be5cb2be115e94b92aa752ab46b8550e12f08fea648aedd226",
+    "line": 3,
+    "record_key": "Devil Imposter Fire Resistance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "key": "Student of War ~ Martial Stance",
+    "name": "Stance / Martial",
+    "class": "Student of War",
+    "description": "+%1 insight bonus on attack and damage rolls against the target.|SoWKnowEnemy|PREVARLT:SoWLvl,4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Student of War ~ Martial Stance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 insight bonus on attack and damage rolls against the target.|SoWKnowEnemy|PREVARLT:SoWLvl,4"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 insight bonus on attack and damage rolls against the target. You are treated as having the Critical Focus feat for the purpose of attacks against the studied foe.|SoWKnowEnemy|PREVARGTEQ:SoWLvl,4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 50,
+    "record_key": "Student of War ~ Martial Stance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

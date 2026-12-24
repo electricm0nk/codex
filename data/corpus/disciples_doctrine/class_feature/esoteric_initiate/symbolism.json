@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Esoteric Initiate ~ Symbolism",
+    "name": "Symbolism",
+    "class": "Esoteric Initiate",
+    "description": "An initiate who spends 1 minute carefully studying any written work can understand its gist even if he doesn't speak the language in which the text is written. %1 times per day, the initiate can cast comprehend languages (CL %1) as a spell-like ability to read a written work. If he uses symbolism to read a portion of the work that contains a hidden message or a cypher, he is automatically granted a Linguistics check with a +%1 bonus to decipher the message.|OccultistLvl",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Esoteric Initiate ~ Symbolism"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OccultistClassFeatures.EsotericInitiateClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "An initiate who spends 1 minute carefully studying any written work can understand its gist even if he doesn't speak the language in which the text is written. %1 times per day, the initiate can cast comprehend languages (CL %1) as a spell-like ability to read a written work. If he uses symbolism to read a portion of the work that contains a hidden message or a cypher, he is automatically granted a Linguistics check with a +%1 bonus to decipher the message.|OccultistLvl"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/support/dd_abilities_class_oa.lst",
+    "sha256": "a3659037d491cd4388465d2cbaf19f7737f2c801a8a6feff3de3330d381eb451",
+    "line": 26,
+    "record_key": "Esoteric Initiate ~ Symbolism"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Extra Impromptu Sneak Attack",
+    "category": "Combat",
+    "name": "Extra Impromptu Sneak Attack",
+    "description": "You are particularly adept at striking at your opponents who are unaware of your presence. You can perform one additional impromptu sneak attack each day.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Arcane Trickster ~ Impromptu Sneak Attack",
+      "PRETEXT:Impromptu sneak attack class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 26,
+    "record_key": "Extra Impromptu Sneak Attack"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

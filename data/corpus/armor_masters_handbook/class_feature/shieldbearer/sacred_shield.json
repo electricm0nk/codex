@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Shieldbearer ~ Sacred Shield",
+    "name": "Sacred Shield",
+    "class": "Warpriest",
+    "description": "At 4th level, the shieldbearer gains the ability to enhance his shield with divine power as a swift action. This power grants the shield a +%1 enhancement bonus (this bonus does not act as an attack or damage bonus when the shield is used in a shield bash). The shieldbearer can use this ability %2 minutes per day. This duration must be used in 1-minute increments, but they don't need to be consecutive. These bonuses stack with any existing bonuses the shield might have, to a maximum of +5. The shieldbearer can enhance his shield with any of the following armor special abilities: arrow deflection, blinding, fortification (heavy, light, or moderate), reflecting, and spell resistance (13, 15, 17, and 19). Adding any of these special abilities replaces an amount of bonus equal to the special ability's base cost (see Table 15-4 on page 463 of the Core Rulebook). Duplicate abilities do not stack. The shield must have at least a +1 enhancement bonus before any other special abilities can be added. The enhancement bonus and shield special abilities are determined the first time the ability is used each day and cannot be changed until the next day. These bonuses apply only while the shieldbearer is wielding the shield, and end immediately if the shield is removed or leaves the shieldbearer's possession. This ability can be ended as a free action at the start of the shieldbearer's turn. This ability cannot be applied to a shield. When the shieldbearer uses this ability, he can also use his sacred weapon ability as a free action by expending one use of his fervor.|ShieldbearerSacredShieldEnhancement|ShieldbearerSacredShieldUses",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shieldbearer ~ Sacred Shield"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warpriest Class Features.ShieldbearerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShieldbearerSacredShieldEnhancement|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShieldbearerSacredShieldUses|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 4th level, the shieldbearer gains the ability to enhance his shield with divine power as a swift action. This power grants the shield a +%1 enhancement bonus (this bonus does not act as an attack or damage bonus when the shield is used in a shield bash). The shieldbearer can use this ability %2 minutes per day. This duration must be used in 1-minute increments, but they don't need to be consecutive. These bonuses stack with any existing bonuses the shield might have, to a maximum of +5. The shieldbearer can enhance his shield with any of the following armor special abilities: arrow deflection, blinding, fortification (heavy, light, or moderate), reflecting, and spell resistance (13, 15, 17, and 19). Adding any of these special abilities replaces an amount of bonus equal to the special ability's base cost (see Table 15-4 on page 463 of the Core Rulebook). Duplicate abilities do not stack. The shield must have at least a +1 enhancement bonus before any other special abilities can be added. The enhancement bonus and shield special abilities are determined the first time the ability is used each day and cannot be changed until the next day. These bonuses apply only while the shieldbearer is wielding the shield, and end immediately if the shield is removed or leaves the shieldbearer's possession. This ability can be ended as a free action at the start of the shieldbearer's turn. This ability cannot be applied to a shield. When the shieldbearer uses this ability, he can also use his sacred weapon ability as a free action by expending one use of his fervor.|ShieldbearerSacredShieldEnhancement|ShieldbearerSacredShieldUses"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldbearerSacredShieldEnhancement|min(5,WarpriestLVL/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldbearerSacredShieldUses|WarpriestLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+    "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+    "line": 83,
+    "record_key": "Shieldbearer ~ Sacred Shield"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

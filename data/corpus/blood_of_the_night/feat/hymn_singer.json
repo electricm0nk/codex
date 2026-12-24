@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Hymn Singer",
+    "category": "General",
+    "name": "Hymn Singer",
+    "description": "Your music is infused with your faith. When using bardic performance, you may choose to play, recite, or sing a religious song or piece of scripture of your faith. Each round of bardic performance you spend in this way, you count as presenting a holy symbol, chanting prayers, or ringing a hand bell for the purpose of keeping vampires at bay.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Bardic Performance",
+      "PREALIGN:LG,CG,NG",
+      "PREDEITY:1,Y",
+      "PRETEXT:Bardic performance, good alignment, worshiper of a good deity."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_night/botn_feats.lst",
+    "sha256": "2ca11d07cf2d4af988ee837819a31b77346c8f3ada549902f01b8c5c0d0bcd73",
+    "line": 13,
+    "record_key": "Hymn Singer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

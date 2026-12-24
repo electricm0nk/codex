@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Envoy of Balance ~ Scales of Mortality",
+    "name": "Scales of Mortality",
+    "class": "Envoy of Balance",
+    "description": "Once per day as a standard action, an envoy of balance can make a melee touch attack, delivering a killing touch against a living, non-neutral creature. If the attack hits, treat as a power word kill spell. If killled, the envoy of balance becomes aware of that creature's alignment. She may then touch the remains of another dead creature with an alignment opposite to, Hit Dice less than or equal to, the slain creature's. This revives the second dead creature as if via true resurrection.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Envoy of Balance ~ Scales of Mortality"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.EoBClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as a standard action, an envoy of balance can make a melee touch attack, delivering a killing touch against a living, non-neutral creature. If the attack hits, treat as a power word kill spell. If killled, the envoy of balance becomes aware of that creature's alignment. She may then touch the remains of another dead creature with an alignment opposite to, Hit Dice less than or equal to, the slain creature's. This revives the second dead creature as if via true resurrection."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 65,
+    "record_key": "Envoy of Balance ~ Scales of Mortality"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": null,
+    "description": "This metal +1 klar is shaped like the head of a storm roc, whose sharp feathers serve as the klar's spikes, and it hums and crackles like a distant stormy sky. When used to make a shield bash attack, a Storval's fang deals an additional 1d6 points of sonic damage. In addition, the wielder gains electricity resistance 5. When the wielder confirms a critical hit with a Storval's fang, it unleashes a thunderclap, deafening the target of the critical hit for 1 minute unless that target succeeds at a DC 16 Fortitude saving throw. If the wielder of a Storval's fang also wields a Storval's thunder and uses the Thunder and Fang feat, each weapon deals an additional 1d6 points of electricity damage, the DCs to negate their critical hit effects increase by 2, and a creature that fails such a saving throw is also pushed back 10 feet and knocked prone.",
+    "key": "Storval's Fang",
+    "name": "Storval's Fang",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +1 ~ Shield.Special Ability ~ Enhancement Cost|37150"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "DESC",
+        "value": "This metal +1 klar is shaped like the head of a storm roc, whose sharp feathers serve as the klar's spikes, and it hums and crackles like a distant stormy sky. When used to make a shield bash attack, a Storval's fang deals an additional 1d6 points of sonic damage. In addition, the wielder gains electricity resistance 5. When the wielder confirms a critical hit with a Storval's fang, it unleashes a thunderclap, deafening the target of the critical hit for 1 minute unless that target succeeds at a DC 16 Fortitude saving throw. If the wielder of a Storval's fang also wields a Storval's thunder and uses the Thunder and Fang feat, each weapon deals an additional 1d6 points of electricity damage, the DCs to negate their critical hit effects increase by 2, and a creature that fails such a saving throw is also pushed back 10 feet and knocked prone."
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|6th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|19,312 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Magic Arms and Armor, lightning bolt, resist energy, sound burst, creator must be of Shoanti descent"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 30,
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_equip_general.lst",
+    "record_key": "Storval's Fang",
+    "sha256": "c981284b0cfd4663b5be234f2af5d9e2c3a68bc7f723bad0211192062e311f0f"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

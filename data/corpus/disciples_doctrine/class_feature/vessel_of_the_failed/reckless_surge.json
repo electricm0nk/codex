@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Vessel of the Failed ~ Reckless Surge",
+    "name": "Reckless Surge",
+    "class": "Vessel of the Failed",
+    "description": "A vessel of the failed can attempt to tap into his spirit's bravado-though harnessing such moxie is never guaranteed. If the vessel allows his spirit to gain 2 additional points of influence over him after failing a d20 roll that was modified by his spirit bonus, there is a 75%% chance (1-75 on a d%%) that he can add %1d%2 to the check's result without taking an action. However, there is a 25%% chance (76-100 on a d%%) that the vessel instead gains no bonus from this ability. The vessel of the failed must allow his spirit to gain the 2 points of influence over him before determining whether he receives any bonus. The vessel of the failed can use the spirit surge ability as normal. However, using reckless surge in the way described above always requires the vessel to allow his spirit to gain 2 additional points of influence over him, regardless of abilities that allow him to otherwise use spirit surge without incurring influence (such as taboo or spirit mastery). This alters spirit surge.|RecklessSurgeDice|RecklessSurgeDie",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vessel of the Failed ~ Reckless Surge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.VesseloftheFailedClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RecklessSurgeDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RecklessSurgeDie|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A vessel of the failed can attempt to tap into his spirit's bravado-though harnessing such moxie is never guaranteed. If the vessel allows his spirit to gain 2 additional points of influence over him after failing a d20 roll that was modified by his spirit bonus, there is a 75%% chance (1-75 on a d%%) that he can add %1d%2 to the check's result without taking an action. However, there is a 25%% chance (76-100 on a d%%) that the vessel instead gains no bonus from this ability. The vessel of the failed must allow his spirit to gain the 2 points of influence over him before determining whether he receives any bonus. The vessel of the failed can use the spirit surge ability as normal. However, using reckless surge in the way described above always requires the vessel to allow his spirit to gain 2 additional points of influence over him, regardless of abilities that allow him to otherwise use spirit surge without incurring influence (such as taboo or spirit mastery). This alters spirit surge.|RecklessSurgeDice|RecklessSurgeDie"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RecklessSurgeDice|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RecklessSurgeDie|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RecklessSurgeDie|2|PREVARGTEQ:MediumLVL,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RecklessSurgeDie|2|PREVARGTEQ:MediumLVL,20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/support/dd_abilities_class_oa.lst",
+    "sha256": "a3659037d491cd4388465d2cbaf19f7737f2c801a8a6feff3de3330d381eb451",
+    "line": 13,
+    "record_key": "Vessel of the Failed ~ Reckless Surge"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

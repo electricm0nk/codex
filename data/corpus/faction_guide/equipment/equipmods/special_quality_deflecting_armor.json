@@ -1,0 +1,82 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 1000.0,
+    "description": "If attacked by a bludgeoning or slashing melee weapon that misses by 5 or less, wearer gains +1 on his next melee attack roll against that opponent if made in the next round.",
+    "key": "Special Quality ~ Deflecting ~ Armor",
+    "name": "Deflecting",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "MOVEADD",
+          "TYPE.Walk",
+          "-5",
+          "!PREABILITY:1,CATEGORY=Internal,Steady"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "10"
+        ]
+      },
+      {
+        "qualifiers": [
+          "ITEMCOST",
+          "TYPE.Enhancement.WEAPON",
+          "500"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Deflecting ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "If attacked by a bludgeoning or slashing melee weapon that misses by 5 or less, wearer gains +1 on his next melee attack roll against that opponent if made in the next round."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 18,
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equipmods.lst",
+    "record_key": "Special Quality ~ Deflecting ~ Armor",
+    "sha256": "9561efbf97c4c24bce988dbce2bd0bc8005843880164082c111764aa8c68692e"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

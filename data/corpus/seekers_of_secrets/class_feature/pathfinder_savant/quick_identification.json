@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Pathfinder Savant ~ Quick Identification",
+    "name": "Quick Identification",
+    "class": "Pathfinder Savant",
+    "description": "You may use identify as a swift action. You may do this %1/day.|PaSIdentifyTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Savant ~ Quick Identification"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PaSIdentifyTimes|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Pathfinder Savant|TIMES=PaSIdentifyTimes|CASTERLEVEL=PaSLvl|Identify"
+      },
+      {
+        "key": "DESC",
+        "value": "You may use identify as a swift action. You may do this %1/day.|PaSIdentifyTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 30,
+    "record_key": "Pathfinder Savant ~ Quick Identification"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

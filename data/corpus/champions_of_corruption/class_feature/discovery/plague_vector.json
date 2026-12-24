@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Discovery ~ Plague Vector",
+    "name": "Plague Vector",
+    "class": "Alchemist",
+    "description": "This operates as plague bomb except for the following changes. The chosen disease's save DC is %1. Any creatures affected by the chosen disease become vectors for it, spreading the disease through physical contact for a number of days equal to the alchemist's Intelligence modifier (minimum 1). The save DC to avoid contracting the disease from the vector is the same as the DC used for this discovery.|10+(AlchemistDiscoveryLVL/2+INT)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Plague Vector"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialAttack.AlchemistDiscovery"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Discovery ~ Plague Bomb"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DiscoveryQualifyLVL,14"
+      },
+      {
+        "key": "DESC",
+        "value": "This operates as plague bomb except for the following changes. The chosen disease's save DC is %1. Any creatures affected by the chosen disease become vectors for it, spreading the disease through physical contact for a number of days equal to the alchemist's Intelligence modifier (minimum 1). The save DC to avoid contracting the disease from the vector is the same as the DC used for this discovery.|10+(AlchemistDiscoveryLVL/2+INT)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 46,
+    "record_key": "Discovery ~ Plague Vector"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

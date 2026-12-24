@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Ambuscading Spell",
+    "category": "General",
+    "name": "Ambuscading Spell",
+    "description": "Your spells are particularly effective against those caught unawares. During a surprise round, your opponents that have not yet acted take a -2 penalty on saving throws against spells you cast. Creatures that have already acted take a -1 penalty during the surprise round.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 13,
+    "record_key": "Ambuscading Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:40:01Z",
+  "data": {
+    "key": "Devil Impostor ~ Devil's Tongue",
+    "name": "Devil's Tongue",
+    "class": "Summoner",
+    "description": "The devil impostor’s eidolon can apply its master’s skill ranks and proficiency bonuses when attempting Bluff, Diplomacy, and Intimidate skill checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Devil Impostor ~ Devil's Tongue"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Summoner Class Feature.DevilImpostorClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "The devil impostor’s eidolon can apply its master’s skill ranks and proficiency bonuses when attempting Bluff, Diplomacy, and Intimidate skill checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/support/aoe_abilities_class_pu.lst",
+    "sha256": "d5a54422ce99b2c07eab3686e021f9e0e173949a85ffa8939f864e585ca6c7de",
+    "line": 14,
+    "record_key": "Devil Impostor ~ Devil's Tongue"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

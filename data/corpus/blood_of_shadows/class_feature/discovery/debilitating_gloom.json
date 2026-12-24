@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Discovery ~ Debilitating Gloom",
+    "name": "Debilitating Gloom**",
+    "class": "Alchemist",
+    "description": "A creature struck by the gloom must make a successful Fortitude save or take a penalty to its Strength equal to 1d4 + %1 for %2 rounds. A target's Strength score cannot drop below 1. This penalty does not stack with itself.|MIN(5,(AlchemistDiscoveryLVL/2)|AlchemistDiscoveryLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Debilitating Gloom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialAttack.AlchemistDiscovery.AlchemistGloomModifier"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Gloom Chymist ~ Gloom"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DiscoveryQualifyLVL,6"
+      },
+      {
+        "key": "DESC",
+        "value": "A creature struck by the gloom must make a successful Fortitude save or take a penalty to its Strength equal to 1d4 + %1 for %2 rounds. A target's Strength score cannot drop below 1. This penalty does not stack with itself.|MIN(5,(AlchemistDiscoveryLVL/2)|AlchemistDiscoveryLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 13,
+    "record_key": "Discovery ~ Debilitating Gloom"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:25:15Z",
+  "data": {
+    "key": "Order of the Monument ~ Protector of the People",
+    "name": "Protector of the People",
+    "class": "Order of the Monument",
+    "description": "The cavalier can inspire the people around him as a swift action. Each creature within 30 feet that is either a resident of his chosen settlement or whose alignment is within one step of the cavalier's settlement gains a +%1 morale bonus on saving throws for 1 round. This bonus doubles if a creature meets both requirements. The cavalier can use this ability %2 times per day.|CHA|ProtectorPeopleTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Monument ~ Protector of the People"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ProtectorPeopleTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier can inspire the people around him as a swift action. Each creature within 30 feet that is either a resident of his chosen settlement or whose alignment is within one step of the cavalier's settlement gains a +%1 morale bonus on saving throws for 1 round. This bonus doubles if a creature meets both requirements. The cavalier can use this ability %2 times per day.|CHA|ProtectorPeopleTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ProtectorPeopleTimes|1+(max((CavalierLvl-8)/4),0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 153,
+    "record_key": "Order of the Monument ~ Protector of the People"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

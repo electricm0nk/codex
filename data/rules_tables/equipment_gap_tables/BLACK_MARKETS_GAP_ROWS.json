@@ -1,0 +1,413 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/BLACK_MARKETS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "BM",
+      "key": "Alchemical Tar Paper",
+      "name": "Alchemical Tar Paper",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Autosniper",
+      "name": "Autosniper",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Flask Launcher",
+      "name": "Flask Launcher",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 9.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Net Rigging",
+      "name": "Net Rigging",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Poison Latch Needle",
+      "name": "Poison Latch Needle",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Pull-Cord Grenade",
+      "name": "Pull-Cord Grenade",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Poison (Abyssal Arsenic)",
+      "name": "Poison (Abyssal Arsenic)",
+      "category": "General",
+      "cost_gp": 420.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 13; Onset 10 min; Freq 1 min (4); Effect 1d2 Con dmg; Cure 2 consecutive saves; Spell Effect disfiguring touch (Will DC 13)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Poison (Burning Heart)",
+      "name": "Poison (Burning Heart)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 14; Onset 10 min; Freq 1 min (6); Effect 1d2 Str dmg; Cure 1 save; Spell Effect touch of combustion (ARG) (Reflex DC 11); Note-target can attempt one save to cure a lycanthropy affliction contracted in the past hour",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Poison (Dust of Eox)",
+      "name": "Poison (Dust of Eox)",
+      "category": "General",
+      "cost_gp": 1150.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 13; Onset 10 min; Freq 1 min (6); Effect 1d3 Str dmg; Cure 2 consecutive saves; Spell Effect dispel magic",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Poison (Entropic Dust)",
+      "name": "Poison (Entropic Dust)",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": "Inhaled; Fort DC 18; Freq 1 rd (6); Effect 1d2 Cha dmg, victim needs concentration chack (DC 18) to channel positive energy or lay on hands; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Poison (Lazurite Flakes)",
+      "name": "Poison (Lazurite Flakes)",
+      "category": "General",
+      "cost_gp": 5400.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 18; Onset 10 min; Freq 1 min (8); Effect 1d2 Con dmg, humanoid who dies while poisoned rises as an uncontrolled ghoul at the next midnight; Cure 2 consecutive saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Poison (Liquid Influence)",
+      "name": "Poison (Liquid Influence)",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 13; Onset 10 min; Freq 1 min (6); Effect 1d3 Wis dmg; Cure 2 consecutive saves; Spell Effect suggestion (Will DC 14)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Poison (Quick Rot)",
+      "name": "Poison (Quick Rot)",
+      "category": "General",
+      "cost_gp": 450.0,
+      "weight_lbs": null,
+      "description": "Injury; Fort DC 14; Freq 1 rd (4); Effect 1d2 Con dmg, until the Con damage is healed, victim gains the stench monster ability (DC 14 or sickened for 1d6+4 min, victim not immune; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Poison (Xensh Spores)",
+      "name": "Poison (Xensh Spores)",
+      "category": "General",
+      "cost_gp": 1200.0,
+      "weight_lbs": null,
+      "description": "Inhaled; Fort DC 16; Onset 10 min; Freq 1 hr (6); Effect 1d2 Dex dmg, until the Dex damage is healed, the victim regains only half the normal amount of hit points from channeled energy and conjuration (healing) spells; Cure 2 consecutive saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Drug (Pesh)",
+      "name": "Drug (Pesh)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": null,
+      "description": "Ingested or inhaled; Addiction moderate, Fortitude DC 20; Effect 1 hr; +1d2 alchemical bonus to Strength, –2 penalty on saves against illusions and mind-affecting effects; Effect after 1 hr; 1d2 hours of fatigue; Damage 1d2 Con and 1d2 Wis damage; [POWER COMPONENT] Doses 1; Spells enchantment school; Effect +1 caster level for the purpose of duration",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Aspergillum Cloak",
+      "name": "Aspergillum Cloak",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": 1.0,
+      "description": "3/day, wearer can pour a vial of holy (unholy) water onto interior of cloak; for 7 minutes, the garment deals 2d4 points of damage to any undead or evil (good) outsider that strikes the wearer with a natural weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Congregant's Compass",
+      "name": "Congregant's Compass",
+      "category": "MagicItems",
+      "cost_gp": 21600.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Dissident's Gloves",
+      "name": "Dissident's Gloves",
+      "category": "MagicItems",
+      "cost_gp": 1200.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Effulgent Geode",
+      "name": "Effulgent Geode",
+      "category": "MagicItems",
+      "cost_gp": 2250.0,
+      "weight_lbs": 1.0,
+      "description": "When hurled at a hard surface within 60 ft, it explodes in a 20-foot-radius burst of positive energy, healing 1d8+9 damage in living creatures, dealing 1d8+9 damage to undead (Fort DC 17 half).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "False Flag Tabard",
+      "name": "False Flag Tabard",
+      "category": "MagicItems",
+      "cost_gp": 5500.0,
+      "weight_lbs": 1.0,
+      "description": "As a swift action, wearer can transform the image into her faith's holy symbol or back and can use the image as an actual holy symbol while displayed; 1/day as a standard action, wearer can grant all worshipers of their within a 60-foot-radius burst (including the wearer) +2 to AC and CMD for 5 minutes.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Portable Pit (Acid)",
+      "name": "Portable Pit (Acid)",
+      "category": "MagicItems",
+      "cost_gp": 10090.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Portable Pit (Blunt)",
+      "name": "Portable Pit (Blunt)",
+      "category": "MagicItems",
+      "cost_gp": 2890.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Portable Pit (Hungry)",
+      "name": "Portable Pit (Hungry)",
+      "category": "MagicItems",
+      "cost_gp": 16210.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Portable Pit (Persistent)",
+      "name": "Portable Pit (Persistent)",
+      "category": "MagicItems",
+      "cost_gp": 14410.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Portable Pit (Spiked)",
+      "name": "Portable Pit (Spiked)",
+      "category": "MagicItems",
+      "cost_gp": 2410.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Recondite Holy Symbol",
+      "name": "Recondite Holy Symbol",
+      "category": "MagicItems",
+      "cost_gp": 500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Uplifting Boots",
+      "name": "Uplifting Boots",
+      "category": "MagicItems",
+      "cost_gp": 11000.0,
+      "weight_lbs": 2.0,
+      "description": "Wearer can sacrifice one use of channel energy, lay on hands, or fervor as a standard action to instead walk on air (as per the air walk spell) for the next minute.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Circlet of Spell-Eating I",
+      "name": "Circlet of Spell-Eating I",
+      "category": "MagicItems",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Circlet of Spell-Eating II",
+      "name": "Circlet of Spell-Eating II",
+      "category": "MagicItems",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Circlet of Spell-Eating III",
+      "name": "Circlet of Spell-Eating III",
+      "category": "MagicItems",
+      "cost_gp": 13500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Circlet of Spell-Eating IV",
+      "name": "Circlet of Spell-Eating IV",
+      "category": "MagicItems",
+      "cost_gp": 24000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Spendthrift Spectacles",
+      "name": "Spendthrift Spectacles",
+      "category": "MagicItems",
+      "cost_gp": 6250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Style-Stealing Vambrace",
+      "name": "Style-Stealing Vambrace",
+      "category": "MagicItems",
+      "cost_gp": 15000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Talisman of Spying",
+      "name": "Talisman of Spying",
+      "category": "MagicItems",
+      "cost_gp": 15000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Necrocraft (Ghoulgut)",
+      "name": "Necrocraft (Ghoulgut)",
+      "category": "MagicItems",
+      "cost_gp": 16000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Necrocraft (Gravespawn Gland)",
+      "name": "Necrocraft (Gravespawn Gland)",
+      "category": "MagicItems",
+      "cost_gp": 6200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Necrocraft (Necrograft Arm)",
+      "name": "Necrocraft (Necrograft Arm)",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Necrocraft (Necrograft Leg)",
+      "name": "Necrocraft (Necrograft Leg)",
+      "category": "MagicItems",
+      "cost_gp": 6400.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Necrocraft (Sallowflesh)",
+      "name": "Necrocraft (Sallowflesh)",
+      "category": "MagicItems",
+      "cost_gp": 20000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BM",
+      "key": "Necrocraft (Strangler's Tongue)",
+      "name": "Necrocraft (Strangler's Tongue)",
+      "category": "MagicItems",
+      "cost_gp": 36000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

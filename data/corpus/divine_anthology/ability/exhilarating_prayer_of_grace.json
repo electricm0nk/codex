@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Masterpiece ~ Exhilarating Prayer of Grace",
+    "name": "Exhilarating Prayer of Grace",
+    "description": "You lead your audience through a series of stretches and exercises designed to warm the muscles and increase blood circulation. After completing the series of exercises, anyone who observed the performance (including yourself) gains a +%1 circumstance bonus on all Acrobatics checks and to CMD. This bonus persists for 10 minutes. [Use] 1 round of bardic performance. [Action] 3 rounds.|max(1,BardLVL/5)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Exhilarating Prayer of Grace"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "You lead your audience through a series of stretches and exercises designed to warm the muscles and increase blood circulation. After completing the series of exercises, anyone who observed the performance (including yourself) gains a +%1 circumstance bonus on all Acrobatics checks and to CMD. This bonus persists for 10 minutes. [Use] 1 round of bardic performance. [Action] 3 rounds.|max(1,BardLVL/5)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities.lst",
+    "sha256": "db33b6dcf7b49a80984bfb5e7351274f23544dab2ca230ceaf4685a4e64f85b0",
+    "line": 9,
+    "record_key": "Masterpiece ~ Exhilarating Prayer of Grace"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

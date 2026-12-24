@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 9655.0,
+    "description": "Glows as a torch on command. Wielder can expend minutes of daylight duration to increase the save DC of the blinding ability by 1 for every 2 minutes expended.",
+    "key": "Brilliant Bulwark",
+    "name": "Brilliant Bulwark",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Buckler"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield.Buckler.Magic.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "9655"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Blinding ~ Shield.Special Ability ~ +1 ~ Shield"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SPROP",
+        "value": "Glows as a torch on command. Wielder can expend minutes of daylight duration to increase the save DC of the blinding ability by 1 for every 2 minutes expended."
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_equip_arms_armor.lst",
+    "record_key": "Brilliant Bulwark",
+    "sha256": "97d5709f642d0a46335f0806fcc846bc0ac2e9cff841cf1d231644c84f4b9c15"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

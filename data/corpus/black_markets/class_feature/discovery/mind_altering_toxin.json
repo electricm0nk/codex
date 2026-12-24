@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:29:37Z",
+  "data": {
+    "key": "Discovery ~ Mind-Altering Toxin",
+    "name": "Mind-Altering Toxin",
+    "class": "Alchemist",
+    "description": "Whenever a creature fails its saving throw against the eldritch poisoner’s arcanotoxin, it also becomes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Mind-Altering Toxin"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialQuality.AlchemistDiscovery.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Alchemist Archetype ~ Eldritch Poisoner"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DiscoveryQualifyLVL,6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a creature fails its saving throw against the eldritch poisoner’s arcanotoxin, it also becomes"
+      },
+      {
+        "key": "DESC",
+        "value": "dazzled|PREVARLT:AlchemistDiscoveryLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "confused|PREVARGTEQ:AlchemistDiscoveryLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "by hallucinations for the toxin’s duration as a secondary effect."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 43,
+    "record_key": "Discovery ~ Mind-Altering Toxin"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

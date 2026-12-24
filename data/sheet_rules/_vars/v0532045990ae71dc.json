@@ -1,0 +1,1 @@
+{"var":"v0532045990ae71dc","label":"Racial SLA Ventriloquism At Will","declared_by":["core_rulebook:race_trait:racial_sla_ventriloquism"],"contributions":[{"rule_id":"blood_of_fiends:race_trait:variant_tiefling_ability_096","expr":{"Const":1},"bonus_type":{"name":"Boolean","mode":"Plain"},"when":"Always"}],"provenance":{}}
