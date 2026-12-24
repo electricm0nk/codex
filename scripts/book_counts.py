@@ -31,6 +31,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAP_KINDS = ("equipment_gap_tables", "feat_gap_tables")
 FEATS_ALL = "src/rules_core/rules_catalog/feats_all.rs"
 PER_BOOK_FILE = "tests/corpus_catalogs/equipment_gap_tables.rs"
+INVENTORIES = ("docs/work-inventory.json", "docs/work-inventory.pathfinder-1e-added.json")
+FCB_GLOB = "data/corpus/*/race_trait_generic/*.json"
 
 GAP_CMD = "python3 -c \"import json,glob;print(sum(len(json.load(open(f))['rows']) for f in glob.glob('data/rules_tables/{kind}/*.json')))\""
 DERIVE_CMD = {
@@ -38,6 +40,9 @@ DERIVE_CMD = {
     "feat_gap_total": GAP_CMD.format(kind="feat_gap_tables"),
     "feat_catalog_total": "the hand-authored feat total pinned in " + FEATS_ALL
     + " (new books add none) + " + GAP_CMD.format(kind="feat_gap_tables"),
+    "sheet_rule_records": "python3 -c \"import json;print(json.load(open('docs/work-inventory.json'))['totals']['units'])\""
+    " + python3 -c \"import json;print(len(json.load(open('docs/work-inventory.pathfinder-1e-added.json'))['units']))\""
+    " + the race_trait_generic records whose TYPE holds FavoredClassBonus (the command in sheet_rule_convert_gate.rs)",
     "equipment_gap_per_book": "python3 -c \"import json,glob,collections;print(sorted(collections.Counter(r['book'] for f in glob.glob('data/rules_tables/equipment_gap_tables/*.json') for r in json.load(open(f))['rows']).items()))\"",
 }
 
@@ -68,6 +73,7 @@ PINS = [
     Pin("feat_catalog_total", "crates/codex-ingest/tests/feat_prerequisite_enforcement.rs", r"assert_eq!\(reports\.len\(\), (\d+)\);"),
     Pin("feat_catalog_total", "src/rules_core/feat_identity.rs", r"assert_eq!\(checked, (\d+), \"the whole ingested feat catalog"),
     Pin("feat_catalog_total", "src/rules_core/feat_prereqs.rs", r"assert_eq!\(reports\.len\(\), (\d+)\);"),
+    Pin("sheet_rule_records", "crates/codex-ingest/tests/sheet_rule_convert_gate.rs", r"assert_eq!\(r\.report\.records, ([\d_]+),"),
 ]
 PER_BOOK_PIN = Pin("equipment_gap_per_book", PER_BOOK_FILE, r"const EXPECTED_PER_BOOK: &\[\(&str, usize\)\] = &\[(.*?)\n\];")
 PER_BOOK_ROW = re.compile(r'^(\s*)\("([A-Za-z0-9]+)", (\d+)\),$', re.M)
@@ -131,6 +137,13 @@ BY_HAND = [
     ("equipment resolver free-form collisions and skill-bonus feat counts (slow)",
      "src/rules_core/equipment_resolver.rs, src/rules_core/pilot_compute/feat_skill_bonus_sheet_rules.rs",
      "cargo test --locked -p codex --lib -- --ignored --exact rules_core::equipment_resolver::tests::the_two_lookups_agree_on_every_catalog_key_but_the_one_pinned_collision rules_core::pilot_compute::feat_skill_bonus_sheet_rules::tests::every_skill_bonus_feat_is_counted"),
+    ("prestige-alone game rule denominator (the census prestige count; slow)",
+     "src/rules_core/pilot_compute/class_occult_and_psionic.rs",
+     "cargo test --locked -p codex --lib -- --ignored --exact rules_core::pilot_compute::class_occult_and_psionic::prestige_alone_tests::a_prestige_class_alone_states_the_game_rule"),
+    ("frontend level-up prestige option count (reads tests/fixtures/desktop_wire/level-up-fighter6-wire.json: move it after"
+     " the wire fixtures are rewritten, then run the frontend)",
+     "apps/desktop/src/characterHub/classRoster.test.ts",
+     "cd apps/desktop && npm test -- classRoster"),
 ]
 
 
@@ -147,6 +160,25 @@ def read(root: str, rel: str) -> str:
         return fh.read()
 
 
+def favored_class_bonus_records(root: str) -> int:
+    """`load_population`'s `favored_class_bonus_records`: race traits whose TYPE holds FavoredClassBonus."""
+    n = 0
+    for path in glob.glob(os.path.join(root, FCB_GLOB)):
+        with open(path, encoding="utf-8") as fh:
+            tokens = json.load(fh).get("data", {}).get("raw_tokens", [])
+        n += any(t.get("key") == "TYPE" and "FavoredClassBonus" in str(t.get("value", "")).split(".") for t in tokens)
+    return n
+
+
+def sheet_rule_records(root: str) -> int:
+    """The converter's population: the held inventory's units + the added books' units + the favored class bonuses."""
+    with open(os.path.join(root, INVENTORIES[0]), encoding="utf-8") as fh:
+        held = json.load(fh)["totals"]["units"]
+    with open(os.path.join(root, INVENTORIES[1]), encoding="utf-8") as fh:
+        added = len(json.load(fh)["units"])
+    return held + added + favored_class_bonus_records(root)
+
+
 def derive(root: str) -> dict:
     hand = HAND_FEAT_TOTAL.search(read(root, FEATS_ALL))
     if not hand:
@@ -158,6 +190,7 @@ def derive(root: str) -> dict:
         "feat_gap_total": feats,
         "feat_catalog_total": int(hand.group(1)) + feats,
         "equipment_gap_per_book": collections.Counter(r["book"] for r in equipment),
+        "sheet_rule_records": sheet_rule_records(root),
     }
 
 
@@ -200,8 +233,9 @@ def stale(root: str) -> list[Stale]:
     for pin in PINS:
         text = read(root, pin.file)
         m = find_one(text, pin)
-        if int(m.group(1)) != values[pin.name]:
-            found.append(Stale(pin, line_of(text, m.start(1)), m.group(1), str(values[pin.name])))
+        if int(m.group(1).replace("_", "")) != values[pin.name]:
+            new = f"{values[pin.name]:_}" if "_" in m.group(1) else str(values[pin.name])  # keep the Rust digit grouping
+            found.append(Stale(pin, line_of(text, m.start(1)), m.group(1), new))
     text = read(root, PER_BOOK_FILE)
     m = find_one(text, PER_BOOK_PIN)
     new = per_book_text(m.group(1), values["equipment_gap_per_book"])
