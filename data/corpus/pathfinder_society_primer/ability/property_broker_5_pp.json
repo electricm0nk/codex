@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:58Z",
+  "data": {
+    "key": "Vanity ~ Property Broker",
+    "name": "Property Broker (5 PP)",
+    "description": "You're adept at facilitating the purchasing, selling, and trading of property. When another player character at your table purchases a business or property vanity, the price is reduced by 1 PP (minimum 1 PP). You, in turn, receive a +4 bonus on Day Job rolls made during the same adventure. You can provide a reduced vanity cost to more than one player at a given time, but the bonus on your Day Job roll doesn't stack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vanity ~ Property Broker"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vanity.Vanities.BUSINESSES.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You're adept at facilitating the purchasing, selling, and trading of property. When another player character at your table purchases a business or property vanity, the price is reduced by 1 PP (minimum 1 PP). You, in turn, receive a +4 bonus on Day Job rolls made during the same adventure. You can provide a reduced vanity cost to more than one player at a given time, but the bonus on your Day Job roll doesn't stack."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities.lst",
+    "sha256": "9f96472c5059e7b152310d9963cfded64a51c47c1a4c683d9914433817dd96a2",
+    "line": 25,
+    "record_key": "Vanity ~ Property Broker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

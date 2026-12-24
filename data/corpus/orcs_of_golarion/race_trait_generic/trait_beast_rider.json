@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:47:00Z",
+  "data": {
+    "key": "Trait ~ Beast Rider",
+    "name": "Beast Rider",
+    "description": "You have a knack for breaking animals to your will, though you know little of civilized training methods. You gain a +2 trait bonus on Ride checks, but should you ever be forcibly dismounted in combat, your mount attacks you to the best of its ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Beast Rider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Orc Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Beast Rider],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsOrc=true],[PREFACT:1,TEMPLATES,IsHalfOrc=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Orc],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Half-Orc]"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a knack for breaking animals to your will, though you know little of civilized training methods. You gain a +2 trait bonus on Ride checks, but should you ever be forcibly dismounted in combat, your mount attacks you to the best of its ability."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Ride|2|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+2 trait bonus on Ride checks"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_abilities_race.lst",
+    "sha256": "c22c599b2a13572387a20dc1f1b91a386dc3cceed28f003f5c9d272b97262dc2",
+    "line": 30,
+    "record_key": "Trait ~ Beast Rider"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

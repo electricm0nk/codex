@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Shield of the Martyr",
+    "name": "Shield of the Martyr",
+    "description": "By expending one use of mythic power, you can use the Take the Hit path ability on an ally within 30 feet rather than an adjacent ally. Alternatively, you can expend one use of mythic power when using take the hit on an adjacent ally to take all of the damage (as well as any other effects, such as disease, grab, or poison), not just half. This damage is not subject to any resistances or damage reduction you have.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Shield of the Martyr"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Guardian"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path Ability ~ Take the Hit"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,6"
+      },
+      {
+        "key": "DESC",
+        "value": "By expending one use of mythic power, you can use the Take the Hit path ability on an ally within 30 feet rather than an adjacent ally. Alternatively, you can expend one use of mythic power when using take the hit on an adjacent ally to take all of the damage (as well as any other effects, such as disease, grab, or poison), not just half. This damage is not subject to any resistances or damage reduction you have."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 60,
+    "record_key": "Mythic Path Ability ~ Shield of the Martyr"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

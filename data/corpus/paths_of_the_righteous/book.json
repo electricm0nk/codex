@@ -1,0 +1,415 @@
+{
+  "campaign": "Paths of the Righteous",
+  "generated_by": "scripts/book_lane.py",
+  "id": "paths_of_the_righteous",
+  "kinds": {
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "paths_of_the_righteous:class:ashavic_dancer",
+          "paths_of_the_righteous:class:brewkeeper",
+          "paths_of_the_righteous:class:crimson_templar",
+          "paths_of_the_righteous:class:darechaser",
+          "paths_of_the_righteous:class:dawnflower_anchorite",
+          "paths_of_the_righteous:class:devoted_muse",
+          "paths_of_the_righteous:class:heritor_knight",
+          "paths_of_the_righteous:class:hinterlander",
+          "paths_of_the_righteous:class:rose_warden",
+          "paths_of_the_righteous:class:runeguard",
+          "paths_of_the_righteous:class:sacred_sentinel",
+          "paths_of_the_righteous:class:scar_seeker",
+          "paths_of_the_righteous:class:sphere_singer",
+          "paths_of_the_righteous:class:stargazer"
+        ]
+      },
+      "files": [
+        "pathr_classes.lst",
+        "support/pathr_classes_isg.lst",
+        "support/pathr_classes_ism.lst",
+        "support/pathr_classes_iswg.lst",
+        "support/pathr_classes_oa_ui.lst",
+        "support/pathr_classes_ui.lst"
+      ],
+      "held": 0,
+      "pcgen": 14
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "paths_of_the_righteous:class_feature:adrenaline_deed_dare_driven",
+          "paths_of_the_righteous:class_feature:adrenaline_deed_diehard_performer",
+          "paths_of_the_righteous:class_feature:adrenaline_deed_impossible_speed",
+          "paths_of_the_righteous:class_feature:adrenaline_deed_mounted_adrenaline",
+          "paths_of_the_righteous:class_feature:adrenaline_deed_powerful_climber",
+          "paths_of_the_righteous:class_feature:adrenaline_deed_powerful_leaper",
+          "paths_of_the_righteous:class_feature:adrenaline_deed_powerful_swimmer",
+          "paths_of_the_righteous:class_feature:adrenaline_deed_unstoppable",
+          "paths_of_the_righteous:class_feature:adrenaline_deed_untouchable",
+          "paths_of_the_righteous:class_feature:anchorite_credence_dervish_dance",
+          "paths_of_the_righteous:class_feature:anchorite_credence_divine_light",
+          "paths_of_the_righteous:class_feature:anchorite_credence_extra_invocations",
+          "paths_of_the_righteous:class_feature:anchorite_credence_focused_class_feature",
+          "paths_of_the_righteous:class_feature:anchorite_credence_shining_servants",
+          "paths_of_the_righteous:class_feature:anchorite_credence_solar_defense",
+          "paths_of_the_righteous:class_feature:anchorite_credence_solar_weapons",
+          "paths_of_the_righteous:class_feature:anchorite_credence_sun_blade",
+          "paths_of_the_righteous:class_feature:anchorite_credence_sun_s_mercy",
+          "paths_of_the_righteous:class_feature:ashavic_dancer_ashavic_performance",
+          "paths_of_the_righteous:class_feature:ashavic_dancer_ashavic_rites",
+          "paths_of_the_righteous:class_feature:ashavic_dancer_deathwaking_dance",
+          "paths_of_the_righteous:class_feature:ashavic_dancer_exorcist_s_waltz",
+          "paths_of_the_righteous:class_feature:ashavic_dancer_ghostly_grace",
+          "paths_of_the_righteous:class_feature:ashavic_dancer_peerless_dancer",
+          "paths_of_the_righteous:class_feature:ashavic_dancer_soothing_performance",
+          "paths_of_the_righteous:class_feature:ashavic_dancer_true_spark_s_guidance",
+          "paths_of_the_righteous:class_feature:ashavic_dancer_untethering_steps",
+          "paths_of_the_righteous:class_feature:brewkeeper_brew_reservoir",
+          "paths_of_the_righteous:class_feature:brewkeeper_brew_specialization",
+          "paths_of_the_righteous:class_feature:brewkeeper_distilled_spells",
+          "paths_of_the_righteous:class_feature:brewkeeper_faithful_drinker",
+          "paths_of_the_righteous:class_feature:brewkeeper_harmful_homebrew",
+          "paths_of_the_righteous:class_feature:brewkeeper_helpful_homebrew",
+          "paths_of_the_righteous:class_feature:brewkeeper_potion_master",
+          "paths_of_the_righteous:class_feature:brewkeeper_quick_brewing",
+          "paths_of_the_righteous:class_feature:brewkeeper_true_brewkeeper",
+          "paths_of_the_righteous:class_feature:crimson_templar_bonus_combat_feat",
+          "paths_of_the_righteous:class_feature:crimson_templar_bonus_feat",
+          "paths_of_the_righteous:class_feature:crimson_templar_deific_obedience",
+          "paths_of_the_righteous:class_feature:crimson_templar_divine_boon",
+          "paths_of_the_righteous:class_feature:crimson_templar_fiendish_studies",
+          "paths_of_the_righteous:class_feature:crimson_templar_heavenly_fire",
+          "paths_of_the_righteous:class_feature:crimson_templar_immolate",
+          "paths_of_the_righteous:class_feature:crimson_templar_obedience",
+          "paths_of_the_righteous:class_feature:crimson_templar_ruthlessness",
+          "paths_of_the_righteous:class_feature:crimson_templar_shield_of_wings",
+          "paths_of_the_righteous:class_feature:crimson_templar_sneak_attack",
+          "paths_of_the_righteous:class_feature:darechaser_adrenaline_deed",
+          "paths_of_the_righteous:class_feature:darechaser_adrenaline_rush",
+          "paths_of_the_righteous:class_feature:darechaser_dare",
+          "paths_of_the_righteous:class_feature:darechaser_record_breaker",
+          "paths_of_the_righteous:class_feature:dawnflower_anchorite_bask_in_radiance",
+          "paths_of_the_righteous:class_feature:dawnflower_anchorite_credence",
+          "paths_of_the_righteous:class_feature:dawnflower_anchorite_dawnflower_invocation",
+          "paths_of_the_righteous:class_feature:dawnflower_anchorite_solar_invocation",
+          "paths_of_the_righteous:class_feature:dawnflower_anchorite_sunbeam",
+          "paths_of_the_righteous:class_feature:devoted_muse_artful_defense",
+          "paths_of_the_righteous:class_feature:devoted_muse_artistic_flourish",
+          "paths_of_the_righteous:class_feature:devoted_muse_deeds",
+          "paths_of_the_righteous:class_feature:devoted_muse_feinting_feat",
+          "paths_of_the_righteous:class_feature:devoted_muse_harmonious_strike",
+          "paths_of_the_righteous:class_feature:devoted_muse_limitless_art",
+          "paths_of_the_righteous:class_feature:devoted_muse_panache",
+          "paths_of_the_righteous:class_feature:enduring_scar_blood",
+          "paths_of_the_righteous:class_feature:enduring_scar_healing",
+          "paths_of_the_righteous:class_feature:enduring_scar_martyr",
+          "paths_of_the_righteous:class_feature:enduring_scar_mercy",
+          "paths_of_the_righteous:class_feature:enduring_scar_sacrifice",
+          "paths_of_the_righteous:class_feature:enduring_scar_suffering",
+          "paths_of_the_righteous:class_feature:enduring_scar_tenacity",
+          "paths_of_the_righteous:class_feature:helpful_homebrew_empower_spell",
+          "paths_of_the_righteous:class_feature:helpful_homebrew_extend_spell",
+          "paths_of_the_righteous:class_feature:helpful_homebrew_fleeting_spell",
+          "paths_of_the_righteous:class_feature:helpful_homebrew_intuitive_spell",
+          "paths_of_the_righteous:class_feature:helpful_homebrew_maximize_spell",
+          "paths_of_the_righteous:class_feature:helpful_homebrew_silent_spell",
+          "paths_of_the_righteous:class_feature:helpful_homebrew_tenacious_spell",
+          "paths_of_the_righteous:class_feature:heritor_knight_freed_by_blood",
+          "paths_of_the_righteous:class_feature:heritor_knight_heritor_s_honor",
+          "paths_of_the_righteous:class_feature:heritor_knight_image_of_divinity",
+          "paths_of_the_righteous:class_feature:heritor_knight_mighty_strike",
+          "paths_of_the_righteous:class_feature:heritor_knight_mohrgbreaker",
+          "paths_of_the_righteous:class_feature:heritor_knight_redeemer_of_undeath",
+          "paths_of_the_righteous:class_feature:heritor_knight_reforged_heart",
+          "paths_of_the_righteous:class_feature:heritor_knight_savior_of_the_swallowed",
+          "paths_of_the_righteous:class_feature:heritor_knight_skill_and_heart_as_one",
+          "paths_of_the_righteous:class_feature:heritor_knight_sky_stride",
+          "paths_of_the_righteous:class_feature:heritor_knight_skyreaver",
+          "paths_of_the_righteous:class_feature:heritor_knight_unveiling_mistress",
+          "paths_of_the_righteous:class_feature:heritor_knight_witches_woe",
+          "paths_of_the_righteous:class_feature:heritor_knight_wraithwall",
+          "paths_of_the_righteous:class_feature:hinterlander_chosen_kin",
+          "paths_of_the_righteous:class_feature:hinterlander_defended_hearth",
+          "paths_of_the_righteous:class_feature:hinterlander_fast_movement",
+          "paths_of_the_righteous:class_feature:hinterlander_favored_enemy",
+          "paths_of_the_righteous:class_feature:hinterlander_favored_terrain_hinterland",
+          "paths_of_the_righteous:class_feature:hinterlander_hinterland_stride",
+          "paths_of_the_righteous:class_feature:hinterlander_imbue_arrow",
+          "paths_of_the_righteous:class_feature:hinterlander_master_archer",
+          "paths_of_the_righteous:class_feature:hinterlander_waymarker_travel",
+          "paths_of_the_righteous:class_feature:hinterlander_weapon_and_armor_proficiency",
+          "paths_of_the_righteous:class_feature:insurgent_technique_advanced_rogue_talent",
+          "paths_of_the_righteous:class_feature:insurgent_technique_alleyport",
+          "paths_of_the_righteous:class_feature:insurgent_technique_everbloom_s_wrath_chaos_hammer",
+          "paths_of_the_righteous:class_feature:insurgent_technique_everbloom_s_wrath_holy_smite",
+          "paths_of_the_righteous:class_feature:insurgent_technique_holy_thorns",
+          "paths_of_the_righteous:class_feature:insurgent_technique_rogue_talent",
+          "paths_of_the_righteous:class_feature:insurgent_technique_small_but_fierce",
+          "paths_of_the_righteous:class_feature:insurgent_technique_wall_of_roses",
+          "paths_of_the_righteous:class_feature:peerless_dancer_acrobatics_fly",
+          "paths_of_the_righteous:class_feature:peerless_dancer_bluff",
+          "paths_of_the_righteous:class_feature:peerless_dancer_diplomacy",
+          "paths_of_the_righteous:class_feature:peerless_dancer_intimidate",
+          "paths_of_the_righteous:class_feature:peerless_dancer_sense_motive",
+          "paths_of_the_righteous:class_feature:rose_warden_anonymity",
+          "paths_of_the_righteous:class_feature:rose_warden_cunning_disarm",
+          "paths_of_the_righteous:class_feature:rose_warden_insurgent_technique",
+          "paths_of_the_righteous:class_feature:rose_warden_insurrectionist",
+          "paths_of_the_righteous:class_feature:rose_warden_liberated_mind",
+          "paths_of_the_righteous:class_feature:rose_warden_obfuscate",
+          "paths_of_the_righteous:class_feature:rose_warden_rallying_courage",
+          "paths_of_the_righteous:class_feature:rose_warden_smite_tyranny",
+          "paths_of_the_righteous:class_feature:rose_warden_sneak_attack",
+          "paths_of_the_righteous:class_feature:rose_warden_street_sentinel",
+          "paths_of_the_righteous:class_feature:rose_warden_voice_of_the_masses",
+          "paths_of_the_righteous:class_feature:runeguard_rune_focus",
+          "paths_of_the_righteous:class_feature:runeguard_rune_magic",
+          "paths_of_the_righteous:class_feature:runeguard_sihedron_rune_mastery",
+          "paths_of_the_righteous:class_feature:runeguard_virtuous_rune",
+          "paths_of_the_righteous:class_feature:sacred_sentinel_code_of_torag",
+          "paths_of_the_righteous:class_feature:sacred_sentinel_healing_touch",
+          "paths_of_the_righteous:class_feature:sacred_sentinel_renewed_bonds",
+          "paths_of_the_righteous:class_feature:sacred_sentinel_strategic_protection",
+          "paths_of_the_righteous:class_feature:sacred_sentinel_swift_shield_other",
+          "paths_of_the_righteous:class_feature:sacred_sentinel_tempering_touch",
+          "paths_of_the_righteous:class_feature:sacred_sentinel_uncanny_dodge",
+          "paths_of_the_righteous:class_feature:sacred_sentinel_unyielding",
+          "paths_of_the_righteous:class_feature:scar_seeker_enduring_scar",
+          "paths_of_the_righteous:class_feature:scar_seeker_lay_on_hands",
+          "paths_of_the_righteous:class_feature:scar_seeker_painful_purification",
+          "paths_of_the_righteous:class_feature:scar_seeker_sanguine_sacrifice",
+          "paths_of_the_righteous:class_feature:scar_seeker_smite_evil",
+          "paths_of_the_righteous:class_feature:scar_seeker_true_martyr",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_bridge",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_daughter",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_follower",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_lantern_bearer",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_mother",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_newlyweds",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_pack",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_patriarch",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_rider",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_stargazer",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_stranger",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_thrush",
+          "paths_of_the_righteous:class_feature:sidereal_arcana_the_wagon",
+          "paths_of_the_righteous:class_feature:sphere_singer_graceful_hand",
+          "paths_of_the_righteous:class_feature:sphere_singer_starsong",
+          "paths_of_the_righteous:class_feature:sphere_singer_tapestry_traveler",
+          "paths_of_the_righteous:class_feature:sphere_singer_versatile_performance",
+          "paths_of_the_righteous:class_feature:sphere_singer_wandering_dream",
+          "paths_of_the_righteous:class_feature:stargazer_guiding_light",
+          "paths_of_the_righteous:class_feature:stargazer_mystery_magic",
+          "paths_of_the_righteous:class_feature:stargazer_sidereal_arcana",
+          "paths_of_the_righteous:class_feature:stargazer_stars_dance",
+          "paths_of_the_righteous:class_feature:starsong_butterfly",
+          "paths_of_the_righteous:class_feature:starsong_fortune_s_favor",
+          "paths_of_the_righteous:class_feature:starsong_guide_my_steps",
+          "paths_of_the_righteous:class_feature:starsong_sweet_dreams",
+          "paths_of_the_righteous:class_feature:starsong_wanderer_s_hymn",
+          "paths_of_the_righteous:class_feature:virtuous_rune_charity",
+          "paths_of_the_righteous:class_feature:virtuous_rune_generosity",
+          "paths_of_the_righteous:class_feature:virtuous_rune_humility",
+          "paths_of_the_righteous:class_feature:virtuous_rune_kindness",
+          "paths_of_the_righteous:class_feature:virtuous_rune_love",
+          "paths_of_the_righteous:class_feature:virtuous_rune_temperance",
+          "paths_of_the_righteous:class_feature:virtuous_rune_zeal",
+          "paths_of_the_righteous:class_feature:witch_patron_aurora"
+        ]
+      },
+      "files": [
+        "pathr_abilities_class.lst",
+        "support/pathr_abilities_class_isg.lst",
+        "support/pathr_abilities_class_ism.lst",
+        "support/pathr_abilities_class_iswg.lst",
+        "support/pathr_abilities_class_oa.lst",
+        "support/pathr_abilities_class_oa_ui.lst",
+        "support/pathr_abilities_class_ui.lst"
+      ],
+      "held": 0,
+      "pcgen": 178
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "paths_of_the_righteous:equipment:everbloom_thorn"
+        ]
+      },
+      "files": [
+        "pathr_equip_arms_armor.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "paths_of_the_righteous:feat:bladed_brush",
+          "paths_of_the_righteous:feat:daring_exploit",
+          "paths_of_the_righteous:feat:erastil_s_blessing",
+          "paths_of_the_righteous:feat:favored_prestige_class",
+          "paths_of_the_righteous:feat:flame_blade_dervish",
+          "paths_of_the_righteous:feat:ghost_whisperer",
+          "paths_of_the_righteous:feat:guided_star",
+          "paths_of_the_righteous:feat:new_thassilonian_magic",
+          "paths_of_the_righteous:feat:prestigious_spellcaster",
+          "paths_of_the_righteous:feat:smite_evil_magic",
+          "paths_of_the_righteous:feat:strike_true",
+          "paths_of_the_righteous:feat:two_weapon_drunkard",
+          "paths_of_the_righteous:feat:uncanny_ally"
+        ]
+      },
+      "files": [
+        "pathr_feats.lst",
+        "support/pathr_feats_ism.lst"
+      ],
+      "held": 0,
+      "pcgen": 13
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "pathr_languages.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "skill": {
+      "excluded": {},
+      "files": [
+        "pathr_skills.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "paths_of_the_righteous:spell:make_whole_greater",
+          "paths_of_the_righteous:spell:shield_of_wings",
+          "paths_of_the_righteous:spell:symbol_of_distraction"
+        ]
+      },
+      "files": [
+        "pathr_spells.lst",
+        "support/pathr_spells_magtt.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "support/pathr_templates_ism.lst",
+        "support/pathr_templates_oa_ui.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 8,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    },
+    {
+      "campaign": "Chronicle of the Righteous",
+      "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous",
+      "status": "held:chronicle_of_the_righteous"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Inner Sea Magic",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_magic",
+      "status": "held:inner_sea_magic"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    },
+    {
+      "campaign": "Horror Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/horror_adventures",
+      "status": "held:horror_adventures"
+    },
+    {
+      "campaign": "Magic Tactics Toolbox",
+      "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox",
+      "status": "lane:magic_tactics_toolbox"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/paths_of_the_righteous",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id paths_of_the_righteous --pcgen-path pathfinder/paizo/player_companion/paths_of_the_righteous (after the join's generators), then check",
+      "what": "class: 14 unit(s) not made in the lane",
+      "where": "data/corpus/paths_of_the_righteous/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id paths_of_the_righteous --pcgen-path pathfinder/paizo/player_companion/paths_of_the_righteous (after the join's generators), then check",
+      "what": "class_feature: 178 unit(s) not made in the lane",
+      "where": "data/corpus/paths_of_the_righteous/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id paths_of_the_righteous --pcgen-path pathfinder/paizo/player_companion/paths_of_the_righteous (after the join's generators), then check",
+      "what": "equipment: 1 unit(s) not made in the lane",
+      "where": "data/corpus/paths_of_the_righteous/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id paths_of_the_righteous --pcgen-path pathfinder/paizo/player_companion/paths_of_the_righteous (after the join's generators), then check",
+      "what": "feat: 13 unit(s) not made in the lane",
+      "where": "data/corpus/paths_of_the_righteous/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id paths_of_the_righteous --pcgen-path pathfinder/paizo/player_companion/paths_of_the_righteous (after the join's generators), then check",
+      "what": "spell: 3 unit(s) not made in the lane",
+      "where": "data/corpus/paths_of_the_righteous/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/paths_of_the_righteous\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/paths_of_the_righteous/*.pcc"
+    }
+  ]
+}

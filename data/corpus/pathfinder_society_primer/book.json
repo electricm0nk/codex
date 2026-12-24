@@ -1,0 +1,208 @@
+{
+  "campaign": "Pathfinder Society Primer",
+  "generated_by": "scripts/book_lane.py",
+  "id": "pathfinder_society_primer",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "pfsp_abilities.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pathfinder_society_primer:class:pathfinder_field_agent"
+        ]
+      },
+      "files": [
+        "pfsp_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pathfinder_society_primer:class_feature:field_agent_bonus_feat_skill_focus",
+          "pathfinder_society_primer:class_feature:field_agent_bonus_feat_teamwork_feat",
+          "pathfinder_society_primer:class_feature:field_agent_wayfinder_upgrade_dancing_lights",
+          "pathfinder_society_primer:class_feature:field_agent_wayfinder_upgrade_daylight",
+          "pathfinder_society_primer:class_feature:field_agent_wayfinder_upgrade_flask",
+          "pathfinder_society_primer:class_feature:field_agent_wayfinder_upgrade_hidden",
+          "pathfinder_society_primer:class_feature:field_agent_wayfinder_upgrade_message",
+          "pathfinder_society_primer:class_feature:field_agent_wayfinder_upgrade_shielding",
+          "pathfinder_society_primer:class_feature:field_agent_wayfinder_upgrade_silence",
+          "pathfinder_society_primer:class_feature:field_agent_wayfinder_upgrade_stabilize",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_bonus_feat",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_legends_uncovered",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_pathfinder_training",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_training_animal_magnetism",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_training_deft_defender",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_training_eidetic_memory",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_training_greater_casting",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_training_know_thy_enemy",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_training_rogue_talent",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_training_skill_specialization",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_training_sneak_attack",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_training_trapfinding",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_wayfinder_upgrade",
+          "pathfinder_society_primer:class_feature:pathfinder_field_agent_weapon_and_armor_proficiency"
+        ]
+      },
+      "files": [
+        "pfsp_abilities_class.lst"
+      ],
+      "held": 0,
+      "pcgen": 25
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pathfinder_society_primer:equipment:ioun_stone_agate_ellipsoid",
+          "pathfinder_society_primer:equipment:ioun_stone_amethyst_pyramid",
+          "pathfinder_society_primer:equipment:ioun_stone_magenta_prism",
+          "pathfinder_society_primer:equipment:ioun_stone_magenta_prism_cracked",
+          "pathfinder_society_primer:equipment:ioun_stone_pale_orange_rhomboid",
+          "pathfinder_society_primer:equipment:ioun_stone_silver_spindle",
+          "pathfinder_society_primer:equipment:ioun_stone_tourmaline_sphere"
+        ]
+      },
+      "files": [
+        "pfsp_equip.lst"
+      ],
+      "held": 0,
+      "pcgen": 7
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pathfinder_society_primer:equipment_modifier:deceptive",
+          "pathfinder_society_primer:equipment_modifier:deceptive_amf",
+          "pathfinder_society_primer:equipment_modifier:special_ability_deceptive_amulet_of_mighty_fists",
+          "pathfinder_society_primer:equipment_modifier:special_ability_deceptive_weapon"
+        ]
+      },
+      "files": [
+        "pfsp_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pathfinder_society_primer:feat:collective_recollection",
+          "pathfinder_society_primer:feat:cut_your_losses",
+          "pathfinder_society_primer:feat:emergency_attunement",
+          "pathfinder_society_primer:feat:esoteric_advantage",
+          "pathfinder_society_primer:feat:improved_day_job",
+          "pathfinder_society_primer:feat:improved_underhanded_teamwork",
+          "pathfinder_society_primer:feat:patient_strike",
+          "pathfinder_society_primer:feat:planned_spontaneity",
+          "pathfinder_society_primer:feat:quick_preparation",
+          "pathfinder_society_primer:feat:renown",
+          "pathfinder_society_primer:feat:steadfast_mind",
+          "pathfinder_society_primer:feat:tapestry_traveler",
+          "pathfinder_society_primer:feat:uncanny_activation",
+          "pathfinder_society_primer:feat:underhanded_teamwork",
+          "pathfinder_society_primer:feat:versatile_spontaneity"
+        ]
+      },
+      "files": [
+        "pfsp_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 15
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pathfinder_society_primer:spell:cauterizing_weapon",
+          "pathfinder_society_primer:spell:collaborative_thaumaturgy",
+          "pathfinder_society_primer:spell:kreighton_s_perusal",
+          "pathfinder_society_primer:spell:page_bound_epiphany",
+          "pathfinder_society_primer:spell:sure_casting",
+          "pathfinder_society_primer:spell:tactical_miscalculation"
+        ]
+      },
+      "files": [
+        "pfsp_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 6
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "pfsp_abilities.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 21,
+    "records_redacted": 2,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/pathfinder_society_primer",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id pathfinder_society_primer --pcgen-path pathfinder/paizo/player_companion/pathfinder_society_primer (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/pathfinder_society_primer/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id pathfinder_society_primer --pcgen-path pathfinder/paizo/player_companion/pathfinder_society_primer (after the join's generators), then check",
+      "what": "class_feature: 25 unit(s) not made in the lane",
+      "where": "data/corpus/pathfinder_society_primer/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id pathfinder_society_primer --pcgen-path pathfinder/paizo/player_companion/pathfinder_society_primer (after the join's generators), then check",
+      "what": "equipment: 7 unit(s) not made in the lane",
+      "where": "data/corpus/pathfinder_society_primer/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id pathfinder_society_primer --pcgen-path pathfinder/paizo/player_companion/pathfinder_society_primer (after the join's generators), then check",
+      "what": "equipment_modifier: 4 unit(s) not made in the lane",
+      "where": "data/corpus/pathfinder_society_primer/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id pathfinder_society_primer --pcgen-path pathfinder/paizo/player_companion/pathfinder_society_primer (after the join's generators), then check",
+      "what": "feat: 15 unit(s) not made in the lane",
+      "where": "data/corpus/pathfinder_society_primer/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id pathfinder_society_primer --pcgen-path pathfinder/paizo/player_companion/pathfinder_society_primer (after the join's generators), then check",
+      "what": "spell: 6 unit(s) not made in the lane",
+      "where": "data/corpus/pathfinder_society_primer/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/pathfinder_society_primer\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/pathfinder_society_primer/*.pcc"
+    }
+  ]
+}

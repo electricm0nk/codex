@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:58Z",
+  "data": {
+    "key": "Vanity ~ Underground Business",
+    "name": "Underground Business (5 PP)",
+    "description": "You specialize in trading illicit or contraband items, run an illegal fighting ring, or operate a gambling hall or brothel that might be legal but carries a signif icant moral stigma in your community. You receive a +1 circumstance bonus on Day Job checks, though if you ever roll a natural 1 on such a check, you receive no income from the attempt, regardless of your normal bonuses on the check. A natural 1 rolled in such a circumstance can't be rerolled.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vanity ~ Underground Business"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vanity.Vanities.BUSINESSES.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You specialize in trading illicit or contraband items, run an illegal fighting ring, or operate a gambling hall or brothel that might be legal but carries a signif icant moral stigma in your community. You receive a +1 circumstance bonus on Day Job checks, though if you ever roll a natural 1 on such a check, you receive no income from the attempt, regardless of your normal bonuses on the check. A natural 1 rolled in such a circumstance can't be rerolled."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities.lst",
+    "sha256": "9f96472c5059e7b152310d9963cfded64a51c47c1a4c683d9914433817dd96a2",
+    "line": 27,
+    "record_key": "Vanity ~ Underground Business"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

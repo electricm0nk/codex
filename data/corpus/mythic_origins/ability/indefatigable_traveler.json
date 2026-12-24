@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Indefatigable Traveler",
+    "name": "Indefatigable Traveler",
+    "description": "You can run and charge while fatigued or exhausted, and you ignore the movement penalty while exhausted. When traveling overland (see page 172 of the Pathfinder RPG Core Rulebook), you can expend one use of mythic power to be able to hustle for a number of hours equal to your tier without taking nonlethal damage or becoming fatigued (this is in addition to the 1 hour per day normally allowed for hustling). In a day of normal walking, you can walk %1 hours before you must start making Constitution checks to avoid nonlethal damage.|MythicLevel+8",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Indefatigable Traveler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Guardian"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can run and charge while fatigued or exhausted, and you ignore the movement penalty while exhausted. When traveling overland (see page 172 of the Pathfinder RPG Core Rulebook), you can expend one use of mythic power to be able to hustle for a number of hours equal to your tier without taking nonlethal damage or becoming fatigued (this is in addition to the 1 hour per day normally allowed for hustling). In a day of normal walking, you can walk %1 hours before you must start making Constitution checks to avoid nonlethal damage.|MythicLevel+8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 56,
+    "record_key": "Mythic Path Ability ~ Indefatigable Traveler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

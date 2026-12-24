@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:47:55Z",
+  "data": {
+    "key": "Trick Shot ~ Hampering Strike",
+    "name": "Hampering Strike",
+    "description": "At 8th level, a Bow Nomad can attempt to disarm or trip an opponent within 30 feet in place of a ranged attack, with a -4 penalty on the combat maneuver check.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trick Shot ~ Hampering Strike"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Bow Nomad 4 ~ Trick Shot 2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, a Bow Nomad can attempt to disarm or trip an opponent within 30 feet in place of a ranged attack, with a -4 penalty on the combat maneuver check."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_race.lst",
+    "sha256": "d5ef6764e7192a65e5f9485bb7612dc0874fb0dbd9038340a6206389be248556",
+    "line": 129,
+    "record_key": "Trick Shot ~ Hampering Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

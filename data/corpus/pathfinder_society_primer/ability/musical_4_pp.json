@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:58Z",
+  "data": {
+    "key": "Vanity ~ Musical",
+    "name": "Musical (4 PP)",
+    "description": "The crafter of this wayfinder constructed it with the ability to play back a sentimental, enchanting melody when it is opened and the compass needle is pressed. This wayfinder functions as normal, except the user can cast lullaby at will in place of light.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vanity ~ Musical"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vanity.Vanities.WAYFINDER ENHANCEMENTS.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The crafter of this wayfinder constructed it with the ability to play back a sentimental, enchanting melody when it is opened and the compass needle is pressed. This wayfinder functions as normal, except the user can cast lullaby at will in place of light."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities.lst",
+    "sha256": "9f96472c5059e7b152310d9963cfded64a51c47c1a4c683d9914433817dd96a2",
+    "line": 46,
+    "record_key": "Vanity ~ Musical"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

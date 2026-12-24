@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Aim for the Eye",
+    "name": "Aim for the Eye",
+    "description": "You can home in on your targets with uncanny and supernatural accuracy. You can make ranged sneak attacks from up to 60 feet away (rather than 30 feet). When calculating range penalties for ranged attacks, you are always considered to be one range increment closer to the target than you actually are. Whenever you successfully score a critical hit against a flat-footed creature with a ranged attack, as a free action you can expend one use of mythic power to blind that creature for 1d4+1 rounds. A mythic creature can attempt a Fortitude save to negate this effect (DC %1). Creatures that are immune to critical hits are immune to this ability, as are creatures with unusual anatomies (GM's discretion).|10+MythicLevel+DEX",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Aim for the Eye"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Trickster"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can home in on your targets with uncanny and supernatural accuracy. You can make ranged sneak attacks from up to 60 feet away (rather than 30 feet). When calculating range penalties for ranged attacks, you are always considered to be one range increment closer to the target than you actually are. Whenever you successfully score a critical hit against a flat-footed creature with a ranged attack, as a free action you can expend one use of mythic power to blind that creature for 1d4+1 rounds. A mythic creature can attempt a Fortitude save to negate this effect (DC %1). Creatures that are immune to critical hits are immune to this ability, as are creatures with unusual anatomies (GM's discretion).|10+MythicLevel+DEX"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 88,
+    "record_key": "Mythic Path Ability ~ Aim for the Eye"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,42 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:03:47Z",
+  "data": {
+    "key": "Codex-Named Unit (template_pi_gateway_to_the_east_qgtte_templates_lst_20)",
+    "name": "Codex-Named Unit (template_pi_gateway_to_the_east_qgtte_templates_lst_20)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      },
+      {
+        "key": "REGION",
+        "value": "[redacted PI]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_templates.lst",
+    "sha256": "d922109d58d4e8a6a0318bc1b88737047eb7dc2af8e4e8d9c7d3247ca8d0bd82",
+    "line": 20,
+    "record_key": "Codex-Named Unit (template_pi_gateway_to_the_east_qgtte_templates_lst_20)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "qadira_gateway_to_the_east:qgtte_templates.lst:20"
+  }
+}

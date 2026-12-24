@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:48:45Z",
+  "data": {
+    "key": "Silent Blades of Katheer",
+    "name": "Silent Blades of Katheer",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Rogue=1,Assassin=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You are the eyes, ears, and blades of the satrap when he wishes to act outside the authority of his office or the auspices of the imperial vizier."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_templates.lst",
+    "sha256": "d922109d58d4e8a6a0318bc1b88737047eb7dc2af8e4e8d9c7d3247ca8d0bd82",
+    "line": 7,
+    "record_key": "Silent Blades of Katheer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:47:55Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_people_of_the_stars_pots_deities_lst_7)",
+    "name": "Codex-Named Unit (deity_people_of_the_stars_pots_deities_lst_7)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Darkness,Knowledge,Travel,Void|PREALIGN:CG,CN,CE,TN"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Dagger"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_deities.lst",
+    "sha256": "82640b31a3eb74e57b5473f0628b0e047eef21aad659a4080ee7c16b6c6020bf",
+    "line": 7,
+    "record_key": "Codex-Named Unit (deity_people_of_the_stars_pots_deities_lst_7)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_stars:pots_deities.lst:7"
+  }
+}

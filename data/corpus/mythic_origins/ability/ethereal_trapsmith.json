@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Ethereal Trapsmith",
+    "name": "Ethereal Trapsmith",
+    "description": "As a full-round action, you can expend one use of mythic power to spontaneously create a mechanical trap in any empty space within 30 feet. This trap must be chosen from those listed on pages 420–422 of the Pathfinder RPG Core Rulebook (other traps may be allowed at the GM's discretion). The trap's CR can't be higher than %1, and the trap remains in the place you designate for %1 hours. As long as you have line of sight to a trap that you've summoned with this ability, created through other means, bypassed, or reprogrammed to your benefit, you can trigger that trap as a swift action, no matter your distance to it.|MythicLevel",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Ethereal Trapsmith"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Trickster"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,3"
+      },
+      {
+        "key": "DESC",
+        "value": "As a full-round action, you can expend one use of mythic power to spontaneously create a mechanical trap in any empty space within 30 feet. This trap must be chosen from those listed on pages 420–422 of the Pathfinder RPG Core Rulebook (other traps may be allowed at the GM's discretion). The trap's CR can't be higher than %1, and the trap remains in the place you designate for %1 hours. As long as you have line of sight to a trap that you've summoned with this ability, created through other means, bypassed, or reprogrammed to your benefit, you can trigger that trap as a swift action, no matter your distance to it.|MythicLevel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 94,
+    "record_key": "Mythic Path Ability ~ Ethereal Trapsmith"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

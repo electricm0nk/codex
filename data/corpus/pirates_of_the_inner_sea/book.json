@@ -1,0 +1,187 @@
+{
+  "campaign": "Pirates of the Inner Sea",
+  "generated_by": "scripts/book_lane.py",
+  "id": "pirates_of_the_inner_sea",
+  "kinds": {
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pirates_of_the_inner_sea:class:inner_sea_pirate"
+        ]
+      },
+      "files": [
+        "potis_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pirates_of_the_inner_sea:class_feature:bard_archetype_buccaneer",
+          "pirates_of_the_inner_sea:class_feature:bard_buccaneer_hilt_bash",
+          "pirates_of_the_inner_sea:class_feature:bard_buccaneer_knock_out",
+          "pirates_of_the_inner_sea:class_feature:bard_buccaneer_mass_song_of_surrender",
+          "pirates_of_the_inner_sea:class_feature:bard_buccaneer_song_of_surrender",
+          "pirates_of_the_inner_sea:class_feature:fighter_archetype_corsair",
+          "pirates_of_the_inner_sea:class_feature:fighter_corsair_armored_pirate",
+          "pirates_of_the_inner_sea:class_feature:fighter_corsair_deck_fighting",
+          "pirates_of_the_inner_sea:class_feature:fighter_corsair_improved_deck_fighting",
+          "pirates_of_the_inner_sea:class_feature:fighter_corsair_pirate_weapons",
+          "pirates_of_the_inner_sea:class_feature:inner_sea_pirate_advanced_tricks",
+          "pirates_of_the_inner_sea:class_feature:inner_sea_pirate_pirate_tricks",
+          "pirates_of_the_inner_sea:class_feature:inner_sea_pirate_sneak_attack",
+          "pirates_of_the_inner_sea:class_feature:inner_sea_pirate_weapon_proficiencies",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_burst_of_speed",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_classic_duelist",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_deep_breath",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_defensive_climber",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_drink_for_free",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_farseer",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_fearsome_advance",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_foot_sweep",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_hand_stab",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_quick_appraise",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_rigging_monkey",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_shipboard_authority",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_storm_sailor",
+          "pirates_of_the_inner_sea:class_feature:pirate_trick_windrigger",
+          "pirates_of_the_inner_sea:class_feature:ranger_archetype_freebooter",
+          "pirates_of_the_inner_sea:class_feature:ranger_freebooter_fast_swimmer",
+          "pirates_of_the_inner_sea:class_feature:ranger_freebooter_freebooters_bane",
+          "pirates_of_the_inner_sea:class_feature:ranger_freebooter_freebooters_bond",
+          "pirates_of_the_inner_sea:class_feature:rogue_archetype_smuggler",
+          "pirates_of_the_inner_sea:class_feature:rogue_smuggler_bribery",
+          "pirates_of_the_inner_sea:class_feature:rogue_smuggler_conceal_item",
+          "pirates_of_the_inner_sea:class_feature:rogue_smuggler_distraction",
+          "pirates_of_the_inner_sea:class_feature:weapon_training_1_pirate_weapons",
+          "pirates_of_the_inner_sea:class_feature:weapon_training_2_pirate_weapons",
+          "pirates_of_the_inner_sea:class_feature:weapon_training_3_pirate_weapons",
+          "pirates_of_the_inner_sea:class_feature:weapon_training_4_pirate_weapons"
+        ]
+      },
+      "files": [
+        "potis_abilities_class.lst"
+      ],
+      "held": 0,
+      "pcgen": 40
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pirates_of_the_inner_sea:equipment:astrolabe",
+          "pirates_of_the_inner_sea:equipment:axe_boarding",
+          "pirates_of_the_inner_sea:equipment:bayonet",
+          "pirates_of_the_inner_sea:equipment:boarding_gaff",
+          "pirates_of_the_inner_sea:equipment:boarding_pike",
+          "pirates_of_the_inner_sea:equipment:brass_knife",
+          "pirates_of_the_inner_sea:equipment:cat_o_nine_tails",
+          "pirates_of_the_inner_sea:equipment:chest_huge_treasure",
+          "pirates_of_the_inner_sea:equipment:chest_large_treasure",
+          "pirates_of_the_inner_sea:equipment:chest_medium_treasure",
+          "pirates_of_the_inner_sea:equipment:chest_small_treasure",
+          "pirates_of_the_inner_sea:equipment:cutlass",
+          "pirates_of_the_inner_sea:equipment:eye_patch",
+          "pirates_of_the_inner_sea:equipment:flag_ensign_of_courtesy_large",
+          "pirates_of_the_inner_sea:equipment:flag_ensign_of_courtesy_small",
+          "pirates_of_the_inner_sea:equipment:flag_personal_signal_large",
+          "pirates_of_the_inner_sea:equipment:flag_personal_signal_small",
+          "pirates_of_the_inner_sea:equipment:grappling_hook_weapon",
+          "pirates_of_the_inner_sea:equipment:grog_cup",
+          "pirates_of_the_inner_sea:equipment:grog_gallon",
+          "pirates_of_the_inner_sea:equipment:harpoon",
+          "pirates_of_the_inner_sea:equipment:hat_pirate",
+          "pirates_of_the_inner_sea:equipment:hook_hand",
+          "pirates_of_the_inner_sea:equipment:nautical_chart",
+          "pirates_of_the_inner_sea:equipment:peg_leg",
+          "pirates_of_the_inner_sea:equipment:pirate_clothes_basic",
+          "pirates_of_the_inner_sea:equipment:pirate_clothes_fancy",
+          "pirates_of_the_inner_sea:equipment:prosthetic_arm",
+          "pirates_of_the_inner_sea:equipment:prosthetic_foot",
+          "pirates_of_the_inner_sea:equipment:prosthetic_hand",
+          "pirates_of_the_inner_sea:equipment:prosthetic_leg",
+          "pirates_of_the_inner_sea:equipment:sextant",
+          "pirates_of_the_inner_sea:equipment:tar_bomb",
+          "pirates_of_the_inner_sea:equipment:tattoo"
+        ]
+      },
+      "files": [
+        "potis_equip_arms_armor.lst",
+        "potis_equip_general.lst"
+      ],
+      "held": 0,
+      "pcgen": 34
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "pirates_of_the_inner_sea:spell:black_spot",
+          "pirates_of_the_inner_sea:spell:buoyancy",
+          "pirates_of_the_inner_sea:spell:salvage",
+          "pirates_of_the_inner_sea:spell:skeleton_crew",
+          "pirates_of_the_inner_sea:spell:track_ship",
+          "pirates_of_the_inner_sea:spell:unseen_crew"
+        ]
+      },
+      "files": [
+        "potis_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 6
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "potis_abilities.lst"
+      ],
+      "held": 26,
+      "pcgen": 26
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 26,
+    "records_redacted": 12,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id pirates_of_the_inner_sea --pcgen-path pathfinder/paizo/player_companion/pirates_of_the_inner_sea (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/pirates_of_the_inner_sea/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id pirates_of_the_inner_sea --pcgen-path pathfinder/paizo/player_companion/pirates_of_the_inner_sea (after the join's generators), then check",
+      "what": "class_feature: 40 unit(s) not made in the lane",
+      "where": "data/corpus/pirates_of_the_inner_sea/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id pirates_of_the_inner_sea --pcgen-path pathfinder/paizo/player_companion/pirates_of_the_inner_sea (after the join's generators), then check",
+      "what": "equipment: 34 unit(s) not made in the lane",
+      "where": "data/corpus/pirates_of_the_inner_sea/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id pirates_of_the_inner_sea --pcgen-path pathfinder/paizo/player_companion/pirates_of_the_inner_sea (after the join's generators), then check",
+      "what": "spell: 6 unit(s) not made in the lane",
+      "where": "data/corpus/pirates_of_the_inner_sea/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/pirates_of_the_inner_sea\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/*.pcc"
+    }
+  ]
+}
