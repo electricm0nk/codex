@@ -528,3 +528,78 @@ corpus-bundle, pi-sweep PASS; `gen_settled_corpus -- --check`: 162 bundles, drif
   900 s, where the PR check of develop had all three by 416 s. Consistent with the 4 to 5 times above.
 - Status: these three tests are not stuck but much slower on this branch; red for time only if the PR check has a
   limit under their run time. Not fixed.
+
+## Land, fix round 3: import speed (CODEX-213)
+
+Tree `.worktrees/stc50-big`, from 17543363f0. Logs in `/tmp/claude-1000/s/494601503006/scratchpad/` (this host's
+scratchpad). All times are local wall time on this host, `test` profile, with up to 3 cargo runs at once, so they
+compare within one row, not across hosts.
+
+### The loop
+
+A throwaway test `zz_timing_probe` (kept as `scratchpad/probe.diff`, not committed) loads the catalog, then converts
+`35e_Bard.pcg` twice and times `convert`, `build_pilot_headless_receipt` and the two corpus checks with
+`std::time::Instant`; the second conversion is the warm one (statics already built). Command, in each tree:
+`CARGO_TARGET_DIR=$HOME/cargo-target/<tree> cargo test --locked -p codex-ingest --lib -- zz_timing_probe --nocapture`.
+
+| head | Bard, first convert | Bard, warm convert | warm receipt (one engine compute with its multiclass runs) |
+|---|---|---|---|
+| origin/develop 4d8403e04d (scratch tree, removed) | 21.6 s | 11.5 s, 12.6 s (two runs) | 5.0 s, 5.8 s (verdict, two runs) |
+| 17543363f0, before | 57 s, 31 s, 38 s (three runs) | 19.3 s, 19.7 s, 19.4 s | 7.1 s, 7.8 s, 7.5 s |
+| this fix | 18.7 s | 7.9 s | 2.6 s |
+
+Locally the warm ratio before the fix was about 1.5 to 1.7 (not the 4 to 5 the broker log of round 2 showed; that
+log's per-file seconds include the first file's static build and a busy guest, so it is not the per-file cost).
+
+### Where the time went
+
+`Instant` checkpoints in `compute_pilot_base_chassis` and below (removed): one compute was about 1.2 to 1.6 s, and
+most of it was `held_set` (`src/rules_core/sheet_rule.rs`), which the casting blocks, the spell-use rows and the
+granted casting levels each build again (`granted_casting_levels` 0.11 s, `explain_held_spell_lines` 0.34 s,
+`explain_class_known_spell_lines` 0.24 s per compute). A counter in `held_set_skipping` (removed) gave per call:
+
+| head | held_set, one call | fixpoint candidates over 5 rounds | fact-granted rules in the package | rules |
+|---|---|---|---|---|
+| origin/develop 4d8403e04d | 140 ms | 17,957 | 3,406 | 86,511 |
+| 17543363f0, before | 183 ms | 27,992 | 5,413 | 101,459 |
+| after cause 1 | 120 to 150 ms | 7,797 | 1,371 read for every character | 101,459 |
+| after causes 1 and 2 | 61 ms | 7,797 | 1,371 | 101,459 |
+
+The sum of all `held_set` time in the probe run: 49.7 s before, 25.3 s after cause 1
+(`awk` over the `HS` lines of `scratchpad/hs-big.log` and `hs-big2.log`).
+
+Two causes, both a scan over a population the lane books grew faster than the corpus (fact-granted rules 1.59 times,
+rules 1.17 times, from the table):
+
+1. **Every fact-granted rule was a fixpoint candidate for every character, every round.** `held_set_skipping`
+   cloned all of `fact_granted` (every rule a `Class`, `Race`, `Deity` or `Choice` grants: every class's features,
+   every race's traits) into the candidate set each round and checked each one's granters. Fix: `FactGranted`
+   files each such rule under the class, race slug, deity or choice that grants it, and the fixpoint reads only the
+   buckets of the character's own classes, race, deity and choices. A rule that also has a `Rule` granter or a class
+   grant at level 0 is read for every character as before (`HeldSet::holds` reads counts-as, which the
+   `grants_from_rule` walk does not), so the candidates that can be met are the same set: a grant the character's
+   facts cannot meet was never satisfied.
+2. **`sheet_line_join::rule_for_explanation` split every `class_feature` slug into words on every call**, three
+   times per window of every class-feature explanation, in every `held_set` seed. Fix: the slugs and their words are
+   made once per package (`SheetRulePackage::class_feature_words`, reset by `finish`), in the same slug order, and the
+   bare tier skips a candidate whose word count differs from the tail's (its own test required both lengths equal).
+
+Not done: the remaining 61 ms per `held_set` is the evaluation of the 7,797 candidates, mostly the 1,371 read for
+every character; and the engine still builds the held set several times per compute. Both are the next places if
+the import must get faster still.
+
+### Same results
+
+- A throwaway test `zz_dump_probe` (`scratchpad/dump_test.rs`) wrote the converted file and the engine verdict of 22
+  files (the 13 repo fixtures and 9 oracle files: 35e_Bard, 35e_L10, pf_Cleric, pf_Paladin, pf_Rogue,
+  pf_goldielocks, sf_soldier, sf_mechanic, 35e_Alice) at 17543363f0 (scratch tree, removed) and with this fix:
+  `diff -r scratchpad/dump-before scratchpad/dump-after`: no difference, 22 of 22 files; 21 of them verdict Ok. The
+  run took 592.6 s before and 275.6 s after (both `finished in` of `scratchpad/dump-*.log`, run beside other cargo
+  runs). Not covered: the other oracle files and every character no fixture holds.
+- `PCGEN_REPO_DIR=scratchpad/land3/pcgen-ci cargo test --locked -p codex-ingest --lib -- pcg_import::fixtures_tests`
+  (the PR check's fixture set, so not `Everything.pcg`): 37 passed, 0 failed, finished in 618.41 s, beside two other
+  cargo runs (`scratchpad/fx-after.log`). Round 2: the three slow tests alone gave no result in 900 s.
+- `cargo test --locked -p codex --lib -- rules_core::sheet_rule rules_core::sheet_line_join`: 119 passed, 0 failed,
+  1 ignored (a one-off measure) (`scratchpad/unit-after.log`). The new test
+  `the_fixpoint_reads_only_the_fact_granted_rules_the_characters_facts_can_meet` holds the index: a fighter is handed
+  the fighter's rules and the always-read one, never the 500 a wizard grants, and still holds what it held.
