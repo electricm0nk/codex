@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2250.0,
+    "description": "Removes curses with a caster level check at +5, 3 doses",
+    "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_43)",
+    "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_43)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Potion.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "2250"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      },
+      {
+        "key": "SPROP",
+        "value": "Removes curses with a caster level check at +5, 3 doses"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 43,
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_equip_general.lst",
+    "record_key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_43)",
+    "sha256": "bac58a8c074a34d276d659fccefe4d24f26653bf300390b20a059824bda6fb3b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

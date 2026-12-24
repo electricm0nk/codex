@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Bloodrager Bloodline Feat ~ Toughness",
+    "name": "Toughness",
+    "class": "Bloodrager Bloodline Feat",
+    "description": "<<Feat1 Description>>",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodrager Bloodline Feat ~ Toughness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Bloodline Feat"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_BloodlineFeat_Toughness,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Toughness"
+      },
+      {
+        "key": "DESC",
+        "value": "<<Feat1 Description>>"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.<<Feat1 Source Page>>"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "<<Feat1 Benefits>>"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 82,
+    "record_key": "Bloodrager Bloodline Feat ~ Toughness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

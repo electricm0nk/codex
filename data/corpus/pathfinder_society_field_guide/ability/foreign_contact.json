@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Foreign Contact",
+    "name": "Foreign Contact",
+    "description": "Foreign Contact (2 PP): Pathfinders typically meet many potential allies in their travels throughout the world. You may establish a contact in any city you have visited for the listed Prestige Point cost. When in that city in the future, your contact grants you a +4 circumstance bonus on Diplomacy checks made to gather information and Knowledge (local) checks regarding that location. This bonus does not stack with the standard +4 bonus on any skill check granted by spending 1 PP and available to members of any faction.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Foreign Contact"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Foreign Contact (2 PP): Pathfinders typically meet many potential allies in their travels throughout the world. You may establish a contact in any city you have visited for the listed Prestige Point cost. When in that city in the future, your contact grants you a +4 circumstance bonus on Diplomacy checks made to gather information and Knowledge (local) checks regarding that location. This bonus does not stack with the standard +4 bonus on any skill check granted by spending 1 PP and available to members of any faction."
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 139,
+    "record_key": "Prestige Award ~ Foreign Contact"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

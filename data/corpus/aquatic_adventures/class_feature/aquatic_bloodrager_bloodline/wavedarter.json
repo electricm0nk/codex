@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquatic Bloodrager Bloodline ~ Wavedarter",
+    "name": "Wavedarter",
+    "class": "Bloodrager",
+    "description": "Your bloodrage directs the flow of water to assist you in battle. While underwater, your reach increases by 5 feet and you gain the effects of haste.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquatic Bloodrager Bloodline ~ Wavedarter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Aquatic Bloodrager Bloodline ~ Power LVL 12.Bloodrager Bloodline Power.SpecialQuality.Supernatural.SpellLike"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Aquatic"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Aquatic_BloodlineProgressionLVL,12"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Aquatic_BloodlinePower12LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your bloodrage directs the flow of water to assist you in battle. While underwater, your reach increases by 5 feet and you gain the effects of haste."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|AquaticBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 65,
+    "record_key": "Aquatic Bloodrager Bloodline ~ Wavedarter"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

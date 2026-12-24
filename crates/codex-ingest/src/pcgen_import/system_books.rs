@@ -71,6 +71,7 @@ pub const BOOK_PCCS: BookRegistry<SystemBook> = PerSystem {
 /// book joins here first (`scripts/book_onboarding_check.py` lists the other places it joins).
 /// `scripts/supersession_register_gate.py` reads these rows from this file's text, so keep one quoted
 /// path per line between the opening line and `]);`.
+// BEGIN GENERATED book_registry book_dirs (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
 pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/roleplaying_game/advanced_class_guide",
     "pathfinder/paizo/player_companion/advanced_class_origins",
@@ -79,7 +80,10 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/player_companion/adventurers_armory",
     "pathfinder/paizo/player_companion/adventurers_armory_2",
     "pathfinder/paizo/roleplaying_game/adventurers_guide",
+    "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom",
     "pathfinder/paizo/player_companion/animal_archive",
+    "pathfinder/paizo/campaign_setting/aquatic_adventures",
+    "pathfinder/paizo/campaign_setting/artifacts_and_legends",
     "pathfinder/paizo/roleplaying_game/beginner_box",
     "pathfinder/paizo/roleplaying_game/bestiary",
     "pathfinder/paizo/roleplaying_game/bestiary_2",
@@ -91,8 +95,15 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/roleplaying_game/bonus_bestiary",
     "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1",
     "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2",
+    "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous",
+    "pathfinder/paizo/campaign_setting/cities_of_golarion",
+    "pathfinder/paizo/campaign_setting/city_of_strangers",
+    "pathfinder/paizo/campaign_setting/classic_treasures_revisited",
     "pathfinder/paizo/roleplaying_game/core_essentials",
     "pathfinder/paizo/roleplaying_game/core_rulebook",
+    "pathfinder/paizo/campaign_setting/dark_markets",
+    "pathfinder/paizo/campaign_setting/distant_worlds",
+    "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
     "pathfinder/paizo/player_companion/haunted_heroes_handbook",
     "pathfinder/paizo/player_companion/heroes_of_golarion",
     "pathfinder/paizo/roleplaying_game/horror_adventures",
@@ -113,6 +124,7 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/paizo/roleplaying_game/mythic_adventures",
     "pathfinder/paizo/roleplaying_game/occult_adventures",
     "pathfinder/paizo/player_companion/occult_origins",
+    "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide",
     "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
     "pathfinder/paizo/campaign_setting/technology_guide",
     "pathfinder/paizo/roleplaying_game/ultimate_campaign",
@@ -123,6 +135,7 @@ pub const BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
     "pathfinder/dreamscarred_press/ultimate_psionics",
     "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
 ]);
+// END GENERATED book_registry book_dirs
 
 /// The books the sheet-rule converter and the corpus generator convert, per system: a subset of
 /// [`BOOK_PCCS`]. Starfinder was tuned on the Core Rulebook alone, then went wide in one batch

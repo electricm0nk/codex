@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquanaut ~ Underwater Training",
+    "name": "Underwater Training",
+    "class": "Fighter",
+    "description": "At 5th level, an aquanaut chooses bludgeoning, slashing, or piercing melee weapons. If he chooses piercing melee weapons, he gains a +1 bonus on attack and damage rolls with those weapons when attacking underwater. If he chooses bludgeoning or slashing melee weapons, he can ignore the usual underwater penalties for attacking with those weapons (see page 44). At 9th and 13th levels, he can choose another type of melee weapon, applying this ability's initial benefit to his new choice and gaining an additional +1 bonus on attack and damage rolls to his previously chosen weapon types. At 17th level, he gains an additional +1 bonus on attack and damage rolls with all three types.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquanaut ~ Underwater Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Features.AquanautClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AquanautUnderwaterTrainingLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnderwaterTrainingPiercingBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnderwaterTrainingBludgeoningBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnderwaterTrainingSlashingBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnderwaterTrainingPiercingChosen|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnderwaterTrainingBludgeoningChosen|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnderwaterTrainingSlashingChosen|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 5th level, an aquanaut chooses bludgeoning, slashing, or piercing melee weapons. If he chooses piercing melee weapons, he gains a +1 bonus on attack and damage rolls with those weapons when attacking underwater. If he chooses bludgeoning or slashing melee weapons, he can ignore the usual underwater penalties for attacking with those weapons (see page 44). At 9th and 13th levels, he can choose another type of melee weapon, applying this ability's initial benefit to his new choice and gaining an additional +1 bonus on attack and damage rolls to his previously chosen weapon types. At 17th level, he gains an additional +1 bonus on attack and damage rolls with all three types."
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 on attack and damage rolls with piercing weapons when attacking underwater.|PREVARGTEQ:UnderwaterTrainingPiercingChosen,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 on attack and damage rolls and can ignore the usual underwater penalties for attacking with bludgeoning weapons when attacking underwater.|PREVARGTEQ:UnderwaterTrainingBludgeoningChosen,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 on attack and damage rolls and can ignore the usual underwater penalties for attacking with slashing weapons when attacking underwater.|PREVARGTEQ:UnderwaterTrainingSlashingChosen,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Underwater Training I|1|PREVARGTEQ:AquanautUnderwaterTrainingLVL,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Underwater Training II|1|PREVARGTEQ:AquanautUnderwaterTrainingLVL,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AquanautUnderwaterTrainingLVL|FighterLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnderwaterTrainingPiercingBonus|1|PREVARGTEQ:AquanautUnderwaterTrainingLVL,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnderwaterTrainingBludgeoningBonus|1|PREVARGTEQ:AquanautUnderwaterTrainingLVL,13,UnderwaterTrainingBludgeoningChosen,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnderwaterTrainingSlashingBonus|1|PREVARGTEQ:AquanautUnderwaterTrainingLVL,13,UnderwaterTrainingSlashingChosen,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnderwaterTrainingPiercingBonus|1|PREVARGTEQ:AquanautUnderwaterTrainingLVL,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnderwaterTrainingBludgeoningBonus|1|PREVARGTEQ:AquanautUnderwaterTrainingLVL,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnderwaterTrainingSlashingBonus|1|PREVARGTEQ:AquanautUnderwaterTrainingLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 27,
+    "record_key": "Aquanaut ~ Underwater Training"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -141,7 +141,7 @@ mod tests {
                         if name != "_parity" {
                             stack.push(path);
                         }
-                    } else if name.ends_with(".json") && name != "LICENSE.json" {
+                    } else if name.ends_with(".json") && name != "LICENSE.json" && name != "book.json" {
                         out.push(path);
                     }
                 }

@@ -1,0 +1,276 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 0.0,
+    "description": null,
+    "key": "Body Fat",
+    "name": "Body Fat",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "4",
+          "PREVARLTEQ:STRSCORE,1"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "7",
+          "PREVAREQ:STRSCORE,2"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "11",
+          "PREVAREQ:STRSCORE,3"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "14",
+          "PREVAREQ:STRSCORE,4"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "17",
+          "PREVAREQ:STRSCORE,5"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "21",
+          "PREVAREQ:STRSCORE,6"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "24",
+          "PREVAREQ:STRSCORE,7"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "27",
+          "PREVAREQ:STRSCORE,8"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "31",
+          "PREVAREQ:STRSCORE,9"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "34",
+          "PREVAREQ:STRSCORE,10"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "39",
+          "PREVAREQ:STRSCORE,11"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "44",
+          "PREVAREQ:STRSCORE,12"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "51",
+          "PREVAREQ:STRSCORE,13"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "59",
+          "PREVAREQ:STRSCORE,14"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "67",
+          "PREVAREQ:STRSCORE,15"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "77",
+          "PREVAREQ:STRSCORE,16"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "87",
+          "PREVAREQ:STRSCORE,17"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "101",
+          "PREVAREQ:STRSCORE,18"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "117",
+          "PREVAREQ:STRSCORE,19"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "134",
+          "PREVAREQ:STRSCORE,20"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "154",
+          "PREVAREQ:STRSCORE,21"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "174",
+          "PREVAREQ:STRSCORE,22"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "201",
+          "PREVAREQ:STRSCORE,23"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "234",
+          "PREVAREQ:STRSCORE,24"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "267",
+          "PREVAREQ:STRSCORE,25"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "307",
+          "PREVAREQ:STRSCORE,26"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "347",
+          "PREVAREQ:STRSCORE,27"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "401",
+          "PREVAREQ:STRSCORE,28"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "467",
+          "PREVARGTEQ:STRSCORE,29"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_equip.lst",
+    "record_key": "Body Fat",
+    "sha256": "ebe31146042d1ccee7ea653771ee69e5ea628d5cfd8e9bdb0de3480e7dc3f06a"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

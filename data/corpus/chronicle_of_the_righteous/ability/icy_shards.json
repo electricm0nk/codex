@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Tolc ~ Icy Shards",
+    "name": "Icy Shards",
+    "description": "If you have performed your daily obedience, three times per day, you can breathe a 15-foot cone of ice particles. The cone deals %1d6 points of damage. Half this damage is cold damage, while the other half is slashing damage. A Reflex save (DC %2) halves damage taken from this attack.|min(15,TL)|10+TL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Tolc ~ Icy Shards"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, three times per day, you can breathe a 15-foot cone of ice particles. The cone deals %1d6 points of damage. Half this damage is cold damage, while the other half is slashing damage. A Reflex save (DC %2) halves damage taken from this attack.|min(15,TL)|10+TL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 262,
+    "record_key": "Celestial Boon ~ Tolc ~ Icy Shards"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -35,7 +35,7 @@ fn json_files_under(dir: &Path) -> Vec<PathBuf> {
     }
     for entry in walk(dir) {
         if entry.extension().and_then(|e| e.to_str()) == Some("json")
-            && entry.file_name().and_then(|n| n.to_str()) != Some("LICENSE.json")
+            && !matches!(entry.file_name().and_then(|n| n.to_str()), Some("LICENSE.json" | "book.json"))
         {
             // LICENSE.json (SD-27 cycle E2.0.6, decisions.md §17) is
             // book-level license-declaration metadata, not a per-record

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Hunter",
+    "name": "Hunter",
+    "description": "Hunter (3 PP): You gain the assistance of a skilled hunter who has honed her skills through her career or for sport. Choose one creature type or subtype (as a ranger's favored enemy). The hunter provides you a +2 circumstance bonus on all Survival checks made to track creatures of that type.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Hunter"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Hunter (3 PP): You gain the assistance of a skilled hunter who has honed her skills through her career or for sport. Choose one creature type or subtype (as a ranger's favored enemy). The hunter provides you a +2 circumstance bonus on all Survival checks made to track creatures of that type."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 142,
+    "record_key": "Prestige Award ~ Hunter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

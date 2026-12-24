@@ -1,0 +1,533 @@
+{
+  "campaign": "Ultimate Combat",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "ultimate_combat",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "class": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "class_feature": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "ultimate_combat:class_feature:crusader_spellcasting_reduction",
+          "ultimate_combat:class_feature:magus_spellcasting_reduction"
+        ]
+      },
+      "held": 1534,
+      "pcgen": 1536
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 185,
+      "pcgen": 185
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 39,
+      "pcgen": 39
+    },
+    "feat": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "ultimate_combat:feat:adder_strike",
+          "ultimate_combat:feat:adept_champion",
+          "ultimate_combat:feat:back_to_back",
+          "ultimate_combat:feat:betrayer",
+          "ultimate_combat:feat:binding_throw",
+          "ultimate_combat:feat:bludgeoner",
+          "ultimate_combat:feat:boar_ferocity",
+          "ultimate_combat:feat:boar_shred",
+          "ultimate_combat:feat:boar_style",
+          "ultimate_combat:feat:body_shield",
+          "ultimate_combat:feat:bolstered_resilience",
+          "ultimate_combat:feat:bonebreaker",
+          "ultimate_combat:feat:branded_for_retribution",
+          "ultimate_combat:feat:break_guard",
+          "ultimate_combat:feat:broken_wing_gambit",
+          "ultimate_combat:feat:cartwheel_dodge",
+          "ultimate_combat:feat:cavalry_formation",
+          "ultimate_combat:feat:channeled_revival",
+          "ultimate_combat:feat:charging_hurler",
+          "ultimate_combat:feat:chokehold",
+          "ultimate_combat:feat:cleaving_finish",
+          "ultimate_combat:feat:close_quarters_thrower",
+          "ultimate_combat:feat:clustered_shots",
+          "ultimate_combat:feat:combat_medic",
+          "ultimate_combat:feat:combat_style_master",
+          "ultimate_combat:feat:contingent_channeling",
+          "ultimate_combat:feat:coordinated_charge",
+          "ultimate_combat:feat:crane_riposte",
+          "ultimate_combat:feat:crane_wing",
+          "ultimate_combat:feat:crusader_s_fist",
+          "ultimate_combat:feat:crusader_s_flurry",
+          "ultimate_combat:feat:deadly_finish",
+          "ultimate_combat:feat:death_from_above",
+          "ultimate_combat:feat:death_or_glory",
+          "ultimate_combat:feat:deathless_initiate",
+          "ultimate_combat:feat:deathless_initiate_vigor_wounds",
+          "ultimate_combat:feat:deathless_master",
+          "ultimate_combat:feat:deathless_zealot",
+          "ultimate_combat:feat:deceptive_exchange",
+          "ultimate_combat:feat:defensive_weapon_training",
+          "ultimate_combat:feat:deft_shootist_deed",
+          "ultimate_combat:feat:destructive_dispel",
+          "ultimate_combat:feat:devastating_strike",
+          "ultimate_combat:feat:diehard_vigor_wounds",
+          "ultimate_combat:feat:dimensional_agility",
+          "ultimate_combat:feat:dimensional_assault",
+          "ultimate_combat:feat:dimensional_dervish",
+          "ultimate_combat:feat:dimensional_maneuvers",
+          "ultimate_combat:feat:dimensional_savant",
+          "ultimate_combat:feat:discordant_voice",
+          "ultimate_combat:feat:disengaging_feint",
+          "ultimate_combat:feat:disengaging_flourish",
+          "ultimate_combat:feat:disengaging_shot",
+          "ultimate_combat:feat:disorienting_maneuver",
+          "ultimate_combat:feat:dispel_synergy",
+          "ultimate_combat:feat:dispelling_critical",
+          "ultimate_combat:feat:dispelling_fist",
+          "ultimate_combat:feat:disposable_weapon",
+          "ultimate_combat:feat:disruptive_recall",
+          "ultimate_combat:feat:distance_thrower",
+          "ultimate_combat:feat:domain_strike",
+          "ultimate_combat:feat:double_bane",
+          "ultimate_combat:feat:drag_down",
+          "ultimate_combat:feat:dramatic_display",
+          "ultimate_combat:feat:earth_child_binder",
+          "ultimate_combat:feat:elusive_redirection",
+          "ultimate_combat:feat:enfilading_fire",
+          "ultimate_combat:feat:escape_route",
+          "ultimate_combat:feat:expert_driver",
+          "ultimate_combat:feat:false_opening",
+          "ultimate_combat:feat:feint_partner",
+          "ultimate_combat:feat:felling_escape",
+          "ultimate_combat:feat:felling_smash",
+          "ultimate_combat:feat:feral_combat_training",
+          "ultimate_combat:feat:field_repair",
+          "ultimate_combat:feat:final_embrace",
+          "ultimate_combat:feat:final_embrace_horror",
+          "ultimate_combat:feat:flanking_foil",
+          "ultimate_combat:feat:fortified_armor_training",
+          "ultimate_combat:feat:furious_finish",
+          "ultimate_combat:feat:gory_finish",
+          "ultimate_combat:feat:greater_called_shot",
+          "ultimate_combat:feat:greater_channel_smite",
+          "ultimate_combat:feat:greater_rending_fury",
+          "ultimate_combat:feat:greater_snap_shot",
+          "ultimate_combat:feat:greater_whip_mastery",
+          "ultimate_combat:feat:gunsmithing",
+          "ultimate_combat:feat:hammer_the_gap",
+          "ultimate_combat:feat:harmonic_sage",
+          "ultimate_combat:feat:haunted_gnome_assault",
+          "ultimate_combat:feat:haunted_gnome_shroud",
+          "ultimate_combat:feat:hero_s_display",
+          "ultimate_combat:feat:hex_strike",
+          "ultimate_combat:feat:impact_critical_shot",
+          "ultimate_combat:feat:impaling_critical",
+          "ultimate_combat:feat:improved_back_to_back",
+          "ultimate_combat:feat:improved_called_shot",
+          "ultimate_combat:feat:improved_charging_hurler",
+          "ultimate_combat:feat:improved_cleaving_finish",
+          "ultimate_combat:feat:improved_devastating_strike",
+          "ultimate_combat:feat:improved_feint_partner",
+          "ultimate_combat:feat:improved_impaling_critical",
+          "ultimate_combat:feat:improved_rending_fury",
+          "ultimate_combat:feat:improved_snap_shot",
+          "ultimate_combat:feat:improved_two_weapon_feint",
+          "ultimate_combat:feat:improved_whip_mastery",
+          "ultimate_combat:feat:instant_judgment",
+          "ultimate_combat:feat:intimidating_bane",
+          "ultimate_combat:feat:janni_rush",
+          "ultimate_combat:feat:janni_style",
+          "ultimate_combat:feat:janni_tempest",
+          "ultimate_combat:feat:jawbreaker",
+          "ultimate_combat:feat:kirin_style",
+          "ultimate_combat:feat:knockout_artist",
+          "ultimate_combat:feat:landing_roll",
+          "ultimate_combat:feat:master_combat_performer",
+          "ultimate_combat:feat:master_siege_engineer",
+          "ultimate_combat:feat:masterful_display",
+          "ultimate_combat:feat:maximized_spellstrike",
+          "ultimate_combat:feat:menacing_bane",
+          "ultimate_combat:feat:merciful_bane",
+          "ultimate_combat:feat:mocking_dance",
+          "ultimate_combat:feat:monastic_legacy",
+          "ultimate_combat:feat:monkey_shine",
+          "ultimate_combat:feat:moonlight_stalker",
+          "ultimate_combat:feat:moonlight_stalker_feint",
+          "ultimate_combat:feat:moonlight_stalker_master",
+          "ultimate_combat:feat:murderer_s_circle",
+          "ultimate_combat:feat:neckbreaker",
+          "ultimate_combat:feat:net_adept",
+          "ultimate_combat:feat:net_and_trident",
+          "ultimate_combat:feat:net_maneuvering",
+          "ultimate_combat:feat:net_trickery",
+          "ultimate_combat:feat:nightmare_fist",
+          "ultimate_combat:feat:nightmare_striker",
+          "ultimate_combat:feat:nightmare_weaver",
+          "ultimate_combat:feat:no_name",
+          "ultimate_combat:feat:opening_volley",
+          "ultimate_combat:feat:pack_attack",
+          "ultimate_combat:feat:panther_parry",
+          "ultimate_combat:feat:panther_style",
+          "ultimate_combat:feat:passing_trick",
+          "ultimate_combat:feat:performance_weapon_mastery",
+          "ultimate_combat:feat:performing_combatant",
+          "ultimate_combat:feat:pin_down",
+          "ultimate_combat:feat:pinning_knockout",
+          "ultimate_combat:feat:pinning_rend",
+          "ultimate_combat:feat:pinpoint_poisoner",
+          "ultimate_combat:feat:planar_wild_shape",
+          "ultimate_combat:feat:prone_shooter",
+          "ultimate_combat:feat:prone_slinger",
+          "ultimate_combat:feat:quick_bull_rush",
+          "ultimate_combat:feat:quick_dirty_trick",
+          "ultimate_combat:feat:quick_drag",
+          "ultimate_combat:feat:quick_reposition",
+          "ultimate_combat:feat:quick_steal",
+          "ultimate_combat:feat:raging_hurler",
+          "ultimate_combat:feat:rapid_grappler",
+          "ultimate_combat:feat:rebounding_leap",
+          "ultimate_combat:feat:rebuffing_reduction",
+          "ultimate_combat:feat:rending_fury",
+          "ultimate_combat:feat:revelation_strike",
+          "ultimate_combat:feat:rhetorical_flourish",
+          "ultimate_combat:feat:ricochet_shot_deed",
+          "ultimate_combat:feat:righteous_healing",
+          "ultimate_combat:feat:sap_adept",
+          "ultimate_combat:feat:sap_master",
+          "ultimate_combat:feat:savage_display",
+          "ultimate_combat:feat:school_strike",
+          "ultimate_combat:feat:secret_stash_deed",
+          "ultimate_combat:feat:seize_the_moment",
+          "ultimate_combat:feat:shake_it_off",
+          "ultimate_combat:feat:shared_judgment",
+          "ultimate_combat:feat:siege_commander",
+          "ultimate_combat:feat:siege_engineer",
+          "ultimate_combat:feat:siege_gunner",
+          "ultimate_combat:feat:signature_deed",
+          "ultimate_combat:feat:skilled_driver",
+          "ultimate_combat:feat:slayer_s_knack",
+          "ultimate_combat:feat:sling_flail",
+          "ultimate_combat:feat:snake_fang",
+          "ultimate_combat:feat:snap_shot",
+          "ultimate_combat:feat:snapping_turtle_clutch",
+          "ultimate_combat:feat:snapping_turtle_shell",
+          "ultimate_combat:feat:snapping_turtle_style",
+          "ultimate_combat:feat:sneaking_precision",
+          "ultimate_combat:feat:sorcerous_strike",
+          "ultimate_combat:feat:spell_bane",
+          "ultimate_combat:feat:spinning_throw",
+          "ultimate_combat:feat:splintering_weapon",
+          "ultimate_combat:feat:stage_combatant",
+          "ultimate_combat:feat:stealth_synergy",
+          "ultimate_combat:feat:strangler",
+          "ultimate_combat:feat:strong_comeback",
+          "ultimate_combat:feat:stunning_pin",
+          "ultimate_combat:feat:sure_grasp",
+          "ultimate_combat:feat:sword_and_pistol",
+          "ultimate_combat:feat:tandem_trip",
+          "ultimate_combat:feat:target_of_opportunity",
+          "ultimate_combat:feat:team_pickpocketing",
+          "ultimate_combat:feat:tiger_pounce",
+          "ultimate_combat:feat:tiger_style",
+          "ultimate_combat:feat:trapper_s_setup",
+          "ultimate_combat:feat:twin_thunders",
+          "ultimate_combat:feat:twin_thunders_flurry",
+          "ultimate_combat:feat:twin_thunders_master",
+          "ultimate_combat:feat:two_weapon_feint",
+          "ultimate_combat:feat:vicious_stomp",
+          "ultimate_combat:feat:wave_strike",
+          "ultimate_combat:feat:whip_mastery"
+        ]
+      },
+      "held": 53,
+      "pcgen": 263
+    },
+    "race": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "skill": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "spell": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "ultimate_combat:spell:share_language_communal"
+        ]
+      },
+      "held": 146,
+      "pcgen": 147
+    },
+    "template": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 1985,
+    "records_redacted": 7,
+    "third_party_copyright_lines": [
+      2,
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Melee Tactics Toolbox",
+      "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox",
+      "status": "held:melee_tactics_toolbox"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Adventurer's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/adventurers_guide",
+      "status": "held:adventurers_guide"
+    },
+    {
+      "campaign": "Armor Master's Handbook",
+      "path": "pathfinder/paizo/player_companion/armor_masters_handbook",
+      "status": "lane:armor_masters_handbook"
+    },
+    {
+      "campaign": "Aquatic Adventures",
+      "path": "pathfinder/paizo/campaign_setting/aquatic_adventures",
+      "status": "lane:aquatic_adventures"
+    },
+    {
+      "campaign": "Blood of Angels",
+      "path": "pathfinder/paizo/player_companion/blood_of_angels",
+      "status": "lane:blood_of_angels"
+    },
+    {
+      "campaign": "Blood of Shadows",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows",
+      "status": "lane:blood_of_shadows"
+    },
+    {
+      "campaign": "Core Rulebook",
+      "path": "pathfinder/paizo/roleplaying_game/core_rulebook",
+      "status": "held:core_rulebook"
+    },
+    {
+      "campaign": "Dirty Tactics Toolbox",
+      "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox",
+      "status": "lane:dirty_tactics_toolbox"
+    },
+    {
+      "campaign": "Horror Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/horror_adventures",
+      "status": "held:horror_adventures"
+    },
+    {
+      "campaign": "Heroes of the Wild",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_wild",
+      "status": "lane:heroes_of_the_wild"
+    },
+    {
+      "campaign": "Kobolds of Golarion",
+      "path": "pathfinder/paizo/player_companion/kobolds_of_golarion",
+      "status": "lane:kobolds_of_golarion"
+    },
+    {
+      "campaign": "Legacy of Dragons",
+      "path": "pathfinder/paizo/player_companion/legacy_of_dragons",
+      "status": "lane:legacy_of_dragons"
+    },
+    {
+      "campaign": "Martial Arts Handbook",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook",
+      "status": "held:martial_arts_handbook"
+    },
+    {
+      "campaign": "Monster Hunter's Handbook",
+      "path": "pathfinder/paizo/player_companion/monster_hunters_handbook",
+      "status": "held:monster_hunters_handbook"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    },
+    {
+      "campaign": "Ultimate Wilderness",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
+      "status": "held:ultimate_wilderness"
+    },
+    {
+      "campaign": "Weapon Master's Handbook",
+      "path": "pathfinder/paizo/player_companion/weapon_masters_handbook",
+      "status": "lane:weapon_masters_handbook"
+    },
+    {
+      "campaign": "Blood of the Ancients",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_ancients",
+      "status": "lane:blood_of_the_ancients"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 40,
+        "date": "2011-01"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 39,
+        "module": "ultimate_combat"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 2,
+        "file": "uc_abilities_class.lst"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 5
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 5
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 34
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 5,
+        "code": "UC"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 5
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 7,
+        "comment": [
+          "        // `gen_cache_equipment_gap` (`cache_gen::",
+          "        // equipment_gap`) landed real `lst_token` equipment/equipment_modifier",
+          "        // records for these 4 books' `engine-does-not-hold` gap residue this cycle --",
+          "        // same reasoning as the `ultimate_equipment` entry above, these need",
+          "        // the same enrichment pass or their new records stay at the thin",
+          "        // KEY:-token-only fallback."
+        ]
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 3,
+        "variant": "Uc"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 3
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 26
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 3,
+        "shape": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 10,
+        "variant": "Uc"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 10,
+        "variant": "Uc"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 10,
+        "comment": [
+          "    /// Ultimate Combat. Epic 27 -- first record family (feats)."
+        ],
+        "variant": "Uc"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 7,
+        "code": "UC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "Some(already_ingested_uc)",
+        "at": 3,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Ultimate Combat",
+        "lst_rel": "pathfinder/paizo/roleplaying_game/ultimate_combat/uc_spells.lst",
+        "spell_id": "ultimate_combat",
+        "table_id": "ultimate_combat/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

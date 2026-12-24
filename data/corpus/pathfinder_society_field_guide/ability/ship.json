@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Ship",
+    "name": "Ship",
+    "description": "Ship (10 PP): You own a maritime vessel that you use for trade, transport, or military purposes. This ship comes complete with a crew and earns enough money through normal operation to be self-sustaining, but isn't necessarily profitable on its own. Whenever you require passage at sea, you may choose to take your vessel instead of an unfamiliar ship hired by the Society to deploy you and your party. You gain a +2 circumstance bonus on Profession (sailor) checks and it becomes a class skill for you. You may use Profession (sailor) checks to make Day Job rolls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Ship"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Ship (10 PP): You own a maritime vessel that you use for trade, transport, or military purposes. This ship comes complete with a crew and earns enough money through normal operation to be self-sustaining, but isn't necessarily profitable on its own. Whenever you require passage at sea, you may choose to take your vessel instead of an unfamiliar ship hired by the Society to deploy you and your party. You gain a +2 circumstance bonus on Profession (sailor) checks and it becomes a class skill for you. You may use Profession (sailor) checks to make Day Job rolls."
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 167,
+    "record_key": "Prestige Award ~ Ship"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

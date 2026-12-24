@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:41:03Z",
+  "data": {
+    "key": "Lore Warden ~ Scholastic",
+    "name": "Scholastic",
+    "class": "Lore Warden",
+    "description": "Lore wardens gain 2 additional skill ranks each level. These ranks must be spent on Intelligence-based skills. All Intelligence-based skills are class skills for lore wardens. This ability replaces the lore warden's proficiency with medium armor, heavy armor, and shields.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lore Warden ~ Scholastic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.FighterClassFeatures"
+      },
+      {
+        "key": "DESC",
+        "value": "Lore wardens gain 2 additional skill ranks each level. These ranks must be spent on Intelligence-based skills. All Intelligence-based skills are class skills for lore wardens. This ability replaces the lore warden's proficiency with medium armor, heavy armor, and shields."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Intelligence-Based Skill|FighterLVL*2"
+      },
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Intelligence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+    "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+    "line": 258,
+    "record_key": "Lore Warden ~ Scholastic"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

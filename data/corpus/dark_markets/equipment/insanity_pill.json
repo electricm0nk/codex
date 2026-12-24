@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1500.0,
+    "description": "Ingested; Fort DC 14; Effect confusion spell for 1 minute; Cure 1 save",
+    "key": "Insanity Pill",
+    "name": "Insanity Pill",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "1500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested; Fort DC 14; Effect confusion spell for 1 minute; Cure 1 save"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 49,
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_equip_general.lst",
+    "record_key": "Insanity Pill",
+    "sha256": "bac58a8c074a34d276d659fccefe4d24f26653bf300390b20a059824bda6fb3b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

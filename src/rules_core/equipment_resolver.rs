@@ -1051,7 +1051,8 @@ mod tests {
         // + 8 gap rows of heroes_of_golarion: 9,415.
         // + 1 gap row of blood_of_the_beast (the Clockwork artisan's-tools modifier): 9,416.
         // - 2 gap rows of advanced_class_guide (the `.FORGET` directive rows, CODEX-136): 9,414.
-        assert_eq!(rows.len(), 9_414);
+        // + STC-50 batch 1 (J1) gap rows: 9,775.
+        assert_eq!(rows.len(), 9_775);
 
         // CRB first, then the documented chain order -- the property the
         // "CRB behaviour unchanged" guarantee rests on.
@@ -1259,6 +1260,10 @@ mod tests {
         // expensive `Hat`/`Mask`/`Vest` rows, `Ram` and `Figurine of Wondrous Power (Glass Walrus)`:
         // a variant or same-named `KEY:` the free-form matcher resolves to another real row. Re-derived
         // from `cargo test -p codex --lib -- --include-ignored the_two_lookups_agree_on_every_catalog_key`.
+        // GREW 42 -> 52: the first book lane batch brings the same shape -- `Bag of Holding (Minor)`,
+        // `Bag of Tricks (Aquamarine)`, `Bottle (Stong Brandy)` (the corpus spelling),
+        // `Figurine of Wondrous Power (Coral Hippocampus)` and the three-grade `Rod (Murky...)` and
+        // `Rod (Steam...)` rows: variant `KEY:`s the free-form matcher resolves to their base row.
         assert_eq!(
             disagreements,
             vec![
@@ -1271,10 +1276,13 @@ mod tests {
                 "Backpack (Carrier)",
                 "Backpack (Hydration)",
                 "Backpack (Weaponrack)",
+                "Bag of Holding (Minor)",
+                "Bag of Tricks (Aquamarine)",
                 "Bolt (Acid)",
                 "Bolt (Alchemical Fire)",
                 "Bolt (Liquid Ice)",
                 "Bolt (Poison)",
+                "Bottle (Stong Brandy)",
                 "Bullet (Screaming)",
                 "Bullet (Sling/Alchemical)",
                 "Chest (Huge Treasure)",
@@ -1284,6 +1292,7 @@ mod tests {
                 "Feather Token (Catapult)",
                 "Feather Token (Ram)",
                 "Feather Token (Siege Tower)",
+                "Figurine of Wondrous Power (Coral Hippocampus)",
                 "Figurine of Wondrous Power (Glass Walrus)",
                 "Greatclub (Brutally Weighted)",
                 "Hat (Cheap/Light)",
@@ -1298,6 +1307,12 @@ mod tests {
                 "REACH",
                 "ROPE",
                 "Ram",
+                "Rod (Murky)",
+                "Rod (Murky/Greater)",
+                "Rod (Murky/Lesser)",
+                "Rod (Steam)",
+                "Rod (Steam/Greater)",
+                "Rod (Steam/Lesser)",
                 "Rod (Storm Kindler's)",
                 "Scroll (Planar Adaptation/Arcane)",
                 "Scroll (Planar Adaptation/Divine)",

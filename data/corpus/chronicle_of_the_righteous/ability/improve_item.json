@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Bharnarol ~ Improve Item",
+    "name": "Improve Item",
+    "description": "If you have performed your daily obedience, three times per day, you can enhance the effects of a magic item that either is consumed during use or has charges. As a swift action, you can enhance a held expendable item's effects as if using either the Empower Spell, Enlarge Spell, or Extend Spell metamagic feat. You must use the item during the same round you improve it in order to gain the benefits of the selected metamagic feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Bharnarol ~ Improve Item"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, three times per day, you can enhance the effects of a magic item that either is consumed during use or has charges. As a swift action, you can enhance a held expendable item's effects as if using either the Empower Spell, Enlarge Spell, or Extend Spell metamagic feat. You must use the item during the same round you improve it in order to gain the benefits of the selected metamagic feat."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 52,
+    "record_key": "Celestial Boon ~ Bharnarol ~ Improve Item"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

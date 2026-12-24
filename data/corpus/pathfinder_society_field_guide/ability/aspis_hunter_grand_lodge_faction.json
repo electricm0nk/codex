@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Aspis Hunter",
+    "name": "Aspis Hunter (Grand Lodge Faction)",
+    "description": "Aspis Hunter (Grand Lodge, Fame 20, 2 PP) You gain special training in foiling the efforts of the Society's largest external enemy, the Aspis Consortium. You gain a +1 bonus on attack rolls and on weapon damage rolls against Aspis agents who wear clearly visible insignia showing their affiliation and rank.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Aspis Hunter"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Faction Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Background,Grand Lodge Faction"
+      },
+      {
+        "key": "DESC",
+        "value": "Aspis Hunter (Grand Lodge, Fame 20, 2 PP) You gain special training in foiling the efforts of the Society's largest external enemy, the Aspis Consortium. You gain a +1 bonus on attack rolls and on weapon damage rolls against Aspis agents who wear clearly visible insignia showing their affiliation and rank."
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 67,
+    "record_key": "Prestige Award ~ Aspis Hunter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

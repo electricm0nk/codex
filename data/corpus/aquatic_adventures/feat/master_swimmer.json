@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Master Swimmer",
+    "category": "General",
+    "name": "Master Swimmer",
+    "description": "You've trained at swimming in combat and over long distances for so long that you can move through the water like a native.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Skill Focus (Swim)",
+      "PRESKILL:1,Swim=10"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_feats.lst",
+    "sha256": "42912bf3d86bceab1f9b5d9306e8e8dceec4139732c98fd4815ae199ace586f2",
+    "line": 17,
+    "record_key": "Master Swimmer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

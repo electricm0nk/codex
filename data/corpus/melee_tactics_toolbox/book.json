@@ -1,0 +1,191 @@
+{
+  "campaign": "Melee Tactics Toolbox",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "melee_tactics_toolbox",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "held": 26,
+      "pcgen": 26
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 69,
+      "pcgen": 69
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    },
+    "feat": {
+      "excluded": {},
+      "held": 31,
+      "pcgen": 31
+    },
+    "spell": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "template": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "melee_tactics_toolbox:template:masterpiece_activation_melee_tactics"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 159,
+    "records_redacted": 1,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/melee_tactics_toolbox",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 28,
+        "date": "2015-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 31,
+        "module": "melee_tactics_toolbox"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 23,
+        "file": "mtt_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 17,
+        "code": "MTT"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 30
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 30
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 6
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 30,
+        "code": "MTT"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 29
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 27
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 20,
+        "variant": "MeleeTacticsToolbox"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 18
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 11
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 20
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 38,
+        "variant": "MeleeTacticsToolbox"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 38,
+        "variant": "MeleeTacticsToolbox"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 38,
+        "comment": [
+          "    /// Melee Tactics Toolbox, a Player Companion book added through the one book table. Its feats",
+          "    /// come through `feat_gap_tables`, its spells through",
+          "    /// `rules_catalog::melee_tactics_toolbox::spell_list`."
+        ],
+        "variant": "MeleeTacticsToolbox"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 12,
+        "code": "MTT"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 22,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Melee Tactics Toolbox",
+        "lst_rel": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_spells.lst",
+        "spell_id": "melee_tactics_toolbox",
+        "table_id": "melee_tactics_toolbox/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ The Cost of Beneficence",
+    "name": "The Cost of Beneficence (Silver Faction)",
+    "description": "The Cost of Beneficence (Silver Crusade, Fame 10, 1 PP) Whenever you give magical healing that you have rightfully paid for to an NPC, the Silver Crusade reimburses you for half the cost of replacing such resources. For example, if you give a lost orphan a potion of cure light wounds you purchased at the start of an adventure, at the session's conclusion, the Silver Crusade would reimburse you 25 gp to help defer the cost of your generosity. You receive no reimbursement for expended healing paid for with Prestige Points only or found in the course of an adventure (as no gp were expended to purchase it).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ The Cost of Beneficence"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Faction Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Background,Silver Crusade Faction"
+      },
+      {
+        "key": "DESC",
+        "value": "The Cost of Beneficence (Silver Crusade, Fame 10, 1 PP) Whenever you give magical healing that you have rightfully paid for to an NPC, the Silver Crusade reimburses you for half the cost of replacing such resources. For example, if you give a lost orphan a potion of cure light wounds you purchased at the start of an adventure, at the session's conclusion, the Silver Crusade would reimburse you 25 gp to help defer the cost of your generosity. You receive no reimbursement for expended healing paid for with Prestige Points only or found in the course of an adventure (as no gp were expended to purchase it)."
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 112,
+    "record_key": "Prestige Award ~ The Cost of Beneficence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

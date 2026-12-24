@@ -185,7 +185,7 @@ def _walk_corpus_tokens(corpus_root: str):
     custom identifiers exist across the corpus's formulas" -- not
     "across the not-done population's formulas")."""
     for path in glob.glob(os.path.join(corpus_root, "**", "*.json"), recursive=True):
-        if os.path.basename(path) == "LICENSE.json":
+        if os.path.basename(path) in ("LICENSE.json", "book.json"):
             continue
         try:
             with open(path, "r", encoding="utf-8") as fh:

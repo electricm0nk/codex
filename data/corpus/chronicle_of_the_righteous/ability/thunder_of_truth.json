@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Eritrice ~ Thunder of Truth",
+    "name": "Thunder of Truth",
+    "description": "If you have performed your daily obedience, once per day, you can emit a powerful roar that affects a 60-foot cone with the effects of a holy word spell and also deals 2d6 points of sonic damage to all creatures in the area (Fortitude negates; DC %1). This is a sonic effect.|10+(TL/2)+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Eritrice ~ Thunder of Truth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, once per day, you can emit a powerful roar that affects a 60-foot cone with the effects of a holy word spell and also deals 2d6 points of sonic damage to all creatures in the area (Fortitude negates; DC %1). This is a sonic effect.|10+(TL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 94,
+    "record_key": "Celestial Boon ~ Eritrice ~ Thunder of Truth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,224 @@
+{
+  "campaign": "Occult Origins",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "occult_origins",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "held": 217,
+      "pcgen": 217
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "race_trait": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "occult_origins:race_trait:emotional_focus_remorse",
+          "occult_origins:race_trait:emotional_focus_remorse_antagonistic",
+          "occult_origins:race_trait:emotional_focus_remorse_aura_of_regret",
+          "occult_origins:race_trait:emotional_focus_remorse_divine_purpose",
+          "occult_origins:race_trait:emotional_focus_remorse_good_saves",
+          "occult_origins:race_trait:emotional_focus_remorse_keening",
+          "occult_origins:race_trait:emotional_focus_remorse_long_suffering_strike",
+          "occult_origins:race_trait:emotional_focus_remorse_skills",
+          "occult_origins:race_trait:emotional_focus_remorse_utter_misery"
+        ]
+      },
+      "held": 0,
+      "pcgen": 9
+    },
+    "spell": {
+      "excluded": {},
+      "held": 18,
+      "pcgen": 18
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 249,
+    "records_redacted": 28,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/occult_origins",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 33,
+        "date": "2015-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 2,
+        "module": "occult_origins"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 29,
+        "file": "oo_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 23,
+        "code": "OO"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 36
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 36
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 12
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 36,
+        "code": "OO"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 36
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 33
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 27,
+        "variant": "OccultOrigins"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 24
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 17
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 27
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 45,
+        "variant": "OccultOrigins"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 45,
+        "variant": "OccultOrigins"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 45,
+        "comment": [
+          "    /// Occult Origins, a Player Companion book added through the one book table. Its",
+          "    /// feats come through `feat_gap_tables`, its spells through",
+          "    /// `rules_catalog::occult_origins::spell_list`."
+        ],
+        "variant": "OccultOrigins"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 17,
+        "code": "OO"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 27,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Occult Origins",
+        "lst_rel": "pathfinder/paizo/player_companion/occult_origins/oo_spells.lst",
+        "spell_id": "occult_origins",
+        "table_id": "occult_origins/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

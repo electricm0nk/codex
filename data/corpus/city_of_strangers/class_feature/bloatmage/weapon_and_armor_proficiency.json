@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Bloatmage ~ Weapon and Armor Proficiency",
+    "name": "Weapon and Armor Proficiency",
+    "class": "Bloatmage",
+    "description": "Bloatmages gain no proficiency with any weapon or armor.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloatmage ~ Weapon and Armor Proficiency"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloatmage Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Bloatmages gain no proficiency with any weapon or armor."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_abilities_class.lst",
+    "sha256": "fa1d14430990d74f87372c8b81a40d83af0453f627fed3d4164820f12852254c",
+    "line": 6,
+    "record_key": "Bloatmage ~ Weapon and Armor Proficiency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

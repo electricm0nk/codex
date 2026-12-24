@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Tavern",
+    "name": "Tavern",
+    "description": "Tavern (5 PP): You provide alcohol, food, and even entertainment to your patrons, creating an environment where all can socialize and forget the stresses of the everyday. If you use ranks in Profession (bartender) to calculate your bonus on Day Job checks, your tavern grants you a +1 circumstance bonus on such checks. Additionally, when in the same city as your tavern, you receive a +1 circumstance bonus on Knowledge (local) checks or Diplomacy checks made to gather information as you overhear rumors among your patrons.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Tavern"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Tavern (5 PP): You provide alcohol, food, and even entertainment to your patrons, creating an environment where all can socialize and forget the stresses of the everyday. If you use ranks in Profession (bartender) to calculate your bonus on Day Job checks, your tavern grants you a +1 circumstance bonus on such checks. Additionally, when in the same city as your tavern, you receive a +1 circumstance bonus on Knowledge (local) checks or Diplomacy checks made to gather information as you overhear rumors among your patrons."
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 131,
+    "record_key": "Prestige Award ~ Tavern"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Scrivener",
+    "name": "Scrivener",
+    "description": "Scrivener (5 PP): You earn a living duplicating documents, taking dictation from the illiterate, and preparing formal writs in elegant calligraphy. If you use ranks in Profession (scribe) to calculate your bonus on Day Job checks, your business provides you a +1 circumstance bonus on such checks. Additionally, you may make a Linguistics check untrained to recognize a forgery or identify a foreign language (though not to translate it).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Scrivener"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Scrivener (5 PP): You earn a living duplicating documents, taking dictation from the illiterate, and preparing formal writs in elegant calligraphy. If you use ranks in Profession (scribe) to calculate your bonus on Day Job checks, your business provides you a +1 circumstance bonus on such checks. Additionally, you may make a Linguistics check untrained to recognize a forgery or identify a foreign language (though not to translate it)."
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 130,
+    "record_key": "Prestige Award ~ Scrivener"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

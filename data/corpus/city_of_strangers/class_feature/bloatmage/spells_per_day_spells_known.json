@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Bloatmage ~ Spells per Day/Spells Known",
+    "name": "Spells per Day/Spells Known",
+    "class": "Bloatmage",
+    "description": "When a new bloatmage level is gained, the character gains new spells as if she had also gained a level in an arcane spellcasting class she belonged to before adding the prestige class. She does not, however, gain other benefits a character of that class would have gained, except for additional spells per day, spells known (if she is a spontaneous spellcaster), and an increased effective level of spellcasting. If the character had more than one arcane spellcasting class before becoming a bloatmage, she must decide which class she adds the new level to for the purpose of determining spells per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloatmage ~ Spells per Day/Spells Known"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloatmage Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "When a new bloatmage level is gained, the character gains new spells as if she had also gained a level in an arcane spellcasting class she belonged to before adding the prestige class. She does not, however, gain other benefits a character of that class would have gained, except for additional spells per day, spells known (if she is a spontaneous spellcaster), and an increased effective level of spellcasting. If the character had more than one arcane spellcasting class before becoming a bloatmage, she must decide which class she adds the new level to for the purpose of determining spells per day."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_abilities_class.lst",
+    "sha256": "fa1d14430990d74f87372c8b81a40d83af0453f627fed3d4164820f12852254c",
+    "line": 7,
+    "record_key": "Bloatmage ~ Spells per Day/Spells Known"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

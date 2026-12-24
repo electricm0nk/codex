@@ -1,0 +1,276 @@
+{
+  "campaign": "Lords of Chaos - Book of the Damned, Volume 2",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "book_of_the_damned_volume_2",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 170,
+      "pcgen": 170
+    },
+    "deity": {
+      "excluded": {},
+      "held": 48,
+      "pcgen": 48
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "book_of_the_damned_volume_2:feat:demonic_obedience_abraxas",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_aldinach",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_andirifkhu",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_angazhan",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_areshkagal",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_baphomet",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_cyth_v_sug",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_daclau_sar",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_dagon",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_deskari",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_flauros",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_gogunta",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_haagenti",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_izyagna",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_jezelda",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_jubilex",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_kabriri",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_kostchtchie",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_lamashtu",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_menxyr",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_mestama",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_murnath",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_nightripper",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_nocticula",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_nurgal",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_orcus",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_ovonovo",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_pazuzu",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_shamira",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_shax",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_sifkesh",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_sithhud",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_socothbenoth",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_treerazer",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_urxehl",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_xoveron",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_yamasoth",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_yhidothrus",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_zevgavizeb",
+          "book_of_the_damned_volume_2:feat:demonic_obedience_zura"
+        ]
+      },
+      "held": 3,
+      "pcgen": 43
+    },
+    "monster": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 17,
+      "pcgen": 17
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "book_of_the_damned_volume_2:spell:summon_demons_nascent_demon_lord"
+        ]
+      },
+      "held": 11,
+      "pcgen": 12
+    },
+    "template": {
+      "excluded": {},
+      "held": 52,
+      "pcgen": 52
+    }
+  },
+  "license": {
+    "copyright_lines": 16,
+    "isogl": true,
+    "records_processed": 315,
+    "records_redacted": 69,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 15,
+        "date": "2010-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 19,
+        "module": "book_of_the_damned_volume_2"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 13,
+        "file": "botd2_abilities_classes.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 7,
+        "code": "BOTD2"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 22
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 22
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 21
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 22,
+        "code": "BOTD2"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 22,
+        "shape": 2
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 24
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 15,
+        "variant": "Botd2"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 15
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 1
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 15,
+        "shape": 2
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 20,
+        "variant": "Botd2"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 18,
+        "variant": "Botd2"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 18,
+        "comment": [
+          "    /// Lords of Chaos -- Book of the Damned, Volume 2. Epic 5 extend,",
+          "    /// round 2 (`rules_catalog::book_of_the_damned_volume_2`, 4 monsters + 17",
+          "    /// monster abilities). The book that found the two-`DESC:`-token row shape",
+          "    /// -- see its module doc."
+        ],
+        "variant": "Botd2"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 28,
+        "code": "BOTD2"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 18,
+        "comment": [
+          "    // This book's own `.pcc` loads TWO spell lists: `botd2_spells.lst`",
+          "    // unconditionally and `botd2_spells_ndl.lst` only",
+          "    // `!PRECAMPAIGN:1,Inner Sea World Guide` (a \"no-duplicates\" restatement",
+          "    // gated OFF when Inner Sea World Guide is also loaded, to avoid",
+          "    // redeclaring spells that book already owns). This pipeline models no",
+          "    // campaign gating anywhere else, so `botd2_spells.lst` -- the",
+          "    // unconditional file -- is the ingested source, matching every other",
+          "    // book's single-canonical-file shape."
+        ],
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Book of the Damned, Volume 2",
+        "lst_rel": "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2/botd2_spells.lst",
+        "spell_id": "book_of_the_damned_volume_2",
+        "table_id": "book_of_the_damned_volume_2/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

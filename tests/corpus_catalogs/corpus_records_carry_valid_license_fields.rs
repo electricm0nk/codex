@@ -79,7 +79,7 @@ fn json_files_under(dir: &Path) -> Vec<PathBuf> {
             }
             out.extend(json_files_under(&path));
         } else if path.extension().and_then(|e| e.to_str()) == Some("json")
-            && path.file_name().and_then(|n| n.to_str()) != Some("LICENSE.json")
+            && !matches!(path.file_name().and_then(|n| n.to_str()), Some("LICENSE.json" | "book.json"))
         {
             // LICENSE.json is book-level metadata (docs/governance/ogl-pi-blacklist.md
             // §5's template), not a per-record Shape B cache entry -- it does not

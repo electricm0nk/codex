@@ -1,0 +1,180 @@
+{
+  "campaign": "Artifacts and Legends",
+  "generated_by": "scripts/book_lane.py",
+  "id": "artifacts_and_legends",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 162,
+      "pcgen": 162
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "artifacts_and_legends:spell:masterpiece_song_of_extinction"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 167,
+    "records_redacted": 24,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/artifacts_and_legends",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 47,
+        "date": "2012-10"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 31,
+        "code": "AandL"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 41
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 41
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 41
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 41,
+        "code": "AandL"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 41
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 38
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 33,
+        "variant": "ArtifactsAndLegends"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 33
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 33
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 33
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 51,
+        "variant": "ArtifactsAndLegends"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 51,
+        "variant": "ArtifactsAndLegends"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 51,
+        "variant": "ArtifactsAndLegends"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id artifacts_and_legends --pcgen-path pathfinder/paizo/campaign_setting/artifacts_and_legends (after the join's generators), then check",
+      "what": "spell: 1 unit(s) not made in the lane",
+      "where": "data/corpus/artifacts_and_legends/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/artifacts_and_legends\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/artifacts_and_legends/*.pcc"
+    }
+  ]
+}

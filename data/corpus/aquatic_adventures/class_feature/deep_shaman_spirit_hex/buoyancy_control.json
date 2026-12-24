@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Deep Shaman Spirit Hex ~ Buoyancy Control",
+    "name": "Buoyancy Control",
+    "class": "Deep Shaman Spirit Hex",
+    "description": "The deep shaman touches a willing creature and changes its buoyancy (see page 43) to whichever of the five states she wishes for 1 minute. A creature affected by this hex can't be affected by it again for 24 hours. The deep shaman has neutral buoyancy, regardless of what her normal buoyancy would be, though she can end or resume the effect as a standard action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Shaman Spirit Hex ~ Buoyancy Control"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.DeepShamanWavesHex.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Buoyancy Control"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DeepShamanWavesSpirit,1"
+      },
+      {
+        "key": "DESC",
+        "value": "The deep shaman touches a willing creature and changes its buoyancy (see page 43) to whichever of the five states she wishes for 1 minute. A creature affected by this hex can't be affected by it again for 24 hours. The deep shaman has neutral buoyancy, regardless of what her normal buoyancy would be, though she can end or resume the effect as a standard action."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 111,
+    "record_key": "Deep Shaman Spirit Hex ~ Buoyancy Control"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

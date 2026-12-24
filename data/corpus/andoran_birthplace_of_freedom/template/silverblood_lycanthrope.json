@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:30:05Z",
+  "data": {
+    "key": "Silverblood Lycanthrope",
+    "name": "Silverblood Lycanthrope",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Lycanthrope"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Silverblooded Lycanthrope ~ Lunar Sympathy"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_templates.lst",
+    "sha256": "f73837c53c92b01c99e9a538647b470bbb18785cfcce5d37bb1e74e701031837",
+    "line": 9,
+    "record_key": "Silverblood Lycanthrope"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

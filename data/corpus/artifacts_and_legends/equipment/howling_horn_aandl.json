@@ -1,0 +1,68 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 0.0,
+    "description": "Intelligent; LE; Ego 10; Int 10, Wis 10, Cha 12; Senses 30 ft; Empathy; Sounding deafens nonevil creatures within 40 ft for 2d6 rnds (DC 25 Fort negates); DC 20 Perform (wind) check deals 20d6 sonic dmg, deafens for 4d6 rnds (DC 25 Fort halves dmg, negates deafness), double dmg to crystalline objects, nonevil within 10 ft affected by insanity (DC 25 Will negates)",
+    "key": "Howling Horn ~ AandL",
+    "name": "Howling Horn",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "STAT",
+          "DEX,CHA",
+          "4",
+          "TYPE=Enhancement"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Howling Horn ~ AandL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Artifact.Major"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Howling Horn|TIMES=3|CASTERLEVEL=20|Circle of Death,19|Repulsion,19|Waves of Exhaustion"
+      },
+      {
+        "key": "SPROP",
+        "value": "Intelligent; LE; Ego 10; Int 10, Wis 10, Cha 12; Senses 30 ft; Empathy; Sounding deafens nonevil creatures within 40 ft for 2d6 rnds (DC 25 Fort negates); DC 20 Perform (wind) check deals 20d6 sonic dmg, deafens for 4d6 rnds (DC 25 Fort halves dmg, negates deafness), double dmg to crystalline objects, nonevil within 10 ft affected by insanity (DC 25 Will negates)"
+      }
+    ],
+    "weight_lbs": 12.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 29,
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_magic_items.lst",
+    "record_key": "Howling Horn ~ AandL",
+    "sha256": "355c73d6ad641470fb139cfcc166a453cf48bb87e3c7f50ea515e0f084747681"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

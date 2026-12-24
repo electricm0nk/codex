@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Shaman Archetype ~ Deep Shaman",
+    "name": "Deep Shaman",
+    "class": "Shaman Archetype",
+    "description": "While most shamans of the waves spirit have powers associated with surface waters, deep shamans are tied to spirits from the depths. Some say that the first deep shamans served Besmara back when she was a water spirit, before she achieved full godhood.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Archetype ~ Deep Shaman"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.ShamanArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Shaman=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Shaman Archetype ~ Deep Shaman],[!PREFACT:1,ABILITIES,Shaman_Archetype_Spirit=True,Shaman_Archetype_SpiritAnimal=True,Shaman_Archetype_ClassSkills=True,Shaman_Archetype_Hex=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "While most shamans of the waves spirit have powers associated with surface waters, deep shamans are tied to spirits from the depths. Some say that the first deep shamans served Besmara back when she was a water spirit, before she achieved full godhood."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Deep Shaman ~ Deep Spirit|PRECLASS:1,Shaman=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_Spirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_SpiritAnimal|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Shaman_Archetype_Hex|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 104,
+    "record_key": "Shaman Archetype ~ Deep Shaman"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

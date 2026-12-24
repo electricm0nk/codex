@@ -1,0 +1,190 @@
+{
+  "campaign": "City of Strangers",
+  "generated_by": "scripts/book_lane.py",
+  "id": "city_of_strangers",
+  "kinds": {
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "city_of_strangers:class:bloatmage"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "city_of_strangers:monster:caulborn"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "city_of_strangers:monster_ability:caulborn_consume_thoughts",
+          "city_of_strangers:monster_ability:caulborn_cooperative_scrying",
+          "city_of_strangers:monster_ability:caulborn_hive_mind",
+          "city_of_strangers:monster_ability:caulborn_premonition",
+          "city_of_strangers:monster_ability:caulborn_psychic_deflection",
+          "city_of_strangers:monster_ability:caulborn_racial_memory",
+          "city_of_strangers:monster_ability:caulborn_thoughtsense"
+        ]
+      },
+      "held": 0,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 12,
+    "isogl": true,
+    "records_processed": 14,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/city_of_strangers",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 50,
+        "date": "2010-01"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 35,
+        "file": "cos_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 34,
+        "code": "CoS"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 44
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 44
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 44
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 44,
+        "code": "CoS"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 44
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 41
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 36,
+        "variant": "CityOfStrangers"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 36
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 36
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 36
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 54,
+        "variant": "CityOfStrangers"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 54,
+        "variant": "CityOfStrangers"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 54,
+        "variant": "CityOfStrangers"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id city_of_strangers --pcgen-path pathfinder/paizo/campaign_setting/city_of_strangers (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/city_of_strangers/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id city_of_strangers --pcgen-path pathfinder/paizo/campaign_setting/city_of_strangers (after the join's generators), then check",
+      "what": "monster: 1 unit(s) not made in the lane",
+      "where": "data/corpus/city_of_strangers/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id city_of_strangers --pcgen-path pathfinder/paizo/campaign_setting/city_of_strangers (after the join's generators), then check",
+      "what": "monster_ability: 7 unit(s) not made in the lane",
+      "where": "data/corpus/city_of_strangers/monster_ability/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/city_of_strangers\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [4, 5, 6, 7, 8, 9, 10, 11] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/city_of_strangers/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "campaign": "Ultimate Intrigue",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "ultimate_intrigue",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 935,
+      "pcgen": 935
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 91,
+      "pcgen": 91
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 14,
+      "pcgen": 14
+    },
+    "feat": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "ultimate_intrigue:feat:acrobatic_spellcaster",
+          "ultimate_intrigue:feat:agent_of_fear",
+          "ultimate_intrigue:feat:blustering_bluff",
+          "ultimate_intrigue:feat:brilliant_spell_preparation",
+          "ultimate_intrigue:feat:but_a_scratch",
+          "ultimate_intrigue:feat:call_truce",
+          "ultimate_intrigue:feat:careful_flyer",
+          "ultimate_intrigue:feat:cartogramancer",
+          "ultimate_intrigue:feat:cat_and_mouse",
+          "ultimate_intrigue:feat:cat_s_fall",
+          "ultimate_intrigue:feat:circuitous_shot",
+          "ultimate_intrigue:feat:city_sprinter",
+          "ultimate_intrigue:feat:clambering_escape",
+          "ultimate_intrigue:feat:confabulist",
+          "ultimate_intrigue:feat:cooperative_disabling",
+          "ultimate_intrigue:feat:cunning_intuition",
+          "ultimate_intrigue:feat:cutting_humiliation",
+          "ultimate_intrigue:feat:darkness_trick",
+          "ultimate_intrigue:feat:deft_catcher",
+          "ultimate_intrigue:feat:drunkard_s_recovery",
+          "ultimate_intrigue:feat:enrage_opponent",
+          "ultimate_intrigue:feat:entreating_critical",
+          "ultimate_intrigue:feat:expeditious_sleuth",
+          "ultimate_intrigue:feat:extra_contingency",
+          "ultimate_intrigue:feat:eye_for_ingredients",
+          "ultimate_intrigue:feat:fey_spell_lore",
+          "ultimate_intrigue:feat:fleeting_spell",
+          "ultimate_intrigue:feat:fool_magic",
+          "ultimate_intrigue:feat:fox_insight",
+          "ultimate_intrigue:feat:fox_trickery",
+          "ultimate_intrigue:feat:graceful_steal",
+          "ultimate_intrigue:feat:improved_bravery",
+          "ultimate_intrigue:feat:improved_conceal_spell",
+          "ultimate_intrigue:feat:improved_sabotaging_sunder",
+          "ultimate_intrigue:feat:incite_paranoia",
+          "ultimate_intrigue:feat:insightful_advice",
+          "ultimate_intrigue:feat:inspiring_bravery",
+          "ultimate_intrigue:feat:inspiring_mentor",
+          "ultimate_intrigue:feat:intoxicating_flattery",
+          "ultimate_intrigue:feat:lightning_draw",
+          "ultimate_intrigue:feat:manipulative_agility",
+          "ultimate_intrigue:feat:martial_dominance",
+          "ultimate_intrigue:feat:measure_foe",
+          "ultimate_intrigue:feat:misdirection_attack",
+          "ultimate_intrigue:feat:misdirection_redirection",
+          "ultimate_intrigue:feat:misdirection_tactics",
+          "ultimate_intrigue:feat:my_blade_is_yours",
+          "ultimate_intrigue:feat:nerve_racking_negotiator",
+          "ultimate_intrigue:feat:notorious_vigilante",
+          "ultimate_intrigue:feat:omnipresent_mentor",
+          "ultimate_intrigue:feat:ostentatious_rager",
+          "ultimate_intrigue:feat:owl_dive",
+          "ultimate_intrigue:feat:owl_style",
+          "ultimate_intrigue:feat:owl_swoop",
+          "ultimate_intrigue:feat:piercing_grapple",
+          "ultimate_intrigue:feat:planar_wanderer",
+          "ultimate_intrigue:feat:play_to_the_crowd",
+          "ultimate_intrigue:feat:quick_favor",
+          "ultimate_intrigue:feat:quick_study",
+          "ultimate_intrigue:feat:quiet_death",
+          "ultimate_intrigue:feat:ranged_disable",
+          "ultimate_intrigue:feat:ranged_feint",
+          "ultimate_intrigue:feat:read_spell_traces",
+          "ultimate_intrigue:feat:ready_for_anything",
+          "ultimate_intrigue:feat:sabotage_magic_item",
+          "ultimate_intrigue:feat:sabotage_specialist",
+          "ultimate_intrigue:feat:sabotaging_sunder",
+          "ultimate_intrigue:feat:sense_assumptions",
+          "ultimate_intrigue:feat:sense_relationships",
+          "ultimate_intrigue:feat:shadows_of_fear",
+          "ultimate_intrigue:feat:sliding_dash",
+          "ultimate_intrigue:feat:social_bravery",
+          "ultimate_intrigue:feat:startling_getaway",
+          "ultimate_intrigue:feat:street_carnage",
+          "ultimate_intrigue:feat:street_style",
+          "ultimate_intrigue:feat:structural_strike",
+          "ultimate_intrigue:feat:studied_spell",
+          "ultimate_intrigue:feat:stylized_spell",
+          "ultimate_intrigue:feat:subtle_enchantments",
+          "ultimate_intrigue:feat:superior_scryer",
+          "ultimate_intrigue:feat:swipe_and_stash",
+          "ultimate_intrigue:feat:tenacious_spell",
+          "ultimate_intrigue:feat:threatening_negotiator",
+          "ultimate_intrigue:feat:timely_coordination",
+          "ultimate_intrigue:feat:true_deception",
+          "ultimate_intrigue:feat:unimpeachable_honor",
+          "ultimate_intrigue:feat:walking_sleight",
+          "ultimate_intrigue:feat:willing_accomplice"
+        ]
+      },
+      "held": 19,
+      "pcgen": 107
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "spell": {
+      "excluded": {},
+      "held": 101,
+      "pcgen": 101
+    },
+    "template": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 18,
+    "isogl": true,
+    "records_processed": 1183,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 42,
+        "date": "2016-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 41,
+        "module": "ultimate_intrigue"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 7,
+        "file": "ui_abilities_class.lst"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 6
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 6
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 36
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 6,
+        "code": "UI"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 6
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 8
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 4,
+        "variant": "Ui"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 4
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 27
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 4,
+        "shape": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 7,
+        "variant": "Ui"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 7,
+        "variant": "Ui"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 7,
+        "comment": [
+          "    /// Ultimate Intrigue. Epic 24 -- first record family (feats)."
+        ],
+        "variant": "Ui"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 4,
+        "code": "UI"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

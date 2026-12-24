@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Coastal Island",
+    "name": "Coastal Island",
+    "description": "Coastal Island (30 PP): A manor in the country isn't isolated enough for you, and you have instead procured a small island a short distant off the coast of your choice. Too small and insignificant to show up on most maps, this island is nevertheless your haven of solitude, or serves as an out-of-the-way location where you can throw scandalous parties, conduct dangerous research, or simply meditate in silence without raising any eyebrows. Owning a coastal island increases the number of followers you can retain at any one time by +2.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Coastal Island"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Coastal Island (30 PP): A manor in the country isn't isolated enough for you, and you have instead procured a small island a short distant off the coast of your choice. Too small and insignificant to show up on most maps, this island is nevertheless your haven of solitude, or serves as an out-of-the-way location where you can throw scandalous parties, conduct dangerous research, or simply meditate in silence without raising any eyebrows. Owning a coastal island increases the number of followers you can retain at any one time by +2."
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 164,
+    "record_key": "Prestige Award ~ Coastal Island"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

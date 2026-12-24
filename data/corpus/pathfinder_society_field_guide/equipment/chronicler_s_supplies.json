@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 40.0,
+    "description": "Contains: map case, 2 vials of ink, 2 inkpens, 10 sheets of paper, 2 blank journals, a pound of fine powder for drying ink, 20-foot measuring cord.",
+    "key": "Chronicler's Supplies",
+    "name": "Chronicler's Supplies",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "40"
+      },
+      {
+        "key": "WT",
+        "value": "4.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      },
+      {
+        "key": "DESC",
+        "value": "Contains: map case, 2 vials of ink, 2 inkpens, 10 sheets of paper, 2 blank journals, a pound of fine powder for drying ink, 20-foot measuring cord."
+      }
+    ],
+    "weight_lbs": 4.5
+  },
+  "ingested_at": "2026-12-22T23:40:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equip.lst",
+    "record_key": "Chronicler's Supplies",
+    "sha256": "06bf5211ee4cdc736a025c59384118134eb144b80b3b2770c5d4c7fd264f098b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

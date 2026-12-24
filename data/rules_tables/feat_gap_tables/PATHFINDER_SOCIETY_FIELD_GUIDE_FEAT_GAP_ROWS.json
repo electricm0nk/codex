@@ -1,0 +1,19 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/PATHFINDER_SOCIETY_FIELD_GUIDE_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Equipment Trick",
+      "category": "Combat",
+      "name": "Equipment Trick",
+      "description": "You understand how to use a certain item in combat. You may use any equipment tricks relating to the item if you meet the appropriate trick requirements. If the item would normally be considered an improvised weapon, you may treat it as a normal weapon or an improvised weapon, whichever is more beneficial for you. You can gain the Equipment Trick feat multiple times. Each time you take the feat, it applies to a new type of equipment."
+    }
+  ]
+}

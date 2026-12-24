@@ -195,7 +195,7 @@ fn walk_corpus(repo: &Path, system: GameSystem) -> Vec<CorpusEntry> {
                         continue;
                     }
                     stack.push(p);
-                } else if p.extension().is_some_and(|e| e == "json") && p.file_name().is_some_and(|n| n != "LICENSE.json") {
+                } else if p.extension().is_some_and(|e| e == "json") && p.file_name().is_some_and(|n| n != "LICENSE.json" && n != "book.json") {
                     let rel = p.strip_prefix(&bd).unwrap();
                     let kind = rel.components().next().map(|c| c.as_os_str().to_string_lossy().to_string()).unwrap_or_default();
                     let slug = p.file_stem().unwrap().to_string_lossy().to_string();
@@ -2414,7 +2414,8 @@ mod term_level_refusal_gate {
         // `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells` (Naga bloodline), `DruidLevel`, `HP` -- and one `BONUS:LOADMULT`).
         // 456 -> 433: the gate heads `PREREGION` (20 records), `PRESIZEGT` (2) and `PRELEGSGTEQ` (Sure-Footed) have
         // mapping rows (CODEX-160); `jq .degraded_records data/sheet_rules/_report.json`.
-        assert_eq!(degraded.len(), 433, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 433 -> 439 with the STC-50 batch 1 books (J1).
+        assert_eq!(degraded.len(), 439, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);
@@ -2446,7 +2447,8 @@ mod term_level_refusal_gate {
         // companion 8, feats 4, traits 3; the loop above over `data/sheet_rules/blood_of_the_beast`).
         // 573 -> 564: the 23 records that left the degraded count (CODEX-160's mapping rows) take their 9 numbered
         // lines with them (this test's own failing-run output).
-        assert_eq!(numbered_count, 564, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 564 -> 569: the STC-50 batch 1 degraded records (J1, this test's own failing-run output).
+        assert_eq!(numbered_count, 569, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape
@@ -2512,7 +2514,7 @@ mod term_level_refusal_gate {
                     continue;
                 }
                 if path.extension().is_none_or(|e| e != "json")
-                    || path.file_name().is_some_and(|n| n == "LICENSE.json")
+                    || path.file_name().is_some_and(|n| n == "LICENSE.json" || n == "book.json")
                 {
                     continue;
                 }
@@ -2624,7 +2626,7 @@ mod term_level_refusal_gate {
                     continue;
                 }
                 if path.extension().is_none_or(|e| e != "json")
-                    || path.file_name().is_some_and(|n| n == "LICENSE.json")
+                    || path.file_name().is_some_and(|n| n == "LICENSE.json" || n == "book.json")
                 {
                     continue;
                 }

@@ -136,6 +136,7 @@ fn already_ingested_uc() -> BTreeSet<&'static str> {
 }
 
 const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
+    // BEGIN GENERATED book_registry spell_ingest_books (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     BookInput {
         id: "adventurers_guide",
         display_name: "Adventurer's Guide (AG)",
@@ -181,7 +182,7 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
-    // SD-32 `decisions.md §20`, no_record-to-zero wave: `ultimate_magic`'s
+    // `decisions.md §20`, no_record-to-zero wave: `ultimate_magic`'s
     // SECOND source file -- the Words of Power variant subsystem's three
     // "Example Word Spells" (`um_spells_wordsofpower.lst`), each a normal
     // base spell declaration. A prior cycle's receipt speculated this was
@@ -234,7 +235,7 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: true,
         copy_variants: false,
     },
-    // SD-32 card 11 (T9 onboarding, decisions.md §19 sign-off): Horror
+    // card 11 (T9 onboarding, decisions.md §19 sign-off): Horror
     // Adventures, the 11th book in this config -- this book's SECOND
     // compiled record family (`RuleSetId::Ha` already exists for its
     // `companion`/`monster`/`monster_ability` tables; see
@@ -252,7 +253,7 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
-    // SD-32 `decisions.md §20`, card 11 next-cycle-plan item 1: a prior
+    // `decisions.md §20`, card 11 next-cycle-plan item 1: a prior
     // cycle reported `bestiary`'s 109 and `bestiary_4`'s 56 `no_record`
     // `spell` units as "monster-intrinsic with no dedicated `.lst`" without
     // re-verifying. Re-derived: BOTH books carry a real, dedicated spell
@@ -286,7 +287,7 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
-    // SD-32 `decisions.md §20`, no_record-to-zero wave: eight more books
+    // `decisions.md §20`, no_record-to-zero wave: eight more books
     // with a real, dedicated spell `.lst` and zero corpus coverage,
     // re-derived directly against the pinned oracle (`find ... -iname
     // '*spell*.lst'` under each book's directory) rather than assumed --
@@ -460,6 +461,7 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
+    // END GENERATED book_registry spell_ingest_books
 ]);
 
 /// Referenced so `cargo build`/`clippy` see these modules as used -- their

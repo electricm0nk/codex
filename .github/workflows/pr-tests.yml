@@ -125,7 +125,7 @@ jobs:
           echo "PCGEN_CORPUS_ROOT=$HOME/workspace/repos/pcgen/data" >> "$GITHUB_ENV"
 
       - name: Run core crate tests
-        run: cargo test --locked --workspace
+        run: cargo test --locked --workspace --no-fail-fast
 
       # Every crate under crates/ but codex-ingest, found from crates/*/Cargo.toml, with a per-crate
       # `N passed` line; fails when there is none (scripts/verify.sh stage packs-full). Same profile, no rebuild.

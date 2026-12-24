@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 485.0,
+    "description": "Contains: potion of cure moderate wounds, oil of bless weapon, longspear, backpack, 3 large sacks, sunrod, tower shield, 5 vials of alchemist's fire.",
+    "key": "Dragonslayer's Kit (Fire)",
+    "name": "Dragonslayer's Kit (Fire)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "485"
+      },
+      {
+        "key": "WT",
+        "value": "64"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      },
+      {
+        "key": "DESC",
+        "value": "Contains: potion of cure moderate wounds, oil of bless weapon, longspear, backpack, 3 large sacks, sunrod, tower shield, 5 vials of alchemist's fire."
+      }
+    ],
+    "weight_lbs": 64.0
+  },
+  "ingested_at": "2026-12-22T23:40:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equip.lst",
+    "record_key": "Dragonslayer's Kit (Fire)",
+    "sha256": "06bf5211ee4cdc736a025c59384118134eb144b80b3b2770c5d4c7fd264f098b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

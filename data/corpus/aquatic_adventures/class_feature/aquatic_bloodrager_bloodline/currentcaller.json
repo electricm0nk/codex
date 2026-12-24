@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquatic Bloodrager Bloodline ~ Currentcaller",
+    "name": "Currentcaller",
+    "class": "Bloodrager",
+    "description": "As a swift action up to three times per day when underwater, at the start of your turn you can call up a current with a speed up to 20 feet in the direction of your choice in your space (moving with you) that lasts until the end of your turn.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquatic Bloodrager Bloodline ~ Currentcaller"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Aquatic Bloodrager Bloodline ~ Power LVL 16.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Aquatic"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Aquatic_BloodlineProgressionLVL,16"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Aquatic_BloodlinePower16LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action up to three times per day when underwater, at the start of your turn you can call up a current with a speed up to 20 feet in the direction of your choice in your space (moving with you) that lasts until the end of your turn."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|AquaticBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 66,
+    "record_key": "Aquatic Bloodrager Bloodline ~ Currentcaller"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

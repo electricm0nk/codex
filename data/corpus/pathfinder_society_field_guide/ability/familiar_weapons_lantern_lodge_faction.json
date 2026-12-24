@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Familiar Weapons",
+    "name": "Familiar Weapons (Lantern Lodge Faction)",
+    "description": "Familiar Weapons (Lantern Lodge, 5 PP) You gain Exotic Weapon Proficiency as a bonus feat with one of the following weapons: kama, nunchaku, sai, shuriken, siangham, or spiked chain. At the GM's discretion, similar exotic weapons from other sources can be added to this list.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Familiar Weapons"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Faction Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Background,Lantern Lodge Faction"
+      },
+      {
+        "key": "DESC",
+        "value": "Familiar Weapons (Lantern Lodge, 5 PP) You gain Exotic Weapon Proficiency as a bonus feat with one of the following weapons: kama, nunchaku, sai, shuriken, siangham, or spiked chain. At the GM's discretion, similar exotic weapons from other sources can be added to this list."
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 74,
+    "record_key": "Prestige Award ~ Familiar Weapons"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

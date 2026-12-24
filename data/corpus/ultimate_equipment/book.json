@@ -1,0 +1,182 @@
+{
+  "campaign": "Ultimate Equipment",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "ultimate_equipment",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 46,
+      "pcgen": 46
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 1424,
+      "pcgen": 1424
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 190,
+      "pcgen": 190
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 10,
+    "isogl": true,
+    "records_processed": 1666,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 41,
+        "date": "2012-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 40,
+        "module": "ultimate_equipment"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 7
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 7
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 35
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 26,
+        "code": "UE",
+        "comment": [
+          "        // T9 residual (`decisions.md §20`): `\"UE\"` was deliberately",
+          "        // absent here on the assumption `cache_gen::ultimate_equipment`",
+          "        // \"owns\" the book -- true for the 1,613 keys its own hand-authored",
+          "        // `equipment_tables`/`equipmod_tables` modules hold, but that",
+          "        // generator only ever dumps what THOSE tables list. It never reads",
+          "        // `equipment_gap_tables::equipment_gap_rows()`'s 64 `\"UE\"` rows at",
+          "        // all, so the drift here matches this file's own `ISTEM`/`ISM`",
+          "        // fix's shape exactly: a config table (`gen_equipment_gap_tables.rs`",
+          "        // already declares an `EQUIPMENT_BOOK_UE` `BookInput`) computed real",
+          "        // rows this match silently dropped before they ever reached",
+          "        // `data/corpus/`. `held` (from `hand_authored_equipment_rows()`,",
+          "        // which already indexes every one of the 1,613 keys) makes routing",
+          "        // UE additive-only: no already-shipped UE record is touched or",
+          "        // duplicated, only the residue nobody wrote gets a corpus record."
+        ]
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 7,
+        "shape": 1
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 6,
+        "comment": [
+          "        // Ultimate Equipment's cache",
+          "        // (`data/corpus/ultimate_equipment/equipment/*.json`,",
+          "        // `gen_cache_ultimate_equipment`) is real `lst_token` records now",
+          "        // and needs the same `raw_tokens`/`raw_bonus_chains` enrichment",
+          "        // every other equipment book gets -- omitting it here would",
+          "        // silently leave every new UE record at its thin",
+          "        // KEY:-token-only fallback (`corpus_loader.rs`'s",
+          "        // `equipment_record_from_json`), never wiring a single",
+          "        // `BONUS:STAT` effect despite the cache existing on disk."
+        ]
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 8,
+        "comment": [
+          "            // UE has no feats file at all (`decisions.md`/`epic-25`'s own",
+          "            // corpus-shape note) -- this arm exists only for exhaustiveness;",
+          "            // `all_feat_tables()` never yields a `Ue` table."
+        ],
+        "variant": "Ue"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 8,
+        "variant": "Ue"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 8,
+        "comment": [
+          "    /// Ultimate Equipment. Epic 25 -- first record family (equipment)."
+        ],
+        "variant": "Ue"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 34,
+        "code": "UE"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 20,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Ultimate Equipment",
+        "lst_rel": "pathfinder/paizo/roleplaying_game/ultimate_equipment/ue_spells.lst",
+        "spell_id": "ultimate_equipment",
+        "table_id": "ultimate_equipment/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

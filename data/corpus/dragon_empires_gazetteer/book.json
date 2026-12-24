@@ -1,0 +1,88 @@
+{
+  "campaign": "Dragon Empires Gazetteer",
+  "generated_by": "scripts/book_lane.py",
+  "id": "dragon_empires_gazetteer",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "deity": {
+      "excluded": {},
+      "held": 14,
+      "pcgen": 14
+    },
+    "domain": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "language": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "template": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    }
+  },
+  "license": {
+    "copyright_lines": 9,
+    "isogl": true,
+    "records_processed": 42,
+    "records_redacted": 28,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 54,
+        "date": "2012-02"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/dragon_empires_gazetteer\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer/*.pcc"
+    }
+  ]
+}

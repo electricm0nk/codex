@@ -1,0 +1,328 @@
+{
+  "campaign": "Haunted Heroes Handbook",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "haunted_heroes_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "haunted_heroes_handbook:ability:feat_support_hand_s_knowledge",
+          "haunted_heroes_handbook:ability:feat_support_hand_s_skill"
+        ]
+      },
+      "held": 0,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 198,
+      "pcgen": 198
+    },
+    "companion": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "haunted_heroes_handbook:companion:familiar_possessed_hand",
+          "haunted_heroes_handbook:companion:possessed_hand_grab"
+        ]
+      },
+      "held": 0,
+      "pcgen": 2
+    },
+    "domain": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "haunted_heroes_handbook:domain:chaos_cayden_cailean",
+          "haunted_heroes_handbook:domain:death_urgathoa",
+          "haunted_heroes_handbook:domain:healing_irori",
+          "haunted_heroes_handbook:domain:nobility_naderi",
+          "haunted_heroes_handbook:domain:repose_pharasma",
+          "haunted_heroes_handbook:domain:trickery_asmodeus"
+        ]
+      },
+      "held": 0,
+      "pcgen": 6
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "feat": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "haunted_heroes_handbook:feat:rahadoumi_exorcist"
+        ]
+      },
+      "held": 20,
+      "pcgen": 21
+    },
+    "spell": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "template": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "haunted_heroes_handbook:template:gain_darkvision",
+          "haunted_heroes_handbook:template:improve_darkvision"
+        ]
+      },
+      "held": 0,
+      "pcgen": 2
+    },
+    "trait": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "haunted_heroes_handbook:trait:trait_guiding_spirit",
+          "haunted_heroes_handbook:trait:trait_rivethun_adherent",
+          "haunted_heroes_handbook:trait:trait_spiritual_attachment"
+        ]
+      },
+      "held": 0,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 240,
+    "records_redacted": 19,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Pathfinder Adventure Path #72",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Blood of the Coven",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Champions of Purity",
+      "path": "pathfinder/paizo/player_companion/champions_of_purity",
+      "status": "lane:champions_of_purity"
+    },
+    {
+      "campaign": "Faiths and Philosophies",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Horror Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/horror_adventures",
+      "status": "held:horror_adventures"
+    },
+    {
+      "campaign": "Healer's Handbook",
+      "path": "pathfinder/paizo/player_companion/healers_handbook",
+      "status": "lane:healers_handbook"
+    },
+    {
+      "campaign": "Heroes of the High Cout",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Heroes of the Wild",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_wild",
+      "status": "lane:heroes_of_the_wild"
+    },
+    {
+      "campaign": "Inner Sea Monster Codex",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Paths of the Righteous",
+      "path": "pathfinder/paizo/player_companion/paths_of_the_righteous",
+      "status": "lane:paths_of_the_righteous"
+    },
+    {
+      "campaign": "Planes of Power",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Ultimate Wilderness",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
+      "status": "held:ultimate_wilderness"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    },
+    {
+      "campaign": "Faiths of Balance",
+      "path": "pathfinder/paizo/player_companion/faiths_of_balance",
+      "status": "lane:faiths_of_balance"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/haunted_heroes_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 34,
+        "date": "2016-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 3,
+        "module": "haunted_heroes_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 30,
+        "file": "hhh_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 24,
+        "code": "HHH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 37
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 37
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 13
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 37,
+        "code": "HHH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 37
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 34
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 28,
+        "variant": "HauntedHeroesHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 25
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 18
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 28
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 46,
+        "variant": "HauntedHeroesHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 46,
+        "variant": "HauntedHeroesHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 46,
+        "comment": [
+          "    /// Haunted Heroes Handbook, a Player Companion book added through the one book table. Its",
+          "    /// feats come through `feat_gap_tables`, its spells through",
+          "    /// `rules_catalog::haunted_heroes_handbook::spell_list`."
+        ],
+        "variant": "HauntedHeroesHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 18,
+        "code": "HHH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 28,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Haunted Heroes Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_spells.lst",
+        "spell_id": "haunted_heroes_handbook",
+        "table_id": "haunted_heroes_handbook/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

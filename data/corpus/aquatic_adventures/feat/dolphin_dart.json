@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Dolphin Dart",
+    "category": "Combat",
+    "name": "Dolphin Dart",
+    "description": "Like a dolphin, you can quickly dart at a foe and retreat. While in Dolphin Style, as a standard action underwater you can move up to half your swim speed, make a single melee attack against a creature within your reach, and then retreat back to your previous position. Your movement and attack don't provoke attacks of opportunity, even if your foe has an ability that allows attacks of opportunity with triggers other than moving out of a threatened area.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Dolphin Style,Improved Unarmed Strike",
+      "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Monk=6]",
+      "PRESKILL:1,Swim=6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_feats.lst",
+    "sha256": "42912bf3d86bceab1f9b5d9306e8e8dceec4139732c98fd4815ae199ace586f2",
+    "line": 12,
+    "record_key": "Dolphin Dart"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

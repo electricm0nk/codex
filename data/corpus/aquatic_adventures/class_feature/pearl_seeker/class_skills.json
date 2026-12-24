@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Pearl Seeker ~ Class Skills",
+    "name": "Class Skills",
+    "class": "Paladin",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pearl Seeker ~ Class Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.Pearl SeekerClassFeatures"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Swim"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 36,
+    "record_key": "Pearl Seeker ~ Class Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Bloatmage ~ Bloat",
+    "name": "Bloat",
+    "class": "Bloatmage",
+    "description": "A bloatmage can exert herself as a free action to instantly gain extra blood points, but doing so puts her at risk of a dangerous collapse. At 1st level, the bloatmage can bloat once per day to gain 1d4 points. At 4th, she can bloat twice per day, and the die roll becomes 1d8. At 8th, she can bloat three times per day, and the roll becomes 1d12.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloatmage ~ Bloat"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloatmage Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A bloatmage can exert herself as a free action to instantly gain extra blood points, but doing so puts her at risk of a dangerous collapse. At 1st level, the bloatmage can bloat once per day to gain 1d4 points. At 4th, she can bloat twice per day, and the die roll becomes 1d8. At 8th, she can bloat three times per day, and the roll becomes 1d12."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_abilities_class.lst",
+    "sha256": "fa1d14430990d74f87372c8b81a40d83af0453f627fed3d4164820f12852254c",
+    "line": 9,
+    "record_key": "Bloatmage ~ Bloat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

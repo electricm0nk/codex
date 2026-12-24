@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Mercantile Store",
+    "name": "Mercantile Store",
+    "description": "Mercantile Store (5 PP): When it comes to commerce, you dabble in wares of all sorts, selling the works of others as a general merchant. If you use ranks in Profession (merchant) to calculate your bonus on Day Job checks, your business provides you a +1 circumstance bonus on all such checks. In the city where you have your store, you may treat the gold limit for buying items as 5%% greater than normal, because of the many inside connections you have within the region's markets and trade organizations.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Mercantile Store"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Mercantile Store (5 PP): When it comes to commerce, you dabble in wares of all sorts, selling the works of others as a general merchant. If you use ranks in Profession (merchant) to calculate your bonus on Day Job checks, your business provides you a +1 circumstance bonus on all such checks. In the city where you have your store, you may treat the gold limit for buying items as 5%% greater than normal, because of the many inside connections you have within the region's markets and trade organizations."
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 129,
+    "record_key": "Prestige Award ~ Mercantile Store"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

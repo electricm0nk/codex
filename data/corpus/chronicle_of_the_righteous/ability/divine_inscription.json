@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Irez ~ Divine Inscription",
+    "name": "Divine Inscription",
+    "description": "If you have performed your daily obedience, three times per day, when using a scroll to cast a spell that deals hit point damage, you can change half the spell's damage to holy damage. If you lack the ability to cast a particular spell from a scroll, you may attempt a Use Magic Device check with a +%1 bonus (or your regular Use Magic Device bonus, whichever is better).|TL+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Irez ~ Divine Inscription"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, three times per day, when using a scroll to cast a spell that deals hit point damage, you can change half the spell's damage to holy damage. If you lack the ability to cast a particular spell from a scroll, you may attempt a Use Magic Device check with a +%1 bonus (or your regular Use Magic Device bonus, whichever is better).|TL+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 133,
+    "record_key": "Celestial Boon ~ Irez ~ Divine Inscription"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

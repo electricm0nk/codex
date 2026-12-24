@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:30:21Z",
+  "data": {
+    "key": "Sahir-Afiyun Spells ~ Paladin",
+    "name": "Sahir-Afiyun Spells ~ Paladin",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Paladin=1"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=1|Confusion (Lesser),Night Blindness,Pesh Vigor,Ray of Sickening,Remove Fear,Sleep|Paladin=2|Calm Emotions,Euphoric Cloud,Suffocation (Slow)|Paladin=3|Pesh Addiction (Lesser)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_templates.lst",
+    "sha256": "73d60e70dba0d6c75cbb4e4c5c88f56a5e8700429dd5a3a124866016c6ca3c44",
+    "line": 19,
+    "record_key": "Sahir-Afiyun Spells ~ Paladin"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

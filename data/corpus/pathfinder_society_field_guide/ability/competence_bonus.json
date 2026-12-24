@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Competence Bonus",
+    "name": "Competence Bonus",
+    "description": "You recieve a competence bonus of +1.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SkillSpecializationChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "You recieve a competence bonus of +1."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_skillspecialization.lst",
+    "sha256": "f5abf5bd6b53fb2d66413620ea63a34cf1247772749ffbbb2f37568505b61c24",
+    "line": 415,
+    "record_key": "Competence Bonus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

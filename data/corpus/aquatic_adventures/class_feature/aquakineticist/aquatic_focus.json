@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquakineticist ~ Aquatic Focus",
+    "name": "Aquatic Focus",
+    "class": "Alchemist",
+    "description": "An aquakineticist must choose water as her primary element and for both expanded elements, and must choose water blast as her first simple blast. This ability alters expanded element.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquakineticist ~ Aquatic Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.AquakineticistClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An aquakineticist must choose water as her primary element and for both expanded elements, and must choose water blast as her first simple blast. This ability alters expanded element."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Kineticist Primary Element ~ Water"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Kineticist Expanded Element ~ Water|PRECLASS:1,Kineticist=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Kineticist Expanded Element ~ Water|PRECLASS:1,Kineticist=15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wild Talent ~ Water Blast"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Kineticist Blast|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_KineticistElementalFocus|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_KineticistExpandedElement|-1|PRECLASS:1,Kineticist=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_KineticistExpandedElement|-1|PRECLASS:1,Kineticist=15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 13,
+    "record_key": "Aquakineticist ~ Aquatic Focus"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

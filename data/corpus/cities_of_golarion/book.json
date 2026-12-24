@@ -1,0 +1,154 @@
+{
+  "campaign": "Cities of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "cities_of_golarion",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "cities_of_golarion:feat:corsair_of_taldor",
+          "cities_of_golarion:feat:irrisen_icemage"
+        ]
+      },
+      "held": 5,
+      "pcgen": 7
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "cities_of_golarion:spell:irrisen_mirror_sight"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 6,
+    "records_redacted": 4,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/cities_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 49,
+        "date": "2009-11"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 33,
+        "code": "CoG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 43
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 43
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 43
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 43,
+        "code": "CoG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 43
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 40
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 35,
+        "variant": "Cog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 35
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 35
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 35
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 53,
+        "variant": "Cog"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 53,
+        "variant": "Cog"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 53,
+        "variant": "Cog"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id cities_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/cities_of_golarion (after the join's generators), then check",
+      "what": "feat: 2 unit(s) not made in the lane",
+      "where": "data/corpus/cities_of_golarion/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id cities_of_golarion --pcgen-path pathfinder/paizo/campaign_setting/cities_of_golarion (after the join's generators), then check",
+      "what": "spell: 1 unit(s) not made in the lane",
+      "where": "data/corpus/cities_of_golarion/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/cities_of_golarion\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/cities_of_golarion/*.pcc"
+    }
+  ]
+}

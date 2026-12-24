@@ -478,7 +478,9 @@ mod tests {
             // `android_vision`, ...) and the product-identity renames (seven neutral `codex_named_unit_feat_*` slugs
             // replace seven named ones). `android_vision` joins `sociable` with no line: its rule is a race
             // default's (`print: false`), printed by the race, not by the feat alone on the fixture.
-            (52, 46, 4, 0, 2),
+            // 52 -> 55: the first book lane batch's `jackal_blood` (dark_markets) and `master_swimmer`
+            // (aquatic_adventures) fold; `master_delver` (cities_of_golarion) is situational only.
+            (55, 48, 5, 0, 2),
             "pin the measured counts (feat slugs; fold; situational only; Unknown; no line on the fixture)"
         );
     }

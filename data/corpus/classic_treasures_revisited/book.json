@@ -1,0 +1,138 @@
+{
+  "campaign": "Classic Treasures Revisited",
+  "generated_by": "scripts/book_lane.py",
+  "id": "classic_treasures_revisited",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 36,
+      "pcgen": 36
+    },
+    "feat": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "classic_treasures_revisited:spell:retrieve_item",
+          "classic_treasures_revisited:spell:spherescry"
+        ]
+      },
+      "held": 0,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 38,
+    "records_redacted": 3,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/classic_treasures_revisited",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 51,
+        "date": "2010-05"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 35,
+        "code": "CTR"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 45
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 45
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 45
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 45,
+        "code": "CTR"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 45
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 42
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 37,
+        "variant": "ClassicTreasuresRevisited"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 37
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 37
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 37
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 55,
+        "variant": "ClassicTreasuresRevisited"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 55,
+        "variant": "ClassicTreasuresRevisited"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 55,
+        "variant": "ClassicTreasuresRevisited"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id classic_treasures_revisited --pcgen-path pathfinder/paizo/campaign_setting/classic_treasures_revisited (after the join's generators), then check",
+      "what": "spell: 2 unit(s) not made in the lane",
+      "where": "data/corpus/classic_treasures_revisited/spell/"
+    }
+  ]
+}

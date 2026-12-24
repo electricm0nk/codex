@@ -1665,9 +1665,9 @@ pub const HAND_ROW_COUNT: usize = 1429;
 /// + 15 of haunted_heroes_handbook's 20: 796 -> 811;
 /// + 21 of heroes_of_golarion's 21: 811 -> 832;
 /// + 26 of blood_of_the_beast's 26: 832 -> 858).
-pub const GAP_ROW_COUNT: usize = 858;
+pub const GAP_ROW_COUNT: usize = 895; // + 37 STC-50 batch 1 feat gap rows
 /// Both together — the joined catalog's prerequisite-bearing record count (2261 + 26).
-pub const JOINED_ROW_COUNT: usize = 2287;
+pub const JOINED_ROW_COUNT: usize = 2324;
 
 #[cfg(test)]
 mod tests {

@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:32:00Z",
+  "data": {
+    "key": "Nagaji ~ Dragon Empires Languages",
+    "name": "Languages",
+    "description": "Nagaji begin play speaking Nagaji and Tien. Nagaji with high Intelligence scores can choose bonus languages from the following: any human tongue, Abyssal, Aklo, Celestial, Draconic, Giant, Infernal, Samsaran, Senzar, Sylvan, Tengu, and Wayang.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nagaji ~ Dragon Empires Languages"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Nagaji Racial Trait.Nagaji Racial Default.SpecialQuality.Racial Language"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREFACT",
+        "value": "1,ABILITIES,Nagaji_ReplaceLanguages=True"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "Nagaji_AlternateLanguages,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Nagaji begin play speaking Nagaji and Tien. Nagaji with high Intelligence scores can choose bonus languages from the following: any human tongue, Abyssal, Aklo, Celestial, Draconic, Giant, Infernal, Samsaran, Senzar, Sylvan, Tengu, and Wayang."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Bonus Language ~ Any Human Language|Bonus Language ~ Abyssal|Bonus Language ~ Aklo|Bonus Language ~ Celestial|Bonus Language ~ Draconic|Bonus Language ~ Giant|Bonus Language ~ Infernal|Bonus Language ~ Samsaran|Bonus Language ~ Senzar|Bonus Language ~ Sylvan|Bonus Language ~ Tengu|Bonus Language ~ Wayang"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Nagaji|Tien"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer/deg_abilities_race.lst",
+    "sha256": "54310c201cab4b999419f7d7f0ad0e7e6f2f72b320b0bcb7dd99f4993a102097",
+    "line": 67,
+    "record_key": "Nagaji ~ Dragon Empires Languages"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Instrumental",
+    "category": "General",
+    "name": "Instrumental",
+    "description": "You can deliver a breathtaking bardic performance while activating the powers of a magical instrument, or utilize your bardic prowess to enhance the instrument's power. When activating a magical instrument as a full-round or standard action, you may begin a bardic performance as a free action. Your performance must use a Perform skill appropriate to the instrument. Alternatively, you may expand 2 rounds of bardic performance to add +2 to any save DCs associated with the use of the instrument's powers. If your instrument summons allies, such as pipes of the sewers or the horn of Valhalla, your bardic performances with that instrument affect those allies even if they normally would not.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Bard ~ Bardic Performance",
+      "PRESKILL:1,Perform (Keyboard Instruments)=3,Perform (Percussion Instruments)=3,Perform (String Instruments)=3,Perform (Wind Instruments)=3",
+      "PRETEXT:Bardic Performance class feature, Perform (any instrument) 3 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_feats.lst",
+    "sha256": "0bc2f5906f3a4628bbaa29b8690f209b7853cbeb25eec5158519dc4c3f7225f4",
+    "line": 13,
+    "record_key": "Instrumental"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

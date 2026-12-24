@@ -751,7 +751,7 @@ fn live_on_disk_record_count(book_corpus_dir: &Path) -> u32 {
                     walk(&path, count);
                 }
             } else if path.extension().and_then(|e| e.to_str()) == Some("json")
-                && path.file_name().and_then(|f| f.to_str()) != Some("LICENSE.json")
+                && !matches!(path.file_name().and_then(|f| f.to_str()), Some("LICENSE.json" | "book.json"))
             {
                 *count += 1;
             }

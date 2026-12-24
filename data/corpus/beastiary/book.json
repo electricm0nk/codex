@@ -1,0 +1,79 @@
+{
+  "campaign": "Bestiary (Player Options Only)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "beastiary",
+  "kinds": {},
+  "license": {
+    "copyright_lines": 48,
+    "isogl": true,
+    "records_processed": 2608,
+    "records_redacted": 9,
+    "third_party_copyright_lines": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Core Rulebook",
+      "path": "pathfinder/paizo/roleplaying_game/core_rulebook",
+      "status": "held:core_rulebook"
+    }
+  ],
+  "note": "legacy Bestiary 1 folder read by rules_catalog::beastiary1; the PCGen folder is the bestiary book's, so it has no BOOK_DIRS row and no kinds of its own",
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/bestiary",
+  "registry": {
+    "catalog_module": [
+      {
+        "at": 10,
+        "module": "beastiary1"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 3
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

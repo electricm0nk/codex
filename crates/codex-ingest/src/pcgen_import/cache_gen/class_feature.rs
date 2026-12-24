@@ -168,6 +168,7 @@ use codex::rules_core::pi_screening::{self, DeclaredProductIdentity, PI_BLACKLIS
 /// book at a time: `find "$PCGEN_CORPUS_ROOT/pathfinder" -iname '<book>'
 /// -type d` then `ls` that directory for its own `*_abilities_class*.lst`.
 pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
+    // BEGIN GENERATED book_registry class_feature_primary_files (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     ("advanced_class_guide", "pathfinder/paizo/roleplaying_game/advanced_class_guide", "acg_abilities_class.lst"),
     ("advanced_players_guide", "pathfinder/paizo/roleplaying_game/advanced_players_guide", "apg_abilities_class.lst"),
     ("ultimate_combat", "pathfinder/paizo/roleplaying_game/ultimate_combat", "uc_abilities_class.lst"),
@@ -201,6 +202,12 @@ pub const BOOK_PRIMARY_FILES: &[(&str, &str, &str)] = &[
     ("haunted_heroes_handbook", "pathfinder/paizo/player_companion/haunted_heroes_handbook", "hhh_abilities_class.lst"),
     ("heroes_of_golarion", "pathfinder/paizo/player_companion/heroes_of_golarion", "heog_abilities_class.lst"),
     ("blood_of_the_beast", "pathfinder/paizo/player_companion/blood_of_the_beast", "botb_abilities_class.lst"),
+    ("aquatic_adventures", "pathfinder/paizo/campaign_setting/aquatic_adventures", "aqua_abilities_class.lst"),
+    ("chronicle_of_the_righteous", "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous", "cotr_abilities_class.lst"),
+    ("city_of_strangers", "pathfinder/paizo/campaign_setting/city_of_strangers", "cos_abilities_class.lst"),
+    ("dark_markets", "pathfinder/paizo/campaign_setting/dark_markets", "dm_abilities_class.lst"),
+    ("pathfinder_society_field_guide", "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide", "pfsfg_abilities_class.lst"),
+    // END GENERATED book_registry class_feature_primary_files
 ];
 
 /// Substring every `class_feature` book's own `*abilities_class*.lst`
@@ -1790,7 +1797,7 @@ mod tests {
         // technology_guide, a Campaign Setting book added the same way, and monster_hunters_handbook,
         // a Player Companion book, and animal_archive and martial_arts_handbook, two more, and advanced_class_origins
         // and occult_origins and haunted_heroes_handbook and heroes_of_golarion.
-        assert_eq!(BOOK_PRIMARY_FILES.len(), 33); // + blood_of_the_beast
+        assert_eq!(BOOK_PRIMARY_FILES.len(), 38); // + blood_of_the_beast + 5 STC-50 batch 1 books
         // `ultimate_psionics` is back in scope this cycle -- the
         // `book_dir_of` 5-segment-path finding that excluded it went stale
         // once `book_dir_of` gained a 4-segment `dreamscarred_press`

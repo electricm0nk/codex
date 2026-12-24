@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Balanced Scale ~ Bottomless Bag",
+    "name": "Bottomless Bag",
+    "class": "Balanced Scale",
+    "description": "Once per day you can turn any ordinary sack, backpack, or other container into a Bag of Holding (Type II). The container remains a bag of holding for %1 hours; after the duration expires, the container resumes its normal properties, and any items too large to fit within its true dimensions immediately and harmlessly fall out of the opening. Unlike a permanent Bag of Holding, the bag created by this ability cannot be overloaded or ruptured, nor does it have any special interaction with other kinds of extradimensional spaces.|BalancedScaleBottomlessBagDuration|PREVARLT:BalancedScaleBottomlessBagLVL,6",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Balanced Scale ~ Bottomless Bag"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BalancedScaleBottomlessBagLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BalancedScaleBottomlessBagDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day you can turn any ordinary sack, backpack, or other container into a Bag of Holding (Type II). The container remains a bag of holding for %1 hours; after the duration expires, the container resumes its normal properties, and any items too large to fit within its true dimensions immediately and harmlessly fall out of the opening. Unlike a permanent Bag of Holding, the bag created by this ability cannot be overloaded or ruptured, nor does it have any special interaction with other kinds of extradimensional spaces.|BalancedScaleBottomlessBagDuration|PREVARLT:BalancedScaleBottomlessBagLVL,6"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day you can turn any ordinary sack, backpack, or other container into a Bag of Holding (Type III). The container remains a bag of holding for %1 hours; after the duration expires, the container resumes its normal properties, and any items too large to fit within its true dimensions immediately and harmlessly fall out of the opening. Unlike a permanent Bag of Holding, the bag created by this ability cannot be overloaded or ruptured, nor does it have any special interaction with other kinds of extradimensional spaces. Alternately, you can create two Bags of Holding (Type II), though their extradimensional spaces are not linked in any way.|BalancedScaleBottomlessBagDuration|PREVARGTEQ:BalancedScaleBottomlessBagLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BalancedScaleBottomlessBagDuration|BalancedScaleBottomlessBagLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_class.lst",
+    "sha256": "bf4d0309f9d937fc21817da1d6977b64bc61e54329919ec966a43b24dafc5480",
+    "line": 10,
+    "record_key": "Balanced Scale ~ Bottomless Bag"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

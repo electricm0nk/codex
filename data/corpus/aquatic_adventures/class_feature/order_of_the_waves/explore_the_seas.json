@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Order of the Waves ~ Explore the Seas",
+    "name": "Explore the Seas",
+    "class": "Order of the Waves",
+    "description": "The cavalier gains Pressure Adept as a bonus feat and adds two oceanic zones to his native range instead of one. When exploring a new location underwater, he gains a +2 morale bonus on initiative checks and can always act in the surprise round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Waves ~ Explore the Seas"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Order of the Waves ~ Order Ability 3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier gains Pressure Adept as a bonus feat and adds two oceanic zones to his native range instead of one. When exploring a new location underwater, he gains a +2 morale bonus on initiative checks and can always act in the surprise round."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Pressure Adept"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Perception=Exploring new underwater location|2|TYPE=Morale"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 140,
+    "record_key": "Order of the Waves ~ Explore the Seas"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

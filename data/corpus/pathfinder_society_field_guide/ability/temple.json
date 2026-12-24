@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Temple",
+    "name": "Temple",
+    "description": "Temple (4 PP): Regardless of your class, you are an active member of your local temple or place of worship. Your commitment to seeing your faith prosper and grow has ingratiated you with the local clergy, and you may even hold a spot among them when not out adventuring. You can use Heal to make Day Job rolls. Once per game session, if you have access to an operating temple of your faith, you can have a cleric cast either cure moderate wounds or lesser restoration on yourself or one of your allies, free of charge. You must visit the temple to receive this attention.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Temple"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Temple (4 PP): Regardless of your class, you are an active member of your local temple or place of worship. Your commitment to seeing your faith prosper and grow has ingratiated you with the local clergy, and you may even hold a spot among them when not out adventuring. You can use Heal to make Day Job rolls. Once per game session, if you have access to an operating temple of your faith, you can have a cleric cast either cure moderate wounds or lesser restoration on yourself or one of your allies, free of charge. You must visit the temple to receive this attention."
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 156,
+    "record_key": "Prestige Award ~ Temple"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

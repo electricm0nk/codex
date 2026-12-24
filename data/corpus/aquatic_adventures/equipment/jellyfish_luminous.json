@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2.0,
+    "description": "This tiny jellyfish has a crown roughly 4 inches in diameter, and it glows with bioluminescence as brightly as a candle, typically in a blue or green color, but various species allow an array of possible colors (though generally this commands greater prices). When trapped in a container with small holes to allow in the plankton the creature eats, these creatures can serve as living lanterns, especially for creatures with lowlight vision. In some places, like Talasantri, they drift freely ascmobile light sources. A luminous jellyfish lives up to 1 year incthis stage of its life cycle before dying.",
+    "key": "Jellyfish (Luminous)",
+    "name": "Jellyfish (Luminous)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Jellyfish, Luminous"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Lightsource"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Increases light level by one step|5 ft."
+      },
+      {
+        "key": "QUALITY",
+        "value": "Duration|1 year"
+      },
+      {
+        "key": "SPROP",
+        "value": "This tiny jellyfish has a crown roughly 4 inches in diameter, and it glows with bioluminescence as brightly as a candle, typically in a blue or green color, but various species allow an array of possible colors (though generally this commands greater prices). When trapped in a container with small holes to allow in the plankton the creature eats, these creatures can serve as living lanterns, especially for creatures with lowlight vision. In some places, like Talasantri, they drift freely ascmobile light sources. A luminous jellyfish lives up to 1 year incthis stage of its life cycle before dying."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_equip.lst",
+    "record_key": "Jellyfish (Luminous)",
+    "sha256": "54974241736867c007f2165c88e46fb5012a0c39ef710bfd4d02cb335d617594"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

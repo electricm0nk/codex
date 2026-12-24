@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "This ability can be placed only on a melee bludgeoning or slashing weapon. Melee attacks with the weapon don't take the usual -2 penalty for attacking underwater, and they deal full damage.",
+    "key": "Special Ability ~ Underwater ~ Weapon",
+    "name": "Underwater",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Underwater ~ Weapon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Bludgeoning.Slashing"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,WeaponEnhancement,Weapon,Melee"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Piercing"
+      },
+      {
+        "key": "SPROP",
+        "value": "This ability can be placed only on a melee bludgeoning or slashing weapon. Melee attacks with the weapon don't take the usual -2 penalty for attacking underwater, and they deal full damage."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_equipmods.lst",
+    "record_key": "Special Ability ~ Underwater ~ Weapon",
+    "sha256": "c761a185d2d67bed88d204d4983526f059ae9bdaa89dfd7f015d9de9ee43d152"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

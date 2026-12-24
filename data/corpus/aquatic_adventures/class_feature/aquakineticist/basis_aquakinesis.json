@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquakineticist ~ Basis Aquakinesis",
+    "name": "Basis Aquakinesis",
+    "class": "Alchemist",
+    "description": "An aquakineticist can create mild currents, as per basic hydrokinesis. Additionally, she can adjust her buoyancy (see page 43) to whatever level she wishes as a standard action, lasting until she uses basic aquakinesis again. This ability alters elemental focus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquakineticist ~ Basis Aquakinesis"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.AquakineticistClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "An aquakineticist can create mild currents, as per basic hydrokinesis. Additionally, she can adjust her buoyancy (see page 43) to whatever level she wishes as a standard action, lasting until she uses basic aquakinesis again. This ability alters elemental focus."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 14,
+    "record_key": "Aquakineticist ~ Basis Aquakinesis"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

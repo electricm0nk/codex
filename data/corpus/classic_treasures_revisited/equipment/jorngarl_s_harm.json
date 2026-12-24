@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 20.0,
+    "description": "Creatures killed by this blade have their souls trapped within and cannot be raised from the dead while so trapped.",
+    "key": "Jorngarl's Harm",
+    "name": "Jorngarl's Harm",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Greataxe"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Magic.Melee.TwoHanded.Martial.Specific.Slashing.Axe"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "24"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "3d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|22000.Material ~ Adamantine ~ Weapon.Special Ability ~ Vorpal ~ Melee.Special Ability ~ Keen ~ Weapon.Special Ability ~ +2 ~ Weapon"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "SPROP",
+        "value": "Creatures killed by this blade have their souls trapped within and cannot be raised from the dead while so trapped."
+      }
+    ],
+    "weight_lbs": 24.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_equip_arms_armor.lst",
+    "record_key": "Jorngarl's Harm",
+    "sha256": "bf4eb1c6a6f4e972124e026815aa88d228362a406824a3c94a93121d257e8634"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

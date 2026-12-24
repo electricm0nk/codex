@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Mystery Cultist ~ Summon Celestial",
+    "name": "Summon Celestial",
+    "class": "Mystery Cultist",
+    "description": "A mystery cultist can use summon monster VI once per day to conjure one lillend, 1d3 bralanis, or 1d4+1 hound archons to serve her.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mystery Cultist ~ Summon Celestial"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysteryCultistClassFeatures.Mystery Cultist Class Feature.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|CASTERLEVEL=TL|Summon Monster VI"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|CASTERLEVEL=TL|Summon Monster VIII|PREVARGTEQ:MysteryCultistLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "A mystery cultist can use summon monster VI once per day to conjure one lillend, 1d3 bralanis, or 1d4+1 hound archons to serve her."
+      },
+      {
+        "key": "DESC",
+        "value": " The mystery cultist also gains the ability to use summon monster VIII once per day to conjure one monadic deva, 1d3 avoral agathions, or 1d4+1 lillends to serve her.|PREVARGTEQ:MysteryCultistLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": " Mystery cultists who worship a particular empyreal lord may be able to summon other good outsiders of equal power with this ability (according to GM discretion)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_class.lst",
+    "sha256": "89b04441fac772df9deb9ef407f7614f74d7de8b4ee3d436b8872254e163dbf0",
+    "line": 17,
+    "record_key": "Mystery Cultist ~ Summon Celestial"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

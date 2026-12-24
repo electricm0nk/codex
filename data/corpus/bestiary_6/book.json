@@ -1,0 +1,163 @@
+{
+  "campaign": "Bestiary 6 (Player Options Only)",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "bestiary_6",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    },
+    "companion": {
+      "excluded": {},
+      "held": 26,
+      "pcgen": 26
+    },
+    "deity": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    },
+    "domain": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "spell": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 46,
+    "isogl": true,
+    "records_processed": 121,
+    "records_redacted": 22,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/bestiary_6",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 12,
+        "date": "2017-05"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 16,
+        "module": "bestiary_6"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 17,
+        "file": "b6_abilities_class.lst"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 24,
+        "variant": "B6"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 24,
+        "variant": "B6"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 24,
+        "comment": [
+          "    /// Bestiary 6. Epic 7 round 2 (companion lane, extend;",
+          "    /// `rules_catalog::bestiary_6`, 14 companion creatures + 12 companion",
+          "    /// abilities). The second monster-less bestiary, and the book on which both",
+          "    /// of the chassis's `named` and `prerace` ownership shapes fire on all",
+          "    /// twelve ability rows at once."
+        ],
+        "variant": "B6"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 26,
+        "code": "B6"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

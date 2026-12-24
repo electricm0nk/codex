@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Thieves' Guild",
+    "name": "Thieves' Guild",
+    "description": "Thieves' Guild (4 PP): Nearly every community, from the smallest village to the teeming metropolis, has a criminal underground, and most have one or more thieves' guilds to look out for the interests of those on the opposite side of the law. As a member of one such thieves' guild, you gain a +2 circumstance bonus on Sleight of Hand checks to steal items without being noticed. You can use Sleight of Hand to make Day Job rolls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Thieves' Guild"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Thieves' Guild (4 PP): Nearly every community, from the smallest village to the teeming metropolis, has a criminal underground, and most have one or more thieves' guilds to look out for the interests of those on the opposite side of the law. As a member of one such thieves' guild, you gain a +2 circumstance bonus on Sleight of Hand checks to steal items without being noticed. You can use Sleight of Hand to make Day Job rolls."
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 157,
+    "record_key": "Prestige Award ~ Thieves' Guild"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

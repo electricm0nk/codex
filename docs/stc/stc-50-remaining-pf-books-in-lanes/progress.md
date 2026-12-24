@@ -1,0 +1,62 @@
+---
+title: STC-50 — progress
+artifact_type: progress
+bundle_id: STC-50
+date: 2026-12-22
+---
+
+# STC-50 — progress
+
+Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
+
+## Launch values (set after P0, decisions.md D-9)
+
+| Value | Start (lead's estimate) | Set after the pilot | Source |
+|---|---|---|---|
+| Time box per lane | 45 min | 20 min | P0 receipt |
+| Lanes in flight | 8 | 12 | P0 receipt (peak memory) |
+| Join fix time box | 2 h | | |
+
+## Cycle log
+
+- 2026-12-22 package built (`tranche-50`). No card started.
+- 2026-12-22 B4 (CODEX-207) Done: root sweep `--no-fail-fast` in `pr-tests.yml`; `concurrency` with `cancel-in-progress: true` keyed per PR on the 7 pull request workflows that lacked it; test `scripts/tests/test_pr_tests_workflow.py` (class `Concurrency`).
+- 2026-12-22 P0 (CODEX-203) Done: pilot on today's tools, two books (`dragon_empires_gazetteer` 42 records, `pathfinder_society_field_guide` 518); about 14 min wall for both, cold cargo build 201 s and 2.3 GB, largest generator run 471 MB; the 14-row list of shared-file touches for B1 is at the top of `artifacts/lanes/p0-pilot.md`.
+- 2026-12-23 04:05 resume (new lead, run 2). Preflight ok: tree clean, `df -h $HOME` 1.1T free, `bash scripts/fetch-pcgen-oracle.sh` exit 0, `subtask of: CODEX-201` 149 cards. Started: B1 (CODEX-204) from WIP `74491fd9d6`, B5 (CODEX-208) from zero; one workflow each, opus. B2, B3 and the lanes wait for B1.
+- 2026-12-23 (lead, without the operator; card CODEX-204, tag `todd-review`): B1 has a time box of 2 hours. If it is not Done then, no lane starts by another way; the block goes in `HANDOFF.md` and here.
+- 2026-12-23 (lead): lanes skip the two pilot books (held since `8e7eb99e3b`); a lane edits no shared file, not this file and not `todo.md`; a lane runs no cargo.
+- 2026-12-23 04:26 B1 (CODEX-204) Done: `113d2517f5` on `tranche-50`, receipt `artifacts/track-b/B1.md`; shared tool `$HOME/cargo-target/stc50-lane-tool/bin/book_lane_data` built from that commit. The lane makes the Python kinds, member typing, the `_settled/` bundles, `LICENSE.json` and `book.json`; the other kinds are made at the join (one todo entry per kind in `book.json`).
+- 2026-12-23 04:27 (lead, D-9 set): time box 20 minutes per lane; 12 lanes in flight. Source: B1 receipt proof (`/usr/bin/time -f '%e s %M KB'` on `distant_worlds`: about 18 s and 105 MB per run, two at once) and the P0 receipt (about 7 minutes per book on the old tools); host at the start: `uptime` load 1.9, `free -g` 109 G available. Started: 127 book lanes in table order (the 2 pilot books are held), sonnet; B2 then B3, opus.
+- 2026-12-23 04:55 B5 (CODEX-208) Done: `3a26a749df`; 36 stages in the join list, about 1,643 s together (receipt `artifacts/track-b/B5.md`, measured on a warm build); `class-dump` and `class-census` are todo entries T-2 and T-3.
+- 2026-12-23 05:00 lane wave: 127 lanes ran in about 33 minutes; 123 Done, 4 not (`agents_of_evil`, `arcane_anthology`, `blood_of_shadows`, `kobolds_of_golarion`): their check fails on a needed campaign name that does not resolve (`python3 scripts/book_lane.py check --id <id>`). Count: `git branch -r | awk '/origin\/stc50\/book\//{n++} END{print n}'` prints 127; YouTrack `subtask of: CODEX-201 summary: {Book lane} State: Done` gives 125 (123 and the 2 pilot books). Every lane leaves the kinds spell, feat, equipment, class feature, monster, race, class to the join (todo entries in each `book.json`). Started: one opus agent that fixes the resolver in the lane tool and finishes the 4 lanes.
+- 2026-12-23 (lead): B1 left two checks to the J1 pull request check: the desktop crate build with the one-line `book.json` skip, and the full set for `src/support/paths.rs`.
+- 2026-12-23 05:12 lane tool follow-up: `12f0e5e24c`; a needed campaign resolves by its `KEY:` line too; a need that is nowhere in the pinned data is recorded as excluded with a todo entry (`arcane_anthology`: one). The 4 lanes are Done: 129 of 129 book cards Done.
+- 2026-12-23 05:13 B2 (CODEX-205) Done with leftovers: `f086f03890`; `scripts/book_registry.py` (`--join`, `--write`, `--check`) generates 20 lists (`git grep -c 'BEGIN GENERATED book_registry' -- '*.rs' | awk -F: '{s+=$2} END{print s}'`); 12 places per book stay by hand (T-4); all 51 held folders have a `book.json`. Correction of the scout: 32 places per book, not 23 (B2 receipt).
+- 2026-12-23 05:13 B3 (CODEX-206) Done: `d7e3baba8e`; `scripts/book_counts.py` (`--write`, `--check`): 3 aggregate generators and 13 count pins; the engine-computed pins stay by hand and are printed. Finding: `data/converted/record_vars.json` is stale since the pilot books landed; J1 writes it.
+- 2026-12-23 05:20 J1 (CODEX-209) started: batch 1 = 8 lanes and the 2 pilot books; version `0.50.0` (D-12). From here no docs push to `tranche-50` until J1's check is done: each push restarts the check.
+- 2026-12-23 07:25 J1 pushed: `b0fd6ab3ea` on `tranche-50` (9 lane books and the 2 pilot books; receipt `artifacts/joins/J1.md`). The join made equipment, equipment modifier, feat and class feature; spell, monster, monster ability, class and companion stay todo (T-6 to T-9). Pull request #461 into `develop` opened 07:27. Correction: batch 1 has 9 lane books, not 8 (`awk -F'|' '$4==1' ` on the book table of `content-unit-inventory.md` gives 10 rows, one is a pilot book).
+- 2026-12-23 07:30 J2 (CODEX-210) prepare started on top of the J1 head, branch `stc50/batch-2-prep` (epic-breakdown.md section 1 allows it); 9 lane books. Decision (lead): the prepare branch is never pushed to `tranche-50`; after #461 merges its commits move onto `origin/develop` under a new branch name, so no force push is needed.
+- 2026-12-23 07:40 #461 check, round 1: job "Classify changed files" failed at `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` (`string_or_data: 0 -> 214`): the lane tool and the held `book.json` files carry package names as data. GitHub skipped the root and desktop test jobs because of it. Fix round 1 started (one push). The join ran the guard's selftest but not the guard; the fix adds the guard to the section 6 list.
+- 2026-12-23 14:35 #461 fix round 2 pushed: `bd00293914` (6 root tests, 3 desktop jobs, one real defect: 3 prestige classes had no chassis; receipt `artifacts/joins/J1.md` "Fix round 2"). Third check started.
+- 2026-12-23 J2, J3, J4 prepared on their own branches on top of the first J1 head: `stc50/batch-2-prep` `3db600fead` (7 of 9 books), `stc50/batch-3-prep` `a019581dbe` (8 of 10), `stc50/batch-4-prep` `cecdb2acac` (9 of 10). Left out, each a todo entry in its receipt: `andoran_spirit_of_liberty` (class differs from a later printing), `dungeons_of_golarion`, `bastards_of_golarion`, `cheliax_empire_of_devils` (book id holds a blacklisted term), `blood_of_the_ancients` (zero records). Decision (lead): the prepare steps are chained; the pull requests stay one at a time (D-4).
+- 2026-12-23 15:50 J2 land started: batch 2 moves onto `bd00293914` as branch `stc50/batch-2`. Decision (lead): no more prepare steps on the old head; each later batch lands on the one before it.
+- 2026-12-23 16:40 run 3 started after the operator's direction (D-15): 7 tool fixes and 9 triage agents.
+
+## Batches
+
+| Batch | Lanes Done | PR | Check | Merged | Alpha |
+|---|---|---|---|---|---|
+| 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), round 2 red (root and desktop tests), round 3 running on `bd00293914` | | |
+
+## Open blockers
+
+Questions for the operator only (D-2). Card lines go in the cycle log, never here.
+
+## Operator replies
+
+- 2026-12-22 (OPERATOR): version `0.50.x` (D-12: J1 sets `0.50.0`); waiting cards out; no knowledge graph. The operator asked what the card deck is; it stays out until the operator says otherwise (OPEN-4).
+- 2026-12-22 (lead): go. The operator answered the lead's start question with these rulings. Run 1: P0, B1, B4, B5 at once; B2 then B3 after B1.
+- 2026-12-22 evening (OPERATOR, to the new lead): start at 04:05 America/New_York with the widest parallel run; race rules (D-2); sonnet for lanes, opus for track B and joins; the lead opens and merges each batch pull request into `develop`, never `develop` to `test` or `test` to `main`; if the lane tool cannot be finished, no lanes by another way. "i have no other instructions for this run."
+- 2026-12-23 16:30 (OPERATOR): "we are hardly making a dent in our quota - we need to be throwing more at it!" Recorded as D-15.
+- 2026-12-23 16:50 (OPERATOR): "1": batches 2, 3 and 4 go in one pull request. Recorded as D-16.
+- 2026-12-23 19:05 (OPERATOR): "Remember to use our test-broker". Recorded as D-17. The tools integration and the landing of batches 2 to 4 were stopped and started again at 19:30 with the broker as their first lane for cargo.

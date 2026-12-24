@@ -1,0 +1,429 @@
+{
+  "campaign": "Ultimate Wilderness",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "ultimate_wilderness",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "ultimate_wilderness:class_feature:exotic_heritage",
+          "ultimate_wilderness:class_feature:verdant_bloodrager_bloodline_feat_tracker"
+        ]
+      },
+      "held": 950,
+      "pcgen": 952
+    },
+    "companion": {
+      "excluded": {},
+      "held": 575,
+      "pcgen": 575
+    },
+    "deity": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "domain": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 124,
+      "pcgen": 124
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "ultimate_wilderness:feat:ambush_awareness",
+          "ultimate_wilderness:feat:animal_call",
+          "ultimate_wilderness:feat:animal_disguise",
+          "ultimate_wilderness:feat:animal_ferocity",
+          "ultimate_wilderness:feat:aquatic_spell",
+          "ultimate_wilderness:feat:arctic_adaptation",
+          "ultimate_wilderness:feat:beast_hunter",
+          "ultimate_wilderness:feat:beastmaster_ire",
+          "ultimate_wilderness:feat:beastmaster_salvation",
+          "ultimate_wilderness:feat:beastmaster_style",
+          "ultimate_wilderness:feat:branch_pounce",
+          "ultimate_wilderness:feat:bristling_bull_rush",
+          "ultimate_wilderness:feat:bristling_drag",
+          "ultimate_wilderness:feat:camouflaged_trap",
+          "ultimate_wilderness:feat:clinging_climber",
+          "ultimate_wilderness:feat:crashing_wave_fist",
+          "ultimate_wilderness:feat:crashing_wave_style",
+          "ultimate_wilderness:feat:cultivate_magic_plants",
+          "ultimate_wilderness:feat:deadly_trap",
+          "ultimate_wilderness:feat:delectable_feint",
+          "ultimate_wilderness:feat:desert_dweller",
+          "ultimate_wilderness:feat:devotion_against_the_unnatural",
+          "ultimate_wilderness:feat:eagle_eyed",
+          "ultimate_wilderness:feat:earth_magic",
+          "ultimate_wilderness:feat:eidolon_mount",
+          "ultimate_wilderness:feat:energized_wild_shape",
+          "ultimate_wilderness:feat:expert_cartographer",
+          "ultimate_wilderness:feat:expert_explorer",
+          "ultimate_wilderness:feat:expert_salvager",
+          "ultimate_wilderness:feat:fey_guarded",
+          "ultimate_wilderness:feat:fey_insight",
+          "ultimate_wilderness:feat:fey_performance",
+          "ultimate_wilderness:feat:flinging_charge",
+          "ultimate_wilderness:feat:foebane_magic",
+          "ultimate_wilderness:feat:forester",
+          "ultimate_wilderness:feat:greater_beast_hunter",
+          "ultimate_wilderness:feat:greater_spring_attack",
+          "ultimate_wilderness:feat:greater_tenacious_hunter",
+          "ultimate_wilderness:feat:greater_wilding_strike",
+          "ultimate_wilderness:feat:group_shared_spells",
+          "ultimate_wilderness:feat:harder_they_fall",
+          "ultimate_wilderness:feat:hide_worker",
+          "ultimate_wilderness:feat:ice_climber",
+          "ultimate_wilderness:feat:improved_beast_hunter",
+          "ultimate_wilderness:feat:improved_hunter_s_bond",
+          "ultimate_wilderness:feat:improved_intercept_blow",
+          "ultimate_wilderness:feat:improved_natural_poison_harvester",
+          "ultimate_wilderness:feat:improved_spring_attack",
+          "ultimate_wilderness:feat:improved_wilding_strike",
+          "ultimate_wilderness:feat:indomitable_mountain_avalanche",
+          "ultimate_wilderness:feat:indomitable_mountain_peak",
+          "ultimate_wilderness:feat:indomitable_mountain_style",
+          "ultimate_wilderness:feat:intercept_blow",
+          "ultimate_wilderness:feat:jaguar_pounce",
+          "ultimate_wilderness:feat:jungle_survivalist",
+          "ultimate_wilderness:feat:kudzu_grappler",
+          "ultimate_wilderness:feat:live_off_the_land",
+          "ultimate_wilderness:feat:moontouched",
+          "ultimate_wilderness:feat:mountaineer",
+          "ultimate_wilderness:feat:mutated_shape",
+          "ultimate_wilderness:feat:natural_poison_antitoxin",
+          "ultimate_wilderness:feat:natural_poison_harvester",
+          "ultimate_wilderness:feat:nature_s_weapons",
+          "ultimate_wilderness:feat:night_sky_hex",
+          "ultimate_wilderness:feat:one_eye_open",
+          "ultimate_wilderness:feat:one_with_the_land",
+          "ultimate_wilderness:feat:out_of_the_sun",
+          "ultimate_wilderness:feat:plains_nomad",
+          "ultimate_wilderness:feat:reactive_reversion",
+          "ultimate_wilderness:feat:reflexive_interception",
+          "ultimate_wilderness:feat:river_raider",
+          "ultimate_wilderness:feat:rubble_skirmisher",
+          "ultimate_wilderness:feat:scion_of_the_land",
+          "ultimate_wilderness:feat:shifter_s_edge",
+          "ultimate_wilderness:feat:shifter_s_rush",
+          "ultimate_wilderness:feat:sproutling",
+          "ultimate_wilderness:feat:storm_survivor",
+          "ultimate_wilderness:feat:swamper",
+          "ultimate_wilderness:feat:symbiotic_resilience",
+          "ultimate_wilderness:feat:tenacious_hunter",
+          "ultimate_wilderness:feat:thrill_of_the_hunt",
+          "ultimate_wilderness:feat:torrid_tolerance",
+          "ultimate_wilderness:feat:totemic_disciple",
+          "ultimate_wilderness:feat:totemic_master",
+          "ultimate_wilderness:feat:tree_leaper",
+          "ultimate_wilderness:feat:tribal_hunter",
+          "ultimate_wilderness:feat:verdant_spell",
+          "ultimate_wilderness:feat:vigilant_charger",
+          "ultimate_wilderness:feat:voice_of_beasts",
+          "ultimate_wilderness:feat:wandering_mind",
+          "ultimate_wilderness:feat:waterway_caster",
+          "ultimate_wilderness:feat:wilding_mind",
+          "ultimate_wilderness:feat:wilding_senses",
+          "ultimate_wilderness:feat:wilding_stride",
+          "ultimate_wilderness:feat:wilding_strike",
+          "ultimate_wilderness:feat:witchbreaker",
+          "ultimate_wilderness:feat:wolf_rider",
+          "ultimate_wilderness:feat:wolf_style",
+          "ultimate_wilderness:feat:wolf_trip",
+          "ultimate_wilderness:feat:wood_crafter",
+          "ultimate_wilderness:feat:woodland_wraith"
+        ]
+      },
+      "held": 36,
+      "pcgen": 137
+    },
+    "language": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "race": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 88,
+      "pcgen": 88
+    },
+    "spell": {
+      "excluded": {},
+      "held": 61,
+      "pcgen": 61
+    },
+    "template": {
+      "excluded": {},
+      "held": 24,
+      "pcgen": 24
+    }
+  },
+  "license": {
+    "copyright_lines": 16,
+    "isogl": true,
+    "records_processed": 1974,
+    "records_redacted": 11,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Bestiary ~ Player Options Only",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Bestiary 2",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_2",
+      "status": "held:bestiary_2"
+    },
+    {
+      "campaign": "Bestiary 2 ~ Player Options Only",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Bestiary 3",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_3",
+      "status": "held:bestiary_3"
+    },
+    {
+      "campaign": "Bestiary 3 ~ Player Options Only",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Faiths and Philosophies",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    },
+    {
+      "campaign": "Bestiary 4",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_4",
+      "status": "held:bestiary_4"
+    },
+    {
+      "campaign": "Bestiary 5",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Bestiary 6",
+      "path": null,
+      "status": "unresolved"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 44,
+        "date": "2017-11"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 44,
+        "module": "ultimate_wilderness"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 6,
+        "file": "uw_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 29,
+        "code": "UW"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 9
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 9
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 39
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 9,
+        "code": "UW"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 9,
+        "shape": 1
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 10
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 7,
+        "variant": "Uw"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 7
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 30
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 7,
+        "shape": 2
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 9,
+        "variant": "Uw"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 9,
+        "variant": "Uw"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 9,
+        "comment": [
+          "    /// Ultimate Wilderness. Epic 26 -- first record family (feats)."
+        ],
+        "variant": "Uw"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 9,
+        "code": "UW"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 6,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Ultimate Wilderness",
+        "lst_rel": "pathfinder/paizo/roleplaying_game/ultimate_wilderness/uw_spells.lst",
+        "spell_id": "ultimate_wilderness",
+        "table_id": "ultimate_wilderness/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

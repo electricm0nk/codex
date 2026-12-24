@@ -148,6 +148,16 @@ impl<'a, T: Send + Sync + 'static> IntoIterator for &'a Derived<T> {
     }
 }
 
+pub mod archetype_swap;
+pub mod class_spell_levels;
+pub mod companion_chassis;
+pub mod equipment_gap_tables;
+pub mod feat_gap_tables;
+pub mod feats_all;
+pub mod monster_chassis;
+pub mod simple_kind_tables;
+pub mod ultimate_magic_wordsofpower;
+// BEGIN GENERATED book_registry catalog_module (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
 pub mod acg;
 pub mod advanced_class_origins;
 pub mod occult_origins;
@@ -158,7 +168,6 @@ pub mod adventurers_armory_2;
 pub mod adventurers_guide;
 pub mod animal_archive;
 pub mod apg;
-pub mod archetype_swap;
 pub mod beastiary1;
 pub mod bestiary;
 pub mod bestiary_2;
@@ -169,12 +178,7 @@ pub mod bestiary_6;
 pub mod bonus_bestiary;
 pub mod book_of_the_damned_volume_1;
 pub mod book_of_the_damned_volume_2;
-pub mod class_spell_levels;
-pub mod companion_chassis;
 pub mod crb;
-pub mod equipment_gap_tables;
-pub mod feat_gap_tables;
-pub mod feats_all;
 pub mod horror_adventures;
 pub mod inner_sea_bestiary;
 pub mod inner_sea_combat;
@@ -188,25 +192,24 @@ pub mod inner_sea_world_guide;
 pub mod melee_tactics_toolbox;
 pub mod monster_hunters_handbook;
 pub mod technology_guide;
-pub mod monster_chassis;
 pub mod monster_codex;
 pub mod mythic_adventures;
 pub mod occult_adventures;
 pub mod pathfinder_unchained;
-pub mod simple_kind_tables;
 pub mod ultimate_campaign;
 pub mod ultimate_combat;
 pub mod ultimate_equipment;
 pub mod ultimate_intrigue;
 pub mod ultimate_magic;
-pub mod ultimate_magic_wordsofpower;
 pub mod ultimate_psionics;
 pub mod ultimate_wilderness;
+// END GENERATED book_registry catalog_module
 /// Identifies which Paizo rule book a table cell or resolved corpus
 /// record belongs to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(test, derive(schemars::JsonSchema))]
 pub enum RuleSetId {
+    // BEGIN GENERATED book_registry rule_set_variant (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     Crb,
     Apg,
     Acg,
@@ -214,23 +217,23 @@ pub enum RuleSetId {
     Arg,
     Pu,
     Uca,
-    /// Ultimate Intrigue. SD-28 Epic 24 -- first record family (feats).
+    /// Ultimate Intrigue. Epic 24 -- first record family (feats).
     Ui,
-    /// Ultimate Equipment. SD-28 Epic 25 -- first record family (equipment).
+    /// Ultimate Equipment. Epic 25 -- first record family (equipment).
     Ue,
-    /// Ultimate Wilderness. SD-28 Epic 26 -- first record family (feats).
+    /// Ultimate Wilderness. Epic 26 -- first record family (feats).
     Uw,
-    /// Ultimate Combat. SD-28 Epic 27 -- first record family (feats).
+    /// Ultimate Combat. Epic 27 -- first record family (feats).
     Uc,
-    /// Ultimate Magic. SD-28 Epic 28 -- first record family (feats).
+    /// Ultimate Magic. Epic 28 -- first record family (feats).
     Um,
-    /// Ultimate Psionics. SD-28 Epic 29 -- first record family (feats).
+    /// Ultimate Psionics. Epic 29 -- first record family (feats).
     /// Dreamscarred Press, not Paizo -- the last Ultimate book.
     Upsi,
-    /// Bonus Bestiary. SD-29 Epic 5 pilot -- first book to ingest the merged
+    /// Bonus Bestiary. Epic 5 pilot -- first book to ingest the merged
     /// `monster` + `monster_ability` chassis (`corpus-work-channels.md §9.2`).
     BonusBestiary,
-    /// Monster Codex. SD-29 Epic 6 pilot (race-trait lane, `decisions.md §43`)
+    /// Monster Codex. Epic 6 pilot (race-trait lane, `decisions.md §43`)
     /// and Epic 5's second monster book (`rules_catalog::monster_codex`, 2
     /// monsters + 3 monster abilities).
     ///
@@ -242,14 +245,14 @@ pub enum RuleSetId {
     /// kinds of thing -- a compiled monster table and a disk-served race-trait
     /// family -- and `COMPILED_RULE_SETS` answers for both.
     MonsterCodex,
-    /// Inner Sea Races. SD-29 Epic 6 round 2 (race-trait lane, extend). Like
+    /// Inner Sea Races. Epic 6 round 2 (race-trait lane, extend). Like
     /// `MonsterCodex`, its one ingested family is `race_trait`, served off disk
     /// from `data/corpus/inner_sea_races/race_trait/` rather than from a
     /// compiled table (`decisions.md §24` rules out the formula interpreter a
     /// compiled race-trait table would need). It is the largest single
     /// alternate-racial-trait contribution after ARG's.
     Isr,
-    /// Horror Adventures. SD-29 Epic 6 round 3 (race-trait lane, extend).
+    /// Horror Adventures. Epic 6 round 3 (race-trait lane, extend).
     /// Like `MonsterCodex` and `Isr`, its one ingested family is `race_trait`,
     /// served off disk from `data/corpus/horror_adventures/race_trait/` rather
     /// than from a compiled table (`decisions.md §24` rules out the formula
@@ -261,19 +264,19 @@ pub enum RuleSetId {
     /// ingested, so that file's one further in-scope row is out of this rule
     /// set's scope by construction rather than by omission.
     Ha,
-    /// Princes of Darkness -- Book of the Damned, Volume 1. SD-29 Epic 5
+    /// Princes of Darkness -- Book of the Damned, Volume 1. Epic 5
     /// extend, round 2 (`rules_catalog::book_of_the_damned_volume_1`, 5
     /// monsters + 36 monster abilities). The first `campaign_setting/` book to
     /// carry the monster chassis, and one of only two remaining books in the
     /// lane whose ability rows are ALL owned by a monster row of the same book
     /// (`scripts/classify_monster_ability_rows.py`).
     Botd1,
-    /// Lords of Chaos -- Book of the Damned, Volume 2. SD-29 Epic 5 extend,
+    /// Lords of Chaos -- Book of the Damned, Volume 2. Epic 5 extend,
     /// round 2 (`rules_catalog::book_of_the_damned_volume_2`, 4 monsters + 17
     /// monster abilities). The book that found the two-`DESC:`-token row shape
     /// -- see its module doc.
     Botd2,
-    /// Inner Sea World Guide. SD-29 Epic 5 extend, round 3
+    /// Inner Sea World Guide. Epic 5 extend, round 3
     /// (`rules_catalog::inner_sea_world_guide`, 14 monsters + 25 LINKED monster
     /// abilities). The first book in this lane that is not orphan-free -- 5
     /// further ability rows are namespaced to an `iswg_templates` template
@@ -282,7 +285,7 @@ pub enum RuleSetId {
     /// the first whose monsters live in two races files with colliding line
     /// numbers, which is why `MonsterStatBlock` carries a `source_file`.
     Iswg,
-    /// Core Essentials. SD-29 Epic 6 round 4 (race-trait lane, extend). Like
+    /// Core Essentials. Epic 6 round 4 (race-trait lane, extend). Like
     /// `MonsterCodex`, `Isr` and `Ha`, its one ingested family is `race_trait`,
     /// served off disk from `data/corpus/core_essentials/race_trait/` rather
     /// than from a compiled table (`decisions.md §24` rules out the formula
@@ -302,13 +305,13 @@ pub enum RuleSetId {
     /// `RaceCorpus::resolve` would return `None` for its chassis whatever the
     /// ingest wrote.
     Ce,
-    /// Inner Sea Combat. SD-29 Epic 7 pilot (companion lane,
+    /// Inner Sea Combat. Epic 7 pilot (companion lane,
     /// `rules_catalog::inner_sea_combat`, 4 companion creatures + 6 companion
     /// abilities). The first book whose ONLY ingested family is `companion`, and
     /// therefore the first proof that the companion chassis stands on its own
     /// rather than riding a book some other lane had already compiled.
     Isc,
-    /// Inner Sea Intrigue. SD-29 Epic 7 pilot round, extend half
+    /// Inner Sea Intrigue. Epic 7 pilot round, extend half
     /// (`rules_catalog::inner_sea_intrigue`, 2 familiars + 9 abilities).
     ///
     /// Its 11 units are the ones the race-trait lane handed back: they were
@@ -316,14 +319,14 @@ pub enum RuleSetId {
     /// that lane's round-2 classifier fix moved them, which left them owned by
     /// no lane at all. This is the lane that owns them.
     Isi,
-    /// Bestiary 5. SD-29 Epic 7 round 2 (companion lane, extend;
+    /// Bestiary 5. Epic 7 round 2 (companion lane, extend;
     /// `rules_catalog::bestiary_5`, 35 companion creatures + 22 companion
     /// abilities — all 57 of the book's `companion` units). A "bestiary" with
     /// **zero** monsters — its pcc's `CAMPAIGN` line says "Only Player
     /// Options Implemented" — so this rule set exists for its companion rows
     /// and no other family.
     ///
-    /// Row-19 desktop reach/catalog reds (SD-32, 2026-08-24): through
+    /// Row-19 desktop reach/catalog reds (2026-08-24): through
     /// 2026-08-23, `_bestiary_5.pcc:69`'s `support/b5_races_companion_oa`
     /// load under `PRECAMPAIGN:1,Occult Adventures` excluded `Familiar (Brain
     /// Mole)` and `Familiar (Chuspiki)` on the premise that Occult Adventures
@@ -333,13 +336,13 @@ pub enum RuleSetId {
     /// `decisions.md §27b` separately overturned this exact exclusion shape,
     /// so both rows are now transcribed.
     B5,
-    /// Bestiary 6. SD-29 Epic 7 round 2 (companion lane, extend;
+    /// Bestiary 6. Epic 7 round 2 (companion lane, extend;
     /// `rules_catalog::bestiary_6`, 14 companion creatures + 12 companion
     /// abilities). The second monster-less bestiary, and the book on which both
     /// of the chassis's `named` and `prerace` ownership shapes fire on all
     /// twelve ability rows at once.
     B6,
-    /// Bestiary 2. SD-29 Epic 7 round 2 (companion lane, extend;
+    /// Bestiary 2. Epic 7 round 2 (companion lane, extend;
     /// `rules_catalog::bestiary_2`, 15 familiars + 1 ability). The lane's first
     /// FAMILIAR book: its creature rows are `*_races_familiar`
     /// `TYPE:Companion.Familiar.Animal` rows rather than animal companions.
@@ -350,7 +353,7 @@ pub enum RuleSetId {
     /// from `not-started` to `engine-does-not-hold`, which states the engine's real
     /// relationship to the book more precisely and claims nothing about them.
     B2,
-    /// Bestiary 3. SD-29 Epic 5 extend, round 5 (monster lane;
+    /// Bestiary 3. Epic 5 extend, round 5 (monster lane;
     /// `rules_catalog::bestiary_3`, 261 monsters + 27 monster abilities). The
     /// cleanest book the lane has taken: no Product Identity row, no `.COPY=`
     /// delta, and every one of its 261 corpus monster rows ships.
@@ -362,7 +365,7 @@ pub enum RuleSetId {
     /// filed under `race_trait` only because `file_kind` reads the first
     /// `TYPE:` segment.
     B3,
-    /// Bestiary 4. SD-29 Epic 5 extend, round 6 (monster lane;
+    /// Bestiary 4. Epic 5 extend, round 6 (monster lane;
     /// `rules_catalog::bestiary_4`, 206 monsters + 543 monster abilities) — the
     /// largest reachable book left in the lane when round 6 took it.
     ///
@@ -373,7 +376,7 @@ pub enum RuleSetId {
     /// removal is also why 73 of the book's 225 orphan abilities are orphans —
     /// see `rules_catalog::bestiary_4`'s header for both derivations.
     B4,
-    /// Inner Sea Bestiary. SD-29 Epic 5 extend, round 7 (monster lane;
+    /// Inner Sea Bestiary. Epic 5 extend, round 7 (monster lane;
     /// `rules_catalog::inner_sea_bestiary`, 38 monsters + 152 monster
     /// abilities) — the first `campaign_setting/` book in this lane that is a
     /// bestiary in its own right rather than a setting book with creatures in
@@ -391,7 +394,7 @@ pub enum RuleSetId {
     /// running backwards, from ability to owner. See
     /// `rules_catalog::inner_sea_bestiary`'s header.
     Isb,
-    /// Inner Sea Gods. SD-29 Epic 5 extend, round 9 (monster lane;
+    /// Inner Sea Gods. Epic 5 extend, round 9 (monster lane;
     /// `rules_catalog::inner_sea_gods`, 39 monsters + 77 monster abilities) —
     /// the first book in this lane whose corpus rows do NOT all live in the
     /// book's root directory.
@@ -407,7 +410,7 @@ pub enum RuleSetId {
     /// root; see `rules_catalog::inner_sea_gods`'s header for the derivation and
     /// for the 16-row `Race Traits ~` bundle finding it records.
     Isg,
-    /// Occult Adventures. SD31-E6-F2-003 -- the book's FIRST compiled rule
+    /// Occult Adventures. the book's FIRST compiled rule
     /// set of any kind (no prior lane has ingested any of its content), first
     /// record family: 144 base spells (`rules_catalog::occult_adventures::
     /// spell_list`).
@@ -422,10 +425,10 @@ pub enum RuleSetId {
     /// every OA spell unit reading `not-started` unchanged. This is the
     /// SAME book-level gate `RuleSetId::Um` already crossed for Ultimate
     /// Magic's spells -- UM's variant just happened to exist already, from
-    /// an EARLIER, unrelated feat-catalog cycle (SD-28 Epic 28), which is
+    /// an EARLIER, unrelated feat-catalog cycle (Epic 28), which is
     /// why this gate's existence was easy to miss until traced.
     Oa,
-    /// Mythic Adventures. `SD31-E6-F2-007` -- the book's FIRST compiled rule
+    /// Mythic Adventures. the book's FIRST compiled rule
     /// set of any kind, first record family: 358 base feat records
     /// (`rules_catalog::feat_gap_tables::MYTHIC_ADVENTURES_FEAT_GAP_ROWS`).
     ///
@@ -455,7 +458,7 @@ pub enum RuleSetId {
     /// overlay as a new feat. Reported, not ingested here (`OPEN-ISSUES.md`,
     /// out of this card's `race_trait` file territory).
     Mythic,
-    /// Adventurer's Guide. SD-31 wave-29 (`lane5-book-onboard` lane) -- this
+    /// Adventurer's Guide. wave-29 (`lane5-book-onboard` lane) -- this
     /// book's FIRST compiled rule set of any kind, first record family: base
     /// spell records (`rules_catalog::adventurers_guide::spell_list::
     /// SPELL_LIST`, transcribed from `ag_spells`).
@@ -467,7 +470,7 @@ pub enum RuleSetId {
     /// table ships -- `THE-BOX.md` §2.1's G4 finding (`adventurers_guide`
     /// 699 `class_feature` units) is this exact gate.
     AdventurersGuide,
-    /// Inner Sea Faiths. SD-32 Gate 0 book-onboarding precondition
+    /// Inner Sea Faiths. Gate 0 book-onboarding precondition
     /// (`gate-0-book-onboarding-precondition`, AT-32-G0-003, one of the
     /// four books `epic-breakdown.md` Epic 4 names) -- this book's FIRST
     /// compiled rule set of any kind, first record family: base spell
@@ -475,7 +478,7 @@ pub enum RuleSetId {
     /// transcribed from `isf_spells`). See
     /// `src/bin/ingest_inner_sea_setting_spells.rs` for the ingest path.
     InnerSeaFaiths,
-    /// Inner Sea Magic. SD-32 Gate 0 book-onboarding precondition
+    /// Inner Sea Magic. Gate 0 book-onboarding precondition
     /// (`gate-0-book-onboarding-precondition`, AT-32-G0-003) -- this
     /// book's FIRST compiled rule set of any kind, first record family:
     /// base spell records (`rules_catalog::inner_sea_magic::spell_list::
@@ -491,10 +494,10 @@ pub enum RuleSetId {
     /// through this exact gate before this variant existed. See
     /// `src/bin/ingest_inner_sea_setting_spells.rs` for the ingest path.
     InnerSeaMagic,
-    /// Inner Sea Taverns. SD-32 Gate 0 book-onboarding precondition
+    /// Inner Sea Taverns. Gate 0 book-onboarding precondition
     /// (`gate-0-book-onboarding-precondition`, AT-32-G0-003) -- this
     /// book's FIRST compiled rule set of any kind. Unlike the other three
-    /// SD-32 Gate 0 books, this one has no `*_spells` at all, so its
+    /// Gate 0 books, this one has no `*_spells` at all, so its
     /// first record family is `feat` instead: `istav_feats`'s 9 base
     /// declarations, joined via the same `feat_gap_tables` mechanism
     /// `RuleSetId::Mythic` above uses (an empty `hand_authored_feat_tables`
@@ -502,7 +505,7 @@ pub enum RuleSetId {
     /// `Mythic`, this book has no dedicated `rules_catalog::<book>` module
     /// directory of its own.
     InnerSeaTaverns,
-    /// Inner Sea Temples. SD-32 Gate 0 book-onboarding precondition
+    /// Inner Sea Temples. Gate 0 book-onboarding precondition
     /// (`gate-0-book-onboarding-precondition`, AT-32-G0-003) -- this
     /// book's FIRST compiled rule set of any kind, first record family:
     /// base spell records (`rules_catalog::inner_sea_temples::spell_list::
@@ -552,4 +555,14 @@ pub enum RuleSetId {
     /// Blood of the Beast, a Player Companion book added through the one book table. Its feats come
     /// through `feat_gap_tables`, its spells through `rules_catalog::blood_of_the_beast::spell_list`.
     BloodOfTheBeast,
+    Abof,
+    AquaticAdventures,
+    ArtifactsAndLegends,
+    ChronicleOfTheRighteous,
+    Cog,
+    CityOfStrangers,
+    ClassicTreasuresRevisited,
+    DarkMarkets,
+    PathfinderSocietyFieldGuide,
+    // END GENERATED book_registry rule_set_variant
 }

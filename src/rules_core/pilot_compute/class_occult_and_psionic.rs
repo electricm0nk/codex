@@ -4652,8 +4652,9 @@ mod prestige_alone_tests {
             }
             checked += 1;
         }
-        // 74 -> 75: the Technomancer joined the prestige family (`class_census` pins its prestige set at 75).
-        assert_eq!(checked, 75, "census prestige ids (denominator)");
+        // 74 -> 75: the Technomancer joined the prestige family; 75 -> 78: the first book lane batch's 3
+        // prestige classes (`class_census` pins its prestige set at 78).
+        assert_eq!(checked, 78, "census prestige ids (denominator)");
         assert!(failures.is_empty(), "{} failure(s):\n{}", failures.len(), failures.join("\n"));
     }
 

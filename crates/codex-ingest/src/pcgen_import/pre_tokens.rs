@@ -336,6 +336,8 @@ pub const UNMODELLED_KINDS: &[(&str, &str)] = &[
     ("PREWEAPONPROF", "weapon proficiency is not modelled"),
     ("PREMOVE", "movement-type prerequisites are not modelled"),
     ("PREDR", "damage-reduction prerequisites are not modelled"),
+    // Arrived with STC-50 batch 1 (three feats of one city book). The converter reads it as always met.
+    ("PREREGION", "the character record carries no home region"),
     // Arrived with the corpus feat gap lane (2026-08-11). Unlike
     // `PRESIZEGTEQ:`, which shares the size fact `PRESIZELTEQ:` already
     // reads, a character's limb count is not a fact this engine holds

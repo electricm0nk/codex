@@ -1,0 +1,101 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Tidal Trickster ~ Wisdom of the Waves",
+    "name": "Wisdom of the Waves",
+    "class": "Rogue",
+    "description": "You gain a swim speed equal to your unmodified base land speed (or increase your swim speed by 10 feet, if you have a racial swim speed). Instead of the +8 bonus granted by a swim speed,you gain a racial bonus on Swim checks equal to +%1 (if you have a racial swim speed, you use the better bonus).|TidalTricksterSwimBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tidal Trickster ~ Wisdom of the Waves"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Features.TidalTricksterClassFeature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TidalTricksterBluffBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TidalTricksterWillBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TidalTricksterSwimBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a swim speed equal to your unmodified base land speed (or increase your swim speed by 10 feet, if you have a racial swim speed). Instead of the +8 bonus granted by a swim speed,you gain a racial bonus on Swim checks equal to +%1 (if you have a racial swim speed, you use the better bonus).|TidalTricksterSwimBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus on Bluff checks.|TidalTricksterBluffBonus|PREVARGTEQ:RogueLVL,2"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus on Will saves whenever you are underwater.|TidalTricksterWillBonus|PREVARGTEQ:RogueLVL,3"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Add Swim Speed|Increase Swim Speed"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff|TidalTricksterBluffBonus|PREVARGTEQ:RogueLVL,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TidalTricksterSwimBonus|4+(RogueLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TidalTricksterBluffBonus|RogueLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TidalTricksterWillBonus|RogueLVL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialBonus_Swim|TidalTricksterSwimBonus|TYPE=Base|PRETEMPLATE:1,Increase Swim Speed"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialBonus_Swim|TidalTricksterSwimBonus-8|TYPE=Base.STACK|PRETEMPLATE:1,Add Swim Speed"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 bonus to WIll saves whilst underwater.|TidalTricksterWillBonus|PREVARGTEQ:RogueLVL,3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 171,
+    "record_key": "Tidal Trickster ~ Wisdom of the Waves"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

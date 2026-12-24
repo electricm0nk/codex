@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Pelagic Hunter Animal Focus ~ Charybdis",
+    "name": "Charybdis",
+    "class": "Hunter",
+    "description": "Attacks ignore the first %1 points of hardness.|PelagicHunterCharybdisBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pelagic Hunter Animal Focus ~ Charybdis"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PelagicHunterFocusAbility"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PelagicHunterCharybdisBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Attacks ignore the first %1 points of hardness.|PelagicHunterCharybdisBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterCharybdisBonus|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterCharybdisBonus|2|PREVARGTEQ:HunterAnimalFocusLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PelagicHunterCharybdisBonus|3|PREVARGTEQ:HunterAnimalFocusLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Attacks ignore the first %1 points of hardness.|PelagicHunterCharybdisBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 154,
+    "record_key": "Pelagic Hunter Animal Focus ~ Charybdis"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

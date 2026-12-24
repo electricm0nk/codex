@@ -1,0 +1,25 @@
+{
+  "book": "pathfinder_society_field_guide",
+  "classified_at": "2026-12-22T23:41:40Z",
+  "license_declaration": {
+    "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md 2.2; the book's own .pcc carries ISOGL:YES, a COPYRIGHT block and an OGL.txt",
+    "product_identity_note": "Named deities, NPCs and unique places are Product Identity; rules text is Open Game Content.",
+    "product_identity_source": "the book's OGL Section 15 Product Identity section (its .pcc COPYRIGHT block)"
+  },
+  "operator_sign_off": {
+    "note": "Set true only after an operator has reviewed this book's classification pass, per docs/governance/ogl-pi-blacklist.md's DRAFT header.",
+    "signed_off": false,
+    "signed_off_at": null
+  },
+  "records_processed": 518,
+  "records_redacted": 43,
+  "redaction_policy": {
+    "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
+    "blacklist_version_reviewed": "2026-07-27",
+    "marker": "[redacted PI]",
+    "pi_field_recorded": true,
+    "schema_preserving": true
+  },
+  "redistribution_posture": "ogl-notice-attached",
+  "screening_method_note": "records_processed 518 = find data/corpus/pathfinder_society_field_guide -mindepth 2 -name '*.json' ! -name LICENSE.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; per kind {'ability': 387, 'class_feature': 49, 'equipment': 68, 'feat': 1, 'spell': 13}; records_redacted 43 = records whose pi_marker or pi_field is set or whose license is not OGL. Written by generators that screen each field against the blacklist and the row's NAMEISPI/DESCISPI declaration; a bounded term scan, not a human legal review."
+}

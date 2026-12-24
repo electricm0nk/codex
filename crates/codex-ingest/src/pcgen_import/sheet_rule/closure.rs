@@ -1235,13 +1235,13 @@ pub(crate) mod tests {
     fn the_book_subtree_is_keyed_by_game_system() {
         assert_eq!(BOOKS_RELATIVE.books(GameSystem::Pathfinder1e), &["pathfinder/paizo/roleplaying_game"]);
         let table = system_books::BOOK_DIRS.books(GameSystem::Pathfinder1e);
-        assert_eq!(table.len(), 50); // 42 + monster_hunters_handbook + animal_archive + martial_arts_handbook + advanced_class_origins
+        assert_eq!(table.len(), 61); // + 11 STC-50 batch 1 books; 42 + monster_hunters_handbook + animal_archive + martial_arts_handbook + advanced_class_origins
         // + occult_origins + haunted_heroes_handbook + heroes_of_golarion + blood_of_the_beast
         assert!(table.iter().all(|d| d.starts_with("pathfinder/")));
         let ids: Vec<&str> = table.iter().map(|d| d.rsplit('/').next().unwrap_or_default()).collect();
         assert!(ids.windows(2).all(|w| w[0] < w[1]), "rows sorted by book id, no id twice: {ids:?}");
         let outside = table.iter().filter(|d| !d.starts_with("pathfinder/paizo/roleplaying_game/")).count();
-        assert_eq!(outside, 25); // + advanced_class_origins, occult_origins, haunted_heroes_handbook, heroes_of_golarion, blood_of_the_beast (player_companion)
+        assert_eq!(outside, 36); // + 11 STC-50 batch 1 books (campaign_setting); + advanced_class_origins, occult_origins, haunted_heroes_handbook, heroes_of_golarion, blood_of_the_beast (player_companion)
         for other in GameSystem::ALL.into_iter().filter(|s| *s != GameSystem::Pathfinder1e) {
             assert!(system_books::BOOK_DIRS.books(other).is_empty(), "{other}");
         }
@@ -1648,6 +1648,42 @@ pub(crate) mod tests {
             ["Core Book", "Book B", "Book C", "Book D"].map(String::from).to_vec()
         );
         assert_eq!(campaign_name("SOURCELONG:x\nCAMPAIGN:Book B\tRANK:5\n"), Some("Book B".to_string()));
+    }
+
+    /// The lane tool's `needs` (`scripts/book_lane.py`) reads the same campaigns from a book's
+    /// `.pcc` files as [`required_campaigns`], on every row of the book table. Skips, never
+    /// false-passes, when the pinned checkout is absent.
+    #[test]
+    fn the_lane_tool_reads_the_same_required_campaigns_on_every_held_book() {
+        let root = corpus_root();
+        if !root.join(BOOKS_RELATIVE.books(GameSystem::Pathfinder1e)[0]).is_dir() {
+            eprintln!("skipping: no pinned PCGen corpus checkout at {root:?}");
+            return;
+        }
+        let repo = crate::repo_root();
+        let mut compared = 0;
+        for rel in system_books::BOOK_DIRS.books(GameSystem::Pathfinder1e) {
+            let dir = root.join(rel);
+            let mut pccs: Vec<PathBuf> = std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "pcc")).collect();
+            pccs.sort();
+            let mut want: Vec<String> = Vec::new();
+            for name in pccs.iter().flat_map(|p| required_campaigns(&std::fs::read_to_string(p).unwrap())) {
+                if !want.contains(&name) {
+                    want.push(name);
+                }
+            }
+            let out = std::process::Command::new("python3")
+                .arg(repo.join("scripts/book_lane.py"))
+                .args(["needs", rel])
+                .env("PCGEN_CORPUS_ROOT", &root)
+                .output()
+                .expect("python3 runs the lane tool");
+            assert!(out.status.success(), "book_lane.py needs {rel}: {}", String::from_utf8_lossy(&out.stderr));
+            let got: Vec<String> = String::from_utf8_lossy(&out.stdout).lines().map(|l| l.split('\t').next().unwrap_or("").to_string()).collect();
+            assert_eq!(got, want, "{rel}");
+            compared += 1;
+        }
+        assert!(compared > 40, "compared only {compared} books");
     }
 
     /// A record whose name is product identity ships a codex-named key; another

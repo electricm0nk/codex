@@ -1,0 +1,95 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 0.0,
+    "description": "Intelligent; LE; Ego 10; Int 10, Wis 10, Cha 12; Senses 30 ft; Empathy; Only certain holy attacks can deal lethal damage to the wearer, wearer is never surprised or flat-footed",
+    "key": "Crown of Fangs ~ AandL",
+    "name": "Crown of Fangs",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "2",
+          "TYPE=Insight"
+        ]
+      },
+      {
+        "qualifiers": [
+          "SAVE",
+          "Reflex",
+          "2",
+          "TYPE=Insight"
+        ]
+      },
+      {
+        "qualifiers": [
+          "STAT",
+          "CHA,CON",
+          "6",
+          "TYPE=Enhancement"
+        ]
+      },
+      {
+        "qualifiers": [
+          "VAR",
+          "RegenerationRate",
+          "20"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Crown of Fangs ~ AandL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Artifact.Major.Headgear"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Regeneration"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Crown of Fangs|TIMES=3|CASTERLEVEL=20|Alter Self|Dominate Person,17|Major Image,17|Mirror Image|Mislead,19"
+      },
+      {
+        "key": "SPROP",
+        "value": "Intelligent; LE; Ego 10; Int 10, Wis 10, Cha 12; Senses 30 ft; Empathy; Only certain holy attacks can deal lethal damage to the wearer, wearer is never surprised or flat-footed"
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 25,
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_magic_items.lst",
+    "record_key": "Crown of Fangs ~ AandL",
+    "sha256": "355c73d6ad641470fb139cfcc166a453cf48bb87e3c7f50ea515e0f084747681"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

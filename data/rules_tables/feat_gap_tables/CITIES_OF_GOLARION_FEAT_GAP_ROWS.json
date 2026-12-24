@@ -1,0 +1,60 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/CITIES_OF_GOLARION_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 1,
+        "field": "description"
+      },
+      {
+        "row": 2,
+        "field": "description"
+      },
+      {
+        "row": 3,
+        "field": "description"
+      },
+      {
+        "row": 4,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "Endure Pain",
+      "category": "General",
+      "name": "Endure Pain",
+      "description": "Through violent and torturous conditioning, you have built up a resistance to pain. If you take nonlethal damage, you may attempt a Fortitude saving throw (DC equal to 10 + the nonlethal damage dealt) to reduce that damage by half. The Endurance feat grants a +4 bonus on this saving throw."
+    },
+    {
+      "key": "Indomitable Mount",
+      "category": "Combat",
+      "name": "Indomitable Mount",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Master Delver",
+      "category": "General",
+      "name": "Master Delver",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Mounted Onslaught",
+      "category": "Combat",
+      "name": "Mounted Onslaught",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Wheeling Charge",
+      "category": "Combat",
+      "name": "Wheeling Charge",
+      "description": "[redacted PI]"
+    }
+  ]
+}

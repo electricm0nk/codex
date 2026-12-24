@@ -1,0 +1,239 @@
+{
+  "campaign": "Bestiary 4",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "bestiary_4",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "companion": {
+      "excluded": {},
+      "held": 80,
+      "pcgen": 80
+    },
+    "domain": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "language": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    },
+    "monster": {
+      "excluded": {},
+      "held": 220,
+      "pcgen": 220
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 810,
+      "pcgen": 810
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 42,
+      "pcgen": 42
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "bestiary_4:spell:summon_swarm_rat_swarm_only"
+        ]
+      },
+      "held": 55,
+      "pcgen": 56
+    },
+    "template": {
+      "excluded": {},
+      "held": 140,
+      "pcgen": 140
+    }
+  },
+  "license": {
+    "copyright_lines": 34,
+    "isogl": true,
+    "records_processed": 1527,
+    "records_redacted": 85,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/bestiary_4",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 10,
+        "date": "2013-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 14,
+        "module": "bestiary_4"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 20,
+        "file": "b4_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 5,
+        "code": "B4"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 17
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 17
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 19
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 21,
+        "code": "B4"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 17
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 19
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 27,
+        "variant": "B4"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 27,
+        "variant": "B4"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 27,
+        "comment": [
+          "    /// Bestiary 4. Epic 5 extend, round 6 (monster lane;",
+          "    /// `rules_catalog::bestiary_4`, 206 monsters + 543 monster abilities) — the",
+          "    /// largest reachable book left in the lane when round 6 took it.",
+          "    ///",
+          "    /// **This rule set compiles the book's `monster` and `monster_ability`",
+          "    /// families.** 14 of its 220 corpus monster rows declare `NAMEISPI:YES` and",
+          "    /// do not ship; they are unique named personas rather than species, which is",
+          "    /// what `ogl-pi-blacklist.md` §2.1's per-record predicate screens on. Their",
+          "    /// removal is also why 73 of the book's 225 orphan abilities are orphans —",
+          "    /// see `rules_catalog::bestiary_4`'s header for both derivations."
+        ],
+        "variant": "B4"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 25,
+        "code": "B4"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 12,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Bestiary 4 (modified spell variants)",
+        "lst_rel": "pathfinder/paizo/roleplaying_game/bestiary_4/b4_spells_modified.lst",
+        "spell_id": "bestiary_4",
+        "table_id": "bestiary_4/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 10.0,
+    "description": "Ingested; Fort DC 13; Freq 1 hour (4); Effect Endure Pain feat for 1 hour;Secondary Effect 1 Con damage; Cure 1 save. Must make a DC 10 save or become addicted. Withdrawal after 5 days: save or 1d4 Dex and 1d4 Wis damage. Save DC increases by +5 for every 5 days since last dose. Two consecutive saves removes addiction.",
+    "key": "Poison (Heathensnuff)",
+    "name": "Poison (Heathensnuff)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Drug.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested; Fort DC 13; Freq 1 hour (4); Effect Endure Pain feat for 1 hour;Secondary Effect 1 Con damage; Cure 1 save. Must make a DC 10 save or become addicted. Withdrawal after 5 days: save or 1d4 Dex and 1d4 Wis damage. Save DC increases by +5 for every 5 days since last dose. Two consecutive saves removes addiction."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/campaign_setting/cities_of_golarion/cog_equip_general.lst",
+    "record_key": "Poison (Heathensnuff)",
+    "sha256": "5b1d40c870165c9568eb76516dbd5331daf1a162b51668ac47e605a5e53f64d5"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "campaign": "Monster Hunter's Handbook",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "monster_hunters_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "monster_hunters_handbook:ability:trait_monster_challenger_aberrations",
+          "monster_hunters_handbook:ability:trait_monster_challenger_animals",
+          "monster_hunters_handbook:ability:trait_monster_challenger_dragons",
+          "monster_hunters_handbook:ability:trait_monster_challenger_fey",
+          "monster_hunters_handbook:ability:trait_monster_challenger_magical_beasts",
+          "monster_hunters_handbook:ability:trait_monster_challenger_oozes",
+          "monster_hunters_handbook:ability:trait_monster_challenger_vermin"
+        ]
+      },
+      "held": 0,
+      "pcgen": 7
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 64,
+      "pcgen": 64
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 140,
+      "pcgen": 140
+    },
+    "feat": {
+      "excluded": {},
+      "held": 37,
+      "pcgen": 37
+    },
+    "spell": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "trait": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "monster_hunters_handbook:trait:trait_monster_challenger",
+          "monster_hunters_handbook:trait:trait_monster_scholar",
+          "monster_hunters_handbook:trait:trait_monster_stalker",
+          "monster_hunters_handbook:trait:trait_monster_survivor"
+        ]
+      },
+      "held": 0,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 8,
+    "isogl": true,
+    "records_processed": 250,
+    "records_redacted": 2,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/monster_hunters_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 29,
+        "date": "2017-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 32,
+        "module": "monster_hunters_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 25,
+        "file": "mhh_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 19,
+        "code": "MHH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 32
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 32
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 8
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 32,
+        "code": "MHH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 32
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 29
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 23,
+        "variant": "MonsterHuntersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 20
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 13
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 23
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 41,
+        "variant": "MonsterHuntersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 41,
+        "variant": "MonsterHuntersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 41,
+        "comment": [
+          "    /// Monster Hunter's Handbook, a Player Companion book added through the one book table. Its",
+          "    /// feats come through `feat_gap_tables`, its spells through",
+          "    /// `rules_catalog::monster_hunters_handbook::spell_list`."
+        ],
+        "variant": "MonsterHuntersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 14,
+        "code": "MHH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 24,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Monster Hunter's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_spells.lst",
+        "spell_id": "monster_hunters_handbook",
+        "table_id": "monster_hunters_handbook/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

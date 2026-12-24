@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Don't Sully the Name",
+    "name": "Don't Sully the Name (Shadow Lodge Faction)",
+    "description": "Don't Sully the Name (Shadow Lodge, Fame 20, 4 PP) When faced with renegade Pathfinders claiming to represent Grandmaster Torch and the Shadow Lodge as a whole, you receive a +2 bonus on Sense Motive checks to determine the veracity of their claims. If they are indeed false or rogue Shadow Lodge agents and you identify them as such, you gain a +1 bonus on attack and damage rolls against them.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Don't Sully the Name"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Faction Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Background,Shadow Lodge Faction"
+      },
+      {
+        "key": "DESC",
+        "value": "Don't Sully the Name (Shadow Lodge, Fame 20, 4 PP) When faced with renegade Pathfinders claiming to represent Grandmaster Torch and the Shadow Lodge as a whole, you receive a +2 bonus on Sense Motive checks to determine the veracity of their claims. If they are indeed false or rogue Shadow Lodge agents and you identify them as such, you gain a +1 bonus on attack and damage rolls against them."
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 106,
+    "record_key": "Prestige Award ~ Don't Sully the Name"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_22)",
+    "category": "ArmsArmor",
+    "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_22)",
+    "cost_gp": 0.0,
+    "weight_lbs": 2.0,
+    "description": "After striking a creature, gains the Bane weapon special ability matching creature struck, persists until end of day or different creature type is struck; Casts Dimension Door on Large or smaller foes when struck (DC 20 Will negates), or Teleport on a critical hit (DC 25 Will negates), wielder determines where foe is sent"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_arms_armor.lst",
+    "sha256": "180b0b5a0b033fcfd807bc5a0a2b8e2822107f8843ac431b9dcef706dcb13fd4",
+    "line": 22,
+    "record_key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_22)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "artifacts_and_legends:aandl_equip_arms_armor.lst:22"
+  }
+}

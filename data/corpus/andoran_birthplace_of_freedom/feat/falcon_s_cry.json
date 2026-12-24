@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Falcon's Cry",
+    "category": "General",
+    "name": "Falcon's Cry",
+    "description": "You can inspire those around you to throw off the shackles of oppression, both physical and supernatural. You can inspire a zeal for freedom in your allies. As a standard action, you can grant everyone within 60 feet who is able to see and hear you the ability to roll twice when attempting an Escape Artist check, a Will save against compulsions, or a Strength check to break chains, manacles, or similar bonds. Such checks must be attempted before the beginning of your next turn. You can do this times per day.",
+    "prerequisites": [
+      "PRETEXT:Member of the Steel Falcons.",
+      "PREVARGTEQ:PreStatScore_CHA,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_feats.lst",
+    "sha256": "e3620f2161ce79aa06a6503e8550b5b240096292582dced7550c73f58ae5678a",
+    "line": 12,
+    "record_key": "Falcon's Cry"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

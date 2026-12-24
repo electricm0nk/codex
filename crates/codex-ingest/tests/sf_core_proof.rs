@@ -374,7 +374,7 @@ fn the_corpus_holds_one_screened_record_per_unit() {
     let mut by_book: BTreeMap<String, usize> = BTreeMap::new();
     let mut ids: BTreeSet<String> = BTreeSet::new();
     for p in json_files(&corpus_dir()) {
-        if p.file_name().is_some_and(|n| n == "LICENSE.json") {
+        if p.file_name().is_some_and(|n| n == "LICENSE.json" || n == "book.json") {
             continue;
         }
         let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&p).unwrap()).unwrap();

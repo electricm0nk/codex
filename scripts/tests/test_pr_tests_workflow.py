@@ -17,6 +17,8 @@ WF = yaml.safe_load((REPO / ".github/workflows/pr-tests.yml").read_text())
 JOBS = WF["jobs"]
 REPORT_NAME = "Test (PR into develop)"
 PACK_A_WF = yaml.safe_load((REPO / ".github/workflows/pack-a-tests.yml").read_text())
+WORKFLOWS = sorted((REPO / ".github/workflows").glob("*.yml"))
+ROOT_SWEEP = "cargo test --locked --workspace --no-fail-fast"
 PACK_A_TEST = "packs::character::tests::pack_a_character_made_through_every_step_prints_only_engine_row_numbers"
 
 
@@ -51,7 +53,7 @@ def verdict(**results):
 
 class Shape(unittest.TestCase):
     def test_root_and_desktop_are_separate_jobs_that_wait_only_for_the_classifier(self):
-        self.assertIn("cargo test --locked --workspace", runs("root"))
+        self.assertIn(ROOT_SWEEP, runs("root"))
         self.assertNotIn("cargo test --locked --workspace", runs("desktop"))
         desk = [s for s in JOBS["desktop"]["steps"] if s.get("run", "").strip() == "cargo test --locked"]
         self.assertEqual([s.get("working-directory") for s in desk], ["apps/desktop/src-tauri"])
@@ -63,7 +65,7 @@ class Shape(unittest.TestCase):
         cmds = [s.get("run", "").strip() for s in JOBS["root"]["steps"]]
         tier = "python3 scripts/slow_tier.py run root"
         self.assertIn(tier, cmds)
-        self.assertGreater(cmds.index(tier), cmds.index("cargo test --locked --workspace"))
+        self.assertGreater(cmds.index(tier), cmds.index(ROOT_SWEEP))
 
     def test_desktop_slow_tier_runs_as_two_side_by_side_parts_outside_the_desktop_job(self):
         self.assertNotIn("slow_tier.py", runs("desktop"))
@@ -87,7 +89,7 @@ class Shape(unittest.TestCase):
         cmds = [s.get("run", "").strip() for s in JOBS["root"]["steps"]]
         stage = "bash scripts/verify.sh --local --only packs-full"
         self.assertIn(stage, cmds)
-        self.assertGreater(cmds.index(stage), cmds.index("cargo test --locked --workspace"))
+        self.assertGreater(cmds.index(stage), cmds.index(ROOT_SWEEP))
 
     def test_frontend_steps_stay_in_the_pr_check(self):
         self.assertIn("npm run typecheck", runs("desktop"))
@@ -108,6 +110,24 @@ class Shape(unittest.TestCase):
         self.assertEqual(r["if"], "always()")
         self.assertEqual(sorted(r["needs"]), ["changes", "desktop", "desktop-slow", "pack-a", "root"])
         self.assertEqual([j for j in JOBS.values() if j.get("name") == REPORT_NAME], [r])
+
+
+class Concurrency(unittest.TestCase):
+    def test_the_root_sweep_runs_every_suite_after_a_failure(self):
+        self.assertIn(ROOT_SWEEP, [s.get("run", "").strip() for s in JOBS["root"]["steps"]])
+
+    def test_every_pull_request_workflow_cancels_its_superseded_run(self):
+        for f in WORKFLOWS:
+            wf = yaml.safe_load(f.read_text())
+            on = wf.get(True, wf.get("on"))
+            if not any(k in on for k in ("pull_request", "pull_request_target")):
+                continue
+            c = wf.get("concurrency") or {}
+            self.assertIs(c.get("cancel-in-progress"), True, f.name)
+            # keyed per PR: under pull_request_target github.ref is the base branch, shared by every PR
+            self.assertTrue("github.ref" in c["group"] or "pull_request.number" in c["group"], f.name)
+            if "pull_request_target" in on:
+                self.assertIn("pull_request.number", c["group"], f.name)
 
 
 class PackA(unittest.TestCase):

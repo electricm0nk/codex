@@ -1,0 +1,235 @@
+{
+  "campaign": "Inner Sea Races",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "inner_sea_races",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 72,
+      "pcgen": 72
+    },
+    "feat": {
+      "excluded": {},
+      "held": 72,
+      "pcgen": 72
+    },
+    "language": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 142,
+      "pcgen": 142
+    },
+    "spell": {
+      "excluded": {},
+      "held": 29,
+      "pcgen": 29
+    },
+    "template": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "trait": {
+      "excluded": {},
+      "held": 96,
+      "pcgen": 96
+    }
+  },
+  "license": {
+    "copyright_lines": 17,
+    "isogl": true,
+    "records_processed": 532,
+    "records_redacted": 72,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/inner_sea_races",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 24,
+        "date": "2015-09"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 28,
+        "module": "inner_sea_races"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 13,
+        "code": "ISR"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 12
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 12
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 28
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 15,
+        "code": "ISR"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 12
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 14
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 9,
+        "variant": "Isr"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 9
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 8
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 9,
+        "shape": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 15,
+        "comment": [
+          "            // Inner Sea Races has no feats file this repo compiles either; the",
+          "            // arm exists for exhaustiveness, exactly as `Ue`'s above does."
+        ],
+        "variant": "Isr"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 15,
+        "variant": "Isr"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 15,
+        "comment": [
+          "    /// Inner Sea Races. Epic 6 round 2 (race-trait lane, extend). Like",
+          "    /// `MonsterCodex`, its one ingested family is `race_trait`, served off disk",
+          "    /// from `data/corpus/inner_sea_races/race_trait/` rather than from a",
+          "    /// compiled table (`decisions.md §24` rules out the formula interpreter a",
+          "    /// compiled race-trait table would need). It is the largest single",
+          "    /// alternate-racial-trait contribution after ARG's."
+        ],
+        "variant": "Isr"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 30,
+        "code": "ISR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 13,
+        "comment": [
+          "    // `decisions.md §20`, no_record-to-zero wave: eight more books",
+          "    // with a real, dedicated spell `.lst` and zero corpus coverage,",
+          "    // re-derived directly against the pinned oracle (`find ... -iname",
+          "    // '*spell*.lst'` under each book's directory) rather than assumed --",
+          "    // same \"config-driven, no new logic\" shape as every entry above."
+        ],
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Inner Sea Races",
+        "lst_rel": "pathfinder/paizo/campaign_setting/inner_sea_races/isr_spells.lst",
+        "spell_id": "inner_sea_races",
+        "table_id": "inner_sea_races/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_83)",
+    "name": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_83)",
+    "description": "Recite all the names you can recall of those who have died by your hand. Mediate upon their faces and the circumstances of their deaths, evaluating your actions in the light of cold law. Gain a +4 sacred bonus to AC against critical hit confirmation rolls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Obedience.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Recite all the names you can recall of those who have died by your hand. Mediate upon their faces and the circumstances of their deaths, evaluating your actions in the light of cold law. Gain a +4 sacred bonus to AC against critical hit confirmation rolls."
+      },
+      {
+        "key": "ABILITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 83,
+    "record_key": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_83)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "chronicle_of_the_righteous:cotr_abilities_faith.lst:83"
+  }
+}

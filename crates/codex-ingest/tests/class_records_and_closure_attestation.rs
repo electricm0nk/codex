@@ -18,8 +18,8 @@ fn every_census_class_has_a_converted_class_record() {
     let ids: Vec<String> = census().into_keys().collect();
     // 137 since F2a (028cde4e3f appended the two Advanced Player's Guide Ex-* ids); this pin
     // still read 135 and was re-pinned in F3b2b.
-    // 138 with technology_guide's Technomancer.
-    assert_eq!(ids.len(), 138, "census carries 138 class ids");
+    // 138 with technology_guide's Technomancer; 141 with the first book lane batch's 3 prestige classes.
+    assert_eq!(ids.len(), 141, "census carries 141 class ids");
     let misses: Vec<&String> = ids
         .iter()
         .filter(|id| package.find("class", id.strip_prefix("class:").unwrap_or(id)).is_none())

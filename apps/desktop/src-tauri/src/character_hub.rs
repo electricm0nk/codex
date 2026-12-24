@@ -11670,7 +11670,8 @@ mod tests {
         //
         // 125 -> 126: `technology_guide` joined `CLASS_FAMILY_BOOKS` with its Technomancer (the same
         // `load_generic_class_progressions` count `class_catalog_generic`'s own test pins at 126).
-        assert_eq!(names.len(), 126, "must cover all 126, not a partial sweep");
+        // 126 -> 129: the first book lane batch's 3 books joined `CLASS_FAMILY_BOOKS`, one prestige class each.
+        assert_eq!(names.len(), 129, "must cover all 129, not a partial sweep");
 
         let mut checked = 0usize;
         for (name, slug) in &names {
@@ -11685,8 +11686,8 @@ mod tests {
             checked += 1;
         }
         assert_eq!(
-            checked, 126,
-            "must have exercised all 126 conventional class records, not a partial sweep"
+            checked, 129,
+            "must have exercised all 129 conventional class records, not a partial sweep"
         );
     }
 
@@ -18561,7 +18562,9 @@ mod tests {
         // 2014 -> 2032: adventurers_armory's 18 Equipmods rows.
         // 2032 -> 2086: the other added books' Equipmods rows, re-derived from this assertion's own `left`
         // (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate`).
-        assert_eq!(offered.len(), 2086, "the picker's real offered-row count");
+        // 2086 -> 2105: the first book lane batch's 19 Equipmods rows (aquatic_adventures 4, artifacts_and_legends 1,
+        // pathfinder_society_field_guide 14).
+        assert_eq!(offered.len(), 2105, "the picker's real offered-row count");
 
         let refused: Vec<&str> = offered
             .iter()
@@ -18657,8 +18660,10 @@ mod tests {
         // (94 + 4, `cost_gp` in data/corpus/<book>/equipment/equipmods/*.json; 1766d2d0c5).
         // 356 -> 417: the added books' priced Equipmods rows; the divergence set above is unchanged. Re-derived
         // from this assertion's own `left` (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::every_offered_modifier_row_charges_the_price_the_picker_displayed`).
+        // 417 -> 424: the first book lane batch's priced Equipmods rows (the assertion's own `left`); the
+        // divergence set above is unchanged.
         assert_eq!(
-            priced_non_crb, 417,
+            priced_non_crb, 424,
             "RAISED 181 -> 258, 2026-08-17: 5 further already-compiled books \
              extended into the corpus gap lane, re-derived fresh from the built picker, not \
              adjusted by delta. The divergence-set assertion above is unchanged (still exactly \
@@ -19904,7 +19909,7 @@ mod tests {
         // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
         // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451.
         // + 21 of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
-        assert_eq!(response.entries.len(), 2498, "no record may be filtered away");
+        assert_eq!(response.entries.len(), 2539, "no record may be filtered away");
         for entry in &response.entries {
             let eligibility = entry
                 .eligibility
@@ -19949,7 +19954,7 @@ mod tests {
     #[test]
     fn the_character_less_catalog_sends_no_eligibility_key() {
         let response = crate::feat_catalog::build_feat_catalog();
-        assert_eq!(response.entries.len(), 2498); // + 26 of blood_of_the_beast; + 14 gap rows of advanced_class_origins; + 13 of occult_origins; + 20 of haunted_heroes_handbook; + 21 of heroes_of_golarion
+        assert_eq!(response.entries.len(), 2539); // + 26 of blood_of_the_beast; + 14 gap rows of advanced_class_origins; + 13 of occult_origins; + 20 of haunted_heroes_handbook; + 21 of heroes_of_golarion
         assert!(response.entries.iter().all(|entry| entry.eligibility.is_none()));
         let json = serde_json::to_string(&response.entries[0]).expect("serialises");
         assert!(!json.contains("eligibility"), "{json}");

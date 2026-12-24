@@ -216,7 +216,7 @@ pub fn every_live_corpus_equipment_pair(
                 }
                 json_files(&path, out);
             } else if path.extension().and_then(|e| e.to_str()) == Some("json")
-                && path.file_name().and_then(|n| n.to_str()) != Some("LICENSE.json")
+                && !matches!(path.file_name().and_then(|n| n.to_str()), Some("LICENSE.json" | "book.json"))
             {
                 out.push(path);
             }

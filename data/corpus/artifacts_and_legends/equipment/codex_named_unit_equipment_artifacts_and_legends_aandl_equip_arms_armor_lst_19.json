@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_19)",
+    "category": "ArmsArmor",
+    "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_19)",
+    "cost_gp": 0.0,
+    "weight_lbs": 2.0,
+    "description": "Blade (but not hilt) is invisible, grants +5 on Bluff to fient if opponent cannot see through invisibility; on critical hit casts Weird on target and target's allies within 30 ft"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_arms_armor.lst",
+    "sha256": "180b0b5a0b033fcfd807bc5a0a2b8e2822107f8843ac431b9dcef706dcb13fd4",
+    "line": 19,
+    "record_key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_arms_armor_lst_19)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "artifacts_and_legends:aandl_equip_arms_armor.lst:19"
+  }
+}

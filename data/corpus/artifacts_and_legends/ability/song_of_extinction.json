@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:11Z",
+  "data": {
+    "key": "Masterpiece ~ Song of Extinction",
+    "name": "Song of Extinction",
+    "description": "The area within 100 feet of the performer begins quaking and moaning as if the earth itself were in pain. The affected area is treated as per the spell earthquake. In addition, all creatures in the area except for the performer must make DC 25 Reflex saves, as individual earthen maws open beneath each. Those who fail fall into a 100-foot-deep pit that quickly grinds shut, trapping them as if they were in the bury zone of an avalanche and trapped without air (Core Rulebook 429). If any living, sentient creature is killed by the Song of Extinction's effects, the performer ceases to age for 1 year. [Use] All of the performer's uses of bardic performance for that day. [Action] 5 full rounds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Song of Extinction"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "The area within 100 feet of the performer begins quaking and moaning as if the earth itself were in pain. The affected area is treated as per the spell earthquake. In addition, all creatures in the area except for the performer must make DC 25 Reflex saves, as individual earthen maws open beneath each. Those who fail fall into a 100-foot-deep pit that quickly grinds shut, trapping them as if they were in the bury zone of an avalanche and trapped without air (Core Rulebook 429). If any living, sentient creature is killed by the Song of Extinction's effects, the performer ceases to age for 1 year. [Use] All of the performer's uses of bardic performance for that day. [Action] 5 full rounds."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_abilities.lst",
+    "sha256": "4b88771f4de50f24c0fe908e82f2a8a5faac82e2d54c14991a67958756648d96",
+    "line": 7,
+    "record_key": "Masterpiece ~ Song of Extinction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

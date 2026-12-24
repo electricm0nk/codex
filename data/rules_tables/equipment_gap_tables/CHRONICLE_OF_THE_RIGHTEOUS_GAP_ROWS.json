@@ -1,0 +1,86 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CHRONICLE_OF_THE_RIGHTEOUS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "CotR",
+      "key": "Empyreal Armor",
+      "name": "Empyreal Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 1500.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CotR",
+      "key": "Starknife of the Void",
+      "name": "Starknife of the Void",
+      "category": "ArmsArmor",
+      "cost_gp": 24.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CotR",
+      "key": "Sword of Vengeance",
+      "name": "Sword of Vengeance",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CotR",
+      "key": "Angel's Clarion",
+      "name": "Angel's Clarion",
+      "category": "General",
+      "cost_gp": 23400.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CotR",
+      "key": "Codex-Named Unit (equipment_chronicle_of_the_righteous_cotr_equip_general_lst_13)",
+      "name": "Codex-Named Unit (equipment_chronicle_of_the_righteous_cotr_equip_general_lst_13)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": [
+        "cotr_equip_general",
+        13
+      ]
+    },
+    {
+      "book": "CotR",
+      "key": "Splendorous Ring",
+      "name": "Splendorous Ring",
+      "category": "General",
+      "cost_gp": 9900.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CotR",
+      "key": "Staff of Wings",
+      "name": "Staff of Wings",
+      "category": "General",
+      "cost_gp": 59400.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

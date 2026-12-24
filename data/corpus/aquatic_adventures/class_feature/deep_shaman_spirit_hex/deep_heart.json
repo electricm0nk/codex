@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Deep Shaman Spirit Hex ~ Deep Heart",
+    "name": "Deep Heart",
+    "class": "Deep Shaman Spirit Hex",
+    "description": "The deep shaman gains the ability to breathe underwater and gains a swim speed equal to her unmodifed base land speed. She takes only half the normal amount of pressure damage and she adjusts to a new pressure all at once afer succeeding at five Fortitude saves, rather than 100 feet at a time (see Pressure on page 48).|PREVARLT:ShamanSpiritLVL,8",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Shaman Spirit Hex ~ Deep Heart"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.DeepShamanWavesHex.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Deep Heart"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DeepShamanWavesSpirit,1"
+      },
+      {
+        "key": "DESC",
+        "value": "The deep shaman gains the ability to breathe underwater and gains a swim speed equal to her unmodifed base land speed."
+      },
+      {
+        "key": "DESC",
+        "value": "She takes only half the normal amount of pressure damage and she adjusts to a new pressure all at once afer succeeding at five Fortitude saves, rather than 100 feet at a time (see Pressure on page 48).|PREVARLT:ShamanSpiritLVL,8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 113,
+    "record_key": "Deep Shaman Spirit Hex ~ Deep Heart"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

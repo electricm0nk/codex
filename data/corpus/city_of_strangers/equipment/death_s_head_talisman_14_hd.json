@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1400.0,
+    "description": "Command up to 14 HD of undead skeletons and zombies keyed to the amulet on their creation",
+    "key": "Death's Head Talisman (14 HD)",
+    "name": "Death's Head Talisman (14 HD)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.SLOT_Amulet.Amulet.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "SPROP",
+        "value": "Command up to 14 HD of undead skeletons and zombies keyed to the amulet on their creation"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_equip.lst",
+    "record_key": "Death's Head Talisman (14 HD)",
+    "sha256": "ebe31146042d1ccee7ea653771ee69e5ea628d5cfd8e9bdb0de3480e7dc3f06a"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Mounted Onslaught",
+    "category": "Combat",
+    "name": "Mounted Onslaught",
+    "description": "[redacted PI]",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Mounted Combat,Trample",
+      "PREREGION:[redacted PI]",
+      "PRESKILL:1,Ride=5",
+      "PRETEXT:[redacted PI]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/cities_of_golarion/cog_feats.lst",
+    "sha256": "a7dd91467ce352b77f795fc20bcfab9f9430b016682065c3561608b2d53dbdfe",
+    "line": 17,
+    "record_key": "Mounted Onslaught"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

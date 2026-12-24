@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:31:43Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_dragon_empires_gazetteer_deg_deities_lst_15)",
+    "name": "Codex-Named Unit (deity_dragon_empires_gazetteer_deg_deities_lst_15)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Animal,Chaos,Liberation,Travel,Trickery,Deception Subdomain,Exploration Subdomain,Freedom Subdomain,Protean Subdomain,Revolution Subdomain,Thievery Subdomain|PREALIGN:CG,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "God of drunkenness, nature, and trickery"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Stone monkey"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|The Monkey King"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Pathfinder Chronicles"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Quarterstaff"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer/deg_deities.lst",
+    "sha256": "f27359ca86eb023732cf439312685075c7fcd30d63a663d088eef602a22cf895",
+    "line": 15,
+    "record_key": "Codex-Named Unit (deity_dragon_empires_gazetteer_deg_deities_lst_15)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dragon_empires_gazetteer:deg_deities.lst:15"
+  }
+}

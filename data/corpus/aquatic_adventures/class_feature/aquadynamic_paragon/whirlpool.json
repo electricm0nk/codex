@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquadynamic Paragon ~ Whirlpool",
+    "name": "Whirlpool",
+    "class": "Aquadynamic Paragon",
+    "description": "As a full round action, yout can spin ferociously underwater, creating a whirlpool around yourself with a spinning force that drags all creatures within 120 feet of you 30 feet closer to you. Creatures closer than 30 feet spend the 30 feet of movement circling around the aquanaut in a single direction of your choice. The whirlpool isn't fast enough to deal damage, but you are unaffected by your own whirlpool, allowing you to make attacks of opportunity against creatures moving in it.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquadynamic Paragon ~ Whirlpool"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Aquadynamic Paragon 3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AquanautClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "As a full round action, yout can spin ferociously underwater, creating a whirlpool around yourself with a spinning force that drags all creatures within 120 feet of you 30 feet closer to you. Creatures closer than 30 feet spend the 30 feet of movement circling around the aquanaut in a single direction of your choice. The whirlpool isn't fast enough to deal damage, but you are unaffected by your own whirlpool, allowing you to make attacks of opportunity against creatures moving in it."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 31,
+    "record_key": "Aquadynamic Paragon ~ Whirlpool"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

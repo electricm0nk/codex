@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquanaut ~ Piercing Training I",
+    "name": "Underwater Training I",
+    "class": "Aquanaut",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquanaut ~ Piercing Training I"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "AquanautUnderwaterTraining1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnderwaterTrainingPiercingChosen|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnderwaterTrainingPiercingBonus|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 34,
+    "record_key": "Aquanaut ~ Piercing Training I"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

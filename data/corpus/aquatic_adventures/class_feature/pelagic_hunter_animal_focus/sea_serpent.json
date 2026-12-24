@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Pelagic Hunter Animal Focus ~ Sea Serpent",
+    "name": "Sea Serpent",
+    "class": "Hunter",
+    "description": "Considered to be under a nondetection spell it cast on itself, with a caster level equal to the pelagic hunter's class level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pelagic Hunter Animal Focus ~ Sea Serpent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PelagicHunterFocusAbility"
+      },
+      {
+        "key": "DESC",
+        "value": "Considered to be under a nondetection spell it cast on itself, with a caster level equal to the pelagic hunter's class level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 160,
+    "record_key": "Pelagic Hunter Animal Focus ~ Sea Serpent"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

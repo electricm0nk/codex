@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Mystery Cultist ~ Celestial Boon",
+    "name": "Celestial Boon",
+    "class": "Mystery Cultist",
+    "description": "As the mystery cultist gains levels, she gains boons from her celestial patron. The nature of the boons varies depending on the mystery cultist's chosen empyreal lord. Each empyreal lord grants three boons, each more powerful than the last. When a celestial boon grants a spell-like ability, the mystery cultist's level for the spell­like ability equals her total character level. This ability allows a mystery cultist to access these boons earlier than normal; it does not grant additional uses of the boons once the character reaches the necessary Hit Dice to earn the boons normally.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mystery Cultist ~ Celestial Boon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysteryCultistClassFeatures.Mystery Cultist Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MysteryCultistBoonLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As the mystery cultist gains levels, she gains boons from her celestial patron. The nature of the boons varies depending on the mystery cultist's chosen empyreal lord. Each empyreal lord grants three boons, each more powerful than the last. When a celestial boon grants a spell-like ability, the mystery cultist's level for the spell­like ability equals her total character level. This ability allows a mystery cultist to access these boons earlier than normal; it does not grant additional uses of the boons once the character reaches the necessary Hit Dice to earn the boons normally."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysteryCultistBoonLVL|MysteryCultistLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_class.lst",
+    "sha256": "89b04441fac772df9deb9ef407f7614f74d7de8b4ee3d436b8872254e163dbf0",
+    "line": 15,
+    "record_key": "Mystery Cultist ~ Celestial Boon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

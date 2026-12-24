@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Aquachymist ~ Underwater Bombs",
+    "name": "Underwater Bombs",
+    "class": "Alchemist",
+    "description": "An aquachymist's fire bombs deal steam damage, allowing them to deal damage underwater or on land. Since thrown weapons don't work well underwater, when the aquachymist creates abomb, he either weights it or includes excess air as part of the action of creating the bomb, granting the bomb his choice of swifly rising or swifly sinking buoyancy and allowing him to target foes directly above or below him. If the attack misses, the bomb doesn't deal splash damage, but instead continues to travel up or down until it loses potency at the end of the alchemist's turn; the exception is when the aquachymist throws a swifly sinking bomb close to the bottom, in which case it might reach the bottom and explode there. Because of the strange aquadynamic features of the aquachymist's underwater bombs, they have a range increment of only 5 feet above the water. This ability alters bombs.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquachymist ~ Underwater Bombs"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.AquachymistClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An aquachymist's fire bombs deal steam damage, allowing them to deal damage underwater or on land. Since thrown weapons don't work well underwater, when the aquachymist creates abomb, he either weights it or includes excess air as part of the action of creating the bomb, granting the bomb his choice of swifly rising or swifly sinking buoyancy and allowing him to target foes directly above or below him. If the attack misses, the bomb doesn't deal splash damage, but instead continues to travel up or down until it loses potency at the end of the alchemist's turn; the exception is when the aquachymist throws a swifly sinking bomb close to the bottom, in which case it might reach the bottom and explode there. Because of the strange aquadynamic features of the aquachymist's underwater bombs, they have a range increment of only 5 feet above the water. This ability alters bombs."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 15,
+    "record_key": "Aquachymist ~ Underwater Bombs"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

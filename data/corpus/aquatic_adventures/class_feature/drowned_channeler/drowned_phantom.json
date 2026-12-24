@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Drowned Channeler ~ Drowned Phantom",
+    "name": "Drowned Phantom",
+    "class": "Drowned Channeler",
+    "description": "A drowned channeler has a drowned phantom. A drowned phantom's ectoplasmic body drips with water and seems to bleed off watery droplets even its incorporeal form. A drowned phantom gains a swim speed of 30 feet in both forms and gains the water subtype in addition to the phantom subtype, meaning that it can use its natural slam attacks underwater without taking the penalty for bludgeoning attacks underwater. The drowned channeler's etheric tether extends twice as far underwater, but only half as far above water. Additionally, the drowned phantom doesn't grant any of the usual benefts while confined in the drowned channeler's consciousness unless the drowned channeler is within 25 feet of an ocean, sea, lake, or other large body of water. Both forms of bonded manifestation grant the drowned phantom's swim speed of 30 feet to the drowned channeler, and attacks from the ectoplasmic bonded manifestation's tendrils don't take the typical penalties for bludgeoning attacks underwater, as if the phantom itself made them. This ability alters phantom, shared consciousness, etheric tether, and bonded manifestation.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drowned Channeler ~ Drowned Phantom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.DrownedChannelerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A drowned channeler has a drowned phantom. A drowned phantom's ectoplasmic body drips with water and seems to bleed off watery droplets even its incorporeal form. A drowned phantom gains a swim speed of 30 feet in both forms and gains the water subtype in addition to the phantom subtype, meaning that it can use its natural slam attacks underwater without taking the penalty for bludgeoning attacks underwater. The drowned channeler's etheric tether extends twice as far underwater, but only half as far above water. Additionally, the drowned phantom doesn't grant any of the usual benefts while confined in the drowned channeler's consciousness unless the drowned channeler is within 25 feet of an ocean, sea, lake, or other large body of water. Both forms of bonded manifestation grant the drowned phantom's swim speed of 30 feet to the drowned channeler, and attacks from the ectoplasmic bonded manifestation's tendrils don't take the typical penalties for bludgeoning attacks underwater, as if the phantom itself made them. This ability alters phantom, shared consciousness, etheric tether, and bonded manifestation."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 26,
+    "record_key": "Drowned Channeler ~ Drowned Phantom"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

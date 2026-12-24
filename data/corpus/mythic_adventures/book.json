@@ -1,0 +1,240 @@
+{
+  "campaign": "Mythic Adventures",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "mythic_adventures",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 416,
+      "pcgen": 416
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 110,
+      "pcgen": 110
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 145,
+      "pcgen": 145
+    },
+    "feat": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "mythic_adventures:feat:mythic_feat_output_drink_is_life",
+          "mythic_adventures:feat:mythic_feat_output_dual_path",
+          "mythic_adventures:feat:mythic_feat_output_extra_mythic_power",
+          "mythic_adventures:feat:mythic_feat_output_extra_path_ability",
+          "mythic_adventures:feat:mythic_feat_output_fabulous_figments",
+          "mythic_adventures:feat:mythic_feat_output_legendary_teamwork",
+          "mythic_adventures:feat:mythic_feat_output_lucky_surge",
+          "mythic_adventures:feat:mythic_feat_output_maximize_surge",
+          "mythic_adventures:feat:mythic_feat_output_mythic_paragon",
+          "mythic_adventures:feat:mythic_feat_output_mythic_spell_lore",
+          "mythic_adventures:feat:mythic_feat_output_potent_surge",
+          "mythic_adventures:feat:mythic_feat_output_titan_strike",
+          "mythic_adventures:feat:mythic_feat_output_two_fisted_drinker",
+          "mythic_adventures:feat:mythic_feat_output_valiant_vault"
+        ]
+      },
+      "held": 552,
+      "pcgen": 566
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 118,
+      "pcgen": 118
+    },
+    "spell": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "template": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 1387,
+    "records_redacted": 1,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Core Rulebook",
+      "path": "pathfinder/paizo/roleplaying_game/core_rulebook",
+      "status": "held:core_rulebook"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Bestiary 3",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary_3",
+      "status": "held:bestiary_3"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/mythic_adventures",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "catalog_module": [
+      {
+        "at": 35,
+        "module": "mythic_adventures"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 27,
+        "code": "MYTHIC"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 19
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 19
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 32
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 13,
+        "code": "MYTHIC"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 19
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 21
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 13,
+        "variant": "Mythic"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 13
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 24
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 13,
+        "shape": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 31,
+        "comment": [
+          "            // this book's first compiled rule set of any",
+          "            // kind. Unlike `Oa` above, `all_feat_tables()` DOES yield a",
+          "            // `Mythic` table (358 gap rows from `ma_feats.lst`), so this arm",
+          "            // is real, not exhaustiveness-only."
+        ],
+        "variant": "Mythic"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 31,
+        "variant": "Mythic"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 31,
+        "comment": [
+          "    /// Mythic Adventures. the book's FIRST compiled rule",
+          "    /// set of any kind, first record family: 358 base feat records",
+          "    /// (`rules_catalog::feat_gap_tables::MYTHIC_ADVENTURES_FEAT_GAP_ROWS`).",
+          "    ///",
+          "    /// Same book-level gate `RuleSetId::Oa` records above: without this",
+          "    /// variant, every `mythic_adventures` corpus unit reads `not-started`/",
+          "    /// `no_compiled_rule_set_for_book` regardless of what any per-kind lane",
+          "    /// ships.",
+          "    ///",
+          "    /// **Decision 10's AMENDMENT governs this book's collisions.** A Mythic",
+          "    /// feat's corpus `KEY:` is, by game-mechanic design, the SAME key as the",
+          "    /// base feat it upgrades (`Accursed Hex (Mythic)` carries",
+          "    /// `KEY:Accursed Hex`, exactly the Core Rulebook feat's own key) --",
+          "    /// this is not a reprint collision Decision 10's \"newest wins\" rule",
+          "    /// reaches; it is the paradigm variant case the AMENDMENT names",
+          "    /// (`feat:weapon_focus` vs its mythic version). Both stay in the",
+          "    /// denominator, both ship, and `feats_all.rs`'s collision test verifies",
+          "    /// the shape mechanically rather than accepting it on say-so: every",
+          "    /// colliding key's Mythic row carries a `PREABILITY:...,CATEGORY=FEAT,",
+          "    /// <that same key>` prerequisite, i.e. the corpus itself states you",
+          "    /// must already hold the base feat to take its mythic form.",
+          "    ///",
+          "    /// **Only `ma_feats`'s non-`.MOD` declarations are ingested here.**",
+          "    /// The file's 208 `.MOD` rows (e.g. `Android ~ Vision.MOD`) target",
+          "    /// records this book files under `race_trait` elsewhere in the corpus",
+          "    /// (Android's racial Vision trait, not a feat) -- rescuing them as",
+          "    /// standalone `feat`-kind units would misattribute a race_trait",
+          "    /// overlay as a new feat. Reported, not ingested here (`OPEN-ISSUES.md`,",
+          "    /// out of this card's `race_trait` file territory)."
+        ],
+        "variant": "Mythic"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 33,
+        "code": "MYTHIC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 19,
+        "comment": [
+          "    // `ma_abilities_spell.lst` is a spell-LIKE-ability catalog (a distinct",
+          "    // kind, `monster_ability`/`race_trait`-shaped), not this book's base",
+          "    // spell catalog; `ma_spells.lst` is."
+        ],
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Mythic Adventures",
+        "lst_rel": "pathfinder/paizo/roleplaying_game/mythic_adventures/ma_spells.lst",
+        "spell_id": "mythic_adventures",
+        "table_id": "mythic_adventures/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

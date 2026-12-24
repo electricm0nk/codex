@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Pearl Seeker ~ Seek Impressions",
+    "name": "Seek Impressions",
+    "class": "Paladin",
+    "description": "Pearl seekers gain their power from a rare resonant sensitivity to the visiongranting entity. A pearl seeker gains Psychic Sensitivity as a bonus feat and can use detect psychic signifcance at will as a spell-like ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pearl Seeker ~ Seek Impressions"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.Pearl SeekerClassFeatures.Extraordinary.SpellLike"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=PaladinLVL|Detect Psychic Significance"
+      },
+      {
+        "key": "DESC",
+        "value": "Pearl seekers gain their power from a rare resonant sensitivity to the visiongranting entity. A pearl seeker gains Psychic Sensitivity as a bonus feat and can use detect psychic signifcance at will as a spell-like ability."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Psychic Sensitivity"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/support/aqua_abilities_class_oa.lst",
+    "sha256": "d31e09f4d79cb8646729323751f37027850d30d529481e00cff12a6418c3b203",
+    "line": 37,
+    "record_key": "Pearl Seeker ~ Seek Impressions"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

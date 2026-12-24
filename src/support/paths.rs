@@ -156,7 +156,7 @@ pub(crate) fn find_json_files(dir: &Path) -> Vec<PathBuf> {
                     continue;
                 }
                 stack.push(path);
-            } else if file_name == "LICENSE.json" {
+            } else if file_name == "LICENSE.json" || file_name == "book.json" {
                 continue;
             } else if path.extension().and_then(|e| e.to_str()) == Some("json") {
                 out.push(path);
@@ -238,7 +238,7 @@ mod tests {
             "every entry must be a .json file"
         );
         assert!(
-            found.iter().all(|p| p.file_name().and_then(|n| n.to_str()) != Some("LICENSE.json")),
+            found.iter().all(|p| !matches!(p.file_name().and_then(|n| n.to_str()), Some("LICENSE.json" | "book.json"))),
             "LICENSE.json must never appear"
         );
         assert!(
@@ -248,5 +248,20 @@ mod tests {
         let mut sorted = found.clone();
         sorted.sort();
         assert_eq!(found, sorted, "result must already be sorted");
+    }
+
+    /// A book folder's manifest (`book.json`, `scripts/book_lane.py`) sits beside `LICENSE.json`
+    /// and is not a record: the loaders' walk skips it at the book root and anywhere below.
+    #[test]
+    fn find_json_files_skips_the_book_manifest() {
+        let dir = std::env::temp_dir().join(format!("find_json_files_book_manifest_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(dir.join("spell")).unwrap();
+        for f in ["book.json", "LICENSE.json", "spell/a.json", "spell/book.json"] {
+            fs::write(dir.join(f), "{}").unwrap();
+        }
+        let found = find_json_files(&dir);
+        fs::remove_dir_all(&dir).unwrap();
+        assert_eq!(found, vec![dir.join("spell/a.json")]);
     }
 }

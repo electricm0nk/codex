@@ -3652,5 +3652,1396 @@
       "d20pfsrd:https://www.d20pfsrd.com/magic-items/wondrous-items/r-z/siphoned-haunt-grenade/",
       "d20pfsrd:https://www.d20pfsrd.com/feats/item-creation-feats/haunt-scavenger/"
     ]
+  },
+  {
+    "key": "Pressure Suit (Helm)",
+    "reason": "the helm part of the Pressure Suit (distant_worlds dw_equip.lst:6, no COST); d20pfsrd prices the suit at 4,000 gp, slot body and helm, so the helm is priced with that item, not on its own",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/wondrous-items/m-p/pressure-suit/",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=pressure+suit"
+    ]
+  },
+  {
+    "key": "Body Fat",
+    "reason": "a carried-weight tracker (city_of_strangers cos_equip.lst:14: COST:0, only BONUS:EQM|WEIGHTADD lines by Strength score), not a purchasable item; the d20pfsrd site search names no such item",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=body+fat"
+    ]
+  },
+  {
+    "key": "The Gasping Pearl",
+    "reason": "an artifact (PCGen aquatic_adventures/aqua_equip.lst:46: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Armor of Skulls ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:9: TYPE Magic.Armor.ArmorProfMedium.Medium.Suit.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Axe of the Dwarvish Lords ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:10: TYPE Magic.Weapon.Melee.OneHanded.Martial.Exotic.Standard.Dwarven.Slashing.Axe.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Blackaxe ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:11: TYPE Magic.Weapon.Melee.TwoHanded.Martial.Standard.Slashing.Axe.Artifact.Major.Epic, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Bound Blade ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:12: TYPE Magic.Weapon.Melee.OneHanded.Martial.Exotic.Standard.Slashing.Sword.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Briar ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:13: TYPE Magic.Weapon.Melee.OneHanded.Martial.Exotic.Standard.Slashing.Sword.BladeHeavy.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Scepter of Ages ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:15: TYPE Magic.Weapon.Melee.OneHanded.Simple.Standard.Bludgeoning.Mace.Hammer.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Staff of the Slain ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:17: TYPE Magic.Weapon.Melee.TwoHanded.Simple.Double.Standard.Bludgeoning.Quarterstaff.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Sword of Lust ~ Dormant ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:25: TYPE Magic.Weapon.Melee.OneHanded.Martial.Standard.Slashing.Sword.BladeHeavy.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Sword of Pride ~ Dormant ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:26: TYPE Magic.Weapon.Melee.OneHanded.Martial.Finesseable.Standard.Piercing.Sword.BladeLight.MeleePiercing.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Sword of Greed ~ Dormant ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:27: TYPE Magic.Weapon.Melee.OneHanded.Martial.Standard.Slashing.Sword.BladeHeavy.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Sword of Wrath ~ Dormant ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:28: TYPE Magic.Weapon.Melee.TwoHanded.Martial.Standard.Slashing.Sword.BladeHeavy.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Sword of Sloth ~ Dormant ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:29: TYPE Magic.Weapon.Melee.Light.Finesseable.Martial.Standard.Piercing.Sword.BladeLight.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Sword of Envy ~ Dormant ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:30: TYPE Magic.Weapon.Melee.OneHanded.Martial.Exotic.Standard.Slashing.Sword.BladeHeavy.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Sword of Gluttony ~ Dormant ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:31: TYPE Magic.Weapon.Melee.TwoHanded.Martial.Standard.Slashing.Sword.BladeHeavy.Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Mantis Blade ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:36: TYPE Magic.Weapon.Resizable.Melee.OneHanded.Exotic.Standard.Slashing.Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Raven's Head ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_arms_armor.lst:38: TYPE Magic.Weapon.Resizable.Melee.OneHanded.Simple.Standard.Bludgeoning.Mace.Hammer.Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Figurine of the Concealed Companion",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:8: TYPE Artifact.Metagame, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Hourglass of Transfiguration",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:9: TYPE Artifact.Metagame, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Scar of Destiny",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:10: TYPE Artifact.Metagame, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Sliver of the Amalgam Mind",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:11: TYPE Artifact.Metagame, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Book of the Damned ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:22: TYPE Artifact.Major.Book, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Bottle of the Bound ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:23: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Codex of the Infinite Planes ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:24: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Crown of Fangs ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:25: TYPE Artifact.Major.Headgear, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Dancing Hut of Baba Yaga ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:26: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Harrow Deck of Many Things ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:27: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Howling Horn ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:29: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Invidian Eye ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:30: TYPE Artifact.Major.Amulet, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Moaning Diamond ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:32: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Black ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:33: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Blue ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:34: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Brass ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:35: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Brine ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:36: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Bronze ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:37: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Cloud ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:38: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Copper ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:39: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Crystal ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:40: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Forest ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:41: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Gold ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:42: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Green ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:43: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Magma ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:44: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Red ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:45: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Sea ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:46: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Silver ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:47: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Sky ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:48: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Sovereign ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:49: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Umbral ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:50: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ Underworld ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:51: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkind ~ White ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:52: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Ring of Nine Facets ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:53: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Shadowstaff ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:55: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Shredskin ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:56: TYPE Artifact.Major.Shirt, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Song of Extinction ~ Music Box ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:58: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Bone House ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:66: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Crown of the Simurgh ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:67: TYPE Artifact.Minor.Headgear, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Decemvirate Helm ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:68: TYPE Artifact.Minor.Headgear, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Deck of Harrowed Tales ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:69: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Hourglass of Shadows ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:70: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Id Portrait ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:71: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Id Portrait ~ Maleficus Spike",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:72: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Astral ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:73: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Black ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:74: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Blue ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:75: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Brass ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:76: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Brine ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:77: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Bronze ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:78: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Cloud ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:79: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Copper ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:80: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Crypt ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:81: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Crystal ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:82: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Dream ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:83: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Etheric ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:84: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Forest ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:85: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Gold ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:86: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Green ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:87: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Havoc ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:88: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Infernal ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:89: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Lunar ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:90: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Magma ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:91: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Nightmare ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:92: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Occult ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:93: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Paradise ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:94: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Rift ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:95: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Red ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:96: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Sea ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:97: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Silver ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:98: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Sky ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:99: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Solar ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:100: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Sovereign ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:101: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Time ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:102: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Umbral ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:103: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Underworld ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:104: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Void ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:105: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ Vortex ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:106: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragon Mastery ~ White ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:107: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Dragon Turtle ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:108: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Desert Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:109: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Ether Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:110: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Flame Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:111: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Forest Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:112: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Frost Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:113: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Jungle Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:114: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Lava Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:115: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Mist Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:116: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Rift Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:117: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ River Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:118: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Sea Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:119: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Shadow Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:120: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Spire Drake ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:121: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Faerie Dragon ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:122: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Gorynych ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:123: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Jabberwock ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:124: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Kongamato ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:125: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Cairn Linnorm ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:126: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Crag Linnorm ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:127: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Fjord Linnorm ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:128: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Ice Linnorm ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:129: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Taiga Linnorm ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:130: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Tarn Linnorm ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:131: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Tor Linnorm ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:132: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Pseudodragon ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:133: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Spine Dragon ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:134: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Tatzlwyrm ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:135: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonkin ~ Wyvern ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:136: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonshape ~ Black ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:137: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonshape ~ Blue ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:138: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonshape ~ Brass ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:139: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonshape ~ Bronze ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:140: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonshape ~ Copper ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:141: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonshape ~ Gold ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:142: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonshape ~ Green ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:143: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonshape ~ Red ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:144: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonshape ~ Silver ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:145: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Orb of Dragonshape ~ White ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:146: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Phylactery of the Failed ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:147: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Vernal Key ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:150: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Visionary Lens ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:151: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Warding Box ~ AandL",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:152: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Elder Decks",
+    "reason": "an artifact (PCGen classic_treasures_revisited/ctr_equip_magic_items.lst:38: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Magi Staff of the Deep Black",
+    "reason": "an artifact (PCGen classic_treasures_revisited/ctr_equip_magic_items.lst:40: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Magi Staff of the Mammoth",
+    "reason": "an artifact (PCGen classic_treasures_revisited/ctr_equip_magic_items.lst:41: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Magi Staff of the Necromancer",
+    "reason": "an artifact (PCGen classic_treasures_revisited/ctr_equip_magic_items.lst:42: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Magi Staff of the Scholar",
+    "reason": "an artifact (PCGen classic_treasures_revisited/ctr_equip_magic_items.lst:43: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Rift-Born Sphere",
+    "reason": "an artifact (PCGen classic_treasures_revisited/ctr_equip_magic_items.lst:44: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Sphere of Bleeding Snowflakes",
+    "reason": "an artifact (PCGen classic_treasures_revisited/ctr_equip_magic_items.lst:45: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Twin Spheres",
+    "reason": "an artifact (PCGen classic_treasures_revisited/ctr_equip_magic_items.lst:46: TYPE Artifact.Minor, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Staff of Elemental Castigation",
+    "reason": "an artifact (PCGen classic_treasures_revisited/ctr_equip_magic_items.lst:54: TYPE Artifact.Major, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Horn of Mayhem",
+    "reason": "a cursed item (classic_treasures_revisited ctr_equip_magic_items.lst:60, TYPE ...Cursed, COST:0); neither d20pfsrd's cursed-items page nor its site search names it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/cursed-items/",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=horn+of+mayhem"
+    ]
+  },
+  {
+    "key": "Decemvirate Helm",
+    "reason": "an artifact (PCGen artifacts_and_legends/aandl_equip_magic_items.lst:68: TYPE Artifact.Minor.Headgear, COST:0); artifacts carry no price",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/minor-artifacts/",
+      "d20pfsrd:https://www.d20pfsrd.com/magic-items/artifacts/major-artifacts/"
+    ]
+  },
+  {
+    "key": "Blink Dog Hide",
+    "reason": "the PCGen row (dark_markets/dm_equip_arms_armor.lst:8) states COST:0 and prices the armor only through eqmods (Masterwork and a negative Enhancement Cost) that the Market does not sum; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=blink+dog+hide"
+    ]
+  },
+  {
+    "key": "Bone Mail",
+    "reason": "the PCGen row (dark_markets/dm_equip_arms_armor.lst:9) states COST:0 and prices the armor only through eqmods (Masterwork and a negative Enhancement Cost) that the Market does not sum; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=bone+mail"
+    ]
+  },
+  {
+    "key": "Gray Render Hide",
+    "reason": "the PCGen row (dark_markets/dm_equip_arms_armor.lst:12) states COST:0 and prices the armor only through eqmods (Masterwork and a negative Enhancement Cost) that the Market does not sum; the d20pfsrd site search names no page for it",
+    "tried": [
+      "converter",
+      "d20pfsrd:https://www.d20pfsrd.com/?s=gray+render+hide"
+    ]
   }
 ]

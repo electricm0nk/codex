@@ -1,0 +1,226 @@
+{
+  "campaign": "Dark Markets - A Guide to Katapesh (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "dark_markets",
+  "kinds": {
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dark_markets:class:balanced_scale_of_abadar"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 44,
+      "pcgen": 44
+    },
+    "feat": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dark_markets:monster:aluum",
+          "dark_markets:monster:dhabba",
+          "dark_markets:monster:eel_sand",
+          "dark_markets:monster:ghul"
+        ]
+      },
+      "held": 0,
+      "pcgen": 4
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dark_markets:monster_ability:aluum_immunity_to_magic",
+          "dark_markets:monster_ability:aluum_paralysis",
+          "dark_markets:monster_ability:dhabba_poison",
+          "dark_markets:monster_ability:erupt",
+          "dark_markets:monster_ability:ghul_bleed",
+          "dark_markets:monster_ability:ghul_change_shape",
+          "dark_markets:monster_ability:ghul_cursed_claws",
+          "dark_markets:monster_ability:ghul_genie_kin",
+          "dark_markets:monster_ability:ghul_rend",
+          "dark_markets:monster_ability:ghul_skills",
+          "dark_markets:monster_ability:greater_ghul_bonus_feats",
+          "dark_markets:monster_ability:greater_ghul_change_shape",
+          "dark_markets:monster_ability:greater_ghul_create_spawn",
+          "dark_markets:monster_ability:greater_ghul_dr",
+          "dark_markets:monster_ability:greater_ghul_greater_invisibility",
+          "dark_markets:monster_ability:greater_ghul_heat",
+          "dark_markets:monster_ability:greater_ghul_metalmorph",
+          "dark_markets:monster_ability:greater_ghul_water_s_fury",
+          "dark_markets:monster_ability:greater_ghul_whirlwind",
+          "dark_markets:monster_ability:sandwalking",
+          "dark_markets:monster_ability:soul_shriek"
+        ]
+      },
+      "held": 0,
+      "pcgen": 21
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "dark_markets:spell:euphoric_cloud",
+          "dark_markets:spell:night_blindness",
+          "dark_markets:spell:pesh_addiction",
+          "dark_markets:spell:pesh_addiction_lesser",
+          "dark_markets:spell:pesh_vigor",
+          "dark_markets:spell:suffocation_instant",
+          "dark_markets:spell:suffocation_slow"
+        ]
+      },
+      "held": 0,
+      "pcgen": 7
+    },
+    "template": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 66,
+    "records_redacted": 2,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/dark_markets",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 52,
+        "date": "2009-04"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 36,
+        "file": "dm_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 39,
+        "code": "DM"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 49
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 49
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 49
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 49,
+        "code": "DM"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 49
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 43
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 40,
+        "variant": "DarkMarkets"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 40
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 40
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 40
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 56,
+        "variant": "DarkMarkets"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 56,
+        "variant": "DarkMarkets"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 56,
+        "variant": "DarkMarkets"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/dark_markets/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
+      "what": "monster: 4 unit(s) not made in the lane",
+      "where": "data/corpus/dark_markets/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
+      "what": "monster_ability: 21 unit(s) not made in the lane",
+      "where": "data/corpus/dark_markets/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
+      "what": "spell: 7 unit(s) not made in the lane",
+      "where": "data/corpus/dark_markets/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/dark_markets\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/dark_markets/*.pcc"
+    }
+  ]
+}

@@ -39,6 +39,7 @@ pub struct EquipmentGapRow {
 }
 pub fn equipment_gap_rows() -> impl Iterator<Item = &'static EquipmentGapRow> {
     [
+        // BEGIN GENERATED book_registry equipment_gap_chain (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         &*CORE_RULEBOOK_GAP_ROWS,
         &*BESTIARY_GAP_ROWS,
         &*ADVANCED_PLAYERS_GUIDE_GAP_ROWS,
@@ -79,10 +80,21 @@ pub fn equipment_gap_rows() -> impl Iterator<Item = &'static EquipmentGapRow> {
         &*HAUNTED_HEROES_HANDBOOK_GAP_ROWS,
         &*HEROES_OF_GOLARION_GAP_ROWS,
         &*BLOOD_OF_THE_BEAST_GAP_ROWS,
+        &*AQUATIC_ADVENTURES_GAP_ROWS,
+        &*ARTIFACTS_AND_LEGENDS_GAP_ROWS,
+        &*CHRONICLE_OF_THE_RIGHTEOUS_GAP_ROWS,
+        &*CITIES_OF_GOLARION_GAP_ROWS,
+        &*CITY_OF_STRANGERS_GAP_ROWS,
+        &*CLASSIC_TREASURES_REVISITED_GAP_ROWS,
+        &*DISTANT_WORLDS_GAP_ROWS,
+        &*PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS,
+        &*DARK_MARKETS_GAP_ROWS,
+        // END GENERATED book_registry equipment_gap_chain
     ]
     .into_iter()
     .flat_map(|rows| rows.iter())
 }
+// BEGIN GENERATED book_registry equipment_gap_static (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
 pub static CORE_RULEBOOK_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/CORE_RULEBOOK_GAP_ROWS");
 pub static BESTIARY_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
@@ -182,3 +194,22 @@ pub static HEROES_OF_GOLARION_GAP_ROWS: crate::rules_core::rules_catalog::Table<
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/HEROES_OF_GOLARION_GAP_ROWS");
 pub static BLOOD_OF_THE_BEAST_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
     crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/BLOOD_OF_THE_BEAST_GAP_ROWS");
+pub static AQUATIC_ADVENTURES_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/AQUATIC_ADVENTURES_GAP_ROWS");
+pub static ARTIFACTS_AND_LEGENDS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/ARTIFACTS_AND_LEGENDS_GAP_ROWS");
+pub static CHRONICLE_OF_THE_RIGHTEOUS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/CHRONICLE_OF_THE_RIGHTEOUS_GAP_ROWS");
+pub static CITIES_OF_GOLARION_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/CITIES_OF_GOLARION_GAP_ROWS");
+pub static CITY_OF_STRANGERS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/CITY_OF_STRANGERS_GAP_ROWS");
+pub static CLASSIC_TREASURES_REVISITED_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/CLASSIC_TREASURES_REVISITED_GAP_ROWS");
+pub static DISTANT_WORLDS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/DISTANT_WORLDS_GAP_ROWS");
+pub static PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS");
+pub static DARK_MARKETS_GAP_ROWS: crate::rules_core::rules_catalog::Table<EquipmentGapRow> =
+    crate::rules_core::rules_catalog::Table::new("equipment_gap_tables/DARK_MARKETS_GAP_ROWS");
+// END GENERATED book_registry equipment_gap_static

@@ -1,0 +1,135 @@
+{
+  "campaign": "Inner Sea Bestiary",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "inner_sea_bestiary",
+  "kinds": {
+    "monster": {
+      "excluded": {},
+      "held": 40,
+      "pcgen": 40
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 192,
+      "pcgen": 192
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "skill": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "template": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 242,
+    "records_redacted": 8,
+    "third_party_copyright_lines": [
+      1
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Bestiary ~ Player Options Only",
+      "path": null,
+      "status": "unresolved"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/inner_sea_bestiary",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 18,
+        "date": "2013-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 22,
+        "module": "inner_sea_bestiary"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 28,
+        "comment": [
+          "            // Epic 5 extend, round 7. No feats file this repo compiles;",
+          "            // the arm exists for exhaustiveness, as `B4`'s above does."
+        ],
+        "variant": "Isb"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 28,
+        "variant": "Isb"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 28,
+        "comment": [
+          "    /// Inner Sea Bestiary. Epic 5 extend, round 7 (monster lane;",
+          "    /// `rules_catalog::inner_sea_bestiary`, 38 monsters + 152 monster",
+          "    /// abilities) — the first `campaign_setting/` book in this lane that is a",
+          "    /// bestiary in its own right rather than a setting book with creatures in",
+          "    /// it.",
+          "    ///",
+          "    /// **This rule set compiles the book's `monster` and `monster_ability`",
+          "    /// families.** Two of its 40 corpus monster rows do not ship, and the",
+          "    /// reason is the one this book contributed to the lane: a monster row's",
+          "    /// emitted `ability_keys` array carries the KEYS of the abilities it names,",
+          "    /// and seven of this book's ability rows are namespaced to a named deity of",
+          "    /// this setting — a `pi_screening::PI_BLACKLIST_TERMS` term, deliberately",
+          "    /// not spelled here because `pi-sweep` does not read intent",
+          "    /// (`decisions.md §52.5`). The abilities are Product Identity, so the",
+          "    /// monsters that name them cannot be emitted either — `decisions.md §57.2`'s cascade",
+          "    /// running backwards, from ability to owner. See",
+          "    /// `rules_catalog::inner_sea_bestiary`'s header."
+        ],
+        "variant": "Isb"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:41:03Z",
+  "data": {
+    "key": "Grenadier ~ Martial Weapon Proficiency",
+    "name": "Martial Weapon Proficiency",
+    "class": "Grenadier",
+    "description": "At 1st level, a grenadier picks one martial weapon to become proficient in the use of. This ability replaces Brew Potion.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Grenadier ~ Martial Weapon Proficiency"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.AlchemistClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a grenadier picks one martial weapon to become proficient in the use of. This ability replaces Brew Potion."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Martial Weapon Proficiency|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+    "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+    "line": 218,
+    "record_key": "Grenadier ~ Martial Weapon Proficiency"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

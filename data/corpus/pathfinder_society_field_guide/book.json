@@ -1,0 +1,153 @@
+{
+  "campaign": "Pathfinder Society Field Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "pathfinder_society_field_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 387,
+      "pcgen": 387
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 49,
+      "pcgen": 49
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 54,
+      "pcgen": 54
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 14,
+      "pcgen": 14
+    },
+    "feat": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    }
+  },
+  "license": {
+    "copyright_lines": 8,
+    "isogl": true,
+    "records_processed": 518,
+    "records_redacted": 43,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 55,
+        "date": "2011-08"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 37,
+        "file": "pfsfg_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 38,
+        "code": "PFSFG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 48
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 48
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 48
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 48,
+        "code": "PFSFG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 48
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 45
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 39,
+        "variant": "PathfinderSocietyFieldGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 39
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 39
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 39
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 57,
+        "variant": "PathfinderSocietyFieldGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 57,
+        "variant": "PathfinderSocietyFieldGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 57,
+        "variant": "PathfinderSocietyFieldGuide"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/pathfinder_society_field_guide\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/*.pcc"
+    }
+  ]
+}

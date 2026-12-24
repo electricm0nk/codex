@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Deep Shaman Waves Spirit ~ Wave Strike",
+    "name": "Wave Strike",
+    "class": "Shaman",
+    "description": "As a standard action, the shaman can perform a melee touch attack that drenches a creature and pushes it away. The opponent takes 1d6+%1 points of nonlethal damage and is pushed 5 feet directly away from the shaman. This movement does not provoke attacks of opportunity. A shaman can use this ability %2 times per day. When used underwater, a deep shaman's wave strike deals lethal bludgeoning damage and pushes the target away %3 feet 5 feet for every 6 shaman levels she has.|5+(5*(ShamanLVL/6))|ShamanWaveStrikeBonusDamage|ShamanWaveStrikeTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Shaman Waves Spirit ~ Wave Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanWaveStrikeBonusDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanWaveStrikeTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, the shaman can perform a melee touch attack that drenches a creature and pushes it away. The opponent takes 1d6+%1 points of nonlethal damage and is pushed 5 feet directly away from the shaman. This movement does not provoke attacks of opportunity. A shaman can use this ability %2 times per day. When used underwater, a deep shaman's wave strike deals lethal bludgeoning damage and pushes the target away %3 feet 5 feet for every 6 shaman levels she has.|5+(5*(ShamanLVL/6))|ShamanWaveStrikeBonusDamage|ShamanWaveStrikeTimes"
+      },
+      {
+        "key": "DESC",
+        "value": "Any weapon she wields is treated as if it had the quenching weapon special ability. Whenever the deep shaman is underwater, all weapons she holds are treated as if they had the impact special ability instead of quenching.|PREVARGTEQ:ShamanSpiritLVL,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanWaveStrikeBonusDamage|ShamanSpiritLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanWaveStrikeTimes|3+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 116,
+    "record_key": "Deep Shaman Waves Spirit ~ Wave Strike"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

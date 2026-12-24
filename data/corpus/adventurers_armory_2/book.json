@@ -1,0 +1,267 @@
+{
+  "campaign": "Adventurer's Armory 2",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "adventurers_armory_2",
+  "kinds": {
+    "ability": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "adventurers_armory_2:ability:brutally_weighted_weapon_tracker",
+          "adventurers_armory_2:ability:burnished_armor_tracker",
+          "adventurers_armory_2:ability:deflecting_armor_tracker",
+          "adventurers_armory_2:ability:double_plated_armor_tracker",
+          "adventurers_armory_2:ability:drow_weapon_familiarity",
+          "adventurers_armory_2:ability:dual_balanced_weapon_tracker",
+          "adventurers_armory_2:ability:instrument_trick_attention_grabber",
+          "adventurers_armory_2:ability:instrument_trick_goad_animal",
+          "adventurers_armory_2:ability:instrument_trick_jaw_dropping_distraction",
+          "adventurers_armory_2:ability:instrument_trick_play_to_the_crowd",
+          "adventurers_armory_2:ability:instrument_trick_ruffian_s_riff",
+          "adventurers_armory_2:ability:jagged_hooks_weapon_tracker",
+          "adventurers_armory_2:ability:jarring_armor_tracker",
+          "adventurers_armory_2:ability:ladder_trick_guarding_ladder",
+          "adventurers_armory_2:ability:ladder_trick_ladder_fighter",
+          "adventurers_armory_2:ability:ladder_trick_ladder_lock",
+          "adventurers_armory_2:ability:ladder_trick_vaulting_ladder",
+          "adventurers_armory_2:ability:lantern_trick_intensified_oil",
+          "adventurers_armory_2:ability:lantern_trick_lantern_bash",
+          "adventurers_armory_2:ability:lantern_trick_lantern_bomb",
+          "adventurers_armory_2:ability:lantern_trick_lesser_light",
+          "adventurers_armory_2:ability:lantern_trick_oil_splash",
+          "adventurers_armory_2:ability:mirror_trick_blinding_light",
+          "adventurers_armory_2:ability:mirror_trick_bold_presentation",
+          "adventurers_armory_2:ability:mirror_trick_reflect_gaze",
+          "adventurers_armory_2:ability:mirror_trick_telltale_reflection",
+          "adventurers_armory_2:ability:mirror_trick_trickster_s_mirror",
+          "adventurers_armory_2:ability:nimble_armor_tracker",
+          "adventurers_armory_2:ability:pole_trick_pole_trip",
+          "adventurers_armory_2:ability:pole_trick_seek_the_unseen",
+          "adventurers_armory_2:ability:pole_trick_wall_climb",
+          "adventurers_armory_2:ability:razor_sharp_weapon_tracker",
+          "adventurers_armory_2:ability:razored_armor_tracker",
+          "adventurers_armory_2:ability:serrated_edge_weapon_tracker",
+          "adventurers_armory_2:ability:slumbering_armor_tracker",
+          "adventurers_armory_2:ability:smokestick_trick_choking_smoke",
+          "adventurers_armory_2:ability:smokestick_trick_slow_burn",
+          "adventurers_armory_2:ability:smokestick_trick_smoke_shadow",
+          "adventurers_armory_2:ability:smokestick_trick_smoke_strike",
+          "adventurers_armory_2:ability:tactically_adapted_weapon_tracker",
+          "adventurers_armory_2:ability:tanglefoot_bag_trick_captivating_embrace",
+          "adventurers_armory_2:ability:tanglefoot_bag_trick_sticky_bombs",
+          "adventurers_armory_2:ability:tanglefoot_bag_trick_thieving_shield",
+          "adventurers_armory_2:ability:thunderstone_trick_deafening_component",
+          "adventurers_armory_2:ability:thunderstone_trick_evolve_resilience",
+          "adventurers_armory_2:ability:thunderstone_trick_startling_noise",
+          "adventurers_armory_2:ability:thunderstone_trick_thunderclap",
+          "adventurers_armory_2:ability:versatile_design_weapon_tracker",
+          "adventurers_armory_2:ability:vishkanya_weapon_familiarity",
+          "adventurers_armory_2:ability:vitalguard_armor_tracker"
+        ]
+      },
+      "held": 0,
+      "pcgen": 50
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 160,
+      "pcgen": 160
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 98,
+      "pcgen": 98
+    },
+    "feat": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    },
+    "monster": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "adventurers_armory_2:monster:familiar_small_poppet",
+          "adventurers_armory_2:monster:familiar_tiny_poppet",
+          "adventurers_armory_2:monster:poppet_small",
+          "adventurers_armory_2:monster:poppet_tiny"
+        ]
+      },
+      "held": 0,
+      "pcgen": 4
+    },
+    "spell": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "template": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "adventurers_armory_2:template:agile_poppet_acrobatic",
+          "adventurers_armory_2:template:agile_poppet_athletic",
+          "adventurers_armory_2:template:agile_poppet_stealthy",
+          "adventurers_armory_2:template:armored_poppet",
+          "adventurers_armory_2:template:durable_poppet",
+          "adventurers_armory_2:template:fleet_poppet",
+          "adventurers_armory_2:template:heavy_lifter",
+          "adventurers_armory_2:template:mighty_poppet",
+          "adventurers_armory_2:template:nimble_poppet",
+          "adventurers_armory_2:template:scaling_poppet",
+          "adventurers_armory_2:template:sealed_poppet",
+          "adventurers_armory_2:template:soaring_poppet_1",
+          "adventurers_armory_2:template:soaring_poppet_2",
+          "adventurers_armory_2:template:swimming_poppet"
+        ]
+      },
+      "held": 0,
+      "pcgen": 14
+    },
+    "trait": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "adventurers_armory_2:trait:trait_amiable_briber",
+          "adventurers_armory_2:trait:trait_bountiful_herb_lore",
+          "adventurers_armory_2:trait:trait_eye_for_the_wondrous",
+          "adventurers_armory_2:trait:trait_gifted_smuggler",
+          "adventurers_armory_2:trait:trait_master_messenger",
+          "adventurers_armory_2:trait:trait_well_provisioned_adventurer"
+        ]
+      },
+      "held": 0,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 279,
+    "records_redacted": 2,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/adventurers_armory_2",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 4,
+        "date": "2017-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 6,
+        "module": "adventurers_armory_2"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 1,
+        "code": "AA2"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 28
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 28
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 5
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 29,
+        "code": "AA2"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 28
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 25,
+        "comment": [
+          "        // The two Player Companion books added through the one book table: their records come from",
+          "        // the gap lane, so they need the same pass."
+        ]
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 19,
+        "variant": "AdventurersArmory2"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 17
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 10
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 19
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 37,
+        "variant": "AdventurersArmory2"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 37,
+        "variant": "AdventurersArmory2"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 37,
+        "comment": [
+          "    /// Adventurer's Armory 2, a Player Companion book added through the one book table",
+          "    /// (`system_books::BOOK_DIRS`). Its feats come through `feat_gap_tables`, its spells through",
+          "    /// `rules_catalog::adventurers_armory_2::spell_list`."
+        ],
+        "variant": "AdventurersArmory2"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 11,
+        "code": "AA2"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 21,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Adventurer's Armory 2",
+        "lst_rel": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_spells.lst",
+        "spell_id": "adventurers_armory_2",
+        "table_id": "adventurers_armory_2/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

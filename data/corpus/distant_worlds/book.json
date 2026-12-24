@@ -1,0 +1,155 @@
+{
+  "campaign": "Pathfinder Campaign Setting: Distant Worlds",
+  "generated_by": "scripts/book_lane.py",
+  "id": "distant_worlds",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "language": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "monster": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "distant_worlds:monster:aballonian",
+          "distant_worlds:monster:brethedan",
+          "distant_worlds:monster:contemplative_of_ashok",
+          "distant_worlds:monster:dragonkin",
+          "distant_worlds:monster:oma",
+          "distant_worlds:monster:shobad"
+        ]
+      },
+      "held": 0,
+      "pcgen": 6
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "distant_worlds:monster_ability:aballonian_rebuild",
+          "distant_worlds:monster_ability:aballonian_shortwave",
+          "distant_worlds:monster_ability:aballonian_spark",
+          "distant_worlds:monster_ability:aballonian_sunlight_dependency",
+          "distant_worlds:monster_ability:brethedan_adaptation",
+          "distant_worlds:monster_ability:brethedan_combine",
+          "distant_worlds:monster_ability:brethedan_constrict",
+          "distant_worlds:monster_ability:brethedan_engulf",
+          "distant_worlds:monster_ability:contemplative_of_ashok_spell_like_abilities",
+          "distant_worlds:monster_ability:dragonkin_breath_weapon",
+          "distant_worlds:monster_ability:dragonkin_rider_bond",
+          "distant_worlds:monster_ability:oma_capsize",
+          "distant_worlds:monster_ability:oma_carrier",
+          "distant_worlds:monster_ability:oma_starflight"
+        ]
+      },
+      "held": 0,
+      "pcgen": 14
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "distant_worlds:spell:planetary_adaptation",
+          "distant_worlds:spell:planetary_adaptation_mass"
+        ]
+      },
+      "held": 0,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 8,
+    "isogl": true,
+    "records_processed": 5,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/distant_worlds",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 53,
+        "date": "2014-08"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 37,
+        "code": "DW"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 47
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 47
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 47
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 47,
+        "code": "DW"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 47
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 44
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id distant_worlds --pcgen-path pathfinder/paizo/campaign_setting/distant_worlds (after the join's generators), then check",
+      "what": "monster: 6 unit(s) not made in the lane",
+      "where": "data/corpus/distant_worlds/monster/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id distant_worlds --pcgen-path pathfinder/paizo/campaign_setting/distant_worlds (after the join's generators), then check",
+      "what": "monster_ability: 14 unit(s) not made in the lane",
+      "where": "data/corpus/distant_worlds/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id distant_worlds --pcgen-path pathfinder/paizo/campaign_setting/distant_worlds (after the join's generators), then check",
+      "what": "spell: 2 unit(s) not made in the lane",
+      "where": "data/corpus/distant_worlds/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/distant_worlds\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/distant_worlds/*.pcc"
+    }
+  ]
+}

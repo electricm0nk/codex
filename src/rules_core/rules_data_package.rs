@@ -774,6 +774,7 @@ pub(crate) fn package_schema() -> Value {
 rules_tables_registry! {
     statics {
         "companion_chassis/GRANT_TOKEN_ONLY_DISPATCH_ROWS" => of_table(&cat::companion_chassis::GRANT_TOKEN_ONLY_DISPATCH_ROWS);
+        // BEGIN GENERATED book_registry equipment_gap_package (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "equipment_gap_tables/CORE_RULEBOOK_GAP_ROWS" => of_table(&cat::equipment_gap_tables::CORE_RULEBOOK_GAP_ROWS);
         "equipment_gap_tables/BESTIARY_GAP_ROWS" => of_table(&cat::equipment_gap_tables::BESTIARY_GAP_ROWS);
         "equipment_gap_tables/ADVANCED_PLAYERS_GUIDE_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ADVANCED_PLAYERS_GUIDE_GAP_ROWS);
@@ -814,6 +815,17 @@ rules_tables_registry! {
         "equipment_gap_tables/HAUNTED_HEROES_HANDBOOK_GAP_ROWS" => of_table(&cat::equipment_gap_tables::HAUNTED_HEROES_HANDBOOK_GAP_ROWS);
         "equipment_gap_tables/HEROES_OF_GOLARION_GAP_ROWS" => of_table(&cat::equipment_gap_tables::HEROES_OF_GOLARION_GAP_ROWS);
         "equipment_gap_tables/BLOOD_OF_THE_BEAST_GAP_ROWS" => of_table(&cat::equipment_gap_tables::BLOOD_OF_THE_BEAST_GAP_ROWS);
+        "equipment_gap_tables/AQUATIC_ADVENTURES_GAP_ROWS" => of_table(&cat::equipment_gap_tables::AQUATIC_ADVENTURES_GAP_ROWS);
+        "equipment_gap_tables/ARTIFACTS_AND_LEGENDS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::ARTIFACTS_AND_LEGENDS_GAP_ROWS);
+        "equipment_gap_tables/CHRONICLE_OF_THE_RIGHTEOUS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::CHRONICLE_OF_THE_RIGHTEOUS_GAP_ROWS);
+        "equipment_gap_tables/CITIES_OF_GOLARION_GAP_ROWS" => of_table(&cat::equipment_gap_tables::CITIES_OF_GOLARION_GAP_ROWS);
+        "equipment_gap_tables/CITY_OF_STRANGERS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::CITY_OF_STRANGERS_GAP_ROWS);
+        "equipment_gap_tables/CLASSIC_TREASURES_REVISITED_GAP_ROWS" => of_table(&cat::equipment_gap_tables::CLASSIC_TREASURES_REVISITED_GAP_ROWS);
+        "equipment_gap_tables/DISTANT_WORLDS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::DISTANT_WORLDS_GAP_ROWS);
+        "equipment_gap_tables/PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS" => of_table(&cat::equipment_gap_tables::PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS);
+        "equipment_gap_tables/DARK_MARKETS_GAP_ROWS" => of_table(&cat::equipment_gap_tables::DARK_MARKETS_GAP_ROWS);
+        // END GENERATED book_registry equipment_gap_package
+        // BEGIN GENERATED book_registry feat_gap_package (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "feat_gap_tables/CORE_RULEBOOK_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_RULEBOOK_FEAT_GAP_ROWS);
         "feat_gap_tables/CORE_ESSENTIALS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CORE_ESSENTIALS_FEAT_GAP_ROWS);
         "feat_gap_tables/ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVANCED_RACE_GUIDE_FEAT_GAP_ROWS);
@@ -845,6 +857,16 @@ rules_tables_registry! {
         "feat_gap_tables/ADVENTURERS_ARMORY_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ADVENTURERS_ARMORY_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_COMBAT_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_COMBAT_FEAT_GAP_ROWS);
         "feat_gap_tables/INNER_SEA_GODS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::INNER_SEA_GODS_FEAT_GAP_ROWS);
+        "feat_gap_tables/ANDORAN_BIRTHPLACE_OF_FREEDOM_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ANDORAN_BIRTHPLACE_OF_FREEDOM_FEAT_GAP_ROWS);
+        "feat_gap_tables/AQUATIC_ADVENTURES_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::AQUATIC_ADVENTURES_FEAT_GAP_ROWS);
+        "feat_gap_tables/ARTIFACTS_AND_LEGENDS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::ARTIFACTS_AND_LEGENDS_FEAT_GAP_ROWS);
+        "feat_gap_tables/CHRONICLE_OF_THE_RIGHTEOUS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CHRONICLE_OF_THE_RIGHTEOUS_FEAT_GAP_ROWS);
+        "feat_gap_tables/CITIES_OF_GOLARION_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CITIES_OF_GOLARION_FEAT_GAP_ROWS);
+        "feat_gap_tables/CITY_OF_STRANGERS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CITY_OF_STRANGERS_FEAT_GAP_ROWS);
+        "feat_gap_tables/CLASSIC_TREASURES_REVISITED_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::CLASSIC_TREASURES_REVISITED_FEAT_GAP_ROWS);
+        "feat_gap_tables/PATHFINDER_SOCIETY_FIELD_GUIDE_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::PATHFINDER_SOCIETY_FIELD_GUIDE_FEAT_GAP_ROWS);
+        "feat_gap_tables/DARK_MARKETS_FEAT_GAP_ROWS" => of_table(&cat::feat_gap_tables::DARK_MARKETS_FEAT_GAP_ROWS);
+        // END GENERATED book_registry feat_gap_package
         "simple_kind_tables/SEVEN_KIND_DIRS" => of_table(&cat::simple_kind_tables::SEVEN_KIND_DIRS);
         "beastiary1/companion_data/COMPANIONS" => of_table(&cat::beastiary1::companion_data::COMPANIONS);
         "beastiary1/companion_data/COMPANION_ABILITIES" => of_table(&cat::beastiary1::companion_data::COMPANION_ABILITIES);

@@ -1,0 +1,112 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 0.0,
+    "description": "Intelligent; LE; Ego 10; Int 10, Wis 12, Cha 10; Senses 30 ft; Empathy; 1/day unleash either a 120-ft. line of electricity (24d8 dmg, Ref DC 37 for half) or 30 ft. burst of electricity (6d8 dmg, Ref DC 37 for half)",
+    "key": "Armor of Skulls ~ AandL",
+    "name": "Armor of Skulls",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "6",
+          "TYPE=Armor",
+          "PREVAREQ:DisableArmorBonus,0"
+        ]
+      },
+      {
+        "qualifiers": [
+          "STAT",
+          "STR,CON",
+          "4",
+          "TYPE=Enhancement"
+        ]
+      },
+      {
+        "qualifiers": [
+          "VAR",
+          "ArmorCheckPenalty",
+          "4"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Armor of Skulls ~ AandL"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Breastplate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Armor.ArmorProfMedium.Medium.Suit.Artifact.Major"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "35"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel.Special Ability ~ +4 ~ Armor.Special Ability ~ Energy Resistance / Electricity / Greater ~ Armor"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "3"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "25"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Armor of Skulls|TIMES=3|CASTERLEVEL=20|Fear,16|Freedom of Movement|Protection from Energy|Shout,16"
+      },
+      {
+        "key": "SPROP",
+        "value": "Intelligent; LE; Ego 10; Int 10, Wis 12, Cha 10; Senses 30 ft; Empathy; 1/day unleash either a 120-ft. line of electricity (24d8 dmg, Ref DC 37 for half) or 30 ft. burst of electricity (6d8 dmg, Ref DC 37 for half)"
+      }
+    ],
+    "weight_lbs": 35.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_arms_armor.lst",
+    "record_key": "Armor of Skulls ~ AandL",
+    "sha256": "180b0b5a0b033fcfd807bc5a0a2b8e2822107f8843ac431b9dcef706dcb13fd4"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

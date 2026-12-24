@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Theater",
+    "name": "Theater",
+    "description": "Theater (5 PP): All the world's a stage, but you own a business that provides a literal stage for audiences to enjoy performances of a variety of types. If you use ranks in Perform (act, comedy, dance, or oratory) to calculate your bonus on Day Job checks, your business grants you a +1 circumstance bonus on such checks. Additionally, your access to the theater's costume shop grants you a +1 circumstance bonus on Disguise checks when in the same city as your theater, as per a disguise kit.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Theater"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Theater (5 PP): All the world's a stage, but you own a business that provides a literal stage for audiences to enjoy performances of a variety of types. If you use ranks in Perform (act, comedy, dance, or oratory) to calculate your bonus on Day Job checks, your business grants you a +1 circumstance bonus on such checks. Additionally, your access to the theater's costume shop grants you a +1 circumstance bonus on Disguise checks when in the same city as your theater, as per a disguise kit."
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 132,
+    "record_key": "Prestige Award ~ Theater"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

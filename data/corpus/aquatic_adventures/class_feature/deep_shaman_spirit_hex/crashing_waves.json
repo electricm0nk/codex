@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:28:02Z",
+  "data": {
+    "key": "Deep Shaman Spirit Hex ~ Crashing Waves",
+    "name": "Crashing Waves",
+    "class": "Deep Shaman Spirit Hex",
+    "description": "The force of a waves shaman's water spells can bring even the mightiest of foes to the ground. When the shaman casts a spell with the water descriptor, she does so at a higher caster level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Deep Shaman Spirit Hex ~ Crashing Waves"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.DeepShamanWavesHex.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Crashing Waves"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DeepShamanWavesSpirit,1"
+      },
+      {
+        "key": "DESC",
+        "value": "The force of a waves shaman's water spells can bring even the mightiest of foes to the ground. When the shaman casts a spell with the water descriptor, she does so at a higher caster level."
+      },
+      {
+        "key": "DESC",
+        "value": "If that spell|PREVARLT:ShamanSpiritLVL,16"
+      },
+      {
+        "key": "DESC",
+        "value": "If any spell that the shaman casts|PREVARGTEQ:ShamanSpiritLVL,16"
+      },
+      {
+        "key": "DESC",
+        "value": "deals damage, the target must succeed at a Fortitude saving throw or be knocked prone. This hex applies to the deep shaman's spirit abilities that deal damage as if they were spells with the water descriptor, raising her effective shaman level for those abilities."
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|DESCRIPTOR.Water|1+(ShamanSpiritLVL>=8)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_class.lst",
+    "sha256": "129f6fd435eaf691763522609dfb7b11d12d3d81a66828ccd3f91966fa2dc585",
+    "line": 112,
+    "record_key": "Deep Shaman Spirit Hex ~ Crashing Waves"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

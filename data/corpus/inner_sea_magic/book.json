@@ -1,0 +1,186 @@
+{
+  "campaign": "Inner Sea Magic",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "inner_sea_magic",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 147,
+      "pcgen": 147
+    },
+    "class": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 225,
+      "pcgen": 225
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 62,
+      "pcgen": 62
+    },
+    "feat": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 39,
+      "pcgen": 39
+    },
+    "template": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 493,
+    "records_redacted": 178,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/inner_sea_magic",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 23,
+        "date": "2011-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 27,
+        "module": "inner_sea_magic"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 12,
+        "file": "ism_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 12,
+        "code": "ISM"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 24
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 24
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 27
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 24,
+        "code": "ISM"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 24
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 34,
+        "variant": "InnerSeaMagic"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 34,
+        "variant": "InnerSeaMagic"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 34,
+        "comment": [
+          "    /// Inner Sea Magic. Gate 0 book-onboarding precondition",
+          "    /// (`gate-0-book-onboarding-precondition`, AT-32-G0-003) -- this",
+          "    /// book's FIRST compiled rule set of any kind, first record family:",
+          "    /// base spell records (`rules_catalog::inner_sea_magic::spell_list::",
+          "    /// SPELL_LIST`, transcribed from `ism_spells`).",
+          "    ///",
+          "    /// Same book-level gate `RuleSetId::AdventurersGuide` record above:",
+          "    /// without this variant, every `inner_sea_magic` corpus unit",
+          "    /// (class_feature, spell, feat, equipment, equipment_modifier, class",
+          "    /// alike) reads `not-started`/`no_compiled_rule_set_for_book`",
+          "    /// regardless of what any per-kind table ships -- this book's 218",
+          "    /// `class_feature` units are already ingested corpus-wide",
+          "    /// (`data/corpus/inner_sea_magic/class_feature/`) but were unreachable",
+          "    /// through this exact gate before this variant existed. See",
+          "    /// `src/bin/ingest_inner_sea_setting_spells.rs` for the ingest path."
+        ],
+        "variant": "InnerSeaMagic"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 21,
+        "code": "ISM"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 8,
+        "copy_variants": "false",
+        "dedup_within_book": "true",
+        "display_name": "Inner Sea Magic",
+        "lst_rel": "pathfinder/paizo/campaign_setting/inner_sea_magic/ism_spells.lst",
+        "spell_id": "inner_sea_magic",
+        "table_id": "inner_sea_magic/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

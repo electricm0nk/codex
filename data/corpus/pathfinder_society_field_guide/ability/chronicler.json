@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Prestige Award ~ Chronicler",
+    "name": "Chronicler",
+    "description": "Chronicler (10 PP): A Pathfinder has a lot to remember, especially if she hopes to report every detail back to the Decemvirate for publication. Some memory-challenged Pathfinders employ ambitious underlings to document their accomplishments, their interactions, and sometimes even their frustrated mumblings for posterity. Once per game session, you may ask your GM to repeat a detail about your mission, some esoteric backstory element, or the name of an NPC that you have otherwise forgotten by consulting with your chronicler.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prestige Award ~ Chronicler"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "PrestigeAward_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige Award Display.Vanity Prestige Award"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Chronicler (10 PP): A Pathfinder has a lot to remember, especially if she hopes to report every detail back to the Decemvirate for publication. Some memory-challenged Pathfinders employ ambitious underlings to document their accomplishments, their interactions, and sometimes even their frustrated mumblings for posterity. Once per game session, you may ask your GM to repeat a detail about your mission, some esoteric backstory element, or the name of an NPC that you have otherwise forgotten by consulting with your chronicler."
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 138,
+    "record_key": "Prestige Award ~ Chronicler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,82 @@
+{
+  "campaign": "Bonus Bestiary",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "bonus_bestiary",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "monster": {
+      "excluded": {},
+      "held": 14,
+      "pcgen": 14
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 17,
+      "pcgen": 17
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 34,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Core Rulebook",
+      "path": "pathfinder/paizo/roleplaying_game/core_rulebook",
+      "status": "held:core_rulebook"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/bonus_bestiary",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 13,
+        "date": "2009-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 17,
+        "module": "bonus_bestiary"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 13,
+        "variant": "BonusBestiary"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 13,
+        "variant": "BonusBestiary"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 13,
+        "comment": [
+          "    /// Bonus Bestiary. Epic 5 pilot -- first book to ingest the merged",
+          "    /// `monster` + `monster_ability` chassis (`corpus-work-channels.md §9.2`)."
+        ],
+        "variant": "BonusBestiary"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}
