@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:25Z",
+  "data": {
+    "key": "Trait ~ Enchanted by Giants",
+    "name": "Enchanted by Giants (forest)",
+    "description": "You gain a +1 trait bonus on Survival checks and Spellcraft checks. You can always take 10 on Spellcraft checks to identify spell-like abilities.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Enchanted by Giants"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Enchanted by Giants]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on Survival checks and Spellcraft checks. You can always take 10 on Spellcraft checks to identify spell-like abilities."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Survival,Spellcraft|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities.lst",
+    "sha256": "95b512980463304aaf193b66d05cb6936d4d263da7f9aeb5e184e334b679d734",
+    "line": 15,
+    "record_key": "Trait ~ Enchanted by Giants"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

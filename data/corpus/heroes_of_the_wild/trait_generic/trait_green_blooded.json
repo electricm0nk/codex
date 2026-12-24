@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:11:04Z",
+  "data": {
+    "key": "Trait ~ Green-Blooded",
+    "name": "Green-Blooded",
+    "description": "Choose a single 0-level druid spell. You can cast this spell once per day as a spell-like ability with a caster level equal to your character level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Green-Blooded"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.MagicTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.MagicTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Green-Blooded]"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose a single 0-level druid spell. You can cast this spell once per day as a spell-like ability with a caster level equal to your character level."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|ABILITYSELECTION|Internal|TYPE=Druid_SLA_LVL0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SLA_Base_Times|1|TYPE=Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities.lst",
+    "sha256": "160447b2744181718fe57492951c183674e86ccc513809ccae614337572574dd",
+    "line": 14,
+    "record_key": "Trait ~ Green-Blooded"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

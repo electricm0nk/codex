@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:25Z",
+  "data": {
+    "key": "Trait ~ Scrambling Servant",
+    "name": "Scrambling Servant (warm mountains)",
+    "description": "You retain your Dexterity bonus to Armor Class while climbing and gain a +1 trait bonus on Climb checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Scrambling Servant"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Scrambling Servant]"
+      },
+      {
+        "key": "DESC",
+        "value": "You retain your Dexterity bonus to Armor Class while climbing and gain a +1 trait bonus on Climb checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities.lst",
+    "sha256": "95b512980463304aaf193b66d05cb6936d4d263da7f9aeb5e184e334b679d734",
+    "line": 20,
+    "record_key": "Trait ~ Scrambling Servant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

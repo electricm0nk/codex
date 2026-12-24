@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:25Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_giant_hunters_handbook_ghh_abilities_lst_34)",
+    "name": "Codex-Named Unit (trait_giant_hunters_handbook_ghh_abilities_lst_34)",
+    "description": "You begin play with a hopeknife a masterwork dagger, and your tenacity in the face of adversity grants you a +i trait bonus on Will saves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You begin play with a hopeknife a masterwork dagger, and your tenacity in the face of adversity grants you a +i trait bonus on Will saves."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|1|TYPE=Trait"
+      },
+      {
+        "key": "KIT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities.lst",
+    "sha256": "95b512980463304aaf193b66d05cb6936d4d263da7f9aeb5e184e334b679d734",
+    "line": 34,
+    "record_key": "Codex-Named Unit (trait_giant_hunters_handbook_ghh_abilities_lst_34)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "giant_hunters_handbook:ghh_abilities.lst:34"
+  }
+}

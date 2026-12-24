@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Chivalry Subdomain",
+    "name": "Chivalry Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Chivalry Subdomain],[PREVARLT:GloryDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Domain Base ~ Glory"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Bolstering Touch|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Glory)|PREVARGTEQ:DomainGloryAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Divine Presence|PREVARGTEQ:DomainGloryAbilityTriggerLVL,8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Chivalry Subdomain=1|Remove Fear|Chivalry Subdomain=2|Bless Weapon|Chivalry Subdomain=3|Heroism|Chivalry Subdomain=4|Holy Smite|Chivalry Subdomain=5|Righteous Might|Chivalry Subdomain=6|Heroism (Greater)|Chivalry Subdomain=7|Holy Sword|Chivalry Subdomain=8|Holy Aura|Chivalry Subdomain=9|Gate"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_domains.lst",
+    "sha256": "47d2a1ff780511fcf100494a6f6e42409a52501aa9c9b1dd627fd337ef6e2837",
+    "line": 3,
+    "record_key": "Chivalry Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

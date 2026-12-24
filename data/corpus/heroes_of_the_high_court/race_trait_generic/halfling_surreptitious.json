@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Halfling ~ Surreptitious",
+    "name": "Surreptitious",
+    "description": "Halflings with this trait gain a +2 racial bonus on Disguise and Stealth checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling ~ Surreptitious"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.Halfling Racial Trait.HalflingSureFooted"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Surreptitious],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalflingSureFooted]"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "Halflings with this trait gain a +2 racial bonus on Disguise and Stealth checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise,Stealth|2|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_race.lst",
+    "sha256": "a37828e88c8ce743cc72f4877b6d94f92057dea50296b470abb8420ab3d2b1d2",
+    "line": 12,
+    "record_key": "Halfling ~ Surreptitious"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

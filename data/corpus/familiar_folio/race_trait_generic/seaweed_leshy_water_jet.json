@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:41:53Z",
+  "data": {
+    "key": "Seaweed Leshy ~ Water Jet",
+    "name": "Water Jet",
+    "description": "A seaweed leshy can expel a high-pressure jet of water from its mouth to a range of 30 feet. It must make a ranged touch attack to strike a target-if it hits, the blast deals 1 point of bludgeoning damage (this damage is not modified by Strength). In addition, the creature hit must make a DC %%1 Fortitude save or be blinded by the water for 1 round. The save DC is Dexterity-based.|WaterJetDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Seaweed Leshy ~ Water Jet"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SeaweedLeshyRacialTrait.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WaterJetDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A seaweed leshy can expel a high-pressure jet of water from its mouth to a range of 30 feet. It must make a ranged touch attack to strike a target-if it hits, the blast deals 1 point of bludgeoning damage (this damage is not modified by Strength). In addition, the creature hit must make a DC %%1 Fortitude save or be blinded by the water for 1 round. The save DC is Dexterity-based.|WaterJetDC"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Water Jet"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WaterJetDC|10+(TL/2)+DEX"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WaterJetDC|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus (Water Jet)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "B3 p.180"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_race.lst",
+    "sha256": "e206fde0c44e6b16bf24a9d7239a88e592d65fa3b2de3aeb8c29898cafb6dae8",
+    "line": 87,
+    "record_key": "Seaweed Leshy ~ Water Jet"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

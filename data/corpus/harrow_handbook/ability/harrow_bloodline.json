@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Harrow Bloodline",
+    "name": "Harrow Bloodline",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Eldritch Heritage Bloodline"
+      },
+      {
+        "key": "TYPE",
+        "value": "SorcererBloodlineChoice"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Skill Focus (Knowledge (Planes))"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Sorcerer Bloodline,Harrow Bloodline"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Crossblooded Bloodline,Harrow Bloodline"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sorcerer Bloodline ~ Harrow"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlineLVL|EldritchHeritageBloodlineLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower1|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower3|1|PREABILITY:1,CATEGORY=Eldritch Heritage Bloodline,Level 3 Ability"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower9|1|PREABILITY:1,CATEGORY=Eldritch Heritage Bloodline,Level 9 Ability"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower15|1|PREABILITY:1,CATEGORY=Eldritch Heritage Bloodline,Level 15 Ability"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower20|1|PREABILITY:1,CATEGORY=Eldritch Heritage Bloodline,Level 20 Ability"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower1LVL|EldrtichHeritageBloodlinePower1LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower3LVL|EldrtichHeritageBloodlinePower3LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower9LVL|EldrtichHeritageBloodlinePower9LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower15LVL|EldrtichHeritageBloodlinePower15LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower20LVL|EldrtichHeritageBloodlinePower20LVLBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Harrow_BloodlinePower1Times|Sorcerer_Spells_StatBonus+3+BloodlinePower1TimesBonus|TYPE=Base"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/support/hh_abilities_um.lst",
+    "sha256": "4489dd84cae331d41580adb6ccd3a6e345ef4cd0538078ce9a25aaaf52d1e8e9",
+    "line": 3,
+    "record_key": "Harrow Bloodline"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,87 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:40Z",
+  "data": {
+    "key": "Torture Subdomain",
+    "name": "Torture Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Torture Subdomain],[PREVARLT:DestructionDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Torture Subdomain ~ Painful Smite|PREVARGTEQ:DomainDestructionAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Destruction Domain ~ Destructive Aura|PREVARGTEQ:DomainDestructionAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DestructionDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDestructionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDestructionDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDestructionTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDestructionAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DestructionDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDestructionLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDestructionDC|10+(DomainDestructionLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDestructionTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDestructionAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Torture Subdomain=1|True Strike|Torture Subdomain=2|Pain Strike|Torture Subdomain=3|Rage|Torture Subdomain=4|Inflict Critical Wounds|Torture Subdomain=5|Symbol of Pain|Torture Subdomain=6|Harm|Torture Subdomain=7|Disintegrate|Torture Subdomain=8|Demand|Torture Subdomain=9|Implosion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_domains.lst",
+    "sha256": "99d680b6ea48ca0c2001ba572ec884e34e1b0d880df48f105016b7e9c9db0fe3",
+    "line": 12,
+    "record_key": "Torture Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

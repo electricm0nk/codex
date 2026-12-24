@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Peerless Courtier ~ Sense Motive",
+    "name": "Sense Motive",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Peerless Courtier ~ Sense Motive"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.PeerlessCourtierSkill"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sense Motive|max(BAB-skillinfo(\"RANK\", \"Sense Motive\"),0)"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Sense Motive"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities.lst",
+    "sha256": "7d20364214bddca02f5ff2892d2db0520274339365b15fd465429aa205afb43b",
+    "line": 30,
+    "record_key": "Peerless Courtier ~ Sense Motive"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

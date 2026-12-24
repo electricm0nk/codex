@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:43:58Z",
+  "data": {
+    "key": "Industry Subdomain",
+    "name": "Industry Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Industry Subdomain],[PREVARLT:ArtificeDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Artificer's Touch|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Artifice)|PREVARGTEQ:DomainArtificeAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Aura of Efficiency|PREVARGTEQ:DomainArtificeAbilityTriggerLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Domain Base ~ Artifice"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Industry Subdomain=1|Crafter's Fortune|Industry Subdomain=2|Wood Shape|Industry Subdomain=3|Stone Shape|Industry Subdomain=4|Minor Creation|Industry Subdomain=5|Fabricate|Industry Subdomain=6|Major Creation|Industry Subdomain=7|Mage's Magnificent Mansion|Industry Subdomain=8|Statue|Industry Subdomain=9|Wooden Phalanx"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Artifice"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_domains.lst",
+    "sha256": "b85fd0b04a8048bb0b2f119edc5f3f345cdd6a1cb3ec46e3c09f417d84847ec1",
+    "line": 18,
+    "record_key": "Industry Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

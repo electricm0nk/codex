@@ -1,0 +1,163 @@
+{
+  "campaign": "Halflings of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "halflings_of_golarion",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "haog_abilities_racial.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "halflings_of_golarion:class:opportunist"
+        ]
+      },
+      "files": [
+        "haog_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "halflings_of_golarion:class_feature:opportunist_excellent_aid",
+          "halflings_of_golarion:class_feature:opportunist_exceptionally_lucky",
+          "halflings_of_golarion:class_feature:opportunist_exploitive_maneuver",
+          "halflings_of_golarion:class_feature:opportunist_fit_in",
+          "halflings_of_golarion:class_feature:opportunist_improved_trap_spotter",
+          "halflings_of_golarion:class_feature:opportunist_opportunity_attacker",
+          "halflings_of_golarion:class_feature:opportunist_sneak_attack",
+          "halflings_of_golarion:class_feature:opportunist_trap_spotter"
+        ]
+      },
+      "files": [
+        "haog_abilities_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 8
+    },
+    "deity": {
+      "excluded": {},
+      "files": [
+        "haog_deities.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "halflings_of_golarion:equipment:dragon_punch_whiskey_cup",
+          "halflings_of_golarion:equipment:lisken_s_medicinal_tonic_cup",
+          "halflings_of_golarion:equipment:little_starstones",
+          "halflings_of_golarion:equipment:little_starstones_10",
+          "halflings_of_golarion:equipment:luglurch_ale_gallon",
+          "halflings_of_golarion:equipment:luglurch_ale_mug",
+          "halflings_of_golarion:equipment:sacred_keepsake",
+          "halflings_of_golarion:equipment:sharpstones",
+          "halflings_of_golarion:equipment:sharpstones_10",
+          "halflings_of_golarion:equipment:sling_double",
+          "halflings_of_golarion:equipment:sling_stiched",
+          "halflings_of_golarion:equipment:softstones",
+          "halflings_of_golarion:equipment:softstones_10",
+          "halflings_of_golarion:equipment:spongestones",
+          "halflings_of_golarion:equipment:spongestones_10"
+        ]
+      },
+      "files": [
+        "haog_equip_arms_armor.lst",
+        "haog_equip_general.lst"
+      ],
+      "held": 0,
+      "pcgen": 15
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "halflings_of_golarion:feat:ammo_drop",
+          "halflings_of_golarion:feat:arcane_jinxer",
+          "halflings_of_golarion:feat:area_jinx",
+          "halflings_of_golarion:feat:bolster_jinx",
+          "halflings_of_golarion:feat:distant_jinx",
+          "halflings_of_golarion:feat:fascination_jinx",
+          "halflings_of_golarion:feat:halfling_slinger",
+          "halflings_of_golarion:feat:jinx_alchemy",
+          "halflings_of_golarion:feat:jinxed_spell",
+          "halflings_of_golarion:feat:juggle_load",
+          "halflings_of_golarion:feat:large_target",
+          "halflings_of_golarion:feat:malicious_eye",
+          "halflings_of_golarion:feat:sluggish_jinx",
+          "halflings_of_golarion:feat:versatile_jinxer",
+          "halflings_of_golarion:feat:whip_slinger",
+          "halflings_of_golarion:feat:worst_case_jinx"
+        ]
+      },
+      "files": [
+        "haog_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 16
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "haog_abilities.lst"
+      ],
+      "held": 22,
+      "pcgen": 22
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 25,
+    "records_redacted": 19,
+    "third_party_copyright_lines": [
+      2,
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/halflings_of_golarion",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id halflings_of_golarion --pcgen-path pathfinder/paizo/player_companion/halflings_of_golarion (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/halflings_of_golarion/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id halflings_of_golarion --pcgen-path pathfinder/paizo/player_companion/halflings_of_golarion (after the join's generators), then check",
+      "what": "class_feature: 8 unit(s) not made in the lane",
+      "where": "data/corpus/halflings_of_golarion/class_feature/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id halflings_of_golarion --pcgen-path pathfinder/paizo/player_companion/halflings_of_golarion (after the join's generators), then check",
+      "what": "equipment: 15 unit(s) not made in the lane",
+      "where": "data/corpus/halflings_of_golarion/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id halflings_of_golarion --pcgen-path pathfinder/paizo/player_companion/halflings_of_golarion (after the join's generators), then check",
+      "what": "feat: 16 unit(s) not made in the lane",
+      "where": "data/corpus/halflings_of_golarion/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/halflings_of_golarion\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [2, 3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/halflings_of_golarion/*.pcc"
+    }
+  ]
+}

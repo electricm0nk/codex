@@ -1,0 +1,106 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:43:58Z",
+  "data": {
+    "key": "Feyborn ~ Fey Thoughts",
+    "name": "Fey Thoughts",
+    "description": "The character sees the world more like a native of the First World. Select two of the following skills: Acrobatics, Bluff, Climb, Diplomacy, Disguise, Escape Artist, Fly, Knowledge (nature), Perception, Perform, Sense Motive, Sleight of Hand, Stealth, Swim, or Use Magic Device. The selected skills are always class skills for the character.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feyborn ~ Fey Thoughts"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Dwarf Racial Trait.Elf Racial Trait.Gnome Racial Trait.Half-Elf Racial Trait.Half-Orc Racial Trait.Halfling Racial Trait.Human Racial Trait.SpecialQuality.Special Quality.BuilderFeatSkillTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Feyborn ~ Fey Thoughts],[PREMULT:1,[PREMULT:2,[PREFACT:1,TEMPLATES,IsDwarf=true],[!PREFACT:1,ABILITIES,Dwarf_ReplaceHatred=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsElf=true],[!PREFACT:1,ABILITIES,Elf_ReplaceWeaponFamiliarity=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsGnome=true],[!PREFACT:1,ABILITIES,Gnome_ReplaceWeaponFamiliarity=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfElf=true],[!PREFACT:1,ABILITIES,HalfElf_ReplaceMultitalented=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfOrc=true],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceWeaponFamiliarity=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfling=true],[!PREFACT:1,ABILITIES,Halfling_ReplaceFearless=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHuman=true],[!PREFACT:1,ABILITIES,Human_ReplaceSkilled=true]]]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Feyborn ~ Fey Thoughts],[!PREFACT:1,TEMPLATES,IsHuman=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "The character sees the world more like a native of the First World. Select two of the following skills: Acrobatics, Bluff, Climb, Diplomacy, Disguise, Escape Artist, Fly, Knowledge (nature), Perception, Perform, Sense Motive, Sleight of Hand, Stealth, Swim, or Use Magic Device. The selected skills are always class skills for the character."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;A dwarf can take this trait in place of hatred. An elf, gnome, or half-orc can take this trait in place of racial weapon familiarity. A half-elf can take this trait in place of multitalented. A half ling can take it in place of fearless. In the case of humans, this trait replaces the skilled trait (and the human also gains fey magic and low-light vision, as detailed in Fey Magic, above).|!PREABILITY:1,CATEGORY=Special Ability,Feyborn ~ Fey Thoughts"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Feyborn Human|PREFACT:1,TEMPLATES,IsHuman=true"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Fey Thoughts Skill Choice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|1"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceHatred|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceWeaponFamiliarity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceWeaponFamiliarity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceMultitalented|true"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceWeaponFamiliarity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Halfling_ReplaceFearless|true"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_race.lst",
+    "sha256": "da88d16267a69ef9874d9f5a434f4e9737c0ad3dbce4e42c714a4e4c89d836ba",
+    "line": 25,
+    "record_key": "Feyborn ~ Fey Thoughts"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

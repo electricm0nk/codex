@@ -1,0 +1,126 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:43:58Z",
+  "data": {
+    "key": "Feyborn ~ Fey Magic",
+    "name": "Fey Magic",
+    "description": "The character has a mystic connection to one terrain type, selected from the ranger's favored terrain list. The character selects three 0-level druid spells and one 1st-level druid spell. If the character has a Charisma score of 11 or higher, when in the selected terrain, she gains these spells as spell-like abilities that can be cast once per day. The caster level for these effects is equal to the user's character level. The DC for the spell-like abilities is equal to 10 + the spell's level + the user's Charisma modifier. These spells are treated as being from a fey source for the purposes of the druid's resist nature's lure class feature and similar abilities.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feyborn ~ Fey Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Dwarf Racial Trait.Elf Racial Trait.Gnome Racial Trait.Half-Elf Racial Trait.Half-Orc Racial Trait.Halfling Racial Trait.Human Racial Trait.SpecialQuality.Special Quality.BuilderMagicalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Feyborn ~ Fey Magic],[PREMULT:1,[PREMULT:2,[PREFACT:1,TEMPLATES,IsDwarf=true],[!PREFACT:1,ABILITIES,Dwarf_ReplaceGreed=true,Dwarf_ReplaceStonecunning=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsElf=true],[!PREFACT:1,ABILITIES,Elf_ReplaceKeenSenses=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsGnome=true],[!PREFACT:1,ABILITIES,Gnome_ReplaceObsessive=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfElf=true],[!PREFACT:1,ABILITIES,HalfElf_ReplaceKeenSenses=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfOrc=true],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceOrcFerocity=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfling=true],[!PREFACT:1,ABILITIES,Halfling_ReplaceKeenSenses=true]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHuman=true],[!PREFACT:1,ABILITIES,Human_ReplaceSkilled=true]]]"
+      },
+      {
+        "key": "DESC",
+        "value": "The character has a mystic connection to one terrain type, selected from the ranger's favored terrain list. The character selects three 0-level druid spells and one 1st-level druid spell. If the character has a Charisma score of 11 or higher, when in the selected terrain, she gains these spells as spell-like abilities that can be cast once per day. The caster level for these effects is equal to the user's character level. The DC for the spell-like abilities is equal to 10 + the spell's level + the user's Charisma modifier. These spells are treated as being from a fey source for the purposes of the druid's resist nature's lure class feature and similar abilities."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;A dwarf can take this trait in place of greed and stonecunning. An elf, half-elf, or halfling can take this trait in place of keen senses. A gnome can take this trait in place of obsessive. A half-orc can take it in place of orc ferocity. A human can take it in place of skilled. A human who replaces skilled with fey magic also gains fey thoughts and low-light vision.|!PREABILITY:1,CATEGORY=Special Ability,Feyborn ~ Fey Magic"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Cold|Desert|Forest|Jungle|Mountain|Plains|Ethereal Plane|First World|Shadow Plane|Negative Energy Plane|Positive Energy Plane|Plane of Air|Plane of Earth|Plane of Fire|Plane of Water|Astral Plane|Heaven|Nirvana|Elysium|Axis|Boneyard|Maelstrom|Hell|Abaddon|Abyss|Swamp|Underground|Urban|Water"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Feyborn Human|PREFACT:1,TEMPLATES,IsHuman=true"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Fey Magic LVL 0|3|PRESTAT:1,CHA=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Fey Magic LVL 1|1|PRESTAT:1,CHA=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SLA_Base_Times|1|TYPE=Base"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|2"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceGreed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceStonecunning|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceKeenSenses|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceObsessive|true"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceKeenSenses|true"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceOrcFerocity|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Halfling_ReplaceKeenSenses|true"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_race.lst",
+    "sha256": "da88d16267a69ef9874d9f5a434f4e9737c0ad3dbce4e42c714a4e4c89d836ba",
+    "line": 24,
+    "record_key": "Feyborn ~ Fey Magic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,163 @@
+{
+  "campaign": "Goblins of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "goblins_of_golarion",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "goog_abilities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "deity": {
+      "excluded": {},
+      "files": [
+        "goog_deities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "goog_domains.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "goblins_of_golarion:equipment:caltrops_vicious",
+          "goblins_of_golarion:equipment:devastating_dog_whistle",
+          "goblins_of_golarion:equipment:explosion_pocket",
+          "goblins_of_golarion:equipment:fangfile",
+          "goblins_of_golarion:equipment:fetish_tribal",
+          "goblins_of_golarion:equipment:fire_carrier",
+          "goblins_of_golarion:equipment:goblin_pickles_jar",
+          "goblins_of_golarion:equipment:jumping_cinder",
+          "goblins_of_golarion:equipment:pig_grease",
+          "goblins_of_golarion:equipment:scavenger_s_stone",
+          "goblins_of_golarion:equipment:tossglove"
+        ]
+      },
+      "files": [
+        "goog_equip_general.lst",
+        "goog_equip_magic_items.lst"
+      ],
+      "held": 0,
+      "pcgen": 11
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "goblins_of_golarion:feat:ankle_biter",
+          "goblins_of_golarion:feat:battle_singer",
+          "goblins_of_golarion:feat:burn_burn_burn",
+          "goblins_of_golarion:feat:combat_distraction",
+          "goblins_of_golarion:feat:dog_killer_horse_hunter",
+          "goblins_of_golarion:feat:lead_from_the_back",
+          "goblins_of_golarion:feat:letter_fury",
+          "goblins_of_golarion:feat:roll_with_it",
+          "goblins_of_golarion:feat:saddle_shrieker",
+          "goblins_of_golarion:feat:vandal"
+        ]
+      },
+      "files": [
+        "goog_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 10
+    },
+    "monster_ability": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "goblins_of_golarion:monster_ability:familiar_bonus_skill_goblin"
+        ]
+      },
+      "files": [
+        "goog_abilities_race.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "goog_abilities_race.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "goblins_of_golarion:spell:blot",
+          "goblins_of_golarion:spell:fire_sneeze",
+          "goblins_of_golarion:spell:limp_lash"
+        ]
+      },
+      "files": [
+        "goog_spells.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "goog_abilities.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "isogl": true,
+    "records_processed": 32,
+    "records_redacted": 7,
+    "third_party_copyright_lines": [
+      2
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/goblins_of_golarion",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id goblins_of_golarion --pcgen-path pathfinder/paizo/player_companion/goblins_of_golarion (after the join's generators), then check",
+      "what": "equipment: 11 unit(s) not made in the lane",
+      "where": "data/corpus/goblins_of_golarion/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id goblins_of_golarion --pcgen-path pathfinder/paizo/player_companion/goblins_of_golarion (after the join's generators), then check",
+      "what": "feat: 10 unit(s) not made in the lane",
+      "where": "data/corpus/goblins_of_golarion/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id goblins_of_golarion --pcgen-path pathfinder/paizo/player_companion/goblins_of_golarion (after the join's generators), then check",
+      "what": "monster_ability: 1 unit(s) not made in the lane",
+      "where": "data/corpus/goblins_of_golarion/monster_ability/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id goblins_of_golarion --pcgen-path pathfinder/paizo/player_companion/goblins_of_golarion (after the join's generators), then check",
+      "what": "spell: 3 unit(s) not made in the lane",
+      "where": "data/corpus/goblins_of_golarion/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/goblins_of_golarion\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [2] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/goblins_of_golarion/*.pcc"
+    }
+  ]
+}

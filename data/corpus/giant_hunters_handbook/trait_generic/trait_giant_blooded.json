@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:25Z",
+  "data": {
+    "key": "Trait ~ Giant-Blooded",
+    "name": "Giant-Blooded",
+    "description": "When you wield a weapon that is larger than your size, the penalty on attack rolls for using inappropriately sized weapons is reduced by half. In addition, you gain a +2 trait bonus to your CMD against awesome blow combat maneuvers. If you're a dwarf, your stability racial trait applies to awesome blow combat maneuvers as well.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Giant-Blooded"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Giant-Blooded]"
+      },
+      {
+        "key": "DESC",
+        "value": "When you wield a weapon that is larger than your size, the penalty on attack rolls for using inappropriately sized weapons is reduced by half. In addition, you gain a +2 trait bonus to your CMD against awesome blow combat maneuvers. If you're a dwarf, your stability racial trait applies to awesome blow combat maneuvers as well."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities.lst",
+    "sha256": "95b512980463304aaf193b66d05cb6936d4d263da7f9aeb5e184e334b679d734",
+    "line": 29,
+    "record_key": "Trait ~ Giant-Blooded"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}
