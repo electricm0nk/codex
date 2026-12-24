@@ -800,6 +800,11 @@ mod tests {
         // + batches 5 to 13 (big join): principals 2686 -> 3044 (this test's own failing output; the other
         // figures were moved by the land, this one was not).
         assert_eq!(resolved(&principals), 3044);
+        // An item one of two slots takes (merchants_manifest Hexbiter Charm and Lynx Eye Charm, "neck or
+        // shoulder"): one slot per item is all a record holds, so it takes none until the wearer can pick (todo).
+        let either_slot: Vec<&String> = unknown_words.iter().filter(|w| w.trim() == "neck or shoulder").collect();
+        assert_eq!(either_slot.len(), 2, "{unknown_words:?}");
+        let unknown_words: Vec<&String> = unknown_words.iter().filter(|w| w.trim() != "neck or shoulder").collect();
         assert!(unknown_words.is_empty(), "a Slot: line we cannot read: {unknown_words:?}");
         assert_eq!(no_codex_slot.len(), 11, "{no_codex_slot:?}");
     }
