@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Summon Monster IX (Talmandor)",
+    "school": "Conjuration",
+    "level": null,
+    "description": "This spell functions like summon monster I, except that you can summon 1d4+1 advanced avorals"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_spells.lst",
+    "sha256": "31353cf035533b080e698272eab9c09383211a003d40965b9542345df57001f1",
+    "line": 13,
+    "record_key": "Summon Monster IX (Talmandor)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

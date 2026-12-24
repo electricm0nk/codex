@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dungeon Rover ~ Dungeon Ally",
     "name": "Dungeon Ally",
-    "class": "Dungeon Rover",
+    "class": "Ranger",
     "description": "A Dungeon Rover may select a giant slug, a giant centipede, a goblin dog, a giant scorpion, or any poisonous snake as his animal companion, in addition to the usual animal companion options available to rangers with the hunter's bond class feature.",
     "raw_tokens": [
       {

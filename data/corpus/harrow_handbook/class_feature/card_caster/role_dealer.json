@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Card Caster ~ Role Dealer",
     "name": "Role Dealer",
-    "class": "Card Caster",
+    "class": "Magus",
     "description": "Whenever the card caster randomly draws and throws a harrow card matching one axis of his alignment, the card's critical threat range increases to 19-20. If the card caster draws and throws a harrow card matching his alignment exactly, the attack's critical multiplier also increases to x3 and the magus gains a +4 bonus on his confrmation roll.",
     "raw_tokens": [
       {

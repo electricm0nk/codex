@@ -1,0 +1,62 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "champions_of_balance/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "champions_of_balance",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Antithetical Constraint",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 4,
+      "description": "You constrain the target such that the target automatically misses with all attack rolls made against creatures that are not of the opposite alignment of it. Creatures that are chaotic evil, chaotic good, lawful evil, or lawful good are considered to have the opposite alignment of a target whose alignment is neutral with no other alignment components."
+    },
+    {
+      "key": "Arbitrament",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 6,
+      "description": "Any chaotic evil, chaotic good, lawful evil, or lawful good creatures within the area of this spell suffer ill effects based on their Hit Dice."
+    },
+    {
+      "key": "Ardor's Onslaught",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 4,
+      "description": "You deal (min(5,floor(CASTERLEVEL/2)))d8 points of damage to neutral creatures. Neutral outsiders instead take (min(10,CASTERLEVEL))d6 points of damage and are also nauseated for 1d6 rounds. A successful Will save halves the damage and negates the nauseated effect. The spell deals half damage against creatures that are partially neutral(i.e. lawful neutral), and they are not nauseated. With a successful Will save, the damage is reduced by half again (down to one-quarter)."
+    },
+    {
+      "key": "Counterbalancing Aura",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 8,
+      "description": "Subjects are warded against attacks from neutral creatures. They recieve +4 bonus on AC and saves, protection from possession and mental influence, spell resistance against neutral foes' spells, and neutral creatures that strike the subjects are sickened or nauseated."
+    },
+    {
+      "key": "Dispel Balance",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 5,
+      "description": "You get a bonus to AC against neutral opponents and touch can banish neutral outsiders or dispell enchantments."
+    },
+    {
+      "key": "Explosion of Rot",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 4,
+      "description": "You call forth a burst of decay that deals (min(15,CASTERLEVEL))d6 points of damage and creatures are staggered for 1d4 rounds. A successful Reflex saving throw halves the damage and negates the staggered effect. Plant creatures are still staggered on a successful save."
+    },
+    {
+      "key": "Recentering Drone",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 2,
+      "description": "A target with the dazzled, fatigued, shaken, or sickened condition ignores the penalties of those conditions for the duration of this spell. A target with the blinded, exhausted, frightened, or nauseated conditions treats them as dazzled, fatigued, shaken, and sickened, respectively."
+    }
+  ]
+}

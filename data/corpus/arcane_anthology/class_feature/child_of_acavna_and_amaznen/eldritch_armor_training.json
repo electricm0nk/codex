@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Child of Acavna and Amaznen ~ Eldritch Armor Training",
     "name": "Eldritch Armor Training",
-    "class": "Child of Acavna and Amaznen",
+    "class": "Fighter",
     "description": "[redacted PI]",
     "raw_tokens": [
       {

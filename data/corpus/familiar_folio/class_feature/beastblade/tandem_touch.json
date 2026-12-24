@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Beastblade ~ Tandem Touch",
     "name": "Tandem Touch",
-    "class": "Beastblade",
+    "class": "Magus",
     "description": "While the beastblade's familiar is holding the charge for a touch spell, the beastblade can cast another spell without discharging the familiar's held charge.",
     "raw_tokens": [
       {

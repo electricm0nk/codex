@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Groom ~ Horse Whisperer",
     "name": "Horse Whisperer",
-    "class": "Groom",
+    "class": "Ranger",
     "description": "A Groom can use Speak with Animals at will, but can use this power only on horses, riding dogs, and other mounts of the animal type.",
     "raw_tokens": [
       {

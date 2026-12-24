@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Psychic Discipline Pageantry ~ Power from Pageantry",
     "name": "Power from Pageantry",
-    "class": "Psychic Discipline Pageantry",
+    "class": "Psychic",
     "description": "When casting a spell with a casting time of 1 standard action or less, you can spend 1 point from your phrenic pool to extend the casting time to 1 full round. If you do, the caster level and saving throw DC increase by 2.",
     "raw_tokens": [
       {

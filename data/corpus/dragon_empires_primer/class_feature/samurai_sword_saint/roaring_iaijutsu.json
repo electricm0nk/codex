@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Samurai Sword Saint ~ Roaring Iaijutsu",
     "name": "Roaring Iaijutsu",
-    "class": "Samurai Sword Saint",
+    "class": "Samurai",
     "description": "Your iaijutsu strike deafens foes upon impact. When you successfully hit with an iaijutsu strike, all foes within 30 feet must succeed at a Fortitude save (DC %1) or be deafened for 1d4 minutes. This ability replaces greater banner.|SwordSaintRoaringIaijutsuSave",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T12:40:01Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Insinuator ~ Selfish Healing",
     "name": "Selfish Healing",
-    "class": "Insinuator",
+    "class": "Antipaladin",
     "description": "An insinuator can heal his wounds by touch. This is treated exactly like the paladin’s lay on hands class feature, except it can be used only to heal the insinuator and cannot be used on other creatures. He can heal %1d6 hit points of damage %2 times per day.|SelfishHealingDice|SelfishHealingTimes",
     "raw_tokens": [
       {

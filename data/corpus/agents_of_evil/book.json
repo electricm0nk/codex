@@ -54,26 +54,11 @@
       "pcgen": 5
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "agents_of_evil:spell:blood_tentacles",
-          "agents_of_evil:spell:caustic_safeguard",
-          "agents_of_evil:spell:coward_s_cowl",
-          "agents_of_evil:spell:detect_fiendish_presence",
-          "agents_of_evil:spell:devil_snare",
-          "agents_of_evil:spell:dream_dalliance",
-          "agents_of_evil:spell:enticing_adulation",
-          "agents_of_evil:spell:furious_fire_barrage",
-          "agents_of_evil:spell:golden_guise",
-          "agents_of_evil:spell:punishing_armor",
-          "agents_of_evil:spell:shadow_endurance",
-          "agents_of_evil:spell:unholy_ward"
-        ]
-      },
+      "excluded": {},
       "files": [
         "aoe_spells.lst"
       ],
-      "held": 0,
+      "held": 12,
       "pcgen": 12
     },
     "template": {
@@ -96,8 +81,8 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 105,
-    "records_redacted": 3,
+    "records_processed": 117,
+    "records_redacted": 4,
     "third_party_copyright_lines": [
       3
     ]
@@ -327,11 +312,6 @@
       "command": "python3 scripts/book_lane.py run --id agents_of_evil --pcgen-path pathfinder/paizo/player_companion/agents_of_evil (after the join's generators), then check",
       "what": "feat: 4 unit(s) not made in the lane",
       "where": "data/corpus/agents_of_evil/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id agents_of_evil --pcgen-path pathfinder/paizo/player_companion/agents_of_evil (after the join's generators), then check",
-      "what": "spell: 12 unit(s) not made in the lane",
-      "where": "data/corpus/agents_of_evil/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/agents_of_evil\"/*.pcc",

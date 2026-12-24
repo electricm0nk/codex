@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Gunner Squire ~ Side Arm",
     "name": "Side Arm",
-    "class": "Gunner Squire",
+    "class": "Gunslinger",
     "description": "As a full-round action, a gunner squire can spend 1 grit point to reload a one-handed or two-handed firearm she is holding. If the firearm has multiple barrels, she can reload a number of barrels per round equal to her Dexterity modifier (minimum 1). A gunner squire equipped with alchemical cartridges can use this deed to reload multiple firearms at once, dividing the number of barrels she's able to reload among the firearms she is carrying however she wishes, even if this would mean stowing and retrieving multiple firearms from her equipment with one action. Abilities, deeds, and feats that decrease reloading time (such as Rapid Reload) do not improve this deed.",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "chassis_only",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Armored Battlemage ~ Armor Training",
     "name": "Armor Training",
-    "class": "Armored Battlemage",
+    "class": "Magus",
     "description": null,
     "raw_tokens": [
       {

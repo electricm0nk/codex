@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Counterbalancing Aura",
+    "school": "Abjuration",
+    "level": 8,
+    "description": "Subjects are warded against attacks from neutral creatures. They recieve +4 bonus on AC and saves, protection from possession and mental influence, spell resistance against neutral foes' spells, and neutral creatures that strike the subjects are sickened or nauseated."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_spells.lst",
+    "sha256": "9a3947affa51fc8a1b9674077eeb4bcafe5848ebae51e1cc18460700f7c16488",
+    "line": 15,
+    "record_key": "Counterbalancing Aura"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

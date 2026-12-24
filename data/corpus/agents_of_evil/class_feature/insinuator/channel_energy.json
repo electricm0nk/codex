@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T12:40:01Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Insinuator ~ Channel Energy",
     "name": "Channel Energy",
-    "class": "Insinuator",
+    "class": "Antipaladin",
     "description": "An insinuator can channel negative energy, treating his antipaladin level as his effective cleric level. If he invokes a neutral outsider for the day, he may instead chose during the invocation to channel positive energy, but treats his effective cleric level as half his antipaladin level. Using this ability consumes two uses of his selfish healing ability. This is a Charisma-based ability. This ability alters channel negative energy.",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Viking ~ Rage Powers",
     "name": "Rage Powers",
-    "class": "Viking",
+    "class": "Fighter",
     "description": "Whenever a viking gains a fighter bonus feat, she can instead choose to gain a single rage power, as the barbarian class feature, in place of the bonus feat. Once selected, these rage powers cannot be changed.",
     "raw_tokens": [
       {

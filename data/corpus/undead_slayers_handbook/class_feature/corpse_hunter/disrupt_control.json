@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Corpse Hunter ~ Disrupt Control",
     "name": "Disrupt Control",
-    "class": "Monk",
+    "class": "Ranger",
     "description": "A corpse hunter can infuse his attacks with divine power capable of harming an undead creature as well as its controller. As a standard action, the corpse hunter can make a single melee attack against an undead creature, or a single ranged attack against an undead creature within 30 feet. If the attack is successful, he deals",
     "raw_tokens": [
       {

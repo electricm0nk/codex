@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Furious Fire Barrage",
+    "school": "Evocation",
+    "level": 4,
+    "description": "Upon casting this spell, you conjure forth one or two balls of flame, each resting in a free hand. As part of casting this spell or as a standard action, you can throw one flame ball a maximum of 300 feet, dealing min(10,CASTERLEVEL)d6 points of fire damage to all creatures within a 10-foot-radius spread. So long as the spell’s duration lasts, you can channel your anger as a full-round action to create one new ball of flame, which can be thrown as a standard action. You cannot create additional balls of flame while you are under the effects of a calm emotions spell or are otherwise unable to feel anger or outrage. [Material Components] two balls of guano"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_spells.lst",
+    "sha256": "455685e4a4b03ad7b85a3f3e8e58744822d2d2df585ed3d560943d7391a9e383",
+    "line": 10,
+    "record_key": "Furious Fire Barrage"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:56Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Veranallia ~ Winter Sickle",
+    "delivery": "Extraordinary",
+    "description": "At will as a free action, a veranallia can create a jagged blade from her hoarfrost-covered vines that acts as a +3 icy burst sickle. One round after it leaves the veranallia's grasp, the weapon melts into a small puddle of water.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "chronicle_of_the_righteous:monster_ability:veranallia_winter_sickle",
+    "name": "Winter Sickle",
+    "owners": [
+      "chronicle_of_the_righteous:monster:azata_veranallia"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_race.lst",
+    "sha256": "4aa9bbf96e0e950ff47de0c48f8ceef706f80296bde3a6baa3d96da381e717b7",
+    "line": 38,
+    "record_key": "Veranallia ~ Winter Sickle"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

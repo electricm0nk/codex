@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Kapenia Dancer ~ Canny Defense",
     "name": "Canny Defense",
-    "class": "Kapenia Dancer",
+    "class": "Magus",
     "description": "At 1st level, when a kapenia dancer is wielding a bladed scarf, he gains the canny defense ability. This is identical to the duelist prestige class ability of the same name (Core Rulebook 382), save that his magus level (rather than his duelist level) affects his Armor Class. [AC Bonus +%1 / Actual AC Bonus +%2]|TotalACBonus|ActualACBonus",
     "raw_tokens": [
       {

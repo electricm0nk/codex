@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Eldritch Scoundrel ~ Sneak Attack",
     "name": "Sneak Attack",
-    "class": "Eldritch Scoundrel",
+    "class": "Rogue",
     "description": "The eldritch scoundrel doesn't acquire the sneak attack class feature until 3rd level, when she gains a +1d6 sneak attack. This increases by 1d6 at 7th level, and again at every 4 rogue levels thereafter. This modifies the rogue's normal sneak attack progression.",
     "raw_tokens": [
       {

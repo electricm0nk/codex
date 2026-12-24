@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T12:40:01Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Insinuator ~ Invocation",
     "name": "Invocation",
-    "class": "Insinuator",
+    "class": "Antipaladin",
     "description": "At the start of each day, an insinuator can meditate for 10 minutes to contact and barter with an outsider to empower him for a day. An insinuator can freely invoke an outsider of his own alignment. He can instead invoke an outsider within one step of his own alignment by succeeding at a Diplomacy or Knowledge (religion) skill check (DC %1). While invoking the power of an outsider, the insinuator radiates an alignment aura that matches that of the outsider’s, and becomes vulnerable to alignment-based effects that target that outsider’s alignment (such as smite evil or chaos hammer). None of an insinuator’s supernatural or spell-like class abilities function unless he has invoked the power of an outsider, and the alignment of the being invoked may affect how some abilities function.|15+AntipaladinLVL",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dragon Hunter ~ Expert Dragoncrafter",
     "name": "Expert Dragoncrafter",
-    "class": "Hunter",
+    "class": "Ranger",
     "description": "A dragon hunter may take 10 on Heal and Craft skill checks to harvest dragoncraft materials and to create dragoncraft items. Additionally, the amount of time required to create a dragoncraft item is reduced by half.",
     "raw_tokens": [
       {

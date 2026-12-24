@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Busker ~ Busker Stunts",
     "name": "Busker Stunts",
-    "class": "Busker",
+    "class": "Bard",
     "description": "A busker knows how to magically enhance the effectiveness of his physical stunts. He can use this ability for %1 rounds per day. Maintaining a stunt is a free action, but it ends immediately if the busker is killed, paralyzed, stunned, knocked unconscious, or otherwise prevented from taking a free action to maintain it each round. This ability is treated as bardic performance for the purposes of feats, abilities, and other effects that affect bardic performance. Like a bardic performance, a busker stunt cannot be maintained at the same time as other performance abilities.|BardicPerformanceDuration",
     "raw_tokens": [
       {

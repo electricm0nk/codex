@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Blazing Torchbearer ~ Explosive Torch",
     "name": "Explosive Torch",
-    "class": "Blazing Torchbearer",
+    "class": "Alchemist",
     "description": "As a standard action, a Blazing Torchbearer can drop a special blend of explosive powders onto his torch before using it as a weapon. His next successful melee attack with the torch deals an additional 2d6 points of fire damage and sets the target on fire. This attack must be made within id4 rounds or the torch prematurely explodes at the end of the Blazing Torchbearer's turn, dealing damage to the Blazing Torchbearer and setting him on fire.",
     "raw_tokens": [
       {

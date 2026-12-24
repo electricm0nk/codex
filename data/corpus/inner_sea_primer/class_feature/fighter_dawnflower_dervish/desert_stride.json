@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fighter Dawnflower Dervish ~ Desert Stride",
     "name": "Desert Stride",
-    "class": "Fighter Dawnflower Dervish",
+    "class": "Fighter",
     "description": "You can move through 10 feet of difficult terrain each round as if it were normal terrain. This benefit stacks with the benefits provided by the Acrobatic Steps and Nimble Moves feats.",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fist of the Godclaw ~ Alignment Channel",
     "name": "Alignment Channel",
-    "class": "Fist of the Godclaw",
+    "class": "Warpriest",
     "description": "A fist of the Godclaw gains Alignment Channel as a bonus feat. When he uses this feat and spends fervor to channel energy, he can harm only outsiders with the chaotic subtype. Additionally, when using this feat, he expends only one use of his fervor to channel energy and deals %1d6 points of damage.|WarpriestLvl/2 You can expend an additional use of fervor to channel energy as a move action.",
     "raw_tokens": [
       {

@@ -1,0 +1,97 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "disciples_doctrine/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "disciples_doctrine",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Debilitating Speech",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 4,
+      "description": "By speaking eloquently on the subject of your opponents' ineptitude in combat, past failures, personal hygiene, or other faults, you sap their will to fight. This spell can be cast as a standard action or as a full-round action. If cast as a standard action, it takes effect in 1d4 rounds following the spell's casting. If cast as a full-round action, it takes effect 1 round after its casting. Enemies with 4 Hit Dice or fewer are panicked, enemies with 5-8 Hit Dice are cowering, and enemies with more than 8 Hit Dice are shaken."
+    },
+    {
+      "key": "Fastidiousness",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 1,
+      "description": "While protected by fastidiousness, your person and your equipment stay clean and dry. Dust and moisture slough off immediately; even when you are completely soiled, your appearance reverts to a pristine state over the course of 1 minute. While this spell offers no protection against most attacks, staying constantly sanitary grants you a +2 circumstance bonus on Fortitude saving throws against inhaled and ingested diseases."
+    },
+    {
+      "key": "Fortune's Path",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 2,
+      "description": "You predict events in your near future. Visions of the foretold events appear in the mirror after you cast this spell. Roll d%% and add %1 to determine results this spell returns, as listed in the spell description."
+    },
+    {
+      "key": "Hallucinatory Decor",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 3,
+      "description": "You transform the decor of a courtyard, structure, or other edifice to meet your highest standards and personal tastes. Objects and architectural elements remain in the same configuration - a chair remains a chair—but can look, sound, and smell like a different physical material and artistic style. You cannot change the appearance of natural terrain, but landscaped areas such as a garden or orchard can be affected. This spell functions in all other ways as hallucinatory terrain."
+    },
+    {
+      "key": "Litany of Admonition",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 3,
+      "description": "You point out your target’s faults and failures, staggering the target for 1 round. While subject to this spell, the target cannot be the target of another spell that has the word \"litany\" in the title."
+    },
+    {
+      "key": "Litany of Dependability",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 3,
+      "description": "By uttering this litany, you cause one creature to take the average result of its next attack roll, saving throw, skill check, or ability check. While subject to this spell, the target cannot be the target of another spell that has the word \"litany\" in the title."
+    },
+    {
+      "key": "Litany of Duty",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 1,
+      "description": "You repeat a mantra or phrase that reminds you of your duty. You can immediately reroll a failed saving throw against a spell that would force you to take an action against your will, and you gain a +2 bonus against enchantment effects for 1 round. You can use this spell to reroll only a saving throw that you failed within the past round. While subject to this spell, the target cannot be the target of another spell that has the word \"litany\" in the title."
+    },
+    {
+      "key": "Litany of Order",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 2,
+      "description": "By shouting a forceful litany of strictures, you make a chaotic creature more susceptible to the attacks of lawful creatures. If the target is chaotic, it takes double the normal damage from attacks made by creatures that have a lawful aura from a class feature or by creatures that have the lawful subtype. If the target also has the chaotic subtype, when it is hit with attacks made by creatures with a lawful aura, it is also sickened for 1 round. If this spell targets a nonchaotic creature (or one that lacks the chaotic subtype), it has no effect and the spell is wasted. While subject to this spell, the target cannot be the target of another spell that has the word \"litany\" in the title."
+    },
+    {
+      "key": "Prophetic Lore",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 6,
+      "description": "You call to mind prophecies regarding a person, place, item, or event. These might be predictions made in the past, lost to history, or entirely new. If the person or item is present or if you are at the desired location, the casting time is 1d4×10 minutes; if you have general but specific information about the subject, the casting time is 1d4×2 hours. If you have only rumors, you cannot cast this spell with any effect. More than one prophecy can come to mind when you cast this spell, and each are of varying detail and accuracy. Roll d%% and add %1 to determine results this spell returns, as listed in the spell description."
+    },
+    {
+      "key": "Unflappable Mien",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 3,
+      "description": "When a creature attempts to touch you with an attack (such as a touch attack, an unarmed strike, an attack with a natural weapon, or a grapple), it feels a field of force blocking its way. It can choose to abandon the attempt, losing its action, or to push through the ward. If it pushes through, you can trigger a wave of force against that creature. This discharges the spell, deals %1d4 points of force damage, and pushes the creature back 5 feet. If the creature cannot be pushed back 5 feet (if a solid surface is directly behind it, for example), it takes 2d4 additional points of force damage. A successful Fortitude saving throw halves the total amount of force damage the creature takes."
+    },
+    {
+      "key": "Masterpiece (Kaminari Drums)",
+      "name_pi_line": null,
+      "school": null,
+      "level": 4,
+      "description": null
+    },
+    {
+      "key": "Masterpiece (Spirit of the Horse)",
+      "name_pi_line": null,
+      "school": null,
+      "level": 3,
+      "description": null
+    }
+  ]
+}

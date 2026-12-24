@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Fleeting Defect",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "You cause a single object to temporarily gain the broken condition. The target must be a single solid object, regardless of its composition, weighing up to (10*CASTERLEVEL) pounds. Attended objects are allowed a Fortitude save. When this spell ends, the object reverts to its original quality. An item destroyed while under the effects of this spell remains destroyed when this spell ends. This spell can be cast on a single construct to disrupt its animating force. A construct that fails its saving throw takes a –2 circumstance penalty on attack rolls, saving throws, skill checks, and ability checks for the duration of the spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_spells.lst",
+    "sha256": "f64b6da4775990e66288b992be600e8483e295e872843661a9ca0e635a5af9df",
+    "line": 13,
+    "record_key": "Fleeting Defect"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

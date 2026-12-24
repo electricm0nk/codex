@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dragon Hunter ~ Dragoncrafting",
     "name": "Dragoncrafting",
-    "class": "Hunter",
+    "class": "Ranger",
     "description": "Dragon hunters are experts not only at tracking and killing dragons, but also at using dragon bodies to craft unique equipment. A dragon hunter gains Dragoncrafting as a bonus feat, even if she does not meet the prerequisites. See page 18 of this book for more information.",
     "raw_tokens": [
       {

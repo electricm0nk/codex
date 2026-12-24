@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Eldritch Archer ~ Ranged Weapon Bond",
     "name": "Ranged Weapon Bond",
-    "class": "Eldritch Archer",
+    "class": "Magus",
     "description": "An eldritch archer gains a bonded object as per the wizard's arcane bonded object; it must be a ranged weapon, and it can't be used to cast a spell once per day. Holding her bonded item does not prevent the eldritch archer from providing somatic components for her spells.",
     "raw_tokens": [
       {

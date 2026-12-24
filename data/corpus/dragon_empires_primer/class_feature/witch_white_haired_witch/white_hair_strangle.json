@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Witch White-Haired Witch ~ White Hair Strangle",
     "name": "White Hair Strangle",
-    "class": "Witch White-Haired Witch",
+    "class": "Witch",
     "description": "When your hair is grappling with an opponent, that creature is considered strangled, and cannot speak or cast spells with verbal components.",
     "raw_tokens": [
       {

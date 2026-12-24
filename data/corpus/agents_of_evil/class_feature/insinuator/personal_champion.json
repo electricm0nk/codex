@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T12:40:01Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Insinuator ~ Personal Champion",
     "name": "Personal Champion",
-    "class": "Insinuator",
+    "class": "Antipaladin",
     "description": "An insinuator becomes a living embodiment of his selfish desires. His damage resistance from aura of indomitability increases to 15 (or 10 while invoking a neutral outsider). Whenever he uses smite impudence, he adds twice his full Charisma bonus to the attack roll and doubles his effective bonus damage gained from the smite. In addition, he can invoke a new outsider patron by meditating for 10 minutes.",
     "raw_tokens": [
       {

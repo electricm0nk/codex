@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:56Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Cervinal ~ Detect Scrying",
+    "delivery": "SpellLike",
+    "description": "A cervinal has the constant spell-like ability detect scrying, as the spell.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "chronicle_of_the_righteous:monster_ability:cervinal_detect_scrying",
+    "name": "Detect Scrying",
+    "owners": [
+      "chronicle_of_the_righteous:monster:agathion_cervinal"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_race.lst",
+    "sha256": "4aa9bbf96e0e950ff47de0c48f8ceef706f80296bde3a6baa3d96da381e717b7",
+    "line": 15,
+    "record_key": "Cervinal ~ Detect Scrying"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

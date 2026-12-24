@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Corpse Hunter ~ Spells",
     "name": "Spells",
-    "class": "Monk",
+    "class": "Ranger",
     "description": "In addition to the default spells on the ranger spell list, a corpse hunter adds the following to his list of spells at the indicated spell levels: 1st-bless water, detect undead, hide from undead, sanctify corpse, 2nd-halt undead, 3rd-speak with dead, 4th-searing light.",
     "raw_tokens": [
       {

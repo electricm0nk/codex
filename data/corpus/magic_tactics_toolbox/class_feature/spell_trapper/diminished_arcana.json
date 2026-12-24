@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Spell Trapper ~ Diminished Arcana",
     "name": "Diminished Arcana",
-    "class": "Spell Trapper",
+    "class": "Magus",
     "description": "A spell trapper treats his effective magus level as 3 lower when determining which arcana he can select. A spell trapper can choose to learn a new trap (see Spell Traps below) in place of learning a new magus arcana. This modifies the magus arcana ability.",
     "raw_tokens": [
       {

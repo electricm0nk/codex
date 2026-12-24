@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Psychic Discipline Pageantry ~ Unrivaled Focus",
     "name": "Unrivaled Focus",
-    "class": "Psychic Discipline Pageantry",
+    "class": "Psychic",
     "description": "Your powers of concentration become unmatched. Whenever you attempt a concentration check, you can spend 1 point from your phrenic pool to treat the result of your die roll as a 20. You must choose to use this ability before rolling the check.",
     "raw_tokens": [
       {

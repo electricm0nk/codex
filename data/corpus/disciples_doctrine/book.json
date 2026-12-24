@@ -50,26 +50,11 @@
       "pcgen": 9
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "disciples_doctrine:spell:debilitating_speech",
-          "disciples_doctrine:spell:fastidiousness",
-          "disciples_doctrine:spell:fortune_s_path",
-          "disciples_doctrine:spell:hallucinatory_decor",
-          "disciples_doctrine:spell:litany_of_admonition",
-          "disciples_doctrine:spell:litany_of_dependability",
-          "disciples_doctrine:spell:litany_of_duty",
-          "disciples_doctrine:spell:litany_of_order",
-          "disciples_doctrine:spell:masterpiece_kaminari_drums",
-          "disciples_doctrine:spell:masterpiece_spirit_of_the_horse",
-          "disciples_doctrine:spell:prophetic_lore",
-          "disciples_doctrine:spell:unflappable_mien"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dd_spells.lst"
       ],
-      "held": 0,
+      "held": 12,
       "pcgen": 12
     },
     "template": {
@@ -92,7 +77,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 147,
+    "records_processed": 159,
     "records_redacted": 17,
     "third_party_copyright_lines": []
   },
@@ -321,11 +306,6 @@
       "command": "python3 scripts/book_lane.py run --id disciples_doctrine --pcgen-path pathfinder/paizo/player_companion/disciples_doctrine (after the join's generators), then check",
       "what": "feat: 7 unit(s) not made in the lane",
       "where": "data/corpus/disciples_doctrine/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id disciples_doctrine --pcgen-path pathfinder/paizo/player_companion/disciples_doctrine (after the join's generators), then check",
-      "what": "spell: 12 unit(s) not made in the lane",
-      "where": "data/corpus/disciples_doctrine/spell/"
     }
   ]
 }

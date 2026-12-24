@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:56Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Spyglass Archon ~ Hone Senses",
+    "delivery": "Supernatural",
+    "description": "Three times per day, a spyglass archon can concentrate its attention as a swift action. For %1 rounds, the range of the spyglass archon's darkvision is doubled, it gains a +6 bonus on Perception checks, and it gains blindsense out to a range of 15 feet.",
+    "description_variables": [
+      "TL"
+    ],
+    "facet": "SpecialQuality",
+    "key": "chronicle_of_the_righteous:monster_ability:spyglass_archon_hone_senses",
+    "name": "Hone Senses",
+    "owners": [
+      "chronicle_of_the_righteous:monster:archon_spyglass"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_race.lst",
+    "sha256": "4aa9bbf96e0e950ff47de0c48f8ceef706f80296bde3a6baa3d96da381e717b7",
+    "line": 29,
+    "record_key": "Spyglass Archon ~ Hone Senses"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

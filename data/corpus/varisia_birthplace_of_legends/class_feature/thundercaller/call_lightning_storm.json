@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Thundercaller ~ Call Lightning Storm",
     "name": "Call Lightning Storm",
-    "class": "Thundercaller",
+    "class": "Bard",
     "description": "At 14th level, the thundercaller can use her performance to summon bolts of lightning, as per the spell call lightning storm. The lightning storm lasts for as long as she continues her performance, calling down one bolt of lightning per round. The damage of these lightning bolts can be increased in stormy areas or can be limited as call lightning describes. This performance replaces frightening tune.",
     "raw_tokens": [
       {

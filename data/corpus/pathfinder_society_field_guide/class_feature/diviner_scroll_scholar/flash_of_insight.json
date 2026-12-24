@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-22T23:41:03Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Diviner Scroll Scholar ~ Flash of Insight",
     "name": "Flash of Insight",
-    "class": "Diviner Scroll Scholar",
+    "class": "Wizard",
     "description": "At 10th level, once per day, a scroll scholar can gain a +5 bonus on a single attack roll, caster level check, or saving throw as an immediate action. This decision must be made before the results of the roll are known, but can be made after the die is rolled. This ability can be used twice per day at 15th level, and 3 times per day at 20th level. This ability replaces the normal addition of a new 4th-level spell slot to the character's spells per day from this point on, the cleric or wizard has one fewer 4thlevel spell slot than other clerics or wizards.",
     "raw_tokens": [
       {

@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:19Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Haunted One ~ True Lore",
+    "delivery": "Supernatural",
+    "description": "%1 times per day, a haunted one can gain a +20 insight bonus on any Knowledge skill check that it makes, provided that the haunted one possesses at least one skill rank in that Knowledge skill.",
+    "description_variables": [
+      "1+HD/5"
+    ],
+    "facet": "SpecialQuality",
+    "key": "rival_guide:monster_ability:haunted_one_true_lore",
+    "name": "True Lore",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.29",
+    "traits": [
+      "HauntedOne"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_abilities_race.lst",
+    "sha256": "629ebabe739b0154473332d946b6f422fd2de543672333e1968fc89f591c8c67",
+    "line": 24,
+    "record_key": "Haunted One ~ True Lore"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

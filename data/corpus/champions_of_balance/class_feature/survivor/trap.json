@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Survivor ~ Trap",
     "name": "Trap",
-    "class": "Survivor",
+    "class": "Druid",
     "description": "A survivor learns how to create a snare trap (UM 65) and one other ranger trap of her choice (UM 64). At 6th level and every 2 levels thereafter, she learns another trap. The survivor can use these traps %1/day, DC %2 for Perception (to notice), Disable Device (to disable), and saving throws (to avoid) Once a trap is learned, it can't be unlearned and replaced with a different type of trap. The survivor cannot select an individual trap more than once.|TrapTimes|TrapDC",
     "raw_tokens": [
       {

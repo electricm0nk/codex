@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Silver Champion ~ Dragon Magic",
     "name": "Dragon Magic",
-    "class": "Silver Champion",
+    "class": "Paladin",
     "description": "The silver champion does not have access to the normal paladin spell list. She instead adds the 1st- through 4th-level spells from the domains granted by Apsu (Artifice, Good, Law, Scalykind, Travel) and the god's associated subdomains (Archon, Construct, Dragon, Exploration, Toil, and Trade) to her class spell list. A silver champion casts one fewer spell of each level than normal. If this reduces the number to less than 0, she can't cast spells of that level.",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fighter Corsair ~ Armored Pirate",
     "name": "Armored Pirate",
-    "class": "Fighter Corsair",
+    "class": "Fighter",
     "description": "You can wear heavier armor than is common aboard a ship",
     "raw_tokens": [
       {

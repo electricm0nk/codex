@@ -54,20 +54,11 @@
       "pcgen": 20
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl01",
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl04",
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl08",
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl12",
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl16",
-          "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl20"
-        ]
-      },
+      "excluded": {},
       "files": [
         "support/bos_abilities_race_pu.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "race_trait": {
@@ -88,36 +79,13 @@
     "spell": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_shadows:spell:alter_self_flexible_half_breed",
-          "blood_of_shadows:spell:baleful_shadow_transmutation",
-          "blood_of_shadows:spell:dancing_darkness",
-          "blood_of_shadows:spell:darkvault",
-          "blood_of_shadows:spell:fear_the_sun",
-          "blood_of_shadows:spell:first_world_revisions",
-          "blood_of_shadows:spell:ignoble_form",
-          "blood_of_shadows:spell:masochistic_shadow",
-          "blood_of_shadows:spell:motes_of_dusk_and_dawn",
-          "blood_of_shadows:spell:mydriatic_spontaneity",
-          "blood_of_shadows:spell:mydriatic_spontaneity_mass",
-          "blood_of_shadows:spell:penumbral_disguise",
-          "blood_of_shadows:spell:shadow_transmutation",
-          "blood_of_shadows:spell:shadow_transmutation_greater",
-          "blood_of_shadows:spell:shadow_trap",
-          "blood_of_shadows:spell:shadowform",
-          "blood_of_shadows:spell:shadowmind",
-          "blood_of_shadows:spell:shield_of_darkness",
-          "blood_of_shadows:spell:spotlight",
-          "blood_of_shadows:spell:touch_of_blindness",
-          "blood_of_shadows:spell:umbral_infusion",
-          "blood_of_shadows:spell:umbral_infusion_mass",
-          "blood_of_shadows:spell:umbral_strike",
-          "blood_of_shadows:spell:wall_of_split_illumination"
+          "blood_of_shadows:spell:alter_self_flexible_half_breed"
         ]
       },
       "files": [
         "bos_spells.lst"
       ],
-      "held": 0,
+      "held": 23,
       "pcgen": 24
     },
     "template": {
@@ -132,7 +100,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 226,
+    "records_processed": 255,
     "records_redacted": 6,
     "third_party_copyright_lines": []
   },
@@ -270,6 +238,11 @@
         "at": 66
       }
     ],
+    "monster_data_package": [
+      {
+        "at": 27
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 70,
@@ -354,17 +327,12 @@
   "todo": [
     {
       "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
-      "what": "monster_ability: 6 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_shadows/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
       "what": "race_trait: 2 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_shadows/race_trait/"
     },
     {
       "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
-      "what": "spell: 24 unit(s) not made in the lane",
+      "what": "spell: 1 unit(s) not made in the lane",
       "where": "data/corpus/blood_of_shadows/spell/"
     }
   ]

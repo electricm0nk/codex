@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Samurai Sword Saint ~ Brutal Slash",
     "name": "Brutal Slash",
-    "class": "Samurai Sword Saint",
+    "class": "Samurai",
     "description": "If you threaten a critical hit with your iaijutsu strike, you gain a +%1 bonus to the attack roll to confirm a critical hit. This ability replaces mounted charge.|SwordSaintBrutalSlashBonus",
     "raw_tokens": [
       {

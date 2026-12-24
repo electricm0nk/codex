@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T12:40:01Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Insinuator ~ Stubborn Health",
     "name": "Stubborn Health",
-    "class": "Insinuator",
+    "class": "Antipaladin",
     "description": "An insinuator takes only half damage from diseases and poisons, and none of his ability scores can be reduced below 1 by these effects.",
     "raw_tokens": [
       {

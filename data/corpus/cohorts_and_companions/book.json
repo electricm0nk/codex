@@ -50,17 +50,11 @@
       "pcgen": 14
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "cohorts_and_companions:spell:daywalker",
-          "cohorts_and_companions:spell:plant_voice",
-          "cohorts_and_companions:spell:spore_burst"
-        ]
-      },
+      "excluded": {},
       "files": [
         "cac_spells.lst"
       ],
-      "held": 0,
+      "held": 3,
       "pcgen": 3
     },
     "template": {
@@ -83,7 +77,7 @@
   "license": {
     "copyright_lines": 16,
     "isogl": true,
-    "records_processed": 141,
+    "records_processed": 144,
     "records_redacted": 1,
     "third_party_copyright_lines": [
       3,
@@ -305,11 +299,6 @@
       "command": "python3 scripts/book_lane.py run --id cohorts_and_companions --pcgen-path pathfinder/paizo/player_companion/cohorts_and_companions (after the join's generators), then check",
       "what": "companion: 2 unit(s) not made in the lane",
       "where": "data/corpus/cohorts_and_companions/companion/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id cohorts_and_companions --pcgen-path pathfinder/paizo/player_companion/cohorts_and_companions (after the join's generators), then check",
-      "what": "spell: 3 unit(s) not made in the lane",
-      "where": "data/corpus/cohorts_and_companions/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/cohorts_and_companions\"/*.pcc",

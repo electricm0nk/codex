@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Pesh Addiction",
+    "school": "Enchantment",
+    "level": null,
+    "description": "This spell functions similarly to lesser pesh addiction, except that it affects a creature of any HD and allows no saving throw."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_spells.lst",
+    "sha256": "849c31d33475a4f4ede2bea07d3a3c5c2ad68635eee68abf39c2abd054caa1b1",
+    "line": 10,
+    "record_key": "Pesh Addiction"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

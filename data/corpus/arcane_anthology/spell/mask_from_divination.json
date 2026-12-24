@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Mask from Divination",
+    "school": "Divination",
+    "level": 4,
+    "description": "You lock a mask on the target's face, after which it adheres tightly to the target for the spell's duration and cannot be removed by physical force. While afixed it is protected as by nondetection, and it also foils divination spells that attempt to gather information about the creature, even if they don't target it."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_spells.lst",
+    "sha256": "e614f1b9692f94520eb02b0c9ff218e13b824f3f849fc17f4c12aba75fd8fde1",
+    "line": 27,
+    "record_key": "Mask from Divination"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

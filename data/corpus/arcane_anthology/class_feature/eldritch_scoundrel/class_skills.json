@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Eldritch Scoundrel ~ Class Skills",
     "name": "Class Skills",
-    "class": "Eldritch Scoundrel",
+    "class": "Rogue",
     "description": "An eldritch scoundrel gains 4 skill ranks (plus a number of ranks equal to her Intelligence modifier) at each level instead of a normal 8. She gains Knowledge (arcana) and Spellcraft as class skills, but not Diplomacy and Disguise. This alters the rogue's skills.",
     "raw_tokens": [
       {

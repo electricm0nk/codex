@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_rival_guide_rg_spells_lst_5)",
+    "school": "Abjuration",
+    "level": 9,
+    "description": "[redacted PI]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_spells.lst",
+    "sha256": "cf0dbf96a9217212613ee8170d4c42e7809073cac5c071750144c8d6a2396d07",
+    "line": 5,
+    "record_key": "Codex-Named Unit (spell_rival_guide_rg_spells_lst_5)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "rival_guide:rg_spells.lst:5"
+  }
+}

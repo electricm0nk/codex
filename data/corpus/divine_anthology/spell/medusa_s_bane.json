@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Medusa's Bane",
+    "school": "Abjuration",
+    "level": 4,
+    "description": "This spell causes your eyes to take on a silvery mirror-like quality, transforming your eyes into metallic-looking orbs that reflect the world you see. Your vision is in no way impaired while this spell is in effect, but you are granted immunity to gaze attacks for the spell's duration. As an immediate action, you can reflect a creature's gaze back on itself, forcing the target of the gaze attack to save against its own gaze weapon or be affected by it. This reflection bypasses the typical immunity creatures with gaze attacks have to their own race's gaze attack, but does not bypass any other resistances or immunities the creature might have. Once you choose to reflect a gaze attack in this manner, the effect of medusa's bane immediately ends."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_spells.lst",
+    "sha256": "aaff37b471f46ccebd18de31fe71653a869ce257c9e23f2fca339d0eb8a5979c",
+    "line": 7,
+    "record_key": "Medusa's Bane"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

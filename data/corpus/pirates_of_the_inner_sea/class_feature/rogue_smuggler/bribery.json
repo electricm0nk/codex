@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Rogue Smuggler ~ Bribery",
     "name": "Bribery",
-    "class": "Rogue Smuggler",
+    "class": "Rogue",
     "description": "As an experienced smuggler, you know how to smooth over interactions with customs officials. When dealing with officials working at a checkpoint, conducting an inspection, or performing another such activity, you can make a Diplomacy check opposed by the presiding official's Sense Motive check to ensure your contraband makes it through. You gain a +%1 bonus on this Diplomacy check. On a successful check, you pay a small bribe (5d4 gp) to guarantee your cargo remains undisturbed.|SmugglerDiplomacyBonus",
     "raw_tokens": [
       {

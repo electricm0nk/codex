@@ -1,14 +1,14 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "member_types": [
       "SpecialQuality"
     ],
     "key": "Raging Cannibal ~ Consume Vigor",
     "name": "Consume Vigor",
-    "class": "Raging Cannibal",
+    "class": "Barbarian",
     "description": "When a raging cannibal reduces a creature of the same creature type as herself to 0 or fewer hit points with her bite attack while raging, she can consume a chunk of its body to gain a portion of its power. When this occurs, the raging cannibal gains %1 additional rounds of rage, provided the creature's Hit Dice equal or exceed her barbarian level.|((BarbarianLVL)-1)/3",
     "raw_tokens": [
       {

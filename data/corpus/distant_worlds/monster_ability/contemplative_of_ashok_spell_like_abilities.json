@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:04Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Contemplative of Ashok ~ Spell-Like Abilities",
+    "delivery": "SpellLike",
+    "description": "(CL 4th; concentration +9) Constant-detect magic, mage hand, read magic, tongues At will-daze (DC 15), detect thoughts (DC 17), ghost sound (DC 15), magic missile 3/day-telekinesis (DC 20)",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "distant_worlds:monster_ability:contemplative_of_ashok_spell_like_abilities",
+    "name": "Spell-Like Abilities",
+    "owners": [
+      "distant_worlds:monster:contemplative_of_ashok"
+    ],
+    "rename": null,
+    "source_page": "p.60",
+    "traits": [
+      "Contemplative of Ashok Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_abilities_race.lst",
+    "sha256": "79ecf39c67a4e0e006ea125b2d7f02153ccb6bdf1fcac7282bcdf26cae8d752a",
+    "line": 40,
+    "record_key": "Contemplative of Ashok ~ Spell-Like Abilities"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "display:no_magnitude_token"
+  ]
+}

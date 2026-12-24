@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Arrowsong Minstrel ~ Diminished Spellcasting",
     "name": "Diminished Spellcasting",
-    "class": "Arrowsong Minstrel",
+    "class": "Bard",
     "description": "An Arrowsong minstrel casts one fewer spell of each level than normal. If this reduces the number to 0, she can cast spells of that level only if her Charisma score allows bonus spells of that level. This alters the bard's spellcasting.",
     "raw_tokens": [
       {

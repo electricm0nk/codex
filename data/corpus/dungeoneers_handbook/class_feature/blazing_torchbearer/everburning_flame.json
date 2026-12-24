@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Blazing Torchbearer ~ Everburning Flame",
     "name": "Everburning Flame",
-    "class": "Blazing Torchbearer",
+    "class": "Alchemist",
     "description": "Any torch held by a Blazing Torchbearer is considered to be an everburning torch, although it still sheds heat and can be used as a weapon. In addition, a Blazing Torchbearer can cast Spark as a spell-like ability at will.",
     "raw_tokens": [
       {

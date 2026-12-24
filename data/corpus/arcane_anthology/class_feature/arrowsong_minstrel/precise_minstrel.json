@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Arrowsong Minstrel ~ Precise Minstrel",
     "name": "Precise Minstrel",
-    "class": "Arrowsong Minstrel",
+    "class": "Bard",
     "description": "An Arrowsong minstrel gains Precise Shot as a bonus feat. In addition, any creature that is affected by any of the Arrowsong minstrel's bardic performance does not provide soft cover to enemies against her ranged attacks with a bow.",
     "raw_tokens": [
       {

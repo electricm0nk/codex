@@ -28,22 +28,11 @@
       "pcgen": 7
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "demon_hunters_handbook:spell:anti_summoning_shield",
-          "demon_hunters_handbook:spell:burst_with_light",
-          "demon_hunters_handbook:spell:protection_from_outsiders",
-          "demon_hunters_handbook:spell:righteous_blood",
-          "demon_hunters_handbook:spell:telepathic_censure"
-        ],
-        "third-party COPYRIGHT line of the .pcc names it": [
-          "demon_hunters_handbook:spell:detect_demon"
-        ]
-      },
+      "excluded": {},
       "files": [
         "dhh_spells.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "trait": {
@@ -58,7 +47,7 @@
   "license": {
     "copyright_lines": 15,
     "isogl": true,
-    "records_processed": 46,
+    "records_processed": 52,
     "records_redacted": 6,
     "third_party_copyright_lines": [
       3,
@@ -249,11 +238,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id demon_hunters_handbook --pcgen-path pathfinder/paizo/player_companion/demon_hunters_handbook (after the join's generators), then check",
-      "what": "spell: 5 unit(s) not made in the lane",
-      "where": "data/corpus/demon_hunters_handbook/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/demon_hunters_handbook\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

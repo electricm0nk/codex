@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-22T23:41:03Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Lore Warden ~ Hair's Breadth",
     "name": "Hair's Breadth",
-    "class": "Lore Warden",
+    "class": "Fighter",
     "description": "At 11th level, a lore warden can attempt an Acrobatics check as an immediate action to negate a confirmation role for a critical hit. The critical hit confirmation is negated (though the attack still hits and deals normal damage) if the Acrobatics check is greater than the opponent's confirmation roll. This ability replaces armor training 3.",
     "raw_tokens": [
       {

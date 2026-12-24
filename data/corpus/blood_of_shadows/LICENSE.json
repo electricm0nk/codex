@@ -1,7 +1,6 @@
 {
   "book": "blood_of_shadows",
-  "classified_at": "2026-12-23T09:36:22Z",
-  "classified_by_cycle": "book lane (scripts/book_lane.py run)",
+  "classified_at": "2026-12-24T06:52:54Z",
   "license_declaration": {
     "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's .pcc carries ISOGL:YES and 4 COPYRIGHT line(s)",
     "product_identity_note": "Named deities, NPCs and unique places are Product Identity; rules text is Open Game Content. Records are screened by the generators against the blacklist term list and the row's NAMEISPI:/DESCISPI: tokens.",
@@ -12,7 +11,7 @@
     "signed_off": false,
     "signed_off_at": null
   },
-  "records_processed": 226,
+  "records_processed": 255,
   "records_redacted": 6,
   "redaction_policy": {
     "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
@@ -22,5 +21,5 @@
     "schema_preserving": true
   },
   "redistribution_posture": "ogl-notice-attached",
-  "screening_method_note": "records_processed 226 = find data/corpus/blood_of_shadows -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 6 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 0 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review."
+  "screening_method_note": "records_processed 226 = find data/corpus/blood_of_shadows -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 6 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 0 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review. PASS -- (monster lane), 2026-12-24T06:52:54Z: every field of the 6 records this run wrote (0 monsters + 6 monster abilities) was screened against the bounded, documented term list in docs/governance/ogl-pi-blacklist.md, zero hits. A hit is a hard stop in this generator, not a warning. records_processed is 255: the real on-disk count for this book across every kind any lane has ingested, which for a book ingested by more than one lane is larger than this run's own output. This is NOT an exhaustive human legal review; it is a bounded substring scan and does not prove the absence of PI beyond what that scan can see."
 }

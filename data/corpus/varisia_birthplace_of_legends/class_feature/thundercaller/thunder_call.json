@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Thundercaller ~ Thunder Call",
     "name": "Thunder Call",
-    "class": "Thundercaller",
+    "class": "Bard",
     "description": "At 3rd level, the thundercaller can use her performance to unleash a deafening peal of thunder. This allows the thundercaller to spend a round of performance to create an effect similar to the spell sound burst (having the same range and area and allowing the same saving throw). At 7th level, the sonic damage that is dealt by this blast of sound increases to 3d8. This damage further increases to 5d8 at 11th level, 7d8 at 15th level, and 9d8 at 19th level. This performance replaces inspire competence.",
     "raw_tokens": [
       {

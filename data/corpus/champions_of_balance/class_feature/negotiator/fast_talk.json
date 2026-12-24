@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Negotiator ~ Fast Talk",
     "name": "Fast Talk",
-    "class": "Negotiator",
+    "class": "Bard",
     "description": "A negotiator can use performance to affect the perceptions of any number of targets that can hear him. While the negotiator performs, these targets take a -%1 penalty on saving throws against enchantment (charm) and illusion (figment, glamer, or shadow) effects, as well as a -%2 penalty on Appraise checks. A target that fails its Appraise check believes that the object in question is worth %3 percent more or less (negotiator's choice) than its actual value.|min(3,((BardLVL+1)/6))+1|max(1,floor(BardLVL/2))|(min(3,((BardLVL+1)/6))+1)*10",
     "raw_tokens": [
       {

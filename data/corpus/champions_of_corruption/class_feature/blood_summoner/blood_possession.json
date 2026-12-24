@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Blood Summoner ~ Blood Possession",
     "name": "Blood Possession",
-    "class": "Blood Summoner",
+    "class": "Summoner",
     "description": "as a full-round action, a blood summoner's eidolon can enter and control the body of any corporeal creature that has blood. This ability functions as marionette possession, except that the eidolon's body also enters the target and the target can be unwilling.",
     "raw_tokens": [
       {

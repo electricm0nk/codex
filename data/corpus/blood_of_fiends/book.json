@@ -36,17 +36,11 @@
       "pcgen": 103
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_fiends:spell:masterpiece_dance_of_kindled_desires",
-          "blood_of_fiends:spell:masterpiece_melody_of_frightful_death",
-          "blood_of_fiends:spell:masterpiece_rheumy_refrain"
-        ]
-      },
+      "excluded": {},
       "files": [
         "bof_spells.lst"
       ],
-      "held": 0,
+      "held": 3,
       "pcgen": 3
     },
     "template": {
@@ -69,7 +63,7 @@
   "license": {
     "copyright_lines": 6,
     "isogl": true,
-    "records_processed": 195,
+    "records_processed": 198,
     "records_redacted": 1,
     "third_party_copyright_lines": [
       3,
@@ -231,11 +225,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_fiends --pcgen-path pathfinder/paizo/player_companion/blood_of_fiends (after the join's generators), then check",
-      "what": "spell: 3 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_fiends/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_fiends\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

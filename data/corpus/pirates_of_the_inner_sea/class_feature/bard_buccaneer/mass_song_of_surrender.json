@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Bard Buccaneer ~ Mass Song of Surrender",
     "name": "Mass Song of Surrender",
-    "class": "Bard Buccaneer",
+    "class": "Bard",
     "description": "You can use your performance to encourage all enemies within 30 feet that can see and hear your performance to surrender. Affected enemies feels the irresistible urge to drop any held weapons and fall prone. This effect lasts for 1 round-essentially, the affected enemies takes no actions on their next turn other than to lie prone, although they are not considered flat-footed or helpless. A Will saving throw (DC %1) negates the effect. Mass Song of Surrender is an Enchantment (Compulsion), Mind-Affecting, Language-Dependent ability and relies on audible components.",
     "raw_tokens": [
       {

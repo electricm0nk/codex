@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Blood Summoner ~ Fiendish Calling",
     "name": "Fiendish Calling",
-    "class": "Blood Summoner",
+    "class": "Summoner",
     "description": "The blood summoner's summon monster ability can additionally be used as one of the planar binding spells, his level determining which version, but only to call evil outsiders.",
     "raw_tokens": [
       {

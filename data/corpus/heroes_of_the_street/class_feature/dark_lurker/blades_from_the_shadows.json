@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dark Lurker ~ Blades from the Shadows",
     "name": "Blades from the Shadows",
-    "class": "Skald",
+    "class": "Rogue",
     "description": "A dark lurker gains shadow strike as a bonus rogue talent. (A character using the unchained rogue class from Pathfinder RPG Pathfinder Unchained instead gains the ability to make attacks of opportunity against foes with cover, though not foes with improved cover or total cover). The dark lurker can deal precision damage to targets with total concealment (though any miss chance applies normally, and may prevent an attack from hitting in the first place).|PRECLASS:1,Rogue=6 This ability replaces Evasion; the dark lurker can take evasion as a rogue talent.",
     "raw_tokens": [
       {

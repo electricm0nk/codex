@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Silver Champion ~ Drake Mount",
     "name": "Drake Mount",
-    "class": "Silver Champion",
+    "class": "Paladin",
     "description": "A silver champion gains a drake companion. If the drake companion is at least one size larger than the silver champion, it gains the mount drake power as a bonus power.",
     "raw_tokens": [
       {

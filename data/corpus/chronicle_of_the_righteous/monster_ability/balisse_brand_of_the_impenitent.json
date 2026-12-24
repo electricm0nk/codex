@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:56Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Balisse ~ Brand of the Impenitent",
+    "delivery": "Supernatural",
+    "description": "Three times per day, a balisse angel can brand a judged individual within 30 feet. The target must succeed at a DC %1 Will save or be branded with a painless, glowing icon on its chest-usually the holy symbol of the deity or empyreal lord the balisse angel serves. This brand lasts for %2 days. Anyone who attacks the branded target gains a +2 sacred bonus on weapon attack and damage rolls and a +2 sacred bonus on caster level checks to overcome the target's spell resistance.",
+    "description_variables": [
+      "15+CHA",
+      "TL"
+    ],
+    "facet": "SpecialQuality",
+    "key": "chronicle_of_the_righteous:monster_ability:balisse_brand_of_the_impenitent",
+    "name": "Brand of the Impenitent",
+    "owners": [
+      "chronicle_of_the_righteous:monster:angel_balisse"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_race.lst",
+    "sha256": "4aa9bbf96e0e950ff47de0c48f8ceef706f80296bde3a6baa3d96da381e717b7",
+    "line": 21,
+    "record_key": "Balisse ~ Brand of the Impenitent"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

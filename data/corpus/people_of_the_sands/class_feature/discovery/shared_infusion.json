@@ -1,11 +1,8 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
-    "member_types": [
-      "codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemicalDiscovery"
-    ],
     "key": "Discovery ~ Shared Infusion",
     "name": "Shared Infusion",
     "class": "Alchemist",

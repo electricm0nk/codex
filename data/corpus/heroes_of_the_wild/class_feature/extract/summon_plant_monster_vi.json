@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Extract ~ Summon Plant Monster VI",
     "name": "Summon Plant Monster VI",
-    "class": "Extract",
+    "class": "Alchemist",
     "description": "This extract acts as summon monster VI. Using this extract takes 1 round, and the creature summoned must be placed in a space adjacent to the horticulturist. The horticulturist can't use this extract to summon any of the elementals or outsiders listed on the spells' summoning tables. Creatures the horticulturist summons with this extract become creatures with the plant type (gaining low-light vision and immunity to mind-affecting effects, paralysis, poison, polymorph, sleep effects, and stun) rather than their normal type, but their attack bonuses, Hit Dice, saving throws, and skills don't change.",
     "raw_tokens": [
       {

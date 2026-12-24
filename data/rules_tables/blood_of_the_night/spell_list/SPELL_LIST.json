@@ -1,0 +1,55 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "blood_of_the_night/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "blood_of_the_night",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Display Aversion",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 2,
+      "description": "This spell functions like minor image, except it always creates an animated illusion of you presenting to a vampire a material, object, or sound that it is averse to, such as garlic, a holy symbol, or bells ringing."
+    },
+    {
+      "key": "Domination Link",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 3,
+      "description": "This spell functions like detect thoughts, with the additional ability to find echoes of the thoughts of a creature mentally controlling the target. For example, if the target has been dominated by a vampire, you can use evidence left in the target's mind to learn about that vampire."
+    },
+    {
+      "key": "Project Weakness",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 3,
+      "description": "You curse the target with the weaknesses of your kind of vampirism. The creature reacts to garlic, mirrors, ringing bells, sunlight, and so on as if it were a vampire of the same type as you. This cannot kill the target; anything that would kill it (such as a lengthy exposure to sunlight if you are a moroi vampire) renders it helpless until the curse or the harmful effect is removed."
+    },
+    {
+      "key": "Steal Years",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 3,
+      "description": "You temporarily drain youth and vitality from the target and channel it into yourself. If the target fails its Fortitude save, it physically ages %1d4 years, and you decrease your age by the same number of years. If this changes the age category of you or the target, only adjust physical ability scores. When the spell ends, the sudden weight of aging makes you fatigued for 1d4 hours."
+    },
+    {
+      "key": "Steal Years (Greater)",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 5,
+      "description": "You temporarily drain youth and vitality from the target and channel it into yourself. If the target fails its Fortitude save, it physically ages %1d6 years, and you decrease your age by the same number of years. If this changes the age category of you or the target, only adjust physical ability scores. When the spell ends, the sudden weight of aging makes you fatigued for 1d4 hours."
+    },
+    {
+      "key": "Transmute Wine to Blood",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "You transform one bottle of fine wine into 1 pint of animal blood, sufficient for a creature with the blood drain ability to feed upon as if it came from a Medium animal with 1 Hit Die."
+    }
+  ]
+}

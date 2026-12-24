@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Storm Step",
+    "school": "Conjuration",
+    "level": 3,
+    "description": "You are able to transport yourself a short distance as a bolt of electricity. Creatures and objects in the path of your passage take (min(5,CASTERLEVEL/2))d8 points of electricity damage. A successful Reflex save halves the damage."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_spells.lst",
+    "sha256": "594b787f87a8db2b91294bde54c269f02b4ea139f51588473a09591170c7e847",
+    "line": 10,
+    "record_key": "Storm Step"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

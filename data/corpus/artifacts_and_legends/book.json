@@ -37,15 +37,11 @@
       "pcgen": 1
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "artifacts_and_legends:spell:masterpiece_song_of_extinction"
-        ]
-      },
+      "excluded": {},
       "files": [
         "aandl_spells.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "template": {
@@ -60,7 +56,7 @@
   "license": {
     "copyright_lines": 5,
     "isogl": true,
-    "records_processed": 167,
+    "records_processed": 168,
     "records_redacted": 24,
     "third_party_copyright_lines": [
       3,
@@ -262,11 +258,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id artifacts_and_legends --pcgen-path pathfinder/paizo/campaign_setting/artifacts_and_legends (after the join's generators), then check",
-      "what": "spell: 1 unit(s) not made in the lane",
-      "where": "data/corpus/artifacts_and_legends/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/artifacts_and_legends\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

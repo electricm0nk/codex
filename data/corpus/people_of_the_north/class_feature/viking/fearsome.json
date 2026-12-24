@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Viking ~ Fearsome",
     "name": "Fearsome",
-    "class": "Viking",
+    "class": "Fighter",
     "description": "A viking can make an Intimidate check to demoralize an opponent as a",
     "raw_tokens": [
       {

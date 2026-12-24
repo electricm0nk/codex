@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Thronewarden ~ Warning Shot",
     "name": "Warning Shot",
-    "class": "Thronewarden",
+    "class": "Gunslinger",
     "description": "As a standard action, a thronewarden with at least 1 grit point can purposely miss a creature that she could normally target with a firearm attack and make it second-guess its actions. The creature is staggered on its next turn. If a thronewarden uses this ability in a surprise round on a creature that has not yet acted, that creature instead loses its surprise-round action if it has one.",
     "raw_tokens": [
       {

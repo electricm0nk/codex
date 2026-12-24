@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dragon Hunter ~ Elemental Resilience",
     "name": "Elemental Resilience",
-    "class": "Hunter",
+    "class": "Ranger",
     "description": "A dragon hunter gains energy resistance 30 against a single energy type for 1 hour. The energy types he may choose are acid, cold, electricity, and fire. He may use this ability once per day.",
     "raw_tokens": [
       {

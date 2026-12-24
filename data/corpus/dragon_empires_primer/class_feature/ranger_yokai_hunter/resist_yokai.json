@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Ranger Yokai Hunter ~ Resist Yokai",
     "name": "Resist Yokai",
-    "class": "Ranger Yokai Hunter",
+    "class": "Ranger",
     "description": "You can attempt to shrug off the magical energies of a yokai. You gain a +4 insight bonus on saving throws to resist the spells, spell-like abilities, and supernatural abilities of favored yokai. In addition, once per day as a standard action, You can shed an effect placed on him by a yokai as Break Enchantment, using you yokai hunter level as your caster level. This ability replaces camouflage.",
     "raw_tokens": [
       {

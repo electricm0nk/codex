@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fighter Corsair ~ Improved Deck Fighting",
     "name": "Improved Deck Fighting",
-    "class": "Fighter Corsair",
+    "class": "Fighter",
     "description": "You gain Great Cleave as a bonus feat. You may use this feat  even if you do not meet the prerequisites. You do not take the normal -2 penalty to your AC when using the Great Cleave feat.",
     "raw_tokens": [
       {

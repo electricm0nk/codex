@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Eldritch Archer ~ Arcane Pool",
     "name": "Arcane Pool",
-    "class": "Eldritch Archer",
+    "class": "Magus",
     "description": "An eldritch archer's choices of weapon special abilities to apply with arcane pool at 5th level include distance, nimble shot, and returning but not dancing, keen, or vorpal. This ability modifies the magus's arcane pool.",
     "raw_tokens": [
       {

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Dispel Balance",
+    "school": "Abjuration",
+    "level": 5,
+    "description": "You get a bonus to AC against neutral opponents and touch can banish neutral outsiders or dispell enchantments."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_spells.lst",
+    "sha256": "9a3947affa51fc8a1b9674077eeb4bcafe5848ebae51e1cc18460700f7c16488",
+    "line": 16,
+    "record_key": "Dispel Balance"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

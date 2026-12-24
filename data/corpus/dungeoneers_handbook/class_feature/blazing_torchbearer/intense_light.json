@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Blazing Torchbearer ~ Intense Light",
     "name": "Intense Light",
-    "class": "Blazing Torchbearer",
+    "class": "Alchemist",
     "description": "A Blazing Torchbearer has mastered lighting and holding a torch to the point that it sheds more light than those carried by his peers. The radius of normal and increased illumination of any torch held by a Blazing Torchbearer increases by 10 feet. Once per day as a standard action, the Blazing Torchbearer can create a brilliant flash of light that blinds everyone within 10 feet (including the Torchbearer) for 1 round.",
     "raw_tokens": [
       {

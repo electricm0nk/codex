@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dragon Hunter ~ Predatory Deduction",
     "name": "Predatory Deduction",
-    "class": "Hunter",
+    "class": "Ranger",
     "description": "When a dragon hunter successfully uses Survival to spot the trail of a creature of the dragon type, the hunter may attempt an immediate DC 15 Knowledge (arcana) check. On a success, the dragon hunter is able to deduce the species, age category, size, and color of the dragon. If the trail is less than 48 hours old, the dragon hunter gains a +2 circumstance bonus on the Knowledge check.",
     "raw_tokens": [
       {

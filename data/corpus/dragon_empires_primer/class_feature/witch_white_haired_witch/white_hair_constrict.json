@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Witch White-Haired Witch ~ White Hair Constrict",
     "name": "White Hair Constrict",
-    "class": "Witch White-Haired Witch",
+    "class": "Witch",
     "description": "When your hair successfully grapples an opponent, it can begin constricting your victim as a free action, dealing damage equal to that of its attack.",
     "raw_tokens": [
       {

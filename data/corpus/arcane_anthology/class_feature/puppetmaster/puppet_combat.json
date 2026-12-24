@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Puppetmaster ~ Puppet Combat",
     "name": "Puppet Combat",
-    "class": "Puppetmaster",
+    "class": "Magus",
     "description": "A puppetmaster can use spell combat, improved spell combat, and greater spell combat only with spells of the enchantment and illusion schools of magic. This ability alters spell combat, improved spell combat, and greater spell combat.",
     "raw_tokens": [
       {

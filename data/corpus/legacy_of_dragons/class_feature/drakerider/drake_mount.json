@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Drakerider ~ Drake Mount",
     "name": "Drake Mount",
-    "class": "Drakerider",
+    "class": "Cavalier",
     "description": "A drakerider gains a drake companion instead of a mount. She gains cavalier's charge at 9th level instead of 3rd.",
     "raw_tokens": [
       {

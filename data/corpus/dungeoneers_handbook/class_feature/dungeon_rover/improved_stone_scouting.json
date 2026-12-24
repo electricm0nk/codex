@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dungeon Rover ~ Improved Stone Scouting",
     "name": "Improved Stone Scouting",
-    "class": "Dungeon Rover",
+    "class": "Ranger",
     "description": "A Dungeon Rover's bonus on Perception checks to notice underground environmental hazards increases to +4. Additionally, the rover receives a check to notice these irregularities whenever he passes within 15 feet of them.",
     "raw_tokens": [
       {

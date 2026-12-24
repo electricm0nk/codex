@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Explosion of Rot",
+    "school": "Necromancy",
+    "level": 4,
+    "description": "You call forth a burst of decay that deals (min(15,CASTERLEVEL))d6 points of damage and creatures are staggered for 1d4 rounds. A successful Reflex saving throw halves the damage and negates the staggered effect. Plant creatures are still staggered on a successful save."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_spells.lst",
+    "sha256": "9a3947affa51fc8a1b9674077eeb4bcafe5848ebae51e1cc18460700f7c16488",
+    "line": 17,
+    "record_key": "Explosion of Rot"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

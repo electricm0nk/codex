@@ -46,17 +46,11 @@
       "pcgen": 1
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_the_moon:spell:accursed_glare",
-          "blood_of_the_moon:spell:share_skin",
-          "blood_of_the_moon:spell:share_skin_greater"
-        ]
-      },
+      "excluded": {},
       "files": [
         "botm_spells.lst"
       ],
-      "held": 0,
+      "held": 3,
       "pcgen": 3
     },
     "trait": {
@@ -71,7 +65,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 170,
+    "records_processed": 173,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       3
@@ -268,11 +262,6 @@
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_the_moon --pcgen-path pathfinder/paizo/player_companion/blood_of_the_moon (after the join's generators), then check",
-      "what": "spell: 3 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_the_moon/spell/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_the_moon\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

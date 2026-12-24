@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fighter Rondelero Duelist ~ Buckler Bash",
     "name": "Buckler Bash",
-    "class": "Fighter Rondelero Duelist",
+    "class": "Fighter",
     "description": "You can perform a shield bash with a buckler (use the same damage and critical modifier as for a light shield).",
     "raw_tokens": [
       {

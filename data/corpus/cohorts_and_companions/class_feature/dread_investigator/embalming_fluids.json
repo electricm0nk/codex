@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dread Investigator ~ Embalming Fluids",
     "name": "Embalming Fluids",
-    "class": "Investigator",
+    "class": "Alchemist",
     "description": "A dread investigator adds the following spells to his class list of extracts: 1st-hide from undead, sanctify corpse; 2nd-gentle repose, lesser animate dead; 3rd-animate dead, speak with dead; 4th-rest eternal. A dread investigator can use these extracts to affect dead bodies as if using the infusion discovery to affect another creature.",
     "raw_tokens": [
       {

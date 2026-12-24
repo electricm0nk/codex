@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Ranger Yokai Hunter ~ Yokai Sense",
     "name": "Yokai Sense",
-    "class": "Ranger Yokai Hunter",
+    "class": "Ranger",
     "description": "You can sense yokai you have identified with your favored yokai ability as though you had blindsense out to a range of 60 feet. This ability replaces woodland stride.",
     "raw_tokens": [
       {

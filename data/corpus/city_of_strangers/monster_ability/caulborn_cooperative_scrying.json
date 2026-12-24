@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:57Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Caulborn ~ Cooperative Scrying",
+    "delivery": "SpellLike",
+    "description": "Three or more caulborn joining hands can scry on a place or creature as if using the scrying spell (DC 20), but with no limit to the spell's duration so long as at least three of the caulborn involved continue to join hands and concentrate. This ability functions at CL 7th (or at the highest CL available to the most powerful caulborn in the group). The save DC is Charisma-based, adjusted by the modifier of the caulborn with the highest Charisma score.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "city_of_strangers:monster_ability:caulborn_cooperative_scrying",
+    "name": "Cooperative Scrying",
+    "owners": [
+      "city_of_strangers:monster:caulborn"
+    ],
+    "rename": null,
+    "source_page": "p.62",
+    "traits": [
+      "Caulborn Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_abilities_race.lst",
+    "sha256": "49efa083524b5c1eb8c135acba6ff3f942963ea23bed0b4a0981d61b2efcd37d",
+    "line": 10,
+    "record_key": "Caulborn ~ Cooperative Scrying"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "display:no_magnitude_token"
+  ]
+}

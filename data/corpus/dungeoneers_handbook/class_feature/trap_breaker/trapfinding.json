@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Trap Breaker ~ Trapfinding",
     "name": "Trapfinding",
-    "class": "Trap Breaker",
+    "class": "Alchemist",
     "description": "A Trap Breaker adds 1/2 his alchemist level on Perception checks made to locate traps and on Disable Device checks. A Trap Breaker can use Disable Device to disarm magic traps.",
     "raw_tokens": [
       {

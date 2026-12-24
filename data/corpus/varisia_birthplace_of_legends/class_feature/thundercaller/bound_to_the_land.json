@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Thundercaller ~ Bound to the Land",
     "name": "Bound to the Land",
-    "class": "Thundercaller",
+    "class": "Bard",
     "description": "A thundercaller gains a bonus equal to 1/2 her level on Handle Animal, Knowledge (nature), and Survival checks. This ability replaces bardic knowledge.",
     "raw_tokens": [
       {

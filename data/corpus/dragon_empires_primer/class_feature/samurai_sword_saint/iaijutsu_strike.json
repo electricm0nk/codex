@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Samurai Sword Saint ~ Iaijutsu Strike",
     "name": "Iaijutsu Strike",
-    "class": "Samurai Sword Saint",
+    "class": "Samurai",
     "description": "You can perform a lightning-quick iaijutsu strike against the target of your challenge to inflict devastating wounds while drawing your sword. After you have challenged a foe but before you have attacked the target of your challenge, you may choose to use your iaijutsu strike as a",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Weapon Bearer Squire ~ Swift Sharpening",
     "name": "Swift Sharpening",
-    "class": "Weapon Bearer Squire",
+    "class": "Fighter",
     "description": "A weapon bearers quire can quickly hone her lord's weapons to make them more effective in combat. As a full-round action, a weapon bearer squire can use a whetstone to sharpen a weapon she is holding, granting whoever wields the weapon a +1 circumstance bonus on his next attack roll with that weapon. In addition, she can apply a weapon blanch (UE p.105) to a weapon she is holding as a standard action, instead of a full-round action. This ability replaces the 2nd-level fighter bonus combat feat.",
     "raw_tokens": [
       {

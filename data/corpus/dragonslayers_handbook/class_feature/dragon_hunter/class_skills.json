@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dragon Hunter ~ Class Skills",
     "name": "Class Skills",
-    "class": "Hunter",
+    "class": "Ranger",
     "description": "A dragon hunter adds Knowledge (arcana) to his list of class skills, in addition to the normal ranger class skills.",
     "raw_tokens": [
       {

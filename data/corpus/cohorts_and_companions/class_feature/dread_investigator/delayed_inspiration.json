@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dread Investigator ~ Delayed Inspiration",
     "name": "Delayed Inspiration",
-    "class": "Investigator",
+    "class": "Alchemist",
     "description": "A dread investigator gains inspiration at 4th level instead of 1st and gains studied combat and studied strike at 7th level instead of 4th. A dread investigator's studied strike deals 1d6 fewer points of damage than normal.  This alters inspiration, studied combat, and studied strike.",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Kapenia Dancer ~ Diminished Spellcasting",
     "name": "Diminished Spellcasting",
-    "class": "Kapenia Dancer",
+    "class": "Magus",
     "description": "A kapenia dancer may cast one fewer spell of each level than normal. If this reduces the number to 0, he may cast spells of that level only if his Intelligence allows bonus spells of that level.",
     "raw_tokens": [
       {

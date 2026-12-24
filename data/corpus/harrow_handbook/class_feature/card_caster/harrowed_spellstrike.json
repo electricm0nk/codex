@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Card Caster ~ Harrowed Spellstrike",
     "name": "Harrowed Spellstrike",
-    "class": "Card Caster",
+    "class": "Magus",
     "description": "A card caster can invest a single thrown weapon with a single touch or ranged spell as part of the spell's normal casting time. The spell must target a single creature, and the spell's range changes to match the thrown weapon's range increment. This ability otherwise functions identically to spellstrike, except it can only be applied to thrown ranged weapons instead of melee attacks. This ability replaces and modifes spellstrike.",
     "raw_tokens": [
       {

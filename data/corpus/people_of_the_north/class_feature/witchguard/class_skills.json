@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Witchguard ~ Class Skills",
     "name": "Class Skills",
-    "class": "Witchguard",
+    "class": "Ranger",
     "description": "A witchguard adds Knowledge (nobility) and Sense Motive to his list of class skills, and removes Handle Animal and Knowledge (dungeoneering) from his list of class skills.",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Trap Breaker ~ Explosive Disarm",
     "name": "Explosive Disarm",
-    "class": "Trap Breaker",
+    "class": "Alchemist",
     "description": "A Trap Breaker can attempt to disarm a mechanical trap by detonating it rather than disarming it with a Disable Device check. As a full round action, a Trap Breaker may expend one of his bombs to make a ranged touch attack against a trap, using the trap's Disable Device DC as its AC. If the attack misses, the bomb's splash damage activates the trap. If the attack hits, the bomb deactivates the trap without setting it off The Trap Breaker must both know the location of the trap and be able to reach the trap's trigger with a ranged touch attack in order to use this ability. At 8th level, a Trap Breaker can disarm magic traps with this ability.",
     "raw_tokens": [
       {

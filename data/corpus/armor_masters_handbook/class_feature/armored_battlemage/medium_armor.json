@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Armored Battlemage ~ Medium Armor",
     "name": "Medium Armor",
-    "class": "Armored Battlemage",
+    "class": "Magus",
     "description": "When wearing medium or heavy armor, the armored battlemage gains a +4 bonus on concentration checks to cast defensively. This stacks with the bonus from the Combat Casting feat. This ability alters the medium armor ability.",
     "raw_tokens": [
       {

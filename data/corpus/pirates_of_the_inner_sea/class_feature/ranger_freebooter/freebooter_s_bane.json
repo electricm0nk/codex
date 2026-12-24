@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Ranger Freebooter ~ Freebooters Bane",
     "name": "Freebooter's Bane",
-    "class": "Ranger Freebooter",
+    "class": "Ranger",
     "description": "You can, as a move action, indicate an enemy in combat and rally your allies to focus on that target. You and your allies gain a +%1 bonus on weapon attack and damage rolls against the target. This ability applies only to allies who can see or hear you and who are within 30 feet of you at the time you activates this ability. The freebooter's bane lasts until the target dies or you select a new target.|FreebooterBonus",
     "raw_tokens": [
       {

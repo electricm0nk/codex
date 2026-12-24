@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Corpse Hunter ~ Class Skills",
     "name": "Class Skills",
-    "class": "Monk",
+    "class": "Ranger",
     "description": "A corpse hunter adds Knowledge (religion) to his list of class skills, and removes Knowledge (nature) from his list of class skills.",
     "raw_tokens": [
       {

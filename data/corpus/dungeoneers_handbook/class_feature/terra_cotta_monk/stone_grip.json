@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Terra-Cotta Monk ~ Stone Grip",
     "name": "Stone Grip",
-    "class": "Terra-Cotta Monk",
+    "class": "Monk",
     "description": "A Terra-Cotta Monk adds a bonus equal to his class level on all Climb checks. He can move at his full movement rate while climbing with no increase to the check's DC. By spending 1 point from his ki pool as a swift action, a monk gains the benefits of spider climb for 1 round.",
     "raw_tokens": [
       {

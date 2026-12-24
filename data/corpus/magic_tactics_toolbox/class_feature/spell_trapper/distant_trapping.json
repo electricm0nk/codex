@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Spell Trapper ~ Distant Trapping",
     "name": "Distant Trapping",
-    "class": "Spell Trapper",
+    "class": "Magus",
     "description": "A spell trapper can create spell traps at a distance. She can create her traps at close range (25 feet + 5 feet per 2 caster levels) as a full-round action that provokes attacks of opportunity.",
     "raw_tokens": [
       {

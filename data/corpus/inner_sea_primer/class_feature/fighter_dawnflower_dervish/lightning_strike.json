@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fighter Dawnflower Dervish ~ Lightning Strike",
     "name": "Lightning Strike",
-    "class": "Fighter Dawnflower Dervish",
+    "class": "Fighter",
     "description": "As part of a full attack, you can make one additional attack. This attack is at your highest base attack bonus, but each attack in the round (including the extra one) takes a -2 penalty.",
     "raw_tokens": [
       {

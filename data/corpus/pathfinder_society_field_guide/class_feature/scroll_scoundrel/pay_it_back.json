@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-22T23:41:03Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Scroll Scoundrel ~ Pay It Back",
     "name": "Pay It Back",
-    "class": "Scroll Scoundrel",
+    "class": "Rogue",
     "description": "At 4th level, a scroll scoundrel receives a +1 bonus on attack rolls and weapon damage rolls against foes who made melee attacks against him in the previous round. This bonus increases to +2 at 10th level. This ability replaces uncanny dodge.",
     "raw_tokens": [
       {

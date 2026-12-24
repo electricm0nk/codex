@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fighter Rondelero Duelist ~ Armor Training",
     "name": "Armor Training",
-    "class": "Fighter Rondelero Duelist",
+    "class": "Fighter",
     "description": "You are more maneuverable while wearing armor. Whenever you are wearing armor, you reduce the armor check penalty by %1 and increase the maximum Dexterity bonus allowed by your armor by +%1|RondeleroDuelistArmorTraining",
     "raw_tokens": [
       {

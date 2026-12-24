@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Bard Lotus Geisha ~ Enrapturing Performance",
     "name": "Enrapturing Performance",
-    "class": "Bard Lotus Geisha",
+    "class": "Bard",
     "description": "You can execute an enrapturing performance in addition to your bardic performance ability. An enrapturing performance is exactly like a bardic performance with the following exceptions. You can use an enrapturing performance to recreate the effects of any of your known bardic performances, but you focus the performance on only a single target within range. While other creatures see and hear your enrapturing performance, only the target of this ability is affected by it. You cannot have a bardic performance and an enrapturing performance in effect at the same time. Every round spent engaged in an enrapturing performance counts against the total number of rounds per day you can use your bardic performance, and you cannot use this ability if you do not have any more rounds of bardic performance left for that day.",
     "raw_tokens": [
       {

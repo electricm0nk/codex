@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Card Caster ~ Deadly Dealer",
     "name": "Deadly Dealer",
-    "class": "Card Caster",
+    "class": "Magus",
     "description": "The card caster gains Deadly Dealer as a bonus feat, even if he does not meet the prerequisites. A card caster can invest cards with enough magic to deal lethal damage even without the Arcane Strike feat so long as he has at least 1 point in his arcane pool.",
     "raw_tokens": [
       {

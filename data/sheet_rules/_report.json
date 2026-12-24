@@ -1,68 +1,68 @@
 {
-  "records": 63603,
-  "converted": 63602,
-  "refused": 1,
-  "rules_written": 97344,
-  "var_tables": 7501,
+  "records": 67290,
+  "converted": 67286,
+  "refused": 4,
+  "rules_written": 101459,
+  "var_tables": 7734,
   "by_kind": {
     "ability": {
-      "records": 5979,
-      "converted": 5979,
+      "records": 6660,
+      "converted": 6660,
       "refused": 0
     },
     "class": {
-      "records": 222,
-      "converted": 222,
-      "refused": 0
+      "records": 226,
+      "converted": 225,
+      "refused": 1
     },
     "class_feature": {
-      "records": 22525,
-      "converted": 22525,
+      "records": 23464,
+      "converted": 23464,
       "refused": 0
     },
     "companion": {
-      "records": 1911,
-      "converted": 1911,
+      "records": 1928,
+      "converted": 1928,
       "refused": 0
     },
     "deity": {
-      "records": 621,
-      "converted": 621,
+      "records": 623,
+      "converted": 623,
       "refused": 0
     },
     "domain": {
-      "records": 219,
-      "converted": 219,
+      "records": 268,
+      "converted": 268,
       "refused": 0
     },
     "equipment": {
-      "records": 8720,
-      "converted": 8720,
-      "refused": 0
+      "records": 9338,
+      "converted": 9337,
+      "refused": 1
     },
     "equipment_modifier": {
-      "records": 1903,
-      "converted": 1903,
+      "records": 2068,
+      "converted": 2068,
       "refused": 0
     },
     "feat": {
-      "records": 3768,
-      "converted": 3768,
+      "records": 4080,
+      "converted": 4080,
       "refused": 0
     },
     "language": {
-      "records": 244,
-      "converted": 244,
+      "records": 245,
+      "converted": 245,
       "refused": 0
     },
     "monster": {
-      "records": 1412,
-      "converted": 1412,
+      "records": 1417,
+      "converted": 1417,
       "refused": 0
     },
     "monster_ability": {
-      "records": 4107,
-      "converted": 4107,
+      "records": 4134,
+      "converted": 4134,
       "refused": 0
     },
     "power": {
@@ -76,47 +76,48 @@
       "refused": 0
     },
     "race_trait": {
-      "records": 3614,
-      "converted": 3614,
+      "records": 3911,
+      "converted": 3911,
       "refused": 0
     },
     "skill": {
-      "records": 221,
-      "converted": 221,
+      "records": 222,
+      "converted": 222,
       "refused": 0
     },
     "spell": {
-      "records": 3409,
-      "converted": 3408,
-      "refused": 1
+      "records": 3632,
+      "converted": 3630,
+      "refused": 2
     },
     "template": {
-      "records": 2617,
-      "converted": 2617,
+      "records": 2683,
+      "converted": 2683,
       "refused": 0
     },
     "trait": {
-      "records": 1578,
-      "converted": 1578,
+      "records": 1858,
+      "converted": 1858,
       "refused": 0
     }
   },
   "refused_by_token_type": {
-    "no_corpus_record": 1
+    "no_corpus_record": 4
   },
-  "degraded_records": 535,
+  "degraded_records": 539,
   "degraded_by_token_type": {
     "ADD (CLASSSKILLS)": 2,
     "ASPECT\u003a<malformed sub-key>": 1,
     "BONUS (shape)": 3,
     "BONUS\u003aLOADMULT": 6,
-    "BONUS\u003aSITUATION (target shape)": 16,
+    "BONUS\u003aSITUATION (target shape)": 17,
     "BONUS\u003aSPELLCAST (target shape)": 2,
     "BONUS\u003aSTAT (target )": 1,
-    "BONUS\u003aSTAT (target BASESPELLKNOWNSTAT;Class)": 9,
+    "BONUS\u003aSTAT (target BASESPELLKNOWNSTAT;Class)": 10,
     "BONUS\u003aSTAT (target BASESPELLSTAT)": 2,
     "BONUS\u003aSTAT (target BASESPELLSTAT;CLASS)": 2,
-    "BONUS\u003aSTAT (target BASESPELLSTAT;Class)": 9,
+    "BONUS\u003aSTAT (target BASESPELLSTAT;Class)": 11,
+    "BONUS\u003aSTAT (target var(SPELLSTAT))": 1,
     "BONUS\u003a[redacted PI]": 27,
     "DEFINE (PI-redacted token)": 5,
     "FORMULA\u003aCL-no-owner": 18,
@@ -126,8 +127,8 @@
     "FORMULA\u003aidentifier DEFINEd nowhere (ARMORACCHECK inside a function or under * /)": 2,
     "FORMULA\u003aidentifier DEFINEd nowhere (AnimalCon inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (BeastmophLVL inside a function or under * /)": 1,
-    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlinePowers inside a function or under * /)": 20,
-    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlineSpells inside a function or under * /)": 19,
+    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlinePowers inside a function or under * /)": 21,
+    "FORMULA\u003aidentifier DEFINEd nowhere (Bloodrager_CF_BloodlineSpells inside a function or under * /)": 20,
     "FORMULA\u003aidentifier DEFINEd nowhere (Cavalier inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (CharmLVL inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (ClecricLVL inside a function or under * /)": 1,
@@ -148,9 +149,10 @@
     "FORMULA\u003aidentifier DEFINEd nowhere (SneakAttack inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (Sorcerer inside a function or under * /)": 1,
     "FORMULA\u003aidentifier DEFINEd nowhere (codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemistLVL inside a function or under * /)": 3,
-    "FORMULA\u003amalformed (parser refusals)": 135,
+    "FORMULA\u003aidentifier DEFINEd nowhere (level inside a function or under * /)": 1,
+    "FORMULA\u003amalformed (parser refusals)": 145,
     "FORMULA\u003amalformed (parser refusals) (empty)": 2,
-    "FORMULA\u003avar(<export token>) (ACCHECK\u003a equipment/encumbrance state)": 10,
+    "FORMULA\u003avar(<export token>) (ACCHECK\u003a equipment/encumbrance state)": 11,
     "FORMULA\u003avar(<export token>) (ENCUMBERANCE\u003a equipment/encumbrance state)": 2,
     "FORMULA\u003avar(<export token>) (ENCUMBRANCE\u003a equipment/encumbrance state)": 3,
     "FORMULA\u003avar(<export token>) (MOVEBASE\u003a equipment/encumbrance state)": 10,
@@ -161,16 +163,15 @@
     "FORMULA\u003avar(HD)": 1,
     "FORMULA\u003avar(HP)": 1,
     "FORMULA\u003avar(MOVE)": 2,
-    "FORMULA\u003avar(SKILL.<name>.MISC)": 94,
+    "FORMULA\u003avar(SKILL.<name>.MISC)": 95,
     "FORMULA\u003avar(SKILLRANK)": 1,
     "FORMULA\u003avar(SPELLFAILURE)": 5,
     "FORMULA\u003avar(STAT)": 8,
     "HITDIE (\u0025-step\u003a \u0025+1, \u0025/4)": 8,
     "NATURALATTACKS (die shape)": 7,
     "SIZE (formula)": 1,
-    "SPELLS (PI-redacted token)": 78,
-    "unmapped\u003aFAVCLASS": 4,
-    "unmapped\u003aSUBREGION": 15
+    "SPELLS (PI-redacted token)": 79,
+    "unmapped\u003aFAVCLASS": 4
   },
   "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6",
   "converter_version": "sheet_rule_convert/0.16.0"

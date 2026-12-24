@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Eldritch Scoundrel ~ Armor Proficiencies",
     "name": "Armor Proficiencies",
-    "class": "Eldritch Scoundrel",
+    "class": "Rogue",
     "description": "An eldritch scoundrel is not proficient with any armor or shields. Armor sometimes interferes with an eldritch scoundrel's gestures, which can cause her spells with somatic components to fail (Pathfinder RPG Core Rulebook 83). This alters the rogue's armor proficiencies.",
     "raw_tokens": [
       {

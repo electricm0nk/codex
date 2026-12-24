@@ -49,71 +49,34 @@
       "pcgen": 1
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "chronicle_of_the_righteous:monster:agathion_cervinal",
-          "chronicle_of_the_righteous:monster:angel_balisse",
-          "chronicle_of_the_righteous:monster:angel_choral",
-          "chronicle_of_the_righteous:monster:archon_spyglass",
-          "chronicle_of_the_righteous:monster:azata_veranallia"
-        ]
-      },
+      "excluded": {},
       "files": [
         "cotr_races.lst"
       ],
-      "held": 0,
+      "held": 5,
       "pcgen": 5
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "chronicle_of_the_righteous:monster_ability:balisse_brand_of_the_impenitent",
-          "chronicle_of_the_righteous:monster_ability:cervinal_detect_scrying",
-          "chronicle_of_the_righteous:monster_ability:cervinal_gallop",
-          "chronicle_of_the_righteous:monster_ability:cervinal_powerful_charge",
-          "chronicle_of_the_righteous:monster_ability:cervinal_stagger",
-          "chronicle_of_the_righteous:monster_ability:cervinal_undersized_weapons",
-          "chronicle_of_the_righteous:monster_ability:choral_angel_countersong",
-          "chronicle_of_the_righteous:monster_ability:choral_angel_harmonize",
-          "chronicle_of_the_righteous:monster_ability:choral_angel_piercing_hymn",
-          "chronicle_of_the_righteous:monster_ability:spyglass_archon_hone_senses",
-          "chronicle_of_the_righteous:monster_ability:veranallia_autumnal_embrace",
-          "chronicle_of_the_righteous:monster_ability:veranallia_detect_animals_or_plants",
-          "chronicle_of_the_righteous:monster_ability:veranallia_rebirth",
-          "chronicle_of_the_righteous:monster_ability:veranallia_speak_with_plants",
-          "chronicle_of_the_righteous:monster_ability:veranallia_transport_via_plants",
-          "chronicle_of_the_righteous:monster_ability:veranallia_undersized_weapons",
-          "chronicle_of_the_righteous:monster_ability:veranallia_winter_sickle"
-        ]
-      },
+      "excluded": {},
       "files": [
         "cotr_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 17,
       "pcgen": 17
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "chronicle_of_the_righteous:spell:blood_of_the_martyr",
-          "chronicle_of_the_righteous:spell:charitable_impulse",
-          "chronicle_of_the_righteous:spell:elemental_assessor",
-          "chronicle_of_the_righteous:spell:sanctify_weapons",
-          "chronicle_of_the_righteous:spell:summon_stampede",
-          "chronicle_of_the_righteous:spell:vinetrap"
-        ]
-      },
+      "excluded": {},
       "files": [
         "cotr_spells.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     }
   },
   "license": {
     "copyright_lines": 14,
     "isogl": true,
-    "records_processed": 200,
+    "records_processed": 228,
     "records_redacted": 80,
     "third_party_copyright_lines": [
       3,
@@ -261,6 +224,11 @@
         "at": 73
       }
     ],
+    "monster_data_package": [
+      {
+        "at": 29
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 52,
@@ -347,21 +315,6 @@
       "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
       "what": "class: 1 unit(s) not made in the lane",
       "where": "data/corpus/chronicle_of_the_righteous/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
-      "what": "monster: 5 unit(s) not made in the lane",
-      "where": "data/corpus/chronicle_of_the_righteous/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
-      "what": "monster_ability: 17 unit(s) not made in the lane",
-      "where": "data/corpus/chronicle_of_the_righteous/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
-      "what": "spell: 6 unit(s) not made in the lane",
-      "where": "data/corpus/chronicle_of_the_righteous/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/chronicle_of_the_righteous\"/*.pcc",

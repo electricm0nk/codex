@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Terra-Cotta Monk ~ Class Skills",
     "name": "Class Skills",
-    "class": "Terra-Cotta Monk",
+    "class": "Monk",
     "description": "A Terra-Cotta Monk adds Knowledge (dungeoneering), Knowledge (engineering), and Disable Device to his list of class skills and removes Knowledge (history), Perform, and Ride.",
     "raw_tokens": [
       {

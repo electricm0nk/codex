@@ -1,11 +1,8 @@
 {
   "population": "in_scope",
   "completeness": "chassis_only",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
-    "member_types": [
-      "SeducerWitchPatron"
-    ],
     "key": "Witch Patron ~ Plant",
     "name": "Plant Patron",
     "class": "Witch Patron",

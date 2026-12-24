@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fighter Dawnflower Dervish ~ Burst of Speed",
     "name": "Burst of Speed",
-    "class": "Fighter Dawnflower Dervish",
+    "class": "Fighter",
     "description": "You take only a -1 penalty to your AC after charging.|PREVARLT:FighterLVL,7",
     "raw_tokens": [
       {

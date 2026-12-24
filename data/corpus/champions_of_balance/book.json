@@ -56,33 +56,19 @@
       "pcgen": 12
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "champions_of_balance:monster_ability:counterpoised_creature_smite_bias"
-        ]
-      },
+      "excluded": {},
       "files": [
         "cob_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "champions_of_balance:spell:antithetical_constraint",
-          "champions_of_balance:spell:arbitrament",
-          "champions_of_balance:spell:ardor_s_onslaught",
-          "champions_of_balance:spell:counterbalancing_aura",
-          "champions_of_balance:spell:dispel_balance",
-          "champions_of_balance:spell:explosion_of_rot",
-          "champions_of_balance:spell:recentering_drone"
-        ]
-      },
+      "excluded": {},
       "files": [
         "cob_spells.lst"
       ],
-      "held": 0,
+      "held": 7,
       "pcgen": 7
     },
     "template": {
@@ -105,7 +91,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 118,
+    "records_processed": 126,
     "records_redacted": 4,
     "third_party_copyright_lines": []
   },
@@ -233,6 +219,11 @@
         "at": 70
       }
     ],
+    "monster_data_package": [
+      {
+        "at": 28
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 74,
@@ -319,16 +310,6 @@
       "command": "python3 scripts/book_lane.py run --id champions_of_balance --pcgen-path pathfinder/paizo/player_companion/champions_of_balance (after the join's generators), then check",
       "what": "class: 1 unit(s) not made in the lane",
       "where": "data/corpus/champions_of_balance/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id champions_of_balance --pcgen-path pathfinder/paizo/player_companion/champions_of_balance (after the join's generators), then check",
-      "what": "monster_ability: 1 unit(s) not made in the lane",
-      "where": "data/corpus/champions_of_balance/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id champions_of_balance --pcgen-path pathfinder/paizo/player_companion/champions_of_balance (after the join's generators), then check",
-      "what": "spell: 7 unit(s) not made in the lane",
-      "where": "data/corpus/champions_of_balance/spell/"
     }
   ]
 }

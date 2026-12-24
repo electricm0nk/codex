@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fighter Rondelero Duelist ~ Buckler Catch",
     "name": "Buckler Catch",
-    "class": "Fighter Rondelero Duelist",
+    "class": "Fighter",
     "description": "You can catch you opponent's weapon between your buckler and your forearm, effectively wedging the hafts of polearms and hammers or the flats of blades. This functions as a disarm combat maneuver, and you gain a +4 bonus on the roll. If your attack fails by 10 or more, you suffer a -2 penalty to your AC until the start of your next turn.",
     "raw_tokens": [
       {

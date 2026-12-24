@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-22T23:41:03Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Grenadier ~ Staggering Blast",
     "name": "Staggering Blast",
-    "class": "Grenadier",
+    "class": "Alchemist",
     "description": "At 10th level, a grenadier's bombs become particularly overwhelming when they explode. Whenever a grenadier scores a successful critical hit with a bomb, the creature directly struck by that bomb is staggered for 1d4+1 rounds. A successful Fortitude save (DC equals the bomb's Reflex save DC to avoid splash damage) reduces the duration to 1 round. The effects of this ability stack with a frost bomb's staggering effect, but not with the effects of the Staggering Critical feat. Additional hits from a staggering blast add to the effect's overall duration.  This ability replaces poison immunity.",
     "raw_tokens": [
       {

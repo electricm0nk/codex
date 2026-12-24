@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:19Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Haunted One ~ Languages",
+    "delivery": null,
+    "description": "A haunted one gains a bonus language possessed by the rider-unless otherwise specified, this bonus language is Aklo. Additionally, haunted ones possess telepathy with other haunted ones, to a range of 100 feet.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "rival_guide:monster_ability:haunted_one_languages",
+    "name": "Languages",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.29",
+    "traits": [
+      "HauntedOne"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_abilities_race.lst",
+    "sha256": "629ebabe739b0154473332d946b6f422fd2de543672333e1968fc89f591c8c67",
+    "line": 23,
+    "record_key": "Haunted One ~ Languages"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Sword Binder ~ Telekinetic Sword",
     "name": "Telekinetic Sword",
-    "class": "Sword Binder",
+    "class": "Wizard",
     "description": "At 10th level, a sword binder can control his bound sword (and only his sword) as per the sustained force option of telekinesis. While the sword is flying in this way, the sword binder can monitor the area around the sword with clairaudience/clairvoyance as a swift action. This ability can be used once per day at 10th level, and an additional time per day at 15th level and again at 20th level. This ability can be used for 2 rounds per sword binder level each day. This ability replaces the 10th level bonus feat.",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "chassis_only",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Oath against the Whispering Way ~ Oath Spells",
     "name": "Oath against the Whispering Way ~ Oath Spells",
-    "class": "Oath against the Whispering Way",
+    "class": "Paladin",
     "description": null,
     "raw_tokens": [
       {

@@ -48,58 +48,17 @@
     "spell": {
       "excluded": {
         "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "arcane_anthology:spell:aroden_s_magic_army",
           "arcane_anthology:spell:aroden_s_magic_army_cleric",
-          "arcane_anthology:spell:aroden_s_spellsword",
           "arcane_anthology:spell:aroden_s_spellsword_cleric_warpriest",
-          "arcane_anthology:spell:artificer_s_curse",
-          "arcane_anthology:spell:banishing_blade",
           "arcane_anthology:spell:banishing_blade_cleric",
-          "arcane_anthology:spell:celestial_healing",
-          "arcane_anthology:spell:celestial_healing_greater",
-          "arcane_anthology:spell:create_armaments",
-          "arcane_anthology:spell:cyclic_reincarnation",
-          "arcane_anthology:spell:deft_digits",
-          "arcane_anthology:spell:dissolution",
-          "arcane_anthology:spell:emblem_of_greed",
-          "arcane_anthology:spell:expeditious_construction",
-          "arcane_anthology:spell:find_fault",
-          "arcane_anthology:spell:fool_s_gold",
-          "arcane_anthology:spell:force_sword",
-          "arcane_anthology:spell:foretell_failure",
-          "arcane_anthology:spell:full_pouch",
-          "arcane_anthology:spell:grand_destiny",
-          "arcane_anthology:spell:guardian_monument_greater",
-          "arcane_anthology:spell:guardian_monument_lesser",
-          "arcane_anthology:spell:heckle",
-          "arcane_anthology:spell:human_potential",
-          "arcane_anthology:spell:human_potential_mass",
-          "arcane_anthology:spell:jatambe_s_ire",
-          "arcane_anthology:spell:jatembe_s_ire",
-          "arcane_anthology:spell:last_azlanti_s_defending_sword",
-          "arcane_anthology:spell:last_azlanti_s_defending_sword_mass",
-          "arcane_anthology:spell:legendary_proportions",
-          "arcane_anthology:spell:linked_legacy",
-          "arcane_anthology:spell:liquefy",
-          "arcane_anthology:spell:mask_from_divination",
-          "arcane_anthology:spell:open_arms",
-          "arcane_anthology:spell:perfect_placement",
-          "arcane_anthology:spell:planar_inquiry",
-          "arcane_anthology:spell:rags_to_riches",
-          "arcane_anthology:spell:rune_of_ruin",
-          "arcane_anthology:spell:splinter_spell_resistance",
-          "arcane_anthology:spell:stage_fright",
-          "arcane_anthology:spell:tears_to_wine",
-          "arcane_anthology:spell:tough_crowd",
-          "arcane_anthology:spell:transmutation",
-          "arcane_anthology:spell:transmute_golem"
+          "arcane_anthology:spell:jatembe_s_ire"
         ]
       },
       "files": [
         "_pfs/pfs_arca_spells.lst",
         "arca_spells.lst"
       ],
-      "held": 0,
+      "held": 41,
       "pcgen": 45
     },
     "template": {
@@ -122,8 +81,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 126,
-    "records_redacted": 42,
+    "records_processed": 168,
+    "records_redacted": 48,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -350,7 +309,7 @@
     },
     {
       "command": "python3 scripts/book_lane.py run --id arcane_anthology --pcgen-path pathfinder/paizo/player_companion/arcane_anthology (after the join's generators), then check",
-      "what": "spell: 45 unit(s) not made in the lane",
+      "what": "spell: 4 unit(s) not made in the lane",
       "where": "data/corpus/arcane_anthology/spell/"
     },
     {

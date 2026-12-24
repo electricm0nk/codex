@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Groom ~ Hide the Horses",
     "name": "Hide the Horses",
-    "class": "Groom",
+    "class": "Ranger",
     "description": "A Groom finds the best place to stable and conceal a party's mounts while the group explores a dungeon. A Groom adds +%1 on Stealth skill checks for both herself and the mounts she's hiding while she is concealing a party's mounts.|max(1,RangerLVL/2)",
     "raw_tokens": [
       {

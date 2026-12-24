@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Witch White-Haired Witch ~ White Hair",
     "name": "White Hair",
-    "class": "Witch White-Haired Witch",
+    "class": "Witch",
     "description": "You can use your hair as a weapon. This functions as a primary natural attack with a reach of %1 feet. The hair deals 1d%2 points of damage plus your Intelligence modifier (+%3). In addition, whenever the hair strikes a foe, you can attempt to grapple that foe with your hair as a free action without provoking an attack of opportunity, using your Intelligence modifier in place of your Strength modifier when making the combat maneuver check (CMB +%4). When you grapple a foe in this way, you do not gain the grappled condition. The hair cannot be sundered or attacked as a separate creature.|WitchWhiteHairedHairRange|HairDamageSize|INT|CMB_Grapple-STR+INT",
     "raw_tokens": [
       {

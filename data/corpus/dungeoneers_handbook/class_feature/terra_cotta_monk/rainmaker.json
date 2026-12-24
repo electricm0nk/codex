@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Terra-Cotta Monk ~ Rainmaker",
     "name": "Rainmaker",
-    "class": "Terra-Cotta Monk",
+    "class": "Monk",
     "description": "Anytime a Terra-Cotta Monk is underground, he may cause a section of the roof to come down on his enemies per the spell earthquake, with a caster level equal to his monk level. The Terra-Cotta Monk may use this ability only while in a cave, cavern, or tunnel. Using this ability is a standard action that consumes 3 points from his ki pool.",
     "raw_tokens": [
       {

@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Quickened Empowered Chain Lightning",
+    "school": "Evocation",
+    "level": null,
+    "description": "This spell creates an electrical discharge that begins as a single stroke commencing from your fingertips."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_spells.lst",
+    "sha256": "31353cf035533b080e698272eab9c09383211a003d40965b9542345df57001f1",
+    "line": 10,
+    "record_key": "Quickened Empowered Chain Lightning"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

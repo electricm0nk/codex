@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Divine Numerologist ~ Program the Divine Algorithm",
     "name": "Program the Divine Algorithm",
-    "class": "Divine Numerologist",
+    "class": "Oracle",
     "description": "As an immediate action that does not provoke attacks of opportunity, the divine numerologist can take the average of a single roll of one or more dice, averaging each die separately (for example, the average of a d20 roll is 10, the average of 3d6 is 9, and so on). When using this ability, the divine numerologist can add any modifiers to the roll as normal. The divine numerologist must decide to use this ability immediately before the roll she chooses to affect, and the divine numerologist cannot reroll this roll, even if she has a feat or another ability that would normally allow her to do so. She can use this %1 times per day.|ProgramAlgorithmTimes Instead of treating a roll as its average, she can instead treat the roll as its maximum result (for example, the divine numerologist can treat a d20 roll as if the result were 20).|PRECLASS:1,Oracle=15",
     "raw_tokens": [
       {

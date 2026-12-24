@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Sapper ~ Sapping",
     "name": "Sapping",
-    "class": "Sapper",
+    "class": "Rogue",
     "description": "A Sapper gains a +4 bonus on Perception or Disable Device checks to find or disable traps. She also grants a +4 bonus when using the aid another action to assist with Strength checks to lift gates, bend bars, or force open doors. However, the Sapper is focused, so it takes her a full-round action to complete any aid another action.",
     "raw_tokens": [
       {

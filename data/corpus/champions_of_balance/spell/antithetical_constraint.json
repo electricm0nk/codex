@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Antithetical Constraint",
+    "school": "Enchantment",
+    "level": 4,
+    "description": "You constrain the target such that the target automatically misses with all attack rolls made against creatures that are not of the opposite alignment of it. Creatures that are chaotic evil, chaotic good, lawful evil, or lawful good are considered to have the opposite alignment of a target whose alignment is neutral with no other alignment components."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_spells.lst",
+    "sha256": "9a3947affa51fc8a1b9674077eeb4bcafe5848ebae51e1cc18460700f7c16488",
+    "line": 12,
+    "record_key": "Antithetical Constraint"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

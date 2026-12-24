@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fist of the Godclaw ~ Blessings of the Godclaw",
     "name": "Blessings of the Godclaw",
-    "class": "Fist of the Godclaw",
+    "class": "Warpriest",
     "description": "A fist of the Godclaw must select the Law blessing and the Godclaw blessing.",
     "raw_tokens": [
       {

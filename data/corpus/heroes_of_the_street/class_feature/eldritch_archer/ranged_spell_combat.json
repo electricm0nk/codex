@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Eldritch Archer ~ Ranged Spell Combat",
     "name": "Ranged Spell Combat",
-    "class": "Eldritch Archer",
+    "class": "Magus",
     "description": "Instead of a light or one-handed melee weapon, an eldritch archer must use a ranged weapon for spell combat. She doesn't need a free hand for ranged spell combat. The eldritch archer cannot accept an attack penalty to gain a bonus on concentration checks to cast a spell defensively. This ability modifies spell combat.",
     "raw_tokens": [
       {

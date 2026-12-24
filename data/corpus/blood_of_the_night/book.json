@@ -28,20 +28,11 @@
       "pcgen": 32
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_the_night:spell:display_aversion",
-          "blood_of_the_night:spell:domination_link",
-          "blood_of_the_night:spell:project_weakness",
-          "blood_of_the_night:spell:steal_years",
-          "blood_of_the_night:spell:steal_years_greater",
-          "blood_of_the_night:spell:transmute_wine_to_blood"
-        ]
-      },
+      "excluded": {},
       "files": [
         "botn_spells.lst"
       ],
-      "held": 0,
+      "held": 6,
       "pcgen": 6
     },
     "template": {
@@ -56,7 +47,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 45,
+    "records_processed": 51,
     "records_redacted": 0,
     "third_party_copyright_lines": []
   },
@@ -239,11 +230,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_the_night --pcgen-path pathfinder/paizo/player_companion/blood_of_the_night (after the join's generators), then check",
-      "what": "spell: 6 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_the_night/spell/"
-    }
-  ]
+  "todo": []
 }

@@ -41,23 +41,11 @@
       "pcgen": 19
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "faction_guide:spell:arcane_reinforcement",
-          "faction_guide:spell:canopic_conversion",
-          "faction_guide:spell:chastise",
-          "faction_guide:spell:hibernate",
-          "faction_guide:spell:mark_of_blood",
-          "faction_guide:spell:sotto_voce",
-          "faction_guide:spell:summon_elemental_steed",
-          "faction_guide:spell:tomb_legion",
-          "faction_guide:spell:tripvine"
-        ]
-      },
+      "excluded": {},
       "files": [
         "pcfg_spells.lst"
       ],
-      "held": 0,
+      "held": 9,
       "pcgen": 9
     },
     "trait": {
@@ -72,7 +60,7 @@
   "license": {
     "copyright_lines": 13,
     "isogl": true,
-    "records_processed": 88,
+    "records_processed": 97,
     "records_redacted": 43,
     "third_party_copyright_lines": [
       4,
@@ -265,11 +253,6 @@
       "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
       "what": "feat: 1 unit(s) not made in the lane",
       "where": "data/corpus/faction_guide/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id faction_guide --pcgen-path pathfinder/paizo/campaign_setting/faction_guide (after the join's generators), then check",
-      "what": "spell: 9 unit(s) not made in the lane",
-      "where": "data/corpus/faction_guide/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/faction_guide\"/*.pcc",

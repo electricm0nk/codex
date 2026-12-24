@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Elemental Monk ~ Elemental Precision",
     "name": "Elemental Precision",
-    "class": "Elemental Monk",
+    "class": "Monk",
     "description": "At 10th level, instead of treating her unarmed strikes as lawful for the purpose of overcoming damage reduction, an elemental monk overcomes all damage reduction of creatures with the air, earth, fire, or water subtypes except DR/- and DR/epic. This alters the monk's ki pool. ",
     "raw_tokens": [
       {

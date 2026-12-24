@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Drakerider ~ Approved Order",
     "name": "Approved Order",
-    "class": "Drakerider",
+    "class": "Cavalier",
     "description": "A drakerider can join only an order approved by its mount. Suitable orders include order of the beast, order of the cockatrice, and order of the dragon, as well as other fitting orders at the GM's discretion.",
     "raw_tokens": [
       {

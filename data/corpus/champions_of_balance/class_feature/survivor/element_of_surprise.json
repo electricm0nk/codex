@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Survivor ~ Element of Surprise",
     "name": "Element of Surprise",
-    "class": "Survivor",
+    "class": "Druid",
     "description": "If a survivor makes a successful attack during a surprise round against a target that is unaware of her, her victim takes a penalty on its initiative check during the following round equal to half the damage dealt by the survivor's attack (minimum 0, maximum %1). This cannot reduce an initiative result below 1.|DruidLVL",
     "raw_tokens": [
       {

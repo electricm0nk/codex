@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Trap Breaker ~ Mine Engineering",
     "name": "Mine Engineering",
-    "class": "Trap Breaker",
+    "class": "Alchemist",
     "description": "At 10th level, a Trap Breaker's expertise in improving explosives allows him to create land mines with minimal expense. Creating a land mine uses up only one of the alchemist's bombs per day.",
     "raw_tokens": [
       {

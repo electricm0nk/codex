@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Ranger Freebooter ~ Freebooters Bond",
     "name": "Freebooter's Bond",
-    "class": "Ranger Freebooter",
+    "class": "Ranger",
     "description": "You've formed a bond with your crewmates. This bond allows you to spend a move action to grant your allies extra combat prowess when they work as a team. All allies within 30 feet who can see or hear you gain an additional +2 bonus on attack rolls when flanking with you or with another ally affected by this ability.",
     "raw_tokens": [
       {

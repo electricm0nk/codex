@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:19Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Vampire Companion ~ Dominate",
+    "delivery": "Supernatural",
+    "description": "A vampire companion can crush the will of an animal of the same type as itself as a standard action. Anyone the vampire companion targets must succeed on a Will save DC %1 or fall instantly under the vampire companion's influence, as though by a dominate person spell (caster level 12th). The ability has a range of 30 feet.",
+    "description_variables": [
+      "DominateSaveDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "rival_guide:monster_ability:vampire_companion_dominate",
+    "name": "Dominate",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.47",
+    "traits": [
+      "VampiricAnimalCompanion"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_abilities_race.lst",
+    "sha256": "629ebabe739b0154473332d946b6f422fd2de543672333e1968fc89f591c8c67",
+    "line": 17,
+    "record_key": "Vampire Companion ~ Dominate"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

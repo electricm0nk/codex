@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Witchguard ~ Bodyguard",
     "name": "Bodyguard",
-    "class": "Witchguard",
+    "class": "Ranger",
     "description": "A witchguard gains Bodyguard as a bonus feat, even if he doesn't meet the prerequisite.",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Combat Healer Squire ~ Swift Healer",
     "name": "Swift Healer",
-    "class": "Combat Healer Squire",
+    "class": "Paladin",
     "description": "A combat healer squire can use the Heal skill to perform first aid or treat poison as a swift action.",
     "raw_tokens": [
       {

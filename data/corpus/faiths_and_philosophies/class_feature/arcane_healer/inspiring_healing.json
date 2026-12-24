@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Arcane Healer ~ Inspiring Healing",
     "name": "Inspiring Healing",
-    "class": "Arcane Healer",
+    "class": "Bard",
     "description": "An arcane healer gains the ability to expend rounds of his bardic performance to provide extra healing to his allies. By expending 2 rounds of bardic performance, an arcane healer can cast",
     "raw_tokens": [
       {

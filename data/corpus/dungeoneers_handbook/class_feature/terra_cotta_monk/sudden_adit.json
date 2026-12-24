@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Terra-Cotta Monk ~ Sudden Adit",
     "name": "Sudden Adit",
-    "class": "Terra-Cotta Monk",
+    "class": "Monk",
     "description": "A Terra-Cotta Monk can create passages through stone or dirt as if using the spell passwall with a caster level equal to his monk level. Using this ability is a move action that consumes 2 points of the monk's ki pool.",
     "raw_tokens": [
       {

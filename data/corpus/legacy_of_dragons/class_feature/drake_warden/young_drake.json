@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Drake Warden ~ Young Drake",
     "name": "Young Drake",
-    "class": "Drake Warden",
+    "class": "Ranger",
     "description": "A drake warden gains a drake companion instead of an animal companion, but his effective charge's level is equal to his ranger level  3. The young drake gains drake powers only when its charge reaches 3rd and 7th levels (not 11th or 15th level) and increases in size only when its charge reaches 5th level (not 9th, 13th, or 17th level).",
     "raw_tokens": [
       {

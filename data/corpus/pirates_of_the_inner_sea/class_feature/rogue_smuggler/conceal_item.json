@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Rogue Smuggler ~ Conceal Item",
     "name": "Conceal Item",
-    "class": "Rogue Smuggler",
+    "class": "Rogue",
     "description": "You add half your level on Sleight of Hand checks (minimum +1). You can use Sleight of Hand to conceal a small item in a container or room, such as the false bottom of a chest or beneath floorboards. Anyone attempting to find an item concealed by you makes a Perception check opposed by your Sleight of Hand check made when you concealed the object.",
     "raw_tokens": [
       {

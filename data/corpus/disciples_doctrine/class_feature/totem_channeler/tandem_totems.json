@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Totem Channeler ~ Tandem Totems",
     "name": "Tandem Totems",
-    "class": "Totem Channeler",
+    "class": "Skald",
     "description": "When a totem channeler starts an inspired rage raging song and adds a totem rage power, he can add totem rage powers from a different group. Adding or maintaining totem rage powers from the additional group requires spending 1 additional round of raging song each round.",
     "raw_tokens": [
       {

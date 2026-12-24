@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Averaka Arbiter ~ Versatile Teamwork",
     "name": "Versatile Teamwork",
-    "class": "Averaka Arbiter",
+    "class": "Bard",
     "description": "[redacted PI]",
     "raw_tokens": [
       {

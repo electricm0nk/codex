@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Eldritch Archer ~ Focusing Spellstrike",
     "name": "Focusing Spellstrike",
-    "class": "Eldritch Archer",
+    "class": "Magus",
     "description": "An eldritch archer can use ranged spellstrike to deliver a cone- or line-shaped spell as a ray, affecting only the creature or object struck.",
     "raw_tokens": [
       {

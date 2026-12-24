@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Rhetorician ~ Debater",
     "name": "Debater",
-    "class": "Rhetorician",
+    "class": "Witch",
     "description": "A rhetorician is an expert at making counterarguments and treating everything as a debate. When an opponent attempts a Diplomacy check to change another target's attitude or request aid, the rhetorician can attempt to make a counterargument to negate the opponent's efforts. The rhetorician attempts a Diplomacy check as an immediate action, with a DC equal to the result of the opponent's Diplomacy check. The target of the opponent's Diplomacy check must be able to see and hear the rhetorician. If the rhetorician's Diplomacy check is successful, the opponent's Diplomacy check fails. This ability replaces the hex gained at 1st level.",
     "raw_tokens": [
       {

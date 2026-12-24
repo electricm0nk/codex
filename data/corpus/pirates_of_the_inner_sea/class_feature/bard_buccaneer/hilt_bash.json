@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Bard Buccaneer ~ Hilt Bash",
     "name": "Hilt Bash",
-    "class": "Bard Buccaneer",
+    "class": "Bard",
     "description": "You can fight with the hilts and flats of your weapons, aiming to leave your victims alive. You can use a weapon that normally deals lethal damage to deal nonlethal damage with no penalty on your attack roll. This ability replaces bardic knowledge.",
     "raw_tokens": [
       {

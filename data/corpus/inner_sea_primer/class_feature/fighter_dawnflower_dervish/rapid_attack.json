@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fighter Dawnflower Dervish ~ Rapid Attack",
     "name": "Rapid Attack",
-    "class": "Fighter Dawnflower Dervish",
+    "class": "Fighter",
     "description": "You can combine a full attack with a single move. You must forgo the attack at your highest bonus but may take the remaining attacks at any point during your movement. This movement provokes attacks of opportunity as normal.",
     "raw_tokens": [
       {

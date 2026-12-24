@@ -21,22 +21,11 @@
       "pcgen": 8
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "rival_guide:monster_ability:alchemically_invisible_creature_alchemical_invisibility",
-          "rival_guide:monster_ability:haunted_one_alignment",
-          "rival_guide:monster_ability:haunted_one_haunted",
-          "rival_guide:monster_ability:haunted_one_languages",
-          "rival_guide:monster_ability:haunted_one_true_lore",
-          "rival_guide:monster_ability:haunted_one_vision",
-          "rival_guide:monster_ability:vampire_companion_dominate",
-          "rival_guide:monster_ability:vampire_companion_energy_drain"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rg_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "race_trait": {
@@ -48,22 +37,11 @@
       "pcgen": 2
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "rival_guide:spell:dazzling_blade",
-          "rival_guide:spell:dazzling_blade_mass",
-          "rival_guide:spell:echean_s_excellent_enclosure",
-          "rival_guide:spell:greensight",
-          "rival_guide:spell:sheet_lightning",
-          "rival_guide:spell:staggering_fall",
-          "rival_guide:spell:summon_accuser",
-          "rival_guide:spell:summon_infernal_host"
-        ]
-      },
+      "excluded": {},
       "files": [
         "rg_spells.lst"
       ],
-      "held": 0,
+      "held": 8,
       "pcgen": 8
     },
     "template": {
@@ -78,8 +56,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 39,
-    "records_redacted": 0,
+    "records_processed": 55,
+    "records_redacted": 1,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -180,6 +158,11 @@
         "at": 86
       }
     ],
+    "monster_data_package": [
+      {
+        "at": 34
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 60,
@@ -261,16 +244,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
-      "what": "monster_ability: 8 unit(s) not made in the lane",
-      "where": "data/corpus/rival_guide/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id rival_guide --pcgen-path pathfinder/paizo/campaign_setting/rival_guide (after the join's generators), then check",
-      "what": "spell: 8 unit(s) not made in the lane",
-      "where": "data/corpus/rival_guide/spell/"
-    }
-  ]
+  "todo": []
 }

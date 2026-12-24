@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Card Caster ~ Arcane Pool Focus",
     "name": "Arcane Pool Focus",
-    "class": "Card Caster",
+    "class": "Magus",
     "description": "A card caster's arcane pool can be used to augment only ranged weapons. At 5th level, a card caster can use his arcane pool to add the following weapon special abilities to ranged weapons: brilliant energy, distance, flaming, flaming burst, frost, icy burst, returning, seeking, shock, shocking burst, and speed. He can use his arcane pool to augment an entire harrow deck as if it were ammunition. All cards fom a deck enhanced with a special ability, such as flaming, must share the same bonus. This ability modifes arcane pool.",
     "raw_tokens": [
       {

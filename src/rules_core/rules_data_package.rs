@@ -1090,6 +1090,26 @@ rules_tables_registry! {
         "people_of_the_stars/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
         "qadira_gateway_to_the_east/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;
         "qadira_gateway_to_the_east/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
+        "andoran_birthplace_of_freedom/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;
+        "andoran_birthplace_of_freedom/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
+        "blood_of_angels/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;
+        "blood_of_angels/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
+        "blood_of_shadows/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;
+        "blood_of_shadows/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
+        "champions_of_balance/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;
+        "champions_of_balance/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
+        "chronicle_of_the_righteous/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;
+        "chronicle_of_the_righteous/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
+        "city_of_strangers/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;
+        "city_of_strangers/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
+        "dark_markets/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;
+        "dark_markets/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
+        "distant_worlds/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;
+        "distant_worlds/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
+        "heart_of_the_jungle/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;
+        "heart_of_the_jungle/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
+        "rival_guide/monster_data/MONSTERS" => PhantomData::<cat::monster_chassis::MonsterStatBlock>;
+        "rival_guide/monster_data/MONSTER_ABILITIES" => PhantomData::<cat::monster_chassis::MonsterAbilityRecord>;
         // END GENERATED book_registry monster_data_package
         // BEGIN GENERATED book_registry companion_data_package (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "curse_of_the_crimson_throne_players_guide/companion_data/COMPANIONS" => PhantomData::<cat::companion_chassis::CompanionRecord>;
@@ -1102,6 +1122,12 @@ rules_tables_registry! {
         "familiar_folio/companion_data/COMPANION_ABILITIES" => PhantomData::<cat::companion_chassis::CompanionAbilityRecord>;
         "legacy_of_dragons/companion_data/COMPANIONS" => PhantomData::<cat::companion_chassis::CompanionRecord>;
         "legacy_of_dragons/companion_data/COMPANION_ABILITIES" => PhantomData::<cat::companion_chassis::CompanionAbilityRecord>;
+        "aquatic_adventures/companion_data/COMPANIONS" => PhantomData::<cat::companion_chassis::CompanionRecord>;
+        "aquatic_adventures/companion_data/COMPANION_ABILITIES" => PhantomData::<cat::companion_chassis::CompanionAbilityRecord>;
+        "dirty_tactics_toolbox/companion_data/COMPANIONS" => PhantomData::<cat::companion_chassis::CompanionRecord>;
+        "dirty_tactics_toolbox/companion_data/COMPANION_ABILITIES" => PhantomData::<cat::companion_chassis::CompanionAbilityRecord>;
+        "heart_of_the_jungle/companion_data/COMPANIONS" => PhantomData::<cat::companion_chassis::CompanionRecord>;
+        "heart_of_the_jungle/companion_data/COMPANION_ABILITIES" => PhantomData::<cat::companion_chassis::CompanionAbilityRecord>;
         // END GENERATED book_registry companion_data_package
         // BEGIN GENERATED book_registry companion_classes_package (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "legacy_of_dragons/companion_data/COMPANION_CLASSES" => PhantomData::<cat::companion_chassis::CompanionClassRecord>;

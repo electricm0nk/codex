@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Beastblade ~ Familiar Pool",
     "name": "Familiar Pool",
-    "class": "Beastblade",
+    "class": "Magus",
     "description": "When a beastblade prepares his magus spells, he can expend points from his arcane pool (up to %1) to empower his familiar. For each point expended in this way, the familiar can cast one magus spell as a spell-like ability once that day. Each spell selected must be 3 spell levels lower than the highest spell level the beastblade can cast, and can't require a material component that costs more than 1 gp.|INT",
     "raw_tokens": [
       {

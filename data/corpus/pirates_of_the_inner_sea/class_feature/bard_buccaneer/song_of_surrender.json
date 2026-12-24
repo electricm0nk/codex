@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Bard Buccaneer ~ Song of Surrender",
     "name": "Song of Surrender",
-    "class": "Bard Buccaneer",
+    "class": "Bard",
     "description": "You can use your performance to encourage an enemy to surrender. To be affected, an enemy must be within 30 feet and be able to see and hear your performance. An affected enemy feels the irresistible urge to drop any held weapons and fall prone. This effect lasts for 1 round-essentially, the affected enemy takes no actions on its next turn other than to lie prone, although it is not considered flat-footed or helpless. A Will saving throw (DC %1) negates the effect. This ability affects only a single creature. Song of Surrender is an Enchantment (Compulsion), Mind-Affecting, Language-Dependent ability and relies on audible components.",
     "raw_tokens": [
       {

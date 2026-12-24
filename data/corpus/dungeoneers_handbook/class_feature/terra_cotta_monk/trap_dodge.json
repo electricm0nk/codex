@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Terra-Cotta Monk ~ Trap Dodge",
     "name": "Trap Dodge",
-    "class": "Terra-Cotta Monk",
+    "class": "Monk",
     "description": "A Terra-Cotta Monk gains a bonus equal to his Wisdom modifier on all saving throws made against effects produced by mechanical traps.",
     "raw_tokens": [
       {

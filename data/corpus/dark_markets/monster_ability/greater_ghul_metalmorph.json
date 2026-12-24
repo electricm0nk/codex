@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Greater Ghul ~ Metalmorph",
+    "delivery": "Supernatural",
+    "description": "As a standard action, a great ghul may warp and deform any one metal object within 20 feet. This functions like warp wood, but affects only metal objects that fail a DC 18 Fortitude save (attended objects use their wielder's saves). Armor or shields lose half their bonus to AC (enhancement bonuses are unaffected), and weapons are rendered useless except as improvised clubs. The transformation lasts 1 minute, after which the affected metal reverts to its normal state. The save DC is Charisma-based. Only a great ghul that was once a shaitain can have this ability.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "dark_markets:monster_ability:greater_ghul_metalmorph",
+    "name": "Metalmorph",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "GenieSelection"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 45,
+    "record_key": "Greater Ghul ~ Metalmorph"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

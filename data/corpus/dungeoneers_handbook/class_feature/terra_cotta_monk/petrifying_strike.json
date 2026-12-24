@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Terra-Cotta Monk ~ Petrifying Strike",
     "name": "Petrifying Strike",
-    "class": "Terra-Cotta Monk",
+    "class": "Monk",
     "description": "A Terra-Cotta Monk can turn an opponent to stone with a single strike. He can use this ability once per day, and must announce the attempt before making his attack roll. If the Terra-Cotta Monk's strike is successful, the creature must succeed at a Fortitude save (DC %1) or be petrified for 1 hour per monk level. Incorporeal creatures and creatures immune to petrification are unaffected by this ability.|10+MonkLvl/2+WIS",
     "raw_tokens": [
       {

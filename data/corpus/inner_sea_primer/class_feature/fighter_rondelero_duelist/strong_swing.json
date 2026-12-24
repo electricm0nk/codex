@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fighter Rondelero Duelist ~ Strong Swing",
     "name": "Strong Swing",
-    "class": "Fighter Rondelero Duelist",
+    "class": "Fighter",
     "description": "You gain a +%1 bonus on attack and damage rolls when wielding a falcata and buckler that applies to attacks made by either hand. With a full-attack action, you may alternate between using your falcata or your buckler for each attack. This does not grant additional attacks or incur penalties as two-weapon fighting does.|RondeleroDuelistStrongSwingBonus",
     "raw_tokens": [
       {

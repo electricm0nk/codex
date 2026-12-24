@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Armored Battlemage ~ Expanded Arcane Pool",
     "name": "Expanded Arcane Pool",
-    "class": "Armored Battlemage",
+    "class": "Magus",
     "description": "The armored battlemage can grant his armor the glamered special ability at the cost of a +2 bonus, the slick or shadow special ability at the cost of a +3 bonus, and the greater slick or greater shadow special ability at the cost of a +5 bonus when using his arcane pool.",
     "raw_tokens": [
       {

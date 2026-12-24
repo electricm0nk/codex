@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Rhetorician ~ Eldritch Glibness",
     "name": "Eldritch Glibness",
-    "class": "Rhetorician",
+    "class": "Witch",
     "description": "At 2nd level and every two witch levels thereafter, a rhetorician gains the following spells as spells known at the spell levels listed in parentheses. These spells are automatically added to the list of spells stored by her familiar. She treats these as being on the witch class spell list: 2nd-confusion, lesser (1st), 4th-detect thoughts (2nd), 6th-glibness (3rd), 8th-sculpt sound (4th), 10th-modify memory (5th), 12th-symbol of persuasion (6th), 14th-song of discord (7th), 16th-greater shout (8th), 18th- weird (9th). This ability replaces all the spells the witch gains from her patron.",
     "raw_tokens": [
       {

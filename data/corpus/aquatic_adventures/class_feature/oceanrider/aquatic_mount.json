@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "chassis_only",
-  "ingested_at": "2026-12-23T10:28:02Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Oceanrider ~ Aquatic Mount",
     "name": "Aquatic Mount",
-    "class": "Alchemist",
+    "class": "Cavalier",
     "description": null,
     "raw_tokens": [
       {

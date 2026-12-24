@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Trap Breaker ~ Land Mine",
     "name": "Land Mine",
-    "class": "Trap Breaker",
+    "class": "Alchemist",
     "description": "A Trap Breaker can turn his bombs into land mines. Setting a land mine is a full round action that provokes attacks of opportunity. The land mine fills a single 5-foot square, and can't be placed in the same space as another trap, land mine, or magic trap. The Trap Breaker can arm the land mine with any bomb he is eligible to use, and the effects of this bomb are immediately transferred to the land mine. Creating a land mine uses up two of the alchemist's bombs per day. The DCs for Perception checks to notice the land mine, Disable Device checks to disable it, and saving throws to avoid its effects are equal to %1. All alchemist land mines are mechanical traps with the qualities Trigger: location and Reset: none. Land mines last for %2 days or until they are triggered, whichever comes first.|10+AlchemistLvl/2+INT|AlchemistLvl",
     "raw_tokens": [
       {

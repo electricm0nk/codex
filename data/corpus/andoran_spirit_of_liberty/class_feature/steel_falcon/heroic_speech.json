@@ -1,12 +1,8 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
-    "member_types": [
-      "ClassFeatures",
-      "Steel Falcon Class Feature"
-    ],
     "key": "Steel Falcon ~ Heroic Speech",
     "name": "Heroic Speech",
     "class": "Steel Falcon",

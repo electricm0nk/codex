@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Witch White-Haired Witch ~ White Hair Trip",
     "name": "White Hair Trip",
-    "class": "Witch White-Haired Witch",
+    "class": "Witch",
     "description": "If you successfully strike a foe with your hair, you can attempt a combat maneuver check to trip the creature as a free action.",
     "raw_tokens": [
       {

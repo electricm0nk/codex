@@ -78,25 +78,11 @@
       "pcgen": 17
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "champions_of_purity:spell:accept_affliction",
-          "champions_of_purity:spell:angelic_aspect",
-          "champions_of_purity:spell:angelic_aspect_greater",
-          "champions_of_purity:spell:angelic_aspect_lesser",
-          "champions_of_purity:spell:archon_s_trumpet",
-          "champions_of_purity:spell:burst_of_radiance",
-          "champions_of_purity:spell:chains_of_light",
-          "champions_of_purity:spell:hymn_of_mercy",
-          "champions_of_purity:spell:hymn_of_peace",
-          "champions_of_purity:spell:martyr_s_bargain",
-          "champions_of_purity:spell:touch_of_mercy"
-        ]
-      },
+      "excluded": {},
       "files": [
         "cop_spells.lst"
       ],
-      "held": 0,
+      "held": 11,
       "pcgen": 11
     },
     "trait": {
@@ -111,8 +97,8 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 67,
-    "records_redacted": 3,
+    "records_processed": 78,
+    "records_redacted": 4,
     "third_party_copyright_lines": []
   },
   "needs": [
@@ -284,11 +270,6 @@
       "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
       "what": "feat: 17 unit(s) not made in the lane",
       "where": "data/corpus/champions_of_purity/feat/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id champions_of_purity --pcgen-path pathfinder/paizo/player_companion/champions_of_purity (after the join's generators), then check",
-      "what": "spell: 11 unit(s) not made in the lane",
-      "where": "data/corpus/champions_of_purity/spell/"
     }
   ]
 }

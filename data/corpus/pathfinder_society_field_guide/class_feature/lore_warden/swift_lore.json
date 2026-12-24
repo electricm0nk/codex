@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-22T23:41:03Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Lore Warden ~ Swift Lore",
     "name": "Swift Lore",
-    "class": "Lore Warden",
+    "class": "Fighter",
     "description": "At 14th level, a lore warden can use his Know Thy Enemy ability as a swift action. This ability replaces armor training 4.",
     "raw_tokens": [
       {

@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Samurai Sword Saint ~ Terrifying Iaijutsu",
     "name": "Terrifying Iaijutsu",
-    "class": "Samurai Sword Saint",
+    "class": "Samurai",
     "description": "Your iaijutsu strike devastates the morale of foes that witness it. When you successfully hit with an iaijutsu strike, all foes within 30 feet must succeed at a Will save (DC %1) or become shaken for 1d4+1 rounds. This ability replaces banner.|SwordSaintTerrifyingIaijutsuSave",
     "raw_tokens": [
       {

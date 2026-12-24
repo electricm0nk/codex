@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Beastblade ~ Familiar Spellstrike",
     "name": "Familiar Spellstrike",
-    "class": "Beastblade",
+    "class": "Magus",
     "description": "Whenever a beastblade's familiar successfully delivers a touch spell against a creature the magus threatens, the target provokes an attack of opportunity from the magus.",
     "raw_tokens": [
       {

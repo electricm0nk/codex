@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Arcane Healer ~ Channel Energy",
     "name": "Channel Energy",
-    "class": "Arcane Healer",
+    "class": "Bard",
     "description": "An arcane healer gains the ability to channel positive energy as a cleric of one level lower than his level. If a creature within the channeled energy's area of effect would be allowed a save against its effects, the DC is %1.An arcane healer can use this ability %2 times per day|10+(floor(BardLVL/2))+CHA|ArcaneHealerChannelEnergyTimes",
     "raw_tokens": [
       {

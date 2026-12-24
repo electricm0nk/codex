@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dungeon Rover ~ Stone Scouting",
     "name": "Stone Scouting",
-    "class": "Dungeon Rover",
+    "class": "Ranger",
     "description": "A Dungeon Rover gains a +2 bonus on Perception checks to notice underground environmental hazards, including traps, potential cave-ins, and dangerous flora. A dungeon rover receives a check to notice these hazards whenever he passes within 10 feet of them, whether or not he is actively looking.",
     "raw_tokens": [
       {

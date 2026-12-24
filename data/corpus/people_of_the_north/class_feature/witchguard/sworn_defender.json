@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Witchguard ~ Sworn Defender",
     "name": "Sworn Defender",
-    "class": "Witchguard",
+    "class": "Ranger",
     "description": "A witchguard gains In Harm's Way as a bonus feat.",
     "raw_tokens": [
       {

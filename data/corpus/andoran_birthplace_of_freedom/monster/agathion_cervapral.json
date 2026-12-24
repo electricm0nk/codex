@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "ability_keys": [
+      "pi_birthplace_of_freedom:monster_ability:cervapral_enchantment_sense",
+      "pi_birthplace_of_freedom:monster_ability:cervapral_mercies",
+      "pi_birthplace_of_freedom:monster_ability:cervapral_pronghorn",
+      "pi_birthplace_of_freedom:monster_ability:cervapral_sprint"
+    ],
+    "challenge_rating": "5",
+    "corpus_key": "Agathion (Cervapral)",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": true,
+    "key": "pi_birthplace_of_freedom:monster:agathion_cervapral",
+    "monster_class": "Outsider (Ref/Will):6",
+    "name": "Cervapral",
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Gore"
+      }
+    ],
+    "race_subtype": "Agathion|Extraplanar|Good",
+    "race_type": "Outsider",
+    "size": "M",
+    "source_page": "p.50",
+    "speeds": [
+      {
+        "feet": 50,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 4
+      },
+      {
+        "ability": "DEX",
+        "amount": 8
+      },
+      {
+        "ability": "CON",
+        "amount": 6
+      },
+      {
+        "ability": "INT",
+        "amount": 4
+      },
+      {
+        "ability": "WIS",
+        "amount": 4
+      },
+      {
+        "ability": "CHA",
+        "amount": 4
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_races.lst",
+    "sha256": "d698ea0ef914406c0d658d1539ab73050b1264e4099197f2e022706c132a976d",
+    "line": 6,
+    "record_key": "Agathion (Cervapral)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

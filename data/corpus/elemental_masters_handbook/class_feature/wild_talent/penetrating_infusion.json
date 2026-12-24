@@ -1,13 +1,8 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
-    "member_types": [
-      "Infusion Wild Talent Air",
-      "Infusion Wild Talent Fire",
-      "Infusion Wild Talent Water"
-    ],
     "key": "Wild Talent ~ Penetrating Infusion",
     "name": "Penetrating Infusion",
     "class": "Wild Talent",

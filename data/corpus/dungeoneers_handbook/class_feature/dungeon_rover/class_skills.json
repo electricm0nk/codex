@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dungeon Rover ~ Class Skills",
     "name": "Class Skills",
-    "class": "Dungeon Rover",
+    "class": "Ranger",
     "description": "A Dungeon Rover gains Disable Device and Knowledge (engineering) as class skills and loses Ride as a class skill.",
     "raw_tokens": [
       {

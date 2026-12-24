@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Puppetmaster ~ Skills",
     "name": "Skills",
-    "class": "Puppetmaster",
+    "class": "Magus",
     "description": "A puppetmaster gains 4 skill points per level. He adds Knowledge (history, local, religion) and all Perform skills to his list of class skills. He does not gain Climb, Ride, and Swim as class skills. This alters the magus's skills.",
     "raw_tokens": [
       {

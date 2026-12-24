@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Gloom Chymist ~ Umbral Gloom",
     "name": "Umbral Gloom",
-    "class": "Gloom Chymist",
+    "class": "Alchemist",
     "description": "Whenever a gloom chymist makes a gloom, he can have it increase or decrease the light level by one step within its splash radius, in addition to its other effects. This change lasts for a number of rounds equal to the gloom chymist's Intelligence modifier.|INT",
     "raw_tokens": [
       {

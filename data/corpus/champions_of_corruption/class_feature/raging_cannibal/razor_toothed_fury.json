@@ -1,14 +1,14 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T19:25:15Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "member_types": [
       "SpecialQuality"
     ],
     "key": "Raging Cannibal ~ Razor-Toothed Fury",
     "name": "Razor-Toothed Fury",
-    "class": "Raging Cannibal",
+    "class": "Barbarian",
     "description": "When using her bite attack, the raging cannibal can take a -%1 penalty on her attack roll to add %2 points of bleed damage to the damage dealt.|((BarbarianLVL)-2)/4|(((BarbarianLVL)-2)/4)*2",
     "raw_tokens": [
       {

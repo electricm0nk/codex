@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Kapenia Dancer ~ Weapon Focus",
     "name": "Weapon Focus",
-    "class": "Kapenia Dancer",
+    "class": "Magus",
     "description": "At 1st level, a kapenia dancer gains Weapon Focus (Bladed Scarf) as a bonus feat.",
     "raw_tokens": [
       {

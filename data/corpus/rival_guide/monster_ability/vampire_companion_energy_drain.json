@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:19Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Vampire Companion ~ Energy Drain",
+    "delivery": "Supernatural",
+    "description": "A creature hit by a vampire companion's slam (or other natural weapon) gains one negative level. This ability only triggers once per round, regardless of the number of attacks a vampire companion makes.",
+    "description_variables": [
+      "EnergyDrainDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "rival_guide:monster_ability:vampire_companion_energy_drain",
+    "name": "Energy Drain",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.47",
+    "traits": [
+      "VampiricAnimalCompanion"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_abilities_race.lst",
+    "sha256": "629ebabe739b0154473332d946b6f422fd2de543672333e1968fc89f591c8c67",
+    "line": 18,
+    "record_key": "Vampire Companion ~ Energy Drain"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

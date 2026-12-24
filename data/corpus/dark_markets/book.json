@@ -9,82 +9,67 @@
           "dark_markets:class:balanced_scale_of_abadar"
         ]
       },
+      "files": [
+        "dm_classes.lst"
+      ],
       "held": 0,
       "pcgen": 1
     },
     "class_feature": {
       "excluded": {},
+      "files": [
+        "dm_abilities_class.lst"
+      ],
       "held": 6,
       "pcgen": 6
     },
     "equipment": {
       "excluded": {},
+      "files": [
+        "dm_equip_arms_armor.lst",
+        "dm_equip_general.lst",
+        "dm_equip_magic_items.lst"
+      ],
       "held": 44,
       "pcgen": 44
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "dm_feats.lst"
+      ],
       "held": 5,
       "pcgen": 5
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dark_markets:monster:aluum",
-          "dark_markets:monster:dhabba",
-          "dark_markets:monster:eel_sand",
-          "dark_markets:monster:ghul"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "dm_races.lst"
+      ],
+      "held": 4,
       "pcgen": 4
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dark_markets:monster_ability:aluum_immunity_to_magic",
-          "dark_markets:monster_ability:aluum_paralysis",
-          "dark_markets:monster_ability:dhabba_poison",
-          "dark_markets:monster_ability:erupt",
-          "dark_markets:monster_ability:ghul_bleed",
-          "dark_markets:monster_ability:ghul_change_shape",
-          "dark_markets:monster_ability:ghul_cursed_claws",
-          "dark_markets:monster_ability:ghul_genie_kin",
-          "dark_markets:monster_ability:ghul_rend",
-          "dark_markets:monster_ability:ghul_skills",
-          "dark_markets:monster_ability:greater_ghul_bonus_feats",
-          "dark_markets:monster_ability:greater_ghul_change_shape",
-          "dark_markets:monster_ability:greater_ghul_create_spawn",
-          "dark_markets:monster_ability:greater_ghul_dr",
-          "dark_markets:monster_ability:greater_ghul_greater_invisibility",
-          "dark_markets:monster_ability:greater_ghul_heat",
-          "dark_markets:monster_ability:greater_ghul_metalmorph",
-          "dark_markets:monster_ability:greater_ghul_water_s_fury",
-          "dark_markets:monster_ability:greater_ghul_whirlwind",
-          "dark_markets:monster_ability:sandwalking",
-          "dark_markets:monster_ability:soul_shriek"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "dm_abilities_race.lst"
+      ],
+      "held": 21,
       "pcgen": 21
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "dark_markets:spell:euphoric_cloud",
-          "dark_markets:spell:night_blindness",
-          "dark_markets:spell:pesh_addiction",
-          "dark_markets:spell:pesh_addiction_lesser",
-          "dark_markets:spell:pesh_vigor",
-          "dark_markets:spell:suffocation_instant",
-          "dark_markets:spell:suffocation_slow"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "dm_spells.lst"
+      ],
+      "held": 7,
       "pcgen": 7
     },
     "template": {
       "excluded": {},
+      "files": [
+        "dm_templates.lst"
+      ],
       "held": 11,
       "pcgen": 11
     }
@@ -92,7 +77,7 @@
   "license": {
     "copyright_lines": 6,
     "isogl": true,
-    "records_processed": 66,
+    "records_processed": 98,
     "records_redacted": 2,
     "third_party_copyright_lines": [
       3,
@@ -197,6 +182,11 @@
         "at": 77
       }
     ],
+    "monster_data_package": [
+      {
+        "at": 31
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 56,
@@ -283,21 +273,6 @@
       "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
       "what": "class: 1 unit(s) not made in the lane",
       "where": "data/corpus/dark_markets/class/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
-      "what": "monster: 4 unit(s) not made in the lane",
-      "where": "data/corpus/dark_markets/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
-      "what": "monster_ability: 21 unit(s) not made in the lane",
-      "where": "data/corpus/dark_markets/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id dark_markets --pcgen-path pathfinder/paizo/campaign_setting/dark_markets (after the join's generators), then check",
-      "what": "spell: 7 unit(s) not made in the lane",
-      "where": "data/corpus/dark_markets/spell/"
     },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/dark_markets\"/*.pcc",

@@ -12,17 +12,12 @@
       "pcgen": 12
     },
     "companion": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heart_of_the_jungle:companion:companion_advancement_pygmy_hippopotamus",
-          "heart_of_the_jungle:companion:companion_pygmy_hippopotamus"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hotj_abilities_companion.lst",
         "hotj_races_companion.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "equipment": {
@@ -42,47 +37,26 @@
       "pcgen": 1
     },
     "monster": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heart_of_the_jungle:monster:angazhani",
-          "heart_of_the_jungle:monster:botfly_giant",
-          "heart_of_the_jungle:monster:botfly_swarm",
-          "heart_of_the_jungle:monster:pygmy_hippopotamus",
-          "heart_of_the_jungle:monster:treant_tobongo"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hotj_races.lst"
       ],
-      "held": 0,
+      "held": 5,
       "pcgen": 5
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "heart_of_the_jungle:monster_ability:angazhani_martial_training",
-          "heart_of_the_jungle:monster_ability:botfly_swarm_infestation",
-          "heart_of_the_jungle:monster_ability:giant_botfly_infestation",
-          "heart_of_the_jungle:monster_ability:hippopotamus_blood_sweat",
-          "heart_of_the_jungle:monster_ability:hippopotamus_hold_breath",
-          "heart_of_the_jungle:monster_ability:tobongo_animate_trees",
-          "heart_of_the_jungle:monster_ability:tobongo_curse_of_barkflesh",
-          "heart_of_the_jungle:monster_ability:tobongo_double_damage",
-          "heart_of_the_jungle:monster_ability:tobongo_shake_the_earth",
-          "heart_of_the_jungle:monster_ability:tobongo_treespeech"
-        ]
-      },
+      "excluded": {},
       "files": [
         "hotj_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 10,
       "pcgen": 10
     }
   },
   "license": {
     "copyright_lines": 13,
     "isogl": true,
-    "records_processed": 15,
+    "records_processed": 32,
     "records_redacted": 0,
     "third_party_copyright_lines": [
       4,
@@ -107,6 +81,11 @@
       {
         "at": 59,
         "date": "2010-07"
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 7
       }
     ],
     "equipment_catalog_book": [
@@ -145,25 +124,15 @@
       {
         "at": 49
       }
+    ],
+    "monster_data_package": [
+      {
+        "at": 33
+      }
     ]
   },
   "schema_version": 1,
   "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
-      "what": "companion: 2 unit(s) not made in the lane",
-      "where": "data/corpus/heart_of_the_jungle/companion/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
-      "what": "monster: 5 unit(s) not made in the lane",
-      "where": "data/corpus/heart_of_the_jungle/monster/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id heart_of_the_jungle --pcgen-path pathfinder/paizo/campaign_setting/heart_of_the_jungle (after the join's generators), then check",
-      "what": "monster_ability: 10 unit(s) not made in the lane",
-      "where": "data/corpus/heart_of_the_jungle/monster_ability/"
-    },
     {
       "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/heart_of_the_jungle\"/*.pcc",
       "what": "third-party COPYRIGHT line(s) [4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",

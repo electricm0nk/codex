@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Wyrmwitch ~ Draconic Patronage",
     "name": "Draconic Patronage",
-    "class": "Wyrmwitch",
+    "class": "Witch",
     "description": "A wyrmwitch must select a draconic patron when he gains this archetype. This patron is a vague and mysterious force, granting the wyrmwitch power for reasons that he might not entirely understand. While these forces need not be named, they typically hold influence over particular forces. At 2nd level, and every two levels thereafter, a wyrmwitch's patron adds new spells to a wyrmwitch's list of spells known. These spells are also automatically added to the list of spells stored by the wyrmwitch's hoard. The spells gained depend upon the patron chosen. Each patron is listed by its draconic category. Its actual name is up to the GM and the witch to decide.",
     "raw_tokens": [
       {

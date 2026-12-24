@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Psychic Discipline Pageantry ~ Ritual Unity",
     "name": "Ritual Unity",
-    "class": "Psychic Discipline Pageantry",
+    "class": "Psychic",
     "description": "You receive a +2 bonus on all skill checks attempted as part of an occult ritual (Pathfinder RPG Occult Adventures 208). When you take the aid another action to assist an ally with a skill check and succeed at a DC 20 check, you impart a +4 bonus to your ally instead. When you successfully aid an ally in this way, you regain 1 point in your phrenic pool.",
     "raw_tokens": [
       {

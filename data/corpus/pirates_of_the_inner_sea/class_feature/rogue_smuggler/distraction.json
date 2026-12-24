@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Rogue Smuggler ~ Distraction",
     "name": "Distraction",
-    "class": "Rogue Smuggler",
+    "class": "Rogue",
     "description": "You can use patter and body language to deflect searchers from hidden items. You may make a Bluff check opposed by a searcher's Perception check when a searcher looks for items you have concealed. If the your Bluff check succeeds, the searcher must make a second Perception check and take the lower of the two rolls.",
     "raw_tokens": [
       {

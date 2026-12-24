@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dungeon Rover ~ Subterranean Stride",
     "name": "Subterranean Stride",
-    "class": "Dungeon Rover",
+    "class": "Ranger",
     "description": "A Dungeon Rover is never slowed by difficult terrain while underground. However, areas that are enchanted or magically manipulated to impede motion still affect him.",
     "raw_tokens": [
       {

@@ -12,15 +12,11 @@
       "pcgen": 35
     },
     "class_feature": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_angels:class_feature:martyred_bloodline"
-        ]
-      },
+      "excluded": {},
       "files": [
         "support/boa_abilities_class_acg.lst"
       ],
-      "held": 0,
+      "held": 1,
       "pcgen": 1
     },
     "domain": {
@@ -40,16 +36,11 @@
       "pcgen": 13
     },
     "monster_ability": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_angels:monster_ability:variant_aasimar_ability_breath_weapon",
-          "blood_of_angels:monster_ability:variant_aasimar_ability_channel_positive_energy"
-        ]
-      },
+      "excluded": {},
       "files": [
         "boa_abilities_race.lst"
       ],
-      "held": 0,
+      "held": 2,
       "pcgen": 2
     },
     "race_trait": {
@@ -69,17 +60,11 @@
       "pcgen": 1
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "blood_of_angels:spell:masterpiece_pallavi_of_nirvana_s_blossoming",
-          "blood_of_angels:spell:masterpiece_rondeau_of_heavenly_order",
-          "blood_of_angels:spell:masterpiece_symphony_of_the_elysian_heart"
-        ]
-      },
+      "excluded": {},
       "files": [
         "boa_spells.lst"
       ],
-      "held": 0,
+      "held": 3,
       "pcgen": 3
     },
     "template": {
@@ -102,7 +87,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 176,
+    "records_processed": 182,
     "records_redacted": 2,
     "third_party_copyright_lines": []
   },
@@ -176,6 +161,11 @@
     "ingest_diagnostic_order": [
       {
         "at": 64
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 26
       }
     ],
     "rule_set_book_content_dump": [
@@ -259,21 +249,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels (after the join's generators), then check",
-      "what": "class_feature: 1 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_angels/class_feature/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels (after the join's generators), then check",
-      "what": "monster_ability: 2 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_angels/monster_ability/"
-    },
-    {
-      "command": "python3 scripts/book_lane.py run --id blood_of_angels --pcgen-path pathfinder/paizo/player_companion/blood_of_angels (after the join's generators), then check",
-      "what": "spell: 3 unit(s) not made in the lane",
-      "where": "data/corpus/blood_of_angels/spell/"
-    }
-  ]
+  "todo": []
 }

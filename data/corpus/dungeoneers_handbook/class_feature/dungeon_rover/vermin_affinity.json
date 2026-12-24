@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Dungeon Rover ~ Vermin Affinity",
     "name": "Vermin Affinity",
-    "class": "Dungeon Rover",
+    "class": "Ranger",
     "description": "A Dungeon Rover gains the ability to improve the attitude of mindless subterranean creatures. This ability functions as the wild empathy class feature, except a dungeon rover can influence any vermin (even those without Intelligence scores) instead of animals. Additionally, a dungeon rover can influence oozes with a -4 penalty on his vermin affinity check.",
     "raw_tokens": [
       {

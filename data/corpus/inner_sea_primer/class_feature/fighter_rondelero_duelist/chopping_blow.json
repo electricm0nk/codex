@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-24T02:48:05Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Fighter Rondelero Duelist ~ Chopping Blow",
     "name": "Chopping Blow",
-    "class": "Fighter Rondelero Duelist",
+    "class": "Fighter",
     "description": "You can make a single melee attack with a falcata. If the attack hits, you may make a sunder combat maneuver against the target of your attack as a free action that does not provoke an attack of opportunity.",
     "raw_tokens": [
       {

@@ -49,18 +49,11 @@
       "pcgen": 52
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "armor_masters_handbook:spell:guardian_armor",
-          "armor_masters_handbook:spell:revenant_armor",
-          "armor_masters_handbook:spell:shield_of_shards",
-          "armor_masters_handbook:spell:spiritual_squire"
-        ]
-      },
+      "excluded": {},
       "files": [
         "amh_spells.lst"
       ],
-      "held": 0,
+      "held": 4,
       "pcgen": 4
     },
     "trait": {
@@ -75,7 +68,7 @@
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 233,
+    "records_processed": 237,
     "records_redacted": 16,
     "third_party_copyright_lines": []
   },
@@ -304,11 +297,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id armor_masters_handbook --pcgen-path pathfinder/paizo/player_companion/armor_masters_handbook (after the join's generators), then check",
-      "what": "spell: 4 unit(s) not made in the lane",
-      "where": "data/corpus/armor_masters_handbook/spell/"
-    }
-  ]
+  "todo": []
 }

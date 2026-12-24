@@ -5,29 +5,34 @@
   "kinds": {
     "equipment": {
       "excluded": {},
+      "files": [
+        "ctr_equip_arms_armor.lst",
+        "ctr_equip_magic_items.lst"
+      ],
       "held": 36,
       "pcgen": 36
     },
     "feat": {
       "excluded": {},
+      "files": [
+        "ctr_feats.lst"
+      ],
       "held": 2,
       "pcgen": 2
     },
     "spell": {
-      "excluded": {
-        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
-          "classic_treasures_revisited:spell:retrieve_item",
-          "classic_treasures_revisited:spell:spherescry"
-        ]
-      },
-      "held": 0,
+      "excluded": {},
+      "files": [
+        "ctr_spells.lst"
+      ],
+      "held": 2,
       "pcgen": 2
     }
   },
   "license": {
     "copyright_lines": 4,
     "isogl": true,
-    "records_processed": 38,
+    "records_processed": 40,
     "records_redacted": 3,
     "third_party_copyright_lines": []
   },
@@ -205,11 +210,5 @@
     ]
   },
   "schema_version": 1,
-  "todo": [
-    {
-      "command": "python3 scripts/book_lane.py run --id classic_treasures_revisited --pcgen-path pathfinder/paizo/campaign_setting/classic_treasures_revisited (after the join's generators), then check",
-      "what": "spell: 2 unit(s) not made in the lane",
-      "where": "data/corpus/classic_treasures_revisited/spell/"
-    }
-  ]
+  "todo": []
 }

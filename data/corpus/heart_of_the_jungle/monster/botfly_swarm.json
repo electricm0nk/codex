@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:53:11Z",
+  "data": {
+    "ability_keys": [
+      "heart_of_the_jungle:monster_ability:botfly_swarm_infestation"
+    ],
+    "challenge_rating": "4",
+    "corpus_key": "Botfly Swarm",
+    "external_ability_refs": [
+      "Flight Maneuverability"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "heart_of_the_jungle:monster:botfly_swarm",
+    "monster_class": "Vermin:9",
+    "name": "Botfly Swarm",
+    "natural_attacks": [
+      {
+        "damage_dice": "2d6",
+        "name": "Swarm"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Vermin",
+    "size": "F",
+    "source_page": "p.59",
+    "speeds": [
+      {
+        "feet": 0,
+        "mode": "Walk"
+      },
+      {
+        "feet": 60,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": -8
+      },
+      {
+        "ability": "CHA",
+        "amount": -8
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_races.lst",
+    "sha256": "cea04009738a614642ff94e1a179f58d879531c2c1a0c7076adbb14d0623a348",
+    "line": 9,
+    "record_key": "Botfly Swarm"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

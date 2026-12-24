@@ -1,11 +1,11 @@
 {
   "population": "in_scope",
   "completeness": "full",
-  "ingested_at": "2026-12-23T16:29:37Z",
+  "ingested_at": "2026-12-24T06:47:31Z",
   "data": {
     "key": "Gloom Chymist ~ Gloom",
     "name": "Gloom",
-    "class": "Gloom Chymist",
+    "class": "Alchemist",
     "description": "You can use %1 Glooms each day. Glooms are considered weapons and can be selected using feats such as Point-Blank Shot and Weapon Focus. On a direct hit, your Gloom inflicts 1d%2+%3 points of cold damage. Your Glooms also inflict an additional %4d%2 points of cold damage that is not multiplied on a critical hit or by using feats such as Vital Strike. Splash damage from an your Gloom is always equal to the Gloom's minimum damage (%5). Those caught in the splash damage can attempt a DC %6 Reflex save for half damage.|AlchemistGloomTimes|AlchemistGloomDiceSize|AlchemistGloomDamageBonus|AlchemistGloomAdditionalDice|AlchemistGloomSplashDamage|AlchemistGloomDC|!PRERULE:1,FullAbilityDisplay You are adept at swiftly mixing various volatile chemicals and infusing them with their magical reserves to create powerful Glooms that you can hurl at your enemies. You can use %1 Glooms each day. Glooms are unstable, and if not used in the round they are created, they degrade and become inert - their method of creation prevents large volumes of explosive material from being created and stored. In order to create a Gloom, you must use a small vial containing an ounce of liquid catalyst - you can create this liquid catalyst from small amounts of chemicals from an alchemy lab, and these supplies can be readily refilled in the same manner as a spellcaster's component pouch. Most alchemists create a number of catalyst vials at the start of the day equal to the total number of Glooms they can create in that day - once created, a catalyst vial remains usable for years. Drawing the components of, creating, and throwing a Gloom requires a standard action that provokes an attack of opportunity. Thrown Glooms have a range of 20 feet and use the Throw Splash Weapon special attack. Glooms are considered weapons and can be selected using feats such as Point-Blank Shot and Weapon Focus. On a direct hit, your Gloom inflicts 1d%2+%3 points of fire damage. Your Glooms also inflict an additional %4d%2 points of fire damage that is not multiplied on a critical hit or by using feats such as Vital Strike. Splash damage from an your Gloom is always equal to the Gloom's minimum damage (%5). Those caught in the splash damage can attempt a DC %6 Reflex save for half damage.|AlchemistGloomTimes|AlchemistGloomDiceSize|AlchemistGloomDamageBonus|AlchemistGloomAdditionalDice|AlchemistGloomSplashDamage|AlchemistGloomDC|PRERULE:1,FullAbilityDisplay",
     "raw_tokens": [
       {
