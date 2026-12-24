@@ -3182,7 +3182,8 @@ mod tests {
         // fighter 50 -> 52 (+evangelist, +pure_legion_enforcer).
         // + technology_guide's Technomancer (PRESPELLTYPE Arcane): wizard 15 -> 16.
         // + the STC-50 batch 1 bloatmage (arcane): wizard 16 -> 17.
-        assert_eq!(wizard_only, 17, "measured wizard-only prestige carrier count moved off 17");
+        // + the fourth batch's Envoy of Balance (PRESPELLTYPE:1,Arcane=3,Divine=3, an `Any` gate): wizard 17 -> 18.
+        assert_eq!(wizard_only, 18, "measured wizard-only prestige carrier count moved off 18");
         // + the STC-50 batch 1 mystery cultist (divine): cleric 5 -> 6.
         assert_eq!(cleric_only, 6, "measured cleric-only prestige carrier count moved off 6");
         // + the STC-50 batch 1 balanced scale of abadar: fighter 52 -> 53.
