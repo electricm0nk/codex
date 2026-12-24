@@ -54,13 +54,14 @@ Only the lead writes this file. Card state lives in YouTrack (`youtrack.md`).
 - 2026-12-24 09:30: #462 round 2 was red on one slow test (`rules_core::class_census::tests::no_computed_class_is_unoffered_without_a_named_reason`, prestige literal 78 beside 79). Fix round 2 pushed `2f7cbda5ab`. Round 3 of the check runs.
 - 2026-12-24 12:45: `stc50/big-join` fix rounds 1 to 4 are pushed (head `5a65103895`, receipt `artifacts/joins/big-join.md`): feat identity collision, equipment prices, wiring class restamp, import speed, then the slow pins. Round 4 ran all 98 root slow rows and 88 of 280 desktop slow rows (figures from the agent result, run `wf_9c0f5289-9f1`). Two tests stay red: the Viking Bonus Feat gap notice (`ability_budget`) and ammunition with DAMAGE that gets an attack row (`character_hub`).
 - 2026-12-24 12:55: run 5 started (`wf_72080138-b38`): one agent fixes the two red tests, one agent runs the desktop slow rows that never ran (own tree `.worktrees/stc50-big-slow`, branch `stc50/big-join-slow`), then one agent merges both into `stc50/big-join`. No pull request for batches 5 to 13 is open: the operator has not said if they go in one, three or nine pull requests (ruling D-4 says one per batch).
+- 2026-12-24 14:32: #462 round 3 green; merged into `develop` with `scripts/merge_pr.sh 462` (merge commit `4bdd36822f`). CODEX-210, CODEX-211 and CODEX-212 set Done. In `develop` now: 35 books of this package (11 + 24). Build run 51653480943 runs.
 
 ## Batches
 
 | Batch | Lanes Done | PR | Check | Merged | Alpha |
 |---|---|---|---|---|---|
 | 1 | 9 of 9 and 2 pilot books | #461 | round 1 red (package name guard), round 2 red (root and desktop tests), round 3 red (3 pins), round 4 green on `3f9a9c64a4` (`gh pr checks 461`: 13 of 13 pass) | 2026-12-23 23:10, merge commit `4d8403e04d` | `alpha-v0.50.201-4d8403e0` (build run 51506729131 green: `gh run view 51506729131`) |
-| 2 to 4 | 24 books (7, 8, 9) | #462 | round 1 red (2 root tests, 2 desktop tests), fixed in `482989b24a`; round 2 red (one slow class census test, a stale prestige literal 78), fixed in `2f7cbda5ab`; round 3 runs since 2026-12-24 about 09:30 (`gh pr view 462 --json statusCheckRollup`) | | |
+| 2 to 4 | 24 books (7, 8, 9) | #462 | round 1 red (2 root tests, 2 desktop tests), fixed in `482989b24a`; round 2 red (one slow class census test, a stale prestige literal 78), fixed in `2f7cbda5ab`; round 3 green on `2f7cbda5ab` (`gh pr view 462 --json statusCheckRollup`: 7 of 7 SUCCESS) | 2026-12-24 14:32, merge commit `4bdd36822f` | build run 51653480943 runs |
 
 ## Open blockers
 
