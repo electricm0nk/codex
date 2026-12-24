@@ -1,0 +1,33 @@
+{
+  "campaign": "Carrion Crown Player's Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "carrion_crown_players_guide",
+  "kinds": {
+    "trait": {
+      "excluded": {},
+      "files": [
+        "ccpg_abilities.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 6,
+    "records_redacted": 1,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/carrion_crown/players_guide",
+  "schema_version": 1,
+  "todo": []
+}

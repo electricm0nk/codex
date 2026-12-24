@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:52Z",
+  "data": {
+    "key": "Chain Spirit",
+    "name": "Chain Spirit",
+    "description": "As a standard action, once per day, a chained spirit can attempt to chain any evil-aligned intelligent, corporeal creature it can detect.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, once per day, a chained spirit can attempt to chain any evil-aligned intelligent, corporeal creature it can detect."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_abilities.lst",
+    "sha256": "0b357e3f029057480889535a758b8b5163bb54e7e8ffab7a49e57ed54c2e4312",
+    "line": 8,
+    "record_key": "Chain Spirit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

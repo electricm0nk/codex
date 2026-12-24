@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:19Z",
+  "data": {
+    "key": "Unhappy Childhood (Tortured)",
+    "name": "Unhappy Childhood (Tortured)",
+    "description": "You spent a period of time as one of Gaedren's enslaved orphans. Maybe you were abducted from your parent's home or during a trip to the market. Perhaps the irresponsible matron who ruled your orphanage traded you to him in return for a desperately needed loan of money. Or perhaps you, like most of Gaedren's slaves, were merely a child of the street who succumbed to his promise of regular meals and a roof in return for what he said would be \"a little light work.\" Whatever the case, you spent several years of your life as one of his \"Little Lamms\" before escaping. You've nursed a grudge for the old man ever since. Gaedren tortured you and left you for dead on a garbage heap after you made one too many errors. Your scars and memories have honed your reaction speed and make you rather jumpy. You gain a +1 trait bonus on Reflex saves.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Unhappy Childhood (Tortured)],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You spent a period of time as one of Gaedren's enslaved orphans. Maybe you were abducted from your parent's home or during a trip to the market. Perhaps the irresponsible matron who ruled your orphanage traded you to him in return for a desperately needed loan of money. Or perhaps you, like most of Gaedren's slaves, were merely a child of the street who succumbed to his promise of regular meals and a roof in return for what he said would be \"a little light work.\" Whatever the case, you spent several years of your life as one of his \"Little Lamms\" before escaping. You've nursed a grudge for the old man ever since. Gaedren tortured you and left you for dead on a garbage heap after you made one too many errors. Your scars and memories have honed your reaction speed and make you rather jumpy. You gain a +1 trait bonus on Reflex saves."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_abilities.lst",
+    "sha256": "e1fa7ab137cd46ad23a5dafcf00e5fdda71f1b777783563cfee2b64cd3be29fc",
+    "line": 17,
+    "record_key": "Unhappy Childhood (Tortured)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

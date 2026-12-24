@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:04:23Z",
+  "data": {
+    "key": "Expert Climber",
+    "name": "Expert Climber",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Expert Climber (Ex)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb|8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_abilities.lst",
+    "sha256": "f8e57df92858e31671b079d0b2a67929feba18e9503d28a4e85d4f9b22bffe08",
+    "line": 49,
+    "record_key": "Expert Climber"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

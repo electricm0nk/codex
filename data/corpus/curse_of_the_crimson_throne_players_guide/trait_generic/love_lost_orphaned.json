@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:19Z",
+  "data": {
+    "key": "Love Lost (Orphaned)",
+    "name": "Love Lost (Orphaned)",
+    "description": "Your only surviving parent was knifed to death in a dark alley one night. You were called to the scene by the Korvosan Guard to identify the body, and as rough as that was for you, you also noticed a ring was missing from the body. Whoever murdered your loved one stole that ring--you're convinced of it. You had to grow up fast to take care of your siblings or to handle your family's matters and were forced from an early age to support yourself. You gain a +2 trait bonus on one of the following skills: Craft, Perform, or Profession. You've done some investigation on your own and recently found the ring for sale at a local merchant. Although, to your great frustration, you can't afford yet to buy it back, the merchant did tell you from whom he purchased the ring: a man named Gaedren Lamm. It seems likely this criminal is the one who killed your loved one, or at the very least knows who did. The only problem is finding him.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Love Lost (Orphaned)],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your only surviving parent was knifed to death in a dark alley one night. You were called to the scene by the Korvosan Guard to identify the body, and as rough as that was for you, you also noticed a ring was missing from the body. Whoever murdered your loved one stole that ring--you're convinced of it. You had to grow up fast to take care of your siblings or to handle your family's matters and were forced from an early age to support yourself. You gain a +2 trait bonus on one of the following skills: Craft, Perform, or Profession. You've done some investigation on your own and recently found the ring for sale at a local merchant. Although, to your great frustration, you can't afford yet to buy it back, the merchant did tell you from whom he purchased the ring: a man named Gaedren Lamm. It seems likely this criminal is the one who killed your loved one, or at the very least knows who did. The only problem is finding him."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Craft|TYPE=Perform|TYPE=Profession"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|2|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_abilities.lst",
+    "sha256": "e1fa7ab137cd46ad23a5dafcf00e5fdda71f1b777783563cfee2b64cd3be29fc",
+    "line": 12,
+    "record_key": "Love Lost (Orphaned)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

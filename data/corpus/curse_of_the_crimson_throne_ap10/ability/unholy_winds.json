@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:23Z",
+  "data": {
+    "key": "Unholy Winds",
+    "name": "Unholy Winds",
+    "description": "DC %1 Fortitude|UnholyWindDC",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Aura"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnholyWindDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 Fortitude|UnholyWindDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnholyWindDC|10+(HD/2)+"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_abilities.lst",
+    "sha256": "f8e57df92858e31671b079d0b2a67929feba18e9503d28a4e85d4f9b22bffe08",
+    "line": 10,
+    "record_key": "Unholy Winds"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

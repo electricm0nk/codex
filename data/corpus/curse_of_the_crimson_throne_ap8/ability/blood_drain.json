@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Nosferatu Blood Drain",
+    "name": "Blood Drain",
+    "description": "A nosferatu can suck blood from a helpless, willing, or grappled living victim with its fangs by making a successful grapple check. If it pins the foe, it drains blood, draining 1d4 points of Constitution and Wisdom each round the pin is maintained. On each round it drains blood, the nosferatu gains 5 temporary hit points that last for 1 hour (up to a maximum number of temporary hit points equal to its full normal hit points).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nosferatu Blood Drain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.AttackOption"
+      },
+      {
+        "key": "DESC",
+        "value": "A nosferatu can suck blood from a helpless, willing, or grappled living victim with its fangs by making a successful grapple check. If it pins the foe, it drains blood, draining 1d4 points of Constitution and Wisdom each round the pin is maintained. On each round it drains blood, the nosferatu gains 5 temporary hit points that last for 1 hour (up to a maximum number of temporary hit points equal to its full normal hit points)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.269"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_abilities.lst",
+    "sha256": "3f7714ecbf5d5b4bca8c8ab9a84904c6c9d7209a5c7d25592455aa46fe514123",
+    "line": 17,
+    "record_key": "Nosferatu Blood Drain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

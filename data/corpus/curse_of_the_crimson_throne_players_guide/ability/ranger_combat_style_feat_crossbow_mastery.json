@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:19Z",
+  "data": {
+    "key": "Ranger Combat Style Feat ~ Crossbow Mastery",
+    "name": "Ranger Combat Style Feat ~ Crossbow Mastery",
+    "description": "You can load crossbows with blinding speed and even fire them in melee with little fear of reprisal.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "RangerBonusFeat"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Archery"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Manyshot,Crossbow Mastery"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "CombatStyleLVL,6"
+      },
+      {
+        "key": "DESC",
+        "value": "You can load crossbows with blinding speed and even fire them in melee with little fear of reprisal."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Crossbow Mastery"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_abilities.lst",
+    "sha256": "e1fa7ab137cd46ad23a5dafcf00e5fdda71f1b777783563cfee2b64cd3be29fc",
+    "line": 35,
+    "record_key": "Ranger Combat Style Feat ~ Crossbow Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

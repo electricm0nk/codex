@@ -1,0 +1,141 @@
+{
+  "campaign": "Curse of the Crimson Throne Player's Guide (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "curse_of_the_crimson_throne_players_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "cotctpg_abilities.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "companion": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_players_guide:companion:companion_hippogriff"
+        ]
+      },
+      "files": [
+        "cotctpg_races_companion.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_players_guide:equipment:barbarian_chew",
+          "curse_of_the_crimson_throne_players_guide:equipment:doctor_s_mask",
+          "curse_of_the_crimson_throne_players_guide:equipment:earth_breaker",
+          "curse_of_the_crimson_throne_players_guide:equipment:harrow_deck",
+          "curse_of_the_crimson_throne_players_guide:equipment:hide_shirt",
+          "curse_of_the_crimson_throne_players_guide:equipment:klar",
+          "curse_of_the_crimson_throne_players_guide:equipment:klar_as_weapon",
+          "curse_of_the_crimson_throne_players_guide:equipment:perfume_common_1_dose",
+          "curse_of_the_crimson_throne_players_guide:equipment:perfume_exotic_1_dose",
+          "curse_of_the_crimson_throne_players_guide:equipment:sawtooth_sabre",
+          "curse_of_the_crimson_throne_players_guide:equipment:scarf_bladed",
+          "curse_of_the_crimson_throne_players_guide:equipment:scarf_pocketed",
+          "curse_of_the_crimson_throne_players_guide:equipment:scarf_reinforced",
+          "curse_of_the_crimson_throne_players_guide:equipment:shoanti_bola",
+          "curse_of_the_crimson_throne_players_guide:equipment:starknife",
+          "curse_of_the_crimson_throne_players_guide:equipment:varisian_idol"
+        ]
+      },
+      "files": [
+        "cotctpg_equip_arms_armor.lst",
+        "cotctpg_equip_general.lst"
+      ],
+      "held": 0,
+      "pcgen": 16
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_players_guide:feat:acadamae_graduate",
+          "curse_of_the_crimson_throne_players_guide:feat:harrowed",
+          "curse_of_the_crimson_throne_players_guide:feat:sable_company_marine",
+          "curse_of_the_crimson_throne_players_guide:feat:shingle_runner"
+        ]
+      },
+      "files": [
+        "cotctpg_feats.lst"
+      ],
+      "held": 0,
+      "pcgen": 4
+    },
+    "language": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_players_guide:language:shoanti"
+        ]
+      },
+      "files": [
+        "cotctpg_languages.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "cotctpg_abilities.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 18,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide",
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_players_guide --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide (after the join's generators), then check",
+      "what": "companion: 1 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_players_guide/companion/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_players_guide --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide (after the join's generators), then check",
+      "what": "equipment: 16 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_players_guide/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_players_guide --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide (after the join's generators), then check",
+      "what": "feat: 4 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_players_guide/feat/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_players_guide --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide (after the join's generators), then check",
+      "what": "language: 1 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_players_guide/language/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/*.pcc"
+    }
+  ]
+}
