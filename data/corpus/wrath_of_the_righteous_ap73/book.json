@@ -73,6 +73,22 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 99,
+        "date": "2013-09"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 75
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

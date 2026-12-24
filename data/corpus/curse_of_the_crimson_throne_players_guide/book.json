@@ -110,6 +110,45 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 68,
+        "date": "2008-02"
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 0
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 55
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 61,
+        "variant": "CurseOfTheCrimsonThronePlayersGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 61,
+        "variant": "CurseOfTheCrimsonThronePlayersGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 61,
+        "variant": "CurseOfTheCrimsonThronePlayersGuide"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

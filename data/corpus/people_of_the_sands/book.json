@@ -241,6 +241,128 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/people_of_the_sands",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 142,
+        "date": "2014-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 97,
+        "module": "people_of_the_sands"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 32
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 78,
+        "file": "psand_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 111
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 52
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 52
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 109,
+        "variant": "PeopleOfTheSands"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 109,
+        "variant": "PeopleOfTheSands"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 109,
+        "variant": "PeopleOfTheSands"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 88,
+        "code": "PSand"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 52,
+        "code": "PSand"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 52,
+        "code": "PSand"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 82,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "People of the Sands",
+        "lst_rel": "pathfinder/paizo/player_companion/people_of_the_sands/psand_spells.lst",
+        "spell_id": "people_of_the_sands",
+        "table_id": "people_of_the_sands/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 52,
+        "spell_id": "people_of_the_sands"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 52,
+        "spell_file": "psand_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 52
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 52
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 52,
+        "code": "PSand"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

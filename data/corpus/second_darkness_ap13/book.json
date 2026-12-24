@@ -83,6 +83,27 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/ap13",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 82,
+        "date": "2008-08"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 60
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 11
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

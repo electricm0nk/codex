@@ -106,6 +106,104 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 59,
+        "date": "2011-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 48,
+        "module": "dungeons_of_golarion"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 49
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 3
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 3
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 1
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 39,
+        "code": "DUNG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 3,
+        "code": "DUNG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 3,
+        "code": "DUNG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 33,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Dungeons of Golarion",
+        "lst_rel": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_spells.lst",
+        "spell_id": "dungeons_of_golarion",
+        "table_id": "dungeons_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 3,
+        "spell_id": "dungeons_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 3,
+        "spell_file": "dung_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 3
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 3
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 3,
+        "code": "DUNG"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

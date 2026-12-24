@@ -159,6 +159,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/people_of_the_north",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 135,
+        "date": "2013-01"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 91,
+        "module": "people_of_the_north"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 72,
+        "file": "potn_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 104
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 46
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 46
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 103,
+        "variant": "PeopleOfTheNorth"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 103,
+        "variant": "PeopleOfTheNorth"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 103,
+        "variant": "PeopleOfTheNorth"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 82,
+        "code": "POTN"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 46,
+        "code": "POTN"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 46,
+        "code": "POTN"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 76,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "People of the North",
+        "lst_rel": "pathfinder/paizo/player_companion/people_of_the_north/potn_spells.lst",
+        "spell_id": "people_of_the_north",
+        "table_id": "people_of_the_north/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 46,
+        "spell_id": "people_of_the_north"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 46,
+        "spell_file": "potn_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 46
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 46
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 46,
+        "code": "POTN"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

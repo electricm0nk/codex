@@ -133,6 +133,46 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 147,
+        "date": "2012-9"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 81,
+        "file": "vbol_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 116
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 114,
+        "variant": "VarisiaBirthplaceOfLegends"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 114,
+        "variant": "VarisiaBirthplaceOfLegends"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 114,
+        "variant": "VarisiaBirthplaceOfLegends"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

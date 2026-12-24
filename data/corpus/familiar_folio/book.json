@@ -425,6 +425,133 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/familiar_folio",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 111,
+        "date": "2014-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 69,
+        "module": "familiar_folio"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 52,
+        "file": "ff_abilities_class.lst"
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 3
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 83
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 24
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 24
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 20
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 82,
+        "variant": "FamiliarFolio"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 82,
+        "variant": "FamiliarFolio"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 82,
+        "variant": "FamiliarFolio"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 60,
+        "code": "FF"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 24,
+        "code": "FF"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 24,
+        "code": "FF"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 54,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Familiar Folio",
+        "lst_rel": "pathfinder/paizo/player_companion/familiar_folio/ff_spells.lst",
+        "spell_id": "familiar_folio",
+        "table_id": "familiar_folio/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 24,
+        "spell_id": "familiar_folio"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 24,
+        "spell_file": "ff_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 24
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 24
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 24,
+        "code": "FF"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

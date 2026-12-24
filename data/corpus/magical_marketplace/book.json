@@ -236,6 +236,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/magical_marketplace",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 128,
+        "date": "2013-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 84,
+        "module": "magical_marketplace"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 66,
+        "file": "mm_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 98
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 39
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 39
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 97,
+        "variant": "MagicalMarketplace"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 97,
+        "variant": "MagicalMarketplace"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 97,
+        "variant": "MagicalMarketplace"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 75,
+        "code": "MM"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 39,
+        "code": "MM"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 39,
+        "code": "MM"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 69,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Magical Marketplace",
+        "lst_rel": "pathfinder/paizo/player_companion/magical_marketplace/mm_spells.lst",
+        "spell_id": "magical_marketplace",
+        "table_id": "magical_marketplace/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 39,
+        "spell_id": "magical_marketplace"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 39,
+        "spell_file": "mm_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 39
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 39
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 39,
+        "code": "MM"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

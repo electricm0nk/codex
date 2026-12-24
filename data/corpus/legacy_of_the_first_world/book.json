@@ -362,6 +362,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/legacy_of_the_first_world",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 126,
+        "date": "2015-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 82,
+        "module": "legacy_of_the_first_world"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 64,
+        "file": "lotfw_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 96
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 37
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 37
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 95,
+        "variant": "LegacyOfTheFirstWorld"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 95,
+        "variant": "LegacyOfTheFirstWorld"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 95,
+        "variant": "LegacyOfTheFirstWorld"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 73,
+        "code": "LOTFW"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 37,
+        "code": "LOTFW"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 37,
+        "code": "LOTFW"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 67,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Legacy of the First World",
+        "lst_rel": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_spells.lst",
+        "spell_id": "legacy_of_the_first_world",
+        "table_id": "legacy_of_the_first_world/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 37,
+        "spell_id": "legacy_of_the_first_world"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 37,
+        "spell_file": "lotfw_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 37
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 37
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 37,
+        "code": "LOTFW"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

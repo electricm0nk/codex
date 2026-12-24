@@ -216,6 +216,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/dragonslayers_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 102,
+        "date": "2013-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 61,
+        "module": "dragonslayers_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 47,
+        "file": "dsh_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 76
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 16
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 16
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 73,
+        "variant": "DragonslayersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 73,
+        "variant": "DragonslayersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 73,
+        "variant": "DragonslayersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 52,
+        "code": "DSH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 16,
+        "code": "DSH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 16,
+        "code": "DSH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 46,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Dragonslayer's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_spells.lst",
+        "spell_id": "dragonslayers_handbook",
+        "table_id": "dragonslayers_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 16,
+        "spell_id": "dragonslayers_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 16,
+        "spell_file": "dsh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 16
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 16
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 16,
+        "code": "DSH"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

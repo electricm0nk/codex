@@ -1,0 +1,353 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "second_darkness_ap15/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "second_darkness_ap15",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Cloud of Smoke and Fire",
+      "name": "Cloud of Smoke and Fire",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "Aura"
+      ],
+      "description": "A blast shadow can, as a free action, surround itself with a cloud of smoke that burns living flesh.",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Blast Shadow"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 7,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Death Burst",
+      "name": "Death Burst",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "When a blast shadow is reduced to 0 or fewer hit points, it explodes in a blast of flame. DC 18 Reflex save for half damage.",
+      "description_variables": [
+        "DeathBurstDC"
+      ],
+      "source_page": "p.82",
+      "owners": [
+        "Blast Shadow"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 8,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Blast Shadow Claws",
+      "name": "Blast Shadow Claws",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [],
+      "description": null,
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Blast Shadow"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 9,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cutlass Spider All-Around Vision",
+      "name": "Cutlass Spider All-Around Vision",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Sense"
+      ],
+      "description": "A cutlass spider can see through the blades that makes up its body as if they were eyes and can't be flanked.",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Cutlass Spider"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 13,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Collapse",
+      "name": "Collapse",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "As a full-round action, a cutlass spider may withdraw the magical energy holding its body together and fall into a heap of blades and wooden pieces.",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Cutlass Spider"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 14,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Shared Enhancement",
+      "name": "Shared Enhancement",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Should a cutlass spider have a magical weapon incorporated into its body it shares the weapon's enhancement bonus and special abilities with all of its natural attacks.",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Cutlass Spider"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 15,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Weapon Thief",
+      "name": "Weapon Thief",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A cutlass spider that disarms an opponent incorporates the disarmed weapon into its body.",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Cutlass Spider"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 16,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cutlass Spider Hide",
+      "name": "Cutlass Spider Hide",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [],
+      "description": null,
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Cutlass Spider"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 17,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Forest Drake Immunities",
+      "name": "Forest Drake Immunities",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Immunity"
+      ],
+      "description": null,
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Forest Drake"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 21,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Acidic Cloud Breath",
+      "name": "Acidic Cloud Breath",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "60 feet range ball of acid deals 4d4 points of acid damage within the 10-foot-radius cloud, DC %1 Reflex save for half",
+      "description_variables": [
+        "AcidicCloudBreathDC"
+      ],
+      "source_page": "p.86",
+      "owners": [
+        "Forest Drake"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 22,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Speed Surge",
+      "name": "Speed Surge",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "ModifyMovement"
+      ],
+      "description": "Three times per day, a forest drake may take an additional move action",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Forest Drake"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 23,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Forest Drake Bite",
+      "name": "Forest Drake Bite",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [],
+      "description": null,
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Forest Drake"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 24,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Forest Drake Hide",
+      "name": "Forest Drake Hide",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [],
+      "description": null,
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Forest Drake"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 25,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Forest Drake Water Breathing",
+      "name": "Forest Drake Water Breathing",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A forest drake can breathe underwater indefinitely and can freely use its breath weapon and other abilities while underwater.",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Forest Drake"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 26,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Aerial Pounce",
+      "name": "Aerial Pounce",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [
+        "AttackOption"
+      ],
+      "description": "When making a raptor dive, a maftet can take a full attack.",
+      "description_variables": [],
+      "source_page": "p.88",
+      "owners": [
+        "Maftet"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 30,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Paired Weapons",
+      "name": "Paired Weapons",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A maftet is ambidextrous and fights with a scimitar in each hand.",
+      "description_variables": [],
+      "source_page": "p.88",
+      "owners": [
+        "Maftet"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 31,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Raptor Dive",
+      "name": "Raptor Dive",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [
+        "AttackOption"
+      ],
+      "description": "Maftets begin combat from the air. When airborne, they can swoop down and strike at lightning speed.",
+      "description_variables": [],
+      "source_page": "p.88",
+      "owners": [
+        "Maftet"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 32,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Runic Tattoos",
+      "name": "Runic Tattoos",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "The eldritch tattoos scribed on a maftet's body power its spell-like abilities and glow faintly when those abilities are used.",
+      "description_variables": [],
+      "source_page": "p.88",
+      "owners": [
+        "Maftet"
+      ],
+      "source_file": "ap15_abilities_race",
+      "source_line": 33,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

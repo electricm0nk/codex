@@ -179,6 +179,128 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/people_of_the_stars",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 136,
+        "date": "2014-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 92,
+        "module": "people_of_the_stars"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 73,
+        "file": "pots_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 105
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 47
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 47
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 23
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 104,
+        "variant": "PeopleOfTheStars"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 104,
+        "variant": "PeopleOfTheStars"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 104,
+        "variant": "PeopleOfTheStars"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 83,
+        "code": "PotS"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 47,
+        "code": "PotS"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 47,
+        "code": "PotS"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 77,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "People of the Stars",
+        "lst_rel": "pathfinder/paizo/player_companion/people_of_the_stars/pots_spells.lst",
+        "spell_id": "people_of_the_stars",
+        "table_id": "people_of_the_stars/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 47,
+        "spell_id": "people_of_the_stars"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 47,
+        "spell_file": "pots_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 47
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 47
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 47,
+        "code": "PotS"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

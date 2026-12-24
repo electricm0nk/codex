@@ -106,6 +106,117 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/dwarves_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 104,
+        "date": "2009-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 63,
+        "module": "dwarves_of_golarion"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 78
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 18
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 18
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 75,
+        "variant": "DwarvesOfGolarion"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 75,
+        "variant": "DwarvesOfGolarion"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 75,
+        "variant": "DwarvesOfGolarion"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 54,
+        "code": "DOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 18,
+        "code": "DOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 18,
+        "code": "DOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 48,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Dwarves of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_spells.lst",
+        "spell_id": "dwarves_of_golarion",
+        "table_id": "dwarves_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 18,
+        "spell_id": "dwarves_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 18,
+        "spell_file": "dog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 18
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 18
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 18,
+        "code": "DOG"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

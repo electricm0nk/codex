@@ -239,6 +239,128 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/monster_summoners_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 130,
+        "date": "2015-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 86,
+        "module": "monster_summoners_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 68,
+        "file": "msh_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 100
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 41
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 41
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 22
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 99,
+        "variant": "MonsterSummonersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 99,
+        "variant": "MonsterSummonersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 99,
+        "variant": "MonsterSummonersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 77,
+        "code": "MSH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 41,
+        "code": "MSH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 41,
+        "code": "MSH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 71,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Monster Summoner's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_spells.lst",
+        "spell_id": "monster_summoners_handbook",
+        "table_id": "monster_summoners_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 41,
+        "spell_id": "monster_summoners_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 41,
+        "spell_file": "msh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 41
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 41
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 41,
+        "code": "MSH"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

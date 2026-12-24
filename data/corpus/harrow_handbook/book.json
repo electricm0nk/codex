@@ -218,6 +218,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/harrow_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 116,
+        "date": "2014-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 73,
+        "module": "harrow_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 55,
+        "file": "hh_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 88
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 28
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 28
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 87,
+        "variant": "HarrowHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 87,
+        "variant": "HarrowHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 87,
+        "variant": "HarrowHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 64,
+        "code": "HH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 28,
+        "code": "HH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 28,
+        "code": "HH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 58,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "The Harrow Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/harrow_handbook/hh_spells.lst",
+        "spell_id": "harrow_handbook",
+        "table_id": "harrow_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 28,
+        "spell_id": "harrow_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 28,
+        "spell_file": "hh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 28
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 28
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 28,
+        "code": "HH"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

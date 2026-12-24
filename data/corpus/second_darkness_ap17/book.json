@@ -103,6 +103,122 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/ap17",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 86,
+        "date": "2008-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 54,
+        "module": "second_darkness_ap17"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 64
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 9
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 9
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 15
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 68,
+        "variant": "SecondDarknessAp17"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 68,
+        "variant": "SecondDarknessAp17"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 68,
+        "variant": "SecondDarknessAp17"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 45,
+        "code": "AP17"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 9,
+        "code": "AP17"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 9,
+        "code": "AP17"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 39,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Second Darkness, Chapter 5 - A Memory of Darkness (Conversion)",
+        "lst_rel": "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_spells.lst",
+        "spell_id": "second_darkness_ap17",
+        "table_id": "second_darkness_ap17/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 9,
+        "spell_id": "second_darkness_ap17"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 9,
+        "spell_file": "ap17_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 9
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 9
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 9,
+        "code": "AP17"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

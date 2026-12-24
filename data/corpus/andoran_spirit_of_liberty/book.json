@@ -145,6 +145,133 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 56,
+        "date": "2009-11"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 45,
+        "module": "andoran_spirit_of_liberty"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 19
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 38,
+        "file": "asol_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 46
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 0
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 0
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 0
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 58,
+        "variant": "AndoranSpiritOfLiberty"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 58,
+        "variant": "AndoranSpiritOfLiberty"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 58,
+        "variant": "AndoranSpiritOfLiberty"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 36,
+        "code": "ASoL"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 0,
+        "code": "ASoL"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 0,
+        "code": "ASoL"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 30,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Andoran, Spirit of Liberty",
+        "lst_rel": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_spells.lst",
+        "spell_id": "andoran_spirit_of_liberty",
+        "table_id": "andoran_spirit_of_liberty/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 0,
+        "spell_id": "andoran_spirit_of_liberty"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 0,
+        "spell_file": "asol_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 0
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 0
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 0,
+        "code": "ASoL"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

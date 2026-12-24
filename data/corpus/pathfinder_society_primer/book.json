@@ -167,6 +167,128 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/pathfinder_society_primer",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 133,
+        "date": "2013-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 89,
+        "module": "pathfinder_society_primer"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 28
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 70,
+        "file": "pfsp_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 102
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 44
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 44
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 101,
+        "variant": "PathfinderSocietyPrimer"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 101,
+        "variant": "PathfinderSocietyPrimer"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 101,
+        "variant": "PathfinderSocietyPrimer"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 80,
+        "code": "PFSP"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 44,
+        "code": "PFSP"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 44,
+        "code": "PFSP"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 74,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Pathfinder Society Primer",
+        "lst_rel": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_spells.lst",
+        "spell_id": "pathfinder_society_primer",
+        "table_id": "pathfinder_society_primer/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 44,
+        "spell_id": "pathfinder_society_primer"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 44,
+        "spell_file": "pfsp_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 44
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 44
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 44,
+        "code": "PFSP"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

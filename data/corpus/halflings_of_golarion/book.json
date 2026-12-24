@@ -132,6 +132,51 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/halflings_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 115,
+        "date": "2010-12"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 27
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 54,
+        "file": "haog_abilities_classes.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 87
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 86,
+        "variant": "HalflingsOfGolarion"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 86,
+        "variant": "HalflingsOfGolarion"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 86,
+        "variant": "HalflingsOfGolarion"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

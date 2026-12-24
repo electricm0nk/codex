@@ -191,6 +191,40 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/weapon_masters_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 148,
+        "date": "2015-12"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 117
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 115,
+        "variant": "WeaponMastersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 115,
+        "variant": "WeaponMastersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 115,
+        "variant": "WeaponMastersHandbook"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

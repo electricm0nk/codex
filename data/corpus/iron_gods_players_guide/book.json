@@ -66,6 +66,35 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/iron_gods/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 71,
+        "date": "2014-01"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 63,
+        "variant": "IronGodsPlayersGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 63,
+        "variant": "IronGodsPlayersGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 63,
+        "variant": "IronGodsPlayersGuide"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

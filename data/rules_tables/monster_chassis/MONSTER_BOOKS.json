@@ -187,6 +187,156 @@
       "monsters": "occult_adventures/monster_data/MONSTERS",
       "monster_abilities": "occult_adventures/monster_data/MONSTER_ABILITIES",
       "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "andoran_spirit_of_liberty",
+      "monsters": "andoran_spirit_of_liberty/monster_data/MONSTERS",
+      "monster_abilities": "andoran_spirit_of_liberty/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "dungeons_of_golarion",
+      "monsters": "dungeons_of_golarion/monster_data/MONSTERS",
+      "monster_abilities": "dungeons_of_golarion/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "curse_of_the_crimson_throne_ap10",
+      "monsters": "curse_of_the_crimson_throne_ap10/monster_data/MONSTERS",
+      "monster_abilities": "curse_of_the_crimson_throne_ap10/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "curse_of_the_crimson_throne_ap11",
+      "monsters": "curse_of_the_crimson_throne_ap11/monster_data/MONSTERS",
+      "monster_abilities": "curse_of_the_crimson_throne_ap11/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "curse_of_the_crimson_throne_ap12",
+      "monsters": "curse_of_the_crimson_throne_ap12/monster_data/MONSTERS",
+      "monster_abilities": "curse_of_the_crimson_throne_ap12/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "curse_of_the_crimson_throne_ap7",
+      "monsters": "curse_of_the_crimson_throne_ap7/monster_data/MONSTERS",
+      "monster_abilities": "curse_of_the_crimson_throne_ap7/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "curse_of_the_crimson_throne_ap9",
+      "monsters": "curse_of_the_crimson_throne_ap9/monster_data/MONSTERS",
+      "monster_abilities": "curse_of_the_crimson_throne_ap9/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "legacy_of_fire_players_guide",
+      "monsters": "legacy_of_fire_players_guide/monster_data/MONSTERS",
+      "monster_abilities": "legacy_of_fire_players_guide/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "reign_of_winter_ap67",
+      "monsters": "reign_of_winter_ap67/monster_data/MONSTERS",
+      "monster_abilities": "reign_of_winter_ap67/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "reign_of_winter_players_guide",
+      "monsters": "reign_of_winter_players_guide/monster_data/MONSTERS",
+      "monster_abilities": "reign_of_winter_players_guide/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "rise_of_the_runelords_rise_of_the_runelords_ae",
+      "monsters": "rise_of_the_runelords_rise_of_the_runelords_ae/monster_data/MONSTERS",
+      "monster_abilities": "rise_of_the_runelords_rise_of_the_runelords_ae/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "second_darkness_ap13",
+      "monsters": "second_darkness_ap13/monster_data/MONSTERS",
+      "monster_abilities": "second_darkness_ap13/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "second_darkness_ap14",
+      "monsters": "second_darkness_ap14/monster_data/MONSTERS",
+      "monster_abilities": "second_darkness_ap14/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "second_darkness_ap15",
+      "monsters": "second_darkness_ap15/monster_data/MONSTERS",
+      "monster_abilities": "second_darkness_ap15/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "second_darkness_ap16",
+      "monsters": "second_darkness_ap16/monster_data/MONSTERS",
+      "monster_abilities": "second_darkness_ap16/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "second_darkness_ap17",
+      "monsters": "second_darkness_ap17/monster_data/MONSTERS",
+      "monster_abilities": "second_darkness_ap17/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "second_darkness_ap18",
+      "monsters": "second_darkness_ap18/monster_data/MONSTERS",
+      "monster_abilities": "second_darkness_ap18/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "skull_and_shackles_ap55",
+      "monsters": "skull_and_shackles_ap55/monster_data/MONSTERS",
+      "monster_abilities": "skull_and_shackles_ap55/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "elemental_masters_handbook",
+      "monsters": "elemental_masters_handbook/monster_data/MONSTERS",
+      "monster_abilities": "elemental_masters_handbook/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "faiths_and_philosophies",
+      "monsters": "faiths_and_philosophies/monster_data/MONSTERS",
+      "monster_abilities": "faiths_and_philosophies/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "familiar_folio",
+      "monsters": "familiar_folio/monster_data/MONSTERS",
+      "monster_abilities": "familiar_folio/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "goblins_of_golarion",
+      "monsters": "goblins_of_golarion/monster_data/MONSTERS",
+      "monster_abilities": "goblins_of_golarion/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "monster_summoners_handbook",
+      "monsters": "monster_summoners_handbook/monster_data/MONSTERS",
+      "monster_abilities": "monster_summoners_handbook/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "people_of_the_stars",
+      "monsters": "people_of_the_stars/monster_data/MONSTERS",
+      "monster_abilities": "people_of_the_stars/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
+    },
+    {
+      "corpus_book": "qadira_gateway_to_the_east",
+      "monsters": "qadira_gateway_to_the_east/monster_data/MONSTERS",
+      "monster_abilities": "qadira_gateway_to_the_east/monster_data/MONSTER_ABILITIES",
+      "cross_table_owner_names": []
     }
   ]
 }

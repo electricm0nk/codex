@@ -408,6 +408,302 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "pathfinder_society_field_guide",
         files: &["pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_feats.lst"],
     },
+    BookInput {
+        rule_set: RuleSetId::AndoranSpiritOfLiberty,
+        slug: "andoran_spirit_of_liberty",
+        files: &["pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::BastardsOfGolarion,
+        slug: "bastards_of_golarion",
+        files: &["pathfinder/paizo/player_companion/bastards_of_golarion/bog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::CheliaxEmpireOfDevils,
+        slug: "cheliax_empire_of_devils",
+        files: &["pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::CurseOfTheCrimsonThronePlayersGuide,
+        slug: "curse_of_the_crimson_throne_players_guide",
+        files: &["pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HellsRebelsPlayersGuide,
+        slug: "hells_rebels_players_guide",
+        files: &["pathfinder/paizo/adventure_path/hells_rebels/players_guide/hrpg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::IronGodsPlayersGuide,
+        slug: "iron_gods_players_guide",
+        files: &["pathfinder/paizo/adventure_path/iron_gods/players_guide/ig_abilities_feat.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::LegacyOfFirePlayersGuide,
+        slug: "legacy_of_fire_players_guide",
+        files: &["pathfinder/paizo/adventure_path/legacy_of_fire/players_guide/lofpg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::RiseOfTheRunelordsRiseOfTheRunelordsAe,
+        slug: "rise_of_the_runelords_rise_of_the_runelords_ae",
+        files: &["pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SecondDarknessAp15,
+        slug: "second_darkness_ap15",
+        files: &["pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SecondDarknessAp16,
+        slug: "second_darkness_ap16",
+        files: &["pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SecondDarknessAp17,
+        slug: "second_darkness_ap17",
+        files: &["pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SecondDarknessPlayersGuide,
+        slug: "second_darkness_players_guide",
+        files: &["pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::IronfangInvasionAp115,
+        slug: "ironfang_invasion_ap115",
+        files: &["pathfinder/paizo/adventure_path/ironfang_invasion/ap115/ap115_abilities_feat.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::IronfangInvasionAp116,
+        slug: "ironfang_invasion_ap116",
+        files: &["pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_feat.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DragonEmpiresPrimer,
+        slug: "dragon_empires_primer",
+        files: &["pathfinder/paizo/player_companion/dragon_empires_primer/dep_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DragonslayersHandbook,
+        slug: "dragonslayers_handbook",
+        files: &["pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DungeoneersHandbook,
+        slug: "dungeoneers_handbook",
+        files: &["pathfinder/paizo/player_companion/dungeoneers_handbook/dh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::DwarvesOfGolarion,
+        slug: "dwarves_of_golarion",
+        files: &["pathfinder/paizo/player_companion/dwarves_of_golarion/dog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ElementalMastersHandbook,
+        slug: "elemental_masters_handbook",
+        files: &["pathfinder/paizo/player_companion/elemental_masters_handbook/emh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::ElvesOfGolarion,
+        slug: "elves_of_golarion",
+        files: &["pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities_feat.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::FaithsAndPhilosophies,
+        slug: "faiths_and_philosophies",
+        files: &["pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::FaithsOfBalance,
+        slug: "faiths_of_balance",
+        files: &["pathfinder/paizo/player_companion/faiths_of_balance/fob_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::FaithsOfCorruption,
+        slug: "faiths_of_corruption",
+        files: &["pathfinder/paizo/player_companion/faiths_of_corruption/foc_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::FaithsOfPurity,
+        slug: "faiths_of_purity",
+        files: &["pathfinder/paizo/player_companion/faiths_of_purity/fop_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::FamiliarFolio,
+        slug: "familiar_folio",
+        files: &["pathfinder/paizo/player_companion/familiar_folio/ff_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::GiantHuntersHandbook,
+        slug: "giant_hunters_handbook",
+        files: &["pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::GnomesOfGolarion,
+        slug: "gnomes_of_golarion",
+        files: &["pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::GoblinsOfGolarion,
+        slug: "goblins_of_golarion",
+        files: &["pathfinder/paizo/player_companion/goblins_of_golarion/goog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HalflingsOfGolarion,
+        slug: "halflings_of_golarion",
+        files: &["pathfinder/paizo/player_companion/halflings_of_golarion/haog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HarrowHandbook,
+        slug: "harrow_handbook",
+        files: &["pathfinder/paizo/player_companion/harrow_handbook/hh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HealersHandbook,
+        slug: "healers_handbook",
+        files: &["pathfinder/paizo/player_companion/healers_handbook/hhb_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HeroesOfTheHighCourt,
+        slug: "heroes_of_the_high_court",
+        files: &["pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HeroesOfTheStreet,
+        slug: "heroes_of_the_street",
+        files: &["pathfinder/paizo/player_companion/heroes_of_the_street/hots_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::HeroesOfTheWild,
+        slug: "heroes_of_the_wild",
+        files: &["pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::KnightsOfTheInnerSea,
+        slug: "knights_of_the_inner_sea",
+        files: &["pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::KoboldsOfGolarion,
+        slug: "kobolds_of_golarion",
+        files: &["pathfinder/paizo/player_companion/kobolds_of_golarion/kog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::LegacyOfDragons,
+        slug: "legacy_of_dragons",
+        files: &["pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::LegacyOfTheFirstWorld,
+        slug: "legacy_of_the_first_world",
+        files: &["pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::MagicTacticsToolbox,
+        slug: "magic_tactics_toolbox",
+        files: &["pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::MagicalMarketplace,
+        slug: "magical_marketplace",
+        files: &["pathfinder/paizo/player_companion/magical_marketplace/mm_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::MerchantsManifest,
+        slug: "merchants_manifest",
+        files: &["pathfinder/paizo/player_companion/merchants_manifest/mmf_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::MonsterSummonersHandbook,
+        slug: "monster_summoners_handbook",
+        files: &["pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::OrcsOfGolarion,
+        slug: "orcs_of_golarion",
+        files: &["pathfinder/paizo/player_companion/orcs_of_golarion/oog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::PathfinderSocietyPrimer,
+        slug: "pathfinder_society_primer",
+        files: &["pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::PathsOfTheRighteous,
+        slug: "paths_of_the_righteous",
+        files: &[
+            "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_feats.lst",
+            "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_feats_ism.lst",
+        ],
+    },
+    BookInput {
+        rule_set: RuleSetId::PeopleOfTheNorth,
+        slug: "people_of_the_north",
+        files: &["pathfinder/paizo/player_companion/people_of_the_north/potn_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::PeopleOfTheStars,
+        slug: "people_of_the_stars",
+        files: &["pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_feat.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::QadiraGatewayToTheEast,
+        slug: "qadira_gateway_to_the_east",
+        files: &["pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::QuestsAndCampaigns,
+        slug: "quests_and_campaigns",
+        files: &["pathfinder/paizo/player_companion/quests_and_campaigns/qac_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::RangedTacticsToolbox,
+        slug: "ranged_tactics_toolbox",
+        files: &["pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::PeopleOfTheRiver,
+        slug: "people_of_the_river",
+        files: &["pathfinder/paizo/player_companion/people_of_the_river/potr_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::PeopleOfTheSands,
+        slug: "people_of_the_sands",
+        files: &["pathfinder/paizo/player_companion/people_of_the_sands/psand_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SargavaTheLostColony,
+        slug: "sargava_the_lost_colony",
+        files: &["pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::SpymastersHandbook,
+        slug: "spymasters_handbook",
+        files: &[
+            "pathfinder/paizo/player_companion/spymasters_handbook/smh_feats.lst",
+            "pathfinder/paizo/player_companion/spymasters_handbook/support/smh_feats_oa.lst",
+        ],
+    },
+    BookInput {
+        rule_set: RuleSetId::TaldorEchoesOfGlory,
+        slug: "taldor_echoes_of_glory",
+        files: &["pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::UndeadSlayersHandbook,
+        slug: "undead_slayers_handbook",
+        files: &["pathfinder/paizo/player_companion/undead_slayers_handbook/ush_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::VarisiaBirthplaceOfLegends,
+        slug: "varisia_birthplace_of_legends",
+        files: &["pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_feats.lst"],
+    },
+    BookInput {
+        rule_set: RuleSetId::WeaponMastersHandbook,
+        slug: "weapon_masters_handbook",
+        files: &["pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst"],
+    },
 ];
 
 /// One parsed corpus feat record, before the already-held filter runs.

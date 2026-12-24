@@ -342,6 +342,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/heroes_of_the_high_court",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 118,
+        "date": "2017-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 75,
+        "module": "heroes_of_the_high_court"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 57,
+        "file": "hothc_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 90
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 30
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 30
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 89,
+        "variant": "HeroesOfTheHighCourt"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 89,
+        "variant": "HeroesOfTheHighCourt"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 89,
+        "variant": "HeroesOfTheHighCourt"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 66,
+        "code": "HOTHC"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 30,
+        "code": "HOTHC"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 30,
+        "code": "HOTHC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 60,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Heroes of the High Court",
+        "lst_rel": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_spells.lst",
+        "spell_id": "heroes_of_the_high_court",
+        "table_id": "heroes_of_the_high_court/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 30,
+        "spell_id": "heroes_of_the_high_court"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 30,
+        "spell_file": "hothc_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 30
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 30
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 30,
+        "code": "HOTHC"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

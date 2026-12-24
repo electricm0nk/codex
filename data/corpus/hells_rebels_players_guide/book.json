@@ -42,6 +42,35 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/hells_rebels/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 69,
+        "date": "2015-09"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 62,
+        "variant": "HellsRebelsPlayersGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 62,
+        "variant": "HellsRebelsPlayersGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 62,
+        "variant": "HellsRebelsPlayersGuide"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

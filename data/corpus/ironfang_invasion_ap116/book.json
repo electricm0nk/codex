@@ -159,6 +159,128 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 91,
+        "date": "2017-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 57,
+        "module": "ironfang_invasion_ap116"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 24
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 44,
+        "file": "ap116_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 69
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 12
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 12
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 71,
+        "variant": "IronfangInvasionAp116"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 71,
+        "variant": "IronfangInvasionAp116"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 71,
+        "variant": "IronfangInvasionAp116"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 48,
+        "code": "AP116"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 12,
+        "code": "AP116"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 12,
+        "code": "AP116"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 42,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Ironfang Invasion, Chapter 2 - Fangs of War",
+        "lst_rel": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_spells.lst",
+        "spell_id": "ironfang_invasion_ap116",
+        "table_id": "ironfang_invasion_ap116/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 12,
+        "spell_id": "ironfang_invasion_ap116"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 12,
+        "spell_file": "ap116_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 12
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 12
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 12,
+        "code": "AP116"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

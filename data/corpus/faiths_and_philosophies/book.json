@@ -226,6 +226,128 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/faiths_and_philosophies",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 107,
+        "date": "2013-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 65,
+        "module": "faiths_and_philosophies"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 51,
+        "file": "fap_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 81
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 20
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 20
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 19
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 78,
+        "variant": "FaithsAndPhilosophies"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 78,
+        "variant": "FaithsAndPhilosophies"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 78,
+        "variant": "FaithsAndPhilosophies"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 56,
+        "code": "FAP"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 20,
+        "code": "FAP"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 20,
+        "code": "FAP"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 50,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Faiths & Philosophies",
+        "lst_rel": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_spells.lst",
+        "spell_id": "faiths_and_philosophies",
+        "table_id": "faiths_and_philosophies/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 20,
+        "spell_id": "faiths_and_philosophies"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 20,
+        "spell_file": "fap_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 20
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 20
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 20,
+        "code": "FAP"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

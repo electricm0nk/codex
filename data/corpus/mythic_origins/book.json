@@ -71,6 +71,99 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/mythic_origins",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 131,
+        "date": "2013-09"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 87,
+        "module": "mythic_origins"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 101
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 42
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 42
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 78,
+        "code": "MO"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 42,
+        "code": "MO"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 42,
+        "code": "MO"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 72,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Mythic Origins",
+        "lst_rel": "pathfinder/paizo/player_companion/mythic_origins/mo_spells.lst",
+        "spell_id": "mythic_origins",
+        "table_id": "mythic_origins/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 42,
+        "spell_id": "mythic_origins"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 42,
+        "spell_file": "mo_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 42
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 42
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 42,
+        "code": "MO"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

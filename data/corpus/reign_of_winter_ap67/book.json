@@ -112,6 +112,104 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 77,
+        "date": "2013-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 50,
+        "module": "reign_of_winter_ap67"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 57
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 5
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 5
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 8
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 41,
+        "code": "AP67"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 5,
+        "code": "AP67"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 5,
+        "code": "AP67"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 35,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Reign of Winter, Part 1: The Snows of Summer",
+        "lst_rel": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_spells.lst",
+        "spell_id": "reign_of_winter_ap67",
+        "table_id": "reign_of_winter_ap67/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 5,
+        "spell_id": "reign_of_winter_ap67"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 5,
+        "spell_file": "ap67_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 5
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 5
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 5,
+        "code": "AP67"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

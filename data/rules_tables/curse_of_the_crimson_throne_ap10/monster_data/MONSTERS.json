@@ -1,0 +1,244 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "curse_of_the_crimson_throne_ap10/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "curse_of_the_crimson_throne_ap10",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Bonestorm",
+      "name": "Bonestorm",
+      "size": "D",
+      "speeds": [
+        {
+          "mode": "Fly",
+          "feet": 50
+        }
+      ],
+      "race_type": "Undead",
+      "race_subtype": null,
+      "challenge_rating": "8",
+      "monster_class": "Undead (Mindless):16",
+      "source_page": "p.82",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -8
+        },
+        {
+          "ability": "DEX",
+          "amount": 12
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [
+        "Bonestorm Distraction",
+        "Bonestorm Wrath",
+        "Gather Bones",
+        "Immunity To Cold",
+        "Unholy Winds"
+      ],
+      "source_file": "ap10_races",
+      "source_line": 7
+    },
+    {
+      "key": "Cinder Wolf",
+      "name": "Cinder Wolf",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 50
+        }
+      ],
+      "race_type": "Magical Beast",
+      "race_subtype": null,
+      "challenge_rating": "2",
+      "monster_class": "Magical Beast:2",
+      "source_page": "p.84",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": "1d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 6
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [
+        "Cinder Wolf Trip",
+        "Fast Healing",
+        "Fiery Body",
+        "Resistance To Fire",
+        "Vulnerability To Cold"
+      ],
+      "source_file": "ap10_races",
+      "source_line": 8
+    },
+    {
+      "key": "Havero",
+      "name": "Havero",
+      "size": "C",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "race_type": "Aberration",
+      "race_subtype": null,
+      "challenge_rating": "24",
+      "monster_class": "Aberration:34",
+      "source_page": "p.86",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 28
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": 18
+        },
+        {
+          "ability": "INT",
+          "amount": -6
+        },
+        {
+          "ability": "WIS",
+          "amount": 18
+        },
+        {
+          "ability": "CHA",
+          "amount": 20
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [
+        "Alien Mind",
+        "Appendages",
+        "Fast Healing",
+        "Havero Immunities and Resistances",
+        "Havero No Breath",
+        "Light Sensitivity",
+        "Telepathic Savant"
+      ],
+      "source_file": "ap10_races",
+      "source_line": 9
+    },
+    {
+      "key": "Red Reaver",
+      "name": "Red Reaver",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        },
+        {
+          "mode": "Fly",
+          "feet": 20
+        }
+      ],
+      "race_type": "Magical Beast",
+      "race_subtype": null,
+      "challenge_rating": "13",
+      "monster_class": "Magical Beast:16",
+      "source_page": "p.88",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": "1d8"
+        },
+        {
+          "name": "Bite",
+          "damage_dice": "2d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 18
+        },
+        {
+          "ability": "DEX",
+          "amount": -4
+        },
+        {
+          "ability": "CON",
+          "amount": 12
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [
+        "Red Reaver Distracted",
+        "Red Reaver Flight",
+        "Red Reaver Rend",
+        "Red Reaver Roar"
+      ],
+      "source_file": "ap10_races",
+      "source_line": 10
+    }
+  ]
+}

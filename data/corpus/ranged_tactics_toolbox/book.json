@@ -246,6 +246,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 140,
+        "date": "2014-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 95,
+        "module": "ranged_tactics_toolbox"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 76,
+        "file": "rtt_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 109
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 50
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 50
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 107,
+        "variant": "RangedTacticsToolbox"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 107,
+        "variant": "RangedTacticsToolbox"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 107,
+        "variant": "RangedTacticsToolbox"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 86,
+        "code": "RTT"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 50,
+        "code": "RTT"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 50,
+        "code": "RTT"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 80,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Ranged Tactics Toolbox",
+        "lst_rel": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_spells.lst",
+        "spell_id": "ranged_tactics_toolbox",
+        "table_id": "ranged_tactics_toolbox/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 50,
+        "spell_id": "ranged_tactics_toolbox"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 50,
+        "spell_file": "rtt_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 50
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 50
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 50,
+        "code": "RTT"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

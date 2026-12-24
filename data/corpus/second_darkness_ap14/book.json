@@ -162,6 +162,115 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/ap14",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 83,
+        "date": "2008-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 52,
+        "module": "second_darkness_ap14"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 21
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 41,
+        "file": "ap14_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 61
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 7
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 7
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 12
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 43,
+        "code": "AP14"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 7,
+        "code": "AP14"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 7,
+        "code": "AP14"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 37,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Second Darkness, Chapter 2 - Children of the Void (Conversion)",
+        "lst_rel": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_spells.lst",
+        "spell_id": "second_darkness_ap14",
+        "table_id": "second_darkness_ap14/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 7,
+        "spell_id": "second_darkness_ap14"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 7,
+        "spell_file": "ap14_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 7
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 7
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 7,
+        "code": "AP14"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

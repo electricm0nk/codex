@@ -211,6 +211,128 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/undead_slayers_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 146,
+        "date": "2014-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 101,
+        "module": "undead_slayers_handbook"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 34
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 80,
+        "file": "ush_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 115
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 56
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 56
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 113,
+        "variant": "UndeadSlayersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 113,
+        "variant": "UndeadSlayersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 113,
+        "variant": "UndeadSlayersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 92,
+        "code": "USH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 56,
+        "code": "USH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 56,
+        "code": "USH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 86,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Undead Slayer's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_spells.lst",
+        "spell_id": "undead_slayers_handbook",
+        "table_id": "undead_slayers_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 56,
+        "spell_id": "undead_slayers_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 56,
+        "spell_file": "ush_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 56
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 56
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 56,
+        "code": "USH"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

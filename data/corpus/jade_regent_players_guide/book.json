@@ -28,6 +28,17 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/jade_regent/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 73,
+        "date": "2011-03"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": []
 }

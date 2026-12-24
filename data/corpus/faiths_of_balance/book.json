@@ -100,6 +100,117 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/faiths_of_balance",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 108,
+        "date": "2011-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 66,
+        "module": "faiths_of_balance"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 82
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 21
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 21
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 79,
+        "variant": "FaithsOfBalance"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 79,
+        "variant": "FaithsOfBalance"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 79,
+        "variant": "FaithsOfBalance"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 57,
+        "code": "FOB"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 21,
+        "code": "FOB"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 21,
+        "code": "FOB"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 51,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Faiths of Balance",
+        "lst_rel": "pathfinder/paizo/player_companion/faiths_of_balance/fob_spells.lst",
+        "spell_id": "faiths_of_balance",
+        "table_id": "faiths_of_balance/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 21,
+        "spell_id": "faiths_of_balance"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 21,
+        "spell_file": "fob_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 21
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 21
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 21,
+        "code": "FOB"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

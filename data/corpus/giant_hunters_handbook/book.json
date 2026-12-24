@@ -185,6 +185,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/giant_hunters_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 112,
+        "date": "2013-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 70,
+        "module": "giant_hunters_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 53,
+        "file": "ghh_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 84
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 25
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 25
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 83,
+        "variant": "GiantHuntersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 83,
+        "variant": "GiantHuntersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 83,
+        "variant": "GiantHuntersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 61,
+        "code": "GHH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 25,
+        "code": "GHH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 25,
+        "code": "GHH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 55,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Giant Hunter's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_spells.lst",
+        "spell_id": "giant_hunters_handbook",
+        "table_id": "giant_hunters_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 25,
+        "spell_id": "giant_hunters_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 25,
+        "spell_file": "ghh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 25
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 25
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 25,
+        "code": "GHH"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

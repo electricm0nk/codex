@@ -1,0 +1,427 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "familiar_folio/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "familiar_folio",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Cat Sith ~ False Curse",
+      "name": "False Curse",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "CatSithRacialTrait"
+      ],
+      "description": "Once per day, a cat sith can fool a creature into believing it has been cursed by the cat sith's black magic. The target must be within 60 feet and must be able to see the cat sith to be affected by the false curse (Will DC %1 negates). An affected creature takes a -4 penalty on attack rolls, saving throws, ability checks, and skill checks, as if affected by bestow curse. Because this effect is not a true curse, the target gains a new saving throw to end the effect at the beginning of each day. This is a language-dependent, mind-affecting effect that can be affected by remove curse.",
+      "description_variables": [
+        "13+CHA"
+      ],
+      "source_page": "p.28",
+      "owners": [
+        "Cat Sith"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 22,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cat Sith ~ No Luck",
+      "name": "No Luck",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "CatSithRacialTrait"
+      ],
+      "description": "A creature hit by a cat sith's claws must succeed at a DC %1 Will save or be stricken with lucklessness. For 1d4 rounds, the affected creature can't benefit from any luck bonuses.",
+      "description_variables": [
+        "11+CHA"
+      ],
+      "source_page": "p.28",
+      "owners": [
+        "Cat Sith"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 23,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cat Sith ~ Spell-Like Abilities",
+      "name": "Spell-Like Abilities",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [
+        "CatSithRacialTrait"
+      ],
+      "description": null,
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Cat Sith"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 24,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Caypup ~ Thunderous Growl",
+      "name": "Thunderous Growl",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "CaypupRacialTrait"
+      ],
+      "description": "Three times per day, a caypup can issue a rumbling growl from its throat that sounds like distant thunder and scares away potential attackers. Creatures within 15 feet of the caypup must succeed at a DC %1 Will save to attack the caypup (as if affected by sanctuary). The caypup can choose to bestow the same effect on an adjacent ally as well. This effect lasts for 3 rounds or until the caypup or its ally attacks (whichever comes first), after which time the caypup must wait at least 1d6 rounds before using this ability again.",
+      "description_variables": [
+        "11+CHA"
+      ],
+      "source_page": "p.29",
+      "owners": [
+        "Caypup"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 27,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Caypup ~ Spell-Like Abilities",
+      "name": "Spell-Like Abilities",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [
+        "CaypupRacialTrait"
+      ],
+      "description": null,
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Caypup"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 28,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Chicken ~ Drift",
+      "name": "Drift",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "ChickenRacialTrait"
+      ],
+      "description": "A chicken flies in short bursts, and can't use its fly speed to hover. When it flies, a chicken must end its move action by landing or perching on a solid surface.",
+      "description_variables": [],
+      "source_page": "p.24",
+      "owners": [
+        "Chicken"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 31,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Ioun Wyrd ~ Ioun Affinity",
+      "name": "Ioun Affinity",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "IounWyrdRacialTrait"
+      ],
+      "description": "An ioun wyrd may integrate %1 ioun stones into its body. Because an ioun wyrd sees all ioun stones as equal and gains no benefits from them, the wyrd's ioun stones can be swapped out by any creature the wyrd trusts.",
+      "description_variables": [
+        "1+HD/2"
+      ],
+      "source_page": "p.30",
+      "owners": [
+        "Ioun Wyrd"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 37,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Ioun Wyrd ~ Share Iouns",
+      "name": "Share Iouns",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "IounWyrdRacialTrait"
+      ],
+      "description": "A character with an ioun wyrd familiar gains the benefits of its ioun stones as long as he's within 30 feet of the ioun wyrd.",
+      "description_variables": [],
+      "source_page": "p.30",
+      "owners": [
+        "Ioun Wyrd"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 38,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Kakapo ~ Parachute",
+      "name": "Parachute",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "KakapoRacialTrait"
+      ],
+      "description": "Though it cannot fly, a kakapo can spread its wings mid-fall to parachute safely to the ground without taking damage. A kakapo never takes falling damage. For every 10 feet it falls, a kakapo can move 5 feet laterally in midair. For instance, a kakapo falling a vertical distance of 20 feet can move 10 feet laterally.",
+      "description_variables": [],
+      "source_page": "p.24",
+      "owners": [
+        "Kakapo"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 41,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Leopard Slug ~ Slime Strand",
+      "name": "Slime Strand",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "LeopardSlugRacialTrait"
+      ],
+      "description": "A leopard slug can turn its mucus into a 30-foot-long strand, much like a spider's silk. It can hang from this strand indefinitely, and lower itself safely at a rate of 10 feet per round. It can climb back up the strand at the same rate. Once the slug breaks contact with the strand, the mucus disintegrates in 1d4 rounds.",
+      "description_variables": [],
+      "source_page": "p.30",
+      "owners": [
+        "Leopard Slug"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 44,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Leopard Slug ~ Suction",
+      "name": "Suction",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "LeopardSlugRacialTrait"
+      ],
+      "description": "A leopard slug secretes sticky mucus, which allows it to apply its 10-foot climb speed to any surface, even sheer walls and ceilings. Once attached to a surface, it has no chance of falling off, unless it's grappled and actively peeled away.",
+      "description_variables": [],
+      "source_page": "p.30",
+      "owners": [
+        "Leopard Slug"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 45,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Peacock ~ Drift",
+      "name": "Drift",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "PeacockRacialTrait"
+      ],
+      "description": "A peacock flies in short bursts, and can't use its fly speed to hover. When it flies, a peacock must end its move action by landing or perching on a solid surface.",
+      "description_variables": [],
+      "source_page": "p.27",
+      "owners": [
+        "Peacock"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 48,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Penguin ~ Hold Breath",
+      "name": "Hold Breath",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "PenguinRacialTrait"
+      ],
+      "description": "A penguin can hold its breath for %1 minutes before it risks drowning.",
+      "description_variables": [
+        "CONSCORE*6"
+      ],
+      "source_page": "p.27",
+      "owners": [
+        "Penguin"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 51,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Penguin ~ Toboggan",
+      "name": "Toboggan",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "PenguinRacialTrait"
+      ],
+      "description": "On snow- or ice-covered terrain, a penguin can move at a rate of 30 feet by sliding on its belly rather than walking.",
+      "description_variables": [],
+      "source_page": "p.27",
+      "owners": [
+        "Penguin"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 52,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Petrifern ~ Petrify",
+      "name": "Petrify",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "PetrifernRacialTrait"
+      ],
+      "description": "A petrifern can petrify itself as a standard action in order to defend itself from predators. When it does so, the petrifern's natural armor bonus to AC increases by 5, it gains resistance 10 to cold and fire, and it can take 20 on Stealth checks to appear as a sprout or fallen tree branch. While petrified, the petrifern can't move or take any actions. A petrifern can remain petrified indefinitely, and can cease its petrification as a standard action.",
+      "description_variables": [],
+      "source_page": "p.30",
+      "owners": [
+        "Petrifern"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 55,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Petrifern ~ Toxic Secretion",
+      "name": "Toxic Secretion",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "PetrifernRacialTrait"
+      ],
+      "description": "Petriferns secrete a bitter toxin meant to make them distasteful to predators. Once per day when a creature touches a petrifern, the plant can release its toxin, causing the attacker to become sickened for 1d4 rounds if it fails a DC %1 Fortitude saving throw.",
+      "description_variables": [
+        "10+CON"
+      ],
+      "source_page": "p.30",
+      "owners": [
+        "Petrifern"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 56,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Pseudosphinx ~ Aided Insight",
+      "name": "Aided Insight",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "PseudosphinxRacialTrait"
+      ],
+      "description": "Once per day, a pseudosphinx can tap into the wisdom of its ancestors to answer a question for another creature. To do so, the pseudosphinx attempts a Wisdom check, gaining a bonus on the check equal to the querent's level and treating the result of the check as the result of an appropriate Knowledge check. The pseudosphinx must be touching the querent to use this ability.",
+      "description_variables": [],
+      "source_page": "p.29",
+      "owners": [
+        "Pseudosphinx"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 59,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Pseudosphinx ~ Spell-Like Abilities",
+      "name": "Spell-Like Abilities",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [
+        "PseudosphinxRacialTrait"
+      ],
+      "description": null,
+      "description_variables": [],
+      "source_page": null,
+      "owners": [
+        "Pseudosphinx"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 60,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Pufferfish ~ Poison",
+      "name": "Poison",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [
+        "PufferfishRacialTrait"
+      ],
+      "description": "Tetrodotoxin: Spines-injury; save Fort DC %1; frequency once; initial effect staggered for 1 round; secondary effect paralysis for 1d4 rounds; cure 2 consecutive saves.",
+      "description_variables": [
+        "10+CON"
+      ],
+      "source_page": "p.25",
+      "owners": [
+        "Pufferfish"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 63,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Pufferfish ~ Spines",
+      "name": "Spines",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "PufferfishRacialTrait"
+      ],
+      "description": "Pufferfish aren't equipped to attack other creatures, but foes that strike a pufferfish with an unarmed strike or natural attack risk being poisoned by the fish's toxic spines, and must immediately save against the pufferfish's tetrodotoxin.",
+      "description_variables": [],
+      "source_page": "p.25",
+      "owners": [
+        "Pufferfish"
+      ],
+      "source_file": "ff_abilities_race",
+      "source_line": 64,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

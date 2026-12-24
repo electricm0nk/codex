@@ -62,6 +62,94 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/humans_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 121,
+        "date": "2014-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 78,
+        "module": "humans_of_golarion"
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 33
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 33
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 69,
+        "code": "HOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 33,
+        "code": "HOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 33,
+        "code": "HOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 63,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Humans of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/humans_of_golarion/hog_spells.lst",
+        "spell_id": "humans_of_golarion",
+        "table_id": "humans_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 33,
+        "spell_id": "humans_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 33,
+        "spell_file": "hog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 33
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 33
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 33,
+        "code": "HOG"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

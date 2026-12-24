@@ -110,6 +110,123 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 123,
+        "date": "2012-09"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 79,
+        "module": "knights_of_the_inner_sea"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 61,
+        "file": "kotis_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 94
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 34
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 34
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 92,
+        "variant": "KnightsOfTheInnerSea"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 92,
+        "variant": "KnightsOfTheInnerSea"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 92,
+        "variant": "KnightsOfTheInnerSea"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 70,
+        "code": "KOTIS"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 34,
+        "code": "KOTIS"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 34,
+        "code": "KOTIS"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 64,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Knights of the Inner Sea",
+        "lst_rel": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_spells.lst",
+        "spell_id": "knights_of_the_inner_sea",
+        "table_id": "knights_of_the_inner_sea/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 34,
+        "spell_id": "knights_of_the_inner_sea"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 34,
+        "spell_file": "kotis_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 34
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 34
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 34,
+        "code": "KOTIS"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

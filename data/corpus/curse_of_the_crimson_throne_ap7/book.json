@@ -52,6 +52,22 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap7",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 65,
+        "date": "2008-03"
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 5
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

@@ -379,6 +379,128 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/paths_of_the_righteous",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 134,
+        "date": "2016-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 90,
+        "module": "paths_of_the_righteous"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 29
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 71,
+        "file": "pathr_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 103
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 45
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 45
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 102,
+        "variant": "PathsOfTheRighteous"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 102,
+        "variant": "PathsOfTheRighteous"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 102,
+        "variant": "PathsOfTheRighteous"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 81,
+        "code": "PATHR"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 45,
+        "code": "PATHR"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 45,
+        "code": "PATHR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 75,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Paths of the Righteous",
+        "lst_rel": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_spells.lst",
+        "spell_id": "paths_of_the_righteous",
+        "table_id": "paths_of_the_righteous/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 45,
+        "spell_id": "paths_of_the_righteous"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 45,
+        "spell_file": "pathr_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 45
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 45
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 45,
+        "code": "PATHR"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

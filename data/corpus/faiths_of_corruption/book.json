@@ -76,6 +76,112 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/faiths_of_corruption",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 109,
+        "date": "2011-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 67,
+        "module": "faiths_of_corruption"
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 22
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 22
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 80,
+        "variant": "FaithsOfCorruption"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 80,
+        "variant": "FaithsOfCorruption"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 80,
+        "variant": "FaithsOfCorruption"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 58,
+        "code": "FOC"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 22,
+        "code": "FOC"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 22,
+        "code": "FOC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 52,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Faiths of Corruption",
+        "lst_rel": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_spells.lst",
+        "spell_id": "faiths_of_corruption",
+        "table_id": "faiths_of_corruption/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 22,
+        "spell_id": "faiths_of_corruption"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 22,
+        "spell_file": "foc_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 22
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 22
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 22,
+        "code": "FOC"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

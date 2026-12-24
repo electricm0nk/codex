@@ -113,6 +113,117 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/sargava_the_lost_colony",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 143,
+        "date": "2010-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 98,
+        "module": "sargava_the_lost_colony"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 112
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 53
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 53
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 110,
+        "variant": "SargavaTheLostColony"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 110,
+        "variant": "SargavaTheLostColony"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 110,
+        "variant": "SargavaTheLostColony"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 89,
+        "code": "STLC"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 53,
+        "code": "STLC"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 53,
+        "code": "STLC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 83,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Sargava the Lost Colony",
+        "lst_rel": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_spells.lst",
+        "spell_id": "sargava_the_lost_colony",
+        "table_id": "sargava_the_lost_colony/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 53,
+        "spell_id": "sargava_the_lost_colony"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 53,
+        "spell_file": "stlc_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 53
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 53
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 53,
+        "code": "STLC"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

@@ -104,6 +104,117 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/gnomes_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 113,
+        "date": "2010-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 71,
+        "module": "gnomes_of_golarion"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 85
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 26
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 26
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 84,
+        "variant": "GnomesOfGolarion"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 84,
+        "variant": "GnomesOfGolarion"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 84,
+        "variant": "GnomesOfGolarion"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 62,
+        "code": "GNOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 26,
+        "code": "GNOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 26,
+        "code": "GNOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 56,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Gnomes of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_spells.lst",
+        "spell_id": "gnomes_of_golarion",
+        "table_id": "gnomes_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 26,
+        "spell_id": "gnomes_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 26,
+        "spell_file": "gnog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 26
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 26
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 26,
+        "code": "GNOG"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

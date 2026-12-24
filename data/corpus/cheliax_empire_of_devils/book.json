@@ -113,6 +113,117 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/cheliax_empire_of_devils",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 58,
+        "date": "2009-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 47,
+        "module": "cheliax_empire_of_devils"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 48
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 2
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 2
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 60,
+        "variant": "CheliaxEmpireOfDevils"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 60,
+        "variant": "CheliaxEmpireOfDevils"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 60,
+        "variant": "CheliaxEmpireOfDevils"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 38,
+        "code": "CEOD"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 2,
+        "code": "CEOD"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 2,
+        "code": "CEOD"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 32,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Cheliax, Empire of Devils",
+        "lst_rel": "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_spells.lst",
+        "spell_id": "cheliax_empire_of_devils",
+        "table_id": "cheliax_empire_of_devils/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 2,
+        "spell_id": "cheliax_empire_of_devils"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 2,
+        "spell_file": "ceod_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 2
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 2
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 2,
+        "code": "CEOD"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

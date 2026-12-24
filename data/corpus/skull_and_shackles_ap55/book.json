@@ -163,6 +163,115 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 96,
+        "date": "2012-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 59,
+        "module": "skull_and_shackles_ap55"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 45,
+        "file": "ap55_abilities_class.lst"
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 2
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 74
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 14
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 14
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 17
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 50,
+        "code": "AP55"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 14,
+        "code": "AP55"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 14,
+        "code": "AP55"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 44,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Skull and Shackles, Chapter 1 - The Wormwood Mutiny",
+        "lst_rel": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_spells.lst",
+        "spell_id": "skull_and_shackles_ap55",
+        "table_id": "skull_and_shackles_ap55/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 14,
+        "spell_id": "skull_and_shackles_ap55"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 14,
+        "spell_file": "ap55_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 14
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 14
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 14,
+        "code": "AP55"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

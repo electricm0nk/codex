@@ -307,6 +307,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/magic_tactics_toolbox",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 127,
+        "date": "2016-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 83,
+        "module": "magic_tactics_toolbox"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 65,
+        "file": "magtt_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 97
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 38
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 38
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 96,
+        "variant": "MagicTacticsToolbox"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 96,
+        "variant": "MagicTacticsToolbox"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 96,
+        "variant": "MagicTacticsToolbox"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 74,
+        "code": "MagTT"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 38,
+        "code": "MagTT"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 38,
+        "code": "MagTT"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 68,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Magic Tactics Toolbox",
+        "lst_rel": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_spells.lst",
+        "spell_id": "magic_tactics_toolbox",
+        "table_id": "magic_tactics_toolbox/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 38,
+        "spell_id": "magic_tactics_toolbox"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 38,
+        "spell_file": "magtt_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 38
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 38
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 38,
+        "code": "MagTT"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

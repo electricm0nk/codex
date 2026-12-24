@@ -74,6 +74,117 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap115",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 90,
+        "date": "2017-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 56,
+        "module": "ironfang_invasion_ap115"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 68
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 11
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 11
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 70,
+        "variant": "IronfangInvasionAp115"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 70,
+        "variant": "IronfangInvasionAp115"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 70,
+        "variant": "IronfangInvasionAp115"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 47,
+        "code": "AP115"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 11,
+        "code": "AP115"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 11,
+        "code": "AP115"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 41,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Ironfang Invasion, Chapter 1 - Trail of the Hunted",
+        "lst_rel": "pathfinder/paizo/adventure_path/ironfang_invasion/ap115/ap115_spells.lst",
+        "spell_id": "ironfang_invasion_ap115",
+        "table_id": "ironfang_invasion_ap115/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 11,
+        "spell_id": "ironfang_invasion_ap115"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 11,
+        "spell_file": "ap115_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 11
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 11
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 11,
+        "code": "AP115"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

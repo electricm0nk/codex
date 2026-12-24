@@ -246,6 +246,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/merchants_manifest",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 129,
+        "date": "2018-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 85,
+        "module": "merchants_manifest"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 67,
+        "file": "mmf_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 99
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 40
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 40
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 98,
+        "variant": "MerchantsManifest"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 98,
+        "variant": "MerchantsManifest"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 98,
+        "variant": "MerchantsManifest"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 76,
+        "code": "MMF"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 40,
+        "code": "MMF"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 40,
+        "code": "MMF"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 70,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Merchant's Manifest",
+        "lst_rel": "pathfinder/paizo/player_companion/merchants_manifest/mmf_spells.lst",
+        "spell_id": "merchants_manifest",
+        "table_id": "merchants_manifest/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 40,
+        "spell_id": "merchants_manifest"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 40,
+        "spell_file": "mmf_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 40
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 40
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 40,
+        "code": "MMF"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

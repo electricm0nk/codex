@@ -263,6 +263,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/kobolds_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 124,
+        "date": "2013-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 80,
+        "module": "kobolds_of_golarion"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 62,
+        "file": "kog_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 95
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 35
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 35
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 93,
+        "variant": "KoboldsOfGolarion"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 93,
+        "variant": "KoboldsOfGolarion"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 93,
+        "variant": "KoboldsOfGolarion"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 71,
+        "code": "KOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 35,
+        "code": "KOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 35,
+        "code": "KOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 65,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Kobolds of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_spells.lst",
+        "spell_id": "kobolds_of_golarion",
+        "table_id": "kobolds_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 35,
+        "spell_id": "kobolds_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 35,
+        "spell_file": "kog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 35
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 35
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 35,
+        "code": "KOG"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

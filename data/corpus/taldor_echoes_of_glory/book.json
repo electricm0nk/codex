@@ -145,6 +145,128 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 145,
+        "date": "2009-01"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 100,
+        "module": "taldor_echoes_of_glory"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 33
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 79,
+        "file": "teog_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 114
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 55
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 55
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 112,
+        "variant": "TaldorEchoesOfGlory"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 112,
+        "variant": "TaldorEchoesOfGlory"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 112,
+        "variant": "TaldorEchoesOfGlory"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 91,
+        "code": "TEOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 55,
+        "code": "TEOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 55,
+        "code": "TEOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 85,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Taldor, Echoes of Glory",
+        "lst_rel": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_spells.lst",
+        "spell_id": "taldor_echoes_of_glory",
+        "table_id": "taldor_echoes_of_glory/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 55,
+        "spell_id": "taldor_echoes_of_glory"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 55,
+        "spell_file": "teog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 55
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 55
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 55,
+        "code": "TEOG"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

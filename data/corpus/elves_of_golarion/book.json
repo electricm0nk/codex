@@ -120,6 +120,51 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/elves_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 106,
+        "date": "2008-12"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 26
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 50,
+        "file": "eog_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 80
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 77,
+        "variant": "ElvesOfGolarion"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 77,
+        "variant": "ElvesOfGolarion"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 77,
+        "variant": "ElvesOfGolarion"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

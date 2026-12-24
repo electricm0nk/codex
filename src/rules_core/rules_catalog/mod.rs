@@ -203,6 +203,63 @@ pub mod ultimate_intrigue;
 pub mod ultimate_magic;
 pub mod ultimate_psionics;
 pub mod ultimate_wilderness;
+pub mod andoran_spirit_of_liberty;
+pub mod bastards_of_golarion;
+pub mod cheliax_empire_of_devils;
+pub mod dungeons_of_golarion;
+pub mod hells_vengeance_players_guide;
+pub mod reign_of_winter_ap67;
+pub mod rise_of_the_runelords_rise_of_the_runelords_ae;
+pub mod second_darkness_ap14;
+pub mod second_darkness_ap16;
+pub mod second_darkness_ap17;
+pub mod second_darkness_players_guide;
+pub mod ironfang_invasion_ap115;
+pub mod ironfang_invasion_ap116;
+pub mod ironfang_invasion_ap117;
+pub mod skull_and_shackles_ap55;
+pub mod dragon_empires_primer;
+pub mod dragonslayers_handbook;
+pub mod dungeoneers_handbook;
+pub mod dwarves_of_golarion;
+pub mod elemental_masters_handbook;
+pub mod faiths_and_philosophies;
+pub mod faiths_of_balance;
+pub mod faiths_of_corruption;
+pub mod faiths_of_purity;
+pub mod familiar_folio;
+pub mod giant_hunters_handbook;
+pub mod gnomes_of_golarion;
+pub mod goblins_of_golarion;
+pub mod harrow_handbook;
+pub mod healers_handbook;
+pub mod heroes_of_the_high_court;
+pub mod heroes_of_the_street;
+pub mod heroes_of_the_wild;
+pub mod humans_of_golarion;
+pub mod knights_of_the_inner_sea;
+pub mod kobolds_of_golarion;
+pub mod legacy_of_dragons;
+pub mod legacy_of_the_first_world;
+pub mod magic_tactics_toolbox;
+pub mod magical_marketplace;
+pub mod merchants_manifest;
+pub mod monster_summoners_handbook;
+pub mod mythic_origins;
+pub mod orcs_of_golarion;
+pub mod pathfinder_society_primer;
+pub mod paths_of_the_righteous;
+pub mod people_of_the_north;
+pub mod people_of_the_stars;
+pub mod pirates_of_the_inner_sea;
+pub mod quests_and_campaigns;
+pub mod ranged_tactics_toolbox;
+pub mod people_of_the_river;
+pub mod people_of_the_sands;
+pub mod sargava_the_lost_colony;
+pub mod spymasters_handbook;
+pub mod taldor_echoes_of_glory;
+pub mod undead_slayers_handbook;
 // END GENERATED book_registry catalog_module
 /// Identifies which Paizo rule book a table cell or resolved corpus
 /// record belongs to.
@@ -564,5 +621,63 @@ pub enum RuleSetId {
     ClassicTreasuresRevisited,
     DarkMarkets,
     PathfinderSocietyFieldGuide,
+    AndoranSpiritOfLiberty,
+    BastardsOfGolarion,
+    CheliaxEmpireOfDevils,
+    CurseOfTheCrimsonThronePlayersGuide,
+    HellsRebelsPlayersGuide,
+    IronGodsPlayersGuide,
+    LegacyOfFirePlayersGuide,
+    RiseOfTheRunelordsRiseOfTheRunelordsAe,
+    SecondDarknessAp15,
+    SecondDarknessAp16,
+    SecondDarknessAp17,
+    SecondDarknessPlayersGuide,
+    IronfangInvasionAp115,
+    IronfangInvasionAp116,
+    DragonEmpiresPrimer,
+    DragonslayersHandbook,
+    DungeoneersHandbook,
+    DwarvesOfGolarion,
+    ElementalMastersHandbook,
+    ElvesOfGolarion,
+    FaithsAndPhilosophies,
+    FaithsOfBalance,
+    FaithsOfCorruption,
+    FaithsOfPurity,
+    FamiliarFolio,
+    GiantHuntersHandbook,
+    GnomesOfGolarion,
+    GoblinsOfGolarion,
+    HalflingsOfGolarion,
+    HarrowHandbook,
+    HealersHandbook,
+    HeroesOfTheHighCourt,
+    HeroesOfTheStreet,
+    HeroesOfTheWild,
+    KnightsOfTheInnerSea,
+    KoboldsOfGolarion,
+    LegacyOfDragons,
+    LegacyOfTheFirstWorld,
+    MagicTacticsToolbox,
+    MagicalMarketplace,
+    MerchantsManifest,
+    MonsterSummonersHandbook,
+    OrcsOfGolarion,
+    PathfinderSocietyPrimer,
+    PathsOfTheRighteous,
+    PeopleOfTheNorth,
+    PeopleOfTheStars,
+    QadiraGatewayToTheEast,
+    QuestsAndCampaigns,
+    RangedTacticsToolbox,
+    PeopleOfTheRiver,
+    PeopleOfTheSands,
+    SargavaTheLostColony,
+    SpymastersHandbook,
+    TaldorEchoesOfGlory,
+    UndeadSlayersHandbook,
+    VarisiaBirthplaceOfLegends,
+    WeaponMastersHandbook,
     // END GENERATED book_registry rule_set_variant
 }

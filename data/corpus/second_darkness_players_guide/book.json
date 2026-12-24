@@ -141,6 +141,128 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 88,
+        "date": "2008-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 55,
+        "module": "second_darkness_players_guide"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 23
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 43,
+        "file": "sdpg_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 66
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 10
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 10
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 69,
+        "variant": "SecondDarknessPlayersGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 69,
+        "variant": "SecondDarknessPlayersGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 69,
+        "variant": "SecondDarknessPlayersGuide"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 46,
+        "code": "SDPG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 10,
+        "code": "SDPG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 10,
+        "code": "SDPG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 40,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Second Darkness Player's Guide (Conversion)",
+        "lst_rel": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_spells.lst",
+        "spell_id": "second_darkness_players_guide",
+        "table_id": "second_darkness_players_guide/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 10,
+        "spell_id": "second_darkness_players_guide"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 10,
+        "spell_file": "sdpg_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 10
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 10
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 10,
+        "code": "SDPG"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

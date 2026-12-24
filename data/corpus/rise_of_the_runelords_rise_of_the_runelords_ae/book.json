@@ -193,6 +193,122 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 80,
+        "date": "2012-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 51,
+        "module": "rise_of_the_runelords_rise_of_the_runelords_ae"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 59
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 6
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 6
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 10
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 65,
+        "variant": "RiseOfTheRunelordsRiseOfTheRunelordsAe"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 65,
+        "variant": "RiseOfTheRunelordsRiseOfTheRunelordsAe"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 65,
+        "variant": "RiseOfTheRunelordsRiseOfTheRunelordsAe"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 42,
+        "code": "RotR"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 6,
+        "code": "RotR"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 6,
+        "code": "RotR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 36,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Rise of the Runelords Adventure Path",
+        "lst_rel": "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_spells.lst",
+        "spell_id": "rise_of_the_runelords_rise_of_the_runelords_ae",
+        "table_id": "rise_of_the_runelords_rise_of_the_runelords_ae/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 6,
+        "spell_id": "rise_of_the_runelords_rise_of_the_runelords_ae"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 6,
+        "spell_file": "rotr_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 6
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 6
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 6,
+        "code": "RotR"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

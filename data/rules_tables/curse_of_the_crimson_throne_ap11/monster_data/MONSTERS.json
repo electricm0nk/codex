@@ -1,0 +1,129 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "curse_of_the_crimson_throne_ap11/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "curse_of_the_crimson_throne_ap11",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Chained Spirit",
+      "name": "Chained Spirit",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "race_type": "Undead",
+      "race_subtype": null,
+      "challenge_rating": "14",
+      "monster_class": "Undead:14",
+      "source_page": "p.78",
+      "natural_attacks": [
+        {
+          "name": "incorporeal Touch",
+          "damage_dice": "1d4"
+        },
+        {
+          "name": "Chains",
+          "damage_dice": "2d4"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "DEX",
+          "amount": 9
+        },
+        {
+          "ability": "INT",
+          "amount": 5
+        },
+        {
+          "ability": "WIS",
+          "amount": 10
+        },
+        {
+          "ability": "CHA",
+          "amount": 17
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [
+        "Chained Spirit Charisma Drain",
+        "Chained Spirit Fast Healing",
+        "Chains",
+        "Chain Spirit",
+        "Create Spawn ~ Chained Spirit",
+        "Flight Maneuverability",
+        "Spectral Bindings",
+        "Spectral Sight",
+        "Spirit Anchor",
+        "Spiritsense",
+        "Telepathy"
+      ],
+      "source_file": "ap11_races",
+      "source_line": 11
+    },
+    {
+      "key": "Danse Macabre",
+      "name": "Danse Macabre",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Fly",
+          "feet": 40
+        }
+      ],
+      "race_type": "Undead",
+      "race_subtype": null,
+      "challenge_rating": "14",
+      "monster_class": "Undead:16",
+      "source_page": "p.80",
+      "natural_attacks": [
+        {
+          "name": "IncorScythe",
+          "damage_dice": "2d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "DEX",
+          "amount": 14
+        },
+        {
+          "ability": "INT",
+          "amount": -2
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        },
+        {
+          "ability": "CHA",
+          "amount": 10
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [
+        "Dance of Death",
+        "Danse Macabre Constitution Drain",
+        "Deathless",
+        "Flight Maneuverability",
+        "Lifesense"
+      ],
+      "source_file": "ap11_races",
+      "source_line": 12
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "second_darkness_ap13/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "second_darkness_ap13",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Darklands Sentinel Flare",
+      "name": "Darklands Sentinel Flare",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "DC %1 Fortitude save or be dazzled for 1d6 rounds",
+      "description_variables": [
+        "11+CON"
+      ],
+      "source_page": "p.80",
+      "owners": [
+        "Darklands Sentinel"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 6,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Darklands Sentinel No Breath",
+      "name": "Darklands Sentinel No Breath",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Immunity"
+      ],
+      "description": "A Darklands sentinel is immune to the effects of harmful vapors and cannot suffocate or drown.",
+      "description_variables": [],
+      "source_page": "p.80",
+      "owners": [
+        "Darklands Sentinel"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 7,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Darklands Sentinel Shocking Arc",
+      "name": "Darklands Sentinel Shocking Arc",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "As a standard action, a Darklands sentinel can launch an arc of electricity up to 30 feet long as a ranged touch attack.",
+      "description_variables": [],
+      "source_page": "p.80",
+      "owners": [
+        "Darklands Sentinel"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 8,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Fungal Crawler Leap",
+      "name": "Fungal Crawler Leap",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "As a move action, a fungal crawler can leap through unobstructed spaces in a straight line up to 40 feet.",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Fungal Crawler"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 12,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Fungal Crawler Poison",
+      "name": "Fungal Crawler Poison",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Injury, Fortitude DC %1, initial and secondary damage 1d3 Str and 1d3 Con.",
+      "description_variables": [
+        "12+CON"
+      ],
+      "source_page": "p.82",
+      "owners": [
+        "Fungal Crawler"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 13,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Fungal Crawler Plant Traits",
+      "name": "Fungal Crawler Plant Traits",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Immunity"
+      ],
+      "description": "Fungal crawlers enjoy the benefits of the immunities common to plant creatures.",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Fungal Crawler"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 14,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Monstrous Cockroach Hold Breath",
+      "name": "Monstrous Cockroach Hold Breath",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "A monstrous cockroach can hold its breath for %1 rounds before it risks drowning",
+      "description_variables": [
+        "CONSCORE*4"
+      ],
+      "source_page": "p.84",
+      "owners": [
+        "Monstrous Cockroach"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 18,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Monstrous Cockroach Light Sensitivity",
+      "name": "Monstrous Cockroach Light Sensitivity",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Weakness"
+      ],
+      "description": "A monstrous cockroaches is dazzled in bright sunlight",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Monstrous Cockroach"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 19,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cockroach Swarm Distraction",
+      "name": "Cockroach Swarm Distraction",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "DC %1 Fortitude save or be nauseated for 1 round",
+      "description_variables": [
+        "12+CON"
+      ],
+      "source_page": "p.84",
+      "owners": [
+        "Flesh-Eating Cockroach Swarm"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 23,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cockroach Swarm Light Sensitivity",
+      "name": "Cockroach Swarm Light Sensitivity",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Weakness"
+      ],
+      "description": "Cockroach swarms are dazzled in bright sunlight",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Flesh-Eating Cockroach Swarm"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 24,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Fighting Hiss",
+      "name": "Fighting Hiss",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "a monstrous cockroach or cockroach swarm can make a loud hissing noise, DC 14 Will save or be shaken",
+      "description_variables": [],
+      "source_page": "p.85",
+      "owners": [],
+      "source_file": "ap13_abilities_race",
+      "source_line": 28,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Venomroach Poison",
+      "name": "Venomroach Poison",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Injury--bite, Fortitude DC 14, initial and secondary damage 1d2 Dexterity",
+      "description_variables": [],
+      "source_page": "p.85",
+      "owners": [],
+      "source_file": "ap13_abilities_race",
+      "source_line": 29,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Swamp Barracuda Amphibious",
+      "name": "Swamp Barracuda Amphibious",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "swamp barracuda can survive indefinitely on land",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Swamp Barracuda"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 33,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Swamp Barracuda Keen Scent",
+      "name": "Swamp Barracuda Keen Scent",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Sense"
+      ],
+      "description": "A swamp barracuda can notice creatures by scent in a 180-foot radius",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Swamp Barracuda"
+      ],
+      "source_file": "ap13_abilities_race",
+      "source_line": 34,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

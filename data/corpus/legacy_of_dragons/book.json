@@ -388,6 +388,128 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/legacy_of_dragons",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 125,
+        "date": "2016-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 81,
+        "module": "legacy_of_dragons"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 63,
+        "file": "lod_abilities_class.lst"
+      }
+    ],
+    "companion_classes_package": [
+      {
+        "at": 0
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 4
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 36
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 36
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 94,
+        "variant": "LegacyOfDragons"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 94,
+        "variant": "LegacyOfDragons"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 94,
+        "variant": "LegacyOfDragons"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 72,
+        "code": "LoD"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 36,
+        "code": "LoD"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 36,
+        "code": "LoD"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 66,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Legacy of Dragons",
+        "lst_rel": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_spells.lst",
+        "spell_id": "legacy_of_dragons",
+        "table_id": "legacy_of_dragons/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 36,
+        "spell_id": "legacy_of_dragons"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 36,
+        "spell_file": "lod_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 36
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 36
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 36,
+        "code": "LoD"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

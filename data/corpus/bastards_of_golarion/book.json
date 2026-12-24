@@ -152,6 +152,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/bastards_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 57,
+        "date": "2014-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 46,
+        "module": "bastards_of_golarion"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 39,
+        "file": "bog_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 47
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 1
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 1
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 59,
+        "variant": "BastardsOfGolarion"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 59,
+        "variant": "BastardsOfGolarion"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 59,
+        "variant": "BastardsOfGolarion"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 37,
+        "code": "BOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 1,
+        "code": "BOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 1,
+        "code": "BOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 31,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Bastards of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_spells.lst",
+        "spell_id": "bastards_of_golarion",
+        "table_id": "bastards_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 1,
+        "spell_id": "bastards_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 1,
+        "spell_file": "bog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 1
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 1
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 1,
+        "code": "BOG"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

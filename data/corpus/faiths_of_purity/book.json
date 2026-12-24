@@ -81,6 +81,112 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/faiths_of_purity",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 110,
+        "date": "2011-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 68,
+        "module": "faiths_of_purity"
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 23
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 23
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 81,
+        "variant": "FaithsOfPurity"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 81,
+        "variant": "FaithsOfPurity"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 81,
+        "variant": "FaithsOfPurity"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 59,
+        "code": "FOP"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 23,
+        "code": "FOP"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 23,
+        "code": "FOP"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 53,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Faiths of Purity",
+        "lst_rel": "pathfinder/paizo/player_companion/faiths_of_purity/fop_spells.lst",
+        "spell_id": "faiths_of_purity",
+        "table_id": "faiths_of_purity/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 23,
+        "spell_id": "faiths_of_purity"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 23,
+        "spell_file": "fop_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 23
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 23
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 23,
+        "code": "FOP"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

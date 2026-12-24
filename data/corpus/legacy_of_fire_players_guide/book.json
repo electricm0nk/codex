@@ -114,6 +114,45 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 75,
+        "date": "2009-02"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 56
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 7
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 64,
+        "variant": "LegacyOfFirePlayersGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 64,
+        "variant": "LegacyOfFirePlayersGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 64,
+        "variant": "LegacyOfFirePlayersGuide"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

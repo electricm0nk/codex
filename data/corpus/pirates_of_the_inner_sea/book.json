@@ -156,6 +156,110 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 137,
+        "date": "2012-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 93,
+        "module": "pirates_of_the_inner_sea"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 30
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 74,
+        "file": "potis_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 106
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 48
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 48
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 84,
+        "code": "POTIS"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 48,
+        "code": "POTIS"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 48,
+        "code": "POTIS"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 78,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Pirates of the Inner Sea",
+        "lst_rel": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_spells.lst",
+        "spell_id": "pirates_of_the_inner_sea",
+        "table_id": "pirates_of_the_inner_sea/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 48,
+        "spell_id": "pirates_of_the_inner_sea"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 48,
+        "spell_file": "potis_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 48
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 48
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 48,
+        "code": "POTIS"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

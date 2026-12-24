@@ -127,6 +127,117 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/quests_and_campaigns",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 139,
+        "date": "2013-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 94,
+        "module": "quests_and_campaigns"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 108
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 49
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 49
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 106,
+        "variant": "QuestsAndCampaigns"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 106,
+        "variant": "QuestsAndCampaigns"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 106,
+        "variant": "QuestsAndCampaigns"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 85,
+        "code": "QAC"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 49,
+        "code": "QAC"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 49,
+        "code": "QAC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 79,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Quests & Campaigns",
+        "lst_rel": "pathfinder/paizo/player_companion/quests_and_campaigns/qac_spells.lst",
+        "spell_id": "quests_and_campaigns",
+        "table_id": "quests_and_campaigns/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 49,
+        "spell_id": "quests_and_campaigns"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 49,
+        "spell_file": "qac_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 49
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 49
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 49,
+        "code": "QAC"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

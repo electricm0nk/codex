@@ -395,6 +395,133 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/elemental_masters_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 105,
+        "date": "2017-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 64,
+        "module": "elemental_masters_handbook"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 25
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 49,
+        "file": "emh_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 79
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 19
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 19
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 18
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 76,
+        "variant": "ElementalMastersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 76,
+        "variant": "ElementalMastersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 76,
+        "variant": "ElementalMastersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 55,
+        "code": "EMH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 19,
+        "code": "EMH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 19,
+        "code": "EMH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 49,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Elemental Master's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_spells.lst",
+        "spell_id": "elemental_masters_handbook",
+        "table_id": "elemental_masters_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 19,
+        "spell_id": "elemental_masters_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 19,
+        "spell_file": "emh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 19
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 19
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 19,
+        "code": "EMH"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

@@ -188,6 +188,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/dungeoneers_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 103,
+        "date": "2013-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 62,
+        "module": "dungeoneers_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 48,
+        "file": "dh_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 77
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 17
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 17
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 74,
+        "variant": "DungeoneersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 74,
+        "variant": "DungeoneersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 74,
+        "variant": "DungeoneersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 53,
+        "code": "DH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 17,
+        "code": "DH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 17,
+        "code": "DH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 47,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Dungeoneer's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_spells.lst",
+        "spell_id": "dungeoneers_handbook",
+        "table_id": "dungeoneers_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 17,
+        "spell_id": "dungeoneers_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 17,
+        "spell_file": "dh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 17
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 17
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 17,
+        "code": "DH"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

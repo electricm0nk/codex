@@ -110,6 +110,36 @@
       "companions": "animal_archive/companion_data/COMPANIONS",
       "companion_abilities": "animal_archive/companion_data/COMPANION_ABILITIES",
       "companion_classes": ""
+    },
+    {
+      "corpus_book": "curse_of_the_crimson_throne_players_guide",
+      "companions": "curse_of_the_crimson_throne_players_guide/companion_data/COMPANIONS",
+      "companion_abilities": "curse_of_the_crimson_throne_players_guide/companion_data/COMPANION_ABILITIES",
+      "companion_classes": ""
+    },
+    {
+      "corpus_book": "kingmaker_players_guide",
+      "companions": "kingmaker_players_guide/companion_data/COMPANIONS",
+      "companion_abilities": "kingmaker_players_guide/companion_data/COMPANION_ABILITIES",
+      "companion_classes": ""
+    },
+    {
+      "corpus_book": "skull_and_shackles_ap55",
+      "companions": "skull_and_shackles_ap55/companion_data/COMPANIONS",
+      "companion_abilities": "skull_and_shackles_ap55/companion_data/COMPANION_ABILITIES",
+      "companion_classes": ""
+    },
+    {
+      "corpus_book": "familiar_folio",
+      "companions": "familiar_folio/companion_data/COMPANIONS",
+      "companion_abilities": "familiar_folio/companion_data/COMPANION_ABILITIES",
+      "companion_classes": ""
+    },
+    {
+      "corpus_book": "legacy_of_dragons",
+      "companions": "legacy_of_dragons/companion_data/COMPANIONS",
+      "companion_abilities": "legacy_of_dragons/companion_data/COMPANION_ABILITIES",
+      "companion_classes": "legacy_of_dragons/companion_data/COMPANION_CLASSES"
     }
   ]
 }

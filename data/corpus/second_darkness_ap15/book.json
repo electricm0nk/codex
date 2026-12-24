@@ -160,6 +160,56 @@
   "needs": [],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/ap15",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 84,
+        "date": "2008-10"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 22
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 42,
+        "file": "ap15_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 62
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 13
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 66,
+        "variant": "SecondDarknessAp15"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 66,
+        "variant": "SecondDarknessAp15"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 66,
+        "variant": "SecondDarknessAp15"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

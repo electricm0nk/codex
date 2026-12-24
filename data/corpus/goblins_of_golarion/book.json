@@ -132,6 +132,122 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/goblins_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 114,
+        "date": "2011-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 72,
+        "module": "goblins_of_golarion"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 86
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 27
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 27
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 21
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 85,
+        "variant": "GoblinsOfGolarion"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 85,
+        "variant": "GoblinsOfGolarion"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 85,
+        "variant": "GoblinsOfGolarion"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 63,
+        "code": "GOOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 27,
+        "code": "GOOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 27,
+        "code": "GOOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 57,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Goblins of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_spells.lst",
+        "spell_id": "goblins_of_golarion",
+        "table_id": "goblins_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 27,
+        "spell_id": "goblins_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 27,
+        "spell_file": "goog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 27
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 27
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 27,
+        "code": "GOOG"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

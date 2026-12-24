@@ -28,6 +28,17 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/ironfang_invasion/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 72,
+        "date": "2017-03"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": []
 }

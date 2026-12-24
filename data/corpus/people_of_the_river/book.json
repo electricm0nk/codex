@@ -230,6 +230,123 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/people_of_the_river",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 141,
+        "date": "2014-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 96,
+        "module": "people_of_the_river"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 77,
+        "file": "potr_abilities_class.lst"
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 110
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 51
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 51
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 108,
+        "variant": "PeopleOfTheRiver"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 108,
+        "variant": "PeopleOfTheRiver"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 108,
+        "variant": "PeopleOfTheRiver"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 87,
+        "code": "PotR"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 51,
+        "code": "PotR"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 51,
+        "code": "PotR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 81,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "People of the River",
+        "lst_rel": "pathfinder/paizo/player_companion/people_of_the_river/potr_spells.lst",
+        "spell_id": "people_of_the_river",
+        "table_id": "people_of_the_river/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 51,
+        "spell_id": "people_of_the_river"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 51,
+        "spell_file": "potr_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 51
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 51
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 51,
+        "code": "PotR"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

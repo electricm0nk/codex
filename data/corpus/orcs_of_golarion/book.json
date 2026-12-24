@@ -125,6 +125,118 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/player_companion/orcs_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 132,
+        "date": "2010-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 88,
+        "module": "orcs_of_golarion"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 69,
+        "file": "oog_abilities_class.lst"
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 43
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 43
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 100,
+        "variant": "OrcsOfGolarion"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 100,
+        "variant": "OrcsOfGolarion"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 100,
+        "variant": "OrcsOfGolarion"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 79,
+        "code": "OOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 43,
+        "code": "OOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 43,
+        "code": "OOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 73,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Orcs of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_spells.lst",
+        "spell_id": "orcs_of_golarion",
+        "table_id": "orcs_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 43,
+        "spell_id": "orcs_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 43,
+        "spell_file": "oog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 43
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 43
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 43,
+        "code": "OOG"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {

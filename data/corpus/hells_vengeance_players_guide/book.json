@@ -57,6 +57,94 @@
   ],
   "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
   "pcgen_path": "pathfinder/paizo/adventure_path/hells_vengeance/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 70,
+        "date": "2015-09"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 49,
+        "module": "hells_vengeance_players_guide"
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 4
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 4
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 40,
+        "code": "HVPG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 4,
+        "code": "HVPG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 4,
+        "code": "HVPG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 34,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Hell's Vengeance Player's Guide",
+        "lst_rel": "pathfinder/paizo/adventure_path/hells_vengeance/players_guide/hv_spells.lst",
+        "spell_id": "hells_vengeance_players_guide",
+        "table_id": "hells_vengeance_players_guide/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 4,
+        "spell_id": "hells_vengeance_players_guide"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 4,
+        "spell_file": "hv_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 4
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 4
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 4,
+        "code": "HVPG"
+      }
+    ]
+  },
   "schema_version": 1,
   "todo": [
     {
