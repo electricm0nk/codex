@@ -603,3 +603,87 @@ the import must get faster still.
   1 ignored (a one-off measure) (`scratchpad/unit-after.log`). The new test
   `the_fixpoint_reads_only_the_fact_granted_rules_the_characters_facts_can_meet` holds the index: a fighter is handed
   the fighter's rules and the always-read one, never the 500 a wizard grants, and still holds what it held.
+
+## Land, fix round 4: slow pins (CODEX-213)
+
+Tree `.worktrees/stc50-big`, branch `stc50/big-join`, from 835fc45575. Logs in
+`/tmp/claude-1000/s/494601503006/scratchpad/slow4/` (`run<A..M>-*.log`, `lits.py`, `lits.txt`). Every run local,
+through `scripts/run_tests.sh` (no guest configured), `CARGO_TARGET_DIR=$HOME/cargo-target/stc50-big` (root) and
+`$HOME/cargo-target/stc50-big-desktop` (desktop). Race rules D-2: no full suite, no wide `verify.sh`.
+
+### Merge
+
+`git merge origin/stc50/batch-2-4` (2f7cbda5ab, the roster-reason prestige pin 78 -> 79): no conflict, landed as 79;
+commit b4f3abc8f3 makes it `fixture_prestige()` (108 here), as the census-count line above it already is. The
+message in `apps/desktop/src/characterHub/classRoster.test.ts` states no number now.
+
+### Static pass
+
+`python3 scratchpad/slow4/lits.py` (run from the tree root) reads the body of every test of `scripts/slow-tier.tsv`
+(378 rows; `awk -F'\t' 'NR>1' scripts/slow-tier.tsv | wc -l`) and prints each assert, `==` or `const` line holding a
+literal of two or more digits: 106 tests printed (`grep -c '^##' scratchpad/lits.txt`; 10 of them `print_golden` macro
+rows with no body). Read against the branch: the counts of classes, prestige classes, equipment rows, books, feats,
+weapon sets and races. Looked stale before any run: the desktop equipment catalog pins (last moved by land 2-4,
+5a317bef9c, before the 93 big-join books), the generic-class sweep 130, the market weapons (660, 548, 112), the
+WeaponSet 71/30 and roster weapons (306, 64), the skill-bonus feats (59, ...). Every one of these was then run (below);
+all were stale.
+
+### Runs (98 of 98 root rows; 88 of 280 desktop rows)
+
+| run | head | command (after `scripts/run_tests.sh --`) | result |
+|---|---|---|---|
+| A | b4f3abc8f3 | `cargo test --locked -p codex --lib -- --ignored --exact <the 48 [codex] lib rows>` | 43 passed, 5 failed (2057 s); class_census 6 of 6 green |
+| B | b4f3abc8f3 | `cargo test --locked -p codex-ingest --lib --test <8 targets> -- --ignored --exact <names>` | 26 passed, 3 failed (stopped after `sheet_rule_convert_gate`, no `--no-fail-fast`) |
+| F | tree at b587c43fb1's content | the 4 targets B did not reach (`sheet_rule_gated_fact_grants`, `_link_repair`, `_natural_attack_suffix_collision`, `_weapon_selectors`) | 14 passed |
+| D | b4f3abc8f3 | `cargo test --locked -p codex --test class_levels --test race_rules -- --ignored --exact <7 names>` | 7 passed (`alternate ... computed 415` holds) |
+| C | b4f3abc8f3 | desktop `--bin codex-desktop -- --ignored equipment_catalog::tests:: abilities::tests:: pcg_sample_dir_import:: <7 named character_hub tests>` | 33 passed, 7 failed (4284 s); stopped before its market binaries |
+| G, H | b587c43fb1's content | the 5 failed lib tests; the 3 failed gate tests (after the converter write) | G 4 passed, 1 failed; H 3 passed |
+| J, L, M | d83855f7aa (content) | desktop: `equipment_catalog::tests::` in `--bin codex-desktop --test market_counts --test market_price_census` and the two sweeps; L the two last pins; M market weapons | J bin 23 of 26 then 24 + 24 passed; L 4 passed; M 0 passed, 1 failed (847 s; red below) |
+
+Counts: `grep -h '^test result' scratchpad/slow4/run<X>*.log | awk '{p+=$4; f+=$6} END{print p, f}'`.
+
+### Fixed (each from its test's own failing output)
+
+- Root, b587c43fb1: equipment resolver free-form collisions 63 -> 95 names; skill-bonus feats (59,51,6,0,2) ->
+  (69,54,12,0,3); roster weapons (306,64) -> (312,67) (Axe (Boarding), Hurlbat, Throwing Arrow Cord); wizard school
+  options 23 -> 33 (dragon_empires_primer 1, elemental_masters_handbook 9); WeaponSet grants 71 -> 75 and member sets
+  30 -> 31 (re-derived also by a walk of `data/sheet_rules/*/*/*.json`: 75, 31, 4 multi-label); the proficiency-reader
+  remainder takes devoted_muse, lion_blade, stargazer (171 census classes, 5 Unknown; evidence `python3
+  docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/closure_defects.py devoted_muse lion_blade stargazer`).
+- **Not a pin:** `token_census_names_the_row_for_every_token_and_the_head_under_each_refusal` found `unmapped:FAVCLASS`
+  (4 second_darkness monster lines). FAVCLASS gets a Metadata row (`table.rs`, `convert.rs`); `sheet_rule_convert
+  --write` (degraded records 539 -> 535, `_report.json`, `_tokens.json`), `--check` rc 0, `token_coverage.py --check`
+  PASS after it rewrote `data/token_mapping/token-coverage.json`, `book_counts.py --pins-only --check` rc 0.
+- Desktop, d83855f7aa: generic classes 130 -> 164 (and its `checked` line now reads `names.len()`); market
+  weapons (660,548,112) -> (744,612,132); catalog rows 10556 -> 11603 (two tests); cross-book keys 435 -> 520;
+  ArmsArmor filter 1333 -> 1528; described rows 6625 -> 7094, AG 20 -> 22, UE 598 -> 597 (one UE row now meets a
+  same-named big-join record and answers none; not attributed by key).
+
+### Red on the final head
+
+- `rules_core::ability_budget::tests::ability_budget_class_features_granted_pools_on_the_data_gap_list_render_their_sentence`
+  (`cargo test --locked -p codex --lib -- --ignored --exact --nocapture <that path>`): the Viking (ultimate_wilderness,
+  now named by full id because people_of_the_north reprints it) no longer shows the `Viking Bonus Feat` gap notice at
+  level 20: 0 notices, 1 wanted. Not a pin: the gap comes from `feat_budget` pools `granted > 0 &&
+  lists_no_feat`; no feat record carries a Viking tag, so the pool itself is likely no longer granted. Cause not found
+  in the time box; a guess, not checked: the two printings' `viking_viking_bonus_feat` rules fold by slug
+  (`repeats_the_line`, fix round 1) and the kept one is the people_of_the_north copy. A real defect for a player who
+  picks the Viking, if so.
+
+- `character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none` (`cd
+  apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- --ignored --exact --nocapture <that path>`): its
+  count pin is moved and green, the next assertion is red: `left: ["Sharpstones", "Sharpstones (10)"]`, ammunition
+  that gets an attack row. Both are halflings_of_golarion `TYPE:Ammunition...Bullet` rows that also state `DAMAGE:1d4`
+  (`haog_equip_arms_armor.lst:17`); the other ammunition rows state no `DAMAGE`. Not a pin: the attack-row source
+  likely takes a row with a damage die as a weapon. Not fixed in the time box.
+
+### Not run
+
+- 192 desktop rows (280 - 88): `print::*` (blocks, golden, smoke), `sf_*`, `cpr_adapter`, `pcg_import_parity_desktop`,
+  most `character_hub::tests` (worn items, ledgers, sidecar), `pf_seed_render_hash`, `pf_catalog_dump_hash` (a
+  determinism check, no count), `pf1_adapter`, `character_custom`, `import_operator_file`, `import_writes_equipment_sets`,
+  `packaged_resources`. Read only (static pass): their literals are seed values (Aldric, Elowen), layout sizes and
+  Starfinder or Cyberpunk seeds, none a count of the lane books' records. They are the PR check's.
+- The root rows of A, B, D, F that passed were not rerun on the final head; the files changed after them are the pins
+  and the converter row (they read the converter only through the package, unchanged but for `_report.json` and
+  `_tokens.json`).
