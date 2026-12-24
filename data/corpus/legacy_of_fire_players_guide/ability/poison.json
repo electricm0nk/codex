@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:21Z",
+  "data": {
+    "key": "Poison ~ Scorpion Familiar",
+    "name": "Poison",
+    "description": "Sting-injury; save Fort DC %1; frequency 1/round for 6 rounds; effect Sickened for 1 round; cure 1 save.|PoisonSaveDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Poison ~ Scorpion Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PoisonSaveDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Sting-injury; save Fort DC %1; frequency 1/round for 6 rounds; effect Sickened for 1 round; cure 1 save.|PoisonSaveDC"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Poison"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonSaveDC|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus (Poison)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide/lofpg_abilities.lst",
+    "sha256": "c58579f0c30652c95c228d1d9106c50fd1437f2bb711fba45b842dcb35d9141f",
+    "line": 9,
+    "record_key": "Poison ~ Scorpion Familiar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

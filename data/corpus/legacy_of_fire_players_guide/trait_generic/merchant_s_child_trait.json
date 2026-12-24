@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:21Z",
+  "data": {
+    "key": "Merchant's Child_Trait",
+    "name": "Merchant's Child",
+    "description": "One of your close relatives was a gifted merchant, and taught you early in life how to see the innate value in any object.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Merchant's Child_Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Merchant's Child_Trait],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "One of your close relatives was a gifted merchant, and taught you early in life how to see the innate value in any object."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Appraise|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Appraise"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide/lofpg_abilities.lst",
+    "sha256": "c58579f0c30652c95c228d1d9106c50fd1437f2bb711fba45b842dcb35d9141f",
+    "line": 16,
+    "record_key": "Merchant's Child_Trait"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:21Z",
+  "data": {
+    "key": "Finding Haleen_Trait",
+    "name": "REMOVE ~ Finding Haleen ~ OLD VERSION",
+    "description": "You never knew your parents--perhaps they died when you were a child, or maybe you were taken from them and raised elsewhere as a slave. You owe your sanity and your life to a woman named Haleen.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Finding Haleen_Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Finding Haleen_Trait],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You never knew your parents--perhaps they died when you were a child, or maybe you were taken from them and raised elsewhere as a slave. You owe your sanity and your life to a woman named Haleen."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "CLASS|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Favored Class Bonus|-CL=%LIST|PREABILITY:1,CATEGORY=Special Ability,%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=1|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=2|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=3|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=4|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=5|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=6|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=7|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=8|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=9|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=10|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=11|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=12|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=13|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=14|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=15|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=16|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=17|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=18|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=19|CL=%LIST"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=%LIST;LEVEL=20|CL=%LIST"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide/lofpg_abilities.lst",
+    "sha256": "c58579f0c30652c95c228d1d9106c50fd1437f2bb711fba45b842dcb35d9141f",
+    "line": 56,
+    "record_key": "Finding Haleen_Trait"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

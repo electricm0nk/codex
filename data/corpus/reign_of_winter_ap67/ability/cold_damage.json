@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Boreal Creature ~ Cold Damage",
+    "name": "Cold Damage",
+    "description": "A boreal creature's natural attacks deal an extra 1d6 points of cold damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Boreal Creature ~ Cold Damage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A boreal creature's natural attacks deal an extra 1d6 points of cold damage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.72"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_abilities.lst",
+    "sha256": "adc2a10f7a1bfd14832fb00d0504da97e631c0f4d241bda4c35367333440c2f3",
+    "line": 34,
+    "record_key": "Boreal Creature ~ Cold Damage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

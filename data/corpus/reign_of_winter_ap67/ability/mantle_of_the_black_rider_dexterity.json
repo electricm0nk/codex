@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Mantle of the Black Rider (Dexterity)",
+    "name": "Mantle of the Black Rider (Dexterity)",
+    "description": "You have accepted the burden of responsibility of searching for Baba Yaga from the her Rider, Midnight the Black. These mystic ties to the Witch Queen grant you a +2 bonus to Dexterity.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.MantleBlackRider"
+      },
+      {
+        "key": "DESC",
+        "value": "You have accepted the burden of responsibility of searching for Baba Yaga from the her Rider, Midnight the Black. These mystic ties to the Witch Queen grant you a +2 bonus to Dexterity."
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_abilities.lst",
+    "sha256": "adc2a10f7a1bfd14832fb00d0504da97e631c0f4d241bda4c35367333440c2f3",
+    "line": 23,
+    "record_key": "Mantle of the Black Rider (Dexterity)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

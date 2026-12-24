@@ -1,0 +1,33 @@
+{
+  "campaign": "Jade Regent Player's Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "jade_regent_players_guide",
+  "kinds": {
+    "trait": {
+      "excluded": {},
+      "files": [
+        "jrpg_abilities.lst"
+      ],
+      "held": 16,
+      "pcgen": 16
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 16,
+    "records_redacted": 12,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/jade_regent/players_guide",
+  "schema_version": 1,
+  "todo": []
+}

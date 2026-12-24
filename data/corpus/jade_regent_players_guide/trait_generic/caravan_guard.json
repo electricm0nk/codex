@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:24Z",
+  "data": {
+    "key": "Caravan Guard",
+    "name": "Caravan Guard",
+    "description": "You recently hired on to Sandru's caravan to serve as a guard, but the job, while it paid well, gave you little chance to scratch the adventuring itch, since the caravan never really ventured into dangerous territory. You understand why Sandru avoided the more dangerous  routes, of course, but that didn't help assuage your urge to seek adventure. You've just told Sandru that you're quitting the job in order to try your hand at adventuring - he seemed to understand, and even gave you some good tips on how best to survive potential challenges. You gain a +1 trait bonus on Survival checks, and Survival becomes a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait.Sandru"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Caravan Guard],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You recently hired on to Sandru's caravan to serve as a guard, but the job, while it paid well, gave you little chance to scratch the adventuring itch, since the caravan never really ventured into dangerous territory. You understand why Sandru avoided the more dangerous  routes, of course, but that didn't help assuage your urge to seek adventure. You've just told Sandru that you're quitting the job in order to try your hand at adventuring - he seemed to understand, and even gave you some good tips on how best to survive potential challenges. You gain a +1 trait bonus on Survival checks, and Survival becomes a class skill for you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Survival|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Survival"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/jade_regent/players_guide/jrpg_abilities.lst",
+    "sha256": "ab4204ef0ddc866956687f5148ce058106976076f6dcd5f937bd60e37205923c",
+    "line": 10,
+    "record_key": "Caravan Guard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

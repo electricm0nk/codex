@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:24Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_8)",
+    "name": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_8)",
+    "description": "You are best friends with Ameiko; you've grown up together, and while Ameiko has had a much more exciting life than you so far, you hope one day to follow in her footsteps and see the world - or perhaps even become an adventurer yourself. You've picked up a lot from your friend, but particularly her skill in interacting with others. You gain a +2 trait bonus on Diplomacy checks, and Diplomacy is always considered a class skill for you. In addition, in situations where Ameiko is in danger, you gain a +1 trait bonus on all attack rolls against foes that threaten your friend.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait.Ameiko"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You are best friends with Ameiko; you've grown up together, and while Ameiko has had a much more exciting life than you so far, you hope one day to follow in her footsteps and see the world - or perhaps even become an adventurer yourself. You've picked up a lot from your friend, but particularly her skill in interacting with others. You gain a +2 trait bonus on Diplomacy checks, and Diplomacy is always considered a class skill for you. In addition, in situations where Ameiko is in danger, you gain a +1 trait bonus on all attack rolls against foes that threaten your friend."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy|2|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Diplomacy"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/jade_regent/players_guide/jrpg_abilities.lst",
+    "sha256": "ab4204ef0ddc866956687f5148ce058106976076f6dcd5f937bd60e37205923c",
+    "line": 8,
+    "record_key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_8)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "jade_regent_players_guide:jrpg_abilities.lst:8"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:24Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_13)",
+    "name": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_13)",
+    "description": "You've never had the guts to act on it, but for as long as you can remember, you've had a crush on Shalelu. Someday, maybe you'll be able to earn her love, but for now, you're content to spend time in her proximity, or even to do things for her that might earn you a word of thanks or a smile. Once per day, you may attempt to earn a kind word or a smile from Shalelu by making a DC 15 Charisma check. If you're successful, the elation and joy at the attention gives you a +1 trait bonus on all saving throws for the remainder of the day. If you're ever lucky enough to win Shalelu's love, this +1 trait bonus on saving throws applies at all times, as long as your relationship remains active. In addition, you gain a +1 trait bonus on all attack rolls against foes that threaten Shalelu.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait.Shalelu"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You've never had the guts to act on it, but for as long as you can remember, you've had a crush on Shalelu. Someday, maybe you'll be able to earn her love, but for now, you're content to spend time in her proximity, or even to do things for her that might earn you a word of thanks or a smile. Once per day, you may attempt to earn a kind word or a smile from Shalelu by making a DC 15 Charisma check. If you're successful, the elation and joy at the attention gives you a +1 trait bonus on all saving throws for the remainder of the day. If you're ever lucky enough to win Shalelu's love, this +1 trait bonus on saving throws applies at all times, as long as your relationship remains active. In addition, you gain a +1 trait bonus on all attack rolls against foes that threaten Shalelu."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/jade_regent/players_guide/jrpg_abilities.lst",
+    "sha256": "ab4204ef0ddc866956687f5148ce058106976076f6dcd5f937bd60e37205923c",
+    "line": 13,
+    "record_key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_13)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "jade_regent_players_guide:jrpg_abilities.lst:13"
+  }
+}
