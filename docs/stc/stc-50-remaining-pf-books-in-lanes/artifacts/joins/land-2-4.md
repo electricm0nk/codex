@@ -221,3 +221,32 @@ Not covered: the slow `ability_budget_background_every_character_takes_one_regio
 ignored `feat_budget` tests run in the PR check's slow tier. Open question for the operator: a Rogue with no
 Eldritch Scoundrel archetype now reads as a caster of its level on the class-facts wire, because the PCGen row grants
 the caster level to the class, not to the archetype; the sheet prints what the row says.
+
+## Fix round 2 of #462
+
+The PR check's root slow tier step failed one test, `rules_core::class_census::tests::no_computed_class_is_unoffered_without_a_named_reason`
+(`src/rules_core/class_census.rs`, `#[ignore = "slow"]`); the job log printed no panic text, so it was run here.
+
+1. Panic, local at 482989b24a (`CARGO_TARGET_DIR=$HOME/cargo-target/stc50-J2 scripts/run_tests.sh -- cargo test --locked -p codex --lib -- --ignored --exact rules_core::class_census::tests::no_computed_class_is_unoffered_without_a_named_reason --nocapture`,
+   638 s, over the broker's 600 s lease): `class_census.rs:3881`, `prestige: left: 79, right: 78`. The census
+   count (142) and offered (59) assertions before it held.
+2. Cause: a count pin, not a class without a reason. `class:envoy_of_balance` is in the `Prestige` bucket, a named
+   reason, as batch 1's 3 lane prestige classes are (J1.md fix round 2: pin 75 -> 78, no offer change). 59 offered +
+   79 prestige + 4 ex_state = 142; not_computed and hit_die_absent stay 0. Commands: the panic's summary line,
+   `| grep -o envoy_of_balance` (in the Prestige list) and `| grep -oE 'Prestige: \[[^]]*\]' | tr ',' '\n' | wc -l` (79).
+   An earlier round moved this test's census pin 141 -> 142 but left its prestige pin at 78; every other prestige pin
+   of the branch already reads 79 (`git grep -nE 'checked, 79|addPrestige.choices.length, 79|prestige.len\(\), 79' -- '*.rs' '*.ts'`).
+3. Fix: pin 78 -> 79 with a line naming the Envoy of Balance. No offer changed, so no frontend or desktop pin moves
+   (`classRoster.test.ts` already reads `59 offered + 83 withheld = 142` and 79 prestige options).
+
+Checks (local, `scripts/run_tests.sh`, `CARGO_TARGET_DIR=$HOME/cargo-target/stc50-J2`): `cargo test --locked -p codex --lib -- --ignored rules_core::class_census::tests::`:
+5 of 6 passed, 0 failed when this was committed: `no_computed_class_is_unoffered_without_a_named_reason`,
+`prestige_alone_is_blocked_with_the_game_rule`, `build_prestige_row_covers_every_prestige_class_with_a_mix_per_carrier`,
+`f3c_carriers_named_through_at_least_any_and_not_reach_the_engine`, `sweep_mix_panel_row_reports_a_real_status_and_dedupes_blocking_ids`
+(`grep ' ... ok' <log>`). `census_id_set_matches_the_published_partition` was still running after 45 min (in this process,
+with 6 tests in parallel). It stands on the PR check's root job at 482989b24a, which this round does not change for it:
+`... census_id_set_matches_the_published_partition ... ok` and `slow tier root: 97 of 98 listed tests passed` in that
+job's log (`awk '/census_id_set_matches|slow tier root:/' <root job log>`).
+
+Not covered: the rest of the slow tier and the desktop jobs (the PR check runs them; this round changes one test
+literal that no other test reads).

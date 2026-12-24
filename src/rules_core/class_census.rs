@@ -3878,7 +3878,8 @@ mod tests {
         let count = |reason: RosterReason| by_reason.get(&reason).map_or(0, Vec::len);
         let summary = format!("{by_reason:?}");
         assert_eq!(count(RosterReason::Offered), 59, "offered: {summary}");
-        assert_eq!(count(RosterReason::Prestige), 78, "prestige: {summary}");
+        // 78 -> 79: batch 4's Envoy of Balance, a prestige class (named reason Prestige, as batch 1's 3).
+        assert_eq!(count(RosterReason::Prestige), 79, "prestige: {summary}");
         assert_eq!(count(RosterReason::ExState), 4, "ex_state: {summary}");
         assert_eq!(count(RosterReason::NotComputed), 0, "not_computed: {summary}");
         assert_eq!(count(RosterReason::HitDieAbsent), 0, "hit_die_absent: {summary}");
