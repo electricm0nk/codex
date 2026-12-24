@@ -475,7 +475,10 @@ mod tests {
             roster.len()
         );
         assert_eq!(roster.len(), 59);
-        assert_eq!((weapons_known, skills_known, caster_known, casters), (59, 50, 59, 37));
+        // 37 -> 39 casters (land of batches 2 to 4): arcane_anthology's `CLASS:Rogue.MOD` rows (arca_classes.lst:6, 8)
+        // give the Rogue a caster level (`Caster_Level_Rogue`, `BONUS:CASTERLEVEL|Rogue`) and an Int spell stat for its
+        // magic talents, held unconditionally as PCGen holds them; the Unchained Rogue casts on the Rogue's line.
+        assert_eq!((weapons_known, skills_known, caster_known, casters), (59, 50, 59, 39));
         // F6 merge-readiness B1: the level each gated caster first casts at is the sheet's own
         // line gate -- Bloodrager 1 and 3 cast nothing, Bloodrager 4 casts (a class-level gate);
         // Paladin/Ranger/Antipaladin from 4 (value below 1 before it); an alignment leaf the

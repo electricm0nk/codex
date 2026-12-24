@@ -1270,6 +1270,9 @@ mod tests {
         // GREW 52 -> 55: the second book lane batch brings the same shape -- alchemy_manual's reagent rows
         // `Gold` and `Silver` (a key another book's material row also answers to) and faction_guide's
         // `Rod (Utilitarian)` (a variant `KEY:` the free-form matcher resolves to its base row).
+        // GREW 55 -> 63: batches 3 and 4 bring the same shape -- blood_of_shadows' `Rod (Delumination)` and the
+        // three-grade `Rod (Eclipsed...)` and `Rod (Snuffing...)` rows, and demon_hunters_handbook's
+        // `Caltrops (Cold Iron)`: variant `KEY:`s the free-form matcher resolves to their base row.
         assert_eq!(
             disagreements,
             vec![
@@ -1291,6 +1294,7 @@ mod tests {
                 "Bottle (Stong Brandy)",
                 "Bullet (Screaming)",
                 "Bullet (Sling/Alchemical)",
+                "Caltrops (Cold Iron)",
                 "Chest (Huge Treasure)",
                 "Chest (Large Treasure)",
                 "Chest (Medium Treasure)",
@@ -1314,9 +1318,16 @@ mod tests {
                 "REACH",
                 "ROPE",
                 "Ram",
+                "Rod (Delumination)",
+                "Rod (Eclipsed)",
+                "Rod (Eclipsed/Greater)",
+                "Rod (Eclipsed/Lesser)",
                 "Rod (Murky)",
                 "Rod (Murky/Greater)",
                 "Rod (Murky/Lesser)",
+                "Rod (Snuffing)",
+                "Rod (Snuffing/Greater)",
+                "Rod (Snuffing/Lesser)",
                 "Rod (Steam)",
                 "Rod (Steam/Greater)",
                 "Rod (Steam/Lesser)",

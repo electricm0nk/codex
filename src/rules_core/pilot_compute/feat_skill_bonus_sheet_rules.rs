@@ -480,8 +480,10 @@ mod tests {
             // default's (`print: false`), printed by the race, not by the feat alone on the fixture.
             // 52 -> 55: the first book lane batch's `jackal_blood` (dark_markets) and `master_swimmer`
             // (aquatic_adventures) fold; `master_delver` (cities_of_golarion) is situational only. 55 -> 56:
-            // the second batch's `jackal_heritage` (rival_guide) folds.
-            (56, 49, 5, 0, 2),
+            // the second batch's `jackal_heritage` (rival_guide) folds. 56 -> 59 (land of batches 2 to 4):
+            // `fabulist` (champions_of_balance) and `virtuous_creed_humility` (champions_of_purity) fold;
+            // `soulless_gaze` (champions_of_corruption) is situational only.
+            (59, 51, 6, 0, 2),
             "pin the measured counts (feat slugs; fold; situational only; Unknown; no line on the fixture)"
         );
     }
