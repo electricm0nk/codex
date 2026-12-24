@@ -11687,8 +11687,8 @@ mod tests {
             checked += 1;
         }
         assert_eq!(
-            checked, 129,
-            "must have exercised all 129 conventional class records, not a partial sweep"
+            checked, 130,
+            "must have exercised all 130 conventional class records, not a partial sweep"
         );
     }
 
@@ -16744,7 +16744,9 @@ mod tests {
         // 480 -> 529 market weapons: the two newest player companion books' weapons (1766d2d0c5).
         // (529, 464, 65) -> (597, 525, 72): the weapon and ammunition gap rows of the books added to the book
         // table since (E1.x), re-derived from this assertion's own `left` (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none`).
-        assert_eq!((rows.len(), weapons.len(), others.len()), (597, 525, 72));
+        // (597, 525, 72) -> (660, 548, 112): the weapon and ammunition gap rows of book lane batches 2 to 4, from
+        // this assertion's own `left` (the same command).
+        assert_eq!((rows.len(), weapons.len(), others.len()), (660, 548, 112));
         let (dir, root) = enhancement_rows_aldric("nrg-shelf");
         let keys: Vec<&str> = rows.iter().map(|row| row.entry.key.as_str()).collect();
         let loaded = no_required_gear_hold_alone(&root, &keys);
