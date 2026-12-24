@@ -84,6 +84,20 @@
       {
         "at": 1
       }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 18,
+        "code": "KMPG",
+        "label": "Kingmaker Player's Guide",
+        "shape": 1
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 18,
+        "code": "KMPG"
+      }
     ]
   },
   "schema_version": 1,

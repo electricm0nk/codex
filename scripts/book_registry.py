@@ -169,6 +169,22 @@ LISTS = (
          "        ),", "at", (), (), "kind:spell"),
     Spec("ingest_diagnostic_order", "apps/desktop/src-tauri/src/corpus_ingest_diagnostic.rs", '                "{id}",', "at",
          (), (), "kind:spell"),
+    # The companion and monster screens' book maps: a chassis book with no row here panics the screen (the desktop
+    # match arms) or reaches the reader as a bare code (the screen labels). `code` is the book's SOURCESHORT;
+    # `monster_name` and `label` are written by hand (--join prints them as todo).
+    Spec("companion_wire_code", "apps/desktop/src-tauri/src/companion_catalog.rs", '        "{id}" => "{code}",', "at",
+         (), (), "file:data/rules_tables/{id}/companion_data/COMPANIONS.json"),
+    Spec("monster_display_name", "apps/desktop/src-tauri/src/monster_catalog.rs", '        "{id}" => "{monster_name}",',
+         "at", (), (), "file:data/rules_tables/{id}/monster_data/MONSTERS.json"),
+    Spec("monster_wire_code", "apps/desktop/src-tauri/src/monster_catalog.rs",
+         ('        "{id}" => "{code}",', '        "{id}" => {const},'), "at", (), (),
+         "file:data/rules_tables/{id}/monster_data/MONSTERS.json"),
+    Spec("companion_screen_label", "apps/desktop/src/companionCatalog/CompanionCatalogScreen.tsx",
+         ("  {code}: '{label}',", '  {code}: "{label}",'), "at", (), (),
+         "file:data/rules_tables/{id}/companion_data/COMPANIONS.json"),
+    Spec("monster_screen_label", "apps/desktop/src/monsterCatalog/MonsterCatalogScreen.tsx",
+         ("  {code}: '{label}',", '  {code}: "{label}",'), "at", (), (),
+         "file:data/rules_tables/{id}/monster_data/MONSTERS.json"),
 )
 LIST_BY_NAME = {s.name: s for s in LISTS}
 

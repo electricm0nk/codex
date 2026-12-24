@@ -156,6 +156,31 @@ class TestBookRegistry(unittest.TestCase):
         self.assertNotIn(book, BR.blocks(tmp, BR.LIST_BY_NAME["companion_classes_package"]), "no class table on disk")
         self.assertEqual(BR.check(tmp), [])
 
+    def test_join_gives_a_chassis_book_its_screen_codes_and_lists_its_names_as_todo(self):
+        # A chassis book with no wire code panics the companion or monster screen; with no label it reaches the
+        # reader as a bare code. The code is derived; the names are not, so the join names them as todo.
+        tmp = scratch_repo()
+        self.addCleanup(shutil.rmtree, tmp)
+        book = "zz_new_book"
+        path = os.path.join(tmp, "data", "corpus", book, "book.json")
+        os.makedirs(os.path.dirname(path))
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"schema_version": 1, "id": book, "pcgen_path": f"pathfinder/paizo/campaign_setting/{book}",
+                       "kinds": {"monster": {"pcgen": 1, "held": 0, "excluded": {}}},
+                       "registry": {"equipment_gap_routing": [{"at": 999, "code": "ZZB"}]}}, fh)
+        for table in ("monster_data/MONSTERS", "companion_data/COMPANIONS"):
+            os.makedirs(os.path.join(tmp, "data", "rules_tables", book, os.path.dirname(table)), exist_ok=True)
+            open(os.path.join(tmp, "data", "rules_tables", book, table + ".json"), "w").close()
+        with mock.patch.dict(os.environ):
+            os.environ.pop("PCGEN_CORPUS_ROOT", None)
+            todo = BR.join(tmp, [book])[book]
+        BR.write(tmp)
+        for name in ("companion_wire_code", "monster_wire_code"):
+            self.assertIn(f'        "{book}" => "ZZB",', BR.blocks(tmp, BR.LIST_BY_NAME[name]), name)
+        self.assertEqual(sorted(n for n in todo if "screen" in n or "display" in n),
+                         ["companion_screen_label", "monster_display_name", "monster_screen_label"])
+        self.assertEqual(BR.check(tmp), [])
+
     def test_join_gives_a_spell_book_its_module_and_every_spell_list(self):
         tmp = scratch_repo()
         self.addCleanup(shutil.rmtree, tmp)

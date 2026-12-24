@@ -136,6 +136,25 @@
       {
         "at": 16
       }
+    ],
+    "monster_display_name": [
+      {
+        "at": 38,
+        "monster_name": "Second Darkness, Chapter 6 - Descent into Midnight"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 38,
+        "code": "AP18",
+        "label": "Second Darkness, Chapter 6 - Descent into Midnight"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 38,
+        "code": "AP18"
+      }
     ]
   },
   "schema_version": 1,

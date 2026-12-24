@@ -133,6 +133,25 @@
         "at": 32
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 56,
+        "monster_name": "Distant Worlds"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 56,
+        "code": "DW",
+        "label": "Distant Worlds"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 56,
+        "code": "DW"
+      }
+    ],
     "spell_catalog_book": [
       {
         "at": 117,

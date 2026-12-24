@@ -88,6 +88,19 @@
         "at": 7
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 23,
+        "code": "HOTJ",
+        "label": "Heart of the Jungle"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 23,
+        "code": "HOTJ"
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 43,
@@ -128,6 +141,25 @@
     "monster_data_package": [
       {
         "at": 33
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 50,
+        "monster_name": "Heart of the Jungle"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 50,
+        "code": "HOTJ",
+        "label": "Heart of the Jungle"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 50,
+        "code": "HOTJ"
       }
     ]
   },

@@ -218,6 +218,26 @@
         "at": 22
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 44,
+        "monster_name": "Monster Summoner's Handbook"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 44,
+        "code": "MSH",
+        "label": "Monster Summoner's Handbook",
+        "shape": 1
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 44,
+        "code": "MSH"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 99,

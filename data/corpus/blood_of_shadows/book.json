@@ -243,6 +243,25 @@
         "at": 27
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 48,
+        "monster_name": "Blood of Shadows"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 48,
+        "code": "BOS",
+        "label": "Blood of Shadows"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 48,
+        "code": "BOS"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 70,

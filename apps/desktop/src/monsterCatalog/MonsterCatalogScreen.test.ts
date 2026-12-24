@@ -77,6 +77,17 @@ const SERVED_BOOKS = [
   // no production registry. Round 10 found it by a red `frontend-test` stage
   // after every Rust stage had passed (`decisions.md §64.4`).
   'UPSI',
+  // The ten held books `monster_catalog.rs` served that this list and `BOOK_LABELS` lacked.
+  'HA',
+  'UW',
+  'UI',
+  'UM',
+  'B6',
+  'B5',
+  'PU',
+  'ARG',
+  'MYTHIC',
+  'OA',
   // STC-50 big join: the 35 monster books it registered.
   'ASoL',
   'DUNG',

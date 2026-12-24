@@ -62,6 +62,25 @@
       {
         "at": 5
       }
+    ],
+    "monster_display_name": [
+      {
+        "at": 27,
+        "monster_name": "Curse of the Crimson Throne, Chapter 1 - Edge of Anarchy"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 27,
+        "code": "AP7",
+        "label": "Curse of the Crimson Throne, Chapter 1 - Edge of Anarchy"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 27,
+        "code": "AP7"
+      }
     ]
   },
   "schema_version": 1,

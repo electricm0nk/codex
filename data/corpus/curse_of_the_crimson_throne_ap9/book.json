@@ -99,6 +99,25 @@
       {
         "at": 6
       }
+    ],
+    "monster_display_name": [
+      {
+        "at": 28,
+        "monster_name": "Curse of the Crimson Throne, Chapter 3 - Escape from Old Korvosa"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 28,
+        "code": "AP9",
+        "label": "Curse of the Crimson Throne, Chapter 3 - Escape from Old Korvosa"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 28,
+        "code": "AP9"
+      }
     ]
   },
   "schema_version": 1,

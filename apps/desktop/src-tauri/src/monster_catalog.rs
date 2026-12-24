@@ -213,6 +213,7 @@ const BOOK_OA: &str = "OA";
 /// panic on an unregistered book rather than guessing.
 fn book_display_name(corpus_book: &str) -> &'static str {
     match corpus_book {
+        // BEGIN GENERATED book_registry monster_display_name (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "bonus_bestiary" => "Bonus Bestiary",
         "monster_codex" => "Monster Codex",
         "book_of_the_damned_volume_1" => "Book of the Damned, Volume 1",
@@ -221,7 +222,7 @@ fn book_display_name(corpus_book: &str) -> &'static str {
         "bestiary_2" => "Bestiary 2",
         "bestiary_3" => "Bestiary 3",
         "bestiary_4" => "Bestiary 4",
-        // SD-29 Epic 5 extend, round 8. The chassis half of Bestiary 1 — the
+        // The chassis half of Bestiary 1 — the
         // 284 rows `rules_catalog::beastiary1` does not hold. It serves under
         // the SAME display name and the SAME wire code as that table, because
         // it is the same book: a player filtering the catalog by "Bestiary 1"
@@ -241,10 +242,12 @@ fn book_display_name(corpus_book: &str) -> &'static str {
         "advanced_race_guide" => "Advanced Race Guide",
         "mythic_adventures" => "Mythic Adventures",
         "occult_adventures" => "Occult Adventures",
-        // STC-50 big join. Name: the book's `campaign` in `data/corpus/<book>/book.json`; code: its
+        // Name: the book's `campaign` in `data/corpus/<book>/book.json`; code: its
         // `SOURCESHORT:`, the code `equipment_catalog` or `spell_catalog` already serves it under.
-        "andoran_spirit_of_liberty" => "Andoran, Spirit of Liberty",
-        "dungeons_of_golarion" => "Dungeons of Golarion",
+        // A title holding a product-identity term (scripts/pi_scrub.py) is not printed: the book id's
+        // words when the id holds none, else the book code (the neutral form `rule_set_variant` uses).
+        "andoran_spirit_of_liberty" => "ASoL",
+        "dungeons_of_golarion" => "DUNG",
         "curse_of_the_crimson_throne_ap10" => "Curse of the Crimson Throne, Chapter 4 - A History of Ashes",
         "curse_of_the_crimson_throne_ap11" => "Curse of the Crimson Throne, Chapter 5 - Skeletons of Scarwall",
         "curse_of_the_crimson_throne_ap12" => "Curse of the Crimson Throne, Chapter 6 - Crown of Fangs",
@@ -264,29 +267,32 @@ fn book_display_name(corpus_book: &str) -> &'static str {
         "elemental_masters_handbook" => "Elemental Master's Handbook",
         "faiths_and_philosophies" => "Faiths & Philosophies",
         "familiar_folio" => "Familiar Folio",
-        "goblins_of_golarion" => "Goblins of Golarion",
+        "goblins_of_golarion" => "GOOG",
         "monster_summoners_handbook" => "Monster Summoner's Handbook",
         "people_of_the_stars" => "People of the Stars",
-        "qadira_gateway_to_the_east" => "Qadira, Gateway to the East",
+        "qadira_gateway_to_the_east" => "QGTTE",
         "blood_of_angels" => "Blood of Angels",
         "blood_of_shadows" => "Blood of Shadows",
         "champions_of_balance" => "Champions of Balance",
         "heart_of_the_jungle" => "Heart of the Jungle",
         "rival_guide" => "Rival Guide",
-        "andoran_birthplace_of_freedom" => "Andoran, Birthplace of Freedom",
+        "andoran_birthplace_of_freedom" => "ABOF",
         "chronicle_of_the_righteous" => "Chronicle of the Righteous",
         "city_of_strangers" => "City of Strangers",
-        "dark_markets" => "Dark Markets - A Guide to Katapesh",
+        "dark_markets" => "Dark Markets",
         "distant_worlds" => "Distant Worlds",
+        // END GENERATED book_registry monster_display_name
         other => panic!(
-            "monster_catalog: no display name for chassis book {other:?}. Add one here before \
-             registering the book, or a player reads a sentence naming the wrong book."
+            "monster_catalog: no display name for chassis book {other:?}. Give the book's \
+             book.json `registry.monster_display_name` entry, then run \
+             `python3 scripts/book_registry.py --write`."
         ),
     }
 }
 
 fn book_wire_code(corpus_book: &str) -> &'static str {
     match corpus_book {
+        // BEGIN GENERATED book_registry monster_wire_code (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "bonus_bestiary" => BOOK_BB,
         "monster_codex" => BOOK_MC,
         "book_of_the_damned_volume_1" => BOOK_BOTD1,
@@ -312,7 +318,7 @@ fn book_wire_code(corpus_book: &str) -> &'static str {
         "advanced_race_guide" => BOOK_ARG,
         "mythic_adventures" => BOOK_MYTHIC,
         "occult_adventures" => BOOK_OA,
-        // STC-50 big join. Name: the book's `campaign` in `data/corpus/<book>/book.json`; code: its
+        // Name: the book's `campaign` in `data/corpus/<book>/book.json`; code: its
         // `SOURCESHORT:`, the code `equipment_catalog` or `spell_catalog` already serves it under.
         "andoran_spirit_of_liberty" => "ASoL",
         "dungeons_of_golarion" => "DUNG",
@@ -349,9 +355,11 @@ fn book_wire_code(corpus_book: &str) -> &'static str {
         "city_of_strangers" => "CoS",
         "dark_markets" => "DM",
         "distant_worlds" => "DW",
+        // END GENERATED book_registry monster_wire_code
         other => panic!(
-            "monster_catalog: no wire code for chassis book {other:?}. Add one here and its \
-             display label in the frontend's book map before registering the book."
+            "monster_catalog: no wire code for chassis book {other:?}. Give the book's \
+             book.json `registry.monster_wire_code` and `monster_screen_label` entries, then run \
+             `python3 scripts/book_registry.py --write`."
         ),
     }
 }
@@ -1236,8 +1244,17 @@ mod tests {
         // not move this count. Re-derived: `python3 scripts/shape_ledger.py
         // --inventory docs/work-inventory.json` -- `monster_ability`
         // `no_record` 56 -> 0.
+        // 1126 -> 1210 (+84): 16 books registered by the big join ship
+        // owner-less rows (`andoran_birthplace_of_freedom` +16, `dark_markets`
+        // +12, `monster_summoners_handbook` +10, `dungeons_of_golarion` +9,
+        // `rival_guide` +8, and 11 more). These books are not in
+        // `transcribe_monster_tables.py`'s `BOOKS`; derived instead as the
+        // count of rows with empty `owners` over every
+        // `data/rules_tables/*/monster_data/MONSTER_ABILITIES.json`
+        // (`jq '[.rows[] | select((.owners // []) == [])] | length'`, summed).
+        // `reach_gate.rs` was retired, so no entry there moves with it.
         assert_eq!(
-            owner_less_records_held, 1126,
+            owner_less_records_held, 1210,
             "the owner-less (shape-measured-but-not-reachable) record count moved -- re-derive \
              from each book's own `scripts/transcribe_monster_tables.py <book>` stderr and \
              update both this pin and `reach_gate.rs`'s matching entries"
@@ -1431,8 +1448,19 @@ mod tests {
         // The corpus rows that state no `SOURCEPAGE:` token, by the book and
         // line each one is. Keyed by served key so a renamed record still
         // matches the line it came from.
-        const NO_SOURCE_PAGE: &[&str] =
-            &["bestiary_3:monster:owl_giant", "bestiary_3:monster:spider_ogre"];
+        // The six below state no `SOURCEPAGE:` either (`fap_races.lst:12`, `:14`;
+        // `ap55_races.lst:9`-`:12`): `sed -n <line>p <file> | tr '\t' '\n' | grep -c SOURCEPAGE` -> 0
+        // for each, and no `.MOD` row names them.
+        const NO_SOURCE_PAGE: &[&str] = &[
+            "bestiary_3:monster:owl_giant",
+            "bestiary_3:monster:spider_ogre",
+            "faiths_and_philosophies:monster:dwarf_caiman",
+            "faiths_and_philosophies:monster:familiar_dwarf_caiman",
+            "skull_and_shackles_ap55:monster:dodo",
+            "skull_and_shackles_ap55:monster:dwarf_caiman",
+            "skull_and_shackles_ap55:monster:giant_isopod",
+            "skull_and_shackles_ap55:monster:seal",
+        ];
 
         // The served rows whose challenge rating is genuinely zero, pinned the
         // same way and for the same reason: a CR of 0 used to be impossible
@@ -1455,8 +1483,9 @@ mod tests {
             if entry.source_page.trim().is_empty() {
                 assert!(
                     NO_SOURCE_PAGE.contains(&entry.key.as_str()),
-                    "{} has no source page, and is not one of the two corpus rows \
-                     (`b3_races.lst:215`, `:265`) known to state none. Check the row before \
+                    "{} has no source page, and is not one of the corpus rows \
+                     (`b3_races.lst:215`, `:265`, `fap_races.lst:12`, `:14`, `ap55_races.lst:9`-`:12`) known to \
+                     state none. Check the row before \
                      adding it here: a page that vanished from a row that used to have one is \
                      a transcription defect, not a corpus fact.",
                     entry.key

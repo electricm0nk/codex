@@ -159,6 +159,25 @@
         "at": 30
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 54,
+        "monster_name": "City of Strangers"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 54,
+        "code": "CoS",
+        "label": "City of Strangers"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 54,
+        "code": "CoS"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 54,

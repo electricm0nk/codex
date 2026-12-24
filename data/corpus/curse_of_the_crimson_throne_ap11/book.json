@@ -108,6 +108,25 @@
       {
         "at": 3
       }
+    ],
+    "monster_display_name": [
+      {
+        "at": 25,
+        "monster_name": "Curse of the Crimson Throne, Chapter 5 - Skeletons of Scarwall"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 25,
+        "code": "AP11",
+        "label": "Curse of the Crimson Throne, Chapter 5 - Skeletons of Scarwall"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 25,
+        "code": "AP11"
+      }
     ]
   },
   "schema_version": 1,

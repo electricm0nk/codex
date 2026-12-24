@@ -95,6 +95,24 @@
         "at": 0
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 17,
+        "code": "COTCTPG",
+        "label": "Curse of the Crimson Throne Player's Guide",
+        "shape": 1
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 17,
+        "code": "COTCTPG",
+        "comment": [
+          "        // Each code is the book's `SOURCESHORT:` and the code",
+          "        // `equipment_catalog` (or, for LoD, `spell_catalog`) already serves it under."
+        ]
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 49,

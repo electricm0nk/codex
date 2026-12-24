@@ -194,6 +194,25 @@
         "at": 23
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 45,
+        "monster_name": "People of the Stars"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 45,
+        "code": "PotS",
+        "label": "People of the Stars"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 45,
+        "code": "PotS"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 104,

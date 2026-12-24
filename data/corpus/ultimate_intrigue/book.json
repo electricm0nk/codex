@@ -276,6 +276,26 @@
         "shape": 1
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 14,
+        "monster_name": "Ultimate Intrigue"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 14,
+        "code": "UI",
+        "label": "Ultimate Intrigue"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 14,
+        "const": "BOOK_UI",
+        "shape": 1
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 7,

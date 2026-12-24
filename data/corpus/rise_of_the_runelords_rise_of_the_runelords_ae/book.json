@@ -223,6 +223,25 @@
         "at": 10
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 32,
+        "monster_name": "Rise of the Runelords Adventure Path"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 32,
+        "code": "RotR",
+        "label": "Rise of the Runelords Adventure Path"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 32,
+        "code": "RotR"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 65,

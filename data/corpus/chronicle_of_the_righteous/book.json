@@ -229,6 +229,25 @@
         "at": 29
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 53,
+        "monster_name": "Chronicle of the Righteous"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 53,
+        "code": "CotR",
+        "label": "Chronicle of the Righteous"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 53,
+        "code": "CotR"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 52,

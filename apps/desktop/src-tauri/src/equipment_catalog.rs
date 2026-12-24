@@ -1638,7 +1638,9 @@ mod tests {
             // carry no prose in UE and do in pathfinder_society_field_guide). Not checked row by row.
             // 598 -> 597, the assertion's own `left`, fix round 4 of the big join: a big-join book serves a same-named record, so one UE row now meets two
             // and answers none (the shape of UI 105 -> 104 below); not attributed by key.
-            ("UE", 597),
+            // 597 -> 598, the assertion's own `left`: the row is Horns of Naraga, held under a neutral id
+            // (another book prints the item under a product-identity name); the join's label-in-book step finds it.
+            ("UE", 598),
             // 24 of UM's 26 (both Scrollmaster Gear ArmsArmor rows carry no
             // description; all 24 General spellbooks do).
             ("UM", 24),
@@ -1661,7 +1663,10 @@ mod tests {
             // weapon-heavy shortfall.
             // 105 -> 104, same re-derivation as CRB above; the one row is not attributed by key here (the
             // cross-book name step can now meet a second same-named record and answers none).
-            ("UC", 104),
+            // 104 -> 105, the assertion's own `left`: the join's label-in-book step finds Throwing Shield, the
+            // book's own record `ultimate_combat:equipment_modifier:special_quality_throwing_shield_shield`
+            // (`uc_equipmods.lst:47`).
+            ("UC", 105),
             // UW reaches this catalog only through the corpus gap lane; 57 of its
             // 127 rows state real descriptive or special-property text.
             ("UW", 56),
@@ -1777,7 +1782,9 @@ mod tests {
             // CAC 26, DHH 1, DTT 26, DD 17, DA 2 (86). 6219 + 406 = 6625.
             // 6625 -> 7094: `AG` +2 and `UE` -1 (pinned above) and the big join's books' described rows (the assertion's
             // own `left`; `converted_equipment_prose_population` prints them per book). Not attributed per book here.
-            7094
+            // 7094 -> 7097, the assertion's own `left`: the join's label-in-book step, `UE` +1 and `UC` +1 (pinned
+            // above) and one row of a book this test pins no count for (not attributed by key).
+            7097
         );
     }
 

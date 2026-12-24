@@ -254,6 +254,26 @@
         "at": 18
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 40,
+        "monster_name": "Elemental Master's Handbook"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 40,
+        "code": "EMH",
+        "label": "Elemental Master's Handbook",
+        "shape": 1
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 40,
+        "code": "EMH"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 76,

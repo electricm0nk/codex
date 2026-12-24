@@ -94,6 +94,25 @@
       {
         "at": 4
       }
+    ],
+    "monster_display_name": [
+      {
+        "at": 26,
+        "monster_name": "Curse of the Crimson Throne, Chapter 6 - Crown of Fangs"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 26,
+        "code": "AP12",
+        "label": "Curse of the Crimson Throne, Chapter 6 - Crown of Fangs"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 26,
+        "code": "AP12"
+      }
     ]
   },
   "schema_version": 1,

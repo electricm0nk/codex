@@ -202,6 +202,39 @@
         "at": 0
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 22,
+        "comment": [
+          "        // Name: the book's `campaign` in `data/corpus/<book>/book.json`; code: its",
+          "        // `SOURCESHORT:`, the code `equipment_catalog` or `spell_catalog` already serves it under.",
+          "        // A title holding a product-identity term (scripts/pi_scrub.py) is not printed: the book id's",
+          "        // words when the id holds none, else the book code (the neutral form `rule_set_variant` uses)."
+        ],
+        "monster_name": "ASoL"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 22,
+        "code": "ASoL",
+        "comment": [
+          "  // A title holding a product-identity term (scripts/pi_scrub.py) is not printed: the book id's",
+          "  // words when the id holds none, else the book code (the neutral form `rule_set_variant` uses)."
+        ],
+        "label": "ASoL"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 22,
+        "code": "ASoL",
+        "comment": [
+          "        // Name: the book's `campaign` in `data/corpus/<book>/book.json`; code: its",
+          "        // `SOURCESHORT:`, the code `equipment_catalog` or `spell_catalog` already serves it under."
+        ]
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 58,

@@ -213,6 +213,25 @@
         "at": 19
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 41,
+        "monster_name": "Faiths & Philosophies"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 41,
+        "code": "FAP",
+        "label": "Faiths & Philosophies"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 41,
+        "code": "FAP"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 78,

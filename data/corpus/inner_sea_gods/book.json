@@ -226,6 +226,26 @@
         "shape": 1
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 10,
+        "monster_name": "Inner Sea Gods"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 10,
+        "code": "ISG",
+        "label": "Inner Sea Gods"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 10,
+        "const": "BOOK_ISG",
+        "shape": 1
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 29,

@@ -187,6 +187,25 @@
         "at": 31
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 55,
+        "monster_name": "Dark Markets"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 55,
+        "code": "DM",
+        "label": "Dark Markets"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 55,
+        "code": "DM"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 56,

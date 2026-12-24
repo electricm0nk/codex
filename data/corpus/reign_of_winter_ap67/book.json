@@ -142,6 +142,25 @@
         "at": 8
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 30,
+        "monster_name": "Reign of Winter, Part 1: The Snows of Summer"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 30,
+        "code": "AP67",
+        "label": "Reign of Winter, Part 1: The Snows of Summer"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 30,
+        "code": "AP67"
+      }
+    ],
     "spell_catalog_book": [
       {
         "at": 41,

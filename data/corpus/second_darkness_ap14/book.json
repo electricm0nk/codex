@@ -184,6 +184,25 @@
         "at": 12
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 34,
+        "monster_name": "Second Darkness, Chapter 2 - Children of the Void"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 34,
+        "code": "AP14",
+        "label": "Second Darkness, Chapter 2 - Children of the Void"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 34,
+        "code": "AP14"
+      }
+    ],
     "spell_catalog_book": [
       {
         "at": 43,

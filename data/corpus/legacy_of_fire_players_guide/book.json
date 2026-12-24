@@ -154,6 +154,26 @@
         "at": 7
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 29,
+        "monster_name": "Legacy of Fire Player's Guide"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 29,
+        "code": "LOFPG",
+        "label": "Legacy of Fire Player's Guide",
+        "shape": 1
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 29,
+        "code": "LOFPG"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 64,

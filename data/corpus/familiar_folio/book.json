@@ -232,6 +232,19 @@
         "at": 3
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 20,
+        "code": "FF",
+        "label": "Familiar Folio"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 20,
+        "code": "FF"
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 77,
@@ -303,6 +316,25 @@
     "monster_data_package": [
       {
         "at": 20
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 42,
+        "monster_name": "Familiar Folio"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 42,
+        "code": "FF",
+        "label": "Familiar Folio"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 42,
+        "code": "FF"
       }
     ],
     "rule_set_book_content_dump": [

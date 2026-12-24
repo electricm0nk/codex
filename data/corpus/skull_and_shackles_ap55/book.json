@@ -110,6 +110,19 @@
         "at": 2
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 19,
+        "code": "AP55",
+        "label": "The Wormwood Mutiny"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 19,
+        "code": "AP55"
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 68,
@@ -160,6 +173,25 @@
     "monster_data_package": [
       {
         "at": 17
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 39,
+        "monster_name": "Skull and Shackles, Chapter 1 - The Wormwood Mutiny"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 39,
+        "code": "AP55",
+        "label": "Skull and Shackles, Chapter 1 - The Wormwood Mutiny"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 39,
+        "code": "AP55"
       }
     ],
     "spell_catalog_book": [

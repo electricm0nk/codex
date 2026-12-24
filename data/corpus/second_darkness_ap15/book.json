@@ -185,6 +185,25 @@
         "at": 13
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 35,
+        "monster_name": "Second Darkness, Chapter 3 - The Armageddon Echo"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 35,
+        "code": "AP15",
+        "label": "Second Darkness, Chapter 3 - The Armageddon Echo"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 35,
+        "code": "AP15"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 66,

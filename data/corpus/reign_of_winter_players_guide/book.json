@@ -160,6 +160,26 @@
       {
         "at": 9
       }
+    ],
+    "monster_display_name": [
+      {
+        "at": 31,
+        "monster_name": "Reign of Winter Player's Guide"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 31,
+        "code": "ROWPG",
+        "label": "Reign of Winter Player's Guide",
+        "shape": 1
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 31,
+        "code": "ROWPG"
+      }
     ]
   },
   "schema_version": 1,

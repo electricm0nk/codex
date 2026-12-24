@@ -178,6 +178,19 @@
         "at": 4
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 21,
+        "code": "LoD",
+        "label": "Legacy of Dragons"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 21,
+        "code": "LoD"
+      }
+    ],
     "feat_gap_arm": [
       {
         "at": 77,

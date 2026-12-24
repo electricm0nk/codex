@@ -138,6 +138,19 @@
         "at": 6
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 22,
+        "code": "DTT",
+        "label": "Dirty Tactics Toolbox"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 22,
+        "code": "DTT"
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 60,

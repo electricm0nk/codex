@@ -147,6 +147,25 @@
         "at": 15
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 37,
+        "monster_name": "Second Darkness, Chapter 5 - A Memory of Darkness"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 37,
+        "code": "AP17",
+        "label": "Second Darkness, Chapter 5 - A Memory of Darkness"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 37,
+        "code": "AP17"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 68,

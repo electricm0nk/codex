@@ -124,6 +124,19 @@
         "file": "isi_abilities_class.lst"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 2,
+        "code": "ISI",
+        "label": "Inner Sea Intrigue"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 2,
+        "code": "ISI"
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 11,

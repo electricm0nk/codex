@@ -101,6 +101,19 @@
         "file": "isc_abilities_class.lst"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 0,
+        "code": "ISC",
+        "label": "Inner Sea Combat"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 0,
+        "code": "ISC"
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 9,

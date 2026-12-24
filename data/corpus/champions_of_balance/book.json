@@ -224,6 +224,25 @@
         "at": 28
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 49,
+        "monster_name": "Champions of Balance"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 49,
+        "code": "COB",
+        "label": "Champions of Balance"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 49,
+        "code": "COB"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 74,

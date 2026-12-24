@@ -105,6 +105,25 @@
       {
         "at": 11
       }
+    ],
+    "monster_display_name": [
+      {
+        "at": 33,
+        "monster_name": "Second Darkness, Chapter 1 - Shadow in the Sky"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 33,
+        "code": "AP13",
+        "label": "Second Darkness, Chapter 1 - Shadow in the Sky"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 33,
+        "code": "AP13"
+      }
     ]
   },
   "schema_version": 1,

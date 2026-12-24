@@ -68,9 +68,59 @@
         "module": "beastiary1"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 7,
+        "code": "B1",
+        "label": "Bestiary 1"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 7,
+        "code": "B1",
+        "comment": [
+          "        // The corpus directory is the misspelled",
+          "        // `beastiary`; the wire code is the book's real shorthand."
+        ]
+      }
+    ],
     "equipment_raw_token_books": [
       {
         "at": 3
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 8,
+        "comment": [
+          "        // The chassis half of Bestiary 1 — the",
+          "        // 284 rows `rules_catalog::beastiary1` does not hold. It serves under",
+          "        // the SAME display name and the SAME wire code as that table, because",
+          "        // it is the same book: a player filtering the catalog by \"Bestiary 1\"",
+          "        // must see all 330 creatures, not 46 under one label and 284 under",
+          "        // another. `decisions.md §58.3`."
+        ],
+        "monster_name": "Bestiary 1"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 0,
+        "code": "B1",
+        "label": "Bestiary 1"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 8,
+        "comment": [
+          "        // Bestiary 1's chassis half, under Bestiary 1's own wire code — see",
+          "        // `book_display_name`. This is the only corpus book in the registry",
+          "        // whose wire code is shared with a table outside the registry."
+        ],
+        "const": "BOOK_B1",
+        "shape": 1
       }
     ]
   },

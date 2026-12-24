@@ -142,6 +142,25 @@
         "at": 1
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 23,
+        "monster_name": "DUNG"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 23,
+        "code": "DUNG",
+        "label": "DUNG"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 23,
+        "code": "DUNG"
+      }
+    ],
     "spell_catalog_book": [
       {
         "at": 39,

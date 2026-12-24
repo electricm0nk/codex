@@ -223,6 +223,26 @@
         "shape": 2
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 3,
+        "monster_name": "Book of the Damned, Volume 2"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 4,
+        "code": "BOTD2",
+        "label": "Book of the Damned, Volume 2"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 3,
+        "const": "BOOK_BOTD2",
+        "shape": 1
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 20,

@@ -136,6 +136,19 @@
         "at": 5
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 24,
+        "code": "AquA",
+        "label": "Aquatic Adventures"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 24,
+        "code": "AquA"
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 30,

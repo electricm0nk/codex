@@ -219,6 +219,25 @@
         "at": 24
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 46,
+        "monster_name": "QGTTE"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 46,
+        "code": "QGTTE",
+        "label": "QGTTE"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 46,
+        "code": "QGTTE"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 105,

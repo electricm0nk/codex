@@ -203,6 +203,19 @@
         "module": "bestiary_2"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 6,
+        "code": "B2",
+        "label": "Bestiary 2"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 6,
+        "code": "B2"
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 3,
@@ -238,6 +251,26 @@
     "equipment_raw_token_books": [
       {
         "at": 17
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 5,
+        "monster_name": "Bestiary 2"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 6,
+        "code": "B2",
+        "label": "Bestiary 2"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 5,
+        "const": "BOOK_B2",
+        "shape": 1
       }
     ],
     "rule_set_book_content_dump": [

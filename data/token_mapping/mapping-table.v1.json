@@ -13613,7 +13613,7 @@
       "why": "the added books carry four PRE heads with no row (PREATT, PRELEGSGTEQ, PREREGION, PRESIZEGT); the converter census named each unmapped."
     },
     {
-      "by": "STC-50 big join (CODEX-213)",
+      "by": "big join (CODEX-213)",
       "at": "b587c43fb1ad4b855e5098502285cf41c9fd276f",
       "count": 1,
       "why": "FAVCLASS (four second_darkness monster lines) had no row; table.rs got its Metadata row in b587c43fb1 and this transcription follows it."

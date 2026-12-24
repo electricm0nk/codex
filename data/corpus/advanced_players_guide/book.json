@@ -275,6 +275,20 @@
         "file": "apg_abilities_class.lst"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 14,
+        "code": "APG",
+        "label": "Advanced Player's Guide",
+        "shape": 1
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 14,
+        "code": "APG"
+      }
+    ],
     "equipment_gap_chain": [
       {
         "at": 2

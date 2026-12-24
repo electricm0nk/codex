@@ -88,6 +88,26 @@
         "module": "inner_sea_bestiary"
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 9,
+        "monster_name": "Inner Sea Bestiary"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 9,
+        "code": "ISB",
+        "label": "Inner Sea Bestiary"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 9,
+        "const": "BOOK_ISB",
+        "shape": 1
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 28,

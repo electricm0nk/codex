@@ -120,6 +120,25 @@
       {
         "at": 2
       }
+    ],
+    "monster_display_name": [
+      {
+        "at": 24,
+        "monster_name": "Curse of the Crimson Throne, Chapter 4 - A History of Ashes"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 24,
+        "code": "AP10",
+        "label": "Curse of the Crimson Throne, Chapter 4 - A History of Ashes"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 24,
+        "code": "AP10"
+      }
     ]
   },
   "schema_version": 1,

@@ -43,6 +43,7 @@ export const SIZE_ORDER = ['D', 'T', 'S', 'M', 'L', 'H'] as const;
  * reader unable to look the creature up.
  */
 export const BOOK_LABELS: Record<string, string> = {
+  // BEGIN GENERATED book_registry companion_screen_label (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
   ISC: 'Inner Sea Combat',
   MC: 'Monster Codex',
   ISI: 'Inner Sea Intrigue',
@@ -54,7 +55,6 @@ export const BOOK_LABELS: Record<string, string> = {
   B3: 'Bestiary 3',
   B4: 'Bestiary 4',
   UW: 'Ultimate Wilderness',
-  CE: 'Core Essentials',
   CRB: 'Core Rulebook',
   UM: 'Ultimate Magic',
   ARG: 'Advanced Race Guide',
@@ -69,6 +69,8 @@ export const BOOK_LABELS: Record<string, string> = {
   DTT: 'Dirty Tactics Toolbox',
   HOTJ: 'Heart of the Jungle',
   AquA: 'Aquatic Adventures',
+  // END GENERATED book_registry companion_screen_label
+  CE: 'Core Essentials',
 };
 
 /** `'ISC'` -> `'Inner Sea Combat'`; an unmapped code falls through as itself. */

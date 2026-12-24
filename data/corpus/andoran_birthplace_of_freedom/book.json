@@ -158,6 +158,25 @@
         "at": 25
       }
     ],
+    "monster_display_name": [
+      {
+        "at": 52,
+        "monster_name": "ABOF"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 52,
+        "code": "ABOF",
+        "label": "ABOF"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 52,
+        "code": "ABOF"
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 49,

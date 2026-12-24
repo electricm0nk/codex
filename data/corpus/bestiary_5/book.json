@@ -110,6 +110,44 @@
         "module": "bestiary_5"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 4,
+        "code": "B5",
+        "label": "Bestiary 5"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 4,
+        "code": "B5",
+        "comment": [
+          "        // The corpus directories are `bestiary_2` /",
+          "        // `bestiary_5` / `bestiary_6`; the wire codes are the book's own",
+          "        // shorthand, matching `SOURCESHORT:` rather than the directory."
+        ]
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 17,
+        "monster_name": "Bestiary 5"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 17,
+        "code": "B5",
+        "label": "Bestiary 5"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 17,
+        "const": "BOOK_B5",
+        "shape": 1
+      }
+    ],
     "rule_set_book_content_dump": [
       {
         "at": 23,

@@ -142,6 +142,24 @@
         "module": "bestiary_3"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 8,
+        "code": "B3",
+        "label": "Bestiary 3"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 8,
+        "code": "B3",
+        "comment": [
+          "        // Bestiary 3's companions and familiars — the",
+          "        // book's second family, beside the monsters the monster lane landed in",
+          "        // `9595bd82`. Same wire code either way: it names the BOOK."
+        ]
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 4,
@@ -177,6 +195,26 @@
     "equipment_raw_token_books": [
       {
         "at": 18
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 6,
+        "monster_name": "Bestiary 3"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 7,
+        "code": "B3",
+        "label": "Bestiary 3"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 6,
+        "const": "BOOK_B3",
+        "shape": 1
       }
     ],
     "rule_set_book_content_dump": [

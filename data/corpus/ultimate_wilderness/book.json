@@ -329,6 +329,23 @@
         "file": "uw_abilities_class.lst"
       }
     ],
+    "companion_screen_label": [
+      {
+        "at": 10,
+        "code": "UW",
+        "label": "Ultimate Wilderness"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 10,
+        "code": "UW",
+        "comment": [
+          "        // Ultimate Wilderness — the book's second family,",
+          "        // beside the book's 136 feats. Same wire code either way."
+        ]
+      }
+    ],
     "equipment_catalog_book": [
       {
         "at": 29,
@@ -387,6 +404,26 @@
       {
         "at": 7,
         "shape": 2
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 13,
+        "monster_name": "Ultimate Wilderness"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 13,
+        "code": "UW",
+        "label": "Ultimate Wilderness"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 13,
+        "const": "BOOK_UW",
+        "shape": 1
       }
     ],
     "rule_set_book_content_dump": [
