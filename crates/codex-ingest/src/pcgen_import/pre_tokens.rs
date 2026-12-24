@@ -338,6 +338,13 @@ pub const UNMODELLED_KINDS: &[(&str, &str)] = &[
     ("PREDR", "damage-reduction prerequisites are not modelled"),
     // Arrived with STC-50 batch 1 (three feats of one city book). The converter reads it as always met.
     ("PREREGION", "the character record carries no home region"),
+    // Arrived with the land of batches 1 to 13 (the feat gap rows of the lane books), left unmodelled on the
+    // cycle that only widened the catalog, as `PRESIZEEQ` below.
+    ("PREBASESIZEEQ", "a base-size prerequisite is not modelled"),
+    ("PREDEITYDOMAIN", "a deity-domain prerequisite is not modelled"),
+    ("PREGENDER", "the character record carries no gender"),
+    ("PRELANG", "language prerequisites are not modelled"),
+    ("PRESUBCLASS", "a class's subclass (arcane school) is not modelled"),
     // Arrived with the corpus feat gap lane (2026-08-11). Unlike
     // `PRESIZEGTEQ:`, which shares the size fact `PRESIZELTEQ:` already
     // reads, a character's limb count is not a fact this engine holds
