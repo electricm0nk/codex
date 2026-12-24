@@ -114,7 +114,9 @@ class TestBookRegistry(unittest.TestCase):
         spec = BR.LIST_BY_NAME["class_family_books"]
         rows = lambda: [r for r in BR.blocks(tmp, spec).splitlines() if not r.strip().startswith("//")]  # noqa: E731
         before = rows()
-        books = ["chronicle_of_the_righteous", "city_of_strangers", "dark_markets"]
+        ms = BR.manifests(tmp)  # the last three books joined to the list (highest `at`), whichever batch that was
+        books = sorted((e["at"], b) for b, m in ms.items() for e in (m.get("registry") or {}).get("class_family_books", []))
+        books = [b for _, b in books[-3:]]
         for book in books:
             path = os.path.join(tmp, "data", "corpus", book, "book.json")
             with open(path, encoding="utf-8") as fh:
@@ -222,6 +224,25 @@ class PrimaryFileFromTheManifest(unittest.TestCase):
 
     def test_a_book_with_no_abilities_class_file_gets_none(self):
         self.assertIsNone(self.derive(["zz_abilities_race.lst"]))
+
+
+class VariantOfABookWhoseIdHoldsATerm(unittest.TestCase):
+    """A `RuleSetId` variant is screened for Product Identity terms (gen_feat_gap_tables stops on one): a book whose
+    id holds a term is named by its book code, as the held `heroes_of_golarion` is (`Heog`)."""
+
+    def derive(self, book):
+        with tempfile.TemporaryDirectory() as corpus:
+            os.makedirs(os.path.join(corpus, "pathfinder/zz", book))
+            with open(os.path.join(corpus, "pathfinder/zz", book, "x.pcc"), "w") as fh:
+                fh.write("SOURCESHORT:BoG\n")
+            with mock.patch.dict(os.environ, {"PCGEN_CORPUS_ROOT": corpus}):
+                return BR.derived_fields({"id": book, "pcgen_path": f"pathfinder/zz/{book}"})["variant"]
+
+    def test_an_id_with_a_term_takes_its_code(self):
+        self.assertEqual(self.derive("bastards_of_golarion"), "Bog")
+
+    def test_an_id_without_a_term_keeps_its_words(self):
+        self.assertEqual(self.derive("faiths_of_purity"), "FaithsOfPurity")
 
 
 if __name__ == "__main__":

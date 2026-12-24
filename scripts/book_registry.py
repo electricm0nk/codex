@@ -33,6 +33,8 @@ import sys
 from collections import namedtuple
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import codex_neutral_name as _N  # noqa: E402
 BEGIN = "// BEGIN GENERATED book_registry {name} (scripts/book_registry.py --write; rows from data/corpus/*/book.json)"
 END = "// END GENERATED book_registry {name}"
 
@@ -336,6 +338,8 @@ def derived_fields(m: dict) -> dict:
                 f[key] = hits[0] if key == "file" else f"{m['pcgen_path']}/{hits[0]}"
                 if key == "lst_rel":
                     f["spell_file"] = hits[0]
+    if "code" in f and _N._without_terms(book) != book:
+        f["variant"] = f["code"].capitalize()  # a variant is screened for PI terms: the book code, as `Heog` is
     # The class feature anchor from the files the book's class feature units come from (book_lane.py writes them,
     # sub-folder included): the generator reads every abilities_class file of the book; this one anchors it.
     cf = sorted(((p.count("/"), p) for p in ((m.get("kinds") or {}).get("class_feature") or {}).get("files", [])
