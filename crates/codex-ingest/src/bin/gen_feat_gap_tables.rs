@@ -703,6 +703,8 @@ const BOOK_INPUTS: &[BookInput] = &[
         rule_set: RuleSetId::WeaponMastersHandbook,
         slug: "weapon_masters_handbook",
         files: &["pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst"],
+    },
+    BookInput {
         rule_set: RuleSetId::FactionGuide,
         slug: "faction_guide",
         files: &["pathfinder/paizo/campaign_setting/faction_guide/pcfg_feats.lst"],

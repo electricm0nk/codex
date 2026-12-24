@@ -1516,6 +1516,7 @@ const BOOK_INPUTS: &[BookInput] = &[
         slug: "weapon_masters_handbook",
         files: &["pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_equip.lst"],
     },
+    BookInput {
         code: EQUIPMENT_BOOK_FACTION_GUIDE,
         slug: "faction_guide",
         files: &[

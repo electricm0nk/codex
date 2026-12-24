@@ -753,6 +753,8 @@ pub(crate) const BOOK_SPECS: &[BookSpec] = &[
         book_id: "weapon_masters_handbook",
         dir: "pathfinder/paizo/player_companion/weapon_masters_handbook",
         files: &["pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst"],
+    },
+    BookSpec {
         rule_set: RuleSetId::FactionGuide,
         book_id: "faction_guide",
         dir: "pathfinder/paizo/campaign_setting/faction_guide",
