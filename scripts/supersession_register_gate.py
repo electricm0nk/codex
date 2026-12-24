@@ -101,7 +101,9 @@ def read_book_table(path) -> list[tuple[str, str]]:
         m = _BOOK_TABLE_ROW.match(line)
         if not m:
             raise ValueError(f"{path}: cannot read book table line {line!r}")
-        book = m.group(1).rsplit("/", 1)[-1]
+        parts = m.group(1).split("/")
+        # decisions D-7: an adventure path part is `<path folder>_<part folder>` (book_lane.lane_id)
+        book = f"{parts[3]}_{parts[4]}" if len(parts) >= 5 and parts[2] == "adventure_path" else parts[-1]
         if book in dict(rows):
             raise ValueError(f"{path}: book id {book} twice in the book table")
         rows.append((book, m.group(1)))

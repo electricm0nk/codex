@@ -549,8 +549,7 @@ impl PinnedTree {
             if !path.is_dir() {
                 return Err(format!("book directory not found at {} (system_books::BOOK_DIRS)", path.display()));
             }
-            let id = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-            book_paths.insert(id, path);
+            book_paths.insert(system_books::pathfinder_book_id(dir), path);
         }
         let source_dates = book_source_dates(&book_paths);
         let mut files: Vec<LstFile> = Vec::new();
@@ -1238,7 +1237,7 @@ pub(crate) mod tests {
         assert_eq!(table.len(), 61); // + 11 STC-50 batch 1 books; 42 + monster_hunters_handbook + animal_archive + martial_arts_handbook + advanced_class_origins
         // + occult_origins + haunted_heroes_handbook + heroes_of_golarion + blood_of_the_beast
         assert!(table.iter().all(|d| d.starts_with("pathfinder/")));
-        let ids: Vec<&str> = table.iter().map(|d| d.rsplit('/').next().unwrap_or_default()).collect();
+        let ids: Vec<String> = table.iter().map(|d| system_books::pathfinder_book_id(d)).collect();
         assert!(ids.windows(2).all(|w| w[0] < w[1]), "rows sorted by book id, no id twice: {ids:?}");
         let outside = table.iter().filter(|d| !d.starts_with("pathfinder/paizo/roleplaying_game/")).count();
         assert_eq!(outside, 36); // + 11 STC-50 batch 1 books (campaign_setting); + advanced_class_origins, occult_origins, haunted_heroes_handbook, heroes_of_golarion, blood_of_the_beast (player_companion)
