@@ -150,3 +150,32 @@ ran at once. Wall per call with a machine: 167-791 s for tests, 2358 s and 709 s
 - A Rogue with no casting talent answers a caster level (decision 9) | `src/rules_core/pilot_compute/class_facts_sheet_rules.rs` `class_caster_level_in` |
   `grep -n 'CLASS:Rogue.MOD' $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/arcane_anthology/arca_classes.lst`
 - The prepare steps' todo entries stand (J2.md, J3.md, J4.md).
+
+## Fix round 1 of #462
+
+The PR check's root test job failed two tests (log of the job: `grep 'panicked at' <root job log>`).
+
+1. `tests/class_levels/sorcerer_bloodline_prints_from_record.rs` `every_bloodline_prints_the_class_skill_bonus_its_record_grants`:
+   records 38, pin 36. The two new records are real, one each, no reprint:
+   `blood_of_fiends:class_feature:sorcerer_bloodline_daemon` (PCGen `bof_abilities_class.lst:54`, class skill Heal) and
+   `champions_of_balance:class_feature:sorcerer_bloodline_impossible` (PCGen `cob_abilities_class.lst:98`, class skill
+   Knowledge (engineering)). Commands: `ls data/sheet_rules/*/class_feature/ | grep '^sorcerer_bloodline_' | grep -v _feat_ | wc -l`
+   (38); `git diff --name-only --diff-filter=A origin/develop...HEAD -- 'data/sheet_rules/*/class_feature/sorcerer_bloodline_*' | grep -v _feat_`
+   (the two); `ls data/sheet_rules/*/class_feature/ | grep -cE '^sorcerer_bloodline_(daemon|impossible)\.json$'` (2, one
+   per name); `grep -rl 'sorcerer_bloodline_daemon"' data/sheet_rules | xargs grep -o 'ClassSkill[^}]*'` (heal). Pin
+   moved 36 -> 38 with a comment naming both. The test's other assertion holds: its printed line on the broker reads
+   `bloodline records 38; naming a class skill 36; Computed at 1: 32; (bloodline, skill) lines checked 64; mismatches 0`.
+2. `tests/source_audits/shipping_source_has_no_stubs_audit.rs` `no_zero_tolerance_forbidden_tokens_in_shipping_source`:
+   the comment at `apps/desktop/src-tauri/src/equipment_catalog.rs:2647` held a forbidden token; reworded ("listed as
+   open work in the J2 receipt"). The whole branch diff over the audit's trees, every token of every check of that
+   file, holds no other hit: `git diff origin/develop...HEAD -U0 -- src apps/desktop | grep '^+' | grep -v '^+++' | grep -cP '\b(STUB|MOCK|not yet implemented|todo|fixme|hack)\b|"Would [^"]*"|mockResolvedValue|mockReturnValue\(|vi\.mock\(|__mocks__|\bplaceholder\b'`
+   (1 before the fix, the reworded line).
+3. Other pins the job could not show: `grep -rlE bloodline tests src apps/desktop/src-tauri/tests --include='*.rs'`, then
+   their numeric `len()` pins: no other pin counts bloodline records.
+
+Checks (broker, commit 8cd0a6932b): `~/.local/bin/stc50-lease bash -c 'cargo test --locked -p codex --test class_levels sorcerer_bloodline -- --nocapture && cargo test --locked -p codex --test source_audits'`
+exit 0: class_levels 13 passed, 0 failed; source_audits 30 passed, 0 failed.
+
+Not covered: whether the two new bloodlines are among the 32 Computed at sorcerer 1 or the 6 Blocked (the test prints
+no per-record status); a Blocked record is skipped by the mismatch check. Their own class skills (Heal, Knowledge
+(engineering)) are not Climb or Swim, the two skills the test reads.
